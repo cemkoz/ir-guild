@@ -90,6 +90,13 @@ The snapshot would also need each method's per-firm state (in use / available / 
 together with an expected-date range and the source that revealed it. Dates and effects come from Research (Gemini's
 tech register, T3). The mocks use well-known textbook dates **as placeholders, labelled MOCK**.
 
+### Research alignment (2026-12-12)
+Research's format (`docs/research/technology-data-format.md`, Gemini T3a) maps onto this shape unchanged.
+- **Deltas are computed in the client** from the two method records, not stored.
+- **Contested coefficients** arrive as ranges. Show them as `1.8–2.6 lb/hr` with a small *contested* tag in
+  italic `ink_soft`. Hovering the tag shows the competing sources. A delta built from a contested value also
+  shows as a range.
+
 ## 5. Acceptance
 
 1. From any building row or works folio, one click reaches its Arts lineage.
