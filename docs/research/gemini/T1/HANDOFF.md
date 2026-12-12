@@ -39,7 +39,7 @@ All 6 requested time-series groups, all requested events, substitution analysis,
 | UK raw cotton imports by origin (6 origins) | 1815–1875 (61 yrs) | 61 / 61 yrs (366/366) | **100.0%** | 1815–1857 `egypt` uses Board of Trade "Mediterranean" column (>99% Egypt by 1858; marked `confidence: medium`). |
 | Liverpool cotton price: American middling (annual) | 1815–1875 (61 yrs) | 61 / 61 yrs | **100.0%** | 1815–1839 US Uplands (Mann 1860); 1840–1875 Middling Upland (Ellison/Mitchell via Hanlon 2017). |
 | Liverpool cotton price: Surat (annual) | 1815–1875 (61 yrs) | 61 / 61 yrs | **100.0%** | 1815–1851 East India Surat (Mann 1860); 1852–1875 Fair Surat (*The Economist* via Hanlon 2015). |
-| Liverpool cotton price (monthly, 1860–1866) | 84 months × 5 grades | 419 / 420 cells | **99.8%** | Only Sept 1864 `surat_fair` was unquoted in *The Economist* (explicitly `null`). |
+| Liverpool cotton price (monthly, 1860–1866) | 84 months × 5 grades | 419 / 420 cells | **99.8%** | Only March 1864 (`1864-03-05`) `surat_fair` was unquoted in *The Economist* (explicitly `null`, `confidence: low`). |
 | UK cotton yarn exports (volume) | 1815–1875 (61 yrs) | 56 / 61 yrs | **91.8%** | 1815–1819 explicitly `null`: Board of Trade did not publish physical export weights prior to 1820 (Porter 1851, pp. 179–180). |
 | UK cotton yarn exports (value) | 1815–1875 (61 yrs) | 61 / 61 yrs | **100.0%** | Complete nominal GBP declared real value 1815–1875. |
 | UK cotton piece-goods exports (volume) | 1815–1875 (61 yrs) | 56 / 61 yrs | **91.8%** | 1815–1819 explicitly `null`: Board of Trade began reporting yardage in 1820 (Porter 1851, pp. 179–180). |
@@ -57,10 +57,10 @@ All 6 requested time-series groups, all requested events, substitution analysis,
 
 1. **`uk_raw_cotton_stocks_1858_1866.yaml` — `raw_cotton_uk_total` for 1865 (`136,078,000 lb`) and 1866 (`233,889,000 lb`) (`type: estimate`, `confidence: low`):**
    Public-domain scans of Thomas Ellison's *The Cotton Trade of Great Britain* (1886) on Internet Archive (`cottontradeofgre00elli`, `cu31924030128239`) did not unfold the back-pocket Statistical Table I sheet containing his direct Liverpool/UK port year-end bale counts. We therefore anchored on George Holt & Co.'s observed stocks (1858–1859, Mann 1860 Table 36) and Arnold's observed close-of-1861 stock (`279,207,000 lb`, Arnold 1864 p. 81), and derived 1860 and 1862–1866 via the exact accounting identity `Stock(t) = Stock(t-1) + NetImports(t) - Consumption(t)`. By 1865–1866 (4–5 cumulative steps), drift against physical Liverpool warehouse counts (especially the late-1865 stock audit revision noted by contemporaries) could exceed 10–20%.
-2. **`uk_raw_cotton_stocks_1858_1866.yaml` — `raw_cotton_uk_total` for 1860, 1862, 1863, 1864 (`type: estimate`, `confidence: medium`):**
-   Same mass-balance derivation as above. Note that the unanchored 1859→1861 balance yields `244.8m lb` vs. Arnold's observed `279.2m lb` (~12% gap), likely reflecting differences between Board of Trade calendar-year customs weights and spinner/transit stock boundaries.
-3. **`liverpool_cotton_price_surat.yaml` — Year 1821 (`9.875 d/lb`, `confidence: medium`):**
-   Transcribed directly from the original print scan of James A. Mann (1860), Table No. 2, p. 95 (`9 7/8 d`). This is unusually close to (and slightly above) Mann's US Uplands average for 1821 (`9 1/2 d`), whereas Surat normally traded at a 20–35% discount. It may reflect a contemporary typesetter error in Mann (e.g., `6 7/8` inverted to `9 7/8`) or a different East India grade; worth checking against Tooke's *History of Prices* or Ellison's Table I.
+2. **`uk_raw_cotton_stocks_1858_1866.yaml` — `raw_cotton_uk_total` for 1860, 1862, 1863, 1864 (`type: estimate`, `confidence: low`):**
+   Same mass-balance derivation as above (downgraded from `medium` to `low` per Audit Round 2 until Ellison's unfolded Table I can be consulted directly). Note that the unanchored 1859→1861 balance yields `244.8m lb` vs. Arnold's observed `279.2m lb` (~12% gap), likely reflecting differences between Board of Trade calendar-year customs weights and spinner/transit stock boundaries.
+3. **`liverpool_cotton_price_surat.yaml` — Year 1821 (`9.875 d/lb`, `confidence: low`):**
+   Transcribed verbatim from the original print scan of James A. Mann (1860), Table No. 2, p. 95 (`9 7/8 d`), which anomalously exceeds Mann's US Uplands average for 1821 (`9 1/2 d`). Following Audit Round 2, we cross-checked the original print scan of **Thomas Tooke, *A History of Prices*, Vol. II (1838), Appendix p. 402 ("Cotton Wool, Bengal and Surat")**, which records 1821 quarterly ranges of `5d–8 1/2d`, `5 1/4d–8d`, `5 1/4d–7 1/2d`, and `5 1/2d–8 1/4d` (never exceeding `8 1/2d`; quarterly midpoint mean `6.66d`, upper-bound mean `8.06d`). This confirms Mann's `9 7/8 d` is almost certainly an 1860 typesetter error (likely `6 7/8 d` or `7 7/8 d`). Retained verbatim from Mann with `confidence: low` and the full Tooke cross-check in `notes` rather than silently altering Mann's table.
 4. **`raw_cotton_imports_by_origin.yaml` — `egypt` breakdown for 1815–1857 (`confidence: medium`):**
    Before 1858, Board of Trade customs returns (as reproduced in Mann 1860 Table 12, p. 113) reported Egypt inside a combined "Mediterranean" column (which also included Ottoman/Smyrna cotton). By 1858—the first year Egypt was broken out separately—Egypt was 99.96% of the combined Mediterranean total (`38,232,320 lb` vs. `15,792 lb` for Mediterranean excl. Egypt), but in the early 1815–1822 period (before Muhammad Ali's Jumel cotton boom) the Mediterranean column was predominantly Levantine/Turkish rather than Egyptian.
 5. **`lancashire_cotton_employment_1860_1866.yaml` — Nov 1861 baseline `full_time: 533,950` and `lancashire_poor_relief_1860_1866.yaml` — Nov 1861 `total_relieved: 47,537` (`confidence: medium`):**
@@ -79,3 +79,29 @@ All 6 requested time-series groups, all requested events, substitution analysis,
    - For compound/unlisted `unit_normalised` values, we used `d/kg` for raw cotton prices (combining `schemas.md`'s standard pence and kilograms), `metres` for exported cloth length (since `km` for cloth yards is awkward), and `count` for spindles/looms/persons. Please confirm if you want `km` or `d/lb` instead.
 4. **Separate vs. Combined Series Files (`events.yaml` / `debates.yaml`):**
    We placed T1 events and debates directly in `data/history/events.yaml` and `data/history/debates.yaml` per `schemas.md` §5–6 (assuming T2–T4 will append to them cleanly on sequential PRs). Confirm if you prefer per-task files (e.g., `events/t1_cotton.yaml`) instead.
+
+---
+
+## 5. Response to Claude Research Team Audit (Rounds 1 & 2, PR #3)
+
+All blocking and non-blocking items raised in `docs/research/audits/gemini-T1-2026-12-12.md` and the PR #3 review have been addressed:
+
+### Blocking Items Fixed
+1. **Monthly prices — 4 missing & 4 duplicated months (`liverpool_cotton_price_monthly_1860_1866.yaml`):**
+   Root cause was our extraction script reading `issue_month` instead of Hanlon's `obs_month` column. Regenerated using `obs_month` for `month` while preserving exact publication `date` (`1861-03-30` → `1861-04`, `1861-09-28` → `1861-10`, `1864-07-30` → `1864-08`, `1865-07-29` → `1865-08`). Verified all 84 months (Jan 1860–Dec 1866) × 5 grades = 420 unique `(year, month, breakdown)` keys with 0 gaps and 0 duplicates.
+2. **Monthly prices — issue-week notes (`liverpool_cotton_price_monthly_1860_1866.yaml`):**
+   Replaced the hardcoded `"first weekly issue of month"` string with programmatic per-row notes derived from `issue_month`, `obs_month`, and `issue_day`: the 4 prior-month-end issues explicitly state `"last weekly Saturday issue of previous month (<date>; first issue of month not in dataset), assigned to obs_month=<M> in Hanlon (2015)"`, the 6 second-Saturday issues (`1861-11-09`, `1862-01-11`, `1862-11-08`, `1863-04-11`, `1863-08-08`, `1864-01-09`) state `"second Saturday issue of month"`, and the remaining 74 issues state `"first Saturday issue of month"`.
+3. **`HANDOFF.md` null-month contradiction:**
+   Corrected Section 2 above from `"Sept 1864"` to `"March 1864 (1864-03-05)"` so it matches `liverpool_cotton_price_monthly_1860_1866.yaml`.
+4. **Schema merge & validation:**
+   Merged `origin/main` (including PR #4 adding optional `month` and `date` to `data/schemas/history/series.schema.json`) into `gemini/T1` and verified `python tools/validate_data.py` exits 0 (`validated game data + 14 history file(s): 0 error(s)`).
+
+### Non-Blocking Items Addressed
+1. **Null rows typed as `confidence: high`:**
+   Set `confidence: low` on `1864-03-05 surat_fair` (with explicit `"Missing/unquoted"` note) as well as all other `value: null` rows across T1 (`uk_cotton_exports_yarn_volume.yaml` 1815–1819, `uk_cotton_exports_piece_goods_volume.yaml` 1815–1819, and `lancashire_cotton_employment_1860_1866.yaml` 1860 & 1866). Note: `series.schema.json` requires `type` in `["observed", "estimate", "interpolated"]`, so `type: observed` is retained to stay schema-valid.
+2. **Hanlon (2015) replication package provenance:**
+   All 5 monthly grades (`american_middling_upland`, `american_middling_orleans`, `surat_fair`, `egyptian_fair`, `brazil_pernambuco_fair`) were extracted programmatically directly from W. Walker Hanlon's official replication zip (`https://walkerhanlon.com/replication_files/replication_files_necessity_hanlon.zip`), file `figure_10/economist_price_data.csv` (288 monthly rows, Jan 1852–Dec 1875). Exact CSV columns: `issue_year`, `issue_month`, `issue_day`, `obs_month`, `upland_mid`, `new_orleans_mid`, `pernambuco_fair`, `egyptian_fair`, `surat_madras_fair`, `surat_oomrawatee_fair`, `madras_tinnevelly_fair`, `surate_fair_complete`, `madras_fair_complete`, `upland_ordinary`, `new_orleans_ordinary`. We updated the `source` citations in `liverpool_cotton_price_monthly_1860_1866.yaml` to include the exact zip and path.
+3. **`liverpool_cotton_price_surat.yaml` 1821 anomaly (`9.875 d/lb`):**
+   Cross-checked against the print scan of Thomas Tooke, *A History of Prices*, Vol. II (1838), Appendix p. 402 (see Section 3, Item 3 above), downgraded to `confidence: low`, and recorded Tooke's exact 1821 quarterly ranges (`5d–8 1/2d` max) in `notes`.
+4. **Stocks 1860 & 1862–1866 mass-balance estimates (`uk_raw_cotton_stocks_1858_1866.yaml`):**
+   Downgraded all mass-balance raw cotton stock estimates (1860 and 1862–1866) to `confidence: low` until Ellison's unfolded Statistical Table I can be consulted directly.
