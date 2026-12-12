@@ -1,0 +1,479 @@
+id: uk_cotton_exports_yarn_volume
+title: UK cotton yarn exports by volume (annual, 1815-1875)
+unit_source: lb
+unit_normalised: kg
+geography: United Kingdom
+notes: Official UK Board of Trade export quantities. 1815-1819 explicitly marked null because Board of Trade customs accounts
+  began separating physical quantities in 1820 (Porter 1851, pp. 179-180). 1846-1849 overlap between Porter (1851) and Statistical
+  Abstract No. 8 matches to the exact single pound.
+observations:
+- year: 1815
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 179-180'
+  notes: Official Board of Trade customs accounts did not publish annual export quantities of cotton twist and yarn in pounds
+    prior to 1820 (declared values exist for 1815-1819 in uk_cotton_exports_yarn_value.yaml).
+- year: 1816
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 179-180'
+  notes: Official Board of Trade customs accounts did not publish annual export quantities of cotton twist and yarn in pounds
+    prior to 1820 (declared values exist for 1815-1819 in uk_cotton_exports_yarn_value.yaml).
+- year: 1817
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 179-180'
+  notes: Official Board of Trade customs accounts did not publish annual export quantities of cotton twist and yarn in pounds
+    prior to 1820 (declared values exist for 1815-1819 in uk_cotton_exports_yarn_value.yaml).
+- year: 1818
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 179-180'
+  notes: Official Board of Trade customs accounts did not publish annual export quantities of cotton twist and yarn in pounds
+    prior to 1820 (declared values exist for 1815-1819 in uk_cotton_exports_yarn_value.yaml).
+- year: 1819
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 179-180'
+  notes: Official Board of Trade customs accounts did not publish annual export quantities of cotton twist and yarn in pounds
+    prior to 1820 (declared values exist for 1815-1819 in uk_cotton_exports_yarn_value.yaml).
+- year: 1820
+  value: 23032325
+  value_normalised: 10447287
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1821
+  value: 21526369
+  value_normalised: 9764197
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1822
+  value: 26595468
+  value_normalised: 12063501
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1823
+  value: 27378986
+  value_normalised: 12418899
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1824
+  value: 33605510
+  value_normalised: 15243203
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1825
+  value: 32641604
+  value_normalised: 14805983
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1826
+  value: 42189661
+  value_normalised: 19136908
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1827
+  value: 44878774
+  value_normalised: 20356669
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1828
+  value: 50505751
+  value_normalised: 22909023
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1829
+  value: 61441251
+  value_normalised: 27869283
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1830
+  value: 64645342
+  value_normalised: 29322634
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1831
+  value: 63821440
+  value_normalised: 28948918
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1832
+  value: 75667150
+  value_normalised: 34322042
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1833
+  value: 70626161
+  value_normalised: 32035488
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1834
+  value: 76478468
+  value_normalised: 34690050
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1835
+  value: 83214198
+  value_normalised: 37745325
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1836
+  value: 88191046
+  value_normalised: 40002786
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1837
+  value: 103455138
+  value_normalised: 46926461
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1838
+  value: 114596602
+  value_normalised: 51980144
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1839
+  value: 105686442
+  value_normalised: 47938564
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1840
+  value: 118470223
+  value_normalised: 53737189
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1841
+  value: 123226519
+  value_normalised: 55894609
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1842
+  value: 137466892
+  value_normalised: 62353933
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1843
+  value: 140321176
+  value_normalised: 63648615
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1844
+  value: 138540079
+  value_normalised: 62840723
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1845
+  value: 135144865
+  value_normalised: 61300680
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: Official UK exports of British cotton twist and yarn (lb).
+- year: 1846
+  value: 161892750
+  value_normalised: 73433316
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1847
+  value: 120270741
+  value_normalised: 54553890
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1848
+  value: 135831162
+  value_normalised: 61611979
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1849
+  value: 149502281
+  value_normalised: 67813094
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1850
+  value: 131370368
+  value_normalised: 59588597
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1851
+  value: 143966106
+  value_normalised: 65301927
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1852
+  value: 145478302
+  value_normalised: 65987848
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1853
+  value: 147539302
+  value_normalised: 66922702
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1854
+  value: 147128498
+  value_normalised: 66736364
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1855
+  value: 165493598
+  value_normalised: 75066633
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1856
+  value: 181495805
+  value_normalised: 82325112
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1857
+  value: 176821338
+  value_normalised: 80204810
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+    (1846-1849 cross-checked identically against Porter 1851, p. 180)
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1858
+  value: 200016902
+  value_normalised: 90726141
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19 (1851-1871), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1859
+  value: 192206643
+  value_normalised: 87183467
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19 (1851-1871), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1860
+  value: 197343655
+  value_normalised: 89513576
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19 (1851-1871), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1861
+  value: 177848353
+  value_normalised: 80670656
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19 (1851-1871), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1862
+  value: 93225890
+  value_normalised: 42286552
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19 (1851-1871), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1863
+  value: 74398264
+  value_normalised: 33746485
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1864
+  value: 75677521
+  value_normalised: 34326746
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1865
+  value: 103533609
+  value_normalised: 46962055
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1866
+  value: 138804538
+  value_normalised: 62960679
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1867
+  value: 169096708
+  value_normalised: 76700977
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1868
+  value: 174262196
+  value_normalised: 79044002
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1869
+  value: 168841075
+  value_normalised: 76585023
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1870
+  value: 186078060
+  value_normalised: 84403588
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1871
+  value: 193695156
+  value_normalised: 87858645
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1872
+  value: 212327972
+  value_normalised: 96310348
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1873
+  value: 214778827
+  value_normalised: 97422037
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1874
+  value: 220682919
+  value_normalised: 100100088
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).
+- year: 1875
+  value: 215609580
+  value_normalised: 97798860
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: Official UK exports of British cotton yarn (lb).

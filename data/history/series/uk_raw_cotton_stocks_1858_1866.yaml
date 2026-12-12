@@ -1,0 +1,186 @@
+id: uk_raw_cotton_stocks_1858_1866
+title: UK raw cotton stocks (year-end, 1858-1866) and cotton yarn/goods stocks on hand (Jan 1, 1860-1866)
+unit_source: lb
+unit_normalised: kg
+geography: United Kingdom
+breakdown:
+- raw_cotton_uk_total
+- yarn_and_goods_stock_jan1
+notes: 'Raw cotton year-end stocks are directly observed for 1858-1859 (George Holt & Co. in Mann 1860 Table 36) and 1861
+  (Arnold 1864 p. 81); 1860 and 1862-1866 are transparently marked type: estimate derived from the exact mass-balance identity
+  using Board of Trade net imports and Ellison (1886) mill consumption because Ellison fold-out Table I port-only bale stocks
+  were omitted from public digital scans. Yarn & manufactured goods Jan 1 stocks (1860-1866) are directly observed from Ellison
+  (1886) via Hanlon (2015).'
+observations:
+- year: 1858
+  date: '1858-12-31'
+  breakdown: raw_cotton_uk_total
+  value: 189958000
+  value_normalised: 86163499
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 36, p. 136 (computation of Messrs. George Holt
+    & Co., Liverpool)
+  notes: Raw cotton held in merchants, dealers, and spinners hands in the United Kingdom at year-end 1858.
+- year: 1859
+  date: '1859-12-31'
+  breakdown: raw_cotton_uk_total
+  value: 230257000
+  value_normalised: 104442818
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 36, p. 136 (computation of Messrs. George Holt
+    & Co., Liverpool)
+  notes: Raw cotton held in merchants, dealers, and spinners hands in the United Kingdom at year-end 1859.
+- year: 1860
+  date: '1860-12-31'
+  breakdown: raw_cotton_uk_total
+  value: 291536000
+  value_normalised: 132238505
+  type: estimate
+  confidence: medium
+  source: Derived mass-balance from Mann (1860) Table 36 (1859 end stock 230,257,000 lb) + Board of Trade Statistical Abstract
+    No. 22 Table 20 (1860 net imports 1,140,599,712 lb) - Ellison (1886) via Hanlon (2015) fig_7 (1860 consumption 1,079,321,000
+    lb)
+  notes: 'Accounting identity estimate rounded to nearest 1,000 lb: Stock(1859) + NetImports(1860) - Consumption(1860) = 291,535,712
+    lb (~729,000 equivalent 400-lb bales; Ellison 1886 fold-out Table I port-only bale count was omitted from public digital
+    scans).'
+- year: 1861
+  date: '1861-12-31'
+  breakdown: raw_cotton_uk_total
+  value: 279207000
+  value_normalised: 126646165
+  type: observed
+  confidence: high
+  source: 'R. Arthur Arnold, The History of the Cotton Famine (London: Saunders, Otley & Co., 1864), Ch. III, p. 81'
+  notes: Observed UK raw cotton stock at close of 1861 (compare unanchored mass balance from 1859 = 244.8m lb; difference
+    reflects spinner/transit holdings and bale-weight conventions).
+- year: 1862
+  date: '1862-12-31'
+  breakdown: raw_cotton_uk_total
+  value: 138645000
+  value_normalised: 62888314
+  type: estimate
+  confidence: medium
+  source: Derived mass-balance anchored at Arnold (1864) p. 81 (1861 stock 279,207,000 lb) + Board of Trade Statistical Abstract
+    No. 22 Table 20 (1862 net imports 309,258,768 lb) - Ellison (1886) via Hanlon (2015) fig_7 (1862 consumption 449,821,000
+    lb)
+  notes: 'Accounting identity estimate: Stock(1861) + NetImports(1862) - Consumption(1862) = 138,644,768 lb (~347k 400-lb
+    bales; if anchored at 1859 Holt stock without 1861 reset, 104.2m lb). Reflects massive -140.6m lb net drawdown during
+    the peak blockade shock.'
+- year: 1863
+  date: '1863-12-31'
+  breakdown: raw_cotton_uk_total
+  value: 90931000
+  value_normalised: 41245608
+  type: estimate
+  confidence: medium
+  source: Derived mass-balance from 1862 implied stock + Board of Trade Statistical Abstract No. 22 Table 20 (1863 net imports
+    428,731,632 lb) - Ellison (1886) via Hanlon (2015) fig_7 (1863 consumption 476,445,000 lb)
+  notes: 'Accounting identity estimate: Stock(1862) + NetImports(1863) - Consumption(1863) = 90,931,400 lb (~227k 400-lb bales).
+    Cumulative uncertainty rises with consecutive balance steps.'
+- year: 1864
+  date: '1864-12-31'
+  breakdown: raw_cotton_uk_total
+  value: 179135000
+  value_normalised: 81254269
+  type: estimate
+  confidence: medium
+  source: Derived mass-balance from 1863 implied stock + Board of Trade Statistical Abstract No. 22 Table 20 (1864 net imports
+    649,400,080 lb) - Ellison (1886) via Hanlon (2015) fig_7 (1864 consumption 561,196,000 lb)
+  notes: 'Accounting identity estimate: Stock(1863) + NetImports(1864) - Consumption(1864) = 179,135,480 lb (~448k 400-lb
+    bales). Captures +88.2m lb replenishment from surging Indian Surat and Egyptian imports.'
+- year: 1865
+  date: '1865-12-31'
+  breakdown: raw_cotton_uk_total
+  value: 136078000
+  value_normalised: 61723943
+  type: estimate
+  confidence: low
+  source: Derived mass-balance from 1864 implied stock + Board of Trade Statistical Abstract No. 22 Table 20 (1865 net imports
+    675,593,072 lb) - Ellison (1886) via Hanlon (2015) fig_7 (1865 consumption 718,651,000 lb)
+  notes: 'Accounting identity estimate: Stock(1864) + NetImports(1865) - Consumption(1865) = 136,077,552 lb. Marked confidence:
+    low because cumulative balance drift over 4 steps can diverge from physical Liverpool year-end stock audits (contemporary
+    accounts also noted hidden/uncounted stocks discovered in late 1865).'
+- year: 1866
+  date: '1866-12-31'
+  breakdown: raw_cotton_uk_total
+  value: 233889000
+  value_normalised: 106090266
+  type: estimate
+  confidence: low
+  source: Derived mass-balance from 1865 implied stock + Board of Trade Statistical Abstract No. 22 Table 20 (1866 net imports
+    988,532,160 lb) - Ellison (1886) via Hanlon (2015) fig_7 (1866 consumption 890,721,000 lb)
+  notes: 'Accounting identity estimate: Stock(1865) + NetImports(1866) - Consumption(1866) = 233,888,712 lb (~585k 400-lb
+    bales). Reflects +97.8m lb post-war restocking as American cotton resumed alongside record Indian arrivals.'
+- year: 1860
+  date: '1860-01-01'
+  breakdown: yarn_and_goods_stock_jan1
+  value: 189120000
+  value_normalised: 85783389
+  type: observed
+  confidence: high
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), digitized in W. Walker Hanlon, 'Necessity Is the Mother
+    of Invention', Econometrica 83(1), 2015 (replication workbook figure_7.xlsx, 'Stocks on hand, Jan 1')
+  notes: Pre-Famine Jan 1 stock of cotton yarn and manufactured goods on hand in UK warehouses/pipelines.
+- year: 1861
+  date: '1861-01-01'
+  breakdown: yarn_and_goods_stock_jan1
+  value: 242000000
+  value_normalised: 109769354
+  type: observed
+  confidence: high
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), digitized in W. Walker Hanlon, 'Necessity Is the Mother
+    of Invention', Econometrica 83(1), 2015 (replication workbook figure_7.xlsx, 'Stocks on hand, Jan 1')
+  notes: Growing surplus (+28% YoY) from 1859-60 boom overproduction prior to the blockade.
+- year: 1862
+  date: '1862-01-01'
+  breakdown: yarn_and_goods_stock_jan1
+  value: 293770000
+  value_normalised: 133251831
+  type: observed
+  confidence: high
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), digitized in W. Walker Hanlon, 'Necessity Is the Mother
+    of Invention', Econometrica 83(1), 2015 (replication workbook figure_7.xlsx, 'Stocks on hand, Jan 1')
+  notes: 'Peak finished-goods glut (+55% above Jan 1860): key empirical evidence cited by proponents of the overproduction
+    thesis (Henderson 1934; Brady 1963).'
+- year: 1863
+  date: '1863-01-01'
+  breakdown: yarn_and_goods_stock_jan1
+  value: 152440000
+  value_normalised: 69145621
+  type: observed
+  confidence: high
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), digitized in W. Walker Hanlon, 'Necessity Is the Mother
+    of Invention', Econometrica 83(1), 2015 (replication workbook figure_7.xlsx, 'Stocks on hand, Jan 1')
+  notes: Rapid liquidation (-48% YoY) of finished-goods stocks as mills stopped/worked short time during 1862.
+- year: 1864
+  date: '1864-01-01'
+  breakdown: yarn_and_goods_stock_jan1
+  value: 72180000
+  value_normalised: 32740297
+  type: observed
+  confidence: high
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), digitized in W. Walker Hanlon, 'Necessity Is the Mother
+    of Invention', Econometrica 83(1), 2015 (replication workbook figure_7.xlsx, 'Stocks on hand, Jan 1')
+  notes: Severe depletion of yarn & cloth inventories (-75% below Jan 1862 peak).
+- year: 1865
+  date: '1865-01-01'
+  breakdown: yarn_and_goods_stock_jan1
+  value: 40810000
+  value_normalised: 18511105
+  type: observed
+  confidence: high
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), digitized in W. Walker Hanlon, 'Necessity Is the Mother
+    of Invention', Econometrica 83(1), 2015 (replication workbook figure_7.xlsx, 'Stocks on hand, Jan 1')
+  notes: Near-exhaustion of finished-goods stocks in early 1865.
+- year: 1866
+  date: '1866-01-01'
+  breakdown: yarn_and_goods_stock_jan1
+  value: 32930000
+  value_normalised: 14936797
+  type: observed
+  confidence: high
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), digitized in W. Walker Hanlon, 'Necessity Is the Mother
+    of Invention', Econometrica 83(1), 2015 (replication workbook figure_7.xlsx, 'Stocks on hand, Jan 1')
+  notes: Trough of finished-goods stocks at Jan 1, 1866 (before gradual rebuilding to 37.4m lb in 1867 and 44.5m lb in 1868).

@@ -1,0 +1,483 @@
+id: uk_cotton_exports_piece_goods_volume
+title: UK cotton piece-goods exports by volume (annual, 1815-1875)
+unit_source: yards
+unit_normalised: metres
+geography: United Kingdom
+notes: Official UK Board of Trade export quantities in linear yards (normalised to metres at 1 yd = 0.9144 m). 1815-1819 explicitly
+  marked null because yardage returns began in 1820 (Porter 1851, p. 179-180). Note minor Board of Trade series revision between
+  Porter (1851) 1846-1848 (which excluded mixed/cambric cloth) and Statistical Abstract No. 8 (1846-1848).
+observations:
+- year: 1815
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, pp. 179-180'
+  notes: Official UK Board of Trade accounts did not tabulate annual piece-goods exports in yards prior to 1820 (declared
+    values exist for 1815-1819 in uk_cotton_exports_piece_goods_value.yaml).
+- year: 1816
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, pp. 179-180'
+  notes: Official UK Board of Trade accounts did not tabulate annual piece-goods exports in yards prior to 1820 (declared
+    values exist for 1815-1819 in uk_cotton_exports_piece_goods_value.yaml).
+- year: 1817
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, pp. 179-180'
+  notes: Official UK Board of Trade accounts did not tabulate annual piece-goods exports in yards prior to 1820 (declared
+    values exist for 1815-1819 in uk_cotton_exports_piece_goods_value.yaml).
+- year: 1818
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, pp. 179-180'
+  notes: Official UK Board of Trade accounts did not tabulate annual piece-goods exports in yards prior to 1820 (declared
+    values exist for 1815-1819 in uk_cotton_exports_piece_goods_value.yaml).
+- year: 1819
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, pp. 179-180'
+  notes: Official UK Board of Trade accounts did not tabulate annual piece-goods exports in yards prior to 1820 (declared
+    values exist for 1815-1819 in uk_cotton_exports_piece_goods_value.yaml).
+- year: 1820
+  value: 248370630
+  value_normalised: 227110104
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 113,682,486 yds + Printed or Dyed 134,688,144 yds.'
+- year: 1821
+  value: 269333694
+  value_normalised: 246278730
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 122,921,692 yds + Printed or Dyed 146,412,002 yds.'
+- year: 1822
+  value: 302161288
+  value_normalised: 276296282
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 151,162,131 yds + Printed or Dyed 150,999,157 yds.'
+- year: 1823
+  value: 301816092
+  value_normalised: 275980635
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 152,184,705 yds + Printed or Dyed 149,631,387 yds.'
+- year: 1824
+  value: 344651133
+  value_normalised: 315148996
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 170,091,384 yds + Printed or Dyed 174,559,749 yds.'
+- year: 1825
+  value: 336466698
+  value_normalised: 307665149
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 158,039,786 yds + Printed or Dyed 178,426,912 yds.'
+- year: 1826
+  value: 267056894
+  value_normalised: 244196824
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 138,159,783 yds + Printed or Dyed 128,897,111 yds.'
+- year: 1827
+  value: 365484804
+  value_normalised: 334199305
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 183,940,186 yds + Printed or Dyed 181,544,618 yds.'
+- year: 1828
+  value: 363328431
+  value_normalised: 332227517
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 189,475,956 yds + Printed or Dyed 173,852,475 yds.'
+- year: 1829
+  value: 402516496
+  value_normalised: 368061084
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 222,504,344 yds + Printed or Dyed 180,012,152 yds.'
+- year: 1830
+  value: 444598498
+  value_normalised: 406540867
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 244,799,032 yds + Printed or Dyed 199,799,466 yds.'
+- year: 1831
+  value: 421385293
+  value_normalised: 385314712
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 239,191,261 yds + Printed or Dyed 182,194,032 yds.'
+- year: 1832
+  value: 461045503
+  value_normalised: 421580008
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 259,493,096 yds + Printed or Dyed 201,552,407 yds.'
+- year: 1833
+  value: 496352096
+  value_normalised: 453864357
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 259,519,864 yds + Printed or Dyed 236,832,232 yds.'
+- year: 1834
+  value: 555705809
+  value_normalised: 508137392
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 283,950,158 yds + Printed or Dyed 271,755,651 yds.'
+- year: 1835
+  value: 557515701
+  value_normalised: 509792357
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 277,704,525 yds + Printed or Dyed 279,811,176 yds.'
+- year: 1836
+  value: 637667627
+  value_normalised: 583083278
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 324,467,179 yds + Printed or Dyed 313,200,448 yds.'
+- year: 1837
+  value: 531373663
+  value_normalised: 485888077
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 286,164,256 yds + Printed or Dyed 245,209,407 yds.'
+- year: 1838
+  value: 690077622
+  value_normalised: 631006978
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 363,357,845 yds + Printed or Dyed 326,719,777 yds.'
+- year: 1839
+  value: 731450123
+  value_normalised: 668837992
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 380,168,656 yds + Printed or Dyed 351,281,467 yds.'
+- year: 1840
+  value: 790631997
+  value_normalised: 722953898
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 433,114,373 yds + Printed or Dyed 357,517,624 yds.'
+- year: 1841
+  value: 751125624
+  value_normalised: 686829271
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 421,884,732 yds + Printed or Dyed 329,240,892 yds.'
+- year: 1842
+  value: 734098809
+  value_normalised: 671259951
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 435,519,311 yds + Printed or Dyed 298,579,498 yds.'
+- year: 1843
+  value: 918640205
+  value_normalised: 840004603
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 562,575,205 yds + Printed or Dyed 356,065,000 yds.'
+- year: 1844
+  value: 1026670823
+  value_normalised: 938787801
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 623,249,423 yds + Printed or Dyed 403,421,400 yds.'
+- year: 1845
+  value: 1091686069
+  value_normalised: 998237741
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, p. 180 (from UK Board of
+    Trade customs returns)'
+  notes: 'Total UK cotton piece goods exported: White or Plain 678,415,780 yds + Printed or Dyed 413,270,289 yds.'
+- year: 1846
+  value: 1062091758
+  value_normalised: 971176704
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 692,991,157 yds + Printed/Checked/Dyed 363,380,944 yds + Mixed
+    Materials 5,719,657 yds.'
+- year: 1847
+  value: 987229489
+  value_normalised: 902722645
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 586,635,060 yds + Printed/Checked/Dyed 394,725,022 yds + Mixed
+    Materials 5,869,407 yds.'
+- year: 1848
+  value: 1091373930
+  value_normalised: 997952322
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 645,465,508 yds + Printed/Checked/Dyed 439,436,215 yds + Mixed
+    Materials 6,472,207 yds.'
+- year: 1849
+  value: 1337536116
+  value_normalised: 1223043024
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 800,866,988 yds + Printed/Checked/Dyed 536,669,128 yds.'
+- year: 1850
+  value: 1358182941
+  value_normalised: 1241922481
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 772,161,813 yds + Printed/Checked/Dyed 586,021,128 yds.'
+- year: 1851
+  value: 1543161789
+  value_normalised: 1411067140
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 965,474,560 yds + Printed/Checked/Dyed 577,687,229 yds.'
+- year: 1852
+  value: 1524256914
+  value_normalised: 1393780522
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 953,022,042 yds + Printed/Checked/Dyed 571,234,872 yds.'
+- year: 1853
+  value: 1594592659
+  value_normalised: 1458095527
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 936,228,566 yds + Printed/Checked/Dyed 658,364,093 yds.'
+- year: 1854
+  value: 1692899122
+  value_normalised: 1547986957
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,101,471,222 yds + Printed/Checked/Dyed 591,427,900 yds.'
+- year: 1855
+  value: 1937734025
+  value_normalised: 1771863992
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,243,517,609 yds + Printed/Checked/Dyed 694,216,416 yds.'
+- year: 1856
+  value: 2035274969
+  value_normalised: 1861055432
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,221,336,771 yds + Printed/Checked/Dyed 813,938,198 yds.'
+- year: 1857
+  value: 1979270780
+  value_normalised: 1809845201
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 8/11/12 (1846-1864), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,159,385,575 yds + Printed/Checked/Dyed 819,885,205 yds.'
+- year: 1858
+  value: 2324139085
+  value_normalised: 2125192779
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19 (1851-1871), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,527,184,498 yds + Printed/Checked/Dyed 796,954,587 yds.'
+- year: 1859
+  value: 2562545476
+  value_normalised: 2343191583
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19 (1851-1871), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,699,105,334 yds + Printed/Checked/Dyed 863,440,142 yds.'
+- year: 1860
+  value: 2776218427
+  value_normalised: 2538574130
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19 (1851-1871), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,805,092,537 yds + Printed/Checked/Dyed 971,125,890 yds.'
+- year: 1861
+  value: 2563459007
+  value_normalised: 2344026916
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19 (1851-1871), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,734,585,985 yds + Printed/Checked/Dyed 828,873,022 yds.'
+- year: 1862
+  value: 1681394600
+  value_normalised: 1537467222
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19 (1851-1871), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,033,324,260 yds + Printed/Checked/Dyed 648,070,340 yds.'
+- year: 1863
+  value: 1710962072
+  value_normalised: 1564503719
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,078,371,580 yds + Printed/Checked/Dyed 600,317,518 yds + Mixed
+    Materials 32,272,974 yds.'
+- year: 1864
+  value: 1751989300
+  value_normalised: 1602019016
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,088,003,416 yds + Printed/Checked/Dyed 650,422,958 yds + Mixed
+    Materials 13,562,926 yds.'
+- year: 1865
+  value: 2014303716
+  value_normalised: 1841879318
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,291,919,502 yds + Printed/Checked/Dyed 705,697,236 yds + Mixed
+    Materials 16,686,978 yds.'
+- year: 1866
+  value: 2575698138
+  value_normalised: 2355218377
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,664,919,842 yds + Printed/Checked/Dyed 897,825,547 yds + Mixed
+    Materials 12,952,749 yds.'
+- year: 1867
+  value: 2832023707
+  value_normalised: 2589602478
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,943,977,280 yds + Printed/Checked/Dyed 881,707,289 yds + Mixed
+    Materials 6,339,138 yds.'
+- year: 1868
+  value: 2977106551
+  value_normalised: 2722266230
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 2,030,859,372 yds + Printed/Checked/Dyed 939,962,980 yds + Mixed
+    Materials 6,284,199 yds.'
+- year: 1869
+  value: 2868630125
+  value_normalised: 2623075386
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 1,914,157,657 yds + Printed/Checked/Dyed 947,270,086 yds + Mixed
+    Materials 7,202,382 yds.'
+- year: 1870
+  value: 3266998366
+  value_normalised: 2987343306
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 2,293,633,309 yds + Printed/Checked/Dyed 963,855,611 yds + Mixed
+    Materials 9,509,446 yds.'
+- year: 1871
+  value: 3417405811
+  value_normalised: 3124875874
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 2,399,227,258 yds + Printed/Checked/Dyed 995,940,866 yds + Mixed
+    Materials 22,237,687 yds.'
+- year: 1872
+  value: 3537985311
+  value_normalised: 3235133768
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 2,379,968,019 yds + Printed/Checked/Dyed 1,137,625,766 yds + Mixed
+    Materials 20,391,526 yds.'
+- year: 1873
+  value: 3483735585
+  value_normalised: 3185527819
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 2,384,174,306 yds + Printed/Checked/Dyed 1,083,306,079 yds + Mixed
+    Materials 16,255,200 yds.'
+- year: 1874
+  value: 3606639044
+  value_normalised: 3297910742
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 2,586,709,684 yds + Printed/Checked/Dyed 1,003,101,107 yds + Mixed
+    Materials 16,828,253 yds.'
+- year: 1875
+  value: 3562462166
+  value_normalised: 3257515405
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 23/26 (1861-1878), Exports Quantities table
+  notes: 'Total UK cotton piece goods exported: White/Plain 2,549,145,807 yds + Printed/Checked/Dyed 1,001,035,569 yds + Mixed
+    Materials 12,280,790 yds.'
