@@ -2,7 +2,7 @@
 title: Parliament and Acts — passage hazard, lobbying, player bills
 author: Research team
 date: 2026-12-12
-status: draft v1 for Lead/Engine (Phase 4 input; private Acts relevant from Phase 1–2)
+status: v1.1 — Great Debates approved by Cem; Lead/Engine input for Phase 4 (private Acts from Phase 1–2)
 ---
 
 # Parliament and Acts: passage hazard, lobbying and player-proposed bills
@@ -117,7 +117,7 @@ x are new efforts in the session. Recommendations:
 - **Grossman–Helpman reading:** a parameter like a, the weight on aggregate welfare, rises after reform
   and with press freedom. Higher a means the same contribution buys less policy distortion.
 
-### 3b. Great Debates: Acts as game-pausing set pieces (Cem, 2026-12-12; DRAFT pending Cem's sign-off)
+### 3b. Great Debates: Acts as game-pausing set pieces (Cem, 2026-12-12; design approved by Cem 2026-12-12)
 **What triggers one.** A *major* Act (a flag in the T7 register: Corn Laws, Reform, Factory, Bank Charter,
 company law, and similar) reaches a division, either because its natural hazard fires or because a player's
 bill reaches second reading. Minor and private Acts resolve in the background with a summary, so the game
