@@ -46,13 +46,13 @@ public static class StateHasher
         {
             W(b.Id); W(b.Firm); W(b.City); W(b.Type); W(b.Plot); W(b.Level); W(b.BuiltTick);
             W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0);
-            W(b.BatchesLastMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
+            W(b.BatchesLastMonth); W(b.BatchesThisMonth); W(b.ProfitThisMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
         }
         W(s.Routes.Count);
         foreach (var r in s.Routes)
         {
             W(r.Id); W(r.Firm); W(r.From); W(r.To); W(r.Good); W(r.QuantityPerMonth);
-            W(r.BuyAtOrigin ? 1 : 0); W(r.SellAtDestination ? 1 : 0); W(r.ShippedLastMonth);
+            W(r.BuyAtOrigin ? 1 : 0); W(r.SellAtDestination ? 1 : 0); W(r.ShippedLastMonth); W(r.ShippedThisMonth);
         }
         W(s.Events.Count);
         foreach (var e in s.Events) { W(e.Tick); W(e.Firm); U(Fnv1a.Hash64(e.Message)); }

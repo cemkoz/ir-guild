@@ -33,7 +33,7 @@ public class EconomyInvariantTests
     public void Trade_Happens()
     {
         var sim = new Simulation(TestData.Load(), 42);
-        sim.RunTicks(3);
+        sim.RunTicks(3 * Simulation.TicksPerMonth);
         Assert.True(sim.Snapshot().ShipmentsInTransit > 0);
     }
 }

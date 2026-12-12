@@ -57,7 +57,7 @@ internal static class EconomySystems
     }
 
     /// <summary>Raw-material output from the hinterland: base × growth × shock × (p/p̄)^ε_s.</summary>
-    public static void Endowments(GameData data, WorldState s)
+    public static void Endowments(GameData data, WorldState s, int week)
     {
         for (int c = 0; c < s.CityCount; c++)
         {
@@ -68,13 +68,13 @@ internal static class EconomySystems
                 Fixed relPrice = Fixed.Ratio(s.PriceFarthings[ix], data.Goods[e.Good].BasePriceFarthings);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, e.SupplyElasticity), ResponseFloor, ResponseCeiling);
                 Fixed factor = growth * s.SupplyShock[ix] * response;
-                s.Stock[ix] += factor.MulRound(e.BaseOutputPerMonth);
+                s.Stock[ix] += Calendar.Slice(factor.MulRound(e.BaseOutputPerMonth), week, Calendar.WeeksPerMonth);
             }
         }
     }
 
     /// <summary>Workshops convert inputs to outputs when it pays at local prices.</summary>
-    public static void Industries(GameData data, WorldState s)
+    public static void Industries(GameData data, WorldState s, int week)
     {
         for (int c = 0; c < s.CityCount; c++)
         {
@@ -88,7 +88,7 @@ internal static class EconomySystems
                 foreach (var i in r.Inputs) margin -= i.Quantity * s.PriceFarthings[s.Ix(c, i.Good)];
                 if (margin <= 0) continue;
 
-                long batches = growth.MulRound(ind.BatchesPerMonth);
+                long batches = Calendar.Slice(growth.MulRound(ind.BatchesPerMonth), week, Calendar.WeeksPerMonth);
                 foreach (var i in r.Inputs) batches = Math2.MinLong(batches, s.Stock[s.Ix(c, i.Good)] / i.Quantity);
                 if (batches <= 0) continue;
                 foreach (var i in r.Inputs) s.Stock[s.Ix(c, i.Good)] -= batches * i.Quantity;
@@ -98,7 +98,7 @@ internal static class EconomySystems
     }
 
     /// <summary>Household consumption: pop/1000 × base × (p̄/p)^ε_d, limited by stock.</summary>
-    public static void Households(GameData data, WorldState s)
+    public static void Households(GameData data, WorldState s, int day)
     {
         for (int c = 0; c < s.CityCount; c++)
         {
@@ -109,7 +109,7 @@ internal static class EconomySystems
                 int ix = s.Ix(c, g);
                 Fixed relPrice = Fixed.Ratio(good.BasePriceFarthings, s.PriceFarthings[ix]);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, good.DemandElasticity), ResponseFloor, ResponseCeiling);
-                long demand = response.MulRound(s.Population[c] * good.HouseholdDemandPer1000PerMonth / 1000);
+                long demand = Calendar.Slice(response.MulRound(s.Population[c] * good.HouseholdDemandPer1000PerMonth / 1000), day, Calendar.DaysPerMonth);
                 long consumed = Math2.MinLong(demand, s.Stock[ix]);
                 s.Stock[ix] -= consumed;
                 s.UnmetDemandUnits += demand - consumed;
@@ -121,7 +121,7 @@ internal static class EconomySystems
     /// Arbitrage carriers: on each link and direction, ship goods whose destination price exceeds
     /// origin price + carriage by the minimum margin. Link capacity (tonnes per month, all goods) is shared, best margin first.
     /// </summary>
-    public static void Trade(GameData data, WorldState s)
+    public static void Trade(GameData data, WorldState s, int week)
     {
         var candidates = new List<(long marginPermille, int good)>(s.GoodCount);
         // Goods already on the way to each market (all carriers), so traders don't pile into the same gap.
@@ -148,7 +148,7 @@ internal static class EconomySystems
                     ? y.marginPermille.CompareTo(x.marginPermille)
                     : x.good.CompareTo(y.good));
 
-                Fixed capacityTonnes = Fixed.FromInt(link.CapacityTonnesPerMonth);
+                Fixed capacityTonnes = Fixed.FromInt(Calendar.Slice(link.CapacityTonnesPerMonth, week, Calendar.WeeksPerMonth));
                 foreach (var (marginPermille, g) in candidates)
                 {
                     if (capacityTonnes <= Fixed.Zero) break;
@@ -157,7 +157,7 @@ internal static class EconomySystems
                     long fits = (capacityTonnes / weight).Floor();
                     // Partial adjustment: volume scales with the net margin as a share of the destination
                     // price, so small gaps close slowly and large gaps quickly (damps oscillation).
-                    Fixed share = data.Economy.TraderShareOfStockPerMonth * Fixed.Ratio(marginPermille, 1000);
+                    Fixed share = data.Economy.TraderShareOfStockPerMonth * Fixed.Ratio(marginPermille, 1000 * Calendar.WeeksPerMonth);
                     long qty = Math2.MinLong(share.MulRound(s.Stock[ixFrom]), fits);
                     // Carriers fill the destination's shortfall against its target stock, no more.
                     int ixTo = s.Ix(to, g);
@@ -167,7 +167,7 @@ internal static class EconomySystems
                     incoming[ixTo] += qty;
                     s.Stock[ixFrom] -= qty;
                     capacityTonnes -= weight * qty;
-                    long lag = link.LagMonths < 1 ? 1 : link.LagMonths;
+                    long lag = (link.LagMonths < 1 ? 1 : link.LagMonths) * (long)Calendar.DaysPerMonth;
                     s.InTransit.Add(new Shipment(s.Tick + lag, to, g, qty) { FromCity = from, DepartTick = s.Tick });
                 }
             }

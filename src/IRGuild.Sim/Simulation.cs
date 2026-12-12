@@ -12,7 +12,9 @@ namespace IRGuild.Sim;
 /// </summary>
 public sealed class Simulation
 {
-    public const int TicksPerYear = 12;
+    /// <summary>One tick is one day (ADR-004).</summary>
+    public const int TicksPerYear = Calendar.DaysPerYear;
+    public const int TicksPerMonth = Calendar.DaysPerMonth;
     public const string PlayerFirmId = Scenario.PlayerFirmId;
 
     private readonly List<(long seq, SimCommand cmd)> _pending = new();
@@ -113,21 +115,41 @@ public sealed class Simulation
     /// <summary>Every command applied so far, in order. Seed + start option + this log reproduces the game.</summary>
     public List<SimCommand> CommandLog { get; } = new();
 
+    /// <summary>
+    /// Advance one day. Daily: commands, arrivals, household buying, firms' sales. Weekly (first day of each week):
+    /// hinterland output, background industry, firms' production, routes, carriers. Monthly (last day): AI reviews,
+    /// posted prices, accounts. Monthly quantities in data are split into exact weekly or daily slices.
+    /// </summary>
     public void Step()
     {
+        long t = State.Tick;
         ApplyDueCommands();
-        if (State.Month == 0) EconomySystems.Annual(Data, State);
+        if (Calendar.IsMonthStart(t) && State.Month == 0) EconomySystems.Annual(Data, State);
         EconomySystems.Arrivals(Data, State);
-        EconomySystems.Endowments(Data, State);
-        EconomySystems.Industries(Data, State);
-        FirmSystems.Buildings(Data, State);
-        FirmSystems.Routes(Data, State);
-        EconomySystems.Households(Data, State);
-        EconomySystems.Trade(Data, State);
-        AiSystem.Run(Data, State);
-        EconomySystems.Prices(Data, State);
-        FirmSystems.Accounts(Data, State);
+        if (Calendar.IsWeekStart(t))
+        {
+            int week = Calendar.WeekOfMonth(t);
+            EconomySystems.Endowments(Data, State, week);
+            EconomySystems.Industries(Data, State, week);
+            FirmSystems.Buildings(Data, State, week);
+            FirmSystems.Routes(Data, State, week);
+            EconomySystems.Trade(Data, State, week);
+        }
+        EconomySystems.Households(Data, State, Calendar.DayOfMonth(t));
+        FirmSystems.DailySales(Data, State);
+        if (Calendar.IsMonthEnd(t))
+        {
+            AiSystem.Run(Data, State);
+            EconomySystems.Prices(Data, State);
+            FirmSystems.Accounts(Data, State);
+        }
         State.Tick++;
+    }
+
+    /// <summary>Advance to the start of the next month (a whole month when called at a month start).</summary>
+    public void StepMonth()
+    {
+        do Step(); while (!Calendar.IsMonthStart(State.Tick));
     }
 
     public void RunTicks(long ticks)

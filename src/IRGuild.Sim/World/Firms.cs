@@ -62,6 +62,8 @@ public sealed class Building
     public bool AutoBuyInputs { get; internal set; } = true;
     public bool AutoSellOutputs { get; internal set; } = true;
     public long BatchesLastMonth { get; internal set; }
+    public long BatchesThisMonth { get; internal set; }
+    public long ProfitThisMonth { get; internal set; }
     public long ProfitLastMonth { get; internal set; }
     /// <summary>Exponentially smoothed monthly profit (weight 1/6 on the newest month).</summary>
     public long ProfitTrend { get; internal set; }
@@ -70,7 +72,7 @@ public sealed class Building
     internal Building Clone() => new()
     {
         Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Plot = Plot, Level = Level, AutoBuyInputs = AutoBuyInputs,
-        AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, ProfitLastMonth = ProfitLastMonth,
+        AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, BatchesThisMonth = BatchesThisMonth, ProfitThisMonth = ProfitThisMonth, ProfitLastMonth = ProfitLastMonth,
         ProfitTrend = ProfitTrend, Status = Status,
     };
 }
@@ -89,11 +91,12 @@ public sealed class TradeRoute
     public bool BuyAtOrigin { get; internal set; }
     public bool SellAtDestination { get; internal set; }
     public long ShippedLastMonth { get; internal set; }
+    public long ShippedThisMonth { get; internal set; }
 
     internal TradeRoute Clone() => new()
     {
         Id = Id, Firm = Firm, From = From, To = To, Good = Good, QuantityPerMonth = QuantityPerMonth,
-        BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, ShippedLastMonth = ShippedLastMonth,
+        BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, ShippedLastMonth = ShippedLastMonth, ShippedThisMonth = ShippedThisMonth,
     };
 }
 

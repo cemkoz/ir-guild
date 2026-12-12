@@ -6,7 +6,7 @@ namespace IRGuild.Sim;
 
 /// <summary>Immutable read model for clients. A copy, so clients can hold it across ticks. Entities are referenced by string id.</summary>
 public sealed record WorldSnapshot(
-    long Tick, int Year, int Month,
+    long Tick, int Year, int Month, int Day,
     IReadOnlyList<CitySnapshot> Cities,
     long PriceClampHits, long UnmetDemandUnits, int ShipmentsInTransit,
     IReadOnlyList<FirmSnapshot> Firms,
@@ -82,7 +82,7 @@ public sealed record WorldSnapshot(
 
         var events = s.Events.Select(e => new EventSnapshot(e.Tick, e.Firm < 0 ? null : FirmId(e.Firm), e.Message)).ToList();
 
-        return new WorldSnapshot(s.Tick, s.Year(data), s.Month, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
+        return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events);
     }
 }
