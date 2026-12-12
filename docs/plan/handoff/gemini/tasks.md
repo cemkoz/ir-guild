@@ -133,3 +133,23 @@ Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 6. **Demography by class:** age at first marriage (men and women), age gap, marital fertility, child and adult mortality, share never marrying, remarriage, for the elite and the middle class, 1770–1914 (Wrigley and Schofield 1981; Wrigley et al. 1997; Hollingsworth; Woods; Szreter on fertility decline).
 7. **Law:** Marriage Act 1753 (consent), Matrimonial Causes Act 1857, Married Women's Property Acts 1870 and 1882, Deceased Wife's Sister's Marriage Act 1907, and divorce by private Act before 1857 (counts). Add these to the T7 Acts register too.
 8. **Debates:** an open elite? (Stone and Stone vs Perkin; Thompson); companionate marriage (Stone 1977 vs Macfarlane, Houlbrooke); separate spheres (Davidoff and Hall vs Vickery 1998 and research on women in business); coverture in practice (Erickson 1993; Staves).
+
+---
+
+## T9. Transport and trade capacity, regional price gaps and trade credit, 1770–1914 (priority 1b: do immediately after T2; added 2026-12-12)
+
+**Why:** the engine calibrates transport and trading constraints so that, with profit-maximising traders in the game, **historical regional price gaps persist**. A hands-off run must roughly reproduce the observed spatial equilibrium. That needs independent data on *capacity* and *price gaps*, not just unit costs (T2 item 5 has unit costs and travel times for 1770–1800; T9 extends to 1914 and adds capacity, gaps and credit).
+
+**Deliverables**
+1. **Freight rates by mode and decade, 1770–1914:** packhorse, road wagon and carrier, canal, river navigation, coastal shipping, railway. Give pence per ton-mile (normalised to pence per tonne-km), with tolls and duties separated where possible. Sources to mine: Gerhold (*Road Transport before the Railways*, 1993; "The growth of the London carrying trade"); Bogart on turnpike trusts; Turnbull (*Traffic and Transport: Pickfords*); Hadfield and Duckham for canals; Hawke (*Railways and Economic Growth in England and Wales*, 1970); Bagwell; Armstrong on the coastal trade.
+2. **Capacity and volumes:** tonnage carried on major canals (company returns); number of boats and carriers' wagons and services per week on key routes (Gerhold's carrier counts); London coal imports by sea (tons per year); railway goods ton-miles once they exist; port tonnage cleared (Liverpool, London, Bristol, Hull, Glasgow). Also the bottlenecks: lock throughput, seasonal closures (frost, drought), and road capacity before and after turnpikes.
+3. **Regional price gaps:** the same good priced in several places at the same time, so the game can target spatial spreads. Priorities:
+   - coal: pithead (Newcastle, Wigan, the Black Country) vs London and Manchester delivered prices, with the London coal duties shown separately;
+   - wheat and bread: by county or region (Granger and Elliott 1967; the London Gazette returns; Clark's series);
+   - pig and bar iron: ironworks vs Birmingham and London;
+   - raw cotton: Liverpool vs Manchester;
+   - one manufactured good, such as cotton cloth or nails, at production centre vs London.
+   Show how the gaps narrowed as canals and then railways opened (the convergence evidence).
+4. **Travel and delivery times** by mode and decade for the game's city pairs, extending T2 to 1914.
+5. **Trade credit:** typical terms (bills of exchange tenors, e.g. 2–6 months; book credit), discount rates and Bank Rate; country bank note issue; and the **usury laws** (the 5% cap until 1854), which bound interest on loans and shaped credit through bills. Credit crises (1793, 1797, 1825, 1847, 1857, 1866) with failure counts.
+6. **Debates:** social savings from railways (Hawke vs Fogel-style counterfactuals); how much canals vs roads integrated markets (Bogart; Turnbull); and whether pre-railway transport was a binding constraint (Gerhold's revisionism).

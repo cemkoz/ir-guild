@@ -179,6 +179,37 @@ each be best in some situations: hiring is fast but leaky; marriage is slower (i
 daughter and a suitable match on the market) but more loyal; educating an heir is slowest and most
 complete.
 
+### 7. The cost of marrying down: prestige as a stock (Cem, 2026-12-12)
+**Decision:** calibrate to the T8 data, but make a less prestigious match a real trade-off, especially for
+aristocrats.
+
+**Mechanism.** The family's **standing** G (the dynasty-level stock in the games study, R5) and each
+child's **birth prestige** depend on both parents' status:
+
+  prestige_child = π · σ_father + (1 − π) · σ_mother (π ≈ 0.6–0.7, patrilineal title law),
+
+and a match below the family's rank costs standing at the wedding:
+
+  ΔG = −κ_rank · max(0, σ_family − σ_spouse) · (1 + ν · 1[titled]),
+
+with ν > 0, so the penalty is larger for titled families (snobbery about "trade" was strongest at the
+top). The losses are concrete:
+- the heir's prestige lowers his own marriage prospects next generation (a compounding cost);
+- standing feeds into influence in the Parliament mechanic (fewer invitations, weaker patronage) and
+  into access to the London Season market;
+- some offices and honours have minimum prestige thresholds.
+
+The cash side of the trade (the portion b·σ·w) is paid now; the prestige cost compounds over
+generations. That is the intertemporal trade-off: cash to save the estate today versus standing for
+the line. The penalty **decays** over time (κ falls with the number of generations since the match, and
+falls for the whole society after about 1880), so "new money" becomes "old money" in two or three
+generations, which matches the gentrification literature (Thompson 2001).
+
+**Calibration.** Fit (a, b, κ_rank, ν) jointly to T8's sorting tables: the hands-off share of peers
+marrying business daughters must match the data by decade. The prestige penalty is what keeps that
+share low even when b is large, so the two parameters are identified separately by the rise in
+cross-class marriage when rents fell after 1879 (b·w rises in value; κ does not change).
+
 ## Design hooks
 1. **The portion squeeze.** Several daughters at once can drain a firm's working capital in a slump.
 2. **Gentry and trade.** A cash-poor estate with coal under it and a manufacturer with no status: the
