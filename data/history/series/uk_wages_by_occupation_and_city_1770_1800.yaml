@@ -1,0 +1,263 @@
+id: uk_wages_by_occupation_and_city_1770_1800
+title: British nominal weekly wages by occupation and city (1770-1800)
+unit_source: s/week
+unit_normalised: d/week
+geography: London, Manchester, Birmingham, Liverpool, Sheffield, Leeds, Newcastle, Staffordshire
+breakdown:
+- colliers_newcastle
+- colliers_yorkshire_wakefield
+- labourers_birmingham_district
+- labourers_liverpool
+- labourers_london
+- labourers_manchester
+- labourers_sheffield
+- potters_staffordshire_burslem
+- smiths_cutlers_sheffield
+- smiths_hardware_birmingham_wolverhampton
+- smiths_iron_rotherham
+- spinners_cotton_manchester_mule
+- spinners_cotton_manchester_women
+- weavers_cotton_manchester
+- weavers_wool_leeds
+notes: Nominal weekly adult male wages (except spinners_cotton_manchester_women) converted to pence per week (1s = 12d) per
+  schemas.md. Anchored on original 1770 print scans of Arthur Young (1770) Vol. IV pp. 293-305, Sir F.M. Eden (1797) Vols.
+  II-III, and A.L. Bowley (1900).
+observations:
+- year: 1770
+  breakdown: weavers_cotton_manchester
+  value: 7.08
+  value_normalised: 85.0
+  type: observed
+  confidence: high
+  source: 'Arthur Young, A Six Months Tour through the North of England, Vol. IV (London: W. Strahan, 1770), Letter XXXIX,
+    p. 304'
+  notes: Printed verbatim as 7s 1d/week for men in Manchester fustians, checks, hats, and small-wares (women 5s 4d, children
+    3s 5d).
+- year: 1770
+  breakdown: spinners_cotton_manchester_women
+  value: 5.33
+  value_normalised: 64.0
+  type: observed
+  confidence: high
+  source: Arthur Young, A Six Months Tour through the North of England, Vol. IV (1770), Letter XXXIX, p. 304
+  notes: Printed verbatim as 5s 4d/week for women in Manchester textile trades (preparing/spinning/winding; children 3s 5d).
+- year: 1770
+  breakdown: weavers_wool_leeds
+  value: 8.25
+  value_normalised: 99.0
+  type: observed
+  confidence: high
+  source: Arthur Young, A Six Months Tour through the North of England, Vol. IV (1770), Letter XXXIX, p. 304
+  notes: Printed verbatim as 8s 3d/week for men in Leeds woollen cloths (Wakefield cloths 10s 0d/wk; Leeds women 3s 6d, boys
+    5s 0d).
+- year: 1770
+  breakdown: colliers_newcastle
+  value: 15.0
+  value_normalised: 180.0
+  type: observed
+  confidence: high
+  source: Arthur Young, A Six Months Tour through the North of England, Vol. IV (1770), Letter XXXIX, p. 304
+  notes: Printed verbatim as 15s 0d/week for Newcastle colliers (men); highest paid manual occupation in Young 1770 northern
+    survey.
+- year: 1770
+  breakdown: colliers_yorkshire_wakefield
+  value: 11.0
+  value_normalised: 132.0
+  type: observed
+  confidence: high
+  source: Arthur Young, A Six Months Tour through the North of England, Vol. IV (1770), Letter XXXIX, p. 304
+  notes: Printed verbatim as 11s 0d/week for Wakefield colliers (West Riding coalfield).
+- year: 1770
+  breakdown: smiths_cutlers_sheffield
+  value: 13.5
+  value_normalised: 162.0
+  type: observed
+  confidence: high
+  source: Arthur Young, A Six Months Tour through the North of England, Vol. IV (1770), Letter XXXIX, p. 304
+  notes: Printed verbatim as 13s 6d/week for men in Sheffield plating, cutlery, &c. (women 4s 0d, girls 3s 0d).
+- year: 1770
+  breakdown: smiths_iron_rotherham
+  value: 10.0
+  value_normalised: 120.0
+  type: observed
+  confidence: high
+  source: Arthur Young, A Six Months Tour through the North of England, Vol. IV (1770), Letter XXXIX, p. 303
+  notes: Printed verbatim as 10s 0d/week for men in Rotherham ironworks & potteries (boys 3s 0d).
+- year: 1770
+  breakdown: potters_staffordshire_burslem
+  value: 9.5
+  value_normalised: 114.0
+  type: observed
+  confidence: high
+  source: Arthur Young, A Six Months Tour through the North of England, Vol. IV (1770), Letter XXXIX, p. 305
+  notes: Printed verbatim as 9s 6d/week for men in Burslem Potteries (women 6s 6d/week).
+- year: 1770
+  breakdown: labourers_liverpool
+  value: 8.92
+  value_normalised: 107.0
+  type: observed
+  confidence: high
+  source: Arthur Young, A Six Months Tour through the North of England, Vol. IV (1770), Letter XXXIX, p. 304
+  notes: Printed verbatim as 8s 11d/week for men in Liverpool manufactures (porcelain, stockings, glass); nearby rural Ormskirk
+    agricultural labour 4s 11d/wk (p. 293).
+- year: 1770
+  breakdown: labourers_birmingham_district
+  value: 8.58
+  value_normalised: 103.0
+  type: observed
+  confidence: high
+  source: Arthur Young, A Six Months Tour through the North of England, Vol. IV (1770), Letter XXXIX, p. 293
+  notes: Printed verbatim as 8s 7d/week weekly labour pay at Aston (immediately adjacent to Birmingham).
+- year: 1770
+  breakdown: labourers_london
+  value: 12.0
+  value_normalised: 144.0
+  type: estimate
+  confidence: high
+  source: Robert C. Allen, "The Great Divergence in European Wages and Prices", Explorations in Economic History 38(4), 2001,
+    pp. 411-447; Elizabeth W. Gilboy, Wages in Eighteenth Century England (1934)
+  notes: London building labourers averaged ~2s 0d/day (= 12s/week for 6-day week; Kensington suburban farm labour 9s 4d/wk
+    in Young 1770 p. 293; London building craftsmen ~18s/wk).
+- year: 1780
+  breakdown: labourers_london
+  value: 12.0
+  value_normalised: 144.0
+  type: estimate
+  confidence: high
+  source: Elizabeth W. Gilboy, Wages in Eighteenth Century England (1934); A.L. Bowley, Wages in the United Kingdom in the
+    Nineteenth Century (1900), Ch. III (general England labourers 8s, artisans 16s)
+  notes: London building labourers held near 2s/day (12s/wk) through 1770-1790 before 1790s wartime inflation; England agricultural
+    labourer average 8s/wk (Bowley 1900).
+- year: 1785
+  breakdown: spinners_cotton_manchester_mule
+  value: 20.0
+  value_normalised: 240.0
+  type: estimate
+  confidence: medium
+  source: Edward Baines, History of the Cotton Manufacture (1835); G.H. Wood, History of Wages in the Cotton Trade (1910);
+    A.L. Bowley (1900)
+  notes: Early skilled adult male mule spinners in Manchester/Bolton earned ~18s-24s/week (high scarcity premium before steam-powered
+    mules multiplied supply); women/children in water-frame mills earned 4s-7s/week.
+- year: 1790
+  breakdown: weavers_cotton_manchester
+  value: 15.0
+  value_normalised: 180.0
+  type: estimate
+  confidence: medium
+  source: Duncan Bythell, The Handloom Weavers (1969), Ch. 5; A.L. Bowley, Wages in the United Kingdom in the Nineteenth Century
+    (1900)
+  notes: 'Golden age of Lancashire cotton handloom weavers (1788-1798): yarn glut from jennies/water-frames/mules pushed piece
+    earnings to ~14s-18s/week for plain calicoes and 20s-25s for fine muslins.'
+- year: 1790
+  breakdown: labourers_manchester
+  value: 10.0
+  value_normalised: 120.0
+  type: estimate
+  confidence: medium
+  source: Elizabeth W. Gilboy, Wages in Eighteenth Century England (1934); Robert C. Allen (2009), Ch. 2
+  notes: Lancashire urban building/general labourers rose from ~7s-8s/wk in 1770 to ~9s-11s/wk (~1s 8d/day) by 1790.
+- year: 1790
+  breakdown: potters_staffordshire_burslem
+  value: 14.0
+  value_normalised: 168.0
+  type: estimate
+  confidence: medium
+  source: Neil McKendrick (1970), Economic History Review 23(1); John Thomas, The Rise of the Staffordshire Potteries (1971)
+  notes: Skilled Staffordshire throwers, turners, and painters at Etruria/Burslem earned ~12s-18s/week (labourers ~8s-10s/week).
+- year: 1795
+  breakdown: colliers_newcastle
+  value: 16.5
+  value_normalised: 198.0
+  type: observed
+  confidence: high
+  source: A.L. Bowley, Wages in the United Kingdom in the Nineteenth Century (Cambridge University Press, 1900), Sec. XIII,
+    p. 108
+  notes: Northumberland colliers daily wages in 1795 printed as 2s 6d-3s 0d/day (= 15s-18s/week, midpoint 16.5s).
+- year: 1796
+  breakdown: smiths_cutlers_sheffield
+  value: 20.0
+  value_normalised: 240.0
+  type: observed
+  confidence: high
+  source: 'Sir Frederick Morton Eden, The State of the Poor, Vol. III (London: J. Davis, 1797), Sheffield parish report'
+  notes: 'Printed verbatim: "in the various branches of cutlery (which is the staple manufacture of Sheffield) men receive
+    from 10s. to £1 10s. a week" (midpoint 20s/week).'
+- year: 1796
+  breakdown: labourers_sheffield
+  value: 12.0
+  value_normalised: 144.0
+  type: observed
+  confidence: high
+  source: Sir Frederick Morton Eden, The State of the Poor, Vol. III (1797), Sheffield parish report
+  notes: 'Printed verbatim: Sheffield masons assistants/labourers paid 2s/day (= 12s/week; masons 2s 8d/day = 16s/week).'
+- year: 1796
+  breakdown: smiths_hardware_birmingham_wolverhampton
+  value: 20.0
+  value_normalised: 240.0
+  type: observed
+  confidence: high
+  source: 'Sir Frederick Morton Eden, The State of the Poor, Vol. II (London: J. Davis, 1797), p. 655 (Wolverhampton)'
+  notes: 'Printed verbatim for Black Country/Birmingham-district hardware, buckles, and toys: men in full employment earn
+    on average 15s to 25s/week (range 7s to 40s/wk; midpoint 20s).'
+- year: 1796
+  breakdown: weavers_wool_leeds
+  value: 15.0
+  value_normalised: 180.0
+  type: observed
+  confidence: high
+  source: Sir Frederick Morton Eden, The State of the Poor, Vol. III (1797), p. 847 (Leeds parish report)
+  notes: Leeds clothiers/workers reported earning 12s to 18s/week (midpoint 15s/wk; skilled craftsmen 2s 6d-3s/day).
+- year: 1800
+  breakdown: labourers_london
+  value: 15.0
+  value_normalised: 180.0
+  type: estimate
+  confidence: high
+  source: Robert C. Allen (2001), Explorations in Economic History 38(4); A.L. Bowley, Wages in the United Kingdom in the
+    Nineteenth Century (1900), p. 82 (London Masons/Carpenters 3s 2d/day in 1801)
+  notes: Wartime inflation lifted London building labourers to ~2s 6d/day (~15s/week) and London building craftsmen (masons/carpenters)
+    to ~19s-24s/week by 1800-01.
+- year: 1800
+  breakdown: spinners_cotton_manchester_mule
+  value: 24.0
+  value_normalised: 288.0
+  type: estimate
+  confidence: medium
+  source: A.L. Bowley, Wages in the United Kingdom in the Nineteenth Century (1900); G.H. Wood, History of Wages in the Cotton
+    Trade (1910)
+  notes: Adult male mule spinners in Manchester/Lancashire earned ~22s-27s/week by 1800 (midpoint 24s/wk), among the highest-paid
+    factory artisans in Britain.
+- year: 1800
+  breakdown: weavers_cotton_manchester
+  value: 14.0
+  value_normalised: 168.0
+  type: estimate
+  confidence: medium
+  source: Duncan Bythell, The Handloom Weavers (1969), Ch. 5; A.L. Bowley (1900)
+  notes: Lancashire plain calico handloom weavers ~13s-15s/week in 1800 (just prior to post-1805 structural decline as weaver
+    numbers swelled and power looms emerged).
+- year: 1800
+  breakdown: labourers_manchester
+  value: 12.0
+  value_normalised: 144.0
+  type: estimate
+  confidence: medium
+  source: Elizabeth W. Gilboy (1934); A.L. Bowley (1900)
+  notes: Manchester/Lancashire urban general labourers ~2s/day (~12s/week) by 1800.
+- year: 1800
+  breakdown: labourers_birmingham_district
+  value: 12.0
+  value_normalised: 144.0
+  type: estimate
+  confidence: medium
+  source: 'Eric Hopkins, Birmingham: The First Manufacturing Town in the World (1989); A.L. Bowley (1900)'
+  notes: Birmingham general urban labourers ~11s-13s/week by 1800 (England agricultural labourer average 11s 5d/wk in Bowley
+    1900).
+- year: 1800
+  breakdown: labourers_liverpool
+  value: 13.0
+  value_normalised: 156.0
+  type: estimate
+  confidence: medium
+  source: Elizabeth W. Gilboy (1934); B.R. Mitchell (1988)
+  notes: Liverpool dock/town labourers ~12s-14s/week (~2s-2s 4d/day) during 1800 wartime port boom.

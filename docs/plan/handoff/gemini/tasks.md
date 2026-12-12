@@ -47,7 +47,9 @@ Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 
 ---
 
-## T3. Technology and invention register, 1760–1914 (priority 3)
+## T3. Technology and invention register, 1760–1914 (priority 2: do T3a immediately after T2; reprioritised 2026-12-12)
+
+**T3a first (needed now by the game's technology pages):** method lineages with coefficients for the core families, Eras I–II (1770–1850): spinning (hand wheel → jenny → water frame → mule → self-acting mule; throstle; ring from the later eras as a pointer), weaving (handloom → power loom), ironmaking (charcoal → coke smelting; finery → puddling; cold → hot blast), power (water wheel → Newcomen → Watt → high-pressure steam), coal mining (pumping and winding), pottery, and metal trades (forge, rolling and slitting, steam stamping). Use the extended `technologies.yaml` format in schemas.md §4 (`family`, `kind`, `era`, `method` coefficients). **Then T3b:** the rest of the register below.
 
 **Deliverables**
 - About 80–100 technologies (including electricity generation and distribution, the telephone, synthetic dyes, the Solvay process, internal-combustion engines, motor cars, pneumatic tyres, oil refining).
@@ -96,3 +98,60 @@ Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 3. **Demand drivers:** income elasticities or expenditure shares by class where the literature has them (e.g. Feinstein; Horrell; Clark; Engel-curve studies from household budgets), and any evidence of price elasticities.
 4. **Standard references to mine:** Mitchell, *British Historical Statistics* (1988); Deane and Cole, *British Economic Growth 1688–1959* (1967); Feinstein's national-income work; Crafts and Harley's industrial output indices; Broadberry et al., *British Economic Growth 1270–1870* (2015); the Bank of England "A millennium of macroeconomic data" dataset.
 5. **Debates:** the Crafts–Harley slow-growth view versus earlier fast-growth accounts (Deane and Cole); and optimists versus pessimists on living standards (Lindert and Williamson; Feinstein; Allen; Humphries).
+
+---
+
+## T7. Register of economically relevant Acts of Parliament, 1770–1914 (priority 2: alongside T2 and T5; added 2026-12-12)
+
+**Why:** in the game, Acts pass at a natural rate, and players can hasten them, block them or propose their own. The passage rate must be calibrated so that hands-off runs reproduce history on average. That needs the full legislative history of each Act, not just the year it passed, plus the volume of private Acts.
+
+**Deliverables**
+1. **Public Acts register** `acts.yaml`, about 60–100 entries. Minimum coverage:
+   - trade and tariffs: the Corn Laws (1773, 1791, 1804, 1815, 1828 sliding scale, 1842, repeal 1846); the Navigation Acts and their repeal (1849); Huskisson's tariff reforms (1820s); Peel's budgets (1842, 1845); the Cobden–Chevalier Treaty (1860);
+   - labour: the Combination Acts (1799, 1800, repeal 1824, 1825 amendment); the Factory Acts (1802, 1819, 1833, 1844, 1847, 1850, 1878); the Mines Act 1842; the Master and Servant Acts and the 1875 labour law reforms; the Trade Union Act 1871;
+   - money and banking: the Bank Restriction (1797) and resumption (1819–21); the Country Bankers Act 1826; the Bank Charter Act 1844;
+   - company law: the Bubble Act repeal 1825; the Joint Stock Companies Act 1844; the Limited Liability Act 1855; the Joint Stock Companies Act 1856; the Companies Act 1862;
+   - franchise and representation: the Reform Acts (1832, 1867, 1884) and the Redistribution Act 1885; the Ballot Act 1872; the Municipal Corporations Act 1835;
+   - poor law and social policy: the New Poor Law 1834; the Public Health Acts (1848, 1875);
+   - transport and land: the General Enclosure Acts (1801, 1836, 1845); the Railway Regulation Acts (1840, 1844 "Gladstone's Act"); the Railway Clauses Consolidation Act 1845;
+   - religion and office: the repeal of the Test and Corporation Acts 1828; Catholic Emancipation 1829 (because it changes who can hold office and sit in Parliament).
+2. **For each Act:** id; the date it was first proposed (bill, motion or petition campaign); every failed attempt with its date and the stage it died at (first reading, committee, Commons vote, Lords); the date of passage and of royal assent; the vote margins where recorded; the main sponsors and opponents (people, interests and organisations, e.g. the Anti-Corn Law League, the General Chamber of Manufacturers, the landed interest, the railway interest); the triggering conditions historians cite (prices, crises, unrest, elections); the documented economic effects, with sources; and later amendments or repeal.
+3. **Private Act volumes:** annual counts 1770–1914, by type: enclosure, canal and navigation, turnpike, railway, improvement and police, estate, and company or incorporation. Give success rates where available (bills introduced vs Acts passed, e.g. Hoppit's failed-legislation data to 1800; the railway bills of 1844–47). Give the typical cost of obtaining an Act (parliamentary fees, counsel, surveys, compensation) for at least canals, railways and enclosure, by decade.
+4. **Lobbying spend:** documented examples of money spent to pass or block legislation, e.g. the Anti-Corn Law League's funds, the railway companies' parliamentary costs, and the cost of borough patronage before 1832.
+5. **Debates:** interests versus ideas in Corn Law repeal (Schonhardt-Bailey 2006 versus Howe, Hilton, and Irwin's studies of voting); "Old Corruption" and the unreformed Parliament (Rubinstein; Harling); and whether Parliament was responsive to economic demand (Bogart and Richardson 2011, and Hoppit's patterns of legislation).
+
+---
+
+## T8. Marriage, family and demography of propertied families, 1770–1914 (priority 3: after T2, T5, T7; added 2026-12-12)
+
+**Why:** the game has a marriage market. Marriages move capital (portions, jointures), status, religious networks and the family's **know-how** (sons-in-law with skills can become managers). The matching parameters will be estimated from historical match counts, so we need *tables*, not just anecdotes.
+
+**Deliverables**
+1. **Sorting tables (counts):** who married whom, by rank or occupation of the groom, the bride and their fathers (peerage, baronetage and gentry, clergy and professions, merchants and bankers, manufacturers, others), by decade where possible. Sources to mine: Stone and Stone, *An Open Elite?* (1984); Hollingsworth's peerage demography; Thompson (2001); Burke's and Debrett's-based studies; Davidoff and Hall (1987) for middle-class Birmingham and Essex.
+2. **Religious endogamy:** marriage-within-denomination rates for Quakers, Unitarians and other Dissenters; Quaker disownment for "marrying out" (rules and the 1859 change); documented intermarrying business dynasties (Darby, Lloyd, Barclay, Gurney, Galton, Wedgwood–Darwin, Rathbone, Greg).
+3. **Settlements:** typical portion sizes by rank and decade, jointure-to-portion ratios, pin money; how strict settlement and entail worked and how often estates were resettled (Habakkuk 1994; Bonfield 1983; Spring; English and Saville).
+4. **Cross-class and international marriage:** counts of peers and baronets marrying daughters of business families; the American heiresses ("dollar princesses") c. 1870–1914 with counts and the sums involved (Montgomery 1989; MacColl and Wallace).
+5. **Sons-in-law in business:** documented cases of sons-in-law becoming partners or managers (e.g. Richard Reynolds at Coalbrookdale), and any systematic evidence on in-law vs hired managers.
+6. **Demography by class:** age at first marriage (men and women), age gap, marital fertility, child and adult mortality, share never marrying, remarriage, for the elite and the middle class, 1770–1914 (Wrigley and Schofield 1981; Wrigley et al. 1997; Hollingsworth; Woods; Szreter on fertility decline).
+7. **Law:** Marriage Act 1753 (consent), Matrimonial Causes Act 1857, Married Women's Property Acts 1870 and 1882, Deceased Wife's Sister's Marriage Act 1907, and divorce by private Act before 1857 (counts). Add these to the T7 Acts register too.
+8. **Debates:** an open elite? (Stone and Stone vs Perkin; Thompson); companionate marriage (Stone 1977 vs Macfarlane, Houlbrooke); separate spheres (Davidoff and Hall vs Vickery 1998 and research on women in business); coverture in practice (Erickson 1993; Staves).
+
+---
+
+## T9. Transport and trade capacity, regional price gaps and trade credit, 1770–1914 (priority 1b: do immediately after T2; added 2026-12-12)
+
+**Why:** the engine calibrates transport and trading constraints so that, with profit-maximising traders in the game, **historical regional price gaps persist**. A hands-off run must roughly reproduce the observed spatial equilibrium. That needs independent data on *capacity* and *price gaps*, not just unit costs (T2 item 5 has unit costs and travel times for 1770–1800; T9 extends to 1914 and adds capacity, gaps and credit).
+
+**Deliverables**
+1. **Freight rates by mode and decade, 1770–1914:** packhorse, road wagon and carrier, canal, river navigation, coastal shipping, railway. Give pence per ton-mile (normalised to pence per tonne-km), with tolls and duties separated where possible. Sources to mine: Gerhold (*Road Transport before the Railways*, 1993; "The growth of the London carrying trade"); Bogart on turnpike trusts; Turnbull (*Traffic and Transport: Pickfords*); Hadfield and Duckham for canals; Hawke (*Railways and Economic Growth in England and Wales*, 1970); Bagwell; Armstrong on the coastal trade.
+2. **Capacity and volumes:** tonnage carried on major canals (company returns); number of boats and carriers' wagons and services per week on key routes (Gerhold's carrier counts); London coal imports by sea (tons per year); railway goods ton-miles once they exist; port tonnage cleared (Liverpool, London, Bristol, Hull, Glasgow). Also the bottlenecks: lock throughput, seasonal closures (frost, drought), and road capacity before and after turnpikes.
+3. **Regional price gaps:** the same good priced in several places at the same time, so the game can target spatial spreads. Priorities:
+   - coal: pithead (Newcastle, Wigan, the Black Country) vs London and Manchester delivered prices, with the London coal duties shown separately;
+   - wheat and bread: by county or region (Granger and Elliott 1967; the London Gazette returns; Clark's series);
+   - pig and bar iron: ironworks vs Birmingham and London;
+   - raw cotton: Liverpool vs Manchester;
+   - one manufactured good, such as cotton cloth or nails, at production centre vs London.
+   Show how the gaps narrowed as canals and then railways opened (the convergence evidence).
+4. **Travel and delivery times** by mode and decade for the game's city pairs, extending T2 to 1914.
+5. **Trade credit:** typical terms (bills of exchange tenors, e.g. 2–6 months; book credit), discount rates and Bank Rate; country bank note issue; and the **usury laws** (the 5% cap until 1854), which bound interest on loans and shaped credit through bills. Credit crises (1793, 1797, 1825, 1847, 1857, 1866) with failure counts.
+6. **Debates:** social savings from railways (Hawke vs Fogel-style counterfactuals); how much canals vs roads integrated markets (Bogart; Turnbull); and whether pre-railway transport was a binding constraint (Gerhold's revisionism).

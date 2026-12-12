@@ -1,0 +1,767 @@
+- id: spin_cotton_jenny_1775
+  output:
+    good: cotton_yarn
+    quantity: 1
+    unit: lb
+  inputs:
+  - good: raw_cotton
+    quantity: 1.12
+    unit: lb
+  labour:
+    hours: 20.0
+    skill: semi_skilled
+  capital:
+    description: Hargreaves spinning jenny, 24-40 spindles (cottage workshop)
+    cost_d: 1200
+    year: 1775
+  energy:
+    source: manual
+    notes: Hand-turned flywheel operated typically by women or domestic workers.
+  period:
+  - 1770
+  - 1795
+  location_typical:
+  - manchester
+  - lancashire
+  - blackburn
+  type: estimate
+  confidence: medium
+  source: Robert C. Allen, The British Industrial Revolution in Global Perspective (Cambridge University Press, 2009), Ch.
+    8, pp. 184-194; Edward Baines, History of the Cotton Manufacture (1835), Ch. IX
+  notes: Input-output ~1.12 lb raw cotton per lb coarse weft yarn (~11% carding/spinning waste). Capital ~£5 (1,200d) for
+    a 24-30 spindle jenny; labour roughly 15-25 hours/lb for ~16s-24s counts (down from ~150+ hrs on single-spindle wheel).
+- id: spin_cotton_water_frame_1780
+  output:
+    good: cotton_yarn
+    quantity: 1
+    unit: lb
+  inputs:
+  - good: raw_cotton
+    quantity: 1.15
+    unit: lb
+  labour:
+    hours: 8.0
+    skill: unskilled
+  capital:
+    description: Arkwright water-powered spinning mill (~1,000 spindles, carding + water frames)
+    cost_d: 960000
+    year: 1780
+  energy:
+    source: water
+    notes: Overshot or breastshot waterwheel (~10-20 hp); steam-assisted mills began after 1785.
+  period:
+  - 1771
+  - 1810
+  location_typical:
+  - cromford
+  - manchester
+  - lancashire
+  - derbyshire
+  type: estimate
+  confidence: medium
+  source: R.S. Fitton and A.P. Wadsworth, The Strutts and the Arkwrights, 1758-1830 (Manchester University Press, 1958), pp.
+    191-225; S.D. Chapman, The Cotton Industry in the Industrial Revolution (1972); Edward Baines (1835), Ch. IX
+  notes: Produces strong warp yarn (water-twist, ~20s-40s). Raw cotton waste ~12-15% (~1.15 lb/lb yarn). Typical Arkwright
+    mill capital ~£3,000-£5,000 (midpoint £4,000 = 960,000d) employing predominantly child and female minders.
+- id: spin_cotton_mule_1790
+  output:
+    good: cotton_yarn
+    quantity: 1
+    unit: lb
+  inputs:
+  - good: raw_cotton
+    quantity: 1.18
+    unit: lb
+  labour:
+    hours: 6.0
+    skill: skilled
+  capital:
+    description: Crompton spinning mule, 144-200 spindles (machine only; mill extra)
+    cost_d: 9600
+    year: 1790
+  energy:
+    source: manual
+    notes: Hand-powered carriage in 1780s; water/steam-assisted rotary drive spread in Manchester mills from 1790.
+  period:
+  - 1780
+  - 1825
+  location_typical:
+  - manchester
+  - bolton
+  - oldham
+  - lancashire
+  type: estimate
+  confidence: medium
+  source: 'Harold Catling, The Spinning Mule (Newton Abbot: David & Charles, 1970); Edward Baines, History of the Cotton Manufacture
+    (1835), Ch. X; James A. Mann (1860), Table No. 2, p. 95'
+  notes: Spun both warp and fine counts (40s-100s+); finer counts suffered ~15-18% carding/combing/spinning waste (~1.18 lb
+    raw cotton per lb 40s-60s yarn). Machine cost ~£35-£45 (~£40 = 9,600d) excluding prime mover/building. Labour hours are
+    for medium 40s count (much higher for 100s).
+- id: weave_cotton_handloom_1785
+  output:
+    good: cotton_cloth
+    quantity: 28
+    unit: yard
+  inputs:
+  - good: cotton_yarn
+    quantity: 5.0
+    unit: lb
+  labour:
+    hours: 26.0
+    skill: semi_skilled
+  capital:
+    description: Wooden handloom with Kay flying shuttle (cottage or loomshop)
+    cost_d: 600
+    year: 1785
+  energy:
+    source: manual
+    notes: Foot-treadle and hand-picked shuttle; flour paste used for warp sizing.
+  period:
+  - 1770
+  - 1830
+  location_typical:
+  - manchester
+  - blackburn
+  - bolton
+  - lancashire
+  type: estimate
+  confidence: medium
+  source: Duncan Bythell, The Handloom Weavers (Cambridge University Press, 1969), Ch. 2; Edward Baines, History of the Cotton
+    Manufacture (1835), Ch. X, XVII
+  notes: Standard 28-yard calico piece (~4.5 lb finished weight) required ~5.0 lb warp+weft yarn (~10% beaming/weft waste),
+    ~5.6 yd cloth per lb yarn (~22-30 hrs weaving per piece, ~2 pieces/week for full-time weaver). Handloom cost ~£2-£3 (~600d).
+- id: spin_wool_hand_1780
+  output:
+    good: woollen_yarn
+    quantity: 1
+    unit: lb
+  inputs:
+  - good: raw_wool
+    quantity: 1.35
+    unit: lb
+  labour:
+    hours: 18.0
+    skill: semi_skilled
+  capital:
+    description: Hand cards and wool spinning wheel / early woollen jenny
+    cost_d: 360
+    year: 1780
+  energy:
+    source: manual
+    notes: Domestic cottage spinning; scribbling/carding mills began adopting water power in West Riding in 1780s.
+  period:
+  - 1770
+  - 1805
+  location_typical:
+  - leeds
+  - halifax
+  - west_riding
+  - west_country
+  type: estimate
+  confidence: medium
+  source: J. de L. Mann, The Cloth Industry in the West of England from 1640 to 1880 (1971), Ch. 10; Pat Hudson, The Genesis
+    of Industrial Capital (1986), Ch. 2
+  notes: Unscoured fleece wool loses ~25-30% weight in scouring, sorting, and carding (~1.35 lb greasy fleece per lb spun
+    woollen yarn).
+- id: weave_woollen_broadcloth_1780
+  output:
+    good: woollen_cloth
+    quantity: 30
+    unit: yard
+  inputs:
+  - good: woollen_yarn
+    quantity: 52.0
+    unit: lb
+  labour:
+    hours: 90.0
+    skill: skilled
+  capital:
+    description: Broadloom (2 weavers or flying shuttle) plus access to water-powered fulling mill
+    cost_d: 1440
+    year: 1780
+  energy:
+    source: water
+    notes: Manual weaving followed by water-driven fulling stocks (hammering cloth in fuller earth/soap), raising, and shearing.
+  period:
+  - 1770
+  - 1820
+  location_typical:
+  - leeds
+  - huddersfield
+  - stroud
+  - west_riding
+  type: estimate
+  confidence: medium
+  source: J. de L. Mann, The Cloth Industry in the West of England (1971), pp. 270-305; Pat Hudson, The Genesis of Industrial
+    Capital (1986)
+  notes: Heavy broadcloth piece (~30 yards finished after fulling shrinkage from ~40-44 yards off the loom, ~45 lb finished
+    weight) consumed ~50-55 lb yarn plus fulling/finishing labour.
+- id: weave_worsted_stuff_1785
+  output:
+    good: worsted_cloth
+    quantity: 28
+    unit: yard
+  inputs:
+  - good: woollen_yarn
+    quantity: 10.0
+    unit: lb
+  labour:
+    hours: 32.0
+    skill: semi_skilled
+  capital:
+    description: Narrow worsted handloom
+    cost_d: 600
+    year: 1785
+  energy:
+    source: manual
+    notes: Unfulled light worsted stuff (shalloon/calimanco); hot-pressed after weaving.
+  period:
+  - 1770
+  - 1820
+  location_typical:
+  - bradford
+  - halifax
+  - norwich
+  type: estimate
+  confidence: medium
+  source: John James, History of the Worsted Manufacture in England (1857), pp. 280-335; D.T. Jenkins and K.G. Ponting, The
+    British Wool Textile Industry (1982)
+  notes: Typical 28-yard worsted stuff piece (~8-9 lb finished weight) from ~10 lb combed long-staple worsted yarn.
+- id: mine_coal_1780
+  output:
+    good: coal
+    quantity: 1
+    unit: long_ton
+  inputs: []
+  labour:
+    hours: 12.0
+    skill: semi_skilled
+  capital:
+    description: Shallow shaft colliery with horse gin and Newcomen atmospheric pumping engine
+    cost_d: 720000
+    year: 1780
+  energy:
+    source: steam
+    notes: Manual pick hewing; horse gins for winding and Newcomen/Watt steam engines for mine drainage (~5-10% of output
+      burned in pithead boilers on deep Tyneside pits).
+  period:
+  - 1770
+  - 1810
+  location_typical:
+  - newcastle
+  - lancashire
+  - black_country
+  - sheffield
+  type: estimate
+  confidence: medium
+  source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (1984), Ch. 3, 6, 11 (annual output
+    ~200-250 tons per worker)'
+  notes: Aggregate colliery labour (hewers, putters, banksmen) averaged ~200-250 long tons per worker-year (~10-14 hours/ton).
+    Pit capital varied sharply from ~£500 for shallow Staffordshire/Lancashire shafts to £3,000-£10,000+ for deep Tyne/Wear
+    collieries (midpoint £3,000 = 720,000d).
+- id: mine_iron_ore_1780
+  output:
+    good: iron_ore
+    quantity: 1
+    unit: long_ton
+  inputs: []
+  labour:
+    hours: 10.0
+    skill: unskilled
+  capital:
+    description: Bell-pit or shallow drift ironstone workings with horse gin
+    cost_d: 120000
+    year: 1780
+  energy:
+    source: manual
+    notes: Coal-measures clayband ironstone often raised from same pits as coal; weathered and calcined in open heaps.
+  period:
+  - 1770
+  - 1810
+  location_typical:
+  - black_country
+  - shropshire
+  - south_wales
+  - sheffield
+  type: estimate
+  confidence: low
+  source: Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 2; T.S. Ashton, Iron
+    and Steel in the Industrial Revolution (1924)
+  notes: Getting and calcining 1 long ton of raw coal-measures ironstone (~30-35% Fe) cost roughly 4s-8s/ton at the pit in
+    1770-1790; labour estimate derived from cost/wage ratio.
+- id: make_coke_1780
+  output:
+    good: coke
+    quantity: 1
+    unit: long_ton
+  inputs:
+  - good: coal
+    quantity: 2.0
+    unit: long_ton
+  labour:
+    hours: 4.0
+    skill: unskilled
+  capital:
+    description: Open-air coking hearth / meiler yard
+    cost_d: 24000
+    year: 1780
+  energy:
+    source: manual
+    notes: Partial combustion of raw coal in open heaps (later beehive ovens); ~45-55% weight yield.
+  period:
+  - 1770
+  - 1820
+  location_typical:
+  - shropshire
+  - black_country
+  - south_wales
+  - sheffield
+  type: observed
+  confidence: high
+  source: Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 2; Robert C. Allen, The
+    British Industrial Revolution in Global Perspective (2009), Ch. 9
+  notes: Open-heap coking converted ~2.0 tons of raw coking coal into ~1.0 ton metallurgical coke (yield 45-55%).
+- id: smelt_pig_iron_coke_1785
+  output:
+    good: pig_iron
+    quantity: 1
+    unit: long_ton
+  inputs:
+  - good: iron_ore
+    quantity: 3.0
+    unit: long_ton
+  - good: coal
+    quantity: 4.5
+    unit: long_ton
+  - good: limestone
+    quantity: 0.75
+    unit: long_ton
+  labour:
+    hours: 24.0
+    skill: skilled
+  capital:
+    description: Cold-blast coke blast furnace with Boulton & Watt steam blowing cylinder (~1,000 tons/yr capacity)
+    cost_d: 720000
+    year: 1785
+  energy:
+    source: steam
+    notes: Waterwheel or Watt steam blowing engine (adopted widely from 1776 after John Wilkinson Willey furnace). Coal input
+      includes ~2.25 tons coke (~4.0t raw coal) plus ~0.5t engine/roasting coal.
+  period:
+  - 1770
+  - 1805
+  location_typical:
+  - shropshire
+  - black_country
+  - birmingham
+  - south_wales
+  type: estimate
+  confidence: high
+  source: Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 2-4; Robert C. Allen,
+    The British Industrial Revolution in Global Perspective (2009), Ch. 9, pp. 217-230; Harry Scrivenor, A Comprehensive History
+    of the Iron Trade (1854), pp. 86-97
+  notes: Directly calibrates Phase 1 smelt_pig_iron. Late-18th-c cold-blast coke furnaces consumed ~3.0 tons raw clayband
+    ore (~2.2t roasted), ~4.0-5.0 tons raw coal equivalent (falling from ~7-8t in 1750s to ~4.5t in 1780s-90s, and ~3.5t by
+    1810s before hot blast), and 12-18 cwt (~0.75t) limestone flux per ton pig iron. Furnace capital ~£2,500-£3,500 (~£3,000
+    = 720,000d).
+- id: smelt_pig_iron_charcoal_1780
+  output:
+    good: pig_iron
+    quantity: 1
+    unit: long_ton
+  inputs:
+  - good: iron_ore
+    quantity: 2.8
+    unit: long_ton
+  - good: charcoal
+    quantity: 1.8
+    unit: long_ton
+  - good: limestone
+    quantity: 0.4
+    unit: long_ton
+  labour:
+    hours: 30.0
+    skill: skilled
+  capital:
+    description: Charcoal blast furnace with water-driven bellows (~500 tons/yr capacity)
+    cost_d: 360000
+    year: 1780
+  energy:
+    source: water
+    notes: Waterwheel-driven leather/wooden bellows; constrained by seasonal stream flow and local coppice wood radius.
+  period:
+  - 1700
+  - 1800
+  location_typical:
+  - forest_of_dean
+  - cumberland
+  - south_wales
+  - sussex
+  type: estimate
+  confidence: high
+  source: Charles K. Hyde, Technological Change and the British Iron Industry (1977), Ch. 2-3; G. Hammersley (1973); Harry
+    Scrivenor (1854), p. 86 (24 charcoal furnaces making 13,100 tons in 1788)
+  notes: Required ~1.7-2.0 tons (~2 loads/cords equivalent) charcoal, ~2.8 tons ore, and ~8 cwt limestone per ton pig iron;
+    lower sulphur than coke pig but ~2x higher fuel cost by 1780.
+- id: refine_bar_iron_puddling_1790
+  output:
+    good: bar_iron
+    quantity: 1
+    unit: long_ton
+  inputs:
+  - good: pig_iron
+    quantity: 1.35
+    unit: long_ton
+  - good: coal
+    quantity: 2.5
+    unit: long_ton
+  labour:
+    hours: 35.0
+    skill: skilled
+  capital:
+    description: Cort reverberatory puddling furnaces + grooved rolling mill with steam/water drive
+    cost_d: 1200000
+    year: 1790
+  energy:
+    source: steam
+    notes: Coal-fired reverberatory furnace keeps sulphur out of molten iron; water or Watt rotary steam engine drives grooved
+      rolls.
+  period:
+  - 1784
+  - 1825
+  location_typical:
+  - south_wales
+  - black_country
+  - shropshire
+  - birmingham
+  type: estimate
+  confidence: high
+  source: Charles K. Hyde, Technological Change and the British Iron Industry (1977), Ch. 5, pp. 86-112; Harry Scrivenor,
+    A Comprehensive History of the Iron Trade (1854), pp. 119-126
+  notes: Henry Cort 1783-84 patents (refined at Cyfarthfa/Penydarren in late 1780s). Early puddling required ~27-30 cwt pig
+    iron (1.35t, down to ~1.25t after 1800) and ~2.0-3.0 tons coal per ton finished bar iron, liberating bar-iron making from
+    charcoal.
+- id: make_crucible_steel_1780
+  output:
+    good: steel
+    quantity: 1
+    unit: long_ton
+  inputs:
+  - good: bar_iron
+    quantity: 1.05
+    unit: long_ton
+  - good: charcoal
+    quantity: 0.15
+    unit: long_ton
+  - good: coke
+    quantity: 3.0
+    unit: long_ton
+  labour:
+    hours: 120.0
+    skill: skilled
+  capital:
+    description: Cementation furnace + 12-hole Huntsman crucible melting shop
+    cost_d: 480000
+    year: 1780
+  energy:
+    source: manual
+    notes: 'Two-stage Sheffield process: 7-10 day cementation of Swedish Dannemora bar iron in charcoal chests to blister
+      steel, followed by 4-hour melting in clay crucibles packed in high-grade metallurgical coke.'
+  period:
+  - 1770
+  - 1850
+  location_typical:
+  - sheffield
+  type: estimate
+  confidence: medium
+  source: K.C. Barraclough, Steelmaking Before Bessemer, Vol. 1 & 2 (1984); T.S. Ashton, Iron and Steel in the Industrial
+    Revolution (1924), Ch. III
+  notes: Huntsman crucible process consumed ~2.5-3.5 tons coke (~5-7 tons raw coal equivalent) per ton cast steel plus high-purity
+    Swedish bar iron (~£20-£28/ton), making cast steel expensive (~£45-£60/ton) and reserved for cutlery, springs, and tools.
+- id: manufacture_hardware_toys_1785
+  output:
+    good: hardware
+    quantity: 1
+    unit: cwt
+  inputs:
+  - good: bar_iron
+    quantity: 0.9
+    unit: cwt
+  - good: brass
+    quantity: 0.25
+    unit: cwt
+  - good: coal
+    quantity: 1.5
+    unit: cwt
+  labour:
+    hours: 40.0
+    skill: skilled
+  capital:
+    description: Birmingham metal workshop (stamps, fly-presses, dies, smith hearths)
+    cost_d: 24000
+    year: 1785
+  energy:
+    source: manual
+    notes: Predominantly hand-operated fly-presses, drop stamps, and lathes in small workshops (except large integrated manufactories
+      like Boulton Soho).
+  period:
+  - 1770
+  - 1820
+  location_typical:
+  - birmingham
+  - wolverhampton
+  - black_country
+  type: estimate
+  confidence: low
+  source: 'Maxine Berg, The Age of Manufactures, 1700-1820 (1994), Ch. 12; Eric Hopkins, Birmingham: The First Manufacturing
+    Town in the World (1989)'
+  notes: Composite representative recipe for 1 cwt (50.8 kg) of Birmingham mixed hardware/buttons/buckles/locks (~15% scrap/scale
+    loss across bar iron and brass). Labour varies widely from ~12 hrs/cwt for coarse nails to 100+ hrs/cwt for fine gilt
+    buttons.
+- id: forge_cutlery_1785
+  output:
+    good: cutlery
+    quantity: 1
+    unit: gross
+  inputs:
+  - good: steel
+    quantity: 16.0
+    unit: lb
+  - good: bar_iron
+    quantity: 20.0
+    unit: lb
+  - good: coal
+    quantity: 1.2
+    unit: cwt
+  labour:
+    hours: 60.0
+    skill: skilled
+  capital:
+    description: Cutler forging hearth + rented trough on water-powered grinding wheel
+    cost_d: 12000
+    year: 1785
+  energy:
+    source: water
+    notes: Manual forging/hafting combined with water-powered grindstones along the Don, Sheaf, Rivelin, Loxley, and Porter
+      rivers.
+  period:
+  - 1770
+  - 1825
+  location_typical:
+  - sheffield
+  type: estimate
+  confidence: low
+  source: G.I.H. Lloyd, The Cutlery Trades (1913), Ch. IV-VII; David Hey, The Fiery Blades of Hallamshire (1991)
+  notes: Representative recipe for 1 gross (144 pieces, ~15 kg metal) standard table knives (steel blades welded to iron tangs/bolsters,
+    horn/bone/wood hafts omitted). Small master-cutler workshop capital very low (~£30-£60) because grinders rented wheel
+    troughs.
+- id: manufacture_earthenware_1785
+  output:
+    good: earthenware
+    quantity: 1
+    unit: long_ton
+  inputs:
+  - good: potters_clay
+    quantity: 1.4
+    unit: long_ton
+  - good: flint
+    quantity: 0.35
+    unit: long_ton
+  - good: coal
+    quantity: 3.5
+    unit: long_ton
+  labour:
+    hours: 160.0
+    skill: skilled
+  capital:
+    description: Staffordshire potbank (throwing wheels, blungers, 2 bottle ovens)
+    cost_d: 360000
+    year: 1785
+  energy:
+    source: manual
+    notes: Treadle/hand throwing wheels and slip-casting; intense coal-fired biscuit and glost bottle-kilns (typically 3-4
+      tons coal per ton finished ware).
+  period:
+  - 1770
+  - 1820
+  location_typical:
+  - burslem
+  - etruria
+  - staffordshire
+  type: estimate
+  confidence: medium
+  source: Lorna Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971); Neil McKendrick (1970), Economic
+    History Review 23(1); John Thomas, The Rise of the Staffordshire Potteries (1971)
+  notes: Creamware body was ~80% ball/china clay and ~20% calcined ground flint (~1.75t raw body -> 1t packed glazed ware
+    after drying/firing/kiln-waster losses) using ~3-4 tons local Staffordshire coal per ton finished pottery.
+- id: malt_barley_1780
+  output:
+    good: malt
+    quantity: 1
+    unit: quarter
+  inputs:
+  - good: barley
+    quantity: 1.0
+    unit: quarter
+  - good: coke
+    quantity: 0.08
+    unit: long_ton
+  labour:
+    hours: 6.0
+    skill: semi_skilled
+  capital:
+    description: Malthouse (steeping cistern, germinating floor, coke drying kiln)
+    cost_d: 192000
+    year: 1780
+  energy:
+    source: manual
+    notes: Steeping, floor-turning, and slow coke/anthracite kiln-drying to avoid smoky flavour.
+  period:
+  - 1770
+  - 1830
+  location_typical:
+  - ware_hertfordshire
+  - london
+  - east_anglia
+  type: observed
+  confidence: high
+  source: Peter Mathias, The Brewing Industry in England, 1700-1830 (1959), Ch. XII, pp. 420-450
+  notes: 1 Winchester quarter of barley (~400 lb) yielded approximately 1 quarter of finished malt by volume (~336 lb after
+    moisture/rootlet loss, ~16% weight loss).
+- id: brew_porter_london_1785
+  output:
+    good: beer
+    quantity: 1
+    unit: barrel
+  inputs:
+  - good: malt
+    quantity: 0.333
+    unit: quarter
+  - good: hops
+    quantity: 2.5
+    unit: lb
+  - good: coal
+    quantity: 0.05
+    unit: long_ton
+  labour:
+    hours: 1.5
+    skill: semi_skilled
+  capital:
+    description: Large London common porter brewery (coppers, mash tuns, maturing vats, Boulton & Watt rotary engine)
+    cost_d: 12000000
+    year: 1785
+  energy:
+    source: steam
+    notes: Coal-fired brewing coppers; horse mills replaced by Boulton & Watt rotary steam engines for malt grinding and liquor
+      pumping (Whitbread 1785, Thrale/Barclay Perkins 1784-87).
+  period:
+  - 1770
+  - 1815
+  location_typical:
+  - london
+  type: observed
+  confidence: high
+  source: Peter Mathias, The Brewing Industry in England, 1700-1830 (1959), pp. 42, 389-416, Appendix tables (Whitbread and
+    Barclay Perkins brewing books)
+  notes: London porter brewers averaged ~3.0 barrels (36 ale gallons each) per quarter of malt (0.333 qr/barrel) and ~2.2-3.0
+    lb hops per barrel (~7-9 lb hops/qr malt) in 1770-1795. Major London breweries represented £30,000-£100,000+ fixed capital
+    (representative £50,000 = 12,000,000d).
+- id: farm_wheat_1780
+  output:
+    good: wheat
+    quantity: 1
+    unit: quarter
+  inputs: []
+  labour:
+    hours: 22.0
+    skill: unskilled
+  capital:
+    description: Mixed arable farm (ploughs, horses, barn; ~0.4 acre land per net quarter)
+    cost_d: 24000
+    year: 1780
+  energy:
+    source: manual
+    notes: Horse-drawn ploughing and carting; manual sowing, sickle/scythe reaping, and flail threshing.
+  period:
+  - 1770
+  - 1815
+  location_typical:
+  - east_anglia
+  - home_counties
+  - midlands
+  type: estimate
+  confidence: medium
+  source: Mark Overton, Agricultural Revolution in England (Cambridge University Press, 1996), Ch. 3; Arthur Young, A Six
+    Months Tour through the North of England (1770), Vol. III-IV
+  notes: English wheat yields averaged ~2.5-3.0 Winchester quarters/acre gross (~2.25-2.75 net of ~2 bushels/acre seed); ~55-65
+    man-hours/acre -> ~20-25 labour-hours per net quarter.
+- id: mill_wheat_flour_1780
+  output:
+    good: wheat_flour
+    quantity: 1
+    unit: sack_280lb
+  inputs:
+  - good: wheat
+    quantity: 0.78
+    unit: quarter
+  labour:
+    hours: 2.0
+    skill: semi_skilled
+  capital:
+    description: Water-powered grist mill (2-4 pairs French burr stones)
+    cost_d: 240000
+    year: 1780
+  energy:
+    source: water
+    notes: Watermill or windmill (Albion Steam Flour Mill, London, pioneered Boulton & Watt steam milling 1786-1791).
+  period:
+  - 1770
+  - 1830
+  location_typical:
+  - london
+  - home_counties
+  - midlands
+  type: observed
+  confidence: high
+  source: Christian Petersen, Bread and the British Economy, c. 1770-1870 (1995), Ch. 2; House of Commons Select Committee
+    on the Assize of Bread (1815)
+  notes: 'Standard household wheaten flour (~75% extraction; remainder bran and pollard sold as animal feed): 0.78 Winchester
+    quarters (~374 lb wheat) yielded 1 statutory sack (280 lb / 127 kg) of flour.'
+- id: bake_bread_london_1780
+  output:
+    good: bread
+    quantity: 80
+    unit: quartern_loaf
+  inputs:
+  - good: wheat_flour
+    quantity: 1.0
+    unit: sack_280lb
+  - good: coal
+    quantity: 0.06
+    unit: long_ton
+  labour:
+    hours: 10.0
+    skill: semi_skilled
+  capital:
+    description: Urban brick bakehouse oven and troughs
+    cost_d: 48000
+    year: 1780
+  energy:
+    source: manual
+    notes: Hand kneading; brick oven heated with faggots/wood or coal.
+  period:
+  - 1770
+  - 1815
+  location_typical:
+  - london
+  - manchester
+  - birmingham
+  - liverpool
+  - sheffield
+  type: observed
+  confidence: high
+  source: Christian Petersen, Bread and the British Economy, c. 1770-1870 (1995), Ch. 3-4; Assize of Bread Act (31 Geo. II
+    c. 29, 1758) & Parliamentary Report on the Assize of Bread (1815)
+  notes: 'Statutory Assize of Bread benchmark: 1 sack (280 lb) of wheaten flour baked into 80 quartern loaves (4 lb 5.5 oz
+    each = 347.5 lb baked bread, water hydration +24%). Bakers statutory allowance in London was ~10s-14s per sack covering
+    yeast, salt, fuel, labour, and profit.'

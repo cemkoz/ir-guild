@@ -82,7 +82,7 @@ public class FirmTests
         var route = snap.Routes.Single(r => r.Firm == P);
         Assert.Equal(500, route.ShippedLastMonth);
         Assert.Contains(snap.Shipments, sh => sh.Firm == P && sh.To == "london");
-        sim.RunTicks(route.LagMonths * Simulation.TicksPerMonth);
+        sim.RunTicks(route.LagDays + Simulation.TicksPerMonth);
         Assert.True(Player(sim).Sales > 0 || sim.Snapshot().Firms.First(f => f.IsPlayer).Sales >= 0);
         Assert.DoesNotContain(sim.Snapshot().Player!.Inventory, i => i.City == "london" && i.Good == "cotton_cloth");
     }
@@ -124,7 +124,7 @@ public class FirmTests
         for (int i = 0; i < 4; i++) sim.Enqueue(new CreateRouteCommand(0, P, "london", "liverpool", "grain", 50_000, true, false));
         sim.RunTicks(60 * Simulation.TicksPerMonth);
         var p = Player(sim);
-        Assert.True(p.Bankrupt || p.Cash >= 0);
+        Assert.True(p.Bankrupt || p.Cash >= -p.CreditLimit);
         if (p.Bankrupt) Assert.Empty(sim.Snapshot().Buildings.Where(b => b.Firm == P));
     }
 

@@ -133,7 +133,7 @@ public sealed record CreateRouteCommand(long Tick, string Firm, string From, str
         if (f is null || f.Bankrupt || !TryIndex(() => data.CityIndex(From), out int a) || !TryIndex(() => data.CityIndex(To), out int b)
             || !TryIndex(() => data.GoodIndex(Good), out int g))
         { Reject(s, f, "unknown firm, city or good."); return; }
-        if (a == b || QuantityPerMonth <= 0 || !data.Paths[a, b].Reachable) { Reject(s, f, "a route needs two connected cities and a positive quantity."); return; }
+        if (a == b || QuantityPerMonth <= 0 || !Systems.Transport.Path(data, s, a, b, g).Reachable) { Reject(s, f, "a route needs two connected cities and a positive quantity."); return; }
         s.Routes.Add(new TradeRoute
         {
             Id = s.NextEntityId++, Firm = f.Index, From = a, To = b, Good = g,

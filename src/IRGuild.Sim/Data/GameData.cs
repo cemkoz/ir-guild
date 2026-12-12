@@ -22,7 +22,6 @@ public sealed class GameData
     /// <summary>Secular supply and demand trends, sorted by id (ADR-004).</summary>
     public IReadOnlyList<Trend> Trends { get; init; } = Array.Empty<Trend>();
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
-    public PathInfo[,] Paths { get; init; } = new PathInfo[0, 0];
 
     public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
 
@@ -91,8 +90,11 @@ public sealed class GameData
             if (g.BasePriceFarthings <= 0) throw new GameDataException($"Good '{g.Id}': basePriceFarthings must be > 0.");
             if (g.HouseholdDemandPer1000PerMonth < 0) throw new GameDataException($"Good '{g.Id}': negative demand.");
             if (g.WeightKgPerUnit <= 0) throw new GameDataException($"Good '{g.Id}': weightKgPerUnit must be > 0.");
+            if (g.FreightClass is not null and not "bulk" and not "merchandise")
+                throw new GameDataException($"Good '{g.Id}': freightClass must be bulk or merchandise.");
             return new Good(i, g.Id, g.Name, g.Unit, Fixed.FromDecimal(g.WeightKgPerUnit / 1000m), g.BasePriceFarthings, g.HouseholdDemandPer1000PerMonth,
-                Fixed.FromDecimal(g.DemandElasticity));
+                Fixed.FromDecimal(g.DemandElasticity))
+            { Bulk = g.FreightClass is null ? g.Category is "raw_material" or "food" : g.FreightClass == "bulk" };
         }).ToList();
 
         var trends = goodsSorted.SelectMany((g, gi) => (g.Trends ?? Array.Empty<TrendFile>()).Select(t => (t, gi)))
@@ -177,18 +179,33 @@ public sealed class GameData
             return i;
         }
 
+        var modes = economy.TransportModes ?? new Dictionary<string, TransportModeFile>();
         var links = linkFiles
             .Select(l =>
             {
                 int a = C(l.From), b = C(l.To);
                 if (a == b) throw new GameDataException($"Link {l.From}->{l.To} is a self-loop.");
-                if (l.LagMonths < 0 || l.CostFarthingsPerTonne < 0 || l.CapacityTonnesPerMonth <= 0)
-                    throw new GameDataException($"Link {l.From}->{l.To}: bad lag, cost or capacity.");
-                return (a: Math2.MinInt(a, b), b: Math2.MaxInt(a, b), l);
+                if (l.Eras is null || l.Eras.Count == 0) throw new GameDataException($"Link {l.From}->{l.To}: needs at least one era.");
+                var eras = l.Eras.OrderBy(e => e.FromYear).Select(e =>
+                {
+                    if (!modes.TryGetValue(e.Mode, out var m)) throw new GameDataException($"Link {l.From}->{l.To}: unknown transport mode '{e.Mode}'.");
+                    if (e.LagDays < 1 || e.Miles <= 0 || e.CapacityTonnesPerMonth <= 0)
+                        throw new GameDataException($"Link {l.From}->{l.To} ({e.FromYear}): bad miles, lag or capacity.");
+                    return new LinkEra(e.FromYear, e.Mode, e.Miles, e.LagDays, e.CapacityTonnesPerMonth,
+                        e.Miles * m.BulkFarthingsPerTonMile + m.TerminalFarthingsPerTonne,
+                        e.Miles * m.MerchandiseFarthingsPerTonMile + m.TerminalFarthingsPerTonne,
+                        Fixed.FromDecimal(m.CongestionPremium), e.Notes);
+                }).ToArray();
+                if (eras.Select(e => e.FromYear).Distinct().Count() != eras.Length)
+                    throw new GameDataException($"Link {l.From}->{l.To}: two eras start in the same year.");
+                return (a: Math2.MinInt(a, b), b: Math2.MaxInt(a, b), eras);
             })
-            .OrderBy(x => x.a).ThenBy(x => x.b).ThenBy(x => x.l.Mode, StringComparer.Ordinal)
-            .Select((x, i) => new Link(i, x.a, x.b, x.l.Mode, x.l.CostFarthingsPerTonne, x.l.LagMonths, x.l.CapacityTonnesPerMonth))
+            .OrderBy(x => x.a).ThenBy(x => x.b)
+            .Select((x, i) => new Link(i, x.a, x.b, x.eras))
             .ToList();
+        for (int i = 1; i < links.Count; i++)
+            if (links[i].CityA == links[i - 1].CityA && links[i].CityB == links[i - 1].CityB)
+                throw new GameDataException("Two links join the same pair of towns; use eras for a change of mode.");
 
         var eco = new Economy(economy.StartYear,
             Fixed.FromDecimal(economy.PriceFlexibility),
@@ -201,6 +218,13 @@ public sealed class GameData
         {
             PriceAdjustmentPerMonth = economy.PriceAdjustmentPerMonth is decimal a ? Fixed.FromDecimal(a) : Fixed.One,
             MarketFeeShare = Fixed.FromDecimal(economy.MarketFeeShare),
+            CongestionThreshold = Fixed.FromDecimal(economy.CongestionThreshold),
+            FamilySpanOfControl = economy.FamilySpanOfControl,
+            ManagerSalaryPerMonthFarthings = economy.ManagerSalaryPerMonthFarthings,
+            AgencyLossPerSpan = Fixed.FromDecimal(economy.AgencyLossPerSpan),
+            AgencyLossCap = Fixed.FromDecimal(economy.AgencyLossCap),
+            CreditCollateralShare = Fixed.FromDecimal(economy.CreditCollateralShare),
+            CreditInterestAnnual = Fixed.FromDecimal(economy.CreditInterestAnnual),
         };
         if (eco.PriceFlexibility == Fixed.One || eco.PriceFlexibility <= Fixed.Zero)
             throw new GameDataException("economy: priceFlexibility must be > 0 and ≠ 1 (the trade-cost integral divides by 1 − η).");
@@ -243,49 +267,8 @@ public sealed class GameData
         return new GameData
         {
             Goods = goods, Cities = cities, Recipes = recipes, Links = links, Economy = eco,
-            BuildingTypes = buildingTypes, Scenario = scenario, Trends = trendList, Paths = ShortestPaths(cities.Count, links),
+            BuildingTypes = buildingTypes, Scenario = scenario, Trends = trendList,
         };
-    }
-
-    /// <summary>Dijkstra from every city; ties broken by lower lag then lower city index (deterministic).</summary>
-    private static PathInfo[,] ShortestPaths(int n, IReadOnlyList<Link> links)
-    {
-        var result = new PathInfo[n, n];
-        for (int src = 0; src < n; src++)
-        {
-            var cost = new long[n];
-            var lag = new int[n];
-            var prev = new int[n];
-            var done = new bool[n];
-            for (int i = 0; i < n; i++) { cost[i] = long.MaxValue; prev[i] = -1; }
-            cost[src] = 0;
-            for (int iter = 0; iter < n; iter++)
-            {
-                int u = -1;
-                for (int i = 0; i < n; i++)
-                    if (!done[i] && cost[i] != long.MaxValue &&
-                        (u < 0 || cost[i] < cost[u] || (cost[i] == cost[u] && lag[i] < lag[u]))) u = i;
-                if (u < 0) break;
-                done[u] = true;
-                foreach (var l in links)
-                {
-                    int v = l.CityA == u ? l.CityB : l.CityB == u ? l.CityA : -1;
-                    if (v < 0 || done[v]) continue;
-                    long nc = cost[u] + l.CostFarthingsPerTonne;
-                    int nl = lag[u] + (l.LagMonths < 1 ? 1 : l.LagMonths);
-                    if (nc < cost[v] || (nc == cost[v] && nl < lag[v])) { cost[v] = nc; lag[v] = nl; prev[v] = u; }
-                }
-            }
-            for (int dst = 0; dst < n; dst++)
-            {
-                if (cost[dst] == long.MaxValue) { result[src, dst] = new PathInfo(false, 0, 0, Array.Empty<int>()); continue; }
-                var hops = new List<int>();
-                for (int v = dst; v >= 0; v = prev[v]) hops.Add(v);
-                hops.Reverse();
-                result[src, dst] = new PathInfo(true, cost[dst], lag[dst], hops.ToArray());
-            }
-        }
-        return result;
     }
 
     private static long Positive(long q, string ctx) =>
@@ -300,7 +283,11 @@ public sealed class GameData
 }
 
 public sealed record Good(int Index, string Id, string Name, string Unit, Fixed WeightTonnes, long BasePriceFarthings,
-    long HouseholdDemandPer1000PerMonth, Fixed DemandElasticity);
+    long HouseholdDemandPer1000PerMonth, Fixed DemandElasticity)
+{
+    /// <summary>Bulk goods (coal, grain, raw materials) travel at the cheaper bulk freight rate (ADR-007).</summary>
+    public bool Bulk { get; init; }
+}
 public readonly record struct GoodQty(int Good, long Quantity);
 /// <summary>
 /// A secular trend: from StartYear to EndYear (inclusive) the good's base supply (hinterland output, background
@@ -324,7 +311,8 @@ public sealed record BuildingType(int Index, string Id, string Name, int Recipe,
     /// <summary>True if this building may stand on a plot of the given kind. No kinds listed means any plot.</summary>
     public bool FitsPlot(string kind) => PlotKinds.Length == 0 || Array.IndexOf(PlotKinds, kind) >= 0;
 }
-public sealed record PathInfo(bool Reachable, long CostFarthingsPerTonne, int LagMonths, int[] Cities);
+/// <summary>Cheapest path between two towns for one freight class, at uncongested rates (ADR-007).</summary>
+public sealed record PathInfo(bool Reachable, long CostFarthingsPerTonne, int LagDays, int[] Cities, int[] Links);
 public sealed record StartOption(string Id, string Name, string Description, long Cash, int HomeCity, (int City, int Type)[] Buildings);
 public sealed record AiFirmSpec(string Id, string Name, long Cash, int HomeCity);
 public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, int BankruptcyMonths,
@@ -335,7 +323,10 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
     public Fixed AiPlotReserveShare { get; init; } = Fixed.Zero;
     public static readonly Scenario Empty = new(Array.Empty<StartOption>(), Array.Empty<AiFirmSpec>(), 6, 3, Fixed.Zero, Fixed.Zero);
 }
-public sealed record Link(int Index, int CityA, int CityB, string Mode, long CostFarthingsPerTonne, int LagMonths, long CapacityTonnesPerMonth);
+public sealed record Link(int Index, int CityA, int CityB, LinkEra[] Eras);
+/// <summary>A link as worked from FromYear: freight per tonne for bulk and merchandise (miles × rate + terminal charges).</summary>
+public sealed record LinkEra(int FromYear, string Mode, long Miles, int LagDays, long CapacityTonnesPerMonth,
+    long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, Fixed CongestionPremium, string? Notes);
 public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceFloorFactor, Fixed PriceCeilingFactor,
     Fixed TraderShareOfStockPerMonth, Fixed MinArbitrageMargin, Fixed BackgroundCostMultiplier, Fixed BidAskSpread)
 {
@@ -343,6 +334,19 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     public Fixed PriceAdjustmentPerMonth { get; init; } = Fixed.One;
     /// <summary>Fee on every market purchase and sale by a firm (brokerage, search, carting), on top of the spread.</summary>
     public Fixed MarketFeeShare { get; init; } = Fixed.Zero;
+    /// <summary>Works and routes a family runs itself (ADR-005). 0 disables management costs. Family managers will raise it.</summary>
+    public int FamilySpanOfControl { get; init; }
+    /// <summary>Salary of a hired manager (works) or agent (route), per establishment beyond the span.</summary>
+    public long ManagerSalaryPerMonthFarthings { get; init; }
+    /// <summary>Output lost at hired-managed establishments per span's worth of them (shirking, pilferage, slow decisions).</summary>
+    public Fixed AgencyLossPerSpan { get; init; } = Fixed.Zero;
+    public Fixed AgencyLossCap { get; init; } = Fixed.Zero;
+    /// <summary>Share of plant (half build cost per level) and stock (local value) that bankers lend against (ADR-006).</summary>
+    public Fixed CreditCollateralShare { get; init; } = Fixed.Zero;
+    /// <summary>Annual interest on overdrafts. Usury Laws capped it at 5% until 1833 (bills) and 1854 (all loans).</summary>
+    public Fixed CreditInterestAnnual { get; init; } = Fixed.Zero;
+    /// <summary>Share of a link's weekly capacity in use above which freight rates rise (congestion premium, ADR-007).</summary>
+    public Fixed CongestionThreshold { get; init; } = Fixed.FromDecimal(0.8m);
 }
 
 public sealed class GameDataException(string message) : Exception(message);

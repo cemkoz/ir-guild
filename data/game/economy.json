@@ -10,5 +10,44 @@
   "bidAskSpread": 0.06,
   "marketDepthMultiplier": 8,
   "priceAdjustmentPerMonth": 0.35,
-  "marketFeeShare": 0.03
+  "marketFeeShare": 0.03,
+  "familySpanOfControl": 4,
+  "managerSalaryPerMonthFarthings": 2880,
+  "agencyLossPerSpan": 0.03,
+  "agencyLossCap": 0.25,
+  "creditCollateralShare": 0.5,
+  "creditInterestAnnual": 0.05,
+  "transportModes": {
+    "road": {
+      "bulkFarthingsPerTonMile": 40,
+      "merchandiseFarthingsPerTonMile": 50,
+      "terminalFarthingsPerTonne": 0,
+      "congestionPremium": 1.0
+    },
+    "canal": {
+      "bulkFarthingsPerTonMile": 8,
+      "merchandiseFarthingsPerTonMile": 12,
+      "terminalFarthingsPerTonne": 240,
+      "congestionPremium": 1.0
+    },
+    "river_canal": {
+      "bulkFarthingsPerTonMile": 7,
+      "merchandiseFarthingsPerTonMile": 10,
+      "terminalFarthingsPerTonne": 240,
+      "congestionPremium": 1.0
+    },
+    "coastal_sea": {
+      "bulkFarthingsPerTonMile": 3,
+      "merchandiseFarthingsPerTonMile": 6,
+      "terminalFarthingsPerTonne": 480,
+      "congestionPremium": 1.0
+    },
+    "rail": {
+      "bulkFarthingsPerTonMile": 5,
+      "merchandiseFarthingsPerTonMile": 10,
+      "terminalFarthingsPerTonne": 192,
+      "congestionPremium": 1.0
+    }
+  },
+  "congestionThreshold": 0.8
 }

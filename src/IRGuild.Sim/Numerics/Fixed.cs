@@ -36,6 +36,7 @@ public readonly struct Fixed : IEquatable<Fixed>, IComparable<Fixed>
 
     /// <summary>Largest integer ≤ value.</summary>
     public long Floor() => Raw >> FracBits;
+    public long Ceiling() => -((-Raw) >> FracBits);
 
     /// <summary>Round half to even toward an integer.</summary>
     public long Round()
