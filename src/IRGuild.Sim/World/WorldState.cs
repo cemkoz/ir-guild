@@ -62,6 +62,19 @@ public sealed class WorldState
     }
     internal PriceCurveCache CurveCache { get; }
 
+    /// <summary>Current era index per link (ADR-007).</summary>
+    public int[] LinkEra { get; }
+    /// <summary>Tonnes moved over each link this week by all carriers and firms; reset at each week start.</summary>
+    public long[] LinkTonnesThisWeek { get; }
+
+    /// <summary>Derived shortest paths for the current eras. Not state: not hashed, rebuilt on demand.</summary>
+    internal sealed class TransportPathCache
+    {
+        public int[]? Eras;
+        public PathInfo[][,]? Paths;
+    }
+    internal TransportPathCache PathCache { get; } = new();
+
     internal void Log(int firm, string message)
     {
         Events.Add(new GameEvent(Tick, firm, message));
@@ -90,6 +103,8 @@ public sealed class WorldState
                 SupplyShock[Ix(c, g)] = Fixed.One;
             }
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
+        LinkEra = new int[data.Links.Count];
+        LinkTonnesThisWeek = new long[data.Links.Count];
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
         AiRng = Rng.ForSubsystem(seed, "ai-firms");
     }
@@ -117,6 +132,8 @@ public sealed class WorldState
         Events = new List<GameEvent>(o.Events);
         NextEntityId = o.NextEntityId;
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
+        LinkEra = (int[])o.LinkEra.Clone();
+        LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();
     }
 
     internal WorldState Clone() => new(this);

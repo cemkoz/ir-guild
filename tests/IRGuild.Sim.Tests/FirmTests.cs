@@ -82,7 +82,7 @@ public class FirmTests
         var route = snap.Routes.Single(r => r.Firm == P);
         Assert.Equal(500, route.ShippedLastMonth);
         Assert.Contains(snap.Shipments, sh => sh.Firm == P && sh.To == "london");
-        sim.RunTicks(route.LagMonths * Simulation.TicksPerMonth);
+        sim.RunTicks(route.LagDays + Simulation.TicksPerMonth);
         Assert.True(Player(sim).Sales > 0 || sim.Snapshot().Firms.First(f => f.IsPlayer).Sales >= 0);
         Assert.DoesNotContain(sim.Snapshot().Player!.Inventory, i => i.City == "london" && i.Good == "cotton_cloth");
     }

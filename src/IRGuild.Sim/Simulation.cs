@@ -58,6 +58,7 @@ public sealed class Simulation
         }
         foreach (var ai in scen.AiFirms.OrderBy(a => a.Id, StringComparer.Ordinal))
             AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, ai.Cash);
+        Transport.UpdateEras(data, State, log: false);
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
@@ -125,11 +126,16 @@ public sealed class Simulation
     {
         long t = State.Tick;
         ApplyDueCommands();
-        if (GameClock.IsMonthStart(t) && State.Month == 0) EconomySystems.Annual(Data, State);
+        if (GameClock.IsMonthStart(t) && State.Month == 0)
+        {
+            EconomySystems.Annual(Data, State);
+            Transport.UpdateEras(Data, State, log: true);
+        }
         EconomySystems.Arrivals(Data, State);
         if (GameClock.IsWeekStart(t))
         {
             int week = GameClock.WeekOfMonth(t);
+            Array.Clear(State.LinkTonnesThisWeek);
             EconomySystems.Endowments(Data, State, week);
             EconomySystems.Industries(Data, State, week);
             FirmSystems.Buildings(Data, State, week);
@@ -161,6 +167,13 @@ public sealed class Simulation
     public string StateHash() => StateHasher.Hash(State);
 
     public WorldSnapshot Snapshot() => WorldSnapshot.From(Data, State);
+
+    /// <summary>Cheapest current path for a good between two towns, with freight per tonne at this week's congestion.</summary>
+    public (PathInfo Path, long CostNowPerTonne) Path(int from, int to, int good)
+    {
+        var p = Transport.Path(Data, State, from, to, good);
+        return (p, Transport.PathCostNow(Data, State, p, Data.Goods[good].Bulk));
+    }
 
     /// <summary>Planning helper for clients: what buying qty now would cost (no state change).</summary>
     public long QuoteBuy(string city, string good, long qty)

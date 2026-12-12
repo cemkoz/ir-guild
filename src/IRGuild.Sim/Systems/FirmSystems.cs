@@ -113,8 +113,14 @@ internal static class FirmSystems
             var f = s.Firms[rt.Firm];
             if (f.Bankrupt) continue;
             long perWeek = GameClock.Slice(rt.QuantityPerMonth, week, GameClock.WeeksPerMonth);
-            var path = data.Paths[rt.From, rt.To];
+            var path = Transport.Path(data, s, rt.From, rt.To, rt.Good);
             if (!path.Reachable) continue;
+            Fixed tonnesPerUnit = data.Goods[rt.Good].WeightTonnes;
+            // The carriers' space is shared with everyone on the way (ADR-007): ship no more than is left this week.
+            if (tonnesPerUnit > Fixed.Zero)
+                perWeek = Math2.MinLong(perWeek, (Fixed.FromInt(Transport.PathRemainingTonnes(data, s, path)) / tonnesPerUnit).Floor());
+            if (perWeek <= 0) continue;
+            long ratePerTonne = Transport.PathCostNow(data, s, path, data.Goods[rt.Good].Bulk);
             int ixFrom = s.Ix(rt.From, rt.Good);
             if (rt.BuyAtOrigin)
             {
@@ -122,8 +128,7 @@ internal static class FirmSystems
                 if (shortfall > 0) Markets.Buy(data, s, f, rt.From, rt.Good, shortfall);
             }
             long qty = Math2.MinLong(perWeek, f.Inventory[ixFrom]);
-            Fixed tonnesPerUnit = data.Goods[rt.Good].WeightTonnes;
-            long CarriageFor(long q) => (tonnesPerUnit * q).MulRound(path.CostFarthingsPerTonne);
+            long CarriageFor(long q) => (tonnesPerUnit * q).MulRound(ratePerTonne);
             long carriage = CarriageFor(qty);
             while (qty > 0 && carriage > Math2.MaxLong(0, f.Spendable))
             {
@@ -133,6 +138,7 @@ internal static class FirmSystems
             if (qty <= 0) continue;
             f.Inventory[ixFrom] -= qty;
             f.Cash -= carriage;
+            Transport.Use(s, path, (tonnesPerUnit * qty).Ceiling());
             if (Management.IsManaged(data, s, rt))
             {
                 // An agent beyond the family's span: salary, and a share of the goods goes astray.
@@ -143,7 +149,7 @@ internal static class FirmSystems
             }
             f.CarriageThisMonth += carriage;
             rt.ShippedThisMonth += qty;
-            s.InTransit.Add(new Shipment(s.Tick + path.LagMonths * (long)GameClock.DaysPerMonth, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)
+            s.InTransit.Add(new Shipment(s.Tick + path.LagDays, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)
                 { FromCity = rt.From, DepartTick = s.Tick });
         }
     }

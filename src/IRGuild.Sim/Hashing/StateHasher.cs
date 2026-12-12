@@ -29,6 +29,8 @@ public static class StateHasher
         foreach (var x in s.DemandTrend) W(x.Raw);
         foreach (var x in s.TrendRate) W(x.Raw);
         foreach (var r in s.TrendRng) U(r.State);
+        foreach (var x in s.LinkEra) W(x);
+        foreach (var x in s.LinkTonnesThisWeek) W(x);
         W(s.InTransit.Count);
         foreach (var sh in s.InTransit)
         {

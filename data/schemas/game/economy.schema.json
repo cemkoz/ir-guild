@@ -67,12 +67,78 @@
       "maximum": 0.5,
       "description": "Fee on firms' market purchases and sales (brokerage, search, carting), on top of the bid-ask spread."
     },
-    "familySpanOfControl": {"type": "integer", "minimum": 0, "description": "Works plus routes a family runs itself; beyond it each needs a hired manager (ADR-005). 0 disables."},
-    "managerSalaryPerMonthFarthings": {"type": "integer", "minimum": 0, "description": "Hired manager or agent salary per establishment beyond the span."},
-    "agencyLossPerSpan": {"type": "number", "minimum": 0, "maximum": 1, "description": "Output share lost at managed establishments per span's worth of them."},
-    "agencyLossCap": {"type": "number", "minimum": 0, "maximum": 1, "description": "Ceiling on the agency loss share."},
-    "creditCollateralShare": {"type": "number", "minimum": 0, "maximum": 1, "description": "Share of plant and stock value bankers lend against as overdraft (ADR-006)."},
-    "creditInterestAnnual": {"type": "number", "minimum": 0, "maximum": 1, "description": "Annual overdraft interest. Usury Laws capped lending at 5% until 1854."}
+    "familySpanOfControl": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Works plus routes a family runs itself; beyond it each needs a hired manager (ADR-005). 0 disables."
+    },
+    "managerSalaryPerMonthFarthings": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Hired manager or agent salary per establishment beyond the span."
+    },
+    "agencyLossPerSpan": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Output share lost at managed establishments per span's worth of them."
+    },
+    "agencyLossCap": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Ceiling on the agency loss share."
+    },
+    "creditCollateralShare": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Share of plant and stock value bankers lend against as overdraft (ADR-006)."
+    },
+    "creditInterestAnnual": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Annual overdraft interest. Usury Laws capped lending at 5% until 1854."
+    },
+    "transportModes": {
+      "type": "object",
+      "description": "Freight by mode (ADR-007): farthings per ton-mile by class, terminal charge per tonne, congestion premium at full use.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "bulkFarthingsPerTonMile": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "merchandiseFarthingsPerTonMile": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "terminalFarthingsPerTonne": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "congestionPremium": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "bulkFarthingsPerTonMile",
+          "merchandiseFarthingsPerTonMile",
+          "terminalFarthingsPerTonne",
+          "congestionPremium"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "congestionThreshold": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1,
+      "description": "Utilisation above which freight rates rise."
+    }
   },
   "required": [
     "startYear",

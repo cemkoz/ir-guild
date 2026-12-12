@@ -52,7 +52,7 @@
       },
       "trends": {
         "type": "array",
-        "description": "Secular supply/demand trends (ADR-004). Yearly rate = meanAnnualGrowth + annualSd·z.",
+        "description": "Secular supply/demand trends (ADR-004). Yearly rate = meanAnnualGrowth + annualSd\u00b7z.",
         "items": {
           "type": "object",
           "additionalProperties": false,
@@ -107,6 +107,13 @@
             }
           }
         }
+      },
+      "freightClass": {
+        "enum": [
+          "bulk",
+          "merchandise"
+        ],
+        "description": "Freight rate class (ADR-007). Default: raw materials and food are bulk."
       }
     },
     "required": [
