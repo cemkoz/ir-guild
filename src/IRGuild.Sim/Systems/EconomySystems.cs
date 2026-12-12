@@ -152,32 +152,34 @@ internal static class EconomySystems
                 for (int g = 0; g < s.GoodCount; g++)
                 {
                     if (!data.Cities[from].HasMarket[g] || !data.Cities[to].HasMarket[g]) continue;
-                    long pFrom = s.PriceFarthings[s.Ix(from, g)];
-                    long pTo = s.PriceFarthings[s.Ix(to, g)];
+                    // Carriers price off stocks (what a trade would actually pay), counting goods already afloat
+                    // to the destination as if landed, so weekly shipments don't overshoot slow posted prices.
+                    long pFrom = Markets.PriceAt(data, s, from, g, s.Stock[s.Ix(from, g)]);
+                    long pTo = Markets.PriceAt(data, s, to, g, s.Stock[s.Ix(to, g)] + incoming[s.Ix(to, g)]);
                     long carriage = data.Goods[g].WeightTonnes.MulRound(link.CostFarthingsPerTonne);
                     long net = pTo - pFrom - carriage;
                     long minNet = data.Economy.MinArbitrageMargin.MulRound(pFrom);
-                    if (net > minNet) candidates.Add((net * 1000 / pTo, g));
+                    if (net > minNet) candidates.Add(((net - minNet) * 1000 / pTo, g));
                 }
                 candidates.Sort((x, y) => x.marginPermille != y.marginPermille
                     ? y.marginPermille.CompareTo(x.marginPermille)
                     : x.good.CompareTo(y.good));
 
                 Fixed capacityTonnes = Fixed.FromInt(GameClock.Slice(link.CapacityTonnesPerMonth, week, GameClock.WeeksPerMonth));
-                foreach (var (marginPermille, g) in candidates)
+                foreach (var (excessPermille, g) in candidates)
                 {
                     if (capacityTonnes <= Fixed.Zero) break;
-                    int ixFrom = s.Ix(from, g);
+                    int ixFrom = s.Ix(from, g), ixTo = s.Ix(to, g);
                     Fixed weight = data.Goods[g].WeightTonnes;
                     long fits = (capacityTonnes / weight).Floor();
-                    // Partial adjustment: volume scales with the net margin as a share of the destination
-                    // price, so small gaps close slowly and large gaps quickly (damps oscillation).
-                    Fixed share = data.Economy.TraderShareOfStockPerMonth * Fixed.Ratio(marginPermille, 1000 * GameClock.WeeksPerMonth);
-                    long qty = Math2.MinLong(share.MulRound(s.Stock[ixFrom]), fits);
-                    // Carriers fill the destination's shortfall against its target stock, no more.
-                    int ixTo = s.Ix(to, g);
-                    long targetTo = s.GrowthFactor(data, to).MulRound(data.Cities[to].TargetStock[g]);
-                    qty = Math2.MinLong(qty, targetTo - s.Stock[ixTo] - incoming[ixTo]);
+                    // Gap-closing volume (ADR-005). With p = p̄(T/S)^η, moving q lowers ln p_to by ≈ ηq/S_to and raises
+                    // ln p_from by ≈ ηq/S_from, so the excess margin x closes at q* = x·H/η, H = S_from·S_to/(S_from+S_to).
+                    // Each week carriers ship TraderShareOfStockPerMonth (now: share of the gap per week) of q*; goods afloat count as landed.
+                    long sFrom = Math2.MaxLong(1, s.Stock[ixFrom]), sTo = Math2.MaxLong(1, s.Stock[ixTo] + incoming[ixTo]);
+                    long harmonic = (long)((Int128)sFrom * sTo / (sFrom + sTo));
+                    Fixed perWeek = data.Economy.TraderShareOfStockPerMonth;
+                    long qStar = (Fixed.Ratio(excessPermille, 1000) / data.Economy.PriceFlexibility).MulRound(harmonic);
+                    long qty = Math2.MinLong(Math2.MinLong(perWeek.MulRound(qStar), fits), s.Stock[ixFrom] / 2);
                     if (qty <= 0) continue;
                     incoming[ixTo] += qty;
                     s.Stock[ixFrom] -= qty;

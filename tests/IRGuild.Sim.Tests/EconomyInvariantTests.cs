@@ -64,3 +64,24 @@ public class EconomyInvariantTests
         Assert.True(big * 50 <= moves, $"{big} of {moves} monthly price moves exceeded 10%");
     }
 }
+
+public class CarrierTests
+{
+    [Fact]
+    public void Carriers_CloseDirectLinkGaps_ToCarriagePlusMargin()
+    {
+        // ADR-005: background carriers size shipments by the price gap, so a canal-linked pair cannot hold a
+        // standing wedge bigger than carriage + the carriers' minimum margin (+ slack for posted-price lag).
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        double margin = (double)sim.Data.Economy.MinArbitrageMargin.ToDecimal();
+        for (int year = 1; year <= 20; year++)
+        {
+            sim.RunTicks(Simulation.TicksPerYear);
+            if (year < 3) continue;
+            var snap = sim.Snapshot();
+            long P(string city) => snap.Cities.Single(c => c.Id == city).Markets.Single(m => m.Good == "raw_cotton").PriceFarthings;
+            double ratio = (double)P("manchester") / P("liverpool");
+            Assert.True(ratio < 1 + margin + 0.08, $"year {year}: Manchester/Liverpool raw cotton {ratio:F3}");
+        }
+    }
+}

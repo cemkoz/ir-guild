@@ -45,6 +45,16 @@ internal static class AiSystem
 
             // 2. Expand into the best-returning project it can afford with a 25% cash buffer.
             var options = new List<Option>();
+            // A new site beyond the family's span needs a hired manager: salary plus the agency loss (ADR-005).
+            var eco = data.Economy;
+            int sites = Management.Establishments(s, f.Index), load = Management.Load(s, f.Index);
+            bool nextManaged = eco.FamilySpanOfControl > 0 && sites >= eco.FamilySpanOfControl;
+            Fixed nextLoss = Fixed.Zero;
+            if (nextManaged)
+            {
+                nextLoss = eco.AgencyLossPerSpan * Fixed.Ratio(Math2.MaxInt(1, load + 1 - eco.FamilySpanOfControl), eco.FamilySpanOfControl);
+                if (nextLoss > eco.AgencyLossCap) nextLoss = eco.AgencyLossCap;
+            }
             for (int c = 0; c < s.CityCount; c++)
                 for (int t = 0; t < data.BuildingTypes.Count; t++)
                 {
@@ -53,6 +63,8 @@ internal static class AiSystem
                     if (bt.BuildCostFarthings + bt.BuildCostFarthings / 4 > f.Cash) continue;
                     var o = Evaluate(data, s, c, t);
                     if (o is null) continue;
+                    if (nextManaged)
+                        o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - eco.ManagerSalaryPerMonthFarthings - nextLoss.MulRound(Math2.MaxLong(0, o.Value.Revenue)) };
                     long annualPermille = o.Value.MonthlyProfit * 12 * 1000 / bt.BuildCostFarthings;
                     if (annualPermille < data.Scenario.AiMinAnnualReturn.MulRound(1000)) continue;
                     long owned = s.Buildings.Count(b => b.Firm == f.Index && b.City == c && b.Type == t);
@@ -100,7 +112,7 @@ internal static class AiSystem
         }
     }
 
-    private readonly record struct Option(int City, int Type, int SellCity, long MonthlyProfit, long ReturnPermille = 0, long UpgradeId = 0);
+    private readonly record struct Option(int City, int Type, int SellCity, long MonthlyProfit, long ReturnPermille = 0, long UpgradeId = 0, long Revenue = 0);
 
     /// <summary>
     /// Monthly profit of one new building at city c, including the price impact of buying a full month's inputs
@@ -139,6 +151,6 @@ internal static class AiSystem
             if (revenue > bestRevenue) { bestRevenue = revenue; bestCity = d; }
         }
         if (bestCity < 0) return null;
-        return new Option(c, t, bestCity, bestRevenue - cost);
+        return new Option(c, t, bestCity, bestRevenue - cost, Revenue: bestRevenue);
     }
 }

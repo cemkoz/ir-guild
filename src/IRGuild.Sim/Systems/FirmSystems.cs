@@ -24,7 +24,9 @@ internal static class FirmSystems
             if (f.Bankrupt) continue;
             var type = data.BuildingTypes[b.Type];
             var r = data.Recipes[type.Recipe];
-            long wages = GameClock.Slice(type.WagesPerMonthFarthings * b.Level, week, GameClock.WeeksPerMonth);
+            bool managed = Management.IsManaged(data, s, b);
+            long salary = managed ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
+            long wages = GameClock.Slice(type.WagesPerMonthFarthings * b.Level, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;
 
@@ -52,7 +54,13 @@ internal static class FirmSystems
             if (batches > 0)
             {
                 foreach (var i in r.Inputs) f.Inventory[s.Ix(b.City, i.Good)] -= batches * i.Quantity;
-                foreach (var o in r.Outputs) f.Inventory[s.Ix(b.City, o.Good)] += batches * o.Quantity;
+                Fixed loss = managed ? Management.LossShare(data, s, b.Firm) : Fixed.Zero;
+                foreach (var o in r.Outputs)
+                {
+                    long made = batches * o.Quantity;
+                    f.Inventory[s.Ix(b.City, o.Good)] += made - loss.MulRound(made);
+                }
+                if (loss > Fixed.Zero) margin -= (loss * UnitOutputValue(data, s, b.City, r)).Floor();
                 long conv = batches * r.ConversionCostFarthings;
                 f.Cash -= conv;
                 f.ProductionCostsThisMonth += conv;
@@ -60,6 +68,13 @@ internal static class FirmSystems
             b.BatchesThisMonth += batches;
             b.ProfitThisMonth += batches * margin - wages;
         }
+    }
+
+    private static Fixed UnitOutputValue(GameData data, WorldState s, int city, Recipe r)
+    {
+        long v = 0;
+        foreach (var o in r.Outputs) v += o.Quantity * Markets.UnitValue(data, s, city, o.Good);
+        return Fixed.FromInt(v);
     }
 
     /// <summary>
@@ -118,6 +133,14 @@ internal static class FirmSystems
             if (qty <= 0) continue;
             f.Inventory[ixFrom] -= qty;
             f.Cash -= carriage;
+            if (Management.IsManaged(data, s, rt))
+            {
+                // An agent beyond the family's span: salary, and a share of the goods goes astray.
+                long salary = GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth);
+                f.Cash -= salary;
+                f.WagesThisMonth += salary;
+                qty -= Management.LossShare(data, s, rt.Firm).MulRound(qty);
+            }
             f.CarriageThisMonth += carriage;
             rt.ShippedThisMonth += qty;
             s.InTransit.Add(new Shipment(s.Tick + path.LagMonths * (long)GameClock.DaysPerMonth, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)

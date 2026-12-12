@@ -95,7 +95,11 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("bidAskSpread")] decimal BidAskSpread = 0m,
     [property: JsonPropertyName("marketDepthMultiplier")] long MarketDepthMultiplier = 1,
     [property: JsonPropertyName("priceAdjustmentPerMonth")] decimal? PriceAdjustmentPerMonth = null,
-    [property: JsonPropertyName("marketFeeShare")] decimal MarketFeeShare = 0m);
+    [property: JsonPropertyName("marketFeeShare")] decimal MarketFeeShare = 0m,
+    [property: JsonPropertyName("familySpanOfControl")] int FamilySpanOfControl = 0,
+    [property: JsonPropertyName("managerSalaryPerMonthFarthings")] long ManagerSalaryPerMonthFarthings = 0,
+    [property: JsonPropertyName("agencyLossPerSpan")] decimal AgencyLossPerSpan = 0m,
+    [property: JsonPropertyName("agencyLossCap")] decimal AgencyLossCap = 0m);
 
 public sealed record BuildingTypeFile(
     [property: JsonPropertyName("id")] string Id,
