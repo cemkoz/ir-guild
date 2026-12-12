@@ -1,0 +1,248 @@
+[
+ {
+  "id": "grain",
+  "category": "food",
+  "file": "grain.svg",
+  "mvp": true
+ },
+ {
+  "id": "coal",
+  "category": "raw_material",
+  "file": "coal.svg",
+  "mvp": true
+ },
+ {
+  "id": "iron_ore",
+  "category": "raw_material",
+  "file": "iron_ore.svg",
+  "mvp": true
+ },
+ {
+  "id": "pig_iron",
+  "category": "intermediate",
+  "file": "pig_iron.svg",
+  "mvp": true
+ },
+ {
+  "id": "hardware",
+  "category": "consumer",
+  "file": "hardware.svg",
+  "mvp": true
+ },
+ {
+  "id": "cutlery",
+  "category": "consumer",
+  "file": "cutlery.svg",
+  "mvp": true
+ },
+ {
+  "id": "raw_cotton",
+  "category": "raw_material",
+  "file": "raw_cotton.svg",
+  "mvp": true
+ },
+ {
+  "id": "cotton_yarn",
+  "category": "intermediate",
+  "file": "cotton_yarn.svg",
+  "mvp": true
+ },
+ {
+  "id": "cotton_cloth",
+  "category": "consumer",
+  "file": "cotton_cloth.svg",
+  "mvp": true
+ },
+ {
+  "id": "wool",
+  "category": "raw_material",
+  "file": "wool.svg",
+  "mvp": false
+ },
+ {
+  "id": "woollen_cloth",
+  "category": "consumer",
+  "file": "woollen_cloth.svg",
+  "mvp": false
+ },
+ {
+  "id": "flax",
+  "category": "raw_material",
+  "file": "flax.svg",
+  "mvp": false
+ },
+ {
+  "id": "linen",
+  "category": "consumer",
+  "file": "linen.svg",
+  "mvp": false
+ },
+ {
+  "id": "timber",
+  "category": "raw_material",
+  "file": "timber.svg",
+  "mvp": false
+ },
+ {
+  "id": "bricks",
+  "category": "intermediate",
+  "file": "bricks.svg",
+  "mvp": false
+ },
+ {
+  "id": "wrought_iron",
+  "category": "intermediate",
+  "file": "wrought_iron.svg",
+  "mvp": false
+ },
+ {
+  "id": "steel",
+  "category": "intermediate",
+  "file": "steel.svg",
+  "mvp": false
+ },
+ {
+  "id": "machinery",
+  "category": "technology",
+  "file": "machinery.svg",
+  "mvp": false
+ },
+ {
+  "id": "steam_engine",
+  "category": "technology",
+  "file": "steam_engine.svg",
+  "mvp": false
+ },
+ {
+  "id": "rails",
+  "category": "intermediate",
+  "file": "rails.svg",
+  "mvp": false
+ },
+ {
+  "id": "pottery",
+  "category": "consumer",
+  "file": "pottery.svg",
+  "mvp": false
+ },
+ {
+  "id": "beer",
+  "category": "consumer",
+  "file": "beer.svg",
+  "mvp": false
+ },
+ {
+  "id": "malt",
+  "category": "intermediate",
+  "file": "malt.svg",
+  "mvp": false
+ },
+ {
+  "id": "sugar",
+  "category": "luxury",
+  "file": "sugar.svg",
+  "mvp": false
+ },
+ {
+  "id": "tea",
+  "category": "luxury",
+  "file": "tea.svg",
+  "mvp": false
+ },
+ {
+  "id": "tobacco",
+  "category": "luxury",
+  "file": "tobacco.svg",
+  "mvp": false
+ },
+ {
+  "id": "salt",
+  "category": "raw_material",
+  "file": "salt.svg",
+  "mvp": false
+ },
+ {
+  "id": "glass",
+  "category": "consumer",
+  "file": "glass.svg",
+  "mvp": false
+ },
+ {
+  "id": "soda_alkali",
+  "category": "intermediate",
+  "file": "soda_alkali.svg",
+  "mvp": false
+ },
+ {
+  "id": "paper",
+  "category": "intermediate",
+  "file": "paper.svg",
+  "mvp": false
+ },
+ {
+  "id": "newspapers",
+  "category": "consumer",
+  "file": "newspapers.svg",
+  "mvp": false
+ },
+ {
+  "id": "gas",
+  "category": "technology",
+  "file": "gas.svg",
+  "mvp": false
+ },
+ {
+  "id": "telegraph",
+  "category": "technology",
+  "file": "telegraph.svg",
+  "mvp": false
+ },
+ {
+  "id": "bicycle",
+  "category": "technology",
+  "file": "bicycle.svg",
+  "mvp": false
+ },
+ {
+  "id": "motor_car",
+  "category": "technology",
+  "file": "motor_car.svg",
+  "mvp": false
+ },
+ {
+  "id": "telephone",
+  "category": "technology",
+  "file": "telephone.svg",
+  "mvp": false
+ },
+ {
+  "id": "petroleum",
+  "category": "raw_material",
+  "file": "petroleum.svg",
+  "mvp": false
+ },
+ {
+  "id": "rubber",
+  "category": "raw_material",
+  "file": "rubber.svg",
+  "mvp": false
+ },
+ {
+  "id": "jute",
+  "category": "raw_material",
+  "file": "jute.svg",
+  "mvp": false
+ },
+ {
+  "id": "guano",
+  "category": "raw_material",
+  "file": "guano.svg",
+  "mvp": false
+ },
+ {
+  "id": "gold",
+  "category": "luxury",
+  "file": "gold.svg",
+  "mvp": false
+ }
+]

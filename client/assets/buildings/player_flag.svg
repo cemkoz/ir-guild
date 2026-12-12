@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 32" width="24" height="32" stroke-linecap="round" stroke-linejoin="round">
+<line x1="6" y1="31" x2="6" y2="3" stroke="#2B2420" stroke-width="1.8"/>
+<circle cx="6" cy="2.6" r="1.6" fill="#B08D3C" stroke="#2B2420" stroke-width="1"/>
+<polygon points="7,5 22,8 17,12 22,16 7,18" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.2"/>
+<clipPath id="h1"><polygon points="7,13 19,13 22,16 7,18"/></clipPath><path clip-path="url(#h1)" d="M7.0 15.0L9.0 13.0M7.0 17.0L11.0 13.0M8.0 18.0L13.0 13.0M10.0 18.0L15.0 13.0M12.0 18.0L17.0 13.0M14.0 18.0L19.0 13.0M16.0 18.0L21.0 13.0M18.0 18.0L22.0 14.0M20.0 18.0L22.0 16.0" fill="none" stroke="#5A4E44" stroke-width="0.5"/>
+<circle cx="6" cy="31" r="1.2" fill="#2B2420" stroke="#2B2420" stroke-width="0.5"/>
+</svg>

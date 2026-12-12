@@ -25,3 +25,8 @@
 3. Engine: firm entity, build/hire/ship commands, AI firms; fix price stability.
 4. Graphics: Godot 4 .NET client skeleton in `client/` against `CONTRACT.md`.
 5. Playtest: 1,000-seed batch runner + stability report.
+
+## Graphics (2026-12-12, art-direction thread)
+- Art direction v1 + UI style guide: `docs/art/`. Style = "merchant's engraved ledger": ink on paper, hand-tinted washes, no gradients.
+- Asset set in `client/assets/` (see its README): theme `.tres`, palette, fonts, Britain map + layout, 41 goods, 31 buildings, UI icons, dynasty/era art.
+- Open: verify theme/SVG import in Godot; redraw raw_cotton, shipyard, motor_car (reads post-1914); era1/2 chrome thin.
