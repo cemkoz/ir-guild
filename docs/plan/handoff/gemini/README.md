@@ -16,7 +16,7 @@ This is given to a separate model family **on purpose**. Two model families make
 - The design priority is **historical fidelity**. Your data sets the defaults the game is tuned to reproduce.
 
 ## 3. What you deliver
-Nine task packages, defined in [tasks.md](tasks.md):
+Eleven task packages, defined in [tasks.md](tasks.md):
 - **T1:** the Cotton and Civil War dossier with time series. This is the highest priority.
 - **T2:** Phase 1 economic base data: goods, production recipes, prices, wages and transport costs, 1770–1800.
 - **T3:** the technology and invention register, 1760–1914. **T3a** (method lineages with coefficients for the core families, 1770–1850) comes immediately after T2.
