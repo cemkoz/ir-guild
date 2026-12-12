@@ -58,11 +58,30 @@ internal static class AiSystem
                     long owned = s.Buildings.Count(b => b.Firm == f.Index && b.City == c && b.Type == t);
                     options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned) });
                 }
+            // Expanding existing works needs no new plot: the outlet for capital once a town fills up.
+            foreach (var b in s.Buildings.Where(b => b.Firm == f.Index).OrderBy(b => b.Id))
+            {
+                long cost = FirmActions.UpgradeCost(data, b);
+                if (cost + cost / 4 > f.Cash) continue;
+                var o = Evaluate(data, s, b.City, b.Type);
+                if (o is null) continue;
+                long annualPermille = o.Value.MonthlyProfit * 12 * 1000 / cost;
+                if (annualPermille < data.Scenario.AiMinAnnualReturn.MulRound(1000)) continue;
+                if (options.Any(x => x.UpgradeId != 0 && x.City == b.City && x.Type == b.Type)) continue;
+                long owned = s.Buildings.Count(x => x.Firm == f.Index && x.City == b.City && x.Type == b.Type);
+                options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), UpgradeId = b.Id });
+            }
             if (options.Count == 0) continue;
             options.Sort((a, b) => a.ReturnPermille != b.ReturnPermille ? b.ReturnPermille.CompareTo(a.ReturnPermille)
-                : a.City != b.City ? a.City.CompareTo(b.City) : a.Type.CompareTo(b.Type));
+                : a.City != b.City ? a.City.CompareTo(b.City) : a.Type != b.Type ? a.Type.CompareTo(b.Type) : a.UpgradeId.CompareTo(b.UpgradeId));
             var choice = options[(int)(pick % (uint)Math2.MinInt(3, options.Count))];
-            var built = FirmActions.Build(data, s, f, choice.City, choice.Type, out _,
+            Building? built;
+            if (choice.UpgradeId != 0)
+            {
+                built = s.Buildings.First(b => b.Id == choice.UpgradeId);
+                if (!FirmActions.Upgrade(data, s, f, built, out _)) continue;
+            }
+            else built = FirmActions.Build(data, s, f, choice.City, choice.Type, out _,
                 plot: FirmActions.AiPlot(data, s, choice.City, data.BuildingTypes[choice.Type]));
             if (built is null || choice.SellCity == choice.City) continue;
             built.AutoSellOutputs = false;
@@ -81,7 +100,7 @@ internal static class AiSystem
         }
     }
 
-    private readonly record struct Option(int City, int Type, int SellCity, long MonthlyProfit, long ReturnPermille = 0);
+    private readonly record struct Option(int City, int Type, int SellCity, long MonthlyProfit, long ReturnPermille = 0, long UpgradeId = 0);
 
     /// <summary>
     /// Monthly profit of one new building at city c, including the price impact of buying a full month's inputs
