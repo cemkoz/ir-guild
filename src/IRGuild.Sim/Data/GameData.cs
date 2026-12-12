@@ -19,6 +19,8 @@ public sealed class GameData
     public required Economy Economy { get; init; }
     public IReadOnlyList<BuildingType> BuildingTypes { get; init; } = Array.Empty<BuildingType>();
     public Scenario Scenario { get; init; } = Scenario.Empty;
+    /// <summary>Secular supply and demand trends, sorted by id (ADR-004).</summary>
+    public IReadOnlyList<Trend> Trends { get; init; } = Array.Empty<Trend>();
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
     public PathInfo[,] Paths { get; init; } = new PathInfo[0, 0];
 
@@ -91,6 +93,19 @@ public sealed class GameData
             if (g.WeightKgPerUnit <= 0) throw new GameDataException($"Good '{g.Id}': weightKgPerUnit must be > 0.");
             return new Good(i, g.Id, g.Name, g.Unit, Fixed.FromDecimal(g.WeightKgPerUnit / 1000m), g.BasePriceFarthings, g.HouseholdDemandPer1000PerMonth,
                 Fixed.FromDecimal(g.DemandElasticity));
+        }).ToList();
+
+        var trends = goodsSorted.SelectMany((g, gi) => (g.Trends ?? Array.Empty<TrendFile>()).Select(t => (t, gi)))
+            .OrderBy(x => x.t.Id, StringComparer.Ordinal).ToList();
+        RequireUnique(trends.Select(x => x.t.Id), "trend");
+        var trendList = trends.Select((x, i) =>
+        {
+            var t = x.t;
+            if (t.Kind != "supply" && t.Kind != "demand") throw new GameDataException($"Trend '{t.Id}': kind must be supply or demand.");
+            if (t.EndYear < t.StartYear || t.AnnualSd < 0 || t.MeanAnnualGrowth <= -0.5m || t.MeanAnnualGrowth >= 0.5m)
+                throw new GameDataException($"Trend '{t.Id}': bad years, mean or sd.");
+            return new Trend(i, t.Id, t.Name, x.gi, t.Kind == "supply", t.StartYear, t.EndYear,
+                Fixed.FromDecimal(t.MeanAnnualGrowth), Fixed.FromDecimal(t.AnnualSd), t.AnnouncedYear, t.Notes ?? "");
         }).ToList();
 
         var recipesSorted = recipeFiles.OrderBy(r => r.Id, StringComparer.Ordinal).ToList();
@@ -228,7 +243,7 @@ public sealed class GameData
         return new GameData
         {
             Goods = goods, Cities = cities, Recipes = recipes, Links = links, Economy = eco,
-            BuildingTypes = buildingTypes, Scenario = scenario, Paths = ShortestPaths(cities.Count, links),
+            BuildingTypes = buildingTypes, Scenario = scenario, Trends = trendList, Paths = ShortestPaths(cities.Count, links),
         };
     }
 
@@ -287,6 +302,13 @@ public sealed class GameData
 public sealed record Good(int Index, string Id, string Name, string Unit, Fixed WeightTonnes, long BasePriceFarthings,
     long HouseholdDemandPer1000PerMonth, Fixed DemandElasticity);
 public readonly record struct GoodQty(int Good, long Quantity);
+/// <summary>
+/// A secular trend: from StartYear to EndYear (inclusive) the good's base supply (hinterland output, background
+/// industry) or household demand grows each year at Mean + Sd·z, z ~ N(0,1) drawn from the trend's own stream.
+/// AnnouncedYear is when it becomes public knowledge (information investments may reveal it earlier, later).
+/// </summary>
+public sealed record Trend(int Index, string Id, string Name, int Good, bool IsSupply, int StartYear, int EndYear,
+    Fixed MeanAnnualGrowth, Fixed AnnualSd, int AnnouncedYear, string Notes);
 public sealed record Recipe(int Index, string Id, string Name, GoodQty[] Inputs, GoodQty[] Outputs, long ConversionCostFarthings);
 public readonly record struct Endowment(int Good, long BaseOutputPerMonth, Fixed SupplyElasticity, Fixed AnnualShockSd);
 public readonly record struct Industry(int Recipe, long BatchesPerMonth);

@@ -1,4 +1,5 @@
 using IRGuild.Sim.Data;
+using IRGuild.Sim.Numerics;
 using IRGuild.Sim.Systems;
 using IRGuild.Sim.World;
 
@@ -13,7 +14,8 @@ public sealed record WorldSnapshot(
     IReadOnlyList<BuildingSnapshot> Buildings,
     IReadOnlyList<RouteSnapshot> Routes,
     IReadOnlyList<ShipmentSnapshot> Shipments,
-    IReadOnlyList<EventSnapshot> Events)
+    IReadOnlyList<EventSnapshot> Events,
+    IReadOnlyList<TrendSnapshot> Trends)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -82,10 +84,23 @@ public sealed record WorldSnapshot(
 
         var events = s.Events.Select(e => new EventSnapshot(e.Tick, e.Firm < 0 ? null : FirmId(e.Firm), e.Message)).ToList();
 
+        int year = s.Year(data);
+        long Permille(Fixed x) => x.MulRound(1000);
+        var trends = data.Trends.Select(t => new TrendSnapshot(t.Id, t.Name, data.Goods[t.Good].Id, t.IsSupply ? "supply" : "demand",
+            t.StartYear, t.EndYear, Permille(t.MeanAnnualGrowth), Permille(t.AnnualSd), t.AnnouncedYear, year >= t.AnnouncedYear,
+            year >= t.StartYear && year <= t.EndYear, Permille(t.IsSupply ? s.SupplyTrend[t.Good] : s.DemandTrend[t.Good]),
+            Permille(s.TrendRate[t.Index]), t.Notes)).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
-            firms, buildings, routes, shipments, events);
+            firms, buildings, routes, shipments, events, trends);
     }
 }
+
+/// <summary>
+/// A secular trend (ADR-004). Rates are per mille per year; Level is the good's cumulative supply or demand
+/// multiplier (all its trends of that kind) ×1000. Clients should only show trends with Announced = true.
+/// </summary>
+public sealed record TrendSnapshot(string Id, string Name, string Good, string Kind, int StartYear, int EndYear,
+    long MeanPermille, long SdPermille, int AnnouncedYear, bool Announced, bool Active, long LevelPermille, long ThisYearPermille, string Notes);
 
 public sealed record CitySnapshot(string Id, string Name, long Population, IReadOnlyList<MarketSnapshot> Markets,
     IReadOnlyList<PlotSnapshot> Plots);

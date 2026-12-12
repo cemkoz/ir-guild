@@ -16,9 +16,22 @@ internal static class EconomySystems
     private static readonly Fixed ShockFloor = Fixed.FromDecimal(0.2m);
     private static readonly Fixed ShockCeiling = Fixed.FromInt(2);
 
-    /// <summary>January: population growth and new annual supply shocks.</summary>
+    private static readonly Fixed TrendRateLimit = Fixed.FromDecimal(0.4m);
+
+    /// <summary>January: population growth, new annual supply shocks, and this year's step of each secular trend.</summary>
     public static void Annual(GameData data, WorldState s)
     {
+        int year = s.Year(data);
+        foreach (var t in data.Trends)
+        {
+            Fixed z = s.TrendRng[t.Index].NextStandardNormalApprox(); // always one draw per trend per year
+            bool active = year >= t.StartYear && year <= t.EndYear;
+            Fixed rate = active ? Fixed.Clamp(t.MeanAnnualGrowth + t.AnnualSd * z, -TrendRateLimit, TrendRateLimit) : Fixed.Zero;
+            s.TrendRate[t.Index] = rate;
+            if (!active) continue;
+            var levels = t.IsSupply ? s.SupplyTrend : s.DemandTrend;
+            levels[t.Good] = levels[t.Good] * (Fixed.One + rate);
+        }
         for (int c = 0; c < s.CityCount; c++)
         {
             var city = data.Cities[c];
@@ -67,7 +80,7 @@ internal static class EconomySystems
                 int ix = s.Ix(c, e.Good);
                 Fixed relPrice = Fixed.Ratio(s.PriceFarthings[ix], data.Goods[e.Good].BasePriceFarthings);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, e.SupplyElasticity), ResponseFloor, ResponseCeiling);
-                Fixed factor = growth * s.SupplyShock[ix] * response;
+                Fixed factor = growth * s.SupplyShock[ix] * response * s.SupplyTrend[e.Good];
                 s.Stock[ix] += GameClock.Slice(factor.MulRound(e.BaseOutputPerMonth), week, GameClock.WeeksPerMonth);
             }
         }
@@ -88,7 +101,9 @@ internal static class EconomySystems
                 foreach (var i in r.Inputs) margin -= i.Quantity * s.PriceFarthings[s.Ix(c, i.Good)];
                 if (margin <= 0) continue;
 
-                long batches = GameClock.Slice(growth.MulRound(ind.BatchesPerMonth), week, GameClock.WeeksPerMonth);
+                // Secular supply trends of the main output scale background industry too (e.g. mechanised spinning).
+                Fixed trend = s.SupplyTrend[r.Outputs[0].Good];
+                long batches = GameClock.Slice((growth * trend).MulRound(ind.BatchesPerMonth), week, GameClock.WeeksPerMonth);
                 foreach (var i in r.Inputs) batches = Math2.MinLong(batches, s.Stock[s.Ix(c, i.Good)] / i.Quantity);
                 if (batches <= 0) continue;
                 foreach (var i in r.Inputs) s.Stock[s.Ix(c, i.Good)] -= batches * i.Quantity;
@@ -109,7 +124,7 @@ internal static class EconomySystems
                 int ix = s.Ix(c, g);
                 Fixed relPrice = Fixed.Ratio(good.BasePriceFarthings, s.PriceFarthings[ix]);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, good.DemandElasticity), ResponseFloor, ResponseCeiling);
-                long demand = GameClock.Slice(response.MulRound(s.Population[c] * good.HouseholdDemandPer1000PerMonth / 1000), day, GameClock.DaysPerMonth);
+                long demand = GameClock.Slice((response * s.DemandTrend[g]).MulRound(s.Population[c] * good.HouseholdDemandPer1000PerMonth / 1000), day, GameClock.DaysPerMonth);
                 long consumed = Math2.MinLong(demand, s.Stock[ix]);
                 s.Stock[ix] -= consumed;
                 s.UnmetDemandUnits += demand - consumed;
