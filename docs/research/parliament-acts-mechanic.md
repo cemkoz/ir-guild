@@ -188,9 +188,15 @@ Lords and the threat of new peerages in 1832), and on whether arguments matched 
 and frames (Schonhardt-Bailey's analysis of the 1846 debates is a content analysis of exactly such
 frames). The rubric can be seeded from that work.
 
-**Open questions for Cem.** (1) Multiplier range: 0.8–1.3 or wider? (2) Should rival players see each
-other's speeches before the division (a second rebuttal round), or only after? (3) Do all players have
-to join, or can a player abstain to save time (forfeiting influence on the outcome)?
+**Settled (2026-12-12; revisit after playtests).**
+- The multiplier stays at 0.8–1.3.
+- **One rebuttal round:** after speeches are revealed, each player may give one rebuttal. A rebuttal can
+  only contest a claim another player made (code re-checks it against the snapshot; a refuted false claim
+  removes its evidence credit) or address a faction already addressed in this debate. It cannot open new
+  fronts.
+- **Abstaining is allowed:** a player may skip the debate (their pledged efforts still count at M = 1.0).
+  Staying silent on an Act whose effect vector touches the player's interests costs a small amount of
+  standing.
 
 ### 4. Player-proposed Acts
 A player who controls or patronises an MP can introduce a bill from a set of **templates** (a tariff or
