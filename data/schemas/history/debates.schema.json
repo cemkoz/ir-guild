@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/history/debates.schema.json",
+  "title": "IR Guild historical atlas: debates (see docs/plan/handoff/gemini/schemas.md)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "question": {
+        "type": "string"
+      },
+      "positions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "view": {
+              "type": "string"
+            },
+            "proponents": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 3
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "view",
+            "proponents",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 2
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "question",
+      "positions"
+    ],
+    "additionalProperties": false
+  }
+}

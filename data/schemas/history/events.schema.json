@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/history/events.schema.json",
+  "title": "IR Guild historical atlas: events (see docs/plan/handoff/gemini/schemas.md)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "name": {
+        "type": "string"
+      },
+      "start": {
+        "type": [
+          "string",
+          "integer"
+        ]
+      },
+      "end": {
+        "type": [
+          "string",
+          "integer",
+          "null"
+        ]
+      },
+      "category": {
+        "enum": [
+          "war",
+          "law",
+          "economic",
+          "social",
+          "diplomatic"
+        ]
+      },
+      "effects_observed": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "precursors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "british_policy_options_debated": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 3
+        },
+        "minItems": 1
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "start",
+      "category",
+      "sources"
+    ],
+    "additionalProperties": false
+  }
+}

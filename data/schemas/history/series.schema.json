@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/history/series.schema.json",
+  "title": "IR Guild historical atlas: series (see docs/plan/handoff/gemini/schemas.md)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "unit_source": {
+      "type": "string"
+    },
+    "unit_normalised": {
+      "type": "string"
+    },
+    "geography": {
+      "type": "string"
+    },
+    "breakdown": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 1600,
+            "maximum": 1950
+          },
+          "month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Optional, for sub-annual series."
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$",
+            "description": "Optional ISO 8601 date (YYYY-MM-DD or YYYY-MM) of the observation (e.g. issue date of a weekly price list)."
+          },
+          "breakdown": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "value_normalised": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "type": {
+            "enum": [
+              "observed",
+              "estimate",
+              "interpolated"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 3
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "year",
+          "value",
+          "type",
+          "confidence",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "unit_source",
+    "unit_normalised",
+    "observations"
+  ],
+  "additionalProperties": false
+}

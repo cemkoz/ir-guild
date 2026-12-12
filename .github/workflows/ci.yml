@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  data:
+    name: Validate data schemas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install jsonschema pyyaml
+      - run: python3 tools/validate_data.py
+
+  build-test:
+    name: Build, test, 100-year soak (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - run: dotnet build IRGuild.sln -c Release
+      - run: dotnet test IRGuild.sln -c Release --no-build
+      - name: 100-year headless run, twice
+        run: |
+          run() { dotnet run --project src/IRGuild.Sim.Cli -c Release --no-build -- run --seed 42 --years 100 "$@"; }
+          run --metrics metrics.csv | tee run1.txt
+          run --quiet > run2.txt
+          h1=$(grep '^hash=' run1.txt); h2=$(grep '^hash=' run2.txt)
+          [ "$h1" = "$h2" ] || { echo "::error::same-seed runs differ: $h1 vs $h2"; exit 1; }
+          echo "$h1" > hash-${{ matrix.os }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soak-${{ matrix.os }}
+          path: |
+            hash-${{ matrix.os }}.txt
+            metrics.csv
+
+  cross-platform-determinism:
+    name: Same hash on Linux, Windows, macOS
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: soak-*, merge-multiple: false }
+      - run: |
+          cat soak-*/hash-*.txt
+          n=$(cat soak-*/hash-*.txt | sort -u | wc -l)
+          [ "$n" -eq 1 ] || { echo "::error::state hash differs across platforms"; exit 1; }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/checkout@v4
+        with: { path: repo }
+      - name: Price-stability report (informational in Phase 0)
+        run: python3 repo/playtest/tools/price_stability.py soak-ubuntu-latest/metrics.csv >> "$GITHUB_STEP_SUMMARY"
