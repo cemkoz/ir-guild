@@ -1,0 +1,1255 @@
+{
+ "city": "london",
+ "width": 2400,
+ "height": 1600,
+ "plots": [
+  {
+   "id": "fx_church",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1404.0,
+     932.0
+    ],
+    [
+     1516.0,
+     932.0
+    ],
+    [
+     1516.0,
+     988.0
+    ],
+    [
+     1404.0,
+     988.0
+    ]
+   ],
+   "anchor": [
+    1460,
+    982.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/church",
+   "draw_scale": 1.662,
+   "notes": "A City church.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_market_hall",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1329.0,
+     784.0
+    ],
+    [
+     1441.0,
+     784.0
+    ],
+    [
+     1441.0,
+     840.0
+    ],
+    [
+     1329.0,
+     840.0
+    ]
+   ],
+   "anchor": [
+    1385,
+    834.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/market_hall",
+   "draw_scale": 1.662,
+   "notes": "Leadenhall market hall.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_chapel",
+   "kind": "fixture",
+   "polygon": [
+    [
+     814.0,
+     1202.0
+    ],
+    [
+     926.0,
+     1202.0
+    ],
+    [
+     926.0,
+     1258.0
+    ],
+    [
+     814.0,
+     1258.0
+    ]
+   ],
+   "anchor": [
+    870,
+    1252.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/chapel",
+   "draw_scale": 1.662,
+   "notes": "Dissenters' chapel.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_terrace_a",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1728.0,
+     590.0
+    ],
+    [
+     1872.0,
+     590.0
+    ],
+    [
+     1872.0,
+     650.0
+    ],
+    [
+     1728.0,
+     650.0
+    ]
+   ],
+   "anchor": [
+    1800,
+    644.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/terrace_row",
+   "draw_scale": 2.137,
+   "notes": "Spitalfields weavers' houses.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "quay_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     1144.0,
+     1364.0
+    ],
+    [
+     1256.0,
+     1364.0
+    ],
+    [
+     1256.0,
+     1420.0
+    ],
+    [
+     1144.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    1200,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "existing",
+   "building": "warehouse",
+   "draw_scale": 0.875,
+   "notes": "Customs-quay warehouse.",
+   "sim_id": "wharf-1",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "quay_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     1264.0,
+     1364.0
+    ],
+    [
+     1376.0,
+     1364.0
+    ],
+    [
+     1376.0,
+     1420.0
+    ],
+    [
+     1264.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    1320,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Legal quay, by the watergate.",
+   "sim_id": "wharf-2",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "quay_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     1424.0,
+     1364.0
+    ],
+    [
+     1536.0,
+     1364.0
+    ],
+    [
+     1536.0,
+     1420.0
+    ],
+    [
+     1424.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    1480,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Quay, east of the first watergate.",
+   "sim_id": "wharf-3",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "quay_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     1544.0,
+     1364.0
+    ],
+    [
+     1656.0,
+     1364.0
+    ],
+    [
+     1656.0,
+     1420.0
+    ],
+    [
+     1544.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    1600,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Quay beside the Pool.",
+   "sim_id": "wharf-4",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "quay_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     1704.0,
+     1364.0
+    ],
+    [
+     1816.0,
+     1364.0
+    ],
+    [
+     1816.0,
+     1420.0
+    ],
+    [
+     1704.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    1760,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Quay, east of the second watergate.",
+   "sim_id": "wharf-5",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "quay_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     1824.0,
+     1364.0
+    ],
+    [
+     1936.0,
+     1364.0
+    ],
+    [
+     1936.0,
+     1420.0
+    ],
+    [
+     1824.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    1880,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "existing",
+   "building": "warehouse",
+   "draw_scale": 0.875,
+   "notes": "Wharf below the fortress.",
+   "sim_id": "wharf-6",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "shore_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     114.0,
+     1364.0
+    ],
+    [
+     226.0,
+     1364.0
+    ],
+    [
+     226.0,
+     1420.0
+    ],
+    [
+     114.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    170,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Riverside yard, upper river.",
+   "sim_id": "riverside-1",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "shore_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     269.0,
+     1364.0
+    ],
+    [
+     381.0,
+     1364.0
+    ],
+    [
+     381.0,
+     1420.0
+    ],
+    [
+     269.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    325,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Brewhouse and cooperage ground.",
+   "sim_id": "riverside-2",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "shore_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     424.0,
+     1364.0
+    ],
+    [
+     536.0,
+     1364.0
+    ],
+    [
+     536.0,
+     1420.0
+    ],
+    [
+     424.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    480,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Riverside yard.",
+   "sim_id": "riverside-3",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "shore_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     579.0,
+     1364.0
+    ],
+    [
+     691.0,
+     1364.0
+    ],
+    [
+     691.0,
+     1420.0
+    ],
+    [
+     579.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    635,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "waterside",
+   "initial_state": "existing",
+   "building": "brewery",
+   "draw_scale": 0.875,
+   "notes": "Old riverside brewery.",
+   "sim_id": "riverside-4",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "shore_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     734.0,
+     1364.0
+    ],
+    [
+     846.0,
+     1364.0
+    ],
+    [
+     846.0,
+     1420.0
+    ],
+    [
+     734.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    790,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Dyers' stairs.",
+   "sim_id": "riverside-5",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "shore_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     889.0,
+     1364.0
+    ],
+    [
+     1001.0,
+     1364.0
+    ],
+    [
+     1001.0,
+     1420.0
+    ],
+    [
+     889.0,
+     1420.0
+    ]
+   ],
+   "anchor": [
+    945,
+    1414.0
+   ],
+   "size": "small",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Riverside stairs, upstream of the bridge.",
+   "sim_id": "riverside-6",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "street_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     844.0,
+     1102.0
+    ],
+    [
+     956.0,
+     1102.0
+    ],
+    [
+     956.0,
+     1158.0
+    ],
+    [
+     844.0,
+     1158.0
+    ]
+   ],
+   "anchor": [
+    900,
+    1152.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Back of Thames Street.",
+   "sim_id": "town-1",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     504.0,
+     1132.0
+    ],
+    [
+     616.0,
+     1132.0
+    ],
+    [
+     616.0,
+     1188.0
+    ],
+    [
+     504.0,
+     1188.0
+    ]
+   ],
+   "anchor": [
+    560,
+    1182.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Near the cathedral yard.",
+   "sim_id": "town-2",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     1124.0,
+     1082.0
+    ],
+    [
+     1236.0,
+     1082.0
+    ],
+    [
+     1236.0,
+     1138.0
+    ],
+    [
+     1124.0,
+     1138.0
+    ]
+   ],
+   "anchor": [
+    1180,
+    1132.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "counting_house",
+   "draw_scale": 0.875,
+   "notes": "Merchant's counting house.",
+   "sim_id": "town-3",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     1364.0,
+     1072.0
+    ],
+    [
+     1476.0,
+     1072.0
+    ],
+    [
+     1476.0,
+     1128.0
+    ],
+    [
+     1364.0,
+     1128.0
+    ]
+   ],
+   "anchor": [
+    1420,
+    1122.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Mark Lane frontage.",
+   "sim_id": "town-4",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     1124.0,
+     762.0
+    ],
+    [
+     1236.0,
+     762.0
+    ],
+    [
+     1236.0,
+     818.0
+    ],
+    [
+     1124.0,
+     818.0
+    ]
+   ],
+   "anchor": [
+    1180,
+    812.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "North of Cornhill.",
+   "sim_id": "town-5",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     894.0,
+     732.0
+    ],
+    [
+     1006.0,
+     732.0
+    ],
+    [
+     1006.0,
+     788.0
+    ],
+    [
+     894.0,
+     788.0
+    ]
+   ],
+   "anchor": [
+    950,
+    782.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Near Cheapside.",
+   "sim_id": "town-6",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_7",
+   "kind": "plot",
+   "polygon": [
+    [
+     1656.0,
+     1107.0
+    ],
+    [
+     1768.0,
+     1107.0
+    ],
+    [
+     1768.0,
+     1163.0
+    ],
+    [
+     1656.0,
+     1163.0
+    ]
+   ],
+   "anchor": [
+    1712,
+    1157.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Towards the fortress.",
+   "sim_id": "town-7",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_8",
+   "kind": "plot",
+   "polygon": [
+    [
+     1694.0,
+     972.0
+    ],
+    [
+     1806.0,
+     972.0
+    ],
+    [
+     1806.0,
+     1028.0
+    ],
+    [
+     1694.0,
+     1028.0
+    ]
+   ],
+   "anchor": [
+    1750,
+    1022.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Minories lane.",
+   "sim_id": "town-8",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_9",
+   "kind": "plot",
+   "polygon": [
+    [
+     1244.0,
+     592.0
+    ],
+    [
+     1356.0,
+     592.0
+    ],
+    [
+     1356.0,
+     648.0
+    ],
+    [
+     1244.0,
+     648.0
+    ]
+   ],
+   "anchor": [
+    1300,
+    642.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Beyond London Wall.",
+   "sim_id": "town-9",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_10",
+   "kind": "plot",
+   "polygon": [
+    [
+     1694.0,
+     702.0
+    ],
+    [
+     1806.0,
+     702.0
+    ],
+    [
+     1806.0,
+     758.0
+    ],
+    [
+     1694.0,
+     758.0
+    ]
+   ],
+   "anchor": [
+    1750,
+    752.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Aldgate frontage.",
+   "sim_id": "town-10",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_11",
+   "kind": "plot",
+   "polygon": [
+    [
+     894.0,
+     387.0
+    ],
+    [
+     1006.0,
+     387.0
+    ],
+    [
+     1006.0,
+     443.0
+    ],
+    [
+     894.0,
+     443.0
+    ]
+   ],
+   "anchor": [
+    950,
+    437.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Old Street workshops.",
+   "sim_id": "town-11",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_12",
+   "kind": "plot",
+   "polygon": [
+    [
+     274.0,
+     842.0
+    ],
+    [
+     386.0,
+     842.0
+    ],
+    [
+     386.0,
+     898.0
+    ],
+    [
+     274.0,
+     898.0
+    ]
+   ],
+   "anchor": [
+    330,
+    892.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Fleet side, west of the cathedral.",
+   "sim_id": "town-12",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_13",
+   "kind": "plot",
+   "polygon": [
+    [
+     644.0,
+     1132.0
+    ],
+    [
+     756.0,
+     1132.0
+    ],
+    [
+     756.0,
+     1188.0
+    ],
+    [
+     644.0,
+     1188.0
+    ]
+   ],
+   "anchor": [
+    700,
+    1182.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "unavailable",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Church land; not for sale.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "edge_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     210.0,
+     266.0
+    ],
+    [
+     390.0,
+     266.0
+    ],
+    [
+     390.0,
+     334.0
+    ],
+    [
+     210.0,
+     334.0
+    ]
+   ],
+   "anchor": [
+    300,
+    328.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Fields, Clerkenwell side.",
+   "sim_id": "field-1",
+   "sim_kind": "field"
+  },
+  {
+   "id": "edge_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     1010.0,
+     216.0
+    ],
+    [
+     1190.0,
+     216.0
+    ],
+    [
+     1190.0,
+     284.0
+    ],
+    [
+     1010.0,
+     284.0
+    ]
+   ],
+   "anchor": [
+    1100,
+    278.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Fields beyond Old Street.",
+   "sim_id": "field-2",
+   "sim_kind": "field"
+  },
+  {
+   "id": "edge_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     1360.0,
+     116.0
+    ],
+    [
+     1540.0,
+     116.0
+    ],
+    [
+     1540.0,
+     184.0
+    ],
+    [
+     1360.0,
+     184.0
+    ]
+   ],
+   "anchor": [
+    1450,
+    178.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Fields towards Shoreditch.",
+   "sim_id": "field-3",
+   "sim_kind": "field"
+  },
+  {
+   "id": "edge_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     2028.0,
+     620.0
+    ],
+    [
+     2172.0,
+     620.0
+    ],
+    [
+     2172.0,
+     680.0
+    ],
+    [
+     2028.0,
+     680.0
+    ]
+   ],
+   "anchor": [
+    2100,
+    674.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": "colliery",
+   "draw_scale": 1.125,
+   "notes": "Brick-field and clay pit.",
+   "sim_id": "pithead-1",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     2158.0,
+     240.0
+    ],
+    [
+     2302.0,
+     240.0
+    ],
+    [
+     2302.0,
+     300.0
+    ],
+    [
+     2158.0,
+     300.0
+    ]
+   ],
+   "anchor": [
+    2230,
+    294.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Brick-field, Spitalfields edge.",
+   "sim_id": "pithead-2",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     2178.0,
+     1020.0
+    ],
+    [
+     2322.0,
+     1020.0
+    ],
+    [
+     2322.0,
+     1080.0
+    ],
+    [
+     2178.0,
+     1080.0
+    ]
+   ],
+   "anchor": [
+    2250,
+    1074.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Market-garden fields.",
+   "sim_id": "field-4",
+   "sim_kind": "field"
+  }
+ ],
+ "props": [
+  {
+   "asset": "filler/cart",
+   "x": 1250,
+   "y": 870,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 1320,
+   "y": 848,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 1450,
+   "y": 848,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/cart",
+   "x": 1180,
+   "y": 1285,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/cart",
+   "x": 1750,
+   "y": 1288,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 1330,
+   "y": 738,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 2200,
+   "y": 700,
+   "s": 1.2
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1300,
+   "y": 250,
+   "s": 1.2
+  }
+ ],
+ "sim_plot_counts": {
+  "field": 4,
+  "pithead": 2,
+  "riverside": 6,
+  "town": 12,
+  "wharf": 6
+ },
+ "notes": "Cropped district of the City, c.1780. Thames along the south edge (south bank beyond the frame; London Bridge leaves the plan at the bottom). Cathedral (plan, west end left) and the fortress precinct are drawn in plan.svg only, as decorative landmarks (no plot). 'pithead' plots here (edge_4, edge_5) are brick-fields / clay pits at the north-east edge, not coal pits."
+}

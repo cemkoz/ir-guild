@@ -1,0 +1,880 @@
+{
+ "city": "liverpool",
+ "width": 2400,
+ "height": 1600,
+ "plots": [
+  {
+   "id": "fx_church",
+   "kind": "fixture",
+   "polygon": [
+    [
+     688.0,
+     538.0
+    ],
+    [
+     832.0,
+     538.0
+    ],
+    [
+     832.0,
+     598.0
+    ],
+    [
+     688.0,
+     598.0
+    ]
+   ],
+   "anchor": [
+    760,
+    592.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/church",
+   "draw_scale": 2.137,
+   "notes": "St Nicholas, the sailors' church near the Strand.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_market_hall",
+   "kind": "fixture",
+   "polygon": [
+    [
+     858.0,
+     690.0
+    ],
+    [
+     1002.0,
+     690.0
+    ],
+    [
+     1002.0,
+     750.0
+    ],
+    [
+     858.0,
+     750.0
+    ]
+   ],
+   "anchor": [
+    930,
+    744.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/market_hall",
+   "draw_scale": 2.137,
+   "notes": "The Exchange and town hall on the market place.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_chapel",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1124.0,
+     992.0
+    ],
+    [
+     1236.0,
+     992.0
+    ],
+    [
+     1236.0,
+     1048.0
+    ],
+    [
+     1124.0,
+     1048.0
+    ]
+   ],
+   "anchor": [
+    1180,
+    1042.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/chapel",
+   "draw_scale": 1.662,
+   "notes": "Dissenters' chapel.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_terrace_a",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1328.0,
+     610.0
+    ],
+    [
+     1472.0,
+     610.0
+    ],
+    [
+     1472.0,
+     670.0
+    ],
+    [
+     1328.0,
+     670.0
+    ]
+   ],
+   "anchor": [
+    1400,
+    664.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/terrace_row",
+   "draw_scale": 2.137,
+   "notes": "Terraced cottages.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "dock_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     424.0,
+     234.0
+    ],
+    [
+     536.0,
+     234.0
+    ],
+    [
+     536.0,
+     290.0
+    ],
+    [
+     424.0,
+     290.0
+    ]
+   ],
+   "anchor": [
+    480,
+    284.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "North quay of George's Dock; timber and tobacco.",
+   "sim_id": "wharf-1",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "dock_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     634.0,
+     367.0
+    ],
+    [
+     746.0,
+     367.0
+    ],
+    [
+     746.0,
+     423.0
+    ],
+    [
+     634.0,
+     423.0
+    ]
+   ],
+   "anchor": [
+    690,
+    417.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "existing",
+   "building": "warehouse",
+   "draw_scale": 0.875,
+   "notes": "Dock-side warehouse on the east quay of George's Dock.",
+   "sim_id": "wharf-2",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "dock_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     434.0,
+     557.0
+    ],
+    [
+     546.0,
+     557.0
+    ],
+    [
+     546.0,
+     613.0
+    ],
+    [
+     434.0,
+     613.0
+    ]
+   ],
+   "anchor": [
+    490,
+    607.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Quay between George's Dock and the Old Dock.",
+   "sim_id": "wharf-3",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "dock_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     659.0,
+     677.0
+    ],
+    [
+     771.0,
+     677.0
+    ],
+    [
+     771.0,
+     733.0
+    ],
+    [
+     659.0,
+     733.0
+    ]
+   ],
+   "anchor": [
+    715,
+    727.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "East quay of the Old Dock, by the Pool.",
+   "sim_id": "wharf-4",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "dock_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     434.0,
+     852.0
+    ],
+    [
+     546.0,
+     852.0
+    ],
+    [
+     546.0,
+     908.0
+    ],
+    [
+     434.0,
+     908.0
+    ]
+   ],
+   "anchor": [
+    490,
+    902.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Quay between the Old Dock and the Salthouse.",
+   "sim_id": "wharf-5",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "dock_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     434.0,
+     1097.0
+    ],
+    [
+     546.0,
+     1097.0
+    ],
+    [
+     546.0,
+     1153.0
+    ],
+    [
+     434.0,
+     1153.0
+    ]
+   ],
+   "anchor": [
+    490,
+    1147.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "existing",
+   "building": "warehouse",
+   "draw_scale": 0.875,
+   "notes": "Sugar house warehouse on the south quay of the Salthouse Dock.",
+   "sim_id": "wharf-6",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "shore_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     300.0,
+     120.0
+    ],
+    [
+     444.0,
+     120.0
+    ],
+    [
+     444.0,
+     180.0
+    ],
+    [
+     300.0,
+     180.0
+    ]
+   ],
+   "anchor": [
+    372,
+    174.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Mersey shore north of the docks; shipbuilders' slips.",
+   "sim_id": "riverside-1",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "shore_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     300.0,
+     1350.0
+    ],
+    [
+     444.0,
+     1350.0
+    ],
+    [
+     444.0,
+     1410.0
+    ],
+    [
+     300.0,
+     1410.0
+    ]
+   ],
+   "anchor": [
+    372,
+    1404.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Toxteth shore, south of the docks; yards and a ropery.",
+   "sim_id": "riverside-2",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "street_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     1234.0,
+     532.0
+    ],
+    [
+     1346.0,
+     532.0
+    ],
+    [
+     1346.0,
+     588.0
+    ],
+    [
+     1234.0,
+     588.0
+    ]
+   ],
+   "anchor": [
+    1290,
+    582.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Dale Street frontage, merchants' counting rooms.",
+   "sim_id": "town-1",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     1308.0,
+     200.0
+    ],
+    [
+     1452.0,
+     200.0
+    ],
+    [
+     1452.0,
+     260.0
+    ],
+    [
+     1308.0,
+     260.0
+    ]
+   ],
+   "anchor": [
+    1380,
+    254.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Dale Street, north side.",
+   "sim_id": "town-2",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     1408.0,
+     1110.0
+    ],
+    [
+     1552.0,
+     1110.0
+    ],
+    [
+     1552.0,
+     1170.0
+    ],
+    [
+     1408.0,
+     1170.0
+    ]
+   ],
+   "anchor": [
+    1480,
+    1164.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Prescot road frontage.",
+   "sim_id": "town-3",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     668.0,
+     980.0
+    ],
+    [
+     812.0,
+     980.0
+    ],
+    [
+     812.0,
+     1040.0
+    ],
+    [
+     668.0,
+     1040.0
+    ]
+   ],
+   "anchor": [
+    740,
+    1034.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "counting_house",
+   "draw_scale": 1.125,
+   "notes": "Merchant's counting house, Castle Street.",
+   "sim_id": "town-4",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     1028.0,
+     1260.0
+    ],
+    [
+     1172.0,
+     1260.0
+    ],
+    [
+     1172.0,
+     1320.0
+    ],
+    [
+     1028.0,
+     1320.0
+    ]
+   ],
+   "anchor": [
+    1100,
+    1314.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Hanover Street, behind the ropewalks.",
+   "sim_id": "town-5",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     1328.0,
+     450.0
+    ],
+    [
+     1472.0,
+     450.0
+    ],
+    [
+     1472.0,
+     510.0
+    ],
+    [
+     1328.0,
+     510.0
+    ]
+   ],
+   "anchor": [
+    1400,
+    504.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Backland near Scotland Road.",
+   "sim_id": "town-6",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_7",
+   "kind": "plot",
+   "polygon": [
+    [
+     1678.0,
+     790.0
+    ],
+    [
+     1822.0,
+     790.0
+    ],
+    [
+     1822.0,
+     850.0
+    ],
+    [
+     1678.0,
+     850.0
+    ]
+   ],
+   "anchor": [
+    1750,
+    844.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "unavailable",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Corporation land; not for sale.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "edge_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     1610.0,
+     176.0
+    ],
+    [
+     1790.0,
+     176.0
+    ],
+    [
+     1790.0,
+     244.0
+    ],
+    [
+     1610.0,
+     244.0
+    ]
+   ],
+   "anchor": [
+    1700,
+    238.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Fields north, towards Everton.",
+   "sim_id": "field-1",
+   "sim_kind": "field"
+  },
+  {
+   "id": "edge_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     1410.0,
+     1446.0
+    ],
+    [
+     1590.0,
+     1446.0
+    ],
+    [
+     1590.0,
+     1514.0
+    ],
+    [
+     1410.0,
+     1514.0
+    ]
+   ],
+   "anchor": [
+    1500,
+    1508.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "South of the ropewalks.",
+   "sim_id": "field-2",
+   "sim_kind": "field"
+  },
+  {
+   "id": "edge_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     2078.0,
+     1350.0
+    ],
+    [
+     2222.0,
+     1350.0
+    ],
+    [
+     2222.0,
+     1410.0
+    ],
+    [
+     2078.0,
+     1410.0
+    ]
+   ],
+   "anchor": [
+    2150,
+    1404.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Fields beyond the town.",
+   "sim_id": "field-3",
+   "sim_kind": "field"
+  },
+  {
+   "id": "edge_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     2088.0,
+     690.0
+    ],
+    [
+     2232.0,
+     690.0
+    ],
+    [
+     2232.0,
+     750.0
+    ],
+    [
+     2088.0,
+     750.0
+    ]
+   ],
+   "anchor": [
+    2160,
+    744.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": "colliery",
+   "draw_scale": 1.125,
+   "notes": "Coal pit, on the road to Prescot.",
+   "sim_id": "pithead-1",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     2128.0,
+     450.0
+    ],
+    [
+     2272.0,
+     450.0
+    ],
+    [
+     2272.0,
+     510.0
+    ],
+    [
+     2128.0,
+     510.0
+    ]
+   ],
+   "anchor": [
+    2200,
+    504.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Second coal pit, Knotty Ash side.",
+   "sim_id": "pithead-2",
+   "sim_kind": "pithead"
+  }
+ ],
+ "props": [
+  {
+   "asset": "filler/cart",
+   "x": 700,
+   "y": 830,
+   "s": 1.1
+  },
+  {
+   "asset": "filler/cart",
+   "x": 440,
+   "y": 820,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 860,
+   "y": 752,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 1000,
+   "y": 752,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 700,
+   "y": 745,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 660,
+   "y": 748,
+   "s": 0.9
+  },
+  {
+   "asset": "filler/cart",
+   "x": 360,
+   "y": 560,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1500,
+   "y": 1330,
+   "s": 1.2
+  }
+ ],
+ "sim_plot_counts": {
+  "field": 3,
+  "pithead": 2,
+  "riverside": 2,
+  "town": 6,
+  "wharf": 6
+ }
+}
