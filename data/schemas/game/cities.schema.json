@@ -119,6 +119,24 @@
         "type": "integer",
         "minimum": 0,
         "maximum": 1000
+      },
+      "plots": {
+        "type": "object",
+        "description": "Building plots by kind (game-design value, not historical). Ids are '<kind>-<n>'.",
+        "propertyNames": {
+          "enum": [
+            "field",
+            "pithead",
+            "riverside",
+            "town",
+            "wharf"
+          ]
+        },
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        }
       }
     },
     "required": [

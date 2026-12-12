@@ -49,7 +49,7 @@ internal static class AiSystem
                 for (int t = 0; t < data.BuildingTypes.Count; t++)
                 {
                     var bt = data.BuildingTypes[t];
-                    if (!FirmActions.CanBuildAt(data, c, bt)) continue;
+                    if (!FirmActions.CanBuildNow(data, s, c, bt)) continue;
                     if (bt.BuildCostFarthings + bt.BuildCostFarthings / 4 > f.Cash) continue;
                     var o = Evaluate(data, s, c, t);
                     if (o is null) continue;

@@ -22,7 +22,7 @@ long q = sim.QuoteBuy("london", "grain", 100);   // price-impact quote, no state
 - Commands reference entities by **string id**, never by index (indices are an internal detail).
 - Commands name the acting firm (`"player"` for the human; AI firms act internally). Invalid commands
   don't throw: they're rejected with an event ("Cannot do that: …") for that firm.
-- v1 commands: `build {firm, city, buildingType}`, `upgrade_building {firm, buildingId}`, `demolish_building`,
+- v1 commands: `build {firm, city, buildingType, plot?}` (plot id such as `riverside-2`; omitted = first free suitable plot), `upgrade_building {firm, buildingId}`, `demolish_building`,
   `set_building_automation {firm, buildingId, autoBuyInputs, autoSellOutputs}`, `buy`/`sell {firm, city, good, quantity}`,
   `create_route {firm, from, to, good, quantityPerMonth, buyAtOrigin, sellAtDestination}`, `delete_route {firm, routeId}`,
   `adjust_stock` (debug).
@@ -30,9 +30,9 @@ long q = sim.QuoteBuy("london", "grain", 100);   // price-impact quote, no state
 
 ## Snapshot (output)
 `WorldSnapshot { Tick, Year, Month, Cities[], Firms[], Buildings[], Routes[], Shipments[], Events[], … }`
-`CitySnapshot { Id, Name, Population, Markets[] }`, `MarketSnapshot { Good, Stock, PriceFarthings, HasMarket }`,
+`CitySnapshot { Id, Name, Population, Markets[], Plots[] }`, `PlotSnapshot { Id, Kind, Building? }`, `MarketSnapshot { Good, Stock, PriceFarthings, HasMarket }`,
 `FirmSnapshot { Id, Name, IsPlayer, Cash, NetWorth, LastMonthProfit, Sales, Purchases, Wages, …, Inventory[] }`,
-`BuildingSnapshot`, `RouteSnapshot`, `ShipmentSnapshot { From, To, Good, Quantity, Firm, DepartTick, ArrivalTick }`, `EventSnapshot`.
+`BuildingSnapshot` (now carries `Plot`), `RouteSnapshot`, `ShipmentSnapshot { From, To, Good, Quantity, Firm, DepartTick, ArrivalTick }`, `EventSnapshot`.
 Static data (goods, cities with map coordinates, building types, links, paths) is read from `sim.Data`.
 Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) is the client's job.
 

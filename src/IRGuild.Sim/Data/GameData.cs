@@ -9,6 +9,9 @@ namespace IRGuild.Sim.Data;
 /// </summary>
 public sealed class GameData
 {
+    /// <summary>Plot kinds a city can offer: town streets, riverside (water power), wharf (docks), field (farmland and works), pithead.</summary>
+    public static readonly string[] PlotKindNames = { "field", "pithead", "riverside", "town", "wharf" };
+
     public required IReadOnlyList<Good> Goods { get; init; }
     public required IReadOnlyList<City> Cities { get; init; }
     public required IReadOnlyList<Recipe> Recipes { get; init; }
@@ -139,8 +142,16 @@ public sealed class GameData
                     throw new GameDataException($"City '{c.Id}': consumer good '{goods[g].Id}' needs a market.");
             var resources = new bool[goods.Count];
             foreach (var e in endow) resources[e.Good] = true;
+            // Plots: ids "<kind>-<n>", ordered by kind (ordinal) then n, so the order never depends on JSON key order.
+            var plotIds = new List<string>();
+            var plotKinds = new List<string>();
+            foreach (var kind in (c.Plots?.Keys ?? Enumerable.Empty<string>()).OrderBy(k => k, StringComparer.Ordinal))
+            {
+                if (!PlotKindNames.Contains(kind)) throw new GameDataException($"City '{c.Id}': unknown plot kind '{kind}'.");
+                for (int n = 1; n <= c.Plots![kind]; n++) { plotIds.Add($"{kind}-{n}"); plotKinds.Add(kind); }
+            }
             return new City(i, c.Id, c.Name, c.Population1770, Fixed.FromDecimal(c.AnnualPopulationGrowth),
-                initial, target, hasMarket, endow, inds, resources, c.MapX, c.MapY);
+                initial, target, hasMarket, endow, inds, resources, c.MapX, c.MapY, plotIds.ToArray(), plotKinds.ToArray());
         }).ToList();
         int C(string id)
         {
@@ -181,8 +192,11 @@ public sealed class GameData
         {
             if (b.BuildCostFarthings <= 0 || b.WagesPerMonthFarthings < 0 || b.BatchesPerMonth <= 0)
                 throw new GameDataException($"Building type '{b.Id}': bad cost, wages or capacity.");
+            foreach (var k in b.PlotKinds ?? Array.Empty<string>())
+                if (!PlotKindNames.Contains(k)) throw new GameDataException($"Building '{b.Id}': unknown plot kind '{k}'.");
             return new BuildingType(i, b.Id, b.Name, R(b.Recipe), b.BuildCostFarthings, b.WagesPerMonthFarthings,
-                b.BatchesPerMonth, b.RequiresResource is null ? -1 : G(b.RequiresResource));
+                b.BatchesPerMonth, b.RequiresResource is null ? -1 : G(b.RequiresResource),
+                (b.PlotKinds ?? Array.Empty<string>()).OrderBy(k => k, StringComparer.Ordinal).ToArray());
         }).ToList();
         int B(string id)
         {
@@ -271,9 +285,16 @@ public readonly record struct Endowment(int Good, long BaseOutputPerMonth, Fixed
 public readonly record struct Industry(int Recipe, long BatchesPerMonth);
 public sealed record City(int Index, string Id, string Name, long Population1770, Fixed AnnualPopulationGrowth,
     long[] InitialStock, long[] TargetStock, bool[] HasMarket, Endowment[] Endowments, Industry[] Industries,
-    bool[] HasResource, int MapX, int MapY);
+    bool[] HasResource, int MapX, int MapY, string[] PlotIds, string[] PlotKinds)
+{
+    public int PlotIndex(string plotId) => Array.IndexOf(PlotIds, plotId);
+}
 public sealed record BuildingType(int Index, string Id, string Name, int Recipe, long BuildCostFarthings,
-    long WagesPerMonthFarthings, long BatchesPerMonth, int RequiresResource);
+    long WagesPerMonthFarthings, long BatchesPerMonth, int RequiresResource, string[] PlotKinds)
+{
+    /// <summary>True if this building may stand on a plot of the given kind. No kinds listed means any plot.</summary>
+    public bool FitsPlot(string kind) => PlotKinds.Length == 0 || Array.IndexOf(PlotKinds, kind) >= 0;
+}
 public sealed record PathInfo(bool Reachable, long CostFarthingsPerTonne, int LagMonths, int[] Cities);
 public sealed record StartOption(string Id, string Name, string Description, long Cash, int HomeCity, (int City, int Type)[] Buildings);
 public sealed record AiFirmSpec(string Id, string Name, long Cash, int HomeCity);

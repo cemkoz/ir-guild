@@ -26,6 +26,7 @@ public partial class Main : Control
     private string _chartGood = "cotton_cloth";
 
     private MapView _map = null!;
+    private CityView _cityView = null!;
     private TabContainer _tabs = null!;
     private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!;
     private RichTextLabel _log = null!;
@@ -60,6 +61,8 @@ public partial class Main : Control
             }
             if (_args.TryGetValue("advance", out var adv)) for (int i = 0; i < int.Parse(adv, CultureInfo.InvariantCulture); i++) _game!.Advance();
             if (_args.TryGetValue("city", out var city)) SelectCity(city);
+            if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
+            if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
             if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "guide" }.ToList().IndexOf(tab);
         }
         else ShowStartScreen();
@@ -169,7 +172,7 @@ public partial class Main : Control
         AddChild(root);
         root.AddChild(BuildTopBar());
 
-        var split = new HSplitContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
+        var split = new HSplitContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SplitOffset = 240 };
         root.AddChild(split);
 
         var left = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -177,8 +180,17 @@ public partial class Main : Control
         _map = new MapView { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Stop };
         _map.Bind(_game);
         _map.Select(_city);
-        _map.CityClicked += SelectCity;
-        left.AddChild(_map);
+        _map.CityClicked += EnterCity;
+        var stack = new Control { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill, ClipContents = true };
+        _map.SetAnchorsPreset(LayoutPreset.FullRect);
+        stack.AddChild(_map);
+        _cityView = new CityView { Visible = false };
+        _cityView.SetAnchorsPreset(LayoutPreset.FullRect);
+        _cityView.Bind(_game);
+        _cityView.BackRequested += LeaveCity;
+        _cityView.PlotClicked += OnPlotClicked;
+        stack.AddChild(_cityView);
+        left.AddChild(stack);
         var logPanel = new PanelContainer { CustomMinimumSize = new Vector2(0, 150) };
         _log = new RichTextLabel { BbcodeEnabled = true, ScrollFollowing = false, SizeFlagsVertical = SizeFlags.ExpandFill };
         logPanel.AddChild(_log);
@@ -249,6 +261,7 @@ public partial class Main : Control
     public override void _UnhandledInput(InputEvent e)
     {
         if (_game != null && e is InputEventKey { Pressed: true, Keycode: Key.Space }) SetSpeed(_speed == 0 ? 2 : 0);
+        if (_overlay != null && e is InputEventKey { Pressed: true, Keycode: Key.Escape }) { CloseOverlay(); GetViewport().SetInputAsHandled(); }
     }
 
     private void SetSpeed(int s)
@@ -263,6 +276,70 @@ public partial class Main : Control
         _map.Select(id);
         _tabs.CurrentTab = 0;
         Refresh();
+    }
+
+    // ───────────────────────── Town layer ─────────────────────────
+
+    private void EnterCity(string id)
+    {
+        SelectCity(id);
+        _cityView.Open(id);
+        _map.Visible = false;
+        _cityView.Visible = true;
+        _cityView.Modulate = new Color(1, 1, 1, 0);
+        _cityView.Scale = new Vector2(0.94f, 0.94f);
+        _cityView.PivotOffset = _cityView.Size / 2;
+        var tw = CreateTween().SetParallel();
+        tw.TweenProperty(_cityView, "modulate:a", 1f, 0.22);
+        tw.TweenProperty(_cityView, "scale", Vector2.One, 0.22).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+        Refresh();
+    }
+
+    private void LeaveCity()
+    {
+        if (_overlay != null) return;
+        _cityView.Visible = false;
+        _map.Visible = true;
+        Refresh();
+    }
+
+    private void OnPlotClicked(string plotId, BuildingSnapshot? b)
+    {
+        var g = _game!;
+        if (b != null && b.Firm != g.Me) return;
+        var content = Ui.Column(10);
+        var plot = g.CitySnap(_city).Plots.First(p => p.Id == plotId);
+        if (b != null)
+        {
+            content.AddChild(BuildingCard(b, closeAfter: true));
+        }
+        else
+        {
+            content.AddChild(Ui.Heading($"Build on a {CityView.KindName(plot.Kind)} plot in {g.City(_city).Name}"));
+            content.AddChild(Ui.Label("Profit estimates are per month at today's local prices, after wages and your own price impact. Shipping output to a dearer town can pay better.", 13, UiTheme.InkSoft, true));
+            foreach (var bt in g.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)))
+            {
+                var (allowed, est) = g.Sim.EstimateBuilding(_city, bt.Id);
+                bool resourceOk = bt.RequiresResource < 0 || g.City(_city).HasResource[bt.RequiresResource];
+                var row = new HBoxContainer();
+                row.AddThemeConstantOverride("separation", 14);
+                var info = Ui.Column(0);
+                info.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                info.AddChild(Ui.Label(bt.Name, 16));
+                info.AddChild(Ui.Label(RecipeText(bt), 12, UiTheme.InkSoft, true));
+                row.AddChild(info);
+                row.AddChild(resourceOk
+                    ? Ui.Label((est >= 0 ? "+" : "") + Ui.Money(est) + "/mo", 15, Ui.ProfitColor(est))
+                    : Ui.Label("needs local " + g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant(), 13, UiTheme.InkSoft));
+                string id = bt.Id;
+                row.AddChild(Ui.Button("Build " + Ui.Money(bt.BuildCostFarthings), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId)); CloseOverlay(); },
+                    $"Wages {Ui.Money(bt.WagesPerMonthFarthings)}/month. Up to {bt.BatchesPerMonth} batches a month.",
+                    !resourceOk || g.Player.Cash < bt.BuildCostFarthings));
+                content.AddChild(row);
+            }
+        }
+        content.AddChild(Ui.Row(Ui.Button("Close", CloseOverlay, "Esc")));
+        ShowOverlay(content, 720);
     }
 
     // ───────────────────────── Refresh ─────────────────────────
@@ -288,6 +365,7 @@ public partial class Main : Control
         }
         RefreshLog();
         _map.QueueRedraw();
+        _cityView.QueueRedraw();
     }
 
     private void RefreshLog()
@@ -328,19 +406,23 @@ public partial class Main : Control
 
         // Market table.
         _cityBody.AddChild(Ui.Label("Market", 17));
-        var grid = new GridContainer { Columns = 7 };
+        var grid = new GridContainer { Columns = 6 };
         grid.AddThemeConstantOverride("h_separation", 12);
-        foreach (var h in new[] { "Good", "Price", "vs normal", "In market", "Your stock", "", "" })
+        foreach (var h in new[] { "Good", "Price", "vs normal", "Yours here", "", "" })
             grid.AddChild(Ui.Label(h, 13, UiTheme.InkSoft));
         foreach (var m in c.Markets.Where(m => m.HasMarket))
         {
             var good = g.Good(m.Good);
             long mine = g.Holding(_city, m.Good);
-            grid.AddChild(Ui.Label($"{good.Name}", 14));
-            grid.AddChild(Ui.Label($"{Ui.Money(m.PriceFarthings)} /{good.Unit}", 14));
+            var name = Ui.Label(good.Name, 15, null, true);
+            name.CustomMinimumSize = new Vector2(190, 0);
+            grid.AddChild(name);
+            var price = Ui.Label($"{Ui.Money(m.PriceFarthings)} /{good.Unit}", 15);
+            price.MouseFilter = MouseFilterEnum.Pass;
+            price.TooltipText = $"{Ui.Qty(m.Stock)} {good.Unit} on the market here.\nNormal price {Ui.Money(good.BasePriceFarthings)}.";
+            grid.AddChild(price);
             grid.AddChild(Ui.RelPrice(m.PriceFarthings, good.BasePriceFarthings));
-            grid.AddChild(Ui.Label(Ui.Qty(m.Stock), 14));
-            grid.AddChild(Ui.Label(mine > 0 ? Ui.Qty(mine) : "–", 14));
+            grid.AddChild(Ui.Label(mine > 0 ? Ui.Qty(mine) : "–", 15));
             long qBuy = g.Sim.QuoteBuy(_city, m.Good, _tradeSize);
             long qSell = g.Sim.QuoteSell(_city, m.Good, Math.Min(_tradeSize, mine));
             string goodId = m.Good;
@@ -366,28 +448,8 @@ public partial class Main : Control
                 $"{BuildingName(t.Key)}{(t.Count() > 1 ? " ×" + t.Count() : "")}")), 14, firm.IsPlayer ? UiTheme.Gold : UiTheme.Ink, true));
         }
 
-        // Build here.
         _cityBody.AddChild(Ui.Rule());
-        _cityBody.AddChild(Ui.Label("Build here", 17));
-        _cityBody.AddChild(Ui.Label("Estimated profit is per month at today's local prices, after wages. Selling a whole month's output here will push prices down, so shipping to a dearer town often pays better.", 12, UiTheme.InkSoft, true));
-        foreach (var bt in g.Data.BuildingTypes)
-        {
-            var (allowed, est) = g.Sim.EstimateBuilding(_city, bt.Id);
-            var row = new HBoxContainer();
-            row.AddThemeConstantOverride("separation", 10);
-            var info = Ui.Column(0);
-            info.AddChild(Ui.Label(bt.Name, 15));
-            info.AddChild(Ui.Label(RecipeText(bt), 12, UiTheme.InkSoft));
-            row.AddChild(info);
-            row.AddChild(allowed
-                ? Ui.Label((est >= 0 ? "+" : "") + Ui.Money(est) + "/mo", 14, Ui.ProfitColor(est))
-                : Ui.Label("needs local " + g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant(), 12, UiTheme.InkSoft));
-            string id = bt.Id;
-            row.AddChild(Ui.Button("Build " + Ui.Money(bt.BuildCostFarthings), () => g.Do(new BuildCommand(g.Tick, g.Me, _city, id)),
-                $"Wages {Ui.Money(bt.WagesPerMonthFarthings)}/month. Output up to {bt.BatchesPerMonth} batches/month.",
-                !allowed || g.Player.Cash < bt.BuildCostFarthings));
-            _cityBody.AddChild(row);
-        }
+        _cityBody.AddChild(Ui.Label(_cityView.Visible ? "To build, click an empty plot on the town plan." : "To build, open the town: click it on the map.", 14, UiTheme.InkSoft, true));
     }
 
     private string BuildingName(string typeId) => _game!.Data.BuildingTypes[_game.Data.BuildingTypeIndex(typeId)].Name;
@@ -402,6 +464,36 @@ public partial class Main : Control
     }
 
     // ───────────────────────── Firm tab ─────────────────────────
+
+    /// <summary>Controls for one of your works (used in the firm tab and when you click it on the town plan).</summary>
+    private Control BuildingCard(BuildingSnapshot b, bool closeAfter = false)
+    {
+        var g = _game!;
+        var p = g.Player;
+        void Then(IRGuild.Sim.Commands.SimCommand c) { g.Do(c); if (closeAfter) CloseOverlay(); }
+        var box = new PanelContainer();
+        var col = Ui.Column(4);
+        col.AddChild(Ui.Row(
+            Ui.Label($"{BuildingName(b.Type)}, {g.City(b.City).Name}" + (b.Level > 1 ? $" (size {b.Level})" : ""), 15),
+            Ui.Label((b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + "/mo", 14, Ui.ProfitColor(b.ProfitLastMonth))));
+        var status = Ui.Label($"{StatusText(b.Status)} · ran {b.BatchesLastMonth} of {b.CapacityPerMonth} batches", 12,
+            b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad);
+        status.MouseFilter = MouseFilterEnum.Pass;
+        status.TooltipText = "Profit is valued at local prices: output you ship elsewhere may earn more.";
+        col.AddChild(status);
+        long id = b.Id;
+        var buy = new CheckBox { Text = "Buy inputs here", ButtonPressed = b.AutoBuyInputs, TooltipText = "Buy a month's inputs in this town's market, when it pays" };
+        var sell = new CheckBox { Text = "Sell output here", ButtonPressed = b.AutoSellOutputs, TooltipText = "Sell output in this town (stops when the price falls 30%). Untick to ship it with a route." };
+        buy.Toggled += on => g.Do(new SetBuildingAutomationCommand(g.Tick, g.Me, id, on, sell.ButtonPressed));
+        sell.Toggled += on => g.Do(new SetBuildingAutomationCommand(g.Tick, g.Me, id, buy.ButtonPressed, on));
+        col.AddChild(Ui.Row(buy, sell,
+            Ui.Button("Expand " + Ui.Money(b.UpgradeCost), () => Then(new UpgradeBuildingCommand(g.Tick, g.Me, id)),
+                "Adds capacity (and wages) equal to the original works", p.Cash < b.UpgradeCost),
+            Ui.Button("Sell works", () => Then(new DemolishBuildingCommand(g.Tick, g.Me, id)),
+                $"Recovers {g.Data.Scenario.DemolishRefundShare.ToDecimal():P0} of what you put in")));
+        box.AddChild(col);
+        return box;
+    }
 
     private Control BuildFirmHeader() =>
         Ui.Row(Ui.Button("＋ New trade route…", OpenRouteDialog, "Ship goods every month between your warehouses"));
@@ -442,28 +534,7 @@ public partial class Main : Control
         _firmBody.AddChild(Ui.Heading("Your works"));
         var mine = g.Snap.Buildings.Where(b => b.Firm == g.Me).ToList();
         if (mine.Count == 0) _firmBody.AddChild(Ui.Label("None yet. Open a town (click it on the map) and build.", 13, UiTheme.InkSoft, true));
-        foreach (var b in mine)
-        {
-            var box = new PanelContainer();
-            var col = Ui.Column(4);
-            col.AddChild(Ui.Row(
-                Ui.Label($"{BuildingName(b.Type)}, {g.City(b.City).Name}" + (b.Level > 1 ? $" (size {b.Level})" : ""), 15),
-                Ui.Label((b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + "/mo at local prices", 14, Ui.ProfitColor(b.ProfitLastMonth))));
-            col.AddChild(Ui.Label($"{StatusText(b.Status)} · ran {b.BatchesLastMonth} of {b.CapacityPerMonth} batches", 12,
-                b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad));
-            long id = b.Id;
-            var buy = new CheckBox { Text = "Buy inputs here", ButtonPressed = b.AutoBuyInputs, TooltipText = "Buy a month's inputs in this town's market, when it pays" };
-            var sell = new CheckBox { Text = "Sell output here", ButtonPressed = b.AutoSellOutputs, TooltipText = "Sell output in this town (stops when the price falls 30%). Untick to ship it with a route." };
-            buy.Toggled += on => g.Do(new SetBuildingAutomationCommand(g.Tick, g.Me, id, on, sell.ButtonPressed));
-            sell.Toggled += on => g.Do(new SetBuildingAutomationCommand(g.Tick, g.Me, id, buy.ButtonPressed, on));
-            col.AddChild(Ui.Row(buy, sell,
-                Ui.Button("Expand " + Ui.Money(b.UpgradeCost), () => g.Do(new UpgradeBuildingCommand(g.Tick, g.Me, id)),
-                    "Adds capacity (and wages) equal to the original works", p.Cash < b.UpgradeCost),
-                Ui.Button("Sell works", () => g.Do(new DemolishBuildingCommand(g.Tick, g.Me, id)),
-                    $"Recovers {g.Data.Scenario.DemolishRefundShare.ToDecimal():P0} of what you put in")));
-            box.AddChild(col);
-            _firmBody.AddChild(box);
-        }
+        foreach (var b in mine) _firmBody.AddChild(BuildingCard(b));
 
         _firmBody.AddChild(Ui.Rule());
         _firmBody.AddChild(Ui.Heading("Trade routes"));

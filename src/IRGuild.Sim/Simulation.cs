@@ -158,7 +158,7 @@ public sealed class Simulation
     /// Planning helper: monthly profit of one new building of this type in this city, buying a month's inputs
     /// and selling a month's output in the local market at current prices, including its own price impact and
     /// the bid-ask spread. Goods with no local market are valued at their reference price (as if shipped).
-    /// Also returns whether it can be built there.
+    /// Also returns whether it can be built there now (resources and a free suitable plot).
     /// </summary>
     public (bool allowed, long monthlyProfit) EstimateBuilding(string city, string buildingType)
     {
@@ -173,7 +173,7 @@ public sealed class Simulation
         foreach (var o in r.Outputs)
             m += Data.Cities[c].HasMarket[o.Good] ? Markets.SaleRevenue(Data, State, c, o.Good, cap * o.Quantity)
                 : cap * o.Quantity * Data.Goods[o.Good].BasePriceFarthings;
-        return (FirmActions.CanBuildAt(Data, c, bt), m);
+        return (FirmActions.CanBuildNow(Data, State, c, bt), m);
     }
 
     private void ApplyDueCommands()
