@@ -173,7 +173,7 @@ Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 3. **Firm survival and exit:** entry and exit rates where known (Honeyman on Lancashire spinners; Hudson on West Riding wool). Bankruptcy counts by year from the *London Gazette* (Hoppit 1987, *Risk and Failure*, 1700–1800; Duffy; Marriner), especially around 1793, 1797, 1810, 1825–26, 1837–42, 1847, 1857 and 1866.
 4. **Regional price gaps by link, good and decade (1770s, 1800s, 1840s):** cross-reference T9 item 3. Same deliverable; give it the uncertainty band here.
 
-Write series under `data/history/series/` with ids prefixed `moment_` and a `band` in each observation's notes until the schema gains it. Claude research will add a schema field if needed.
+Write series under `data/history/series/` with ids prefixed `moment_`. Each observation gives `low` and `high` (in `unit_normalised`), `band_basis` (`range_of_estimates`, `ci90`, `ci95`, `plus_minus_1se`, `author_range` or `judgement`), and optionally `central` (schemas.md §1). Where estimates disagree, use `range_of_estimates` and name each side in `notes`.
 
 ## T11. Status, peerage and Old Corruption, 1770–1914 (priority 3: after T7; added 2026-12-12)
 
