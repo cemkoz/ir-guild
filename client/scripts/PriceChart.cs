@@ -17,9 +17,9 @@ public partial class PriceChart : Control
         var font = GetThemeDefaultFont();
         DrawRect(new Rect2(Vector2.Zero, Size), new Color("fbf6e8"));
         DrawRect(new Rect2(Vector2.Zero, Size), UiTheme.Rule, false, 1);
-        DrawString(font, new Vector2(10, 20), Title, HorizontalAlignment.Left, -1, 14, UiTheme.Ink);
+        DrawString(font, new Vector2(10, 20), Title, HorizontalAlignment.Left, -1, Ui.Scale(14), UiTheme.Ink);
         var all = Series.SelectMany(s => s.values.Skip(System.Math.Max(0, s.values.Count - Window))).ToList();
-        if (all.Count < 2) { DrawString(font, new Vector2(10, 44), "Not enough history yet: let some months pass.", HorizontalAlignment.Left, -1, 13, UiTheme.InkSoft); return; }
+        if (all.Count < 2) { DrawString(font, new Vector2(10, 44), "Not enough history yet: let some months pass.", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.InkSoft); return; }
         long min = all.Min(), max = all.Max();
         if (max == min) max = min + 1;
         var plot = new Rect2(64, 32, Size.X - 190, Size.Y - 52);
@@ -41,9 +41,9 @@ public partial class PriceChart : Control
                 plot.End.Y - plot.Size.Y * (v - min) / (float)(max - min))).ToArray();
             DrawPolyline(pts, color, 2f, true);
             DrawRect(new Rect2(plot.End.X + 10, legendY - 9, 10, 10), color);
-            DrawString(font, new Vector2(plot.End.X + 24, legendY), label, HorizontalAlignment.Left, -1, 12, UiTheme.Ink);
+            DrawString(font, new Vector2(plot.End.X + 24, legendY), label, HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.Ink);
             legendY += 18;
         }
-        DrawString(font, new Vector2(plot.Position.X, Size.Y - 6), span >= 24 ? $"last {span / 12} years" : $"last {span} months", HorizontalAlignment.Left, -1, 11, UiTheme.InkSoft);
+        DrawString(font, new Vector2(plot.Position.X, Size.Y - 6), span >= 24 ? $"last {span / 12} years" : $"last {span} months", HorizontalAlignment.Left, -1, Ui.Scale(11), UiTheme.InkSoft);
     }
 }

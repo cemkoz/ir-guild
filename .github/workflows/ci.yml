@@ -61,7 +61,8 @@ jobs:
           dotnet-version: |
             8.0.x
             10.0.x
-      - run: dotnet build client/IRGuildClient.csproj
+      - run: dotnet build IRGuildClient.csproj   # from client/ so client/global.json (.NET 10) applies
+        working-directory: client
 
   cross-platform-determinism:
     name: Same hash on Linux, Windows, macOS

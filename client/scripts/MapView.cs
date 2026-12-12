@@ -83,16 +83,32 @@ public partial class MapView : Control
 
     private float CityRadius(long population) => 7f + Mathf.Sqrt(population) / 55f;
 
-    public override void _GuiInput(InputEvent e)
+    private string? _hover;
+
+    private string? CityAt(Vector2 pos)
     {
-        if (_game is null || e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } mb) return;
         string? best = null;
         float bestD = float.MaxValue;
-        foreach (var c in _game.Snap.Cities)
+        foreach (var c in _game!.Snap.Cities)
         {
-            float d = CityPos(c.Id).DistanceTo(mb.Position);
+            float d = CityPos(c.Id).DistanceTo(pos);
             if (d < CityRadius(c.Population) + 18 && d < bestD) { best = c.Id; bestD = d; }
         }
+        return best;
+    }
+
+    public override void _GuiInput(InputEvent e)
+    {
+        if (_game is null) return;
+        if (e is InputEventMouseMotion mm)
+        {
+            var h = CityAt(mm.Position);
+            if (h != _hover) { _hover = h; QueueRedraw(); }
+            MouseDefaultCursorShape = h != null ? CursorShape.PointingHand : CursorShape.Arrow;
+            return;
+        }
+        if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } mb) return;
+        var best = CityAt(mb.Position);
         if (best != null)
         {
             Select(best);
@@ -163,11 +179,11 @@ public partial class MapView : Control
             int mine = snap.Buildings.Count(b => b.City == c.Id && b.Firm == _game.Me);
             int rivals = snap.Buildings.Count(b => b.City == c.Id && b.Firm != _game.Me);
             string name = c.Name;
-            var size = font.GetStringSize(name, HorizontalAlignment.Left, -1, 17);
+            var size = font.GetStringSize(name, HorizontalAlignment.Left, -1, Ui.Scale(17));
             string sub = $"{c.Population / 1000:N0}k people";
             if (mine > 0) sub += $" · {mine} yours";
             if (rivals > 0) sub += $" · {rivals} rival works";
-            var subSize = font.GetStringSize(sub, HorizontalAlignment.Left, -1, 12);
+            var subSize = font.GetStringSize(sub, HorizontalAlignment.Left, -1, Ui.Scale(12));
             int side = LabelSide.TryGetValue(c.Id, out var sd) ? sd : 0;
             Vector2 labelPos, subPos;
             if (side == 2)
@@ -187,8 +203,8 @@ public partial class MapView : Control
                 subPos = side < 0 ? p + new Vector2(-gap - subSize.X, 18) : p + new Vector2(gap, 18);
             }
             DrawRect(new Rect2(labelPos + new Vector2(-4, -size.Y + 4), size + new Vector2(8, 2)), new Color(UiTheme.Parchment, 0.85f));
-            DrawString(font, labelPos, name, HorizontalAlignment.Left, -1, 17, UiTheme.Ink);
-            DrawString(font, subPos, sub, HorizontalAlignment.Left, -1, 12, UiTheme.InkSoft);
+            DrawString(font, labelPos, name, HorizontalAlignment.Left, -1, Ui.Scale(17), UiTheme.Ink);
+            if (c.Id == _hover || c.Id == SelectedCity) DrawString(font, subPos, sub, HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.InkSoft);
         }
 
         // Legend.
@@ -196,13 +212,13 @@ public partial class MapView : Control
         DrawRect(new Rect2(lg - new Vector2(8, 18), new Vector2(250, 96)), new Color(UiTheme.Parchment, 0.9f));
         DrawLine(lg, lg + new Vector2(40, 0), UiTheme.Road, 4f);
         DrawLine(lg, lg + new Vector2(40, 0), Palette.PaperLight, 1.5f);
-        DrawString(font, lg + new Vector2(50, 5), "Turnpike road (dear, slow)", HorizontalAlignment.Left, -1, 13, UiTheme.Ink);
+        DrawString(font, lg + new Vector2(50, 5), "Turnpike road (dear, slow)", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
         DrawLine(lg + new Vector2(0, 20), lg + new Vector2(40, 20), UiTheme.Canal, 3f);
-        DrawString(font, lg + new Vector2(50, 25), "River / canal (cheap)", HorizontalAlignment.Left, -1, 13, UiTheme.Ink);
+        DrawString(font, lg + new Vector2(50, 25), "River / canal (cheap)", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
         DrawDashedLine(lg + new Vector2(0, 40), lg + new Vector2(40, 40), UiTheme.SeaRoute, 2f, 8f);
-        DrawString(font, lg + new Vector2(50, 45), "Coastal shipping", HorizontalAlignment.Left, -1, 13, UiTheme.Ink);
+        DrawString(font, lg + new Vector2(50, 45), "Coastal shipping", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
         DrawCircle(lg + new Vector2(20, 60), 5f, UiTheme.Gold);
-        DrawString(font, lg + new Vector2(50, 65), "Your cargo (grey: rivals)", HorizontalAlignment.Left, -1, 13, UiTheme.Ink);
+        DrawString(font, lg + new Vector2(50, 65), "Your cargo (grey: rivals)", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
     }
 
     private Vector2[] LanePoints(string a, string b)

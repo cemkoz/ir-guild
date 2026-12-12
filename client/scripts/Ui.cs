@@ -11,11 +11,14 @@ public static class Ui
     public static Label Label(string text, int size = 15, Color? color = null, bool wrap = false)
     {
         var l = new Label { Text = text };
-        if (size != 15) l.AddThemeFontSizeOverride("font_size", size);
+        l.AddThemeFontSizeOverride("font_size", Scale(size));
         if (color is { } c) l.AddThemeColorOverride("font_color", c);
         if (wrap) { l.AutowrapMode = TextServer.AutowrapMode.WordSmart; l.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; }
         return l;
     }
+
+    /// <summary>Text sizes in panel code are written at the original 15pt base; this enlarges them by 20% (Cem: larger text).</summary>
+    public static int Scale(int size) => (size * 6 + 2) / 5;
 
     public static Label Heading(string text) => Label(text, 19, UiTheme.Ink);
 

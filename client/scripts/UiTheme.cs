@@ -32,7 +32,7 @@ public static class UiTheme
 
     public static Theme Build()
     {
-        var t = new Theme { DefaultFontSize = 15 };
+        var t = new Theme { DefaultFontSize = 18 };
         var body = ResourceLoader.Exists("res://assets/fonts/LibreCaslonText-Variable.ttf")
             ? GD.Load<FontFile>("res://assets/fonts/LibreCaslonText-Variable.ttf") : null;
         if (body != null) t.DefaultFont = body;

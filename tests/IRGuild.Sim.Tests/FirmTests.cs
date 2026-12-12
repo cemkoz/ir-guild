@@ -160,13 +160,22 @@ public class FirmTests
     }
 
     [Fact]
-    public void MoneyFormat_IsPoundsShillingsPence()
+    public void MoneyFormat_IsDecimalPounds_WithLsdForFlavour()
     {
+        // Decimal pounds for players (Cem, 2026-12-12); £sd kept as FormatLsd.
         Assert.Equal("£1", Money.Format(960));
-        Assert.Equal("£1 0s 1d", Money.Format(964));
-        Assert.Equal("1s 6d", Money.Format(72));
+        Assert.Equal("£1", Money.Format(964));
+        Assert.Equal("£700", Money.Format(700 * 960));
+        Assert.Equal("£1.01", Money.Format(970));
+        Assert.Equal("£0.075", Money.Format(72));
+        Assert.Equal("£0", Money.Format(0));
         Assert.Equal("£2,500", Money.Format(2500 * 960));
-        Assert.Equal("-£3 2s 1d", Money.Format(-(3 * 960 + 2 * 48 + 4)));
+        Assert.Equal("£999.50", Money.Format(999 * 960 + 480));
+        Assert.Equal("-£3.10", Money.Format(-(3 * 960 + 2 * 48 + 4)));
+        Assert.Equal("£1", Money.FormatLsd(960));
+        Assert.Equal("£1 0s 1d", Money.FormatLsd(964));
+        Assert.Equal("1s 6d", Money.FormatLsd(72));
+        Assert.Equal("-£3 2s 1d", Money.FormatLsd(-(3 * 960 + 2 * 48 + 4)));
     }
 }
 
