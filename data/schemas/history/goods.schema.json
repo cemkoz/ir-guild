@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/history/goods.schema.json",
+  "title": "IR Guild historical atlas: goods (see docs/plan/handoff/gemini/schemas.md)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "name": {
+        "type": "string"
+      },
+      "category": {
+        "enum": [
+          "raw_material",
+          "intermediate",
+          "consumer",
+          "capital",
+          "food"
+        ]
+      },
+      "qualities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "first_available": {
+        "type": "integer"
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 3
+        }
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "category",
+      "sources"
+    ],
+    "additionalProperties": false
+  }
+}

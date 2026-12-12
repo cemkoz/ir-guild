@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/game/economy.schema.json",
+  "title": "IR Guild game data: economy",
+  "type": "object",
+  "properties": {
+    "startYear": {
+      "type": "integer",
+      "minimum": 1700,
+      "maximum": 1914
+    },
+    "priceFlexibility": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 3
+    },
+    "priceFloorFactor": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "priceCeilingFactor": {
+      "type": "number",
+      "minimum": 1
+    },
+    "traderShareOfStockPerMonth": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minArbitrageMargin": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "calibration": {
+      "type": "string",
+      "description": "Provenance of the numbers: 'placeholder-phase0', 'tuned', or 'historical:<data/history series id>'.",
+      "pattern": "^(placeholder-phase0|tuned|historical:.+)$"
+    }
+  },
+  "required": [
+    "startYear",
+    "priceFlexibility",
+    "priceFloorFactor",
+    "priceCeilingFactor",
+    "traderShareOfStockPerMonth",
+    "minArbitrageMargin",
+    "calibration"
+  ],
+  "additionalProperties": false
+}

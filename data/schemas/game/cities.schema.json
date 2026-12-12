@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/game/cities.schema.json",
+  "title": "IR Guild game data: cities",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "name": {
+        "type": "string"
+      },
+      "population1770": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "annualPopulationGrowth": {
+        "type": "number",
+        "minimum": -0.05,
+        "maximum": 0.1
+      },
+      "markets": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "good": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "initialStock": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "targetStock": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "good",
+            "initialStock",
+            "targetStock"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "endowments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "good": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "baseOutputPerMonth": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "supplyElasticity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "annualShockSd": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "good",
+            "baseOutputPerMonth",
+            "supplyElasticity",
+            "annualShockSd"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "industries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "recipe": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "batchesPerMonth": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "recipe",
+            "batchesPerMonth"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "calibration": {
+        "type": "string",
+        "description": "Provenance of the numbers: 'placeholder-phase0', 'tuned', or 'historical:<data/history series id>'.",
+        "pattern": "^(placeholder-phase0|tuned|historical:.+)$"
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "population1770",
+      "annualPopulationGrowth",
+      "markets",
+      "endowments",
+      "industries",
+      "calibration"
+    ],
+    "additionalProperties": false
+  }
+}

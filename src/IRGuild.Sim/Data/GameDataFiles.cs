@@ -1,0 +1,76 @@
+using System.Text.Json.Serialization;
+
+namespace IRGuild.Sim.Data;
+
+// Raw file shapes for data/game/*.json. The JSON Schemas in data/schemas/game/ are the
+// authoritative contract; these records mirror them. Money is in farthings (1d = 4 farthings,
+// £1 = 960 farthings). Quantities are whole units of each good's `unit`. Time: 1 tick = 1 month.
+
+public sealed record GoodFile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("category")] string Category,
+    [property: JsonPropertyName("unit")] string Unit,
+    [property: JsonPropertyName("weightKgPerUnit")] decimal WeightKgPerUnit,
+    [property: JsonPropertyName("basePriceFarthings")] long BasePriceFarthings,
+    [property: JsonPropertyName("householdDemandPer1000PerMonth")] long HouseholdDemandPer1000PerMonth,
+    [property: JsonPropertyName("demandElasticity")] decimal DemandElasticity,
+    [property: JsonPropertyName("calibration")] string Calibration,
+    [property: JsonPropertyName("notes")] string? Notes);
+
+public sealed record MarketFile(
+    [property: JsonPropertyName("good")] string Good,
+    [property: JsonPropertyName("initialStock")] long InitialStock,
+    [property: JsonPropertyName("targetStock")] long TargetStock);
+
+public sealed record EndowmentFile(
+    [property: JsonPropertyName("good")] string Good,
+    [property: JsonPropertyName("baseOutputPerMonth")] long BaseOutputPerMonth,
+    [property: JsonPropertyName("supplyElasticity")] decimal SupplyElasticity,
+    [property: JsonPropertyName("annualShockSd")] decimal AnnualShockSd);
+
+public sealed record IndustryFile(
+    [property: JsonPropertyName("recipe")] string Recipe,
+    [property: JsonPropertyName("batchesPerMonth")] long BatchesPerMonth);
+
+public sealed record CityFile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("population1770")] long Population1770,
+    [property: JsonPropertyName("annualPopulationGrowth")] decimal AnnualPopulationGrowth,
+    [property: JsonPropertyName("markets")] IReadOnlyList<MarketFile> Markets,
+    [property: JsonPropertyName("endowments")] IReadOnlyList<EndowmentFile> Endowments,
+    [property: JsonPropertyName("industries")] IReadOnlyList<IndustryFile> Industries,
+    [property: JsonPropertyName("calibration")] string Calibration,
+    [property: JsonPropertyName("notes")] string? Notes);
+
+public sealed record GoodQuantityFile(
+    [property: JsonPropertyName("good")] string Good,
+    [property: JsonPropertyName("quantity")] long Quantity);
+
+public sealed record RecipeFile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("inputs")] IReadOnlyList<GoodQuantityFile> Inputs,
+    [property: JsonPropertyName("outputs")] IReadOnlyList<GoodQuantityFile> Outputs,
+    [property: JsonPropertyName("conversionCostFarthings")] long ConversionCostFarthings,
+    [property: JsonPropertyName("calibration")] string Calibration,
+    [property: JsonPropertyName("notes")] string? Notes);
+
+public sealed record LinkFile(
+    [property: JsonPropertyName("from")] string From,
+    [property: JsonPropertyName("to")] string To,
+    [property: JsonPropertyName("mode")] string Mode,
+    [property: JsonPropertyName("costFarthingsPerTonne")] long CostFarthingsPerTonne,
+    [property: JsonPropertyName("lagMonths")] int LagMonths,
+    [property: JsonPropertyName("capacityTonnesPerMonth")] long CapacityTonnesPerMonth,
+    [property: JsonPropertyName("calibration")] string Calibration);
+
+public sealed record EconomyFile(
+    [property: JsonPropertyName("startYear")] int StartYear,
+    [property: JsonPropertyName("priceFlexibility")] decimal PriceFlexibility,
+    [property: JsonPropertyName("priceFloorFactor")] decimal PriceFloorFactor,
+    [property: JsonPropertyName("priceCeilingFactor")] decimal PriceCeilingFactor,
+    [property: JsonPropertyName("traderShareOfStockPerMonth")] decimal TraderShareOfStockPerMonth,
+    [property: JsonPropertyName("minArbitrageMargin")] decimal MinArbitrageMargin,
+    [property: JsonPropertyName("calibration")] string Calibration);

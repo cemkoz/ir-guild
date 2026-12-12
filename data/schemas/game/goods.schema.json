@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/game/goods.schema.json",
+  "title": "IR Guild game data: goods",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "name": {
+        "type": "string"
+      },
+      "category": {
+        "enum": [
+          "raw_material",
+          "intermediate",
+          "consumer",
+          "capital",
+          "food"
+        ]
+      },
+      "unit": {
+        "type": "string"
+      },
+      "weightKgPerUnit": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "basePriceFarthings": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "householdDemandPer1000PerMonth": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "demandElasticity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 3
+      },
+      "calibration": {
+        "type": "string",
+        "description": "Provenance of the numbers: 'placeholder-phase0', 'tuned', or 'historical:<data/history series id>'.",
+        "pattern": "^(placeholder-phase0|tuned|historical:.+)$"
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "category",
+      "unit",
+      "weightKgPerUnit",
+      "basePriceFarthings",
+      "householdDemandPer1000PerMonth",
+      "demandElasticity",
+      "calibration"
+    ],
+    "additionalProperties": false
+  }
+}

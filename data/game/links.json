@@ -1,0 +1,65 @@
+[
+  {
+    "from": "liverpool",
+    "to": "manchester",
+    "mode": "river_canal",
+    "costFarthingsPerTonne": 220,
+    "lagMonths": 1,
+    "capacityTonnesPerMonth": 3000,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "from": "manchester",
+    "to": "sheffield",
+    "mode": "road",
+    "costFarthingsPerTonne": 1800,
+    "lagMonths": 1,
+    "capacityTonnesPerMonth": 300,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "from": "birmingham",
+    "to": "london",
+    "mode": "road",
+    "costFarthingsPerTonne": 5700,
+    "lagMonths": 1,
+    "capacityTonnesPerMonth": 400,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "from": "birmingham",
+    "to": "liverpool",
+    "mode": "road",
+    "costFarthingsPerTonne": 4500,
+    "lagMonths": 1,
+    "capacityTonnesPerMonth": 300,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "from": "birmingham",
+    "to": "sheffield",
+    "mode": "road",
+    "costFarthingsPerTonne": 3600,
+    "lagMonths": 1,
+    "capacityTonnesPerMonth": 300,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "from": "liverpool",
+    "to": "london",
+    "mode": "coastal_sea",
+    "costFarthingsPerTonne": 900,
+    "lagMonths": 2,
+    "capacityTonnesPerMonth": 2000,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "from": "manchester",
+    "to": "london",
+    "mode": "road",
+    "costFarthingsPerTonne": 9000,
+    "lagMonths": 2,
+    "capacityTonnesPerMonth": 300,
+    "calibration": "placeholder-phase0"
+  }
+]

@@ -1,0 +1,11 @@
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+.idea/
+*.swp
+/artifacts/
+.claude/settings.local.json
+# Godot (client/ arrives in Phase 1)
+.godot/

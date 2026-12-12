@@ -1,0 +1,315 @@
+[
+  {
+    "id": "london",
+    "name": "London",
+    "population1770": 750000,
+    "annualPopulationGrowth": 0.01,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 124500,
+        "targetStock": 124500
+      },
+      {
+        "good": "coal",
+        "initialStock": 75000,
+        "targetStock": 75000
+      },
+      {
+        "good": "hardware",
+        "initialStock": 4500,
+        "targetStock": 4500
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 3000,
+        "targetStock": 3000
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 225000,
+        "targetStock": 225000
+      }
+    ],
+    "endowments": [
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 62250,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 37500,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      }
+    ],
+    "industries": [],
+    "calibration": "placeholder-phase0",
+    "notes": "Coal endowment abstracts sea-coal shipped from the Tyne; Newcastle is not yet a node."
+  },
+  {
+    "id": "manchester",
+    "name": "Manchester",
+    "population1770": 30000,
+    "annualPopulationGrowth": 0.025,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 4980,
+        "targetStock": 4980
+      },
+      {
+        "good": "coal",
+        "initialStock": 3000,
+        "targetStock": 3000
+      },
+      {
+        "good": "hardware",
+        "initialStock": 180,
+        "targetStock": 180
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 120,
+        "targetStock": 120
+      },
+      {
+        "good": "raw_cotton",
+        "initialStock": 96000,
+        "targetStock": 96000
+      },
+      {
+        "good": "cotton_yarn",
+        "initialStock": 160000,
+        "targetStock": 160000
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 329000,
+        "targetStock": 329000
+      }
+    ],
+    "endowments": [
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 2490,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 1600,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      }
+    ],
+    "industries": [
+      {
+        "recipe": "spin_yarn",
+        "batchesPerMonth": 4000
+      },
+      {
+        "recipe": "weave_cloth",
+        "batchesPerMonth": 4000
+      }
+    ],
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "birmingham",
+    "name": "Birmingham",
+    "population1770": 35000,
+    "annualPopulationGrowth": 0.02,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 5810,
+        "targetStock": 5810
+      },
+      {
+        "good": "coal",
+        "initialStock": 7980,
+        "targetStock": 7980
+      },
+      {
+        "good": "iron_ore",
+        "initialStock": 2700,
+        "targetStock": 2700
+      },
+      {
+        "good": "pig_iron",
+        "initialStock": 1340,
+        "targetStock": 1340
+      },
+      {
+        "good": "hardware",
+        "initialStock": 6810,
+        "targetStock": 6810
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 140,
+        "targetStock": 140
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 10500,
+        "targetStock": 10500
+      }
+    ],
+    "endowments": [
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 2905,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 3400,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "iron_ore",
+        "baseOutputPerMonth": 1150,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      }
+    ],
+    "industries": [
+      {
+        "recipe": "smelt_pig_iron",
+        "batchesPerMonth": 450
+      },
+      {
+        "recipe": "forge_hardware",
+        "batchesPerMonth": 220
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Smelting stands in for the Black Country furnaces around Birmingham."
+  },
+  {
+    "id": "liverpool",
+    "name": "Liverpool",
+    "population1770": 34000,
+    "annualPopulationGrowth": 0.023,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 5644,
+        "targetStock": 5644
+      },
+      {
+        "good": "coal",
+        "initialStock": 3400,
+        "targetStock": 3400
+      },
+      {
+        "good": "hardware",
+        "initialStock": 204,
+        "targetStock": 204
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 136,
+        "targetStock": 136
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 10200,
+        "targetStock": 10200
+      },
+      {
+        "good": "raw_cotton",
+        "initialStock": 80000,
+        "targetStock": 80000
+      }
+    ],
+    "endowments": [
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 2822,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 1700,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "raw_cotton",
+        "baseOutputPerMonth": 40000,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.15
+      }
+    ],
+    "industries": [],
+    "calibration": "placeholder-phase0",
+    "notes": "Raw cotton endowment abstracts Atlantic imports; Phase 5 replaces it with an overseas-market model."
+  },
+  {
+    "id": "sheffield",
+    "name": "Sheffield",
+    "population1770": 27000,
+    "annualPopulationGrowth": 0.02,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 4482,
+        "targetStock": 4482
+      },
+      {
+        "good": "coal",
+        "initialStock": 3580,
+        "targetStock": 3580
+      },
+      {
+        "good": "pig_iron",
+        "initialStock": 440,
+        "targetStock": 440
+      },
+      {
+        "good": "hardware",
+        "initialStock": 162,
+        "targetStock": 162
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 4508,
+        "targetStock": 4508
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 8100,
+        "targetStock": 8100
+      }
+    ],
+    "endowments": [
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 2241,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 1800,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      }
+    ],
+    "industries": [
+      {
+        "recipe": "forge_cutlery",
+        "batchesPerMonth": 220
+      }
+    ],
+    "calibration": "placeholder-phase0"
+  }
+]

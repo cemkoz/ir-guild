@@ -1,0 +1,15 @@
+T:System.Math;Floating-point Math is not guaranteed bit-identical across platforms. Use IRGuild.Sim.Numerics.FixedMath.
+T:System.MathF;Use IRGuild.Sim.Numerics.FixedMath.
+T:System.Random;Use IRGuild.Sim.Random.Rng (seeded, per-subsystem streams).
+T:System.HashCode;Randomised per process. Use StateHasher / Fnv1a.
+M:System.String.GetHashCode;Randomised per process. Use Fnv1a.
+P:System.DateTime.Now;No wall-clock reads in the sim.
+P:System.DateTime.UtcNow;No wall-clock reads in the sim.
+P:System.DateTime.Today;No wall-clock reads in the sim.
+P:System.DateTimeOffset.Now;No wall-clock reads in the sim.
+P:System.DateTimeOffset.UtcNow;No wall-clock reads in the sim.
+P:System.Environment.TickCount;No wall-clock reads in the sim.
+P:System.Environment.TickCount64;No wall-clock reads in the sim.
+T:System.Diagnostics.Stopwatch;No wall-clock reads in the sim.
+M:System.Guid.NewGuid;Non-deterministic. Derive ids from the seed.
+T:System.Threading.Tasks.Parallel;Sim ticks are single-threaded and ordered.

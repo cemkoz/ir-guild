@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/history/recipes.schema.json",
+  "title": "IR Guild historical atlas: recipes (see docs/plan/handoff/gemini/schemas.md)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "output": {
+        "type": "object"
+      },
+      "inputs": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "labour": {
+        "type": "object"
+      },
+      "capital": {
+        "type": "object"
+      },
+      "energy": {
+        "type": "object"
+      },
+      "period": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "location_typical": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "type": {
+        "enum": [
+          "observed",
+          "estimate",
+          "interpolated"
+        ]
+      },
+      "confidence": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      "source": {
+        "type": "string",
+        "minLength": 3
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "output",
+      "inputs",
+      "type",
+      "confidence",
+      "source"
+    ],
+    "additionalProperties": false
+  }
+}
