@@ -14,6 +14,12 @@ public sealed class GameData
     public required IReadOnlyList<Recipe> Recipes { get; init; }
     public required IReadOnlyList<Link> Links { get; init; }
     public required Economy Economy { get; init; }
+    public IReadOnlyList<BuildingType> BuildingTypes { get; init; } = Array.Empty<BuildingType>();
+    public Scenario Scenario { get; init; } = Scenario.Empty;
+    /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
+    public PathInfo[,] Paths { get; init; } = new PathInfo[0, 0];
+
+    public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
 
     public int GoodIndex(string id) => IndexOf(Goods, g => g.Id, id, "good");
     public int CityIndex(string id) => IndexOf(Cities, c => c.Id, id, "city");
@@ -40,12 +46,31 @@ public sealed class GameData
             Read<List<CityFile>>("cities.json"),
             Read<List<RecipeFile>>("recipes.json"),
             Read<List<LinkFile>>("links.json"),
-            Read<EconomyFile>("economy.json"));
+            Read<EconomyFile>("economy.json"),
+            File.Exists(Path.Combine(dir, "buildings.json")) ? Read<List<BuildingTypeFile>>("buildings.json") : null,
+            File.Exists(Path.Combine(dir, "scenario.json")) ? Read<ScenarioFile>("scenario.json") : null);
+    }
+
+    /// <summary>Loads the copy of data/game compiled into this assembly (used by the game client).</summary>
+    public static GameData LoadEmbedded()
+    {
+        var asm = typeof(GameData).Assembly;
+        T Read<T>(string file)
+        {
+            using var stream = asm.GetManifestResourceStream("IRGuild.Data." + file)
+                ?? throw new GameDataException($"Embedded data file missing: {file}");
+            return JsonSerializer.Deserialize<T>(stream, new JsonSerializerOptions { ReadCommentHandling = JsonCommentHandling.Skip })
+                   ?? throw new GameDataException($"Empty embedded data file: {file}");
+        }
+        return Build(Read<List<GoodFile>>("goods.json"), Read<List<CityFile>>("cities.json"),
+            Read<List<RecipeFile>>("recipes.json"), Read<List<LinkFile>>("links.json"), Read<EconomyFile>("economy.json"),
+            Read<List<BuildingTypeFile>>("buildings.json"), Read<ScenarioFile>("scenario.json"));
     }
 
     public static GameData Build(
         IEnumerable<GoodFile> goodFiles, IEnumerable<CityFile> cityFiles, IEnumerable<RecipeFile> recipeFiles,
-        IEnumerable<LinkFile> linkFiles, EconomyFile economy)
+        IEnumerable<LinkFile> linkFiles, EconomyFile economy,
+        IEnumerable<BuildingTypeFile>? buildingFiles = null, ScenarioFile? scenarioFile = null)
     {
         var goodsSorted = goodFiles.OrderBy(g => g.Id, StringComparer.Ordinal).ToList();
         RequireUnique(goodsSorted.Select(g => g.Id), "good");
@@ -112,8 +137,10 @@ public sealed class GameData
             for (int g = 0; g < goods.Count; g++)
                 if (goods[g].HouseholdDemandPer1000PerMonth > 0 && !hasMarket[g])
                     throw new GameDataException($"City '{c.Id}': consumer good '{goods[g].Id}' needs a market.");
+            var resources = new bool[goods.Count];
+            foreach (var e in endow) resources[e.Good] = true;
             return new City(i, c.Id, c.Name, c.Population1770, Fixed.FromDecimal(c.AnnualPopulationGrowth),
-                initial, target, hasMarket, endow, inds);
+                initial, target, hasMarket, endow, inds, resources, c.MapX, c.MapY);
         }).ToList();
         int C(string id)
         {
@@ -140,11 +167,86 @@ public sealed class GameData
             Fixed.FromDecimal(economy.PriceFloorFactor),
             Fixed.FromDecimal(economy.PriceCeilingFactor),
             Fixed.FromDecimal(economy.TraderShareOfStockPerMonth),
-            Fixed.FromDecimal(economy.MinArbitrageMargin));
+            Fixed.FromDecimal(economy.MinArbitrageMargin),
+            Fixed.FromDecimal(economy.BackgroundCostMultiplier));
         if (eco.PriceFloorFactor <= Fixed.Zero || eco.PriceCeilingFactor <= Fixed.One)
             throw new GameDataException("economy: price floor must be > 0 and ceiling > 1.");
 
-        return new GameData { Goods = goods, Cities = cities, Recipes = recipes, Links = links, Economy = eco };
+        var btSorted = (buildingFiles ?? Array.Empty<BuildingTypeFile>()).OrderBy(b => b.Id, StringComparer.Ordinal).ToList();
+        RequireUnique(btSorted.Select(b => b.Id), "building type");
+        var buildingTypes = btSorted.Select((b, i) =>
+        {
+            if (b.BuildCostFarthings <= 0 || b.WagesPerMonthFarthings < 0 || b.BatchesPerMonth <= 0)
+                throw new GameDataException($"Building type '{b.Id}': bad cost, wages or capacity.");
+            return new BuildingType(i, b.Id, b.Name, R(b.Recipe), b.BuildCostFarthings, b.WagesPerMonthFarthings,
+                b.BatchesPerMonth, b.RequiresResource is null ? -1 : G(b.RequiresResource));
+        }).ToList();
+        int B(string id)
+        {
+            int i = btSorted.FindIndex(b => string.Equals(b.Id, id, StringComparison.Ordinal));
+            if (i < 0) throw new GameDataException($"Unknown building type '{id}'.");
+            return i;
+        }
+
+        var scenario = Scenario.Empty;
+        if (scenarioFile != null)
+        {
+            RequireUnique(scenarioFile.StartOptions.Select(o => o.Id), "start option");
+            RequireUnique(scenarioFile.AiFirms.Select(o => o.Id).Append(Scenario.PlayerFirmId), "firm");
+            scenario = new Scenario(
+                scenarioFile.StartOptions.Select(o => new StartOption(o.Id, o.Name, o.Description, o.Cash, C(o.HomeCity),
+                    o.Buildings.Select(b => (C(b.City), B(b.Type))).ToArray())).ToArray(),
+                scenarioFile.AiFirms.Select(a => new AiFirmSpec(a.Id, a.Name, a.Cash, C(a.HomeCity))).ToArray(),
+                scenarioFile.BankruptcyMonths, scenarioFile.AiReviewEveryMonths,
+                Fixed.FromDecimal(scenarioFile.AiMinAnnualReturn), Fixed.FromDecimal(scenarioFile.DemolishRefundShare));
+        }
+
+        return new GameData
+        {
+            Goods = goods, Cities = cities, Recipes = recipes, Links = links, Economy = eco,
+            BuildingTypes = buildingTypes, Scenario = scenario, Paths = ShortestPaths(cities.Count, links),
+        };
+    }
+
+    /// <summary>Dijkstra from every city; ties broken by lower lag then lower city index (deterministic).</summary>
+    private static PathInfo[,] ShortestPaths(int n, IReadOnlyList<Link> links)
+    {
+        var result = new PathInfo[n, n];
+        for (int src = 0; src < n; src++)
+        {
+            var cost = new long[n];
+            var lag = new int[n];
+            var prev = new int[n];
+            var done = new bool[n];
+            for (int i = 0; i < n; i++) { cost[i] = long.MaxValue; prev[i] = -1; }
+            cost[src] = 0;
+            for (int iter = 0; iter < n; iter++)
+            {
+                int u = -1;
+                for (int i = 0; i < n; i++)
+                    if (!done[i] && cost[i] != long.MaxValue &&
+                        (u < 0 || cost[i] < cost[u] || (cost[i] == cost[u] && lag[i] < lag[u]))) u = i;
+                if (u < 0) break;
+                done[u] = true;
+                foreach (var l in links)
+                {
+                    int v = l.CityA == u ? l.CityB : l.CityB == u ? l.CityA : -1;
+                    if (v < 0 || done[v]) continue;
+                    long nc = cost[u] + l.CostFarthingsPerTonne;
+                    int nl = lag[u] + (l.LagMonths < 1 ? 1 : l.LagMonths);
+                    if (nc < cost[v] || (nc == cost[v] && nl < lag[v])) { cost[v] = nc; lag[v] = nl; prev[v] = u; }
+                }
+            }
+            for (int dst = 0; dst < n; dst++)
+            {
+                if (cost[dst] == long.MaxValue) { result[src, dst] = new PathInfo(false, 0, 0, Array.Empty<int>()); continue; }
+                var hops = new List<int>();
+                for (int v = dst; v >= 0; v = prev[v]) hops.Add(v);
+                hops.Reverse();
+                result[src, dst] = new PathInfo(true, cost[dst], lag[dst], hops.ToArray());
+            }
+        }
+        return result;
     }
 
     private static long Positive(long q, string ctx) =>
@@ -165,10 +267,22 @@ public sealed record Recipe(int Index, string Id, string Name, GoodQty[] Inputs,
 public readonly record struct Endowment(int Good, long BaseOutputPerMonth, Fixed SupplyElasticity, Fixed AnnualShockSd);
 public readonly record struct Industry(int Recipe, long BatchesPerMonth);
 public sealed record City(int Index, string Id, string Name, long Population1770, Fixed AnnualPopulationGrowth,
-    long[] InitialStock, long[] TargetStock, bool[] HasMarket, Endowment[] Endowments, Industry[] Industries);
+    long[] InitialStock, long[] TargetStock, bool[] HasMarket, Endowment[] Endowments, Industry[] Industries,
+    bool[] HasResource, int MapX, int MapY);
+public sealed record BuildingType(int Index, string Id, string Name, int Recipe, long BuildCostFarthings,
+    long WagesPerMonthFarthings, long BatchesPerMonth, int RequiresResource);
+public sealed record PathInfo(bool Reachable, long CostFarthingsPerTonne, int LagMonths, int[] Cities);
+public sealed record StartOption(string Id, string Name, string Description, long Cash, int HomeCity, (int City, int Type)[] Buildings);
+public sealed record AiFirmSpec(string Id, string Name, long Cash, int HomeCity);
+public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, int BankruptcyMonths,
+    int AiReviewEveryMonths, Fixed AiMinAnnualReturn, Fixed DemolishRefundShare)
+{
+    public const string PlayerFirmId = "player";
+    public static readonly Scenario Empty = new(Array.Empty<StartOption>(), Array.Empty<AiFirmSpec>(), 6, 3, Fixed.Zero, Fixed.Zero);
+}
 public sealed record Link(int Index, int CityA, int CityB, string Mode, long CostFarthingsPerTonne, int LagMonths, long CapacityTonnesPerMonth);
 public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceFloorFactor, Fixed PriceCeilingFactor,
-    Fixed TraderShareOfStockPerMonth, Fixed MinArbitrageMargin);
+    Fixed TraderShareOfStockPerMonth, Fixed MinArbitrageMargin, Fixed BackgroundCostMultiplier);
 
 public sealed class GameDataException(string message) : Exception(message);
 

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "farm",
+    "name": "Estate farm",
+    "recipe": "farm_grain",
+    "buildCostFarthings": 576000,
+    "wagesPerMonthFarthings": 9600,
+    "batchesPerMonth": 9,
+    "calibration": "placeholder-phase0",
+    "requiresResource": "grain"
+  },
+  {
+    "id": "coal_pit",
+    "name": "Coal pit",
+    "recipe": "mine_coal",
+    "buildCostFarthings": 480000,
+    "wagesPerMonthFarthings": 9600,
+    "batchesPerMonth": 13,
+    "calibration": "placeholder-phase0",
+    "requiresResource": "coal"
+  },
+  {
+    "id": "iron_mine",
+    "name": "Ironstone mine",
+    "recipe": "mine_iron_ore",
+    "buildCostFarthings": 480000,
+    "wagesPerMonthFarthings": 9600,
+    "batchesPerMonth": 26,
+    "calibration": "placeholder-phase0",
+    "requiresResource": "iron_ore"
+  },
+  {
+    "id": "import_house",
+    "name": "Cotton import house",
+    "recipe": "import_raw_cotton",
+    "buildCostFarthings": 768000,
+    "wagesPerMonthFarthings": 7680,
+    "batchesPerMonth": 6,
+    "calibration": "placeholder-phase0",
+    "requiresResource": "raw_cotton"
+  },
+  {
+    "id": "blast_furnace",
+    "name": "Coke blast furnace",
+    "recipe": "smelt_pig_iron",
+    "buildCostFarthings": 1440000,
+    "wagesPerMonthFarthings": 24000,
+    "batchesPerMonth": 41,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "hardware_workshop",
+    "name": "Hardware workshop",
+    "recipe": "forge_hardware",
+    "buildCostFarthings": 576000,
+    "wagesPerMonthFarthings": 14400,
+    "batchesPerMonth": 14,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "cutlery_workshop",
+    "name": "Cutlers' workshop",
+    "recipe": "forge_cutlery",
+    "buildCostFarthings": 576000,
+    "wagesPerMonthFarthings": 14400,
+    "batchesPerMonth": 23,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "spinning_mill",
+    "name": "Spinning mill",
+    "recipe": "spin_yarn",
+    "buildCostFarthings": 1440000,
+    "wagesPerMonthFarthings": 24000,
+    "batchesPerMonth": 181,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "weaving_shed",
+    "name": "Weaving shed",
+    "recipe": "weave_cloth",
+    "buildCostFarthings": 672000,
+    "wagesPerMonthFarthings": 14400,
+    "batchesPerMonth": 189,
+    "calibration": "placeholder-phase0"
+  }
+]

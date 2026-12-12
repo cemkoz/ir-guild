@@ -35,16 +35,25 @@ internal static class EconomySystems
         }
     }
 
-    public static void Arrivals(WorldState s)
+    public static void Arrivals(GameData data, WorldState s)
     {
         int write = 0;
+        var arrived = new List<Shipment>();
         for (int i = 0; i < s.InTransit.Count; i++)
         {
             var sh = s.InTransit[i];
-            if (sh.ArrivalTick <= s.Tick) s.Stock[s.Ix(sh.ToCity, sh.Good)] += sh.Quantity;
+            if (sh.ArrivalTick <= s.Tick) arrived.Add(sh);
             else s.InTransit[write++] = sh;
         }
         s.InTransit.RemoveRange(write, s.InTransit.Count - write);
+        foreach (var sh in arrived)
+        {
+            int ix = s.Ix(sh.ToCity, sh.Good);
+            if (sh.Firm < 0) { s.Stock[ix] += sh.Quantity; continue; }
+            var firm = s.Firms[sh.Firm];
+            firm.Inventory[ix] += sh.Quantity;
+            if (sh.SellOnArrival && !firm.Bankrupt) Markets.Sell(data, s, firm, sh.ToCity, sh.Good, sh.Quantity);
+        }
     }
 
     /// <summary>Raw-material output from the hinterland: base × growth × shock × (p/p̄)^ε_s.</summary>
@@ -73,7 +82,8 @@ internal static class EconomySystems
             foreach (var ind in data.Cities[c].Industries)
             {
                 var r = data.Recipes[ind.Recipe];
-                long margin = -r.ConversionCostFarthings;
+                // Background producers (putting-out system) are less efficient than a firm's manufactory.
+                long margin = -data.Economy.BackgroundCostMultiplier.MulRound(r.ConversionCostFarthings);
                 foreach (var o in r.Outputs) margin += o.Quantity * s.PriceFarthings[s.Ix(c, o.Good)];
                 foreach (var i in r.Inputs) margin -= i.Quantity * s.PriceFarthings[s.Ix(c, i.Good)];
                 if (margin <= 0) continue;
@@ -114,6 +124,9 @@ internal static class EconomySystems
     public static void Trade(GameData data, WorldState s)
     {
         var candidates = new List<(long marginPermille, int good)>(s.GoodCount);
+        // Goods already on the way to each market (all carriers), so traders don't pile into the same gap.
+        var incoming = new long[s.Stock.Length];
+        foreach (var sh in s.InTransit) if (sh.Firm < 0) incoming[s.Ix(sh.ToCity, sh.Good)] += sh.Quantity;
         foreach (var link in data.Links)
         {
             for (int dir = 0; dir < 2; dir++)
@@ -146,11 +159,16 @@ internal static class EconomySystems
                     // price, so small gaps close slowly and large gaps quickly (damps oscillation).
                     Fixed share = data.Economy.TraderShareOfStockPerMonth * Fixed.Ratio(marginPermille, 1000);
                     long qty = Math2.MinLong(share.MulRound(s.Stock[ixFrom]), fits);
+                    // Carriers fill the destination's shortfall against its target stock, no more.
+                    int ixTo = s.Ix(to, g);
+                    long targetTo = s.GrowthFactor(data, to).MulRound(data.Cities[to].TargetStock[g]);
+                    qty = Math2.MinLong(qty, targetTo - s.Stock[ixTo] - incoming[ixTo]);
                     if (qty <= 0) continue;
+                    incoming[ixTo] += qty;
                     s.Stock[ixFrom] -= qty;
                     capacityTonnes -= weight * qty;
                     long lag = link.LagMonths < 1 ? 1 : link.LagMonths;
-                    s.InTransit.Add(new Shipment(s.Tick + lag, to, g, qty));
+                    s.InTransit.Add(new Shipment(s.Tick + lag, to, g, qty) { FromCity = from, DepartTick = s.Tick });
                 }
             }
         }
@@ -159,23 +177,13 @@ internal static class EconomySystems
     /// <summary>Iso-elastic stock pricing: p = p̄ (S*/S)^η, clamped to [floor·p̄, ceiling·p̄].</summary>
     public static void Prices(GameData data, WorldState s)
     {
-        var eco = data.Economy;
         for (int c = 0; c < s.CityCount; c++)
-        {
-            Fixed growth = s.GrowthFactor(data, c);
             for (int g = 0; g < s.GoodCount; g++)
             {
                 if (!data.Cities[c].HasMarket[g]) continue; // no market: price stays at reference
                 int ix = s.Ix(c, g);
-                long basePrice = data.Goods[g].BasePriceFarthings;
-                long target = Math2.MaxLong(1, growth.MulRound(data.Cities[c].TargetStock[g]));
-                long stock = Math2.MaxLong(1, s.Stock[ix]);
-                Fixed ratio = Fixed.Ratio(target, stock);
-                Fixed factor = FixedMath.Pow(ratio, eco.PriceFlexibility);
-                Fixed clamped = Fixed.Clamp(factor, eco.PriceFloorFactor, eco.PriceCeilingFactor);
-                if (clamped != factor) s.PriceClampHits++;
-                s.PriceFarthings[ix] = Math2.MaxLong(1, clamped.MulRound(basePrice));
+                s.PriceFarthings[ix] = Markets.PriceAt(data, s, c, g, s.Stock[ix], out bool clamped);
+                if (clamped) s.PriceClampHits++;
             }
-        }
     }
 }

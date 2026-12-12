@@ -42,7 +42,9 @@ public sealed record CityFile(
     [property: JsonPropertyName("endowments")] IReadOnlyList<EndowmentFile> Endowments,
     [property: JsonPropertyName("industries")] IReadOnlyList<IndustryFile> Industries,
     [property: JsonPropertyName("calibration")] string Calibration,
-    [property: JsonPropertyName("notes")] string? Notes);
+    [property: JsonPropertyName("notes")] string? Notes,
+    [property: JsonPropertyName("mapX")] int MapX = 0,
+    [property: JsonPropertyName("mapY")] int MapY = 0);
 
 public sealed record GoodQuantityFile(
     [property: JsonPropertyName("good")] string Good,
@@ -73,4 +75,42 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("priceCeilingFactor")] decimal PriceCeilingFactor,
     [property: JsonPropertyName("traderShareOfStockPerMonth")] decimal TraderShareOfStockPerMonth,
     [property: JsonPropertyName("minArbitrageMargin")] decimal MinArbitrageMargin,
+    [property: JsonPropertyName("calibration")] string Calibration,
+    [property: JsonPropertyName("backgroundCostMultiplier")] decimal BackgroundCostMultiplier = 1m);
+
+public sealed record BuildingTypeFile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("recipe")] string Recipe,
+    [property: JsonPropertyName("buildCostFarthings")] long BuildCostFarthings,
+    [property: JsonPropertyName("wagesPerMonthFarthings")] long WagesPerMonthFarthings,
+    [property: JsonPropertyName("batchesPerMonth")] long BatchesPerMonth,
+    [property: JsonPropertyName("calibration")] string Calibration,
+    [property: JsonPropertyName("requiresResource")] string? RequiresResource = null);
+
+public sealed record StartBuildingFile(
+    [property: JsonPropertyName("city")] string City,
+    [property: JsonPropertyName("type")] string Type);
+
+public sealed record StartOptionFile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("description")] string Description,
+    [property: JsonPropertyName("cash")] long Cash,
+    [property: JsonPropertyName("homeCity")] string HomeCity,
+    [property: JsonPropertyName("buildings")] IReadOnlyList<StartBuildingFile> Buildings);
+
+public sealed record AiFirmFile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("cash")] long Cash,
+    [property: JsonPropertyName("homeCity")] string HomeCity);
+
+public sealed record ScenarioFile(
+    [property: JsonPropertyName("startOptions")] IReadOnlyList<StartOptionFile> StartOptions,
+    [property: JsonPropertyName("aiFirms")] IReadOnlyList<AiFirmFile> AiFirms,
+    [property: JsonPropertyName("bankruptcyMonths")] int BankruptcyMonths,
+    [property: JsonPropertyName("aiReviewEveryMonths")] int AiReviewEveryMonths,
+    [property: JsonPropertyName("aiMinAnnualReturn")] decimal AiMinAnnualReturn,
+    [property: JsonPropertyName("demolishRefundShare")] decimal DemolishRefundShare,
     [property: JsonPropertyName("calibration")] string Calibration);

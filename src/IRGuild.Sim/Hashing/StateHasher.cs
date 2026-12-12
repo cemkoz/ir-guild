@@ -26,7 +26,36 @@ public static class StateHasher
         foreach (var x in s.PriceFarthings) W(x);
         foreach (var x in s.SupplyShock) W(x.Raw);
         W(s.InTransit.Count);
-        foreach (var sh in s.InTransit) { W(sh.ArrivalTick); W(sh.ToCity); W(sh.Good); W(sh.Quantity); }
+        foreach (var sh in s.InTransit)
+        {
+            W(sh.ArrivalTick); W(sh.ToCity); W(sh.Good); W(sh.Quantity);
+            W(sh.Firm); W(sh.SellOnArrival ? 1 : 0); W(sh.FromCity); W(sh.DepartTick);
+        }
+        W(s.Firms.Count);
+        foreach (var f in s.Firms)
+        {
+            U(Fnv1a.Hash64(f.Id)); W(f.Cash); W(f.Bankrupt ? 1 : 0); W(f.MonthsInDebt); W(f.LastMonthProfit);
+            W(f.SalesThisMonth); W(f.PurchasesThisMonth); W(f.WagesThisMonth); W(f.ProductionCostsThisMonth);
+            W(f.CarriageThisMonth); W(f.InvestmentThisMonth);
+            foreach (var x in f.Inventory) W(x);
+        }
+        W(s.Buildings.Count);
+        foreach (var b in s.Buildings)
+        {
+            W(b.Id); W(b.Firm); W(b.City); W(b.Type); W(b.Level); W(b.BuiltTick);
+            W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0);
+            W(b.BatchesLastMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
+        }
+        W(s.Routes.Count);
+        foreach (var r in s.Routes)
+        {
+            W(r.Id); W(r.Firm); W(r.From); W(r.To); W(r.Good); W(r.QuantityPerMonth);
+            W(r.BuyAtOrigin ? 1 : 0); W(r.SellAtDestination ? 1 : 0); W(r.ShippedLastMonth);
+        }
+        W(s.Events.Count);
+        foreach (var e in s.Events) { W(e.Tick); W(e.Firm); U(Fnv1a.Hash64(e.Message)); }
+        W(s.NextEntityId);
+        U(s.AiRng.State);
         W(s.PriceClampHits);
         W(s.UnmetDemandUnits);
         U(s.ShockRng.State);

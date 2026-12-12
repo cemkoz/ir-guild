@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using IRGuild.Sim.Data;
+using IRGuild.Sim.Systems;
 using IRGuild.Sim.World;
 
 namespace IRGuild.Sim.Commands;
@@ -8,12 +9,31 @@ namespace IRGuild.Sim.Commands;
 /// Every change to the world from outside the tick pipeline (player, AI, scenario script, network)
 /// is a serialisable command applied at the start of its tick. Lockstep multiplayer networks
 /// commands, not state; replays and saves are seed + command log. See CONTRACT.md.
+/// Invalid commands are not exceptions: they are rejected and logged as an event for the issuing firm.
 /// </summary>
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
 [JsonDerivedType(typeof(AdjustStockCommand), "adjust_stock")]
+[JsonDerivedType(typeof(BuildCommand), "build")]
+[JsonDerivedType(typeof(UpgradeBuildingCommand), "upgrade_building")]
+[JsonDerivedType(typeof(DemolishBuildingCommand), "demolish_building")]
+[JsonDerivedType(typeof(SetBuildingAutomationCommand), "set_building_automation")]
+[JsonDerivedType(typeof(BuyCommand), "buy")]
+[JsonDerivedType(typeof(SellCommand), "sell")]
+[JsonDerivedType(typeof(CreateRouteCommand), "create_route")]
+[JsonDerivedType(typeof(DeleteRouteCommand), "delete_route")]
 public abstract record SimCommand(long Tick)
 {
     internal abstract void Apply(GameData data, WorldState state);
+
+    private protected static Firm? FindFirm(WorldState s, string id) => s.Firms.FirstOrDefault(f => f.Id == id);
+
+    private protected static void Reject(WorldState s, Firm? f, string why) => s.Log(f?.Index ?? -1, "Cannot do that: " + why);
+
+    private protected static bool TryIndex(Func<int> resolve, out int index)
+    {
+        try { index = resolve(); return true; }
+        catch (GameDataException) { index = -1; return false; }
+    }
 }
 
 /// <summary>Debug/scenario command: add (or remove) goods from a city's market.</summary>
@@ -24,5 +44,107 @@ public sealed record AdjustStockCommand(long Tick, string City, string Good, lon
         int ix = state.Ix(data.CityIndex(City), data.GoodIndex(Good));
         long next = state.Stock[ix] + Delta;
         state.Stock[ix] = next < 0 ? 0 : next;
+    }
+}
+
+public sealed record BuildCommand(long Tick, string Firm, string City, string BuildingType) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        if (f is null || !TryIndex(() => data.CityIndex(City), out int c) || !TryIndex(() => data.BuildingTypeIndex(BuildingType), out int t))
+        { Reject(s, f, "unknown firm, city or building type."); return; }
+        if (FirmActions.Build(data, s, f, c, t, out var err) is null) Reject(s, f, err!);
+    }
+}
+
+public sealed record UpgradeBuildingCommand(long Tick, string Firm, long BuildingId) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        var b = s.Buildings.FirstOrDefault(x => x.Id == BuildingId);
+        if (f is null || b is null || b.Firm != f.Index) { Reject(s, f, "no such building."); return; }
+        if (!FirmActions.Upgrade(data, s, f, b, out var err)) Reject(s, f, err!);
+    }
+}
+
+public sealed record DemolishBuildingCommand(long Tick, string Firm, long BuildingId) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        var b = s.Buildings.FirstOrDefault(x => x.Id == BuildingId);
+        if (f is null || b is null || b.Firm != f.Index) { Reject(s, f, "no such building."); return; }
+        FirmActions.Demolish(data, s, f, b);
+    }
+}
+
+public sealed record SetBuildingAutomationCommand(long Tick, string Firm, long BuildingId, bool AutoBuyInputs, bool AutoSellOutputs) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        var b = s.Buildings.FirstOrDefault(x => x.Id == BuildingId);
+        if (f is null || b is null || b.Firm != f.Index) { Reject(s, f, "no such building."); return; }
+        b.AutoBuyInputs = AutoBuyInputs;
+        b.AutoSellOutputs = AutoSellOutputs;
+    }
+}
+
+public sealed record BuyCommand(long Tick, string Firm, string City, string Good, long Quantity) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        if (f is null || f.Bankrupt || !TryIndex(() => data.CityIndex(City), out int c) || !TryIndex(() => data.GoodIndex(Good), out int g))
+        { Reject(s, f, "unknown firm, city or good."); return; }
+        if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
+        var (q, cost) = Markets.Buy(data, s, f, c, g, Quantity);
+        if (q == 0) Reject(s, f, "nothing bought (no stock or no cash).");
+        else if (f.IsPlayer) s.Log(f.Index, $"Bought {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(cost)}.");
+    }
+}
+
+public sealed record SellCommand(long Tick, string Firm, string City, string Good, long Quantity) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        if (f is null || f.Bankrupt || !TryIndex(() => data.CityIndex(City), out int c) || !TryIndex(() => data.GoodIndex(Good), out int g))
+        { Reject(s, f, "unknown firm, city or good."); return; }
+        if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
+        var (q, rev) = Markets.Sell(data, s, f, c, g, Quantity);
+        if (q == 0) Reject(s, f, "nothing to sell in that warehouse.");
+        else if (f.IsPlayer) s.Log(f.Index, $"Sold {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(rev)}.");
+    }
+}
+
+public sealed record CreateRouteCommand(long Tick, string Firm, string From, string To, string Good, long QuantityPerMonth,
+    bool BuyAtOrigin, bool SellAtDestination) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        if (f is null || f.Bankrupt || !TryIndex(() => data.CityIndex(From), out int a) || !TryIndex(() => data.CityIndex(To), out int b)
+            || !TryIndex(() => data.GoodIndex(Good), out int g))
+        { Reject(s, f, "unknown firm, city or good."); return; }
+        if (a == b || QuantityPerMonth <= 0 || !data.Paths[a, b].Reachable) { Reject(s, f, "a route needs two connected cities and a positive quantity."); return; }
+        s.Routes.Add(new TradeRoute
+        {
+            Id = s.NextEntityId++, Firm = f.Index, From = a, To = b, Good = g,
+            QuantityPerMonth = QuantityPerMonth, BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination,
+        });
+        s.Log(f.Index, $"New route: {QuantityPerMonth} {data.Goods[g].Unit} of {data.Goods[g].Name} a month, {data.Cities[a].Name} → {data.Cities[b].Name}.");
+    }
+}
+
+public sealed record DeleteRouteCommand(long Tick, string Firm, long RouteId) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        int removed = s.Routes.RemoveAll(r => r.Id == RouteId && f != null && r.Firm == f.Index);
+        if (removed == 0) Reject(s, f, "no such route.");
     }
 }

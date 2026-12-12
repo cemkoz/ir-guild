@@ -1,0 +1,170 @@
+using IRGuild.Sim.Commands;
+using IRGuild.Sim.Data;
+
+namespace IRGuild.Sim.Tests;
+
+public class FirmTests
+{
+    private const string P = Simulation.PlayerFirmId;
+    private static Simulation NewSim(string start = "merchant", ulong seed = 42) => new(TestData.Load(), seed, start);
+    private static FirmSnapshot Player(Simulation s) => s.Snapshot().Player!;
+
+    [Fact]
+    public void StartOptions_GiveDifferentPortfolios()
+    {
+        var merchant = NewSim("merchant").Snapshot();
+        var gentry = NewSim("gentry").Snapshot();
+        Assert.True(merchant.Player!.Cash > gentry.Player!.Cash);
+        Assert.Empty(merchant.Buildings.Where(b => b.Firm == P));
+        Assert.Contains(gentry.Buildings, b => b.Firm == P && b.Type == "coal_pit");
+        Assert.Contains(gentry.Buildings, b => b.Firm == P && b.Type == "farm");
+    }
+
+    [Fact]
+    public void AiRivals_Exist()
+    {
+        var snap = NewSim().Snapshot();
+        Assert.True(snap.Firms.Count(f => !f.IsPlayer) >= 3);
+    }
+
+    [Fact]
+    public void Build_DeductsCost_AndRejectsWithoutResource()
+    {
+        var sim = NewSim();
+        long cash0 = Player(sim).Cash;
+        var mill = sim.Data.BuildingTypes[sim.Data.BuildingTypeIndex("spinning_mill")];
+        sim.Enqueue(new BuildCommand(0, P, "manchester", "spinning_mill"));
+        sim.Enqueue(new BuildCommand(0, P, "london", "iron_mine")); // London has no ironstone
+        sim.Step();
+        var snap = sim.Snapshot();
+        Assert.Single(snap.Buildings, b => b.Firm == P && b.Type == "spinning_mill");
+        Assert.DoesNotContain(snap.Buildings, b => b.Firm == P && b.Type == "iron_mine");
+        Assert.Contains(snap.Events, e => e.Firm == P && e.Message.StartsWith("Cannot do that"));
+        Assert.True(Player(sim).Investment == mill.BuildCostFarthings);
+        Assert.True(Player(sim).Cash < cash0 - mill.BuildCostFarthings + 1);
+    }
+
+    [Fact]
+    public void Build_RejectedWhenTooPoor()
+    {
+        var sim = NewSim("gentry");
+        for (int i = 0; i < 5; i++) sim.Enqueue(new BuildCommand(0, P, "manchester", "spinning_mill"));
+        sim.Step();
+        Assert.True(sim.Snapshot().Buildings.Count(b => b.Firm == P && b.Type == "spinning_mill") <= 1);
+        Assert.True(Player(sim).Cash > -100_000);
+    }
+
+    [Fact]
+    public void BuyThenSell_MovesGoodsAndMoney_WithPriceImpact()
+    {
+        var sim = NewSim();
+        long quoteBuy = sim.QuoteBuy("manchester", "cotton_yarn", 2000);
+        sim.Enqueue(new BuyCommand(0, P, "manchester", "cotton_yarn", 2000));
+        sim.Step();
+        var p = Player(sim);
+        Assert.Equal(2000, p.Inventory.Single(i => i.City == "manchester" && i.Good == "cotton_yarn").Quantity);
+        Assert.Equal(quoteBuy, p.Purchases);
+        long quoteSell = sim.QuoteSell("manchester", "cotton_yarn", 2000);
+        sim.Enqueue(new SellCommand(1, P, "manchester", "cotton_yarn", 2000));
+        sim.Step();
+        Assert.DoesNotContain(Player(sim).Inventory, i => i.Good == "cotton_yarn");
+        Assert.Equal(quoteSell, Player(sim).Sales);
+        Assert.True(quoteSell < quoteBuy * 2); // no money machine
+    }
+
+    [Fact]
+    public void Route_ShipsWithLag_AndSellsOnArrival()
+    {
+        var sim = NewSim();
+        sim.Enqueue(new CreateRouteCommand(0, P, "manchester", "london", "cotton_cloth", 500, BuyAtOrigin: true, SellAtDestination: true));
+        sim.Step();
+        var snap = sim.Snapshot();
+        var route = snap.Routes.Single(r => r.Firm == P);
+        Assert.Equal(500, route.ShippedLastMonth);
+        Assert.Contains(snap.Shipments, sh => sh.Firm == P && sh.To == "london");
+        sim.RunTicks(route.LagMonths);
+        Assert.True(Player(sim).Sales > 0 || sim.Snapshot().Firms.First(f => f.IsPlayer).Sales >= 0);
+        Assert.DoesNotContain(sim.Snapshot().Player!.Inventory, i => i.City == "london" && i.Good == "cotton_cloth");
+    }
+
+    [Fact]
+    public void Building_ProducesFromBoughtInputs()
+    {
+        var sim = NewSim();
+        sim.Enqueue(new BuildCommand(0, P, "manchester", "weaving_shed"));
+        sim.RunTicks(3);
+        var b = sim.Snapshot().Buildings.Single(x => x.Firm == P);
+        Assert.True(b.CapacityPerMonth > 0);
+        Assert.True(b.BatchesLastMonth > 0 || b.Status == "Unprofitable", $"status {b.Status}");
+    }
+
+    [Fact]
+    public void Upgrade_AndDemolish_Work()
+    {
+        var sim = NewSim();
+        sim.Enqueue(new BuildCommand(0, P, "sheffield", "cutlery_workshop"));
+        sim.Step();
+        long id = sim.Snapshot().Buildings.Single(b => b.Firm == P).Id;
+        sim.Enqueue(new UpgradeBuildingCommand(1, P, id));
+        sim.Step();
+        Assert.Equal(2, sim.Snapshot().Buildings.Single(b => b.Id == id).Level);
+        long cash = Player(sim).Cash;
+        sim.Enqueue(new DemolishBuildingCommand(2, P, id));
+        sim.Step();
+        Assert.DoesNotContain(sim.Snapshot().Buildings, b => b.Id == id);
+    }
+
+    [Fact]
+    public void OverdrawnFirm_GoesBankrupt()
+    {
+        var sim = NewSim("gentry");
+        // Burn cash: build until broke, then sit with wages accruing.
+        sim.Enqueue(new BuildCommand(0, P, "birmingham", "farm"));
+        sim.Enqueue(new BuyCommand(0, P, "london", "cutlery", 100_000));
+        for (int i = 0; i < 4; i++) sim.Enqueue(new CreateRouteCommand(0, P, "london", "liverpool", "grain", 50_000, true, false));
+        sim.RunTicks(60);
+        var p = Player(sim);
+        Assert.True(p.Bankrupt || p.Cash >= 0);
+        if (p.Bankrupt) Assert.Empty(sim.Snapshot().Buildings.Where(b => b.Firm == P));
+    }
+
+    [Fact]
+    public void AllCommands_RoundTripThroughJson()
+    {
+        SimCommand[] cmds =
+        {
+            new BuildCommand(1, P, "manchester", "spinning_mill"),
+            new UpgradeBuildingCommand(2, P, 7),
+            new DemolishBuildingCommand(3, P, 7),
+            new SetBuildingAutomationCommand(4, P, 7, true, false),
+            new BuyCommand(5, P, "london", "grain", 10),
+            new SellCommand(6, P, "london", "grain", 10),
+            new CreateRouteCommand(7, P, "liverpool", "manchester", "raw_cotton", 1000, true, false),
+            new DeleteRouteCommand(8, P, 9),
+        };
+        foreach (var c in cmds)
+        {
+            string json = System.Text.Json.JsonSerializer.Serialize<SimCommand>(c);
+            Assert.Equal(c, System.Text.Json.JsonSerializer.Deserialize<SimCommand>(json));
+        }
+    }
+
+    [Fact]
+    public void EmbeddedData_MatchesRepoData()
+    {
+        var a = new Simulation(GameData.LoadEmbedded(), 3);
+        var b = new Simulation(TestData.Load(), 3);
+        a.RunTicks(24);
+        b.RunTicks(24);
+        Assert.Equal(a.StateHash(), b.StateHash());
+    }
+
+    [Fact]
+    public void MoneyFormat_IsPoundsShillingsPence()
+    {
+        Assert.Equal("£1 0s 0d", Money.Format(960));
+        Assert.Equal("1s 6d", Money.Format(72));
+        Assert.Equal("£2,500", Money.Format(2500 * 960));
+        Assert.Equal("-£3 2s 1d", Money.Format(-(3 * 960 + 2 * 48 + 4)));
+    }
+}

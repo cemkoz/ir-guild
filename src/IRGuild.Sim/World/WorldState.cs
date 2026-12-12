@@ -4,8 +4,15 @@ using IRGuild.Sim.Random;
 
 namespace IRGuild.Sim.World;
 
-/// <summary>Goods in transit along a link. Arrive at <see cref="ArrivalTick"/>.</summary>
-public readonly record struct Shipment(long ArrivalTick, int ToCity, int Good, long Quantity);
+/// <summary>
+/// Goods in transit. Firm = -1 for the background carriers (arrive in the market); otherwise the goods arrive
+/// in that firm's warehouse, and are sold on arrival when SellOnArrival is set.
+/// </summary>
+public readonly record struct Shipment(long ArrivalTick, int ToCity, int Good, long Quantity, int Firm = -1, bool SellOnArrival = false)
+{
+    public int FromCity { get; init; }
+    public long DepartTick { get; init; }
+}
 
 /// <summary>
 /// The complete mutable state of the world. Everything here is hashed by StateHasher;
@@ -32,6 +39,20 @@ public sealed class WorldState
     public long UnmetDemandUnits { get; internal set; }
 
     internal Rng ShockRng { get; }
+    internal Rng AiRng { get; }
+
+    public List<Firm> Firms { get; } = new();
+    public List<Building> Buildings { get; } = new();
+    public List<TradeRoute> Routes { get; } = new();
+    public List<GameEvent> Events { get; } = new();
+    public long NextEntityId { get; internal set; } = 1;
+    public const int MaxEvents = 200;
+
+    internal void Log(int firm, string message)
+    {
+        Events.Add(new GameEvent(Tick, firm, message));
+        if (Events.Count > MaxEvents) Events.RemoveRange(0, Events.Count - MaxEvents);
+    }
 
     public WorldState(GameData data, ulong seed)
     {
@@ -50,7 +71,30 @@ public sealed class WorldState
                 SupplyShock[Ix(c, g)] = Fixed.One;
             }
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
+        AiRng = Rng.ForSubsystem(seed, "ai-firms");
     }
+
+    /// <summary>Deep copy. Everything reachable from state is copied; GameData is immutable and shared.</summary>
+    private WorldState(WorldState o)
+    {
+        Seed = o.Seed; Tick = o.Tick; GoodCount = o.GoodCount; CityCount = o.CityCount;
+        Population = (long[])o.Population.Clone();
+        Stock = (long[])o.Stock.Clone();
+        PriceFarthings = (long[])o.PriceFarthings.Clone();
+        SupplyShock = (Numerics.Fixed[])o.SupplyShock.Clone();
+        InTransit = new List<Shipment>(o.InTransit);
+        PriceClampHits = o.PriceClampHits;
+        UnmetDemandUnits = o.UnmetDemandUnits;
+        ShockRng = o.ShockRng.Clone();
+        AiRng = o.AiRng.Clone();
+        Firms = o.Firms.Select(f => f.Clone()).ToList();
+        Buildings = o.Buildings.Select(b => b.Clone()).ToList();
+        Routes = o.Routes.Select(r => r.Clone()).ToList();
+        Events = new List<GameEvent>(o.Events);
+        NextEntityId = o.NextEntityId;
+    }
+
+    internal WorldState Clone() => new(this);
 
     public int Ix(int city, int good) => city * GoodCount + good;
 

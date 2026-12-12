@@ -26,7 +26,7 @@ def check(path, schema):
         print(f"{path.relative_to(ROOT)}: {loc}: {e.message}")
 
 game = ROOT / "data" / "game"
-for name in ["goods", "recipes", "cities", "links", "economy"]:
+for name in ["goods", "recipes", "cities", "links", "economy", "buildings", "scenario"]:
     check(game / f"{name}.json", load_schema("game", name))
 
 hist = ROOT / "data" / "history"

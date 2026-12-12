@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/game/scenario.schema.json",
+  "title": "IR Guild game data: scenario (start options, AI rivals)",
+  "type": "object",
+  "properties": {
+    "startOptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "cash": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "homeCity": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "buildings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                "type": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              },
+              "required": [
+                "city",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "cash",
+          "homeCity",
+          "buildings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "aiFirms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "cash": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "homeCity": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "cash",
+          "homeCity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bankruptcyMonths": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "aiReviewEveryMonths": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "aiMinAnnualReturn": {
+      "type": "number",
+      "minimum": 0
+    },
+    "demolishRefundShare": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "calibration": {
+      "type": "string",
+      "pattern": "^(placeholder-phase0|tuned|historical:.+)$"
+    }
+  },
+  "required": [
+    "startOptions",
+    "aiFirms",
+    "bankruptcyMonths",
+    "aiReviewEveryMonths",
+    "aiMinAnnualReturn",
+    "demolishRefundShare",
+    "calibration"
+  ],
+  "additionalProperties": false
+}
