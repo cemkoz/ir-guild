@@ -29,7 +29,7 @@ out = []
 P = out.append
 pct = lambda v: f"{100*v:.1f}%"
 
-years = sorted(worlds["years"].unique())
+years = sorted(int(y) for y in worlds["years"].unique())
 P(f"Worlds: {len(worlds)}; seeds per lineup: {worlds.groupby(['scenario','lineup']).size().median():.0f}; years: {years}; "
   f"start: {sorted(set(worlds['start_option']) - {'-'})}")
 
