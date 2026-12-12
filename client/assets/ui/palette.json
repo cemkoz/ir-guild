@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "source": "docs/art/art-direction.md \u00a73",
+  "paper": {
+    "paper": "#EFE6D2",
+    "paper_light": "#F7F1E3",
+    "paper_deep": "#E2D5B8",
+    "paper_edge": "#C9B892",
+    "ink": "#2B2420",
+    "ink_soft": "#5A4E44",
+    "ink_faint": "#8C7E6E"
+  },
+  "wash": {
+    "prussian": "#2F4F6F",
+    "sea": "#B7C6C4",
+    "verdigris": "#4F8A7B",
+    "sap_green": "#6F7F3F",
+    "land": "#DCD0AC",
+    "ochre": "#C3913A",
+    "gamboge": "#D9A936",
+    "vermilion": "#B5432F",
+    "madder": "#8E2F3A",
+    "umber": "#7A5434",
+    "soot": "#4A4440",
+    "gilt": "#B08D3C"
+  },
+  "semantic": {
+    "text": "ink",
+    "text_secondary": "ink_soft",
+    "text_disabled": "ink_faint",
+    "profit": "verdigris",
+    "loss": "vermilion",
+    "warning": "gamboge",
+    "selection": "prussian",
+    "money": "gilt",
+    "player_default": "madder"
+  },
+  "goods_category": {
+    "food": {
+      "color": "sap_green",
+      "frame": "circle"
+    },
+    "raw_material": {
+      "color": "umber",
+      "frame": "octagon"
+    },
+    "intermediate": {
+      "color": "prussian",
+      "frame": "double_ring"
+    },
+    "consumer": {
+      "color": "madder",
+      "frame": "beaded"
+    },
+    "luxury": {
+      "color": "gilt",
+      "frame": "scalloped"
+    },
+    "technology": {
+      "color": "soot",
+      "frame": "geared"
+    }
+  },
+  "link_mode": {
+    "road": {
+      "color": "ochre",
+      "style": "double_line",
+      "width": 3
+    },
+    "river_canal": {
+      "color": "prussian",
+      "style": "solid_lock_ticks",
+      "width": 3
+    },
+    "coastal_sea": {
+      "color": "prussian",
+      "style": "dashed",
+      "width": 2,
+      "dash": [
+        10,
+        6
+      ]
+    },
+    "rail": {
+      "color": "ink",
+      "style": "cross_ties",
+      "width": 3
+    }
+  },
+  "text_on_paper": {
+    "profit_text": "#3A6A5D",
+    "loss_text": "#9E3826",
+    "_note": "Darkened washes for text: verdigris/vermilion fail 4.5:1 on paper; these pass (\u22654.98:1)."
+  }
+}

@@ -1,0 +1,392 @@
+{
+ "viewBox": [
+  0,
+  0,
+  1600,
+  2000
+ ],
+ "projection": {
+  "type": "equirectangular_cos_lat0",
+  "lon0": -3.5,
+  "lat0": 54.5,
+  "lat_center_y": 55.3,
+  "px_per_degree_lat": 165.0,
+  "note": "x = 800 + (lon-lon0)*cos(lat0)*S ; y = 1000 - (lat-lat_center_y)*S. lat_center_y (55.3) only shifts y so Scilly..Shetland fit; cos uses lat0 (54.5).",
+  "cos_lat0": 0.580703
+ },
+ "function": "x = 800 + (lon + 3.5) * 0.580703 * 165 ; y = 1000 - (lat - 55.3) * 165",
+ "inner_frame_inset": 52,
+ "scale_bar": {
+  "x": 150,
+  "y": 1900,
+  "blocks": 5,
+  "block_px": 47.7,
+  "total_miles": 100,
+  "note": "no numbers; client may label"
+ },
+ "title_slot": {
+  "cx": 1340,
+  "cy": 330,
+  "rx": 137,
+  "ry": 92,
+  "note": "cartouche interior, client draws title here"
+ },
+ "marker_tiers": {
+  "metropolis": "city_metropolis.svg",
+  "great_town": "city_great_town.svg",
+  "borough": "city_borough.svg",
+  "town": "city_town.svg"
+ },
+ "cities": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "x": 1123.1,
+   "y": 1625.8,
+   "tier": "metropolis",
+   "mvp": true
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.483,
+   "lon": -2.244,
+   "x": 920.3,
+   "y": 1299.8,
+   "tier": "great_town",
+   "mvp": true
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.48,
+   "lon": -1.898,
+   "x": 953.5,
+   "y": 1465.3,
+   "tier": "great_town",
+   "mvp": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.992,
+   "x": 848.7,
+   "y": 1312.2,
+   "tier": "great_town",
+   "mvp": true
+  },
+  {
+   "id": "sheffield",
+   "name": "Sheffield",
+   "lat": 53.381,
+   "lon": -1.47,
+   "x": 994.5,
+   "y": 1316.6,
+   "tier": "great_town",
+   "mvp": true
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.454,
+   "lon": -2.588,
+   "x": 887.4,
+   "y": 1634.6,
+   "tier": "great_town",
+   "mvp": false
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle upon Tyne",
+   "lat": 54.978,
+   "lon": -1.617,
+   "x": 980.4,
+   "y": 1053.1,
+   "tier": "great_town",
+   "mvp": false
+  },
+  {
+   "id": "leeds",
+   "name": "Leeds",
+   "lat": 53.8,
+   "lon": -1.549,
+   "x": 986.9,
+   "y": 1247.5,
+   "tier": "great_town",
+   "mvp": false
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.864,
+   "lon": -4.252,
+   "x": 727.9,
+   "y": 906.9,
+   "tier": "great_town",
+   "mvp": false
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.188,
+   "x": 829.9,
+   "y": 892.3,
+   "tier": "great_town",
+   "mvp": false
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.349,
+   "lon": -6.26,
+   "x": 535.5,
+   "y": 1321.9,
+   "tier": "great_town",
+   "mvp": false
+  },
+  {
+   "id": "hull",
+   "name": "Kingston upon Hull",
+   "lat": 53.744,
+   "lon": -0.336,
+   "x": 1103.2,
+   "y": 1256.7,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "norwich",
+   "name": "Norwich",
+   "lat": 52.629,
+   "lon": 1.293,
+   "x": 1259.2,
+   "y": 1440.7,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "nottingham",
+   "name": "Nottingham",
+   "lat": 52.954,
+   "lon": -1.15,
+   "x": 1025.2,
+   "y": 1387.1,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester",
+   "lat": 52.637,
+   "lon": -1.131,
+   "x": 1027.0,
+   "y": 1439.4,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "stoke",
+   "name": "Stoke (the Potteries)",
+   "lat": 53.003,
+   "lon": -2.179,
+   "x": 926.6,
+   "y": 1379.0,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "bradford",
+   "name": "Bradford",
+   "lat": 53.795,
+   "lon": -1.759,
+   "x": 966.8,
+   "y": 1248.3,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.372,
+   "lon": -4.143,
+   "x": 738.4,
+   "y": 1813.1,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.819,
+   "lon": -1.088,
+   "x": 1031.1,
+   "y": 1739.4,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "dundee",
+   "name": "Dundee",
+   "lat": 56.462,
+   "lon": -2.971,
+   "x": 850.7,
+   "y": 808.3,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "aberdeen",
+   "name": "Aberdeen",
+   "lat": 57.149,
+   "lon": -2.094,
+   "x": 934.7,
+   "y": 694.9,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "belfast",
+   "name": "Belfast",
+   "lat": 54.597,
+   "lon": -5.93,
+   "x": 567.2,
+   "y": 1116.0,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "cork",
+   "name": "Cork",
+   "lat": 51.898,
+   "lon": -8.47,
+   "x": 323.8,
+   "y": 1561.3,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.36,
+   "x": 909.2,
+   "y": 1646.6,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.959,
+   "lon": -1.082,
+   "x": 1031.7,
+   "y": 1221.3,
+   "tier": "borough",
+   "mvp": false
+  },
+  {
+   "id": "merthyr_tydfil",
+   "name": "Merthyr Tydfil",
+   "lat": 51.748,
+   "lon": -3.378,
+   "x": 811.7,
+   "y": 1586.1,
+   "tier": "town",
+   "mvp": false
+  },
+  {
+   "id": "swansea",
+   "name": "Swansea",
+   "lat": 51.621,
+   "lon": -3.944,
+   "x": 757.5,
+   "y": 1607.0,
+   "tier": "town",
+   "mvp": false
+  },
+  {
+   "id": "cardiff",
+   "name": "Cardiff",
+   "lat": 51.481,
+   "lon": -3.179,
+   "x": 830.8,
+   "y": 1630.1,
+   "tier": "town",
+   "mvp": false
+  },
+  {
+   "id": "coalbrookdale",
+   "name": "Coalbrookdale",
+   "lat": 52.628,
+   "lon": -2.485,
+   "x": 897.3,
+   "y": 1440.9,
+   "tier": "town",
+   "mvp": false
+  },
+  {
+   "id": "halifax",
+   "name": "Halifax",
+   "lat": 53.722,
+   "lon": -1.863,
+   "x": 956.9,
+   "y": 1260.4,
+   "tier": "town",
+   "mvp": false
+  },
+  {
+   "id": "oldham",
+   "name": "Oldham",
+   "lat": 53.541,
+   "lon": -2.111,
+   "x": 933.1,
+   "y": 1290.2,
+   "tier": "town",
+   "mvp": false
+  },
+  {
+   "id": "preston",
+   "name": "Preston",
+   "lat": 53.763,
+   "lon": -2.703,
+   "x": 876.4,
+   "y": 1253.6,
+   "tier": "town",
+   "mvp": false
+  },
+  {
+   "id": "derby",
+   "name": "Derby",
+   "lat": 52.923,
+   "lon": -1.476,
+   "x": 993.9,
+   "y": 1392.2,
+   "tier": "town",
+   "mvp": false
+  },
+  {
+   "id": "wolverhampton",
+   "name": "Wolverhampton",
+   "lat": 52.587,
+   "lon": -2.129,
+   "x": 931.4,
+   "y": 1447.6,
+   "tier": "town",
+   "mvp": false
+  },
+  {
+   "id": "carlisle",
+   "name": "Carlisle",
+   "lat": 54.892,
+   "lon": -2.933,
+   "x": 854.3,
+   "y": 1067.3,
+   "tier": "town",
+   "mvp": false
+  }
+ ]
+}

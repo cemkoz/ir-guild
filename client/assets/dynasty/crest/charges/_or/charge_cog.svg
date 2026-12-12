@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(32,32)"><path d="M15.23,-2.9L20.88,-2.24L20.88,2.24L15.23,2.9L14.02,6.6L18.21,10.46L15.58,14.08L10.61,11.3L7.47,13.58L8.58,19.17L4.32,20.55L1.94,15.38L-1.94,15.38L-4.32,20.55L-8.58,19.17L-7.47,13.58L-10.61,11.3L-15.58,14.08L-18.21,10.46L-14.02,6.6L-15.23,2.9L-20.88,2.24L-20.88,-2.24L-15.23,-2.9L-14.02,-6.6L-18.21,-10.46L-15.58,-14.08L-10.61,-11.3L-7.47,-13.58L-8.58,-19.17L-4.32,-20.55L-1.94,-15.38L1.94,-15.38L4.32,-20.55L8.58,-19.17L7.47,-13.58L10.61,-11.3L15.58,-14.08L18.21,-10.46L14.02,-6.6Z" fill-rule="evenodd" fill="#B08D3C" stroke="#2B2420" stroke-width="1.6"/>
+<circle r="10.5" fill="none" stroke="#2B2420" stroke-width="1"/><circle r="5.2" fill="#EFE6D2" stroke="#2B2420" stroke-width="1.5"/>
+<path d="M8,7 L12,11 M5,10 L10,15 M10,3 L14,7" stroke="#5A4E44" stroke-width=".9" fill="none"/></g>
+</svg>
