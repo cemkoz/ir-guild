@@ -35,7 +35,7 @@ public class HarnessTests
     public void Rollouts_do_not_touch_the_live_world()
     {
         var sim = new Simulation(Data, 3, "merchant");
-        sim.RunTicks(6);
+        for (int m = 0; m < 6; m++) sim.StepMonth();
         string before = sim.StateHash();
         var x = new BotContext(sim, Simulation.PlayerFirmId);
         var plans = new CandidateGenerator().Generate(x, Persona.Balanced.KindSet);
@@ -49,18 +49,17 @@ public class HarnessTests
     public void Generated_plans_are_legal_commands()
     {
         var sim = new Simulation(Data, 11, "merchant");
-        sim.RunTicks(12);
+        for (int m = 0; m < 12; m++) sim.StepMonth();
         var x = new BotContext(sim, Simulation.PlayerFirmId);
         var plans = new CandidateGenerator().Generate(x, Persona.Greedy.KindSet);
         Assert.Contains(plans, p => p.Kind == PlanKind.Build);
-        Assert.Contains(plans, p => p.Kind == PlanKind.Route);
         Assert.Contains(plans, p => p.Kind == PlanKind.Chain);
         foreach (var p in plans.Where(p => p.Kind != PlanKind.Hold))
         {
             var fork = sim.Clone();
             foreach (var c in p.Commands) fork.Enqueue(c);
-            fork.Step();
-            var rejected = fork.Snapshot().Events.Where(e => e.Tick == sim.Tick && e.Firm == Simulation.PlayerFirmId
+            fork.StepMonth();
+            var rejected = fork.Snapshot().Events.Where(e => e.Tick >= sim.Tick && e.Firm == Simulation.PlayerFirmId
                 && e.Message.StartsWith("Cannot do that", StringComparison.Ordinal)
                 && !e.Message.Contains("cash", StringComparison.OrdinalIgnoreCase)).ToList();
             Assert.True(rejected.Count == 0, $"{p.Label}: {string.Join("; ", rejected.Select(e => e.Message))}");

@@ -16,6 +16,8 @@ public sealed class BotContext
     public string FirmId { get; }
     public WorldSnapshot Snap { get; }
     public long Tick => Sim.Tick;
+    /// <summary>Months since the start (bots decide monthly; one tick is a day since ADR-004).</summary>
+    public long MonthIndex => Sim.Tick / Simulation.TicksPerMonth;
     public FirmSnapshot Firm { get; }
     private readonly Dictionary<(string, string), long> _inv = new();
 

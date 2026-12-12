@@ -156,7 +156,7 @@ public sealed class RolloutPolicy : IPolicy
         {
             var fx = new BotContext(sim, x.FirmId);
             Housekeeping.Run(fx, mem);
-            sim.Step();
+            sim.StepMonth();
             if (h >= Horizon - tailN)
                 profitTail += sim.Snapshot().Firms.First(f => f.Id == x.FirmId).LastMonthProfit;
         }

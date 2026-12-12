@@ -48,7 +48,7 @@ public static class Batch
     {
         Directory.CreateDirectory(dir);
         var inv = CultureInfo.InvariantCulture;
-        var worlds = new StringBuilder("scenario,lineup,seed,start_option,years,flagged_markets,ai_mean_cagr,ai_bankrupt,ms,hash\n");
+        var worlds = new StringBuilder("scenario,lineup,seed,start_option,years,flagged_markets,ai_mean_cagr,ai_bankrupt,monthly_moves_gt10,market_months,ms,hash\n");
         var seats = new StringBuilder("scenario,lineup,seed,seat,firm,agent,start_nw,final_nw,cagr,max_drawdown,bankrupt,rejections\n");
         var yearly = new StringBuilder("scenario,lineup,seed,firm,agent,year,net_worth,cash\n");
         var markets = new StringBuilder("scenario,lineup,seed,city,good,cv,min,max,clamped\n");
@@ -58,7 +58,7 @@ public static class Batch
             string lineup = r.Seats.Count == 0 ? "-" : string.Join("+", r.Seats.Select(s => s.Agent));
             string key = $"{r.Scenario},{lineup},{r.Seed}";
             var aiC = r.Ai.Select(a => Stats.Cagr(a.StartNetWorth, a.FinalNetWorth, r.Years)).ToList();
-            worlds.Append(inv, $"{key},{r.StartOption},{r.Years},{r.Markets.Count(m => m.Flagged(cvLimit))},{(aiC.Count > 0 ? aiC.Average() : 0):F5},{r.Ai.Count(a => a.Bankrupt)},{r.Ms},{r.FinalHash}\n");
+            worlds.Append(inv, $"{key},{r.StartOption},{r.Years},{r.Markets.Count(m => m.Flagged(cvLimit))},{(aiC.Count > 0 ? aiC.Average() : 0):F5},{r.Ai.Count(a => a.Bankrupt)},{r.MonthlyMovesOver10Pct},{r.MarketMonths},{r.Ms},{r.FinalHash}\n");
             for (int i = 0; i < r.Seats.Count; i++)
             {
                 var s = r.Seats[i];

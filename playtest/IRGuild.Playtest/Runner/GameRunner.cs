@@ -35,7 +35,8 @@ public sealed record SeatResult(string Agent, string Firm, long StartNetWorth, I
 }
 
 public sealed record WorldResult(string Scenario, ulong Seed, string StartOption, int Years, IReadOnlyList<SeatResult> Seats,
-    IReadOnlyList<AiOutcome> Ai, IReadOnlyList<MarketStat> Markets, long Ms, string FinalHash);
+    IReadOnlyList<AiOutcome> Ai, IReadOnlyList<MarketStat> Markets, long Ms, string FinalHash,
+    long MonthlyMovesOver10Pct = 0, long MarketMonths = 0);
 
 public static class Stats
 {
@@ -101,7 +102,10 @@ public static class GameRunner
             for (int g = 0; g < data.Goods.Count; g++)
                 if (data.Cities[c].HasMarket[g]) prices[(c, g)] = new List<double>();
 
-        for (int t = 0; t < years * Simulation.TicksPerYear; t++)
+        long bigMoves = 0, marketMonths = 0;
+        var lastPrice = new Dictionary<(int, int), long>();
+        foreach (var k in prices.Keys) lastPrice[k] = snap0.Cities[k.Item1].Markets[k.Item2].PriceFarthings;
+        for (int t = 0; t < years * 12; t++) // one iteration = one month; bots decide on the 1st
         {
             if (n > 0)
             {
@@ -110,15 +114,23 @@ public static class GameRunner
                 {
                     int i = (t + k) % n;
                     var x = new BotContext(sim, firmIds[i], snap);
-                    rejections[i] += snap.Events.Count(e => e.Tick == sim.Tick - 1 && e.Firm == firmIds[i]
+                    rejections[i] += snap.Events.Count(e => e.Tick >= sim.Tick - Simulation.TicksPerMonth && e.Firm == firmIds[i]
                                                           && e.Message.StartsWith("Cannot do that", StringComparison.Ordinal));
                     if (!x.Firm.Bankrupt) agents[i].Act(x);
                 }
             }
-            sim.Step();
+            sim.StepMonth();
+            var ms = sim.Snapshot();
+            foreach (var k in prices.Keys)
+            {
+                long p = ms.Cities[k.Item1].Markets[k.Item2].PriceFarthings, q = lastPrice[k];
+                if (q > 0 && Math.Abs(p - q) * 10 > q) bigMoves++;
+                marketMonths++;
+                lastPrice[k] = p;
+            }
             if (sim.Tick % Simulation.TicksPerYear == 0)
             {
-                var s = sim.Snapshot();
+                var s = ms;
                 foreach (var ((c, g), list) in prices)
                     list.Add(s.Cities[c].Markets[g].PriceFarthings / (double)data.Goods[g].BasePriceFarthings);
                 for (int i = 0; i < n; i++)
@@ -141,6 +153,7 @@ public static class GameRunner
         var ai = end.Firms.Where(f => f.IsAi).Select(f => new AiOutcome(f.Id, aiStart[f.Id], f.NetWorth, f.Bankrupt)).ToList();
         foreach (var a in agents) (a as IDisposable)?.Dispose();
         var seats = Enumerable.Range(0, n).Select(i => new SeatResult(seatSpecs[i], firmIds[i], startNw[i], yearly[i], rejections[i])).ToList();
-        return new WorldResult(scenario, seed, n == 0 ? "-" : startOption, years, seats, ai, markets, wall.ElapsedMilliseconds, sim.StateHash());
+        return new WorldResult(scenario, seed, n == 0 ? "-" : startOption, years, seats, ai, markets, wall.ElapsedMilliseconds, sim.StateHash(),
+            bigMoves, marketMonths);
     }
 }

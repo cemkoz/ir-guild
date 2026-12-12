@@ -39,7 +39,7 @@ public static class Housekeeping
                                              && !mem.Configured.Contains(b.Id)).OrderBy(b => b.Id).FirstOrDefault();
             if (b is null)
             {
-                if (x.Tick - fu.AfterTick > 3) mem.FollowUps.RemoveAt(i); // build was rejected
+                if (x.Tick - fu.AfterTick > 3 * IRGuild.Sim.Simulation.TicksPerMonth) mem.FollowUps.RemoveAt(i); // build was rejected
                 continue;
             }
             x.Issue(new SetBuildingAutomationCommand(x.Tick, x.FirmId, b.Id, fu.AutoBuyInputs, fu.AutoSellOutputs));
@@ -107,7 +107,7 @@ public sealed class PolicyAgent : IAgent, IDisposable
     public void Act(BotContext x)
     {
         Housekeeping.Run(x, Memory);
-        if (x.Tick % Persona.ReviewEvery != 0) return;
+        if (x.MonthIndex % Persona.ReviewEvery != 0) return;
         var candidates = Generator.Generate(x, Persona.KindSet);
         foreach (var p in Policy.Choose(x, candidates, Persona, Memory))
         {

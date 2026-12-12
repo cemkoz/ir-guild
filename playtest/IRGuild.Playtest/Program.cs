@@ -45,6 +45,13 @@ if (args[0] == "economics")
         new[] { 0, 10, 25, 40 }, Console.Out);
     return 0;
 }
+if (args[0] == "impact")
+{
+    // irguild-playtest impact [seeds] [plans per point] > impact.csv
+    ImpactProbe.Run(GameData.LoadFromDirectory(FindDataDir()), args.Length > 1 ? int.Parse(args[1], CultureInfo.InvariantCulture) : 10,
+        new[] { 2, 10, 25 }, args.Length > 2 ? int.Parse(args[2], CultureInfo.InvariantCulture) : 12, Console.Out);
+    return 0;
+}
 if (args[0] != "batch") return Usage();
 
 string agentsArg = "all", start = "merchant", outDir = "playtest/out", dataDir = FindDataDir(), modes = "solo";

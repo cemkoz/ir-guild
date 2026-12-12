@@ -263,7 +263,7 @@ public sealed class CandidateGenerator
                     new SimCommand[] { new DeleteRouteCommand(x.Tick, x.FirmId, r.Id) }, Array.Empty<FollowUp>(), 0, -margin);
         }
         var mine = x.MyBuildings.ToList();
-        var losers = mine.Where(b => x.Tick - b.BuiltTick >= 24
+        var losers = mine.Where(b => x.Tick - b.BuiltTick >= 24 * IRGuild.Sim.Simulation.TicksPerMonth
             && b.ProfitTrend < -d.BuildingTypes[d.BuildingTypeIndex(b.Type)].WagesPerMonthFarthings).ToList();
         var deletedRoutes = new HashSet<long>();
         foreach (var b in losers)
