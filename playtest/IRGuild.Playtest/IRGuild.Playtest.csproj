@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Playtest harness: bots, batch runner. Outside the deterministic core, so doubles are allowed here.
+       Talks to the sim only through its public contract (Simulation, SimCommand, WorldSnapshot, GameData). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>IRGuild.Playtest</RootNamespace>
+    <AssemblyName>irguild-playtest</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\IRGuild.Sim\IRGuild.Sim.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="IRGuild.Playtest.Tests" />
+  </ItemGroup>
+</Project>

@@ -9,3 +9,6 @@ TestResults/
 .claude/settings.local.json
 # Godot (client/ arrives in Phase 1)
 .godot/
+# Playtest batch output (reports go in playtest/reports/)
+/playtest/out/
+/out/
