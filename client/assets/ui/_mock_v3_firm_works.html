@@ -44,6 +44,10 @@ body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#B7
 .pbody{border-top:1px solid #5A4E44;position:relative;z-index:1}
 .rule{display:block;margin:0 auto}
 
+.vc{display:flex;align-items:center;gap:8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420}
+.vc i.s{display:block;flex:none}.pfi{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mgi{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420;margin:0 1px}
+.lsi{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
 body{background:#B7C6C4}
 .ital{font-style:italic;color:#5A4E44}
 .tip{background:#F7F1E3;border:1px solid #2B2420;padding:14px 18px;outline:1px solid #C9B892;outline-offset:-5px;z-index:20}
@@ -84,18 +88,18 @@ h1{font:400 44px "CaslonDisplay",Caslon;letter-spacing:.02em;line-height:1}
 .wrow{border-bottom:1px solid #C9B892;background:#F7F1E3}
 .wrow.hov{background:#F2EAD6;box-shadow:inset 3px 0 #8C7E6E}
 .wrow.open{box-shadow:inset 3px 0 #2F4F6F;border-bottom:1px solid #2B2420;border-top:1px solid #C9B892}
-.wh{display:flex;align-items:center;gap:16px;height:90px;padding:0 16px 0 14px}
+.wh{display:flex;align-items:center;gap:24px;height:100px;padding:0 20px 0 18px}
 .wi{width:74px;height:62px;object-fit:contain}
 .c{text-align:right}.ub{height:7px;width:86px;margin:3px 0 0 auto;background:#E2D5B8;border:1px solid #8C7E6E}.ub b{display:block;height:100%}
-.cols{display:flex;align-items:center;gap:16px;height:36px;padding:0 16px 0 104px;background:#E2D5B8;border-bottom:2px solid #2B2420}
+.cols{display:flex;align-items:center;gap:24px;height:40px;padding:0 20px 0 116px;background:#E2D5B8;border-bottom:2px solid #2B2420}
 .cols .caps{text-align:right}
-.wf{padding:12px 28px 18px 104px;background:#F7F1E3}
+.wf{padding:26px 40px 28px 116px;background:#F7F1E3}
 table.pl{border-collapse:collapse;width:100%;font-size:18px}
-table.pl th{font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44;text-align:right;height:32px;border-bottom:1px solid #2B2420;padding:0 10px}
-table.pl td{height:36px;padding:0 10px;border-bottom:1px solid #C9B892}table.pl td.n{text-align:right;font-size:18px}
+table.pl th{font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44;text-align:right;height:30px;border-bottom:1px solid #2B2420;padding:0 10px}
+table.pl td{height:40px;padding:0 10px;border-bottom:1px solid #C9B892}table.pl td.n{text-align:right;font-size:18px}
 table.pl tr.tot td{border-top:2px solid #2B2420;border-bottom:0;background:#EFE6D2}
 .profit{color:#3A6A5D}.loss{color:#9E3826}
-.need2{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #C9B892;height:36px;padding-top:6px}.need2 .n{font-size:17px}
+.need2{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #C9B892;height:42px;padding-top:6px}.need2 .n{font-size:17px}
 .split{display:flex;height:22px;margin-top:8px;border:1px solid #2B2420}.split b{display:block;height:100%}
 .sw{display:inline-block;width:14px;height:14px;border:1px solid #2B2420;margin-right:7px;vertical-align:-1px}
 table.bd2{width:100%;border-collapse:collapse;font-size:17px}table.bd2 td{height:30px;border-bottom:1px solid #C9B892}table.bd2 td.n{text-align:right;font-size:17px}
@@ -116,27 +120,24 @@ table.bd2 tr.t td{border-top:2px solid #2B2420;border-bottom:0}
   <div class="btn"><img src="png/icons/24/back.png" width="22">Back to map</div></div>
  <div style="margin-top:14px"><div class="tabs"><div class="tab act">Works</div><div class="tab">Routes</div><div class="tab">Accounts</div><div class="tab">Family</div></div><div class="pbody" style="border-top:1px solid #5A4E44;margin-top:0"></div></div>
  <div style="display:flex;gap:36px;margin-top:22px;align-items:flex-start">
-  <div style="width:1190px;border:1px solid #5A4E44"><div class="cols"><span class="caps" style="flex:1;text-align:left">Works</span><span class="caps" style="width:170px;white-space:nowrap">Profit last month</span><span class="caps" style="width:150px">Utilisation</span>
-<span class="caps" style="width:90px">Workers</span><span class="caps" style="width:100px">Stock</span><span class="caps" style="width:140px;text-align:left">Verdict</span><span style="width:16px"></span></div><div class="wrow hov"><div class="wh"><img src="../buildings/png/128/spinning_mill.png" class="wi">
+  <div style="width:1190px;border:1px solid #5A4E44"><div class="cols"><span class="caps" style="flex:1;text-align:left">Works</span><span class="caps" style="width:190px;white-space:nowrap;text-align:right">Profit last month</span><span class="caps" style="width:150px;text-align:right">Utilisation</span>
+<span class="caps" style="width:100px;text-align:right">Stock days</span><span class="caps" style="width:150px;text-align:left">Verdict</span><span style="width:16px"></span></div><div class="wrow hov"><div class="wh"><img src="../buildings/png/128/spinning_mill.png" class="wi">
  <div style="flex:1;min-width:0"><div style="font-size:21px"><b>Spinning mill</b> <span style="color:#5A4E44">&middot; Manchester</span></div><div class="ital" style="font-size:16px">Raw cotton in, yarn out</div></div>
- <div class="c" style="width:170px"><span class="n profit" style="font-size:20px">+£58.40</span></div>
+ <div class="c" style="width:190px"><span class="n profit" style="font-size:20px">+£58.40</span></div>
  <div class="c" style="width:150px"><span class="n" style="font-size:19px">92%</span><div class="ub"><b style="width:92%;background:#4F8A7B"></b></div></div>
- <div class="c" style="width:90px"><span class="n" style="font-size:19px">24</span></div>
- <div class="c" style="width:100px"><span class="n" style="font-size:19px">6 days</span></div>
- <div style="width:140px"><span class="chip pf"><i></i>Profitable</span></div><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M5 2L11 8L5 14" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="wrow"><div class="wh"><img src="../buildings/png/128/weaving_shed.png" class="wi">
+ <div class="c" style="width:100px"><span class="n" style="font-size:19px">6</span></div>
+ <div style="width:150px"><span class="vc"><i class="s pfi"></i>Profitable</span></div><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M5 2L11 8L5 14" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="wrow"><div class="wh"><img src="../buildings/png/128/weaving_shed.png" class="wi">
  <div style="flex:1;min-width:0"><div style="font-size:21px"><b>Weaving shed</b> <span style="color:#5A4E44">&middot; Manchester</span></div><div class="ital" style="font-size:16px">Yarn in, cloth out</div></div>
- <div class="c" style="width:170px"><span class="n profit" style="font-size:20px">+£21.10</span></div>
+ <div class="c" style="width:190px"><span class="n profit" style="font-size:20px">+£21.10</span></div>
  <div class="c" style="width:150px"><span class="n" style="font-size:19px">78%</span><div class="ub"><b style="width:78%;background:#4F8A7B"></b></div></div>
- <div class="c" style="width:90px"><span class="n" style="font-size:19px">18</span></div>
- <div class="c" style="width:100px"><span class="n" style="font-size:19px">11 days</span></div>
- <div style="width:140px"><span class="chip pf"><i></i>Profitable</span></div><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M5 2L11 8L5 14" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="wrow open"><div class="wh"><img src="../buildings/png/128/colliery.png" class="wi">
+ <div class="c" style="width:100px"><span class="n" style="font-size:19px">11</span></div>
+ <div style="width:150px"><span class="vc"><i class="s pfi"></i>Profitable</span></div><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M5 2L11 8L5 14" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="wrow open"><div class="wh"><img src="../buildings/png/128/colliery.png" class="wi">
  <div style="flex:1;min-width:0"><div style="font-size:21px"><b>Coal pit</b> <span style="color:#5A4E44">&middot; Wigan</span></div><div class="ital" style="font-size:16px">Coal for sale and for your own works</div></div>
- <div class="c" style="width:170px"><span class="n profit" style="font-size:20px">+£10.50</span></div>
+ <div class="c" style="width:190px"><span class="n profit" style="font-size:20px">+£10.50</span></div>
  <div class="c" style="width:150px"><span class="n" style="font-size:19px">64%</span><div class="ub"><b style="width:64%;background:#D9A936"></b></div></div>
- <div class="c" style="width:90px"><span class="n" style="font-size:19px">16</span></div>
- <div class="c" style="width:100px"><span class="n" style="font-size:19px">14 days</span></div>
- <div style="width:140px"><span class="chip mg"><i></i>Marginal</span></div><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M2 5L8 11L14 5" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wf"><div style="display:flex;gap:40px">
-  <div style="width:640px"><div class="fh"><em>Monthly accounts</em>last three months</div>
+ <div class="c" style="width:100px"><span class="n" style="font-size:19px">14</span></div>
+ <div style="width:150px"><span class="vc"><i class="s mgi"></i>Marginal</span></div><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M2 5L8 11L14 5" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wf"><div style="display:flex;gap:56px">
+  <div style="width:600px"><div class="fh"><em>Monthly accounts</em>last three months</div>
    <table class="pl"><thead><tr><th></th><th>Dec 1770</th><th>Jan 1771</th><th>Feb 1771</th></tr></thead><tbody><tr><td>Sales</td><td class="n" style="">£88.20</td><td class="n" style="">£92.80</td><td class="n" style="">£96.40</td></tr><tr><td>Wages</td><td class="n" style="">−£21.00</td><td class="n" style="">−£21.00</td><td class="n" style="">−£21.00</td></tr><tr><td>Pumping and upkeep</td><td class="n" style="">−£38.50</td><td class="n" style="">−£38.50</td><td class="n" style="">−£38.50</td></tr><tr><td>Carriage to market</td><td class="n" style="">−£24.10</td><td class="n" style="">−£25.20</td><td class="n" style="">−£26.40</td></tr><tr class="tot"><td><b>Profit</b></td><td class="n profit" style="font-weight:700;">£4.60</td><td class="n profit" style="font-weight:700;">£8.10</td><td class="n profit" style="font-weight:700;">£10.50</td></tr></tbody></table></div>
   <div style="flex:1"><div class="fh"><em>This pit</em></div>
    <div class="need2"><span class="caps">Output</span><span class="n">210 t coal / month</span></div>
@@ -145,13 +146,12 @@ table.bd2 tr.t td{border-top:2px solid #2B2420;border-bottom:0}
    <div class="ital" style="font-size:16px;margin-top:8px;line-height:1.3">Carriage eats a quarter of sales; a canal wharf would cut it.</div>
    <div style="text-align:right;margin-top:10px"><span class="lnk" style="font-size:16px">Open full page</span> <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-1px"><path d="M4 3H11V10M11 3L3 11" fill="none" stroke="#2F4F6F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></div></div><div class="wrow"><div class="wh"><img src="../buildings/png/128/warehouse.png" class="wi">
  <div style="flex:1;min-width:0"><div style="font-size:21px"><b>Warehouse</b> <span style="color:#5A4E44">&middot; Liverpool</span></div><div class="ital" style="font-size:16px">Stores cotton at the quay</div></div>
- <div class="c" style="width:170px"><span class="n loss" style="font-size:20px">−£4.50</span></div>
+ <div class="c" style="width:190px"><span class="n loss" style="font-size:20px">−£4.50</span></div>
  <div class="c" style="width:150px"><span class="n" style="font-size:19px">41%</span><div class="ub"><b style="width:41%;background:#B5432F"></b></div></div>
- <div class="c" style="width:90px"><span class="n" style="font-size:19px">4</span></div>
- <div class="c" style="width:100px"><span class="n" style="font-size:19px">23 days</span></div>
- <div style="width:140px"><span class="chip ls"><i></i>Loss-making</span></div><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M5 2L11 8L5 14" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-   <div class="ital" style="padding:12px 16px;font-size:16px;background:#EFE6D2">Click a row to open it. Verdict follows the last three months' profit.</div></div>
-  <div style="flex:1"><div class="well" style="padding:14px 22px;width:100%;margin-bottom:18px"><div class="caps">Your chain</div>
+ <div class="c" style="width:100px"><span class="n" style="font-size:19px">23</span></div>
+ <div style="width:150px"><span class="vc"><i class="s lsi"></i>Loss-making</span></div><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M5 2L11 8L5 14" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</div>
+  <div style="flex:1"><div class="well" style="padding:14px 22px;width:100%;margin-bottom:28px"><div class="caps">Your chain</div>
   <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:17px"><img src="../buildings/png/128/warehouse.png" width="44" style="height:38px;object-fit:contain"><svg width="34" height="10"><path d="M1 5H33" stroke="#8E2F3A" stroke-width="2.5" stroke-linecap="round"/></svg><img src="../buildings/png/128/spinning_mill.png" width="44" style="height:38px;object-fit:contain"><svg width="34" height="10"><path d="M1 5H33" stroke="#8E2F3A" stroke-width="2.5" stroke-linecap="round"/></svg><img src="../buildings/png/128/weaving_shed.png" width="44" style="height:38px;object-fit:contain"></div>
   <div class="ital" style="font-size:16px;margin-top:6px">Drawn as a madder thread on the Britain map.</div></div><div class="well" style="padding:20px 22px 20px;width:100%"><div style="display:flex;align-items:center;gap:12px"><img src="../buildings/png/128/spinning_mill.png" width="56" style="height:46px;object-fit:contain"><div><div class="caps">Input sourcing &middot; row under the pointer</div><b style="font-size:21px">Spinning mill, Manchester</b></div></div>
  <div style="display:flex;align-items:center;gap:10px;margin-top:16px"><img src="../goods/png/64/raw_cotton.png" width="34"><b style="font-size:19px">Raw cotton</b><span class="ital" style="margin-left:auto;font-size:16px">480 lb / week</span></div>
