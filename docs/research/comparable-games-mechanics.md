@@ -205,3 +205,127 @@ cap their amplitude. Playtest should measure the cycle period and amplitude acro
    neoclassical in its market layer. IR Guild's P3 ("your economic position creates your political
    interests") is materialist too, while R2 and R4 are marginalist. That mixture is defensible, but it
    is a choice for Cem, not a neutral default.
+
+## Appendix: game-by-game profiles
+
+Each profile: core loop → production → prices and markets → people and dynasty → what players praise →
+what players and critics complain about → lesson for IR Guild. "[play]" marks description from the
+research team's knowledge of the game where no primary text was retrieved.
+
+### The Guild 2 (4HEAD, 2006) and The Guild 3 (GolemLabs/Purple Lamp, 2022)
+- **Core loop.** Play one head of household in a late-medieval town; earn money in a trade, climb titles
+  and offices, marry, raise heirs, keep the dynasty alive across generations
+  ([MobyGames](https://www.mobygames.com/game/29467), [Worthplaying](https://worthplaying.com/article/2006/12/3/reviews/38183)).
+- **Production.** Workshops belong to a profession class; you buy or build them, hire workers, upgrade
+  the building to unlock more products, and sell at the town market or your own stall [play]. Chains are
+  short (1–3 stages) and inputs are mostly bought locally.
+- **Prices.** Town markets hold stock; prices rise as stock falls [play].
+- **People and dynasty.** Courtship builds favour toward a marriage; children become playable heirs when
+  you die; titles unlock offices; offices are won in council votes and give legal powers (trials, fines);
+  rivals can be bribed, blackmailed, sued or assassinated; achievements give XP to spend on character
+  talents (Worthplaying; [Darkzero](https://darkzero.co.uk/?p=1192)).
+- **Time.** Real time within rounds; each round advances the calendar, so characters age quickly enough
+  to see several generations [play].
+- **Praise.** Novel mix of business, intrigue and life sim; depth of business and political play
+  ([Gamebrain](https://gamebrain.co/game/the-guild-2)) [player].
+- **Complaints.** Bugs, AI pathfinding, clunky UI (Guild 2); micromanagement and complex menus, rival
+  dynasties attacking without consequence (Guild 3) ([GOG](https://gog.com/game/the_guild_3),
+  [Gamebrain](https://gamebrain.co/game/the-guild-3)) [player].
+- **Lesson.** The dynasty-as-player idea works and is the hook. The failures are execution: too many
+  per-character actions, and intrigue that is cheap to do and cheap to suffer. → R5, R6.
+
+### Anno 1800 (Ubisoft Blue Byte, 2019)
+- **Core loop.** Settle islands, house a population that climbs through tiers, satisfy each tier's needs
+  with production chains, expand to new islands and a second region for goods that cannot grow at home,
+  connect them by ship routes ([GameWatcher review](https://gamewatcher.com/reviews/anno-1800-review/13117)).
+- **Production.** Fixed-ratio buildings in a catchment around a warehouse; each building needs a set
+  workforce of a specific tier (farm 20, steelworks 200)
+  ([PC Gamer](https://www.pcgamer.com/anno-1800-tips-guide/), [Anno Union](https://anno-union.com/?p=9807)).
+  Players read output rates and compute building ratios ([Steam](https://steamcommunity.com/app/916440/discussions/0/3824173836663093507)) [player].
+- **Prices.** None in the economic sense: income is mainly residents' taxes; goods sell to traders at
+  set prices (PC Gamer). You can push a tier's workload up, at the cost of happiness and riots (PC Gamer).
+- **People.** No individuals or dynasty; population is a stock per tier per island.
+- **Praise.** Legible, satisfying chain-building; visual density that tracks the economy.
+- **Complaints** [play]: late-game logistics busywork across many islands; little economic surprise once
+  ratios are solved.
+- **Lesson.** Make chains legible and visible (ratios, bottlenecks, smoke and density on the map), but
+  add prices so the solved puzzle keeps moving. → R3, R4.
+
+### Victoria 3 (Paradox, 2022)
+- **Core loop.** Run a country 1836–1936: build buildings, pass laws, manage interest groups, trade and
+  fight diplomatic plays ([DD #57](https://www.paradoxinteractive.com/games/victoria-3/news/dev-diary-57-the-journey-so-far)).
+- **Production.** Buildings in states, each with production-method groups (base, refining, automation,
+  ownership); methods trade labour for inputs or switch outputs
+  ([DD #5](https://forum.paradoxplaza.com/forum/threads/victoria-3-dev-diary-5-production-methods.1480760)).
+  Buildings need pops as workers; wages must cover workers' needs; owners take profits to reinvest or
+  consume (DD #57).
+- **Prices.** National markets; flow-based price from buy vs sell orders around a base price; state
+  orders scaled by market access from infrastructure; no stockpiles
+  ([DD #9](https://forum.paradoxplaza.com/forum/threads/victoria-3-dev-diary-9-national-markets.1484917/)).
+- **People.** Pops (aggregates by job, culture, religion, location) with standard of living, politics
+  through interest groups ([DD #13](https://forum.paradoxplaza.com/forum/threads/victoria-3-dev-diary-13-standard-of-living.1489327/)).
+  No dynasty; characters are interest-group leaders.
+- **Praise** [play]: the most serious attempt at a period economy in a game; methods make technology an
+  economic choice.
+- **Complaints** [player]: construction sector as the single growth lever; idle private investment pool
+  ([Steam](https://steamcommunity.com/app/529340/discussions/0/4408544110648460046)); goods act as perfect
+  substitutes, no business cycle ([Paradox forum](https://admin-forum.paradoxplaza.com/forum/threads/the-fundamentally-broken-economics-of-victoria-3.1733170/post-30254086)).
+- **Lesson.** Take production methods and market access; keep our stocks and let investment cycle.
+  → R1, R2, R8.
+
+### Victoria 2 (Paradox, 2010)
+- **Production.** Raw-resource producers need no inputs; capitalist pops build factories according to
+  profitability; factories buy inputs from a world market and sell output there
+  ([Giant Bomb](https://giantbomb.com/wiki/Games/Victoria_II)).
+- **Design rationale.** Pops need money so they can be taxed, hence a full economy
+  ([DD #4](https://forum.paradoxplaza.com/forum/threads/dev-diary-4-the-economic-system-and-why-it-may-seem-a-little-similar.447243/post-10475703)).
+- **Complaints** [player]: early-mover artisans or factories absorb inputs and bankrupt others; a fixed
+  money stock ([alternatehistory.com](https://www.alternatehistory.com/forum/threads/victoria-ii.160516/page-338)).
+- **Lesson.** A single world stockpile with priority ordering creates winner-take-all cascades; our
+  per-city stocks plus R1 avoid that.
+
+### Factorio (Wube, 2020)
+- **Core loop.** Mine, craft, automate; research needs ever-deeper intermediates; defend against
+  biters. Production is fixed-recipe with craft times; throughput is set by machine counts, belts and
+  inserters ([Steam](https://steamcommunity.com/app/427520/discussions/0/2802882333585163765)) [player].
+- **Prices.** None.
+- **Lesson.** Depth of chain as the difficulty curve is exactly our Red Queen idea; the fun is spotting
+  and fixing the bottleneck. Factorio's multiplayer is deterministic lockstep [play], the same scheme as
+  our ADR-001.
+
+### Capitalism Lab (Enlight, 2012–)
+- **Core loop.** Found a company in a multi-city economy; build farms, factories, retail; compete with up
+  to ~30 AI firms; issue shares, take over rivals
+  ([vendor](https://www.capitalismlab.com/?p=9537), [Wikipedia](https://en.wikipedia.com/wiki/Capitalism_Plus)).
+- **Production.** Each building is a small grid of units (purchasing, manufacturing, sales, advertising,
+  training) linked by the player [play]; products have quality and brand, which drive retail demand.
+- **Complaints** [player]: no end goal; lag with many competitors
+  ([Metacritic](https://www.metacritic.com/game/capitalism-ii/)).
+- **Lesson.** Quality and brand are a cheap way to make two firms' outputs differ; unit-grid layouts are
+  micromanagement we do not need. End goals matter. → R7.
+
+### Patrician III (Ascaron, 2003)
+- **Core loop.** Hanseatic merchant: trade between towns by ship, build production, rise in town and
+  league politics [play].
+- **Prices.** Town stocks with separate buy and sell prices; the manual advises a ≈10% gap; shortages hit
+  happiness more than price ([Steam, incl. developer reply](https://steamcommunity.com/app/33570/discussions/0/135507855755812062)).
+- **Complaints** [player]: prices sometimes ignore local supply ([GOG](https://www.gog.com/game/patrician_3)).
+- **Lesson.** Closest relative of our market model; the spread is a cheap stabiliser. → R1.
+
+### Offworld Trading Company (Mohawk, 2016)
+- **Core loop.** Economic RTS with no combat; produce, buy low, sell high; prices move with each trade;
+  win by buying out rivals' shares; interaction via auctions, black market and sabotage
+  ([PC Gamer](https://www.pcgamer.com/offworld-trading-company-is-an-economic-rts-from-the-designer-of-civ-4),
+  [Shacknews](https://www.shacknews.com/article/93533/offworld-trading-company-taking-stock-in-space)).
+- **Lesson.** A pure-economic multiplayer game can work if markets carry the interaction and there is a
+  clear win condition. → R7, Phase 7.
+
+### Crusader Kings III (Paradox, 2020)
+- **Core loop.** Play a dynasty through its current head across centuries; marriage, inheritance laws
+  and traits drive everything.
+- **Dynasty.** Renown accrues to the dynasty head and buys legacies (permanent dynasty-wide modifiers,
+  ≈1,000–5,000 renown per tier); cadet houses branch off; house heads can legitimise or disinherit
+  ([Prima](https://primagames.com/gaming/crusader-kings-iii-dynasty-legacy-houses-cadet-branches),
+  [GameWatcher](https://www.gamewatcher.com/news/crusader-kings-3-dynasty-legacy)).
+- **Lesson.** A dynasty-level stock that survives death makes succession a setback rather than a reset.
+  → R5.
