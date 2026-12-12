@@ -15,6 +15,7 @@ public static class Money
         long pounds = f / FarthingsPerPound;
         long shillings = f % FarthingsPerPound / FarthingsPerShilling;
         long pence = f % FarthingsPerShilling / FarthingsPerPenny;
+        if (pounds > 0 && shillings == 0 && pence == 0) return sign + "£" + pounds.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
         if (pounds >= 1000) return sign + "£" + pounds.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
         if (pounds > 0) return $"{sign}£{pounds} {shillings}s {pence}d";
         if (shillings > 0) return $"{sign}{shillings}s {pence}d";

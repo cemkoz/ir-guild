@@ -51,6 +51,18 @@ jobs:
             hash-${{ matrix.os }}.txt
             metrics.csv
 
+  client:
+    name: Godot client compiles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - run: dotnet build client/IRGuildClient.csproj
+
   cross-platform-determinism:
     name: Same hash on Linux, Windows, macOS
     needs: build-test

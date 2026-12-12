@@ -15,8 +15,8 @@ internal static class FirmActions
         error = null;
         if (f.Bankrupt) error = "The firm is bankrupt.";
         else if (!CanBuildAt(data, city, bt))
-            error = $"A {bt.Name} needs local {data.Goods[bt.RequiresResource].Name.ToLowerInvariant()} deposits, which {data.Cities[city].Name} lacks.";
-        else if (!free && f.Cash < bt.BuildCostFarthings) error = $"Not enough cash to build a {bt.Name}.";
+            error = $"{char.ToUpperInvariant(Article(bt.Name)[0])}{Article(bt.Name)[1..]} {bt.Name} needs local {data.Goods[bt.RequiresResource].Name.ToLowerInvariant()} deposits, which {data.Cities[city].Name} lacks.";
+        else if (!free && f.Cash < bt.BuildCostFarthings) error = $"Not enough cash to build {Article(bt.Name)} {bt.Name}.";
         if (error != null) return null;
 
         if (!free)
@@ -26,9 +26,11 @@ internal static class FirmActions
         }
         var b = new Building { Id = s.NextEntityId++, Firm = f.Index, City = city, Type = type, BuiltTick = s.Tick };
         s.Buildings.Add(b);
-        if (!free) s.Log(f.Index, $"{f.Name} built a {bt.Name} in {data.Cities[city].Name}.");
+        if (!free) s.Log(f.Index, $"{f.Name} built {Article(bt.Name)} {bt.Name} in {data.Cities[city].Name}.");
         return b;
     }
+
+    internal static string Article(string noun) => "aeiouAEIOU".Contains(noun[0]) ? "an" : "a";
 
     public static long UpgradeCost(GameData data, Building b) => data.BuildingTypes[b.Type].BuildCostFarthings * b.Level;
 

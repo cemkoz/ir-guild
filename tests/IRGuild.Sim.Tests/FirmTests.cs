@@ -162,7 +162,8 @@ public class FirmTests
     [Fact]
     public void MoneyFormat_IsPoundsShillingsPence()
     {
-        Assert.Equal("£1 0s 0d", Money.Format(960));
+        Assert.Equal("£1", Money.Format(960));
+        Assert.Equal("£1 0s 1d", Money.Format(964));
         Assert.Equal("1s 6d", Money.Format(72));
         Assert.Equal("£2,500", Money.Format(2500 * 960));
         Assert.Equal("-£3 2s 1d", Money.Format(-(3 * 960 + 2 * 48 + 4)));

@@ -13,7 +13,7 @@ Creative Director: **Cem** (final say on design and on history-vs-fun trade-offs
 | `data/game/` | Game data (JSON) the sim loads. Every record has `calibration`. | Research (values), Engine (shape) |
 | `data/schemas/` | JSON Schemas for `data/game` and `data/history` | Engine + Research |
 | `data/history/` | Historical Data Atlas (YAML, sourced). External Gemini team writes here. | Research / Gemini |
-| `client/` | Godot 4 .NET client (Phase 1+). Reads snapshots, sends commands. | Graphics |
+| `client/` | Godot 4.8 .NET client (net10.0; own `global.json`). Reads snapshots, sends commands. UI built in C# (`client/scripts/`), styling in `UiTheme.cs`. | Graphics |
 | `playtest/` | Bot strategies, analysis tools, `reports/` | Playtest |
 | `docs/specs/` `docs/decisions/` `docs/research/` `docs/handoff/` | Specs, ADRs, research briefs, session handoffs | Lead / Research |
 | `CONTRACT.md` | Command + Snapshot API between sim and everything else. Changes need an ADR. | Lead |
@@ -28,7 +28,11 @@ dotnet run --project src/IRGuild.Sim.Cli -- run --seed 42 --years 100 --metrics 
 python3 tools/validate_data.py          # schemas (pip install jsonschema pyyaml)
 python3 playtest/tools/price_stability.py /tmp/m.csv
 scripts/quality-gate.sh                 # everything above + 2-run determinism check
+# Client (needs .NET 10 SDK + Godot 4.8 .NET):
+dotnet build client/IRGuildClient.csproj
+godot --path client -- --start merchant --demo --advance 12 --tab firm --screenshot /tmp/shot.png   # headless check via xvfb-run
 ```
+Windows builds are published by `.github/workflows/release.yml` on every push to main (GitHub Releases).
 If `dotnet` is missing: `curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 8.0` then `export PATH=$HOME/.dotnet:$PATH`.
 
 ## Determinism rules (ADR-001) — non-negotiable

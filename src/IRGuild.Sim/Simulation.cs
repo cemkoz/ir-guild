@@ -154,6 +154,28 @@ public sealed class Simulation
         return Data.Cities[c].HasMarket[g] ? Markets.SaleRevenue(Data, State, c, g, qty) : 0;
     }
 
+    /// <summary>
+    /// Planning helper: monthly profit of one new building of this type in this city, buying a month's inputs
+    /// and selling a month's output in the local market at current prices, including its own price impact and
+    /// the bid-ask spread. Goods with no local market are valued at their reference price (as if shipped).
+    /// Also returns whether it can be built there.
+    /// </summary>
+    public (bool allowed, long monthlyProfit) EstimateBuilding(string city, string buildingType)
+    {
+        int c = Data.CityIndex(city);
+        var bt = Data.BuildingTypes[Data.BuildingTypeIndex(buildingType)];
+        var r = Data.Recipes[bt.Recipe];
+        long cap = bt.BatchesPerMonth;
+        long m = -bt.WagesPerMonthFarthings - cap * r.ConversionCostFarthings;
+        foreach (var i in r.Inputs)
+            m -= Data.Cities[c].HasMarket[i.Good] ? Markets.BuyCost(Data, State, c, i.Good, cap * i.Quantity)
+                : cap * i.Quantity * Data.Goods[i.Good].BasePriceFarthings;
+        foreach (var o in r.Outputs)
+            m += Data.Cities[c].HasMarket[o.Good] ? Markets.SaleRevenue(Data, State, c, o.Good, cap * o.Quantity)
+                : cap * o.Quantity * Data.Goods[o.Good].BasePriceFarthings;
+        return (FirmActions.CanBuildAt(Data, c, bt), m);
+    }
+
     private void ApplyDueCommands()
     {
         if (_pending.Count == 0) return;
