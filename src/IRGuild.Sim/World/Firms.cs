@@ -24,6 +24,8 @@ public sealed class Firm
     public long ProductionCostsThisMonth { get; internal set; }
     public long CarriageThisMonth { get; internal set; }
     public long InvestmentThisMonth { get; internal set; }
+    /// <summary>Market fees paid this month (already inside purchases and sales; shown so integration's saving is visible).</summary>
+    public long MarketFeesThisMonth { get; internal set; }
     public long LastMonthProfit { get; internal set; }
 
     internal Firm Clone() => new()
@@ -31,22 +33,25 @@ public sealed class Firm
         Index = Index, Id = Id, Name = Name, IsPlayer = IsPlayer, IsAi = IsAi, HomeCity = HomeCity, Inventory = (long[])Inventory.Clone(),
         Cash = Cash, Bankrupt = Bankrupt, MonthsInDebt = MonthsInDebt, SalesThisMonth = SalesThisMonth,
         PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
-        CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, LastMonthProfit = LastMonthProfit,
+        CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
         LastMonth = LastMonth,
     };
 
     internal void CloseMonth()
     {
-        LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth);
+        LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth,
+            MarketFeesThisMonth);
         LastMonthProfit = OperatingProfitThisMonth;
         SalesThisMonth = PurchasesThisMonth = WagesThisMonth = ProductionCostsThisMonth = CarriageThisMonth = InvestmentThisMonth = 0;
+        MarketFeesThisMonth = 0;
     }
 
     internal long OperatingProfitThisMonth =>
         SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth;
 }
 
-public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment);
+public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
+    long MarketFees = 0);
 
 /// <summary>A building owned by a firm. Capacity, wages and cost scale with Level.</summary>
 public sealed class Building

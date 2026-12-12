@@ -40,7 +40,7 @@ public static class StateHasher
         {
             U(Fnv1a.Hash64(f.Id)); W(f.IsAi ? 1 : 0); W(f.Cash); W(f.Bankrupt ? 1 : 0); W(f.MonthsInDebt); W(f.LastMonthProfit);
             W(f.SalesThisMonth); W(f.PurchasesThisMonth); W(f.WagesThisMonth); W(f.ProductionCostsThisMonth);
-            W(f.CarriageThisMonth); W(f.InvestmentThisMonth);
+            W(f.CarriageThisMonth); W(f.InvestmentThisMonth); W(f.MarketFeesThisMonth); W(f.LastMonth.MarketFees);
             W(f.LastMonth.Sales); W(f.LastMonth.Purchases); W(f.LastMonth.Wages); W(f.LastMonth.ProductionCosts);
             W(f.LastMonth.Carriage); W(f.LastMonth.Investment);
             foreach (var x in f.Inventory) W(x);

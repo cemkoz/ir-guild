@@ -59,7 +59,7 @@ public sealed record WorldSnapshot(
             return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, f.IsAi, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
-                f.LastMonth.Investment, inv);
+                f.LastMonth.Investment, inv, f.LastMonth.MarketFees);
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -111,7 +111,7 @@ public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
-    IReadOnlyList<InventorySnapshot> Inventory);
+    IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
     string Plot);
