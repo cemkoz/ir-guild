@@ -1,0 +1,128 @@
+id: uk_credit_crises_bank_failures_1791_1890
+title: 'British Credit Crises: Bank Failures, Bankruptcies, and Bank Charter Act Suspensions, 1791-1890'
+unit_source: count
+unit_normalised: count
+geography: Great Britain / United Kingdom
+breakdown:
+- pre_war_baseline__country_bank_bankruptcies
+- crisis_1793__country_bank_bankruptcies
+- crisis_1793__total_commercial_bankruptcies
+- crisis_1797_restriction__country_bank_bankruptcies
+- post_war_deflation_1814_1816__country_bank_bankruptcies
+- panic_1825__english_bank_failures
+- crisis_1847__bank_charter_act_suspensions
+- crisis_1857__bank_charter_act_suspensions
+- crisis_1866_overend_gurney__bank_charter_act_suspensions
+- baring_crisis_1890__bank_charter_act_suspensions
+notes: 'British credit crises (1793, 1797, 1814-16, 1825, 1847, 1857, 1866, 1890): bank failure counts, general
+  bankruptcies, and Bank Charter Act suspensions from Andreades (1909), Tooke (1838), and Pressnell (1956). Breakdown
+  encodes crisis__metric.'
+observations:
+- year: 1791
+  breakdown: pre_war_baseline__country_bank_bankruptcies
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: A. Andreades, History of the Bank of England (1909), p. 188, note 2 (citing Thomas Tooke, History of Prices,
+    Vol. I, p. 193)
+  notes: 'Baseline pre-crisis year: 1 country bank out of 769 total bankruptcies'
+- year: 1792
+  breakdown: pre_war_baseline__country_bank_bankruptcies
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: A. Andreades (1909), p. 188, note 2 (citing Tooke, Vol. I, p. 193)
+  notes: 1 country bank out of 934 total bankruptcies
+- year: 1793
+  breakdown: crisis_1793__country_bank_bankruptcies
+  value: 26
+  value_normalised: 26
+  type: observed
+  confidence: high
+  source: A. Andreades (1909), p. 188, note 2 (citing Tooke, Vol. I, p. 193); L.S. Pressnell, Country Banking in
+    the Industrial Revolution (OUP, 1956)
+  notes: 26 commissions of bankruptcy against country banks out of 1,956 total bankruptcies (out of ~400 country
+    banks); ~100 country banks temporarily stopped payment (Peel speech 13 Feb 1826, Andreades p. 253); resolved
+    by Pitt's GBP 5m Exchequer Bill loan
+- year: 1793
+  breakdown: crisis_1793__total_commercial_bankruptcies
+  value: 1956
+  value_normalised: 1956
+  type: observed
+  confidence: high
+  source: A. Andreades (1909), p. 188, note 2 (citing Tooke, Vol. I, p. 193)
+  notes: More than double 1792 (934); Bank Rate pinned at 5% usury cap so Bank rationed discounts
+- year: 1797
+  breakdown: crisis_1797_restriction__country_bank_bankruptcies
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: low
+  source: A. Andreades (1909), pp. 190-202; L.S. Pressnell (1956)
+  notes: Panic run on Newcastle & provincial banks (Feb 1797, Fishguard French landing scare) triggered Privy Council
+    Order (26 Feb 1797) & Bank Restriction Act suspending BoE cash convertibility until 1821; single-year failure
+    count varies by definition across sources (273 commissions total across 1791-1818, Macleod via Andreades p.
+    172)
+- year: 1815
+  breakdown: post_war_deflation_1814_1816__country_bank_bankruptcies
+  value: 92
+  value_normalised: 92
+  type: observed
+  confidence: high
+  source: A. Andreades (1909), p. 172 (citing H.D. Macleod, Theory and Practice of Banking, 3rd ed., Vol. II, p.
+    380)
+  notes: 92 commissions of bankruptcy against English country banks across the 3-year period 1814-1816 (approx.
+    3-4x as many stopped payment temporarily)
+- year: 1825
+  breakdown: panic_1825__english_bank_failures
+  value: 76
+  value_normalised: 76
+  type: observed
+  confidence: high
+  source: A. Andreades, History of the Bank of England (1909), pp. 252-254 (citing Sir Robert Peel's speech, 13
+    Feb 1826, Parliamentary Debates, Vol. XIV, pp. 286-298); L.S. Pressnell (1956)
+  notes: 76 English banks failed in the 1825-26 panic (6 London banks + ~70 country banks; 36 country banks failed
+    during Dec 1825 acute panic alone, p. 252); BoE bullion fell to GBP 1,260,890 on 31 Dec 1825 while Bank Rate
+    was capped at 5% by Usury Laws
+- year: 1847
+  breakdown: crisis_1847__bank_charter_act_suspensions
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: A. Andreades (1909), pp. 334-337
+  notes: First suspension of Bank Charter Act 1844 (25 Oct 1847, min Bank Rate 8%; BoE reserve hit GBP 1,176,000
+    on 23 Oct); GBP 15m commercial liabilities failed Aug-Oct 1847; ~10-12 banks failed incl. Royal Bank of Liverpool,
+    Knapp & Co. Abingdon, Cockburns & Co. Whitehall; statutory fiduciary issue limit not actually breached
+- year: 1857
+  breakdown: crisis_1857__bank_charter_act_suspensions
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: A. Andreades (1909), pp. 348-351 (citing Report from Select Committee on the Bank Acts, 1858, pp. xl-xli)
+  notes: Second suspension of Bank Charter Act 1844 (12 Nov 1857, min Bank Rate 10%; BoE reserve collapsed to GBP
+    384,114); major failures incl. Western Bank of Scotland, City of Glasgow Bank (temp), Liverpool Borough Bank,
+    Northumberland & Durham District Bank; ONLY crisis where statutory fiduciary limit was exceeded (GBP 928,000
+    max excess circulation on 20 Nov; Indemnity Act 21 Vict. c. 1)
+- year: 1866
+  breakdown: crisis_1866_overend_gurney__bank_charter_act_suspensions
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: A. Andreades (1909), pp. 353-360
+  notes: Third suspension of Bank Charter Act 1844 (evening of Black Friday, 11 May 1866, min Bank Rate 10% held
+    for 3 months); triggered by failure of discount house Overend, Gurney & Co. (liabilities >GBP 11m); Bank advanced
+    GBP 12,225,000 in 5 days without breaching statutory issue limit
+- year: 1890
+  breakdown: baring_crisis_1890__bank_charter_act_suspensions
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: A. Andreades (1909), pp. 362-369
+  notes: Governor Lidderdale organised City guarantee fund & Bank of France/Russia gold loans (Bank Rate capped
+    at 6%); pre-emptive lender-of-last-resort rescue prevented panic and avoided suspending Act of 1844
