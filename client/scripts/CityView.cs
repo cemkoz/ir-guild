@@ -307,8 +307,8 @@ public partial class CityView : Control
     private Texture2D? Sprite(string type)
     {
         if (_sprites.TryGetValue(type, out var t)) return t;
-        string path = type.StartsWith("filler/") ? $"res://assets/city/{type}.svg"
-            : $"res://assets/buildings/{(SpriteFile.TryGetValue(type, out var f) ? f : type)}.svg";
+        string path = type.StartsWith("filler/") ? $"res://assets/city/{type}.svg" : $"res://assets/buildings/{type}.svg";
+        if (!ResourceLoader.Exists(path) && SpriteFile.TryGetValue(type, out var f)) path = $"res://assets/buildings/{f}.svg";
         t = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
         _sprites[type] = t;
         return t;
