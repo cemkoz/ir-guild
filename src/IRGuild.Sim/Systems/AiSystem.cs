@@ -18,7 +18,7 @@ internal static class AiSystem
         int every = Math2.MaxInt(1, data.Scenario.AiReviewEveryMonths);
         foreach (var f in s.Firms)
         {
-            if (f.IsPlayer || f.Bankrupt) continue;
+            if (!f.IsAi || f.Bankrupt) continue;
             // Liquidity (checked monthly): an overdrawn firm sells its weakest works until back in credit.
             while (f.Cash < 0)
             {

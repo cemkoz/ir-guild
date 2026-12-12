@@ -43,6 +43,12 @@
       "minimum": 1,
       "maximum": 5,
       "description": "Background (putting-out) producers' conversion cost relative to a firm's manufactory. >1 leaves firms a margin."
+    },
+    "bidAskSpread": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.5,
+      "description": "Firms buy at (1+s/2)\u00d7 and sell at (1\u2212s/2)\u00d7 the curve price (merchant's turn)."
     }
   },
   "required": [
@@ -53,7 +59,8 @@
     "traderShareOfStockPerMonth",
     "minArbitrageMargin",
     "calibration",
-    "backgroundCostMultiplier"
+    "backgroundCostMultiplier",
+    "bidAskSpread"
   ],
   "additionalProperties": false
 }

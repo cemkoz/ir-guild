@@ -168,7 +168,10 @@ public sealed class GameData
             Fixed.FromDecimal(economy.PriceCeilingFactor),
             Fixed.FromDecimal(economy.TraderShareOfStockPerMonth),
             Fixed.FromDecimal(economy.MinArbitrageMargin),
-            Fixed.FromDecimal(economy.BackgroundCostMultiplier));
+            Fixed.FromDecimal(economy.BackgroundCostMultiplier),
+            Fixed.FromDecimal(economy.BidAskSpread));
+        if (eco.PriceFlexibility == Fixed.One || eco.PriceFlexibility <= Fixed.Zero)
+            throw new GameDataException("economy: priceFlexibility must be > 0 and ≠ 1 (the trade-cost integral divides by 1 − η).");
         if (eco.PriceFloorFactor <= Fixed.Zero || eco.PriceCeilingFactor <= Fixed.One)
             throw new GameDataException("economy: price floor must be > 0 and ceiling > 1.");
 
@@ -282,7 +285,7 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
 }
 public sealed record Link(int Index, int CityA, int CityB, string Mode, long CostFarthingsPerTonne, int LagMonths, long CapacityTonnesPerMonth);
 public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceFloorFactor, Fixed PriceCeilingFactor,
-    Fixed TraderShareOfStockPerMonth, Fixed MinArbitrageMargin, Fixed BackgroundCostMultiplier);
+    Fixed TraderShareOfStockPerMonth, Fixed MinArbitrageMargin, Fixed BackgroundCostMultiplier, Fixed BidAskSpread);
 
 public sealed class GameDataException(string message) : Exception(message);
 

@@ -27,17 +27,75 @@ internal static class Markets
     public static long PriceAt(GameData data, WorldState s, int city, int good, long stock) =>
         PriceAt(data, s, city, good, stock, out _);
 
-    /// <summary>Total cost of buying qty now (average of start and end price).</summary>
+    /// <summary>
+    /// F(S) = ∫₀^S p(x) dx for the clamped iso-elastic price curve, in farthings. Trades are charged
+    /// F(S_before) − F(S_after), so cost depends only on the endpoints: splitting an order into pieces costs
+    /// exactly the same as one lump (telescoping), which rules out split-order money pumps.
+    /// Regions: S ≤ S_c (price at ceiling), S_c..S_f (p̄(T/S)^η), S ≥ S_f (price at floor).
+    /// Requires η ≠ 1 (checked at data load).
+    /// </summary>
+    internal static long Integral(GameData data, WorldState s, int city, int good, long stock)
+    {
+        var eco = data.Economy;
+        long pBar = data.Goods[good].BasePriceFarthings;
+        long target = Math2.MaxLong(1, s.GrowthFactor(data, city).MulRound(data.Cities[city].TargetStock[good]));
+        Fixed oneMinusEta = Fixed.One - eta(eco);
+        // G(S) = p̄ · T · (S/T)^(1−η) / (1−η): antiderivative of p̄ (T/S)^η.
+        long G(long x) => (FixedMath.Pow(Fixed.Ratio(x, target), oneMinusEta) / oneMinusEta).MulRound(pBar * target);
+
+        // Curve constants depend only on (good, target); cached per market (a pure function, not state).
+        int ix = s.Ix(city, good);
+        var cache = s.CurveCache;
+        if (cache.Target[ix] != target)
+        {
+            Fixed invEta = Fixed.One / eco.PriceFlexibility;
+            // Stocks where the curve meets the clamps: (T/S)^η = c  ⇒  S = T · c^(−1/η).
+            long sc = Math2.MaxLong(1, FixedMath.Pow(eco.PriceCeilingFactor, -invEta).MulRound(target));
+            long sf = Math2.MaxLong(sc, FixedMath.Pow(eco.PriceFloorFactor, -invEta).MulRound(target));
+            cache.Target[ix] = target;
+            cache.SCeil[ix] = sc;
+            cache.SFloor[ix] = sf;
+            cache.GCeil[ix] = G(sc);
+            cache.GFloor[ix] = G(sf);
+        }
+        long sCeil = cache.SCeil[ix], sFloor = cache.SFloor[ix];
+        long pCeil = eco.PriceCeilingFactor.MulRound(pBar);
+        long pFloor = eco.PriceFloorFactor.MulRound(pBar);
+
+        if (stock <= sCeil) return pCeil * stock;
+        long atCeil = pCeil * sCeil;
+        if (stock <= sFloor) return atCeil + G(stock) - cache.GCeil[ix];
+        return atCeil + cache.GFloor[ix] - cache.GCeil[ix] + pFloor * (stock - sFloor);
+    }
+
+    private static Fixed eta(Economy eco) => eco.PriceFlexibility;
+
+    // Ask/bid curves: the integral scaled by (1 ± spread/2), rounded as a function of S, so that order
+    // splitting still telescopes exactly (no rounding leak either way).
+    private static long Ask(GameData d, WorldState s, int c, int g, long stock)
+    {
+        long f = Integral(d, s, c, g, stock);
+        return f + (d.Economy.BidAskSpread * Fixed.Half).MulRound(f);
+    }
+
+    private static long Bid(GameData d, WorldState s, int c, int g, long stock)
+    {
+        long f = Integral(d, s, c, g, stock);
+        return f - (d.Economy.BidAskSpread * Fixed.Half).MulRound(f);
+    }
+
+    /// <summary>Total cost of buying qty now: ∫ p dS over the stock removed, plus half the bid-ask spread.</summary>
     public static long BuyCost(GameData data, WorldState s, int city, int good, long qty)
     {
         long stock = s.Stock[s.Ix(city, good)];
-        return qty * ((PriceAt(data, s, city, good, stock) + PriceAt(data, s, city, good, stock - qty)) / 2);
+        return Ask(data, s, city, good, stock) - Ask(data, s, city, good, stock - qty);
     }
 
+    /// <summary>Total revenue from selling qty now: ∫ p dS over the stock added.</summary>
     public static long SaleRevenue(GameData data, WorldState s, int city, int good, long qty)
     {
         long stock = s.Stock[s.Ix(city, good)];
-        return qty * ((PriceAt(data, s, city, good, stock) + PriceAt(data, s, city, good, stock + qty)) / 2);
+        return Bid(data, s, city, good, stock + qty) - Bid(data, s, city, good, stock);
     }
 
     /// <summary>Firm buys up to qty (limited by market stock and the firm's cash). Returns (bought, cost).</summary>

@@ -7,11 +7,6 @@ namespace IRGuild.Sim.Systems;
 /// <summary>Firm-owned production, standing trade routes, and monthly accounts/bankruptcy.</summary>
 internal static class FirmSystems
 {
-    public static void ResetMonth(WorldState s)
-    {
-        foreach (var f in s.Firms) f.ResetMonth();
-    }
-
     /// <summary>
     /// Each building pays wages and then:
     /// - if it sells its output locally (AutoSellOutputs), it only runs when a batch pays at local prices;
@@ -115,7 +110,7 @@ internal static class FirmSystems
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
-            f.LastMonthProfit = f.OperatingProfitThisMonth;
+            f.CloseMonth();
             f.MonthsInDebt = f.Cash < 0 ? f.MonthsInDebt + 1 : 0;
             if (f.MonthsInDebt == 1 && f.IsPlayer)
                 s.Log(f.Index, $"Your firm is overdrawn. Clear the debt within {data.Scenario.BankruptcyMonths} months or face bankruptcy.");

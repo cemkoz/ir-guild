@@ -39,15 +39,17 @@ public sealed record WorldSnapshot(
                     long q = f.Inventory[s.Ix(c, g)];
                     if (q == 0) continue;
                     inv.Add(new InventorySnapshot(data.Cities[c].Id, data.Goods[g].Id, q));
-                    stockValue += q * Markets.UnitValue(data, s, c, g);
+                    // Liquidation value: what selling the whole holding here would raise now (half the
+                    // reference price where there is no market), so cornering a market can't inflate it.
+                    stockValue += data.Cities[c].HasMarket[g] ? Markets.SaleRevenue(data, s, c, g, q) : q * data.Goods[g].BasePriceFarthings / 2;
                 }
             long plant = 0;
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index))
                 for (int l = 1; l <= b.Level; l++) plant += data.BuildingTypes[b.Type].BuildCostFarthings * l / 2;
-            return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
+            return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, f.IsAi, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
                 f.LastMonthProfit, f.Cash + stockValue + plant,
-                f.SalesThisMonth, f.PurchasesThisMonth, f.WagesThisMonth, f.ProductionCostsThisMonth, f.CarriageThisMonth,
-                f.InvestmentThisMonth, inv);
+                f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
+                f.LastMonth.Investment, inv);
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -80,7 +82,7 @@ public sealed record WorldSnapshot(
 public sealed record CitySnapshot(string Id, string Name, long Population, IReadOnlyList<MarketSnapshot> Markets);
 public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true);
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
-public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
+public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
     IReadOnlyList<InventorySnapshot> Inventory);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,

@@ -25,7 +25,10 @@ public sealed class Simulation
     /// <param name="startOption">Player start (e.g. "merchant", "gentry"). Null = the scenario's first option.
     /// Ignored when the data has no scenario (no firms at all).</param>
     /// <param name="withPlayer">False runs only AI firms (for headless balance runs).</param>
-    public Simulation(GameData data, ulong seed, string? startOption = null, bool withPlayer = true)
+    /// <param name="externalFirms">Extra externally controlled (non-AI) firms, e.g. bots in a league. Each gets the
+    /// start option's cash and buildings. Ids must be unique and not "player". Created after the player, before AI firms.</param>
+    public Simulation(GameData data, ulong seed, string? startOption = null, bool withPlayer = true,
+        IReadOnlyList<string>? externalFirms = null)
     {
         Data = data;
         State = new WorldState(data, seed);
@@ -36,11 +39,23 @@ public sealed class Simulation
                 : scen.StartOptions.FirstOrDefault(o => o.Id == startOption)
                   ?? throw new ArgumentException($"Unknown start option '{startOption}'.", nameof(startOption));
             StartOptionId = opt.Id;
-            var player = AddFirm(PlayerFirmId, "Your family firm", true, opt.HomeCity, opt.Cash);
+            var player = AddFirm(PlayerFirmId, "Your family firm", true, false, opt.HomeCity, opt.Cash);
             foreach (var (city, type) in opt.Buildings) FirmActions.Build(data, State, player, city, type, out _, free: true);
         }
+        if (externalFirms is { Count: > 0 })
+        {
+            if (scen.StartOptions.Length == 0) throw new ArgumentException("External firms need a scenario with start options.");
+            var opt = startOption is null ? scen.StartOptions[0] : scen.StartOptions.First(o => o.Id == startOption);
+            foreach (var id in externalFirms)
+            {
+                if (id == PlayerFirmId || State.Firms.Any(f => f.Id == id) || scen.AiFirms.Any(a => a.Id == id))
+                    throw new ArgumentException($"Duplicate firm id '{id}'.", nameof(externalFirms));
+                var f = AddFirm(id, id, false, false, opt.HomeCity, opt.Cash);
+                foreach (var (city, type) in opt.Buildings) FirmActions.Build(data, State, f, city, type, out _, free: true);
+            }
+        }
         foreach (var ai in scen.AiFirms.OrderBy(a => a.Id, StringComparer.Ordinal))
-            AddFirm(ai.Id, ai.Name, false, ai.HomeCity, ai.Cash);
+            AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, ai.Cash);
         EconomySystems.Prices(data, State); // initial prices from initial stocks
     }
 
@@ -50,6 +65,7 @@ public sealed class Simulation
         State = o.State.Clone();
         StartOptionId = o.StartOptionId;
         _pending.AddRange(o._pending);
+        CommandLog.AddRange(o.CommandLog);
         _seq = o._seq;
     }
 
@@ -60,11 +76,11 @@ public sealed class Simulation
     /// </summary>
     public Simulation Clone() => new(this);
 
-    private Firm AddFirm(string id, string name, bool isPlayer, int home, long cash)
+    private Firm AddFirm(string id, string name, bool isPlayer, bool isAi, int home, long cash)
     {
         var f = new Firm
         {
-            Index = State.Firms.Count, Id = id, Name = name, IsPlayer = isPlayer, HomeCity = home,
+            Index = State.Firms.Count, Id = id, Name = name, IsPlayer = isPlayer, IsAi = isAi, HomeCity = home,
             Inventory = new long[State.CityCount * State.GoodCount],
         };
         f.Cash = cash;
@@ -82,9 +98,23 @@ public sealed class Simulation
         _pending.Add((_seq++, cmd));
     }
 
+    /// <summary>
+    /// Apply a command now, between ticks (single-player UI responsiveness). Equivalent to Enqueue at the
+    /// current tick, because due commands are the first thing Step applies. cmd.Tick must equal Tick.
+    /// </summary>
+    public void Execute(SimCommand cmd)
+    {
+        if (cmd.Tick != State.Tick) throw new InvalidOperationException($"Execute needs a command for tick {State.Tick}.");
+        ApplyDueCommands();
+        cmd.Apply(Data, State);
+        CommandLog.Add(cmd);
+    }
+
+    /// <summary>Every command applied so far, in order. Seed + start option + this log reproduces the game.</summary>
+    public List<SimCommand> CommandLog { get; } = new();
+
     public void Step()
     {
-        FirmSystems.ResetMonth(State);
         ApplyDueCommands();
         if (State.Month == 0) EconomySystems.Annual(Data, State);
         EconomySystems.Arrivals(Data, State);
@@ -128,7 +158,7 @@ public sealed class Simulation
     {
         if (_pending.Count == 0) return;
         var due = _pending.Where(p => p.cmd.Tick == State.Tick).OrderBy(p => p.seq).ToList();
-        foreach (var (_, cmd) in due) cmd.Apply(Data, State);
+        foreach (var (_, cmd) in due) { cmd.Apply(Data, State); CommandLog.Add(cmd); }
         _pending.RemoveAll(p => p.cmd.Tick == State.Tick);
     }
 }

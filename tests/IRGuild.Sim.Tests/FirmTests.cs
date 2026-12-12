@@ -168,3 +168,63 @@ public class FirmTests
         Assert.Equal("-£3 2s 1d", Money.Format(-(3 * 960 + 2 * 48 + 4)));
     }
 }
+
+public class MarketIntegrityTests
+{
+    private const string P = Simulation.PlayerFirmId;
+
+    [Theory]
+    [InlineData("manchester", "raw_cotton")]
+    [InlineData("birmingham", "coal")]
+    [InlineData("london", "cutlery")]
+    [InlineData("sheffield", "pig_iron")]
+    public void SplitOrders_CostExactlyTheSameAsOneLump(string city, string good)
+    {
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        sim.RunTicks(24);
+        long stock = sim.Snapshot().Cities.Single(c => c.Id == city).Markets.Single(m => m.Good == good).Stock;
+        long q = stock / 2;
+        while (sim.QuoteBuy(city, good, q) > sim.Snapshot().Player!.Cash) q /= 2; // stay within cash, so no order is trimmed
+        var lump = sim.Clone();
+        lump.Execute(new Commands.BuyCommand(24, P, city, good, q));
+        var split = sim.Clone();
+        for (int i = 0; i < 50; i++) split.Execute(new Commands.BuyCommand(24, P, city, good, q / 50));
+        split.Execute(new Commands.BuyCommand(24, P, city, good, q - q / 50 * 50));
+        Assert.Equal(lump.Snapshot().Player!.Cash, split.Snapshot().Player!.Cash);
+    }
+
+    [Fact]
+    public void BuyingThenSellingSameQuantity_NeverProfits()
+    {
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        sim.RunTicks(24);
+        var snap = sim.Snapshot();
+        foreach (var c in snap.Cities)
+            foreach (var m in c.Markets.Where(m => m.HasMarket && m.Stock > 10))
+            {
+                var fork = sim.Clone();
+                long cash0 = fork.Snapshot().Player!.Cash;
+                long q = m.Stock / 2;
+                for (int i = 0; i < 20; i++) fork.Execute(new Commands.BuyCommand(24, P, c.Id, m.Good, q / 20));
+                long bought = fork.Snapshot().Player!.Inventory.Where(x => x.City == c.Id && x.Good == m.Good).Sum(x => x.Quantity);
+                fork.Execute(new Commands.SellCommand(24, P, c.Id, m.Good, bought));
+                Assert.True(fork.Snapshot().Player!.Cash <= cash0, $"{c.Id}/{m.Good}: round trip made money");
+            }
+    }
+
+    [Fact]
+    public void ExternalFirms_AreNotDrivenByAi()
+    {
+        var sim = new Simulation(TestData.Load(), 1, "merchant", externalFirms: new[] { "bot_a", "bot_b" });
+        sim.RunTicks(60);
+        var snap = sim.Snapshot();
+        foreach (var id in new[] { "bot_a", "bot_b" })
+        {
+            var f = snap.Firms.Single(x => x.Id == id);
+            Assert.False(f.IsAi);
+            Assert.False(f.IsPlayer);
+            Assert.Empty(snap.Buildings.Where(b => b.Firm == id));
+        }
+        Assert.Contains(snap.Firms, f => f.IsAi);
+    }
+}

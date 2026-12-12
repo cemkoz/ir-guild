@@ -48,6 +48,14 @@ public sealed class WorldState
     public long NextEntityId { get; internal set; } = 1;
     public const int MaxEvents = 200;
 
+    /// <summary>Derived price-curve constants (pure function of data + target stock). Not state: not hashed, rebuilt on clone.</summary>
+    internal sealed class PriceCurveCache(int n)
+    {
+        public readonly long[] Target = Enumerable.Repeat(-1L, n).ToArray();
+        public readonly long[] SCeil = new long[n], SFloor = new long[n], GCeil = new long[n], GFloor = new long[n];
+    }
+    internal PriceCurveCache CurveCache { get; }
+
     internal void Log(int firm, string message)
     {
         Events.Add(new GameEvent(Tick, firm, message));
@@ -70,6 +78,7 @@ public sealed class WorldState
                 PriceFarthings[Ix(c, g)] = data.Goods[g].BasePriceFarthings;
                 SupplyShock[Ix(c, g)] = Fixed.One;
             }
+        CurveCache = new PriceCurveCache(CityCount * GoodCount);
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
         AiRng = Rng.ForSubsystem(seed, "ai-firms");
     }
@@ -92,6 +101,7 @@ public sealed class WorldState
         Routes = o.Routes.Select(r => r.Clone()).ToList();
         Events = new List<GameEvent>(o.Events);
         NextEntityId = o.NextEntityId;
+        CurveCache = new PriceCurveCache(CityCount * GoodCount);
     }
 
     internal WorldState Clone() => new(this);

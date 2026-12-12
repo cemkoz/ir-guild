@@ -7,13 +7,17 @@ public sealed class Firm
     public required string Id { get; init; }
     public required string Name { get; init; }
     public required bool IsPlayer { get; init; }
+    /// <summary>Driven by AiSystem. False for the player and for externally controlled firms (bots, other humans).</summary>
+    public required bool IsAi { get; init; }
     public required int HomeCity { get; init; }
     public long Cash { get; internal set; }
     /// <summary>Warehouse stock, [city * goodCount + good].</summary>
     public required long[] Inventory { get; init; }
     public bool Bankrupt { get; internal set; }
     public int MonthsInDebt { get; internal set; }
-    /// <summary>Cash flow this month, by category (reset each tick).</summary>
+    /// <summary>The last completed month's cash flow (what clients show).</summary>
+    public Ledger LastMonth { get; internal set; }
+    /// <summary>Cash flow of the month in progress, by category. Rolled into LastMonth at month end.</summary>
     public long SalesThisMonth { get; internal set; }
     public long PurchasesThisMonth { get; internal set; }
     public long WagesThisMonth { get; internal set; }
@@ -24,20 +28,25 @@ public sealed class Firm
 
     internal Firm Clone() => new()
     {
-        Index = Index, Id = Id, Name = Name, IsPlayer = IsPlayer, HomeCity = HomeCity, Inventory = (long[])Inventory.Clone(),
+        Index = Index, Id = Id, Name = Name, IsPlayer = IsPlayer, IsAi = IsAi, HomeCity = HomeCity, Inventory = (long[])Inventory.Clone(),
         Cash = Cash, Bankrupt = Bankrupt, MonthsInDebt = MonthsInDebt, SalesThisMonth = SalesThisMonth,
         PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
         CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, LastMonthProfit = LastMonthProfit,
+        LastMonth = LastMonth,
     };
 
-    internal void ResetMonth()
+    internal void CloseMonth()
     {
+        LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth);
+        LastMonthProfit = OperatingProfitThisMonth;
         SalesThisMonth = PurchasesThisMonth = WagesThisMonth = ProductionCostsThisMonth = CarriageThisMonth = InvestmentThisMonth = 0;
     }
 
     internal long OperatingProfitThisMonth =>
         SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth;
 }
+
+public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment);
 
 /// <summary>A building owned by a firm. Capacity, wages and cost scale with Level.</summary>
 public sealed class Building
