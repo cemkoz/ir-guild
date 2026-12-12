@@ -117,3 +117,19 @@ Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 3. **Private Act volumes:** annual counts 1770–1914, by type: enclosure, canal and navigation, turnpike, railway, improvement and police, estate, and company or incorporation. Give success rates where available (bills introduced vs Acts passed, e.g. Hoppit's failed-legislation data to 1800; the railway bills of 1844–47). Give the typical cost of obtaining an Act (parliamentary fees, counsel, surveys, compensation) for at least canals, railways and enclosure, by decade.
 4. **Lobbying spend:** documented examples of money spent to pass or block legislation, e.g. the Anti-Corn Law League's funds, the railway companies' parliamentary costs, and the cost of borough patronage before 1832.
 5. **Debates:** interests versus ideas in Corn Law repeal (Schonhardt-Bailey 2006 versus Howe, Hilton, and Irwin's studies of voting); "Old Corruption" and the unreformed Parliament (Rubinstein; Harling); and whether Parliament was responsive to economic demand (Bogart and Richardson 2011, and Hoppit's patterns of legislation).
+
+---
+
+## T8. Marriage, family and demography of propertied families, 1770–1914 (priority 3: after T2, T5, T7; added 2026-12-12)
+
+**Why:** the game has a marriage market. Marriages move capital (portions, jointures), status, religious networks and the family's **know-how** (sons-in-law with skills can become managers). The matching parameters will be estimated from historical match counts, so we need *tables*, not just anecdotes.
+
+**Deliverables**
+1. **Sorting tables (counts):** who married whom, by rank or occupation of the groom, the bride and their fathers (peerage, baronetage and gentry, clergy and professions, merchants and bankers, manufacturers, others), by decade where possible. Sources to mine: Stone and Stone, *An Open Elite?* (1984); Hollingsworth's peerage demography; Thompson (2001); Burke's and Debrett's-based studies; Davidoff and Hall (1987) for middle-class Birmingham and Essex.
+2. **Religious endogamy:** marriage-within-denomination rates for Quakers, Unitarians and other Dissenters; Quaker disownment for "marrying out" (rules and the 1859 change); documented intermarrying business dynasties (Darby, Lloyd, Barclay, Gurney, Galton, Wedgwood–Darwin, Rathbone, Greg).
+3. **Settlements:** typical portion sizes by rank and decade, jointure-to-portion ratios, pin money; how strict settlement and entail worked and how often estates were resettled (Habakkuk 1994; Bonfield 1983; Spring; English and Saville).
+4. **Cross-class and international marriage:** counts of peers and baronets marrying daughters of business families; the American heiresses ("dollar princesses") c. 1870–1914 with counts and the sums involved (Montgomery 1989; MacColl and Wallace).
+5. **Sons-in-law in business:** documented cases of sons-in-law becoming partners or managers (e.g. Richard Reynolds at Coalbrookdale), and any systematic evidence on in-law vs hired managers.
+6. **Demography by class:** age at first marriage (men and women), age gap, marital fertility, child and adult mortality, share never marrying, remarriage, for the elite and the middle class, 1770–1914 (Wrigley and Schofield 1981; Wrigley et al. 1997; Hollingsworth; Woods; Szreter on fertility decline).
+7. **Law:** Marriage Act 1753 (consent), Matrimonial Causes Act 1857, Married Women's Property Acts 1870 and 1882, Deceased Wife's Sister's Marriage Act 1907, and divorce by private Act before 1857 (counts). Add these to the T7 Acts register too.
+8. **Debates:** an open elite? (Stone and Stone vs Perkin; Thompson); companionate marriage (Stone 1977 vs Macfarlane, Houlbrooke); separate spheres (Davidoff and Hall vs Vickery 1998 and research on women in business); coverture in practice (Erickson 1993; Staves).
