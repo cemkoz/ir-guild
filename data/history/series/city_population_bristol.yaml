@@ -1,0 +1,112 @@
+id: city_population_bristol
+title: Population of Bristol (c. 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Bristol, England
+notes: 'Boundary guide: 1801-1841 Bristol City with immediate Gloucestershire/Somerset suburbs (Clifton, Bedminster, St Philip
+  & Jacob); 1851-1911 Bristol County Borough on consistent 1911 boundaries (extended 1835, 1895, 1897, 1904).'
+observations:
+- year: 1770
+  value: 55000
+  value_normalised: 55000
+  type: estimate
+  confidence: medium
+  source: C.W. Chalklin (1974); E.A. Wrigley (1985)
+  notes: Pre-census estimate (~50k-58k c. 1770; Britain second-largest English city in 1750 before being overtaken by Liverpool,
+    Manchester, Birmingham).
+- year: 1801
+  value: 63645
+  value_normalised: 63645
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Bristol City with suburbs.
+- year: 1811
+  value: 76433
+  value_normalised: 76433
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Bristol City with suburbs.
+- year: 1821
+  value: 87779
+  value_normalised: 87779
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Bristol City with suburbs.
+- year: 1831
+  value: 103886
+  value_normalised: 103886
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Bristol City with suburbs.
+- year: 1841
+  value: 122296
+  value_normalised: 122296
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
+    / B.R. Mitchell, British Historical Statistics (1988)'
+  notes: Bristol Borough (post-1835 Municipal Corporations Act boundary).
+- year: 1851
+  value: 154032
+  value_normalised: 154032
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
+    1901 boundaries), pp. 102-103'
+  notes: Bristol C.B. (consistent 1901 boundary).
+- year: 1861
+  value: 176119
+  value_normalised: 176119
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Bristol C.B. (consistent 1911 Census boundary).
+- year: 1871
+  value: 216071
+  value_normalised: 216071
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Bristol C.B. (consistent 1911 Census boundary).
+- year: 1881
+  value: 260357
+  value_normalised: 260357
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Bristol C.B. (consistent 1911 Census boundary).
+- year: 1891
+  value: 296356
+  value_normalised: 296356
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Bristol C.B. (consistent 1911 Census boundary).
+- year: 1901
+  value: 339042
+  value_normalised: 339042
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Bristol C.B. (consistent 1911 Census boundary).
+- year: 1911
+  value: 357048
+  value_normalised: 357048
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Bristol C.B. (consistent 1911 Census boundary).

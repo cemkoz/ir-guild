@@ -1,0 +1,112 @@
+id: city_population_plymouth
+title: Population of Plymouth (Three Towns / Plymouth C.B.) (c. 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Plymouth, Devon, England
+notes: 'Boundary guide: 1801-1841 Three Towns combined (Plymouth, Devonport, and East Stonehouse, HC 348 p. 10); 1851-1911
+  Plymouth C.B. alone (Devonport was a separate C.B.: 38,692 in 1851 -> 51,058 in 1861 -> 81,678 in 1911; merged into Plymouth
+  in 1914). Notes give combined Plymouth+Devonport totals for 1851-1911.'
+observations:
+- year: 1770
+  value: 25000
+  value_normalised: 25000
+  type: estimate
+  confidence: low
+  source: C.W. Chalklin (1974)
+  notes: Pre-census estimate for Plymouth & Plymouth Dock/Devonport combined (~22k-28k c. 1770).
+- year: 1801
+  value: 43194
+  value_normalised: 43194
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Plymouth, Devonport, and East Stonehouse combined (Plymouth alone ~16,040).
+- year: 1811
+  value: 56060
+  value_normalised: 56060
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Plymouth, Devonport, and Stonehouse combined.
+- year: 1821
+  value: 61212
+  value_normalised: 61212
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Plymouth, Devonport, and Stonehouse combined.
+- year: 1831
+  value: 75534
+  value_normalised: 75534
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Plymouth, Devonport, and Stonehouse combined.
+- year: 1841
+  value: 80059
+  value_normalised: 80059
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
+    / B.R. Mitchell, British Historical Statistics (1988)'
+  notes: Plymouth, Devonport, and Stonehouse combined (Plymouth M.B. alone ~36,527).
+- year: 1851
+  value: 52922
+  value_normalised: 52922
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
+    1901 boundaries), pp. 102-103'
+  notes: Plymouth C.B. alone (Devonport C.B. additional 38,692; combined 91,614).
+- year: 1861
+  value: 63782
+  value_normalised: 63782
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Plymouth (Three Towns / Plymouth C.B.) C.B. (consistent 1911 Census boundary).
+- year: 1871
+  value: 70524
+  value_normalised: 70524
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Plymouth (Three Towns / Plymouth C.B.) C.B. (consistent 1911 Census boundary).
+- year: 1881
+  value: 76502
+  value_normalised: 76502
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Plymouth (Three Towns / Plymouth C.B.) C.B. (consistent 1911 Census boundary).
+- year: 1891
+  value: 88931
+  value_normalised: 88931
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Plymouth (Three Towns / Plymouth C.B.) C.B. (consistent 1911 Census boundary).
+- year: 1901
+  value: 107636
+  value_normalised: 107636
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Plymouth (Three Towns / Plymouth C.B.) C.B. (consistent 1911 Census boundary).
+- year: 1911
+  value: 112030
+  value_normalised: 112030
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Plymouth C.B. alone (Devonport C.B. 81,678 additional; combined 193,708; amalgamated 1914).

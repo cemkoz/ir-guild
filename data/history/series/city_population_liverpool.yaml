@@ -1,0 +1,121 @@
+id: city_population_liverpool
+title: Population of Liverpool (c. 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Liverpool, Lancashire, England
+notes: 'Boundary guide: 1773 Enfield local survey; 1801-1841 Liverpool Borough with Toxteth Park; 1851-1911 Liverpool County
+  Borough (extended 1835, 1895 absorbing Walton/Wavertree/West Derby parts, 1902 Garston, 1905 Fazakerley). 1861-1911 figures
+  are on consistent 1911 C.B. boundaries.'
+observations:
+- year: 1773
+  value: 34407
+  value_normalised: 34407
+  type: estimate
+  confidence: high
+  source: John Aikin, Description of the Country round Manchester (1795), citing Dr. William Enfield Jan 1773 survey
+  notes: 'Pre-1801 local house-to-house enumeration (5,928 inhabited houses; 5.8 persons/house). Marked type: estimate per
+    T5 pre-1801 rule.'
+- year: 1790
+  value: 55732
+  value_normalised: 55732
+  type: estimate
+  confidence: high
+  source: Sir F.M. Eden, The State of the Poor, Vol. II (1797), Liverpool report (citing Overseer Simmons 1790 survey)
+  notes: 'Pre-1801 local parish overseer enumeration (8,148 inhabited houses + 1,728 cellars + institutions). Marked type:
+    estimate per T5 pre-1801 rule.'
+- year: 1801
+  value: 79722
+  value_normalised: 79722
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Liverpool Borough with Toxteth Park (borough alone 77,653).
+- year: 1811
+  value: 100240
+  value_normalised: 100240
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Liverpool Borough with Toxteth Park.
+- year: 1821
+  value: 131801
+  value_normalised: 131801
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Liverpool Borough with Toxteth Park.
+- year: 1831
+  value: 189244
+  value_normalised: 189244
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Liverpool Borough with Toxteth Park (borough alone 165,175).
+- year: 1841
+  value: 286487
+  value_normalised: 286487
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
+    / B.R. Mitchell, British Historical Statistics (1988)'
+  notes: Liverpool Borough with Toxteth Park (municipal borough 264,298).
+- year: 1851
+  value: 396516
+  value_normalised: 396516
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
+    1901 boundaries), pp. 102-103'
+  notes: Liverpool C.B. (consistent 1901 boundary).
+- year: 1861
+  value: 478732
+  value_normalised: 478732
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Liverpool C.B. (consistent 1911 Census boundary).
+- year: 1871
+  value: 545505
+  value_normalised: 545505
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Liverpool C.B. (consistent 1911 Census boundary).
+- year: 1881
+  value: 634744
+  value_normalised: 634744
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Liverpool C.B. (consistent 1911 Census boundary).
+- year: 1891
+  value: 644243
+  value_normalised: 644243
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Liverpool C.B. (consistent 1911 Census boundary).
+- year: 1901
+  value: 704134
+  value_normalised: 704134
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Liverpool C.B. (consistent 1911 Census boundary).
+- year: 1911
+  value: 746421
+  value_normalised: 746421
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Liverpool C.B. (consistent 1911 Census boundary).

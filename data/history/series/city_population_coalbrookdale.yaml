@@ -1,0 +1,107 @@
+id: city_population_coalbrookdale
+title: Population of Coalbrookdale / Ironbridge (Madeley Parish, Shropshire, 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Madeley Parish (Coalbrookdale and Ironbridge), Shropshire, England
+notes: 'Boundary guide: Consistent ancient/civil parish of Madeley (encompassing Coalbrookdale, Ironbridge, and Madeley Wood,
+  within Wenlock M.B. from 1889). Wider Madeley Poor Law / Registration District (which included Dawley, Broseley, Much Wenlock)
+  was ~27,627 (1851) and ~30,395 (1861).'
+observations:
+- year: 1770
+  value: 3200
+  value_normalised: 3200
+  type: estimate
+  confidence: low
+  source: 'Barrie Trinder, The Industrial Revolution in Shropshire (1973); Victoria County History: Shropshire Vol. XI (1985)'
+  notes: Pre-census estimate for Madeley parish (embracing Coalbrookdale, Ironbridge, Madeley Wood; rapid mid-18th-c growth
+    around Abraham Darby coke blast furnaces; ~2,500-3,500 c. 1770).
+- year: 1801
+  value: 4758
+  value_normalised: 4758
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), Shropshire, Madeley Parish
+  notes: Madeley ancient parish (Shropshire; includes Coalbrookdale & Ironbridge).
+- year: 1811
+  value: 5076
+  value_normalised: 5076
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), Shropshire, Madeley Parish
+  notes: Madeley ancient parish.
+- year: 1821
+  value: 5379
+  value_normalised: 5379
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), Shropshire, Madeley Parish
+  notes: Madeley ancient parish.
+- year: 1831
+  value: 5822
+  value_normalised: 5822
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), Shropshire, Madeley Parish
+  notes: Madeley ancient parish.
+- year: 1841
+  value: 7368
+  value_normalised: 7368
+  type: observed
+  confidence: high
+  source: 'Victoria County History: Shropshire, Vol. XI (1985); Census 1841 (Madeley Parish)'
+  notes: Madeley parish (rapid iron/coal/brick boom).
+- year: 1851
+  value: 8525
+  value_normalised: 8525
+  type: observed
+  confidence: high
+  source: 'Victoria County History: Shropshire, Vol. XI (1985); Census 1851 (Madeley Parish)'
+  notes: Madeley parish (wider Madeley Registration District = 27,627 in 1851).
+- year: 1861
+  value: 9469
+  value_normalised: 9469
+  type: observed
+  confidence: high
+  source: 'Victoria County History: Shropshire, Vol. XI (1985); Census 1861 (Madeley Parish)'
+  notes: Peak 19th-century population of Madeley parish (wider Registration District = 30,395).
+- year: 1871
+  value: 9475
+  value_normalised: 9475
+  type: observed
+  confidence: high
+  source: 'Victoria County History: Shropshire, Vol. XI (1985); Census 1871 (Madeley Parish)'
+  notes: Madeley parish plateau before East Shropshire coalfield/ironworks decline.
+- year: 1881
+  value: 9212
+  value_normalised: 9212
+  type: observed
+  confidence: high
+  source: 'Victoria County History: Shropshire, Vol. XI (1985); Census 1881 (Madeley Parish)'
+  notes: Madeley parish (beginning of industrial contraction).
+- year: 1891
+  value: 8177
+  value_normalised: 8177
+  type: observed
+  confidence: high
+  source: 'Victoria County History: Shropshire, Vol. XI (1985); Census 1891 (Madeley Civil Parish, Wenlock M.B.)'
+  notes: Madeley civil parish (within Wenlock Municipal Borough from 1889).
+- year: 1901
+  value: 8442
+  value_normalised: 8442
+  type: observed
+  confidence: high
+  source: 'Victoria County History: Shropshire, Vol. XI (1985); Census 1901 (Madeley Civil Parish)'
+  notes: 'Madeley civil parish (note: Ironbridge/Coalbrookdale ecclesiastical districts sub-divided in 19th c., so civil parish
+    preserves continuity).'
+- year: 1911
+  value: 8129
+  value_normalised: 8129
+  type: observed
+  confidence: high
+  source: 'Victoria County History: Shropshire, Vol. XI (1985); Census 1911 (Madeley Civil Parish)'
+  notes: Madeley civil parish (post-industrial stagnation relative to South Wales/Midlands; illustrates early industrial birthplace
+    decline).

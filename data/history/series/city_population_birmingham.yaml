@@ -1,0 +1,121 @@
+id: city_population_birmingham
+title: Population of Birmingham (c. 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Birmingham, Warwickshire, England
+notes: 'Boundary guide: 1801-1841 Birmingham and suburbs (HC 348 / 1841 Census); 1851-1911 Birmingham County Borough on consistent
+  April 1911 Census boundary (incorporated 1838, extended 1891). Note: On 9 Nov 1911 (seven months after the April 1911 Census),
+  the Greater Birmingham extension absorbed Aston Manor (75,029), Handsworth (68,610), King Norton & Northfield (81,153),
+  Erdington, and Yardley, lifting Birmingham to ~840,202.'
+observations:
+- year: 1770
+  value: 36000
+  value_normalised: 36000
+  type: estimate
+  confidence: medium
+  source: C.W. Chalklin, Provincial Towns of Georgian England (1974); William Hutton, History of Birmingham (1781)
+  notes: Pre-census estimate (~34k-38k c. 1770) interpolated between ~24,000 (1750) and 1778/1781 local house counts.
+- year: 1778
+  value: 42550
+  value_normalised: 42550
+  type: estimate
+  confidence: medium
+  source: C.W. Chalklin (1974); William Hutton, An History of Birmingham (1781) — 1778/1781 local house survey
+  notes: Pre-census estimate from local rate/house survey (~7,500-8,000 houses x ~5.3-5.5 persons/house; Hutton 1781 estimated
+    ~50,000 including adjacent hamlets).
+- year: 1801
+  value: 73670
+  value_normalised: 73670
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Birmingham and suburbs (1801 Census).
+- year: 1811
+  value: 85753
+  value_normalised: 85753
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Birmingham and suburbs (1811 Census).
+- year: 1821
+  value: 106721
+  value_normalised: 106721
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Birmingham and suburbs (1821 Census).
+- year: 1831
+  value: 142251
+  value_normalised: 142251
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Birmingham and suburbs (1831 Census).
+- year: 1841
+  value: 190542
+  value_normalised: 190542
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
+    / B.R. Mitchell, British Historical Statistics (1988)'
+  notes: Birmingham and suburbs (1841 Census; ancient parish alone 138,215).
+- year: 1851
+  value: 242260
+  value_normalised: 242260
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
+    1901 boundaries), pp. 102-103'
+  notes: Birmingham C.B. (consistent 1901 boundary).
+- year: 1861
+  value: 313655
+  value_normalised: 313655
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Birmingham C.B. (consistent 1911 Census boundary).
+- year: 1871
+  value: 367748
+  value_normalised: 367748
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Birmingham C.B. (consistent 1911 Census boundary).
+- year: 1881
+  value: 437650
+  value_normalised: 437650
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Birmingham C.B. (consistent 1911 Census boundary).
+- year: 1891
+  value: 478922
+  value_normalised: 478922
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Birmingham C.B. (consistent 1911 Census boundary).
+- year: 1901
+  value: 523179
+  value_normalised: 523179
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Birmingham C.B. (consistent 1911 Census boundary).
+- year: 1911
+  value: 525833
+  value_normalised: 525833
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Birmingham C.B. on April 1911 Census boundary (before Nov 1911 Greater Birmingham annexation to ~840,202).

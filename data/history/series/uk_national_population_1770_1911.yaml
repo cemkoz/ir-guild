@@ -1,0 +1,541 @@
+id: uk_national_population_1770_1911
+title: National population of Great Britain, England and Wales, England, Wales, and Scotland (1771-1911)
+unit_source: persons
+unit_normalised: count
+geography: Great Britain
+breakdown:
+- great_britain
+- england_and_wales
+- england
+- wales
+- scotland
+notes: All 1801-1911 figures are exact official Parliamentary Census totals verified from Census of England and Wales 1911
+  Summary Tables (Tables 1 & 93) and Cheshire (1854) Table IV (Scotland 1801-1851); every year sum-checks exactly (england
+  + wales == england_and_wales, england_and_wales + scotland == great_britain). Pre-1801 values are scholarly estimates.
+observations:
+- year: 1771
+  breakdown: england
+  value: 6448000
+  value_normalised: 6448000
+  type: estimate
+  confidence: medium
+  source: E.A. Wrigley and R.S. Schofield, The Population History of England, 1541-1871 (Cambridge University Press, 1981),
+    Table A3.3
+  notes: Inverse-projection estimate for England (excluding Monmouthshire & Wales; ~6.95m England & Wales).
+- year: 1781
+  breakdown: england
+  value: 7042000
+  value_normalised: 7042000
+  type: estimate
+  confidence: medium
+  source: E.A. Wrigley and R.S. Schofield, The Population History of England, 1541-1871 (1981), Table A3.3
+  notes: Inverse-projection estimate for England.
+- year: 1791
+  breakdown: england
+  value: 7740000
+  value_normalised: 7740000
+  type: estimate
+  confidence: medium
+  source: E.A. Wrigley and R.S. Schofield, The Population History of England, 1541-1871 (1981), Table A3.3
+  notes: Inverse-projection estimate for England.
+- year: 1771
+  breakdown: scotland
+  value: 1380000
+  value_normalised: 1380000
+  type: estimate
+  confidence: low
+  source: Michael Flinn et al., Scottish Population History (1977) (interpolated between Webster 1755 = 1,265,380 and 1801
+    Census = 1,608,420)
+  notes: Pre-census scholarly estimate for Scotland (~1.35m-1.40m c. 1771).
+- year: 1801
+  breakdown: england_and_wales
+  value: 8892536
+  value_normalised: 8892536
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1801
+  breakdown: england
+  value: 8350859
+  value_normalised: 8350859
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1801
+  breakdown: wales
+  value: 541677
+  value_normalised: 541677
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1801
+  breakdown: scotland
+  value: 1608420
+  value_normalised: 1608420
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1801
+  breakdown: great_britain
+  value: 10500956
+  value_normalised: 10500956
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1811
+  breakdown: england_and_wales
+  value: 10164256
+  value_normalised: 10164256
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1811
+  breakdown: england
+  value: 9553021
+  value_normalised: 9553021
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1811
+  breakdown: wales
+  value: 611235
+  value_normalised: 611235
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1811
+  breakdown: scotland
+  value: 1805864
+  value_normalised: 1805864
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1811
+  breakdown: great_britain
+  value: 11970120
+  value_normalised: 11970120
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1821
+  breakdown: england_and_wales
+  value: 12000236
+  value_normalised: 12000236
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1821
+  breakdown: england
+  value: 11281957
+  value_normalised: 11281957
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1821
+  breakdown: wales
+  value: 718279
+  value_normalised: 718279
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1821
+  breakdown: scotland
+  value: 2091521
+  value_normalised: 2091521
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1821
+  breakdown: great_britain
+  value: 14091757
+  value_normalised: 14091757
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1831
+  breakdown: england_and_wales
+  value: 13896797
+  value_normalised: 13896797
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1831
+  breakdown: england
+  value: 13090615
+  value_normalised: 13090615
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1831
+  breakdown: wales
+  value: 806182
+  value_normalised: 806182
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1831
+  breakdown: scotland
+  value: 2364386
+  value_normalised: 2364386
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1831
+  breakdown: great_britain
+  value: 16261183
+  value_normalised: 16261183
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1841
+  breakdown: england_and_wales
+  value: 15914148
+  value_normalised: 15914148
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1841
+  breakdown: england
+  value: 15002250
+  value_normalised: 15002250
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1841
+  breakdown: wales
+  value: 911898
+  value_normalised: 911898
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1841
+  breakdown: scotland
+  value: 2620184
+  value_normalised: 2620184
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1841
+  breakdown: great_britain
+  value: 18534332
+  value_normalised: 18534332
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1851
+  breakdown: england_and_wales
+  value: 17927609
+  value_normalised: 17927609
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1851
+  breakdown: england
+  value: 16921972
+  value_normalised: 16921972
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1851
+  breakdown: wales
+  value: 1005637
+  value_normalised: 1005637
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1851
+  breakdown: scotland
+  value: 2888742
+  value_normalised: 2888742
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1851
+  breakdown: great_britain
+  value: 20816351
+  value_normalised: 20816351
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1861
+  breakdown: england_and_wales
+  value: 20066224
+  value_normalised: 20066224
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1861
+  breakdown: england
+  value: 18954534
+  value_normalised: 18954534
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1861
+  breakdown: wales
+  value: 1111690
+  value_normalised: 1111690
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1861
+  breakdown: scotland
+  value: 3062294
+  value_normalised: 3062294
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1861
+  breakdown: great_britain
+  value: 23128518
+  value_normalised: 23128518
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1871
+  breakdown: england_and_wales
+  value: 22712266
+  value_normalised: 22712266
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1871
+  breakdown: england
+  value: 21495219
+  value_normalised: 21495219
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1871
+  breakdown: wales
+  value: 1217047
+  value_normalised: 1217047
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1871
+  breakdown: scotland
+  value: 3360018
+  value_normalised: 3360018
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1871
+  breakdown: great_britain
+  value: 26072284
+  value_normalised: 26072284
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1881
+  breakdown: england_and_wales
+  value: 25974439
+  value_normalised: 25974439
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1881
+  breakdown: england
+  value: 24614001
+  value_normalised: 24614001
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1881
+  breakdown: wales
+  value: 1360438
+  value_normalised: 1360438
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1881
+  breakdown: scotland
+  value: 3735573
+  value_normalised: 3735573
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1881
+  breakdown: great_britain
+  value: 29710012
+  value_normalised: 29710012
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1891
+  breakdown: england_and_wales
+  value: 29002525
+  value_normalised: 29002525
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1891
+  breakdown: england
+  value: 27483551
+  value_normalised: 27483551
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1891
+  breakdown: wales
+  value: 1518974
+  value_normalised: 1518974
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1891
+  breakdown: scotland
+  value: 4025647
+  value_normalised: 4025647
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1891
+  breakdown: great_britain
+  value: 33028172
+  value_normalised: 33028172
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1901
+  breakdown: england_and_wales
+  value: 32527843
+  value_normalised: 32527843
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1901
+  breakdown: england
+  value: 30807310
+  value_normalised: 30807310
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1901
+  breakdown: wales
+  value: 1720533
+  value_normalised: 1720533
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1901
+  breakdown: scotland
+  value: 4472103
+  value_normalised: 4472103
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1901
+  breakdown: great_britain
+  value: 36999946
+  value_normalised: 36999946
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).
+- year: 1911
+  breakdown: england_and_wales
+  value: 36070492
+  value_normalised: 36070492
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England and Wales.
+- year: 1911
+  breakdown: england
+  value: 34038537
+  value_normalised: 34038537
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for England (including Monmouthshire).
+- year: 1911
+  breakdown: wales
+  value: 2031955
+  value_normalised: 2031955
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93'
+  notes: Official decennial Census total for Wales (excluding Monmouthshire).
+- year: 1911
+  breakdown: scotland
+  value: 4760904
+  value_normalised: 4760904
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911 (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Official decennial Census total for Scotland.
+- year: 1911
+  breakdown: great_britain
+  value: 40831396
+  value_normalised: 40831396
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 1 & Table 93; Census of Scotland, 1911
+    (Cd. 6097, 1912) & Census of England and Wales, 1911: Summary Tables, Table 93'
+  notes: Exact sum of England & Wales + Scotland (Great Britain, excluding Ireland and Channel Islands/Isle of Man).

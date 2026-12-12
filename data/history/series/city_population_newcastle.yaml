@@ -1,0 +1,112 @@
+id: city_population_newcastle
+title: Population of Newcastle upon Tyne (c. 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Newcastle upon Tyne, Northumberland, England
+notes: 'Boundary guide: 1801-1831 Newcastle with Gateshead (HC 348 p. 10; Newcastle alone 28,366 in 1801 -> 42,760 in 1831);
+  1841 Newcastle M.B. (excl. Gateshead); 1851-1911 Newcastle upon Tyne C.B. on consistent 1901/1911 boundaries (extended 1835,
+  1904 absorbing Walker/Benwell/Fenham). Gateshead remained a separate C.B. (116,917 in 1911).'
+observations:
+- year: 1770
+  value: 29000
+  value_normalised: 29000
+  type: estimate
+  confidence: medium
+  source: C.W. Chalklin (1974); E.A. Wrigley (1985)
+  notes: Pre-census estimate for Newcastle + Gateshead (~28k-30k c. 1770; Tyne coal port).
+- year: 1801
+  value: 36963
+  value_normalised: 36963
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Newcastle upon Tyne with Gateshead (Newcastle alone ~28,366).
+- year: 1811
+  value: 36369
+  value_normalised: 36369
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Newcastle upon Tyne with Gateshead (wartime seamen/garrison exclusion).
+- year: 1821
+  value: 46948
+  value_normalised: 46948
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Newcastle upon Tyne with Gateshead.
+- year: 1831
+  value: 57937
+  value_normalised: 57937
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), p. 10
+  notes: Newcastle upon Tyne with Gateshead (Newcastle alone ~42,760).
+- year: 1841
+  value: 49860
+  value_normalised: 49860
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
+    / B.R. Mitchell, British Historical Statistics (1988)'
+  notes: Newcastle upon Tyne Municipal Borough (excludes Gateshead, 19,505 in 1841).
+- year: 1851
+  value: 87784
+  value_normalised: 87784
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
+    1901 boundaries), pp. 102-103'
+  notes: Newcastle upon Tyne C.B. (consistent 1901 boundary; excludes Gateshead).
+- year: 1861
+  value: 117876
+  value_normalised: 117876
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+- year: 1871
+  value: 140109
+  value_normalised: 140109
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+- year: 1881
+  value: 159808
+  value_normalised: 159808
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+- year: 1891
+  value: 208194
+  value_normalised: 208194
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+- year: 1901
+  value: 247023
+  value_normalised: 247023
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+- year: 1911
+  value: 266603
+  value_normalised: 266603
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
+    1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).

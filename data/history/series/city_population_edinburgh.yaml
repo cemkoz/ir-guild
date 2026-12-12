@@ -1,0 +1,113 @@
+id: city_population_edinburgh
+title: Population of Edinburgh (1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Edinburgh, Midlothian, Scotland
+notes: 'Boundary guide: Verbatim from 1911 Census of Scotland Vol. I Table VI. 1801-1841 City inclusive of Leith (notes give
+  excl.-Leith values); 1851-1911 Parliamentary/Municipal Burgh (exclusive of Leith Burgh, which was annexed in 1920; Portobello
+  annexed 1896). Top-20 UK city in 1801, 1851, and 1911.'
+observations:
+- year: 1770
+  value: 58000
+  value_normalised: 58000
+  type: estimate
+  confidence: medium
+  source: C.W. Chalklin (1974); Michael Flinn et al., Scottish Population History (1977)
+  notes: Pre-census estimate for Edinburgh incl. Leith (~57k-65k c. 1770; Webster 1755 enumeration 57,195; New Town construction
+    begun 1767).
+- year: 1801
+  value: 82560
+  value_normalised: 82560
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI (Burghs of Edinburgh & Portobello)'
+  notes: Edinburgh City incl. North & South Leith (excl. Leith = 67,288).
+- year: 1811
+  value: 102987
+  value_normalised: 102987
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh City incl. Leith (excl. Leith = 82,624).
+- year: 1821
+  value: 138235
+  value_normalised: 138235
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh City incl. Leith (excl. Leith = 112,285).
+- year: 1831
+  value: 161909
+  value_normalised: 161909
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh City incl. Leith (excl. Leith = 136,054).
+- year: 1841
+  value: 166450
+  value_normalised: 166450
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh City incl. Leith (excl. Leith = 138,182; Parliamentary Burgh = 132,977).
+- year: 1851
+  value: 160302
+  value_normalised: 160302
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh Parliamentary Burgh (excludes Leith Burgh; City incl. Leith = 193,929).
+- year: 1861
+  value: 168121
+  value_normalised: 168121
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh Parliamentary Burgh (excludes Leith Burgh).
+- year: 1871
+  value: 196979
+  value_normalised: 196979
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh Parliamentary Burgh.
+- year: 1881
+  value: 228357
+  value_normalised: 228357
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh Municipal & Parliamentary Burgh.
+- year: 1891
+  value: 261225
+  value_normalised: 261225
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh Municipal & Parliamentary Burgh.
+- year: 1901
+  value: 316837
+  value_normalised: 316837
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh Municipal Burgh (after 1896 Portobello & 1900 extensions; Leith remained separate until 1920).
+- year: 1911
+  value: 320318
+  value_normalised: 320318
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912), Vol. I,
+    Table VI'
+  notes: Edinburgh Municipal Burgh (excludes Leith Burgh 80,488).

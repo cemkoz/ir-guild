@@ -1,0 +1,267 @@
+id: uk_urban_demographic_components_1851_1911
+title: Decadal births, deaths, natural increase, and net migration (England & Wales, London, Lancashire, Manchester, Liverpool,
+  1851-1911)
+unit_source: persons_per_decade
+unit_normalised: count
+geography: England and Wales, London, Lancashire (Manchester and Liverpool)
+breakdown:
+- england_and_wales_births
+- england_and_wales_deaths
+- england_and_wales_natural_increase
+- england_and_wales_net_migration
+- lancashire_births
+- lancashire_deaths
+- lancashire_natural_increase
+- lancashire_net_migration
+- liverpool_and_west_derby_net_migration
+- london_births
+- london_deaths
+- london_natural_increase
+- london_net_migration
+- manchester_and_salford_net_migration
+notes: 'Year indicates the ending Census year of the 10-year intercensal period (e.g., 1901 = 1 Apr 1891 to 31 Mar 1901; 1911
+  = 1 Apr 1901 to 31 Mar 1911). All 1891-1901 and 1901-1911 England & Wales, London, and Lancashire counts are exact official
+  Registrar-General figures from 1901 Census Summary Table XVII and 1911 Census Summary Table 25. Earlier 1851-1881 city net-migration
+  benchmarks are marked type: estimate from Cairncross (1949), Lawton (1968), and Woods (2000).'
+observations:
+- year: 1901
+  breakdown: england_and_wales_births
+  value: 9157173
+  value_normalised: 9157173
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 108'
+  notes: Registered births in England & Wales, 1 Apr 1891 to 31 Mar 1901.
+- year: 1901
+  breakdown: england_and_wales_deaths
+  value: 5563525
+  value_normalised: 5563525
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 108'
+  notes: Registered deaths in England & Wales, 1891-1901.
+- year: 1901
+  breakdown: england_and_wales_natural_increase
+  value: 3593648
+  value_normalised: 3593648
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 108'
+  notes: Excess of births over deaths in England & Wales, 1891-1901.
+- year: 1901
+  breakdown: england_and_wales_net_migration
+  value: -68330
+  value_normalised: -68330
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 108'
+  notes: Net migration balance (pop change +3,525,318 minus natural increase +3,593,648).
+- year: 1901
+  breakdown: london_births
+  value: 1329428
+  value_normalised: 1329428
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 108'
+  notes: Registered births in London Registration County, 1891-1901.
+- year: 1901
+  breakdown: london_deaths
+  value: 838454
+  value_normalised: 838454
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 108'
+  notes: Registered deaths in London Registration County, 1891-1901.
+- year: 1901
+  breakdown: london_natural_increase
+  value: 490974
+  value_normalised: 490974
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 108'
+  notes: Excess of births over deaths in London Registration County, 1891-1901.
+- year: 1901
+  breakdown: london_net_migration
+  value: -181746
+  value_normalised: -181746
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 108'
+  notes: Net out-migration from Inner County of London (pop change +309,228 minus NI +490,974); Outer Ring counties (Middlesex
+    +156,824, Essex +170,693, Surrey +77,089) gained +404,606 net migrants in same decade.
+- year: 1901
+  breakdown: lancashire_births
+  value: 1315276
+  value_normalised: 1315276
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 110'
+  notes: Registered births in Lancashire Registration County (incl. Manchester, Salford, Liverpool, Bolton, Oldham, Preston),
+    1891-1901.
+- year: 1901
+  breakdown: lancashire_deaths
+  value: 878859
+  value_normalised: 878859
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 110'
+  notes: Registered deaths in Lancashire Registration County, 1891-1901.
+- year: 1901
+  breakdown: lancashire_natural_increase
+  value: 436417
+  value_normalised: 436417
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 110'
+  notes: Excess of births over deaths in Lancashire Registration County, 1891-1901.
+- year: 1901
+  breakdown: lancashire_net_migration
+  value: 40951
+  value_normalised: 40951
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XVII, p. 110'
+  notes: Net in-migration into Lancashire (pop change +477,368 minus NI +436,417).
+- year: 1911
+  breakdown: england_and_wales_births
+  value: 9290633
+  value_normalised: 9290633
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 80'
+  notes: Registered births in England & Wales, 1 Apr 1901 to 31 Mar 1911.
+- year: 1911
+  breakdown: england_and_wales_deaths
+  value: 5245765
+  value_normalised: 5245765
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 80'
+  notes: Registered deaths in England & Wales, 1901-1911.
+- year: 1911
+  breakdown: england_and_wales_natural_increase
+  value: 4044868
+  value_normalised: 4044868
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 80'
+  notes: Excess of births over deaths in England & Wales, 1901-1911.
+- year: 1911
+  breakdown: england_and_wales_net_migration
+  value: -502219
+  value_normalised: -502219
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 80'
+  notes: Net emigration from England & Wales (pop change +3,542,649 minus NI +4,044,868).
+- year: 1911
+  breakdown: london_births
+  value: 1251284
+  value_normalised: 1251284
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 80'
+  notes: Registered births in London Registration County, 1901-1911.
+- year: 1911
+  breakdown: london_deaths
+  value: 712322
+  value_normalised: 712322
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 80'
+  notes: Registered deaths in London Registration County, 1901-1911.
+- year: 1911
+  breakdown: london_natural_increase
+  value: 538962
+  value_normalised: 538962
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 80'
+  notes: Excess of births over deaths in London Registration County, 1901-1911.
+- year: 1911
+  breakdown: london_net_migration
+  value: -553466
+  value_normalised: -553466
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 80'
+  notes: Heavy suburbanisation out of Inner County of London (pop change -14,504 minus NI +538,962).
+- year: 1911
+  breakdown: lancashire_births
+  value: 1299454
+  value_normalised: 1299454
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 81'
+  notes: Registered births in Lancashire Registration County, 1901-1911.
+- year: 1911
+  breakdown: lancashire_deaths
+  value: 814692
+  value_normalised: 814692
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 81'
+  notes: Registered deaths in Lancashire Registration County, 1901-1911.
+- year: 1911
+  breakdown: lancashire_natural_increase
+  value: 484762
+  value_normalised: 484762
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 81'
+  notes: Excess of births over deaths in Lancashire Registration County, 1901-1911.
+- year: 1911
+  breakdown: lancashire_net_migration
+  value: -97191
+  value_normalised: -97191
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 25, p. 81'
+  notes: Reversal to net out-migration from Lancashire (pop change +387,571 minus NI +484,762) amid late-Edwardian overseas
+    emigration boom.
+- year: 1861
+  breakdown: london_net_migration
+  value: 190000
+  value_normalised: 190000
+  type: estimate
+  confidence: medium
+  source: A.K. Cairncross, "Internal Migration in Victorian England", Manchester School 17(1), 1949; Robert Woods, The Demography
+    of Victorian England and Wales (2000)
+  notes: Estimated net in-migration into Registration London during 1851-1861 (~+180k-200k; total growth +445k, natural increase
+    ~+255k).
+- year: 1871
+  breakdown: london_net_migration
+  value: 120000
+  value_normalised: 120000
+  type: estimate
+  confidence: medium
+  source: A.K. Cairncross (1949), Manchester School 17(1); Robert Woods (2000)
+  notes: Estimated net in-migration into Registration London during 1861-1871 (~+110k-130k; Outer Ring already gaining rapidly).
+- year: 1881
+  breakdown: london_net_migration
+  value: 108000
+  value_normalised: 108000
+  type: estimate
+  confidence: medium
+  source: A.K. Cairncross (1949), Manchester School 17(1); Robert Woods (2000)
+  notes: Estimated net in-migration into Registration London during 1871-1881 (before inner London turned net-negative in
+    1881-1891).
+- year: 1861
+  breakdown: manchester_and_salford_net_migration
+  value: 28000
+  value_normalised: 28000
+  type: estimate
+  confidence: low
+  source: Richard Lawton (1968), Transactions of the Institute of British Geographers; A.K. Cairncross (1949)
+  notes: Estimated decadal net in-migration into Manchester & Salford registration districts during 1851-1861 (+25k-35k; heavy
+    core mortality depressed natural increase while suburban Chorlton/Salford drew migrants).
+- year: 1861
+  breakdown: liverpool_and_west_derby_net_migration
+  value: 45000
+  value_normalised: 45000
+  type: estimate
+  confidence: low
+  source: Richard Lawton (1968); Robert Woods (2000), The Demography of Victorian England and Wales
+  notes: Estimated decadal net in-migration into Liverpool & West Derby registration districts during 1851-1861 (~+40k-55k;
+    inner Liverpool Parish suffered near-zero or negative natural increase in 1840s-60s due to ~33-40/1000 crude death rates,
+    relying heavily on Irish/Welsh/Lancashire inflows).
