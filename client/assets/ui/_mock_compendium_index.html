@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset="utf-8"><title>IR Guild Compendium index mock</title><style>@font-face{font-family:"Caslon";src:url(../fonts/LibreCaslonText-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"Caslon";font-style:italic;src:url(../fonts/LibreCaslonText-Italic-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"CaslonDisplay";src:url(../fonts/LibreCaslonDisplay-Regular.ttf)}
+@font-face{font-family:"Franklin";src:url(../fonts/LibreFranklin-Variable.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:1080px;overflow:hidden}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#B7C6C4;font:400 18px/1.4 Caslon,serif;color:#2B2420}
+.n,.caps{font-family:Franklin,sans-serif;font-weight:500;font-feature-settings:"tnum" 1}
+.caps{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44}
+.box{position:absolute}
+.sheet{border:12px solid;border-image:url(png/panel_sheet@2x.png) 24 fill/12px}
+.well{border:6px solid;border-image:url(png/panel_well@2x.png) 12 fill/6px}
+.title{font:700 24px Caslon;letter-spacing:.04em;font-variant-caps:small-caps}
+.ital{font-style:italic;color:#5A4E44;font-size:17px}
+.profit{color:#3A6A5D}.loss{color:#9E3826}
+.sep{width:1px;height:32px;background:#C9B892}
+/* top bar */
+#top{left:0;top:0;width:1920px;height:64px;background:#EFE6D2;border-bottom:1px solid #C9B892;display:flex;align-items:center;padding:0 32px;gap:32px}
+#top:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-top:1px solid #8C7E6E}
+.fam{font:700 22px Caslon;letter-spacing:.04em;font-variant-caps:small-caps;display:flex;align-items:center;gap:12px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .v{font-size:26px;line-height:1.05;display:block}
+.stat .caps{display:block;line-height:1.1}
+.mid{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:28px;pointer-events:none}
+.date{font:400 22px Caslon;display:flex;align-items:center;gap:10px}
+.spd{display:flex;gap:6px}
+.b{width:44px;height:44px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;display:flex;align-items:center;justify-content:center}
+.b img{width:24px}.b.on{border-image-source:url(png/button_pressed@2x.png)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 12px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 18px Caslon;height:46px;white-space:nowrap}
+.btn img{width:24px}
+.btn.pri{border-image-source:url(png/button_primary_normal@2x.png);color:#F7F1E3}
+.btn.pri img{filter:grayscale(1) invert(1) brightness(1.5)}
+.badge{background:#B5432F;color:#F7F1E3;font:500 13px Franklin;border-radius:10px;padding:1px 8px}
+.label{position:absolute;font:400 20px Caslon;letter-spacing:.12em;text-transform:uppercase;color:#2B2420;white-space:nowrap;
+ text-shadow:-3px 0 #EFE6D2,3px 0 #EFE6D2,0 -3px #EFE6D2,0 3px #EFE6D2,-2px -2px #EFE6D2,2px 2px #EFE6D2,-2px 2px #EFE6D2,2px -2px #EFE6D2}
+.tag{position:absolute;font:500 14px Franklin;background:#F7F1E3;border:1px solid #2B2420;padding:1px 8px;color:#2B2420;white-space:nowrap}
+.mock{position:absolute;font:500 13px Franklin;letter-spacing:.07em;color:#2F4F6F;text-transform:uppercase;background:#EFE6D2;padding:2px 8px;border:1px solid #C9B892}
+.alert{display:flex;align-items:center;gap:12px;padding:0 16px 0 14px;border:8px solid;border-image:url(png/alert_bar_warning@2x.png) 16 fill/8px;height:60px;font-size:18px}
+.alert img{width:24px}.alert .ts{margin-left:auto;font:500 13px Franklin;letter-spacing:.07em;color:#5A4E44}.alert b{font-weight:700}
+.tabs{display:flex;gap:4px;padding-left:4px;position:relative;z-index:2;margin-bottom:-1px}
+.tab{height:40px;border:8px solid;border-bottom:0;border-image:url(png/tab_inactive@2x.png) 16 16 0 16 fill/8px 8px 0 8px;padding:5px 18px 0;font:700 17px Caslon;color:#5A4E44;margin-top:4px;height:36px}
+.tab.act{border-image-source:url(png/tab_active@2x.png);color:#2B2420;height:41px;margin-top:0}
+.pbody{border-top:1px solid #5A4E44;position:relative;z-index:1}
+.rule{display:block;margin:0 auto}
+
+.vc{display:flex;align-items:center;gap:8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420}
+.vc i.s{display:block;flex:none}.pfi{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mgi{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420;margin:0 1px}
+.lsi{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
+body{background:#B7C6C4}
+.ital{font-style:italic;color:#5A4E44}
+.tip{background:#F7F1E3;border:1px solid #2B2420;padding:14px 18px;outline:1px solid #C9B892;outline-offset:-5px;z-index:20}
+.tip .tt{font:700 18px Caslon}.tip .tn{font:500 16px Franklin}
+.notch{position:absolute;width:14px;height:14px;background:#F7F1E3;transform:rotate(45deg)}
+.gl{border-bottom:2px dotted #2F4F6F;cursor:help;white-space:nowrap}
+.gl.open{background:#F7F1E3;box-shadow:0 0 0 3px #F7F1E3,0 0 0 4px #2F4F6F}
+/* verdict chips: shape + colour */
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #5A4E44;background:#F7F1E3;padding:2px 10px 2px 8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420;white-space:nowrap;line-height:1.3;height:26px}
+.chip i{display:block;flex:none}
+.pf i{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mg i{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420}
+.ls i{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
+.lk{border-style:dashed;border-color:#8C7E6E;color:#5A4E44}.lk img{width:15px;opacity:.75}
+.lk.dot{border-style:dotted;border-width:2px;font-style:italic}
+.lk.dash{border-style:dashed}
+/* range bar */
+.rbar{position:relative;height:8px;width:100px;background:#E2D5B8;border:1px solid #8C7E6E;margin-top:3px}
+.rbar b{position:absolute;top:-1px;bottom:-1px;border:1px solid #2B2420}
+.rbar u{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1px solid #2B2420}
+/* section heading inside folio */
+.fh{display:flex;align-items:center;gap:12px;font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;margin:0 0 6px}
+.fh:after{content:"";flex:1;border-top:1px solid #C9B892}
+.fh em{font:700 13px Caslon;font-style:normal;color:#2B2420;letter-spacing:0}
+.lnk{color:#2F4F6F;border-bottom:1px solid #2F4F6F;white-space:nowrap}
+.hatch{background:repeating-linear-gradient(135deg,transparent 0 5px,#C9B892 5px 6px),#EFE6D2}
+.stamp{display:inline-block;border:3px double #B5432F;color:#B5432F;padding:3px 12px 2px;font:700 14px Caslon;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg);line-height:1.2;text-align:center}
+.stamp small{display:block;font:500 12px Franklin;letter-spacing:.1em}
+.seg{display:flex}.seg div{height:44px;display:flex;align-items:center;padding:0 16px;margin-left:-2px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 17px Caslon;color:#5A4E44}
+.seg div.on{border-image-source:url(png/button_pressed@2x.png);color:#2B2420;font-weight:700}
+
+body{background:#7A5434;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"hlig" 0,"calt" 0}
+#desk{position:absolute;inset:0;background:#7A5434}
+#desk:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,#6C4A2E 22px 23px)}
+.book{position:absolute;left:36px;top:76px;width:1720px;height:976px;background:#EFE6D2;border:2px solid #2B2420;outline:5px solid #4A4440}
+.book:after{content:"";position:absolute;inset:8px;border:1px solid #C9B892;pointer-events:none}
+.corner{position:absolute;width:56px;height:56px;z-index:2}
+.thumbs{position:absolute;left:1722px;top:150px;width:150px;z-index:3}
+.thumb{height:52px;margin-bottom:10px;margin-left:0;width:124px;background:#E2D5B8;border:2px solid #2B2420;border-left:0;border-radius:0 8px 8px 0;display:flex;align-items:center;padding-left:14px;font:700 17px Caslon;color:#5A4E44;box-shadow:2px 0 0 #4A4440}
+.thumb.act{width:112px;background:#EFE6D2;color:#2B2420;margin-left:-5px;padding-left:19px;border-left:0;box-shadow:none;width:140px;border-color:#2B2420}
+.thumb .ct{margin-left:auto;margin-right:12px;font:500 12px Franklin;color:#8C7E6E}
+h1{font:400 44px "CaslonDisplay",Caslon;letter-spacing:.02em;line-height:1}
+.fam{display:block}
+.frow{position:relative;height:100px;background:#F7F1E3;border:1px solid #C9B892;margin-bottom:20px;padding:12px 18px 0 18px}
+.frow.sel{background:#F7F1E3;border:1px solid #2B2420;box-shadow:inset 4px 0 #2F4F6F;margin-right:-1px}
+.frow .top{display:flex;align-items:center;gap:14px;height:36px}
+.frow .top img{width:50px;height:38px;object-fit:contain}
+.frow .nm{font:700 20px Caslon}
+.frow .chip{margin-left:auto;border:0;background:none;padding:0}
+.figs{display:flex;gap:26px;margin-top:8px;padding-left:64px}
+.figs div{white-space:nowrap}.figs .caps{display:block;font-size:12px;line-height:1.1}.figs .n{font-size:17px;line-height:1.3}
+.sec{font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;margin:0 0 10px;display:flex;align-items:center;gap:12px}
+.sec:after{content:"";flex:1;border-top:1px solid #C9B892}
+.sec em{font:700 13px Caslon;font-style:normal;color:#2B2420;letter-spacing:0;text-transform:none;font-size:15px}
+.ev{display:flex;align-items:center;gap:18px}
+.ev .it{display:flex;align-items:flex-end;gap:12px;padding:8px 12px 8px 10px;border:1px solid transparent;width:330px;height:104px}
+.ev .it img{width:104px;height:78px;object-fit:contain;object-position:bottom}
+.ev .it .cap{padding-bottom:4px}.ev .it .cap b{font:700 18px Caslon;display:block}
+.ev .it .cap img{width:18px;height:auto;opacity:.8}
+.ev .it.cur{border:1px solid #C9B892;background:#F7F1E3}
+.ev .it.sel{border:2px solid #2F4F6F;background:#F7F1E3}
+.ev .it.ghost img{opacity:.35}.ev .it.ghost{border:1px dashed #8C7E6E}
+.lin{position:relative;height:246px;border:1px solid #5A4E44;background:#F7F1E3;overflow:hidden}
+.band{position:absolute;top:0;bottom:0;border-right:1px solid #C9B892}
+.band .bl{position:absolute;left:12px;top:8px}
+.band .bl b{font:700 15px Caslon;color:#2B2420;margin-right:8px;letter-spacing:.04em}
+.node{position:absolute;top:44px;width:124px;text-align:center}
+.tok{position:relative;width:100px;height:84px;margin:0 auto;border:2px solid #2B2420;background:#F7F1E3;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.tok img{width:90px;height:66px;object-fit:contain;object-position:bottom}
+.tok.dash{border-style:dashed;border-color:#5A4E44}.tok.dash img{opacity:.75}
+.tok.dot{border:2px dotted #5A4E44}.tok.dot img{opacity:.35}
+.tok.unk{border-color:#8C7E6E;background:repeating-linear-gradient(135deg,transparent 0 5px,#C9B892 5px 6px),#EFE6D2}
+.tok.unk .lk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#EFE6D2;border:1px solid #8C7E6E;padding:6px 7px 3px}
+.tok.sel{border:3px solid #2F4F6F;outline:2px solid #F7F1E3;box-shadow:0 0 0 4px #2F4F6F33}
+.tok .pn{position:absolute;left:-12px;top:-12px}
+.tok .kind{position:absolute;right:-9px;top:-9px;background:#F7F1E3;border:1px solid #2B2420;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.node .nm{font:700 16px Caslon;margin-top:8px;line-height:1.15}
+.node .dt{font:500 14px Franklin;color:#5A4E44;margin-top:2px;cursor:help}
+.node .dt.hv{border-bottom:2px dotted #2F4F6F;display:inline-block;color:#2B2420}
+.node .st{font:500 12px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44;margin-top:3px}
+.folio{position:relative;margin-top:22px;border:1px solid #2B2420;background:#F7F1E3;padding:28px 38px 26px;display:flex;gap:56px;box-shadow:inset 3px 0 #2F4F6F}
+.folio>div{flex:1}
+.fnum{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+.fnum .c{border-bottom:1px solid #C9B892;padding-bottom:6px}
+.fnum .caps{display:block;font-size:12px}.fnum .n{font-size:19px}
+.dl{font:500 14px Franklin;margin-left:8px}
+.dl.up{color:#3A6A5D}.dl.dn{color:#9E3826}.dl.ne{color:#5A4E44}
+.need{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid #C9B892;height:38px;padding-top:6px;font-size:17px}
+.need .caps{width:104px;flex:none}
+.flow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.flow .g{display:flex;align-items:center;gap:8px;font:500 15px Franklin}
+.flow .g img{width:34px}
+.seg2{display:flex;margin-bottom:0}.seg2 span{padding:0 14px;height:34px;display:flex;align-items:center;font:400 16px Caslon;color:#5A4E44;border:1px solid #8C7E6E;margin-left:-1px}
+.seg2 span.on{background:#E2D5B8;color:#2B2420;font-weight:700;border-color:#2B2420}
+.tipp{position:absolute;z-index:30}
+
+.ix{display:flex;align-items:center;gap:12px;height:88px;border-bottom:1px dotted #8C7E6E}
+.ix:hover{background:#F7F1E3}
+.sp2{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:1px solid #2B2420}
+.gut{position:absolute;left:calc(50% - 26px);top:0;bottom:0;width:26px;background:repeating-linear-gradient(135deg,transparent 0 5px,#C9B892 5px 6px)}
+.gut2{position:absolute;left:50%;top:0;bottom:0;width:26px;background:repeating-linear-gradient(45deg,transparent 0 5px,#C9B892 5px 6px)}
+</style></head><body><div id="desk"></div><div id="top" class="box">
+ <div class="fam"><svg width="26" height="30" viewBox="0 0 26 30" style=""><path d="M2 2H24V15C24 22 18 26 13 28C8 26 2 22 2 15Z" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 7L16 12L13 17L10 12Z" fill="#B08D3C" stroke="#2B2420" stroke-width=".9" stroke-linejoin="round"/><path d="M6 19Q13 16 20 19" fill="none" stroke="#EFE6D2" stroke-width="1"/></svg>House of Ashworth</div><div class="sep"></div>
+ <div class="stat"><img src="png/icons/48/money.png" width="32"><div><span class="caps">Treasury</span><span class="n v">£1,204.38</span></div></div>
+ <div class="mid"><div class="date"><img src="png/icons/48/date.png" width="28">Tue 12 March 1771</div><div class="seg" style="pointer-events:auto"><div class="">Pause</div><div class="on">Day</div><div class="">Week</div><div class="">Month</div></div></div>
+ <div class="sp"></div>
+ <div class="btn"><img src="png/icons/48/ledger.png">Ledger</div>
+ <div class="btn"><img src="png/icons/48/alert.png">Dispatches<span class="badge">3</span></div>
+ <div class="btn" style="padding:0 8px"><img src="png/icons/48/settings.png"></div>
+</div>
+<div class="book"><div class="gut"></div><div class="gut2"></div><div class="sp2"></div><img class="corner" src="../era/png/2x/era1_copperplate/corner.png" style="left:10px;top:10px"><img class="corner" src="../era/png/2x/era1_copperplate/corner.png" style="right:10px;top:10px;transform:scaleX(-1)">
+ <div style="position:absolute;left:96px;top:110px;width:690px">
+  <div class="caps" style="text-align:center">House of Ashworth &middot; Volume I</div>
+  <h1 style="font-size:64px;text-align:center;margin-top:16px;line-height:1.05">The Compendium</h1>
+  <div class="ital" style="text-align:center;font-size:21px;margin-top:10px">of Arts, Trades and Manufactures</div>
+  <svg width="690" height="22" style="display:block;margin:26px 0"><path d="M0 11H300M390 11H690" stroke="#8C7E6E"/><path d="M345 3L353 11L345 19L337 11Z" fill="#B08D3C" stroke="#2B2420" stroke-width="1.2"/></svg>
+  <div class="ital" style="font-size:21px;line-height:1.6;text-align:center;padding:0 24px">&ldquo;Read here what the trade has learned, and what it only whispers. The book is as full as your intelligence: pay for news, and its blank pages fill.&rdquo;</div>
+  <div style="margin-top:64px"><div class="sec"><em>Recently revealed</em></div><div style="display:flex;align-items:center;gap:14px;border-bottom:1px solid #C9B892;height:62px"><span style="width:10px;height:10px;transform:rotate(45deg);background:#D9A936;border:1px solid #2B2420;flex:none"></span><div><div style="font-size:19px">Mule spinning, c.1779</div><div class="caps" style="font-size:12px">Source &middot; Merchant house report, Lady Day 1771</div></div></div><div style="display:flex;align-items:center;gap:14px;border-bottom:1px solid #C9B892;height:62px"><span style="width:10px;height:10px;transform:rotate(45deg);background:#D9A936;border:1px solid #2B2420;flex:none"></span><div><div style="font-size:19px">Turnpike toll rise to Sheffield</div><div class="caps" style="font-size:12px">Source &middot; Local newspaper, 2 March 1771</div></div></div><div style="display:flex;align-items:center;gap:14px;border-bottom:1px solid #C9B892;height:62px"><span style="width:10px;height:10px;transform:rotate(45deg);background:#D9A936;border:1px solid #2B2420;flex:none"></span><div><div style="font-size:19px">Coke-fired smelting at scale</div><div class="caps" style="font-size:12px">Source &middot; Political friend at Birmingham, Feb 1771</div></div></div></div>
+ </div>
+ <div style="position:absolute;left:940px;top:110px;width:690px">
+  <div class="sec"><em>Contents</em></div><div class="ix"><span class="n" style="width:36px;color:#8C7E6E;font-size:17px">1</span><div style="flex:1"><b style="font:700 22px Caslon">Arts</b><div class="ital" style="font-size:16px">Methods and the works that use them</div></div><div style="text-align:right"><span class="n" style="font-size:17px">14 of 31 entries known</span><br><span class="n" style="color:#2F4F6F;font-size:16px;white-space:nowrap">3 new</span></div></div><div class="ix"><span class="n" style="width:36px;color:#8C7E6E;font-size:17px">2</span><div style="flex:1"><b style="font:700 22px Caslon">Goods</b><div class="ital" style="font-size:16px">Every commodity, its price and trend</div></div><div style="text-align:right"><span class="n" style="font-size:17px">9 of 9 goods listed</span><br></div></div><div class="ix"><span class="n" style="width:36px;color:#8C7E6E;font-size:17px">3</span><div style="flex:1"><b style="font:700 22px Caslon">Towns</b><div class="ital" style="font-size:16px">A gazetteer of the places you trade with</div></div><div style="text-align:right"><span class="n" style="font-size:17px">5 of 12 towns visited</span><br></div></div><div class="ix"><span class="n" style="width:36px;color:#8C7E6E;font-size:17px">4</span><div style="flex:1"><b style="font:700 22px Caslon">Routes</b><div class="ital" style="font-size:16px">Roads, canals and rails, and their cost</div></div><div style="text-align:right"><span class="n" style="font-size:17px">4 of 9 routes known</span><br></div></div><div class="ix"><span class="n" style="width:36px;color:#8C7E6E;font-size:17px">5</span><div style="flex:1"><b style="font:700 22px Caslon">Houses</b><div class="ital" style="font-size:16px">Rival families and firms</div></div><div style="text-align:right"><span class="n" style="font-size:17px">2 of 7 houses known</span><br></div></div><div class="ix"><span class="n" style="width:36px;color:#8C7E6E;font-size:17px">6</span><div style="flex:1"><b style="font:700 22px Caslon">Institutions</b><div class="ital" style="font-size:16px">Banks, clubs, newspapers and offices</div></div><div style="text-align:right"><span class="n" style="font-size:17px">3 of 11 entries known</span><br></div></div><div class="ix"><span class="n" style="width:36px;color:#8C7E6E;font-size:17px">7</span><div style="flex:1"><b style="font:700 22px Caslon">Politics</b><div class="ital" style="font-size:16px">Acts, duties and the franchise</div></div><div style="text-align:right"><span class="n" style="font-size:17px">6 of 14 acts known</span><br><span class="n" style="color:#2F4F6F;font-size:16px;white-space:nowrap">1 debated</span></div></div><div class="ix"><span class="n" style="width:36px;color:#8C7E6E;font-size:17px">8</span><div style="flex:1"><b style="font:700 22px Caslon">Glossary</b><div class="ital" style="font-size:16px">Terms and how they are worked out</div></div><div style="text-align:right"><span class="n" style="font-size:17px">27 terms</span><br></div></div>
+  <div class="ital" style="margin-top:18px;font-size:16px;text-align:center">Open a section from the tabs at the edge, or press F1 anywhere.</div>
+ </div>
+ <div class="thumbs"><div class="thumb" style="position:relative">Arts</div><div class="thumb" style="position:relative">Goods</div><div class="thumb" style="position:relative">Towns</div><div class="thumb" style="position:relative">Routes</div><div class="thumb" style="position:relative">Houses</div><div class="thumb" style="position:relative">Institutions</div><div class="thumb" style="position:relative">Politics</div><div class="thumb" style="position:relative">Glossary</div></div>
+</div><div class="mock" style="left:46px;top:1056px;z-index:5">Mock &mdash; placeholder dates and numbers &mdash; not game data</div></body></html>

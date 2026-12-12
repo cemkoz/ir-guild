@@ -1,0 +1,160 @@
+id: uk_corridor_freight_rates_1770_1800
+title: Point-to-point British inter-city freight rates and transit times (1760-1800)
+unit_source: s/long_ton
+unit_normalised: d/tonne
+geography: London, Manchester, Birmingham, Liverpool, Sheffield, Staffordshire (Great Britain)
+breakdown:
+- liverpool_manchester_road
+- liverpool_manchester_canal
+- liverpool_birmingham_road
+- liverpool_birmingham_canal
+- manchester_birmingham_road
+- manchester_birmingham_canal
+- birmingham_london_road
+- birmingham_london_canal
+- manchester_london_road
+- manchester_london_canal
+- liverpool_etruria_road
+- liverpool_etruria_canal
+- sheffield_london_river_coastal
+- liverpool_london_coastal
+notes: Directly calibrates Phase 1 data/game/links.json corridors. Primary rates taken verbatim from W.T. Jackman (1916) Vol.
+  II Appendix 8 pp. 724-729 (citing Baines, Salt, and Oxford Canal Committee Report). Transit times documented in each observation
+  note.
+observations:
+- year: 1760
+  breakdown: liverpool_manchester_road
+  value: 40.0
+  value_normalised: 472.42
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. I (1916); Edward Baines, History of the
+    Commerce and Town of Liverpool (1852)
+  notes: 'Pre-Bridgewater road carriage Liverpool-Manchester: 40s/long ton (~1.5-2 days by road wagon); Mersey & Irwell river
+    navigation charged 12s/ton.'
+- year: 1776
+  breakdown: liverpool_manchester_canal
+  value: 6.0
+  value_normalised: 70.86
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. I (1916); John Aikin (1795), p. 115
+  notes: 'Bridgewater Canal + Mersey estuary (Runcorn-Liverpool) opened March 1776: Duke of Bridgewater statutory rate 6s/long
+    ton (later rising to ~10s-12s/ton by 1790s-1800s); transit time ~12-24 hours depending on Mersey tide.'
+- year: 1775
+  breakdown: liverpool_birmingham_road
+  value: 100.0
+  value_normalised: 1181.05
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, p. 724 (citing Baines,
+    History of Liverpool, pp. 439-440 & Salt, Statistics and Calculations, p. 71)
+  notes: 'Pre-Grand Trunk Canal land carriage Liverpool-Birmingham: £5 0s 0d (100s) per long ton (~3.5-4 days by wagon).'
+- year: 1780
+  breakdown: liverpool_birmingham_canal
+  value: 30.0
+  value_normalised: 354.31
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, p. 724 (Baines pp.
+    439-440)
+  notes: 'Post-1777 Trent & Mersey + Staffordshire & Worcestershire + Birmingham canals: £1 10s 0d (30s) per long ton (-70%
+    vs road; transit ~4-5 days by narrowboat).'
+- year: 1775
+  breakdown: manchester_birmingham_road
+  value: 80.0
+  value_normalised: 944.84
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, p. 724 (Baines pp.
+    439-440)
+  notes: 'Pre-canal land carriage Manchester-Birmingham: £4 0s 0d (80s) per long ton (~3-3.5 days by wagon).'
+- year: 1780
+  breakdown: manchester_birmingham_canal
+  value: 30.0
+  value_normalised: 354.31
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, p. 724 (Baines pp.
+    439-440)
+  notes: 'Post-1777 canal carriage Manchester-Birmingham: £1 10s 0d (30s) per long ton (1811 Thames Commissioners cited 26s
+    heavy / 40s valuable over 116 canal miles, p. 728; transit ~4-5 days).'
+- year: 1790
+  breakdown: birmingham_london_road
+  value: 100.0
+  value_normalised: 1181.05
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, p. 729 (citing Report
+    of Committee on Oxford Canal, p. 1 & p. 3)
+  notes: 'Birmingham-London road wagon: £5 0s 0d/long ton (5s/cwt); transit ~4 days by heavy wagon (15-16 hours by fast stage
+    coach in early 1800s; 2-2.5 days by coach in 1770s).'
+- year: 1790
+  breakdown: birmingham_london_canal
+  value: 50.67
+  value_normalised: 598.44
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, p. 729 (Report of
+    Committee on Oxford Canal, p. 3)
+  notes: Birmingham-London via Coventry/Oxford Canal to Oxford (£1 16s 8d) + River Thames to London (14s 0d) = £2 10s 8d (50.67s)
+    per long ton (later cut to 35s heavy / 45s-55s fly-boat after Grand Junction Canal 1800-05); transit ~5-6 days by canal.
+- year: 1780
+  breakdown: manchester_london_road
+  value: 160.0
+  value_normalised: 1889.68
+  type: estimate
+  confidence: medium
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. I & II (1916), App. 5 & 7; Gerard Turnbull
+    (1979), Traffic and Transport
+  notes: 'Manchester-London road wagon (~186 miles): ~£7-£9/ton (~160s midpoint, ~7-8 days by stage wagon; passenger coach
+    fell from 3 days in 1760 to 2 days in 1772 and ~24-28 hrs by 1790s).'
+- year: 1795
+  breakdown: manchester_london_canal
+  value: 70.0
+  value_normalised: 826.73
+  type: estimate
+  confidence: medium
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), p. 683 & App. 8; Gerard Turnbull
+    (1987)
+  notes: 'Manchester-London via Trent & Mersey, Coventry, Oxford Canal & Thames (~220+ waterway miles): ~£3-£4/ton (~70s midpoint;
+    ~5 days by fly-boat / 7-10 days standard barge).'
+- year: 1775
+  breakdown: liverpool_etruria_road
+  value: 50.0
+  value_normalised: 590.52
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, p. 724 (Baines pp.
+    439-440)
+  notes: 'Pre-Trent & Mersey land carriage Liverpool-Etruria (clay/flint in, pottery crates out): £2 10s 0d (50s) per long
+    ton (high breakage).'
+- year: 1777
+  breakdown: liverpool_etruria_canal
+  value: 13.33
+  value_normalised: 157.43
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, p. 724 (Baines pp.
+    439-440)
+  notes: 'Post-1777 Trent & Mersey Canal Liverpool-Etruria: 13s 4d (13.33s) per long ton (-73% cost reduction plus dramatic
+    drop in pottery breakage).'
+- year: 1785
+  breakdown: sheffield_london_river_coastal
+  value: 35.0
+  value_normalised: 413.37
+  type: estimate
+  confidence: medium
+  source: T.S. Willan, River Navigation in England, 1600-1750 (1936); G.I.H. Lloyd, The Cutlery Trades (1913); David Hey (1991)
+  notes: Sheffield heavy cutlery/ironware moved 3 miles to Tinsley wharf on River Don Navigation (opened to Tinsley 1751),
+    down to Hull, then East Coast coaster to London (~30s-40s/long ton total, transit ~10-16 days depending on North Sea winds);
+    high-value cutlery also used Sheffield-London road wagons (~160 mi, ~£6-£7/ton, 5-6 days).
+- year: 1785
+  breakdown: liverpool_london_coastal
+  value: 25.0
+  value_normalised: 295.26
+  type: estimate
+  confidence: medium
+  source: T.S. Willan (1938); John Armstrong & Philip Bagwell, "Coastal Shipping" in Aldcroft & Freeman (1983)
+  notes: West-to-East Coast sailing coaster Liverpool-London (~20s-30s/long ton peacetime for bulk goods, rising sharply in
+    wartime due to French privateers/convoy insurance; transit ~12-25 days subject to Channel winds).

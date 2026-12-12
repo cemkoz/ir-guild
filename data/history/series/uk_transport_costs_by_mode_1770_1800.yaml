@@ -1,0 +1,79 @@
+id: uk_transport_costs_by_mode_1770_1800
+title: British freight transport cost per unit distance by mode (1770-1800)
+unit_source: d/ton-mile
+unit_normalised: d/tonne-km
+geography: England and Wales
+breakdown:
+- packhorse
+- road_wagon
+- canal
+- river_navigation
+- coastal_shipping
+notes: 'Normalised to pence per metric tonne-kilometre (1 long ton-mile = 1.63517 tonne-km). Demonstrates the classic 18th-century
+  transport hierarchy: packhorse (~10 d/t-km) > road wagon (~6 d/t-km) > canal (~1.7 d/t-km) > river (~1.4 d/t-km) > coastal
+  shipping (~0.26 d/t-km).'
+observations:
+- year: 1770
+  breakdown: packhorse
+  value: 16.0
+  value_normalised: 9.78
+  type: estimate
+  confidence: medium
+  source: 'W.T. Jackman, The Development of Transportation in Modern England, Vol. I (1916); Eric Pawson, Transport and Economy:
+    The Turnpike Roads of Eighteenth Century Britain (1977); Dan Bogart (2005)'
+  notes: Packhorse trains carried ~2-3 cwt (100-150 kg) per animal along unimproved causeways (e.g. Pennine wool/cotton crossings
+    and pre-1777 Potteries) at ~12d-20d per ton-mile (~7.3-12.2 d/tonne-km); midpoint 16d/ton-mile.
+- year: 1780
+  breakdown: road_wagon
+  value: 10.5
+  value_normalised: 6.42
+  type: observed
+  confidence: high
+  source: 'W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, pp. 724, 729 (citing
+    Phillips, Plan for a Navigable Canal, p. 21: 8s-9s per ton for 10 miles = 9.6-10.8 d/ton-mile; and Report of Committee
+    on Oxford Canal: Birmingham-London £5/ton over ~110 mi = 10.9 d/ton-mile)'
+  notes: Turnpike stage wagons (4-6 tons load, ~2.5-3 mph, ~25-30 miles/day) averaged ~9.5d-12d per ton-mile (~5.8-7.3 d/tonne-km);
+    winter rates ~25-33% higher than summer (Jackman App. 7).
+- year: 1790
+  breakdown: road_wagon
+  value: 9.5
+  value_normalised: 5.81
+  type: estimate
+  confidence: high
+  source: Dan Bogart, "Turnpike Trusts and the Transportation Revolution in 18th Century England", Explorations in Economic
+    History 42(4), 2005, pp. 479-508; W.T. Jackman (1916), Vol. II, App. 7-8
+  notes: Turnpike road surfacing and broader-wheeled wagons gradually lowered dry-season heavy wagon rates toward ~8.5d-10.5d
+    per ton-mile by the 1790s (~5.8 d/tonne-km), still ~3-4x canal rates.
+- year: 1781
+  breakdown: canal
+  value: 2.75
+  value_normalised: 1.68
+  type: observed
+  confidence: high
+  source: 'W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, p. 724 (citing Manchester
+    Collectanea, Chetham Soc. lxviii, p. 136: 1781 Manchester-Trent/Severn/Birmingham canal rates)'
+  notes: 'Observed 1781 canal freight including tolls: 2.5d/ton-mile for non-perishable bulk goods and 3.0d/ton-mile for perishable
+    goods (midpoint 2.75d/ton-mile = 1.68 d/tonne-km). Confirmed by Phillips (Staffordshire Canal 2s 6d per 10 mi = 3.0d/ton-mile,
+    p. 729) and Birmingham-London canal (29s 8d / 146 mi = 2.44d/ton-mile, p. 727).'
+- year: 1790
+  breakdown: river_navigation
+  value: 2.25
+  value_normalised: 1.38
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. II (1916), Appendix 8, pp. 725-728 (citing
+    Allnutt, Rivers and Canals West of London, p. 20, and Thames Commissioners Report 1811)
+  notes: Navigable rivers (Thames, Severn, Trent, Mersey/Irwell, Don) averaged ~2.0d-2.5d per ton-mile for heavy goods (~1.38
+    d/tonne-km), ~25% cheaper downstream than horse-towed upstream (Mavor 1808, p. 725), but subject to summer drought and
+    winter flood delays.
+- year: 1785
+  breakdown: coastal_shipping
+  value: 0.42
+  value_normalised: 0.26
+  type: estimate
+  confidence: medium
+  source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (1984), Ch. 5; T.S. Willan, The English
+    Coasting Trade, 1600-1750 (1938)'
+  notes: Coastal sailing colliers/coasters (e.g. Newcastle-London ~350 nautical/statute miles, freight ~10s-14s/long ton in
+    peacetime = ~0.34-0.48 d/ton-mile, midpoint 0.42 d/ton-mile = 0.26 d/tonne-km, excluding coastal coal duties). Roughly
+    20-25x cheaper per tonne-km than road wagons.

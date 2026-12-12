@@ -16,7 +16,7 @@ public partial class MapView : Control
     public string? SelectedCity { get; private set; }
     public event Action<string>? CityClicked;
     /// <summary>Fraction of the current month elapsed (for animating cargo between ticks).</summary>
-    public float MonthProgress { get; set; }
+    public float TickProgress { get; set; }
 
     // Map space is the art set's britain.svg viewBox (1600×2000): x = 800 + (lon + 3.5)·0.580703·165, y = 1000 − (lat − 55.3)·165.
     // Which side of the marker a town's name goes (-1 left, +1 right, 2 name and details both above, default name above and details below), so close towns don't collide.
@@ -131,18 +131,23 @@ public partial class MapView : Control
         var snap = _game.Snap;
 
         // Transport links.
-        foreach (var l in data.Links)
+        foreach (var l in snap.Links ?? Array.Empty<LinkSnapshot>())
         {
-            var a = CityPos(data.Cities[l.CityA].Id);
-            var b = CityPos(data.Cities[l.CityB].Id);
+            var a = CityPos(l.CityA);
+            var b = CityPos(l.CityB);
             switch (l.Mode)
             {
+                case "rail":
+                    DrawLine(a, b, UiTheme.Ink, 3f, true);
+                    var rn = (b - a).Orthogonal().Normalized() * 4;
+                    for (float d = 8; d < a.DistanceTo(b) - 4; d += 10) { var p0 = a.Lerp(b, d / a.DistanceTo(b)); DrawLine(p0 - rn, p0 + rn, UiTheme.Ink, 1.2f); }
+                    break;
                 case "road":
                     DrawLine(a, b, UiTheme.Road, 4f, true);
                     DrawLine(a, b, Palette.PaperLight, 1.5f, true);
                     break;
                 case "coastal_sea":
-                case "ocean": DrawSeaLane(data.Cities[l.CityA].Id, data.Cities[l.CityB].Id); break;
+                case "ocean": DrawSeaLane(l.CityA, l.CityB); break;
                 default:
                     DrawLine(a, b, UiTheme.Canal, 3f, true);
                     var n = (b - a).Orthogonal().Normalized() * 5;
@@ -157,7 +162,7 @@ public partial class MapView : Control
                 DrawLine(CityPos(r.Path[i]), CityPos(r.Path[i + 1]), new Color(UiTheme.Gold, 0.55f), 7f, true);
 
         // Cargo in transit: interpolate along the straight line between endpoints.
-        float now = snap.Tick + MonthProgress;
+        float now = snap.Tick + TickProgress;
         foreach (var sh in snap.Shipments)
         {
             float span = Mathf.Max(1, sh.ArrivalTick - sh.DepartTick);

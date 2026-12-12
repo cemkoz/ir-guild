@@ -33,7 +33,55 @@ public class EconomyInvariantTests
     public void Trade_Happens()
     {
         var sim = new Simulation(TestData.Load(), 42);
-        sim.RunTicks(3);
+        sim.RunTicks(3 * Simulation.TicksPerMonth);
         Assert.True(sim.Snapshot().ShipmentsInTransit > 0);
+    }
+
+    [Fact]
+    public void PostedPrices_MoveSlowly_MonthToMonth()
+    {
+        // Cem's playtest (2026-12-12): prices were too volatile to judge investments. Deep markets + monthly
+        // partial adjustment should keep almost every monthly move under 10% once the economy has warmed up.
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        for (int m = 0; m < 12; m++) sim.StepMonth();
+        var prev = sim.Snapshot();
+        int moves = 0, big = 0;
+        for (int m = 0; m < 12 * 20; m++)
+        {
+            sim.StepMonth();
+            var now = sim.Snapshot();
+            for (int c = 0; c < now.Cities.Count; c++)
+                for (int g = 0; g < now.Cities[c].Markets.Count; g++)
+                {
+                    var a = prev.Cities[c].Markets[g];
+                    if (!a.HasMarket) continue;
+                    long p0 = a.PriceFarthings, p1 = now.Cities[c].Markets[g].PriceFarthings;
+                    moves++;
+                    if (p1 * 10 > p0 * 11 || p1 * 11 < p0 * 10) big++;
+                }
+            prev = now;
+        }
+        Assert.True(big * 50 <= moves, $"{big} of {moves} monthly price moves exceeded 10%");
+    }
+}
+
+public class CarrierTests
+{
+    [Fact]
+    public void Carriers_CloseDirectLinkGaps_ToCarriagePlusMargin()
+    {
+        // ADR-005: background carriers size shipments by the price gap, so a canal-linked pair cannot hold a
+        // standing wedge bigger than carriage + the carriers' minimum margin (+ slack for posted-price lag).
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        double margin = (double)sim.Data.Economy.MinArbitrageMargin.ToDecimal();
+        for (int year = 1; year <= 20; year++)
+        {
+            sim.RunTicks(Simulation.TicksPerYear);
+            if (year < 3) continue;
+            var snap = sim.Snapshot();
+            long P(string city) => snap.Cities.Single(c => c.Id == city).Markets.Single(m => m.Good == "raw_cotton").PriceFarthings;
+            double ratio = (double)P("manchester") / P("liverpool");
+            Assert.True(ratio < 1 + margin + 0.08, $"year {year}: Manchester/Liverpool raw cotton {ratio:F3}");
+        }
     }
 }

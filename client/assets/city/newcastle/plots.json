@@ -1,0 +1,807 @@
+{
+ "city": "newcastle",
+ "width": 2400,
+ "height": 1600,
+ "plots": [
+  {
+   "id": "fx_market_hall",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1034.0,
+     1157.0
+    ],
+    [
+     1146.0,
+     1157.0
+    ],
+    [
+     1146.0,
+     1213.0
+    ],
+    [
+     1034.0,
+     1213.0
+    ]
+   ],
+   "anchor": [
+    1090,
+    1207.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/market_hall",
+   "draw_scale": 1.662,
+   "notes": "The Guildhall and Sandhill market by the bridge foot.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_chapel",
+   "kind": "fixture",
+   "polygon": [
+    [
+     444.0,
+     947.0
+    ],
+    [
+     556.0,
+     947.0
+    ],
+    [
+     556.0,
+     1003.0
+    ],
+    [
+     444.0,
+     1003.0
+    ]
+   ],
+   "anchor": [
+    500,
+    997.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/chapel",
+   "draw_scale": 1.662,
+   "notes": "Dissenters' meeting house.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_terrace_a",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1398.0,
+     850.0
+    ],
+    [
+     1542.0,
+     850.0
+    ],
+    [
+     1542.0,
+     910.0
+    ],
+    [
+     1398.0,
+     910.0
+    ]
+   ],
+   "anchor": [
+    1470,
+    904.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/terrace_row",
+   "draw_scale": 2.137,
+   "notes": "Terraced cottages, upper town.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "quay_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     504.0,
+     1271.0
+    ],
+    [
+     616.0,
+     1271.0
+    ],
+    [
+     616.0,
+     1327.0
+    ],
+    [
+     504.0,
+     1327.0
+    ]
+   ],
+   "anchor": [
+    560,
+    1321.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Quay west of the Close chares; keelmen's staithe alongside.",
+   "sim_id": "wharf-1",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "quay_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     794.0,
+     1276.0
+    ],
+    [
+     906.0,
+     1276.0
+    ],
+    [
+     906.0,
+     1332.0
+    ],
+    [
+     794.0,
+     1332.0
+    ]
+   ],
+   "anchor": [
+    850,
+    1326.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "existing",
+   "building": "warehouse",
+   "draw_scale": 0.875,
+   "notes": "Merchant's warehouse on the quay.",
+   "sim_id": "wharf-2",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "quay_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     1194.0,
+     1263.0
+    ],
+    [
+     1306.0,
+     1263.0
+    ],
+    [
+     1306.0,
+     1319.0
+    ],
+    [
+     1194.0,
+     1319.0
+    ]
+   ],
+   "anchor": [
+    1250,
+    1313.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Sandhill quay, east of the bridge.",
+   "sim_id": "wharf-3",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "quay_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     1644.0,
+     1242.0
+    ],
+    [
+     1756.0,
+     1242.0
+    ],
+    [
+     1756.0,
+     1298.0
+    ],
+    [
+     1644.0,
+     1298.0
+    ]
+   ],
+   "anchor": [
+    1700,
+    1292.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Sandgate staithes, by the Ouseburn mouth.",
+   "sim_id": "wharf-4",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "shore_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     118.0,
+     1248.0
+    ],
+    [
+     262.0,
+     1248.0
+    ],
+    [
+     262.0,
+     1308.0
+    ],
+    [
+     118.0,
+     1308.0
+    ]
+   ],
+   "anchor": [
+    190,
+    1302.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Skinner Burn shore, below the west staithes; shipwrights' ground.",
+   "sim_id": "riverside-1",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "shore_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     2158.0,
+     1189.0
+    ],
+    [
+     2302.0,
+     1189.0
+    ],
+    [
+     2302.0,
+     1249.0
+    ],
+    [
+     2158.0,
+     1249.0
+    ]
+   ],
+   "anchor": [
+    2230,
+    1243.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Ouseburn shore, east; shipyards and a ropery.",
+   "sim_id": "riverside-2",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "street_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     798.0,
+     1150.0
+    ],
+    [
+     942.0,
+     1150.0
+    ],
+    [
+     942.0,
+     1210.0
+    ],
+    [
+     798.0,
+     1210.0
+    ]
+   ],
+   "anchor": [
+    870,
+    1204.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Under the castle mount, off the Side.",
+   "sim_id": "town-1",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     628.0,
+     790.0
+    ],
+    [
+     772.0,
+     790.0
+    ],
+    [
+     772.0,
+     850.0
+    ],
+    [
+     628.0,
+     850.0
+    ]
+   ],
+   "anchor": [
+    700,
+    844.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Westgate frontage.",
+   "sim_id": "town-2",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     1368.0,
+     970.0
+    ],
+    [
+     1512.0,
+     970.0
+    ],
+    [
+     1512.0,
+     1030.0
+    ],
+    [
+     1368.0,
+     1030.0
+    ]
+   ],
+   "anchor": [
+    1440,
+    1024.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Pilgrim Street, upper side.",
+   "sim_id": "town-3",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     1348.0,
+     735.0
+    ],
+    [
+     1492.0,
+     735.0
+    ],
+    [
+     1492.0,
+     795.0
+    ],
+    [
+     1348.0,
+     795.0
+    ]
+   ],
+   "anchor": [
+    1420,
+    789.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Backland, upper Pilgrim Street.",
+   "sim_id": "town-4",
+   "sim_kind": "town"
+  },
+  {
+   "id": "edge_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     138.0,
+     220.0
+    ],
+    [
+     282.0,
+     220.0
+    ],
+    [
+     282.0,
+     280.0
+    ],
+    [
+     138.0,
+     280.0
+    ]
+   ],
+   "anchor": [
+    210,
+    274.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": "colliery",
+   "draw_scale": 1.125,
+   "notes": "Coal pit, west moor; waggonway to the Skinner Burn staithes.",
+   "sim_id": "pithead-1",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     118.0,
+     670.0
+    ],
+    [
+     262.0,
+     670.0
+    ],
+    [
+     262.0,
+     730.0
+    ],
+    [
+     118.0,
+     730.0
+    ]
+   ],
+   "anchor": [
+    190,
+    724.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Pit on the west road, Benwell side.",
+   "sim_id": "pithead-2",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     118.0,
+     970.0
+    ],
+    [
+     262.0,
+     970.0
+    ],
+    [
+     262.0,
+     1030.0
+    ],
+    [
+     118.0,
+     1030.0
+    ]
+   ],
+   "anchor": [
+    190,
+    1024.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Pit above Skinner Burn; short waggonway.",
+   "sim_id": "pithead-3",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     1148.0,
+     170.0
+    ],
+    [
+     1292.0,
+     170.0
+    ],
+    [
+     1292.0,
+     230.0
+    ],
+    [
+     1148.0,
+     230.0
+    ]
+   ],
+   "anchor": [
+    1220,
+    224.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Pit on the town-moor side, Jesmond way.",
+   "sim_id": "pithead-4",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     1628.0,
+     400.0
+    ],
+    [
+     1772.0,
+     400.0
+    ],
+    [
+     1772.0,
+     460.0
+    ],
+    [
+     1628.0,
+     460.0
+    ]
+   ],
+   "anchor": [
+    1700,
+    454.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Pit on the east way, wagons to the Sandgate staithes.",
+   "sim_id": "pithead-5",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     2168.0,
+     570.0
+    ],
+    [
+     2312.0,
+     570.0
+    ],
+    [
+     2312.0,
+     630.0
+    ],
+    [
+     2168.0,
+     630.0
+    ]
+   ],
+   "anchor": [
+    2240,
+    624.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Pit towards Byker; long waggonway to the river.",
+   "sim_id": "pithead-6",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_7",
+   "kind": "plot",
+   "polygon": [
+    [
+     610.0,
+     136.0
+    ],
+    [
+     790.0,
+     136.0
+    ],
+    [
+     790.0,
+     204.0
+    ],
+    [
+     610.0,
+     204.0
+    ]
+   ],
+   "anchor": [
+    700,
+    198.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Enclosed fields north-west.",
+   "sim_id": "field-1",
+   "sim_kind": "field"
+  },
+  {
+   "id": "edge_8",
+   "kind": "plot",
+   "polygon": [
+    [
+     2110.0,
+     866.0
+    ],
+    [
+     2290.0,
+     866.0
+    ],
+    [
+     2290.0,
+     934.0
+    ],
+    [
+     2110.0,
+     934.0
+    ]
+   ],
+   "anchor": [
+    2200,
+    928.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Fields beyond the Ouseburn.",
+   "sim_id": "field-2",
+   "sim_kind": "field"
+  },
+  {
+   "id": "moor",
+   "kind": "plot",
+   "polygon": [
+    [
+     910.0,
+     266.0
+    ],
+    [
+     1090.0,
+     266.0
+    ],
+    [
+     1090.0,
+     334.0
+    ],
+    [
+     910.0,
+     334.0
+    ]
+   ],
+   "anchor": [
+    1000,
+    328.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "unavailable",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Town Moor; common pasture of the freemen, not for sale.",
+   "sim_id": null,
+   "sim_kind": null
+  }
+ ],
+ "props": [
+  {
+   "asset": "filler/cart",
+   "x": 620,
+   "y": 1273,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/cart",
+   "x": 1330,
+   "y": 1260,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 1030,
+   "y": 1236,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/cart",
+   "x": 790,
+   "y": 1328,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 250,
+   "y": 900,
+   "s": 1.1
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1700,
+   "y": 300,
+   "s": 1.2
+  },
+  {
+   "asset": "filler/tree",
+   "x": 800,
+   "y": 470,
+   "s": 1.0
+  }
+ ],
+ "sim_plot_counts": {
+  "field": 2,
+  "pithead": 6,
+  "riverside": 2,
+  "town": 4,
+  "wharf": 4
+ },
+ "notes": "Newcastle upon Tyne c.1780. Stylised, not traced. pithead plots (edge_1..edge_6) are coal pits on timber waggonways; wharf plots are on the paved quayside beside coal staithes; plot edge 'moor' is common land (unavailable, sim_id null). Gateshead on the south bank is a decorative sliver."
+}

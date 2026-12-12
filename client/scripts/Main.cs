@@ -15,7 +15,7 @@ namespace IRGuild.Client;
 /// </summary>
 public partial class Main : Control
 {
-    private static readonly float[] Speeds = { 0f, 0.5f, 1.5f, 4f }; // months per second
+    private static readonly float[] Speeds = { 0f, 2f, 7f, 28f }; // days per second (a month is 28 days)
     private static readonly long[] TradeSizes = { 1, 10, 100, 1000, 10000 };
 
     private GameSession? _game;
@@ -60,7 +60,7 @@ public partial class Main : Control
                 g.Do(new CreateRouteCommand(g.Tick, g.Me, "manchester", "london", "cotton_cloth", 7000, false, true));
                 g.Do(new CreateRouteCommand(g.Tick, g.Me, "sheffield", "liverpool", "cutlery", 100, true, true));
             }
-            if (_args.TryGetValue("advance", out var adv)) for (int i = 0; i < int.Parse(adv, CultureInfo.InvariantCulture); i++) _game!.Advance();
+            if (_args.TryGetValue("advance", out var adv)) for (int i = 0; i < int.Parse(adv, CultureInfo.InvariantCulture); i++) _game!.AdvanceMonth();
             if (_args.TryGetValue("city", out var city)) SelectCity(city);
             if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
@@ -91,7 +91,7 @@ public partial class Main : Control
             _game.Advance();
             if (_game.GameOver) { ShowGameOver(); break; }
         }
-        _map.MonthProgress = (float)_acc;
+        _map.TickProgress = (float)_acc;
         _map.QueueRedraw();
     }
 
@@ -163,7 +163,7 @@ public partial class Main : Control
     {
         foreach (var child in GetChildren().Skip(1)) child.QueueFree(); // keep background
         _game = new GameSession(start, seed);
-        _game.Changed += Refresh;
+        _game.Changed += () => Refresh(fromTick: true);
         _city = _game.Data.Cities[_game.Data.CityIndex(_game.Player.HomeCity)].Id;
         _speed = 0;
 
@@ -249,12 +249,13 @@ public partial class Main : Control
         for (int i = 0; i < labels.Length; i++)
         {
             int idx = i;
-            var b = Ui.Button(labels[i], () => SetSpeed(idx), i == 0 ? "Pause (Space)" : $"{Speeds[i]} months per second");
+            var b = Ui.Button(labels[i], () => SetSpeed(idx), i == 0 ? "Pause (Space)" : $"{Speeds[i]} days per second");
             b.ToggleMode = true;
             _speedButtons.Add(b);
             row.AddChild(b);
         }
-        row.AddChild(Ui.Button("Next month ›", () => { _game!.Advance(); if (_game.GameOver) ShowGameOver(); }, "Advance one month while paused"));
+        row.AddChild(Ui.Button("Next week ›", () => { _game!.AdvanceDays(7); if (_game.GameOver) ShowGameOver(); }, "Advance one week"));
+        row.AddChild(Ui.Button("Next month »", () => { _game!.AdvanceMonth(); if (_game.GameOver) ShowGameOver(); }, "Advance to the start of next month, when prices are posted and accounts close"));
         bar.AddChild(row);
         return bar;
     }
@@ -337,7 +338,7 @@ public partial class Main : Control
                 string id = bt.Id;
                 row.AddChild(Ui.Button("Build " + Ui.Money(bt.BuildCostFarthings), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId)); CloseOverlay(); },
                     $"Wages {Ui.Money(bt.WagesPerMonthFarthings)}/month. Up to {bt.BatchesPerMonth} batches a month.",
-                    !resourceOk || g.Player.Cash < bt.BuildCostFarthings));
+                    !resourceOk || g.Player.Cash + g.Player.CreditLimit < bt.BuildCostFarthings));
                 content.AddChild(row);
             }
         }
@@ -347,18 +348,23 @@ public partial class Main : Control
 
     // ───────────────────────── Refresh ─────────────────────────
 
-    private void Refresh()
+    private void Refresh() => Refresh(false);
+
+    private void Refresh(bool fromTick)
     {
         if (_game is null) return;
         var g = _game;
         var p = g.Player;
-        _date.Text = $"{Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
+        _date.Text = $"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
         _cash.Text = "Cash " + Ui.Money(p.Cash);
         _cash.AddThemeColorOverride("font_color", p.Cash < 0 ? UiTheme.Bad : UiTheme.Ink);
         _worth.Text = "Net worth " + Ui.Money(p.NetWorth);
         _profit.Text = "Last month " + (p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit);
         _profit.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
         SetSpeed(_speed);
+        _map.QueueRedraw();
+        _cityView.QueueRedraw();
+        if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
         switch (_tabs.CurrentTab)
         {
             case 0: RefreshCity(); break;
@@ -376,7 +382,7 @@ public partial class Main : Control
         var g = _game!;
         var lines = g.Snap.Events.AsEnumerable().Reverse().Take(14).Select(e =>
         {
-            string when = $"{Ui.MonthName((int)(e.Tick % 12))[..3]} {g.Data.Economy.StartYear + e.Tick / 12}";
+            string when = $"{GameClock.DayOfMonth(e.Tick) + 1} {Ui.MonthName(GameClock.MonthOfYear(e.Tick))[..3]} {g.Data.Economy.StartYear + e.Tick / GameClock.DaysPerYear}";
             bool mine = e.Firm == g.Me;
             string color = mine ? (e.Message.StartsWith("Cannot") ? "#9b2c2c" : "#2b2116") : "#7a6a55";
             return $"[color=#7a6a55]{when}[/color]  [color={color}]{e.Message}[/color]";
@@ -430,7 +436,7 @@ public partial class Main : Control
             long qSell = g.Sim.QuoteSell(_city, m.Good, Math.Min(_tradeSize, mine));
             string goodId = m.Good;
             grid.AddChild(Ui.Button($"Buy {Ui.Qty(_tradeSize)}", () => g.Do(new BuyCommand(g.Tick, g.Me, _city, goodId, _tradeSize)),
-                $"Costs about {Ui.Money(qBuy)} (the price rises as you buy, plus the merchant's margin)", qBuy > g.Player.Cash || m.Stock == 0));
+                $"Costs about {Ui.Money(qBuy)} (the price rises as you buy, plus the merchant's margin)", qBuy > g.Player.Cash + g.Player.CreditLimit || m.Stock == 0));
             grid.AddChild(Ui.Button(mine >= _tradeSize ? $"Sell {Ui.Qty(_tradeSize)}" : "Sell all", () => g.Do(new SellCommand(g.Tick, g.Me, _city, goodId, Math.Min(_tradeSize, mine))),
                 $"Raises about {Ui.Money(qSell)}", mine == 0));
         }
@@ -491,7 +497,7 @@ public partial class Main : Control
         sell.Toggled += on => g.Do(new SetBuildingAutomationCommand(g.Tick, g.Me, id, buy.ButtonPressed, on));
         col.AddChild(Ui.Row(buy, sell,
             Ui.Button("Expand " + Ui.Money(b.UpgradeCost), () => Then(new UpgradeBuildingCommand(g.Tick, g.Me, id)),
-                "Adds capacity (and wages) equal to the original works", p.Cash < b.UpgradeCost),
+                "Adds capacity (and wages) equal to the original works", p.Cash + p.CreditLimit < b.UpgradeCost),
             Ui.Button("Sell works", () => Then(new DemolishBuildingCommand(g.Tick, g.Me, id)),
                 $"Recovers {g.Data.Scenario.DemolishRefundShare.ToDecimal():P0} of what you put in")));
         box.AddChild(col);
@@ -529,9 +535,33 @@ public partial class Main : Control
         Line("Sales", p.Sales); Line("Purchases", p.Purchases, true);
         Line("Wages", p.Wages, true); Line("Running costs", p.ProductionCosts, true);
         Line("Carriage", p.Carriage, true); Line("Building", p.Investment, true);
+        Line("Interest", p.Interest, true);
+        Line("Market fees (in the above)", p.MarketFees, true);
         acc.AddChild(Ui.Label("Operating profit", 14));
         acc.AddChild(Ui.Label((p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit), 14, Ui.ProfitColor(p.LastMonthProfit)));
         _firmBody.AddChild(acc);
+        if (p.CreditLimit > 0 || p.Cash < 0)
+        {
+            long drawn = Math.Max(0, -p.Cash);
+            var cl = Ui.Label(drawn == 0
+                ? $"Credit line {Ui.Money(p.CreditLimit)}, undrawn."
+                : $"Credit line {Ui.Money(p.CreditLimit)}: {Ui.Money(drawn)} drawn, {Ui.Money(Math.Max(0, p.CreditLimit - drawn))} left.",
+                13, drawn > p.CreditLimit ? UiTheme.Bad : UiTheme.InkSoft, true);
+            cl.TooltipText = "Your bankers let you overdraw against half the value of your works and stock, at 5% a year (the legal ceiling under the Usury Laws). Purchases and building can use it. Going beyond the line for six months means bankruptcy.";
+            cl.MouseFilter = Control.MouseFilterEnum.Pass;
+            _firmBody.AddChild(cl);
+        }
+        if (p.SpanOfControl > 0)
+        {
+            int hired = Math.Max(0, p.Establishments - p.SpanOfControl);
+            string mgmt = hired == 0
+                ? $"Family-run: {p.Establishments} of {p.SpanOfControl} works and routes the family can oversee itself."
+                : $"{hired} works or routes run by hired managers. They draw salaries and lose {p.AgencyLossPermille / 10.0:0.#}% of output; the loss grows as the firm grows.";
+            var ml = Ui.Label(mgmt, 13, hired == 0 ? UiTheme.InkSoft : UiTheme.Bad, true);
+            ml.TooltipText = "Span of control: a family oversees a few establishments itself. Beyond that, hired managers shirk and goods go astray. Family members with know-how will widen the span.";
+            ml.MouseFilter = Control.MouseFilterEnum.Pass;
+            _firmBody.AddChild(ml);
+        }
 
         _firmBody.AddChild(Ui.Rule());
         _firmBody.AddChild(Ui.Heading("Your works"));
@@ -551,7 +581,7 @@ public partial class Main : Control
             _firmBody.AddChild(Ui.Row(
                 Ui.Label($"{g.City(r.From).Name} → {g.City(r.To).Name}: {Ui.Qty(r.QuantityPerMonth)} {good.Unit} {good.Name.ToLowerInvariant()}/mo", 14),
                 Ui.Button("✕", () => g.Do(new DeleteRouteCommand(g.Tick, g.Me, id)), "Cancel this route")));
-            _firmBody.AddChild(Ui.Label($"   {flags}shipped {Ui.Qty(r.ShippedLastMonth)} last month · carriage {Ui.Money(r.CarriagePerUnitFarthings)}/{good.Unit} · {r.LagMonths} month(s) on the way", 12,
+            _firmBody.AddChild(Ui.Label($"   {flags}shipped {Ui.Qty(r.ShippedLastMonth)} last month · carriage {Ui.Money(r.CarriagePerUnitFarthings)}/{good.Unit} · {Ui.Days(r.LagDays)} on the way", 12,
                 r.ShippedLastMonth == 0 ? UiTheme.Bad : UiTheme.InkSoft, true));
         }
 
@@ -656,7 +686,7 @@ public partial class Main : Control
         H("The goal");
         P("Grow your family firm's net worth (cash + goods at what they'd fetch + half the cost of your works). Rival houses are doing the same. If your cash stays below zero for six months, you are bankrupt.");
         H("Time");
-        P("Each tick is a month. The game starts paused: use the buttons at the top (or Space) to run time, or 'Next month' to step. Orders you give take effect at once.");
+        P("Time runs in days. Works produce weekly, goods sell day by day, and market prices are posted (and your accounts closed) at the end of each four-week month. The game starts paused: use the buttons at the top (or Space) to run time, or step a week or a month. Orders you give take effect at once.");
         H("Towns and markets");
         P("Click a town on the map. Its market lists every good traded there with today's price and how it compares with normal (×1.00). Prices answer to stock: buy a lot and the price rises as you go; dump a lot and it falls. There is also a small merchant's margin on every deal, so buying and selling in the same place loses money.");
         H("Works");

@@ -1,0 +1,516 @@
+id: uk_iron_and_metal_prices_1770_1800
+title: British pig iron, Russian bar iron (in bond), and British cake copper prices (1770-1800)
+unit_source: GBP/long_ton
+unit_normalised: d/tonne
+geography: London / Great Britain
+breakdown:
+- pig_iron_english
+- bar_iron_russian_in_bond
+- copper_british_cake
+notes: Annual 1782-1800 series transcribed directly from original print scans of Tooke (1838) Vol. II pp. 400 & 406, plus
+  1770 pig iron benchmark from Hyde (1977). Converted from £/long ton (1,016.05 kg) to d/tonne.
+observations:
+- year: 1770
+  breakdown: pig_iron_english
+  value: 6.0
+  value_normalised: 1417.26
+  type: estimate
+  confidence: medium
+  source: Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 4; T.S. Ashton, Iron
+    and Steel in the Industrial Revolution (1924)
+  notes: Representative 1770s British coke pig iron market price (~£5.5-£6.5/long ton; charcoal pig ~£7-£8/ton) prior to Tooke
+    continuous table starting 1782.
+- year: 1782
+  breakdown: pig_iron_english
+  value: 6.75
+  value_normalised: 1594.41
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £6 0s-£7 10s.'
+- year: 1783
+  breakdown: pig_iron_english
+  value: 6.0
+  value_normalised: 1417.26
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £6 0s-£7 10s; £4 0s-£6 10s.'
+- year: 1784
+  breakdown: pig_iron_english
+  value: 4.5
+  value_normalised: 1062.94
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £4 10s-£6 10s; £3 0s-£4 0s.'
+- year: 1785
+  breakdown: pig_iron_english
+  value: 4.875
+  value_normalised: 1151.52
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £3 0s-£5 0s; £5 0s-£6 10s.'
+- year: 1786
+  breakdown: pig_iron_english
+  value: 4.875
+  value_normalised: 1151.52
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 0s-£6 10s; £3 0s-£5 0s.'
+- year: 1787
+  breakdown: pig_iron_english
+  value: 4.625
+  value_normalised: 1092.47
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £3 0s-£5 0s; £4 10s-£6 0s.'
+- year: 1788
+  breakdown: pig_iron_english
+  value: 4.5
+  value_normalised: 1062.94
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £3 0s-£5 0s; £3 0s-£7 0s.'
+- year: 1789
+  breakdown: pig_iron_english
+  value: 5.25
+  value_normalised: 1240.1
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £3 0s-£7 0s; £4 0s-£7 0s.'
+- year: 1790
+  breakdown: pig_iron_english
+  value: 5.75
+  value_normalised: 1358.21
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £3 0s-£7 0s; £5 10s-£7 10s.'
+- year: 1791
+  breakdown: pig_iron_english
+  value: 6.312
+  value_normalised: 1490.95
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 10s-£7 10s; £5 0s-£7 5s.'
+- year: 1792
+  breakdown: pig_iron_english
+  value: 6.25
+  value_normalised: 1476.31
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 0s-£7 10s.'
+- year: 1793
+  breakdown: pig_iron_english
+  value: 6.25
+  value_normalised: 1476.31
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 0s-£7 10s.'
+- year: 1794
+  breakdown: pig_iron_english
+  value: 6.5
+  value_normalised: 1535.36
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 0s-£8 0s.'
+- year: 1795
+  breakdown: pig_iron_english
+  value: 6.5
+  value_normalised: 1535.36
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 0s-£8 0s.'
+- year: 1796
+  breakdown: pig_iron_english
+  value: 6.5
+  value_normalised: 1535.36
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 0s-£8 0s.'
+- year: 1797
+  breakdown: pig_iron_english
+  value: 6.5
+  value_normalised: 1535.36
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 0s-£8 0s.'
+- year: 1798
+  breakdown: pig_iron_english
+  value: 6.5
+  value_normalised: 1535.36
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 0s-£8 0s.'
+- year: 1799
+  breakdown: pig_iron_english
+  value: 6.5
+  value_normalised: 1535.36
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 0s-£8 0s.'
+- year: 1800
+  breakdown: pig_iron_english
+  value: 6.875
+  value_normalised: 1623.94
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, English, in Pigs, Per Ton")
+  notes: 'Mean of quoted annual price-range midpoints (£/long ton); verbatim Tooke ranges: £5 0s-£8 0s; £5 10s-£9 0s.'
+- year: 1782
+  breakdown: bar_iron_russian_in_bond
+  value: 16.25
+  value_normalised: 3838.41
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £16 15s; £15 15s (duty
+    56s 2d/ton). English puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1783
+  breakdown: bar_iron_russian_in_bond
+  value: 13.25
+  value_normalised: 3129.78
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £15 15s; £10 15s. English
+    puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1784
+  breakdown: bar_iron_russian_in_bond
+  value: 13.125
+  value_normalised: 3100.25
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £10 15s; £15 10s. English
+    puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1785
+  breakdown: bar_iron_russian_in_bond
+  value: 13.75
+  value_normalised: 3247.88
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £12 15s; £14 15s. English
+    puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1786
+  breakdown: bar_iron_russian_in_bond
+  value: 14.375
+  value_normalised: 3395.51
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £14 0s; £14 15s. English
+    puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1787
+  breakdown: bar_iron_russian_in_bond
+  value: 15.0
+  value_normalised: 3543.14
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £14 15s; £15 5s. English
+    puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1788
+  breakdown: bar_iron_russian_in_bond
+  value: 14.375
+  value_normalised: 3395.51
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £15 0s; £13 15s. English
+    puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1789
+  breakdown: bar_iron_russian_in_bond
+  value: 14.0
+  value_normalised: 3306.93
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £13 15s; £14 5s. English
+    puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1790
+  breakdown: bar_iron_russian_in_bond
+  value: 14.0
+  value_normalised: 3306.93
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £13 0s; £15 0s. English
+    puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1791
+  breakdown: bar_iron_russian_in_bond
+  value: 14.625
+  value_normalised: 3454.56
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £14 15s; £14 10s. English
+    puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1792
+  breakdown: bar_iron_russian_in_bond
+  value: 14.917
+  value_normalised: 3523.54
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £14 15s; £15 10s; £14
+    10s. English puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1793
+  breakdown: bar_iron_russian_in_bond
+  value: 14.833
+  value_normalised: 3503.7
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £14 0s; £15 0s; £15
+    10s. English puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1794
+  breakdown: bar_iron_russian_in_bond
+  value: 13.333
+  value_normalised: 3149.38
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £12 10s; £15 10s; £12
+    0s. English puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1795
+  breakdown: bar_iron_russian_in_bond
+  value: 15.375
+  value_normalised: 3631.72
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £13 0s-£15 10s; £16
+    0s-£17 0s. English puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1796
+  breakdown: bar_iron_russian_in_bond
+  value: 19.25
+  value_normalised: 4547.03
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £16 5s-£17 5s; £21
+    5s-£22 5s (duty 61s 9d/ton). English puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1797
+  breakdown: bar_iron_russian_in_bond
+  value: 20.375
+  value_normalised: 4812.77
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £20 0s-£21 0s; £20
+    0s-£20 10s (duty 64s 7d/ton). English puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1798
+  breakdown: bar_iron_russian_in_bond
+  value: 20.5
+  value_normalised: 4842.3
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £20 5s-£21 10s; £19
+    15s-£20 5s (duty 75s 5d/ton). English puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1799
+  breakdown: bar_iron_russian_in_bond
+  value: 20.5
+  value_normalised: 4842.3
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £20 0s-£21 10s. English
+    puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1800
+  breakdown: bar_iron_russian_in_bond
+  value: 20.625
+  value_normalised: 4871.82
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 ("Iron, Russia, in Bond, Per Ton")
+  notes: 'Mean of annual London in-bond quotations (£/long ton; exclude customs duty); verbatim Tooke: £17 0s-£21 0s; £21
+    10s-£23 10s. English puddled bar traded ~£14-£18/ton in 1790s (Hyde 1977).'
+- year: 1782
+  breakdown: copper_british_cake
+  value: 84.5
+  value_normalised: 19959.71
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    83s-86s/cwt.'
+- year: 1783
+  breakdown: copper_british_cake
+  value: 84.5
+  value_normalised: 19959.71
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    83s-86s/cwt.'
+- year: 1784
+  breakdown: copper_british_cake
+  value: 83.0
+  value_normalised: 19605.39
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    80s-83s; 83s-86s/cwt.'
+- year: 1785
+  breakdown: copper_british_cake
+  value: 81.0
+  value_normalised: 19132.97
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    83s; 78s; 82s/cwt.'
+- year: 1786
+  breakdown: copper_british_cake
+  value: 82.0
+  value_normalised: 19369.18
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    82s/cwt.'
+- year: 1787
+  breakdown: copper_british_cake
+  value: 79.0
+  value_normalised: 18660.56
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    82s; 80s; 72s-76s; 80s/cwt.'
+- year: 1788
+  breakdown: copper_british_cake
+  value: 80.0
+  value_normalised: 18896.77
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    80s/cwt.'
+- year: 1789
+  breakdown: copper_british_cake
+  value: 80.0
+  value_normalised: 18896.77
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    80s; 76s; 80s; 84s/cwt.'
+- year: 1790
+  breakdown: copper_british_cake
+  value: 84.0
+  value_normalised: 19841.6
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    84s/cwt.'
+- year: 1791
+  breakdown: copper_british_cake
+  value: 86.67
+  value_normalised: 20472.28
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    84s; 86s; 90s/cwt.'
+- year: 1792
+  breakdown: copper_british_cake
+  value: 95.5
+  value_normalised: 22558.01
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    86s; 105s/cwt.'
+- year: 1793
+  breakdown: copper_british_cake
+  value: 110.25
+  value_normalised: 26042.1
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    105s-110s; 112s-114s/cwt.'
+- year: 1794
+  breakdown: copper_british_cake
+  value: 109.5
+  value_normalised: 25864.95
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    None till August; 109s 6d/cwt.'
+- year: 1795
+  breakdown: copper_british_cake
+  value: 109.5
+  value_normalised: 25864.95
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    109s 6d/cwt.'
+- year: 1796
+  breakdown: copper_british_cake
+  value: 114.75
+  value_normalised: 27105.05
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    109s 6d; 120s/cwt.'
+- year: 1797
+  breakdown: copper_british_cake
+  value: 120.0
+  value_normalised: 28345.15
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    120s/cwt.'
+- year: 1798
+  breakdown: copper_british_cake
+  value: 120.0
+  value_normalised: 28345.15
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    120s/cwt.'
+- year: 1799
+  breakdown: copper_british_cake
+  value: 130.0
+  value_normalised: 30707.24
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    120s; 140s/cwt.'
+- year: 1800
+  breakdown: copper_british_cake
+  value: 150.0
+  value_normalised: 35431.43
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 ("Copper, British, in Cakes, Per Cwt.")
+  notes: 'Quoted per cwt in shillings (numerically equal to £/long ton since 20 cwt = 1 ton and 20s = £1); verbatim Tooke:
+    140s; 160s/cwt.'

@@ -41,3 +41,23 @@ Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) 
 3. shipment arrivals (firm cargo may sell on arrival) → 4. endowment output → 5. background industries →
 6. firm buildings → 7. firm routes → 8. household consumption → 9. background carriers → 10. AI firms →
 11. price formation → 12. accounts and bankruptcy → tick++
+
+## ADR-004 changes (daily clock)
+- `Tick` is a day (`Simulation.TicksPerMonth` = 28, `TicksPerYear` = 336). `WorldSnapshot` adds `Day` (1–28) and `Trends[]`
+  (`TrendSnapshot`: rates in per mille; show only `Announced` ones). `FirmSnapshot.MarketFees`: fees inside last month's purchases and sales.
+- Posted prices change only at month end. Quotes (`QuoteBuy`/`QuoteSell`) include impact, spread and the market fee.
+
+## ADR-005 additions (2026-12-12)
+- `FirmSnapshot`: `Establishments`, `SpanOfControl`, `AgencyLossPermille` (output share lost at hired-managed works and routes).
+- `BuildingSnapshot.Managed`, `RouteSnapshot.Managed`: true when the establishment is beyond the family's span.
+- Economy data: `familySpanOfControl`, `managerSalaryPerMonthFarthings`, `agencyLossPerSpan`, `agencyLossCap`.
+- Background carriers now close price gaps (see ADR-005); `traderShareOfStockPerMonth` = share of the gap closed per week.
+
+## ADR-006 additions (2026-12-12)
+- `FirmSnapshot.CreditLimit` (overdraft line, farthings) and `FirmSnapshot.Interest` (last month). Cash may be negative down to −CreditLimit.
+- Economy data: `creditCollateralShare`, `creditInterestAnnual`.
+
+## ADR-007 additions (2026-12-12)
+- `RouteSnapshot.LagDays` replaces `LagMonths`. New `WorldSnapshot.Links` (`LinkSnapshot`).
+- `GameData.Paths` removed: use `Simulation.Path(from, to, good)` (path + freight per tonne at current congestion).
+- Data: `links.json` entries have `eras`; `economy.transportModes`, `economy.congestionThreshold`; `goods.freightClass`.

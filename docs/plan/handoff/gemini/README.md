@@ -16,11 +16,16 @@ This is given to a separate model family **on purpose**. Two model families make
 - The design priority is **historical fidelity**. Your data sets the defaults the game is tuned to reproduce.
 
 ## 3. What you deliver
-Four task packages, defined in [tasks.md](tasks.md):
+Eleven task packages, defined in [tasks.md](tasks.md):
 - **T1:** the Cotton and Civil War dossier with time series. This is the highest priority.
 - **T2:** Phase 1 economic base data: goods, production recipes, prices, wages and transport costs, 1770–1800.
-- **T3:** the technology and invention register, 1760–1914.
+- **T3:** the technology and invention register, 1760–1914. **T3a** (method lineages with coefficients for the core families, 1770–1850) comes immediately after T2.
 - **T4:** the Second Industrial Revolution and foreign competition, 1870–1914.
+- **T5** (added 2026-12-12, do alongside T2): city and town populations, 1770–1914.
+- **T6** (added 2026-12-12, after T2): secular supply and demand trends per good, 1770–1914.
+- **T7** (added 2026-12-12, alongside T2 and T5): register of economically relevant Acts of Parliament and private-Act volumes, 1770–1914.
+- **T8** (added 2026-12-12, after T2, T5, T7): marriage, family and demography of propertied families, 1770–1914.
+- **T9** (added 2026-12-12, immediately after T2): transport and trade capacity, regional price gaps and trade credit, 1770–1914.
 
 Every record must follow the formats in [schemas.md](schemas.md).
 

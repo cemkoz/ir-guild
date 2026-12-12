@@ -2,82 +2,220 @@
   {
     "from": "liverpool",
     "to": "manchester",
-    "mode": "river_canal",
-    "costFarthingsPerTonne": 220,
-    "lagMonths": 1,
-    "capacityTonnesPerMonth": 3000,
-    "calibration": "placeholder-phase0"
-  },
-  {
-    "from": "manchester",
-    "to": "sheffield",
-    "mode": "road",
-    "costFarthingsPerTonne": 1800,
-    "lagMonths": 1,
-    "capacityTonnesPerMonth": 300,
-    "calibration": "placeholder-phase0"
-  },
-  {
-    "from": "birmingham",
-    "to": "london",
-    "mode": "road",
-    "costFarthingsPerTonne": 5700,
-    "lagMonths": 1,
-    "capacityTonnesPerMonth": 400,
-    "calibration": "placeholder-phase0"
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "river_canal",
+        "miles": 35,
+        "lagDays": 2,
+        "capacityTonnesPerMonth": 15000,
+        "notes": "Mersey-Irwell Navigation; Bridgewater canal reaches Runcorn 1776"
+      },
+      {
+        "fromYear": 1830,
+        "mode": "rail",
+        "miles": 31,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 40000,
+        "notes": "Liverpool and Manchester Railway"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
   },
   {
     "from": "birmingham",
     "to": "liverpool",
-    "mode": "road",
-    "costFarthingsPerTonne": 4500,
-    "lagMonths": 1,
-    "capacityTonnesPerMonth": 300,
-    "calibration": "placeholder-phase0"
-  },
-  {
-    "from": "birmingham",
-    "to": "sheffield",
-    "mode": "road",
-    "costFarthingsPerTonne": 3600,
-    "lagMonths": 1,
-    "capacityTonnesPerMonth": 300,
-    "calibration": "placeholder-phase0"
-  },
-  {
-    "from": "liverpool",
-    "to": "london",
-    "mode": "coastal_sea",
-    "costFarthingsPerTonne": 900,
-    "lagMonths": 2,
-    "capacityTonnesPerMonth": 2000,
-    "calibration": "placeholder-phase0"
-  },
-  {
-    "from": "manchester",
-    "to": "london",
-    "mode": "road",
-    "costFarthingsPerTonne": 9000,
-    "lagMonths": 2,
-    "capacityTonnesPerMonth": 300,
-    "calibration": "placeholder-phase0"
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 95,
+        "lagDays": 3,
+        "capacityTonnesPerMonth": 400
+      },
+      {
+        "fromYear": 1777,
+        "mode": "canal",
+        "miles": 130,
+        "lagDays": 6,
+        "capacityTonnesPerMonth": 8000,
+        "notes": "Trent and Mersey canal joins the Bridgewater"
+      },
+      {
+        "fromYear": 1837,
+        "mode": "rail",
+        "miles": 97,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 30000,
+        "notes": "Grand Junction Railway"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
   },
   {
     "from": "birmingham",
     "to": "manchester",
-    "mode": "road",
-    "costFarthingsPerTonne": 3900,
-    "lagMonths": 1,
-    "capacityTonnesPerMonth": 300,
-    "calibration": "placeholder-phase0"
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 85,
+        "lagDays": 3,
+        "capacityTonnesPerMonth": 400
+      },
+      {
+        "fromYear": 1777,
+        "mode": "canal",
+        "miles": 110,
+        "lagDays": 5,
+        "capacityTonnesPerMonth": 8000,
+        "notes": "Trent and Mersey canal"
+      },
+      {
+        "fromYear": 1837,
+        "mode": "rail",
+        "miles": 85,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 30000,
+        "notes": "Grand Junction Railway and connections"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+  },
+  {
+    "from": "birmingham",
+    "to": "london",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 110,
+        "lagDays": 3,
+        "capacityTonnesPerMonth": 500
+      },
+      {
+        "fromYear": 1790,
+        "mode": "canal",
+        "miles": 175,
+        "lagDays": 9,
+        "capacityTonnesPerMonth": 4000,
+        "notes": "Oxford canal completed to the Thames"
+      },
+      {
+        "fromYear": 1805,
+        "mode": "canal",
+        "miles": 140,
+        "lagDays": 6,
+        "capacityTonnesPerMonth": 10000,
+        "notes": "Grand Junction canal"
+      },
+      {
+        "fromYear": 1838,
+        "mode": "rail",
+        "miles": 112,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 40000,
+        "notes": "London and Birmingham Railway"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+  },
+  {
+    "from": "birmingham",
+    "to": "sheffield",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 75,
+        "lagDays": 3,
+        "capacityTonnesPerMonth": 300
+      },
+      {
+        "fromYear": 1840,
+        "mode": "rail",
+        "miles": 90,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Birmingham and Derby Junction plus North Midland railways"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+  },
+  {
+    "from": "manchester",
+    "to": "sheffield",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 38,
+        "lagDays": 2,
+        "capacityTonnesPerMonth": 300
+      },
+      {
+        "fromYear": 1845,
+        "mode": "rail",
+        "miles": 41,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Woodhead line"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+  },
+  {
+    "from": "liverpool",
+    "to": "london",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "coastal_sea",
+        "miles": 700,
+        "lagDays": 21,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Round Land's End; weather-dependent"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+  },
+  {
+    "from": "manchester",
+    "to": "london",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 185,
+        "lagDays": 5,
+        "capacityTonnesPerMonth": 300,
+        "notes": "Fly waggons via Derby"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
   },
   {
     "from": "sheffield",
     "to": "london",
-    "mode": "coastal_sea",
-    "costFarthingsPerTonne": 2500,
-    "lagMonths": 2,
-    "capacityTonnesPerMonth": 500,
-    "calibration": "placeholder-phase0"
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "coastal_sea",
+        "miles": 360,
+        "lagDays": 18,
+        "capacityTonnesPerMonth": 5000,
+        "notes": "Don navigation to the Humber, then coastal from Hull"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
   }
 ]

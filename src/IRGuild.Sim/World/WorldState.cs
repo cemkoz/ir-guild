@@ -33,6 +33,12 @@ public sealed class WorldState
     /// <summary>Annual supply shock multiplier per [city * goodCount + good].</summary>
     public Fixed[] SupplyShock { get; }
     public List<Shipment> InTransit { get; } = new();
+    /// <summary>Cumulative secular-trend multipliers per good (ADR-004): base supply and household demand.</summary>
+    public Fixed[] SupplyTrend { get; }
+    public Fixed[] DemandTrend { get; }
+    /// <summary>This year's realised growth rate per trend (0 when inactive), indexed like GameData.Trends.</summary>
+    public Fixed[] TrendRate { get; }
+    internal Rng[] TrendRng { get; }
 
     // Cumulative diagnostics (hashed too, they are part of state).
     public long PriceClampHits { get; internal set; }
@@ -56,6 +62,19 @@ public sealed class WorldState
     }
     internal PriceCurveCache CurveCache { get; }
 
+    /// <summary>Current era index per link (ADR-007).</summary>
+    public int[] LinkEra { get; }
+    /// <summary>Tonnes moved over each link this week by all carriers and firms; reset at each week start.</summary>
+    public long[] LinkTonnesThisWeek { get; }
+
+    /// <summary>Derived shortest paths for the current eras. Not state: not hashed, rebuilt on demand.</summary>
+    internal sealed class TransportPathCache
+    {
+        public int[]? Eras;
+        public PathInfo[][,]? Paths;
+    }
+    internal TransportPathCache PathCache { get; } = new();
+
     internal void Log(int firm, string message)
     {
         Events.Add(new GameEvent(Tick, firm, message));
@@ -71,6 +90,11 @@ public sealed class WorldState
         Stock = new long[CityCount * GoodCount];
         PriceFarthings = new long[CityCount * GoodCount];
         SupplyShock = new Fixed[CityCount * GoodCount];
+        SupplyTrend = Enumerable.Repeat(Fixed.One, GoodCount).ToArray();
+        DemandTrend = Enumerable.Repeat(Fixed.One, GoodCount).ToArray();
+        TrendRate = new Fixed[data.Trends.Count];
+        // One stream per trend, so adding a trend never shifts another's draws.
+        TrendRng = data.Trends.Select(t => Rng.ForSubsystem(seed, "trend:" + t.Id)).ToArray();
         for (int c = 0; c < CityCount; c++)
             for (int g = 0; g < GoodCount; g++)
             {
@@ -79,6 +103,8 @@ public sealed class WorldState
                 SupplyShock[Ix(c, g)] = Fixed.One;
             }
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
+        LinkEra = new int[data.Links.Count];
+        LinkTonnesThisWeek = new long[data.Links.Count];
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
         AiRng = Rng.ForSubsystem(seed, "ai-firms");
     }
@@ -91,6 +117,10 @@ public sealed class WorldState
         Stock = (long[])o.Stock.Clone();
         PriceFarthings = (long[])o.PriceFarthings.Clone();
         SupplyShock = (Numerics.Fixed[])o.SupplyShock.Clone();
+        SupplyTrend = (Fixed[])o.SupplyTrend.Clone();
+        DemandTrend = (Fixed[])o.DemandTrend.Clone();
+        TrendRate = (Fixed[])o.TrendRate.Clone();
+        TrendRng = o.TrendRng.Select(r => r.Clone()).ToArray();
         InTransit = new List<Shipment>(o.InTransit);
         PriceClampHits = o.PriceClampHits;
         UnmetDemandUnits = o.UnmetDemandUnits;
@@ -102,14 +132,17 @@ public sealed class WorldState
         Events = new List<GameEvent>(o.Events);
         NextEntityId = o.NextEntityId;
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
+        LinkEra = (int[])o.LinkEra.Clone();
+        LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();
     }
 
     internal WorldState Clone() => new(this);
 
     public int Ix(int city, int good) => city * GoodCount + good;
 
-    public int Year(GameData data) => data.Economy.StartYear + (int)(Tick / 12);
-    public int Month => (int)(Tick % 12);
+    public int Year(GameData data) => data.Economy.StartYear + (int)(Tick / GameClock.DaysPerYear);
+    public int Month => GameClock.MonthOfYear(Tick);
+    public int DayOfMonth => GameClock.DayOfMonth(Tick);
 
     /// <summary>Population relative to 1770, used to scale capacities in Phase 0.</summary>
     public Fixed GrowthFactor(GameData data, int city) =>

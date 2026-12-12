@@ -24,6 +24,11 @@ DEMO = {
   'street_1': ('owned', 'counting_house'), 'street_2': ('rival', 'bank'), 'street_3': ('owned', 'exchange'), 'street_4': ('owned', 'newspaper_office'),
   'edge_5': ('owned', 'pottery_kiln'), 'edge_1': ('owned', 'farm'),
  },
+ 'newcastle': {
+  'quay_1': ('owned', 'warehouse'), 'quay_2': ('rival', 'warehouse'), 'quay_3': ('selected', None), 'quay_4': ('hover', None),
+  'shore_1': ('owned', 'shipyard'), 'shore_2': ('construction', None), 'street_1': ('owned', 'counting_house'), 'street_2': ('rival', 'hardware_workshop'),
+  'edge_1': ('owned', 'colliery'), 'edge_2': ('rival', 'colliery'), 'edge_5': ('owned', 'colliery'), 'edge_7': ('owned', 'farm'),
+ },
  'manchester': {
   'irwell_east_2': ('owned', 'spinning_mill'),
   'irk_1': ('construction', None),

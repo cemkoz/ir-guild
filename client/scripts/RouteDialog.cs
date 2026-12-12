@@ -57,14 +57,14 @@ public partial class RouteDialog : VBoxContainer
         if (_from.Selected < 0 || _to.Selected < 0 || _good.Selected < 0) return;
         var (from, to, good) = Ids();
         if (from == to) { _info.Text = "Pick two different towns."; return; }
-        var path = _game.Data.Paths[_from.Selected, _to.Selected];
+        var (path, ratePerTonne) = _game.Sim.Path(_from.Selected, _to.Selected, _good.Selected);
         var gd = _game.Data.Goods[_good.Selected];
         long q = (long)_qty.Value;
-        long carriage = gd.WeightTonnes.MulRound(path.CostFarthingsPerTonne);
+        long carriage = gd.WeightTonnes.MulRound(ratePerTonne);
         string via = string.Join(" → ", path.Cities.Select(i => _game.Data.Cities[i].Name));
         var mFrom = _game.Market(from, good);
         var mTo = _game.Market(to, good);
-        string text = $"Route: {via}, {path.LagMonths} month(s). Carriage {Ui.Money(carriage)} per {gd.Unit} ({Ui.Money(carriage * q)} a month).\n";
+        string text = $"Route: {via}, {Ui.Days(path.LagDays)}. Carriage {Ui.Money(carriage)} per {gd.Unit} ({Ui.Money(carriage * q)} a month).\n";
         text += mFrom.HasMarket ? $"{_game.City(from).Name} price {Ui.Money(mFrom.PriceFarthings)}. " : $"No {gd.Name.ToLowerInvariant()} market in {_game.City(from).Name}: the route only ships what's in your warehouse there. ";
         text += mTo.HasMarket ? $"{_game.City(to).Name} price {Ui.Money(mTo.PriceFarthings)}." : $"No market in {_game.City(to).Name}: goods will wait in your warehouse (e.g. for your works there).";
         if (mFrom.HasMarket && mTo.HasMarket && _buy.ButtonPressed && _sell.ButtonPressed)

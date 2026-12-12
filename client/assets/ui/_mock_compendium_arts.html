@@ -1,0 +1,199 @@
+<!doctype html><html><head><meta charset="utf-8"><title>IR Guild Compendium Arts mock</title><style>@font-face{font-family:"Caslon";src:url(../fonts/LibreCaslonText-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"Caslon";font-style:italic;src:url(../fonts/LibreCaslonText-Italic-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"CaslonDisplay";src:url(../fonts/LibreCaslonDisplay-Regular.ttf)}
+@font-face{font-family:"Franklin";src:url(../fonts/LibreFranklin-Variable.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:1080px;overflow:hidden}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#B7C6C4;font:400 18px/1.4 Caslon,serif;color:#2B2420}
+.n,.caps{font-family:Franklin,sans-serif;font-weight:500;font-feature-settings:"tnum" 1}
+.caps{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44}
+.box{position:absolute}
+.sheet{border:12px solid;border-image:url(png/panel_sheet@2x.png) 24 fill/12px}
+.well{border:6px solid;border-image:url(png/panel_well@2x.png) 12 fill/6px}
+.title{font:700 24px Caslon;letter-spacing:.04em;font-variant-caps:small-caps}
+.ital{font-style:italic;color:#5A4E44;font-size:17px}
+.profit{color:#3A6A5D}.loss{color:#9E3826}
+.sep{width:1px;height:32px;background:#C9B892}
+/* top bar */
+#top{left:0;top:0;width:1920px;height:64px;background:#EFE6D2;border-bottom:1px solid #C9B892;display:flex;align-items:center;padding:0 32px;gap:32px}
+#top:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-top:1px solid #8C7E6E}
+.fam{font:700 22px Caslon;letter-spacing:.04em;font-variant-caps:small-caps;display:flex;align-items:center;gap:12px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .v{font-size:26px;line-height:1.05;display:block}
+.stat .caps{display:block;line-height:1.1}
+.mid{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:28px;pointer-events:none}
+.date{font:400 22px Caslon;display:flex;align-items:center;gap:10px}
+.spd{display:flex;gap:6px}
+.b{width:44px;height:44px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;display:flex;align-items:center;justify-content:center}
+.b img{width:24px}.b.on{border-image-source:url(png/button_pressed@2x.png)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 12px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 18px Caslon;height:46px;white-space:nowrap}
+.btn img{width:24px}
+.btn.pri{border-image-source:url(png/button_primary_normal@2x.png);color:#F7F1E3}
+.btn.pri img{filter:grayscale(1) invert(1) brightness(1.5)}
+.badge{background:#B5432F;color:#F7F1E3;font:500 13px Franklin;border-radius:10px;padding:1px 8px}
+.label{position:absolute;font:400 20px Caslon;letter-spacing:.12em;text-transform:uppercase;color:#2B2420;white-space:nowrap;
+ text-shadow:-3px 0 #EFE6D2,3px 0 #EFE6D2,0 -3px #EFE6D2,0 3px #EFE6D2,-2px -2px #EFE6D2,2px 2px #EFE6D2,-2px 2px #EFE6D2,2px -2px #EFE6D2}
+.tag{position:absolute;font:500 14px Franklin;background:#F7F1E3;border:1px solid #2B2420;padding:1px 8px;color:#2B2420;white-space:nowrap}
+.mock{position:absolute;font:500 13px Franklin;letter-spacing:.07em;color:#2F4F6F;text-transform:uppercase;background:#EFE6D2;padding:2px 8px;border:1px solid #C9B892}
+.alert{display:flex;align-items:center;gap:12px;padding:0 16px 0 14px;border:8px solid;border-image:url(png/alert_bar_warning@2x.png) 16 fill/8px;height:60px;font-size:18px}
+.alert img{width:24px}.alert .ts{margin-left:auto;font:500 13px Franklin;letter-spacing:.07em;color:#5A4E44}.alert b{font-weight:700}
+.tabs{display:flex;gap:4px;padding-left:4px;position:relative;z-index:2;margin-bottom:-1px}
+.tab{height:40px;border:8px solid;border-bottom:0;border-image:url(png/tab_inactive@2x.png) 16 16 0 16 fill/8px 8px 0 8px;padding:5px 18px 0;font:700 17px Caslon;color:#5A4E44;margin-top:4px;height:36px}
+.tab.act{border-image-source:url(png/tab_active@2x.png);color:#2B2420;height:41px;margin-top:0}
+.pbody{border-top:1px solid #5A4E44;position:relative;z-index:1}
+.rule{display:block;margin:0 auto}
+
+.vc{display:flex;align-items:center;gap:8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420}
+.vc i.s{display:block;flex:none}.pfi{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mgi{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420;margin:0 1px}
+.lsi{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
+body{background:#B7C6C4}
+.ital{font-style:italic;color:#5A4E44}
+.tip{background:#F7F1E3;border:1px solid #2B2420;padding:14px 18px;outline:1px solid #C9B892;outline-offset:-5px;z-index:20}
+.tip .tt{font:700 18px Caslon}.tip .tn{font:500 16px Franklin}
+.notch{position:absolute;width:14px;height:14px;background:#F7F1E3;transform:rotate(45deg)}
+.gl{border-bottom:2px dotted #2F4F6F;cursor:help;white-space:nowrap}
+.gl.open{background:#F7F1E3;box-shadow:0 0 0 3px #F7F1E3,0 0 0 4px #2F4F6F}
+/* verdict chips: shape + colour */
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #5A4E44;background:#F7F1E3;padding:2px 10px 2px 8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420;white-space:nowrap;line-height:1.3;height:26px}
+.chip i{display:block;flex:none}
+.pf i{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mg i{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420}
+.ls i{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
+.lk{border-style:dashed;border-color:#8C7E6E;color:#5A4E44}.lk img{width:15px;opacity:.75}
+.lk.dot{border-style:dotted;border-width:2px;font-style:italic}
+.lk.dash{border-style:dashed}
+/* range bar */
+.rbar{position:relative;height:8px;width:100px;background:#E2D5B8;border:1px solid #8C7E6E;margin-top:3px}
+.rbar b{position:absolute;top:-1px;bottom:-1px;border:1px solid #2B2420}
+.rbar u{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1px solid #2B2420}
+/* section heading inside folio */
+.fh{display:flex;align-items:center;gap:12px;font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;margin:0 0 6px}
+.fh:after{content:"";flex:1;border-top:1px solid #C9B892}
+.fh em{font:700 13px Caslon;font-style:normal;color:#2B2420;letter-spacing:0}
+.lnk{color:#2F4F6F;border-bottom:1px solid #2F4F6F;white-space:nowrap}
+.hatch{background:repeating-linear-gradient(135deg,transparent 0 5px,#C9B892 5px 6px),#EFE6D2}
+.stamp{display:inline-block;border:3px double #B5432F;color:#B5432F;padding:3px 12px 2px;font:700 14px Caslon;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg);line-height:1.2;text-align:center}
+.stamp small{display:block;font:500 12px Franklin;letter-spacing:.1em}
+.seg{display:flex}.seg div{height:44px;display:flex;align-items:center;padding:0 16px;margin-left:-2px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 17px Caslon;color:#5A4E44}
+.seg div.on{border-image-source:url(png/button_pressed@2x.png);color:#2B2420;font-weight:700}
+
+body{background:#7A5434;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"hlig" 0,"calt" 0}
+#desk{position:absolute;inset:0;background:#7A5434}
+#desk:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,#6C4A2E 22px 23px)}
+.book{position:absolute;left:36px;top:76px;width:1720px;height:976px;background:#EFE6D2;border:2px solid #2B2420;outline:5px solid #4A4440}
+.book:after{content:"";position:absolute;inset:8px;border:1px solid #C9B892;pointer-events:none}
+.corner{position:absolute;width:56px;height:56px;z-index:2}
+.thumbs{position:absolute;left:1722px;top:150px;width:150px;z-index:3}
+.thumb{height:52px;margin-bottom:10px;margin-left:0;width:124px;background:#E2D5B8;border:2px solid #2B2420;border-left:0;border-radius:0 8px 8px 0;display:flex;align-items:center;padding-left:14px;font:700 17px Caslon;color:#5A4E44;box-shadow:2px 0 0 #4A4440}
+.thumb.act{width:112px;background:#EFE6D2;color:#2B2420;margin-left:-5px;padding-left:19px;border-left:0;box-shadow:none;width:140px;border-color:#2B2420}
+.thumb .ct{margin-left:auto;margin-right:12px;font:500 12px Franklin;color:#8C7E6E}
+h1{font:400 44px "CaslonDisplay",Caslon;letter-spacing:.02em;line-height:1}
+.fam{display:block}
+.frow{position:relative;height:100px;background:#F7F1E3;border:1px solid #C9B892;margin-bottom:20px;padding:12px 18px 0 18px}
+.frow.sel{background:#F7F1E3;border:1px solid #2B2420;box-shadow:inset 4px 0 #2F4F6F;margin-right:-1px}
+.frow .top{display:flex;align-items:center;gap:14px;height:36px}
+.frow .top img{width:50px;height:38px;object-fit:contain}
+.frow .nm{font:700 20px Caslon}
+.frow .chip{margin-left:auto;border:0;background:none;padding:0}
+.figs{display:flex;gap:26px;margin-top:8px;padding-left:64px}
+.figs div{white-space:nowrap}.figs .caps{display:block;font-size:12px;line-height:1.1}.figs .n{font-size:17px;line-height:1.3}
+.sec{font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;margin:0 0 10px;display:flex;align-items:center;gap:12px}
+.sec:after{content:"";flex:1;border-top:1px solid #C9B892}
+.sec em{font:700 13px Caslon;font-style:normal;color:#2B2420;letter-spacing:0;text-transform:none;font-size:15px}
+.ev{display:flex;align-items:center;gap:18px}
+.ev .it{display:flex;align-items:flex-end;gap:12px;padding:8px 12px 8px 10px;border:1px solid transparent;width:330px;height:104px}
+.ev .it img{width:104px;height:78px;object-fit:contain;object-position:bottom}
+.ev .it .cap{padding-bottom:4px}.ev .it .cap b{font:700 18px Caslon;display:block}
+.ev .it .cap img{width:18px;height:auto;opacity:.8}
+.ev .it.cur{border:1px solid #C9B892;background:#F7F1E3}
+.ev .it.sel{border:2px solid #2F4F6F;background:#F7F1E3}
+.ev .it.ghost img{opacity:.35}.ev .it.ghost{border:1px dashed #8C7E6E}
+.lin{position:relative;height:246px;border:1px solid #5A4E44;background:#F7F1E3;overflow:hidden}
+.band{position:absolute;top:0;bottom:0;border-right:1px solid #C9B892}
+.band .bl{position:absolute;left:12px;top:8px}
+.band .bl b{font:700 15px Caslon;color:#2B2420;margin-right:8px;letter-spacing:.04em}
+.node{position:absolute;top:44px;width:124px;text-align:center}
+.tok{position:relative;width:100px;height:84px;margin:0 auto;border:2px solid #2B2420;background:#F7F1E3;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.tok img{width:90px;height:66px;object-fit:contain;object-position:bottom}
+.tok.dash{border-style:dashed;border-color:#5A4E44}.tok.dash img{opacity:.75}
+.tok.dot{border:2px dotted #5A4E44}.tok.dot img{opacity:.35}
+.tok.unk{border-color:#8C7E6E;background:repeating-linear-gradient(135deg,transparent 0 5px,#C9B892 5px 6px),#EFE6D2}
+.tok.unk .lk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#EFE6D2;border:1px solid #8C7E6E;padding:6px 7px 3px}
+.tok.sel{border:3px solid #2F4F6F;outline:2px solid #F7F1E3;box-shadow:0 0 0 4px #2F4F6F33}
+.tok .pn{position:absolute;left:-12px;top:-12px}
+.tok .kind{position:absolute;right:-9px;top:-9px;background:#F7F1E3;border:1px solid #2B2420;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.node .nm{font:700 16px Caslon;margin-top:8px;line-height:1.15}
+.node .dt{font:500 14px Franklin;color:#5A4E44;margin-top:2px;cursor:help}
+.node .dt.hv{border-bottom:2px dotted #2F4F6F;display:inline-block;color:#2B2420}
+.node .st{font:500 12px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44;margin-top:3px}
+.folio{position:relative;margin-top:22px;border:1px solid #2B2420;background:#F7F1E3;padding:28px 38px 26px;display:flex;gap:56px;box-shadow:inset 3px 0 #2F4F6F}
+.folio>div{flex:1}
+.fnum{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+.fnum .c{border-bottom:1px solid #C9B892;padding-bottom:6px}
+.fnum .caps{display:block;font-size:12px}.fnum .n{font-size:19px}
+.dl{font:500 14px Franklin;margin-left:8px}
+.dl.up{color:#3A6A5D}.dl.dn{color:#9E3826}.dl.ne{color:#5A4E44}
+.need{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid #C9B892;height:38px;padding-top:6px;font-size:17px}
+.need .caps{width:104px;flex:none}
+.flow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.flow .g{display:flex;align-items:center;gap:8px;font:500 15px Franklin}
+.flow .g img{width:34px}
+.seg2{display:flex;margin-bottom:0}.seg2 span{padding:0 14px;height:34px;display:flex;align-items:center;font:400 16px Caslon;color:#5A4E44;border:1px solid #8C7E6E;margin-left:-1px}
+.seg2 span.on{background:#E2D5B8;color:#2B2420;font-weight:700;border-color:#2B2420}
+.tipp{position:absolute;z-index:30}
+</style></head><body><div id="desk"></div><div id="top" class="box">
+ <div class="fam"><svg width="26" height="30" viewBox="0 0 26 30" style=""><path d="M2 2H24V15C24 22 18 26 13 28C8 26 2 22 2 15Z" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 7L16 12L13 17L10 12Z" fill="#B08D3C" stroke="#2B2420" stroke-width=".9" stroke-linejoin="round"/><path d="M6 19Q13 16 20 19" fill="none" stroke="#EFE6D2" stroke-width="1"/></svg>House of Ashworth</div><div class="sep"></div>
+ <div class="stat"><img src="png/icons/48/money.png" width="32"><div><span class="caps">Treasury</span><span class="n v">£1,204.38</span></div></div>
+ <div class="mid"><div class="date"><img src="png/icons/48/date.png" width="28">Tue 12 March 1771</div><div class="seg" style="pointer-events:auto"><div class="">Pause</div><div class="on">Day</div><div class="">Week</div><div class="">Month</div></div></div>
+ <div class="sp"></div>
+ <div class="btn"><img src="png/icons/48/ledger.png">Ledger</div>
+ <div class="btn"><img src="png/icons/48/alert.png">Dispatches<span class="badge">3</span></div>
+ <div class="btn" style="padding:0 8px"><img src="png/icons/48/settings.png"></div>
+</div>
+<div class="book"><img class="corner" src="../era/png/2x/era1_copperplate/corner.png" style="left:10px;top:10px"><img class="corner" src="../era/png/2x/era1_copperplate/corner.png" style="right:10px;top:10px;transform:scaleX(-1)">
+ <div style="position:absolute;left:60px;right:60px;top:34px;display:flex;align-items:center;height:56px">
+  <div><div class="caps">Compendium &middot; Arts</div><h1 style="margin-top:2px">Spinning</h1></div>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:22px"><span class="ital" style="font-size:16px">Press F1 anywhere to open this book</span><div class="seg2"><span class="on">All</span><span class="">Textiles</span><span class="">Metals</span><span class="">Fuel</span><span class="">Transport</span></div></div></div>
+ <div style="position:absolute;left:60px;top:110px;width:470px"><div class="sec"><em>Families of works</em></div><div class="frow sel"><div class="top"><img src="../buildings/png/128/spinning_mill.png"><span class="nm">Spinning</span><span class="chip pf"><i></i>Up to date</span></div><div class="figs"><div><span class="caps">Known</span><span class="n">3 of 6</span></div><div><span class="caps">In use</span><span class="n">Water frame</span></div><div><span class="caps">Next</span><span class="n">c.1779</span></div></div></div><div class="frow"><div class="top"><img src="../buildings/png/128/weaving_shed.png"><span class="nm">Weaving</span><span class="chip mg"><i></i>New method available</span></div><div class="figs"><div><span class="caps">Known</span><span class="n">2 of 5</span></div><div><span class="caps">In use</span><span class="n">Hand loom</span></div><div><span class="caps">Next</span><span class="n">Available</span></div></div></div><div class="frow"><div class="top"><img src="../buildings/png/128/blast_furnace.png"><span class="nm">Iron smelting</span><span class="chip ls"><i></i>Behind</span></div><div class="figs"><div><span class="caps">Known</span><span class="n">2 of 5</span></div><div><span class="caps">In use</span><span class="n">Charcoal</span></div><div><span class="caps">Next</span><span class="n">Available</span></div></div></div><div class="frow"><div class="top"><img src="../buildings/png/128/colliery.png"><span class="nm">Fuel &amp; mining</span><span class="chip pf"><i></i>Up to date</span></div><div class="figs"><div><span class="caps">Known</span><span class="n">2 of 4</span></div><div><span class="caps">In use</span><span class="n">Newcomen</span></div><div><span class="caps">Next</span><span class="n">c.1790</span></div></div></div><div class="frow"><div class="top"><img src="../buildings/png/128/hardware_workshop.png"><span class="nm">Hardware &amp; cutlery</span><span class="chip pf"><i></i>Up to date</span></div><div class="figs"><div><span class="caps">Known</span><span class="n">1 of 4</span></div><div><span class="caps">In use</span><span class="n">Forge</span></div><div><span class="caps">Next</span><span class="n">Unknown</span></div></div></div><div class="frow"><div class="top"><img src="../buildings/png/128/dock.png"><span class="nm">Carriage</span><span class="chip ls"><i></i>Behind</span></div><div class="figs"><div><span class="caps">Known</span><span class="n">2 of 6</span></div><div><span class="caps">In use</span><span class="n">Turnpike</span></div><div><span class="caps">Next</span><span class="n">c.1777</span></div></div></div></div>
+ <div style="position:absolute;left:570px;top:110px;width:1134px">
+  <div class="sec"><em>How the mill changes</em>same works, three methods</div><div class="ev"><div class="it cur"><img src="../buildings/png/256/spinning_mill.png"><div class="cap"><span class="caps">Era I</span><b>Water frame</b><span class="ital" style="font-size:15px">1769 &middot; in use by you</span></div></div><svg width="30" height="16" viewBox="0 0 30 16"><path d="M2 8H25M19 2L26 8L19 14" fill="none" stroke="#5A4E44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="it sel"><img src="../buildings/png/256/spinning_mill_mule.png"><div class="cap"><span class="caps">Era II</span><b>Mule mill</b><span class="ital" style="font-size:15px">c.1779 &middot; with engine house</span></div></div><svg width="30" height="16" viewBox="0 0 30 16"><path d="M2 8H25M19 2L26 8L19 14" fill="none" stroke="#5A4E44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="it ghost"><img src="../buildings/png/256/spinning_mill_ring.png"><div class="cap"><span class="caps">Era IV</span><b>Ring shed</b><span class="ital" style="font-size:15px"><img src="png/icons/24/lock.png" width="18" style="vertical-align:-3px;opacity:.8"> Revealed later</span></div></div></div>
+  <div class="sec" style="margin-top:24px"><em>Lineage</em>a line means &ldquo;improves on&rdquo;</div>
+  <div class="lin" id="lin"><div class="band" style="left:0px;width:560px;background:#C3913A19"><div class="bl"><b>Era I</b><span class="caps">1770&ndash;1815</span></div></div><div class="band" style="left:560px;width:220px;background:#2F4F6F14"><div class="bl"><b>Era II</b><span class="caps">1815&ndash;50</span></div></div><div class="band" style="left:780px;width:170px;background:#8E2F3A11"><div class="bl"><b>Era III</b><span class="caps">1850&ndash;80</span></div></div><div class="band" style="left:950px;width:184px;background:#4F8A7B19"><div class="bl"><b>Era IV</b><span class="caps">1880&ndash;1914</span></div></div><svg style="position:absolute;left:0;top:0;pointer-events:none" width="1134" height="246" viewBox="0 0 1134 246"><path d="M126 86H134" stroke="#2B2420" stroke-width="2"  stroke-linecap="round"/><path d="M128 80L136 86L128 92" stroke="#2B2420" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 86H262" stroke="#2B2420" stroke-width="2"  stroke-linecap="round"/><path d="M256 80L264 86L256 92" stroke="#2B2420" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M382 86H390" stroke="#2B2420" stroke-width="2"  stroke-linecap="round"/><path d="M384 80L392 86L384 92" stroke="#2B2420" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 86H606" stroke="#5A4E44" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M600 80L608 86L600 92" stroke="#5A4E44" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M726 86H978" stroke="#5A4E44" stroke-width="2" stroke-dasharray="2 6" opacity=".8" stroke-linecap="round"/><path d="M972 80L980 86L972 92" stroke="#5A4E44" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ital" style="position:absolute;left:782px;top:92px;width:166px;font-size:15px;text-align:center;line-height:1.3">No new method known for this era</div><div class="node" style="left:8px"><div class="tok"><span class="kind"><svg width="16" height="16" viewBox="0 0 22 22" style=""><rect x="3" y="4" width="16" height="14" fill="none" stroke="#2B2420" stroke-width="1.5" stroke-dasharray="3 2.5"/></svg></span><img src="../buildings/png/128/terraced_housing.png"></div><div class="nm">Hand wheel</div><div class="dt" id="">before 1770</div><div class="st">Available</div></div><div class="node" style="left:136px"><div class="tok"><span class="kind"><svg width="16" height="16" viewBox="0 0 22 22" style=""><rect x="3" y="4" width="16" height="14" fill="none" stroke="#2B2420" stroke-width="1.5" stroke-dasharray="3 2.5"/></svg></span><img src="../buildings/png/128/hardware_workshop.png"></div><div class="nm">Spinning jenny</div><div class="dt" id="">1764</div><div class="st">Available</div></div><div class="node" style="left:264px"><div class="tok"><span class="pn"><svg width="20" height="26" viewBox="0 0 20 26"><path d="M4 25V2" stroke="#2B2420" stroke-width="1.6" stroke-linecap="round"/><path d="M5 3L18 6L14 10L18 14L5 16Z" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span class="kind"><svg width="16" height="16" viewBox="0 0 22 22" style=""><path d="M14.5 2.5a5 5 0 0 0-4.6 6.9L3 16.3a2 2 0 0 0 2.8 2.8l6.9-6.9a5 5 0 0 0 6.9-4.6l-3.2 3.2-3-.7-.7-3z" fill="#EFE6D2" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/></svg></span><img src="../buildings/png/128/spinning_mill.png"></div><div class="nm">Water frame</div><div class="dt" id="">1769</div><div class="st">In use</div></div><div class="node" style="left:392px"><div class="tok dash sel"><span class="kind"><svg width="16" height="16" viewBox="0 0 22 22" style=""><path d="M14.5 2.5a5 5 0 0 0-4.6 6.9L3 16.3a2 2 0 0 0 2.8 2.8l6.9-6.9a5 5 0 0 0 6.9-4.6l-3.2 3.2-3-.7-.7-3z" fill="#EFE6D2" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/></svg></span><img src="../buildings/png/128/spinning_mill_mule.png"></div><div class="nm">Mule</div><div class="dt hv" id="mdate">c.1779</div><div class="st">Expected</div></div><div class="node" style="left:608px"><div class="tok dot"><span class="kind"><svg width="16" height="16" viewBox="0 0 22 22" style=""><path d="M14.5 2.5a5 5 0 0 0-4.6 6.9L3 16.3a2 2 0 0 0 2.8 2.8l6.9-6.9a5 5 0 0 0 6.9-4.6l-3.2 3.2-3-.7-.7-3z" fill="#EFE6D2" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/></svg></span><img src="../buildings/png/128/spinning_mill_mule.png"></div><div class="nm" style="font-style:italic">Self-acting mule</div><div class="dt" id="" style="font-style:italic">c.1820s?</div><div class="st">Rumoured</div></div><div class="node" style="left:980px"><div class="tok unk"><div class="lk"><img src="png/icons/24/lock.png" width="18" style="vertical-align:-3px;opacity:.8"></div></div><div class="nm">Unknown method</div><div class="dt" style="font-style:italic">Era IV</div><div class="st">Reveal with a newspaper</div></div></div>
+  <div class="folio" id="folio">
+ <div>
+  <div class="sec"><em>What it does</em></div>
+  <div style="font-size:18px;line-height:1.45">Draws and twists several threads at once on a moving carriage, spinning finer yarn than the frame can.</div>
+  <div class="flow"><div class="g"><img src="../goods/png/64/raw_cotton.png">Raw cotton</div><svg width="30" height="20" viewBox="0 0 44 20"><path d="M2 10H38M31 3L39 10L31 17" fill="none" stroke="#2B2420" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <img src="../buildings/png/128/spinning_mill_mule.png" width="64" style="height:48px;object-fit:contain"><svg width="30" height="20" viewBox="0 0 44 20"><path d="M2 10H38M31 3L39 10L31 17" fill="none" stroke="#2B2420" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div class="g"><img src="../goods/png/64/cotton_yarn.png">Fine yarn</div></div>
+  <div class="sec" style="margin-top:22px"><em>Needs</em></div>
+  <div class="need"><span class="caps">Requires</span><span>Water frame, in use</span></div>
+  <div class="need" style="border:0"><span class="caps">Upgrade</span><span><svg width="22" height="22" viewBox="0 0 22 22" style="vertical-align:-5px"><path d="M14.5 2.5a5 5 0 0 0-4.6 6.9L3 16.3a2 2 0 0 0 2.8 2.8l6.9-6.9a5 5 0 0 0 6.9-4.6l-3.2 3.2-3-.7-.7-3z" fill="#EFE6D2" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/></svg> In place &middot; 6 weeks downtime</span></div>
+ </div>
+ <div>
+  <div class="sec"><em>Against the Water frame</em></div>
+  <div class="fnum"><div class="c"><span class="caps">Output per worker</span><span class="n">2.1 lb / hr</span><span class="dl up">&times;2.5</span></div><div class="c"><span class="caps">Yarn quality</span><span class="n">Fine</span><span class="dl up">+1 grade</span></div><div class="c"><span class="caps">Capital cost</span><span class="n">£1,420.00</span><span class="dl dn">+£420.00</span></div><div class="c"><span class="caps">Power per batch</span><span class="n">2.4 t coal</span><span class="dl dn">+35%</span></div><div class="c"><span class="caps">Workers per batch</span><span class="n">9</span><span class="dl up">&minus;3</span></div><div class="c"><span class="caps">Upkeep per week</span><span class="n">£12.40</span><span class="dl dn">+£3.10</span></div></div>
+  <div class="sec" style="margin-top:16px"><em>Outlook</em>share of mills using it</div>
+  <div style="display:flex;gap:28px;align-items:center"><div><svg width="230" height="44" viewBox="0 0 230 44" style="display:block"><polyline points="2.0,41.0 47.2,37.4 92.4,29.2 137.6,17.0 182.8,8.4 228.0,3.0" fill="none" stroke="#2F4F6F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="228.0" cy="3.0" r="4" fill="#2F4F6F" stroke="#2B2420" stroke-width="1"/></svg><div style="display:flex;justify-content:space-between;width:230px" class="caps"><span>1780</span><span>1830</span></div></div>
+   <div style="font-size:17px;line-height:1.4">Spreads fast through the 1790s.<br><span class="caps">Unlocks</span> <span class="lnk">Self-acting mule</span></div></div>
+ </div>
+</div>
+ </div>
+ <div class="thumbs"><div class="thumb act" style="position:relative">Arts</div><div class="thumb" style="position:relative">Goods</div><div class="thumb" style="position:relative">Towns</div><div class="thumb" style="position:relative">Routes</div><div class="thumb" style="position:relative">Houses</div><div class="thumb" style="position:relative">Institutions</div><div class="thumb" style="position:relative">Politics</div><div class="thumb" style="position:relative">Glossary</div></div>
+</div>
+<div class="tip" id="tipd" style="position:absolute;width:300px;padding:12px 16px"><div class="tt" style="font-size:17px">c.1779 &middot; Crompton's mule</div>
+ <div style="font-size:15px;margin-top:2px" class="ital">Source: MOCK placeholder. Series id to come from the Research tech register.</div><div class="notch"></div></div><div class="mock" style="left:46px;top:1056px;z-index:5">Mock &mdash; placeholder dates and numbers &mdash; not game data</div><script>
+function place(tipId, targetId, side, dx, dy){
+  var t=document.getElementById(tipId), g=document.getElementById(targetId), r=g.getBoundingClientRect();
+  var n=t.querySelector('.notch');
+  if(side=='left'){ t.style.left=(r.left-t.offsetWidth-22+(dx||0))+'px'; t.style.top=(r.top+r.height/2-34+(dy||0))+'px';
+    n.style.right='-8px'; n.style.top='27px'; n.style.borderTop='1px solid #2B2420'; n.style.borderRight='1px solid #2B2420'; }
+  else if(side=='above'){ t.style.left=(r.left+r.width/2-60+(dx||0))+'px'; t.style.top=(r.top-t.offsetHeight-18+(dy||0))+'px';
+    n.style.left='54px'; n.style.bottom='-8px'; n.style.borderRight='1px solid #2B2420'; n.style.borderBottom='1px solid #2B2420'; }
+  else { t.style.left=(r.left+(dx||0))+'px'; t.style.top=(r.bottom+16+(dy||0))+'px';
+    n.style.left='24px'; n.style.top='-8px'; n.style.borderLeft='1px solid #2B2420'; n.style.borderTop='1px solid #2B2420'; }
+}
+</script>
+<script>document.fonts.ready.then(function(){place('tipd','mdate','below',-170,10);document.querySelector('#tipd .notch').style.left='226px';});</script></body></html>

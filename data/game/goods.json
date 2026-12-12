@@ -9,7 +9,8 @@
     "householdDemandPer1000PerMonth": 83,
     "demandElasticity": 0.3,
     "calibration": "placeholder-phase0",
-    "notes": "1 quarter = 8 bushels ≈ 480 lb. Order-of-magnitude 1770s price; Gemini T2 will supply the series."
+    "notes": "1 quarter = 8 bushels \u2248 480 lb. Order-of-magnitude 1770s price; Gemini T2 will supply the series.",
+    "freightClass": "bulk"
   },
   {
     "id": "coal",
@@ -21,7 +22,22 @@
     "householdDemandPer1000PerMonth": 50,
     "demandElasticity": 0.5,
     "calibration": "placeholder-phase0",
-    "notes": "Domestic heating demand only; industrial use via recipes."
+    "notes": "Domestic heating demand only; industrial use via recipes.",
+    "trends": [
+      {
+        "id": "coal_deep_mining",
+        "name": "Deep mining and steam pumping",
+        "kind": "supply",
+        "startYear": 1775,
+        "endYear": 1914,
+        "meanAnnualGrowth": 0.02,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "calibration": "placeholder-phase1",
+        "notes": "Newcomen and Watt engines drain deeper seams. Rate is a placeholder; Research to calibrate from coal output series."
+      }
+    ],
+    "freightClass": "bulk"
   },
   {
     "id": "iron_ore",
@@ -32,7 +48,22 @@
     "basePriceFarthings": 240,
     "householdDemandPer1000PerMonth": 0,
     "demandElasticity": 0.0,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "trends": [
+      {
+        "id": "ironstone_opening",
+        "name": "New ironstone fields",
+        "kind": "supply",
+        "startYear": 1780,
+        "endYear": 1914,
+        "meanAnnualGrowth": 0.015,
+        "annualSd": 0.01,
+        "announcedYear": 1775,
+        "calibration": "placeholder-phase1",
+        "notes": "Placeholder rate."
+      }
+    ],
+    "freightClass": "bulk"
   },
   {
     "id": "pig_iron",
@@ -43,7 +74,8 @@
     "basePriceFarthings": 5760,
     "householdDemandPer1000PerMonth": 0,
     "demandElasticity": 0.0,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "freightClass": "bulk"
   },
   {
     "id": "hardware",
@@ -55,7 +87,22 @@
     "householdDemandPer1000PerMonth": 3,
     "demandElasticity": 1.0,
     "calibration": "placeholder-phase0",
-    "notes": "Birmingham metal trades."
+    "notes": "Birmingham metal trades.",
+    "trends": [
+      {
+        "id": "hardware_consumption",
+        "name": "Spread of household hardware",
+        "kind": "demand",
+        "startYear": 1770,
+        "endYear": 1914,
+        "meanAnnualGrowth": 0.01,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "calibration": "placeholder-phase1",
+        "notes": "Placeholder rate."
+      }
+    ],
+    "freightClass": "merchandise"
   },
   {
     "id": "cutlery",
@@ -67,7 +114,8 @@
     "householdDemandPer1000PerMonth": 2,
     "demandElasticity": 1.0,
     "calibration": "placeholder-phase0",
-    "notes": "Sheffield trades."
+    "notes": "Sheffield trades.",
+    "freightClass": "merchandise"
   },
   {
     "id": "raw_cotton",
@@ -79,7 +127,22 @@
     "householdDemandPer1000PerMonth": 0,
     "demandElasticity": 0.0,
     "calibration": "placeholder-phase0",
-    "notes": "Phase 1 adds an origin attribute (US South, West Indies, Brazil, India, Egypt)."
+    "notes": "Phase 1 adds an origin attribute (US South, West Indies, Brazil, India, Egypt).",
+    "trends": [
+      {
+        "id": "cotton_gin_south",
+        "name": "The cotton gin and Southern cultivation",
+        "kind": "supply",
+        "startYear": 1794,
+        "endYear": 1860,
+        "meanAnnualGrowth": 0.05,
+        "annualSd": 0.03,
+        "announcedYear": 1793,
+        "calibration": "placeholder-phase1",
+        "notes": "Whitney's gin (1793) makes short-staple upland cotton profitable; output grows on enslaved labour. Placeholder rate; Research/Gemini cotton series to calibrate."
+      }
+    ],
+    "freightClass": "bulk"
   },
   {
     "id": "cotton_yarn",
@@ -90,7 +153,8 @@
     "basePriceFarthings": 144,
     "householdDemandPer1000PerMonth": 0,
     "demandElasticity": 0.0,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "freightClass": "merchandise"
   },
   {
     "id": "cotton_cloth",
@@ -101,6 +165,21 @@
     "basePriceFarthings": 48,
     "householdDemandPer1000PerMonth": 150,
     "demandElasticity": 1.2,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "trends": [
+      {
+        "id": "calico_fashion",
+        "name": "Fashion for printed calicoes",
+        "kind": "demand",
+        "startYear": 1770,
+        "endYear": 1850,
+        "meanAnnualGrowth": 0.02,
+        "annualSd": 0.015,
+        "announcedYear": 1770,
+        "calibration": "placeholder-phase1",
+        "notes": "Cheap printed cottons displace linen and wool at home and abroad. Placeholder rate."
+      }
+    ],
+    "freightClass": "merchandise"
   }
 ]

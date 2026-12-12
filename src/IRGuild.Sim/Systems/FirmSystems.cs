@@ -16,7 +16,7 @@ internal static class FirmSystems
     ///   anything unsold stays in the firm's warehouse.
     /// ProfitLastMonth is value added at local prices: (outputs − inputs) × local price − running costs − wages.
     /// </summary>
-    public static void Buildings(GameData data, WorldState s)
+    public static void Buildings(GameData data, WorldState s, int week)
     {
         foreach (var b in s.Buildings)
         {
@@ -24,11 +24,13 @@ internal static class FirmSystems
             if (f.Bankrupt) continue;
             var type = data.BuildingTypes[b.Type];
             var r = data.Recipes[type.Recipe];
-            long wages = type.WagesPerMonthFarthings * b.Level;
+            bool managed = Management.IsManaged(data, s, b);
+            long salary = managed ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
+            long wages = GameClock.Slice(type.WagesPerMonthFarthings * b.Level, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;
 
-            long cap = type.BatchesPerMonth * b.Level;
+            long cap = GameClock.Slice(type.BatchesPerMonth * b.Level, week, GameClock.WeeksPerMonth);
             long margin = Markets.BatchMargin(data, s, b.City, r);
             bool runs = !b.AutoSellOutputs || margin > 0;
 
@@ -42,54 +44,93 @@ internal static class FirmSystems
 
             long batches = runs ? cap : 0;
             foreach (var i in r.Inputs) batches = Math2.MinLong(batches, f.Inventory[s.Ix(b.City, i.Good)] / i.Quantity);
-            if (r.ConversionCostFarthings > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Cash) / r.ConversionCostFarthings);
+            if (r.ConversionCostFarthings > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Spendable) / r.ConversionCostFarthings);
 
             b.Status = batches > 0 ? BuildingStatus.Working
                 : !runs ? BuildingStatus.Unprofitable
-                : f.Cash <= 0 ? BuildingStatus.NoCash
+                : f.Spendable <= 0 ? BuildingStatus.NoCash
                 : BuildingStatus.NoInputs;
 
             if (batches > 0)
             {
                 foreach (var i in r.Inputs) f.Inventory[s.Ix(b.City, i.Good)] -= batches * i.Quantity;
-                foreach (var o in r.Outputs) f.Inventory[s.Ix(b.City, o.Good)] += batches * o.Quantity;
+                Fixed loss = managed ? Management.LossShare(data, s, b.Firm) : Fixed.Zero;
+                foreach (var o in r.Outputs)
+                {
+                    long made = batches * o.Quantity;
+                    f.Inventory[s.Ix(b.City, o.Good)] += made - loss.MulRound(made);
+                }
+                if (loss > Fixed.Zero) margin -= (loss * UnitOutputValue(data, s, b.City, r)).Floor();
                 long conv = batches * r.ConversionCostFarthings;
                 f.Cash -= conv;
                 f.ProductionCostsThisMonth += conv;
             }
-            b.BatchesLastMonth = batches;
+            b.BatchesThisMonth += batches;
+            b.ProfitThisMonth += batches * margin - wages;
+        }
+    }
 
-            if (b.AutoSellOutputs)
-                foreach (var o in r.Outputs)
-                    Markets.Sell(data, s, f, b.City, o.Good,
-                        Markets.SellableWithin(data, s, b.City, o.Good, f.Inventory[s.Ix(b.City, o.Good)], Markets.AutoSellFloor));
+    private static Fixed UnitOutputValue(GameData data, WorldState s, int city, Recipe r)
+    {
+        long v = 0;
+        foreach (var o in r.Outputs) v += o.Quantity * Markets.UnitValue(data, s, city, o.Good);
+        return Fixed.FromInt(v);
+    }
 
-            b.ProfitLastMonth = batches * margin - wages;
-            b.ProfitTrend += (b.ProfitLastMonth - b.ProfitTrend) / 6;
+    /// <summary>
+    /// Daily: works set to sell locally sell their output in even slices over the rest of the week
+    /// (never pushing the price down more than AutoSellFloor). One sale per firm, town and good, in canonical order.
+    /// </summary>
+    public static void DailySales(GameData data, WorldState s)
+    {
+        int daysLeft = GameClock.DaysPerWeek - GameClock.DayOfWeek(s.Tick);
+        foreach (var f in s.Firms)
+        {
+            if (f.Bankrupt) continue;
+            bool[]? sells = null;
+            foreach (var b in s.Buildings)
+            {
+                if (b.Firm != f.Index || !b.AutoSellOutputs) continue;
+                sells ??= new bool[f.Inventory.Length];
+                foreach (var o in data.Recipes[data.BuildingTypes[b.Type].Recipe].Outputs) sells[s.Ix(b.City, o.Good)] = true;
+            }
+            if (sells is null) continue;
+            for (int ix = 0; ix < sells.Length; ix++)
+            {
+                if (!sells[ix] || f.Inventory[ix] <= 0) continue;
+                int city = ix / s.GoodCount, good = ix % s.GoodCount;
+                long slice = (f.Inventory[ix] + daysLeft - 1) / daysLeft;
+                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, slice, Markets.AutoSellFloor));
+            }
         }
     }
 
     /// <summary>Standing routes ship from the firm's warehouse at origin to its warehouse at destination.</summary>
-    public static void Routes(GameData data, WorldState s)
+    public static void Routes(GameData data, WorldState s, int week)
     {
         foreach (var rt in s.Routes)
         {
             var f = s.Firms[rt.Firm];
-            rt.ShippedLastMonth = 0;
             if (f.Bankrupt) continue;
-            var path = data.Paths[rt.From, rt.To];
+            long perWeek = GameClock.Slice(rt.QuantityPerMonth, week, GameClock.WeeksPerMonth);
+            var path = Transport.Path(data, s, rt.From, rt.To, rt.Good);
             if (!path.Reachable) continue;
+            Fixed tonnesPerUnit = data.Goods[rt.Good].WeightTonnes;
+            // The carriers' space is shared with everyone on the way (ADR-007): ship no more than is left this week.
+            if (tonnesPerUnit > Fixed.Zero)
+                perWeek = Math2.MinLong(perWeek, (Fixed.FromInt(Transport.PathRemainingTonnes(data, s, path)) / tonnesPerUnit).Floor());
+            if (perWeek <= 0) continue;
+            long ratePerTonne = Transport.PathCostNow(data, s, path, data.Goods[rt.Good].Bulk);
             int ixFrom = s.Ix(rt.From, rt.Good);
             if (rt.BuyAtOrigin)
             {
-                long shortfall = rt.QuantityPerMonth - f.Inventory[ixFrom];
+                long shortfall = perWeek - f.Inventory[ixFrom];
                 if (shortfall > 0) Markets.Buy(data, s, f, rt.From, rt.Good, shortfall);
             }
-            long qty = Math2.MinLong(rt.QuantityPerMonth, f.Inventory[ixFrom]);
-            Fixed tonnesPerUnit = data.Goods[rt.Good].WeightTonnes;
-            long CarriageFor(long q) => (tonnesPerUnit * q).MulRound(path.CostFarthingsPerTonne);
+            long qty = Math2.MinLong(perWeek, f.Inventory[ixFrom]);
+            long CarriageFor(long q) => (tonnesPerUnit * q).MulRound(ratePerTonne);
             long carriage = CarriageFor(qty);
-            while (qty > 0 && carriage > Math2.MaxLong(0, f.Cash))
+            while (qty > 0 && carriage > Math2.MaxLong(0, f.Spendable))
             {
                 qty = qty / 2;
                 carriage = CarriageFor(qty);
@@ -97,9 +138,18 @@ internal static class FirmSystems
             if (qty <= 0) continue;
             f.Inventory[ixFrom] -= qty;
             f.Cash -= carriage;
+            Transport.Use(s, path, (tonnesPerUnit * qty).Ceiling());
+            if (Management.IsManaged(data, s, rt))
+            {
+                // An agent beyond the family's span: salary, and a share of the goods goes astray.
+                long salary = GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth);
+                f.Cash -= salary;
+                f.WagesThisMonth += salary;
+                qty -= Management.LossShare(data, s, rt.Firm).MulRound(qty);
+            }
             f.CarriageThisMonth += carriage;
-            rt.ShippedLastMonth = qty;
-            s.InTransit.Add(new Shipment(s.Tick + path.LagMonths, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)
+            rt.ShippedThisMonth += qty;
+            s.InTransit.Add(new Shipment(s.Tick + path.LagDays, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)
                 { FromCity = rt.From, DepartTick = s.Tick });
         }
     }
@@ -107,13 +157,29 @@ internal static class FirmSystems
     /// <summary>Close the month: record profit and bankrupt firms that stay in debt too long.</summary>
     public static void Accounts(GameData data, WorldState s)
     {
+        foreach (var b in s.Buildings)
+        {
+            b.BatchesLastMonth = b.BatchesThisMonth;
+            b.ProfitLastMonth = b.ProfitThisMonth;
+            b.ProfitTrend += (b.ProfitLastMonth - b.ProfitTrend) / 6;
+            b.BatchesThisMonth = b.ProfitThisMonth = 0;
+        }
+        foreach (var r in s.Routes) { r.ShippedLastMonth = r.ShippedThisMonth; r.ShippedThisMonth = 0; }
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
+            // Interest on the overdraft, at the month's rate (ADR-006).
+            if (f.Cash < 0)
+            {
+                long interest = (data.Economy.CreditInterestAnnual / Fixed.FromInt(GameClock.MonthsPerYear)).MulRound(-f.Cash);
+                f.Cash -= interest;
+                f.InterestThisMonth += interest;
+            }
             f.CloseMonth();
-            f.MonthsInDebt = f.Cash < 0 ? f.MonthsInDebt + 1 : 0;
+            f.CreditLimit = Credit.Limit(data, s, f);
+            f.MonthsInDebt = f.Cash < -f.CreditLimit ? f.MonthsInDebt + 1 : 0;
             if (f.MonthsInDebt == 1 && f.IsPlayer)
-                s.Log(f.Index, $"Your firm is overdrawn. Clear the debt within {data.Scenario.BankruptcyMonths} months or face bankruptcy.");
+                s.Log(f.Index, $"Your firm is beyond its credit line. Get back within it in {data.Scenario.BankruptcyMonths} months or face bankruptcy.");
             if (f.MonthsInDebt >= data.Scenario.BankruptcyMonths)
             {
                 f.Bankrupt = true;

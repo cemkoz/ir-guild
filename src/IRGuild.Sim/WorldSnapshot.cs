@@ -1,4 +1,5 @@
 using IRGuild.Sim.Data;
+using IRGuild.Sim.Numerics;
 using IRGuild.Sim.Systems;
 using IRGuild.Sim.World;
 
@@ -6,14 +7,16 @@ namespace IRGuild.Sim;
 
 /// <summary>Immutable read model for clients. A copy, so clients can hold it across ticks. Entities are referenced by string id.</summary>
 public sealed record WorldSnapshot(
-    long Tick, int Year, int Month,
+    long Tick, int Year, int Month, int Day,
     IReadOnlyList<CitySnapshot> Cities,
     long PriceClampHits, long UnmetDemandUnits, int ShipmentsInTransit,
     IReadOnlyList<FirmSnapshot> Firms,
     IReadOnlyList<BuildingSnapshot> Buildings,
     IReadOnlyList<RouteSnapshot> Routes,
     IReadOnlyList<ShipmentSnapshot> Shipments,
-    IReadOnlyList<EventSnapshot> Events)
+    IReadOnlyList<EventSnapshot> Events,
+    IReadOnlyList<TrendSnapshot> Trends,
+    IReadOnlyList<LinkSnapshot>? Links = null)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -57,7 +60,8 @@ public sealed record WorldSnapshot(
             return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, f.IsAi, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
-                f.LastMonth.Investment, inv);
+                f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
+                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest);
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -65,16 +69,16 @@ public sealed record WorldSnapshot(
             var bt = data.BuildingTypes[b.Type];
             return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
                 b.BatchesLastMonth, bt.BatchesPerMonth * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
-                FirmActions.UpgradeCost(data, b), b.BuiltTick, data.Cities[b.City].PlotIds[b.Plot]);
+                FirmActions.UpgradeCost(data, b), b.BuiltTick, data.Cities[b.City].PlotIds[b.Plot], Management.IsManaged(data, s, b));
         }).ToList();
 
         var routes = s.Routes.Select(r =>
         {
-            var p = data.Paths[r.From, r.To];
-            long carriagePerUnit = data.Goods[r.Good].WeightTonnes.MulRound(p.CostFarthingsPerTonne);
+            var p = Transport.Path(data, s, r.From, r.To, r.Good);
+            long carriagePerUnit = data.Goods[r.Good].WeightTonnes.MulRound(Transport.PathCostNow(data, s, p, data.Goods[r.Good].Bulk));
             return new RouteSnapshot(r.Id, FirmId(r.Firm), data.Cities[r.From].Id, data.Cities[r.To].Id, data.Goods[r.Good].Id,
-                r.QuantityPerMonth, r.BuyAtOrigin, r.SellAtDestination, r.ShippedLastMonth, carriagePerUnit, p.LagMonths,
-                p.Cities.Select(c => data.Cities[c].Id).ToArray());
+                r.QuantityPerMonth, r.BuyAtOrigin, r.SellAtDestination, r.ShippedLastMonth, carriagePerUnit, p.LagDays,
+                p.Cities.Select(c => data.Cities[c].Id).ToArray(), Management.IsManaged(data, s, r));
         }).ToList();
 
         var shipments = s.InTransit.Select(sh => new ShipmentSnapshot(data.Cities[sh.FromCity].Id, data.Cities[sh.ToCity].Id,
@@ -82,10 +86,31 @@ public sealed record WorldSnapshot(
 
         var events = s.Events.Select(e => new EventSnapshot(e.Tick, e.Firm < 0 ? null : FirmId(e.Firm), e.Message)).ToList();
 
-        return new WorldSnapshot(s.Tick, s.Year(data), s.Month, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
-            firms, buildings, routes, shipments, events);
+        int year = s.Year(data);
+        long Permille(Fixed x) => x.MulRound(1000);
+        var trends = data.Trends.Select(t => new TrendSnapshot(t.Id, t.Name, data.Goods[t.Good].Id, t.IsSupply ? "supply" : "demand",
+            t.StartYear, t.EndYear, Permille(t.MeanAnnualGrowth), Permille(t.AnnualSd), t.AnnouncedYear, year >= t.AnnouncedYear,
+            year >= t.StartYear && year <= t.EndYear, Permille(t.IsSupply ? s.SupplyTrend[t.Good] : s.DemandTrend[t.Good]),
+            Permille(s.TrendRate[t.Index]), t.Notes)).ToList();
+        var links = data.Links.Select(l =>
+        {
+            var e = Transport.Era(data, s, l.Index);
+            var next = l.Eras.FirstOrDefault(x => x.FromYear > year);
+            return new LinkSnapshot(data.Cities[l.CityA].Id, data.Cities[l.CityB].Id, e.Mode, e.Miles, e.LagDays, e.CapacityTonnesPerMonth,
+                s.LinkTonnesThisWeek[l.Index], Transport.WeeklyCapacity(data, s, l.Index), e.BulkFarthingsPerTonne, e.MerchandiseFarthingsPerTonne,
+                Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode);
+        }).ToList();
+        return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
+            firms, buildings, routes, shipments, events, trends, links);
     }
 }
+
+/// <summary>
+/// A secular trend (ADR-004). Rates are per mille per year; Level is the good's cumulative supply or demand
+/// multiplier (all its trends of that kind) ×1000. Clients should only show trends with Announced = true.
+/// </summary>
+public sealed record TrendSnapshot(string Id, string Name, string Good, string Kind, int StartYear, int EndYear,
+    long MeanPermille, long SdPermille, int AnnouncedYear, bool Announced, bool Active, long LevelPermille, long ThisYearPermille, string Notes);
 
 public sealed record CitySnapshot(string Id, string Name, long Population, IReadOnlyList<MarketSnapshot> Markets,
     IReadOnlyList<PlotSnapshot> Plots);
@@ -96,11 +121,17 @@ public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
-    IReadOnlyList<InventorySnapshot> Inventory);
+    IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0, int Establishments = 0, int SpanOfControl = 0, int AgencyLossPermille = 0,
+    long CreditLimit = 0, long Interest = 0);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
-    string Plot);
+    string Plot, bool Managed = false);
 public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
-    bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagMonths, string[] Path);
+    bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagDays, string[] Path, bool Managed = false);
 public sealed record ShipmentSnapshot(string From, string To, string Good, long Quantity, string? Firm, long DepartTick, long ArrivalTick);
 public sealed record EventSnapshot(long Tick, string? Firm, string Message);
+
+/// <summary>A transport link as currently worked (ADR-007). Freight is per tonne; congestion is a per-mille multiplier.</summary>
+public sealed record LinkSnapshot(string CityA, string CityB, string Mode, long Miles, int LagDays, long CapacityTonnesPerMonth,
+    long TonnesThisWeek, long WeeklyCapacityTonnes, long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, long CongestionPermille,
+    string? Notes, int? NextEraYear, string? NextEraMode);

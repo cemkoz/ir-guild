@@ -24,29 +24,40 @@ public sealed class Firm
     public long ProductionCostsThisMonth { get; internal set; }
     public long CarriageThisMonth { get; internal set; }
     public long InvestmentThisMonth { get; internal set; }
+    /// <summary>Market fees paid this month (already inside purchases and sales; shown so integration's saving is visible).</summary>
+    public long MarketFeesThisMonth { get; internal set; }
     public long LastMonthProfit { get; internal set; }
+    /// <summary>Overdraft the firm's bankers allow, secured on plant and stock; reviewed each month end (ADR-006).</summary>
+    public long CreditLimit { get; internal set; }
+    public long InterestThisMonth { get; internal set; }
+    /// <summary>Cash the firm can spend now: its balance plus the undrawn credit line.</summary>
+    public long Spendable => Cash + CreditLimit;
 
     internal Firm Clone() => new()
     {
         Index = Index, Id = Id, Name = Name, IsPlayer = IsPlayer, IsAi = IsAi, HomeCity = HomeCity, Inventory = (long[])Inventory.Clone(),
         Cash = Cash, Bankrupt = Bankrupt, MonthsInDebt = MonthsInDebt, SalesThisMonth = SalesThisMonth,
         PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
-        CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, LastMonthProfit = LastMonthProfit,
+        CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
+        CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth,
         LastMonth = LastMonth,
     };
 
     internal void CloseMonth()
     {
-        LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth);
+        LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth,
+            MarketFeesThisMonth, InterestThisMonth);
         LastMonthProfit = OperatingProfitThisMonth;
         SalesThisMonth = PurchasesThisMonth = WagesThisMonth = ProductionCostsThisMonth = CarriageThisMonth = InvestmentThisMonth = 0;
+        MarketFeesThisMonth = InterestThisMonth = 0;
     }
 
     internal long OperatingProfitThisMonth =>
-        SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth;
+        SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth - InterestThisMonth;
 }
 
-public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment);
+public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
+    long MarketFees = 0, long Interest = 0);
 
 /// <summary>A building owned by a firm. Capacity, wages and cost scale with Level.</summary>
 public sealed class Building
@@ -62,6 +73,8 @@ public sealed class Building
     public bool AutoBuyInputs { get; internal set; } = true;
     public bool AutoSellOutputs { get; internal set; } = true;
     public long BatchesLastMonth { get; internal set; }
+    public long BatchesThisMonth { get; internal set; }
+    public long ProfitThisMonth { get; internal set; }
     public long ProfitLastMonth { get; internal set; }
     /// <summary>Exponentially smoothed monthly profit (weight 1/6 on the newest month).</summary>
     public long ProfitTrend { get; internal set; }
@@ -70,7 +83,7 @@ public sealed class Building
     internal Building Clone() => new()
     {
         Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Plot = Plot, Level = Level, AutoBuyInputs = AutoBuyInputs,
-        AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, ProfitLastMonth = ProfitLastMonth,
+        AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, BatchesThisMonth = BatchesThisMonth, ProfitThisMonth = ProfitThisMonth, ProfitLastMonth = ProfitLastMonth,
         ProfitTrend = ProfitTrend, Status = Status,
     };
 }
@@ -89,11 +102,12 @@ public sealed class TradeRoute
     public bool BuyAtOrigin { get; internal set; }
     public bool SellAtDestination { get; internal set; }
     public long ShippedLastMonth { get; internal set; }
+    public long ShippedThisMonth { get; internal set; }
 
     internal TradeRoute Clone() => new()
     {
         Id = Id, Firm = Firm, From = From, To = To, Good = Good, QuantityPerMonth = QuantityPerMonth,
-        BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, ShippedLastMonth = ShippedLastMonth,
+        BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, ShippedLastMonth = ShippedLastMonth, ShippedThisMonth = ShippedThisMonth,
     };
 }
 

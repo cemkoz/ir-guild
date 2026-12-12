@@ -11,7 +11,7 @@ namespace IRGuild.Sim.Systems;
 /// </summary>
 internal static class AiSystem
 {
-    private const int ClosureAgeMonths = 24;
+    private const int ClosureAgeDays = 24 * GameClock.DaysPerMonth;
 
     public static void Run(GameData data, WorldState s)
     {
@@ -28,13 +28,13 @@ internal static class AiSystem
                 if (worst.b is null) break;
                 FirmActions.Demolish(data, s, f, worst.b);
             }
-            if ((s.Tick + f.Index) % every != 0) continue;
+            if ((GameClock.MonthIndex(s.Tick) + f.Index) % every != 0) continue;
             // Always draw exactly one number per review so the AI stream doesn't depend on choices.
             uint pick = s.AiRng.NextUInt(3);
 
             // 1. Close persistent loss-makers, and the routes that served them.
             // Judged forward-looking (as if built today, best market), consistent with the build decision.
-            foreach (var b in s.Buildings.Where(b => b.Firm == f.Index && s.Tick - b.BuiltTick >= ClosureAgeMonths
+            foreach (var b in s.Buildings.Where(b => b.Firm == f.Index && s.Tick - b.BuiltTick >= ClosureAgeDays
                          && (Evaluate(data, s, b.City, b.Type)?.MonthlyProfit ?? long.MinValue) < -data.BuildingTypes[b.Type].WagesPerMonthFarthings).ToList())
             {
                 var outputs = data.Recipes[data.BuildingTypes[b.Type].Recipe].Outputs.Select(o => o.Good).ToHashSet();
@@ -45,6 +45,16 @@ internal static class AiSystem
 
             // 2. Expand into the best-returning project it can afford with a 25% cash buffer.
             var options = new List<Option>();
+            // A new site beyond the family's span needs a hired manager: salary plus the agency loss (ADR-005).
+            var eco = data.Economy;
+            int sites = Management.Establishments(s, f.Index), load = Management.Load(s, f.Index);
+            bool nextManaged = eco.FamilySpanOfControl > 0 && sites >= eco.FamilySpanOfControl;
+            Fixed nextLoss = Fixed.Zero;
+            if (nextManaged)
+            {
+                nextLoss = eco.AgencyLossPerSpan * Fixed.Ratio(Math2.MaxInt(1, load + 1 - eco.FamilySpanOfControl), eco.FamilySpanOfControl);
+                if (nextLoss > eco.AgencyLossCap) nextLoss = eco.AgencyLossCap;
+            }
             for (int c = 0; c < s.CityCount; c++)
                 for (int t = 0; t < data.BuildingTypes.Count; t++)
                 {
@@ -53,6 +63,8 @@ internal static class AiSystem
                     if (bt.BuildCostFarthings + bt.BuildCostFarthings / 4 > f.Cash) continue;
                     var o = Evaluate(data, s, c, t);
                     if (o is null) continue;
+                    if (nextManaged)
+                        o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - eco.ManagerSalaryPerMonthFarthings - nextLoss.MulRound(Math2.MaxLong(0, o.Value.Revenue)) };
                     long annualPermille = o.Value.MonthlyProfit * 12 * 1000 / bt.BuildCostFarthings;
                     if (annualPermille < data.Scenario.AiMinAnnualReturn.MulRound(1000)) continue;
                     long owned = s.Buildings.Count(b => b.Firm == f.Index && b.City == c && b.Type == t);
@@ -100,7 +112,7 @@ internal static class AiSystem
         }
     }
 
-    private readonly record struct Option(int City, int Type, int SellCity, long MonthlyProfit, long ReturnPermille = 0, long UpgradeId = 0);
+    private readonly record struct Option(int City, int Type, int SellCity, long MonthlyProfit, long ReturnPermille = 0, long UpgradeId = 0, long Revenue = 0);
 
     /// <summary>
     /// Monthly profit of one new building at city c, including the price impact of buying a full month's inputs
@@ -123,8 +135,7 @@ internal static class AiSystem
         int bestCity = -1;
         for (int d = 0; d < s.CityCount; d++)
         {
-            var path = data.Paths[c, d];
-            if (!path.Reachable) continue;
+            if (!Transport.Path(data, s, c, d, r.Outputs[0].Good).Reachable) continue;
             long revenue = 0;
             bool ok = true;
             foreach (var o in r.Outputs)
@@ -132,13 +143,13 @@ internal static class AiSystem
                 if (!data.Cities[d].HasMarket[o.Good]) { ok = false; break; }
                 long q = cap * o.Quantity;
                 revenue += Markets.SaleRevenue(data, s, d, o.Good, q);
-                if (d != c) revenue -= (data.Goods[o.Good].WeightTonnes * q).MulRound(path.CostFarthingsPerTonne);
+                if (d != c) revenue -= (data.Goods[o.Good].WeightTonnes * q).MulRound(Transport.Path(data, s, c, d, o.Good).CostFarthingsPerTonne);
             }
             if (!ok) continue;
             if (d != c) revenue -= revenue / 20; // prefer local sales unless shipping clearly pays (risk, capital in transit)
             if (revenue > bestRevenue) { bestRevenue = revenue; bestCity = d; }
         }
         if (bestCity < 0) return null;
-        return new Option(c, t, bestCity, bestRevenue - cost);
+        return new Option(c, t, bestCity, bestRevenue - cost, Revenue: bestRevenue);
     }
 }
