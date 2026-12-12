@@ -35,13 +35,13 @@ public class FirmTests
         var mill = sim.Data.BuildingTypes[sim.Data.BuildingTypeIndex("spinning_mill")];
         sim.Enqueue(new BuildCommand(0, P, "manchester", "spinning_mill"));
         sim.Enqueue(new BuildCommand(0, P, "london", "iron_mine")); // London has no ironstone
-        sim.Step();
+        sim.StepMonth(); // the ledger closes at month end
         var snap = sim.Snapshot();
         Assert.Single(snap.Buildings, b => b.Firm == P && b.Type == "spinning_mill");
         Assert.DoesNotContain(snap.Buildings, b => b.Firm == P && b.Type == "iron_mine");
         Assert.Contains(snap.Events, e => e.Firm == P && e.Message.StartsWith("Cannot do that"));
         Assert.True(Player(sim).Investment == mill.BuildCostFarthings);
-        Assert.True(Player(sim).Cash < cash0 - mill.BuildCostFarthings + 1);
+        Assert.Equal(cash0 - mill.BuildCostFarthings + Player(sim).LastMonthProfit, Player(sim).Cash);
     }
 
     [Fact]
@@ -60,13 +60,13 @@ public class FirmTests
         var sim = NewSim();
         long quoteBuy = sim.QuoteBuy("manchester", "cotton_yarn", 2000);
         sim.Enqueue(new BuyCommand(0, P, "manchester", "cotton_yarn", 2000));
-        sim.Step();
+        sim.StepMonth();
         var p = Player(sim);
         Assert.Equal(2000, p.Inventory.Single(i => i.City == "manchester" && i.Good == "cotton_yarn").Quantity);
         Assert.Equal(quoteBuy, p.Purchases);
         long quoteSell = sim.QuoteSell("manchester", "cotton_yarn", 2000);
-        sim.Enqueue(new SellCommand(1, P, "manchester", "cotton_yarn", 2000));
-        sim.Step();
+        sim.Enqueue(new SellCommand(sim.Tick, P, "manchester", "cotton_yarn", 2000));
+        sim.StepMonth();
         Assert.DoesNotContain(Player(sim).Inventory, i => i.Good == "cotton_yarn");
         Assert.Equal(quoteSell, Player(sim).Sales);
         Assert.True(quoteSell < quoteBuy * 2); // no money machine
@@ -77,12 +77,12 @@ public class FirmTests
     {
         var sim = NewSim();
         sim.Enqueue(new CreateRouteCommand(0, P, "manchester", "london", "cotton_cloth", 500, BuyAtOrigin: true, SellAtDestination: true));
-        sim.Step();
+        sim.StepMonth();
         var snap = sim.Snapshot();
         var route = snap.Routes.Single(r => r.Firm == P);
         Assert.Equal(500, route.ShippedLastMonth);
         Assert.Contains(snap.Shipments, sh => sh.Firm == P && sh.To == "london");
-        sim.RunTicks(route.LagMonths);
+        sim.RunTicks(route.LagMonths * Simulation.TicksPerMonth);
         Assert.True(Player(sim).Sales > 0 || sim.Snapshot().Firms.First(f => f.IsPlayer).Sales >= 0);
         Assert.DoesNotContain(sim.Snapshot().Player!.Inventory, i => i.City == "london" && i.Good == "cotton_cloth");
     }
@@ -92,7 +92,7 @@ public class FirmTests
     {
         var sim = NewSim();
         sim.Enqueue(new BuildCommand(0, P, "manchester", "weaving_shed"));
-        sim.RunTicks(3);
+        sim.RunTicks(3 * Simulation.TicksPerMonth);
         var b = sim.Snapshot().Buildings.Single(x => x.Firm == P);
         Assert.True(b.CapacityPerMonth > 0);
         Assert.True(b.BatchesLastMonth > 0 || b.Status == "Unprofitable", $"status {b.Status}");
@@ -122,7 +122,7 @@ public class FirmTests
         sim.Enqueue(new BuildCommand(0, P, "birmingham", "farm"));
         sim.Enqueue(new BuyCommand(0, P, "london", "cutlery", 100_000));
         for (int i = 0; i < 4; i++) sim.Enqueue(new CreateRouteCommand(0, P, "london", "liverpool", "grain", 50_000, true, false));
-        sim.RunTicks(60);
+        sim.RunTicks(60 * Simulation.TicksPerMonth);
         var p = Player(sim);
         Assert.True(p.Bankrupt || p.Cash >= 0);
         if (p.Bankrupt) Assert.Empty(sim.Snapshot().Buildings.Where(b => b.Firm == P));
@@ -154,8 +154,8 @@ public class FirmTests
     {
         var a = new Simulation(GameData.LoadEmbedded(), 3);
         var b = new Simulation(TestData.Load(), 3);
-        a.RunTicks(24);
-        b.RunTicks(24);
+        a.RunTicks(24 * Simulation.TicksPerMonth);
+        b.RunTicks(24 * Simulation.TicksPerMonth);
         Assert.Equal(a.StateHash(), b.StateHash());
     }
 
@@ -191,15 +191,15 @@ public class MarketIntegrityTests
     public void SplitOrders_CostExactlyTheSameAsOneLump(string city, string good)
     {
         var sim = new Simulation(TestData.Load(), 42, "merchant");
-        sim.RunTicks(24);
+        sim.RunTicks(24 * Simulation.TicksPerMonth);
         long stock = sim.Snapshot().Cities.Single(c => c.Id == city).Markets.Single(m => m.Good == good).Stock;
         long q = stock / 2;
         while (sim.QuoteBuy(city, good, q) > sim.Snapshot().Player!.Cash) q /= 2; // stay within cash, so no order is trimmed
         var lump = sim.Clone();
-        lump.Execute(new Commands.BuyCommand(24, P, city, good, q));
+        lump.Execute(new Commands.BuyCommand(sim.Tick, P, city, good, q));
         var split = sim.Clone();
-        for (int i = 0; i < 50; i++) split.Execute(new Commands.BuyCommand(24, P, city, good, q / 50));
-        split.Execute(new Commands.BuyCommand(24, P, city, good, q - q / 50 * 50));
+        for (int i = 0; i < 50; i++) split.Execute(new Commands.BuyCommand(sim.Tick, P, city, good, q / 50));
+        split.Execute(new Commands.BuyCommand(sim.Tick, P, city, good, q - q / 50 * 50));
         Assert.Equal(lump.Snapshot().Player!.Cash, split.Snapshot().Player!.Cash);
     }
 
@@ -207,7 +207,7 @@ public class MarketIntegrityTests
     public void BuyingThenSellingSameQuantity_NeverProfits()
     {
         var sim = new Simulation(TestData.Load(), 42, "merchant");
-        sim.RunTicks(24);
+        sim.RunTicks(24 * Simulation.TicksPerMonth);
         var snap = sim.Snapshot();
         foreach (var c in snap.Cities)
             foreach (var m in c.Markets.Where(m => m.HasMarket && m.Stock > 10))
@@ -215,9 +215,9 @@ public class MarketIntegrityTests
                 var fork = sim.Clone();
                 long cash0 = fork.Snapshot().Player!.Cash;
                 long q = m.Stock / 2;
-                for (int i = 0; i < 20; i++) fork.Execute(new Commands.BuyCommand(24, P, c.Id, m.Good, q / 20));
+                for (int i = 0; i < 20; i++) fork.Execute(new Commands.BuyCommand(sim.Tick, P, c.Id, m.Good, q / 20));
                 long bought = fork.Snapshot().Player!.Inventory.Where(x => x.City == c.Id && x.Good == m.Good).Sum(x => x.Quantity);
-                fork.Execute(new Commands.SellCommand(24, P, c.Id, m.Good, bought));
+                fork.Execute(new Commands.SellCommand(sim.Tick, P, c.Id, m.Good, bought));
                 Assert.True(fork.Snapshot().Player!.Cash <= cash0, $"{c.Id}/{m.Good}: round trip made money");
             }
     }
@@ -226,7 +226,7 @@ public class MarketIntegrityTests
     public void ExternalFirms_AreNotDrivenByAi()
     {
         var sim = new Simulation(TestData.Load(), 1, "merchant", externalFirms: new[] { "bot_a", "bot_b" });
-        sim.RunTicks(60);
+        sim.RunTicks(60 * Simulation.TicksPerMonth);
         var snap = sim.Snapshot();
         foreach (var id in new[] { "bot_a", "bot_b" })
         {
@@ -236,5 +236,18 @@ public class MarketIntegrityTests
             Assert.Empty(snap.Buildings.Where(b => b.Firm == id));
         }
         Assert.Contains(snap.Firms, f => f.IsAi);
+    }
+
+    [Fact]
+    public void MarketTrades_PayFees_ThatOwnSupplyAvoids()
+    {
+        // Integration wedge (ADR-004): buying on the market costs a fee on top of the spread; it is reported.
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        sim.Enqueue(new Commands.BuyCommand(0, P, "manchester", "coal", 500));
+        sim.StepMonth();
+        var p = sim.Snapshot().Player!;
+        double fee = (double)sim.Data.Economy.MarketFeeShare.ToDecimal();
+        Assert.True(p.MarketFees > 0);
+        Assert.InRange(p.MarketFees, (long)(p.Purchases * fee * 0.9), (long)(p.Purchases * fee * 1.01) + 1);
     }
 }

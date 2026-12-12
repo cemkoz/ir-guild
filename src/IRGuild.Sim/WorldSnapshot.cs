@@ -1,4 +1,5 @@
 using IRGuild.Sim.Data;
+using IRGuild.Sim.Numerics;
 using IRGuild.Sim.Systems;
 using IRGuild.Sim.World;
 
@@ -6,14 +7,15 @@ namespace IRGuild.Sim;
 
 /// <summary>Immutable read model for clients. A copy, so clients can hold it across ticks. Entities are referenced by string id.</summary>
 public sealed record WorldSnapshot(
-    long Tick, int Year, int Month,
+    long Tick, int Year, int Month, int Day,
     IReadOnlyList<CitySnapshot> Cities,
     long PriceClampHits, long UnmetDemandUnits, int ShipmentsInTransit,
     IReadOnlyList<FirmSnapshot> Firms,
     IReadOnlyList<BuildingSnapshot> Buildings,
     IReadOnlyList<RouteSnapshot> Routes,
     IReadOnlyList<ShipmentSnapshot> Shipments,
-    IReadOnlyList<EventSnapshot> Events)
+    IReadOnlyList<EventSnapshot> Events,
+    IReadOnlyList<TrendSnapshot> Trends)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -57,7 +59,7 @@ public sealed record WorldSnapshot(
             return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, f.IsAi, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
-                f.LastMonth.Investment, inv);
+                f.LastMonth.Investment, inv, f.LastMonth.MarketFees);
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -82,10 +84,23 @@ public sealed record WorldSnapshot(
 
         var events = s.Events.Select(e => new EventSnapshot(e.Tick, e.Firm < 0 ? null : FirmId(e.Firm), e.Message)).ToList();
 
-        return new WorldSnapshot(s.Tick, s.Year(data), s.Month, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
-            firms, buildings, routes, shipments, events);
+        int year = s.Year(data);
+        long Permille(Fixed x) => x.MulRound(1000);
+        var trends = data.Trends.Select(t => new TrendSnapshot(t.Id, t.Name, data.Goods[t.Good].Id, t.IsSupply ? "supply" : "demand",
+            t.StartYear, t.EndYear, Permille(t.MeanAnnualGrowth), Permille(t.AnnualSd), t.AnnouncedYear, year >= t.AnnouncedYear,
+            year >= t.StartYear && year <= t.EndYear, Permille(t.IsSupply ? s.SupplyTrend[t.Good] : s.DemandTrend[t.Good]),
+            Permille(s.TrendRate[t.Index]), t.Notes)).ToList();
+        return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
+            firms, buildings, routes, shipments, events, trends);
     }
 }
+
+/// <summary>
+/// A secular trend (ADR-004). Rates are per mille per year; Level is the good's cumulative supply or demand
+/// multiplier (all its trends of that kind) ×1000. Clients should only show trends with Announced = true.
+/// </summary>
+public sealed record TrendSnapshot(string Id, string Name, string Good, string Kind, int StartYear, int EndYear,
+    long MeanPermille, long SdPermille, int AnnouncedYear, bool Announced, bool Active, long LevelPermille, long ThisYearPermille, string Notes);
 
 public sealed record CitySnapshot(string Id, string Name, long Population, IReadOnlyList<MarketSnapshot> Markets,
     IReadOnlyList<PlotSnapshot> Plots);
@@ -96,7 +111,7 @@ public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
-    IReadOnlyList<InventorySnapshot> Inventory);
+    IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
     string Plot);

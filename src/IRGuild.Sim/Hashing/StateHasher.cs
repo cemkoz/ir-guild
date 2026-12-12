@@ -25,6 +25,10 @@ public static class StateHasher
         foreach (var x in s.Stock) W(x);
         foreach (var x in s.PriceFarthings) W(x);
         foreach (var x in s.SupplyShock) W(x.Raw);
+        foreach (var x in s.SupplyTrend) W(x.Raw);
+        foreach (var x in s.DemandTrend) W(x.Raw);
+        foreach (var x in s.TrendRate) W(x.Raw);
+        foreach (var r in s.TrendRng) U(r.State);
         W(s.InTransit.Count);
         foreach (var sh in s.InTransit)
         {
@@ -36,7 +40,7 @@ public static class StateHasher
         {
             U(Fnv1a.Hash64(f.Id)); W(f.IsAi ? 1 : 0); W(f.Cash); W(f.Bankrupt ? 1 : 0); W(f.MonthsInDebt); W(f.LastMonthProfit);
             W(f.SalesThisMonth); W(f.PurchasesThisMonth); W(f.WagesThisMonth); W(f.ProductionCostsThisMonth);
-            W(f.CarriageThisMonth); W(f.InvestmentThisMonth);
+            W(f.CarriageThisMonth); W(f.InvestmentThisMonth); W(f.MarketFeesThisMonth); W(f.LastMonth.MarketFees);
             W(f.LastMonth.Sales); W(f.LastMonth.Purchases); W(f.LastMonth.Wages); W(f.LastMonth.ProductionCosts);
             W(f.LastMonth.Carriage); W(f.LastMonth.Investment);
             foreach (var x in f.Inventory) W(x);
@@ -46,13 +50,13 @@ public static class StateHasher
         {
             W(b.Id); W(b.Firm); W(b.City); W(b.Type); W(b.Plot); W(b.Level); W(b.BuiltTick);
             W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0);
-            W(b.BatchesLastMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
+            W(b.BatchesLastMonth); W(b.BatchesThisMonth); W(b.ProfitThisMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
         }
         W(s.Routes.Count);
         foreach (var r in s.Routes)
         {
             W(r.Id); W(r.Firm); W(r.From); W(r.To); W(r.Good); W(r.QuantityPerMonth);
-            W(r.BuyAtOrigin ? 1 : 0); W(r.SellAtDestination ? 1 : 0); W(r.ShippedLastMonth);
+            W(r.BuyAtOrigin ? 1 : 0); W(r.SellAtDestination ? 1 : 0); W(r.ShippedLastMonth); W(r.ShippedThisMonth);
         }
         W(s.Events.Count);
         foreach (var e in s.Events) { W(e.Tick); W(e.Firm); U(Fnv1a.Hash64(e.Message)); }

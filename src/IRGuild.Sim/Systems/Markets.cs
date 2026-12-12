@@ -70,18 +70,29 @@ internal static class Markets
 
     private static Fixed eta(Economy eco) => eco.PriceFlexibility;
 
-    // Ask/bid curves: the integral scaled by (1 ± spread/2), rounded as a function of S, so that order
-    // splitting still telescopes exactly (no rounding leak either way).
+    // Ask/bid curves: the integral scaled by (1 ± (spread/2 + market fee)), rounded as a function of S, so that
+    // order splitting still telescopes exactly (no rounding leak either way). The fee (brokerage, search, carting;
+    // ADR-004) is what a firm saves by feeding its works from its own production instead of the market.
+    private static Fixed Wedge(Economy e) => e.BidAskSpread * Fixed.Half + e.MarketFeeShare;
+
     private static long Ask(GameData d, WorldState s, int c, int g, long stock)
     {
         long f = Integral(d, s, c, g, stock);
-        return f + (d.Economy.BidAskSpread * Fixed.Half).MulRound(f);
+        return f + Wedge(d.Economy).MulRound(f);
     }
 
     private static long Bid(GameData d, WorldState s, int c, int g, long stock)
     {
         long f = Integral(d, s, c, g, stock);
-        return f - (d.Economy.BidAskSpread * Fixed.Half).MulRound(f);
+        return f - Wedge(d.Economy).MulRound(f);
+    }
+
+    /// <summary>The market-fee part of a purchase cost or sale revenue (for the accounts; already inside the amount).</summary>
+    private static long FeeIn(Economy e, long amount, bool purchase)
+    {
+        if (e.MarketFeeShare <= Fixed.Zero || amount <= 0) return 0;
+        Fixed factor = purchase ? Fixed.One + Wedge(e) : Fixed.One - Wedge(e);
+        return (e.MarketFeeShare / factor).MulRound(amount);
     }
 
     /// <summary>Total cost of buying qty now: ∫ p dS over the stock removed, plus half the bid-ask spread.</summary>
@@ -117,6 +128,7 @@ internal static class Markets
         f.Inventory[ix] += qty;
         f.Cash -= cost;
         f.PurchasesThisMonth += cost;
+        f.MarketFeesThisMonth += FeeIn(data.Economy, cost, purchase: true);
         return (qty, cost);
     }
 
@@ -132,6 +144,7 @@ internal static class Markets
         f.Inventory[ix] -= qty;
         f.Cash += revenue;
         f.SalesThisMonth += revenue;
+        f.MarketFeesThisMonth += FeeIn(data.Economy, revenue, purchase: false);
         return (qty, revenue);
     }
 
