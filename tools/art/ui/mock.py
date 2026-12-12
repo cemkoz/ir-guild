@@ -375,8 +375,9 @@ def cityview():
     return page('IR Guild city view mock v2', body, css), have
 
 
-open(os.path.join(R, '_mock_hud.html'), 'w').write(hud())
-open(os.path.join(R, '_mock_ledger_screen.html'), 'w').write(ledger())
-html, have = cityview()
-open(os.path.join(R, '_mock_city_view.html'), 'w').write(html)
-print('mocks written; plan.svg present:', have)
+if __name__ == '__main__':
+    open(os.path.join(R, '_mock_hud.html'), 'w').write(hud())
+    open(os.path.join(R, '_mock_ledger_screen.html'), 'w').write(ledger())
+    html, have = cityview()
+    open(os.path.join(R, '_mock_city_view.html'), 'w').write(html)
+    print('mocks written; plan.svg present:', have)
