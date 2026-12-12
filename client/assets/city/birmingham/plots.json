@@ -1,0 +1,615 @@
+{
+ "city": "birmingham",
+ "width": 2400,
+ "height": 1600,
+ "plots": [
+  {
+   "id": "fx_church",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1160.0,
+     1055.0
+    ],
+    [
+     1304.0,
+     1055.0
+    ],
+    [
+     1304.0,
+     1115.0
+    ],
+    [
+     1160.0,
+     1115.0
+    ]
+   ],
+   "anchor": [
+    1232,
+    1109.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/church",
+   "draw_scale": 2.137,
+   "notes": "St Martin's, by the Bull Ring."
+  },
+  {
+   "id": "fx_market_hall",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1229.0,
+     907.0
+    ],
+    [
+     1341.0,
+     907.0
+    ],
+    [
+     1341.0,
+     963.0
+    ],
+    [
+     1229.0,
+     963.0
+    ]
+   ],
+   "anchor": [
+    1285,
+    957.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/market_hall",
+   "draw_scale": 1.662,
+   "notes": "The Bull Ring market."
+  },
+  {
+   "id": "fx_chapel",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1444.0,
+     612.0
+    ],
+    [
+     1556.0,
+     612.0
+    ],
+    [
+     1556.0,
+     668.0
+    ],
+    [
+     1444.0,
+     668.0
+    ]
+   ],
+   "anchor": [
+    1500,
+    662.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/chapel",
+   "draw_scale": 1.662,
+   "notes": "Meeting house."
+  },
+  {
+   "id": "canal_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     744.0,
+     640.0
+    ],
+    [
+     856.0,
+     640.0
+    ],
+    [
+     856.0,
+     696.0
+    ],
+    [
+     744.0,
+     696.0
+    ]
+   ],
+   "anchor": [
+    800,
+    690.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "existing",
+   "building": "warehouse",
+   "draw_scale": 0.875,
+   "notes": "Wharf warehouse between the basin arms."
+  },
+  {
+   "id": "canal_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     764.0,
+     512.0
+    ],
+    [
+     876.0,
+     512.0
+    ],
+    [
+     876.0,
+     568.0
+    ],
+    [
+     764.0,
+     568.0
+    ]
+   ],
+   "anchor": [
+    820,
+    562.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "North quay of the basin."
+  },
+  {
+   "id": "canal_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     508.0,
+     660.0
+    ],
+    [
+     652.0,
+     660.0
+    ],
+    [
+     652.0,
+     720.0
+    ],
+    [
+     508.0,
+     720.0
+    ]
+   ],
+   "anchor": [
+    580,
+    714.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Canal bank, west of the basin."
+  },
+  {
+   "id": "street_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     1344.0,
+     472.0
+    ],
+    [
+     1456.0,
+     472.0
+    ],
+    [
+     1456.0,
+     528.0
+    ],
+    [
+     1344.0,
+     528.0
+    ]
+   ],
+   "anchor": [
+    1400,
+    522.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Bull Street workshop plot."
+  },
+  {
+   "id": "street_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     1064.0,
+     612.0
+    ],
+    [
+     1176.0,
+     612.0
+    ],
+    [
+     1176.0,
+     668.0
+    ],
+    [
+     1064.0,
+     668.0
+    ]
+   ],
+   "anchor": [
+    1120,
+    662.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Back of Snow Hill."
+  },
+  {
+   "id": "street_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     1524.0,
+     872.0
+    ],
+    [
+     1636.0,
+     872.0
+    ],
+    [
+     1636.0,
+     928.0
+    ],
+    [
+     1524.0,
+     928.0
+    ]
+   ],
+   "anchor": [
+    1580,
+    922.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Dale End frontage."
+  },
+  {
+   "id": "street_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     994.0,
+     922.0
+    ],
+    [
+     1106.0,
+     922.0
+    ],
+    [
+     1106.0,
+     978.0
+    ],
+    [
+     994.0,
+     978.0
+    ]
+   ],
+   "anchor": [
+    1050,
+    972.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Edgbaston Street yard."
+  },
+  {
+   "id": "street_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     324.0,
+     612.0
+    ],
+    [
+     436.0,
+     612.0
+    ],
+    [
+     436.0,
+     668.0
+    ],
+    [
+     324.0,
+     668.0
+    ]
+   ],
+   "anchor": [
+    380,
+    662.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Workshop row, west of the basin."
+  },
+  {
+   "id": "street_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     1444.0,
+     1162.0
+    ],
+    [
+     1556.0,
+     1162.0
+    ],
+    [
+     1556.0,
+     1218.0
+    ],
+    [
+     1444.0,
+     1218.0
+    ]
+   ],
+   "anchor": [
+    1500,
+    1212.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "counting_house",
+   "draw_scale": 0.875,
+   "notes": "Merchant's counting house, Digbeth."
+  },
+  {
+   "id": "street_7",
+   "kind": "plot",
+   "polygon": [
+    [
+     584.0,
+     832.0
+    ],
+    [
+     696.0,
+     832.0
+    ],
+    [
+     696.0,
+     888.0
+    ],
+    [
+     584.0,
+     888.0
+    ]
+   ],
+   "anchor": [
+    640,
+    882.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Workshop yard off New Street."
+  },
+  {
+   "id": "street_8",
+   "kind": "plot",
+   "polygon": [
+    [
+     1744.0,
+     812.0
+    ],
+    [
+     1856.0,
+     812.0
+    ],
+    [
+     1856.0,
+     868.0
+    ],
+    [
+     1744.0,
+     868.0
+    ]
+   ],
+   "anchor": [
+    1800,
+    862.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "unavailable",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Lord of the manor's land."
+  },
+  {
+   "id": "rea_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     1418.0,
+     1270.0
+    ],
+    [
+     1562.0,
+     1270.0
+    ],
+    [
+     1562.0,
+     1330.0
+    ],
+    [
+     1418.0,
+     1330.0
+    ]
+   ],
+   "anchor": [
+    1490,
+    1324.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Rea brook, a small wheel at best."
+  },
+  {
+   "id": "edge_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     1928.0,
+     330.0
+    ],
+    [
+     2072.0,
+     330.0
+    ],
+    [
+     2072.0,
+     390.0
+    ],
+    [
+     1928.0,
+     390.0
+    ]
+   ],
+   "anchor": [
+    2000,
+    384.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Fields off Bull Street."
+  },
+  {
+   "id": "edge_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     688.0,
+     1150.0
+    ],
+    [
+     832.0,
+     1150.0
+    ],
+    [
+     832.0,
+     1210.0
+    ],
+    [
+     688.0,
+     1210.0
+    ]
+   ],
+   "anchor": [
+    760,
+    1204.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Fields beyond Edgbaston Street."
+  },
+  {
+   "id": "edge_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     228.0,
+     270.0
+    ],
+    [
+     372.0,
+     270.0
+    ],
+    [
+     372.0,
+     330.0
+    ],
+    [
+     228.0,
+     330.0
+    ]
+   ],
+   "anchor": [
+    300,
+    324.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Heath near the canal."
+  }
+ ],
+ "props": [
+  {
+   "asset": "filler/cart",
+   "x": 1180,
+   "y": 900,
+   "s": 1.1
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 1215,
+   "y": 972,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 1355,
+   "y": 972,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1170,
+   "y": 1118,
+   "s": 1.1
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1300,
+   "y": 1120,
+   "s": 1.0
+  }
+ ]
+}
