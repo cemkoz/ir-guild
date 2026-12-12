@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/history/technologies.schema.json",
+  "title": "IR Guild historical atlas: technologies (see docs/plan/handoff/gemini/schemas.md)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "name": {
+        "type": "string"
+      },
+      "inventor": {
+        "type": "string"
+      },
+      "invention_year": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "patent": {
+        "type": "object"
+      },
+      "first_commercial_use": {
+        "type": "object"
+      },
+      "diffusion": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "replaces": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "requires": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "productivity_gain": {
+        "type": "object"
+      },
+      "debates": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 3
+        },
+        "minItems": 1
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "invention_year",
+      "sources"
+    ],
+    "additionalProperties": false
+  }
+}

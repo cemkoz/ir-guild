@@ -1,0 +1,106 @@
+[
+  {
+    "id": "smelt_pig_iron",
+    "name": "Coke blast furnace",
+    "inputs": [
+      {
+        "good": "iron_ore",
+        "quantity": 3
+      },
+      {
+        "good": "coal",
+        "quantity": 4
+      }
+    ],
+    "outputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 1
+      }
+    ],
+    "conversionCostFarthings": 1500,
+    "calibration": "placeholder-phase0",
+    "notes": "Coal-to-iron ratio is a placeholder; Gemini T2/T3 to source."
+  },
+  {
+    "id": "forge_hardware",
+    "name": "Hardware workshop",
+    "inputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 1
+      },
+      {
+        "good": "coal",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "good": "hardware",
+        "quantity": 15
+      }
+    ],
+    "conversionCostFarthings": 1500,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "forge_cutlery",
+    "name": "Cutlers' workshop",
+    "inputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 1
+      },
+      {
+        "good": "coal",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "good": "cutlery",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 1500,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "spin_yarn",
+    "name": "Spinning (jenny / water frame)",
+    "inputs": [
+      {
+        "good": "raw_cotton",
+        "quantity": 12
+      }
+    ],
+    "outputs": [
+      {
+        "good": "cotton_yarn",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 500,
+    "calibration": "placeholder-phase0",
+    "notes": "~17% waste is a placeholder."
+  },
+  {
+    "id": "weave_cloth",
+    "name": "Handloom weaving",
+    "inputs": [
+      {
+        "good": "cotton_yarn",
+        "quantity": 10
+      }
+    ],
+    "outputs": [
+      {
+        "good": "cotton_cloth",
+        "quantity": 40
+      }
+    ],
+    "conversionCostFarthings": 300,
+    "calibration": "placeholder-phase0"
+  }
+]

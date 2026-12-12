@@ -1,0 +1,106 @@
+[
+  {
+    "id": "grain",
+    "name": "Wheat",
+    "category": "food",
+    "unit": "quarter",
+    "weightKgPerUnit": 218,
+    "basePriceFarthings": 2160,
+    "householdDemandPer1000PerMonth": 83,
+    "demandElasticity": 0.3,
+    "calibration": "placeholder-phase0",
+    "notes": "1 quarter = 8 bushels ≈ 480 lb. Order-of-magnitude 1770s price; Gemini T2 will supply the series."
+  },
+  {
+    "id": "coal",
+    "name": "Coal",
+    "category": "raw_material",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 480,
+    "householdDemandPer1000PerMonth": 50,
+    "demandElasticity": 0.5,
+    "calibration": "placeholder-phase0",
+    "notes": "Domestic heating demand only; industrial use via recipes."
+  },
+  {
+    "id": "iron_ore",
+    "name": "Iron ore",
+    "category": "raw_material",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 240,
+    "householdDemandPer1000PerMonth": 0,
+    "demandElasticity": 0.0,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "pig_iron",
+    "name": "Pig iron",
+    "category": "intermediate",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 5760,
+    "householdDemandPer1000PerMonth": 0,
+    "demandElasticity": 0.0,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "hardware",
+    "name": "Hardware and 'toys' (buckles, buttons, nails)",
+    "category": "consumer",
+    "unit": "cwt",
+    "weightKgPerUnit": 50.8,
+    "basePriceFarthings": 700,
+    "householdDemandPer1000PerMonth": 3,
+    "demandElasticity": 1.0,
+    "calibration": "placeholder-phase0",
+    "notes": "Birmingham metal trades."
+  },
+  {
+    "id": "cutlery",
+    "name": "Cutlery and edge tools",
+    "category": "consumer",
+    "unit": "gross",
+    "weightKgPerUnit": 15,
+    "basePriceFarthings": 960,
+    "householdDemandPer1000PerMonth": 2,
+    "demandElasticity": 1.0,
+    "calibration": "placeholder-phase0",
+    "notes": "Sheffield trades."
+  },
+  {
+    "id": "raw_cotton",
+    "name": "Raw cotton",
+    "category": "raw_material",
+    "unit": "lb",
+    "weightKgPerUnit": 0.4536,
+    "basePriceFarthings": 48,
+    "householdDemandPer1000PerMonth": 0,
+    "demandElasticity": 0.0,
+    "calibration": "placeholder-phase0",
+    "notes": "Phase 1 adds an origin attribute (US South, West Indies, Brazil, India, Egypt)."
+  },
+  {
+    "id": "cotton_yarn",
+    "name": "Cotton yarn",
+    "category": "intermediate",
+    "unit": "lb",
+    "weightKgPerUnit": 0.4536,
+    "basePriceFarthings": 144,
+    "householdDemandPer1000PerMonth": 0,
+    "demandElasticity": 0.0,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "cotton_cloth",
+    "name": "Cotton cloth",
+    "category": "consumer",
+    "unit": "yard",
+    "weightKgPerUnit": 0.1,
+    "basePriceFarthings": 48,
+    "householdDemandPer1000PerMonth": 150,
+    "demandElasticity": 1.2,
+    "calibration": "placeholder-phase0"
+  }
+]

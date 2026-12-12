@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/game/links.schema.json",
+  "title": "IR Guild game data: links",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "from": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "to": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "mode": {
+        "enum": [
+          "road",
+          "river_canal",
+          "canal",
+          "coastal_sea",
+          "rail",
+          "ocean"
+        ]
+      },
+      "costFarthingsPerTonne": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "lagMonths": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 24
+      },
+      "capacityTonnesPerMonth": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "calibration": {
+        "type": "string",
+        "description": "Provenance of the numbers: 'placeholder-phase0', 'tuned', or 'historical:<data/history series id>'.",
+        "pattern": "^(placeholder-phase0|tuned|historical:.+)$"
+      }
+    },
+    "required": [
+      "from",
+      "to",
+      "mode",
+      "costFarthingsPerTonne",
+      "lagMonths",
+      "capacityTonnesPerMonth",
+      "calibration"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/game/recipes.schema.json",
+  "title": "IR Guild game data: recipes",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "name": {
+        "type": "string"
+      },
+      "inputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "good": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "good",
+            "quantity"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "good": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "good",
+            "quantity"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "conversionCostFarthings": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "calibration": {
+        "type": "string",
+        "description": "Provenance of the numbers: 'placeholder-phase0', 'tuned', or 'historical:<data/history series id>'.",
+        "pattern": "^(placeholder-phase0|tuned|historical:.+)$"
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "inputs",
+      "outputs",
+      "conversionCostFarthings",
+      "calibration"
+    ],
+    "additionalProperties": false
+  }
+}

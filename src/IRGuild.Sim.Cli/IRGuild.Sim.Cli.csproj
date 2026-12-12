@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>irguild-sim</AssemblyName>
+    <RootNamespace>IRGuild.Sim.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IRGuild.Sim\IRGuild.Sim.csproj" />
+  </ItemGroup>
+</Project>

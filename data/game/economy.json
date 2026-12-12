@@ -1,0 +1,9 @@
+{
+  "startYear": 1770,
+  "priceFlexibility": 0.6,
+  "priceFloorFactor": 0.1,
+  "priceCeilingFactor": 10,
+  "traderShareOfStockPerMonth": 0.5,
+  "minArbitrageMargin": 0.05,
+  "calibration": "placeholder-phase0"
+}
