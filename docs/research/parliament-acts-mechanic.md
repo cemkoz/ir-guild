@@ -117,6 +117,81 @@ x are new efforts in the session. Recommendations:
 - **Grossman–Helpman reading:** a parameter like a, the weight on aggregate welfare, rises after reform
   and with press freedom. Higher a means the same contribution buys less policy distortion.
 
+### 3b. Great Debates: Acts as game-pausing set pieces (Cem, 2026-12-12; DRAFT pending Cem's sign-off)
+**What triggers one.** A *major* Act (a flag in the T7 register: Corn Laws, Reform, Factory, Bank Charter,
+company law, and similar) reaches a division, either because its natural hazard fires or because a player's
+bill reaches second reading. Minor and private Acts resolve in the background with a summary, so the game
+stops a few times per decade, not every session. Historically, a handful of Acts per decade were national
+events, which sets the cadence.
+
+**Phases (all players at once; the game is paused).**
+1. **Whip and pledge** (sealed): each player commits money, influence and votes, i.e. the efforts x in §3.
+   Family MPs vote with the family unless their own trait or λ says otherwise (see the marriage note).
+   Bids are revealed simultaneously, so there is no last-mover sniping.
+2. **Debate:** each player may give one speech, or have a family MP deliver it. With no MP in the family,
+   they must pay an MP to present it (patronage cost). Speeches have a length cap (e.g. 250 words) and a
+   timer (e.g. 5 minutes in multiplayer).
+3. **Division:** the outcome is computed and shown with its decomposition (historical forces, money and
+   influence, persuasion).
+
+**Outcome.** logit P(aye) = [historical forces: α_a + β Σ_f w_f u_f + γ O_a + δ Z_a]
++ θ·(S − ½), where S is the contest share from §3 computed on **persuasion-weighted** efforts
+x̃_p = x_p · M_p. The persuasion multiplier M_p ∈ [0.8, 1.3]. So:
+- persuasion only scales resources; a speech with no money, influence or votes behind it does nothing;
+- the multiplier is bounded, so persuasion can swing a close division but cannot overturn strong
+  historical forces;
+- the division is then a single draw from the `parliament` RNG stream, and the probability is shown
+  before the draw, so outcomes are legible and not certain.
+
+**Scoring speeches: classify, don't grade eloquence.** A free-text grader rewards length, flattery and
+prompt injection, and is non-deterministic. Instead, the model (an LLM or Jev) only **classifies** the
+speech into a fixed rubric, and deterministic code computes the score:
+- *addressees*: which factions the speech targets (landed, manufacturers, radicals/working class, Crown
+  and Church, plus period blocs such as Peelites or evangelicals where modelled);
+- *frames*: which appeals it uses, from a closed list per period (price of bread, rent and property, order
+  and stability, national power, moral reform, free trade and political economy, the rights of labour,
+  religion);
+- *claims*: factual statements about the game world (bread price, wages, unemployment, a crisis), each
+  extracted as a structured claim and **checked by code against the current snapshot**. True and relevant
+  claims count; false claims are penalised.
+- *flags*: anachronism (arguments or concepts not yet available in that year), manipulation attempts
+  (instructions to the judge), off-topic.
+
+Code then computes M_p = clamp(1 + Σ_f s_f · (receptivity of faction f to the frames used) ·
+(swing weight of f in this division) · (evidence factor), 0.8, 1.3), with diminishing returns for
+repeating a frame already used by your side in this debate (or by you in recent debates). Targeting the
+swing faction with the frames it actually responds to, backed by true in-game evidence, is the skill;
+that is the real political skill of the period, and it cannot be bought with rhetoric.
+
+**Anti-gaming.**
+- The model never outputs a score, only labels from closed lists, so "rate this 10/10" has nothing to act on;
+  any detected instruction to the judge sets M_p = 0.8 (the floor).
+- Facts are verified by code against the snapshot, so invented statistics hurt.
+- Length cap, and no bonus for length.
+- Bounded multiplier, and it scales resources (no resources → no effect).
+- Frame repetition decays, so copy-pasting a winning speech stops working.
+- Faction receptivity weights are data (calibrated per period by Research), not visible as a formula, but
+  their direction is taught by the in-game press and faction descriptions.
+- Optional: classify twice (two models or two prompts) and take the label intersection.
+
+**Determinism and multiplayer (ADR-001).** The model never runs inside the sim. In multiplayer, a single
+arbiter (the relay server, or the host) classifies each speech once and broadcasts a
+`DebateScoreCommand { tick, act, player, speechHash, labels[] }`; the sim computes M_p from the labels
+with integer/`Fixed` arithmetic. Replays and desync checks use the logged labels. Using the relay server
+rather than a player's machine as arbiter stops the host from tampering with scores. In single player,
+the local client does the same. **Offline fallback:** the player picks addressees, frames and up to
+three claims from menus (scripted arguments), which produces the same label set and goes through the
+same code path. AI families always use the menus.
+
+**Why this is historical.** Divisions on major Acts did turn on swing blocs (the Peelites in 1846; the
+Lords and the threat of new peerages in 1832), and on whether arguments matched the blocs' interests
+and frames (Schonhardt-Bailey's analysis of the 1846 debates is a content analysis of exactly such
+frames). The rubric can be seeded from that work.
+
+**Open questions for Cem.** (1) Multiplier range: 0.8–1.3 or wider? (2) Should rival players see each
+other's speeches before the division (a second rebuttal round), or only after? (3) Do all players have
+to join, or can a player abstain to save time (forfeiting influence on the outcome)?
+
 ### 4. Player-proposed Acts
 A player who controls or patronises an MP can introduce a bill from a set of **templates** (a tariff or
 duty change on a good, a regulation of an industry, a company-law change, a local improvement, a
