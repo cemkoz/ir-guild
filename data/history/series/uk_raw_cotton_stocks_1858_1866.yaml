@@ -38,7 +38,7 @@ observations:
   value: 291536000
   value_normalised: 132238505
   type: estimate
-  confidence: medium
+  confidence: low
   source: Derived mass-balance from Mann (1860) Table 36 (1859 end stock 230,257,000 lb) + Board of Trade Statistical Abstract
     No. 22 Table 20 (1860 net imports 1,140,599,712 lb) - Ellison (1886) via Hanlon (2015) fig_7 (1860 consumption 1,079,321,000
     lb)
@@ -61,7 +61,7 @@ observations:
   value: 138645000
   value_normalised: 62888314
   type: estimate
-  confidence: medium
+  confidence: low
   source: Derived mass-balance anchored at Arnold (1864) p. 81 (1861 stock 279,207,000 lb) + Board of Trade Statistical Abstract
     No. 22 Table 20 (1862 net imports 309,258,768 lb) - Ellison (1886) via Hanlon (2015) fig_7 (1862 consumption 449,821,000
     lb)
@@ -74,7 +74,7 @@ observations:
   value: 90931000
   value_normalised: 41245608
   type: estimate
-  confidence: medium
+  confidence: low
   source: Derived mass-balance from 1862 implied stock + Board of Trade Statistical Abstract No. 22 Table 20 (1863 net imports
     428,731,632 lb) - Ellison (1886) via Hanlon (2015) fig_7 (1863 consumption 476,445,000 lb)
   notes: 'Accounting identity estimate: Stock(1862) + NetImports(1863) - Consumption(1863) = 90,931,400 lb (~227k 400-lb bales).
@@ -85,7 +85,7 @@ observations:
   value: 179135000
   value_normalised: 81254269
   type: estimate
-  confidence: medium
+  confidence: low
   source: Derived mass-balance from 1863 implied stock + Board of Trade Statistical Abstract No. 22 Table 20 (1864 net imports
     649,400,080 lb) - Ellison (1886) via Hanlon (2015) fig_7 (1864 consumption 561,196,000 lb)
   notes: 'Accounting identity estimate: Stock(1863) + NetImports(1864) - Consumption(1864) = 179,135,480 lb (~448k 400-lb

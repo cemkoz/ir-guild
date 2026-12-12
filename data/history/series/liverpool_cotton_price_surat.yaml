@@ -52,10 +52,13 @@ observations:
   value: 9.875
   value_normalised: 21.77
   type: observed
-  confidence: medium
+  confidence: low
   source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
-  notes: Annual average Liverpool price of East India Surat cotton (d/lb). Printed verbatim as 9 7/8d in Mann (1860) p. 95
-    (unusually close to US Uplands 9 1/2d; verify against Tooke if needed).
+  notes: 'Printed verbatim as 9 7/8d in Mann (1860) p. 95, which anomalously exceeds Mann US Uplands (9 1/2d) and is almost
+    certainly an 1860 typesetter error (e.g. inverted 6 7/8d or 7 7/8d). Independent primary cross-check: Thomas Tooke, A
+    History of Prices, Vol. II (1838), Appendix p. 402 ("Cotton Wool, Bengal and Surat") records 1821 quarterly ranges of
+    5d-8 1/2d, 5 1/4d-8d, 5 1/4d-7 1/2d, and 5 1/2d-8 1/4d (never exceeding 8 1/2d; quarterly midpoint mean 6.66d, upper-bound
+    mean 8.06d). Retained verbatim from Mann with confidence: low rather than silently altering the source table.'
 - year: 1822
   value: 6.875
   value_normalised: 15.16

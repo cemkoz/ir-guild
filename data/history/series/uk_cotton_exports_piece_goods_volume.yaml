@@ -11,7 +11,7 @@ observations:
   value: null
   value_normalised: null
   type: observed
-  confidence: high
+  confidence: low
   source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, pp. 179-180'
   notes: Official UK Board of Trade accounts did not tabulate annual piece-goods exports in yards prior to 1820 (declared
     values exist for 1815-1819 in uk_cotton_exports_piece_goods_value.yaml).
@@ -19,7 +19,7 @@ observations:
   value: null
   value_normalised: null
   type: observed
-  confidence: high
+  confidence: low
   source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, pp. 179-180'
   notes: Official UK Board of Trade accounts did not tabulate annual piece-goods exports in yards prior to 1820 (declared
     values exist for 1815-1819 in uk_cotton_exports_piece_goods_value.yaml).
@@ -27,7 +27,7 @@ observations:
   value: null
   value_normalised: null
   type: observed
-  confidence: high
+  confidence: low
   source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, pp. 179-180'
   notes: Official UK Board of Trade accounts did not tabulate annual piece-goods exports in yards prior to 1820 (declared
     values exist for 1815-1819 in uk_cotton_exports_piece_goods_value.yaml).
@@ -35,7 +35,7 @@ observations:
   value: null
   value_normalised: null
   type: observed
-  confidence: high
+  confidence: low
   source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, pp. 179-180'
   notes: Official UK Board of Trade accounts did not tabulate annual piece-goods exports in yards prior to 1820 (declared
     values exist for 1815-1819 in uk_cotton_exports_piece_goods_value.yaml).
@@ -43,7 +43,7 @@ observations:
   value: null
   value_normalised: null
   type: observed
-  confidence: high
+  confidence: low
   source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. II, Ch. II, pp. 179-180'
   notes: Official UK Board of Trade accounts did not tabulate annual piece-goods exports in yards prior to 1820 (declared
     values exist for 1815-1819 in uk_cotton_exports_piece_goods_value.yaml).

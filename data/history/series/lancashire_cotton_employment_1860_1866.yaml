@@ -17,7 +17,7 @@ observations:
   value: null
   value_normalised: null
   type: observed
-  confidence: high
+  confidence: low
   source: J.W. Maclure (Hon. Sec., Manchester Central Executive Relief Committee) returns, reproduced in W.O. Henderson, The
     Lancashire Cotton Famine 1861-1865 (Manchester University Press, 1934), Appendix, and John Watts, The Facts of the Cotton
     Famine (1866), pp. 227-229
@@ -534,7 +534,7 @@ observations:
   value: null
   value_normalised: null
   type: observed
-  confidence: high
+  confidence: low
   source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
     Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
     Relief Committee returns by Hon. Sec. J.W. Maclure)'
