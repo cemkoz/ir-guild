@@ -65,6 +65,99 @@
       },
       "notes": {
         "type": "string"
+      },
+      "family": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$",
+        "description": "Building/process family, e.g. spinning, weaving, ironmaking, power, mining, transport."
+      },
+      "building": {
+        "type": "string",
+        "description": "Historical building or plant type the method runs in, e.g. cotton spinning mill."
+      },
+      "kind": {
+        "enum": [
+          "upgrade",
+          "new_building"
+        ],
+        "description": "Whether adopting it historically meant re-equipping an existing building or building anew."
+      },
+      "era": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4
+      },
+      "method": {
+        "type": "object",
+        "description": "Historical input-output coefficients per unit of output for a typical installation (same conventions as recipes.yaml).",
+        "properties": {
+          "output": {
+            "type": "object"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "labour": {
+            "type": "object"
+          },
+          "energy": {
+            "type": "object",
+            "description": "source (manual|animal|water|steam|electric|...), coal_per_unit with unit, horsepower"
+          },
+          "capital": {
+            "type": "object",
+            "description": "cost_d, year, description of a typical installation"
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "type": {
+            "enum": [
+              "observed",
+              "estimate",
+              "interpolated"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "additionalProperties": false
+      },
+      "inputs_chain": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Goods the method needs, upstream (for supply-chain depth)."
+      },
+      "type": {
+        "enum": [
+          "observed",
+          "estimate",
+          "interpolated"
+        ]
+      },
+      "confidence": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
       }
     },
     "required": [

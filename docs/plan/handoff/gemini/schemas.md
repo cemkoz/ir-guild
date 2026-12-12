@@ -76,7 +76,27 @@ These are historical input-output coefficients. The game designers turn them int
   productivity_gain: {metric: "labour hours per lb yarn", before: ..., after: ..., source: "..."}
   debates: []
   sources: ["..."]
+  # Added 2026-12-12 for the game's technology lineages (optional, but fill them for every method in T3a):
+  family: spinning               # building/process family
+  building: "cotton spinning mill"
+  kind: new_building             # upgrade (re-equip an existing building) | new_building
+  era: 1                         # 1: 1770–1815, 2: 1815–1850, 3: 1850–1880, 4: 1880–1914
+  method:                        # coefficients per unit of output, typical installation
+    output: {good: cotton_yarn, quantity: 1, unit: lb}
+    inputs:
+      - {good: raw_cotton, quantity: 1.15, unit: lb}
+    labour: {hours: ..., skill: semi_skilled}
+    energy: {source: water, coal_per_unit: null, unit: "lb coal per lb yarn", horsepower: ...}
+    capital: {cost_d: ..., year: 1790, description: "mill of N spindles"}
+    year: 1790
+    type: estimate
+    confidence: medium
+    source: "..."
+  inputs_chain: [raw_cotton, water_power]
 ```
+Give one entry per **method** (a technique that can run in a building), linked by `replaces`, so that each
+family forms a lineage across the four eras. The game shows the change in labour, inputs, coal and capital
+against the method replaced, so those coefficients matter more than narrative.
 
 ## 5. Events: `events.yaml`
 ```yaml

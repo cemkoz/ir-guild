@@ -19,7 +19,7 @@ This is given to a separate model family **on purpose**. Two model families make
 Nine task packages, defined in [tasks.md](tasks.md):
 - **T1:** the Cotton and Civil War dossier with time series. This is the highest priority.
 - **T2:** Phase 1 economic base data: goods, production recipes, prices, wages and transport costs, 1770–1800.
-- **T3:** the technology and invention register, 1760–1914.
+- **T3:** the technology and invention register, 1760–1914. **T3a** (method lineages with coefficients for the core families, 1770–1850) comes immediately after T2.
 - **T4:** the Second Industrial Revolution and foreign competition, 1870–1914.
 - **T5** (added 2026-12-12, do alongside T2): city and town populations, 1770–1914.
 - **T6** (added 2026-12-12, after T2): secular supply and demand trends per good, 1770–1914.
