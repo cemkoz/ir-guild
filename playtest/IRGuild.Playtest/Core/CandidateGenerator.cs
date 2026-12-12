@@ -69,6 +69,16 @@ public sealed class CandidateGenerator
         return (best, bestRev);
     }
 
+    /// <summary>Whether two buildings can both find plots in one city (greedy on distinct free plots).</summary>
+    private static bool TwoFit(BotContext x, int c, BuildingType a, BuildingType b)
+    {
+        var free = x.Snap.Cities[c].Plots.Where(p => p.Building is null).Select(p => p.Kind).ToList();
+        int ia = free.FindIndex(a.FitsPlot);
+        if (ia < 0) return false;
+        free.RemoveAt(ia);
+        return free.Exists(b.FitsPlot);
+    }
+
     private static bool CanBuildAt(GameData d, int c, BuildingType bt) => bt.RequiresResource < 0 || d.Cities[c].HasResource[bt.RequiresResource];
 
     private static long Running(BuildingType bt, Recipe r, long levels = 1) =>
@@ -82,7 +92,7 @@ public sealed class CandidateGenerator
         for (int c = 0; c < d.Cities.Count; c++)
             foreach (var bt in d.BuildingTypes)
             {
-                if (!CanBuildAt(d, c, bt)) continue;
+                if (!CanBuildAt(d, c, bt) || x.FreePlots(c, bt) == 0) continue;
                 var r = d.Recipes[bt.Recipe];
                 var inCost = InputCost(x, c, r, bt.BatchesPerMonth);
                 if (inCost is null) continue;
@@ -100,7 +110,7 @@ public sealed class CandidateGenerator
                 }
                 long wc = WorkingCapitalMonths * (inCost.Value + Running(bt, r));
                 yield return new Plan($"build {bt.Id} in {d.Cities[c].Id}" + (outlet != c ? $", sell in {d.Cities[outlet].Id}" : ""),
-                    PlanKind.Build, cmds, fu, bt.BuildCostFarthings + wc, profit);
+                    PlanKind.Build, cmds, fu, bt.BuildCostFarthings + wc, profit) { Plots = new[] { (c, bt.Index) } };
             }
     }
 
@@ -155,12 +165,13 @@ public sealed class CandidateGenerator
                 int g = link.Good;
                 for (int c1 = 0; c1 < d.Cities.Count; c1++)
                 {
-                    if (!CanBuildAt(d, c1, up)) continue;
+                    if (!CanBuildAt(d, c1, up) || x.FreePlots(c1, up) == 0) continue;
                     var upIn = InputCost(x, c1, ru, up.BatchesPerMonth);
                     if (upIn is null) continue;
                     for (int c2 = 0; c2 < d.Cities.Count; c2++)
                     {
                         if (!CanBuildAt(d, c2, down) || (c1 != c2 && !d.Paths[c1, c2].Reachable)) continue;
+                        if (x.FreePlots(c2, down) == 0 || (c1 == c2 && !TwoFit(x, c1, up, down))) continue;
                         // Downstream levels to absorb upstream output (at least 1).
                         long supply = up.BatchesPerMonth * link.Quantity;
                         long downLevels = 1; // build one downstream works; the agent upgrades later if it pays
@@ -196,7 +207,8 @@ public sealed class CandidateGenerator
                         // Upgrades for extra downstream levels are issued as follow-up plans by the agent later.
                         yield return new Plan($"chain {up.Id}@{C1} -> {down.Id}@{C2} ({d.Goods[g].Id})" +
                             (outlet != c2 ? $", sell in {d.Cities[outlet].Id}" : ""),
-                            PlanKind.Chain, cmds, fu, up.BuildCostFarthings + down.BuildCostFarthings + wc, profit);
+                            PlanKind.Chain, cmds, fu, up.BuildCostFarthings + down.BuildCostFarthings + wc, profit)
+                            { Plots = new[] { (c1, up.Index), (c2, down.Index) } };
                     }
                 }
             }

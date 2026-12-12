@@ -16,6 +16,8 @@ public sealed record Plan(
     long Outlay,                 // cash committed now (capex, or working capital for routes)
     long EstMonthlyProfit)       // at current prices, own price impact included
 {
+    /// <summary>Plots this plan needs: (city index, building type index), one entry per new building.</summary>
+    public IReadOnlyList<(int City, int Type)> Plots { get; init; } = Array.Empty<(int, int)>();
     public double AnnualReturn => Outlay <= 0 ? (EstMonthlyProfit > 0 ? 10 : 0) : 12.0 * EstMonthlyProfit / Outlay;
     public static Plan Hold(long tick) => new("hold", PlanKind.Hold, Array.Empty<SimCommand>(), Array.Empty<FollowUp>(), 0, 0);
 }

@@ -52,6 +52,7 @@ public static class Budget
         long nw = Math.Max(1, x.NetWorth());
         long cash = x.Firm.Cash;
         var chosen = new List<Plan>();
+        var claimed = new List<(int City, int Type)>();
         int added = 0;
         foreach (var p in ranked)
         {
@@ -60,11 +61,29 @@ public static class Budget
             if (added >= persona.MaxNewPerReview) continue;
             if (!accept(p)) continue;
             if (cash - p.Outlay < persona.Reserve * nw) continue;
+            if (!PlotsFree(x, claimed, p.Plots)) continue;
+            claimed.AddRange(p.Plots);
             cash -= p.Outlay;
             chosen.Add(p);
             added++;
         }
         return chosen;
+    }
+
+    /// <summary>Plots for this plan still free after plans already chosen this review claimed theirs.</summary>
+    private static bool PlotsFree(BotContext x, List<(int City, int Type)> claimed, IReadOnlyList<(int City, int Type)> need)
+    {
+        foreach (var grp in claimed.Concat(need).GroupBy(t => t.City))
+        {
+            var free = x.Snap.Cities[grp.Key].Plots.Where(p => p.Building is null).Select(p => p.Kind).ToList();
+            foreach (var (_, type) in grp)
+            {
+                int i = free.FindIndex(x.Data.BuildingTypes[type].FitsPlot);
+                if (i < 0) return false;
+                free.RemoveAt(i);
+            }
+        }
+        return true;
     }
 }
 
