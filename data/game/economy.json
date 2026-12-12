@@ -10,5 +10,9 @@
   "bidAskSpread": 0.06,
   "marketDepthMultiplier": 8,
   "priceAdjustmentPerMonth": 0.35,
-  "marketFeeShare": 0.03
+  "marketFeeShare": 0.03,
+  "familySpanOfControl": 4,
+  "managerSalaryPerMonthFarthings": 2880,
+  "agencyLossPerSpan": 0.03,
+  "agencyLossCap": 0.25
 }

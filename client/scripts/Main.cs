@@ -539,6 +539,17 @@ public partial class Main : Control
         acc.AddChild(Ui.Label("Operating profit", 14));
         acc.AddChild(Ui.Label((p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit), 14, Ui.ProfitColor(p.LastMonthProfit)));
         _firmBody.AddChild(acc);
+        if (p.SpanOfControl > 0)
+        {
+            int hired = Math.Max(0, p.Establishments - p.SpanOfControl);
+            string mgmt = hired == 0
+                ? $"Family-run: {p.Establishments} of {p.SpanOfControl} works and routes the family can oversee itself."
+                : $"{hired} works or routes run by hired managers. They draw salaries and lose {p.AgencyLossPermille / 10.0:0.#}% of output; the loss grows as the firm grows.";
+            var ml = Ui.Label(mgmt, 13, hired == 0 ? UiTheme.InkSoft : UiTheme.Bad, true);
+            ml.TooltipText = "Span of control: a family oversees a few establishments itself. Beyond that, hired managers shirk and goods go astray. Family members with know-how will widen the span.";
+            ml.MouseFilter = Control.MouseFilterEnum.Pass;
+            _firmBody.AddChild(ml);
+        }
 
         _firmBody.AddChild(Ui.Rule());
         _firmBody.AddChild(Ui.Heading("Your works"));

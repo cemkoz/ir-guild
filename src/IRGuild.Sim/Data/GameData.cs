@@ -201,6 +201,10 @@ public sealed class GameData
         {
             PriceAdjustmentPerMonth = economy.PriceAdjustmentPerMonth is decimal a ? Fixed.FromDecimal(a) : Fixed.One,
             MarketFeeShare = Fixed.FromDecimal(economy.MarketFeeShare),
+            FamilySpanOfControl = economy.FamilySpanOfControl,
+            ManagerSalaryPerMonthFarthings = economy.ManagerSalaryPerMonthFarthings,
+            AgencyLossPerSpan = Fixed.FromDecimal(economy.AgencyLossPerSpan),
+            AgencyLossCap = Fixed.FromDecimal(economy.AgencyLossCap),
         };
         if (eco.PriceFlexibility == Fixed.One || eco.PriceFlexibility <= Fixed.Zero)
             throw new GameDataException("economy: priceFlexibility must be > 0 and ≠ 1 (the trade-cost integral divides by 1 − η).");
@@ -343,6 +347,13 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     public Fixed PriceAdjustmentPerMonth { get; init; } = Fixed.One;
     /// <summary>Fee on every market purchase and sale by a firm (brokerage, search, carting), on top of the spread.</summary>
     public Fixed MarketFeeShare { get; init; } = Fixed.Zero;
+    /// <summary>Works and routes a family runs itself (ADR-005). 0 disables management costs. Family managers will raise it.</summary>
+    public int FamilySpanOfControl { get; init; }
+    /// <summary>Salary of a hired manager (works) or agent (route), per establishment beyond the span.</summary>
+    public long ManagerSalaryPerMonthFarthings { get; init; }
+    /// <summary>Output lost at hired-managed establishments per span's worth of them (shirking, pilferage, slow decisions).</summary>
+    public Fixed AgencyLossPerSpan { get; init; } = Fixed.Zero;
+    public Fixed AgencyLossCap { get; init; } = Fixed.Zero;
 }
 
 public sealed class GameDataException(string message) : Exception(message);

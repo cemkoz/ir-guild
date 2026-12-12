@@ -1,0 +1,121 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+
+namespace IRGuild.Client;
+
+/// <summary>
+/// "Row, then folio" lists (docs/art/ui-disclosure-spec.md): every option is a row with a name, a one-line
+/// descriptor, 2–4 labelled figures and a verdict chip; clicking the row expands its folio in place. One folio
+/// is open per list; which one survives refreshes (keyed by list name).
+/// </summary>
+public static class Folio
+{
+    private static readonly Dictionary<string, string?> OpenRow = new();
+
+    public enum Verdict { Profitable, Marginal, LossMaking, Locked, Unavailable, Neutral }
+
+    public readonly record struct Figure(string Label, string Value, Color? Color = null, string? Tooltip = null);
+
+    public static void Open(string list, string? row) => OpenRow[list] = row;
+
+    /// <summary>Adds one row (and its folio, built lazily, if open) to <paramref name="parent"/>.</summary>
+    public static void AddRow(Container parent, string list, string id, Texture2D? icon, string name, string descriptor,
+        IReadOnlyList<Figure> figures, Verdict verdict, string? verdictText, Func<Control> folio, Action? onChanged)
+    {
+        bool open = OpenRow.TryGetValue(list, out var o) && o == id;
+        var card = new PanelContainer();
+        card.AddThemeStyleboxOverride("panel", RowStyle(open));
+        var col = Ui.Column(4);
+        card.AddChild(col);
+
+        var head = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Stop };
+        head.AddThemeConstantOverride("separation", 12);
+        if (icon != null)
+            head.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(56, 42), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+        var titles = Ui.Column(0);
+        titles.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        titles.AddChild(Ui.Label(name, 17, verdict == Verdict.Locked ? UiTheme.InkSoft : UiTheme.Ink));
+        if (descriptor != "") titles.AddChild(Ui.Label(descriptor, 13, UiTheme.InkSoft, true));
+        head.AddChild(titles);
+        head.AddChild(Chip(verdict, verdictText));
+        head.AddChild(Ui.Label(open ? "▾" : "▸", 18, UiTheme.InkSoft));
+        col.AddChild(head);
+
+        var figs = new HBoxContainer();
+        figs.AddThemeConstantOverride("separation", 28);
+        if (icon != null) figs.AddChild(Ui.Spacer(56));
+        foreach (var f in figures)
+        {
+            var fc = Ui.Column(0);
+            fc.AddChild(Ui.Label(f.Label.ToUpperInvariant(), 11, UiTheme.InkSoft));
+            var v = Ui.Label(f.Value, 16, f.Color ?? UiTheme.Ink);
+            if (f.Tooltip != null) { v.MouseFilter = Control.MouseFilterEnum.Pass; v.TooltipText = f.Tooltip; }
+            fc.AddChild(v);
+            figs.AddChild(fc);
+        }
+        col.AddChild(figs);
+
+        void Toggle() { OpenRow[list] = open ? null : id; onChanged?.Invoke(); }
+        head.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) Toggle(); };
+        figs.MouseFilter = Control.MouseFilterEnum.Stop;
+        figs.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) Toggle(); };
+        head.MouseDefaultCursorShape = figs.MouseDefaultCursorShape = Control.CursorShape.PointingHand;
+
+        if (open)
+        {
+            col.AddChild(Ui.Rule());
+            col.AddChild(folio());
+        }
+        parent.AddChild(card);
+    }
+
+    /// <summary>A numbered folio section heading ("1  WHAT IT DOES").</summary>
+    public static Control Section(int n, string title) =>
+        Ui.Label($"{n}   {title.ToUpperInvariant()}", 12, UiTheme.InkSoft);
+
+    /// <summary>Two-column key/value table for folio "Numbers" sections.</summary>
+    public static GridContainer Numbers(params (string key, string value, string? tip)[] rows)
+    {
+        var g = new GridContainer { Columns = 4 };
+        g.AddThemeConstantOverride("h_separation", 18);
+        g.AddThemeConstantOverride("v_separation", 2);
+        foreach (var (k, v, tip) in rows)
+        {
+            var kl = Ui.Label(k.ToUpperInvariant(), 12, UiTheme.InkSoft);
+            if (tip != null) { kl.MouseFilter = Control.MouseFilterEnum.Pass; kl.TooltipText = tip; }
+            g.AddChild(kl);
+            g.AddChild(Ui.Label(v, 15));
+        }
+        return g;
+    }
+
+    private static Control Chip(Verdict v, string? text)
+    {
+        var (label, color, mark) = v switch
+        {
+            Verdict.Profitable => ("PROFITABLE", Palette.Verdigris, "●"),
+            Verdict.Marginal => ("MARGINAL", Palette.Gamboge, "◆"),
+            Verdict.LossMaking => ("LOSS-MAKING", Palette.Vermilion, "▼"),
+            Verdict.Locked => ("LOCKED", Palette.InkFaint, "🔒"),
+            Verdict.Unavailable => ("NOT HERE", Palette.InkFaint, "▨"),
+            _ => ("", Palette.InkSoft, "·"),
+        };
+        var p = new PanelContainer();
+        var sb = new StyleBoxFlat { BgColor = Palette.PaperLight, BorderColor = color, ContentMarginLeft = 8, ContentMarginRight = 8, ContentMarginTop = 2, ContentMarginBottom = 2 };
+        sb.SetBorderWidthAll(1);
+        p.AddThemeStyleboxOverride("panel", sb);
+        p.AddChild(Ui.Label($"{mark} {text ?? label}", 12, color));
+        p.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
+        return p;
+    }
+
+    private static StyleBoxFlat RowStyle(bool open)
+    {
+        var sb = new StyleBoxFlat { BgColor = open ? Palette.PaperLight : new Color(Palette.PaperLight, 0.5f), BorderColor = open ? Palette.Prussian : Palette.PaperEdge };
+        sb.BorderWidthBottom = 1;
+        sb.BorderWidthLeft = open ? 3 : 0;
+        sb.ContentMarginLeft = 12; sb.ContentMarginRight = 12; sb.ContentMarginTop = 8; sb.ContentMarginBottom = 8;
+        return sb;
+    }
+}

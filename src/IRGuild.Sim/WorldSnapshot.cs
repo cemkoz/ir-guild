@@ -59,7 +59,8 @@ public sealed record WorldSnapshot(
             return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, f.IsAi, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
-                f.LastMonth.Investment, inv, f.LastMonth.MarketFees);
+                f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
+                (int)(Management.LossShare(data, s, f.Index) * 1000).Round());
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -67,7 +68,7 @@ public sealed record WorldSnapshot(
             var bt = data.BuildingTypes[b.Type];
             return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
                 b.BatchesLastMonth, bt.BatchesPerMonth * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
-                FirmActions.UpgradeCost(data, b), b.BuiltTick, data.Cities[b.City].PlotIds[b.Plot]);
+                FirmActions.UpgradeCost(data, b), b.BuiltTick, data.Cities[b.City].PlotIds[b.Plot], Management.IsManaged(data, s, b));
         }).ToList();
 
         var routes = s.Routes.Select(r =>
@@ -76,7 +77,7 @@ public sealed record WorldSnapshot(
             long carriagePerUnit = data.Goods[r.Good].WeightTonnes.MulRound(p.CostFarthingsPerTonne);
             return new RouteSnapshot(r.Id, FirmId(r.Firm), data.Cities[r.From].Id, data.Cities[r.To].Id, data.Goods[r.Good].Id,
                 r.QuantityPerMonth, r.BuyAtOrigin, r.SellAtDestination, r.ShippedLastMonth, carriagePerUnit, p.LagMonths,
-                p.Cities.Select(c => data.Cities[c].Id).ToArray());
+                p.Cities.Select(c => data.Cities[c].Id).ToArray(), Management.IsManaged(data, s, r));
         }).ToList();
 
         var shipments = s.InTransit.Select(sh => new ShipmentSnapshot(data.Cities[sh.FromCity].Id, data.Cities[sh.ToCity].Id,
@@ -111,11 +112,11 @@ public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
-    IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0);
+    IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0, int Establishments = 0, int SpanOfControl = 0, int AgencyLossPermille = 0);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
-    string Plot);
+    string Plot, bool Managed = false);
 public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
-    bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagMonths, string[] Path);
+    bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagMonths, string[] Path, bool Managed = false);
 public sealed record ShipmentSnapshot(string From, string To, string Good, long Quantity, string? Firm, long DepartTick, long ArrivalTick);
 public sealed record EventSnapshot(long Tick, string? Firm, string Message);
