@@ -1,0 +1,563 @@
+id: lancashire_poor_relief_1860_1866
+title: 'Lancashire cotton districts poor relief: combined Guardians & Relief Committees (monthly 1862-1865) and Poor Law Board
+  able-bodied paupers (1860-1866)'
+unit_source: persons
+unit_normalised: count
+geography: Lancashire and Cheshire cotton manufacturing districts, United Kingdom
+breakdown:
+- total_relieved_guardians_and_committees
+- poor_law_nw_able_bodied
+notes: Includes (1) 36 consecutive monthly counts (June 1862-May 1865) plus Nov 1861 baseline of total persons relieved by
+  Poor Law Boards of Guardians and charitable Relief Committees combined (Watts 1866, pp. 227-229, peaking at 485,434 in Dec
+  1862), and (2) official Poor Law Board half-yearly counts of able-bodied paupers in Northwest Counties (Lancashire & Cheshire)
+  spanning 1860-1866 (Hanlon 2017).
+observations:
+- year: 1860
+  month: 1
+  date: '1860-01-01'
+  breakdown: poor_law_nw_able_bodied
+  value: 14063
+  value_normalised: 14063
+  type: observed
+  confidence: high
+  source: 'UK Poor Law Board half-yearly returns (1 January and 1 July), digitized in W. Walker Hanlon, ''Temporary Shocks
+    and Persistent Effects in Urban Economies: Evidence from British Cities after the U.S. Civil War'', Review of Economics
+    and Statistics 99(1), 2017 (replication file figure_2.xlsx)'
+  notes: 'Pre-Famine baseline: able-bodied paupers in Northwest Counties (Lancashire & Cheshire, pop. 2,935,540; 0.48% of
+    population).'
+- year: 1860
+  month: 7
+  date: '1860-07-01'
+  breakdown: poor_law_nw_able_bodied
+  value: 12636
+  value_normalised: 12636
+  type: observed
+  confidence: high
+  source: 'UK Poor Law Board half-yearly returns (1 January and 1 July), digitized in W. Walker Hanlon, ''Temporary Shocks
+    and Persistent Effects in Urban Economies: Evidence from British Cities after the U.S. Civil War'', Review of Economics
+    and Statistics 99(1), 2017 (replication file figure_2.xlsx)'
+  notes: Pre-Famine summer baseline (0.43% of Northwest Counties population).
+- year: 1861
+  month: 11
+  date: 1861-11
+  breakdown: total_relieved_guardians_and_committees
+  value: 47537
+  value_normalised: 47537
+  type: observed
+  confidence: medium
+  source: J.W. Maclure (Hon. Sec., Manchester Central Executive Relief Committee) returns, reproduced in W.O. Henderson, The
+    Lancashire Cotton Famine 1861-1865 (Manchester University Press, 1934), Appendix, and John Watts, The Facts of the Cotton
+    Famine (1866), pp. 227-229
+  notes: Baseline Poor Law recipients in the 28 cotton unions immediately before distress surged.
+- year: 1862
+  month: 6
+  date: 1862-06
+  breakdown: total_relieved_guardians_and_committees
+  value: 129774
+  value_normalised: 129774
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: Combined persons relieved by Poor Law Guardians and local Relief Committees.
+- year: 1862
+  month: 7
+  date: 1862-07
+  breakdown: total_relieved_guardians_and_committees
+  value: 153774
+  value_normalised: 153774
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: Combined persons relieved by Poor Law Guardians and local Relief Committees.
+- year: 1862
+  month: 8
+  date: 1862-08
+  breakdown: total_relieved_guardians_and_committees
+  value: 216437
+  value_normalised: 216437
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: Combined persons relieved by Poor Law Guardians and local Relief Committees.
+- year: 1862
+  month: 9
+  date: 1862-09
+  breakdown: total_relieved_guardians_and_committees
+  value: 277198
+  value_normalised: 277198
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: Combined persons relieved by Poor Law Guardians and local Relief Committees.
+- year: 1862
+  month: 10
+  date: 1862-10
+  breakdown: total_relieved_guardians_and_committees
+  value: 371496
+  value_normalised: 371496
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: Combined persons relieved by Poor Law Guardians and local Relief Committees.
+- year: 1862
+  month: 11
+  date: 1862-11
+  breakdown: total_relieved_guardians_and_committees
+  value: 458441
+  value_normalised: 458441
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 187%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1862
+  month: 12
+  date: 1862-12
+  breakdown: total_relieved_guardians_and_committees
+  value: 485434
+  value_normalised: 485434
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 196%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 1
+  date: 1863-01
+  breakdown: total_relieved_guardians_and_committees
+  value: 451343
+  value_normalised: 451343
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 197%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 2
+  date: 1863-02
+  breakdown: total_relieved_guardians_and_committees
+  value: 432477
+  value_normalised: 432477
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 180%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 3
+  date: 1863-03
+  breakdown: total_relieved_guardians_and_committees
+  value: 420243
+  value_normalised: 420243
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 175%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 4
+  date: 1863-04
+  breakdown: total_relieved_guardians_and_committees
+  value: 362076
+  value_normalised: 362076
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 168%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 5
+  date: 1863-05
+  breakdown: total_relieved_guardians_and_committees
+  value: 289975
+  value_normalised: 289975
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 152%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 6
+  date: 1863-06
+  breakdown: total_relieved_guardians_and_committees
+  value: 255578
+  value_normalised: 255578
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 152%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 7
+  date: 1863-07
+  breakdown: total_relieved_guardians_and_committees
+  value: 213444
+  value_normalised: 213444
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 120%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 8
+  date: 1863-08
+  breakdown: total_relieved_guardians_and_committees
+  value: 204603
+  value_normalised: 204603
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 119%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 9
+  date: 1863-09
+  breakdown: total_relieved_guardians_and_committees
+  value: 184136
+  value_normalised: 184136
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 114%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 10
+  date: 1863-10
+  breakdown: total_relieved_guardians_and_committees
+  value: 167678
+  value_normalised: 167678
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 109%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 11
+  date: 1863-11
+  breakdown: total_relieved_guardians_and_committees
+  value: 170263
+  value_normalised: 170263
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 107%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 12
+  date: 1863-12
+  breakdown: total_relieved_guardians_and_committees
+  value: 180298
+  value_normalised: 180298
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 121%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 1
+  date: 1864-01
+  breakdown: total_relieved_guardians_and_committees
+  value: 202785
+  value_normalised: 202785
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 128%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 2
+  date: 1864-02
+  breakdown: total_relieved_guardians_and_committees
+  value: 203168
+  value_normalised: 203168
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 132%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 3
+  date: 1864-03
+  breakdown: total_relieved_guardians_and_committees
+  value: 180027
+  value_normalised: 180027
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 121%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 4
+  date: 1864-04
+  breakdown: total_relieved_guardians_and_committees
+  value: 147280
+  value_normalised: 147280
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 118%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 5
+  date: 1864-05
+  breakdown: total_relieved_guardians_and_committees
+  value: 116088
+  value_normalised: 116088
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 100%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 6
+  date: 1864-06
+  breakdown: total_relieved_guardians_and_committees
+  value: 100671
+  value_normalised: 100671
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 96%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 7
+  date: 1864-07
+  breakdown: total_relieved_guardians_and_committees
+  value: 85910
+  value_normalised: 85910
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 85%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 8
+  date: 1864-08
+  breakdown: total_relieved_guardians_and_committees
+  value: 83063
+  value_normalised: 83063
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 81%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 9
+  date: 1864-09
+  breakdown: total_relieved_guardians_and_committees
+  value: 92379
+  value_normalised: 92379
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 68%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 10
+  date: 1864-10
+  breakdown: total_relieved_guardians_and_committees
+  value: 136268
+  value_normalised: 136268
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 79%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 11
+  date: 1864-11
+  breakdown: total_relieved_guardians_and_committees
+  value: 149923
+  value_normalised: 149923
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 98%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1864
+  month: 12
+  date: 1864-12
+  breakdown: total_relieved_guardians_and_committees
+  value: 130397
+  value_normalised: 130397
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 103%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1865
+  month: 1
+  date: 1865-01
+  breakdown: total_relieved_guardians_and_committees
+  value: 119544
+  value_normalised: 119544
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 104%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1865
+  month: 2
+  date: 1865-02
+  breakdown: total_relieved_guardians_and_committees
+  value: 125885
+  value_normalised: 125885
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 109%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1865
+  month: 3
+  date: 1865-03
+  breakdown: total_relieved_guardians_and_committees
+  value: 111008
+  value_normalised: 111008
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 98%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1865
+  month: 4
+  date: 1865-04
+  breakdown: total_relieved_guardians_and_committees
+  value: 95763
+  value_normalised: 95763
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 92%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1865
+  month: 5
+  date: 1865-05
+  breakdown: total_relieved_guardians_and_committees
+  value: 75784
+  value_normalised: 75784
+  type: observed
+  confidence: high
+  source: 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Table ''Numbers Out of Work,
+    Numbers Relieved, and Proportions of Relieved to those entirely Out of Work'', pp. 227-229 (compiled from Central Executive
+    Relief Committee returns by Hon. Sec. J.W. Maclure)'
+  notes: 'Combined persons relieved by Poor Law Guardians and Relief Committees (ratio to wholly unemployed operatives: 88%,
+    reflecting ~2.5 dependants per operative).'
+- year: 1863
+  month: 1
+  date: '1863-01-01'
+  breakdown: poor_law_nw_able_bodied
+  value: 105722
+  value_normalised: 105722
+  type: observed
+  confidence: high
+  source: 'UK Poor Law Board half-yearly returns (1 January and 1 July), digitized in W. Walker Hanlon, ''Temporary Shocks
+    and Persistent Effects in Urban Economies: Evidence from British Cities after the U.S. Civil War'', Review of Economics
+    and Statistics 99(1), 2017 (replication file figure_2.xlsx)'
+  notes: 'Famine peak in official Poor Law Board returns: able-bodied paupers in Northwest Counties rose 7.5x over Jan 1860
+    (3.60% of total population, excluding those aided solely by charitable Relief Committees).'
+- year: 1863
+  month: 7
+  date: '1863-07-01'
+  breakdown: poor_law_nw_able_bodied
+  value: 57074
+  value_normalised: 57074
+  type: observed
+  confidence: high
+  source: 'UK Poor Law Board half-yearly returns (1 January and 1 July), digitized in W. Walker Hanlon, ''Temporary Shocks
+    and Persistent Effects in Urban Economies: Evidence from British Cities after the U.S. Civil War'', Review of Economics
+    and Statistics 99(1), 2017 (replication file figure_2.xlsx)'
+  notes: Summer 1863 Poor Law Board able-bodied paupers in Northwest Counties (1.94% of population).
+- year: 1866
+  month: 1
+  date: '1866-01-01'
+  breakdown: poor_law_nw_able_bodied
+  value: 18534
+  value_normalised: 18534
+  type: observed
+  confidence: high
+  source: 'UK Poor Law Board half-yearly returns (1 January and 1 July), digitized in W. Walker Hanlon, ''Temporary Shocks
+    and Persistent Effects in Urban Economies: Evidence from British Cities after the U.S. Civil War'', Review of Economics
+    and Statistics 99(1), 2017 (replication file figure_2.xlsx)'
+  notes: 'Post-Famine normalization: able-bodied paupers in Northwest Counties back near pre-war levels (0.63% of population).'
+- year: 1866
+  month: 7
+  date: '1866-07-01'
+  breakdown: poor_law_nw_able_bodied
+  value: 14735
+  value_normalised: 14735
+  type: observed
+  confidence: high
+  source: 'UK Poor Law Board half-yearly returns (1 January and 1 July), digitized in W. Walker Hanlon, ''Temporary Shocks
+    and Persistent Effects in Urban Economies: Evidence from British Cities after the U.S. Civil War'', Review of Economics
+    and Statistics 99(1), 2017 (replication file figure_2.xlsx)'
+  notes: Post-Famine summer 1866 Poor Law Board able-bodied paupers (0.50% of population).

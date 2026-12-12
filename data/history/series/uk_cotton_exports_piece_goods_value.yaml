@@ -1,0 +1,750 @@
+id: uk_cotton_exports_piece_goods_value
+title: UK cotton piece-goods and manufactures exports by declared real value (annual, 1815-1875)
+unit_source: GBP
+unit_normalised: d
+geography: United Kingdom
+breakdown:
+- piece_goods_only
+- cotton_manufactures_total
+notes: Official Board of Trade declared real values in nominal GBP (normalised to pence at £1 = 240d). Separate piece_goods_only
+  breakdown is reported from 1849 onward from Statistical Abstracts; cotton_manufactures_total (which is 92-95% piece goods)
+  runs continuously 1815-1875.
+observations:
+- year: 1815
+  breakdown: cotton_manufactures_total
+  value: 19038206
+  value_normalised: 4569169440
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1816
+  breakdown: cotton_manufactures_total
+  value: 13055713
+  value_normalised: 3133371120
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1817
+  breakdown: cotton_manufactures_total
+  value: 14047049
+  value_normalised: 3371291760
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1818
+  breakdown: cotton_manufactures_total
+  value: 16400319
+  value_normalised: 3936076560
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1819
+  breakdown: cotton_manufactures_total
+  value: 12189475
+  value_normalised: 2925474000
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1820
+  breakdown: cotton_manufactures_total
+  value: 13707111
+  value_normalised: 3289706640
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1821
+  breakdown: cotton_manufactures_total
+  value: 13816707
+  value_normalised: 3316009680
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1822
+  breakdown: cotton_manufactures_total
+  value: 14581666
+  value_normalised: 3499599840
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1823
+  breakdown: cotton_manufactures_total
+  value: 13698768
+  value_normalised: 3287704320
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1824
+  breakdown: cotton_manufactures_total
+  value: 15315141
+  value_normalised: 3675633840
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1825
+  breakdown: cotton_manufactures_total
+  value: 15153270
+  value_normalised: 3636784800
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1826
+  breakdown: cotton_manufactures_total
+  value: 10602414
+  value_normalised: 2544579360
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1827
+  breakdown: cotton_manufactures_total
+  value: 14095023
+  value_normalised: 3382805520
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1828
+  breakdown: cotton_manufactures_total
+  value: 13639695
+  value_normalised: 3273526800
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1829
+  breakdown: cotton_manufactures_total
+  value: 13549916
+  value_normalised: 3251979840
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1830
+  breakdown: cotton_manufactures_total
+  value: 15285222
+  value_normalised: 3668453280
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1831
+  breakdown: cotton_manufactures_total
+  value: 13274957
+  value_normalised: 3185989680
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1832
+  breakdown: cotton_manufactures_total
+  value: 12670255
+  value_normalised: 3040861200
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1833
+  breakdown: cotton_manufactures_total
+  value: 13777277
+  value_normalised: 3306546480
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1834
+  breakdown: cotton_manufactures_total
+  value: 15293991
+  value_normalised: 3670557840
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1835
+  breakdown: cotton_manufactures_total
+  value: 16413420
+  value_normalised: 3939220800
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1836
+  breakdown: cotton_manufactures_total
+  value: 18501754
+  value_normalised: 4440420960
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1837
+  breakdown: cotton_manufactures_total
+  value: 13629760
+  value_normalised: 3271142400
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1838
+  breakdown: cotton_manufactures_total
+  value: 16702022
+  value_normalised: 4008485280
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1839
+  breakdown: cotton_manufactures_total
+  value: 17676246
+  value_normalised: 4242299040
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1840
+  breakdown: cotton_manufactures_total
+  value: 17553004
+  value_normalised: 4212720960
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1841
+  breakdown: cotton_manufactures_total
+  value: 16222496
+  value_normalised: 3893399040
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1842
+  breakdown: cotton_manufactures_total
+  value: 13900794
+  value_normalised: 3336190560
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1843
+  breakdown: cotton_manufactures_total
+  value: 16251708
+  value_normalised: 3900409920
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1844
+  breakdown: cotton_manufactures_total
+  value: 18814869
+  value_normalised: 4515568560
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1845
+  breakdown: cotton_manufactures_total
+  value: 19156096
+  value_normalised: 4597463040
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1846
+  breakdown: cotton_manufactures_total
+  value: 17717778
+  value_normalised: 4252266720
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1847
+  breakdown: cotton_manufactures_total
+  value: 17375244
+  value_normalised: 4170058560
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1848
+  breakdown: cotton_manufactures_total
+  value: 16753369
+  value_normalised: 4020808560
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 3, pp. 98-99 (Board of Trade declared real value)
+  notes: Total declared real value of British cotton manufactures exported (piece goods plus hosiery, lace, sewing thread;
+    piece goods constituted ~92-95% of total cotton manufactures).
+- year: 1849
+  breakdown: piece_goods_only
+  value: 18794964
+  value_normalised: 4510791360
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £9,598,204 + Printed/Checked/Dyed £9,196,760).
+- year: 1849
+  breakdown: cotton_manufactures_total
+  value: 20071046
+  value_normalised: 4817051040
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £18,794,964 + hosiery/lace/thread/other £1,276,082).
+- year: 1850
+  breakdown: piece_goods_only
+  value: 20530435
+  value_normalised: 4927304400
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £9,935,831 + Printed/Checked/Dyed £10,594,604).
+- year: 1850
+  breakdown: cotton_manufactures_total
+  value: 21873697
+  value_normalised: 5249687280
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £20,530,435 + hosiery/lace/thread/other £1,343,262).
+- year: 1851
+  breakdown: piece_goods_only
+  value: 22049202
+  value_normalised: 5291808480
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £11,789,581 + Printed/Checked/Dyed £10,259,621).
+- year: 1851
+  breakdown: cotton_manufactures_total
+  value: 23454810
+  value_normalised: 5629154400
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £22,049,202 + hosiery/lace/thread/other £1,405,608).
+- year: 1852
+  breakdown: piece_goods_only
+  value: 21648458
+  value_normalised: 5195629920
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £11,596,380 + Printed/Checked/Dyed £10,052,078).
+- year: 1852
+  breakdown: cotton_manufactures_total
+  value: 23223432
+  value_normalised: 5573623680
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £21,648,458 + hosiery/lace/thread/other £1,574,974).
+- year: 1853
+  breakdown: piece_goods_only
+  value: 23901940
+  value_normalised: 5736465600
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £12,072,039 + Printed/Checked/Dyed £11,829,901).
+- year: 1853
+  breakdown: cotton_manufactures_total
+  value: 25817249
+  value_normalised: 6196139760
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £23,901,940 + hosiery/lace/thread/other £1,915,309).
+- year: 1854
+  breakdown: piece_goods_only
+  value: 23481506
+  value_normalised: 5635561440
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £13,129,155 + Printed/Checked/Dyed £10,352,351).
+- year: 1854
+  breakdown: cotton_manufactures_total
+  value: 25054527
+  value_normalised: 6013086480
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £23,481,506 + hosiery/lace/thread/other £1,573,021).
+- year: 1855
+  breakdown: piece_goods_only
+  value: 26123477
+  value_normalised: 6269634480
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £14,527,055 + Printed/Checked/Dyed £11,596,422).
+- year: 1855
+  breakdown: cotton_manufactures_total
+  value: 27578746
+  value_normalised: 6618899040
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £26,123,477 + hosiery/lace/thread/other £1,455,269).
+- year: 1856
+  breakdown: piece_goods_only
+  value: 28521559
+  value_normalised: 6845174160
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £14,736,849 + Printed/Checked/Dyed £13,784,710).
+- year: 1856
+  breakdown: cotton_manufactures_total
+  value: 30204166
+  value_normalised: 7248999840
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £28,521,559 + hosiery/lace/thread/other £1,682,607).
+- year: 1857
+  breakdown: piece_goods_only
+  value: 28786646
+  value_normalised: 6908795040
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £14,513,325 + Printed/Checked/Dyed £14,273,321).
+- year: 1857
+  breakdown: cotton_manufactures_total
+  value: 30372831
+  value_normalised: 7289479440
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £28,786,646 + hosiery/lace/thread/other £1,586,185).
+- year: 1858
+  breakdown: piece_goods_only
+  value: 32042114
+  value_normalised: 7690107360
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £18,527,302 + Printed/Checked/Dyed £13,514,812).
+- year: 1858
+  breakdown: cotton_manufactures_total
+  value: 33421843
+  value_normalised: 8021242320
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 11/12 (1849-1864), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £32,042,114 + hosiery/lace/thread/other £1,379,729).
+- year: 1859
+  breakdown: piece_goods_only
+  value: 37038538
+  value_normalised: 8889249120
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1851-1865), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £21,807,583 + Printed/Checked/Dyed £15,230,955).
+- year: 1859
+  breakdown: cotton_manufactures_total
+  value: 38744113
+  value_normalised: 9298587120
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1851-1865), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £37,038,538 + hosiery/lace/thread/other £1,705,575).
+- year: 1860
+  breakdown: piece_goods_only
+  value: 40346342
+  value_normalised: 9683122080
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1851-1865), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £23,309,437 + Printed/Checked/Dyed £17,036,905).
+- year: 1860
+  breakdown: cotton_manufactures_total
+  value: 42141505
+  value_normalised: 10113961200
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1851-1865), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £40,346,342 + hosiery/lace/thread/other £1,795,163).
+- year: 1861
+  breakdown: piece_goods_only
+  value: 36124685
+  value_normalised: 8669924400
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1851-1865), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £21,913,113 + Printed/Checked/Dyed £14,211,572).
+- year: 1861
+  breakdown: cotton_manufactures_total
+  value: 37579728
+  value_normalised: 9019134720
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1851-1865), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £36,124,685 + hosiery/lace/thread/other £1,455,043).
+- year: 1862
+  breakdown: piece_goods_only
+  value: 28562466
+  value_normalised: 6854991840
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1851-1865), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £16,216,399 + Printed/Checked/Dyed £12,346,067).
+- year: 1862
+  breakdown: cotton_manufactures_total
+  value: 30548731
+  value_normalised: 7331695440
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1851-1865), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £28,562,466 + hosiery/lace/thread/other £1,986,265).
+- year: 1863
+  breakdown: piece_goods_only
+  value: 37633535
+  value_normalised: 9032048400
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1851-1865), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £22,345,795 + Printed/Checked/Dyed £14,292,322 + Mixed Materials £995,418).
+- year: 1863
+  breakdown: cotton_manufactures_total
+  value: 39524060
+  value_normalised: 9485774400
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1851-1865), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £37,633,535 + hosiery/lace/thread/other £1,890,525).
+- year: 1864
+  breakdown: piece_goods_only
+  value: 43917471
+  value_normalised: 10540193040
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £26,263,215 + Printed/Checked/Dyed £17,125,777 + Mixed Materials £528,479).
+- year: 1864
+  breakdown: cotton_manufactures_total
+  value: 45799090
+  value_normalised: 10991781600
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £43,917,471 + hosiery/lace/thread/other £1,881,619).
+- year: 1865
+  breakdown: piece_goods_only
+  value: 44876363
+  value_normalised: 10770327120
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £27,174,685 + Printed/Checked/Dyed £17,085,328 + Mixed Materials £616,350).
+- year: 1865
+  breakdown: cotton_manufactures_total
+  value: 46923384
+  value_normalised: 11261612160
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £44,876,363 + hosiery/lace/thread/other £2,047,021).
+- year: 1866
+  breakdown: piece_goods_only
+  value: 57903200
+  value_normalised: 13896768000
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £35,276,172 + Printed/Checked/Dyed £22,095,216 + Mixed Materials £531,812).
+- year: 1866
+  breakdown: cotton_manufactures_total
+  value: 60927419
+  value_normalised: 14622580560
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £57,903,200 + hosiery/lace/thread/other £3,024,219).
+- year: 1867
+  breakdown: piece_goods_only
+  value: 53128163
+  value_normalised: 12750759120
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £33,477,117 + Printed/Checked/Dyed £19,389,101 + Mixed Materials £261,945).
+- year: 1867
+  breakdown: cotton_manufactures_total
+  value: 55965366
+  value_normalised: 13431687840
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £53,128,163 + hosiery/lace/thread/other £2,837,203).
+- year: 1868
+  breakdown: piece_goods_only
+  value: 50265116
+  value_normalised: 12063627840
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £31,095,692 + Printed/Checked/Dyed £18,933,824 + Mixed Materials £235,600).
+- year: 1868
+  breakdown: cotton_manufactures_total
+  value: 52971873
+  value_normalised: 12713249520
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £50,265,116 + hosiery/lace/thread/other £2,706,757).
+- year: 1869
+  breakdown: piece_goods_only
+  value: 49922447
+  value_normalised: 11981387280
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £30,264,128 + Printed/Checked/Dyed £19,367,794 + Mixed Materials £290,525).
+- year: 1869
+  breakdown: cotton_manufactures_total
+  value: 53021505
+  value_normalised: 12725161200
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £49,922,447 + hosiery/lace/thread/other £3,099,058).
+- year: 1870
+  breakdown: piece_goods_only
+  value: 53348205
+  value_normalised: 12803569200
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £33,922,022 + Printed/Checked/Dyed £19,086,746 + Mixed Materials £339,437).
+- year: 1870
+  breakdown: cotton_manufactures_total
+  value: 56745210
+  value_normalised: 13618850400
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £53,348,205 + hosiery/lace/thread/other £3,397,005).
+- year: 1871
+  breakdown: piece_goods_only
+  value: 53632734
+  value_normalised: 12871856160
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £33,303,025 + Printed/Checked/Dyed £19,563,937 + Mixed Materials £765,772).
+- year: 1871
+  breakdown: cotton_manufactures_total
+  value: 57760207
+  value_normalised: 13862449680
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £53,632,734 + hosiery/lace/thread/other £4,127,473).
+- year: 1872
+  breakdown: piece_goods_only
+  value: 58931213
+  value_normalised: 14143491120
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £34,842,628 + Printed/Checked/Dyed £23,360,694 + Mixed Materials £727,891).
+- year: 1872
+  breakdown: cotton_manufactures_total
+  value: 63466729
+  value_normalised: 15232014960
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £58,931,213 + hosiery/lace/thread/other £4,535,516).
+- year: 1873
+  breakdown: piece_goods_only
+  value: 56493182
+  value_normalised: 13558363680
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £34,283,471 + Printed/Checked/Dyed £21,580,770 + Mixed Materials £628,941).
+- year: 1873
+  breakdown: cotton_manufactures_total
+  value: 61468172
+  value_normalised: 14752361280
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £56,493,182 + hosiery/lace/thread/other £4,974,990).
+- year: 1874
+  breakdown: piece_goods_only
+  value: 55022645
+  value_normalised: 13205434800
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £34,741,084 + Printed/Checked/Dyed £19,602,706 + Mixed Materials £678,855).
+- year: 1874
+  breakdown: cotton_manufactures_total
+  value: 59730200
+  value_normalised: 14335248000
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £55,022,645 + hosiery/lace/thread/other £4,707,555).
+- year: 1875
+  breakdown: piece_goods_only
+  value: 53626926
+  value_normalised: 12870462240
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Piece goods declared value (White/Plain £33,255,013 + Printed/Checked/Dyed £19,900,918 + Mixed Materials £470,995).
+- year: 1875
+  breakdown: cotton_manufactures_total
+  value: 58598853
+  value_normalised: 14063724720
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Exports Declared Value table
+  notes: Total cotton manufactures declared value (piece goods £53,626,926 + hosiery/lace/thread/other £4,971,927).

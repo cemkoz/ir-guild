@@ -1,0 +1,218 @@
+id: uk_cotton_spindles_and_looms_1830_1875
+title: UK cotton industry spindles and looms in operation (benchmark census years, 1830-1875)
+unit_source: count
+unit_normalised: count
+geography: United Kingdom
+breakdown:
+- spindles_total
+- spindles_spinning_only
+- power_looms
+- hand_looms
+notes: Official UK Factory Inspectors Returns were periodic censuses (1835, 1850, 1856, 1861, 1868, 1870, 1874), not annual
+  series. Non-census years are omitted rather than silently interpolated. Next return after 1874 was 1878.
+observations:
+- year: 1830
+  breakdown: spindles_total
+  value: 10000000
+  value_normalised: 10000000
+  type: estimate
+  confidence: medium
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. V, p. 65 (citing Kennedy,
+    Babbage, and Ure for 1829-31)'
+  notes: Contemporary estimate for 1829-31 derived from annual yarn output (216.5m lb) at 2.75-3 hanks/spindle/day assuming
+    40s average count; prior to first official Factory Inspectors spindle count in 1849/1850.
+- year: 1830
+  breakdown: power_looms
+  value: 80000
+  value_normalised: 80000
+  type: estimate
+  confidence: medium
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. V, p. 65
+  notes: Contemporary estimate for 1829-31 power looms at work in Great Britain.
+- year: 1830
+  breakdown: hand_looms
+  value: 225000
+  value_normalised: 225000
+  type: estimate
+  confidence: medium
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. V, p. 65 (midpoint of 200,000-250,000 contemporary
+    estimates for 1829-31)
+  notes: Midpoint of contemporary estimates (200,000-250,000) of cotton hand-looms in 1829-31; G.R. Porter, Progress of the
+    Nation (1851), p. 186 cites Grimshaw (250,000) and G. Smith (200,000) for 1833.
+- year: 1835
+  breakdown: spindles_total
+  value: 12000000
+  value_normalised: 12000000
+  type: estimate
+  confidence: medium
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. V, p. 65 (citing Dr. Andrew Ure)
+  notes: Dr. Ure estimate of spindles at work in 1835; official Factory Inspectors returns did not count spindles until 1849/1850.
+- year: 1835
+  breakdown: power_looms
+  value: 109626
+  value_normalised: 109626
+  type: observed
+  confidence: high
+  source: 'UK Factory Inspectors Return (1835), reproduced in G.R. Porter, The Progress of the Nation (London: John Murray,
+    1851), Section II, Ch. II, pp. 186-187'
+  notes: First official UK Factory Inspectors count of cotton power looms at end of 1835 (England & Wales 90,679; Scotland
+    17,531; Ireland 1,416).
+- year: 1845
+  breakdown: spindles_total
+  value: 19500000
+  value_normalised: 19500000
+  type: estimate
+  confidence: medium
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. V, p. 65
+  notes: Ellison estimate for 1844-46 average based on 523m lb yarn produced at 26.75 lb/spindle.
+- year: 1845
+  breakdown: power_looms
+  value: 225000
+  value_normalised: 225000
+  type: estimate
+  confidence: medium
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. V, p. 66
+  notes: Ellison estimate for 1844-46 power looms.
+- year: 1845
+  breakdown: hand_looms
+  value: 60000
+  value_normalised: 60000
+  type: estimate
+  confidence: medium
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. V, p. 66
+  notes: Ellison estimate for remaining cotton hand-looms in 1844-46 (down from ~225,000 in 1829-31).
+- year: 1850
+  breakdown: spindles_total
+  value: 20977017
+  value_normalised: 20977017
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1850), Parliamentary Papers 1850 (745) XLII; reproduced in Thomas Ellison, The Cotton
+    Trade of Great Britain (1886), Ch. VI, pp. 72-73, and Supp. Ch. V, p. 325
+  notes: First official Factory Inspectors spindle census (collected late 1849 / published 1850); spinning and doubling spindles
+    not separated. Comprises 9,912,767 in spinning-only mills and 11,064,250 in combined spinning-and-weaving mills across
+    1,932 UK cotton factories.
+- year: 1850
+  breakdown: power_looms
+  value: 249627
+  value_normalised: 249627
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1850), Parliamentary Papers 1850 (745) XLII; reproduced in Thomas Ellison, The Cotton
+    Trade of Great Britain (1886), Ch. VI, pp. 72-73, and Supp. Ch. V, p. 327
+  notes: 'Official UK count: 50,935 in weaving-only mills and 198,692 in combined spinning-and-weaving mills.'
+- year: 1856
+  breakdown: spindles_total
+  value: 28010217
+  value_normalised: 28010217
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1856), Parliamentary Papers 1857 Sess. 1 (7) XIV; cited in B.R. Mitchell, British
+    Historical Statistics (Cambridge University Press, 1988), Textiles Table 4, and Karl Marx, Capital Vol. I (1867), Ch.
+    15, Sec. 5
+  notes: Official UK Factory Inspectors census of cotton spindles (spinning and doubling combined).
+- year: 1856
+  breakdown: power_looms
+  value: 298847
+  value_normalised: 298847
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1856), Parliamentary Papers 1857 Sess. 1 (7) XIV; cited in B.R. Mitchell, British
+    Historical Statistics (1988), Textiles Table 4
+  notes: Official UK Factory Inspectors census of cotton power looms.
+- year: 1861
+  breakdown: spindles_total
+  value: 30387467
+  value_normalised: 30387467
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1861), Parliamentary Papers 1862 (23) LV; reproduced in Thomas Ellison, The Cotton
+    Trade of Great Britain (1886), Ch. VI, p. 73, and Supp. Ch. V, p. 325
+  notes: Pre-Cotton Famine benchmark; spinning and doubling combined (16,308,959 in spinning-only mills; 14,078,508 in combined
+    mills).
+- year: 1861
+  breakdown: power_looms
+  value: 399992
+  value_normalised: 399992
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1861), Parliamentary Papers 1862 (23) LV; reproduced in Thomas Ellison, The Cotton
+    Trade of Great Britain (1886), Ch. VI, p. 73, and Supp. Ch. V, p. 327
+  notes: Pre-Cotton Famine benchmark (148,646 in weaving-only mills; 251,346 in combined mills). Rapid 60% expansion from
+    1850 cited by Ellison (p. 76) as contributing to 1858-61 cloth overproduction.
+- year: 1868
+  breakdown: spindles_spinning_only
+  value: 32000014
+  value_normalised: 32000014
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1868), Parliamentary Papers 1867-68 (453) LXIV; cited in B.R. Mitchell, British Historical
+    Statistics (1988), Textiles Table 4, and D.A. Farnie, The English Cotton Industry and the World Market, 1815-1896 (1979)
+  notes: First post-Cotton Famine Factory Inspectors return; spinning spindles (doubling spindles reported separately from
+    1868 onward).
+- year: 1868
+  breakdown: power_looms
+  value: 379329
+  value_normalised: 379329
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1868), Parliamentary Papers 1867-68 (453) LXIV; cited in B.R. Mitchell, British Historical
+    Statistics (1988), Textiles Table 4
+  notes: Reflects post-Famine consolidation and temporary reduction in active power looms compared with 1861.
+- year: 1870
+  breakdown: spindles_total
+  value: 38218758
+  value_normalised: 38218758
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1870), Parliamentary Papers 1871 (440) LXII; reproduced in Thomas Ellison, The Cotton
+    Trade of Great Britain (1886), Supp. Ch. V, pp. 325-326
+  notes: Total spinning + doubling spindles (running and standing). Ellison p. 325 gives 38,218,758; p. 76 prints 38,218,759
+    (1-unit typographical variance).
+- year: 1870
+  breakdown: spindles_spinning_only
+  value: 34691221
+  value_normalised: 34691221
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1870), Parliamentary Papers 1871 (440) LXII; reproduced in Thomas Ellison, The Cotton
+    Trade of Great Britain (1886), Supp. Ch. V, p. 326
+  notes: Spinning spindles only (excludes 3,527,537 doubling spindles).
+- year: 1870
+  breakdown: power_looms
+  value: 440676
+  value_normalised: 440676
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1870), Parliamentary Papers 1871 (440) LXII; reproduced in Thomas Ellison, The Cotton
+    Trade of Great Britain (1886), Ch. VI, p. 76, and Supp. Ch. V, p. 327
+  notes: Official UK Factory Inspectors count of cotton power looms.
+- year: 1874
+  breakdown: spindles_total
+  value: 41881789
+  value_normalised: 41881789
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1874), Parliamentary Papers 1875 (393) LXXI; reproduced in Thomas Ellison, The Cotton
+    Trade of Great Britain (1886), Supp. Ch. V, pp. 325, 330
+  notes: 'Total spinning + doubling spindles (running and standing): England & Wales 40,059,115; Scotland 1,711,214; Ireland
+    111,460.'
+- year: 1874
+  breakdown: spindles_spinning_only
+  value: 37515772
+  value_normalised: 37515772
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1874), Parliamentary Papers 1875 (393) LXXI; reproduced in Thomas Ellison, The Cotton
+    Trade of Great Britain (1886), Supp. Ch. V, p. 326
+  notes: Spinning spindles only (excludes 4,366,017 doubling spindles). No official Factory Inspectors return was collected
+    in 1875 (next census was 1878).
+- year: 1874
+  breakdown: power_looms
+  value: 463118
+  value_normalised: 463118
+  type: observed
+  confidence: high
+  source: UK Factory Inspectors Return (1874), Parliamentary Papers 1875 (393) LXXI; reproduced in Thomas Ellison, The Cotton
+    Trade of Great Britain (1886), Ch. VI, p. 76, and Supp. Ch. V, pp. 327, 330
+  notes: 'Official UK Factory Inspectors count: England & Wales 431,389; Scotland 29,171; Ireland 2,558.'

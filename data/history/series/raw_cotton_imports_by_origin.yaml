@@ -1,0 +1,3252 @@
+id: raw_cotton_imports_by_origin
+title: UK raw cotton imports by origin (annual, 1815-1875)
+unit_source: lb
+unit_normalised: kg
+geography: United Kingdom
+breakdown:
+- usa
+- india
+- egypt
+- brazil
+- west_indies
+- other
+notes: 'Official UK Board of Trade customs returns (gross imports, including cotton subsequently re-exported). For 1815-1857,
+  the egypt breakdown reflects the Board of Trade Mediterranean column (which was >99% Egypt by 1858, marked confidence: medium
+  until separate Egypt reporting starts in 1858). Note that 1862-1865 imports recorded from Mexico, British West Indies (Nassau/Bermuda),
+  and New Granada include substantial quantities of Confederate cotton transshipped through blockade-running ports.'
+observations:
+- year: 1815
+  breakdown: usa
+  value: 54407299
+  value_normalised: 24678736
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1815
+  breakdown: india
+  value: 7175243
+  value_normalised: 3254635
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1815
+  breakdown: egypt
+  value: 30466
+  value_normalised: 13819
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1815
+  breakdown: brazil
+  value: 13104267
+  value_normalised: 5943996
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1815
+  breakdown: west_indies
+  value: 15341197
+  value_normalised: 6958650
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1815
+  breakdown: other
+  value: 10650674
+  value_normalised: 4831064
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1816
+  breakdown: usa
+  value: 51291997
+  value_normalised: 23265658
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1816
+  breakdown: india
+  value: 6972790
+  value_normalised: 3162804
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1816
+  breakdown: egypt
+  value: 239966
+  value_normalised: 108847
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1816
+  breakdown: brazil
+  value: 20131581
+  value_normalised: 9131532
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1816
+  breakdown: west_indies
+  value: 12731822
+  value_normalised: 5775057
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1816
+  breakdown: other
+  value: 3912809
+  value_normalised: 1774820
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1817
+  breakdown: usa
+  value: 60695293
+  value_normalised: 27530922
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1817
+  breakdown: india
+  value: 31007570
+  value_normalised: 14064797
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1817
+  breakdown: egypt
+  value: 44532
+  value_normalised: 20199
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1817
+  breakdown: brazil
+  value: 16338861
+  value_normalised: 7411183
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1817
+  breakdown: west_indies
+  value: 9743605
+  value_normalised: 4419625
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1817
+  breakdown: other
+  value: 8473828
+  value_normalised: 3843664
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1818
+  breakdown: usa
+  value: 68217656
+  value_normalised: 30943008
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1818
+  breakdown: india
+  value: 67456411
+  value_normalised: 30597713
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1818
+  breakdown: egypt
+  value: 1109982
+  value_normalised: 503479
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1818
+  breakdown: brazil
+  value: 24987979
+  value_normalised: 11334357
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1818
+  breakdown: west_indies
+  value: 11249851
+  value_normalised: 5102847
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1818
+  breakdown: other
+  value: 5723698
+  value_normalised: 2596226
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1819
+  breakdown: usa
+  value: 62412654
+  value_normalised: 28309904
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1819
+  breakdown: india
+  value: 58856261
+  value_normalised: 26696751
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1819
+  breakdown: egypt
+  value: 186864
+  value_normalised: 84760
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1819
+  breakdown: brazil
+  value: 20860865
+  value_normalised: 9462329
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1819
+  breakdown: west_indies
+  value: 7050753
+  value_normalised: 3198168
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1819
+  breakdown: other
+  value: 1785757
+  value_normalised: 810006
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1820
+  breakdown: usa
+  value: 89999174
+  value_normalised: 40822939
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1820
+  breakdown: india
+  value: 23125825
+  value_normalised: 10489698
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1820
+  breakdown: egypt
+  value: 472684
+  value_normalised: 214406
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1820
+  breakdown: brazil
+  value: 29198155
+  value_normalised: 13244060
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1820
+  breakdown: west_indies
+  value: 6836816
+  value_normalised: 3101128
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1820
+  breakdown: other
+  value: 2040001
+  value_normalised: 925329
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1821
+  breakdown: usa
+  value: 93470745
+  value_normalised: 42397617
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1821
+  breakdown: india
+  value: 8827107
+  value_normalised: 4003908
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1821
+  breakdown: egypt
+  value: 1131567
+  value_normalised: 513270
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1821
+  breakdown: brazil
+  value: 19535786
+  value_normalised: 8861283
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1821
+  breakdown: west_indies
+  value: 7138980
+  value_normalised: 3238187
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1821
+  breakdown: other
+  value: 2432435
+  value_normalised: 1103334
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1822
+  breakdown: usa
+  value: 101031766
+  value_normalised: 45827238
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1822
+  breakdown: india
+  value: 4554225
+  value_normalised: 2065762
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1822
+  breakdown: egypt
+  value: 518804
+  value_normalised: 235326
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1822
+  breakdown: brazil
+  value: 24705206
+  value_normalised: 11206093
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1822
+  breakdown: west_indies
+  value: 10295114
+  value_normalised: 4669785
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1822
+  breakdown: other
+  value: 1732513
+  value_normalised: 785855
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1823
+  breakdown: usa
+  value: 142532112
+  value_normalised: 64651478
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1823
+  breakdown: india
+  value: 14839117
+  value_normalised: 6730910
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1823
+  breakdown: egypt
+  value: 1492413
+  value_normalised: 676947
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1823
+  breakdown: brazil
+  value: 23514641
+  value_normalised: 10666062
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1823
+  breakdown: west_indies
+  value: 7034793
+  value_normalised: 3190928
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1823
+  breakdown: other
+  value: 1989427
+  value_normalised: 902389
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1824
+  breakdown: usa
+  value: 92187662
+  value_normalised: 41815620
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1824
+  breakdown: india
+  value: 16420005
+  value_normalised: 7447989
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1824
+  breakdown: egypt
+  value: 8699924
+  value_normalised: 3946219
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1824
+  breakdown: brazil
+  value: 24849552
+  value_normalised: 11271567
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1824
+  breakdown: west_indies
+  value: 6269306
+  value_normalised: 2843709
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1824
+  breakdown: other
+  value: 953673
+  value_normalised: 432579
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1825
+  breakdown: usa
+  value: 139908699
+  value_normalised: 63461518
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1825
+  breakdown: india
+  value: 20005872
+  value_normalised: 9074511
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1825
+  breakdown: egypt
+  value: 22698075
+  value_normalised: 10295674
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1825
+  breakdown: brazil
+  value: 33180491
+  value_normalised: 15050418
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1825
+  breakdown: west_indies
+  value: 8193948
+  value_normalised: 3716712
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1825
+  breakdown: other
+  value: 4018206
+  value_normalised: 1822628
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1826
+  breakdown: usa
+  value: 130858203
+  value_normalised: 59356282
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1826
+  breakdown: india
+  value: 20985135
+  value_normalised: 9518697
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1826
+  breakdown: egypt
+  value: 10308617
+  value_normalised: 4675910
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1826
+  breakdown: brazil
+  value: 9871092
+  value_normalised: 4477452
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1826
+  breakdown: west_indies
+  value: 4751070
+  value_normalised: 2155049
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1826
+  breakdown: other
+  value: 833284
+  value_normalised: 377971
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1827
+  breakdown: usa
+  value: 216924812
+  value_normalised: 98395440
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1827
+  breakdown: india
+  value: 20930542
+  value_normalised: 9493934
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1827
+  breakdown: egypt
+  value: 5372562
+  value_normalised: 2436953
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1827
+  breakdown: brazil
+  value: 20716162
+  value_normalised: 9396693
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1827
+  breakdown: west_indies
+  value: 7165881
+  value_normalised: 3250389
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1827
+  breakdown: other
+  value: 1338950
+  value_normalised: 607338
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1828
+  breakdown: usa
+  value: 151752289
+  value_normalised: 68833680
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1828
+  breakdown: india
+  value: 32187901
+  value_normalised: 14600186
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1828
+  breakdown: egypt
+  value: 7039574
+  value_normalised: 3193097
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1828
+  breakdown: brazil
+  value: 29143279
+  value_normalised: 13219169
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1828
+  breakdown: west_indies
+  value: 5893800
+  value_normalised: 2673383
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1828
+  breakdown: other
+  value: 1743799
+  value_normalised: 790974
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1829
+  breakdown: usa
+  value: 157187396
+  value_normalised: 71299003
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1829
+  breakdown: india
+  value: 24857800
+  value_normalised: 11275308
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1829
+  breakdown: egypt
+  value: 6049597
+  value_normalised: 2744051
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1829
+  breakdown: brazil
+  value: 28878386
+  value_normalised: 13099016
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1829
+  breakdown: west_indies
+  value: 4640414
+  value_normalised: 2104856
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1829
+  breakdown: other
+  value: 1153818
+  value_normalised: 523363
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1830
+  breakdown: usa
+  value: 210885358
+  value_normalised: 95655989
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1830
+  breakdown: india
+  value: 12481761
+  value_normalised: 5661632
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1830
+  breakdown: egypt
+  value: 3428798
+  value_normalised: 1555277
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1830
+  breakdown: brazil
+  value: 33092072
+  value_normalised: 15010311
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1830
+  breakdown: west_indies
+  value: 3429247
+  value_normalised: 1555480
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1830
+  breakdown: other
+  value: 644216
+  value_normalised: 292211
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1831
+  breakdown: usa
+  value: 219333628
+  value_normalised: 99488060
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1831
+  breakdown: india
+  value: 25805153
+  value_normalised: 11705021
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1831
+  breakdown: egypt
+  value: 8460559
+  value_normalised: 3837645
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1831
+  breakdown: brazil
+  value: 31695761
+  value_normalised: 14376955
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1831
+  breakdown: west_indies
+  value: 2401685
+  value_normalised: 1089386
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1831
+  breakdown: other
+  value: 978087
+  value_normalised: 443653
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'All other countries not separately listed. Note: 1831 sum of components exceeds Mann printed Grand Total 288,674,853
+    by 20 lb (minor contemporary printing variance).'
+- year: 1832
+  breakdown: usa
+  value: 219756753
+  value_normalised: 99679986
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1832
+  breakdown: india
+  value: 35178625
+  value_normalised: 15956756
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1832
+  breakdown: egypt
+  value: 9163692
+  value_normalised: 4156581
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1832
+  breakdown: brazil
+  value: 20109560
+  value_normalised: 9121543
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1832
+  breakdown: west_indies
+  value: 2040428
+  value_normalised: 925523
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1832
+  breakdown: other
+  value: 583467
+  value_normalised: 264656
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1833
+  breakdown: usa
+  value: 237506758
+  value_normalised: 107731253
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1833
+  breakdown: india
+  value: 32755164
+  value_normalised: 14857492
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1833
+  breakdown: egypt
+  value: 1020268
+  value_normalised: 462786
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1833
+  breakdown: brazil
+  value: 28463821
+  value_normalised: 12910972
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1833
+  breakdown: west_indies
+  value: 2084862
+  value_normalised: 945677
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1833
+  breakdown: other
+  value: 1825964
+  value_normalised: 828243
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1834
+  breakdown: usa
+  value: 269203075
+  value_normalised: 122108461
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1834
+  breakdown: india
+  value: 32920865
+  value_normalised: 14932653
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1834
+  breakdown: egypt
+  value: 1681625
+  value_normalised: 762772
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1834
+  breakdown: brazil
+  value: 19291396
+  value_normalised: 8750430
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1834
+  breakdown: west_indies
+  value: 2293794
+  value_normalised: 1040447
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1834
+  breakdown: other
+  value: 1484670
+  value_normalised: 673435
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1835
+  breakdown: usa
+  value: 284455812
+  value_normalised: 129026986
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1835
+  breakdown: india
+  value: 41429011
+  value_normalised: 18791883
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1835
+  breakdown: egypt
+  value: 8451630
+  value_normalised: 3833595
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1835
+  breakdown: brazil
+  value: 24986409
+  value_normalised: 11333644
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1835
+  breakdown: west_indies
+  value: 1815270
+  value_normalised: 823393
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1835
+  breakdown: other
+  value: 2564831
+  value_normalised: 1163388
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1836
+  breakdown: usa
+  value: 289615692
+  value_normalised: 131367468
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1836
+  breakdown: india
+  value: 75949845
+  value_normalised: 34450270
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1836
+  breakdown: egypt
+  value: 8226029
+  value_normalised: 3731264
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1836
+  breakdown: brazil
+  value: 27501272
+  value_normalised: 12474367
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1836
+  breakdown: west_indies
+  value: 1714337
+  value_normalised: 777610
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1836
+  breakdown: other
+  value: 3951882
+  value_normalised: 1792544
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1837
+  breakdown: usa
+  value: 320651716
+  value_normalised: 145445172
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1837
+  breakdown: india
+  value: 51532072
+  value_normalised: 23374555
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1837
+  breakdown: egypt
+  value: 9326979
+  value_normalised: 4230647
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1837
+  breakdown: brazil
+  value: 20940145
+  value_normalised: 9498290
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1837
+  breakdown: west_indies
+  value: 1595702
+  value_normalised: 723798
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1837
+  breakdown: other
+  value: 3240169
+  value_normalised: 1469716
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1838
+  breakdown: usa
+  value: 431437888
+  value_normalised: 195696934
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1838
+  breakdown: india
+  value: 40217734
+  value_normalised: 18242457
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1838
+  breakdown: egypt
+  value: 6409466
+  value_normalised: 2907285
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1838
+  breakdown: brazil
+  value: 24464505
+  value_normalised: 11096913
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1838
+  breakdown: west_indies
+  value: 1529356
+  value_normalised: 693704
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1838
+  breakdown: other
+  value: 3791628
+  value_normalised: 1719854
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1839
+  breakdown: usa
+  value: 311597798
+  value_normalised: 141338384
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1839
+  breakdown: india
+  value: 47172939
+  value_normalised: 21397285
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1839
+  breakdown: egypt
+  value: 6429671
+  value_normalised: 2916450
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1839
+  breakdown: brazil
+  value: 16971979
+  value_normalised: 7698360
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1839
+  breakdown: west_indies
+  value: 1248164
+  value_normalised: 566158
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1839
+  breakdown: other
+  value: 5976008
+  value_normalised: 2710672
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1840
+  breakdown: usa
+  value: 487856504
+  value_normalised: 221287988
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1840
+  breakdown: india
+  value: 77011839
+  value_normalised: 34931983
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1840
+  breakdown: egypt
+  value: 8324937
+  value_normalised: 3776128
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1840
+  breakdown: brazil
+  value: 14779171
+  value_normalised: 6703719
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1840
+  breakdown: west_indies
+  value: 866157
+  value_normalised: 392882
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1840
+  breakdown: other
+  value: 3649402
+  value_normalised: 1655341
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1841
+  breakdown: usa
+  value: 358240964
+  value_normalised: 162495368
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1841
+  breakdown: india
+  value: 97388153
+  value_normalised: 44174523
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1841
+  breakdown: egypt
+  value: 9097180
+  value_normalised: 4126411
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1841
+  breakdown: brazil
+  value: 16671348
+  value_normalised: 7561996
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1841
+  breakdown: west_indies
+  value: 1533197
+  value_normalised: 695446
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1841
+  breakdown: other
+  value: 5061513
+  value_normalised: 2295864
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1842
+  breakdown: usa
+  value: 414030779
+  value_normalised: 187801202
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1842
+  breakdown: india
+  value: 92972609
+  value_normalised: 42171666
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1842
+  breakdown: egypt
+  value: 4489017
+  value_normalised: 2036184
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1842
+  breakdown: brazil
+  value: 15222828
+  value_normalised: 6904959
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1842
+  breakdown: west_indies
+  value: 593603
+  value_normalised: 269254
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1842
+  breakdown: other
+  value: 4441250
+  value_normalised: 2014517
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1843
+  breakdown: usa
+  value: 574738520
+  value_normalised: 260697007
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1843
+  breakdown: india
+  value: 65709729
+  value_normalised: 29805432
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1843
+  breakdown: egypt
+  value: 9674076
+  value_normalised: 4388087
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1843
+  breakdown: brazil
+  value: 18675123
+  value_normalised: 8470893
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1843
+  breakdown: west_indies
+  value: 1260444
+  value_normalised: 571728
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1843
+  breakdown: other
+  value: 3135224
+  value_normalised: 1422114
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1844
+  breakdown: usa
+  value: 517218622
+  value_normalised: 234606421
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1844
+  breakdown: india
+  value: 88639776
+  value_normalised: 40206326
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1844
+  breakdown: egypt
+  value: 12406327
+  value_normalised: 5627415
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1844
+  breakdown: brazil
+  value: 21084744
+  value_normalised: 9563879
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1844
+  breakdown: west_indies
+  value: 1707194
+  value_normalised: 774370
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1844
+  breakdown: other
+  value: 5054641
+  value_normalised: 2292747
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1845
+  breakdown: usa
+  value: 626650412
+  value_normalised: 284243846
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1845
+  breakdown: india
+  value: 58437426
+  value_normalised: 26506771
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1845
+  breakdown: egypt
+  value: 14614699
+  value_normalised: 6629116
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1845
+  breakdown: brazil
+  value: 20157633
+  value_normalised: 9143349
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1845
+  breakdown: west_indies
+  value: 1394447
+  value_normalised: 632511
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1845
+  breakdown: other
+  value: 725336
+  value_normalised: 329007
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1846
+  breakdown: usa
+  value: 401949393
+  value_normalised: 182321178
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1846
+  breakdown: india
+  value: 34540143
+  value_normalised: 15667145
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1846
+  breakdown: egypt
+  value: 14278447
+  value_normalised: 6476595
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1846
+  breakdown: brazil
+  value: 14746321
+  value_normalised: 6688819
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1846
+  breakdown: west_indies
+  value: 1201857
+  value_normalised: 545153
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1846
+  breakdown: other
+  value: 1140113
+  value_normalised: 517147
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1847
+  breakdown: usa
+  value: 364599291
+  value_normalised: 165379457
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1847
+  breakdown: india
+  value: 83934614
+  value_normalised: 38072100
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1847
+  breakdown: egypt
+  value: 4814268
+  value_normalised: 2183715
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1847
+  breakdown: brazil
+  value: 19966922
+  value_normalised: 9056843
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1847
+  breakdown: west_indies
+  value: 793933
+  value_normalised: 360122
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1847
+  breakdown: other
+  value: 598587
+  value_normalised: 271514
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1848
+  breakdown: usa
+  value: 600247488
+  value_normalised: 272267681
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1848
+  breakdown: india
+  value: 84101961
+  value_normalised: 38148008
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1848
+  breakdown: egypt
+  value: 7231861
+  value_normalised: 3280317
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1848
+  breakdown: brazil
+  value: 19971378
+  value_normalised: 9058865
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1848
+  breakdown: west_indies
+  value: 640437
+  value_normalised: 290497
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1848
+  breakdown: other
+  value: 827036
+  value_normalised: 375137
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1849
+  breakdown: usa
+  value: 634504050
+  value_normalised: 287806196
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1849
+  breakdown: india
+  value: 70838515
+  value_normalised: 32131810
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1849
+  breakdown: egypt
+  value: 17369843
+  value_normalised: 7878828
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1849
+  breakdown: brazil
+  value: 30738133
+  value_normalised: 13942583
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1849
+  breakdown: west_indies
+  value: 944307
+  value_normalised: 428330
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1849
+  breakdown: other
+  value: 1074164
+  value_normalised: 487233
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1850
+  breakdown: usa
+  value: 493153112
+  value_normalised: 223690489
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1850
+  breakdown: india
+  value: 118872742
+  value_normalised: 53919769
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1850
+  breakdown: egypt
+  value: 18931414
+  value_normalised: 8587145
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1850
+  breakdown: brazil
+  value: 30299982
+  value_normalised: 13743841
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1850
+  breakdown: west_indies
+  value: 228913
+  value_normalised: 103833
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1850
+  breakdown: other
+  value: 2090698
+  value_normalised: 948325
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1851
+  breakdown: usa
+  value: 596638962
+  value_normalised: 270630881
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1851
+  breakdown: india
+  value: 122626976
+  value_normalised: 55622661
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1851
+  breakdown: egypt
+  value: 16950525
+  value_normalised: 7688629
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1851
+  breakdown: brazil
+  value: 19339104
+  value_normalised: 8772070
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1851
+  breakdown: west_indies
+  value: 446529
+  value_normalised: 202542
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1851
+  breakdown: other
+  value: 1377653
+  value_normalised: 624893
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1852
+  breakdown: usa
+  value: 765630544
+  value_normalised: 347284173
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1852
+  breakdown: india
+  value: 84922432
+  value_normalised: 38520167
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1852
+  breakdown: egypt
+  value: 48058640
+  value_normalised: 21799032
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1852
+  breakdown: brazil
+  value: 26506144
+  value_normalised: 12022985
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1852
+  breakdown: west_indies
+  value: 703696
+  value_normalised: 319191
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1852
+  breakdown: other
+  value: 3960992
+  value_normalised: 1796676
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1853
+  breakdown: usa
+  value: 658451796
+  value_normalised: 298668711
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1853
+  breakdown: india
+  value: 181848160
+  value_normalised: 82484938
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1853
+  breakdown: egypt
+  value: 28353575
+  value_normalised: 12860965
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1853
+  breakdown: brazil
+  value: 24190628
+  value_normalised: 10972684
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1853
+  breakdown: west_indies
+  value: 350428
+  value_normalised: 158951
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1853
+  breakdown: other
+  value: 2084162
+  value_normalised: 945360
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1854
+  breakdown: usa
+  value: 722151346
+  value_normalised: 327562341
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1854
+  breakdown: india
+  value: 119836009
+  value_normalised: 54356699
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1854
+  breakdown: egypt
+  value: 23503003
+  value_normalised: 10660783
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1854
+  breakdown: brazil
+  value: 19703600
+  value_normalised: 8937403
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1854
+  breakdown: west_indies
+  value: 409110
+  value_normalised: 185569
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1854
+  breakdown: other
+  value: 1730081
+  value_normalised: 784752
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1855
+  breakdown: usa
+  value: 681629424
+  value_normalised: 309181906
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1855
+  breakdown: india
+  value: 145179216
+  value_normalised: 65852185
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1855
+  breakdown: egypt
+  value: 32904153
+  value_normalised: 14925073
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1855
+  breakdown: brazil
+  value: 24577952
+  value_normalised: 11148371
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1855
+  breakdown: west_indies
+  value: 468452
+  value_normalised: 212486
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1855
+  breakdown: other
+  value: 6992755
+  value_normalised: 3171860
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1856
+  breakdown: usa
+  value: 780040016
+  value_normalised: 353820200
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1856
+  breakdown: india
+  value: 180496624
+  value_normalised: 81871891
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1856
+  breakdown: egypt
+  value: 34616848
+  value_normalised: 15701938
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1856
+  breakdown: brazil
+  value: 21830704
+  value_normalised: 9902241
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1856
+  breakdown: west_indies
+  value: 462784
+  value_normalised: 209915
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1856
+  breakdown: other
+  value: 6439328
+  value_normalised: 2920830
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1857
+  breakdown: usa
+  value: 654758048
+  value_normalised: 296993255
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1857
+  breakdown: india
+  value: 250338144
+  value_normalised: 113551472
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: British East Indies, Singapore, and Ceylon.'
+- year: 1857
+  breakdown: egypt
+  value: 24882144
+  value_normalised: 11286351
+  type: observed
+  confidence: medium
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: 'Board of Trade category: Mediterranean (predominantly Egypt after 1823; separate Egypt-only series begins in 1858).'
+- year: 1857
+  breakdown: brazil
+  value: 29910832
+  value_normalised: 13567325
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: ''
+- year: 1857
+  breakdown: west_indies
+  value: 1443568
+  value_normalised: 654791
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: British West Indies and British Guiana.
+- year: 1857
+  breakdown: other
+  value: 7986160
+  value_normalised: 3622461
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain: Its Rise, Progress, & Present Extent (London: Simpkin, Marshall
+    & Co., 1860), Table No. 12, p. 113 (from Board of Trade returns)'
+  notes: All other countries not separately listed.
+- year: 1858
+  breakdown: usa
+  value: 833237776
+  value_normalised: 377950298
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: 'Total UK raw cotton imports in 1858: 1,034,342,176 lb (USA share: 80.6%).'
+- year: 1858
+  breakdown: india
+  value: 132722576
+  value_normalised: 60201948
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: 'British Possessions in the East Indies (India share: 12.8%).'
+- year: 1858
+  breakdown: egypt
+  value: 38232320
+  value_normalised: 17341889
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: 'Egypt separately reported (Egypt share: 3.7%).'
+- year: 1858
+  breakdown: brazil
+  value: 18617872
+  value_normalised: 8444925
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: 'Brazil share: 1.8%.'
+- year: 1858
+  breakdown: west_indies
+  value: 367808
+  value_normalised: 166835
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1858
+  breakdown: other
+  value: 11163824
+  value_normalised: 5063825
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: 'Sum of non-primary Board of Trade columns (lb): New Granada & Venezuela 74,144; Mediterranean excl. Egypt 15,792;
+    Other 11,073,888. Total UK imports: 1,034,342,176 lb.'
+- year: 1859
+  breakdown: usa
+  value: 961707264
+  value_normalised: 436223077
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: 'Total UK raw cotton imports in 1859: 1,225,989,072 lb (USA share: 78.4%).'
+- year: 1859
+  breakdown: india
+  value: 192330880
+  value_normalised: 87239820
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: 'British Possessions in the East Indies (India share: 15.7%).'
+- year: 1859
+  breakdown: egypt
+  value: 37667056
+  value_normalised: 17085489
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: 'Egypt separately reported (Egypt share: 3.1%).'
+- year: 1859
+  breakdown: brazil
+  value: 22478960
+  value_normalised: 10196285
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: 'Brazil share: 1.8%.'
+- year: 1859
+  breakdown: west_indies
+  value: 592256
+  value_normalised: 268643
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1859
+  breakdown: other
+  value: 11212656
+  value_normalised: 5085975
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 20 (1858-1872), Table No. 20, pp. 48-49 (cross-checked
+    with Mann 1860, Table No. 12)
+  notes: 'Sum of non-primary Board of Trade columns (lb): New Granada & Venezuela 6,496; Mediterranean excl. Egypt 439,040;
+    Other 10,767,120. Total UK imports: 1,225,989,072 lb.'
+- year: 1860
+  breakdown: usa
+  value: 1115890608
+  value_normalised: 506159466
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1860: 1,390,938,752 lb (USA share: 80.2%).'
+- year: 1860
+  breakdown: india
+  value: 204141168
+  value_normalised: 92596876
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 14.7%).'
+- year: 1860
+  breakdown: egypt
+  value: 43954064
+  value_normalised: 19937228
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 3.2%).'
+- year: 1860
+  breakdown: brazil
+  value: 17286864
+  value_normalised: 7841190
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 1.2%.'
+- year: 1860
+  breakdown: west_indies
+  value: 1050784
+  value_normalised: 476628
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1860
+  breakdown: other
+  value: 8615264
+  value_normalised: 3907818
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): New Granada & Venezuela 225,120; Mediterranean excl. Egypt 82,544;
+    China 3,920; Other 8,303,680. Total UK imports: 1,390,938,752 lb.'
+- year: 1861
+  breakdown: usa
+  value: 819500528
+  value_normalised: 371719187
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1861: 1,256,984,736 lb (USA share: 65.2%).'
+- year: 1861
+  breakdown: india
+  value: 369040448
+  value_normalised: 167393931
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 29.4%).'
+- year: 1861
+  breakdown: egypt
+  value: 40892096
+  value_normalised: 18548343
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 3.3%).'
+- year: 1861
+  breakdown: brazil
+  value: 17290336
+  value_normalised: 7842764
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 1.4%.'
+- year: 1861
+  breakdown: west_indies
+  value: 486304
+  value_normalised: 220584
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1861
+  breakdown: other
+  value: 9775024
+  value_normalised: 4433876
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): New Granada & Venezuela 154,896; Mediterranean excl. Egypt 587,104;
+    Other 9,033,024. Total UK imports: 1,256,984,736 lb.'
+- year: 1862
+  breakdown: usa
+  value: 13524224
+  value_normalised: 6134485
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1862: 523,973,296 lb (USA share: 2.6%).'
+- year: 1862
+  breakdown: india
+  value: 392654528
+  value_normalised: 178105098
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 74.9%).'
+- year: 1862
+  breakdown: egypt
+  value: 59012464
+  value_normalised: 26767603
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 11.3%).'
+- year: 1862
+  breakdown: brazil
+  value: 23339008
+  value_normalised: 10586396
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 4.5%.'
+- year: 1862
+  breakdown: west_indies
+  value: 5563376
+  value_normalised: 2523505
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1862
+  breakdown: other
+  value: 29879696
+  value_normalised: 13553202
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 3,131,520; New Granada & Venezuela 1,170,736; Mediterranean
+    excl. Egypt 6,225,856; China 1,766,016; Japan 224; Other 17,585,344. Total UK imports: 523,973,296 lb.'
+- year: 1863
+  breakdown: usa
+  value: 6394080
+  value_normalised: 2900306
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1863: 670,084,128 lb (USA share: 1.0%).'
+- year: 1863
+  breakdown: india
+  value: 434420784
+  value_normalised: 197049953
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 64.8%).'
+- year: 1863
+  breakdown: egypt
+  value: 93552368
+  value_normalised: 42434640
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 14.0%).'
+- year: 1863
+  breakdown: brazil
+  value: 22603168
+  value_normalised: 10252625
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 3.4%.'
+- year: 1863
+  breakdown: west_indies
+  value: 25181856
+  value_normalised: 11422298
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1863
+  breakdown: other
+  value: 87931872
+  value_normalised: 39885226
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 19,278,112; New Granada & Venezuela 2,623,600; Mediterranean
+    excl. Egypt 13,806,576; China 30,856,336; Japan 711,424; Other 20,655,824. Total UK imports: 670,084,128 lb.'
+- year: 1864
+  breakdown: usa
+  value: 14198688
+  value_normalised: 6440417
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1864: 894,102,384 lb (USA share: 1.6%).'
+- year: 1864
+  breakdown: india
+  value: 506527392
+  value_normalised: 229756960
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 56.7%).'
+- year: 1864
+  breakdown: egypt
+  value: 125493648
+  value_normalised: 56922961
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 14.0%).'
+- year: 1864
+  breakdown: brazil
+  value: 38017504
+  value_normalised: 17244450
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 4.3%.'
+- year: 1864
+  breakdown: west_indies
+  value: 26738992
+  value_normalised: 12128603
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1864
+  breakdown: other
+  value: 183126160
+  value_normalised: 83064629
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 25,539,024; New Granada & Venezuela 6,500,368; Mediterranean
+    excl. Egypt 21,755,216; China 86,157,008; Japan 9,404,304; Other 33,770,240. Total UK imports: 894,102,384 lb.'
+- year: 1865
+  breakdown: usa
+  value: 135832480
+  value_normalised: 61612577
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1865: 978,502,000 lb (USA share: 13.9%).'
+- year: 1865
+  breakdown: india
+  value: 445947600
+  value_normalised: 202278429
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 45.6%).'
+- year: 1865
+  breakdown: egypt
+  value: 176838144
+  value_normalised: 80212433
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 18.1%).'
+- year: 1865
+  breakdown: brazil
+  value: 55403152
+  value_normalised: 25130447
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 5.7%.'
+- year: 1865
+  breakdown: west_indies
+  value: 16536912
+  value_normalised: 7501017
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1865
+  breakdown: other
+  value: 147943712
+  value_normalised: 67106139
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 36,664,880; New Granada & Venezuela 14,699,328; Mediterranean
+    excl. Egypt 27,239,072; China 35,855,792; Japan 2,982,896; Other 30,501,744. Total UK imports: 978,502,000 lb.'
+- year: 1866
+  breakdown: usa
+  value: 520061136
+  value_normalised: 235895763
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1866: 1,377,514,096 lb (USA share: 37.8%).'
+- year: 1866
+  breakdown: india
+  value: 615302240
+  value_normalised: 279096401
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 44.7%).'
+- year: 1866
+  breakdown: egypt
+  value: 118260800
+  value_normalised: 53642197
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 8.6%).'
+- year: 1866
+  breakdown: brazil
+  value: 68524400
+  value_normalised: 31082145
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 5.0%.'
+- year: 1866
+  breakdown: west_indies
+  value: 3600352
+  value_normalised: 1633092
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1866
+  breakdown: other
+  value: 51765168
+  value_normalised: 23480285
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 352,240; New Granada & Venezuela 11,599,392; Mediterranean
+    excl. Egypt 11,510,688; China 5,837,440; Japan 46,032; Other 22,419,376. Total UK imports: 1,377,514,096 lb.'
+- year: 1867
+  breakdown: usa
+  value: 528166800
+  value_normalised: 239572431
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1867: 1,262,885,904 lb (USA share: 41.8%).'
+- year: 1867
+  breakdown: india
+  value: 498317008
+  value_normalised: 226032793
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 39.5%).'
+- year: 1867
+  breakdown: egypt
+  value: 126285264
+  value_normalised: 57282032
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 10.0%).'
+- year: 1867
+  breakdown: brazil
+  value: 70430080
+  value_normalised: 31946547
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 5.6%.'
+- year: 1867
+  breakdown: west_indies
+  value: 4810288
+  value_normalised: 2181910
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1867
+  breakdown: other
+  value: 34876464
+  value_normalised: 15819698
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 2,464; New Granada & Venezuela 9,713,872; Mediterranean excl.
+    Egypt 6,780,480; China 527,184; Other 17,852,464. Total UK imports: 1,262,885,904 lb.'
+- year: 1868
+  breakdown: usa
+  value: 574478016
+  value_normalised: 260578845
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1868: 1,328,761,616 lb (USA share: 43.2%).'
+- year: 1868
+  breakdown: india
+  value: 493706640
+  value_normalised: 223941565
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 37.2%).'
+- year: 1868
+  breakdown: egypt
+  value: 129182928
+  value_normalised: 58596390
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 9.7%).'
+- year: 1868
+  breakdown: brazil
+  value: 98796768
+  value_normalised: 44813460
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 7.4%.'
+- year: 1868
+  breakdown: west_indies
+  value: 2725856
+  value_normalised: 1236427
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1868
+  breakdown: other
+  value: 29871408
+  value_normalised: 13549443
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): New Granada & Venezuela 4,808,160; Mediterranean excl. Egypt 6,702,304;
+    Japan 21,504; Other 18,339,440. Total UK imports: 1,328,761,616 lb.'
+- year: 1869
+  breakdown: usa
+  value: 457358944
+  value_normalised: 207454527
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1869: 1,221,571,232 lb (USA share: 37.4%).'
+- year: 1869
+  breakdown: india
+  value: 481440176
+  value_normalised: 218377590
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 39.4%).'
+- year: 1869
+  breakdown: egypt
+  value: 160450280
+  value_normalised: 72779023
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 13.1%).'
+- year: 1869
+  breakdown: brazil
+  value: 79417968
+  value_normalised: 36023384
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 6.5%.'
+- year: 1869
+  breakdown: west_indies
+  value: 1695568
+  value_normalised: 769097
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1869
+  breakdown: other
+  value: 41208296
+  value_normalised: 18691769
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 40,544; New Granada & Venezuela 8,085,728; Mediterranean
+    excl. Egypt 13,506,640; China 448; Other 19,574,936. Total UK imports: 1,221,571,232 lb.'
+- year: 1870
+  breakdown: usa
+  value: 716248848
+  value_normalised: 324885012
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1870: 1,339,367,120 lb (USA share: 53.5%).'
+- year: 1870
+  breakdown: india
+  value: 341536608
+  value_normalised: 154918399
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 25.5%).'
+- year: 1870
+  breakdown: egypt
+  value: 143710448
+  value_normalised: 65185963
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 10.7%).'
+- year: 1870
+  breakdown: brazil
+  value: 64234688
+  value_normalised: 29136364
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 4.8%.'
+- year: 1870
+  breakdown: west_indies
+  value: 2314256
+  value_normalised: 1049729
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1870
+  breakdown: other
+  value: 71322272
+  value_normalised: 32351238
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 2,016; New Granada & Venezuela 4,767,056; Mediterranean excl.
+    Egypt 11,510,912; China 10,528; Other 55,031,760. Total UK imports: 1,339,367,120 lb.'
+- year: 1871
+  breakdown: usa
+  value: 1038677920
+  value_normalised: 471136379
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1871: 1,778,139,776 lb (USA share: 58.4%).'
+- year: 1871
+  breakdown: india
+  value: 431209744
+  value_normalised: 195593450
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 24.3%).'
+- year: 1871
+  breakdown: egypt
+  value: 176166480
+  value_normalised: 79907771
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 9.9%).'
+- year: 1871
+  breakdown: brazil
+  value: 86158800
+  value_normalised: 39080974
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 4.8%.'
+- year: 1871
+  breakdown: west_indies
+  value: 2671536
+  value_normalised: 1211788
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1871
+  breakdown: other
+  value: 43255296
+  value_normalised: 19620272
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): New Granada & Venezuela 6,582,240; Mediterranean excl. Egypt 3,777,424;
+    China 102,144; Other 32,793,488. Total UK imports: 1,778,139,776 lb.'
+- year: 1872
+  breakdown: usa
+  value: 625600080
+  value_normalised: 283767423
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1872: 1,408,837,472 lb (USA share: 44.4%).'
+- year: 1872
+  breakdown: india
+  value: 443234736
+  value_normalised: 201047894
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 31.5%).'
+- year: 1872
+  breakdown: egypt
+  value: 177581712
+  value_normalised: 80549710
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 12.6%).'
+- year: 1872
+  breakdown: brazil
+  value: 112509824
+  value_normalised: 51033598
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 8.0%.'
+- year: 1872
+  breakdown: west_indies
+  value: 1450960
+  value_normalised: 658144
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1872
+  breakdown: other
+  value: 48460160
+  value_normalised: 21981159
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 31,136; New Granada & Venezuela 7,960,624; Mediterranean
+    excl. Egypt 8,031,744; China 252,112; Other 32,184,544. Total UK imports: 1,408,837,472 lb.'
+- year: 1873
+  breakdown: usa
+  value: 832573616
+  value_normalised: 377649040
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1873: 1,527,596,224 lb (USA share: 54.5%).'
+- year: 1873
+  breakdown: india
+  value: 367649744
+  value_normalised: 166763119
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 24.1%).'
+- year: 1873
+  breakdown: egypt
+  value: 204977136
+  value_normalised: 92976065
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 13.4%).'
+- year: 1873
+  breakdown: brazil
+  value: 72480800
+  value_normalised: 32876738
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 4.7%.'
+- year: 1873
+  breakdown: west_indies
+  value: 1070160
+  value_normalised: 485416
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1873
+  breakdown: other
+  value: 48844768
+  value_normalised: 22155614
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 28,448; New Granada & Venezuela 3,973,088; Mediterranean
+    excl. Egypt 8,670,816; China 1,016,848; Other 35,155,568. Total UK imports: 1,527,596,224 lb.'
+- year: 1874
+  breakdown: usa
+  value: 874926864
+  value_normalised: 396860150
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Total UK raw cotton imports in 1874: 1,566,864,432 lb (USA share: 55.8%).'
+- year: 1874
+  breakdown: india
+  value: 412025040
+  value_normalised: 186891414
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'British Possessions in the East Indies (India share: 26.3%).'
+- year: 1874
+  breakdown: egypt
+  value: 172317488
+  value_normalised: 78161898
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Egypt separately reported (Egypt share: 11.0%).'
+- year: 1874
+  breakdown: brazil
+  value: 79501408
+  value_normalised: 36061232
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Brazil share: 5.1%.'
+- year: 1874
+  breakdown: west_indies
+  value: 502768
+  value_normalised: 228052
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1874
+  breakdown: other
+  value: 27590864
+  value_normalised: 12515005
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51
+  notes: 'Sum of non-primary Board of Trade columns (lb): Mexico 16,464; New Granada & Venezuela 6,391,952; Mediterranean
+    excl. Egypt 2,195,312; China 398,832; Other 18,588,304. Total UK imports: 1,566,864,432 lb.'
+- year: 1875
+  breakdown: usa
+  value: 841333472
+  value_normalised: 381622444
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Table No. 20, pp. 56-57
+  notes: 'Total UK raw cotton imports in 1875: 1,492,351,168 lb (USA share: 56.4%).'
+- year: 1875
+  breakdown: india
+  value: 385685552
+  value_normalised: 174944024
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Table No. 20, pp. 56-57
+  notes: 'British Possessions in the East Indies (India share: 25.8%).'
+- year: 1875
+  breakdown: egypt
+  value: 163912336
+  value_normalised: 74349385
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Table No. 20, pp. 56-57
+  notes: 'Egypt separately reported (Egypt share: 11.0%).'
+- year: 1875
+  breakdown: brazil
+  value: 71859536
+  value_normalised: 32594937
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Table No. 20, pp. 56-57
+  notes: 'Brazil share: 4.8%.'
+- year: 1875
+  breakdown: west_indies
+  value: 662928
+  value_normalised: 300699
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Table No. 20, pp. 56-57
+  notes: British West Indies and British Guiana (note 1862-65 spike includes transshipped Confederate blockade-runner cotton
+    via Nassau/Bahamas and Bermuda).
+- year: 1875
+  breakdown: other
+  value: 28897344
+  value_normalised: 13107615
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 26 (1864-1878), Table No. 20, pp. 56-57
+  notes: 'Sum of non-primary Board of Trade columns (lb): New Granada & Venezuela 4,195,632; Mediterranean excl. Egypt 5,835,760;
+    China 583,520; Other 18,282,432. Total UK imports: 1,492,351,168 lb.'
