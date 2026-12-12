@@ -14,5 +14,7 @@
   "familySpanOfControl": 4,
   "managerSalaryPerMonthFarthings": 2880,
   "agencyLossPerSpan": 0.03,
-  "agencyLossCap": 0.25
+  "agencyLossCap": 0.25,
+  "creditCollateralShare": 0.5,
+  "creditInterestAnnual": 0.05
 }

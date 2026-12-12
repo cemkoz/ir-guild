@@ -27,6 +27,11 @@ public sealed class Firm
     /// <summary>Market fees paid this month (already inside purchases and sales; shown so integration's saving is visible).</summary>
     public long MarketFeesThisMonth { get; internal set; }
     public long LastMonthProfit { get; internal set; }
+    /// <summary>Overdraft the firm's bankers allow, secured on plant and stock; reviewed each month end (ADR-006).</summary>
+    public long CreditLimit { get; internal set; }
+    public long InterestThisMonth { get; internal set; }
+    /// <summary>Cash the firm can spend now: its balance plus the undrawn credit line.</summary>
+    public long Spendable => Cash + CreditLimit;
 
     internal Firm Clone() => new()
     {
@@ -34,24 +39,25 @@ public sealed class Firm
         Cash = Cash, Bankrupt = Bankrupt, MonthsInDebt = MonthsInDebt, SalesThisMonth = SalesThisMonth,
         PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
         CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
+        CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth,
         LastMonth = LastMonth,
     };
 
     internal void CloseMonth()
     {
         LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth,
-            MarketFeesThisMonth);
+            MarketFeesThisMonth, InterestThisMonth);
         LastMonthProfit = OperatingProfitThisMonth;
         SalesThisMonth = PurchasesThisMonth = WagesThisMonth = ProductionCostsThisMonth = CarriageThisMonth = InvestmentThisMonth = 0;
-        MarketFeesThisMonth = 0;
+        MarketFeesThisMonth = InterestThisMonth = 0;
     }
 
     internal long OperatingProfitThisMonth =>
-        SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth;
+        SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth - InterestThisMonth;
 }
 
 public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
-    long MarketFees = 0);
+    long MarketFees = 0, long Interest = 0);
 
 /// <summary>A building owned by a firm. Capacity, wages and cost scale with Level.</summary>
 public sealed class Building

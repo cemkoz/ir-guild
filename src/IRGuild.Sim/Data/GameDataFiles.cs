@@ -99,7 +99,9 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("familySpanOfControl")] int FamilySpanOfControl = 0,
     [property: JsonPropertyName("managerSalaryPerMonthFarthings")] long ManagerSalaryPerMonthFarthings = 0,
     [property: JsonPropertyName("agencyLossPerSpan")] decimal AgencyLossPerSpan = 0m,
-    [property: JsonPropertyName("agencyLossCap")] decimal AgencyLossCap = 0m);
+    [property: JsonPropertyName("agencyLossCap")] decimal AgencyLossCap = 0m,
+    [property: JsonPropertyName("creditCollateralShare")] decimal CreditCollateralShare = 0m,
+    [property: JsonPropertyName("creditInterestAnnual")] decimal CreditInterestAnnual = 0m);
 
 public sealed record BuildingTypeFile(
     [property: JsonPropertyName("id")] string Id,

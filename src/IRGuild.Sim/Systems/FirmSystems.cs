@@ -44,11 +44,11 @@ internal static class FirmSystems
 
             long batches = runs ? cap : 0;
             foreach (var i in r.Inputs) batches = Math2.MinLong(batches, f.Inventory[s.Ix(b.City, i.Good)] / i.Quantity);
-            if (r.ConversionCostFarthings > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Cash) / r.ConversionCostFarthings);
+            if (r.ConversionCostFarthings > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Spendable) / r.ConversionCostFarthings);
 
             b.Status = batches > 0 ? BuildingStatus.Working
                 : !runs ? BuildingStatus.Unprofitable
-                : f.Cash <= 0 ? BuildingStatus.NoCash
+                : f.Spendable <= 0 ? BuildingStatus.NoCash
                 : BuildingStatus.NoInputs;
 
             if (batches > 0)
@@ -125,7 +125,7 @@ internal static class FirmSystems
             Fixed tonnesPerUnit = data.Goods[rt.Good].WeightTonnes;
             long CarriageFor(long q) => (tonnesPerUnit * q).MulRound(path.CostFarthingsPerTonne);
             long carriage = CarriageFor(qty);
-            while (qty > 0 && carriage > Math2.MaxLong(0, f.Cash))
+            while (qty > 0 && carriage > Math2.MaxLong(0, f.Spendable))
             {
                 qty = qty / 2;
                 carriage = CarriageFor(qty);
@@ -162,10 +162,18 @@ internal static class FirmSystems
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
+            // Interest on the overdraft, at the month's rate (ADR-006).
+            if (f.Cash < 0)
+            {
+                long interest = (data.Economy.CreditInterestAnnual / Fixed.FromInt(GameClock.MonthsPerYear)).MulRound(-f.Cash);
+                f.Cash -= interest;
+                f.InterestThisMonth += interest;
+            }
             f.CloseMonth();
-            f.MonthsInDebt = f.Cash < 0 ? f.MonthsInDebt + 1 : 0;
+            f.CreditLimit = Credit.Limit(data, s, f);
+            f.MonthsInDebt = f.Cash < -f.CreditLimit ? f.MonthsInDebt + 1 : 0;
             if (f.MonthsInDebt == 1 && f.IsPlayer)
-                s.Log(f.Index, $"Your firm is overdrawn. Clear the debt within {data.Scenario.BankruptcyMonths} months or face bankruptcy.");
+                s.Log(f.Index, $"Your firm is beyond its credit line. Get back within it in {data.Scenario.BankruptcyMonths} months or face bankruptcy.");
             if (f.MonthsInDebt >= data.Scenario.BankruptcyMonths)
             {
                 f.Bankrupt = true;

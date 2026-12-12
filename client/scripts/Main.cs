@@ -338,7 +338,7 @@ public partial class Main : Control
                 string id = bt.Id;
                 row.AddChild(Ui.Button("Build " + Ui.Money(bt.BuildCostFarthings), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId)); CloseOverlay(); },
                     $"Wages {Ui.Money(bt.WagesPerMonthFarthings)}/month. Up to {bt.BatchesPerMonth} batches a month.",
-                    !resourceOk || g.Player.Cash < bt.BuildCostFarthings));
+                    !resourceOk || g.Player.Cash + g.Player.CreditLimit < bt.BuildCostFarthings));
                 content.AddChild(row);
             }
         }
@@ -436,7 +436,7 @@ public partial class Main : Control
             long qSell = g.Sim.QuoteSell(_city, m.Good, Math.Min(_tradeSize, mine));
             string goodId = m.Good;
             grid.AddChild(Ui.Button($"Buy {Ui.Qty(_tradeSize)}", () => g.Do(new BuyCommand(g.Tick, g.Me, _city, goodId, _tradeSize)),
-                $"Costs about {Ui.Money(qBuy)} (the price rises as you buy, plus the merchant's margin)", qBuy > g.Player.Cash || m.Stock == 0));
+                $"Costs about {Ui.Money(qBuy)} (the price rises as you buy, plus the merchant's margin)", qBuy > g.Player.Cash + g.Player.CreditLimit || m.Stock == 0));
             grid.AddChild(Ui.Button(mine >= _tradeSize ? $"Sell {Ui.Qty(_tradeSize)}" : "Sell all", () => g.Do(new SellCommand(g.Tick, g.Me, _city, goodId, Math.Min(_tradeSize, mine))),
                 $"Raises about {Ui.Money(qSell)}", mine == 0));
         }
@@ -497,7 +497,7 @@ public partial class Main : Control
         sell.Toggled += on => g.Do(new SetBuildingAutomationCommand(g.Tick, g.Me, id, buy.ButtonPressed, on));
         col.AddChild(Ui.Row(buy, sell,
             Ui.Button("Expand " + Ui.Money(b.UpgradeCost), () => Then(new UpgradeBuildingCommand(g.Tick, g.Me, id)),
-                "Adds capacity (and wages) equal to the original works", p.Cash < b.UpgradeCost),
+                "Adds capacity (and wages) equal to the original works", p.Cash + p.CreditLimit < b.UpgradeCost),
             Ui.Button("Sell works", () => Then(new DemolishBuildingCommand(g.Tick, g.Me, id)),
                 $"Recovers {g.Data.Scenario.DemolishRefundShare.ToDecimal():P0} of what you put in")));
         box.AddChild(col);
@@ -535,10 +535,22 @@ public partial class Main : Control
         Line("Sales", p.Sales); Line("Purchases", p.Purchases, true);
         Line("Wages", p.Wages, true); Line("Running costs", p.ProductionCosts, true);
         Line("Carriage", p.Carriage, true); Line("Building", p.Investment, true);
+        Line("Interest", p.Interest, true);
         Line("Market fees (in the above)", p.MarketFees, true);
         acc.AddChild(Ui.Label("Operating profit", 14));
         acc.AddChild(Ui.Label((p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit), 14, Ui.ProfitColor(p.LastMonthProfit)));
         _firmBody.AddChild(acc);
+        if (p.CreditLimit > 0 || p.Cash < 0)
+        {
+            long drawn = Math.Max(0, -p.Cash);
+            var cl = Ui.Label(drawn == 0
+                ? $"Credit line {Ui.Money(p.CreditLimit)}, undrawn."
+                : $"Credit line {Ui.Money(p.CreditLimit)}: {Ui.Money(drawn)} drawn, {Ui.Money(Math.Max(0, p.CreditLimit - drawn))} left.",
+                13, drawn > p.CreditLimit ? UiTheme.Bad : UiTheme.InkSoft, true);
+            cl.TooltipText = "Your bankers let you overdraw against half the value of your works and stock, at 5% a year (the legal ceiling under the Usury Laws). Purchases and building can use it. Going beyond the line for six months means bankruptcy.";
+            cl.MouseFilter = Control.MouseFilterEnum.Pass;
+            _firmBody.AddChild(cl);
+        }
         if (p.SpanOfControl > 0)
         {
             int hired = Math.Max(0, p.Establishments - p.SpanOfControl);

@@ -124,7 +124,7 @@ public class FirmTests
         for (int i = 0; i < 4; i++) sim.Enqueue(new CreateRouteCommand(0, P, "london", "liverpool", "grain", 50_000, true, false));
         sim.RunTicks(60 * Simulation.TicksPerMonth);
         var p = Player(sim);
-        Assert.True(p.Bankrupt || p.Cash >= 0);
+        Assert.True(p.Bankrupt || p.Cash >= -p.CreditLimit);
         if (p.Bankrupt) Assert.Empty(sim.Snapshot().Buildings.Where(b => b.Firm == P));
     }
 
