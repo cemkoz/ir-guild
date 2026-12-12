@@ -18,27 +18,39 @@ public partial class MapView : Control
     /// <summary>Fraction of the current month elapsed (for animating cargo between ticks).</summary>
     public float MonthProgress { get; set; }
 
-    private static readonly Rect2 World = new(-80, 120, 1160, 900);
+    // Map space is the art set's britain.svg viewBox (1600×2000): x = 800 + (lon + 3.5)·0.580703·165, y = 1000 − (lat − 55.3)·165.
+    // Which side of the marker a town's name goes (-1 left, +1 right, 2 name and details both above, default name above and details below), so close towns don't collide.
+    private static readonly System.Collections.Generic.Dictionary<string, int> LabelSide = new() { ["liverpool"] = -1, ["sheffield"] = 1, ["manchester"] = 2 };
 
-    // Rough England & Wales coastline (lon, lat), closed through southern Scotland.
-    private static readonly (double lon, double lat)[] Coast =
+    private static readonly Rect2 World = new(620, 1180, 680, 500); // the Midlands, the North-West and London
+    private const string MapTexture = "res://assets/map/britain.svg";
+    private const string LayoutJson = "res://assets/map/britain_layout.json";
+    private Texture2D? _map;
+    private readonly Dictionary<string, Vector2> _cityXY = new();
+
+    public static Vector2 Project(double lon, double lat) =>
+        new((float)(800 + (lon + 3.5) * 0.580703 * 165), (float)(1000 - (lat - 55.3) * 165));
+
+    // Sea lanes go round the coast, not across land (lon, lat waypoints between the two ports).
+    private static readonly Dictionary<(string, string), (double lon, double lat)[]> SeaLanes = new()
     {
-        (-3.05, 54.98), (-3.45, 54.75), (-3.6, 54.5), (-3.35, 54.12), (-2.85, 54.05), (-3.05, 53.82), (-3.0, 53.55),
-        (-3.05, 53.43), (-3.2, 53.38), (-3.6, 53.3), (-4.1, 53.25), (-4.6, 53.35), (-4.4, 53.0), (-4.75, 52.8),
-        (-4.1, 52.6), (-4.1, 52.3), (-4.7, 52.08), (-5.25, 51.88), (-5.05, 51.62), (-4.3, 51.68), (-3.9, 51.57),
-        (-3.2, 51.43), (-2.65, 51.6), (-3.0, 51.2), (-3.6, 51.22), (-4.2, 51.2), (-4.55, 51.0), (-5.0, 50.6),
-        (-5.7, 50.06), (-5.1, 50.0), (-4.2, 50.33), (-3.5, 50.32), (-3.35, 50.65), (-2.45, 50.6), (-1.95, 50.6),
-        (-1.3, 50.78), (-0.8, 50.74), (0.25, 50.75), (1.0, 50.92), (1.4, 51.15), (1.42, 51.36), (0.65, 51.45),
-        (0.95, 51.62), (0.9, 51.8), (1.3, 51.95), (1.75, 52.45), (1.68, 52.75), (1.3, 52.95), (0.5, 52.95),
-        (0.2, 52.8), (0.35, 53.1), (0.12, 53.45), (-0.1, 53.62), (-0.22, 54.0), (-0.42, 54.22), (-0.62, 54.5),
-        (-1.15, 54.62), (-1.3, 54.8), (-1.45, 55.05), (-1.62, 55.6), (-2.0, 55.8), (-2.6, 56.05), (-4.2, 56.1),
-        (-5.0, 55.8), (-5.0, 55.0), (-4.4, 54.8), (-3.6, 54.95),
+        [("liverpool", "london")] = new[] { (-3.6, 53.55), (-4.8, 53.45), (-5.5, 52.0), (-5.9, 50.0), (-3.5, 50.15), (-1.2, 50.6), (1.5, 51.05), (1.3, 51.45), (0.6, 51.5) },
+        [("sheffield", "london")] = new[] { (-0.8, 53.65), (0.1, 53.65), (0.5, 53.3), (1.8, 52.7), (1.7, 52.0), (1.3, 51.6), (0.6, 51.5) },
     };
-    private static readonly Vector2[] CoastWorld = Coast.Select(p => new Vector2((float)((p.lon + 3.5) * 250), (float)((54.2 - p.lat) * 330))).ToArray();
 
     public void Bind(GameSession game)
     {
         ClipContents = true;
+        if (ResourceLoader.Exists(MapTexture)) _map = GD.Load<Texture2D>(MapTexture);
+        if (FileAccess.FileExists(LayoutJson))
+        {
+            var root = Json.ParseString(FileAccess.GetFileAsString(LayoutJson)).AsGodotDictionary();
+            foreach (var c in root["cities"].AsGodotArray())
+            {
+                var d = c.AsGodotDictionary();
+                _cityXY[d["id"].AsString()] = new Vector2((float)d["x"].AsDouble(), (float)d["y"].AsDouble());
+            }
+        }
         _game = game;
         QueueRedraw();
     }
@@ -64,8 +76,9 @@ public partial class MapView : Control
 
     private Vector2 CityPos(string id)
     {
-        var c = _game!.City(id);
-        return ToScreen(new Vector2(c.MapX, c.MapY));
+        if (_cityXY.TryGetValue(id, out var xy)) return ToScreen(xy);
+        var c = _game!.City(id); // fall back to the sim's schematic coordinates (x = (lon+3.5)·250, y = (54.2−lat)·330)
+        return ToScreen(Project(c.MapX / 250.0 - 3.5, 54.2 - c.MapY / 330.0));
     }
 
     private float CityRadius(long population) => 7f + Mathf.Sqrt(population) / 55f;
@@ -91,9 +104,11 @@ public partial class MapView : Control
     public override void _Draw()
     {
         DrawRect(new Rect2(Vector2.Zero, Size), UiTheme.Sea);
-        var coast = CoastWorld.Select(ToScreen).ToArray();
-        if (Geometry2D.TriangulatePolygon(coast).Length > 0) DrawColoredPolygon(coast, UiTheme.Land);
-        DrawPolyline(coast.Append(coast[0]).ToArray(), UiTheme.LandEdge, 1.5f, true);
+        if (_map != null)
+        {
+            var (sc, _) = Transform();
+            DrawTextureRect(_map, new Rect2(ToScreen(Vector2.Zero), new Vector2(1600, 2000) * sc), false);
+        }
         if (_game is null) return;
         var font = GetThemeDefaultFont();
         var data = _game.Data;
@@ -106,10 +121,17 @@ public partial class MapView : Control
             var b = CityPos(data.Cities[l.CityB].Id);
             switch (l.Mode)
             {
-                case "road": DrawDashedLine(a, b, UiTheme.Road, 2f, 8f); break;
+                case "road":
+                    DrawLine(a, b, UiTheme.Road, 4f, true);
+                    DrawLine(a, b, Palette.PaperLight, 1.5f, true);
+                    break;
                 case "coastal_sea":
-                case "ocean": DrawSeaLane(a, b); break;
-                default: DrawLine(a, b, UiTheme.Canal, 3f, true); break;
+                case "ocean": DrawSeaLane(data.Cities[l.CityA].Id, data.Cities[l.CityB].Id); break;
+                default:
+                    DrawLine(a, b, UiTheme.Canal, 3f, true);
+                    var n = (b - a).Orthogonal().Normalized() * 5;
+                    for (float d = 12; d < a.DistanceTo(b) - 6; d += 18) { var p0 = a.Lerp(b, d / a.DistanceTo(b)); DrawLine(p0 - n, p0 + n, UiTheme.Canal, 1.4f); }
+                    break;
             }
         }
 
@@ -142,41 +164,57 @@ public partial class MapView : Control
             int rivals = snap.Buildings.Count(b => b.City == c.Id && b.Firm != _game.Me);
             string name = c.Name;
             var size = font.GetStringSize(name, HorizontalAlignment.Left, -1, 17);
-            var labelPos = p + new Vector2(-size.X / 2, -r - 8);
-            DrawRect(new Rect2(labelPos + new Vector2(-4, -size.Y + 4), size + new Vector2(8, 2)), new Color(UiTheme.Parchment, 0.85f));
-            DrawString(font, labelPos, name, HorizontalAlignment.Left, -1, 17, UiTheme.Ink);
             string sub = $"{c.Population / 1000:N0}k people";
             if (mine > 0) sub += $" · {mine} yours";
             if (rivals > 0) sub += $" · {rivals} rival works";
             var subSize = font.GetStringSize(sub, HorizontalAlignment.Left, -1, 12);
-            DrawString(font, p + new Vector2(-subSize.X / 2, r + 16), sub, HorizontalAlignment.Left, -1, 12, UiTheme.InkSoft);
+            int side = LabelSide.TryGetValue(c.Id, out var sd) ? sd : 0;
+            Vector2 labelPos, subPos;
+            if (side == 2)
+            {
+                subPos = p + new Vector2(-subSize.X / 2, -r - 6);
+                labelPos = p + new Vector2(-size.X / 2, -r - 24);
+            }
+            else if (side == 0)
+            {
+                labelPos = p + new Vector2(-size.X / 2, -r - 8);
+                subPos = p + new Vector2(-subSize.X / 2, r + 16);
+            }
+            else
+            {
+                float gap = r + 8;
+                labelPos = side < 0 ? p + new Vector2(-gap - size.X, 2) : p + new Vector2(gap, 2);
+                subPos = side < 0 ? p + new Vector2(-gap - subSize.X, 18) : p + new Vector2(gap, 18);
+            }
+            DrawRect(new Rect2(labelPos + new Vector2(-4, -size.Y + 4), size + new Vector2(8, 2)), new Color(UiTheme.Parchment, 0.85f));
+            DrawString(font, labelPos, name, HorizontalAlignment.Left, -1, 17, UiTheme.Ink);
+            DrawString(font, subPos, sub, HorizontalAlignment.Left, -1, 12, UiTheme.InkSoft);
         }
 
         // Legend.
         var lg = new Vector2(14, Size.Y - 92);
         DrawRect(new Rect2(lg - new Vector2(8, 18), new Vector2(250, 96)), new Color(UiTheme.Parchment, 0.9f));
-        DrawDashedLine(lg + new Vector2(0, 0), lg + new Vector2(40, 0), UiTheme.Road, 2f, 8f);
+        DrawLine(lg, lg + new Vector2(40, 0), UiTheme.Road, 4f);
+        DrawLine(lg, lg + new Vector2(40, 0), Palette.PaperLight, 1.5f);
         DrawString(font, lg + new Vector2(50, 5), "Turnpike road (dear, slow)", HorizontalAlignment.Left, -1, 13, UiTheme.Ink);
         DrawLine(lg + new Vector2(0, 20), lg + new Vector2(40, 20), UiTheme.Canal, 3f);
         DrawString(font, lg + new Vector2(50, 25), "River / canal (cheap)", HorizontalAlignment.Left, -1, 13, UiTheme.Ink);
-        DrawSeaLane(lg + new Vector2(0, 40), lg + new Vector2(40, 40));
+        DrawDashedLine(lg + new Vector2(0, 40), lg + new Vector2(40, 40), UiTheme.SeaRoute, 2f, 8f);
         DrawString(font, lg + new Vector2(50, 45), "Coastal shipping", HorizontalAlignment.Left, -1, 13, UiTheme.Ink);
         DrawCircle(lg + new Vector2(20, 60), 5f, UiTheme.Gold);
         DrawString(font, lg + new Vector2(50, 65), "Your cargo (grey: rivals)", HorizontalAlignment.Left, -1, 13, UiTheme.Ink);
     }
 
-    private void DrawSeaLane(Vector2 a, Vector2 b)
+    private Vector2[] LanePoints(string a, string b)
     {
-        // Bow the lane outward so coastal routes read as going round by sea.
-        var mid = (a + b) / 2;
-        var normal = (b - a).Orthogonal().Normalized();
-        var ctrl = mid + normal * (a.DistanceTo(b) * 0.18f);
-        var pts = new List<Vector2>();
-        for (int i = 0; i <= 24; i++)
-        {
-            float t = i / 24f;
-            pts.Add(a.Lerp(ctrl, t).Lerp(ctrl.Lerp(b, t), t));
-        }
-        for (int i = 0; i + 1 < pts.Count; i += 2) DrawLine(pts[i], pts[i + 1], UiTheme.SeaRoute, 2.5f, true);
+        if (SeaLanes.TryGetValue((a, b), out var wp)) return wp.Select(p => ToScreen(Project(p.lon, p.lat))).Prepend(CityPos(a)).Append(CityPos(b)).ToArray();
+        if (SeaLanes.TryGetValue((b, a), out wp)) return wp.Reverse().Select(p => ToScreen(Project(p.lon, p.lat))).Prepend(CityPos(a)).Append(CityPos(b)).ToArray();
+        return new[] { CityPos(a), CityPos(b) };
+    }
+
+    private void DrawSeaLane(string a, string b)
+    {
+        var pts = LanePoints(a, b);
+        for (int i = 0; i + 1 < pts.Length; i++) DrawDashedLine(pts[i], pts[i + 1], UiTheme.SeaRoute, 2f, 8f);
     }
 }

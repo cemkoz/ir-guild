@@ -3,26 +3,27 @@ using Godot;
 namespace IRGuild.Client;
 
 /// <summary>
-/// All client styling lives here (placeholder palette: parchment and ink) so the visual-style work can replace it in one place.
+/// All client styling lives here. Colours come from the art set's palette (client/assets/ui/Palette.cs, docs/art/ui-style-guide.md);
+/// fonts are Libre Caslon Text (body) and Libre Franklin (figures). The art set's irguild_theme.tres is not used yet.
 /// </summary>
 public static class UiTheme
 {
-    public static readonly Color Ink = new("2b2116");
-    public static readonly Color InkSoft = new("5b4a36");
-    public static readonly Color Parchment = new("f3ead3");
-    public static readonly Color ParchmentDark = new("e4d5b0");
-    public static readonly Color Rule = new("a88b5c");
-    public static readonly Color Sea = new("a9bfc4");
-    public static readonly Color Land = new("e9dfc4");
+    public static readonly Color Ink = Palette.Ink;
+    public static readonly Color InkSoft = Palette.InkSoft;
+    public static readonly Color Parchment = Palette.Paper;
+    public static readonly Color ParchmentDark = Palette.PaperDeep;
+    public static readonly Color Rule = Palette.PaperEdge;
+    public static readonly Color Sea = Palette.Sea;
+    public static readonly Color Land = Palette.Land;
     public static readonly Color LandEdge = new("9c8a64");
-    public static readonly Color Gold = new("b8860b");
-    public static readonly Color Good = new("2f6b2f");
-    public static readonly Color Bad = new("9b2c2c");
-    public static readonly Color Road = new("8b5a2b");
-    public static readonly Color Canal = new("2f5f8a");
-    public static readonly Color SeaRoute = new("2f7f7a");
+    public static readonly Color Gold = Palette.Gilt;
+    public static readonly Color Good = Palette.ProfitText;
+    public static readonly Color Bad = Palette.LossText;
+    public static readonly Color Road = Palette.Ochre;
+    public static readonly Color Canal = Palette.Prussian;
+    public static readonly Color SeaRoute = Palette.Prussian;
     public static readonly Color Rival = new("6d6d6d");
-    public static readonly Color Background = new("d8c9a3");
+    public static readonly Color Background = Palette.PaperDeep;
 
     public static readonly Color[] CityPalette =
     {
@@ -32,6 +33,9 @@ public static class UiTheme
     public static Theme Build()
     {
         var t = new Theme { DefaultFontSize = 15 };
+        var body = ResourceLoader.Exists("res://assets/fonts/LibreCaslonText-Variable.ttf")
+            ? GD.Load<FontFile>("res://assets/fonts/LibreCaslonText-Variable.ttf") : null;
+        if (body != null) t.DefaultFont = body;
         foreach (var type in new[] { "Label", "Button", "CheckBox", "OptionButton", "LineEdit", "SpinBox", "TabContainer", "RichTextLabel" })
             t.SetColor("font_color", type, Ink);
         t.SetColor("default_color", "RichTextLabel", Ink);

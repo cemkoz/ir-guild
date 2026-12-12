@@ -186,7 +186,7 @@ public partial class Main : Control
         split.AddChild(left);
 
         _tabs = new TabContainer { CustomMinimumSize = new Vector2(640, 0) };
-        _tabs.TabChanged += _ => Refresh();
+        _tabs.TabChanged += _ => { if (_ready) Refresh(); };
         split.AddChild(_tabs);
         _cityBody = AddTab("City", BuildCityHeader());
         _firmBody = AddTab("Your firm", BuildFirmHeader());
@@ -197,8 +197,11 @@ public partial class Main : Control
 
         _routeDialog = new RouteDialog(_game, cmd => { _game.Do(cmd); CloseRouteDialog(); });
         _routeDialog.Cancelled += CloseRouteDialog;
+        _ready = true;
         Refresh();
     }
+
+    private bool _ready;
 
     private VBoxContainer AddTab(string title, Control? header)
     {
