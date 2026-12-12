@@ -21,6 +21,15 @@ public sealed class Rng
         NextUInt();
     }
 
+    private Rng(Rng other)
+    {
+        _state = other._state;
+        _inc = other._inc;
+    }
+
+    /// <summary>Independent copy continuing the same sequence.</summary>
+    public Rng Clone() => new(this);
+
     /// <summary>Stream for a named subsystem. Name hashing uses FNV-1a (stable across runs).</summary>
     public static Rng ForSubsystem(ulong worldSeed, string subsystem) =>
         new(SplitMix64(worldSeed ^ Hashing.Fnv1a.Hash64(subsystem)), Hashing.Fnv1a.Hash64(subsystem));

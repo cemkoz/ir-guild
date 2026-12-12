@@ -1,12 +1,22 @@
 using IRGuild.Sim.Data;
+using IRGuild.Sim.Systems;
 using IRGuild.Sim.World;
 
 namespace IRGuild.Sim;
 
-/// <summary>Immutable read model for clients. Copying, so clients can hold it across ticks.</summary>
-public sealed record WorldSnapshot(long Tick, int Year, int Month, IReadOnlyList<CitySnapshot> Cities,
-    long PriceClampHits, long UnmetDemandUnits, int ShipmentsInTransit)
+/// <summary>Immutable read model for clients. A copy, so clients can hold it across ticks. Entities are referenced by string id.</summary>
+public sealed record WorldSnapshot(
+    long Tick, int Year, int Month,
+    IReadOnlyList<CitySnapshot> Cities,
+    long PriceClampHits, long UnmetDemandUnits, int ShipmentsInTransit,
+    IReadOnlyList<FirmSnapshot> Firms,
+    IReadOnlyList<BuildingSnapshot> Buildings,
+    IReadOnlyList<RouteSnapshot> Routes,
+    IReadOnlyList<ShipmentSnapshot> Shipments,
+    IReadOnlyList<EventSnapshot> Events)
 {
+    public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
+
     internal static WorldSnapshot From(GameData data, WorldState s)
     {
         var cities = new List<CitySnapshot>(s.CityCount);
@@ -14,12 +24,70 @@ public sealed record WorldSnapshot(long Tick, int Year, int Month, IReadOnlyList
         {
             var markets = new List<MarketSnapshot>(s.GoodCount);
             for (int g = 0; g < s.GoodCount; g++)
-                markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)]));
+                markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g]));
             cities.Add(new CitySnapshot(data.Cities[c].Id, data.Cities[c].Name, s.Population[c], markets));
         }
-        return new WorldSnapshot(s.Tick, s.Year(data), s.Month, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count);
+
+        string FirmId(int i) => s.Firms[i].Id;
+        var firms = s.Firms.Select(f =>
+        {
+            var inv = new List<InventorySnapshot>();
+            long stockValue = 0;
+            for (int c = 0; c < s.CityCount; c++)
+                for (int g = 0; g < s.GoodCount; g++)
+                {
+                    long q = f.Inventory[s.Ix(c, g)];
+                    if (q == 0) continue;
+                    inv.Add(new InventorySnapshot(data.Cities[c].Id, data.Goods[g].Id, q));
+                    // Liquidation value: what selling the whole holding here would raise now (half the
+                    // reference price where there is no market), so cornering a market can't inflate it.
+                    stockValue += data.Cities[c].HasMarket[g] ? Markets.SaleRevenue(data, s, c, g, q) : q * data.Goods[g].BasePriceFarthings / 2;
+                }
+            long plant = 0;
+            foreach (var b in s.Buildings.Where(b => b.Firm == f.Index))
+                for (int l = 1; l <= b.Level; l++) plant += data.BuildingTypes[b.Type].BuildCostFarthings * l / 2;
+            return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, f.IsAi, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
+                f.LastMonthProfit, f.Cash + stockValue + plant,
+                f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
+                f.LastMonth.Investment, inv);
+        }).ToList();
+
+        var buildings = s.Buildings.Select(b =>
+        {
+            var bt = data.BuildingTypes[b.Type];
+            return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
+                b.BatchesLastMonth, bt.BatchesPerMonth * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
+                FirmActions.UpgradeCost(data, b), b.BuiltTick);
+        }).ToList();
+
+        var routes = s.Routes.Select(r =>
+        {
+            var p = data.Paths[r.From, r.To];
+            long carriagePerUnit = data.Goods[r.Good].WeightTonnes.MulRound(p.CostFarthingsPerTonne);
+            return new RouteSnapshot(r.Id, FirmId(r.Firm), data.Cities[r.From].Id, data.Cities[r.To].Id, data.Goods[r.Good].Id,
+                r.QuantityPerMonth, r.BuyAtOrigin, r.SellAtDestination, r.ShippedLastMonth, carriagePerUnit, p.LagMonths,
+                p.Cities.Select(c => data.Cities[c].Id).ToArray());
+        }).ToList();
+
+        var shipments = s.InTransit.Select(sh => new ShipmentSnapshot(data.Cities[sh.FromCity].Id, data.Cities[sh.ToCity].Id,
+            data.Goods[sh.Good].Id, sh.Quantity, sh.Firm < 0 ? null : FirmId(sh.Firm), sh.DepartTick, sh.ArrivalTick)).ToList();
+
+        var events = s.Events.Select(e => new EventSnapshot(e.Tick, e.Firm < 0 ? null : FirmId(e.Firm), e.Message)).ToList();
+
+        return new WorldSnapshot(s.Tick, s.Year(data), s.Month, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
+            firms, buildings, routes, shipments, events);
     }
 }
 
 public sealed record CitySnapshot(string Id, string Name, long Population, IReadOnlyList<MarketSnapshot> Markets);
-public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings);
+public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true);
+public sealed record InventorySnapshot(string City, string Good, long Quantity);
+public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
+    long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
+    IReadOnlyList<InventorySnapshot> Inventory);
+public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
+    long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick);
+public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
+    bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagMonths, string[] Path);
+public sealed record ShipmentSnapshot(string From, string To, string Good, long Quantity, string? Firm, long DepartTick, long ArrivalTick);
+public sealed record EventSnapshot(long Tick, string? Firm, string Message);

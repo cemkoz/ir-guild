@@ -5,5 +5,7 @@
   "priceCeilingFactor": 10,
   "traderShareOfStockPerMonth": 0.5,
   "minArbitrageMargin": 0.05,
-  "calibration": "placeholder-phase0"
+  "calibration": "placeholder-phase0",
+  "backgroundCostMultiplier": 1.6,
+  "bidAskSpread": 0.06
 }

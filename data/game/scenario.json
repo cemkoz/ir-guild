@@ -1,0 +1,60 @@
+{
+  "startOptions": [
+    {
+      "id": "merchant",
+      "name": "Merchant-manufacturer",
+      "description": "A Manchester fustian merchant with ready money and no land. Free to build, but every pound is at risk.",
+      "cash": 2400000,
+      "homeCity": "manchester",
+      "buildings": []
+    },
+    {
+      "id": "gentry",
+      "name": "Landed gentry",
+      "description": "A Warwickshire squire: little cash, but an estate farm and a coal pit near Birmingham. Asset-rich, cash-poor.",
+      "cash": 576000,
+      "homeCity": "birmingham",
+      "buildings": [
+        {
+          "city": "birmingham",
+          "type": "farm"
+        },
+        {
+          "city": "birmingham",
+          "type": "coal_pit"
+        }
+      ]
+    }
+  ],
+  "aiFirms": [
+    {
+      "id": "ai_halden",
+      "name": "Halden & Sons",
+      "cash": 2400000,
+      "homeCity": "manchester"
+    },
+    {
+      "id": "ai_corvell",
+      "name": "Corvell Iron Co.",
+      "cash": 2880000,
+      "homeCity": "birmingham"
+    },
+    {
+      "id": "ai_marrick",
+      "name": "Marrick Cutlers",
+      "cash": 1440000,
+      "homeCity": "sheffield"
+    },
+    {
+      "id": "ai_tavener",
+      "name": "Tavener & Lowe",
+      "cash": 2880000,
+      "homeCity": "liverpool"
+    }
+  ],
+  "bankruptcyMonths": 6,
+  "aiReviewEveryMonths": 3,
+  "aiMinAnnualReturn": 0.15,
+  "demolishRefundShare": 0.5,
+  "calibration": "placeholder-phase0"
+}

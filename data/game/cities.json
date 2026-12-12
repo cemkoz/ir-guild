@@ -47,7 +47,9 @@
     ],
     "industries": [],
     "calibration": "placeholder-phase0",
-    "notes": "Coal endowment abstracts sea-coal shipped from the Tyne; Newcastle is not yet a node."
+    "notes": "Coal endowment abstracts sea-coal shipped from the Tyne; Newcastle is not yet a node.",
+    "mapX": 842,
+    "mapY": 891
   },
   {
     "id": "manchester",
@@ -115,7 +117,9 @@
         "batchesPerMonth": 4000
       }
     ],
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "mapX": 315,
+    "mapY": 238
   },
   {
     "id": "birmingham",
@@ -190,7 +194,9 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Smelting stands in for the Black Country furnaces around Birmingham."
+    "notes": "Smelting stands in for the Black Country furnaces around Birmingham.",
+    "mapX": 400,
+    "mapY": 568
   },
   {
     "id": "liverpool",
@@ -251,7 +257,9 @@
     ],
     "industries": [],
     "calibration": "placeholder-phase0",
-    "notes": "Raw cotton endowment abstracts Atlantic imports; Phase 5 replaces it with an overseas-market model."
+    "notes": "Raw cotton endowment abstracts Atlantic imports; Phase 5 replaces it with an overseas-market model.",
+    "mapX": 130,
+    "mapY": 261
   },
   {
     "id": "sheffield",
@@ -310,6 +318,8 @@
         "batchesPerMonth": 220
       }
     ],
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "mapX": 507,
+    "mapY": 271
   }
 ]

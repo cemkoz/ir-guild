@@ -61,5 +61,23 @@
     "lagMonths": 2,
     "capacityTonnesPerMonth": 300,
     "calibration": "placeholder-phase0"
+  },
+  {
+    "from": "birmingham",
+    "to": "manchester",
+    "mode": "road",
+    "costFarthingsPerTonne": 3900,
+    "lagMonths": 1,
+    "capacityTonnesPerMonth": 300,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "from": "sheffield",
+    "to": "london",
+    "mode": "coastal_sea",
+    "costFarthingsPerTonne": 2500,
+    "lagMonths": 2,
+    "capacityTonnesPerMonth": 500,
+    "calibration": "placeholder-phase0"
   }
 ]

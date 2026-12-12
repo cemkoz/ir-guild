@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/game/buildings.schema.json",
+  "title": "IR Guild game data: buildings",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "name": {
+        "type": "string"
+      },
+      "recipe": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "buildCostFarthings": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "wagesPerMonthFarthings": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "batchesPerMonth": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "calibration": {
+        "type": "string",
+        "pattern": "^(placeholder-phase0|tuned|historical:.+)$"
+      },
+      "requiresResource": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "recipe",
+      "buildCostFarthings",
+      "wagesPerMonthFarthings",
+      "batchesPerMonth",
+      "calibration"
+    ],
+    "additionalProperties": false
+  }
+}

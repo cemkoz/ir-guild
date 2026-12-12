@@ -1,26 +1,39 @@
 [
   {
-    "id": "smelt_pig_iron",
-    "name": "Coke blast furnace",
+    "id": "farm_grain",
+    "name": "Arable farming",
+    "inputs": [],
+    "outputs": [
+      {
+        "good": "grain",
+        "quantity": 5
+      }
+    ],
+    "conversionCostFarthings": 6500,
+    "calibration": "placeholder-phase0",
+    "notes": "Labour, seed, rent per 5 quarters."
+  },
+  {
+    "id": "forge_cutlery",
+    "name": "Cutlers' workshop",
     "inputs": [
       {
-        "good": "iron_ore",
-        "quantity": 3
+        "good": "pig_iron",
+        "quantity": 1
       },
       {
         "good": "coal",
-        "quantity": 4
+        "quantity": 2
       }
     ],
     "outputs": [
       {
-        "good": "pig_iron",
-        "quantity": 1
+        "good": "cutlery",
+        "quantity": 10
       }
     ],
     "conversionCostFarthings": 1500,
-    "calibration": "placeholder-phase0",
-    "notes": "Coal-to-iron ratio is a placeholder; Gemini T2/T3 to source."
+    "calibration": "placeholder-phase0"
   },
   {
     "id": "forge_hardware",
@@ -45,26 +58,67 @@
     "calibration": "placeholder-phase0"
   },
   {
-    "id": "forge_cutlery",
-    "name": "Cutlers' workshop",
+    "id": "import_raw_cotton",
+    "name": "Atlantic cotton import",
+    "inputs": [],
+    "outputs": [
+      {
+        "good": "raw_cotton",
+        "quantity": 500
+      }
+    ],
+    "conversionCostFarthings": 16000,
+    "calibration": "placeholder-phase0",
+    "notes": "Conversion cost stands in for the overseas purchase price plus freight. Phase 5 replaces this with origin markets (US South, West Indies, Brazil, India, Egypt)."
+  },
+  {
+    "id": "mine_coal",
+    "name": "Coal getting",
+    "inputs": [],
+    "outputs": [
+      {
+        "good": "coal",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 2400,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "mine_iron_ore",
+    "name": "Ironstone mining",
+    "inputs": [],
+    "outputs": [
+      {
+        "good": "iron_ore",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 1200,
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "smelt_pig_iron",
+    "name": "Coke blast furnace",
     "inputs": [
       {
-        "good": "pig_iron",
-        "quantity": 1
+        "good": "iron_ore",
+        "quantity": 3
       },
       {
         "good": "coal",
-        "quantity": 2
+        "quantity": 4
       }
     ],
     "outputs": [
       {
-        "good": "cutlery",
-        "quantity": 10
+        "good": "pig_iron",
+        "quantity": 1
       }
     ],
     "conversionCostFarthings": 1500,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "notes": "Coal-to-iron ratio is a placeholder; Gemini T2/T3 to source."
   },
   {
     "id": "spin_yarn",

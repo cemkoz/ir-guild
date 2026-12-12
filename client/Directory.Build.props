@@ -1,0 +1,7 @@
+<Project>
+  <!-- Stops the repo-root Directory.Build.props (warnings-as-errors, net8 settings) applying to the Godot client. -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

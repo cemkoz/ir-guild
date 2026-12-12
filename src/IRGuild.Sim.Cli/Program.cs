@@ -4,12 +4,12 @@ using IRGuild.Sim;
 using IRGuild.Sim.Data;
 
 // Headless runner for the IR Guild simulation.
-//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--quiet]
+//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--start merchant|gentry|none] [--quiet]
 // Prints the final state hash on the last line as `hash=<sha256>` (CI compares these across OSes).
 
 static int Usage()
 {
-    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--quiet]");
+    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--start merchant|gentry|none] [--quiet]");
     return 2;
 }
 
@@ -33,6 +33,7 @@ int years = 100;
 string? dataDir = null;
 string? metricsPath = null;
 bool quiet = false;
+string start = "merchant";
 for (int i = 1; i < args.Length; i++)
 {
     string Next() => i + 1 < args.Length ? args[++i] : throw new ArgumentException($"{args[i]} needs a value");
@@ -43,6 +44,7 @@ for (int i = 1; i < args.Length; i++)
         case "--data": dataDir = Next(); break;
         case "--metrics": metricsPath = Next(); break;
         case "--quiet": quiet = true; break;
+        case "--start": start = Next(); break;
         default: return Usage();
     }
 }
@@ -51,7 +53,8 @@ GameData data;
 try { data = GameData.LoadFromDirectory(dataDir ?? FindDataDir()); }
 catch (GameDataException e) { Console.Error.WriteLine($"data error: {e.Message}"); return 3; }
 
-var sim = new Simulation(data, seed);
+// The headless player is passive (no commands); "none" runs AI firms only.
+var sim = start == "none" ? new Simulation(data, seed, withPlayer: false) : new Simulation(data, seed, start);
 var csv = metricsPath is null ? null : new StringBuilder("year,city,good,price_farthings,stock\n");
 var wall = System.Diagnostics.Stopwatch.StartNew();
 
@@ -85,6 +88,13 @@ if (!quiet)
             row.Append(active ? $"{(decimal)m.PriceFarthings / g.BasePriceFarthings,13:0.00}" : $"{"-",13}");
         }
         Console.WriteLine(row);
+    }
+    Console.WriteLine("firms:");
+    foreach (var f in final.Firms)
+    {
+        int nb = final.Buildings.Count(b => b.Firm == f.Id);
+        var kinds = string.Join(", ", final.Buildings.Where(b => b.Firm == f.Id).GroupBy(b => $"{b.Type}@{b.City}").Select(g => $"{g.Key}×{g.Count()}"));
+        Console.WriteLine($"  {f.Name,-20} {(f.Bankrupt ? "BANKRUPT" : ""),-8} net worth {Money.Format(f.NetWorth),-14} cash {Money.Format(f.Cash),-14} {nb} buildings: {kinds}");
     }
 }
 Console.WriteLine($"hash={sim.StateHash()}");

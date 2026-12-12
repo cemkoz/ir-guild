@@ -37,6 +37,18 @@
       "type": "string",
       "description": "Provenance of the numbers: 'placeholder-phase0', 'tuned', or 'historical:<data/history series id>'.",
       "pattern": "^(placeholder-phase0|tuned|historical:.+)$"
+    },
+    "backgroundCostMultiplier": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Background (putting-out) producers' conversion cost relative to a firm's manufactory. >1 leaves firms a margin."
+    },
+    "bidAskSpread": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.5,
+      "description": "Firms buy at (1+s/2)\u00d7 and sell at (1\u2212s/2)\u00d7 the curve price (merchant's turn)."
     }
   },
   "required": [
@@ -46,7 +58,9 @@
     "priceCeilingFactor",
     "traderShareOfStockPerMonth",
     "minArbitrageMargin",
-    "calibration"
+    "calibration",
+    "backgroundCostMultiplier",
+    "bidAskSpread"
   ],
   "additionalProperties": false
 }

@@ -1,0 +1,189 @@
+using IRGuild.Sim.Data;
+using IRGuild.Sim.Numerics;
+using IRGuild.Sim.World;
+
+namespace IRGuild.Sim.Systems;
+
+/// <summary>
+/// Price formation and firm–market transactions. A firm trading q units moves the stock from S to S ∓ q
+/// and pays (receives) q × the average of the prices at both ends, so large orders move prices against
+/// the trader (no free arbitrage within a month).
+/// </summary>
+internal static class Markets
+{
+    /// <summary>p = p̄ (S*/S)^η, clamped to [floor·p̄, ceiling·p̄]. Returns whether the clamp bound.</summary>
+    public static long PriceAt(GameData data, WorldState s, int city, int good, long stock, out bool clamped)
+    {
+        var eco = data.Economy;
+        long basePrice = data.Goods[good].BasePriceFarthings;
+        long target = Math2.MaxLong(1, s.GrowthFactor(data, city).MulRound(data.Cities[city].TargetStock[good]));
+        Fixed ratio = Fixed.Ratio(target, Math2.MaxLong(1, stock));
+        Fixed factor = FixedMath.Pow(ratio, eco.PriceFlexibility);
+        Fixed bounded = Fixed.Clamp(factor, eco.PriceFloorFactor, eco.PriceCeilingFactor);
+        clamped = bounded != factor;
+        return Math2.MaxLong(1, bounded.MulRound(basePrice));
+    }
+
+    public static long PriceAt(GameData data, WorldState s, int city, int good, long stock) =>
+        PriceAt(data, s, city, good, stock, out _);
+
+    /// <summary>
+    /// F(S) = ∫₀^S p(x) dx for the clamped iso-elastic price curve, in farthings. Trades are charged
+    /// F(S_before) − F(S_after), so cost depends only on the endpoints: splitting an order into pieces costs
+    /// exactly the same as one lump (telescoping), which rules out split-order money pumps.
+    /// Regions: S ≤ S_c (price at ceiling), S_c..S_f (p̄(T/S)^η), S ≥ S_f (price at floor).
+    /// Requires η ≠ 1 (checked at data load).
+    /// </summary>
+    internal static long Integral(GameData data, WorldState s, int city, int good, long stock)
+    {
+        var eco = data.Economy;
+        long pBar = data.Goods[good].BasePriceFarthings;
+        long target = Math2.MaxLong(1, s.GrowthFactor(data, city).MulRound(data.Cities[city].TargetStock[good]));
+        Fixed oneMinusEta = Fixed.One - eta(eco);
+        // G(S) = p̄ · T · (S/T)^(1−η) / (1−η): antiderivative of p̄ (T/S)^η.
+        long G(long x) => (FixedMath.Pow(Fixed.Ratio(x, target), oneMinusEta) / oneMinusEta).MulRound(pBar * target);
+
+        // Curve constants depend only on (good, target); cached per market (a pure function, not state).
+        int ix = s.Ix(city, good);
+        var cache = s.CurveCache;
+        if (cache.Target[ix] != target)
+        {
+            Fixed invEta = Fixed.One / eco.PriceFlexibility;
+            // Stocks where the curve meets the clamps: (T/S)^η = c  ⇒  S = T · c^(−1/η).
+            long sc = Math2.MaxLong(1, FixedMath.Pow(eco.PriceCeilingFactor, -invEta).MulRound(target));
+            long sf = Math2.MaxLong(sc, FixedMath.Pow(eco.PriceFloorFactor, -invEta).MulRound(target));
+            cache.Target[ix] = target;
+            cache.SCeil[ix] = sc;
+            cache.SFloor[ix] = sf;
+            cache.GCeil[ix] = G(sc);
+            cache.GFloor[ix] = G(sf);
+        }
+        long sCeil = cache.SCeil[ix], sFloor = cache.SFloor[ix];
+        long pCeil = eco.PriceCeilingFactor.MulRound(pBar);
+        long pFloor = eco.PriceFloorFactor.MulRound(pBar);
+
+        if (stock <= sCeil) return pCeil * stock;
+        long atCeil = pCeil * sCeil;
+        if (stock <= sFloor) return atCeil + G(stock) - cache.GCeil[ix];
+        return atCeil + cache.GFloor[ix] - cache.GCeil[ix] + pFloor * (stock - sFloor);
+    }
+
+    private static Fixed eta(Economy eco) => eco.PriceFlexibility;
+
+    // Ask/bid curves: the integral scaled by (1 ± spread/2), rounded as a function of S, so that order
+    // splitting still telescopes exactly (no rounding leak either way).
+    private static long Ask(GameData d, WorldState s, int c, int g, long stock)
+    {
+        long f = Integral(d, s, c, g, stock);
+        return f + (d.Economy.BidAskSpread * Fixed.Half).MulRound(f);
+    }
+
+    private static long Bid(GameData d, WorldState s, int c, int g, long stock)
+    {
+        long f = Integral(d, s, c, g, stock);
+        return f - (d.Economy.BidAskSpread * Fixed.Half).MulRound(f);
+    }
+
+    /// <summary>Total cost of buying qty now: ∫ p dS over the stock removed, plus half the bid-ask spread.</summary>
+    public static long BuyCost(GameData data, WorldState s, int city, int good, long qty)
+    {
+        long stock = s.Stock[s.Ix(city, good)];
+        return Ask(data, s, city, good, stock) - Ask(data, s, city, good, stock - qty);
+    }
+
+    /// <summary>Total revenue from selling qty now: ∫ p dS over the stock added.</summary>
+    public static long SaleRevenue(GameData data, WorldState s, int city, int good, long qty)
+    {
+        long stock = s.Stock[s.Ix(city, good)];
+        return Bid(data, s, city, good, stock + qty) - Bid(data, s, city, good, stock);
+    }
+
+    /// <summary>Firm buys up to qty (limited by market stock and the firm's cash). Returns (bought, cost).</summary>
+    public static (long qty, long cost) Buy(GameData data, WorldState s, Firm f, int city, int good, long qty)
+    {
+        if (qty <= 0 || !data.Cities[city].HasMarket[good]) return (0, 0);
+        int ix = s.Ix(city, good);
+        qty = Math2.MinLong(qty, s.Stock[ix]);
+        if (qty <= 0) return (0, 0);
+        long cost = BuyCost(data, s, city, good, qty);
+        long cash = Math2.MaxLong(0, f.Cash);
+        while (qty > 0 && cost > cash)
+        {
+            qty = cost == 0 ? 0 : Math2.MinLong(qty - 1, (long)((Int128)qty * cash / cost));
+            cost = qty > 0 ? BuyCost(data, s, city, good, qty) : 0;
+        }
+        if (qty <= 0) return (0, 0);
+        s.Stock[ix] -= qty;
+        f.Inventory[ix] += qty;
+        f.Cash -= cost;
+        f.PurchasesThisMonth += cost;
+        return (qty, cost);
+    }
+
+    /// <summary>Firm sells up to qty from its warehouse in this city. Returns (sold, revenue).</summary>
+    public static (long qty, long revenue) Sell(GameData data, WorldState s, Firm f, int city, int good, long qty)
+    {
+        if (qty <= 0 || !data.Cities[city].HasMarket[good]) return (0, 0);
+        int ix = s.Ix(city, good);
+        qty = Math2.MinLong(qty, f.Inventory[ix]);
+        if (qty <= 0) return (0, 0);
+        long revenue = SaleRevenue(data, s, city, good, qty);
+        s.Stock[ix] += qty;
+        f.Inventory[ix] -= qty;
+        f.Cash += revenue;
+        f.SalesThisMonth += revenue;
+        return (qty, revenue);
+    }
+
+    /// <summary>
+    /// Largest q ≤ maxQty such that selling q keeps the local price at or above minFraction of the current price.
+    /// Used by automated selling so a works does not dump its whole output into a thin market.
+    /// </summary>
+    public static long SellableWithin(GameData data, WorldState s, int city, int good, long maxQty, Fixed minFraction)
+    {
+        if (maxQty <= 0 || !data.Cities[city].HasMarket[good]) return 0;
+        long stock = s.Stock[s.Ix(city, good)];
+        long floor = minFraction.MulRound(PriceAt(data, s, city, good, stock));
+        if (PriceAt(data, s, city, good, stock + maxQty) >= floor) return maxQty;
+        long lo = 0, hi = maxQty; // invariant: lo ok, hi not ok
+        while (hi - lo > 1)
+        {
+            long mid = lo + (hi - lo) / 2;
+            if (PriceAt(data, s, city, good, stock + mid) >= floor) lo = mid; else hi = mid;
+        }
+        return lo;
+    }
+
+    /// <summary>Largest q ≤ maxQty such that buying q keeps the local price at or below maxFactor × the current price.</summary>
+    public static long BuyableWithin(GameData data, WorldState s, int city, int good, long maxQty, Fixed maxFactor)
+    {
+        if (maxQty <= 0 || !data.Cities[city].HasMarket[good]) return 0;
+        long stock = s.Stock[s.Ix(city, good)];
+        maxQty = Math2.MinLong(maxQty, stock);
+        long ceiling = maxFactor.MulRound(PriceAt(data, s, city, good, stock));
+        if (PriceAt(data, s, city, good, stock - maxQty) <= ceiling) return maxQty;
+        long lo = 0, hi = maxQty;
+        while (hi - lo > 1)
+        {
+            long mid = lo + (hi - lo) / 2;
+            if (PriceAt(data, s, city, good, stock - mid) <= ceiling) lo = mid; else hi = mid;
+        }
+        return lo;
+    }
+
+    public static readonly Fixed AutoSellFloor = Fixed.FromDecimal(0.7m);
+    public static readonly Fixed AutoBuyCeiling = Fixed.FromDecimal(1.4m);
+
+    /// <summary>Unit value for planning: local price if there is a market, else the reference price.</summary>
+    public static long UnitValue(GameData data, WorldState s, int city, int good) =>
+        data.Cities[city].HasMarket[good] ? s.PriceFarthings[s.Ix(city, good)] : data.Goods[good].BasePriceFarthings;
+
+    /// <summary>Margin of one batch of a recipe at current local prices, net of conversion cost.</summary>
+    public static long BatchMargin(GameData data, WorldState s, int city, Recipe r)
+    {
+        long m = -r.ConversionCostFarthings;
+        foreach (var o in r.Outputs) m += o.Quantity * UnitValue(data, s, city, o.Good);
+        foreach (var i in r.Inputs) m -= i.Quantity * UnitValue(data, s, city, i.Good);
+        return m;
+    }
+}

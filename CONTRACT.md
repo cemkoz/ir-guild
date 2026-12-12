@@ -1,4 +1,4 @@
-# Sim ↔ client contract (v0, Phase 0)
+# Sim ↔ client contract (v1, Phase 1)
 
 The sim core (`src/IRGuild.Sim`) is driven only through this surface. Godot client, CLI, tests, bots
 and future network code all use it. Changing it requires an ADR (`docs/decisions/`).
@@ -6,26 +6,38 @@ and future network code all use it. Changing it requires an ADR (`docs/decisions
 ## Lifecycle
 ```csharp
 var data = GameData.LoadFromDirectory("data/game");  // validates, resolves ids → indices
-var sim  = new Simulation(data, seed: 42);
+var sim  = new Simulation(data, seed: 42, startOption: "merchant");   // or "gentry"; GameData.LoadEmbedded() in the client
 sim.Enqueue(new AdjustStockCommand(Tick: 24, City: "manchester", Good: "raw_cotton", Delta: 500));
 sim.Step();                 // one tick = one month
 sim.RunTicks(12);           // one year
 WorldSnapshot s = sim.Snapshot();   // immutable copy; safe to keep across ticks
 string h = sim.StateHash();         // SHA-256 of full state; equal hashes ⇔ identical worlds
+var fork = sim.Clone();             // deterministic fork (planners, what-if); same commands ⇒ same hashes
+long q = sim.QuoteBuy("london", "grain", 100);   // price-impact quote, no state change (also QuoteSell)
 ```
 
 ## Commands (input)
 - Abstract `SimCommand(long Tick)`; JSON-polymorphic on `"type"`.
 - Applied at the start of `Tick`, before any system runs, in enqueue order. Commands for past ticks throw.
 - Commands reference entities by **string id**, never by index (indices are an internal detail).
-- v0 commands: `adjust_stock {tick, city, good, delta}` (debug/scenario).
+- Commands name the acting firm (`"player"` for the human; AI firms act internally). Invalid commands
+  don't throw: they're rejected with an event ("Cannot do that: …") for that firm.
+- v1 commands: `build {firm, city, buildingType}`, `upgrade_building {firm, buildingId}`, `demolish_building`,
+  `set_building_automation {firm, buildingId, autoBuyInputs, autoSellOutputs}`, `buy`/`sell {firm, city, good, quantity}`,
+  `create_route {firm, from, to, good, quantityPerMonth, buyAtOrigin, sellAtDestination}`, `delete_route {firm, routeId}`,
+  `adjust_stock` (debug).
 - Lockstep multiplayer (Phase 1.5) = all peers exchange commands per tick and compare `StateHash()` periodically.
 
 ## Snapshot (output)
-`WorldSnapshot { Tick, Year, Month, Cities[], PriceClampHits, UnmetDemandUnits, ShipmentsInTransit }`
-`CitySnapshot { Id, Name, Population, Markets[] }`, `MarketSnapshot { Good, Stock, PriceFarthings }`.
+`WorldSnapshot { Tick, Year, Month, Cities[], Firms[], Buildings[], Routes[], Shipments[], Events[], … }`
+`CitySnapshot { Id, Name, Population, Markets[] }`, `MarketSnapshot { Good, Stock, PriceFarthings, HasMarket }`,
+`FirmSnapshot { Id, Name, IsPlayer, Cash, NetWorth, LastMonthProfit, Sales, Purchases, Wages, …, Inventory[] }`,
+`BuildingSnapshot`, `RouteSnapshot`, `ShipmentSnapshot { From, To, Good, Quantity, Firm, DepartTick, ArrivalTick }`, `EventSnapshot`.
+Static data (goods, cities with map coordinates, building types, links, paths) is read from `sim.Data`.
 Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) is the client's job.
 
 ## Tick pipeline (order is part of the contract)
-1. due commands → 2. (January) population growth + annual supply shocks → 3. shipment arrivals →
-4. endowment output → 5. industries → 6. household consumption → 7. trade dispatch → 8. price formation → tick++
+0. reset firms' monthly accounts → 1. due commands → 2. (January) population growth + annual supply shocks →
+3. shipment arrivals (firm cargo may sell on arrival) → 4. endowment output → 5. background industries →
+6. firm buildings → 7. firm routes → 8. household consumption → 9. background carriers → 10. AI firms →
+11. price formation → 12. accounts and bankruptcy → tick++

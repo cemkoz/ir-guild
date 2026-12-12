@@ -10,6 +10,8 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <AdditionalFiles Include="BannedSymbols.txt" />
+    <!-- The game client loads this embedded copy, so data/game stays the single source of truth. -->
+    <EmbeddedResource Include="..\..\data\game\*.json" LogicalName="IRGuild.Data.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="IRGuild.Sim.Tests" />

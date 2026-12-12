@@ -1,0 +1,99 @@
+namespace IRGuild.Sim.World;
+
+/// <summary>A firm (the player's family firm or an AI rival). Owns cash, warehouses in every city, buildings and routes.</summary>
+public sealed class Firm
+{
+    public required int Index { get; init; }
+    public required string Id { get; init; }
+    public required string Name { get; init; }
+    public required bool IsPlayer { get; init; }
+    /// <summary>Driven by AiSystem. False for the player and for externally controlled firms (bots, other humans).</summary>
+    public required bool IsAi { get; init; }
+    public required int HomeCity { get; init; }
+    public long Cash { get; internal set; }
+    /// <summary>Warehouse stock, [city * goodCount + good].</summary>
+    public required long[] Inventory { get; init; }
+    public bool Bankrupt { get; internal set; }
+    public int MonthsInDebt { get; internal set; }
+    /// <summary>The last completed month's cash flow (what clients show).</summary>
+    public Ledger LastMonth { get; internal set; }
+    /// <summary>Cash flow of the month in progress, by category. Rolled into LastMonth at month end.</summary>
+    public long SalesThisMonth { get; internal set; }
+    public long PurchasesThisMonth { get; internal set; }
+    public long WagesThisMonth { get; internal set; }
+    public long ProductionCostsThisMonth { get; internal set; }
+    public long CarriageThisMonth { get; internal set; }
+    public long InvestmentThisMonth { get; internal set; }
+    public long LastMonthProfit { get; internal set; }
+
+    internal Firm Clone() => new()
+    {
+        Index = Index, Id = Id, Name = Name, IsPlayer = IsPlayer, IsAi = IsAi, HomeCity = HomeCity, Inventory = (long[])Inventory.Clone(),
+        Cash = Cash, Bankrupt = Bankrupt, MonthsInDebt = MonthsInDebt, SalesThisMonth = SalesThisMonth,
+        PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
+        CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, LastMonthProfit = LastMonthProfit,
+        LastMonth = LastMonth,
+    };
+
+    internal void CloseMonth()
+    {
+        LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth);
+        LastMonthProfit = OperatingProfitThisMonth;
+        SalesThisMonth = PurchasesThisMonth = WagesThisMonth = ProductionCostsThisMonth = CarriageThisMonth = InvestmentThisMonth = 0;
+    }
+
+    internal long OperatingProfitThisMonth =>
+        SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth;
+}
+
+public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment);
+
+/// <summary>A building owned by a firm. Capacity, wages and cost scale with Level.</summary>
+public sealed class Building
+{
+    public required long Id { get; init; }
+    public required int Firm { get; init; }
+    public required int City { get; init; }
+    public required int Type { get; init; }
+    public required long BuiltTick { get; init; }
+    public int Level { get; internal set; } = 1;
+    public bool AutoBuyInputs { get; internal set; } = true;
+    public bool AutoSellOutputs { get; internal set; } = true;
+    public long BatchesLastMonth { get; internal set; }
+    public long ProfitLastMonth { get; internal set; }
+    /// <summary>Exponentially smoothed monthly profit (weight 1/6 on the newest month).</summary>
+    public long ProfitTrend { get; internal set; }
+    public BuildingStatus Status { get; internal set; } = BuildingStatus.Working;
+
+    internal Building Clone() => new()
+    {
+        Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Level = Level, AutoBuyInputs = AutoBuyInputs,
+        AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, ProfitLastMonth = ProfitLastMonth,
+        ProfitTrend = ProfitTrend, Status = Status,
+    };
+}
+
+public enum BuildingStatus { Working = 0, NoInputs = 1, Unprofitable = 2, NoCash = 3 }
+
+/// <summary>A standing monthly shipment between a firm's warehouses (optionally buying at origin and selling at destination).</summary>
+public sealed class TradeRoute
+{
+    public required long Id { get; init; }
+    public required int Firm { get; init; }
+    public required int From { get; init; }
+    public required int To { get; init; }
+    public required int Good { get; init; }
+    public long QuantityPerMonth { get; internal set; }
+    public bool BuyAtOrigin { get; internal set; }
+    public bool SellAtDestination { get; internal set; }
+    public long ShippedLastMonth { get; internal set; }
+
+    internal TradeRoute Clone() => new()
+    {
+        Id = Id, Firm = Firm, From = From, To = To, Good = Good, QuantityPerMonth = QuantityPerMonth,
+        BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, ShippedLastMonth = ShippedLastMonth,
+    };
+}
+
+/// <summary>Something the player should hear about. Kept in state (and hashed) so replays show the same log.</summary>
+public readonly record struct GameEvent(long Tick, int Firm, string Message);
