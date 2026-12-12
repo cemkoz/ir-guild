@@ -25,7 +25,15 @@ public sealed record WorldSnapshot(
             var markets = new List<MarketSnapshot>(s.GoodCount);
             for (int g = 0; g < s.GoodCount; g++)
                 markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g]));
-            cities.Add(new CitySnapshot(data.Cities[c].Id, data.Cities[c].Name, s.Population[c], markets));
+            var cd = data.Cities[c];
+            var plots = new List<PlotSnapshot>(cd.PlotIds.Length);
+            for (int p = 0; p < cd.PlotIds.Length; p++)
+            {
+                long? occupant = null;
+                foreach (var b in s.Buildings) if (b.City == c && b.Plot == p) { occupant = b.Id; break; }
+                plots.Add(new PlotSnapshot(cd.PlotIds[p], cd.PlotKinds[p], occupant));
+            }
+            cities.Add(new CitySnapshot(cd.Id, cd.Name, s.Population[c], markets, plots));
         }
 
         string FirmId(int i) => s.Firms[i].Id;
@@ -57,7 +65,7 @@ public sealed record WorldSnapshot(
             var bt = data.BuildingTypes[b.Type];
             return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
                 b.BatchesLastMonth, bt.BatchesPerMonth * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
-                FirmActions.UpgradeCost(data, b), b.BuiltTick);
+                FirmActions.UpgradeCost(data, b), b.BuiltTick, data.Cities[b.City].PlotIds[b.Plot]);
         }).ToList();
 
         var routes = s.Routes.Select(r =>
@@ -79,14 +87,19 @@ public sealed record WorldSnapshot(
     }
 }
 
-public sealed record CitySnapshot(string Id, string Name, long Population, IReadOnlyList<MarketSnapshot> Markets);
+public sealed record CitySnapshot(string Id, string Name, long Population, IReadOnlyList<MarketSnapshot> Markets,
+    IReadOnlyList<PlotSnapshot> Plots);
+
+/// <summary>A building plot in a city. Building is the id of the works standing on it, if any.</summary>
+public sealed record PlotSnapshot(string Id, string Kind, long? Building);
 public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true);
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
     IReadOnlyList<InventorySnapshot> Inventory);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
-    long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick);
+    long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
+    string Plot);
 public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
     bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagMonths, string[] Path);
 public sealed record ShipmentSnapshot(string From, string To, string Good, long Quantity, string? Firm, long DepartTick, long ArrivalTick);

@@ -44,7 +44,7 @@ public static class StateHasher
         W(s.Buildings.Count);
         foreach (var b in s.Buildings)
         {
-            W(b.Id); W(b.Firm); W(b.City); W(b.Type); W(b.Level); W(b.BuiltTick);
+            W(b.Id); W(b.Firm); W(b.City); W(b.Type); W(b.Plot); W(b.Level); W(b.BuiltTick);
             W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0);
             W(b.BatchesLastMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
         }

@@ -47,14 +47,18 @@ public sealed record AdjustStockCommand(long Tick, string City, string Good, lon
     }
 }
 
-public sealed record BuildCommand(long Tick, string Firm, string City, string BuildingType) : SimCommand(Tick)
+/// <summary>Build on a named plot of the city (e.g. "riverside-2"), or on the first free suitable plot when Plot is null.</summary>
+public sealed record BuildCommand(long Tick, string Firm, string City, string BuildingType, string? Plot = null) : SimCommand(Tick)
 {
     internal override void Apply(GameData data, WorldState s)
     {
         var f = FindFirm(s, Firm);
         if (f is null || !TryIndex(() => data.CityIndex(City), out int c) || !TryIndex(() => data.BuildingTypeIndex(BuildingType), out int t))
         { Reject(s, f, "unknown firm, city or building type."); return; }
-        if (FirmActions.Build(data, s, f, c, t, out var err) is null) Reject(s, f, err!);
+        int plot = -1;
+        if (Plot != null && (plot = data.Cities[c].PlotIndex(Plot)) < 0)
+        { Reject(s, f, $"{data.Cities[c].Name} has no plot '{Plot}'."); return; }
+        if (FirmActions.Build(data, s, f, c, t, out var err, plot: plot) is null) Reject(s, f, err!);
     }
 }
 

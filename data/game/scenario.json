@@ -56,5 +56,6 @@
   "aiReviewEveryMonths": 3,
   "aiMinAnnualReturn": 0.15,
   "demolishRefundShare": 0.5,
+  "aiPlotReserveShare": 0.34,
   "calibration": "placeholder-phase0"
 }

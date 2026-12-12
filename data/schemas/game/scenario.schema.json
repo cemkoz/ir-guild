@@ -103,6 +103,12 @@
       "type": "number",
       "minimum": 0
     },
+    "aiPlotReserveShare": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Share of a town's suitable plots AI firms leave free (game-design value)."
+    },
     "demolishRefundShare": {
       "type": "number",
       "minimum": 0,

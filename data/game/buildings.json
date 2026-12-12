@@ -7,7 +7,10 @@
     "wagesPerMonthFarthings": 9600,
     "batchesPerMonth": 9,
     "calibration": "placeholder-phase0",
-    "requiresResource": "grain"
+    "requiresResource": "grain",
+    "plotKinds": [
+      "field"
+    ]
   },
   {
     "id": "coal_pit",
@@ -17,7 +20,10 @@
     "wagesPerMonthFarthings": 9600,
     "batchesPerMonth": 13,
     "calibration": "placeholder-phase0",
-    "requiresResource": "coal"
+    "requiresResource": "coal",
+    "plotKinds": [
+      "pithead"
+    ]
   },
   {
     "id": "iron_mine",
@@ -27,7 +33,10 @@
     "wagesPerMonthFarthings": 9600,
     "batchesPerMonth": 26,
     "calibration": "placeholder-phase0",
-    "requiresResource": "iron_ore"
+    "requiresResource": "iron_ore",
+    "plotKinds": [
+      "pithead"
+    ]
   },
   {
     "id": "import_house",
@@ -37,7 +46,10 @@
     "wagesPerMonthFarthings": 7680,
     "batchesPerMonth": 6,
     "calibration": "placeholder-phase0",
-    "requiresResource": "raw_cotton"
+    "requiresResource": "raw_cotton",
+    "plotKinds": [
+      "wharf"
+    ]
   },
   {
     "id": "blast_furnace",
@@ -46,7 +58,11 @@
     "buildCostFarthings": 1440000,
     "wagesPerMonthFarthings": 24000,
     "batchesPerMonth": 41,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "field",
+      "pithead"
+    ]
   },
   {
     "id": "hardware_workshop",
@@ -55,7 +71,10 @@
     "buildCostFarthings": 576000,
     "wagesPerMonthFarthings": 14400,
     "batchesPerMonth": 14,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "town"
+    ]
   },
   {
     "id": "cutlery_workshop",
@@ -64,7 +83,11 @@
     "buildCostFarthings": 576000,
     "wagesPerMonthFarthings": 14400,
     "batchesPerMonth": 23,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "riverside",
+      "town"
+    ]
   },
   {
     "id": "spinning_mill",
@@ -73,7 +96,10 @@
     "buildCostFarthings": 1440000,
     "wagesPerMonthFarthings": 24000,
     "batchesPerMonth": 181,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "riverside"
+    ]
   },
   {
     "id": "weaving_shed",
@@ -82,6 +108,10 @@
     "buildCostFarthings": 672000,
     "wagesPerMonthFarthings": 14400,
     "batchesPerMonth": 189,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "riverside",
+      "town"
+    ]
   }
 ]

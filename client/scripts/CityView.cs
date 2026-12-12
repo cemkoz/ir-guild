@@ -1,0 +1,501 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using IRGuild.Sim;
+
+namespace IRGuild.Client;
+
+/// <summary>
+/// The town layer: a plan of one city with its building plots. Empty plots can be clicked to build;
+/// your own works can be clicked to manage them; hovering anything shows details.
+/// Plot geometry comes from res://assets/city/&lt;city&gt;_plots.json when the art set provides one
+/// ({"size":[w,h], "background":"res://…", "plots":{"riverside-1":[x,y,w,h], …}}), otherwise from a
+/// procedural plan: a river across the middle (riverside plots and wharves), streets to the north (town plots),
+/// fields to the south-west and pit-heads to the south-east.
+/// </summary>
+public partial class CityView : Control
+{
+    private GameSession? _game;
+    public string City { get; private set; } = "";
+    /// <summary>Clicked plot id and the building on it, if any.</summary>
+    public event Action<string, BuildingSnapshot?>? PlotClicked;
+    public event Action? BackRequested;
+
+    private Vector2 _size = new(1200, 800);
+    private Texture2D? _background;
+    private readonly Dictionary<string, Rect2> _plots = new();
+    private string? _hover;
+    private readonly Dictionary<string, Texture2D?> _sprites = new();
+
+    // From the art plan (if any): exact polygons and sprite anchors per sim plot, plus decorative fixtures and props.
+    private readonly Dictionary<string, Vector2[]> _poly = new();
+    private readonly Dictionary<string, (Vector2 anchor, float scale)> _anchor = new();
+    private readonly List<(string asset, Vector2 anchor, float scale, Vector2[]? poly, bool unavailable)> _fixtures = new();
+    private readonly List<(string asset, Vector2 at, float scale)> _props = new();
+
+    private const float RiverY = 400, RiverHalfWidth = 26;
+
+    /// <summary>Building type id → sprite in res://assets/buildings/.</summary>
+    private static readonly Dictionary<string, string> SpriteFile = new()
+    {
+        ["farm"] = "farm", ["coal_pit"] = "colliery", ["iron_mine"] = "iron_mine", ["import_house"] = "warehouse",
+        ["blast_furnace"] = "blast_furnace", ["hardware_workshop"] = "hardware_workshop", ["cutlery_workshop"] = "cutlers_workshop",
+        ["spinning_mill"] = "spinning_mill", ["weaving_shed"] = "weaving_shed",
+    };
+
+    public override void _Ready()
+    {
+        ClipContents = true;
+        MouseFilter = MouseFilterEnum.Stop;
+        TooltipText = " "; // enables _GetTooltip
+        var back = Ui.Button("‹ Britain", () => BackRequested?.Invoke(), "Back to the map of Britain (Esc, or scroll out)");
+        back.Position = new Vector2(12, 12);
+        AddChild(back);
+    }
+
+    public void Bind(GameSession game) => _game = game;
+
+    public void Open(string city)
+    {
+        City = city;
+        _hover = null;
+        _zoom = 1;
+        _pan = Vector2.Zero;
+        _plots.Clear();
+        _background = null;
+        _size = new Vector2(1200, 800);
+        _poly.Clear(); _anchor.Clear(); _fixtures.Clear(); _props.Clear();
+        string path = $"res://assets/city/{city}/plots.json";
+        if (FileAccess.FileExists(path)) LoadPlan(city, path);
+        // Procedural positions for any plot the art file doesn't place.
+        var snap = _game!.CitySnap(city);
+        foreach (var kind in snap.Plots.Select(p => p.Kind).Distinct())
+        {
+            var ids = snap.Plots.Where(p => p.Kind == kind).Select(p => p.Id).ToList();
+            for (int i = 0; i < ids.Count; i++)
+                if (!_plots.ContainsKey(ids[i])) _plots[ids[i]] = ProceduralPlot(kind, i, ids.Count);
+        }
+        QueueRedraw();
+    }
+
+    /// <summary>Reads the art set's plan (client/assets/city/README.md): plan.svg plus plots.json in plan units.</summary>
+    private void LoadPlan(string city, string path)
+    {
+        static Vector2 V(Godot.Variant v) { var a = v.AsGodotArray(); return new Vector2((float)a[0].AsDouble(), (float)a[1].AsDouble()); }
+        var root = Json.ParseString(FileAccess.GetFileAsString(path)).AsGodotDictionary();
+        _size = new Vector2((float)root["width"].AsDouble(), (float)root["height"].AsDouble());
+        string bg = $"res://assets/city/{city}/plan.svg";
+        if (ResourceLoader.Exists(bg)) _background = GD.Load<Texture2D>(bg);
+        foreach (var item in root["plots"].AsGodotArray())
+        {
+            var d = item.AsGodotDictionary();
+            var poly = d["polygon"].AsGodotArray().Select(V).ToArray();
+            var anchor = V(d["anchor"]);
+            float scale = (float)d["draw_scale"].AsDouble();
+            string? simId = d.TryGetValue("sim_id", out var sid) && sid.VariantType == Variant.Type.String ? sid.AsString() : null;
+            if (simId != null)
+            {
+                float x0 = poly.Min(q => q.X), y0 = poly.Min(q => q.Y);
+                _plots[simId] = new Rect2(x0, y0, poly.Max(q => q.X) - x0, poly.Max(q => q.Y) - y0);
+                _poly[simId] = poly;
+                _anchor[simId] = (anchor, scale);
+            }
+            else
+            {
+                string asset = d.TryGetValue("building", out var bv) && bv.VariantType == Variant.Type.String ? bv.AsString() : "";
+                bool unavailable = d["initial_state"].AsString() == "unavailable";
+                _fixtures.Add((asset, anchor, scale, poly, unavailable));
+            }
+        }
+        if (root.TryGetValue("props", out var props))
+            foreach (var item in props.AsGodotArray())
+            {
+                var d = item.AsGodotDictionary();
+                _props.Add((d["asset"].AsString(), new Vector2((float)d["x"].AsDouble(), (float)d["y"].AsDouble()), (float)d["s"].AsDouble()));
+            }
+    }
+
+    private static Rect2 ProceduralPlot(string kind, int i, int n)
+    {
+        var plot = new Vector2(118, 78);
+        // Alternate banks for water plots; two rows elsewhere.
+        switch (kind)
+        {
+            case "riverside":
+            {
+                int col = i / 2;
+                bool north = i % 2 == 0;
+                float x = 70 + col * 200;
+                return new Rect2(x, north ? RiverY - RiverHalfWidth - 14 - plot.Y : RiverY + RiverHalfWidth + 14, plot);
+            }
+            case "wharf":
+            {
+                int col = i / 2;
+                bool north = i % 2 == 0;
+                float x = 720 + col * 150;
+                return new Rect2(x, north ? RiverY - RiverHalfWidth - 14 - plot.Y : RiverY + RiverHalfWidth + 14, plot);
+            }
+            case "town":
+            {
+                int perRow = Math.Max(4, (n + 1) / 2);
+                int row = i / perRow, col = i % perRow;
+                float span = 1200 - 2 * 250;
+                float step = perRow > 1 ? Math.Min(150, (span - plot.X) / (perRow - 1)) : 0;
+                return new Rect2(250 + col * step, 70 + row * 120, plot);
+            }
+            case "field":
+            {
+                int row = i / 3, col = i % 3;
+                return new Rect2(40 + col * 150, 560 + row * 110, plot);
+            }
+            default: // pithead
+            {
+                int row = i / 3, col = i % 3;
+                return new Rect2(740 + col * 150, 560 + row * 110, plot);
+            }
+        }
+    }
+
+    // ───────────── coordinates ─────────────
+
+    // Zoom within the town: 1 = whole plan fits; the wheel zooms about the cursor; drag with any button to pan.
+    private float _zoom = 1;
+    private Vector2 _pan;
+    private bool _dragging;
+    private const float MaxZoom = 3;
+
+    private (float s, Vector2 o) Xf()
+    {
+        float fit = Mathf.Min(Size.X / _size.X, Size.Y / _size.Y);
+        float s = fit * _zoom;
+        return (s, (Size - _size * s) / 2 + _pan);
+    }
+
+    private void ZoomAbout(Vector2 screen, float factor)
+    {
+        var plan = ToPlan(screen);
+        _zoom = Mathf.Clamp(_zoom * factor, 1, MaxZoom);
+        if (_zoom <= 1.0001f) { _pan = Vector2.Zero; QueueRedraw(); return; }
+        // Keep the plan point under the cursor fixed.
+        var (s, o) = Xf();
+        _pan += screen - (plan * s + o);
+        ClampPan();
+        QueueRedraw();
+    }
+
+    private void ClampPan()
+    {
+        var (s, _) = Xf();
+        var extra = (_size * s - Size) / 2;
+        _pan = new Vector2(Mathf.Clamp(_pan.X, -Mathf.Max(0, extra.X), Mathf.Max(0, extra.X)), Mathf.Clamp(_pan.Y, -Mathf.Max(0, extra.Y), Mathf.Max(0, extra.Y)));
+    }
+
+    private Rect2 ToScreen(Rect2 r)
+    {
+        var (s, o) = Xf();
+        return new Rect2(r.Position * s + o, r.Size * s);
+    }
+
+    private Vector2 ToScreen(Vector2 p)
+    {
+        var (s, o) = Xf();
+        return p * s + o;
+    }
+
+    private Vector2 ToPlan(Vector2 screen)
+    {
+        var (s, o) = Xf();
+        return (screen - o) / s;
+    }
+
+    private string? PlotAt(Vector2 screen)
+    {
+        var at = ToPlan(screen);
+        foreach (var (id, poly) in _poly)
+        {
+            if (Geometry2D.IsPointInPolygon(at, poly)) return id;
+            // The building rises above its footprint: the sprite counts as part of the plot.
+            if (_anchor.TryGetValue(id, out var a) && new Rect2(a.anchor - new Vector2(64, 84) * a.scale, new Vector2(128, 84) * a.scale).HasPoint(at)
+                && PlotHasBuilding(id)) return id;
+        }
+        foreach (var (id, r) in _plots) if (!_poly.ContainsKey(id) && ToScreen(r).Grow(4).HasPoint(screen)) return id;
+        return null;
+    }
+
+    private bool PlotHasBuilding(string id) => _game!.CitySnap(City).Plots.FirstOrDefault(p => p.Id == id)?.Building != null;
+
+    // ───────────── input ─────────────
+
+    public override void _GuiInput(InputEvent e)
+    {
+        if (_game is null) return;
+        if (e is InputEventMouseMotion mm)
+        {
+            if (_dragging) { _pan += mm.Relative; ClampPan(); QueueRedraw(); return; }
+            var h = PlotAt(mm.Position);
+            if (h != _hover) { _hover = h; QueueRedraw(); }
+            MouseDefaultCursorShape = h != null ? CursorShape.PointingHand : CursorShape.Arrow;
+        }
+        else if (e is InputEventMouseButton { ButtonIndex: MouseButton.Right or MouseButton.Middle } drag)
+        {
+            _dragging = drag.Pressed;
+            AcceptEvent();
+        }
+        else if (e is InputEventMouseButton { Pressed: true } mb)
+        {
+            if (mb.ButtonIndex == MouseButton.WheelUp) { ZoomAbout(mb.Position, 1.15f); AcceptEvent(); return; }
+            if (mb.ButtonIndex == MouseButton.WheelDown)
+            {
+                if (_zoom <= 1.0001f) BackRequested?.Invoke(); else ZoomAbout(mb.Position, 1 / 1.15f);
+                AcceptEvent();
+                return;
+            }
+            if (mb.ButtonIndex != MouseButton.Left) return;
+            var id = PlotAt(mb.Position);
+            if (id == null) return;
+            PlotClicked?.Invoke(id, Occupant(id));
+            AcceptEvent();
+        }
+    }
+
+    public override void _UnhandledKeyInput(InputEvent e)
+    {
+        if (Visible && e is InputEventKey { Pressed: true, Keycode: Key.Escape }) { BackRequested?.Invoke(); GetViewport().SetInputAsHandled(); }
+    }
+
+    private BuildingSnapshot? Occupant(string plotId)
+    {
+        var p = _game!.CitySnap(City).Plots.FirstOrDefault(x => x.Id == plotId);
+        return p?.Building is long b ? _game.Snap.Buildings.FirstOrDefault(x => x.Id == b) : null;
+    }
+
+    public override string _GetTooltip(Vector2 atPosition)
+    {
+        if (_game is null) return "";
+        var id = PlotAt(atPosition);
+        if (id == null) return "";
+        var plot = _game.CitySnap(City).Plots.First(p => p.Id == id);
+        string kind = KindName(plot.Kind);
+        var b = Occupant(id);
+        if (b == null)
+        {
+            var fits = _game.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)).Select(t => t.Name).ToList();
+            return $"Empty {kind} plot\nSuits: {string.Join(", ", fits)}\nClick to build.";
+        }
+        var firm = _game.Snap.Firms.First(f => f.Id == b.Firm);
+        string name = _game.Data.BuildingTypes[_game.Data.BuildingTypeIndex(b.Type)].Name;
+        string owner = firm.IsPlayer ? "Yours" : $"Owned by {firm.Name}";
+        string size = b.Level > 1 ? $" (size {b.Level})" : "";
+        string profit = (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + " last month";
+        return $"{name}{size}\n{owner}\nRan {b.BatchesLastMonth} of {b.CapacityPerMonth} batches · {profit}" +
+               (firm.IsPlayer ? "\nClick to manage." : "");
+    }
+
+    public static string KindName(string kind) => kind switch
+    {
+        "riverside" => "riverside (water power)",
+        "wharf" => "wharf",
+        "town" => "town",
+        "field" => "field",
+        "pithead" => "pit-head",
+        _ => kind,
+    };
+
+    // ───────────── drawing ─────────────
+
+    private Texture2D? Sprite(string type)
+    {
+        if (_sprites.TryGetValue(type, out var t)) return t;
+        string path = type.StartsWith("filler/") ? $"res://assets/city/{type}.svg"
+            : $"res://assets/buildings/{(SpriteFile.TryGetValue(type, out var f) ? f : type)}.svg";
+        t = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
+        _sprites[type] = t;
+        return t;
+    }
+
+    public override void _Draw()
+    {
+        if (_game is null || City == "") return;
+        var (s, _) = Xf();
+        DrawRect(new Rect2(Vector2.Zero, Size), UiTheme.Sea.Lerp(UiTheme.Land, 0.85f));
+        if (_background != null) DrawTextureRect(_background, ToScreen(new Rect2(Vector2.Zero, _size)), false);
+        else DrawProceduralGround(s);
+
+        var font = GetThemeDefaultFont();
+        var snap = _game.CitySnap(City);
+        if (_poly.Count > 0) DrawPlanPlots(s, font, snap);
+        else foreach (var plot in snap.Plots)
+        {
+            if (!_plots.TryGetValue(plot.Id, out var wr)) continue;
+            var r = ToScreen(wr);
+            bool hover = plot.Id == _hover;
+            var b = plot.Building is long bid ? _game.Snap.Buildings.FirstOrDefault(x => x.Id == bid) : null;
+            if (b == null)
+            {
+                DrawRect(r, new Color(UiTheme.Parchment, hover ? 0.9f : 0.45f));
+                DashedRect(r, hover ? UiTheme.Gold : new Color(UiTheme.Ink, 0.45f), hover ? 2.5f : 1.2f);
+                string lbl = plot.Kind == "pithead" ? "pit-head" : plot.Kind;
+                var sz = font.GetStringSize(lbl, HorizontalAlignment.Left, -1, Ui.Scale(11));
+                DrawString(font, r.GetCenter() + new Vector2(-sz.X / 2, 5), lbl, HorizontalAlignment.Left, -1, Ui.Scale(11), new Color(UiTheme.Ink, 0.55f));
+                continue;
+            }
+            bool mine = b.Firm == _game.Me;
+            if (hover || mine) DrawRect(r.Grow(3), new Color(mine ? UiTheme.Gold : UiTheme.Ink, hover ? 0.55f : 0.3f));
+            var tex = Sprite(b.Type);
+            if (tex != null)
+            {
+                var ts = tex.GetSize();
+                float k = Mathf.Min(r.Size.X / ts.X, r.Size.Y / ts.Y);
+                var dst = new Rect2(r.GetCenter() - ts * k / 2, ts * k);
+                DrawTextureRect(tex, dst, false);
+            }
+            else DrawRect(r, UiTheme.ParchmentDark);
+            // Owner pennant: gold for you, grey for rivals; size number if expanded.
+            var flagAt = r.Position + new Vector2(r.Size.X - 6, 4);
+            DrawLine(flagAt, flagAt + new Vector2(0, 22 * s + 6), UiTheme.Ink, 1.5f);
+            DrawColoredPolygon(new[] { flagAt, flagAt + new Vector2(-16, 5), flagAt + new Vector2(0, 10) }, mine ? UiTheme.Gold : UiTheme.Rival);
+            if (b.Level > 1)
+                DrawString(font, r.Position + new Vector2(4, Ui.Scale(13)), $"×{b.Level}", HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.Ink);
+            if (b.Status != "Working")
+                DrawCircle(r.Position + new Vector2(10, r.Size.Y - 10), 6, UiTheme.Bad);
+        }
+
+        DrawTitle(font, snap);
+    }
+
+    private void DrawTitle(Font font, CitySnapshot snap)
+    {
+        // Title cartouche.
+        string title = snap.Name;
+        string sub = $"{snap.Population / 1000:N0}k people · {snap.Plots.Count(p => p.Building is null)} of {snap.Plots.Count} plots free";
+        var tsz = font.GetStringSize(title, HorizontalAlignment.Left, -1, Ui.Scale(26));
+        var ssz = font.GetStringSize(sub, HorizontalAlignment.Left, -1, Ui.Scale(13));
+        float w = Mathf.Max(tsz.X, ssz.X) + 32;
+        var box = new Rect2(new Vector2((Size.X - w) / 2, 10), new Vector2(w, tsz.Y + ssz.Y + 14));
+        DrawRect(box, new Color(UiTheme.Parchment, 0.92f));
+        DrawRect(box, UiTheme.Ink, false, 1.2f);
+        DrawString(font, new Vector2((Size.X - tsz.X) / 2, box.Position.Y + tsz.Y), title, HorizontalAlignment.Left, -1, Ui.Scale(26), UiTheme.Ink);
+        DrawString(font, new Vector2((Size.X - ssz.X) / 2, box.Position.Y + tsz.Y + ssz.Y + 4), sub, HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.InkSoft);
+
+        // Key.
+        var key = new Vector2(14, Size.Y - 14);
+        DrawString(font, key, "Hover a plot for details · click an empty plot to build · scroll to zoom, right-drag to pan · Esc for Britain",
+            HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.InkSoft);
+    }
+
+    /// <summary>Plan mode: plot overlays (plot_styles.md), then every elevation and prop in painter's order (by anchor y).</summary>
+    private void DrawPlanPlots(float s, Font font, CitySnapshot snap)
+    {
+        foreach (var f in _fixtures.Where(f => f.unavailable && f.poly != null))
+        {
+            var pts = f.poly!.Select(ToScreen).ToArray();
+            DrawColoredPolygon(pts, new Color(UiTheme.Ink, 0.12f));
+        }
+        var drawables = new List<(float y, Action draw)>();
+        foreach (var plot in snap.Plots)
+        {
+            if (!_poly.TryGetValue(plot.Id, out var poly)) continue;
+            var pts = poly.Select(ToScreen).ToArray();
+            var closed = pts.Append(pts[0]).ToArray();
+            bool hover = plot.Id == _hover;
+            var b = plot.Building is long bid ? _game!.Snap.Buildings.FirstOrDefault(x => x.Id == bid) : null;
+            bool mine = b?.Firm == _game!.Me;
+            if (b == null)
+            {
+                DrawColoredPolygon(pts, new Color(UiTheme.Parchment, hover ? 0.85f : 0.45f));
+                for (int i = 0; i < pts.Length; i++)
+                    DrawDashedLine(pts[i], pts[(i + 1) % pts.Length], hover ? UiTheme.Gold : new Color(UiTheme.Ink, 0.6f), hover ? 3f : 1.5f, 6);
+            }
+            else
+            {
+                DrawColoredPolygon(pts, new Color(mine ? UiTheme.Gold : UiTheme.Rival, hover ? 0.5f : 0.28f));
+                DrawPolyline(closed, mine ? UiTheme.Gold : new Color(UiTheme.Ink, 0.5f), hover ? 3f : 1.5f, true);
+                var (anchor, scale) = _anchor[plot.Id];
+                var bb = b;
+                drawables.Add((anchor.Y, () => DrawElevation(Sprite(bb.Type), anchor, scale, new Vector2(64, 84), s, bb, mine, font)));
+            }
+        }
+        foreach (var f in _fixtures.Where(f => f.asset != ""))
+        {
+            var ff = f;
+            var origin = f.asset.StartsWith("filler/") ? new Vector2(32, 44) : new Vector2(64, 84);
+            drawables.Add((f.anchor.Y, () => DrawElevation(Sprite(ff.asset), ff.anchor, ff.scale, origin, s, null, false, font)));
+        }
+        foreach (var pr in _props)
+        {
+            var pp = pr;
+            drawables.Add((pr.at.Y, () =>
+            {
+                var tex = Sprite("filler/" + pp.asset.Replace("filler/", ""));
+                if (tex == null) return;
+                var ts = tex.GetSize();
+                DrawElevation(tex, pp.at, pp.scale, new Vector2(ts.X / 2, ts.Y - 1), s, null, false, font);
+            }));
+        }
+        foreach (var (_, draw) in drawables.OrderBy(d => d.y)) draw();
+    }
+
+    private void DrawElevation(Texture2D? tex, Vector2 anchor, float scale, Vector2 origin, float s, BuildingSnapshot? b, bool mine, Font font)
+    {
+        if (tex == null) return;
+        var ts = tex.GetSize();
+        var topLeft = ToScreen(anchor - origin * scale);
+        var dst = new Rect2(topLeft, ts * scale * s);
+        DrawTextureRect(tex, dst, false);
+        if (b == null) return;
+        var flagAt = new Vector2(dst.End.X - 4, dst.Position.Y + 2);
+        DrawLine(flagAt, flagAt + new Vector2(0, 18), UiTheme.Ink, 1.5f);
+        DrawColoredPolygon(new[] { flagAt, flagAt + new Vector2(-14, 4), flagAt + new Vector2(0, 8) }, mine ? UiTheme.Gold : UiTheme.Rival);
+        if (b.Level > 1)
+            DrawString(font, dst.Position + new Vector2(2, Ui.Scale(12)), $"×{b.Level}", HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.Ink);
+        if (b.Status != "Working") DrawCircle(new Vector2(dst.Position.X + 8, dst.End.Y - 8), 5, UiTheme.Bad);
+    }
+
+    private void DrawProceduralGround(float s)
+    {
+        // Fields (south-west) and spoil heaps (south-east).
+        var fields = ToScreen(new Rect2(20, 520, 480, 260));
+        DrawRect(fields, new Color("c9c08e"));
+        for (float y = fields.Position.Y + 8; y < fields.End.Y; y += 10 * s + 4)
+            DrawLine(new Vector2(fields.Position.X, y), new Vector2(fields.End.X, y), new Color(UiTheme.Ink, 0.07f), 1);
+        var pits = ToScreen(new Rect2(720, 520, 470, 260));
+        DrawRect(pits, new Color("bdb39a"));
+
+        // Streets and terraces to the north.
+        var town = ToScreen(new Rect2(200, 30, 800, 290));
+        DrawRect(town, new Color("ddd2b4"));
+        for (int i = 0; i < 5; i++)
+        {
+            float x = 200 + i * 200;
+            DrawLine(ToScreen(new Vector2(x, 30)), ToScreen(new Vector2(x, RiverY - RiverHalfWidth)), new Color(UiTheme.Ink, 0.25f), 6 * s);
+        }
+        DrawLine(ToScreen(new Vector2(200, 165)), ToScreen(new Vector2(1000, 165)), new Color(UiTheme.Ink, 0.25f), 6 * s);
+        // Terraced rows as flavour along the main street.
+        for (float x = 210; x < 990; x += 14)
+        {
+            if (((int)x / 14) % 11 == 0) continue;
+            DrawRect(ToScreen(new Rect2(x, 154, 11, 8)), new Color("a8553a", 0.55f));
+            DrawRect(ToScreen(new Rect2(x, 168, 11, 8)), new Color("a8553a", 0.55f));
+        }
+
+        // The river (a gentle meander) with a towpath.
+        var pts = new List<Vector2>();
+        for (int i = 0; i <= 48; i++)
+        {
+            float x = i * 1200f / 48;
+            pts.Add(ToScreen(new Vector2(x, RiverY + 10 * Mathf.Sin(x / 140f))));
+        }
+        DrawPolyline(pts.ToArray(), new Color(UiTheme.Ink, 0.35f), (RiverHalfWidth * 2 + 6) * s, true);
+        DrawPolyline(pts.ToArray(), UiTheme.Sea, RiverHalfWidth * 2 * s, true);
+        DrawPolyline(pts.ToArray(), new Color(1, 1, 1, 0.18f), 3 * s, true);
+    }
+
+    private void DashedRect(Rect2 r, Color c, float w)
+    {
+        DrawDashedLine(r.Position, new Vector2(r.End.X, r.Position.Y), c, w, 6);
+        DrawDashedLine(new Vector2(r.End.X, r.Position.Y), r.End, c, w, 6);
+        DrawDashedLine(r.End, new Vector2(r.Position.X, r.End.Y), c, w, 6);
+        DrawDashedLine(new Vector2(r.Position.X, r.End.Y), r.Position, c, w, 6);
+    }
+}

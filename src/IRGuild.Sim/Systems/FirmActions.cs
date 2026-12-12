@@ -1,3 +1,4 @@
+using IRGuild.Sim.Numerics;
 using IRGuild.Sim.Data;
 using IRGuild.Sim.World;
 
@@ -9,13 +10,65 @@ internal static class FirmActions
     public static bool CanBuildAt(GameData data, int city, BuildingType bt) =>
         bt.RequiresResource < 0 || data.Cities[city].HasResource[bt.RequiresResource];
 
-    public static Building? Build(GameData data, WorldState s, Firm f, int city, int type, out string? error, bool free = false)
+    /// <summary>First free plot in the city that suits the building type, or -1.</summary>
+    public static int FreePlot(GameData data, WorldState s, int city, BuildingType bt)
+    {
+        var c = data.Cities[city];
+        for (int p = 0; p < c.PlotIds.Length; p++)
+            if (bt.FitsPlot(c.PlotKinds[p]) && !PlotTaken(s, city, p)) return p;
+        return -1;
+    }
+
+    public static bool PlotTaken(WorldState s, int city, int plot)
+    {
+        foreach (var b in s.Buildings) if (b.City == city && b.Plot == plot) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// The plot an AI firm would take: a free suitable plot whose kind keeps at least the scenario's reserve share of
+    /// that kind free afterwards, preferring the kind with the most room. -1 if none.
+    /// </summary>
+    public static int AiPlot(GameData data, WorldState s, int city, BuildingType bt)
+    {
+        var c = data.Cities[city];
+        int best = -1;
+        long bestNum = -1, bestDen = 1;
+        for (int p = 0; p < c.PlotIds.Length; p++)
+        {
+            if (!bt.FitsPlot(c.PlotKinds[p]) || PlotTaken(s, city, p)) continue;
+            long total = 0, free = 0;
+            for (int q = 0; q < c.PlotIds.Length; q++)
+            {
+                if (c.PlotKinds[q] != c.PlotKinds[p]) continue;
+                total++;
+                if (!PlotTaken(s, city, q)) free++;
+            }
+            if ((free - 1) * Fixed.OneRaw < data.Scenario.AiPlotReserveShare.Raw * total) continue;
+            // Compare (free-1)/total across kinds without division; first plot wins ties.
+            if (best < 0 || (free - 1) * bestDen > bestNum * total) { best = p; bestNum = free - 1; bestDen = total; }
+        }
+        return best;
+    }
+
+    /// <summary>Whether a firm could put this building up in the city now (resources and a free suitable plot).</summary>
+    public static bool CanBuildNow(GameData data, WorldState s, int city, BuildingType bt) =>
+        CanBuildAt(data, city, bt) && FreePlot(data, s, city, bt) >= 0;
+
+    public static Building? Build(GameData data, WorldState s, Firm f, int city, int type, out string? error, bool free = false, int plot = -1)
     {
         var bt = data.BuildingTypes[type];
+        var c = data.Cities[city];
         error = null;
+        if (plot < 0) plot = FreePlot(data, s, city, bt);
         if (f.Bankrupt) error = "The firm is bankrupt.";
         else if (!CanBuildAt(data, city, bt))
             error = $"{char.ToUpperInvariant(Article(bt.Name)[0])}{Article(bt.Name)[1..]} {bt.Name} needs local {data.Goods[bt.RequiresResource].Name.ToLowerInvariant()} deposits, which {data.Cities[city].Name} lacks.";
+        else if (plot < 0 || plot >= c.PlotIds.Length)
+            error = $"There is no free {PlotPhrase(bt)} in {c.Name} for {Article(bt.Name)} {bt.Name}.";
+        else if (!bt.FitsPlot(c.PlotKinds[plot]))
+            error = $"{Cap(Article(bt.Name))} {bt.Name} can't go on a {c.PlotKinds[plot]} plot; it needs a {PlotPhrase(bt)}.";
+        else if (PlotTaken(s, city, plot)) error = $"That plot in {c.Name} is already taken.";
         else if (!free && f.Cash < bt.BuildCostFarthings) error = $"Not enough cash to build {Article(bt.Name)} {bt.Name}.";
         if (error != null) return null;
 
@@ -24,11 +77,16 @@ internal static class FirmActions
             f.Cash -= bt.BuildCostFarthings;
             f.InvestmentThisMonth += bt.BuildCostFarthings;
         }
-        var b = new Building { Id = s.NextEntityId++, Firm = f.Index, City = city, Type = type, BuiltTick = s.Tick };
+        var b = new Building { Id = s.NextEntityId++, Firm = f.Index, City = city, Type = type, BuiltTick = s.Tick, Plot = plot };
         s.Buildings.Add(b);
         if (!free) s.Log(f.Index, $"{f.Name} built {Article(bt.Name)} {bt.Name} in {data.Cities[city].Name}.");
         return b;
     }
+
+    private static string Cap(string w) => char.ToUpperInvariant(w[0]) + w[1..];
+
+    private static string PlotPhrase(BuildingType bt) =>
+        bt.PlotKinds.Length == 0 ? "plot" : string.Join(" or ", bt.PlotKinds) + " plot";
 
     internal static string Article(string noun) => "aeiouAEIOU".Contains(noun[0]) ? "an" : "a";
 

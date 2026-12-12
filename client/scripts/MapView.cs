@@ -107,7 +107,7 @@ public partial class MapView : Control
             MouseDefaultCursorShape = h != null ? CursorShape.PointingHand : CursorShape.Arrow;
             return;
         }
-        if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } mb) return;
+        if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left or MouseButton.WheelUp } mb) return;
         var best = CityAt(mb.Position);
         if (best != null)
         {

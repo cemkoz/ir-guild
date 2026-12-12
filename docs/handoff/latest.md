@@ -21,3 +21,10 @@
 - Art direction v1 + UI style guide: `docs/art/`. Style = "merchant's engraved ledger": ink on paper, hand-tinted washes, no gradients.
 - Asset set in `client/assets/` (see its README): theme `.tres`, palette, fonts, Britain map + layout, 41 goods, 31 buildings, UI icons, dynasty/era art.
 - Open: verify theme/SVG import in Godot; redraw raw_cotton, shipyard, motor_car (reads post-1914); era1/2 chrome thin.
+
+## Engine/client, 2026-12-12 (after build-1)
+- Shipped: PR 6 (Phase 1 MVP). Windows zip on GitHub Releases (build-N, published on every push to main).
+- Cem's feedback applied: decimal pounds (`Money.Format`, with £sd kept as `Money.FormatLsd`), text +20% (`Ui.Scale`), town details shown on hover.
+- City plots (ADR-003): plot counts per city by kind; `build` takes an optional `plot`; land binds, so AI builds about 75 works in 30 years instead of about 170.
+- Town layer L1: `client/scripts/CityView.cs`. Click a town to zoom in. Hover a plot for a tooltip; click an empty plot for the build popup; click your own works to manage them. The plan is procedural until the graphics thread's `client/assets/city/<city>/plots.json` + `plan.svg` land. Then adapt `CityView.Open` to their schema.
+- Next: read the graphics plots.json; L2 per-works screen; collapsed ledger drawer; plots that open as towns grow; AI should leave some room (cap per firm per town?).

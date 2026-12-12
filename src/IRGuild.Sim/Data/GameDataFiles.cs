@@ -44,7 +44,8 @@ public sealed record CityFile(
     [property: JsonPropertyName("calibration")] string Calibration,
     [property: JsonPropertyName("notes")] string? Notes,
     [property: JsonPropertyName("mapX")] int MapX = 0,
-    [property: JsonPropertyName("mapY")] int MapY = 0);
+    [property: JsonPropertyName("mapY")] int MapY = 0,
+    [property: JsonPropertyName("plots")] IReadOnlyDictionary<string, int>? Plots = null);
 
 public sealed record GoodQuantityFile(
     [property: JsonPropertyName("good")] string Good,
@@ -87,7 +88,8 @@ public sealed record BuildingTypeFile(
     [property: JsonPropertyName("wagesPerMonthFarthings")] long WagesPerMonthFarthings,
     [property: JsonPropertyName("batchesPerMonth")] long BatchesPerMonth,
     [property: JsonPropertyName("calibration")] string Calibration,
-    [property: JsonPropertyName("requiresResource")] string? RequiresResource = null);
+    [property: JsonPropertyName("requiresResource")] string? RequiresResource = null,
+    [property: JsonPropertyName("plotKinds")] IReadOnlyList<string>? PlotKinds = null);
 
 public sealed record StartBuildingFile(
     [property: JsonPropertyName("city")] string City,
@@ -114,4 +116,5 @@ public sealed record ScenarioFile(
     [property: JsonPropertyName("aiReviewEveryMonths")] int AiReviewEveryMonths,
     [property: JsonPropertyName("aiMinAnnualReturn")] decimal AiMinAnnualReturn,
     [property: JsonPropertyName("demolishRefundShare")] decimal DemolishRefundShare,
-    [property: JsonPropertyName("calibration")] string Calibration);
+    [property: JsonPropertyName("calibration")] string Calibration,
+    [property: JsonPropertyName("aiPlotReserveShare")] decimal AiPlotReserveShare = 0m);

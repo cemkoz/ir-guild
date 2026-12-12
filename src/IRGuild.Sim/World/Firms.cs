@@ -56,6 +56,8 @@ public sealed class Building
     public required int City { get; init; }
     public required int Type { get; init; }
     public required long BuiltTick { get; init; }
+    /// <summary>Index into the city's plot list (<see cref="Data.City.PlotIds"/>).</summary>
+    public required int Plot { get; init; }
     public int Level { get; internal set; } = 1;
     public bool AutoBuyInputs { get; internal set; } = true;
     public bool AutoSellOutputs { get; internal set; } = true;
@@ -67,7 +69,7 @@ public sealed class Building
 
     internal Building Clone() => new()
     {
-        Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Level = Level, AutoBuyInputs = AutoBuyInputs,
+        Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Plot = Plot, Level = Level, AutoBuyInputs = AutoBuyInputs,
         AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, ProfitLastMonth = ProfitLastMonth,
         ProfitTrend = ProfitTrend, Status = Status,
     };

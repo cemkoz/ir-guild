@@ -30,7 +30,8 @@ python3 playtest/tools/price_stability.py /tmp/m.csv
 scripts/quality-gate.sh                 # everything above + 2-run determinism check
 # Client (needs .NET 10 SDK + Godot 4.8 .NET):
 dotnet build client/IRGuildClient.csproj
-godot --path client -- --start merchant --demo --advance 12 --tab firm --screenshot /tmp/shot.png   # headless check via xvfb-run
+godot --path client -- --start merchant --demo --advance 12 --tab firm --screenshot /tmp/shot.png
+# town layer: add --view town [--city manchester] [--plot riverside-2]   # headless check via xvfb-run
 ```
 Windows builds are published by `.github/workflows/release.yml` on every push to main (GitHub Releases).
 If `dotnet` is missing: `curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 8.0` then `export PATH=$HOME/.dotnet:$PATH`.

@@ -36,6 +36,20 @@
       "requiresResource": {
         "type": "string",
         "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "plotKinds": {
+        "type": "array",
+        "description": "Plot kinds this building may stand on; empty or missing means any.",
+        "items": {
+          "enum": [
+            "field",
+            "pithead",
+            "riverside",
+            "town",
+            "wharf"
+          ]
+        },
+        "uniqueItems": true
       }
     },
     "required": [
