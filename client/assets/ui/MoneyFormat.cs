@@ -32,7 +32,7 @@ public static class MoneyFormat
 
     static string Frac(ulong f) => f switch { 1 => "¼", 2 => "½", 3 => "¾", _ => "" };
 
-    /// <summary>Full form with quarter glyphs (zero parts omitted below the leading unit).
+    /// <summary>HISTORICAL DISPLAY MODE ONLY (settings: Currency = Historical, and the italic flavour line in tooltips). Full form with quarter glyphs (zero parts omitted below the leading unit).
     /// Examples: 1156200 -> "£1,204 7s 6d"; 1156202 -> "£1,204 7s 6½d"; 5760 -> "£6"; 5766 -> "£6 0s 1½d"; 360 -> "7s 6d"; 5 -> "1¼d"; 0 -> "0d"; -360 -> "−7s 6d".</summary>
     public static string Full(long farthings)
     {
@@ -54,7 +54,7 @@ public static class MoneyFormat
         return sb.ToString();
     }
 
-    /// <summary>Compact HUD form, farthings dropped. 1156200 -> "£1,204 7/6"; 1155840 -> "£1,204"; 1155888 -> "£1,204 1/-"; 360 -> "7/6"; 24 -> "-/6"; 0 -> "0".</summary>
+    /// <summary>HISTORICAL DISPLAY MODE ONLY. Compact HUD form, farthings dropped. 1156200 -> "£1,204 7/6"; 1155840 -> "£1,204"; 1155888 -> "£1,204 1/-"; 360 -> "7/6"; 24 -> "-/6"; 0 -> "0".</summary>
     public static string Compact(long farthings)
     {
         Split(farthings, out bool neg, out ulong p, out ulong s, out ulong d, out _);
@@ -70,12 +70,42 @@ public static class MoneyFormat
         return sb.ToString();
     }
 
-    /// <summary>Map-label form: "£12.4k" from £12,400+, integer maths only (one decimal, truncated). Below £1,000 uses Compact.</summary>
+    // ---- v2: decimal pounds (default) ----
+
+    /// <summary>Settings toggle: Decimal (default) or Historical (pounds, shillings, pence).</summary>
+    public enum CurrencyDisplay { Decimal, Historical }
+
+    /// <summary>Single entry point for UI code; honours the player's Currency setting. Historical uses <see cref="Compact"/>.</summary>
+    public static string Format(long farthings, CurrencyDisplay mode) =>
+        mode == CurrencyDisplay.Historical ? Compact(farthings) : Decimal(farthings);
+
+    /// <summary>DEFAULT display. Pounds with two decimals and thousands commas; integer maths only, rounded half-up to
+    /// the hundredth of a pound (960 farthings = 100 hundredths).
+    /// Negatives use U+2212 and no sign is shown when the amount rounds to zero.
+    /// Examples: 1156200 -> "£1,204.38"; 960 -> "£1.00"; 0 -> "£0.00"; 5 -> "£0.01"; 4 -> "£0.00"; 9 -> "£0.01";
+    /// -9408 -> "−£9.80"; 959 -> "£1.00"; 1155840 -> "£1,204.00"; 960000000 -> "£1,000,000.00".</summary>
+    public static string Decimal(long farthings)
+    {
+        bool neg = farthings < 0;
+        ulong a = neg ? (ulong)(-(farthings + 1)) + 1UL : (ulong)farthings;
+        ulong pounds = a / FarthingsPerPound;
+        ulong hundredths = ((a % FarthingsPerPound) * 100 + 480) / FarthingsPerPound; // 0..100, half-up
+        if (hundredths == 100) { pounds++; hundredths = 0; }
+        string sign = neg && (pounds > 0 || hundredths > 0) ? Minus : "";
+        return sign + "£" + Thousands(pounds) + "." + (hundredths < 10 ? "0" : "") + hundredths;
+    }
+
+    /// <summary>Compact form for map labels. Whole pounds below £1,000 (half-up), then one decimal, truncated.
+    /// Examples: 816000 -> "£850"; 0 -> "£0"; 11904000 -> "£12.4k"; 960000 -> "£1.0k"; 959000 -> "£999"; 1152000000 -> "£1.2m";
+    /// -11904000 -> "−£12.4k".</summary>
     public static string MapLabel(long farthings)
     {
-        Split(farthings, out bool neg, out ulong p, out _, out _, out _);
-        if (p < 1000) return Compact(farthings);
-        ulong tenths = p / 100; // 12,450 -> 124
-        return (neg ? Minus : "") + "£" + (tenths / 10) + "." + (tenths % 10) + "k";
+        bool neg = farthings < 0;
+        ulong a = neg ? (ulong)(-(farthings + 1)) + 1UL : (ulong)farthings;
+        ulong rp = a / FarthingsPerPound + ((a % FarthingsPerPound) * 2 >= FarthingsPerPound ? 1UL : 0UL); // whole pounds, half-up
+        string sign = neg && rp > 0 ? Minus : "";
+        if (rp < 1000) return sign + "£" + rp;
+        if (rp < 1_000_000) { ulong t = rp / 100; return sign + "£" + (t / 10) + "." + (t % 10) + "k"; }
+        ulong m = rp / 100_000; return sign + "£" + (m / 10) + "." + (m % 10) + "m";
     }
 }

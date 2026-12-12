@@ -1,0 +1,1166 @@
+{
+ "city": "manchester",
+ "width": 2400,
+ "height": 1600,
+ "plots": [
+  {
+   "id": "fx_church",
+   "kind": "fixture",
+   "polygon": [
+    [
+     528.0,
+     675.0
+    ],
+    [
+     672.0,
+     675.0
+    ],
+    [
+     672.0,
+     735.0
+    ],
+    [
+     528.0,
+     735.0
+    ]
+   ],
+   "anchor": [
+    600,
+    729.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/church",
+   "draw_scale": 2.137,
+   "notes": "Collegiate church, beside the Irk.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_market_hall",
+   "kind": "fixture",
+   "polygon": [
+    [
+     893.0,
+     750.0
+    ],
+    [
+     1037.0,
+     750.0
+    ],
+    [
+     1037.0,
+     810.0
+    ],
+    [
+     893.0,
+     810.0
+    ]
+   ],
+   "anchor": [
+    965,
+    804.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/market_hall",
+   "draw_scale": 2.137,
+   "notes": "Market Place and its hall.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_chapel",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1196.0,
+     1012.0
+    ],
+    [
+     1308.0,
+     1012.0
+    ],
+    [
+     1308.0,
+     1068.0
+    ],
+    [
+     1196.0,
+     1068.0
+    ]
+   ],
+   "anchor": [
+    1252,
+    1062.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/chapel",
+   "draw_scale": 1.662,
+   "notes": "Dissenters' chapel.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_terrace_a",
+   "kind": "fixture",
+   "polygon": [
+    [
+     628.0,
+     970.0
+    ],
+    [
+     772.0,
+     970.0
+    ],
+    [
+     772.0,
+     1030.0
+    ],
+    [
+     628.0,
+     1030.0
+    ]
+   ],
+   "anchor": [
+    700,
+    1024.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/terrace_row",
+   "draw_scale": 2.137,
+   "notes": "Terraced cottages along Deansgate.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_terrace_b",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1323.0,
+     1100.0
+    ],
+    [
+     1467.0,
+     1100.0
+    ],
+    [
+     1467.0,
+     1160.0
+    ],
+    [
+     1323.0,
+     1160.0
+    ]
+   ],
+   "anchor": [
+    1395,
+    1154.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/terrace_row",
+   "draw_scale": 2.137,
+   "notes": "Terraced cottages.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "irwell_east_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     378.0,
+     515.0
+    ],
+    [
+     522.0,
+     515.0
+    ],
+    [
+     522.0,
+     575.0
+    ],
+    [
+     378.0,
+     575.0
+    ]
+   ],
+   "anchor": [
+    450,
+    569.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Irwell, north of the Irk; fall for a wheel.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-1"
+  },
+  {
+   "id": "irwell_east_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     405.0,
+     891.0
+    ],
+    [
+     585.0,
+     891.0
+    ],
+    [
+     585.0,
+     959.0
+    ],
+    [
+     405.0,
+     959.0
+    ]
+   ],
+   "anchor": [
+    495,
+    953.0
+   ],
+   "size": "large",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Irwell, below Bridge Street; good head of water.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-2"
+  },
+  {
+   "id": "irwell_east_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     398.0,
+     1020.0
+    ],
+    [
+     542.0,
+     1020.0
+    ],
+    [
+     542.0,
+     1080.0
+    ],
+    [
+     398.0,
+     1080.0
+    ]
+   ],
+   "anchor": [
+    470,
+    1074.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "existing",
+   "building": "water_mill",
+   "draw_scale": 1.125,
+   "notes": "Old corn mill on the Irwell.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-3"
+  },
+  {
+   "id": "irwell_east_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     418.0,
+     1155.0
+    ],
+    [
+     562.0,
+     1155.0
+    ],
+    [
+     562.0,
+     1215.0
+    ],
+    [
+     418.0,
+     1215.0
+    ]
+   ],
+   "anchor": [
+    490,
+    1209.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Irwell near Castlefield.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-4"
+  },
+  {
+   "id": "irwell_west_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     118.0,
+     400.0
+    ],
+    [
+     262.0,
+     400.0
+    ],
+    [
+     262.0,
+     460.0
+    ],
+    [
+     118.0,
+     460.0
+    ]
+   ],
+   "anchor": [
+    190,
+    454.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Salford bank, meadows behind.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-5"
+  },
+  {
+   "id": "irwell_west_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     158.0,
+     930.0
+    ],
+    [
+     302.0,
+     930.0
+    ],
+    [
+     302.0,
+     990.0
+    ],
+    [
+     158.0,
+     990.0
+    ]
+   ],
+   "anchor": [
+    230,
+    984.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "unavailable",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Salford bank; held by the manorial estate.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "irk_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     718.0,
+     570.0
+    ],
+    [
+     862.0,
+     570.0
+    ],
+    [
+     862.0,
+     630.0
+    ],
+    [
+     718.0,
+     630.0
+    ]
+   ],
+   "anchor": [
+    790,
+    624.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Irk bank; dyers and bleachers' ground.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-6"
+  },
+  {
+   "id": "irk_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     1158.0,
+     402.0
+    ],
+    [
+     1302.0,
+     402.0
+    ],
+    [
+     1302.0,
+     462.0
+    ],
+    [
+     1158.0,
+     462.0
+    ]
+   ],
+   "anchor": [
+    1230,
+    456.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Irk, upstream; little river, steady flow.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-7"
+  },
+  {
+   "id": "irk_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     1398.0,
+     120.0
+    ],
+    [
+     1542.0,
+     120.0
+    ],
+    [
+     1542.0,
+     180.0
+    ],
+    [
+     1398.0,
+     180.0
+    ]
+   ],
+   "anchor": [
+    1470,
+    174.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Irk, upper reach.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-8"
+  },
+  {
+   "id": "medlock_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     1688.0,
+     1300.0
+    ],
+    [
+     1832.0,
+     1300.0
+    ],
+    [
+     1832.0,
+     1360.0
+    ],
+    [
+     1688.0,
+     1360.0
+    ]
+   ],
+   "anchor": [
+    1760,
+    1354.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Medlock south bank.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-9"
+  },
+  {
+   "id": "canal_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     640.0,
+     1180.0
+    ],
+    [
+     752.0,
+     1180.0
+    ],
+    [
+     752.0,
+     1236.0
+    ],
+    [
+     640.0,
+     1236.0
+    ]
+   ],
+   "anchor": [
+    696,
+    1230.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "existing",
+   "building": "warehouse",
+   "draw_scale": 0.875,
+   "notes": "Duke's warehouse on the basin.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-1"
+  },
+  {
+   "id": "canal_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     820.0,
+     1180.0
+    ],
+    [
+     932.0,
+     1180.0
+    ],
+    [
+     932.0,
+     1236.0
+    ],
+    [
+     820.0,
+     1236.0
+    ]
+   ],
+   "anchor": [
+    876,
+    1230.0
+   ],
+   "size": "small",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Quay between the basin fingers.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-2"
+  },
+  {
+   "id": "canal_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     728.0,
+     1310.0
+    ],
+    [
+     872.0,
+     1310.0
+    ],
+    [
+     872.0,
+     1370.0
+    ],
+    [
+     728.0,
+     1370.0
+    ]
+   ],
+   "anchor": [
+    800,
+    1364.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "South quay of the basin.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-3"
+  },
+  {
+   "id": "canal_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     990.0,
+     1232.0
+    ],
+    [
+     1134.0,
+     1232.0
+    ],
+    [
+     1134.0,
+     1292.0
+    ],
+    [
+     990.0,
+     1292.0
+    ]
+   ],
+   "anchor": [
+    1062,
+    1286.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "existing",
+   "building": "counting_house",
+   "draw_scale": 1.125,
+   "notes": "Canal company office at the basin head.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-4"
+  },
+  {
+   "id": "street_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     1224.0,
+     802.0
+    ],
+    [
+     1336.0,
+     802.0
+    ],
+    [
+     1336.0,
+     858.0
+    ],
+    [
+     1224.0,
+     858.0
+    ]
+   ],
+   "anchor": [
+    1280,
+    852.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "counting_house",
+   "draw_scale": 0.875,
+   "notes": "Merchant's counting house, Market Street.",
+   "sim_kind": "town",
+   "sim_id": "town-1"
+  },
+  {
+   "id": "street_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     978.0,
+     970.0
+    ],
+    [
+     1122.0,
+     970.0
+    ],
+    [
+     1122.0,
+     1030.0
+    ],
+    [
+     978.0,
+     1030.0
+    ]
+   ],
+   "anchor": [
+    1050,
+    1024.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Deansgate frontage.",
+   "sim_kind": "town",
+   "sim_id": "town-2"
+  },
+  {
+   "id": "street_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     668.0,
+     1048.0
+    ],
+    [
+     812.0,
+     1048.0
+    ],
+    [
+     812.0,
+     1108.0
+    ],
+    [
+     668.0,
+     1108.0
+    ]
+   ],
+   "anchor": [
+    740,
+    1102.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Backland off Market Street.",
+   "sim_kind": "town",
+   "sim_id": "town-3"
+  },
+  {
+   "id": "street_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     1218.0,
+     675.0
+    ],
+    [
+     1362.0,
+     675.0
+    ],
+    [
+     1362.0,
+     735.0
+    ],
+    [
+     1218.0,
+     735.0
+    ]
+   ],
+   "anchor": [
+    1290,
+    729.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Oldham Road frontage.",
+   "sim_kind": "town",
+   "sim_id": "town-4"
+  },
+  {
+   "id": "street_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     1750.0,
+     1066.0
+    ],
+    [
+     1930.0,
+     1066.0
+    ],
+    [
+     1930.0,
+     1134.0
+    ],
+    [
+     1750.0,
+     1134.0
+    ]
+   ],
+   "anchor": [
+    1840,
+    1128.0
+   ],
+   "size": "large",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "London Road, wide plot with yard.",
+   "sim_kind": "town",
+   "sim_id": "town-5"
+  },
+  {
+   "id": "street_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     1504.0,
+     544.0
+    ],
+    [
+     1616.0,
+     544.0
+    ],
+    [
+     1616.0,
+     600.0
+    ],
+    [
+     1504.0,
+     600.0
+    ]
+   ],
+   "anchor": [
+    1560,
+    594.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "unavailable",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Landlord's close; not for sale.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "edge_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     1810.0,
+     516.0
+    ],
+    [
+     1990.0,
+     516.0
+    ],
+    [
+     1990.0,
+     584.0
+    ],
+    [
+     1810.0,
+     584.0
+    ]
+   ],
+   "anchor": [
+    1900,
+    578.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Open ground beyond Oldham Road.",
+   "sim_kind": "field",
+   "sim_id": "field-1"
+  },
+  {
+   "id": "edge_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     2128.0,
+     760.0
+    ],
+    [
+     2272.0,
+     760.0
+    ],
+    [
+     2272.0,
+     820.0
+    ],
+    [
+     2128.0,
+     820.0
+    ]
+   ],
+   "anchor": [
+    2200,
+    814.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Fields on London Road.",
+   "sim_kind": "field",
+   "sim_id": "field-2"
+  },
+  {
+   "id": "edge_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     648.0,
+     220.0
+    ],
+    [
+     792.0,
+     220.0
+    ],
+    [
+     792.0,
+     280.0
+    ],
+    [
+     648.0,
+     280.0
+    ]
+   ],
+   "anchor": [
+    720,
+    274.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Fields west of the Bury road.",
+   "sim_kind": "field",
+   "sim_id": "field-3"
+  },
+  {
+   "id": "edge_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     1510.0,
+     1416.0
+    ],
+    [
+     1690.0,
+     1416.0
+    ],
+    [
+     1690.0,
+     1484.0
+    ],
+    [
+     1510.0,
+     1484.0
+    ]
+   ],
+   "anchor": [
+    1600,
+    1478.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "South of the Medlock.",
+   "sim_kind": "pithead",
+   "sim_id": "pithead-1"
+  },
+  {
+   "id": "edge_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     928.0,
+     1420.0
+    ],
+    [
+     1072.0,
+     1420.0
+    ],
+    [
+     1072.0,
+     1480.0
+    ],
+    [
+     928.0,
+     1480.0
+    ]
+   ],
+   "anchor": [
+    1000,
+    1474.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Chester road, beyond the Medlock.",
+   "sim_kind": "pithead",
+   "sim_id": "pithead-2"
+  },
+  {
+   "id": "edge_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     194.0,
+     1272.0
+    ],
+    [
+     306.0,
+     1272.0
+    ],
+    [
+     306.0,
+     1328.0
+    ],
+    [
+     194.0,
+     1328.0
+    ]
+   ],
+   "anchor": [
+    250,
+    1322.0
+   ],
+   "size": "small",
+   "terrain": "edge",
+   "initial_state": "unavailable",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Salford glebe land.",
+   "sim_id": null,
+   "sim_kind": null
+  }
+ ],
+ "props": [
+  {
+   "asset": "filler/cart",
+   "x": 1210,
+   "y": 905,
+   "s": 1.1
+  },
+  {
+   "asset": "filler/cart",
+   "x": 760,
+   "y": 772,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 900,
+   "y": 815,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 1035,
+   "y": 815,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 805,
+   "y": 905,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 1180,
+   "y": 1105,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 530,
+   "y": 735,
+   "s": 1.1
+  },
+  {
+   "asset": "filler/tree",
+   "x": 668,
+   "y": 738,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 560,
+   "y": 738,
+   "s": 0.9
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1370,
+   "y": 1180,
+   "s": 1.2
+  },
+  {
+   "asset": "filler/tree",
+   "x": 330,
+   "y": 1260,
+   "s": 1.1
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1400,
+   "y": 335,
+   "s": 1.2
+  },
+  {
+   "asset": "filler/cart",
+   "x": 700,
+   "y": 1100,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1560,
+   "y": 690,
+   "s": 1.2
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1950,
+   "y": 1280,
+   "s": 1.2
+  },
+  {
+   "asset": "filler/tree",
+   "x": 2260,
+   "y": 520,
+   "s": 1.2
+  }
+ ],
+ "sim_plot_counts": {
+  "field": 3,
+  "pithead": 2,
+  "riverside": 9,
+  "town": 5,
+  "wharf": 4
+ }
+}

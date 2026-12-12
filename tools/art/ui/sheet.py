@@ -1,5 +1,6 @@
 import glob,os
-R='/home/user/ir-guild/client/assets/ui'
+import os
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../client/assets/ui')
 icons=sorted(os.path.basename(f)[:-4] for f in glob.glob(R+'/svg/icons/*.svg'))
 tx={ 'panel_sheet':12,'panel_well':6,'button_normal':6,'button_hover':6,'button_pressed':6,'button_disabled':6,'button_focus':6,'button_primary_normal':6,'button_primary_hover':6,'button_primary_pressed':6,'tooltip':8,'alert_bar_profit':8,'alert_bar_loss':8,'alert_bar_warning':8,'alert_bar_info':8,'progress_bar_bg':4,'progress_bar_fill':4}
 h='<html><body style="margin:20px;background:#EFE6D2;font:12px sans-serif;color:#2B2420"><h3>Nine-patches (CSS border-image, 2x assets)</h3><div style="display:flex;flex-wrap:wrap;gap:16px">'

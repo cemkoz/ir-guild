@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><title>IR Guild city view mock v2</title><style>@font-face{font-family:"Caslon";src:url(../fonts/LibreCaslonText-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"Caslon";font-style:italic;src:url(../fonts/LibreCaslonText-Italic-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"CaslonDisplay";src:url(../fonts/LibreCaslonDisplay-Regular.ttf)}
+@font-face{font-family:"Franklin";src:url(../fonts/LibreFranklin-Variable.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:1080px;overflow:hidden}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#B7C6C4;font:400 18px/1.4 Caslon,serif;color:#2B2420}
+.n,.caps{font-family:Franklin,sans-serif;font-weight:500;font-feature-settings:"tnum" 1}
+.caps{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44}
+.box{position:absolute}
+.sheet{border:12px solid;border-image:url(png/panel_sheet@2x.png) 24 fill/12px}
+.well{border:6px solid;border-image:url(png/panel_well@2x.png) 12 fill/6px}
+.title{font:700 24px Caslon;letter-spacing:.04em;font-variant-caps:small-caps}
+.ital{font-style:italic;color:#5A4E44;font-size:17px}
+.profit{color:#3A6A5D}.loss{color:#9E3826}
+.sep{width:1px;height:32px;background:#C9B892}
+/* top bar */
+#top{left:0;top:0;width:1920px;height:64px;background:#EFE6D2;border-bottom:1px solid #C9B892;display:flex;align-items:center;padding:0 32px;gap:32px}
+#top:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-top:1px solid #8C7E6E}
+.fam{font:700 22px Caslon;letter-spacing:.04em;font-variant-caps:small-caps;display:flex;align-items:center;gap:12px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .v{font-size:26px;line-height:1.05;display:block}
+.stat .caps{display:block;line-height:1.1}
+.mid{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:28px;pointer-events:none}
+.date{font:400 22px Caslon;display:flex;align-items:center;gap:10px}
+.spd{display:flex;gap:6px}
+.b{width:44px;height:44px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;display:flex;align-items:center;justify-content:center}
+.b img{width:24px}.b.on{border-image-source:url(png/button_pressed@2x.png)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 12px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 18px Caslon;height:46px;white-space:nowrap}
+.btn img{width:24px}
+.btn.pri{border-image-source:url(png/button_primary_normal@2x.png);color:#F7F1E3}
+.btn.pri img{filter:grayscale(1) invert(1) brightness(1.5)}
+.badge{background:#B5432F;color:#F7F1E3;font:500 13px Franklin;border-radius:10px;padding:1px 8px}
+.label{position:absolute;font:400 20px Caslon;letter-spacing:.12em;text-transform:uppercase;color:#2B2420;white-space:nowrap;
+ text-shadow:-3px 0 #EFE6D2,3px 0 #EFE6D2,0 -3px #EFE6D2,0 3px #EFE6D2,-2px -2px #EFE6D2,2px 2px #EFE6D2,-2px 2px #EFE6D2,2px -2px #EFE6D2}
+.tag{position:absolute;font:500 14px Franklin;background:#F7F1E3;border:1px solid #2B2420;padding:1px 8px;color:#2B2420;white-space:nowrap}
+.mock{position:absolute;font:500 13px Franklin;letter-spacing:.07em;color:#2F4F6F;text-transform:uppercase;background:#EFE6D2;padding:2px 8px;border:1px solid #C9B892}
+.alert{display:flex;align-items:center;gap:12px;padding:0 16px 0 14px;border:8px solid;border-image:url(png/alert_bar_warning@2x.png) 16 fill/8px;height:60px;font-size:18px}
+.alert img{width:24px}.alert .ts{margin-left:auto;font:500 13px Franklin;letter-spacing:.07em;color:#5A4E44}.alert b{font-weight:700}
+.tabs{display:flex;gap:4px;padding-left:4px;position:relative;z-index:2;margin-bottom:-1px}
+.tab{height:40px;border:8px solid;border-bottom:0;border-image:url(png/tab_inactive@2x.png) 16 16 0 16 fill/8px 8px 0 8px;padding:5px 18px 0;font:700 17px Caslon;color:#5A4E44;margin-top:4px;height:36px}
+.tab.act{border-image-source:url(png/tab_active@2x.png);color:#2B2420;height:41px;margin-top:0}
+.pbody{border-top:1px solid #5A4E44;position:relative;z-index:1}
+.rule{display:block;margin:0 auto}
+
+.brow{display:flex;align-items:center;gap:14px;height:92px;padding:0 12px;border-bottom:1px solid #C9B892}
+.brow img{width:88px;height:66px;object-fit:contain}.brow .bt{flex:1;line-height:1.2}.brow b{font-weight:700;font-size:19px}
+.brow .bc{font-size:20px}.brow.hov{background:#F7F1E3;box-shadow:inset 3px 0 #2F4F6F}
+.crumb{display:flex;align-items:center;gap:12px;font:400 22px Caslon;background:#EFE6D2;border:1px solid #2B2420;padding:0 18px 0 8px;height:52px;outline:1px solid #C9B892;outline-offset:-5px}
+.crumb .up{display:flex;align-items:center;gap:8px;font-size:18px;color:#2B2420}
+.crumb .sepr{color:#8C7E6E}
+.tip{background:#F7F1E3;border:1px solid #2B2420;padding:14px 18px;outline:1px solid #C9B892;outline-offset:-5px}
+</style></head><body><svg class="box" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#B7C6C4"/><rect width="1920" height="1080" fill="#B7C6C4"/><image href="../city/manchester/plan.svg" x="8" y="76" width="1440" height="960"/><rect x="8" y="76" width="1440" height="960" fill="none" stroke="#2B2420" stroke-width="2"/><polygon points="255.8,611.8 354.2,611.8 354.2,650.2 255.8,650.2" fill="#F7F1E3" fill-opacity=".45" stroke="#2F4F6F" stroke-width="3" stroke-dasharray="9 6" stroke-linejoin="round"/></svg>
+<div id="top" class="box">
+ <div class="fam"><svg width="26" height="30" viewBox="0 0 26 30" style=""><path d="M2 2H24V15C24 22 18 26 13 28C8 26 2 22 2 15Z" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 7L16 12L13 17L10 12Z" fill="#B08D3C" stroke="#2B2420" stroke-width=".9" stroke-linejoin="round"/><path d="M6 19Q13 16 20 19" fill="none" stroke="#EFE6D2" stroke-width="1"/></svg>House of Ashworth</div><div class="sep"></div>
+ <div class="stat"><img src="png/icons/48/money.png" width="32"><div><span class="caps">Treasury</span><span class="n v">£1,204.38</span></div></div>
+ <div class="mid"><div class="date"><img src="png/icons/48/date.png" width="28">Lady Day 1771</div><div class="spd" style="pointer-events:auto"><div class="b"><img src="png/icons/48/pause.png"></div><div class="b on"><img src="png/icons/48/speed_1.png"></div><div class="b"><img src="png/icons/48/speed_2.png"></div><div class="b"><img src="png/icons/48/speed_3.png"></div></div></div>
+ <div class="sp"></div>
+ <div class="btn"><img src="png/icons/48/ledger.png">Ledger</div>
+ <div class="btn"><img src="png/icons/48/alert.png">Dispatches<span class="badge">3</span></div>
+ <div class="btn" style="padding:0 8px"><img src="png/icons/48/settings.png"></div>
+</div>
+<div class="box crumb" style="left:32px;top:92px"><span class="up"><img src="png/icons/24/back.png" width="22">Zoom out</span><span class="sepr">|</span><span style="color:#5A4E44">Britain</span><span class="sepr">&rsaquo;</span><b style="font-weight:700">Manchester</b></div>
+<div class="box" style="left:20px;top:812px;width:176px;height:136px;background:#EFE6D2;border:1px solid #2B2420"></div><div class="box" style="left:32px;top:824px;z-index:3;display:flex;flex-direction:column;gap:6px"><div class="b" style="width:48px;height:48px"><img src="png/icons/48/plus.png"></div><div class="b" style="width:48px;height:48px"><img src="png/icons/48/minus.png"></div></div>
+<div class="box caps" style="left:92px;top:838px;line-height:1.2;z-index:3">Layer<br><span style="font:700 20px Caslon;text-transform:none;letter-spacing:.02em;color:#2B2420">City</span></div>
+<div class="box tip" style="left:401.0px;top:557.0px;width:340px">
+ <div style="font:700 18px Caslon">Vacant plot &middot; Irwell bank</div>
+ <div class="n" style="font-size:26px;line-height:1.2;margin-top:2px">£420.00</div>
+ <div class="ital" style="margin-top:2px">Suits a water-powered mill.</div></div>
+<div class="box sheet" style="left:1456px;top:92px;width:440px">
+ <div class="title" style="font-size:26px;margin:14px 0 0 12px">Build</div>
+ <div class="ital" style="margin:0 0 12px 12px">Vacant plot &middot; Irwell bank</div>
+ <div class="pbody" style="padding-top:4px"><div class="brow hov"><img src="../buildings/png/128/water_mill.png"><div class="bt"><b>Water mill</b><span class="ital" style="display:block;font-size:16px;line-height:1.2">Powered by the Irwell; cheap to run</span></div><div class="n bc">£1,150.00</div></div><div class="brow"><img src="../buildings/png/128/spinning_mill.png"><div class="bt"><b>Spinning mill</b><span class="ital" style="display:block;font-size:16px;line-height:1.2">Turns raw cotton into yarn</span></div><div class="n bc">£1,480.00</div></div><div class="brow"><img src="../buildings/png/128/weaving_shed.png"><div class="bt"><b>Weaving shed</b><span class="ital" style="display:block;font-size:16px;line-height:1.2">Turns yarn into cloth</span></div><div class="n bc">£1,260.00</div></div><div class="brow"><img src="../buildings/png/128/warehouse.png"><div class="bt"><b>Warehouse</b><span class="ital" style="display:block;font-size:16px;line-height:1.2">Stores goods; saves carriage</span></div><div class="n bc">£620.00</div></div><div class="brow"><img src="../buildings/png/128/hardware_workshop.png"><div class="bt"><b>Hardware shop</b><span class="ital" style="display:block;font-size:16px;line-height:1.2">Buckles, buttons and nails</span></div><div class="n bc">£840.00</div></div>
+  <div style="margin:20px 12px 8px"><div class="btn pri" style="width:100%;justify-content:center;height:52px">Place Water mill</div></div></div></div>
+<div class="mock" style="left:32px;top:962px">Mock &mdash; placeholder numbers &mdash; town plan from city/manchester/plan.svg</div></body></html>

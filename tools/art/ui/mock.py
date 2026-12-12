@@ -1,178 +1,382 @@
-import os,random
-R='/home/user/ir-guild/client/assets/ui'
-def money(f):
-    neg=f<0;a=abs(f);p,a=divmod(a,960);s,a=divmod(a,48);d,fr=divmod(a,4)
-    g='¼½¾'[fr-1] if fr else ''
-    out=(f'£{p:,}'+(f' {s}s' if s or d or fr else '')+(f' {d}{g}d' if d or fr else '')) if p else ((f'{s}s' if s else '')+((' ' if s else '')+f'{d}{g}d' if d or fr else '')) or '0d'
-    return ('−' if neg else '')+out
-def parts(f):
-    p,a=divmod(f,960);s,a=divmod(a,48);d,fr=divmod(a,4)
-    return p,s,d,('¼½¾'[fr-1] if fr else '')
-def compact(f):
-    p,a=divmod(f,960);s,a=divmod(a,48);d,_=divmod(a,4)
-    sd=f'{s or "-"}/{d or "-"}'
-    return (f'£{p:,}'+(f' {sd}' if s or d else '')) if p else sd
-goods=[('Grain','food',2*960+14*48+2*4+1,-3),('Coal','raw',14*48+4,5),('Iron ore','raw',1*960+6*48+3*4,2),('Pig iron','int',5*960+2*48+8*4+2,-1),('Hardware','con',9*960+11*48+4,4),('Cutlery','con',12*960+3*48+9*4,-6),('Raw cotton','raw',2*960+3*48+6*4+3,8),('Cotton yarn','int',4*960+16*48+1*4,-2),('Cotton cloth','con',7*960+4*48+10*4+2,1)]
-cats={'food':('#6F7F3F','circle'),'raw':('#7A5434','oct'),'int':('#2F4F6F','ring'),'con':('#8E2F3A','bead')}
-def glyph(c):
-    col,sh=cats[c]
-    s={'circle':f'<circle cx="8" cy="8" r="5.5" fill="{col}"/>','oct':f'<path d="M5 2.5h6l2.5 2.5v6L11 13.5H5L2.5 11V5Z" fill="{col}"/>','ring':f'<circle cx="8" cy="8" r="6" fill="{col}"/><circle cx="8" cy="8" r="3" fill="#EFE6D2" stroke="#2B2420" stroke-width=".6"/>','bead':f'<circle cx="8" cy="8" r="4.5" fill="{col}"/>'+''.join(f'<circle cx="{8+6.3*__import__("math").cos(i*.785):.2f}" cy="{8+6.3*__import__("math").sin(i*.785):.2f}" r="1.1" fill="{col}"/>' for i in range(8))}[sh]
-    return f'<svg width="16" height="16" viewBox="0 0 16 16">{s}</svg>'
-rows=''
-for i,(n,c,f,dl) in enumerate(goods):
-    p,s,d,g=parts(f)
-    cls='profit' if dl<0 else 'loss'
-    arrow='trend_down' if dl<0 else 'trend_up'
-    rows+=f'<tr class="{"z" if i%2 else ""}"><td class="gn">{glyph(c)}<span>{n}</span></td><td class="n">£{p}</td><td class="n">{s}s</td><td class="n">{d}{g}d</td><td class="n {cls}">{"+" if dl>0 else "−"}{abs(dl)}%</td><td class="ic"><img src="png/icons/24/{arrow}.png" width=16></td></tr>'
-cities=['Manchester','Liverpool','Birmingham','Sheffield','London']
-rnd=random.Random(7)
-heat=['#4F8A7B','#A9C0A6','#EFE6D2','#E0B79C','#B5432F']
-htxt=['#F7F1E3','#2B2420','#2B2420','#2B2420','#F7F1E3']
-drows=''
-for i,(n,c,f,dl) in enumerate(goods):
-    cells=''
-    for j,ct in enumerate(cities):
-        dv=rnd.choice([0,1,1,2,2,2,3,3,4]) if j else 2
-        pf=int(f*(1+(dv-2)*.12))
-        cells+=f'<td class="n h" style="background:{heat[dv]};color:{htxt[dv]}">{compact(pf)}</td>'
-    drows+=f'<tr><td class="gn">{glyph(c)}<span>{n}</span></td>{cells}</tr>'
-dh=''.join(f'<th>{c}</th>' for c in cities)
-# graph
-ys=[70,66,68,60,57,59,52,48,53,47,44,46,40,38,41,36]
-pts=' '.join(f'{40+i*22.4:.1f},{y+18}' for i,y in enumerate(ys))
-pts2=' '.join(f'{40+i*22.4:.1f},{y+34+(i%3)*2-(i//3)}' for i,y in enumerate(ys))
-grid=''.join(f'<line x1="40" x2="376" y1="{y}" y2="{y}" stroke="#8C7E6E" stroke-width=".5" stroke-dasharray="3 3"/><text x="34" y="{y+4}" text-anchor="end">{l}</text>' for y,l in ((24,'£9'),(54,'£8'),(84,'£7'),(114,'£6')))
-months=''.join(f'<text x="{40+i*67.2:.1f}" y="140" text-anchor="middle">{m}</text>' for i,m in enumerate(['1769','LADY D.','MIDS.','1770','LADY D.']))
-html=f'''<!doctype html><html><head><meta charset="utf-8"><title>IR Guild HUD mock (placeholder numbers)</title><style>
-@font-face{{font-family:"Caslon";src:url(../fonts/LibreCaslonText-Variable.ttf);font-weight:400 700}}
-@font-face{{font-family:"Caslon";font-style:italic;src:url(../fonts/LibreCaslonText-Italic-Variable.ttf);font-weight:400 700}}
-@font-face{{font-family:"CaslonDisplay";src:url(../fonts/LibreCaslonDisplay-Regular.ttf)}}
-@font-face{{font-family:"Franklin";src:url(../fonts/LibreFranklin-Variable.ttf);font-weight:100 900}}
-*{{box-sizing:border-box;margin:0;padding:0}}
-html{{height:1080px;overflow:hidden}}body{{width:1920px;height:1080px;overflow:hidden;position:relative;background:#B7C6C4;font:400 16px/1.35 Caslon,serif;color:#2B2420}}
-.num,.n,th,.caps{{font-family:Franklin,sans-serif;font-weight:500;font-feature-settings:"tnum" 1}}
-#map{{position:absolute;inset:0}}
-.box{{position:absolute}}
-.sheet{{border:12px solid;border-image:url(png/panel_sheet@2x.png) 24 fill/12px}}
-.well{{border:6px solid;border-image:url(png/panel_well@2x.png) 12 fill/6px}}
-#top{{left:0;top:0;width:1920px;height:48px;background:#EFE6D2;border-bottom:1px solid #C9B892;display:flex;align-items:center;padding:0 16px;gap:24px;box-shadow:none}}
-#top:after{{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-top:1px solid #8C7E6E}}
-.crest{{display:flex;align-items:center;gap:10px}}
-.fam{{font:700 19px Caslon;letter-spacing:.04em;font-variant-caps:small-caps}}
-.sep{{width:1px;height:28px;background:#C9B892}}
-.stat{{display:flex;align-items:center;gap:8px;font-size:16px}}
-.stat .lbl{{font-size:11px;letter-spacing:.06em;color:#5A4E44}}
-.cash{{font-size:18px}}
-.gilt{{color:#2B2420}}
-.date{{font:400 18px Caslon}}
-.spd{{display:flex;gap:4px;align-items:center}}
-.spd .b{{width:30px;height:30px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;display:flex;align-items:center;justify-content:center;padding:0}}
-.spd .b img{{width:20px}}
-.spd .on{{border-image-source:url(png/button_pressed@2x.png)}}
-.spacer{{flex:1}}
-.btn{{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 15px Caslon;height:36px;margin:-2px 0}}
-.btn.pri{{border-image-source:url(png/button_primary_normal@2x.png);color:#F7F1E3}}
-.btn img{{width:18px}}
-.badge{{background:#B5432F;color:#F7F1E3;font:500 11px Franklin;border-radius:8px;padding:0 6px;margin-left:2px}}
-/* sheet */
-#sheet{{left:1504px;top:60px;width:408px;height:776px;padding:8px 8px 8px}}
-#sheet h1{{font:700 20px Caslon;letter-spacing:.04em;font-variant-caps:small-caps;margin-top:12px;padding:0 8px}}
-#sheet .sub{{font:italic 400 15px Caslon;color:#5A4E44;padding:0 8px 6px}}
-.tabs{{display:flex;gap:2px;margin:4px 0 0;padding-left:4px;position:relative;z-index:2}}
-.tab{{width:104px;height:34px;border:8px solid;border-bottom:0;border-image:url(png/tab_inactive@2x.png) 16 16 0 16 fill/8px 8px 0 8px;text-align:center;font:700 14px/18px Caslon;color:#5A4E44;padding-top:3px;margin-top:2px;height:32px}}
-.tab.act{{border-image-source:url(png/tab_active@2x.png);color:#2B2420;height:35px;margin-top:0;margin-bottom:-1px;margin-top:-1px}}
-.body{{border-top:1px solid #5A4E44;padding:12px 4px 0;height:610px;position:relative;z-index:1}}
-.kpis{{display:flex;gap:0;margin-bottom:10px}}
-.kpi{{flex:1;padding:0 8px;border-left:1px solid #C9B892}}.kpi:first-child{{border-left:0;padding-left:4px}}
-.kpi .caps{{font-size:11px;letter-spacing:.06em;color:#5A4E44;text-transform:uppercase;display:block}}
-.kpi .v{{font:500 18px Franklin;font-feature-settings:"tnum" 1}}
-table{{border-collapse:collapse;width:100%}}
-thead th{{background:#E2D5B8;font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:right;white-space:nowrap;padding:0 8px;height:26px;border-bottom:1.5px solid #2B2420;color:#2B2420}}
-thead th:first-child{{text-align:left}}
-td{{height:24px;padding:0 8px;border-bottom:1px solid #C9B892;background:#EFE6D2;font-size:14px}}
-tr.z td{{background:#F7F1E3}}
-td.n{{text-align:right;font-size:14px}}
-td.ic{{width:26px;padding:0 4px 0 0;text-align:center}} td.ic img{{vertical-align:middle}}
-td.gn{{font:400 15px Caslon;white-space:nowrap}} td.gn svg{{vertical-align:-3px;margin-right:8px}}
-.profit{{color:#3A6A5D}}.loss{{color:#9E3826}}
-.lw td:nth-child(2),.lw td:nth-child(3){{border-right:1px dotted #C9B892}}
-.note{{font:italic 400 15px Caslon;color:#5A4E44;margin-top:10px;padding:0 4px}}
-.rule{{display:block;margin:12px auto 6px}}
-.alert{{height:48px;display:flex;align-items:center;gap:10px;padding:0 12px 0 14px;border:8px solid;border-image:url(png/alert_bar_loss@2x.png) 16 fill/8px;font-size:15px;position:relative}}
-.alert img{{width:20px}}.alert .ts{{margin-left:auto;font:500 11px Franklin;letter-spacing:.06em;color:#5A4E44}}
-.alert b{{font-weight:700}}
-/* drawer */
-#drawer{{left:8px;top:848px;width:1904px;height:224px;padding:0}}
-#drawer .in{{display:flex;gap:16px;height:200px;overflow:hidden;padding:6px 4px 0}}
-.dhead{{font:700 15px Caslon;letter-spacing:.04em;font-variant-caps:small-caps;margin-bottom:4px;display:flex;align-items:center;gap:8px}}
-.dhead img{{width:18px}}
-.col{{display:flex;flex-direction:column}}
-#pc table td,#pc table th{{height:16px;font-size:12px;padding:0 6px;line-height:15px}} #pc td.gn{{font-size:12.5px}} #pc td.gn svg{{width:12px;height:12px;vertical-align:-2px;margin-right:6px}} #pc thead th{{height:18px;font-size:10.5px}}
-td.h{{border-bottom:1px solid #EFE6D2;border-left:1px solid #EFE6D2}}
-.legend{{display:flex;align-items:center;gap:4px;font:500 10.5px Franklin;letter-spacing:.06em;color:#5A4E44;margin-top:4px}}.legend i{{width:22px;height:8px;display:inline-block;border:1px solid #8C7E6E}}
-.ship{{font-size:13.5px}} .ship div{{display:flex;align-items:center;gap:8px;height:27px;border-bottom:1px solid #C9B892;white-space:nowrap}}
-.ship img{{width:18px}} .ship .n{{margin-left:auto;font-size:12px}}
-.label{{position:absolute;font:400 15px Caslon;letter-spacing:.12em;text-transform:uppercase;text-shadow:-3px 0 #EFE6D2,3px 0 #EFE6D2,0 -3px #EFE6D2,0 3px #EFE6D2,-2px -2px #EFE6D2,2px 2px #EFE6D2,-2px 2px #EFE6D2,2px -2px #EFE6D2;color:#2B2420;white-space:nowrap}}
-.mock{{position:absolute;left:16px;top:820px;font:500 11px Franklin;letter-spacing:.06em;color:#2F4F6F}}
-</style></head><body>
-<svg id="map" width="1920" height="1080" viewBox="0 0 1920 1080">
-<rect width="1920" height="1080" fill="#B7C6C4"/>
-<clipPath id="mc"><rect x="0" y="49" width="1496" height="797"/></clipPath><g clip-path="url(#mc)"><g transform="translate(-270 -1055) scale(1.15)">
-<image href="../map/britain.svg" x="0" y="0" width="1600" height="2000"/>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-<g stroke="#2B2420" stroke-width="3.6"><path d="M920 1300L994 1317"/><path d="M920 1300L849 1312"/><path d="M920 1300L953 1465L1123 1626"/></g>
-<g stroke="#C3913A" stroke-width="2"><path d="M920 1300L994 1317"/><path d="M920 1300L953 1465L1123 1626"/></g>
-<path d="M920 1300L849 1312" stroke="#2F4F6F" stroke-width="2.6"/>
-<path d="M849 1312L953 1465" stroke="#2F4F6F" stroke-width="1.8" stroke-dasharray="9 6"/>
-<path d="M994 1317L1123 1626" stroke="#2B2420" stroke-width="2.4" stroke-dasharray="1 8"/>
-</g>
-<g stroke="#2B2420" stroke-width="2" fill="#F7F1E3"><circle cx="920" cy="1300" r="10" stroke="#2F4F6F" stroke-width="3"/><circle cx="849" cy="1312" r="7.5"/><circle cx="994" cy="1317" r="7"/><circle cx="953" cy="1465" r="8"/><circle cx="1123" cy="1626" r="12"/></g>
-<path d="M920 1290V1268L936 1273L920 1279Z" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.2"/>
-</g></g></svg>
-<div class="label" style="left:800px;top:402px;font-size:19px">Manchester</div>
-<div class="label" style="left:600px;top:470px;font-size:16px">Liverpool</div>
-<div class="label" style="left:884px;top:468px;font-size:16px">Sheffield</div>
-<div class="label" style="left:842px;top:620px;font-size:19px">Birmingham</div>
-<div class="label" style="left:1040px;top:802px;font-size:23px">London</div>
-<div class="mock">MOCK — PLACEHOLDER NUMBERS — NOT GAME DATA</div>
+"""Builds the three v2 UI mocks (HTML) into client/assets/ui/. Numbers are placeholders, not game data.
+Run: python3 tools/art/ui/mock.py ; then render with tools/art/render.js --sheet (see render_mocks.sh).
+Paths are script-relative."""
+import os, json, random
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../client/assets/ui')
+A = os.path.join(R, '..')  # client/assets
+LAYOUT = json.load(open(os.path.join(A, 'map/britain_layout.json')))
+CITY = {c['id']: c for c in LAYOUT['cities'] if c.get('mvp')}
 
-<div id="top" class="box">
- <div class="crest"><svg width="26" height="30" viewBox="0 0 26 30"><path d="M2 2H24V15C24 22 18 26 13 28C8 26 2 22 2 15Z" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 7L16 12L13 17L10 12Z" fill="#B08D3C" stroke="#2B2420" stroke-width=".9" stroke-linejoin="round"/><path d="M6 19Q13 16 20 19" fill="none" stroke="#EFE6D2" stroke-width="1"/></svg><div><div class="fam">House of Ashworth</div></div></div>
- <div class="sep"></div>
- <div class="stat"><img src="png/icons/48/money.png" width="24"><div><div class="lbl caps">TREASURY</div><div class="n cash" style="margin-top:-3px">{compact(1204*960+7*48+6*4)}</div></div></div>
- <div class="stat"><img src="png/icons/48/population.png" width="24"><div><div class="lbl caps">HOUSEHOLD</div><div class="n" style="margin-top:-3px;font-size:15px">7 · 2 heirs</div></div></div>
- <div class="spacer"></div>
- <div class="stat"><img src="png/icons/48/date.png" width="24"><span class="date">Lady Day 1771</span></div>
- <div class="spd"><div class="b"><img src="png/icons/48/pause.png"></div><div class="b on"><img src="png/icons/48/speed_1.png"></div><div class="b"><img src="png/icons/48/speed_2.png"></div><div class="b"><img src="png/icons/48/speed_3.png"></div></div>
- <div class="spacer"></div>
- <div class="btn"><img src="png/icons/48/ledger.png">Ledger</div><div class="btn"><img src="png/icons/48/newspaper.png">Gazette</div>
+
+# ---------- money (Python port of MoneyFormat.cs; integer maths only) ----------
+def dec(f):
+    neg = f < 0; a = abs(f); p, r = divmod(a, 960); h = (r * 100 + 480) // 960
+    if h == 100: p += 1; h = 0
+    return ('−' if neg and (p or h) else '') + f'£{p:,}.{h:02d}'
+
+
+def sd(f):  # historical flavour (Full)
+    p, a = divmod(f, 960); s, a = divmod(a, 48); d, fr = divmod(a, 4)
+    g = '¼½¾'[fr - 1] if fr else ''
+    out = f'£{p}' if p else ''
+    if s or d or fr: out += (' ' if out else '') + f'{s}s'
+    if d or fr: out += f' {d}{g}d'
+    return out or '0d'
+
+
+def L(pounds_hundredths):  # helper: pounds*100 -> farthings (rounded)
+    return (pounds_hundredths * 960 + 50) // 100
+
+
+# ---------- goods (data/game/goods.json: ids, names, units, base prices in farthings) ----------
+GOODS = [  # id, name, cat, unit, base farthings
+    ('grain', 'Wheat', 'food', 'quarter', 2160), ('coal', 'Coal', 'raw', 'ton', 480),
+    ('iron_ore', 'Iron ore', 'raw', 'ton', 240), ('pig_iron', 'Pig iron', 'int', 'ton', 5760),
+    ('hardware', 'Hardware', 'con', 'cwt', 700), ('cutlery', 'Cutlery', 'con', 'gross', 960),
+    ('raw_cotton', 'Raw cotton', 'raw', 'lb', 48), ('cotton_yarn', 'Cotton yarn', 'int', 'lb', 144),
+    ('cotton_cloth', 'Cotton cloth', 'con', 'yard', 48)]
+CAT = {'food': '#6F7F3F', 'raw': '#7A5434', 'int': '#2F4F6F', 'con': '#8E2F3A'}
+
+FONTS = '''@font-face{font-family:"Caslon";src:url(../fonts/LibreCaslonText-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"Caslon";font-style:italic;src:url(../fonts/LibreCaslonText-Italic-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"CaslonDisplay";src:url(../fonts/LibreCaslonDisplay-Regular.ttf)}
+@font-face{font-family:"Franklin";src:url(../fonts/LibreFranklin-Variable.ttf);font-weight:100 900}'''
+
+CSS = '''
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:1080px;overflow:hidden}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#B7C6C4;font:400 18px/1.4 Caslon,serif;color:#2B2420}
+.n,.caps{font-family:Franklin,sans-serif;font-weight:500;font-feature-settings:"tnum" 1}
+.caps{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44}
+.box{position:absolute}
+.sheet{border:12px solid;border-image:url(png/panel_sheet@2x.png) 24 fill/12px}
+.well{border:6px solid;border-image:url(png/panel_well@2x.png) 12 fill/6px}
+.title{font:700 24px Caslon;letter-spacing:.04em;font-variant-caps:small-caps}
+.ital{font-style:italic;color:#5A4E44;font-size:17px}
+.profit{color:#3A6A5D}.loss{color:#9E3826}
+.sep{width:1px;height:32px;background:#C9B892}
+/* top bar */
+#top{left:0;top:0;width:1920px;height:64px;background:#EFE6D2;border-bottom:1px solid #C9B892;display:flex;align-items:center;padding:0 32px;gap:32px}
+#top:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-top:1px solid #8C7E6E}
+.fam{font:700 22px Caslon;letter-spacing:.04em;font-variant-caps:small-caps;display:flex;align-items:center;gap:12px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .v{font-size:26px;line-height:1.05;display:block}
+.stat .caps{display:block;line-height:1.1}
+.mid{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:28px;pointer-events:none}
+.date{font:400 22px Caslon;display:flex;align-items:center;gap:10px}
+.spd{display:flex;gap:6px}
+.b{width:44px;height:44px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;display:flex;align-items:center;justify-content:center}
+.b img{width:24px}.b.on{border-image-source:url(png/button_pressed@2x.png)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 12px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 18px Caslon;height:46px;white-space:nowrap}
+.btn img{width:24px}
+.btn.pri{border-image-source:url(png/button_primary_normal@2x.png);color:#F7F1E3}
+.btn.pri img{filter:grayscale(1) invert(1) brightness(1.5)}
+.badge{background:#B5432F;color:#F7F1E3;font:500 13px Franklin;border-radius:10px;padding:1px 8px}
+.label{position:absolute;font:400 20px Caslon;letter-spacing:.12em;text-transform:uppercase;color:#2B2420;white-space:nowrap;
+ text-shadow:-3px 0 #EFE6D2,3px 0 #EFE6D2,0 -3px #EFE6D2,0 3px #EFE6D2,-2px -2px #EFE6D2,2px 2px #EFE6D2,-2px 2px #EFE6D2,2px -2px #EFE6D2}
+.tag{position:absolute;font:500 14px Franklin;background:#F7F1E3;border:1px solid #2B2420;padding:1px 8px;color:#2B2420;white-space:nowrap}
+.mock{position:absolute;font:500 13px Franklin;letter-spacing:.07em;color:#2F4F6F;text-transform:uppercase;background:#EFE6D2;padding:2px 8px;border:1px solid #C9B892}
+.alert{display:flex;align-items:center;gap:12px;padding:0 16px 0 14px;border:8px solid;border-image:url(png/alert_bar_warning@2x.png) 16 fill/8px;height:60px;font-size:18px}
+.alert img{width:24px}.alert .ts{margin-left:auto;font:500 13px Franklin;letter-spacing:.07em;color:#5A4E44}.alert b{font-weight:700}
+.tabs{display:flex;gap:4px;padding-left:4px;position:relative;z-index:2;margin-bottom:-1px}
+.tab{height:40px;border:8px solid;border-bottom:0;border-image:url(png/tab_inactive@2x.png) 16 16 0 16 fill/8px 8px 0 8px;padding:5px 18px 0;font:700 17px Caslon;color:#5A4E44;margin-top:4px;height:36px}
+.tab.act{border-image-source:url(png/tab_active@2x.png);color:#2B2420;height:41px;margin-top:0}
+.pbody{border-top:1px solid #5A4E44;position:relative;z-index:1}
+.rule{display:block;margin:0 auto}
+'''
+
+MAPMARK = '''<svg width="%d" height="%d" viewBox="0 0 26 30" style="position:absolute;left:%dpx;top:%dpx"><path d="M2 2H24V15C24 22 18 26 13 28C8 26 2 22 2 15Z" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 7L16 12L13 17L10 12Z" fill="#B08D3C" stroke="#2B2420" stroke-width=".9" stroke-linejoin="round"/><path d="M6 19Q13 16 20 19" fill="none" stroke="#EFE6D2" stroke-width="1"/></svg>'''
+CREST = (MAPMARK % (26, 30, 0, 0)).replace('position:absolute;left:0px;top:0px', '')
+
+
+def page(title, body, extra_css=''):
+    return (f'<!doctype html><html><head><meta charset="utf-8"><title>{title}</title><style>{FONTS}{CSS}{extra_css}</style></head>'
+            f'<body>{body}</body></html>')
+
+
+def topbar(cash=1204 * 960 + 360, date='Lady Day 1771', active_speed=1):
+    spd = ''.join(f'<div class="b{" on" if i == active_speed else ""}"><img src="png/icons/48/{n}.png"></div>'
+                  for i, n in enumerate(['pause', 'speed_1', 'speed_2', 'speed_3']))
+    return f'''<div id="top" class="box">
+ <div class="fam">{CREST}House of Ashworth</div><div class="sep"></div>
+ <div class="stat"><img src="png/icons/48/money.png" width="32"><div><span class="caps">Treasury</span><span class="n v">{dec(cash)}</span></div></div>
+ <div class="mid"><div class="date"><img src="png/icons/48/date.png" width="28">{date}</div><div class="spd" style="pointer-events:auto">{spd}</div></div>
+ <div class="sp"></div>
+ <div class="btn"><img src="png/icons/48/ledger.png">Ledger</div>
  <div class="btn"><img src="png/icons/48/alert.png">Dispatches<span class="badge">3</span></div>
- <div class="btn"><img src="png/icons/48/settings.png"></div>
-</div>
+ <div class="btn" style="padding:0 8px"><img src="png/icons/48/settings.png"></div>
+</div>'''
 
-<div id="sheet" class="box sheet">
- <h1>Manchester</h1>
- <div class="sub">Great town · Lancashire · pop. 27,000</div>
+
+def spark(vals, w, h, color='#8E2F3A', dot=True, sw=2):
+    lo, hi = min(vals), max(vals); rng = (hi - lo) or 1
+    pts = [(2 + i * (w - 4) / (len(vals) - 1), 3 + (h - 6) * (1 - (v - lo) / rng)) for i, v in enumerate(vals)]
+    s = ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts)
+    d = f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="4" fill="{color}" stroke="#2B2420" stroke-width="1"/>' if dot else ''
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block"><polyline points="{s}" fill="none" stroke="{color}" '
+            f'stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"/>{d}</svg>')
+
+
+# =====================================================================================================
+# 1. HUD
+# =====================================================================================================
+S = 1.9; MX, MY = 760, 330  # Manchester anchor in screen px
+def sx(c): return (CITY[c]['x'] - CITY['manchester']['x']) * S + MX
+def sy(c): return (CITY[c]['y'] - CITY['manchester']['y']) * S + MY
+
+
+def hud():
+    tx = MX - CITY['manchester']['x'] * S; ty = MY - CITY['manchester']['y'] * S
+    P = {c: (sx(c), sy(c)) for c in CITY}
+    def seg(a, b): return f'M{P[a][0]:.0f} {P[a][1]:.0f}L{P[b][0]:.0f} {P[b][1]:.0f}'
+    links = (f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'
+             f'<path d="{seg("manchester","sheffield")}" stroke="#2B2420" stroke-width="6"/><path d="{seg("manchester","sheffield")}" stroke="#C3913A" stroke-width="3"/>'
+             f'<path d="{seg("manchester","birmingham")}" stroke="#2B2420" stroke-width="6"/><path d="{seg("manchester","birmingham")}" stroke="#C3913A" stroke-width="3"/>'
+             f'<path d="{seg("birmingham","london")}" stroke="#2B2420" stroke-width="6"/><path d="{seg("birmingham","london")}" stroke="#C3913A" stroke-width="3"/>'
+             f'<path d="{seg("liverpool","manchester")}" stroke="#2F4F6F" stroke-width="4.5"/></g>')
+    rad = {'manchester': 14, 'liverpool': 11, 'sheffield': 11, 'birmingham': 12, 'london': 17}
+    marks = ''
+    for c, (x, y) in P.items():
+        sel = c == 'manchester'
+        marks += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rad[c]}" fill="#F7F1E3" stroke="{"#2F4F6F" if sel else "#2B2420"}" stroke-width="{4 if sel else 2.5}"/>')
+        if sel: marks += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rad[c]+8}" fill="none" stroke="#2F4F6F" stroke-width="2" stroke-dasharray="2 5"/>'
+    mapsvg = f'''<svg class="box" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#B7C6C4"/>
+<g transform="translate({tx:.1f} {ty:.1f}) scale({S})"><image href="../map/britain.svg" x="0" y="0" width="1600" height="2000"/></g>
+{links}{marks}
+<path d="M{P['manchester'][0]:.0f} {P['manchester'][1]-18:.0f}V{P['manchester'][1]-50:.0f}L{P['manchester'][0]+20:.0f} {P['manchester'][1]-43:.0f}L{P['manchester'][0]:.0f} {P['manchester'][1]-36:.0f}Z" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>'''
+    def lab(c, name, size, dx, dy):
+        return f'<div class="label" style="left:{P[c][0]+dx:.0f}px;top:{P[c][1]+dy:.0f}px;font-size:{size}px">{name}</div>'
+    labels = (lab('manchester', 'Manchester', 26, 24, -34) + lab('liverpool', 'Liverpool', 22, -150, 10) + lab('sheffield', 'Sheffield', 22, -34, 18) +
+              lab('birmingham', 'Birmingham', 24, 20, -12) + lab('london', 'London', 28, 28, -16))
+    tags = (f'<div class="tag" style="left:{P["manchester"][0]+24:.0f}px;top:{P["manchester"][1]+6:.0f}px">£12.4k</div>'
+            f'<div class="tag" style="left:{P["liverpool"][0]-56:.0f}px;top:{P["liverpool"][1]+38:.0f}px">£850</div>')
+
+    # right sheet: 5 key goods
+    rng = random.Random(11)
+    key = [('grain', 2160 + 90, +3), ('coal', 455, -5), ('pig_iron', 5760 + 310, +5), ('hardware', 700 + 62, +9), ('cutlery', 960 - 70, -7)]
+    gmap = {g[0]: g for g in GOODS}
+    rows = ''
+    for gid, price, dl in key:
+        g = gmap[gid]; hov = gid == 'grain'
+        cls = 'loss' if dl > 0 else 'profit'  # dear = vermilion text, cheap = green text
+        arr = 'trend_up' if dl > 0 else 'trend_down'
+        rows += (f'<div class="row{" hov" if hov else ""}"><img class="gi" src="../goods/png/64/{gid}.png"><div class="gn">{g[1]}<span class="ital" style="display:block;font-size:15px;line-height:1.1">per {g[3]}</span></div>'
+                 f'<div class="n pr">{dec(price)}</div><div class="n dl {cls}"><img src="png/icons/24/{arr}.png" width="18">{"+" if dl>0 else "−"}{abs(dl)}%</div></div>')
+    sheet = f'''<div class="box sheet" id="sheet" style="left:1456px;top:92px;width:440px">
+ <div class="title" style="font-size:26px;margin:14px 0 0 12px">Manchester</div>
+ <div class="ital" style="margin:0 0 12px 12px">Great town &middot; Lancashire &middot; 27,000 souls</div>
  <div class="tabs"><div class="tab act">Market</div><div class="tab">Industry</div><div class="tab">Routes</div></div>
- <div class="body">
-  <div class="kpis"><div class="kpi"><span class="caps">Treasury here</span><span class="v">£312 4/-</span></div><div class="kpi"><span class="caps">Demand</span><span class="v profit">+4%</span></div><div class="kpi"><span class="caps">Wharfage</span><span class="v">2/6</span></div></div>
-  <table><thead><tr><th>Good</th><th>£</th><th>s</th><th>d</th><th>vs mean</th><th></th></tr></thead><tbody class="lw">{rows}</tbody></table>
-  <img class="rule" src="png/divider_rule@2x.png" width="160">
-  <div class="note">Cotton cloth stands dear while yarn is cheap at the mills. Carriage from Liverpool by canal is quoted at 2s 3d the ton.</div>
-  <div class="dhead" style="margin-top:14px;padding:0 4px">Recent trades</div><div class="ship" style="padding:0 4px"><div><img src="png/icons/48/barge.png"><span>Sold cotton cloth, 40 pieces</span><span class="n profit">+£58 2/6</span></div><div><img src="png/icons/48/wagon.png"><span>Bought coal, 14 tons</span><span class="n loss">−£9 16/-</span></div></div><div style="display:flex;gap:8px;margin-top:14px"><div class="btn pri"><img src="png/icons/48/ship.png" style="filter:invert(1)">Ship goods</div><div class="btn"><img src="png/icons/48/pin.png">Pin to ledger</div></div>
- </div>
-</div>
+ <div class="pbody" style="padding:12px 0 0">
+  <div class="caps" style="margin:6px 12px 6px">Goods in demand</div>
+  {rows}
+  <div class="ital" style="margin:16px 12px 0">Wheat stands dear; barges are bringing more from Liverpool.</div>
+  <div style="margin:20px 12px 8px"><div class="btn pri" style="width:100%;justify-content:center;height:52px">Open price ledger</div></div>
+ </div></div>'''
+    # tooltip (hover on Wheat row)
+    hist = sd(2160 + 90)
+    trend = [4120, 4180, 4150, 4210, 4260, 4230, 4300, 4350, 4320, 4400, 4380, 4440, 4500]
+    tip = f'''<div class="box tip" style="left:1040px;top:232px;width:392px">
+ <div style="display:flex;align-items:center;gap:12px"><img src="../goods/png/64/grain.png" width="40"><div><div style="font:700 18px Caslon">Wheat &middot; Manchester</div><div class="n" style="font-size:28px;line-height:1.1">{dec(2250)} <span class="ital" style="font:italic 400 17px Caslon">per quarter</span></div></div></div>
+ <div class="trow"><span class="caps">National mean</span><span class="n">{dec(2180)}</span><span class="n loss">+3%</span></div>
+ <div class="trow"><span class="caps">Cheapest</span><span class="n">{dec(2030)}</span><span class="ital" style="font-size:15px">Liverpool</span></div>
+ <div class="trow"><span class="caps">Carriage in</span><span class="n">{dec(65)}</span><span class="ital" style="font-size:15px">by barge</span></div>
+ <div class="caps" style="margin-top:12px">Last 12 months</div>{spark(trend, 352, 56)}
+ <div class="ital" style="margin-top:10px;border-top:1px solid #C9B892;padding-top:8px">In the money of the day: {hist} the quarter.</div>
+ <div class="notch"></div></div>'''
+    alert = f'<div class="box alert" style="left:32px;top:96px;width:432px"><img src="png/icons/48/alert.png"><span><b>Barge delayed</b> at Barton lock</span><span class="ts">2 days</span></div>'
+    trend2 = spark([20, 24, 22, 30, 28, 36, 34, 44], 120, 28, '#3A6A5D', sw=2)
+    drawer = f'''<div class="box sheet" style="left:24px;top:1000px;width:1872px;height:68px;border-width:12px"><div style="display:flex;align-items:center;gap:24px;height:44px;margin-top:-6px;padding:0 4px">
+ <img src="png/icons/48/ledger.png" width="28"><span class="title" style="font-size:20px">Price-Current</span>
+ <img src="png/icons/24/back.png" width="22" style="transform:rotate(90deg);opacity:.7"><div class="sep"></div>
+ <span class="caps">Cash this month</span>{trend2}<span class="n profit">+{dec(L(5813))}</span><div class="sep"></div>
+ <img src="png/icons/24/barge.png" width="24"><span>40 yards of cotton cloth sold at Liverpool</span><span class="caps" style="margin-left:auto">Latest dispatch</span></div></div>'''
+    zoom = '''<div class="box" style="left:32px;top:836px;display:flex;flex-direction:column;gap:6px"><div class="b" style="width:48px;height:48px"><img src="png/icons/48/plus.png"></div><div class="b" style="width:48px;height:48px"><img src="png/icons/48/minus.png"></div></div>
+<div class="box caps" style="left:92px;top:848px;line-height:1.2">Layer<br><span style="font:700 20px Caslon;text-transform:none;letter-spacing:.02em;color:#2B2420">Britain</span></div>'''
+    css = '''
+.row{display:flex;align-items:center;gap:14px;height:68px;padding:0 12px;border-bottom:1px solid #C9B892;font-size:20px}
+.row .gi{width:40px;height:40px}.row .gn{flex:1;line-height:1.15}
+.row .pr{font-size:21px;width:92px;text-align:right}.row .dl{width:82px;display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:18px}
+.row.hov{background:#F7F1E3;box-shadow:inset 3px 0 #2F4F6F}
+.tip{background:#F7F1E3;border:1px solid #2B2420;padding:16px 20px 14px;outline:1px solid #C9B892;outline-offset:-5px}
+.tip .trow{display:flex;align-items:baseline;gap:12px;margin-top:8px}.tip .trow .caps{width:130px}.tip .trow .n{font-size:18px}
+.notch{position:absolute;right:-8px;top:74px;width:14px;height:14px;background:#F7F1E3;border-top:1px solid #2B2420;border-right:1px solid #2B2420;transform:rotate(45deg)}
+'''
+    body = (mapsvg + labels + tags + zoom + topbar() + alert + sheet + tip + drawer +
+            '<div class="mock" style="left:32px;top:962px">Mock &mdash; placeholder numbers &mdash; not game data</div>')
+    return page('IR Guild HUD mock v2 (placeholder numbers)', body, css)
 
-<div id="drawer" class="box sheet"><div class="in">
- <div class="col" id="pc" style="width:700px"><div class="dhead"><img src="png/icons/48/ledger.png">Price-Current</div>
-  <div style="overflow:hidden"><table><thead><tr><th>Good</th>{dh}</tr></thead><tbody>{drows}</tbody></table></div></div>
- <div class="col" style="width:420px"><div class="dhead"><img src="png/icons/48/wagon.png">Shipments</div>
-  <div class="ship"><div><img src="png/icons/48/wagon.png"><span>Coal · Sheffield → Manchester</span><span class="n">14 t</span></div><div><img src="png/icons/48/barge.png"><span>Raw cotton · Liverpool → Manchester</span><span class="n">30 bales</span></div><div><img src="png/icons/48/ship.png"><span>Hardware · London → Liverpool</span><span class="n">8 casks</span></div><div><img src="png/icons/48/wagon.png"><span>Grain · Leeds → Manchester</span><span class="n">22 qr</span></div></div>
-  <div class="alert" style="margin-top:6px;height:40px;font-size:14px;border-image-source:url(png/alert_bar_warning@2x.png)"><img src="png/icons/48/alert.png"><span><b>Barge delayed</b> at Barton lock</span><span class="ts">2 DAYS</span></div></div>
- <div class="col" style="flex:1"><div class="dhead"><img src="png/icons/48/trend_up.png">Cotton cloth · Manchester <span style="font:italic 400 13px Caslon;color:#5A4E44;letter-spacing:0">· mock series</span></div>
-  <div class="well" style="width:100%;height:150px;padding:0;border-width:6px"><svg width="100%" height="138" viewBox="0 0 400 150" preserveAspectRatio="none" style="display:block;font:500 10.5px Franklin;fill:#5A4E44">
-  {grid}{months}<polyline points="{pts}" fill="none" stroke="#8E2F3A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="{pts2}" fill="none" stroke="#2F4F6F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 0"/>
-  <circle cx="{40+15*22.4:.1f}" cy="{ys[-1]+18}" r="4" fill="#8E2F3A" stroke="#2B2420"/><text x="{40+15*22.4-6:.1f}" y="{ys[-1]+10}" text-anchor="end" fill="#2B2420" style="font-size:11px">£7 4s 10d</text></svg></div></div>
+
+# =====================================================================================================
+# 2. Ledger screen
+# =====================================================================================================
+HEAT = ['#4F8A7B', '#A9C0A6', '#EFE6D2', '#E0B79C', '#B5432F']
+HTXT = ['#F7F1E3', '#2B2420', '#2B2420', '#2B2420', '#F7F1E3']
+
+
+def ledger():
+    cities = ['Manchester', 'Liverpool', 'Birmingham', 'Sheffield', 'London']
+    rnd = random.Random(5)
+    # deviation per city per good (steps 0..4), plausible: coal cheap in Sheffield, etc.
+    rows = ''
+    for i, (gid, name, cat, unit, base) in enumerate(GOODS):
+        cells = ''
+        for j, c in enumerate(cities):
+            step = rnd.choice([1, 2, 2, 2, 3, 3, 0, 4, 2]) if (j or i) else 3
+            mult = [0.86, 0.94, 1.0, 1.08, 1.2][step]
+            price = int(base * mult) if base > 100 else base + (step - 2) * 6 if base > 48 else base + (step - 2) * 6
+            if gid == 'grain' and j == 0: price = 2250
+            sel = (gid == 'grain' and j == 0)
+            cells += f'<td class="n h{" cur" if sel else ""}" style="background:{HEAT[step]};color:{HTXT[step]}">{dec(price)}</td>'
+        rows += (f'<tr{" class=hl" if gid=="grain" else ""}><td class="gn"><img src="../goods/png/64/{gid}.png" width="30">'
+                 f'<span>{name}<i>per {unit}</i></span></td>{cells}</tr>')
+    th = ''.join(f'<th>{c}</th>' for c in cities)
+    chips = ''.join(f'<span class="chip{" on" if k==0 else ""}">{t}</span>' for k, t in enumerate(['All goods', 'Food', 'Raw materials', 'Intermediate', 'Consumer']))
+    # graph: 5 cities, 3 years, wheat
+    W, H = 760, 430
+    lx, rx, ty, by = 70, W - 20, 20, H - 40
+    rnd2 = random.Random(9)
+    series = {}
+    base = 2160
+    for j, c in enumerate(cities):
+        v = base * [1.04, 0.94, 1.08, 1.0, 1.16][j]; ys = []
+        for t in range(37):
+            v += (base * [1.04, 0.94, 1.08, 1.0, 1.16][j] - v) * .1 + rnd2.randint(-70, 70) + (45 if 12 < t < 26 else 0)
+            ys.append(v)
+        series[c] = ys
+    lo = 1800; hi = 2800
+    def px(t, v): return lx + (rx - lx) * t / 36, ty + (by - ty) * (1 - (v - lo) / (hi - lo))
+    cols = ['#8E2F3A', '#2F4F6F', '#7A5434', '#6F7F3F', '#2B2420']; dash = ['', '9 5', '2 5', '14 4 2 4', '']
+    grid = ''
+    for v in (1920, 2160, 2400, 2640):
+        y = px(0, v)[1]
+        grid += f'<line x1="{lx}" x2="{rx}" y1="{y:.1f}" y2="{y:.1f}" stroke="#8C7E6E" stroke-width=".7" stroke-dasharray="3 4"/><text x="{lx-10}" y="{y+5:.1f}" text-anchor="end">{dec(v)}</text>'
+    for t, l in ((0, '1769'), (12, 'Lady Day 1770'), (24, 'Lady Day 1771'), (36, '1772')):
+        x = px(t, lo)[0]; grid += f'<text x="{x:.1f}" y="{H-12}" text-anchor="{"start" if t==0 else "middle" if t<36 else "end"}">{l}</text>'
+    lines = ''
+    for j, c in enumerate(cities):
+        pts = ' '.join(f'{px(t, v)[0]:.1f},{px(t, v)[1]:.1f}' for t, v in enumerate(series[c]))
+        lines += f'<polyline points="{pts}" fill="none" stroke="{cols[j]}" stroke-width="{3 if j==0 else 2}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{dash[j]}"/>'
+    ex, ey = px(36, series['Manchester'][-1])
+    lines += f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="5.5" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.5"/>'
+    legend = ''.join(f'<span style="display:inline-flex;align-items:center;gap:8px;margin-right:22px"><svg width="34" height="10"><line x1="1" x2="33" y1="5" y2="5" stroke="{cols[j]}" stroke-width="3" stroke-dasharray="{dash[j]}"/></svg>{c}</span>' for j, c in enumerate(cities))
+    leg = ''.join(f'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:16px"><i style="width:28px;height:14px;background:{HEAT[k]};border:1px solid #8C7E6E;display:inline-block"></i><span class="caps">{t}</span></span>'
+                  for k, t in enumerate(['Cheap', '', 'Mean', '', 'Dear']))
+    css = '''
+body{background:#7A5434}
+#desk{position:absolute;inset:0;background:#7A5434}
+#desk:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,#6C4A2E 22px 23px)}
+.book{position:absolute;left:40px;top:88px;width:1840px;height:956px;background:#4A4440;border:2px solid #2B2420;padding:14px}
+.page{position:absolute;top:14px;height:926px;background:#EFE6D2;border:1px solid #C9B892;padding:36px 44px}
+.page.l{left:14px;width:894px}.page.r{left:932px;width:894px}
+.page:after{content:"";position:absolute;inset:10px;border:1px solid #C9B892;pointer-events:none}
+.spine{position:absolute;left:908px;top:14px;width:24px;height:926px;background:#E2D5B8;border-left:1px solid #8C7E6E;border-right:1px solid #8C7E6E}
+.spine:after{content:"";position:absolute;left:11px;top:0;bottom:0;border-left:1px dashed #8C7E6E}
+h1{font:400 44px "CaslonDisplay",Caslon;letter-spacing:.02em;line-height:1.1}
+.chip{display:inline-block;padding:6px 16px;border:1px solid #5A4E44;background:#F7F1E3;font:400 17px Caslon;margin:0 8px 8px 0;border-radius:2px}
+.chip.on{background:#2B2420;color:#F7F1E3}
+table{border-collapse:collapse;width:100%}
+thead th{background:#E2D5B8;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;text-align:right;height:40px;padding:0 10px;border-bottom:2px solid #2B2420}
+thead th:first-child{text-align:left}
+td{height:60px;padding:0 10px;border-bottom:1px solid #C9B892;background:#F7F1E3;font-size:18px}
+td.n{text-align:right}
+td.h{border-left:2px solid #EFE6D2;border-bottom:2px solid #EFE6D2}
+td.cur{outline:3px solid #2B2420;outline-offset:-3px}
+td.gn{display:flex;align-items:center;gap:12px;height:60px;border-bottom:1px solid #C9B892}td.gn span{line-height:1.1;font-size:19px}td.gn i{display:block;font-size:14px;color:#5A4E44}
+tr.hl td.gn{box-shadow:inset 3px 0 #2F4F6F}
+.tools{display:flex;align-items:center;gap:16px}
+svg text{font:500 14px Franklin;fill:#5A4E44}
+.sel{display:flex;gap:36px;margin-top:20px}.sel div{line-height:1.2}.sel .big{font-size:30px;display:block}
+'''
+    body = f'''<div id="desk"></div>
+{topbar(date="Lady Day 1771")}
+<div class="box" style="left:40px;top:76px"></div>
+<div class="book"><div class="page l">
+ <div style="display:flex;align-items:flex-start"><div><h1>Price-Current</h1><div class="ital" style="margin-top:2px">Prices at market, Lady Day 1771, in pounds</div></div>
+ <div class="btn" style="margin-left:auto"><img src="png/icons/24/back.png" width="22" style="width:22px">Back to map</div></div>
+ <img src="png/divider_rule@2x.png" width="180" style="display:block;margin:14px auto 14px">
+ <div class="tools"><img src="png/icons/24/filter.png" width="24"><div>{chips}</div></div>
+ <table><thead><tr><th>Good</th>{th}</tr></thead><tbody>{rows}</tbody></table>
+ <div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between"><div>{leg}</div><span class="ital" style="font-size:16px">Shading: distance from the national mean</span></div>
+</div><div class="spine"></div><div class="page r">
+ <div class="caps" style="margin-top:4px">Selected</div>
+ <h1 style="font-size:40px">Wheat <span class="ital" style="font-size:22px">per quarter</span></h1>
+ <div class="sel"><div><span class="caps">Manchester</span><span class="n big">{dec(2250)}</span></div><div><span class="caps">National mean</span><span class="n big">{dec(2180)}</span></div><div><span class="caps">vs mean</span><span class="n big loss">+3%</span></div></div>
+ <div class="ital" style="margin-top:6px;font-size:17px">In the old reckoning: {sd(2250)} the quarter.</div>
+ <img src="png/divider_rule@2x.png" width="180" style="display:block;margin:18px auto 14px">
+ <div class="well" style="width:100%;padding:0;height:452px"><svg width="100%" height="440" viewBox="0 0 {W} {H}" preserveAspectRatio="none" style="display:block">{grid}{lines}</svg></div>
+ <div style="margin-top:16px;font-size:17px">{legend}</div>
+ <div style="margin-top:22px;display:flex;gap:16px"><div class="btn pri">Plan a shipment</div><div class="btn"><img src="png/icons/24/pin.png">Pin this good</div></div>
 </div></div>
-</body></html>'''
-open(R+'/_mock_hud.html','w').write(html)
+<div class="mock" style="left:40px;top:1054px;color:#EFE6D2">Mock &mdash; placeholder numbers &mdash; not game data</div>'''
+    return page('IR Guild ledger screen mock v2', body, css)
+
+
+# =====================================================================================================
+# 3. City view (L1)
+# =====================================================================================================
+def cityview():
+    plan = os.path.join(A, 'city/manchester/plan.svg')
+    have = os.path.exists(plan)
+    if have:
+        planel = '<rect width="1920" height="1080" fill="#B7C6C4"/><image href="../city/manchester/plan.svg" x="8" y="76" width="1440" height="960"/><rect x="8" y="76" width="1440" height="960" fill="none" stroke="#2B2420" stroke-width="2"/>'
+    else:
+        planel = ('<rect x="0" y="0" width="1920" height="1080" fill="#B7C6C4"/><rect x="24" y="76" width="1408" height="920" fill="#EFE6D2" stroke="#2B2420" stroke-width="2"/><rect x="36" y="88" width="1384" height="896" fill="none" stroke="#8C7E6E" stroke-width="1"/><text x="728" y="300" text-anchor="middle" font-family="Caslon" font-size="44" font-style="italic" fill="#8C7E6E">town plan</text>')
+    b = [('water_mill', 'Water mill', 'Powered by the Irwell; cheap to run', 18000),
+         ('spinning_mill', 'Spinning mill', 'Turns raw cotton into yarn', 31200),
+         ('weaving_shed', 'Weaving shed', 'Turns yarn into cloth', 24000),
+         ('warehouse', 'Warehouse', 'Stores goods; saves carriage', 9600),
+         ('hardware_workshop', 'Hardware shop', 'Buckles, buttons and nails', 12480)]
+    rows = ''
+    for k, (i, n, d, c) in enumerate(b):
+        rows += (f'<div class="brow{" hov" if k==0 else ""}"><img src="../buildings/png/128/{i}.png"><div class="bt"><b>{n}</b><span class="ital" style="display:block;font-size:16px;line-height:1.2">{d}</span></div>'
+                 f'<div class="n bc">{dec(c*960//100*100//100 if False else c*960//1000)}</div></div>')
+    # costs: c is hundredths-of-pound*... recompute plainly
+    rows = ''
+    costs = [420 * 4, 640 * 4, 520 * 4, 190 * 4, 260 * 4]
+    costs = [L(x * 100) for x in (1150, 1480, 1260, 620, 840)]
+    for k, (i, n, d, _) in enumerate(b):
+        rows += (f'<div class="brow{" hov" if k==0 else ""}"><img src="../buildings/png/128/{i}.png"><div class="bt"><b>{n}</b><span class="ital" style="display:block;font-size:16px;line-height:1.2">{d}</span></div>'
+                 f'<div class="n bc">{dec(costs[k])}</div></div>')
+    css = '''
+.brow{display:flex;align-items:center;gap:14px;height:92px;padding:0 12px;border-bottom:1px solid #C9B892}
+.brow img{width:88px;height:66px;object-fit:contain}.brow .bt{flex:1;line-height:1.2}.brow b{font-weight:700;font-size:19px}
+.brow .bc{font-size:20px}.brow.hov{background:#F7F1E3;box-shadow:inset 3px 0 #2F4F6F}
+.crumb{display:flex;align-items:center;gap:12px;font:400 22px Caslon;background:#EFE6D2;border:1px solid #2B2420;padding:0 18px 0 8px;height:52px;outline:1px solid #C9B892;outline-offset:-5px}
+.crumb .up{display:flex;align-items:center;gap:8px;font-size:18px;color:#2B2420}
+.crumb .sepr{color:#8C7E6E}
+.tip{background:#F7F1E3;border:1px solid #2B2420;padding:14px 18px;outline:1px solid #C9B892;outline-offset:-5px}
+'''
+    cx, cy = 640, 560
+    PS = 0.6; PX, PY = 8, 76
+    poly = [(413,893),(577,893),(577,957),(413,957)] if have else None
+    if have:
+        pts = ' '.join(f'{PX+x*PS:.1f},{PY+y*PS:.1f}' for x, y in poly)
+        cx, cy = PX + 495 * PS, PY + 925 * PS
+        overlay = f'<polygon points="{pts}" fill="#F7F1E3" fill-opacity=".45" stroke="#2F4F6F" stroke-width="3" stroke-dasharray="9 6" stroke-linejoin="round"/>'
+    else: overlay = (f'<path d="M{cx-70} {cy-36}L{cx+62} {cy-44}L{cx+74} {cy+38}L{cx-60} {cy+46}Z" fill="#DCD0AC" fill-opacity=".35" stroke="#2F4F6F" stroke-width="3" stroke-dasharray="9 6" stroke-linejoin="round"/>')
+    body = f'''<svg class="box" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#B7C6C4"/>{planel}{overlay}</svg>
+{topbar(date="Lady Day 1771")}
+<div class="box crumb" style="left:32px;top:92px"><span class="up"><img src="png/icons/24/back.png" width="22">Zoom out</span><span class="sepr">|</span><span style="color:#5A4E44">Britain</span><span class="sepr">&rsaquo;</span><b style="font-weight:700">Manchester</b></div>
+<div class="box" style="left:20px;top:812px;width:176px;height:136px;background:#EFE6D2;border:1px solid #2B2420"></div><div class="box" style="left:32px;top:824px;z-index:3;display:flex;flex-direction:column;gap:6px"><div class="b" style="width:48px;height:48px"><img src="png/icons/48/plus.png"></div><div class="b" style="width:48px;height:48px"><img src="png/icons/48/minus.png"></div></div>
+<div class="box caps" style="left:92px;top:838px;line-height:1.2;z-index:3">Layer<br><span style="font:700 20px Caslon;text-transform:none;letter-spacing:.02em;color:#2B2420">City</span></div>
+<div class="box tip" style="left:{cx+96}px;top:{cy-74}px;width:340px">
+ <div style="font:700 18px Caslon">Vacant plot &middot; Irwell bank</div>
+ <div class="n" style="font-size:26px;line-height:1.2;margin-top:2px">{dec(L(42000))}</div>
+ <div class="ital" style="margin-top:2px">Suits a water-powered mill.</div></div>
+<div class="box sheet" style="left:1456px;top:92px;width:440px">
+ <div class="title" style="font-size:26px;margin:14px 0 0 12px">Build</div>
+ <div class="ital" style="margin:0 0 12px 12px">Vacant plot &middot; Irwell bank</div>
+ <div class="pbody" style="padding-top:4px">{rows}
+  <div style="margin:20px 12px 8px"><div class="btn pri" style="width:100%;justify-content:center;height:52px">Place Water mill</div></div></div></div>
+<div class="mock" style="left:32px;top:962px">Mock &mdash; placeholder numbers &mdash; {"town plan from city/manchester/plan.svg" if have else "town plan placeholder"}</div>'''
+    return page('IR Guild city view mock v2', body, css), have
+
+
+open(os.path.join(R, '_mock_hud.html'), 'w').write(hud())
+open(os.path.join(R, '_mock_ledger_screen.html'), 'w').write(ledger())
+html, have = cityview()
+open(os.path.join(R, '_mock_city_view.html'), 'w').write(html)
+print('mocks written; plan.svg present:', have)
