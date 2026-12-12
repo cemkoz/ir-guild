@@ -65,3 +65,34 @@ Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 2. **Supply chains** for 5 emblematic products of around 1900: a motor car, a telephone set, a synthetic dye, an electric lighting installation, and a steamship. Give stage by stage, with the origin of each input (e.g. Malayan or Congo rubber, US oil, Chilean nitrates).
 3. **Events:** the Long Depression, the German tariff of 1879, the McKinley Tariff, the Tariff Reform campaign (Chamberlain, 1903), the Merchandise Marks Act 1887 ("Made in Germany"), the 1910–14 labour unrest, and the Anglo-German naval race.
 4. **Debates:** the British "climacteric" and entrepreneurial failure (Landes; Elbaum and Lazonick) versus the defence (McCloskey; Sandberg); and Britain's capital exports versus domestic investment.
+
+---
+
+## T5. City and town populations, 1770–1914 (priority 2: do alongside T2; added 2026-12-12)
+
+**Why:** cities in the game grow over time, and their growth drives demand, labour supply and land pressure. The simulation needs a population path for every city it models, so that hands-off runs track history.
+
+**Deliverables**
+1. **Series** `city_population_<id>.yaml`, one per place: decennial census values 1801–1911 (England and Wales, and Scotland), plus the best available estimates for 1770–1800 (e.g. Liverpool's 1773 and Manchester's 1773–74 local counts; Birmingham's 1778 survey; London bills of mortality–based estimates). Mark pre-1801 values `type: estimate` and state the method.
+2. **Places:** London, Manchester, Birmingham, Liverpool, Sheffield, Leeds, the Potteries (Stoke and the six towns), Coalbrookdale/Ironbridge (or Madeley parish), Bristol, Glasgow, Newcastle, Bradford, Nottingham, Leicester, Hull, Bolton, Oldham, Preston, Merthyr Tydfil and Norwich. Add others in the top 20 by population in 1801, 1851 or 1911.
+3. **Boundary notes:** for every place, state the unit (township, parish, borough, municipal borough, registration district or conurbation) and when the boundary changed. Manchester-with-Salford and "London" (City, the metropolis, the County of London, Greater London) are the classic traps. Where a consistent-boundary series exists (e.g. Law 1967; Robson 1973; Wrigley 2011, *The Early English Censuses*), prefer it, and give both if they differ.
+4. **Components where available:** births, deaths and net migration for at least London, Manchester and Liverpool for some decades (Wrigley and Schofield; Registrar General's Annual Reports from 1837).
+5. **National totals** for England and Wales and for Scotland, for scale.
+6. **Debates:** the urban penalty and urban mortality (Szreter and Mooney versus Woods), and how far pre-1801 urban estimates can be trusted.
+
+---
+
+## T6. Secular supply and demand trends per good, 1770–1914 (priority 3: after T2; added 2026-12-12)
+
+**Why:** each good in the game gets a commodity panel showing its long-run output, consumption and price, and the simulation should reproduce these trends when no one intervenes. Technology-driven supply shifts and income-driven demand shifts need to be separable.
+
+**Deliverables**
+1. **Goods:** every good in the T2 list, plus the T3 and T4 goods for later eras (steel, chemicals, oil, rubber, electricity). For each good, give annual series where they exist, and decadal benchmarks otherwise:
+   - UK output (quantity);
+   - UK consumption (output + imports − exports; per head where population is known);
+   - price (nominal; give a deflator series once, e.g. a cost-of-living index with its source);
+   - imports and exports where relevant.
+2. **Technology-driven supply shifts:** for each good, the dated innovations that shifted its supply curve (link to T3 ids), with evidence of the size of the shift, e.g. the fall in real price or labour hours per unit (Harley; Crafts; Clark; Allen).
+3. **Demand drivers:** income elasticities or expenditure shares by class where the literature has them (e.g. Feinstein; Horrell; Clark; Engel-curve studies from household budgets), and any evidence of price elasticities.
+4. **Standard references to mine:** Mitchell, *British Historical Statistics* (1988); Deane and Cole, *British Economic Growth 1688–1959* (1967); Feinstein's national-income work; Crafts and Harley's industrial output indices; Broadberry et al., *British Economic Growth 1270–1870* (2015); the Bank of England "A millennium of macroeconomic data" dataset.
+5. **Debates:** the Crafts–Harley slow-growth view versus earlier fast-growth accounts (Deane and Cole); and optimists versus pessimists on living standards (Lindert and Williamson; Feinstein; Allen; Humphries).
