@@ -1,0 +1,604 @@
+id: uk_cotton_and_yarn_prices_1770_1800
+title: British raw cotton (by origin) and No. 100s mule cotton yarn prices (1782-1800)
+unit_source: d/lb
+unit_normalised: d/kg
+geography: London and Liverpool, Great Britain
+breakdown:
+- raw_cotton_west_indies_surinam
+- raw_cotton_brazil_pernambuco
+- raw_cotton_american_upland
+- raw_cotton_east_india_surat
+- cotton_yarn_100s_mule
+notes: West Indies/Surinam cotton 1782-1800 from Tooke (1838) Vol. II p. 401; Brazil, US Upland, Surat, and No. 100s Mule
+  Yarn from Mann (1860) Table No. 2 p. 95. Pre-1782 annual series are omitted rather than silently interpolated (West India
+  cotton traded ~12-18d/lb in 1770s; Wadsworth & Mann 1931).
+observations:
+- year: 1782
+  breakdown: raw_cotton_west_indies_surinam
+  value: 30.5
+  value_normalised: 67.24
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 8d-3s 0d; 2s 0d-3s
+    6d.'
+- year: 1783
+  breakdown: raw_cotton_west_indies_surinam
+  value: 23.0
+  value_normalised: 50.71
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 9d-3s 0d; 1s 1d-1s
+    10d.'
+- year: 1784
+  breakdown: raw_cotton_west_indies_surinam
+  value: 18.25
+  value_normalised: 40.23
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 0d-1s 10d; 1s
+    2d-2s 1d.'
+- year: 1785
+  breakdown: raw_cotton_west_indies_surinam
+  value: 20.88
+  value_normalised: 46.03
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 2d-1s 10d; 1s
+    7d-2s 4d; 1s 2d-1s 10d; 1s 9d-2s 3d.'
+- year: 1786
+  breakdown: raw_cotton_west_indies_surinam
+  value: 29.25
+  value_normalised: 64.49
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 10d-2s 2d; 2s
+    3d-3s 6d.'
+- year: 1787
+  breakdown: raw_cotton_west_indies_surinam
+  value: 28.25
+  value_normalised: 62.28
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 2s 0d-3s 6d; 1s 7d-2s
+    8d; 2s 0d-2s 10d; 1s 9d-2s 6d.'
+- year: 1788
+  breakdown: raw_cotton_west_indies_surinam
+  value: 22.0
+  value_normalised: 48.5
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 9d-2s 9d; 1s 2d-1s
+    8d.'
+- year: 1789
+  breakdown: raw_cotton_west_indies_surinam
+  value: 16.83
+  value_normalised: 37.1
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 2d-1s 8d; 1s 0d-1s
+    7d; 1s 2d-1s 10d.'
+- year: 1790
+  breakdown: raw_cotton_west_indies_surinam
+  value: 16.62
+  value_normalised: 36.64
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 1d-1s 8 1/2d;
+    1s 0d-1s 9d.'
+- year: 1791
+  breakdown: raw_cotton_west_indies_surinam
+  value: 21.25
+  value_normalised: 46.85
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 1d-1s 9d; 1s 9d-2s
+    6d.'
+- year: 1792
+  breakdown: raw_cotton_west_indies_surinam
+  value: 23.83
+  value_normalised: 52.54
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 9d-2s 6d; 1s 8d-2s
+    0d; 1s 9d-2s 3d.'
+- year: 1793
+  breakdown: raw_cotton_west_indies_surinam
+  value: 20.5
+  value_normalised: 45.19
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 8d-2s 3d; 1s 0d-2s
+    0d; 1s 2d-2s 2d.'
+- year: 1794
+  breakdown: raw_cotton_west_indies_surinam
+  value: 18.83
+  value_normalised: 41.51
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 2d-2s 2d; 1s 1d-1s
+    10d; 1s 3d-1s 11d.'
+- year: 1795
+  breakdown: raw_cotton_west_indies_surinam
+  value: 22.25
+  value_normalised: 49.05
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 3d-1s 11d; 1s
+    9d-2s 6d.'
+- year: 1796
+  breakdown: raw_cotton_west_indies_surinam
+  value: 24.5
+  value_normalised: 54.01
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 9d-2s 6d; 1s 7d-2s
+    4d.'
+- year: 1797
+  breakdown: raw_cotton_west_indies_surinam
+  value: 28.25
+  value_normalised: 62.28
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 5d-2s 6d; 2s 2d-3s
+    4d.'
+- year: 1798
+  breakdown: raw_cotton_west_indies_surinam
+  value: 33.75
+  value_normalised: 74.41
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 2s 1d-3s 4d; 2s 6d-3s
+    4d.'
+- year: 1799
+  breakdown: raw_cotton_west_indies_surinam
+  value: 35.17
+  value_normalised: 77.54
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 2s 6d-3s 2d; 3s 4d-4s
+    7d; 1s 6d-2s 6d.'
+- year: 1800
+  breakdown: raw_cotton_west_indies_surinam
+  value: 29.5
+  value_normalised: 65.04
+  type: observed
+  confidence: high
+  source: 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix p. 401 ("Cotton Wool, West India,
+    Surinam, &c.")'
+  notes: 'Mean of quoted annual price-range midpoints in London/Liverpool (d/lb); verbatim Tooke ranges: 1s 8d-2s 9d; 2s 3d-3s
+    2d; 2s 0d-2s 11d.'
+- year: 1788
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 24
+  value_normalised: 52.91
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1789
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 18
+  value_normalised: 39.68
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1790
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 21
+  value_normalised: 46.3
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1791
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 24
+  value_normalised: 52.91
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1792
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 26
+  value_normalised: 57.32
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1793
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 24
+  value_normalised: 52.91
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1794
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 22
+  value_normalised: 48.5
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1795
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 25
+  value_normalised: 55.12
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1796
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 26
+  value_normalised: 57.32
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1797
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 31
+  value_normalised: 68.34
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1798
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 39
+  value_normalised: 85.98
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1799
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 42
+  value_normalised: 92.59
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1800
+  breakdown: raw_cotton_brazil_pernambuco
+  value: 32.5
+  value_normalised: 71.65
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of Brazil & Pernambuco raw cotton (d/lb).
+- year: 1793
+  breakdown: raw_cotton_american_upland
+  value: 17
+  value_normalised: 37.48
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of United States Uplands raw cotton (d/lb); series begins 1793 as US short-staple
+    exports began after Whitney cotton gin.
+- year: 1794
+  breakdown: raw_cotton_american_upland
+  value: 15
+  value_normalised: 33.07
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of United States Uplands raw cotton (d/lb); series begins 1793 as US short-staple
+    exports began after Whitney cotton gin.
+- year: 1795
+  breakdown: raw_cotton_american_upland
+  value: 21
+  value_normalised: 46.3
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of United States Uplands raw cotton (d/lb); series begins 1793 as US short-staple
+    exports began after Whitney cotton gin.
+- year: 1796
+  breakdown: raw_cotton_american_upland
+  value: 21
+  value_normalised: 46.3
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of United States Uplands raw cotton (d/lb); series begins 1793 as US short-staple
+    exports began after Whitney cotton gin.
+- year: 1797
+  breakdown: raw_cotton_american_upland
+  value: 24
+  value_normalised: 52.91
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of United States Uplands raw cotton (d/lb); series begins 1793 as US short-staple
+    exports began after Whitney cotton gin.
+- year: 1798
+  breakdown: raw_cotton_american_upland
+  value: 33
+  value_normalised: 72.75
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of United States Uplands raw cotton (d/lb); series begins 1793 as US short-staple
+    exports began after Whitney cotton gin.
+- year: 1799
+  breakdown: raw_cotton_american_upland
+  value: 38
+  value_normalised: 83.78
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of United States Uplands raw cotton (d/lb); series begins 1793 as US short-staple
+    exports began after Whitney cotton gin.
+- year: 1800
+  breakdown: raw_cotton_american_upland
+  value: 26
+  value_normalised: 57.32
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of United States Uplands raw cotton (d/lb); series begins 1793 as US short-staple
+    exports began after Whitney cotton gin.
+- year: 1790
+  breakdown: raw_cotton_east_india_surat
+  value: 9
+  value_normalised: 19.84
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1791
+  breakdown: raw_cotton_east_india_surat
+  value: 11
+  value_normalised: 24.25
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1792
+  breakdown: raw_cotton_east_india_surat
+  value: 13
+  value_normalised: 28.66
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1793
+  breakdown: raw_cotton_east_india_surat
+  value: 13
+  value_normalised: 28.66
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1794
+  breakdown: raw_cotton_east_india_surat
+  value: 10
+  value_normalised: 22.05
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1795
+  breakdown: raw_cotton_east_india_surat
+  value: 17
+  value_normalised: 37.48
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1796
+  breakdown: raw_cotton_east_india_surat
+  value: 17
+  value_normalised: 37.48
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1797
+  breakdown: raw_cotton_east_india_surat
+  value: 16
+  value_normalised: 35.27
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1798
+  breakdown: raw_cotton_east_india_surat
+  value: 23
+  value_normalised: 50.71
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1799
+  breakdown: raw_cotton_east_india_surat
+  value: 19
+  value_normalised: 41.89
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1800
+  breakdown: raw_cotton_east_india_surat
+  value: 14
+  value_normalised: 30.86
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: Annual average Liverpool price of East India Surat raw cotton (d/lb).
+- year: 1786
+  breakdown: cotton_yarn_100s_mule
+  value: 456
+  value_normalised: 1005.31
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 38s/0d per lb (456d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1787
+  breakdown: cotton_yarn_100s_mule
+  value: 456
+  value_normalised: 1005.31
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 38s/0d per lb (456d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1788
+  breakdown: cotton_yarn_100s_mule
+  value: 420
+  value_normalised: 925.94
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 35s/0d per lb (420d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1789
+  breakdown: cotton_yarn_100s_mule
+  value: 408
+  value_normalised: 899.49
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 34s/0d per lb (408d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1790
+  breakdown: cotton_yarn_100s_mule
+  value: 360
+  value_normalised: 793.66
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 30s/0d per lb (360d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1791
+  breakdown: cotton_yarn_100s_mule
+  value: 357
+  value_normalised: 787.05
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 29s/9d per lb (357d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1792
+  breakdown: cotton_yarn_100s_mule
+  value: 193
+  value_normalised: 425.49
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 16s/1d per lb (193d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1793
+  breakdown: cotton_yarn_100s_mule
+  value: 181
+  value_normalised: 399.04
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 15s/1d per lb (181d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1794
+  breakdown: cotton_yarn_100s_mule
+  value: 181
+  value_normalised: 399.04
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 15s/1d per lb (181d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1795
+  breakdown: cotton_yarn_100s_mule
+  value: 228
+  value_normalised: 502.65
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 19s/0d per lb (228d/lb) (*spun from Bourbon cotton in Mann footnote);
+    illustrates 75% cost collapse from Crompton mule diffusion.
+- year: 1796
+  breakdown: cotton_yarn_100s_mule
+  value: 228
+  value_normalised: 502.65
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 19s/0d per lb (228d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1797
+  breakdown: cotton_yarn_100s_mule
+  value: 228
+  value_normalised: 502.65
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 19s/0d per lb (228d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.
+- year: 1798
+  breakdown: cotton_yarn_100s_mule
+  value: 118
+  value_normalised: 260.15
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 9s/10d per lb (118d/lb) (spun from Sea Island cotton in Mann footnote);
+    illustrates 75% cost collapse from Crompton mule diffusion.
+- year: 1799
+  breakdown: cotton_yarn_100s_mule
+  value: 131
+  value_normalised: 288.81
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 10s/11d per lb (131d/lb); illustrates 75% cost collapse from Crompton
+    mule diffusion.
+- year: 1800
+  breakdown: cotton_yarn_100s_mule
+  value: 113
+  value_normalised: 249.12
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95
+  notes: No. 100s Mule Yarn annual price printed as 9s/5d per lb (113d/lb); illustrates 75% cost collapse from Crompton mule
+    diffusion.

@@ -1,0 +1,191 @@
+id: uk_coal_prices_by_city_1770_1800
+title: British coal prices by city and coalfield (benchmark years, 1760-1800)
+unit_source: s/long_ton
+unit_normalised: d/tonne
+geography: London, Manchester, Birmingham, Sheffield, Newcastle (Great Britain)
+breakdown:
+- london
+- manchester
+- birmingham
+- sheffield
+- newcastle_pithead
+notes: 'Highlights Britain sharp regional energy gradient: London sea-coal (shipped 350 miles from the Tyne plus heavy coastal/municipal
+  duties) cost 3.5-4.5x as much as canal-supplied coal in Manchester, Birmingham, and Sheffield. 1 long ton = 1.01605 metric
+  tonnes.'
+observations:
+- year: 1760
+  breakdown: manchester
+  value: 11.67
+  value_normalised: 137.83
+  type: observed
+  confidence: high
+  source: 'John Aikin, A Description of the Country from Thirty to Forty Miles round Manchester (London: Stockdale, 1795),
+    p. 115; W.T. Jackman, The Development of Transportation in Modern England, Vol. I (1916)'
+  notes: Pre-Bridgewater Canal delivered price of coal in Manchester (~7d per cwt = 11s 8d/long ton) by packhorse/cart from
+    Worsley pits.
+- year: 1770
+  breakdown: manchester
+  value: 5.83
+  value_normalised: 68.86
+  type: observed
+  confidence: high
+  source: John Aikin, A Description of the Country from Thirty to Forty Miles round Manchester (1795), p. 115
+  notes: Delivered at Duke of Bridgewater Castlefield Wharf, Manchester at statutory maximum 3 1/2d per cwt (= 5s 10d/long
+    ton; halved pre-canal price after July 1761 opening).
+- year: 1785
+  breakdown: manchester
+  value: 6.5
+  value_normalised: 76.77
+  type: estimate
+  confidence: medium
+  source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (Oxford: Clarendon Press, 1984),
+    Ch. 9; John Aikin (1795), p. 115'
+  notes: Representative Manchester wharf/delivered coal price (~6s-7s/long ton) as industrial steam and mill demand expanded.
+- year: 1795
+  breakdown: manchester
+  value: 8.0
+  value_normalised: 94.48
+  type: estimate
+  confidence: medium
+  source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (1984), Ch. 9'
+  notes: Wartime delivered Manchester coal price (~7s-9s/long ton; Lancashire pithead ~4s-5s/ton).
+- year: 1800
+  breakdown: manchester
+  value: 9.0
+  value_normalised: 106.29
+  type: estimate
+  confidence: medium
+  source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (1984), Ch. 9'
+  notes: End-of-century wartime delivered Manchester coal price (~8s-10s/long ton).
+- year: 1768
+  breakdown: birmingham
+  value: 13.0
+  value_normalised: 153.54
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. I (1916); Michael W. Flinn, The History
+    of the British Coal Industry, Vol. 2 (1984)
+  notes: Pre-canal delivered price of Wednesbury coal in Birmingham by road wagon (~12s-15s/long ton; midpoint 13s).
+- year: 1770
+  breakdown: birmingham
+  value: 7.0
+  value_normalised: 82.67
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England, Vol. I (1916); Michael W. Flinn, The History
+    of the British Coal Industry, Vol. 2 (1984)
+  notes: Immediate post-canal delivered price (~7s/long ton) following Nov 1769 opening of Birmingham Canal from Wednesbury
+    coalfield.
+- year: 1785
+  breakdown: birmingham
+  value: 7.5
+  value_normalised: 88.58
+  type: estimate
+  confidence: medium
+  source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (1984), Ch. 9'
+  notes: Birmingham canal-wharf delivered coal (~7s-8s/long ton; Black Country pithead ~3s 6d-4s 6d/ton).
+- year: 1795
+  breakdown: birmingham
+  value: 8.5
+  value_normalised: 100.39
+  type: estimate
+  confidence: medium
+  source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (1984), Ch. 9'
+  notes: Birmingham delivered coal during early French Wars (~8s-9s/long ton).
+- year: 1800
+  breakdown: birmingham
+  value: 9.5
+  value_normalised: 112.2
+  type: estimate
+  confidence: medium
+  source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (1984), Ch. 9'
+  notes: Birmingham delivered coal at 1800 wartime inflation peak (~9s-10s/long ton).
+- year: 1770
+  breakdown: london
+  value: 24.5
+  value_normalised: 289.36
+  type: estimate
+  confidence: medium
+  source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (1984), Table 9.2; William Beveridge,
+    Prices and Wages in England, Vol. I (1939), Greenwich Hospital series'
+  notes: London sea-coal wholesale (~31s-33s per London chaldron of ~26 cwt / 1.30 long tons, including coastal freight and
+    ~6s-8s/chaldron coastal/municipal duties).
+- year: 1780
+  breakdown: london
+  value: 28.5
+  value_normalised: 336.6
+  type: estimate
+  confidence: medium
+  source: Michael W. Flinn, The History of the British Coal Industry, Vol. 2 (1984), Table 9.2; William Beveridge (1939),
+    Vol. I
+  notes: American War convoy and seamen-impressment freight spike pushed London sea-coal to ~36s-38s per London chaldron (~28.5s/long
+    ton).
+- year: 1790
+  breakdown: london
+  value: 26.0
+  value_normalised: 307.07
+  type: estimate
+  confidence: medium
+  source: Michael W. Flinn, The History of the British Coal Industry, Vol. 2 (1984), Table 9.2; William Beveridge (1939),
+    Vol. I
+  notes: Peacetime London sea-coal (~33s-35s per London chaldron ≈ 26s/long ton; roughly 3.5-4x Manchester/Birmingham price).
+- year: 1795
+  breakdown: london
+  value: 31.5
+  value_normalised: 372.03
+  type: estimate
+  confidence: medium
+  source: Michael W. Flinn, The History of the British Coal Industry, Vol. 2 (1984), Table 9.2; William Beveridge (1939),
+    Vol. I
+  notes: French Revolutionary War freight and duty surge (~40s-42s per London chaldron ≈ 31.5s/long ton).
+- year: 1800
+  breakdown: london
+  value: 37.5
+  value_normalised: 442.89
+  type: estimate
+  confidence: medium
+  source: Michael W. Flinn, The History of the British Coal Industry, Vol. 2 (1984), Table 9.2; William Beveridge (1939),
+    Vol. I
+  notes: 1800 wartime peak (~48s-50s per London chaldron ≈ 37.5s/long ton; >4x industrial coalfield cities).
+- year: 1770
+  breakdown: newcastle_pithead
+  value: 4.5
+  value_normalised: 53.15
+  type: estimate
+  confidence: medium
+  source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (1984), Ch. 9; Robert C. Allen, The
+    British Industrial Revolution in Global Perspective (2009), Ch. 4'
+  notes: North East Tyne f.o.b./pithead coal (~12s per Newcastle chaldron of 53 cwt = 2.65 long tons ≈ 4.5s/long ton).
+- year: 1785
+  breakdown: newcastle_pithead
+  value: 5.0
+  value_normalised: 59.05
+  type: estimate
+  confidence: medium
+  source: Michael W. Flinn, The History of the British Coal Industry, Vol. 2 (1984), Ch. 9
+  notes: Tyne f.o.b. coal (~13s-14s per Newcastle chaldron of 53 cwt ≈ 5.0s/long ton) under the Limitation of the Vend cartel.
+- year: 1800
+  breakdown: newcastle_pithead
+  value: 6.5
+  value_normalised: 76.77
+  type: estimate
+  confidence: medium
+  source: Michael W. Flinn, The History of the British Coal Industry, Vol. 2 (1984), Ch. 9
+  notes: Tyne f.o.b. coal (~17s per Newcastle chaldron of 53 cwt ≈ 6.5s/long ton) during wartime boom.
+- year: 1770
+  breakdown: sheffield
+  value: 5.5
+  value_normalised: 64.96
+  type: estimate
+  confidence: medium
+  source: Michael W. Flinn, The History of the British Coal Industry, Vol. 2 (1984), Ch. 9; David Hey, The Fiery Blades of
+    Hallamshire (1991)
+  notes: Sheffield town delivered coal from adjacent Attercliffe/Duke of Norfolk pits (~5s-6s/long ton).
+- year: 1795
+  breakdown: sheffield
+  value: 7.0
+  value_normalised: 82.67
+  type: estimate
+  confidence: medium
+  source: Michael W. Flinn, The History of the British Coal Industry, Vol. 2 (1984), Ch. 9
+  notes: Sheffield town delivered coal (~6s 6d-7s 6d/long ton) in mid-1790s.
