@@ -5,6 +5,7 @@ debates (each position with sources). External Gemini work lives in `docs/resear
 
 ## Index
 - [comparable-games-mechanics.md](comparable-games-mechanics.md): how Guild, Anno, Victoria 2/3, Factorio, Capitalism Lab, Patrician, Offworld and CK3 structure chains, prices and dynasties; recommendations R1–R8.
+- [parliament-acts-mechanic.md](parliament-acts-mechanic.md): Acts as a passage hazard calibrated to history, lobbying as a contest (Grossman–Helpman, Becker, Tullock), player bills, private Acts as the expansion constraint.
 - [audits/](audits/): 10% audits of Gemini atlas branches. `gemini-T1-2026-12-12.md`: T1 cotton prices and spindles.
 
 The Phase 0 brief "Britain 1770–1800" is dropped: the Gemini team covers it in T2 (Cem, 2026-12-12).
