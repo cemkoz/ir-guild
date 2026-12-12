@@ -16,3 +16,8 @@
 - Building profit shown at local prices (misleading for works whose output is shipped).
 - Graphics thread delivered `client/assets/` (theme .tres, palette, fonts, map SVG, icons): not yet wired into the client.
 - Phase 1 gate (b)/(c) metrics need the playtest thread's 1,000-seed runner.
+
+## Graphics (2026-12-12, art-direction thread)
+- Art direction v1 + UI style guide: `docs/art/`. Style = "merchant's engraved ledger": ink on paper, hand-tinted washes, no gradients.
+- Asset set in `client/assets/` (see its README): theme `.tres`, palette, fonts, Britain map + layout, 41 goods, 31 buildings, UI icons, dynasty/era art.
+- Open: verify theme/SVG import in Godot; redraw raw_cotton, shipyard, motor_car (reads post-1914); era1/2 chrome thin.

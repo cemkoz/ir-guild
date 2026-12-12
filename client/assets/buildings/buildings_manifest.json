@@ -1,0 +1,233 @@
+[
+ {
+  "id": "blast_furnace",
+  "file": "blast_furnace.svg",
+  "mvp": true,
+  "recipe_id_or_null": "smelt_pig_iron",
+  "era": 1
+ },
+ {
+  "id": "hardware_workshop",
+  "file": "hardware_workshop.svg",
+  "mvp": true,
+  "recipe_id_or_null": "forge_hardware",
+  "era": 1
+ },
+ {
+  "id": "cutlers_workshop",
+  "file": "cutlers_workshop.svg",
+  "mvp": true,
+  "recipe_id_or_null": "forge_cutlery",
+  "era": 1
+ },
+ {
+  "id": "spinning_mill",
+  "file": "spinning_mill.svg",
+  "mvp": true,
+  "recipe_id_or_null": "spin_yarn",
+  "era": 1
+ },
+ {
+  "id": "weaving_shed",
+  "file": "weaving_shed.svg",
+  "mvp": true,
+  "recipe_id_or_null": "weave_cloth",
+  "era": 1
+ },
+ {
+  "id": "farm",
+  "file": "farm.svg",
+  "mvp": true,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "colliery",
+  "file": "colliery.svg",
+  "mvp": true,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "iron_mine",
+  "file": "iron_mine.svg",
+  "mvp": true,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "warehouse",
+  "file": "warehouse.svg",
+  "mvp": true,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "counting_house",
+  "file": "counting_house.svg",
+  "mvp": true,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "dock",
+  "file": "dock.svg",
+  "mvp": true,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "water_mill",
+  "file": "water_mill.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "steam_mill",
+  "file": "steam_mill.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "puddling_forge",
+  "file": "puddling_forge.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "foundry",
+  "file": "foundry.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "bessemer_works",
+  "file": "bessemer_works.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 3
+ },
+ {
+  "id": "pottery_kiln",
+  "file": "pottery_kiln.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "brewery",
+  "file": "brewery.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "glassworks",
+  "file": "glassworks.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "chemical_works",
+  "file": "chemical_works.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 3
+ },
+ {
+  "id": "gasworks",
+  "file": "gasworks.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "railway_station",
+  "file": "railway_station.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "railway_works",
+  "file": "railway_works.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 3
+ },
+ {
+  "id": "bank",
+  "file": "bank.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "exchange",
+  "file": "exchange.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "newspaper_office",
+  "file": "newspaper_office.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "mechanics_institute",
+  "file": "mechanics_institute.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 3
+ },
+ {
+  "id": "shipyard",
+  "file": "shipyard.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "telegraph_office",
+  "file": "telegraph_office.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 3
+ },
+ {
+  "id": "terraced_housing",
+  "file": "terraced_housing.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "country_house",
+  "file": "country_house.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "construction_scaffold",
+  "file": "construction_scaffold.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 1
+ },
+ {
+  "id": "player_flag",
+  "file": "player_flag.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 1
+ }
+]

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" width="128" height="96" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="50" width="26" height="38" fill="#2F4F6F" fill-opacity="0.5" stroke="#2B2420" stroke-width="1.2"/>
+<line x1="7" y1="53" x2="27" y2="53" stroke="#5A4E44" stroke-width="0.4"/>
+<line x1="7" y1="56.2" x2="27" y2="56.2" stroke="#5A4E44" stroke-width="0.4"/>
+<line x1="7" y1="59.400000000000006" x2="27" y2="59.400000000000006" stroke="#5A4E44" stroke-width="0.4"/>
+<line x1="7" y1="62.60000000000001" x2="27" y2="62.60000000000001" stroke="#5A4E44" stroke-width="0.4"/>
+<line x1="7" y1="65.80000000000001" x2="27" y2="65.80000000000001" stroke="#5A4E44" stroke-width="0.4"/>
+<line x1="7" y1="69.00000000000001" x2="27" y2="69.00000000000001" stroke="#5A4E44" stroke-width="0.4"/>
+<line x1="7" y1="72.20000000000002" x2="27" y2="72.20000000000002" stroke="#5A4E44" stroke-width="0.4"/>
+<line x1="7" y1="75.40000000000002" x2="27" y2="75.40000000000002" stroke="#5A4E44" stroke-width="0.4"/>
+<line x1="7" y1="78.60000000000002" x2="27" y2="78.60000000000002" stroke="#5A4E44" stroke-width="0.4"/>
+<line x1="7" y1="81.80000000000003" x2="27" y2="81.80000000000003" stroke="#5A4E44" stroke-width="0.4"/>
+<line x1="7" y1="85.00000000000003" x2="27" y2="85.00000000000003" stroke="#5A4E44" stroke-width="0.4"/>
+<rect x="34" y="40" width="60" height="44" fill="#DCD0AC" stroke="#2B2420" stroke-width="1.6"/>
+<clipPath id="h1"><polygon points="87,40 94,40 94,84 87,84"/></clipPath><path clip-path="url(#h1)" d="M87.0 42.8L89.8 40.0M87.0 45.6L92.6 40.0M87.0 48.4L94.0 41.4M87.0 51.2L94.0 44.2M87.0 54.0L94.0 47.0M87.0 56.8L94.0 49.8M87.0 59.6L94.0 52.6M87.0 62.4L94.0 55.4M87.0 65.2L94.0 58.2M87.0 68.0L94.0 61.0M87.0 70.8L94.0 63.8M87.0 73.6L94.0 66.6M87.0 76.4L94.0 69.4M87.0 79.2L94.0 72.2M87.0 82.0L94.0 75.0M87.8 84.0L94.0 77.8M90.6 84.0L94.0 80.6M93.4 84.0L94.0 83.4" fill="none" stroke="#5A4E44" stroke-width="0.6"/>
+<line x1="35" y1="47" x2="93" y2="47" stroke="#8C7E6E" stroke-width="0.35"/>
+<line x1="35" y1="54" x2="93" y2="54" stroke="#8C7E6E" stroke-width="0.35"/>
+<line x1="35" y1="61" x2="93" y2="61" stroke="#8C7E6E" stroke-width="0.35"/>
+<line x1="35" y1="68" x2="93" y2="68" stroke="#8C7E6E" stroke-width="0.35"/>
+<line x1="35" y1="75" x2="93" y2="75" stroke="#8C7E6E" stroke-width="0.35"/>
+<polygon points="31,40 42,26 86,26 97,40" fill="#C3913A" fill-opacity="0.65" stroke="#2B2420" stroke-width="1.6"/>
+<clipPath id="h2"><polygon points="78,26 86,26 97,40 72,40"/></clipPath><path clip-path="url(#h2)" d="M72.0 28.4L74.4 26.0M72.0 30.8L76.8 26.0M72.0 33.2L79.2 26.0M72.0 35.6L81.6 26.0M72.0 38.0L84.0 26.0M72.4 40.0L86.4 26.0M74.8 40.0L88.8 26.0M77.2 40.0L91.2 26.0M79.6 40.0L93.6 26.0M82.0 40.0L96.0 26.0M84.4 40.0L97.0 27.4M86.8 40.0L97.0 29.8M89.2 40.0L97.0 32.2M91.6 40.0L97.0 34.6M94.0 40.0L97.0 37.0M96.4 40.0L97.0 39.4" fill="none" stroke="#5A4E44" stroke-width="0.55"/>
+<rect x="42" y="50" width="8" height="8" fill="#B7C6C4" stroke="#2B2420" stroke-width="1"/>
+<line x1="46.0" y1="50" x2="46.0" y2="58" stroke="#2B2420" stroke-width="0.6"/>
+<line x1="42" y1="54.0" x2="50" y2="54.0" stroke="#2B2420" stroke-width="0.6"/>
+<rect x="76" y="50" width="8" height="8" fill="#B7C6C4" stroke="#2B2420" stroke-width="1"/>
+<line x1="80.0" y1="50" x2="80.0" y2="58" stroke="#2B2420" stroke-width="0.6"/>
+<line x1="76" y1="54.0" x2="84" y2="54.0" stroke="#2B2420" stroke-width="0.6"/>
+<rect x="42" y="68" width="8" height="8" fill="#B7C6C4" stroke="#2B2420" stroke-width="1"/>
+<line x1="46.0" y1="68" x2="46.0" y2="76" stroke="#2B2420" stroke-width="0.6"/>
+<line x1="42" y1="72.0" x2="50" y2="72.0" stroke="#2B2420" stroke-width="0.6"/>
+<rect x="58" y="44" width="12" height="14" fill="#7A5434" fill-opacity="0.75" stroke="#2B2420" stroke-width="1.2"/>
+<line x1="64" y1="44" x2="64" y2="58" stroke="#2B2420" stroke-width="0.6"/>
+<line x1="64" y1="44" x2="64" y2="36" stroke="#2B2420" stroke-width="1"/>
+<line x1="64" y1="36" x2="72" y2="36" stroke="#2B2420" stroke-width="1.6"/>
+<rect x="60" y="68" width="10" height="16" fill="#7A5434" fill-opacity="0.75" stroke="#2B2420" stroke-width="1.2"/>
+<line x1="65.0" y1="68" x2="65.0" y2="84" stroke="#2B2420" stroke-width="0.6"/>
+<circle cx="63.5" cy="76.8" r="0.6" fill="#B08D3C" stroke="#2B2420" stroke-width="0.4"/>
+<circle cx="26" cy="66" r="17" fill="none" stroke="#2B2420" stroke-width="1.5"/>
+<circle cx="26" cy="66" r="13.8" fill="none" stroke="#2B2420" stroke-width="1"/>
+<line x1="26" y1="66" x2="40.0" y2="66.0" stroke="#2B2420" stroke-width="0.8"/>
+<line x1="39.1" y1="70.3" x2="43.7" y2="71.7" stroke="#2B2420" stroke-width="1"/>
+<line x1="26" y1="66" x2="37.3" y2="74.2" stroke="#2B2420" stroke-width="0.8"/>
+<line x1="34.1" y1="77.2" x2="36.9" y2="81.0" stroke="#2B2420" stroke-width="1"/>
+<line x1="26" y1="66" x2="30.3" y2="79.3" stroke="#2B2420" stroke-width="0.8"/>
+<line x1="26.0" y1="79.8" x2="26.0" y2="84.6" stroke="#2B2420" stroke-width="1"/>
+<line x1="26" y1="66" x2="21.7" y2="79.3" stroke="#2B2420" stroke-width="0.8"/>
+<line x1="17.9" y1="77.2" x2="15.1" y2="81.0" stroke="#2B2420" stroke-width="1"/>
+<line x1="26" y1="66" x2="14.7" y2="74.2" stroke="#2B2420" stroke-width="0.8"/>
+<line x1="12.9" y1="70.3" x2="8.3" y2="71.7" stroke="#2B2420" stroke-width="1"/>
+<line x1="26" y1="66" x2="12.0" y2="66.0" stroke="#2B2420" stroke-width="0.8"/>
+<line x1="12.9" y1="61.7" x2="8.3" y2="60.3" stroke="#2B2420" stroke-width="1"/>
+<line x1="26" y1="66" x2="14.7" y2="57.8" stroke="#2B2420" stroke-width="0.8"/>
+<line x1="17.9" y1="54.8" x2="15.1" y2="51.0" stroke="#2B2420" stroke-width="1"/>
+<line x1="26" y1="66" x2="21.7" y2="52.7" stroke="#2B2420" stroke-width="0.8"/>
+<line x1="26.0" y1="52.2" x2="26.0" y2="47.4" stroke="#2B2420" stroke-width="1"/>
+<line x1="26" y1="66" x2="30.3" y2="52.7" stroke="#2B2420" stroke-width="0.8"/>
+<line x1="34.1" y1="54.8" x2="36.9" y2="51.0" stroke="#2B2420" stroke-width="1"/>
+<line x1="26" y1="66" x2="37.3" y2="57.8" stroke="#2B2420" stroke-width="0.8"/>
+<line x1="39.1" y1="61.7" x2="43.7" y2="60.3" stroke="#2B2420" stroke-width="1"/>
+<circle cx="26" cy="66" r="2" fill="#7A5434" fill-opacity="0.75" stroke="#2B2420" stroke-width="1"/>
+<polygon points="4,44 26,44 26,47 4,47" fill="#7A5434" fill-opacity="0.75" stroke="#2B2420" stroke-width="1"/>
+<rect x="86" y="28" width="5" height="16" fill="#DCD0AC" stroke="#2B2420" stroke-width="1.3"/>
+<rect x="85" y="25.5" width="7" height="2.5" fill="#E2D5B8" stroke="#2B2420" stroke-width="1"/>
+<clipPath id="h3"><polygon points="89.0,28 91.0,28 91.0,44 89.0,44"/></clipPath><path clip-path="url(#h3)" d="M89.0 30.2L91.0 28.2M89.0 32.4L91.0 30.4M89.0 34.6L91.0 32.6M89.0 36.8L91.0 34.8M89.0 39.0L91.0 37.0M89.0 41.2L91.0 39.2M89.0 43.4L91.0 41.4M90.6 44.0L91.0 43.6" fill="none" stroke="#5A4E44" stroke-width="0.5"/>
+<path d="M88.5 25c-3.8 -2 5.1 -4 0.6 -7" fill="none" stroke="#5A4E44" stroke-width="0.90" stroke-linecap="round" stroke-dasharray="5 1.6"/>
+<path d="M90.2 25c-3.8 -2 5.1 -4 0.6 -7" fill="none" stroke="#5A4E44" stroke-width="0.72" stroke-linecap="round" stroke-dasharray="4 1.6"/>
+<line x1="34" y1="84" x2="124" y2="84" stroke="#2B2420" stroke-width="1.6"/>
+<line x1="37" y1="86.2" x2="34.5" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="41.2" y1="86.2" x2="38.7" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="45.400000000000006" y1="86.2" x2="42.900000000000006" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="49.60000000000001" y1="86.2" x2="47.10000000000001" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="53.80000000000001" y1="86.2" x2="51.30000000000001" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="58.000000000000014" y1="86.2" x2="55.500000000000014" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="62.20000000000002" y1="86.2" x2="59.70000000000002" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="66.40000000000002" y1="86.2" x2="63.90000000000002" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="70.60000000000002" y1="86.2" x2="68.10000000000002" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="74.80000000000003" y1="86.2" x2="72.30000000000003" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="79.00000000000003" y1="86.2" x2="76.50000000000003" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="83.20000000000003" y1="86.2" x2="80.70000000000003" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="87.40000000000003" y1="86.2" x2="84.90000000000003" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="91.60000000000004" y1="86.2" x2="89.10000000000004" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="95.80000000000004" y1="86.2" x2="93.30000000000004" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="100.00000000000004" y1="86.2" x2="97.50000000000004" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="104.20000000000005" y1="86.2" x2="101.70000000000005" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="108.40000000000005" y1="86.2" x2="105.90000000000005" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="112.60000000000005" y1="86.2" x2="110.10000000000005" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="116.80000000000005" y1="86.2" x2="114.30000000000005" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="121.00000000000006" y1="86.2" x2="118.50000000000006" y2="89" stroke="#5A4E44" stroke-width="0.5"/>
+<line x1="4" y1="86" x2="30" y2="86" stroke="#2B2420" stroke-width="1.2"/>
+</svg>

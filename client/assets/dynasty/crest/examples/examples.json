@@ -1,0 +1,88 @@
+[
+  {
+    "id": "crest_ex1_cog_pale",
+    "shield": "heater",
+    "division": "per_pale",
+    "tinctures": [
+      "azure",
+      "argent"
+    ],
+    "charge": "cog",
+    "charge_tincture": "sable"
+  },
+  {
+    "id": "crest_ex2_beehive",
+    "shield": "english",
+    "division": "plain",
+    "tinctures": [
+      "gules"
+    ],
+    "charge": "beehive",
+    "charge_tincture": "or"
+  },
+  {
+    "id": "crest_ex3_widow_sheaf",
+    "shield": "lozenge",
+    "division": "per_fess",
+    "tinctures": [
+      "vert",
+      "argent"
+    ],
+    "charge": "wheatsheaf",
+    "charge_tincture": "or"
+  },
+  {
+    "id": "crest_ex4_ship_chief",
+    "shield": "heater",
+    "division": "chief",
+    "tinctures": [
+      "argent",
+      "azure"
+    ],
+    "charge": "ship",
+    "charge_tincture": "sable"
+  },
+  {
+    "id": "crest_ex5_anchor_chevron",
+    "shield": "english",
+    "division": "chevron",
+    "tinctures": [
+      "vert",
+      "or"
+    ],
+    "charge": "anchor",
+    "charge_tincture": "argent"
+  },
+  {
+    "id": "crest_ex6_house_mark",
+    "shield": "english",
+    "division": "plain",
+    "tinctures": [
+      "argent"
+    ],
+    "charge": "house_mark",
+    "charge_tincture": "gules"
+  },
+  {
+    "id": "crest_ex7_lion_quarterly",
+    "shield": "heater",
+    "division": "quarterly",
+    "tinctures": [
+      "argent",
+      "gules"
+    ],
+    "charge": "lion",
+    "charge_tincture": "or"
+  },
+  {
+    "id": "crest_ex8_stag_bend",
+    "shield": "heater",
+    "division": "per_bend",
+    "tinctures": [
+      "sable",
+      "or"
+    ],
+    "charge": "stag",
+    "charge_tincture": "argent"
+  }
+]
