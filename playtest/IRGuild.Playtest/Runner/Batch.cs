@@ -50,7 +50,7 @@ public static class Batch
         var inv = CultureInfo.InvariantCulture;
         var worlds = new StringBuilder("scenario,lineup,seed,start_option,years,flagged_markets,ai_mean_cagr,ai_bankrupt,monthly_moves_gt10,market_months,ms,hash\n");
         var seats = new StringBuilder("scenario,lineup,seed,seat,firm,agent,start_nw,final_nw,cagr,max_drawdown,bankrupt,rejections\n");
-        var yearly = new StringBuilder("scenario,lineup,seed,firm,agent,year,net_worth,cash\n");
+        var yearly = new StringBuilder("scenario,lineup,seed,firm,agent,year,net_worth,cash,debt,profit,credit_limit\n");
         var markets = new StringBuilder("scenario,lineup,seed,city,good,cv,min,max,clamped\n");
         var ai = new StringBuilder("scenario,lineup,seed,firm,start_nw,final_nw,cagr,bankrupt\n");
         foreach (var r in results)
@@ -63,8 +63,10 @@ public static class Batch
             {
                 var s = r.Seats[i];
                 seats.Append(inv, $"{key},{i},{s.Firm},{s.Agent},{s.StartNetWorth},{s.FinalNetWorth},{s.Cagr(r.Years):F5},{s.MaxDrawdown:F4},{(s.Bankrupt ? 1 : 0)},{s.Rejections}\n");
-                foreach (var y in s.Yearly) yearly.Append(inv, $"{key},{s.Firm},{s.Agent},{y.Year},{y.NetWorth},{y.Cash}\n");
+                foreach (var y in s.Yearly) yearly.Append(inv, $"{key},{s.Firm},{s.Agent},{y.Year},{y.NetWorth},{y.Cash},{y.Debt},{y.Profit},{y.CreditLimit}\n");
             }
+            foreach (var (firm, rows) in r.AiYearly)
+                foreach (var y in rows) yearly.Append(inv, $"{key},{firm},ai,{y.Year},{y.NetWorth},{y.Cash},{y.Debt},{y.Profit},{y.CreditLimit}\n");
             foreach (var m in r.Markets) markets.Append(inv, $"{key},{m.City},{m.Good},{m.Cv:F4},{m.Min:F3},{m.Max:F3},{(m.Clamped ? 1 : 0)}\n");
             foreach (var (a, c) in r.Ai.Zip(aiC)) ai.Append(inv, $"{key},{a.Firm},{a.StartNetWorth},{a.FinalNetWorth},{c:F5},{(a.Bankrupt ? 1 : 0)}\n");
         }

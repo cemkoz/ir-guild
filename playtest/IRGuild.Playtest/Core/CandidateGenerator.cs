@@ -54,7 +54,7 @@ public sealed class CandidateGenerator
         int best = -1; long bestRev = long.MinValue;
         for (int d = 0; d < x.Data.Cities.Count; d++)
         {
-            if (d != c && !x.Data.Paths[c, d].Reachable) continue;
+            if (d != c && !r.Outputs.All(o => x.Reachable(c, d, o.Good))) continue;
             long rev = 0; bool ok = true;
             foreach (var o in r.Outputs)
             {
@@ -170,7 +170,7 @@ public sealed class CandidateGenerator
                     if (upIn is null) continue;
                     for (int c2 = 0; c2 < d.Cities.Count; c2++)
                     {
-                        if (!CanBuildAt(d, c2, down) || (c1 != c2 && !d.Paths[c1, c2].Reachable)) continue;
+                        if (!CanBuildAt(d, c2, down) || !x.Reachable(c1, c2, g)) continue;
                         if (x.FreePlots(c2, down) == 0 || (c1 == c2 && !TwoFit(x, c1, up, down))) continue;
                         // Downstream levels to absorb upstream output (at least 1).
                         long supply = up.BatchesPerMonth * link.Quantity;
@@ -221,13 +221,13 @@ public sealed class CandidateGenerator
         for (int a = 0; a < d.Cities.Count; a++)
         for (int b = 0; b < d.Cities.Count; b++)
         {
-            if (a == b || !d.Paths[a, b].Reachable) continue;
+            if (a == b) continue;
             for (int g = 0; g < d.Goods.Count; g++)
             {
-                if (!x.HasMarket(a, g) || !x.HasMarket(b, g)) continue;
+                if (!x.HasMarket(a, g) || !x.HasMarket(b, g) || !x.Reachable(a, b, g)) continue;
                 if (x.MyRoutes.Any(r => r.From == d.Cities[a].Id && r.To == d.Cities[b].Id && r.Good == d.Goods[g].Id)) continue;
                 // Cheap screen at the margin before quoting sizes.
-                double unitCarriage = Num.D(d.Goods[g].WeightTonnes) * d.Paths[a, b].CostFarthingsPerTonne;
+                double unitCarriage = Num.D(d.Goods[g].WeightTonnes) * x.Path(a, b, g).PerTonne;
                 if (x.Price(b, g) * (1 - ShippingHaircut) - x.Price(a, g) - unitCarriage <= 0) continue;
                 Plan? best = null;
                 foreach (var share in RouteSizes)
@@ -237,7 +237,7 @@ public sealed class CandidateGenerator
                     long buy = x.QuoteBuy(a, g, q);
                     long sell = x.QuoteSell(b, g, q);
                     long profit = (long)(sell * (1 - ShippingHaircut)) - buy - x.Carriage(a, b, g, q);
-                    long workingCapital = (buy + x.Carriage(a, b, g, q)) * (d.Paths[a, b].LagMonths + 1);
+                    long workingCapital = (buy + x.Carriage(a, b, g, q)) * (x.LagMonths(a, b, g) + 1);
                     var p = new Plan($"route {q} {d.Goods[g].Id}/month {d.Cities[a].Id}->{d.Cities[b].Id}", PlanKind.Route,
                         new SimCommand[] { new CreateRouteCommand(x.Tick, x.FirmId, d.Cities[a].Id, d.Cities[b].Id, d.Goods[g].Id, q, true, true) },
                         Array.Empty<FollowUp>(), workingCapital, profit);

@@ -49,9 +49,20 @@ public sealed class BotContext
     public long Carriage(int from, int to, int g, long q)
     {
         if (from == to) return 0;
-        var p = Data.Paths[from, to];
-        return (long)Math.Ceiling(Num.D(Data.Goods[g].WeightTonnes) * q * p.CostFarthingsPerTonne);
+        var (p, perTonne) = Path(from, to, g);
+        return p.Reachable ? (long)Math.Ceiling(Num.D(Data.Goods[g].WeightTonnes) * q * perTonne) : long.MaxValue / 4;
     }
+
+    private readonly Dictionary<(int, int, int), (IRGuild.Sim.Data.PathInfo, long)> _paths = new();
+    /// <summary>Cheapest current path and freight per tonne (ADR-007: per good, era and congestion), cached per tick.</summary>
+    public (IRGuild.Sim.Data.PathInfo Path, long PerTonne) Path(int from, int to, int g)
+    {
+        if (!_paths.TryGetValue((from, to, g), out var v)) _paths[(from, to, g)] = v = Sim.Path(from, to, g);
+        return v;
+    }
+    public bool Reachable(int from, int to, int g) => from == to || Path(from, to, g).Path.Reachable;
+    public int LagMonths(int from, int to, int g) =>
+        from == to ? 0 : (Path(from, to, g).Path.LagDays + Simulation.TicksPerMonth - 1) / Simulation.TicksPerMonth;
 
     /// <summary>Commands issued through this context (for traces and tests).</summary>
     public List<SimCommand> Issued { get; } = new();

@@ -6,7 +6,8 @@ using IRGuild.Sim.Data;
 
 namespace IRGuild.Playtest.Runner;
 
-public sealed record YearRow(int Year, long NetWorth, long Cash, bool Bankrupt);
+/// <summary>Year-end state. Debt = credit drawn (−cash when negative); Profit = sum of the year's monthly operating profit.</summary>
+public sealed record YearRow(int Year, long NetWorth, long Cash, bool Bankrupt, long Debt = 0, long Profit = 0, long CreditLimit = 0);
 public sealed record MarketStat(string City, string Good, double Cv, double Min, double Max, bool Clamped)
 {
     public bool Flagged(double cvLimit) => Cv > cvLimit || Clamped;
@@ -36,7 +37,10 @@ public sealed record SeatResult(string Agent, string Firm, long StartNetWorth, I
 
 public sealed record WorldResult(string Scenario, ulong Seed, string StartOption, int Years, IReadOnlyList<SeatResult> Seats,
     IReadOnlyList<AiOutcome> Ai, IReadOnlyList<MarketStat> Markets, long Ms, string FinalHash,
-    long MonthlyMovesOver10Pct = 0, long MarketMonths = 0);
+    long MonthlyMovesOver10Pct = 0, long MarketMonths = 0)
+{
+    public IReadOnlyDictionary<string, IReadOnlyList<YearRow>> AiYearly { get; init; } = new Dictionary<string, IReadOnlyList<YearRow>>();
+}
 
 public static class Stats
 {
@@ -53,11 +57,15 @@ public static class GameRunner
 {
     public const string Baseline = "baseline_no_player";
 
+    private static YearRow Row(WorldSnapshot s, FirmSnapshot f, Dictionary<string, long> profit) =>
+        new(s.Year - 1, f.NetWorth, f.Cash, f.Bankrupt, Math.Max(0, -f.Cash), profit.TryGetValue(f.Id, out var p) ? p : 0, f.CreditLimit);
+
     public static IAgent MakeAgent(string spec, ulong seed)
     {
         // Forms: passive | exploit_split_pump | <persona>[:utility|rollout|random|external=<cmd>[+rollouts]]
         if (spec == "passive") return new PassiveAgent();
         if (spec == "exploit_split_pump") return new SplitOrderPumpAgent();
+        if (spec == "exploit_corner") return new CornerProbeAgent();
         var parts = spec.Split(':', 2);
         var persona = Persona.Presets.FirstOrDefault(p => p.Name == parts[0]) ?? throw new ArgumentException($"unknown persona '{parts[0]}'");
         string pol = parts.Length > 1 ? parts[1] : "utility";
@@ -96,6 +104,9 @@ public static class GameRunner
         var startNw = firmIds.Select(id => snap0.Firms.First(f => f.Id == id).NetWorth).ToList();
         var aiStart = snap0.Firms.Where(f => f.IsAi).ToDictionary(f => f.Id, f => f.NetWorth);
         var yearly = firmIds.Select(_ => new List<YearRow>()).ToList();
+        var aiIds = snap0.Firms.Where(f => f.IsAi).Select(f => f.Id).ToList();
+        var aiYearly = aiIds.Select(_ => new List<YearRow>()).ToList();
+        var profitAcc = new Dictionary<string, long>();
         var rejections = new int[n];
         var prices = new SortedDictionary<(int, int), List<double>>();
         for (int c = 0; c < data.Cities.Count; c++)
@@ -121,6 +132,7 @@ public static class GameRunner
             }
             sim.StepMonth();
             var ms = sim.Snapshot();
+            foreach (var f in ms.Firms) profitAcc[f.Id] = (profitAcc.TryGetValue(f.Id, out var acc) ? acc : 0) + f.LastMonthProfit;
             foreach (var k in prices.Keys)
             {
                 long p = ms.Cities[k.Item1].Markets[k.Item2].PriceFarthings, q = lastPrice[k];
@@ -136,8 +148,10 @@ public static class GameRunner
                 for (int i = 0; i < n; i++)
                 {
                     var f = s.Firms.First(f => f.Id == firmIds[i]);
-                    yearly[i].Add(new YearRow(s.Year - 1, f.NetWorth, f.Cash, f.Bankrupt));
+                    yearly[i].Add(Row(s, f, profitAcc));
                 }
+                for (int i = 0; i < aiIds.Count; i++) aiYearly[i].Add(Row(s, s.Firms.First(f => f.Id == aiIds[i]), profitAcc));
+                profitAcc.Clear();
             }
         }
 
@@ -154,6 +168,6 @@ public static class GameRunner
         foreach (var a in agents) (a as IDisposable)?.Dispose();
         var seats = Enumerable.Range(0, n).Select(i => new SeatResult(seatSpecs[i], firmIds[i], startNw[i], yearly[i], rejections[i])).ToList();
         return new WorldResult(scenario, seed, n == 0 ? "-" : startOption, years, seats, ai, markets, wall.ElapsedMilliseconds, sim.StateHash(),
-            bigMoves, marketMonths);
+            bigMoves, marketMonths) { AiYearly = aiIds.Zip(aiYearly).ToDictionary(t => t.First, t => (IReadOnlyList<YearRow>)t.Second) };
     }
 }

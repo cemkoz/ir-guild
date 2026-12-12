@@ -48,7 +48,7 @@ public static class Housekeeping
         }
         // 2. Liquidity: an overdrawn firm (no credit exists) sells its stock, stops buying routes, and after
         //    three months in debt sells its weakest works, as the built-in AI does.
-        if (x.Firm.Cash < 0)
+        if (x.Firm.Cash + x.Firm.CreditLimit < 0) // beyond the credit line (PR 22): the bankruptcy clock runs
         {
             foreach (var inv in x.Firm.Inventory)
                 if (x.HasMarket(d.CityIndex(inv.City), d.GoodIndex(inv.Good)))
@@ -155,5 +155,45 @@ public sealed class SplitOrderPumpAgent : IAgent
         string city = d.Cities[best.c].Id, good = d.Goods[best.g].Id;
         for (int k = 0; k < Chunks; k++) x.Issue(new BuyCommand(x.Tick, x.FirmId, city, good, best.q / Chunks));
         x.Issue(new SellCommand(x.Tick, x.FirmId, city, good, best.q));
+    }
+}
+
+/// <summary>
+/// Exploit probe: cornering. Buys a large share of a thin market's stock, holds while households keep
+/// consuming at the slowly adjusting posted price, then sells back. Profitable only if the lagged posted
+/// price, depleted stock and the fee and spread together leave a rent. Expected: loses money.
+/// </summary>
+public sealed class CornerProbeAgent : IAgent
+{
+    public string Name => "exploit_corner";
+    public double ShareOfStock { get; init; } = 0.5;
+    public int HoldMonths { get; init; } = 3;
+    private (int c, int g, long q, long month)? _pos;
+
+    public void Act(BotContext x)
+    {
+        var d = x.Data;
+        if (_pos is { } p)
+        {
+            if (x.MonthIndex - p.month >= HoldMonths)
+            {
+                x.Issue(new SellCommand(x.Tick, x.FirmId, d.Cities[p.c].Id, d.Goods[p.g].Id, x.Inv(d.Cities[p.c].Id, d.Goods[p.g].Id)));
+                _pos = null;
+            }
+            return;
+        }
+        long budget = Math.Max(0, x.Firm.Cash) * 9 / 10;
+        (int c, int g, long q, long cost) best = (-1, -1, 0, long.MaxValue);
+        for (int c = 0; c < d.Cities.Count; c++)
+            for (int g = 0; g < d.Goods.Count; g++)
+            {
+                if (!x.HasMarket(c, g)) continue;
+                long q = (long)(x.Stock(c, g) * ShareOfStock);
+                long cost = x.QuoteBuy(c, g, q);
+                if (q > 0 && cost <= budget && cost < best.cost) best = (c, g, q, cost); // thinnest affordable market
+            }
+        if (best.c < 0) return;
+        x.Issue(new BuyCommand(x.Tick, x.FirmId, d.Cities[best.c].Id, d.Goods[best.g].Id, best.q));
+        _pos = (best.c, best.g, best.q, x.MonthIndex);
     }
 }

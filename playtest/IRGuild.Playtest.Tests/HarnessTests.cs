@@ -78,8 +78,12 @@ public class HarnessTests
     [Fact]
     public void Utility_bots_issue_no_rejected_commands()
     {
-        var r = GameRunner.Run(Data, 5, 10, new[] { "balanced:utility", "trader:utility", "integrator:utility" }, "test");
-        Assert.All(r.Seats, s => Assert.True(s.Rejections == 0, $"{s.Agent}: {s.Rejections} rejected commands"));
+        // Solo: with several seats, two bots can race for the same plot in one tick (a legitimate rejection).
+        foreach (var agent in new[] { "balanced:utility", "trader:utility", "integrator:utility" })
+        {
+            var r = GameRunner.Run(Data, 5, 10, new[] { agent }, "test");
+            Assert.True(r.Seats[0].Rejections == 0, $"{agent}: {r.Seats[0].Rejections} rejected commands");
+        }
     }
 
     [Fact]

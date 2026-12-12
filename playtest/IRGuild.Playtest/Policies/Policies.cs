@@ -16,7 +16,8 @@ public sealed record Persona(
     double RiskAversion,    // penalty per unit of (outlay / net worth): concentration aversion
     int MaxNewPerReview,    // new commitments per review
     int ReviewEvery,        // months between reviews
-    PlanKind[] Kinds)       // which plan families this persona considers
+    PlanKind[] Kinds,       // which plan families this persona considers
+    double Leverage = 0.5)  // share of the firm's credit line it will draw on for new commitments
 {
     public IReadOnlySet<PlanKind> KindSet { get; } = new HashSet<PlanKind>(Kinds);
 
@@ -25,8 +26,8 @@ public sealed record Persona(
 
     static readonly PlanKind[] All = { PlanKind.Build, PlanKind.Upgrade, PlanKind.Chain, PlanKind.Route, PlanKind.Close };
 
-    public static readonly Persona Greedy = new("greedy", 0.05, 0.05, 0.0, 2, 1, All);
-    public static readonly Persona Cautious = new("cautious", 0.30, 0.40, 0.5, 1, 3, All);
+    public static readonly Persona Greedy = new("greedy", 0.05, 0.05, 0.0, 2, 1, All, Leverage: 1.0);
+    public static readonly Persona Cautious = new("cautious", 0.30, 0.40, 0.5, 1, 3, All, Leverage: 0.0);
     public static readonly Persona Trader = new("trader", 0.10, 0.10, 0.2, 2, 1, new[] { PlanKind.Route, PlanKind.Close });
     public static readonly Persona Industrialist = new("industrialist", 0.15, 0.15, 0.2, 1, 3,
         new[] { PlanKind.Build, PlanKind.Upgrade, PlanKind.Close });
@@ -34,7 +35,10 @@ public sealed record Persona(
         new[] { PlanKind.Chain, PlanKind.Upgrade, PlanKind.Close });
     public static readonly Persona Balanced = new("balanced", 0.15, 0.20, 0.3, 1, 3, All);
 
-    public static IReadOnlyList<Persona> Presets { get; } = new[] { Greedy, Cautious, Trader, Industrialist, Integrator, Balanced };
+    /// <summary>Leverage-loop probe: borrows to the line for anything returning above ~8% (i = 5%).</summary>
+    public static readonly Persona Leverager = new("leverager", 0.08, 0.0, 0.0, 3, 1, All, Leverage: 1.0);
+
+    public static IReadOnlyList<Persona> Presets { get; } = new[] { Greedy, Cautious, Trader, Industrialist, Integrator, Balanced, Leverager };
 }
 
 /// <summary>The decision model: picks which candidate plans to execute this review.</summary>
@@ -50,7 +54,7 @@ public static class Budget
     public static List<Plan> Greedy(BotContext x, IEnumerable<Plan> ranked, Persona persona, Func<Plan, bool> accept)
     {
         long nw = Math.Max(1, x.NetWorth());
-        long cash = x.Firm.Cash;
+        long cash = x.Firm.Cash + (long)(persona.Leverage * x.Firm.CreditLimit);
         var chosen = new List<Plan>();
         var claimed = new List<(int City, int Type)>();
         int added = 0;
@@ -198,7 +202,7 @@ public sealed class ExternalPolicy : IPolicy, IDisposable
         var req = new
         {
             tick = x.Tick, year = x.Snap.Year, month = x.Snap.Month + 1,
-            firm = new { cash = x.Firm.Cash, net_worth = x.NetWorth(), last_month_profit = x.Firm.LastMonthProfit,
+            firm = new { cash = x.Firm.Cash, credit_limit = x.Firm.CreditLimit, net_worth = x.NetWorth(), last_month_profit = x.Firm.LastMonthProfit,
                          buildings = x.MyBuildings.Count(), routes = x.MyRoutes.Count() },
             persona = new { persona.Hurdle, persona.Reserve, persona.MaxNewPerReview },
             candidates = list.Select((p, i) => new
