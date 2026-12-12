@@ -242,10 +242,10 @@ public class MarketIntegrityTests
     public void MarketTrades_PayFees_ThatOwnSupplyAvoids()
     {
         // Integration wedge (ADR-004): buying on the market costs a fee on top of the spread; it is reported.
-        var sim = NewSim();
-        sim.Enqueue(new BuyCommand(0, P, "manchester", "coal", 500));
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        sim.Enqueue(new Commands.BuyCommand(0, P, "manchester", "coal", 500));
         sim.StepMonth();
-        var p = Player(sim);
+        var p = sim.Snapshot().Player!;
         double fee = (double)sim.Data.Economy.MarketFeeShare.ToDecimal();
         Assert.True(p.MarketFees > 0);
         Assert.InRange(p.MarketFees, (long)(p.Purchases * fee * 0.9), (long)(p.Purchases * fee * 1.01) + 1);
