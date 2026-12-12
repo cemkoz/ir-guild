@@ -16,7 +16,21 @@ public sealed record GoodFile(
     [property: JsonPropertyName("householdDemandPer1000PerMonth")] long HouseholdDemandPer1000PerMonth,
     [property: JsonPropertyName("demandElasticity")] decimal DemandElasticity,
     [property: JsonPropertyName("calibration")] string Calibration,
-    [property: JsonPropertyName("notes")] string? Notes);
+    [property: JsonPropertyName("notes")] string? Notes,
+    [property: JsonPropertyName("trends")] IReadOnlyList<TrendFile>? Trends = null);
+
+/// <summary>A secular trend in a good's base supply or household demand (ADR-004). Its yearly rate is random around the mean.</summary>
+public sealed record TrendFile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("kind")] string Kind,
+    [property: JsonPropertyName("startYear")] int StartYear,
+    [property: JsonPropertyName("endYear")] int EndYear,
+    [property: JsonPropertyName("meanAnnualGrowth")] decimal MeanAnnualGrowth,
+    [property: JsonPropertyName("annualSd")] decimal AnnualSd,
+    [property: JsonPropertyName("announcedYear")] int AnnouncedYear,
+    [property: JsonPropertyName("calibration")] string Calibration,
+    [property: JsonPropertyName("notes")] string? Notes = null);
 
 public sealed record MarketFile(
     [property: JsonPropertyName("good")] string Good,
@@ -78,7 +92,10 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("minArbitrageMargin")] decimal MinArbitrageMargin,
     [property: JsonPropertyName("calibration")] string Calibration,
     [property: JsonPropertyName("backgroundCostMultiplier")] decimal BackgroundCostMultiplier = 1m,
-    [property: JsonPropertyName("bidAskSpread")] decimal BidAskSpread = 0m);
+    [property: JsonPropertyName("bidAskSpread")] decimal BidAskSpread = 0m,
+    [property: JsonPropertyName("marketDepthMultiplier")] long MarketDepthMultiplier = 1,
+    [property: JsonPropertyName("priceAdjustmentPerMonth")] decimal? PriceAdjustmentPerMonth = null,
+    [property: JsonPropertyName("marketFeeShare")] decimal MarketFeeShare = 0m);
 
 public sealed record BuildingTypeFile(
     [property: JsonPropertyName("id")] string Id,

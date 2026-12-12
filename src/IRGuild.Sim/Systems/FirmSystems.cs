@@ -16,7 +16,7 @@ internal static class FirmSystems
     ///   anything unsold stays in the firm's warehouse.
     /// ProfitLastMonth is value added at local prices: (outputs − inputs) × local price − running costs − wages.
     /// </summary>
-    public static void Buildings(GameData data, WorldState s)
+    public static void Buildings(GameData data, WorldState s, int week)
     {
         foreach (var b in s.Buildings)
         {
@@ -24,11 +24,11 @@ internal static class FirmSystems
             if (f.Bankrupt) continue;
             var type = data.BuildingTypes[b.Type];
             var r = data.Recipes[type.Recipe];
-            long wages = type.WagesPerMonthFarthings * b.Level;
+            long wages = GameClock.Slice(type.WagesPerMonthFarthings * b.Level, week, GameClock.WeeksPerMonth);
             f.Cash -= wages;
             f.WagesThisMonth += wages;
 
-            long cap = type.BatchesPerMonth * b.Level;
+            long cap = GameClock.Slice(type.BatchesPerMonth * b.Level, week, GameClock.WeeksPerMonth);
             long margin = Markets.BatchMargin(data, s, b.City, r);
             bool runs = !b.AutoSellOutputs || margin > 0;
 
@@ -57,35 +57,56 @@ internal static class FirmSystems
                 f.Cash -= conv;
                 f.ProductionCostsThisMonth += conv;
             }
-            b.BatchesLastMonth = batches;
+            b.BatchesThisMonth += batches;
+            b.ProfitThisMonth += batches * margin - wages;
+        }
+    }
 
-            if (b.AutoSellOutputs)
-                foreach (var o in r.Outputs)
-                    Markets.Sell(data, s, f, b.City, o.Good,
-                        Markets.SellableWithin(data, s, b.City, o.Good, f.Inventory[s.Ix(b.City, o.Good)], Markets.AutoSellFloor));
-
-            b.ProfitLastMonth = batches * margin - wages;
-            b.ProfitTrend += (b.ProfitLastMonth - b.ProfitTrend) / 6;
+    /// <summary>
+    /// Daily: works set to sell locally sell their output in even slices over the rest of the week
+    /// (never pushing the price down more than AutoSellFloor). One sale per firm, town and good, in canonical order.
+    /// </summary>
+    public static void DailySales(GameData data, WorldState s)
+    {
+        int daysLeft = GameClock.DaysPerWeek - GameClock.DayOfWeek(s.Tick);
+        foreach (var f in s.Firms)
+        {
+            if (f.Bankrupt) continue;
+            bool[]? sells = null;
+            foreach (var b in s.Buildings)
+            {
+                if (b.Firm != f.Index || !b.AutoSellOutputs) continue;
+                sells ??= new bool[f.Inventory.Length];
+                foreach (var o in data.Recipes[data.BuildingTypes[b.Type].Recipe].Outputs) sells[s.Ix(b.City, o.Good)] = true;
+            }
+            if (sells is null) continue;
+            for (int ix = 0; ix < sells.Length; ix++)
+            {
+                if (!sells[ix] || f.Inventory[ix] <= 0) continue;
+                int city = ix / s.GoodCount, good = ix % s.GoodCount;
+                long slice = (f.Inventory[ix] + daysLeft - 1) / daysLeft;
+                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, slice, Markets.AutoSellFloor));
+            }
         }
     }
 
     /// <summary>Standing routes ship from the firm's warehouse at origin to its warehouse at destination.</summary>
-    public static void Routes(GameData data, WorldState s)
+    public static void Routes(GameData data, WorldState s, int week)
     {
         foreach (var rt in s.Routes)
         {
             var f = s.Firms[rt.Firm];
-            rt.ShippedLastMonth = 0;
             if (f.Bankrupt) continue;
+            long perWeek = GameClock.Slice(rt.QuantityPerMonth, week, GameClock.WeeksPerMonth);
             var path = data.Paths[rt.From, rt.To];
             if (!path.Reachable) continue;
             int ixFrom = s.Ix(rt.From, rt.Good);
             if (rt.BuyAtOrigin)
             {
-                long shortfall = rt.QuantityPerMonth - f.Inventory[ixFrom];
+                long shortfall = perWeek - f.Inventory[ixFrom];
                 if (shortfall > 0) Markets.Buy(data, s, f, rt.From, rt.Good, shortfall);
             }
-            long qty = Math2.MinLong(rt.QuantityPerMonth, f.Inventory[ixFrom]);
+            long qty = Math2.MinLong(perWeek, f.Inventory[ixFrom]);
             Fixed tonnesPerUnit = data.Goods[rt.Good].WeightTonnes;
             long CarriageFor(long q) => (tonnesPerUnit * q).MulRound(path.CostFarthingsPerTonne);
             long carriage = CarriageFor(qty);
@@ -98,8 +119,8 @@ internal static class FirmSystems
             f.Inventory[ixFrom] -= qty;
             f.Cash -= carriage;
             f.CarriageThisMonth += carriage;
-            rt.ShippedLastMonth = qty;
-            s.InTransit.Add(new Shipment(s.Tick + path.LagMonths, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)
+            rt.ShippedThisMonth += qty;
+            s.InTransit.Add(new Shipment(s.Tick + path.LagMonths * (long)GameClock.DaysPerMonth, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)
                 { FromCity = rt.From, DepartTick = s.Tick });
         }
     }
@@ -107,6 +128,14 @@ internal static class FirmSystems
     /// <summary>Close the month: record profit and bankrupt firms that stay in debt too long.</summary>
     public static void Accounts(GameData data, WorldState s)
     {
+        foreach (var b in s.Buildings)
+        {
+            b.BatchesLastMonth = b.BatchesThisMonth;
+            b.ProfitLastMonth = b.ProfitThisMonth;
+            b.ProfitTrend += (b.ProfitLastMonth - b.ProfitTrend) / 6;
+            b.BatchesThisMonth = b.ProfitThisMonth = 0;
+        }
+        foreach (var r in s.Routes) { r.ShippedLastMonth = r.ShippedThisMonth; r.ShippedThisMonth = 0; }
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;

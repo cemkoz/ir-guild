@@ -49,6 +49,23 @@
       "minimum": 0,
       "maximum": 0.5,
       "description": "Firms buy at (1+s/2)\u00d7 and sell at (1\u2212s/2)\u00d7 the curve price (merchant's turn)."
+    },
+    "marketDepthMultiplier": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Multiplies every market's initial and target stock (deeper markets, smaller price impact). Game-design value."
+    },
+    "priceAdjustmentPerMonth": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "description": "Share of the gap to the stock-implied price closed each month."
+    },
+    "marketFeeShare": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.5,
+      "description": "Fee on firms' market purchases and sales (brokerage, search, carting), on top of the bid-ask spread."
     }
   },
   "required": [

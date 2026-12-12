@@ -44,7 +44,7 @@ public class PlotTests
         sim.Step();
         var snap = sim.Snapshot();
         Assert.Equal(before, snap.Buildings.Count(b => b.Firm == P));
-        Assert.True(snap.Player!.Cash <= cash);
+        Assert.True(snap.Player!.Cash > cash - 500 * Money.FarthingsPerPound); // nothing was charged for the rejected builds
         Assert.Contains(snap.Events, e => e.Message.Contains("already taken"));
         Assert.Contains(snap.Events, e => e.Message.Contains("riverside plot"));
         Assert.Contains(snap.Events, e => e.Message.Contains("no plot 'moon-1'"));
@@ -82,7 +82,7 @@ public class PlotTests
     public void NoTwoBuildings_ShareAPlot_InALongRun()
     {
         var sim = NewSim("gentry");
-        for (int i = 0; i < 12 * 30; i++) sim.Step();
+        sim.RunTicks(30L * Simulation.TicksPerYear);
         var snap = sim.Snapshot();
         Assert.Equal(snap.Buildings.Count, snap.Buildings.Select(b => (b.City, b.Plot)).Distinct().Count());
     }
@@ -91,7 +91,7 @@ public class PlotTests
     public void AiRivals_LeaveRoom_ForThePlayer()
     {
         var sim = NewSim();
-        for (int i = 0; i < 12 * 40; i++) sim.Step();
+        sim.RunTicks(40L * Simulation.TicksPerYear);
         var snap = sim.Snapshot();
         double reserve = (double)sim.Data.Scenario.AiPlotReserveShare.ToDecimal();
         Assert.True(reserve > 0);

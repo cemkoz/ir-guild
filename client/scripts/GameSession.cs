@@ -34,13 +34,29 @@ public sealed class GameSession
     public FirmSnapshot Player => Snap.Player!;
     public bool GameOver => Player.Bankrupt || Snap.Year >= EndYear;
 
-    public void Advance()
+    /// <summary>True when the last advance crossed into a new week (panels refresh then; the top bar and map every day).</summary>
+    public bool NewWeek { get; private set; } = true;
+
+    /// <summary>Advance one day.</summary>
+    public void Advance() => AdvanceDays(1);
+
+    public void AdvanceDays(int days)
     {
         if (GameOver) return;
-        Sim.Step();
+        for (int i = 0; i < days; i++)
+        {
+            Sim.Step();
+            if (GameClock.IsMonthStart(Sim.Tick)) { Snap = Sim.Snapshot(); Record(); }
+        }
         Snap = Sim.Snapshot();
-        Record();
+        NewWeek = days >= GameClock.DaysPerWeek || GameClock.IsWeekStart(Sim.Tick);
         Changed?.Invoke();
+    }
+
+    public void AdvanceMonth()
+    {
+        if (GameOver) return;
+        AdvanceDays((int)(GameClock.NextMonthStart(Sim.Tick + 1) - Sim.Tick));
     }
 
     /// <summary>Apply the player's order immediately (between months).</summary>
@@ -48,6 +64,7 @@ public sealed class GameSession
     {
         Sim.Execute(cmd);
         Snap = Sim.Snapshot();
+        NewWeek = true;
         Changed?.Invoke();
     }
 

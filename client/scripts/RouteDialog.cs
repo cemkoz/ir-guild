@@ -64,7 +64,7 @@ public partial class RouteDialog : VBoxContainer
         string via = string.Join(" → ", path.Cities.Select(i => _game.Data.Cities[i].Name));
         var mFrom = _game.Market(from, good);
         var mTo = _game.Market(to, good);
-        string text = $"Route: {via}, {path.LagMonths} month(s). Carriage {Ui.Money(carriage)} per {gd.Unit} ({Ui.Money(carriage * q)} a month).\n";
+        string text = $"Route: {via}, {path.LagMonths * 4} week(s). Carriage {Ui.Money(carriage)} per {gd.Unit} ({Ui.Money(carriage * q)} a month).\n";
         text += mFrom.HasMarket ? $"{_game.City(from).Name} price {Ui.Money(mFrom.PriceFarthings)}. " : $"No {gd.Name.ToLowerInvariant()} market in {_game.City(from).Name}: the route only ships what's in your warehouse there. ";
         text += mTo.HasMarket ? $"{_game.City(to).Name} price {Ui.Money(mTo.PriceFarthings)}." : $"No market in {_game.City(to).Name}: goods will wait in your warehouse (e.g. for your works there).";
         if (mFrom.HasMarket && mTo.HasMarket && _buy.ButtonPressed && _sell.ButtonPressed)

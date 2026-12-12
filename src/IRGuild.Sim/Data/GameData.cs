@@ -19,6 +19,8 @@ public sealed class GameData
     public required Economy Economy { get; init; }
     public IReadOnlyList<BuildingType> BuildingTypes { get; init; } = Array.Empty<BuildingType>();
     public Scenario Scenario { get; init; } = Scenario.Empty;
+    /// <summary>Secular supply and demand trends, sorted by id (ADR-004).</summary>
+    public IReadOnlyList<Trend> Trends { get; init; } = Array.Empty<Trend>();
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
     public PathInfo[,] Paths { get; init; } = new PathInfo[0, 0];
 
@@ -93,6 +95,19 @@ public sealed class GameData
                 Fixed.FromDecimal(g.DemandElasticity));
         }).ToList();
 
+        var trends = goodsSorted.SelectMany((g, gi) => (g.Trends ?? Array.Empty<TrendFile>()).Select(t => (t, gi)))
+            .OrderBy(x => x.t.Id, StringComparer.Ordinal).ToList();
+        RequireUnique(trends.Select(x => x.t.Id), "trend");
+        var trendList = trends.Select((x, i) =>
+        {
+            var t = x.t;
+            if (t.Kind != "supply" && t.Kind != "demand") throw new GameDataException($"Trend '{t.Id}': kind must be supply or demand.");
+            if (t.EndYear < t.StartYear || t.AnnualSd < 0 || t.MeanAnnualGrowth <= -0.5m || t.MeanAnnualGrowth >= 0.5m)
+                throw new GameDataException($"Trend '{t.Id}': bad years, mean or sd.");
+            return new Trend(i, t.Id, t.Name, x.gi, t.Kind == "supply", t.StartYear, t.EndYear,
+                Fixed.FromDecimal(t.MeanAnnualGrowth), Fixed.FromDecimal(t.AnnualSd), t.AnnouncedYear, t.Notes ?? "");
+        }).ToList();
+
         var recipesSorted = recipeFiles.OrderBy(r => r.Id, StringComparer.Ordinal).ToList();
         RequireUnique(recipesSorted.Select(r => r.Id), "recipe");
         var recipes = recipesSorted.Select((r, i) =>
@@ -111,6 +126,7 @@ public sealed class GameData
         }
 
         var citiesSorted = cityFiles.OrderBy(c => c.Id, StringComparer.Ordinal).ToList();
+        long depth = economy.MarketDepthMultiplier < 1 ? 1 : economy.MarketDepthMultiplier;
         RequireUnique(citiesSorted.Select(c => c.Id), "city");
         var cities = citiesSorted.Select((c, i) =>
         {
@@ -124,8 +140,9 @@ public sealed class GameData
             {
                 int g = G(m.Good);
                 if (m.TargetStock <= 0 || m.InitialStock < 0) throw new GameDataException($"City '{c.Id}' market '{m.Good}': bad stock.");
-                initial[g] = m.InitialStock;
-                target[g] = m.TargetStock;
+                // Market depth (ADR-004): stocks scale up so one firm's trade dents prices only slightly.
+                initial[g] = m.InitialStock * depth;
+                target[g] = m.TargetStock * depth;
                 hasMarket[g] = true;
             }
             var endow = c.Endowments.OrderBy(e => e.Good, StringComparer.Ordinal).Select(e => new Endowment(
@@ -180,7 +197,11 @@ public sealed class GameData
             Fixed.FromDecimal(economy.TraderShareOfStockPerMonth),
             Fixed.FromDecimal(economy.MinArbitrageMargin),
             Fixed.FromDecimal(economy.BackgroundCostMultiplier),
-            Fixed.FromDecimal(economy.BidAskSpread));
+            Fixed.FromDecimal(economy.BidAskSpread))
+        {
+            PriceAdjustmentPerMonth = economy.PriceAdjustmentPerMonth is decimal a ? Fixed.FromDecimal(a) : Fixed.One,
+            MarketFeeShare = Fixed.FromDecimal(economy.MarketFeeShare),
+        };
         if (eco.PriceFlexibility == Fixed.One || eco.PriceFlexibility <= Fixed.Zero)
             throw new GameDataException("economy: priceFlexibility must be > 0 and ≠ 1 (the trade-cost integral divides by 1 − η).");
         if (eco.PriceFloorFactor <= Fixed.Zero || eco.PriceCeilingFactor <= Fixed.One)
@@ -222,7 +243,7 @@ public sealed class GameData
         return new GameData
         {
             Goods = goods, Cities = cities, Recipes = recipes, Links = links, Economy = eco,
-            BuildingTypes = buildingTypes, Scenario = scenario, Paths = ShortestPaths(cities.Count, links),
+            BuildingTypes = buildingTypes, Scenario = scenario, Trends = trendList, Paths = ShortestPaths(cities.Count, links),
         };
     }
 
@@ -281,6 +302,13 @@ public sealed class GameData
 public sealed record Good(int Index, string Id, string Name, string Unit, Fixed WeightTonnes, long BasePriceFarthings,
     long HouseholdDemandPer1000PerMonth, Fixed DemandElasticity);
 public readonly record struct GoodQty(int Good, long Quantity);
+/// <summary>
+/// A secular trend: from StartYear to EndYear (inclusive) the good's base supply (hinterland output, background
+/// industry) or household demand grows each year at Mean + Sd·z, z ~ N(0,1) drawn from the trend's own stream.
+/// AnnouncedYear is when it becomes public knowledge (information investments may reveal it earlier, later).
+/// </summary>
+public sealed record Trend(int Index, string Id, string Name, int Good, bool IsSupply, int StartYear, int EndYear,
+    Fixed MeanAnnualGrowth, Fixed AnnualSd, int AnnouncedYear, string Notes);
 public sealed record Recipe(int Index, string Id, string Name, GoodQty[] Inputs, GoodQty[] Outputs, long ConversionCostFarthings);
 public readonly record struct Endowment(int Good, long BaseOutputPerMonth, Fixed SupplyElasticity, Fixed AnnualShockSd);
 public readonly record struct Industry(int Recipe, long BatchesPerMonth);
@@ -309,7 +337,13 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
 }
 public sealed record Link(int Index, int CityA, int CityB, string Mode, long CostFarthingsPerTonne, int LagMonths, long CapacityTonnesPerMonth);
 public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceFloorFactor, Fixed PriceCeilingFactor,
-    Fixed TraderShareOfStockPerMonth, Fixed MinArbitrageMargin, Fixed BackgroundCostMultiplier, Fixed BidAskSpread);
+    Fixed TraderShareOfStockPerMonth, Fixed MinArbitrageMargin, Fixed BackgroundCostMultiplier, Fixed BidAskSpread)
+{
+    /// <summary>Share of the gap to the stock-implied price that the posted price closes each month (1 = no smoothing).</summary>
+    public Fixed PriceAdjustmentPerMonth { get; init; } = Fixed.One;
+    /// <summary>Fee on every market purchase and sale by a firm (brokerage, search, carting), on top of the spread.</summary>
+    public Fixed MarketFeeShare { get; init; } = Fixed.Zero;
+}
 
 public sealed class GameDataException(string message) : Exception(message);
 

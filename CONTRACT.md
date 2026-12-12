@@ -41,3 +41,8 @@ Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) 
 3. shipment arrivals (firm cargo may sell on arrival) → 4. endowment output → 5. background industries →
 6. firm buildings → 7. firm routes → 8. household consumption → 9. background carriers → 10. AI firms →
 11. price formation → 12. accounts and bankruptcy → tick++
+
+## ADR-004 changes (daily clock)
+- `Tick` is a day (`Simulation.TicksPerMonth` = 28, `TicksPerYear` = 336). `WorldSnapshot` adds `Day` (1–28) and `Trends[]`
+  (`TrendSnapshot`: rates in per mille; show only `Announced` ones). `FirmSnapshot.MarketFees`: fees inside last month's purchases and sales.
+- Posted prices change only at month end. Quotes (`QuoteBuy`/`QuoteSell`) include impact, spread and the market fee.

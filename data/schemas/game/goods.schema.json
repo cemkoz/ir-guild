@@ -49,6 +49,64 @@
       },
       "notes": {
         "type": "string"
+      },
+      "trends": {
+        "type": "array",
+        "description": "Secular supply/demand trends (ADR-004). Yearly rate = meanAnnualGrowth + annualSd·z.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "kind",
+            "startYear",
+            "endYear",
+            "meanAnnualGrowth",
+            "annualSd",
+            "announcedYear",
+            "calibration"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$"
+            },
+            "name": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "supply",
+                "demand"
+              ]
+            },
+            "startYear": {
+              "type": "integer"
+            },
+            "endYear": {
+              "type": "integer"
+            },
+            "meanAnnualGrowth": {
+              "type": "number",
+              "exclusiveMinimum": -0.5,
+              "exclusiveMaximum": 0.5
+            },
+            "annualSd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "announcedYear": {
+              "type": "integer"
+            },
+            "calibration": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        }
       }
     },
     "required": [

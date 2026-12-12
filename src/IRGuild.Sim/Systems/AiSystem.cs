@@ -11,7 +11,7 @@ namespace IRGuild.Sim.Systems;
 /// </summary>
 internal static class AiSystem
 {
-    private const int ClosureAgeMonths = 24;
+    private const int ClosureAgeDays = 24 * GameClock.DaysPerMonth;
 
     public static void Run(GameData data, WorldState s)
     {
@@ -28,13 +28,13 @@ internal static class AiSystem
                 if (worst.b is null) break;
                 FirmActions.Demolish(data, s, f, worst.b);
             }
-            if ((s.Tick + f.Index) % every != 0) continue;
+            if ((GameClock.MonthIndex(s.Tick) + f.Index) % every != 0) continue;
             // Always draw exactly one number per review so the AI stream doesn't depend on choices.
             uint pick = s.AiRng.NextUInt(3);
 
             // 1. Close persistent loss-makers, and the routes that served them.
             // Judged forward-looking (as if built today, best market), consistent with the build decision.
-            foreach (var b in s.Buildings.Where(b => b.Firm == f.Index && s.Tick - b.BuiltTick >= ClosureAgeMonths
+            foreach (var b in s.Buildings.Where(b => b.Firm == f.Index && s.Tick - b.BuiltTick >= ClosureAgeDays
                          && (Evaluate(data, s, b.City, b.Type)?.MonthlyProfit ?? long.MinValue) < -data.BuildingTypes[b.Type].WagesPerMonthFarthings).ToList())
             {
                 var outputs = data.Recipes[data.BuildingTypes[b.Type].Recipe].Outputs.Select(o => o.Good).ToHashSet();

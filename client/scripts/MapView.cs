@@ -16,7 +16,7 @@ public partial class MapView : Control
     public string? SelectedCity { get; private set; }
     public event Action<string>? CityClicked;
     /// <summary>Fraction of the current month elapsed (for animating cargo between ticks).</summary>
-    public float MonthProgress { get; set; }
+    public float TickProgress { get; set; }
 
     // Map space is the art set's britain.svg viewBox (1600×2000): x = 800 + (lon + 3.5)·0.580703·165, y = 1000 − (lat − 55.3)·165.
     // Which side of the marker a town's name goes (-1 left, +1 right, 2 name and details both above, default name above and details below), so close towns don't collide.
@@ -157,7 +157,7 @@ public partial class MapView : Control
                 DrawLine(CityPos(r.Path[i]), CityPos(r.Path[i + 1]), new Color(UiTheme.Gold, 0.55f), 7f, true);
 
         // Cargo in transit: interpolate along the straight line between endpoints.
-        float now = snap.Tick + MonthProgress;
+        float now = snap.Tick + TickProgress;
         foreach (var sh in snap.Shipments)
         {
             float span = Mathf.Max(1, sh.ArrivalTick - sh.DepartTick);
