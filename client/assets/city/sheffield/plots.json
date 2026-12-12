@@ -1,0 +1,833 @@
+{
+ "city": "sheffield",
+ "width": 2400,
+ "height": 1600,
+ "plots": [
+  {
+   "id": "fx_church",
+   "kind": "fixture",
+   "polygon": [
+    [
+     923.0,
+     490.0
+    ],
+    [
+     1067.0,
+     490.0
+    ],
+    [
+     1067.0,
+     550.0
+    ],
+    [
+     923.0,
+     550.0
+    ]
+   ],
+   "anchor": [
+    995,
+    544.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/church",
+   "draw_scale": 2.137,
+   "notes": "The parish church above the Don.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_market_hall",
+   "kind": "fixture",
+   "polygon": [
+    [
+     824.0,
+     717.0
+    ],
+    [
+     936.0,
+     717.0
+    ],
+    [
+     936.0,
+     773.0
+    ],
+    [
+     824.0,
+     773.0
+    ]
+   ],
+   "anchor": [
+    880,
+    767.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/market_hall",
+   "draw_scale": 1.662,
+   "notes": "Market place and its hall.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_chapel",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1394.0,
+     442.0
+    ],
+    [
+     1506.0,
+     442.0
+    ],
+    [
+     1506.0,
+     498.0
+    ],
+    [
+     1394.0,
+     498.0
+    ]
+   ],
+   "anchor": [
+    1450,
+    492.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/chapel",
+   "draw_scale": 1.662,
+   "notes": "Meeting house.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "fx_terrace_a",
+   "kind": "fixture",
+   "polygon": [
+    [
+     1488.0,
+     750.0
+    ],
+    [
+     1632.0,
+     750.0
+    ],
+    [
+     1632.0,
+     810.0
+    ],
+    [
+     1488.0,
+     810.0
+    ]
+   ],
+   "anchor": [
+    1560,
+    804.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "filler/terrace_row",
+   "draw_scale": 2.137,
+   "notes": "Cutlers' cottages.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "riv_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     368.0,
+     375.0
+    ],
+    [
+     512.0,
+     375.0
+    ],
+    [
+     512.0,
+     435.0
+    ],
+    [
+     368.0,
+     435.0
+    ]
+   ],
+   "anchor": [
+    440,
+    429.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Don, above the goit; wheel and weir.",
+   "sim_id": "riverside-1",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "riv_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     628.0,
+     490.0
+    ],
+    [
+     772.0,
+     490.0
+    ],
+    [
+     772.0,
+     550.0
+    ],
+    [
+     628.0,
+     550.0
+    ]
+   ],
+   "anchor": [
+    700,
+    544.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "existing",
+   "building": "water_mill",
+   "draw_scale": 1.125,
+   "notes": "Old corn mill on the goit.",
+   "sim_id": "riverside-2",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "riv_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     928.0,
+     235.0
+    ],
+    [
+     1072.0,
+     235.0
+    ],
+    [
+     1072.0,
+     295.0
+    ],
+    [
+     928.0,
+     295.0
+    ]
+   ],
+   "anchor": [
+    1000,
+    289.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Don, north bank below the weir.",
+   "sim_id": "riverside-3",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "riv_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     1308.0,
+     235.0
+    ],
+    [
+     1452.0,
+     235.0
+    ],
+    [
+     1452.0,
+     295.0
+    ],
+    [
+     1308.0,
+     295.0
+    ]
+   ],
+   "anchor": [
+    1380,
+    289.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Don above Lady's Bridge; cutlers' ground.",
+   "sim_id": "riverside-4",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "riv_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     863.0,
+     1220.0
+    ],
+    [
+     1007.0,
+     1220.0
+    ],
+    [
+     1007.0,
+     1280.0
+    ],
+    [
+     863.0,
+     1280.0
+    ]
+   ],
+   "anchor": [
+    935,
+    1274.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Sheaf, east bank; fall for a wheel.",
+   "sim_id": "riverside-5",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "riv_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     578.0,
+     1390.0
+    ],
+    [
+     722.0,
+     1390.0
+    ],
+    [
+     722.0,
+     1450.0
+    ],
+    [
+     578.0,
+     1450.0
+    ]
+   ],
+   "anchor": [
+    650,
+    1444.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Sheaf, upper reach.",
+   "sim_id": "riverside-6",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "street_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     644.0,
+     562.0
+    ],
+    [
+     756.0,
+     562.0
+    ],
+    [
+     756.0,
+     618.0
+    ],
+    [
+     644.0,
+     618.0
+    ]
+   ],
+   "anchor": [
+    700,
+    612.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Church Street frontage.",
+   "sim_id": "town-1",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     1234.0,
+     612.0
+    ],
+    [
+     1346.0,
+     612.0
+    ],
+    [
+     1346.0,
+     668.0
+    ],
+    [
+     1234.0,
+     668.0
+    ]
+   ],
+   "anchor": [
+    1290,
+    662.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Near the Sheaf bridge.",
+   "sim_id": "town-2",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     504.0,
+     772.0
+    ],
+    [
+     616.0,
+     772.0
+    ],
+    [
+     616.0,
+     828.0
+    ],
+    [
+     504.0,
+     828.0
+    ]
+   ],
+   "anchor": [
+    560,
+    822.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "The Moor road, cutlers' row.",
+   "sim_id": "town-3",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     1264.0,
+     692.0
+    ],
+    [
+     1376.0,
+     692.0
+    ],
+    [
+     1376.0,
+     748.0
+    ],
+    [
+     1264.0,
+     748.0
+    ]
+   ],
+   "anchor": [
+    1320,
+    742.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "existing",
+   "building": "counting_house",
+   "draw_scale": 0.875,
+   "notes": "Merchant's counting house, Attercliffe road.",
+   "sim_id": "town-4",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     1168.0,
+     930.0
+    ],
+    [
+     1312.0,
+     930.0
+    ],
+    [
+     1312.0,
+     990.0
+    ],
+    [
+     1168.0,
+     990.0
+    ]
+   ],
+   "anchor": [
+    1240,
+    984.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Backland south of the market.",
+   "sim_id": "town-5",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     1564.0,
+     522.0
+    ],
+    [
+     1676.0,
+     522.0
+    ],
+    [
+     1676.0,
+     578.0
+    ],
+    [
+     1564.0,
+     578.0
+    ]
+   ],
+   "anchor": [
+    1620,
+    572.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Attercliffe road frontage.",
+   "sim_id": "town-6",
+   "sim_kind": "town"
+  },
+  {
+   "id": "street_7",
+   "kind": "plot",
+   "polygon": [
+    [
+     344.0,
+     592.0
+    ],
+    [
+     456.0,
+     592.0
+    ],
+    [
+     456.0,
+     648.0
+    ],
+    [
+     344.0,
+     648.0
+    ]
+   ],
+   "anchor": [
+    400,
+    642.0
+   ],
+   "size": "small",
+   "terrain": "street",
+   "initial_state": "unavailable",
+   "building": null,
+   "draw_scale": 0.875,
+   "notes": "Duke's land; not for sale.",
+   "sim_id": null,
+   "sim_kind": null
+  },
+  {
+   "id": "edge_1",
+   "kind": "plot",
+   "polygon": [
+    [
+     1910.0,
+     406.0
+    ],
+    [
+     2090.0,
+     406.0
+    ],
+    [
+     2090.0,
+     474.0
+    ],
+    [
+     1910.0,
+     474.0
+    ]
+   ],
+   "anchor": [
+    2000,
+    468.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Steep pasture above the Don.",
+   "sim_id": "field-1",
+   "sim_kind": "field"
+  },
+  {
+   "id": "edge_2",
+   "kind": "plot",
+   "polygon": [
+    [
+     1428.0,
+     1220.0
+    ],
+    [
+     1572.0,
+     1220.0
+    ],
+    [
+     1572.0,
+     1280.0
+    ],
+    [
+     1428.0,
+     1280.0
+    ]
+   ],
+   "anchor": [
+    1500,
+    1274.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Hedged fields south-east.",
+   "sim_id": "field-2",
+   "sim_kind": "field"
+  },
+  {
+   "id": "edge_3",
+   "kind": "plot",
+   "polygon": [
+    [
+     338.0,
+     1070.0
+    ],
+    [
+     482.0,
+     1070.0
+    ],
+    [
+     482.0,
+     1130.0
+    ],
+    [
+     338.0,
+     1130.0
+    ]
+   ],
+   "anchor": [
+    410,
+    1124.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Hill pasture, west.",
+   "sim_id": "field-3",
+   "sim_kind": "field"
+  },
+  {
+   "id": "edge_4",
+   "kind": "plot",
+   "polygon": [
+    [
+     2078.0,
+     550.0
+    ],
+    [
+     2222.0,
+     550.0
+    ],
+    [
+     2222.0,
+     610.0
+    ],
+    [
+     2078.0,
+     610.0
+    ]
+   ],
+   "anchor": [
+    2150,
+    604.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": "colliery",
+   "draw_scale": 1.125,
+   "notes": "Coal pit on the east hill.",
+   "sim_id": "pithead-1",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_5",
+   "kind": "plot",
+   "polygon": [
+    [
+     2118.0,
+     850.0
+    ],
+    [
+     2262.0,
+     850.0
+    ],
+    [
+     2262.0,
+     910.0
+    ],
+    [
+     2118.0,
+     910.0
+    ]
+   ],
+   "anchor": [
+    2190,
+    904.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Second coal pit.",
+   "sim_id": "pithead-2",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "edge_6",
+   "kind": "plot",
+   "polygon": [
+    [
+     2028.0,
+     1220.0
+    ],
+    [
+     2172.0,
+     1220.0
+    ],
+    [
+     2172.0,
+     1280.0
+    ],
+    [
+     2028.0,
+     1280.0
+    ]
+   ],
+   "anchor": [
+    2100,
+    1274.0
+   ],
+   "size": "medium",
+   "terrain": "edge",
+   "initial_state": "vacant",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Coal pit, southern drift.",
+   "sim_id": "pithead-3",
+   "sim_kind": "pithead"
+  }
+ ],
+ "props": [
+  {
+   "asset": "filler/cart",
+   "x": 880,
+   "y": 785,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 820,
+   "y": 775,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/lamp",
+   "x": 940,
+   "y": 775,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1000,
+   "y": 545,
+   "s": 1.0
+  },
+  {
+   "asset": "filler/tree",
+   "x": 950,
+   "y": 548,
+   "s": 0.9
+  },
+  {
+   "asset": "filler/tree",
+   "x": 1700,
+   "y": 1290,
+   "s": 1.2
+  }
+ ],
+ "sim_plot_counts": {
+  "field": 3,
+  "pithead": 3,
+  "riverside": 6,
+  "town": 6
+ }
+}

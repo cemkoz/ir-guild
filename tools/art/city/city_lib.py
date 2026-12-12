@@ -86,7 +86,7 @@ def build(spec):
         p["_rect"] = rect_poly(p["cx"], p["cy"], w, h)
         p["_scale"] = sc
         foot.append(p["_rect"].buffer(5).union(box(p["cx"] - w / 2 - 4, p["cy"] - h / 2 - 22, p["cx"] + w / 2 + 4, p["cy"])))
-    reserved = unary_union(foot + [Polygon(y) for y in spec.get("yards", [])])
+    reserved = unary_union(foot + [Polygon(y) for y in spec.get("yards", [])] + [Polygon(k) for k in spec.get("keepouts", [])])
     ellipses = spec["town"]
     def score(x, y):
         return min(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 for cx, cy, rx, ry in ellipses)
@@ -183,6 +183,8 @@ def build(spec):
     o.append(f'<g id="ground"><rect id="land-fill" x="0" y="0" width="{W}" height="{H}" fill="{LAND}"/>')
     tg = unary_union([affinity.scale(Point(cx, cy).buffer(1, 48), rx, ry) for cx, cy, rx, ry in ellipses]).buffer(-60).buffer(40).intersection(frame)
     o.append(f'<path id="town-ground" d="{poly_d(tg)}" fill="{PD}" fill-opacity=".55"/>')
+    for ex in spec.get("ground_extras", []):
+        o.append(ex)
     wash = [(SAP, .20), (SAP, .30), (OCHRE, .14), (SAP, .14), (PD, .6)]
     furrow_d = []
     hedge_d = []

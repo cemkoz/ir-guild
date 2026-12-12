@@ -1,12 +1,29 @@
 #!/usr/bin/env python3 -I
 """Compose client/assets/city/_preview.html: plan.svg + building elevations + plot-state overlays (what the client will do)."""
-import os, json
+import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..', 'client', 'assets', 'city')
 INK, SOFT, FAINT, PRUS, MAD, SOOT, GAMB, PL = "#2B2420", "#5A4E44", "#8C7E6E", "#2F4F6F", "#8E2F3A", "#4A4440", "#D9A936", "#F7F1E3"
 
 # demo: plot id -> (state, building)
 DEMO = {
+ 'liverpool': {
+  'dock_1': ('owned', 'warehouse'), 'dock_3': ('selected', None), 'dock_4': ('rival', 'warehouse'), 'dock_5': ('hover', None),
+  'shore_1': ('owned', 'shipyard'), 'shore_2': ('construction', None), 'street_1': ('owned', 'counting_house'),
+  'street_2': ('rival', 'hardware_workshop'), 'street_3': ('owned', 'terraced_housing'), 'edge_4': ('owned', 'colliery'),
+  'edge_1': ('owned', 'farm'), 'dock_6': ('rival', 'warehouse'),
+ },
+ 'sheffield': {
+  'riv_1': ('owned', 'cutlers_workshop'), 'riv_2': ('selected', None), 'riv_3': ('rival', 'water_mill'), 'riv_4': ('construction', None),
+  'riv_5': ('owned', 'water_mill'), 'riv_6': ('hover', None), 'street_1': ('owned', 'cutlers_workshop'), 'street_2': ('rival', 'hardware_workshop'),
+  'edge_4': ('owned', 'colliery'), 'edge_5': ('rival', 'colliery'), 'edge_1': ('owned', 'farm'),
+ },
+ 'london': {
+  'wharf_1': ('owned', 'warehouse'), 'wharf_2': ('rival', 'warehouse'), 'wharf_3': ('selected', None), 'wharf_4': ('owned', 'dock'),
+  'wharf_5': ('construction', None), 'shore_1': ('owned', 'shipyard'), 'shore_2': ('rival', 'brewery'), 'shore_3': ('hover', None),
+  'street_1': ('owned', 'counting_house'), 'street_2': ('rival', 'bank'), 'street_3': ('owned', 'exchange'), 'street_4': ('owned', 'newspaper_office'),
+  'edge_5': ('owned', 'pottery_kiln'), 'edge_1': ('owned', 'farm'),
+ },
  'manchester': {
   'irwell_east_2': ('owned', 'spinning_mill'),
   'irk_1': ('construction', None),
@@ -100,8 +117,8 @@ def legend():
 CSS = ('<style>body{margin:0;background:#EFE6D2;font-family:"Libre Franklin",Arial,sans-serif}.plan{position:relative}.plan svg,.plan img{position:absolute;left:0;top:0}'
        '.legend{display:flex;gap:36px;padding:28px 60px;align-items:flex-end;flex-wrap:wrap;border-top:3px double #2B2420}'
        '.lg{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:16px;color:#2B2420;letter-spacing:.04em}.lg img{display:inline-block}</style>')
-for city in ('manchester', 'birmingham'):
+for city in (sys.argv[1:] or ['liverpool', 'sheffield', 'london']):
     if not os.path.exists(os.path.join(ROOT, city, 'plots.json')): continue
-    name = '_preview.html' if city == 'manchester' else '_preview_birmingham.html'
+    name = {'manchester': '_preview.html'}.get(city, f'_preview_{city}.html')
     open(os.path.join(ROOT, name), 'w').write('<!doctype html><meta charset="utf-8">' + CSS + '<body>' + build(city) + legend() + '</body>')
 print('preview ok')

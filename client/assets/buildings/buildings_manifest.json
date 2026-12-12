@@ -229,5 +229,12 @@
   "mvp": false,
   "recipe_id_or_null": null,
   "era": 1
+ },
+ {
+  "id": "import_house",
+  "file": "import_house.svg",
+  "mvp": true,
+  "recipe_id_or_null": null,
+  "era": 1
  }
 ]
