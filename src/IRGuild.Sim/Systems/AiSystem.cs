@@ -135,8 +135,7 @@ internal static class AiSystem
         int bestCity = -1;
         for (int d = 0; d < s.CityCount; d++)
         {
-            var path = data.Paths[c, d];
-            if (!path.Reachable) continue;
+            if (!Transport.Path(data, s, c, d, r.Outputs[0].Good).Reachable) continue;
             long revenue = 0;
             bool ok = true;
             foreach (var o in r.Outputs)
@@ -144,7 +143,7 @@ internal static class AiSystem
                 if (!data.Cities[d].HasMarket[o.Good]) { ok = false; break; }
                 long q = cap * o.Quantity;
                 revenue += Markets.SaleRevenue(data, s, d, o.Good, q);
-                if (d != c) revenue -= (data.Goods[o.Good].WeightTonnes * q).MulRound(path.CostFarthingsPerTonne);
+                if (d != c) revenue -= (data.Goods[o.Good].WeightTonnes * q).MulRound(Transport.Path(data, s, c, d, o.Good).CostFarthingsPerTonne);
             }
             if (!ok) continue;
             if (d != c) revenue -= revenue / 20; // prefer local sales unless shipping clearly pays (risk, capital in transit)

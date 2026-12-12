@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "irguild/game/links.schema.json",
-  "title": "IR Guild game data: links",
+  "title": "IR Guild game data: links (ADR-007)",
   "type": "array",
   "items": {
     "type": "object",
@@ -14,42 +14,65 @@
         "type": "string",
         "pattern": "^[a-z][a-z0-9_]*$"
       },
-      "mode": {
-        "enum": [
-          "road",
-          "river_canal",
-          "canal",
-          "coastal_sea",
-          "rail",
-          "ocean"
-        ]
-      },
-      "costFarthingsPerTonne": {
-        "type": "integer",
-        "minimum": 0
-      },
-      "lagMonths": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 24
-      },
-      "capacityTonnesPerMonth": {
-        "type": "integer",
-        "minimum": 1
+      "eras": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "fromYear": {
+              "type": "integer"
+            },
+            "mode": {
+              "enum": [
+                "road",
+                "river_canal",
+                "canal",
+                "coastal_sea",
+                "rail",
+                "ocean"
+              ]
+            },
+            "miles": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "lagDays": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "capacityTonnesPerMonth": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "fromYear",
+            "mode",
+            "miles",
+            "lagDays",
+            "capacityTonnesPerMonth"
+          ],
+          "additionalProperties": false
+        }
       },
       "calibration": {
         "type": "string",
         "description": "Provenance of the numbers: 'placeholder-phase0', 'tuned', or 'historical:<data/history series id>'.",
         "pattern": "^(placeholder-phase0|tuned|historical:.+)$"
+      },
+      "notes": {
+        "type": "string"
       }
     },
     "required": [
       "from",
       "to",
-      "mode",
-      "costFarthingsPerTonne",
-      "lagMonths",
-      "capacityTonnesPerMonth",
+      "eras",
       "calibration"
     ],
     "additionalProperties": false

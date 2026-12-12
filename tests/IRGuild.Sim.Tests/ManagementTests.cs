@@ -11,7 +11,7 @@ public class ManagementTests
     {
         var sim = new Simulation(TestData.Load(), 42, "merchant");
         for (int i = 0; i < n; i++)
-            sim.Enqueue(new CreateRouteCommand(0, P, "birmingham", "sheffield", "coal", qty, BuyAtOrigin: true, SellAtDestination: true));
+            sim.Enqueue(new CreateRouteCommand(0, P, "liverpool", "manchester", "raw_cotton", qty, BuyAtOrigin: true, SellAtDestination: true));
         sim.StepMonth();
         return sim;
     }
@@ -45,13 +45,13 @@ public class ManagementTests
     public void ManagedRoute_LosesGoods_AndPaysAnAgent()
     {
         int span = new Simulation(TestData.Load(), 42, "merchant").Data.Economy.FamilySpanOfControl;
-        var sim = WithRoutes(span + 1, qty: 400);
+        var sim = WithRoutes(span + 1, qty: 4000);
         var mine = sim.Snapshot().Routes.Where(r => r.Firm == P).OrderBy(r => r.Id).ToList();
         Assert.True(mine[0].ShippedLastMonth > 0);
         Assert.True(mine[^1].ShippedLastMonth < mine[0].ShippedLastMonth,
             $"managed route shipped {mine[^1].ShippedLastMonth}, family route {mine[0].ShippedLastMonth}");
 
-        var baseline = WithRoutes(span, qty: 400);
+        var baseline = WithRoutes(span, qty: 4000);
         Assert.True(sim.Snapshot().Player!.Wages > baseline.Snapshot().Player!.Wages);
     }
 }

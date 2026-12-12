@@ -17,7 +17,8 @@ public sealed record GoodFile(
     [property: JsonPropertyName("demandElasticity")] decimal DemandElasticity,
     [property: JsonPropertyName("calibration")] string Calibration,
     [property: JsonPropertyName("notes")] string? Notes,
-    [property: JsonPropertyName("trends")] IReadOnlyList<TrendFile>? Trends = null);
+    [property: JsonPropertyName("trends")] IReadOnlyList<TrendFile>? Trends = null,
+    [property: JsonPropertyName("freightClass")] string? FreightClass = null);
 
 /// <summary>A secular trend in a good's base supply or household demand (ADR-004). Its yearly rate is random around the mean.</summary>
 public sealed record TrendFile(
@@ -77,11 +78,24 @@ public sealed record RecipeFile(
 public sealed record LinkFile(
     [property: JsonPropertyName("from")] string From,
     [property: JsonPropertyName("to")] string To,
+    [property: JsonPropertyName("eras")] IReadOnlyList<LinkEraFile> Eras,
+    [property: JsonPropertyName("calibration")] string Calibration,
+    [property: JsonPropertyName("notes")] string? Notes = null);
+
+/// <summary>How a link is worked from a given year (ADR-007): a canal or railway opening changes mode, distance, time and capacity.</summary>
+public sealed record LinkEraFile(
+    [property: JsonPropertyName("fromYear")] int FromYear,
     [property: JsonPropertyName("mode")] string Mode,
-    [property: JsonPropertyName("costFarthingsPerTonne")] long CostFarthingsPerTonne,
-    [property: JsonPropertyName("lagMonths")] int LagMonths,
+    [property: JsonPropertyName("miles")] long Miles,
+    [property: JsonPropertyName("lagDays")] int LagDays,
     [property: JsonPropertyName("capacityTonnesPerMonth")] long CapacityTonnesPerMonth,
-    [property: JsonPropertyName("calibration")] string Calibration);
+    [property: JsonPropertyName("notes")] string? Notes = null);
+
+public sealed record TransportModeFile(
+    [property: JsonPropertyName("bulkFarthingsPerTonMile")] long BulkFarthingsPerTonMile,
+    [property: JsonPropertyName("merchandiseFarthingsPerTonMile")] long MerchandiseFarthingsPerTonMile,
+    [property: JsonPropertyName("terminalFarthingsPerTonne")] long TerminalFarthingsPerTonne,
+    [property: JsonPropertyName("congestionPremium")] decimal CongestionPremium);
 
 public sealed record EconomyFile(
     [property: JsonPropertyName("startYear")] int StartYear,
@@ -101,7 +115,9 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("agencyLossPerSpan")] decimal AgencyLossPerSpan = 0m,
     [property: JsonPropertyName("agencyLossCap")] decimal AgencyLossCap = 0m,
     [property: JsonPropertyName("creditCollateralShare")] decimal CreditCollateralShare = 0m,
-    [property: JsonPropertyName("creditInterestAnnual")] decimal CreditInterestAnnual = 0m);
+    [property: JsonPropertyName("creditInterestAnnual")] decimal CreditInterestAnnual = 0m,
+    [property: JsonPropertyName("transportModes")] IReadOnlyDictionary<string, TransportModeFile>? TransportModes = null,
+    [property: JsonPropertyName("congestionThreshold")] decimal CongestionThreshold = 0.8m);
 
 public sealed record BuildingTypeFile(
     [property: JsonPropertyName("id")] string Id,

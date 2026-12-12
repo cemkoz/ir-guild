@@ -131,18 +131,23 @@ public partial class MapView : Control
         var snap = _game.Snap;
 
         // Transport links.
-        foreach (var l in data.Links)
+        foreach (var l in snap.Links ?? Array.Empty<LinkSnapshot>())
         {
-            var a = CityPos(data.Cities[l.CityA].Id);
-            var b = CityPos(data.Cities[l.CityB].Id);
+            var a = CityPos(l.CityA);
+            var b = CityPos(l.CityB);
             switch (l.Mode)
             {
+                case "rail":
+                    DrawLine(a, b, UiTheme.Ink, 3f, true);
+                    var rn = (b - a).Orthogonal().Normalized() * 4;
+                    for (float d = 8; d < a.DistanceTo(b) - 4; d += 10) { var p0 = a.Lerp(b, d / a.DistanceTo(b)); DrawLine(p0 - rn, p0 + rn, UiTheme.Ink, 1.2f); }
+                    break;
                 case "road":
                     DrawLine(a, b, UiTheme.Road, 4f, true);
                     DrawLine(a, b, Palette.PaperLight, 1.5f, true);
                     break;
                 case "coastal_sea":
-                case "ocean": DrawSeaLane(data.Cities[l.CityA].Id, data.Cities[l.CityB].Id); break;
+                case "ocean": DrawSeaLane(l.CityA, l.CityB); break;
                 default:
                     DrawLine(a, b, UiTheme.Canal, 3f, true);
                     var n = (b - a).Orthogonal().Normalized() * 5;

@@ -581,7 +581,7 @@ public partial class Main : Control
             _firmBody.AddChild(Ui.Row(
                 Ui.Label($"{g.City(r.From).Name} → {g.City(r.To).Name}: {Ui.Qty(r.QuantityPerMonth)} {good.Unit} {good.Name.ToLowerInvariant()}/mo", 14),
                 Ui.Button("✕", () => g.Do(new DeleteRouteCommand(g.Tick, g.Me, id)), "Cancel this route")));
-            _firmBody.AddChild(Ui.Label($"   {flags}shipped {Ui.Qty(r.ShippedLastMonth)} last month · carriage {Ui.Money(r.CarriagePerUnitFarthings)}/{good.Unit} · {r.LagMonths * 4} weeks on the way", 12,
+            _firmBody.AddChild(Ui.Label($"   {flags}shipped {Ui.Qty(r.ShippedLastMonth)} last month · carriage {Ui.Money(r.CarriagePerUnitFarthings)}/{good.Unit} · {Ui.Days(r.LagDays)} on the way", 12,
                 r.ShippedLastMonth == 0 ? UiTheme.Bad : UiTheme.InkSoft, true));
         }
 

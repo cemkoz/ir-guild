@@ -54,6 +54,7 @@ public static class Ui
     }
 
     public static string Money(long farthings) => IRGuild.Sim.Money.Format(farthings);
+    public static string Days(int d) => d == 1 ? "1 day" : d < 14 ? $"{d} days" : $"{(d + 3) / 7} weeks";
 
     public static string Qty(long q) => q.ToString("N0", CultureInfo.InvariantCulture);
 

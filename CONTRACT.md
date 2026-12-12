@@ -56,3 +56,8 @@ Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) 
 ## ADR-006 additions (2026-12-12)
 - `FirmSnapshot.CreditLimit` (overdraft line, farthings) and `FirmSnapshot.Interest` (last month). Cash may be negative down to −CreditLimit.
 - Economy data: `creditCollateralShare`, `creditInterestAnnual`.
+
+## ADR-007 additions (2026-12-12)
+- `RouteSnapshot.LagDays` replaces `LagMonths`. New `WorldSnapshot.Links` (`LinkSnapshot`).
+- `GameData.Paths` removed: use `Simulation.Path(from, to, good)` (path + freight per tonne at current congestion).
+- Data: `links.json` entries have `eras`; `economy.transportModes`, `economy.congestionThreshold`; `goods.freightClass`.
