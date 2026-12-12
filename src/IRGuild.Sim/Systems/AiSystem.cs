@@ -49,7 +49,7 @@ internal static class AiSystem
                 for (int t = 0; t < data.BuildingTypes.Count; t++)
                 {
                     var bt = data.BuildingTypes[t];
-                    if (!FirmActions.CanBuildNow(data, s, c, bt)) continue;
+                    if (!FirmActions.CanBuildAt(data, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
                     if (bt.BuildCostFarthings + bt.BuildCostFarthings / 4 > f.Cash) continue;
                     var o = Evaluate(data, s, c, t);
                     if (o is null) continue;
@@ -62,7 +62,8 @@ internal static class AiSystem
             options.Sort((a, b) => a.ReturnPermille != b.ReturnPermille ? b.ReturnPermille.CompareTo(a.ReturnPermille)
                 : a.City != b.City ? a.City.CompareTo(b.City) : a.Type.CompareTo(b.Type));
             var choice = options[(int)(pick % (uint)Math2.MinInt(3, options.Count))];
-            var built = FirmActions.Build(data, s, f, choice.City, choice.Type, out _);
+            var built = FirmActions.Build(data, s, f, choice.City, choice.Type, out _,
+                plot: FirmActions.AiPlot(data, s, choice.City, data.BuildingTypes[choice.Type]));
             if (built is null || choice.SellCity == choice.City) continue;
             built.AutoSellOutputs = false;
             var recipe = data.Recipes[data.BuildingTypes[choice.Type].Recipe];

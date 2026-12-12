@@ -17,6 +17,8 @@ The client needs stable plot ids to draw against, and scarce land is a mechanism
   the client holds it in `client/assets/city/<city>_plots.json`, keyed by the same ids.
 
 ## Consequences
+- AI firms take a plot only if `aiPlotReserveShare` (0.34) of that plot kind stays free afterwards, so the player can always get in. They prefer the kind with most room.
+- Manchester and Birmingham counts follow the art plans (`client/assets/city/<city>/plots.json`, `sim_plot_counts`).
 - Land now binds. In a 30-year seed-42 run, AI rivals build about 75 works instead of about 170, and top net worth is similar.
 - The counts are game-design values (`placeholder-phase1`), not historical.
 - Planned follow-up: plots open as a town's population grows, so a town that the AI has filled can still be entered later.

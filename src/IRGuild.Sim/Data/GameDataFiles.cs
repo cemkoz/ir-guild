@@ -116,4 +116,5 @@ public sealed record ScenarioFile(
     [property: JsonPropertyName("aiReviewEveryMonths")] int AiReviewEveryMonths,
     [property: JsonPropertyName("aiMinAnnualReturn")] decimal AiMinAnnualReturn,
     [property: JsonPropertyName("demolishRefundShare")] decimal DemolishRefundShare,
-    [property: JsonPropertyName("calibration")] string Calibration);
+    [property: JsonPropertyName("calibration")] string Calibration,
+    [property: JsonPropertyName("aiPlotReserveShare")] decimal AiPlotReserveShare = 0m);

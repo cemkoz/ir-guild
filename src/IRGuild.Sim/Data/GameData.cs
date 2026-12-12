@@ -215,7 +215,8 @@ public sealed class GameData
                     o.Buildings.Select(b => (C(b.City), B(b.Type))).ToArray())).ToArray(),
                 scenarioFile.AiFirms.Select(a => new AiFirmSpec(a.Id, a.Name, a.Cash, C(a.HomeCity))).ToArray(),
                 scenarioFile.BankruptcyMonths, scenarioFile.AiReviewEveryMonths,
-                Fixed.FromDecimal(scenarioFile.AiMinAnnualReturn), Fixed.FromDecimal(scenarioFile.DemolishRefundShare));
+                Fixed.FromDecimal(scenarioFile.AiMinAnnualReturn), Fixed.FromDecimal(scenarioFile.DemolishRefundShare))
+            { AiPlotReserveShare = Fixed.FromDecimal(scenarioFile.AiPlotReserveShare) };
         }
 
         return new GameData
@@ -302,6 +303,8 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
     int AiReviewEveryMonths, Fixed AiMinAnnualReturn, Fixed DemolishRefundShare)
 {
     public const string PlayerFirmId = "player";
+    /// <summary>AI firms won't take a plot if that would leave less than this share of a town's suitable plots free (room for the player).</summary>
+    public Fixed AiPlotReserveShare { get; init; } = Fixed.Zero;
     public static readonly Scenario Empty = new(Array.Empty<StartOption>(), Array.Empty<AiFirmSpec>(), 6, 3, Fixed.Zero, Fixed.Zero);
 }
 public sealed record Link(int Index, int CityA, int CityB, string Mode, long CostFarthingsPerTonne, int LagMonths, long CapacityTonnesPerMonth);

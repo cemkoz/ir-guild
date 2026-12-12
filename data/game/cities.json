@@ -128,9 +128,10 @@
     "mapX": 315,
     "mapY": 238,
     "plots": {
-      "town": 8,
-      "riverside": 6,
-      "field": 4,
+      "riverside": 9,
+      "wharf": 4,
+      "town": 5,
+      "field": 3,
       "pithead": 2
     }
   },
@@ -211,10 +212,11 @@
     "mapX": 400,
     "mapY": 568,
     "plots": {
-      "town": 10,
-      "riverside": 3,
-      "field": 4,
-      "pithead": 4
+      "town": 7,
+      "wharf": 3,
+      "riverside": 1,
+      "field": 1,
+      "pithead": 2
     }
   },
   {

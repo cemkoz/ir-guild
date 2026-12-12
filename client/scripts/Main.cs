@@ -27,6 +27,7 @@ public partial class Main : Control
 
     private MapView _map = null!;
     private CityView _cityView = null!;
+    private HSplitContainer _split = null!;
     private TabContainer _tabs = null!;
     private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!;
     private RichTextLabel _log = null!;
@@ -172,7 +173,7 @@ public partial class Main : Control
         AddChild(root);
         root.AddChild(BuildTopBar());
 
-        var split = new HSplitContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SplitOffset = 240 };
+        var split = _split = new HSplitContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SplitOffset = 240 };
         root.AddChild(split);
 
         var left = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -286,6 +287,7 @@ public partial class Main : Control
         _cityView.Open(id);
         _map.Visible = false;
         _cityView.Visible = true;
+        _split.SplitOffset = 600; // the town plan gets the room; the side panel shrinks to its minimum
         _cityView.Modulate = new Color(1, 1, 1, 0);
         _cityView.Scale = new Vector2(0.94f, 0.94f);
         _cityView.PivotOffset = _cityView.Size / 2;
@@ -300,6 +302,7 @@ public partial class Main : Control
         if (_overlay != null) return;
         _cityView.Visible = false;
         _map.Visible = true;
+        _split.SplitOffset = 240;
         Refresh();
     }
 

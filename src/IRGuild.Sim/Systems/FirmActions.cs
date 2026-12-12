@@ -1,3 +1,4 @@
+using IRGuild.Sim.Numerics;
 using IRGuild.Sim.Data;
 using IRGuild.Sim.World;
 
@@ -22,6 +23,32 @@ internal static class FirmActions
     {
         foreach (var b in s.Buildings) if (b.City == city && b.Plot == plot) return true;
         return false;
+    }
+
+    /// <summary>
+    /// The plot an AI firm would take: a free suitable plot whose kind keeps at least the scenario's reserve share of
+    /// that kind free afterwards, preferring the kind with the most room. -1 if none.
+    /// </summary>
+    public static int AiPlot(GameData data, WorldState s, int city, BuildingType bt)
+    {
+        var c = data.Cities[city];
+        int best = -1;
+        long bestNum = -1, bestDen = 1;
+        for (int p = 0; p < c.PlotIds.Length; p++)
+        {
+            if (!bt.FitsPlot(c.PlotKinds[p]) || PlotTaken(s, city, p)) continue;
+            long total = 0, free = 0;
+            for (int q = 0; q < c.PlotIds.Length; q++)
+            {
+                if (c.PlotKinds[q] != c.PlotKinds[p]) continue;
+                total++;
+                if (!PlotTaken(s, city, q)) free++;
+            }
+            if ((free - 1) * Fixed.OneRaw < data.Scenario.AiPlotReserveShare.Raw * total) continue;
+            // Compare (free-1)/total across kinds without division; first plot wins ties.
+            if (best < 0 || (free - 1) * bestDen > bestNum * total) { best = p; bestNum = free - 1; bestDen = total; }
+        }
+        return best;
     }
 
     /// <summary>Whether a firm could put this building up in the city now (resources and a free suitable plot).</summary>

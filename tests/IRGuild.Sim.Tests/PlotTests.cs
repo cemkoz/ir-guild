@@ -86,4 +86,22 @@ public class PlotTests
         var snap = sim.Snapshot();
         Assert.Equal(snap.Buildings.Count, snap.Buildings.Select(b => (b.City, b.Plot)).Distinct().Count());
     }
+
+    [Fact]
+    public void AiRivals_LeaveRoom_ForThePlayer()
+    {
+        var sim = NewSim();
+        for (int i = 0; i < 12 * 40; i++) sim.Step();
+        var snap = sim.Snapshot();
+        double reserve = (double)sim.Data.Scenario.AiPlotReserveShare.ToDecimal();
+        Assert.True(reserve > 0);
+        foreach (var c in snap.Cities)
+            foreach (var kind in c.Plots.Select(p => p.Kind).Distinct())
+            {
+                var plots = c.Plots.Where(p => p.Kind == kind).ToList();
+                int free = plots.Count(p => p.Building is null);
+                // AI takes a plot only if the reserve share of that kind stays free afterwards.
+                Assert.True(free >= reserve * plots.Count, $"{c.Id}/{kind}: {free} of {plots.Count} free, below the AI reserve");
+            }
+    }
 }
