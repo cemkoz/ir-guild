@@ -44,3 +44,10 @@ Spec: `docs/art/ui-style-guide.md` section 0 (Zoom layers). A city is an engrave
 5. Rules for a believable plan: rivers get ink banks + prussian water-lining inside; roads are paper_light channels with ink edges; keep each plot's footprint free of streets and 44 units of bare ground to its north; waterside plots within 10-30 units of the bank, canal plots on a basin quay; at least one market place and one church as fixtures.
 
 Generators: `tools/art/city/{city_lib,manchester,birmingham,run,preview,filler,overlays}.py` (deterministic: seeded).
+
+
+## Sim plot ids (ADR-003)
+Each buildable plot carries `sim_id` (`<kind>-<n>`, n from 1) and `sim_kind` (riverside | wharf | town | field | pithead),
+matching `CitySnapshot.Plots[].Id/Kind`. Fixtures and `unavailable` plots have `sim_id: null` (art only).
+`sim_plot_counts` at the top level is what the sim's city data must declare for a city that has a plan.
+Mapping from art terrain: waterside→riverside, canal→wharf, street→town, edge→field (two edge plots per city are pithead).

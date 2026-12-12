@@ -33,7 +33,9 @@
    "initial_state": "existing",
    "building": "filler/church",
    "draw_scale": 2.137,
-   "notes": "St Martin's, by the Bull Ring."
+   "notes": "St Martin's, by the Bull Ring.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "fx_market_hall",
@@ -65,7 +67,9 @@
    "initial_state": "existing",
    "building": "filler/market_hall",
    "draw_scale": 1.662,
-   "notes": "The Bull Ring market."
+   "notes": "The Bull Ring market.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "fx_chapel",
@@ -97,7 +101,9 @@
    "initial_state": "existing",
    "building": "filler/chapel",
    "draw_scale": 1.662,
-   "notes": "Meeting house."
+   "notes": "Meeting house.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "canal_1",
@@ -129,7 +135,9 @@
    "initial_state": "existing",
    "building": "warehouse",
    "draw_scale": 0.875,
-   "notes": "Wharf warehouse between the basin arms."
+   "notes": "Wharf warehouse between the basin arms.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-1"
   },
   {
    "id": "canal_2",
@@ -161,7 +169,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "North quay of the basin."
+   "notes": "North quay of the basin.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-2"
   },
   {
    "id": "canal_3",
@@ -193,7 +203,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Canal bank, west of the basin."
+   "notes": "Canal bank, west of the basin.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-3"
   },
   {
    "id": "street_1",
@@ -225,7 +237,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "Bull Street workshop plot."
+   "notes": "Bull Street workshop plot.",
+   "sim_kind": "town",
+   "sim_id": "town-1"
   },
   {
    "id": "street_2",
@@ -257,7 +271,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "Back of Snow Hill."
+   "notes": "Back of Snow Hill.",
+   "sim_kind": "town",
+   "sim_id": "town-2"
   },
   {
    "id": "street_3",
@@ -289,7 +305,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "Dale End frontage."
+   "notes": "Dale End frontage.",
+   "sim_kind": "town",
+   "sim_id": "town-3"
   },
   {
    "id": "street_4",
@@ -321,7 +339,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "Edgbaston Street yard."
+   "notes": "Edgbaston Street yard.",
+   "sim_kind": "town",
+   "sim_id": "town-4"
   },
   {
    "id": "street_5",
@@ -353,7 +373,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "Workshop row, west of the basin."
+   "notes": "Workshop row, west of the basin.",
+   "sim_kind": "town",
+   "sim_id": "town-5"
   },
   {
    "id": "street_6",
@@ -385,7 +407,9 @@
    "initial_state": "existing",
    "building": "counting_house",
    "draw_scale": 0.875,
-   "notes": "Merchant's counting house, Digbeth."
+   "notes": "Merchant's counting house, Digbeth.",
+   "sim_kind": "town",
+   "sim_id": "town-6"
   },
   {
    "id": "street_7",
@@ -417,7 +441,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "Workshop yard off New Street."
+   "notes": "Workshop yard off New Street.",
+   "sim_kind": "town",
+   "sim_id": "town-7"
   },
   {
    "id": "street_8",
@@ -449,7 +475,9 @@
    "initial_state": "unavailable",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "Lord of the manor's land."
+   "notes": "Lord of the manor's land.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "rea_1",
@@ -481,7 +509,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Rea brook, a small wheel at best."
+   "notes": "Rea brook, a small wheel at best.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-1"
   },
   {
    "id": "edge_1",
@@ -513,7 +543,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Fields off Bull Street."
+   "notes": "Fields off Bull Street.",
+   "sim_kind": "pithead",
+   "sim_id": "pithead-1"
   },
   {
    "id": "edge_2",
@@ -545,7 +577,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Fields beyond Edgbaston Street."
+   "notes": "Fields beyond Edgbaston Street.",
+   "sim_kind": "field",
+   "sim_id": "field-1"
   },
   {
    "id": "edge_3",
@@ -577,7 +611,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Heath near the canal."
+   "notes": "Heath near the canal.",
+   "sim_kind": "pithead",
+   "sim_id": "pithead-2"
   }
  ],
  "props": [
@@ -611,5 +647,12 @@
    "y": 1120,
    "s": 1.0
   }
- ]
+ ],
+ "sim_plot_counts": {
+  "field": 1,
+  "pithead": 2,
+  "riverside": 1,
+  "town": 7,
+  "wharf": 3
+ }
 }

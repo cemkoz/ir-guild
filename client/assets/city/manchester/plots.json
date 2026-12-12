@@ -33,7 +33,9 @@
    "initial_state": "existing",
    "building": "filler/church",
    "draw_scale": 2.137,
-   "notes": "Collegiate church, beside the Irk."
+   "notes": "Collegiate church, beside the Irk.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "fx_market_hall",
@@ -65,7 +67,9 @@
    "initial_state": "existing",
    "building": "filler/market_hall",
    "draw_scale": 2.137,
-   "notes": "Market Place and its hall."
+   "notes": "Market Place and its hall.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "fx_chapel",
@@ -97,7 +101,9 @@
    "initial_state": "existing",
    "building": "filler/chapel",
    "draw_scale": 1.662,
-   "notes": "Dissenters' chapel."
+   "notes": "Dissenters' chapel.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "fx_terrace_a",
@@ -129,7 +135,9 @@
    "initial_state": "existing",
    "building": "filler/terrace_row",
    "draw_scale": 2.137,
-   "notes": "Terraced cottages along Deansgate."
+   "notes": "Terraced cottages along Deansgate.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "fx_terrace_b",
@@ -161,7 +169,9 @@
    "initial_state": "existing",
    "building": "filler/terrace_row",
    "draw_scale": 2.137,
-   "notes": "Terraced cottages."
+   "notes": "Terraced cottages.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "irwell_east_1",
@@ -193,7 +203,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Irwell, north of the Irk; fall for a wheel."
+   "notes": "Irwell, north of the Irk; fall for a wheel.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-1"
   },
   {
    "id": "irwell_east_2",
@@ -225,7 +237,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.4,
-   "notes": "Irwell, below Bridge Street; good head of water."
+   "notes": "Irwell, below Bridge Street; good head of water.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-2"
   },
   {
    "id": "irwell_east_3",
@@ -257,7 +271,9 @@
    "initial_state": "existing",
    "building": "water_mill",
    "draw_scale": 1.125,
-   "notes": "Old corn mill on the Irwell."
+   "notes": "Old corn mill on the Irwell.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-3"
   },
   {
    "id": "irwell_east_4",
@@ -289,7 +305,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Irwell near Castlefield."
+   "notes": "Irwell near Castlefield.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-4"
   },
   {
    "id": "irwell_west_1",
@@ -321,7 +339,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Salford bank, meadows behind."
+   "notes": "Salford bank, meadows behind.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-5"
   },
   {
    "id": "irwell_west_2",
@@ -353,7 +373,9 @@
    "initial_state": "unavailable",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Salford bank; held by the manorial estate."
+   "notes": "Salford bank; held by the manorial estate.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "irk_1",
@@ -385,7 +407,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Irk bank; dyers and bleachers' ground."
+   "notes": "Irk bank; dyers and bleachers' ground.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-6"
   },
   {
    "id": "irk_2",
@@ -417,7 +441,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Irk, upstream; little river, steady flow."
+   "notes": "Irk, upstream; little river, steady flow.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-7"
   },
   {
    "id": "irk_3",
@@ -449,7 +475,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Irk, upper reach."
+   "notes": "Irk, upper reach.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-8"
   },
   {
    "id": "medlock_1",
@@ -481,7 +509,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Medlock south bank."
+   "notes": "Medlock south bank.",
+   "sim_kind": "riverside",
+   "sim_id": "riverside-9"
   },
   {
    "id": "canal_1",
@@ -513,7 +543,9 @@
    "initial_state": "existing",
    "building": "warehouse",
    "draw_scale": 0.875,
-   "notes": "Duke's warehouse on the basin."
+   "notes": "Duke's warehouse on the basin.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-1"
   },
   {
    "id": "canal_2",
@@ -545,7 +577,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "Quay between the basin fingers."
+   "notes": "Quay between the basin fingers.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-2"
   },
   {
    "id": "canal_3",
@@ -577,7 +611,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "South quay of the basin."
+   "notes": "South quay of the basin.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-3"
   },
   {
    "id": "canal_4",
@@ -609,7 +645,9 @@
    "initial_state": "existing",
    "building": "counting_house",
    "draw_scale": 1.125,
-   "notes": "Canal company office at the basin head."
+   "notes": "Canal company office at the basin head.",
+   "sim_kind": "wharf",
+   "sim_id": "wharf-4"
   },
   {
    "id": "street_1",
@@ -641,7 +679,9 @@
    "initial_state": "existing",
    "building": "counting_house",
    "draw_scale": 0.875,
-   "notes": "Merchant's counting house, Market Street."
+   "notes": "Merchant's counting house, Market Street.",
+   "sim_kind": "town",
+   "sim_id": "town-1"
   },
   {
    "id": "street_2",
@@ -673,7 +713,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Deansgate frontage."
+   "notes": "Deansgate frontage.",
+   "sim_kind": "town",
+   "sim_id": "town-2"
   },
   {
    "id": "street_3",
@@ -705,7 +747,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Backland off Market Street."
+   "notes": "Backland off Market Street.",
+   "sim_kind": "town",
+   "sim_id": "town-3"
   },
   {
    "id": "street_4",
@@ -737,7 +781,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Oldham Road frontage."
+   "notes": "Oldham Road frontage.",
+   "sim_kind": "town",
+   "sim_id": "town-4"
   },
   {
    "id": "street_5",
@@ -769,7 +815,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.4,
-   "notes": "London Road, wide plot with yard."
+   "notes": "London Road, wide plot with yard.",
+   "sim_kind": "town",
+   "sim_id": "town-5"
   },
   {
    "id": "street_6",
@@ -801,7 +849,9 @@
    "initial_state": "unavailable",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "Landlord's close; not for sale."
+   "notes": "Landlord's close; not for sale.",
+   "sim_id": null,
+   "sim_kind": null
   },
   {
    "id": "edge_1",
@@ -833,7 +883,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.4,
-   "notes": "Open ground beyond Oldham Road."
+   "notes": "Open ground beyond Oldham Road.",
+   "sim_kind": "field",
+   "sim_id": "field-1"
   },
   {
    "id": "edge_2",
@@ -865,7 +917,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Fields on London Road."
+   "notes": "Fields on London Road.",
+   "sim_kind": "field",
+   "sim_id": "field-2"
   },
   {
    "id": "edge_3",
@@ -897,7 +951,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Fields west of the Bury road."
+   "notes": "Fields west of the Bury road.",
+   "sim_kind": "field",
+   "sim_id": "field-3"
   },
   {
    "id": "edge_4",
@@ -929,7 +985,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.4,
-   "notes": "South of the Medlock."
+   "notes": "South of the Medlock.",
+   "sim_kind": "pithead",
+   "sim_id": "pithead-1"
   },
   {
    "id": "edge_5",
@@ -961,7 +1019,9 @@
    "initial_state": "vacant",
    "building": null,
    "draw_scale": 1.125,
-   "notes": "Chester road, beyond the Medlock."
+   "notes": "Chester road, beyond the Medlock.",
+   "sim_kind": "pithead",
+   "sim_id": "pithead-2"
   },
   {
    "id": "edge_6",
@@ -993,7 +1053,9 @@
    "initial_state": "unavailable",
    "building": null,
    "draw_scale": 0.875,
-   "notes": "Salford glebe land."
+   "notes": "Salford glebe land.",
+   "sim_id": null,
+   "sim_kind": null
   }
  ],
  "props": [
@@ -1093,5 +1155,12 @@
    "y": 520,
    "s": 1.2
   }
- ]
+ ],
+ "sim_plot_counts": {
+  "field": 3,
+  "pithead": 2,
+  "riverside": 9,
+  "town": 5,
+  "wharf": 4
+ }
 }
