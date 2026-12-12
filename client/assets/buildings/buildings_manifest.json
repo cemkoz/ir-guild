@@ -236,5 +236,19 @@
   "mvp": true,
   "recipe_id_or_null": null,
   "era": 1
+ },
+ {
+  "id": "spinning_mill_mule",
+  "file": "spinning_mill_mule.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 2
+ },
+ {
+  "id": "spinning_mill_ring",
+  "file": "spinning_mill_ring.svg",
+  "mvp": false,
+  "recipe_id_or_null": null,
+  "era": 4
  }
 ]
