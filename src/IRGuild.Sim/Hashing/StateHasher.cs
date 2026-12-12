@@ -42,7 +42,7 @@ public static class StateHasher
             W(f.SalesThisMonth); W(f.PurchasesThisMonth); W(f.WagesThisMonth); W(f.ProductionCostsThisMonth);
             W(f.CarriageThisMonth); W(f.InvestmentThisMonth); W(f.MarketFeesThisMonth); W(f.LastMonth.MarketFees);
             W(f.LastMonth.Sales); W(f.LastMonth.Purchases); W(f.LastMonth.Wages); W(f.LastMonth.ProductionCosts);
-            W(f.LastMonth.Carriage); W(f.LastMonth.Investment);
+            W(f.LastMonth.Carriage); W(f.LastMonth.Investment); W(f.CreditLimit); W(f.InterestThisMonth); W(f.LastMonth.Interest);
             foreach (var x in f.Inventory) W(x);
         }
         W(s.Buildings.Count);

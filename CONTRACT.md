@@ -52,3 +52,7 @@ Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) 
 - `BuildingSnapshot.Managed`, `RouteSnapshot.Managed`: true when the establishment is beyond the family's span.
 - Economy data: `familySpanOfControl`, `managerSalaryPerMonthFarthings`, `agencyLossPerSpan`, `agencyLossCap`.
 - Background carriers now close price gaps (see ADR-005); `traderShareOfStockPerMonth` = share of the gap closed per week.
+
+## ADR-006 additions (2026-12-12)
+- `FirmSnapshot.CreditLimit` (overdraft line, farthings) and `FirmSnapshot.Interest` (last month). Cash may be negative down to −CreditLimit.
+- Economy data: `creditCollateralShare`, `creditInterestAnnual`.

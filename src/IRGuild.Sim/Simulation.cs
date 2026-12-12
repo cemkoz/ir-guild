@@ -59,6 +59,7 @@ public sealed class Simulation
         foreach (var ai in scen.AiFirms.OrderBy(a => a.Id, StringComparer.Ordinal))
             AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, ai.Cash);
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
+        foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
 
     private Simulation(Simulation o)

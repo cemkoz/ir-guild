@@ -117,7 +117,7 @@ internal static class Markets
         qty = Math2.MinLong(qty, s.Stock[ix]);
         if (qty <= 0) return (0, 0);
         long cost = BuyCost(data, s, city, good, qty);
-        long cash = Math2.MaxLong(0, f.Cash);
+        long cash = Math2.MaxLong(0, f.Spendable);
         while (qty > 0 && cost > cash)
         {
             qty = cost == 0 ? 0 : Math2.MinLong(qty - 1, (long)((Int128)qty * cash / cost));

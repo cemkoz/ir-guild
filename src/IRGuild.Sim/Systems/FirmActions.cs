@@ -69,7 +69,7 @@ internal static class FirmActions
         else if (!bt.FitsPlot(c.PlotKinds[plot]))
             error = $"{Cap(Article(bt.Name))} {bt.Name} can't go on a {c.PlotKinds[plot]} plot; it needs a {PlotPhrase(bt)}.";
         else if (PlotTaken(s, city, plot)) error = $"That plot in {c.Name} is already taken.";
-        else if (!free && f.Cash < bt.BuildCostFarthings) error = $"Not enough cash to build {Article(bt.Name)} {bt.Name}.";
+        else if (!free && f.Spendable < bt.BuildCostFarthings) error = $"Not enough cash or credit to build {Article(bt.Name)} {bt.Name}.";
         if (error != null) return null;
 
         if (!free)
@@ -95,7 +95,7 @@ internal static class FirmActions
     public static bool Upgrade(GameData data, WorldState s, Firm f, Building b, out string? error)
     {
         long cost = UpgradeCost(data, b);
-        error = f.Cash < cost ? "Not enough cash to expand." : null;
+        error = f.Spendable < cost ? "Not enough cash or credit to expand." : null;
         if (error != null) return false;
         f.Cash -= cost;
         f.InvestmentThisMonth += cost;

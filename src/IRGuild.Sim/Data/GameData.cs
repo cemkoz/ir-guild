@@ -205,6 +205,8 @@ public sealed class GameData
             ManagerSalaryPerMonthFarthings = economy.ManagerSalaryPerMonthFarthings,
             AgencyLossPerSpan = Fixed.FromDecimal(economy.AgencyLossPerSpan),
             AgencyLossCap = Fixed.FromDecimal(economy.AgencyLossCap),
+            CreditCollateralShare = Fixed.FromDecimal(economy.CreditCollateralShare),
+            CreditInterestAnnual = Fixed.FromDecimal(economy.CreditInterestAnnual),
         };
         if (eco.PriceFlexibility == Fixed.One || eco.PriceFlexibility <= Fixed.Zero)
             throw new GameDataException("economy: priceFlexibility must be > 0 and ≠ 1 (the trade-cost integral divides by 1 − η).");
@@ -354,6 +356,10 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     /// <summary>Output lost at hired-managed establishments per span's worth of them (shirking, pilferage, slow decisions).</summary>
     public Fixed AgencyLossPerSpan { get; init; } = Fixed.Zero;
     public Fixed AgencyLossCap { get; init; } = Fixed.Zero;
+    /// <summary>Share of plant (half build cost per level) and stock (local value) that bankers lend against (ADR-006).</summary>
+    public Fixed CreditCollateralShare { get; init; } = Fixed.Zero;
+    /// <summary>Annual interest on overdrafts. Usury Laws capped it at 5% until 1833 (bills) and 1854 (all loans).</summary>
+    public Fixed CreditInterestAnnual { get; init; } = Fixed.Zero;
 }
 
 public sealed class GameDataException(string message) : Exception(message);
