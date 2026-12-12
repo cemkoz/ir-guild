@@ -16,6 +16,10 @@ def m0(x):  # whole pounds with true minus
 
 
 CSS3 = '''
+.vc{display:flex;align-items:center;gap:8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420}
+.vc i.s{display:block;flex:none}.pfi{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mgi{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420;margin:0 1px}
+.lsi{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
 body{background:#B7C6C4}
 .ital{font-style:italic;color:#5A4E44}
 .tip{background:#F7F1E3;border:1px solid #2B2420;padding:14px 18px;outline:1px solid #C9B892;outline-offset:-5px;z-index:20}
@@ -104,91 +108,96 @@ def build_list(scroll=0):
     poly = [(413, 893), (577, 893), (577, 957), (413, 957)]
     pts = ' '.join(f'{PX + x * PS:.1f},{PY + y * PS:.1f}' for x, y in poly)
     cx, cy = PX + 495 * PS, PY + 925 * PS
-    svg = f'''<svg class="box" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><clipPath id="mc"><rect x="8" y="76" width="1312" height="988"/></clipPath></defs>
+    svg = f'''<svg class="box" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><clipPath id="mc"><rect x="8" y="76" width="1288" height="988"/></clipPath></defs>
 <rect width="1920" height="1080" fill="#B7C6C4"/><g clip-path="url(#mc)"><image href="../city/manchester/plan.svg" x="8" y="76" width="1440" height="960"/>
 <polygon points="{pts}" fill="#F7F1E3" fill-opacity=".55" stroke="#2F4F6F" stroke-width="3.5" stroke-linejoin="round"/>
 <polygon points="{pts}" fill="none" stroke="#F7F1E3" stroke-width="1.2" stroke-dasharray="9 6" stroke-linejoin="round"/></g>
-<rect x="8" y="76" width="1312" height="988" fill="none" stroke="#2B2420" stroke-width="2"/></svg>
+<rect x="8" y="76" width="1288" height="988" fill="none" stroke="#2B2420" stroke-width="2"/></svg>
 <img class="box" src="../buildings/png/256/spinning_mill.png" style="left:{cx - 76:.0f}px;top:{cy - 102:.0f}px;width:152px;opacity:.82">'''
 
     def fig(lab, val, w, extra=''):
         return f'<div style="width:{w}px"><span class="caps" style="display:block;font-size:12px">{lab}</span><span class="n" style="font-size:18px;display:block;white-space:nowrap">{val}</span>{extra}</div>'
 
-    def row(bid, name, desc, cost, lo, hi, pay, wk, kind, vtext, col, expanded=False, folio=''):
-        profit = fig('Profit / mo', f'{m0(lo)}–{m0(hi)}' if lo >= 0 else f'{m0(lo)} to {m0(hi)}', 138, rbar(lo, hi, col))
-        figs = (fig('Cost', dec(cost), 100) + profit + fig('Payback', pay, 66) + fig('Workers', wk, 58))
-        if expanded:
-            cl = ' open'
-        else: cl = ''
-        return f'''<div class="brow{cl}"><div class="bhead"><img class="bi" src="../buildings/png/128/{bid}.png">
- <div class="bmain"><div class="bl1"><b>{name}</b><span style="flex:1"></span>{chip(kind, vtext)}{CHEV_D if expanded else CHEV}</div>
- <div class="ital bd">{desc}</div><div class="figs">{figs}</div></div></div>{folio}</div>'''
+    def vchip(kind, text):
+        shp = {'pf': '<i class="s pfi"></i>', 'mg': '<i class="s mgi"></i>', 'ls': '<i class="s lsi"></i>'}[kind]
+        return f'<span class="vc">{shp}{text}</span>'
 
-    def locked(bid, name, desc, kind, ctext, line, dash=''):
+    def row(bid, name, desc, cost, lo, hi, pay, kind, vtext, col, expanded=False, folio=''):
+        profit = fig('Profit / mo', f'{m0(lo)}–{m0(hi)}' if lo >= 0 else f'{m0(lo)} to {m0(hi)}', 126, rbar(lo, hi, col))
+        figs = fig('Cost', m0(cost // 960), 72) + profit + fig('Payback', pay, 58)
+        cl = ' open' if expanded else ''
+        d = f'<div class="ital bd">{desc}</div>' if expanded else ''
+        return f'''<div class="brow{cl}"><div class="bhead"><img class="bi" src="../buildings/png/128/{bid}.png">
+ <div class="bname"><b>{name}</b>{vchip(kind, vtext)}</div><div class="figs">{figs}</div>{CHEV_D if expanded else CHEV}</div>{d}{folio}</div>'''
+
+    def locked(bid, name, kind, ctext, line, dash=''):
         return f'''<div class="brow lockrow"><div class="bhead"><img class="bi" src="../buildings/png/128/{bid}.png" style="filter:grayscale(1);opacity:.5">
- <div class="bmain"><div class="bl1"><b style="color:#5A4E44">{name}</b><span style="flex:1"></span>{chip(kind, ctext)}{CHEV}</div>
- <div class="ital bd">{desc}</div><div class="lline {dash}">{line}</div></div></div></div>'''
+ <div class="bname"><b style="color:#5A4E44">{name}</b><span class="vc" style="color:#5A4E44"><img src="png/icons/24/lock.png" width="15" style="opacity:.75">{ctext}</span></div>
+ <div class="lline {dash}">{line}</div>{CHEV}</div></div>'''
 
     tok = lambda g, q: f'<div class="tok"><img src="../goods/png/64/{g}.png"><span class="n">{q}</span></div>'
     folio = f'''<div class="folio">
  <div class="fh"><em>1</em>What it does</div>
  <div>Spins raw cotton into yarn on water-driven frames.</div>
- <div class="flow">{tok('raw_cotton', '120 lb')}{ARROW}<div class="mill"><img src="../buildings/png/128/spinning_mill.png"><span class="caps" style="font-size:12px">Spinning mill</span></div>{ARROW}{tok('cotton_yarn', '100 lb')}
-</div>
- <div class="ital" style="font-size:16px;margin:4px 0 6px">per <span class="gl open" id="gbatch">batch</span> &middot; 4 <span class="gl">batches</span>/week at full staff</div>
- <div class="fh" style="margin-top:8px"><em>2</em>Numbers</div>
+ <div class="flow">{tok('raw_cotton', '120 lb')}{ARROW}<div class="mill"><img src="../buildings/png/128/spinning_mill.png"><span class="caps" style="font-size:12px">Spinning mill</span></div>{ARROW}{tok('cotton_yarn', '100 lb')}</div>
+ <div class="ital" style="font-size:17px;margin-top:8px">Per <span class="gl open" id="gbatch">batch</span>. Four a week at full staff.</div>
+ <div class="fh" style="margin-top:24px"><em>2</em>Numbers</div>
  <div class="ntab">
-  <div><span class="caps">Cost</span><span class="n">{dec(L(148000))}</span></div><div><span class="caps">Workforce</span><span class="n">24 × {dec(L(35))}/wk</span></div>
-  <div><span class="caps">Capacity</span><span class="n">400 lb yarn/wk</span></div><div><span class="caps">Running cost</span><span class="n">{dec(L(1050))}/wk</span></div>
-  <div><span class="caps">Profit / month</span><span class="n">£38–£61</span></div><div><span class="caps">Payback</span><span class="n">2.5 yr <small>(2.0–3.2)</small></span></div></div>
- <div class="fh" style="margin-top:6px"><em>3</em>Needs</div>
- <div class="need"><img src="png/icons/24/check.png" width="20"><span>Plot: <b>riverside</b></span><span class="ital" style="margin-left:auto;font-size:16px">riverside-2 has water rights</span></div>
- <div class="need"><img src="../goods/png/64/raw_cotton.png" width="28"><span>Raw cotton, 120 lb a batch</span><span class="chip pf" style="margin-left:auto;height:24px;font-size:12px;border-color:#8C7E6E"><i></i>Market here</span></div>
- <div class="ital" style="font-size:16px;margin:-2px 0 4px 36px;line-height:1.3">£0.29/lb in the market; carried from Liverpool by canal.</div>
- <div class="need sav"><span style="width:20px;text-align:center;color:#8E2F3A">⊕</span><span style="font-size:16px;line-height:1.3">With your own supply: market £0.29/lb &middot; own £0.26/lb &rarr; <span class="gl">own-supply saving</span> <b class="n" style="font-size:15px">£0.03/lb (10%)</b></span></div>
- <div class="fh" style="margin-top:6px"><em>4</em>Outlook<span class="lnk" style="text-transform:none;letter-spacing:0;font:400 16px Caslon;order:3">Open full page {EXT}</span></div>
- <div class="out"><svg width="46" height="12"><path d="M2 6H44" stroke="#2B2420" stroke-width="2.5" stroke-dasharray="8 5" stroke-linecap="round"/></svg><span><b>Mule spinning</b> <span class="n" style="font-size:15px">likely c.1780–84</span></span></div>
- <div class="ital" style="font-size:15px;margin:0 0 4px 58px">source: Liverpool merchant house</div>
- <div class="out"><img src="png/icons/24/trend_up.png" width="20" style="margin:0 13px 0 2px"><span class="lnk">Cotton yarn: base supply +18%/dec</span>{EXT}</div>
+  <div><span class="caps">Cost</span><span class="n">{dec(L(148000))}</span></div>
+  <div><span class="caps">Workers</span><span class="n">24 hands</span><span class="sub">{dec(L(35))} a week each</span></div>
+  <div><span class="caps">Capacity</span><span class="n">400 lb yarn a week</span></div>
+  <div><span class="caps">Running cost</span><span class="n">{dec(L(1050))} a week</span></div>
+  <div><span class="caps">Profit a month</span><span class="n">£38–£61</span><span class="sub">last 12 months of prices</span></div>
+  <div><span class="caps">Payback</span><span class="n">2.5 years</span><span class="sub">range 2.0–3.2</span></div></div>
+ <div class="fh" style="margin-top:24px"><em>3</em>Needs</div>
+ <div class="need"><img src="png/icons/24/check.png" width="20"><span>Riverside plot</span></div>
+ <div class="need"><img src="../goods/png/64/raw_cotton.png" width="28"><span>Raw cotton, bought on the market</span></div>
+ <div class="need sav"><span style="width:20px;text-align:center;color:#8E2F3A">⊕</span><span><span class="gl">Own-supply saving</span>: <b class="n">£0.03 a lb</b>, 10% under market</span></div>
+ <div class="fh" style="margin-top:24px"><em>4</em>Outlook</div>
+ <div class="out"><svg width="40" height="12"><path d="M2 6H38" stroke="#2B2420" stroke-width="2.5" stroke-dasharray="8 5" stroke-linecap="round"/></svg><span><b>Mule spinning</b>, likely c.1780–84</span></div>
+ <div class="out"><img src="png/icons/24/trend_up.png" width="20" style="margin:0 10px 0 2px"><span class="lnk">Cotton yarn supply +18% a decade</span></div>
+ <div style="margin-top:18px;text-align:right"><span class="lnk" style="font-size:18px">Open full page</span> {EXT}</div>
 </div>'''
 
-    rows = (row('water_mill', 'Water mill', 'Powered by the Irwell; cheap to run', L(115000), 28, 52, '2.4 yr', '12', 'pf', 'Profitable', '#4F8A7B') +
-            row('spinning_mill', 'Spinning mill', 'Turns raw cotton into yarn', L(148000), 38, 61, '2.5 yr', '24', 'pf', 'Profitable', '#4F8A7B', True, folio) +
-            row('weaving_shed', 'Weaving shed', 'Turns yarn into cloth', L(126000), 9, 44, '4.0 yr', '18', 'mg', 'Marginal', '#D9A936') +
-            row('cutlers_workshop', "Cutlers' workshop", 'Knives and forks; skilled hands', L(84000), -6, 21, '9.3 yr', '8', 'mg', 'Marginal', '#D9A936') +
-            row('warehouse', 'Warehouse', 'Stores goods; pays only inside a chain', L(62000), -14, -3, 'none', '4', 'ls', 'Loss-making', '#B5432F') +
-            locked('steam_mill', 'Steam mill', 'Mill driven by a rotative engine, free of rivers', 'lock', 'Locked',
-                   '<img src="png/icons/24/lock.png" width="16"> Expected c.1785–90 &middot; needs rotative engine', '') +
-            locked('spinning_mill', 'Mule spinning upgrade', 'Finer yarn from the same mill', 'dash', 'Likely',
-                   '<img src="png/icons/24/lock.png" width="16"> Expected c.1780–84 &middot; needs Spinning mill', 'dashed'))
+    rows = (row('water_mill', 'Water mill', 'Powered by the Irwell; cheap to run', L(115000), 28, 52, '2.4 yr', 'pf', 'Profitable', '#4F8A7B') +
+            row('spinning_mill', 'Spinning mill', 'Turns raw cotton into yarn', L(148000), 38, 61, '2.5 yr', 'pf', 'Profitable', '#4F8A7B', True, folio) +
+            row('weaving_shed', 'Weaving shed', 'Turns yarn into cloth', L(126000), 9, 44, '4.0 yr', 'mg', 'Marginal', '#D9A936') +
+            row('cutlers_workshop', 'Cutlery works', 'Knives and forks', L(84000), -6, 21, '9.3 yr', 'mg', 'Marginal', '#D9A936') +
+            row('warehouse', 'Warehouse', 'Stores goods', L(62000), -14, -3, 'none', 'ls', 'Loss-making', '#B5432F') +
+            locked('steam_mill', 'Steam mill', 'lock', 'Locked', 'Expected c.1785–90<br>needs rotative engine', '') +
+            locked('spinning_mill', 'Mule spinning', 'dash', 'Likely', 'Expected c.1780–84<br>needs Spinning mill', 'dashed'))
 
     css = '''
-.brow{border-bottom:1px solid #C9B892;padding:10px 4px 10px 8px}
+.brow{border-bottom:1px solid #C9B892;padding:8px 6px 8px 10px;margin-bottom:12px;min-height:72px;box-sizing:border-box}
 .brow.open{background:#F7F1E3;box-shadow:inset 3px 0 #2F4F6F;border-bottom:1px solid #2B2420;border-top:1px solid #C9B892}
-.bhead{display:flex;gap:12px}.bi{width:64px;height:56px;object-fit:contain;flex:none;margin-top:2px}
-.bmain{flex:1;min-width:0}.bl1{display:flex;align-items:center;gap:10px}.bl1 b{font-size:20px;font-weight:700}
-.bd{font-size:16px;line-height:1.25;margin:0 0 6px}.figs{display:flex;gap:10px}
-.lline{font:500 15px Franklin;color:#5A4E44;display:flex;align-items:center;gap:8px;border:0;padding:4px 0 0}
-.lline.dashed{border-top:0}
+.bhead{display:flex;gap:14px;align-items:center;min-height:56px}.bi{width:48px;height:44px;object-fit:contain;flex:none}
+.bname{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.bname b{font-size:20px;font-weight:700;line-height:1.1}
+.vc{display:flex;align-items:center;gap:8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420}
+.vc i.s{display:block;flex:none}.pfi{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mgi{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420;margin:0 1px}
+.lsi{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
+.bd{font-size:17px;line-height:1.45;margin:4px 0 0 68px}.figs{display:flex;gap:8px}
+.lline{font:500 16px Franklin;color:#5A4E44;line-height:1.35;width:270px}
 .lockrow{background:repeating-linear-gradient(135deg,transparent 0 6px,#E2D5B8 6px 7px)}
-.folio{margin:10px 6px 2px 0;padding:2px 4px 0 2px;font-size:18px}
-.flow{display:flex;align-items:center;gap:6px;margin:6px 0 0;padding:4px 8px;border:1px solid #C9B892;background:#EFE6D2}
-.tok{display:flex;flex-direction:column;align-items:center;width:62px}.tok img{width:42px;height:42px}.tok .n{font-size:15px}
-.mill{display:flex;flex-direction:column;align-items:center;width:84px}.mill img{width:56px;height:46px;object-fit:contain}
-.ntab{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
-.ntab>div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #C9B892;height:30px;padding-top:4px}
-.ntab .n{font-size:17px}.ntab small{font:500 13px Franklin;color:#5A4E44}
-.need{display:flex;align-items:center;gap:8px;min-height:32px;font-size:18px}.need b{font-weight:700}
-.need.sav{align-items:flex-start;border-top:1px dashed #8C7E6E;padding-top:6px;margin-top:4px}
-.out{display:flex;align-items:center;gap:12px;min-height:30px;font-size:18px}
+.folio{margin:20px 4px 6px 4px;padding:32px;font-size:19px;line-height:1.45;background:#FBF7EC;border:1px solid #C9B892}
+.flow{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding:8px 8px;border:1px solid #C9B892;background:#EFE6D2}
+.tok{display:flex;flex-direction:column;align-items:center;width:70px}.tok img{width:42px;height:42px}.tok .n{font-size:16px}
+.mill{display:flex;flex-direction:column;align-items:center;width:92px}.mill img{width:56px;height:46px;object-fit:contain}
+.ntab{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:12px}
+.ntab>div{display:flex;flex-direction:column;border-bottom:1px solid #C9B892;padding-bottom:8px;min-height:62px}
+.ntab .n{font-size:19px}.ntab .sub{font:italic 400 16px Caslon;color:#5A4E44;line-height:1.3}
+.need{display:flex;align-items:center;gap:10px;min-height:36px;font-size:19px}.need b{font-weight:700}
+.need.sav{align-items:flex-start;border-top:1px dashed #8C7E6E;padding-top:10px;margin-top:8px}
+.out{display:flex;align-items:center;gap:12px;min-height:36px;font-size:19px}
 #scr{position:relative;flex:1;overflow:hidden;border-top:1px solid #5A4E44}
-#sbar{position:absolute;right:2px;width:8px;background:#EFE6D2}
+#scr{position:relative;flex:1;overflow:hidden;border-top:1px solid #5A4E44}
+#sbar{position:absolute;right:3px;width:12px;background:#E2D5B8;border:1px solid #8C7E6E}
 #sbar i{position:absolute;left:0;right:0;background:#8C7E6E;border-radius:4px;border:1px solid #5A4E44}
 '''
-    sheet = f'''<div class="box sheet" style="left:1336px;top:84px;width:560px;height:984px;display:flex;flex-direction:column">
+    sheet = f'''<div class="box sheet" style="left:1312px;top:84px;width:600px;height:984px;display:flex;flex-direction:column">
  <div style="padding:6px 8px 0"><div class="title" style="font-size:26px">Build on riverside-2</div>
  <div class="ital" style="margin:0 0 6px">Vacant plot &middot; Irwell bank &middot; 5 to build, 2 not yet available</div></div>
- <div id="scr"><div id="inner" style="padding:0 18px 0 0">{rows}</div><div id="sbar"><i></i></div></div>
+ <div id="scr"><div id="inner" style="padding:12px 26px 12px 8px">{rows}</div><div id="sbar"><i></i></div></div>
  <div style="padding:10px 8px 2px;border-top:1px solid #C9B892"><div class="btn pri" style="width:100%;justify-content:center;height:48px">Place Spinning mill &nbsp;{dec(L(148000))}</div></div></div>'''
     tip = '''<div class="box tip" id="tipb" style="width:380px"><div class="tt">Batch</div>
  <div style="margin-top:4px;line-height:1.35">One production run. A spinning mill turns <b>120 lb</b> of raw cotton into <b>100 lb</b> of yarn per batch, and manages <b>4 batches a week</b> at full staff.</div><div class="notch"></div></div>'''
@@ -203,7 +212,7 @@ document.fonts.ready.then(function(){{
  var max=inn.scrollHeight-sc.clientHeight; var s={scroll}; if(s>max)s=max; inn.style.marginTop=(-s)+'px';
  var bar=document.getElementById('sbar'); var th=Math.max(40,sc.clientHeight*sc.clientHeight/inn.scrollHeight);
  bar.style.top='6px'; bar.style.bottom='6px'; var i=bar.querySelector('i'); i.style.height=th+'px'; i.style.top=((bar.clientHeight-th)*(max?s/max:0))+'px';
- if(!document.getElementById('tipb'))return;var t=document.getElementById('tipb'),g=document.getElementById('gbatch'),r=g.getBoundingClientRect();t.style.left='930px';t.style.top=(r.top-24)+'px';var n=t.querySelector('.notch');n.style.right='-8px';n.style.top='20px';n.style.borderTop='1px solid #2B2420';n.style.borderRight='1px solid #2B2420';var ld=document.createElement('div');ld.style.cssText='position:absolute;border-top:2px dotted #2F4F6F;z-index:19;left:'+(930+t.offsetWidth+8)+'px;top:'+(r.top-24+27)+'px;width:'+(r.left-(930+t.offsetWidth+8)-2)+'px';document.body.appendChild(ld);
+ if(!document.getElementById('tipb'))return;var t=document.getElementById('tipb'),g=document.getElementById('gbatch'),r=g.getBoundingClientRect();t.style.left='900px';t.style.top=(r.top-24)+'px';var n=t.querySelector('.notch');n.style.right='-8px';n.style.top='20px';n.style.borderTop='1px solid #2B2420';n.style.borderRight='1px solid #2B2420';var ld=document.createElement('div');ld.style.cssText='position:absolute;border-top:2px dotted #2F4F6F;z-index:19;left:'+(900+t.offsetWidth+8)+'px;top:'+(r.top-24+27)+'px;width:'+(r.left-(900+t.offsetWidth+8)-2)+'px';document.body.appendChild(ld);
 }});</script>'''
     if scroll: tip = ''
     body = svg + topbar() + crumb + zoom + sheet + tip + (
@@ -217,7 +226,7 @@ document.fonts.ready.then(function(){{
 def commodity():
     rnd = random.Random(21)
     N = 123  # monthly points Mar 1761 .. Mar 1771 (inclusive)
-    W, H = 1040, 268; lx, rx, ty, by = 66, W - 24, 14, H - 34
+    W, H = 1040, 236; lx, rx, ty, by = 66, W - 24, 14, H - 34
     lo, hi = 3.0, 7.0
     ser = []; v = 6.2
     for t in range(N):
@@ -262,10 +271,9 @@ def commodity():
     gd = '<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 3L19 11L11 19L3 11Z" fill="#F7F1E3" stroke="#2B2420" stroke-width="1.6" stroke-dasharray="3.5 2.5" stroke-linejoin="round"/></svg>'
     gq = '<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="#F7F1E3" stroke="#2B2420" stroke-width="1.8" stroke-dasharray="1 3.6" stroke-linecap="round"/></svg>'
     trends = (trend('solid', gu, 'Water-frame mills spread', '+18%/dec', 'supply &middot; in effect since 1769 &middot; <span class="cf">Confirmed</span>', '') +
-              trend('solid', gu, 'Population growth', '+9%/dec', 'demand &middot; in effect &middot; <span class="cf">Confirmed</span>', '') +
               trend('dash', gd, 'Mule spinning', '+25%/dec', 'supply &middot; likely c.1780–84 &middot; source: Liverpool merchant house', '') +
               trend('dot', gq, 'Rotative steam drive', '+10%/dec?', 'supply &middot; rumour c.1785–90 &middot; source: coffee-house talk', '', True))
-    locked = '''<div class="tr hatch" style="border:1px dashed #8C7E6E;padding:10px 12px;gap:12px"><img src="png/icons/24/lock.png" width="26" style="opacity:.7">
+    locked = '''<div class="tr hatch" style="border:1px dashed #8C7E6E;padding:12px 14px;gap:14px;margin-bottom:0"><img src="png/icons/24/lock.png" width="26" style="opacity:.7">
  <div style="flex:1"><div style="font-size:18px;color:#5A4E44"><b>More trends unknown</b></div>
  <div style="font-size:16px;line-height:1.3;color:#2B2420">reveal with <span class="gl">London newspaper</span> subscription &middot; <b>+12 months lead</b> &middot; <span class="n" style="font-size:15px">£40/yr</span></div></div></div>'''
 
@@ -313,15 +321,15 @@ def commodity():
         btn = '' if owned else '<div class="btn" style="height:40px;font-size:17px;margin-left:auto">Subscribe</div>'
         return f'''<div class="is{" own" if owned else ""}"><img src="png/icons/48/{icon}.png" width="38"><div style="flex:1"><div style="display:flex;align-items:center;gap:10px"><b style="font-size:19px">{name}</b>{st}</div>
  <div style="font-size:16px;line-height:1.3"><span class="n" style="font-size:16px">Lead +{lead}</span> &middot; <span class="n" style="font-size:16px">{cost}</span> &middot; <span class="ital">{note}</span></div></div>{btn}</div>'''
-    srcs = (src('bank', 'Liverpool merchant house', True, '6 months', '£12/yr', 'reports demand shocks') +
-            src('newspaper', 'London newspaper', False, '12 months', '£40/yr', 'reveals trends early') +
-            src('politics', 'Member of Parliament', False, '18 months', '£120/yr', 'tariffs and duties'))
+    srcs = (src('bank', 'Liverpool merchant house', True, '6 months', '£12/yr', 'demand shocks') +
+            src('newspaper', 'London newspaper', False, '12 months', '£40/yr', 'trends early') +
+            src('politics', 'Your MP', False, '18 months', '£120/yr', 'tariffs'))
 
     css = '''
 body{background:#7A5434}
 #desk{position:absolute;inset:0;background:#7A5434}
 #desk:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,#6C4A2E 22px 23px)}
-.pg{position:absolute;left:36px;top:80px;width:1848px;height:972px;background:#EFE6D2;border:2px solid #2B2420;outline:5px solid #4A4440;padding:18px 32px 0}
+.pg{position:absolute;left:36px;top:76px;width:1848px;height:990px;background:#EFE6D2;border:2px solid #2B2420;outline:5px solid #4A4440;padding:18px 32px 0}
 .pg:after{content:"";position:absolute;inset:8px;border:1px solid #C9B892;pointer-events:none}
 h1{font:400 46px "CaslonDisplay",Caslon;letter-spacing:.02em;line-height:1}
 .hd{display:flex;align-items:center;gap:20px;height:64px}
@@ -330,12 +338,12 @@ h1{font:400 46px "CaslonDisplay",Caslon;letter-spacing:.02em;line-height:1}
 svg text.ax{font:500 14px Franklin;fill:#5A4E44}svg text.ev{font:italic 400 15px Caslon;fill:#2F4F6F}svg text.cur{font:500 17px Franklin;fill:#2B2420}
 svg text.gr{font:italic 400 20px Caslon;fill:#5A4E44}svg text.gr2{font:400 15px Caslon;fill:#5A4E44;font-style:italic}
 svg text.evl{font:700 17px Caslon;fill:#2B2420}svg text.evs{font:400 15px Caslon;fill:#5A4E44;font-style:italic}
-.tr{display:flex;align-items:center;gap:12px;padding:4px 8px 4px 12px;margin-bottom:4px;background:#F7F1E3;min-height:56px}
+.tr{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;margin-bottom:12px;background:#F7F1E3;min-height:68px}
 .tr .cf{font:500 12px Franklin;text-transform:uppercase;letter-spacing:.08em;color:#2B2420;font-style:normal}
 .tg{width:26px;display:flex;justify-content:center}
-.sc{display:flex;align-items:center;gap:14px;border:1px solid #C9B892;background:#F7F1E3;padding:8px 18px;flex:1;height:84px}
+.sc{display:flex;align-items:center;gap:14px;border:1px solid #C9B892;background:#F7F1E3;padding:10px 22px;flex:1;height:88px}
 .sc.hl{border:2px solid #2F4F6F}
-.is{display:flex;align-items:center;gap:16px;flex:1;border:1px solid #C9B892;background:#F7F1E3;padding:10px 16px;height:78px}
+.is{display:flex;align-items:center;gap:16px;flex:1;border:1px solid #C9B892;background:#F7F1E3;padding:12px 20px;height:84px}
 .is.own{border:1px solid #2B2420;outline:1px solid #C9B892;outline-offset:-5px}
 .sh{margin:0 0 6px}
 '''
@@ -351,18 +359,18 @@ svg text.evl{font:700 17px Caslon;fill:#2B2420}svg text.evs{font:400 15px Caslon
   <span class="k"><span class="ital">base demand</span><span class="n">395k lb/mo</span></span>
   <span class="k"><span class="ital">your share</span><span class="n">2.1%</span></span>
   <span class="ital" style="margin-left:auto;font-size:16px">A <span class="gl">base</span> moves only with the slow trends listed below.</span></div>
- <div style="display:flex;gap:36px;margin-top:14px">
+ <div style="display:flex;gap:36px;margin-top:20px">
   <div style="width:1040px"><div class="fh sh"><em>Price, ten years</em>monthly &middot; band shows P10–P90</div>
-   <div class="well" style="padding:0;width:1040px;height:284px;overflow:hidden">{chart}</div></div>
+   <div class="well" style="padding:0;width:1040px;height:252px;overflow:hidden">{chart}</div></div>
   <div style="flex:1"><div class="fh sh"><em>Secular trends</em>moving the base</div>{trends}{locked}</div></div>
- <div class="fh sh" style="margin-top:12px"><em>Outlook</em><span style="text-transform:none;letter-spacing:0;font:italic 400 15px Caslon">solid = confirmed &middot; dashed = likely &middot; dotted = rumour</span></div>
+ <div class="fh sh" style="margin-top:22px"><em>Outlook</em><span style="text-transform:none;letter-spacing:0;font:italic 400 15px Caslon">solid = confirmed &middot; dashed = likely &middot; dotted = rumour</span></div>
  <div class="well" style="padding:0;height:178px;overflow:hidden">{tl}</div>
- <div class="fh sh" style="margin-top:12px"><em>Supply chain</em>your capacity at each stage</div>
- <div style="display:flex;align-items:center;gap:6px">{chain}</div>
- <div class="fh sh" style="margin-top:12px"><em>Intelligence sources</em>what you pay to know earlier</div>
- <div style="display:flex;gap:16px">{srcs}</div>
+ <div class="fh sh" style="margin-top:22px"><em>Supply chain</em>your capacity at each stage</div>
+ <div style="display:flex;align-items:center;gap:12px">{chain}</div>
+ <div class="fh sh" style="margin-top:22px"><em>Intelligence sources</em>what you pay to know earlier</div>
+ <div style="display:flex;gap:20px">{srcs}</div>
 </div>
-<div class="mock" style="left:46px;top:1056px;z-index:5">Mock &mdash; placeholder numbers &mdash; not game data</div>'''
+<div class="mock" style="left:46px;top:1058px;z-index:5">Mock &mdash; placeholder numbers &mdash; not game data</div>'''
     css += '.loss{color:#9E3826}'
     return page('IR Guild v3 commodity mock', body, CSS3 + css)
 
@@ -377,11 +385,10 @@ def firm_works():
         ucol = '#4F8A7B' if util >= 70 else ('#D9A936' if util >= 50 else '#B5432F')
         return f'''<div class="wrow{" open" if expanded else ""}{" hov" if sel else ""}"><div class="wh"><img src="../buildings/png/128/{bid}.png" class="wi">
  <div style="flex:1;min-width:0"><div style="font-size:21px"><b>{name}</b> <span style="color:#5A4E44">&middot; {place}</span></div><div class="ital" style="font-size:16px">{desc}</div></div>
- <div class="c" style="width:170px"><span class="n {pc}" style="font-size:20px">{sign}{dec(abs(profit))}</span></div>
+ <div class="c" style="width:190px"><span class="n {pc}" style="font-size:20px">{sign}{dec(abs(profit))}</span></div>
  <div class="c" style="width:150px"><span class="n" style="font-size:19px">{util}%</span><div class="ub"><b style="width:{util}%;background:{ucol}"></b></div></div>
- <div class="c" style="width:90px"><span class="n" style="font-size:19px">{workers}</span></div>
- <div class="c" style="width:100px"><span class="n" style="font-size:19px">{stock} days</span></div>
- <div style="width:140px">{chip(kind, vtext)}</div>{CHEV_D if expanded else CHEV}</div>{folio}</div>'''
+ <div class="c" style="width:100px"><span class="n" style="font-size:19px">{stock}</span></div>
+ <div style="width:150px"><span class="vc"><i class="s {kind}i"></i>{vtext}</span></div>{CHEV_D if expanded else CHEV}</div>{folio}</div>'''
 
     pl = [('Sales', 88.20, 92.80, 96.40), ('Wages', -21.00, -21.00, -21.00), ('Pumping and upkeep', -38.50, -38.50, -38.50), ('Carriage to market', -24.10, -25.20, -26.40)]
     tot = [round(sum(r[i] for r in pl), 2) for i in (1, 2, 3)]
@@ -390,8 +397,8 @@ def firm_works():
         return f'<td class="n{" profit" if bold and v > 0 else ""}{" loss" if v < 0 and bold else ""}" style="{"font-weight:700;" if bold else ""}">{s}</td>'
     prow = ''.join(f'<tr><td>{r[0]}</td>{cell(r[1])}{cell(r[2])}{cell(r[3])}</tr>' for r in pl)
     prow += f'<tr class="tot"><td><b>Profit</b></td>{cell(tot[0], True)}{cell(tot[1], True)}{cell(tot[2], True)}</tr>'
-    folio = f'''<div class="wf"><div style="display:flex;gap:40px">
-  <div style="width:640px"><div class="fh"><em>Monthly accounts</em>last three months</div>
+    folio = f'''<div class="wf"><div style="display:flex;gap:56px">
+  <div style="width:600px"><div class="fh"><em>Monthly accounts</em>last three months</div>
    <table class="pl"><thead><tr><th></th><th>Dec 1770</th><th>Jan 1771</th><th>Feb 1771</th></tr></thead><tbody>{prow}</tbody></table></div>
   <div style="flex:1"><div class="fh"><em>This pit</em></div>
    <div class="need2"><span class="caps">Output</span><span class="n">210 t coal / month</span></div>
@@ -408,7 +415,7 @@ def firm_works():
  <div style="font-size:16px;line-height:1.35;margin:4px 0 8px">What you did not pay by taking raw cotton from your Liverpool warehouse instead of buying through a broker.</div>
  <table class="bd2"><tr><td>Broker's commission</td><td class="n">£31.40</td></tr><tr><td>Buy / sell spread</td><td class="n">£38.10</td></tr><tr><td>Carriage</td><td class="n">£14.70</td></tr>
  <tr class="t"><td><b>Total</b></td><td class="n"><b>£84.20</b></td></tr></table><div class="notch"></div></div>'''
-    chainpanel = f'''<div class="well" style="padding:14px 22px;width:100%;margin-bottom:18px"><div class="caps">Your chain</div>
+    chainpanel = f'''<div class="well" style="padding:14px 22px;width:100%;margin-bottom:28px"><div class="caps">Your chain</div>
   <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:17px"><img src="../buildings/png/128/warehouse.png" width="44" style="height:38px;object-fit:contain"><svg width="34" height="10"><path d="M1 5H33" stroke="#8E2F3A" stroke-width="2.5" stroke-linecap="round"/></svg><img src="../buildings/png/128/spinning_mill.png" width="44" style="height:38px;object-fit:contain"><svg width="34" height="10"><path d="M1 5H33" stroke="#8E2F3A" stroke-width="2.5" stroke-linecap="round"/></svg><img src="../buildings/png/128/weaving_shed.png" width="44" style="height:38px;object-fit:contain"></div>
   <div class="ital" style="font-size:16px;margin-top:6px">Drawn as a madder thread on the Britain map.</div></div>'''
     srcpanel_a = f'''<div class="well" style="padding:20px 22px 20px;width:100%"><div style="display:flex;align-items:center;gap:12px"><img src="../buildings/png/128/spinning_mill.png" width="56" style="height:46px;object-fit:contain"><div><div class="caps">Input sourcing &middot; row under the pointer</div><b style="font-size:21px">Spinning mill, Manchester</b></div></div>
@@ -429,25 +436,25 @@ h1{font:400 44px "CaslonDisplay",Caslon;letter-spacing:.02em;line-height:1}
 .wrow{border-bottom:1px solid #C9B892;background:#F7F1E3}
 .wrow.hov{background:#F2EAD6;box-shadow:inset 3px 0 #8C7E6E}
 .wrow.open{box-shadow:inset 3px 0 #2F4F6F;border-bottom:1px solid #2B2420;border-top:1px solid #C9B892}
-.wh{display:flex;align-items:center;gap:16px;height:90px;padding:0 16px 0 14px}
+.wh{display:flex;align-items:center;gap:24px;height:100px;padding:0 20px 0 18px}
 .wi{width:74px;height:62px;object-fit:contain}
 .c{text-align:right}.ub{height:7px;width:86px;margin:3px 0 0 auto;background:#E2D5B8;border:1px solid #8C7E6E}.ub b{display:block;height:100%}
-.cols{display:flex;align-items:center;gap:16px;height:36px;padding:0 16px 0 104px;background:#E2D5B8;border-bottom:2px solid #2B2420}
+.cols{display:flex;align-items:center;gap:24px;height:40px;padding:0 20px 0 116px;background:#E2D5B8;border-bottom:2px solid #2B2420}
 .cols .caps{text-align:right}
-.wf{padding:12px 28px 18px 104px;background:#F7F1E3}
+.wf{padding:26px 40px 28px 116px;background:#F7F1E3}
 table.pl{border-collapse:collapse;width:100%;font-size:18px}
-table.pl th{font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44;text-align:right;height:32px;border-bottom:1px solid #2B2420;padding:0 10px}
-table.pl td{height:36px;padding:0 10px;border-bottom:1px solid #C9B892}table.pl td.n{text-align:right;font-size:18px}
+table.pl th{font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44;text-align:right;height:30px;border-bottom:1px solid #2B2420;padding:0 10px}
+table.pl td{height:40px;padding:0 10px;border-bottom:1px solid #C9B892}table.pl td.n{text-align:right;font-size:18px}
 table.pl tr.tot td{border-top:2px solid #2B2420;border-bottom:0;background:#EFE6D2}
 .profit{color:#3A6A5D}.loss{color:#9E3826}
-.need2{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #C9B892;height:36px;padding-top:6px}.need2 .n{font-size:17px}
+.need2{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #C9B892;height:42px;padding-top:6px}.need2 .n{font-size:17px}
 .split{display:flex;height:22px;margin-top:8px;border:1px solid #2B2420}.split b{display:block;height:100%}
 .sw{display:inline-block;width:14px;height:14px;border:1px solid #2B2420;margin-right:7px;vertical-align:-1px}
 table.bd2{width:100%;border-collapse:collapse;font-size:17px}table.bd2 td{height:30px;border-bottom:1px solid #C9B892}table.bd2 td.n{text-align:right;font-size:17px}
 table.bd2 tr.t td{border-top:2px solid #2B2420;border-bottom:0}
 '''
-    cols = '''<div class="cols"><span class="caps" style="flex:1;text-align:left">Works</span><span class="caps" style="width:170px;white-space:nowrap">Profit last month</span><span class="caps" style="width:150px">Utilisation</span>
-<span class="caps" style="width:90px">Workers</span><span class="caps" style="width:100px">Stock</span><span class="caps" style="width:140px;text-align:left">Verdict</span><span style="width:16px"></span></div>'''
+    cols = '''<div class="cols"><span class="caps" style="flex:1;text-align:left">Works</span><span class="caps" style="width:190px;white-space:nowrap;text-align:right">Profit last month</span><span class="caps" style="width:150px;text-align:right">Utilisation</span>
+<span class="caps" style="width:100px;text-align:right">Stock days</span><span class="caps" style="width:150px;text-align:left">Verdict</span><span style="width:16px"></span></div>'''
     tabs = '<div class="tabs"><div class="tab act">Works</div><div class="tab">Routes</div><div class="tab">Accounts</div><div class="tab">Family</div></div>'
     js = '''<script>document.fonts.ready.then(function(){place('tips','gsav','below',0,0);});</script>'''
     body = f'''<div id="desk"></div>{topbar(date='Tue 12 March 1771')}
@@ -459,7 +466,7 @@ table.bd2 tr.t td{border-top:2px solid #2B2420;border-bottom:0}
  <div style="margin-top:14px">{tabs}<div class="pbody" style="border-top:1px solid #5A4E44;margin-top:0"></div></div>
  <div style="display:flex;gap:36px;margin-top:22px;align-items:flex-start">
   <div style="width:1190px;border:1px solid #5A4E44">{cols}{rows}
-   <div class="ital" style="padding:12px 16px;font-size:16px;background:#EFE6D2">Click a row to open it. Verdict follows the last three months' profit.</div></div>
+</div>
   <div style="flex:1">{srcpanel}</div></div>
 </div>
 {sav}<div class="mock" style="left:46px;top:1056px;z-index:5">Mock &mdash; placeholder numbers &mdash; not game data</div>{POSTPLACE}{js}'''

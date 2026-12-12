@@ -1,4 +1,10 @@
-# IR Guild — UI v3: "Row, then folio" (information design)
+# IR Guild — UI v3.1: "Row, then folio" (information design)
+
+> v3.1 (Cem: "still a smidge too dense"). Overrides below: **rows carry at most 3 figures** (the
+> 4th moves into the folio); row height 72 px (was ~56), 12 px between rows; folio padding 32,
+> 24 px between sections, body line height 1.45; descriptor line only on hover/selected rows;
+> verdict chip is icon + word only (no border box); sheet width 600 px. One idea per line in folios:
+> no inline parentheticals, ranges go on their own line under the figure.
 
 Owner: Graphics. Status: v3 (2026-12-12), written in response to Cem's playtest notes. It extends
 `ui-style-guide.md`: v2 §0 still governs sizes and money, and this file governs how information is
@@ -18,7 +24,7 @@ same three depths:
 
 | Depth | Trigger | Shows | Rule |
 |---|---|---|---|
-| **Row** | always | icon · name · **2–4 salient figures** · a verdict chip · chevron ▸ | The figures are fixed per list type (§4) so the player learns where to look. Every option is listed, including locked ones. |
+| **Row** | always | icon · name · **2–3 salient figures** · a verdict chip · chevron ▸ | The figures are fixed per list type (§4) so the player learns where to look. Every option is listed, including locked ones. |
 | **Folio** (inline expansion) | click the row or ▸ | The full detail in fixed sections: *What it does · Numbers · Needs · Outlook*. | Opens **in place**, pushing the rows below it down. Only one folio is open per list; opening another closes the first. Keyboard: ↑↓ to move, → to open, ← to close. |
 | **Ledger page** | "Open full page ↗" in the folio | A full-screen page with history charts and sortable tables | For deep dives only. The map screen never carries a full table. |
 
@@ -63,12 +69,12 @@ the sim's prices settle down.
 
 | List | Row figures (in order) | Verdict basis | Folio extras |
 |---|---|---|---|
-| City › **Build** | Cost · Profit/month (range) · Payback (years) · Workers | projected profit at today's prices | Per-batch flow strip, wage bill, plot fit, own-supply map, locked upgrades |
-| City › **Market** | Price · 12-month change · Your share of trade · Volatility band | price vs national mean | Base supply and demand volumes, your dent in %, link to commodity folio |
-| Firm › **Works** | Profit last month · Utilisation % · Workers · Stock days | last 3 months' profit | Monthly P&L, input sourcing split (own vs market), own-supply saving to date |
-| Firm › **Routes** | Goods/month · Carriage cost/ton · Margin per ton · Lag | margin after carriage | Shipments in transit, capacity used, alternative modes |
-| **Markets** (national) | Best buy city · Best sell city · Spread · Trend | spread after carriage | City-by-city table (this is the one place a grid appears) |
-| **Rivals** | Net worth · Works · Main trade · Trend | threat to your markets | Their works list (as far as your intelligence shows), their known contracts |
+| City › **Build** | Cost · Profit/month (range) · Payback (years) | projected profit at today's prices | Per-batch flow strip, wage bill, plot fit, own-supply map, locked upgrades |
+| City › **Market** | Price · 12-month change · Your share of trade | price vs national mean | Base supply and demand volumes, your dent in %, link to commodity folio |
+| Firm › **Works** | Profit last month · Utilisation % · Stock days | last 3 months' profit | Monthly P&L, input sourcing split (own vs market), own-supply saving to date |
+| Firm › **Routes** | Goods/month · Margin per ton · Lag | margin after carriage | Shipments in transit, capacity used, alternative modes |
+| **Markets** (national) | Best buy → best sell city · Spread · Trend | spread after carriage | City-by-city table (this is the one place a grid appears) |
+| **Rivals** | Net worth · Main trade · Trend | threat to your markets | Their works list (as far as your intelligence shows), their known contracts |
 
 ## 5. Commodity folio (new ledger page per good)
 
@@ -128,7 +134,7 @@ The Engine thread defines the actual mechanism. This spec only fixes how it is s
 
 ## 8. Acceptance (Graphics checks screenshots against these)
 
-1. Every list shows every option, including locked ones, at row depth with ≤4 figures.
+1. Every list shows every option, including locked ones, at row depth with ≤3 figures.
 2. Any row expands in place in ≤1 click and shows the four sections in order.
 3. Every jargon term in the UI has a glossary hover.
 4. Every profit projection is a range.
