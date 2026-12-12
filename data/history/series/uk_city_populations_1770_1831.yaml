@@ -1,0 +1,233 @@
+id: uk_city_populations_1770_1831
+title: Populations of five core British industrial and commercial cities (c. 1770, 1801-1831)
+unit_source: persons
+unit_normalised: count
+geography: London, Manchester, Birmingham, Liverpool, Sheffield
+breakdown:
+- london
+- manchester_salford
+- birmingham
+- liverpool
+- sheffield
+notes: 1801-1831 figures transcribed verbatim from the 1831 Official Parliamentary Census Comparative Account (HC 348, 1831).
+  1773 figures for Manchester+Salford and Liverpool are actual contemporary house-to-house enumerations reproduced in Aikin
+  (1795); 1770 figures for London, Birmingham, and Sheffield are standard pre-census historical estimates.
+observations:
+- year: 1770
+  breakdown: london
+  value: 750000
+  value_normalised: 750000
+  type: estimate
+  confidence: medium
+  source: 'E.A. Wrigley, "Urban Growth and Agricultural Change: England and the Continent in the Early Modern Period", Journal
+    of Interdisciplinary History 15(4), 1985, pp. 683-728; C.W. Chalklin, The Provincial Towns of Georgian England (1974)'
+  notes: Pre-census estimate for London Metropolis (~725,000-775,000 c. 1770; ~675,000 in 1750 rising to 864,845 enumerated
+    / ~959,000 Registrar-General area in 1801).
+- year: 1801
+  breakdown: london
+  value: 864845
+  value_normalised: 864845
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
+    1831 (HC 348, 1831), Summary Table, p. 10
+  notes: Official 1801 Census enumerated Metropolis (City within/without walls, Westminster, Southwark, Bills of Mortality,
+    adjacent parishes). Later Registrar-General wider 8-mile Metropolis boundary = ~959,000.
+- year: 1811
+  breakdown: london
+  value: 1009546
+  value_normalised: 1009546
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1811 Census enumerated Metropolis (+17% decadal growth).
+- year: 1821
+  breakdown: london
+  value: 1225694
+  value_normalised: 1225694
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1821 Census enumerated Metropolis (+21% decadal growth).
+- year: 1831
+  breakdown: london
+  value: 1474069
+  value_normalised: 1474069
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1831 Census enumerated Metropolis (684,441 males, 789,628 females; wider 8-mile radius with 1/25th allowance
+    = 1,776,556 in Rickman text, p. 9).
+- year: 1773
+  breakdown: manchester_salford
+  value: 27246
+  value_normalised: 27246
+  type: observed
+  confidence: high
+  source: John Aikin, A Description of the Country from Thirty to Forty Miles round Manchester (1795), Manchester enumeration
+    table (citing 1773 local house-to-house survey)
+  notes: 'Actual 1773 local enumeration: Manchester town 22,481 + Salford 4,765 = 27,246 inhabitants (entire sprawling Parish
+    of Manchester = 42,937).'
+- year: 1801
+  breakdown: manchester_salford
+  value: 94876
+  value_normalised: 94876
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), Summary Table, p. 10
+  notes: Official 1801 Census for Manchester, Salford, and Reform Bill Suburbs (Manchester Township alone = 70,409; Salford
+    = 13,611).
+- year: 1811
+  breakdown: manchester_salford
+  value: 115874
+  value_normalised: 115874
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1811 Census for Manchester, Salford, and Suburbs (+22%).
+- year: 1821
+  breakdown: manchester_salford
+  value: 161635
+  value_normalised: 161635
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1821 Census for Manchester, Salford, and Suburbs (+40%).
+- year: 1831
+  breakdown: manchester_salford
+  value: 237832
+  value_normalised: 237832
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1831 Census for Manchester, Salford, and Suburbs (+47%; Manchester Township alone = 142,026; entire Parish
+    of Manchester = 271,000).
+- year: 1770
+  breakdown: birmingham
+  value: 36000
+  value_normalised: 36000
+  type: estimate
+  confidence: medium
+  source: 'C.W. Chalklin, The Provincial Towns of Georgian England, 1740-1820 (London: Edward Arnold, 1974); William Hutton,
+    An History of Birmingham (1781)'
+  notes: Pre-census estimate (~34,000-38,000 c. 1770, rising from ~24,000 in 1750 to ~50,000 in 1781 per Hutton and 73,670
+    in 1801).
+- year: 1801
+  breakdown: birmingham
+  value: 73670
+  value_normalised: 73670
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), Summary Table, p. 10
+  notes: Official 1801 Census for Birmingham and Suburbs (Aston/Edgbaston fringes included in Reform Bill boundary).
+- year: 1811
+  breakdown: birmingham
+  value: 85753
+  value_normalised: 85753
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1811 Census for Birmingham and Suburbs (+16%).
+- year: 1821
+  breakdown: birmingham
+  value: 106721
+  value_normalised: 106721
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1821 Census for Birmingham and Suburbs (+24%).
+- year: 1831
+  breakdown: birmingham
+  value: 142251
+  value_normalised: 142251
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1831 Census for Birmingham and Suburbs (+33%; 69,415 males, 72,836 females).
+- year: 1773
+  breakdown: liverpool
+  value: 34407
+  value_normalised: 34407
+  type: observed
+  confidence: high
+  source: John Aikin, A Description of the Country from Thirty to Forty Miles round Manchester (1795), Liverpool section (citing
+    Jan 1773 house-to-house enumeration by Dr. Enfield)
+  notes: 'Actual 1773 local enumeration: 34,407 inhabitants in 5,928 inhabited houses (5.8 persons/house; rose to 55,732 in
+    Overseer Simmons 1790 count cited in Eden 1797 Vol. II).'
+- year: 1801
+  breakdown: liverpool
+  value: 79722
+  value_normalised: 79722
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), Summary Table, p. 10
+  notes: Official 1801 Census for Liverpool Borough with Toxteth Park (Liverpool Borough alone = 77,653; excludes migratory
+    merchant seamen).
+- year: 1811
+  breakdown: liverpool
+  value: 100240
+  value_normalised: 100240
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1811 Census for Liverpool with Toxteth Park (+26%).
+- year: 1821
+  breakdown: liverpool
+  value: 131801
+  value_normalised: 131801
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1821 Census for Liverpool with Toxteth Park (+31%).
+- year: 1831
+  breakdown: liverpool
+  value: 189244
+  value_normalised: 189244
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), p. 10
+  notes: Official 1831 Census for Liverpool with Toxteth Park (+44%; Liverpool Borough alone = 165,175).
+- year: 1770
+  breakdown: sheffield
+  value: 26000
+  value_normalised: 26000
+  type: estimate
+  confidence: medium
+  source: C.W. Chalklin, The Provincial Towns of Georgian England (1974); David Hey, A History of Sheffield (1998); Sir F.M.
+    Eden (1797), Vol. III (~35,000 in Sheffield township by 1796)
+  notes: Pre-census estimate for Sheffield Parish (~25,000-27,000 c. 1770; town proper ~18,000-20,000, rising to 45,755 parish
+    total in 1801).
+- year: 1801
+  breakdown: sheffield
+  value: 45755
+  value_normalised: 45755
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), Yorkshire West Riding,
+    Sheffield Parish
+  notes: 'Exact sum of 6 Sheffield Parish townships in 1801 Census: Sheffield 31,314 + Ecclesall-Bierlow 5,362 + Brightside-Bierlow
+    4,030 + Attercliffe/Darnall 2,281 + Nether Hallam 1,974 + Upper Hallam 794 = 45,755.'
+- year: 1811
+  breakdown: sheffield
+  value: 53231
+  value_normalised: 53231
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), Sheffield Parish
+  notes: 'Exact sum of 6 Sheffield Parish townships in 1811 Census: 35,840 + 6,569 + 4,899 + 2,673 + 2,384 + 866 = 53,231.'
+- year: 1821
+  breakdown: sheffield
+  value: 65275
+  value_normalised: 65275
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), Sheffield Parish
+  notes: 'Exact sum of 6 Sheffield Parish townships in 1821 Census: 42,157 + 9,113 + 6,615 + 3,172 + 3,200 + 1,018 = 65,275.'
+- year: 1831
+  breakdown: sheffield
+  value: 91692
+  value_normalised: 91692
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain (HC 348, 1831), Sheffield Parish
+  notes: Official 1831 Census printed Sheffield Parish total = 91,692 (59,011 + 14,279 + 8,968 + 3,741 + 4,658 + 1,035).

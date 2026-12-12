@@ -1,0 +1,381 @@
+id: uk_wool_hops_bread_prices_1770_1800
+title: British wool (Spanish Leonesa), Kent hops, and London wheaten bread prices (1770-1800)
+unit_source: d/lb
+unit_normalised: d/kg
+geography: London / Great Britain
+breakdown:
+- wool_spanish_leonesa
+- hops_kent_yearlings
+- bread_london_wheaten
+notes: Spanish Leonesa wool and Kent Yearling hops 1782-1800 transcribed from original scans of Tooke (1838) Vol. II pp. 404
+  & 420; London Assize quartern loaf bread benchmarks (4 lb 5.5 oz converted to d/lb and d/kg) from Mitchell (1988), Beveridge
+  (1939), and Petersen (1995).
+observations:
+- year: 1782
+  breakdown: wool_spanish_leonesa
+  value: 39.75
+  value_normalised: 87.63
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 0d-3s 6d; 3s 1d-3s 8d. Domestic
+    English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1783
+  breakdown: wool_spanish_leonesa
+  value: 42.75
+  value_normalised: 94.25
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 3d-3s 7d; 3s 7d-3s 10d. Domestic
+    English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1784
+  breakdown: wool_spanish_leonesa
+  value: 42.0
+  value_normalised: 92.59
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 8d-3s 9d; 3s 0d-3s 7d. Domestic
+    English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1785
+  breakdown: wool_spanish_leonesa
+  value: 41.25
+  value_normalised: 90.94
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 0d-3s 9d; 3s 2d-3s 10d. Domestic
+    English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1786
+  breakdown: wool_spanish_leonesa
+  value: 40.25
+  value_normalised: 88.74
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 1d-3s 10d; 2s 9d-3s 9d. Domestic
+    English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1787
+  breakdown: wool_spanish_leonesa
+  value: 39.5
+  value_normalised: 87.08
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 2s 9d-3s 10d. Domestic English
+    long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1788
+  breakdown: wool_spanish_leonesa
+  value: 43.0
+  value_normalised: 94.8
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 4d-3s 10d. Domestic English
+    long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1789
+  breakdown: wool_spanish_leonesa
+  value: 43.0
+  value_normalised: 94.8
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 4d-3s 10d. Domestic English
+    long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1790
+  breakdown: wool_spanish_leonesa
+  value: 42.5
+  value_normalised: 93.7
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 3d-3s 10d. Domestic English
+    long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1791
+  breakdown: wool_spanish_leonesa
+  value: 45.25
+  value_normalised: 99.76
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 6d-3s 9d; 3s 11d. Domestic
+    English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1792
+  breakdown: wool_spanish_leonesa
+  value: 53.25
+  value_normalised: 117.4
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 4s 6d-4s 10d; 3s 7d-4s 10d.
+    Domestic English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1793
+  breakdown: wool_spanish_leonesa
+  value: 53.75
+  value_normalised: 118.5
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 4s 6d-4s 10d; 3s 9d-4s 10d.
+    Domestic English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1794
+  breakdown: wool_spanish_leonesa
+  value: 45.33
+  value_normalised: 99.94
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 8d-4s 0d; 3s 6d-3s 10d; 3s
+    8d-4s 0d. Domestic English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1795
+  breakdown: wool_spanish_leonesa
+  value: 45.0
+  value_normalised: 99.21
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 6d-4s 0d. Domestic English
+    long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1796
+  breakdown: wool_spanish_leonesa
+  value: 46.75
+  value_normalised: 103.07
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 8d-4s 3d; 3s 8d-4s 0d. Domestic
+    English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1797
+  breakdown: wool_spanish_leonesa
+  value: 49.0
+  value_normalised: 108.03
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 10d-4s 4d. Domestic English
+    long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1798
+  breakdown: wool_spanish_leonesa
+  value: 49.0
+  value_normalised: 108.03
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 3s 10d-4s 4d. Domestic English
+    long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1799
+  breakdown: wool_spanish_leonesa
+  value: 56.67
+  value_normalised: 124.94
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 4s 0d-4s 9d; 5s 0d-5s 1d; 4s
+    9d. Domestic English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1800
+  breakdown: wool_spanish_leonesa
+  value: 56.0
+  value_normalised: 123.46
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 ("Wool (Sheep's), Spanish Leonesa, Per lb.")
+  notes: 'Fine imported Spanish wool for superfine broadcloths (d/lb); verbatim Tooke ranges: 4s 0d-4s 9d; 4s 7d-5s 4d. Domestic
+    English long/short fleece wool traded far lower (~6-14d/lb in 1770-1800; Mitchell 1988).'
+- year: 1782
+  breakdown: hops_kent_yearlings
+  value: 8.71
+  value_normalised: 19.19
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 81.2 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 30s-90s; 70s-135s/cwt.'
+- year: 1783
+  breakdown: hops_kent_yearlings
+  value: 14.6
+  value_normalised: 32.18
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 136.2 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 120s-210s; 90s-125s/cwt.'
+- year: 1784
+  breakdown: hops_kent_yearlings
+  value: 10.21
+  value_normalised: 22.5
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 95.2 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 80s-126s; 70s-105s/cwt.'
+- year: 1785
+  breakdown: hops_kent_yearlings
+  value: 10.68
+  value_normalised: 23.54
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 99.7 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 80s-118s; 96s-120s; 76s-108s/cwt.'
+- year: 1786
+  breakdown: hops_kent_yearlings
+  value: 7.34
+  value_normalised: 16.18
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 68.5 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 70s-107s; 50s-68s; 40s-76s/cwt.'
+- year: 1787
+  breakdown: hops_kent_yearlings
+  value: 14.6
+  value_normalised: 32.18
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 136.2 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 80s-105s; 160s-200s/cwt.'
+- year: 1788
+  breakdown: hops_kent_yearlings
+  value: 22.66
+  value_normalised: 49.96
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 211.5 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 189s-240s; 220s-340s; 120s-160s/cwt.'
+- year: 1789
+  breakdown: hops_kent_yearlings
+  value: 14.82
+  value_normalised: 32.68
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 138.3 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 110s-155s; 150s-170s; 115s-130s/cwt.'
+- year: 1790
+  breakdown: hops_kent_yearlings
+  value: 9.51
+  value_normalised: 20.96
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 88.8 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 95s-120s; 60s-80s/cwt.'
+- year: 1791
+  breakdown: hops_kent_yearlings
+  value: 11.25
+  value_normalised: 24.8
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 105.0 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 80s-120s; 105s-140s; 80s-105s/cwt.'
+- year: 1792
+  breakdown: hops_kent_yearlings
+  value: 8.14
+  value_normalised: 17.95
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 76.0 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 80s-105s; 50s-60s; 56s-105s/cwt.'
+- year: 1793
+  breakdown: hops_kent_yearlings
+  value: 15.32
+  value_normalised: 33.78
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 143.0 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 56s-112s; 140s-230s; 120s-200s/cwt.'
+- year: 1794
+  breakdown: hops_kent_yearlings
+  value: 15.59
+  value_normalised: 34.37
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 145.5 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 200s-252s; 50s-80s/cwt.'
+- year: 1795
+  breakdown: hops_kent_yearlings
+  value: 10.31
+  value_normalised: 22.74
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 96.2 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 70s-105s; 90s-120s/cwt.'
+- year: 1796
+  breakdown: hops_kent_yearlings
+  value: 8.57
+  value_normalised: 18.9
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 80.0 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 84s-105s; 56s-75s/cwt.'
+- year: 1797
+  breakdown: hops_kent_yearlings
+  value: 13.23
+  value_normalised: 29.17
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 123.5 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 94s-130s; 130s-175s; 100s-112s/cwt.'
+- year: 1798
+  breakdown: hops_kent_yearlings
+  value: 14.71
+  value_normalised: 32.42
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 137.2 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 90s-115s; 164s-180s/cwt.'
+- year: 1799
+  breakdown: hops_kent_yearlings
+  value: 29.54
+  value_normalised: 65.13
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 275.8 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 210s-215s; 300s-378s/cwt.'
+- year: 1800
+  breakdown: hops_kent_yearlings
+  value: 33.54
+  value_normalised: 73.93
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 ("Hops, Kent Yearlings, including Duty, Cwt.")
+  notes: 'Converted from 313.0 s/cwt (112 lb) to d/lb; verbatim Tooke ranges: 320s-353s; 235s-300s; 310s-360s/cwt.'
+- year: 1770
+  breakdown: bread_london_wheaten
+  value: 1.5
+  value_normalised: 3.3
+  type: estimate
+  confidence: medium
+  source: B.R. Mitchell, British Historical Statistics (1988), Prices tables; William Beveridge, Prices and Wages in England,
+    Vol. I (1939)
+  notes: London Assize wheaten quartern loaf (4 lb 5.5 oz) averaged ~6d-7d (~1.50 d/lb) in 1770.
+- year: 1780
+  breakdown: bread_london_wheaten
+  value: 1.61
+  value_normalised: 3.55
+  type: estimate
+  confidence: medium
+  source: B.R. Mitchell, British Historical Statistics (1988), Prices tables; William Beveridge, Prices and Wages in England,
+    Vol. I (1939)
+  notes: London Assize wheaten quartern loaf averaged ~6.5d-7.5d (~1.61 d/lb) in 1780.
+- year: 1790
+  breakdown: bread_london_wheaten
+  value: 1.73
+  value_normalised: 3.81
+  type: estimate
+  confidence: medium
+  source: B.R. Mitchell, British Historical Statistics (1988), Prices tables; Christian Petersen, Bread and the British Economy
+    (1995)
+  notes: London Assize wheaten quartern loaf averaged ~7d-8d (~1.73 d/lb) in 1790.
+- year: 1795
+  breakdown: bread_london_wheaten
+  value: 2.82
+  value_normalised: 6.22
+  type: estimate
+  confidence: medium
+  source: B.R. Mitchell, British Historical Statistics (1988), Prices tables; Christian Petersen, Bread and the British Economy
+    (1995)
+  notes: 1795 harvest crisis pushed London quartern loaf to ~12d-12.5d (~2.82 d/lb).
+- year: 1800
+  breakdown: bread_london_wheaten
+  value: 3.57
+  value_normalised: 7.87
+  type: estimate
+  confidence: medium
+  source: B.R. Mitchell, British Historical Statistics (1988), Prices tables; Christian Petersen, Bread and the British Economy
+    (1995)
+  notes: '1800 famine peak: London quartern loaf averaged ~15d-18d across year (peaking >22d in early 1801).'

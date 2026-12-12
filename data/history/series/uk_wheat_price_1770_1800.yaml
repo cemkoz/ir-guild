@@ -1,0 +1,257 @@
+id: uk_wheat_price_1770_1800
+title: England and Wales annual average wheat price per Winchester quarter (1770-1800)
+unit_source: s/quarter
+unit_normalised: d/quarter
+geography: England and Wales
+notes: Official Gazette annual average price per Winchester quarter (8 bushels, ~480 lb / 217.7 kg), transcribed verbatim
+  from Mann (1860) Table No. 2, p. 95. Calibrates Phase 1 game good grain (wheat). Notice wartime harvest crises of 1795-96
+  and 1799-1800.
+observations:
+- year: 1770
+  value: 41.3333
+  value_normalised: 496
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 41s/4d per Winchester quarter (~480 lb / 217.7 kg; 2.28 d/kg).
+- year: 1771
+  value: 47.1667
+  value_normalised: 566
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 47s/2d per Winchester quarter (~480 lb / 217.7 kg; 2.6 d/kg).
+- year: 1772
+  value: 50.6667
+  value_normalised: 608
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 50s/8d per Winchester quarter (~480 lb / 217.7 kg; 2.79 d/kg).
+- year: 1773
+  value: 51.0
+  value_normalised: 612
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 51s/0d per Winchester quarter (~480 lb / 217.7 kg; 2.81 d/kg).
+- year: 1774
+  value: 52.6667
+  value_normalised: 632
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 52s/8d per Winchester quarter (~480 lb / 217.7 kg; 2.9 d/kg).
+- year: 1775
+  value: 48.3333
+  value_normalised: 580
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 48s/4d per Winchester quarter (~480 lb / 217.7 kg; 2.66 d/kg).
+- year: 1776
+  value: 38.1667
+  value_normalised: 458
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 38s/2d per Winchester quarter (~480 lb / 217.7 kg; 2.1 d/kg).
+- year: 1777
+  value: 45.5
+  value_normalised: 546
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 45s/6d per Winchester quarter (~480 lb / 217.7 kg; 2.51 d/kg).
+- year: 1778
+  value: 42.0
+  value_normalised: 504
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 42s/0d per Winchester quarter (~480 lb / 217.7 kg; 2.31 d/kg).
+- year: 1779
+  value: 33.6667
+  value_normalised: 404
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 33s/8d per Winchester quarter (~480 lb / 217.7 kg; 1.86 d/kg).
+- year: 1780
+  value: 35.6667
+  value_normalised: 428
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 35s/8d per Winchester quarter (~480 lb / 217.7 kg; 1.97 d/kg).
+- year: 1781
+  value: 44.6667
+  value_normalised: 536
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 44s/8d per Winchester quarter (~480 lb / 217.7 kg; 2.46 d/kg).
+- year: 1782
+  value: 47.8333
+  value_normalised: 574
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 47s/10d per Winchester quarter (~480 lb / 217.7 kg; 2.64 d/kg).
+- year: 1783
+  value: 52.6667
+  value_normalised: 632
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 52s/8d per Winchester quarter (~480 lb / 217.7 kg; 2.9 d/kg).
+- year: 1784
+  value: 48.8333
+  value_normalised: 586
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 48s/10d per Winchester quarter (~480 lb / 217.7 kg; 2.69 d/kg).
+- year: 1785
+  value: 51.8333
+  value_normalised: 622
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 51s/10d per Winchester quarter (~480 lb / 217.7 kg; 2.86 d/kg).
+- year: 1786
+  value: 38.8333
+  value_normalised: 466
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 38s/10d per Winchester quarter (~480 lb / 217.7 kg; 2.14 d/kg).
+- year: 1787
+  value: 41.1667
+  value_normalised: 494
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 41s/2d per Winchester quarter (~480 lb / 217.7 kg; 2.27 d/kg).
+- year: 1788
+  value: 45.0
+  value_normalised: 540
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 45s/0d per Winchester quarter (~480 lb / 217.7 kg; 2.48 d/kg).
+- year: 1789
+  value: 51.1667
+  value_normalised: 614
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 51s/2d per Winchester quarter (~480 lb / 217.7 kg; 2.82 d/kg).
+- year: 1790
+  value: 53.1667
+  value_normalised: 638
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 53s/2d per Winchester quarter (~480 lb / 217.7 kg; 2.93 d/kg).
+- year: 1791
+  value: 47.1667
+  value_normalised: 566
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 47s/2d per Winchester quarter (~480 lb / 217.7 kg; 2.6 d/kg).
+- year: 1792
+  value: 41.75
+  value_normalised: 501
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 41s/9d per Winchester quarter (~480 lb / 217.7 kg; 2.3 d/kg).
+- year: 1793
+  value: 47.8333
+  value_normalised: 574
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 47s/10d per Winchester quarter (~480 lb / 217.7 kg; 2.64 d/kg).
+- year: 1794
+  value: 50.6667
+  value_normalised: 608
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 50s/8d per Winchester quarter (~480 lb / 217.7 kg; 2.79 d/kg).
+- year: 1795
+  value: 72.9167
+  value_normalised: 875
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 72s/11d per Winchester quarter (~480 lb / 217.7 kg; 4.02 d/kg).
+- year: 1796
+  value: 76.25
+  value_normalised: 915
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 76s/3d per Winchester quarter (~480 lb / 217.7 kg; 4.2 d/kg).
+- year: 1797
+  value: 52.1667
+  value_normalised: 626
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 52s/2d per Winchester quarter (~480 lb / 217.7 kg; 2.88 d/kg).
+- year: 1798
+  value: 50.3333
+  value_normalised: 604
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 50s/4d per Winchester quarter (~480 lb / 217.7 kg; 2.77 d/kg).
+- year: 1799
+  value: 66.9167
+  value_normalised: 803
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 66s/11d per Winchester quarter (~480 lb / 217.7 kg; 3.69 d/kg).
+- year: 1800
+  value: 110.4167
+  value_normalised: 1325
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95 (England
+    & Wales Gazette annual average wheat price per Winchester quarter)'
+  notes: Printed verbatim as 110s/5d per Winchester quarter (~480 lb / 217.7 kg; 6.09 d/kg).
