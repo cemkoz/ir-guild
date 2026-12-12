@@ -1,0 +1,544 @@
+id: liverpool_cotton_price_middling
+title: 'Liverpool raw cotton annual average price: American Upland / Middling (1815-1875)'
+unit_source: d/lb
+unit_normalised: d/kg
+geography: Liverpool, United Kingdom
+notes: 1815-1839 from Mann (1860) Table No. 2 (US Uplands); 1840-1875 from Ellison/Mitchell via Hanlon (2017) (Middling American
+  Upland). In 1840-1844 the two series agree exactly; in 1845-1851 Mann Uplands runs ~0.25d above Middling Upland due to grade
+  definition. For monthly Civil War prices (1860-1866), see liverpool_cotton_price_monthly_1860_1866.yaml.
+observations:
+- year: 1815
+  value: 21.5
+  value_normalised: 47.4
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1816
+  value: 18.25
+  value_normalised: 40.23
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1817
+  value: 20.125
+  value_normalised: 44.37
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1818
+  value: 20.0
+  value_normalised: 44.09
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1819
+  value: 13.5
+  value_normalised: 29.76
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1820
+  value: 11.5
+  value_normalised: 25.35
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1821
+  value: 9.5
+  value_normalised: 20.94
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1822
+  value: 8.25
+  value_normalised: 18.19
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1823
+  value: 8.25
+  value_normalised: 18.19
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1824
+  value: 8.5
+  value_normalised: 18.74
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1825
+  value: 11.625
+  value_normalised: 25.63
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1826
+  value: 6.75
+  value_normalised: 14.88
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1827
+  value: 6.5
+  value_normalised: 14.33
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1828
+  value: 6.375
+  value_normalised: 14.05
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1829
+  value: 5.75
+  value_normalised: 12.68
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1830
+  value: 6.125
+  value_normalised: 13.5
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1831
+  value: 6.0
+  value_normalised: 13.23
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1832
+  value: 6.625
+  value_normalised: 14.61
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1833
+  value: 8.5
+  value_normalised: 18.74
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1834
+  value: 8.625
+  value_normalised: 19.01
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1835
+  value: 10.25
+  value_normalised: 22.6
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1836
+  value: 9.875
+  value_normalised: 21.77
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1837
+  value: 7.0
+  value_normalised: 15.43
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1838
+  value: 7.0
+  value_normalised: 15.43
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1839
+  value: 7.875
+  value_normalised: 17.36
+  type: observed
+  confidence: high
+  source: 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, pp. 95-96'
+  notes: Annual average Liverpool price of United States Uplands cotton (d/lb).
+- year: 1840
+  value: 6.0
+  value_normalised: 13.23
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1841
+  value: 6.25
+  value_normalised: 13.78
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1842
+  value: 5.38
+  value_normalised: 11.86
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1843
+  value: 4.63
+  value_normalised: 10.21
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1844
+  value: 4.88
+  value_normalised: 10.76
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1845
+  value: 4.13
+  value_normalised: 9.11
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1846
+  value: 4.88
+  value_normalised: 10.76
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1847
+  value: 6.13
+  value_normalised: 13.51
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1848
+  value: 4.13
+  value_normalised: 9.11
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1849
+  value: 5.13
+  value_normalised: 11.31
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1850
+  value: 7.0
+  value_normalised: 15.43
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1851
+  value: 5.5
+  value_normalised: 12.13
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1852
+  value: 5.31
+  value_normalised: 11.71
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1853
+  value: 5.75
+  value_normalised: 12.68
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1854
+  value: 5.38
+  value_normalised: 11.86
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1855
+  value: 5.63
+  value_normalised: 12.41
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1856
+  value: 6.31
+  value_normalised: 13.91
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1857
+  value: 7.75
+  value_normalised: 17.09
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1858
+  value: 6.88
+  value_normalised: 15.17
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1859
+  value: 6.75
+  value_normalised: 14.88
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1860
+  value: 6.25
+  value_normalised: 13.78
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1861
+  value: 8.56
+  value_normalised: 18.87
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1862
+  value: 17.25
+  value_normalised: 38.03
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1863
+  value: 23.25
+  value_normalised: 51.26
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1864
+  value: 27.5
+  value_normalised: 60.63
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1865
+  value: 19.0
+  value_normalised: 41.89
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1866
+  value: 15.5
+  value_normalised: 34.17
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1867
+  value: 10.88
+  value_normalised: 23.99
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1868
+  value: 10.5
+  value_normalised: 23.15
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1869
+  value: 12.13
+  value_normalised: 26.74
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1870
+  value: 9.94
+  value_normalised: 21.91
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1871
+  value: 8.56
+  value_normalised: 18.87
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1872
+  value: 10.56
+  value_normalised: 23.28
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1873
+  value: 9.0
+  value_normalised: 19.84
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1874
+  value: 8.0
+  value_normalised: 17.64
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
+- year: 1875
+  value: 7.38
+  value_normalised: 16.27
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988) / Thomas Ellison, The Cotton Trade of Great Britain (1886),
+    digitized in W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies', Review of Economics and Statistics
+    99(1), 2017 (replication file figure_1.xlsx)
+  notes: Annual average Liverpool price of Middling American Upland cotton (d/lb). Cross-checked against The Economist 12-month
+    averages for 1852-1875 (agreement within ~0.1-0.25 d/lb).
