@@ -11,7 +11,7 @@ namespace IRGuild.Sim.Systems;
 /// </summary>
 internal static class AiSystem
 {
-    private const int ClosureAgeDays = 24 * Calendar.DaysPerMonth;
+    private const int ClosureAgeDays = 24 * GameClock.DaysPerMonth;
 
     public static void Run(GameData data, WorldState s)
     {
@@ -28,7 +28,7 @@ internal static class AiSystem
                 if (worst.b is null) break;
                 FirmActions.Demolish(data, s, f, worst.b);
             }
-            if ((Calendar.MonthIndex(s.Tick) + f.Index) % every != 0) continue;
+            if ((GameClock.MonthIndex(s.Tick) + f.Index) % every != 0) continue;
             // Always draw exactly one number per review so the AI stream doesn't depend on choices.
             uint pick = s.AiRng.NextUInt(3);
 

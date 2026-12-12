@@ -41,7 +41,7 @@ public class FirmTests
         Assert.DoesNotContain(snap.Buildings, b => b.Firm == P && b.Type == "iron_mine");
         Assert.Contains(snap.Events, e => e.Firm == P && e.Message.StartsWith("Cannot do that"));
         Assert.True(Player(sim).Investment == mill.BuildCostFarthings);
-        Assert.True(Player(sim).Cash < cash0 - mill.BuildCostFarthings + 1);
+        Assert.Equal(cash0 - mill.BuildCostFarthings + Player(sim).LastMonthProfit, Player(sim).Cash);
     }
 
     [Fact]

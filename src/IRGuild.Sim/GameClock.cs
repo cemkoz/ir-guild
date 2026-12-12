@@ -4,7 +4,7 @@ namespace IRGuild.Sim;
 /// The game clock (ADR-004). One tick is one day. A month is exactly four weeks (28 days), so production
 /// (weekly) and prices and accounts (monthly) line up; a year is 12 such months (336 days).
 /// </summary>
-public static class Calendar
+public static class GameClock
 {
     public const int DaysPerWeek = 7;
     public const int WeeksPerMonth = 4;

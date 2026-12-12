@@ -4,12 +4,12 @@ using IRGuild.Sim;
 using IRGuild.Sim.Data;
 
 // Headless runner for the IR Guild simulation.
-//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--start merchant|gentry|none] [--quiet]
+//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--start merchant|gentry|none] [--quiet]
 // Prints the final state hash on the last line as `hash=<sha256>` (CI compares these across OSes).
 
 static int Usage()
 {
-    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--start merchant|gentry|none] [--quiet]");
+    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--start merchant|gentry|none] [--quiet]");
     return 2;
 }
 
@@ -32,6 +32,7 @@ ulong seed = 42;
 int years = 100;
 string? dataDir = null;
 string? metricsPath = null;
+string? monthlyPath = null;
 bool quiet = false;
 string start = "merchant";
 for (int i = 1; i < args.Length; i++)
@@ -43,6 +44,7 @@ for (int i = 1; i < args.Length; i++)
         case "--years": years = int.Parse(Next(), CultureInfo.InvariantCulture); break;
         case "--data": dataDir = Next(); break;
         case "--metrics": metricsPath = Next(); break;
+        case "--monthly-metrics": monthlyPath = Next(); break;
         case "--quiet": quiet = true; break;
         case "--start": start = Next(); break;
         default: return Usage();
@@ -56,11 +58,20 @@ catch (GameDataException e) { Console.Error.WriteLine($"data error: {e.Message}"
 // The headless player is passive (no commands); "none" runs AI firms only.
 var sim = start == "none" ? new Simulation(data, seed, withPlayer: false) : new Simulation(data, seed, start);
 var csv = metricsPath is null ? null : new StringBuilder("year,city,good,price_farthings,stock\n");
+var monthly = monthlyPath is null ? null : new StringBuilder("month,city,good,price_farthings,stock\n");
 var wall = System.Diagnostics.Stopwatch.StartNew();
 
 for (int y = 0; y < years; y++)
 {
-    sim.RunTicks(Simulation.TicksPerYear);
+    for (int m = 0; m < GameClock.MonthsPerYear; m++)
+    {
+        sim.StepMonth();
+        if (monthly is null) continue;
+        var ms = sim.Snapshot();
+        foreach (var c in ms.Cities)
+            foreach (var mk in c.Markets.Where(mk => mk.HasMarket))
+                monthly.Append(CultureInfo.InvariantCulture, $"{y * 12 + m},{c.Id},{mk.Good},{mk.PriceFarthings},{mk.Stock}\n");
+    }
     var snap = sim.Snapshot();
     if (csv != null)
         foreach (var c in snap.Cities)
@@ -69,6 +80,7 @@ for (int y = 0; y < years; y++)
 }
 
 if (csv != null) File.WriteAllText(metricsPath!, csv.ToString());
+if (monthly != null) File.WriteAllText(monthlyPath!, monthly.ToString());
 
 var final = sim.Snapshot();
 if (!quiet)

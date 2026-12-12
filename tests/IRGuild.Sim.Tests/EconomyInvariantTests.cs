@@ -36,4 +36,31 @@ public class EconomyInvariantTests
         sim.RunTicks(3 * Simulation.TicksPerMonth);
         Assert.True(sim.Snapshot().ShipmentsInTransit > 0);
     }
+
+    [Fact]
+    public void PostedPrices_MoveSlowly_MonthToMonth()
+    {
+        // Cem's playtest (2026-12-12): prices were too volatile to judge investments. Deep markets + monthly
+        // partial adjustment should keep almost every monthly move under 10% once the economy has warmed up.
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        for (int m = 0; m < 12; m++) sim.StepMonth();
+        var prev = sim.Snapshot();
+        int moves = 0, big = 0;
+        for (int m = 0; m < 12 * 20; m++)
+        {
+            sim.StepMonth();
+            var now = sim.Snapshot();
+            for (int c = 0; c < now.Cities.Count; c++)
+                for (int g = 0; g < now.Cities[c].Markets.Count; g++)
+                {
+                    var a = prev.Cities[c].Markets[g];
+                    if (!a.HasMarket) continue;
+                    long p0 = a.PriceFarthings, p1 = now.Cities[c].Markets[g].PriceFarthings;
+                    moves++;
+                    if (p1 * 10 > p0 * 11 || p1 * 11 < p0 * 10) big++;
+                }
+            prev = now;
+        }
+        Assert.True(big * 50 <= moves, $"{big} of {moves} monthly price moves exceeded 10%");
+    }
 }

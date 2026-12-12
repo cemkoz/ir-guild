@@ -78,7 +78,10 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("minArbitrageMargin")] decimal MinArbitrageMargin,
     [property: JsonPropertyName("calibration")] string Calibration,
     [property: JsonPropertyName("backgroundCostMultiplier")] decimal BackgroundCostMultiplier = 1m,
-    [property: JsonPropertyName("bidAskSpread")] decimal BidAskSpread = 0m);
+    [property: JsonPropertyName("bidAskSpread")] decimal BidAskSpread = 0m,
+    [property: JsonPropertyName("marketDepthMultiplier")] long MarketDepthMultiplier = 1,
+    [property: JsonPropertyName("priceAdjustmentPerMonth")] decimal? PriceAdjustmentPerMonth = null,
+    [property: JsonPropertyName("marketFeeShare")] decimal MarketFeeShare = 0m);
 
 public sealed record BuildingTypeFile(
     [property: JsonPropertyName("id")] string Id,

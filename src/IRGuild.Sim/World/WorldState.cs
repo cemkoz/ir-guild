@@ -108,9 +108,9 @@ public sealed class WorldState
 
     public int Ix(int city, int good) => city * GoodCount + good;
 
-    public int Year(GameData data) => data.Economy.StartYear + (int)(Tick / Calendar.DaysPerYear);
-    public int Month => Calendar.MonthOfYear(Tick);
-    public int DayOfMonth => Calendar.DayOfMonth(Tick);
+    public int Year(GameData data) => data.Economy.StartYear + (int)(Tick / GameClock.DaysPerYear);
+    public int Month => GameClock.MonthOfYear(Tick);
+    public int DayOfMonth => GameClock.DayOfMonth(Tick);
 
     /// <summary>Population relative to 1770, used to scale capacities in Phase 0.</summary>
     public Fixed GrowthFactor(GameData data, int city) =>

@@ -13,8 +13,8 @@ namespace IRGuild.Sim;
 public sealed class Simulation
 {
     /// <summary>One tick is one day (ADR-004).</summary>
-    public const int TicksPerYear = Calendar.DaysPerYear;
-    public const int TicksPerMonth = Calendar.DaysPerMonth;
+    public const int TicksPerYear = GameClock.DaysPerYear;
+    public const int TicksPerMonth = GameClock.DaysPerMonth;
     public const string PlayerFirmId = Scenario.PlayerFirmId;
 
     private readonly List<(long seq, SimCommand cmd)> _pending = new();
@@ -58,7 +58,7 @@ public sealed class Simulation
         }
         foreach (var ai in scen.AiFirms.OrderBy(a => a.Id, StringComparer.Ordinal))
             AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, ai.Cash);
-        EconomySystems.Prices(data, State); // initial prices from initial stocks
+        EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
     }
 
     private Simulation(Simulation o)
@@ -124,20 +124,20 @@ public sealed class Simulation
     {
         long t = State.Tick;
         ApplyDueCommands();
-        if (Calendar.IsMonthStart(t) && State.Month == 0) EconomySystems.Annual(Data, State);
+        if (GameClock.IsMonthStart(t) && State.Month == 0) EconomySystems.Annual(Data, State);
         EconomySystems.Arrivals(Data, State);
-        if (Calendar.IsWeekStart(t))
+        if (GameClock.IsWeekStart(t))
         {
-            int week = Calendar.WeekOfMonth(t);
+            int week = GameClock.WeekOfMonth(t);
             EconomySystems.Endowments(Data, State, week);
             EconomySystems.Industries(Data, State, week);
             FirmSystems.Buildings(Data, State, week);
             FirmSystems.Routes(Data, State, week);
             EconomySystems.Trade(Data, State, week);
         }
-        EconomySystems.Households(Data, State, Calendar.DayOfMonth(t));
+        EconomySystems.Households(Data, State, GameClock.DayOfMonth(t));
         FirmSystems.DailySales(Data, State);
-        if (Calendar.IsMonthEnd(t))
+        if (GameClock.IsMonthEnd(t))
         {
             AiSystem.Run(Data, State);
             EconomySystems.Prices(Data, State);
@@ -149,7 +149,7 @@ public sealed class Simulation
     /// <summary>Advance to the start of the next month (a whole month when called at a month start).</summary>
     public void StepMonth()
     {
-        do Step(); while (!Calendar.IsMonthStart(State.Tick));
+        do Step(); while (!GameClock.IsMonthStart(State.Tick));
     }
 
     public void RunTicks(long ticks)

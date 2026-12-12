@@ -24,11 +24,11 @@ internal static class FirmSystems
             if (f.Bankrupt) continue;
             var type = data.BuildingTypes[b.Type];
             var r = data.Recipes[type.Recipe];
-            long wages = Calendar.Slice(type.WagesPerMonthFarthings * b.Level, week, Calendar.WeeksPerMonth);
+            long wages = GameClock.Slice(type.WagesPerMonthFarthings * b.Level, week, GameClock.WeeksPerMonth);
             f.Cash -= wages;
             f.WagesThisMonth += wages;
 
-            long cap = Calendar.Slice(type.BatchesPerMonth * b.Level, week, Calendar.WeeksPerMonth);
+            long cap = GameClock.Slice(type.BatchesPerMonth * b.Level, week, GameClock.WeeksPerMonth);
             long margin = Markets.BatchMargin(data, s, b.City, r);
             bool runs = !b.AutoSellOutputs || margin > 0;
 
@@ -68,7 +68,7 @@ internal static class FirmSystems
     /// </summary>
     public static void DailySales(GameData data, WorldState s)
     {
-        int daysLeft = Calendar.DaysPerWeek - Calendar.DayOfWeek(s.Tick);
+        int daysLeft = GameClock.DaysPerWeek - GameClock.DayOfWeek(s.Tick);
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
@@ -97,7 +97,7 @@ internal static class FirmSystems
         {
             var f = s.Firms[rt.Firm];
             if (f.Bankrupt) continue;
-            long perWeek = Calendar.Slice(rt.QuantityPerMonth, week, Calendar.WeeksPerMonth);
+            long perWeek = GameClock.Slice(rt.QuantityPerMonth, week, GameClock.WeeksPerMonth);
             var path = data.Paths[rt.From, rt.To];
             if (!path.Reachable) continue;
             int ixFrom = s.Ix(rt.From, rt.Good);
@@ -120,7 +120,7 @@ internal static class FirmSystems
             f.Cash -= carriage;
             f.CarriageThisMonth += carriage;
             rt.ShippedThisMonth += qty;
-            s.InTransit.Add(new Shipment(s.Tick + path.LagMonths * (long)Calendar.DaysPerMonth, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)
+            s.InTransit.Add(new Shipment(s.Tick + path.LagMonths * (long)GameClock.DaysPerMonth, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)
                 { FromCity = rt.From, DepartTick = s.Tick });
         }
     }

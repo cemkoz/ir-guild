@@ -111,6 +111,7 @@ public sealed class GameData
         }
 
         var citiesSorted = cityFiles.OrderBy(c => c.Id, StringComparer.Ordinal).ToList();
+        long depth = economy.MarketDepthMultiplier < 1 ? 1 : economy.MarketDepthMultiplier;
         RequireUnique(citiesSorted.Select(c => c.Id), "city");
         var cities = citiesSorted.Select((c, i) =>
         {
@@ -124,8 +125,9 @@ public sealed class GameData
             {
                 int g = G(m.Good);
                 if (m.TargetStock <= 0 || m.InitialStock < 0) throw new GameDataException($"City '{c.Id}' market '{m.Good}': bad stock.");
-                initial[g] = m.InitialStock;
-                target[g] = m.TargetStock;
+                // Market depth (ADR-004): stocks scale up so one firm's trade dents prices only slightly.
+                initial[g] = m.InitialStock * depth;
+                target[g] = m.TargetStock * depth;
                 hasMarket[g] = true;
             }
             var endow = c.Endowments.OrderBy(e => e.Good, StringComparer.Ordinal).Select(e => new Endowment(
@@ -180,7 +182,11 @@ public sealed class GameData
             Fixed.FromDecimal(economy.TraderShareOfStockPerMonth),
             Fixed.FromDecimal(economy.MinArbitrageMargin),
             Fixed.FromDecimal(economy.BackgroundCostMultiplier),
-            Fixed.FromDecimal(economy.BidAskSpread));
+            Fixed.FromDecimal(economy.BidAskSpread))
+        {
+            PriceAdjustmentPerMonth = economy.PriceAdjustmentPerMonth is decimal a ? Fixed.FromDecimal(a) : Fixed.One,
+            MarketFeeShare = Fixed.FromDecimal(economy.MarketFeeShare),
+        };
         if (eco.PriceFlexibility == Fixed.One || eco.PriceFlexibility <= Fixed.Zero)
             throw new GameDataException("economy: priceFlexibility must be > 0 and ≠ 1 (the trade-cost integral divides by 1 − η).");
         if (eco.PriceFloorFactor <= Fixed.Zero || eco.PriceCeilingFactor <= Fixed.One)
@@ -309,7 +315,13 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
 }
 public sealed record Link(int Index, int CityA, int CityB, string Mode, long CostFarthingsPerTonne, int LagMonths, long CapacityTonnesPerMonth);
 public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceFloorFactor, Fixed PriceCeilingFactor,
-    Fixed TraderShareOfStockPerMonth, Fixed MinArbitrageMargin, Fixed BackgroundCostMultiplier, Fixed BidAskSpread);
+    Fixed TraderShareOfStockPerMonth, Fixed MinArbitrageMargin, Fixed BackgroundCostMultiplier, Fixed BidAskSpread)
+{
+    /// <summary>Share of the gap to the stock-implied price that the posted price closes each month (1 = no smoothing).</summary>
+    public Fixed PriceAdjustmentPerMonth { get; init; } = Fixed.One;
+    /// <summary>Fee on every market purchase and sale by a firm (brokerage, search, carting), on top of the spread.</summary>
+    public Fixed MarketFeeShare { get; init; } = Fixed.Zero;
+}
 
 public sealed class GameDataException(string message) : Exception(message);
 
