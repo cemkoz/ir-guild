@@ -1,0 +1,102 @@
+- id: cotton_famine_causes
+  question: "Was the Lancashire Cotton Famine (1861-1865) primarily caused by the American Civil War raw-cotton blockade, or by prior 1858-1861 overproduction and glutted cloth markets?"
+  positions:
+    - view: "Blockade and raw-cotton supply shock primary cause: The collapse of US raw cotton imports (-98.8% from 1860 to 1862) and the quadrupling of Liverpool raw cotton prices (6.25d to 27.50d/lb annual avg) constituted an unprecedented physical and cost shock that forced mass mill stoppages, short-time working, and pauperism across Lancashire for over three years, far beyond any ordinary cyclical inventory adjustment."
+      proponents:
+        - "John Watts (1866)"
+        - "R. Arthur Arnold (1864)"
+        - "Sven Beckert (2014)"
+        - "W. Walker Hanlon (2015, 2017)"
+      sources:
+        - "John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), pp. 110-130, 227-229"
+        - "Sven Beckert, Empire of Cotton: A Global History (New York: Knopf, 2014), Ch. 9, pp. 242-273"
+        - "W. Walker Hanlon, 'Necessity Is the Mother of Invention: Input Supplies and Directed Technical Change', Econometrica 83(1), 2015, pp. 67-100"
+        - "W. Walker Hanlon, 'Temporary Shocks and Persistent Effects in Urban Economies: Evidence from British Cities after the U.S. Civil War', Review of Economics and Statistics 99(1), 2017, pp. 67-79"
+    - view: "Overproduction / glut thesis: Record 1858-1860 US harvests and a 60% expansion in UK power looms (1850-1861) created a massive surplus of ~294-300 million lb of unsold yarn and cloth in Britain, India, and China by early 1862. Mill stoppages in late 1861 and early 1862 reflected a severe commercial glut and collapsing profit margins rather than an immediate physical absence of raw cotton; the war actually enabled large manufacturers and shippers to liquidate surplus cloth inventories at inflated prices."
+      proponents:
+        - "Eugene A. Brady (1963)"
+        - "Thomas Ellison (1886) [partial precursor]"
+        - "W.O. Henderson (1934) [early phase]"
+      sources:
+        - "Eugene A. Brady, 'A Reconsideration of the Lancashire \"Cotton Famine\"', Agricultural History 37(3), July 1963, pp. 156-162"
+        - "Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, p. 76"
+        - "W.O. Henderson, The Lancashire Cotton Famine, 1861-1865 (Manchester University Press, 1934), Ch. I-II, pp. 1-34"
+    - view: "Two-phase / interaction synthesis: Overproduction and bloated yarn/cloth stocks (rising from 189.1m lb Jan 1860 to 293.8m lb Jan 1862) cushioned the initial 1861 shock and caused the first wave of voluntary short-time working in autumn 1861, but once finished-goods inventories liquidated by mid-to-late 1862, the physical shortage of American long-staple cotton, high input prices, and technical bottlenecks in retooling for short-staple Indian Surat drove the prolonged 1862-1865 distress."
+      proponents:
+        - "D.A. Farnie (1979)"
+        - "David G. Surdam (1998)"
+        - "W.O. Henderson (1934/1969)"
+      sources:
+        - "D.A. Farnie, The English Cotton Industry and the World Market, 1815-1896 (Oxford: Clarendon Press, 1979), Ch. 4, pp. 135-170"
+        - "David G. Surdam, 'King Cotton: Monarch or Pretender? The State of the Market for Raw Cotton on the Eve of the American Civil War', Economic History Review 51(1), Feb. 1998, pp. 113-132"
+        - "R. Arthur Arnold, The History of the Cotton Famine (1864), Ch. III, pp. 79-82"
+
+- id: lancashire_workers_civil_war_opinion
+  question: "Were Lancashire cotton operatives overwhelmingly pro-Union and anti-slavery during the Cotton Famine, or was there substantial working-class support for the Confederacy and mediation?"
+  positions:
+    - view: "Traditional pro-Union solidarity account: Despite severe hunger and unemployment, Lancashire cotton workers overwhelmingly backed the Union and abolition—exemplified by the 31 December 1862 Manchester Free Trade Hall address to Lincoln, union/radical rallies, and opposition to Southern slavery—helping deter Palmerston's government from recognizing the Confederacy."
+      proponents:
+        - "John Bright & Richard Cobden (contemporary)"
+        - "Karl Marx (1862)"
+        - "Royden Harrison (1965)"
+        - "Philip S. Foner (1981)"
+      sources:
+        - "Philip S. Foner, British Labor and the American Civil War (New York: Holmes & Meier, 1981), Ch. 2-4"
+        - "Royden Harrison, Before the Socialists: Studies in Labour and Politics, 1861-1881 (London: Routledge, 1965), Ch. 2"
+        - "Roy P. Basler (ed.), The Collected Works of Abraham Lincoln, Vol. VI (1953), pp. 63-65"
+    - view: "Revisionist pro-secession / economic-distress account: Drawing extensively on Lancashire local newspapers and town meetings (especially in Stalybridge, Ashton-under-Lyne, Oldham, Stockport, Blackburn, and Preston), Ellison argues that the traditional pro-Union narrative is a liberal myth; widespread resentment of the Union blockade, Northern tariffs (Morrill Tariff), and acute distress generated substantial working-class and regional support for Confederate independence and mediation."
+      proponents:
+        - "Mary Ellison (1972)"
+      sources:
+        - "Mary Ellison, Support for Secession: Lancashire and the American Civil War (Chicago: University of Chicago Press, 1972), Ch. 2-6, pp. 21-155"
+    - view: "Post-revisionist pluralist / contested-opinion synthesis: Neither simple pro-Union heroism nor pro-Confederate consensus captures Lancashire opinion. Working-class attitudes varied sharply by town, trade, religious denomination, and political tradition (radical/Chartist/Nonconformist vs Tory-populist), shifted substantially toward the Union after the Emancipation Proclamation (late 1862-1863) and tours by African American abolitionists, and generally prioritized rapid peace and neutrality over military intervention."
+      proponents:
+        - "R.J.M. Blackett (2001)"
+        - "Duncan Andrew Campbell (2003)"
+        - "Hugh Dubrulle (2018)"
+      sources:
+        - "R.J.M. Blackett, Divided Hearts: Britain and the American Civil War (Baton Rouge: Louisiana State University Press, 2001), Ch. 5-6"
+        - "Duncan Andrew Campbell, English Public Opinion and the American Civil War (Woodbridge: Boydell Press, 2003), Ch. 6, pp. 180-220"
+        - "Hugh Dubrulle, Ambivalent Nation: How Britain Imagined the American Civil War (Baton Rouge: Louisiana State University Press, 2018)"
+
+- id: king_cotton_embargo_vs_blockade
+  question: "Was the 1861-1862 collapse in Southern raw cotton exports to Britain caused primarily by the Confederate informal embargo ('King Cotton' diplomacy) or by the Union naval blockade?"
+  positions:
+    - view: "Confederate self-embargo decisive in 1861-1862: During the first year of the war the Union Navy lacked ships to seal 3,500 miles of coastline effectively; it was primarily the South's voluntary embargo by planters, factors, and local committees—withholding the 1861 crop to coerce European recognition—that prevented cotton from reaching Liverpool before the blockade tightened in 1862-1863."
+      proponents:
+        - "Frank Lawrence Owsley (1931)"
+        - "David G. Surdam (1998, 2001)"
+      sources:
+        - "Frank Lawrence Owsley, King Cotton Diplomacy (Chicago: University of Chicago Press, 1931), Ch. I-III"
+        - "David G. Surdam, Northern Naval Superiority and the Economics of the American Civil War (Columbia: University of South Carolina Press, 2001), Ch. 2-3"
+    - view: "Union naval blockade and wartime disruption decisive: While the informal embargo slowed shipments in summer-autumn 1861, the blockade rapidly escalated insurance rates, deterred large neutral bulk carriers, forced trade into small high-cost blockade-runners via Nassau/Bermuda/Matamoros, and permanently severed direct bulk transatlantic cotton transport from 1862 to 1865."
+      proponents:
+        - "Stanley Lebergott (1981)"
+        - "Sven Beckert (2014)"
+        - "Stephen R. Wise (1988)"
+      sources:
+        - "Stanley Lebergott, 'Through the Blockade: The Profitability and Extent of Cotton Smuggling, 1861-1865', Journal of Economic History 41(4), Dec. 1981, pp. 867-888"
+        - "Stephen R. Wise, Lifeline of the Confederacy: Blockade Running during the Civil War (Columbia: University of South Carolina Press, 1988)"
+        - "Sven Beckert, Empire of Cotton (2014), Ch. 9, pp. 244-252"
+
+- id: british_non_intervention_1862
+  question: "Why did Lord Palmerston's Cabinet decline to recognize the Confederacy or intervene diplomatically in autumn 1862 despite Lancashire distress?"
+  positions:
+    - view: "Strategic realism and national interest: Palmerston, Russell (after Antietam), and decisive Cabinet opponent Sir George Cornewall Lewis concluded that mediation or recognition would provoke war with the United States, exposing undefended Canada, British merchant shipping, and vital Northern wheat imports, while undermining Britain's long-term legal interest in strong naval blockades. Cotton shortages were also offset by war-boom gains in British shipping, woollens, linens, and munitions."
+      proponents:
+        - "Ephraim Douglass Adams (1925)"
+        - "Howard Jones (1992, 2010)"
+        - "Duncan Andrew Campbell (2003)"
+      sources:
+        - "Howard Jones, Union in Peril: The Crisis over British Intervention in the Civil War (Chapel Hill: University of North Carolina Press, 1992), Ch. 8-9"
+        - "Ephraim Douglass Adams, Great Britain and the American Civil War (1925), Vol. II, Ch. X-XII"
+        - "Duncan Andrew Campbell, English Public Opinion and the American Civil War (2003), Ch. 4-5"
+    - view: "Anti-slavery political constraint and Emancipation: Although strategic calculations mattered, Britain's deeply entrenched post-1833 abolitionist identity made open alliance with a slaveholding republic politically toxic once Lincoln's Emancipation Proclamation (Sept 1862 / Jan 1863) placed abolition at the centre of the Union cause, mobilizing radical MPs (Bright, Cobden, Forster), Nonconformists, and large segments of working-class opinion."
+      proponents:
+        - "R.J.M. Blackett (2001)"
+        - "Philip S. Foner (1981)"
+        - "Amanda Foreman (2010)"
+      sources:
+        - "R.J.M. Blackett, Divided Hearts: Britain and the American Civil War (2001), Ch. 4-5"
+        - "Philip S. Foner, British Labor and the American Civil War (1981), Ch. 3-4"
+        - "Amanda Foreman, A World on Fire: Britain's Crucial Role in the American Civil War (New York: Random House, 2010)"

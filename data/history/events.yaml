@@ -1,0 +1,261 @@
+- id: cotton_supply_association_1857
+  name: "Founding of the Cotton Supply Association (Manchester)"
+  start: "1857-04"
+  end: "1872"
+  category: economic
+  effects_observed:
+    - series: raw_cotton_imports_by_origin
+      change: "India imports rose +148.1% (204.1m lb in 1860 to 506.5m lb in 1864; 615.3m lb in 1866); Egypt imports rose +302.3% (44.0m lb in 1860 to 176.8m lb in 1865)"
+      by: 1865
+      source: "UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51; Isaac Watts, The Cotton Supply Association: Its Origin and Progress (Manchester, 1871)"
+  precursors:
+    - "1846-1847 American crop shortfall and Lancashire price spike (+31% in 1847)"
+    - "John Bright's 1848 House of Commons Select Committee on the Growth of Cotton in India"
+    - "1850s structural concern that European spindle growth (+150%, 1840-1860) outpaced US slave-grown crop growth (+100%) (John Watts, 1866, p. 403)"
+  british_policy_options_debated:
+    - "state-funded Indian railways, roads, piers, and irrigation for cotton districts"
+    - "reform of Indian land tenure and contract law (waste-lands proposals of Lords Stanley and Canning vs Sir Charles Wood's laissez-faire restraint)"
+    - "abolition of Indian import duties on Lancashire cotton goods"
+    - "consular seed distribution and experimental cultivation in Egypt, Turkey, West Africa, and Brazil"
+  sources:
+    - "Isaac Watts, The Cotton Supply Association: Its Origin and Progress (Manchester: Tubbs & Brook, 1871), pp. 1-25, 119-136"
+    - "John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), Ch. XXII-XXIV, pp. 402-459"
+    - "D.A. Farnie, The English Cotton Industry and the World Market, 1815-1896 (Oxford: Clarendon Press, 1979), Ch. 4"
+    - "Sven Beckert, Empire of Cotton: A Global History (New York: Knopf, 2014), Ch. 9"
+
+- id: us_secession_crisis_1860_1861
+  name: "American Secession Crisis and Outbreak of the U.S. Civil War"
+  start: "1860-12-20"
+  end: "1861-04-14"
+  category: war
+  effects_observed:
+    - series: liverpool_cotton_price_monthly_1860_1866
+      change: "Middling Upland rose +17.9% from 6.25d/lb (Oct 1860) to 7.375d/lb (Apr 1861), then surged to 11.75d/lb by Dec 1861 (+88.0%)"
+      by: 1861
+      source: "The Economist Liverpool quotations via W. Walker Hanlon, Econometrica 83(1), 2015 (economist_price_data.csv)"
+    - series: raw_cotton_imports_by_origin
+      change: "UK imports from the USA fell -26.6% in 1861 (1,115.9m lb in 1860 to 819.5m lb in 1861) as late-1861 shipments ceased"
+      by: 1861
+      source: "UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51"
+  precursors:
+    - "Kansas-Nebraska Act (May 1854) and 'Bleeding Kansas' sectional violence (1854-1859)"
+    - "Dred Scott v. Sandford Supreme Court decision (6 March 1857)"
+    - "Senator James Henry Hammond's 'Cotton is King' speech in the U.S. Senate (4 March 1858)"
+    - "John Brown's raid on Harpers Ferry (16-18 October 1859)"
+    - "Election of Abraham Lincoln as U.S. President (6 November 1860)"
+    - "South Carolina Ordinance of Secession (20 December 1860); formation of Confederate States at Montgomery (February 1861); bombardment of Fort Sumter (12-14 April 1861)"
+  british_policy_options_debated:
+    - "Proclamation of British Neutrality granting Confederates belligerent rights (issued 13 May 1861)"
+    - "diplomatic recognition of the Confederacy"
+    - "strict non-intervention"
+  sources:
+    - "Ephraim Douglass Adams, Great Britain and the American Civil War, 2 vols. (London: Longmans, Green & Co., 1925), Vol. I, Ch. I-III"
+    - "Howard Jones, Blue & Gray Diplomacy: A History of Union and Confederate Foreign Relations (Chapel Hill: University of North Carolina Press, 2010), Ch. 1-2"
+    - "John Watts, The Facts of the Cotton Famine (1866), Ch. VII, pp. 102-119"
+
+- id: union_blockade_1861
+  name: "Union Naval Blockade of Confederate Ports"
+  start: "1861-04-19"
+  end: "1865-05"
+  category: war
+  effects_observed:
+    - series: raw_cotton_imports_by_origin
+      change: "Direct UK raw cotton imports from USA fell -98.8% (1,115.9m lb in 1860 to 13.5m lb in 1862) and -99.4% (to 6.4m lb in 1863); total UK imports fell -62.3% (1,390.9m lb in 1860 to 524.0m lb in 1862)"
+      by: 1862
+      source: "UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51"
+    - series: liverpool_cotton_price_middling
+      change: "+176.0% by 1862 (6.25d to 17.25d/lb annual avg) and +340.0% by 1864 (to 27.50d/lb; monthly peak 31.25d/lb in July-Aug 1864)"
+      by: 1864
+      source: "Mitchell (1988) / Ellison (1886) via Hanlon (2017) figure_1.xlsx; The Economist via Hanlon (2015) economist_price_data.csv"
+    - series: uk_cotton_exports_piece_goods_volume
+      change: "-39.4% by 1862 (2,776.2m yds in 1860 to 1,681.4m yds in 1862)"
+      by: 1862
+      source: "UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13/19, Exports Quantities table"
+    - series: lancashire_cotton_employment_1860_1866
+      change: "247,230 cotton operatives wholly unemployed and 165,600 on short time by Nov-Dec 1862 (out of 533,950 monitored)"
+      by: 1862
+      source: "John Watts, The Facts of the Cotton Famine (1866), p. 227; W.O. Henderson, The Lancashire Cotton Famine 1861-1865 (1934)"
+  precursors:
+    - "Bombardment of Fort Sumter (12-14 April 1861)"
+    - "President Lincoln's Blockade Proclamations (19 April 1861 for SC-TX; extended 27 April 1861 to VA and NC)"
+    - "Declaration of Paris (1856) international law standard requiring blockades to be 'effective' rather than paper blockades"
+  british_policy_options_debated:
+    - "challenge blockade legality under the 1856 Declaration of Paris as an ineffective 'paper blockade'"
+    - "respect blockade to preserve Britain's own long-term Royal Navy belligerent blockade precedent"
+    - "diplomatic mediation or joint Anglo-French intervention"
+    - "toleration of private British blockade-running via Nassau, Bermuda, Havana, and Matamoros"
+  sources:
+    - "David G. Surdam, Northern Naval Superiority and the Economics of the American Civil War (Columbia: University of South Carolina Press, 2001), Ch. 2-4"
+    - "W.O. Henderson, The Lancashire Cotton Famine, 1861-1865 (Manchester University Press, 1934), Ch. II-III"
+    - "Sven Beckert, Empire of Cotton (2014), Ch. 9, pp. 242-273"
+
+- id: king_cotton_embargo_diplomacy_1861
+  name: "Confederate 'King Cotton' Informal Embargo Diplomacy"
+  start: "1861-05"
+  end: "1862-06"
+  category: diplomatic
+  effects_observed:
+    - series: raw_cotton_imports_by_origin
+      change: "Reinforced early blockade disruption: UK imports from USA dropped from 819.5m lb (1861, mostly shipped before May) to 13.5m lb (1862), while UK imports via blockade-runner hubs rose sharply (British West Indies 1.05m lb in 1860 to 26.74m lb in 1864; Mexico 0 to 36.66m lb in 1865)"
+      by: 1862
+      source: "UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51"
+  precursors:
+    - "James Henry Hammond's 'Cotton is King' U.S. Senate speech (4 March 1858)"
+    - "Confederate diplomatic mission of William L. Yancey, Pierre A. Rost, and A. Dudley Mann to London and Paris (spring 1861)"
+    - "Cotton factors' and planters' conventions in New Orleans, Mobile, Savannah, and Charleston pledging to withhold the 1861 crop from coastal ports (summer-autumn 1861)"
+    - "Confederate military orders authorizing destruction/burning of exposed cotton to prevent capture (1862)"
+  british_policy_options_debated:
+    - "yield to cotton coercion and recognize the Confederacy"
+    - "reject economic coercion and accelerate imperial/global supply diversification (India, Egypt, Brazil)"
+  sources:
+    - "Frank Lawrence Owsley, King Cotton Diplomacy: Foreign Relations of the Confederate States of America (Chicago: University of Chicago Press, 1931; 2nd ed. 1959), Ch. I-III"
+    - "David G. Surdam, 'King Cotton: Monarch or Pretender? The State of the Market for Raw Cotton on the Eve of the American Civil War', Economic History Review 51(1), Feb. 1998, pp. 113-132"
+    - "Stanley Lebergott, 'Through the Blockade: The Profitability and Extent of Cotton Smuggling, 1861-1865', Journal of Economic History 41(4), Dec. 1981, pp. 867-888"
+
+- id: trent_affair_1861
+  name: "The Trent Affair"
+  start: "1861-11-08"
+  end: "1861-12-26"
+  category: diplomatic
+  effects_observed:
+    - series: liverpool_cotton_price_monthly_1860_1866
+      change: "Middling Upland jumped +19.5% during the crisis (9.875d/lb in Oct 1861 to 11.75d/lb in Dec 1861, then 13.0d/lb in Jan 1862) amid war fears"
+      by: 1862
+      source: "The Economist Liverpool quotations via Hanlon (2015) economist_price_data.csv"
+  precursors:
+    - "Confederate appointment of James M. Mason (to Britain) and John Slidell (to France) to replace the Yancey mission (autumn 1861)"
+    - "Mason and Slidell run the blockade from Charleston to Havana and board British mail steamer RMS Trent"
+    - "Captain Charles Wilkes (USS San Jacinto) intercepts RMS Trent in the Bahama Channel and seizes Mason and Slidell (8 November 1861)"
+  british_policy_options_debated:
+    - "issue an ultimatum demanding release and apology within 7 days, backed by dispatching 11,000+ British troops to Canada and halting saltpetre/arms exports to the US"
+    - "soften diplomatic wording (Prince Albert's final intervention, 1 December 1861) to give Lincoln and Seward a face-saving exit"
+    - "declare war on the United States and break the Southern blockade"
+  sources:
+    - "Gordon H. Warren, Fountain of Discontent: The Trent Affair and Freedom of the Seas (Boston: Northeastern University Press, 1981)"
+    - "Norman B. Ferris, The Trent Affair: A Diplomatic Crisis (Knoxville: University of Tennessee Press, 1977)"
+    - "Howard Jones, Blue & Gray Diplomacy (2010), Ch. 4, pp. 86-114"
+
+- id: union_relief_aid_and_relief_funds_1862
+  name: "Cotton Famine Relief Mobilisation: Mansion House Fund, Central Executive Committee, and Union Relief Aid Act (1862)"
+  start: "1862-04"
+  end: "1865-06"
+  category: law
+  effects_observed:
+    - series: lancashire_poor_relief_1860_1866
+      change: "Total persons relieved by Poor Law Guardians and Relief Committees surged from 47,537 (Nov 1861) to 129,774 (June 1862) and peaked at 485,434 (Dec 1862), before falling to 75,784 by May 1865"
+      by: 1862
+      source: "John Watts, The Facts of the Cotton Famine (1866), pp. 227-229"
+  precursors:
+    - "Severe local Poor Rate exhaustion in mono-industry cotton towns (Ashton-under-Lyne, Preston, Glossop, Blackburn, Stockport) by spring 1862"
+    - "Mansion House Relief Fund launched by the Lord Mayor of London (April-May 1862; raised ~£500,000+)"
+    - "Manchester Central Relief Committee formed (April-July 1862), reorganized into the Central Executive Relief Committee under Lord Derby with J.W. Maclure as Hon. Sec. (July-November 1862)"
+    - "Appointment of H.B. Farnall as Special Commissioner of the Poor Law Board for the Cotton Manufacturing Districts (May 1862)"
+    - "Passage of the Union Relief Aid Act, 25 & 26 Vict. c. 110 (7 August 1862; extended 1863-64), enabling rate-in-aid across unions and counties plus Poor Law borrowing"
+  british_policy_options_debated:
+    - "strict New Poor Law (1834) workhouse and labour-test principles vs non-pauperising charitable relief and sewing/adult schools"
+    - "local parish rating vs union-wide and county-wide rate-in-aid (Union Relief Aid Act 1862)"
+    - "national Exchequer grants vs voluntary national and colonial philanthropy (raising ~£1.9m+ across all funds)"
+  sources:
+    - "John Watts, The Facts of the Cotton Famine (1866), Ch. VIII-XV, pp. 120-265"
+    - "R. Arthur Arnold, The History of the Cotton Famine (London: Saunders, Otley & Co., 1864), Ch. IV-X"
+    - "W.O. Henderson, The Lancashire Cotton Famine, 1861-1865 (1934), Ch. IV-V"
+    - "UK Statutes, Union Relief Aid Act 1862 (25 & 26 Vict. c. 110), Royal Assent 7 August 1862"
+
+- id: emancipation_proclamation_and_cabinet_mediation_crisis_1862_1863
+  name: "Preliminary & Final Emancipation Proclamation and British Cabinet Rejection of Mediation"
+  start: "1862-09-22"
+  end: "1863-01-01"
+  category: diplomatic
+  effects_observed:
+    - series: liverpool_cotton_price_monthly_1860_1866
+      change: "Middling Upland briefly spiked to 26.5d/lb in Sept 1862 before easing to 23.0d/lb in Nov 1862 as mediation rumours shifted, then climbing toward 29.0d/lb by late 1863 once neutrality was settled"
+      by: 1863
+      source: "The Economist Liverpool quotations via Hanlon (2015) economist_price_data.csv"
+  precursors:
+    - "Confederate victories in Virginia (Second Bull Run, Aug 1862) and invasion of Maryland prompt Palmerston and Foreign Secretary Lord John Russell to draft an Anglo-French mediation proposal (Sept 1862)"
+    - "Battle of Antietam (17 September 1862) halts Lee's Maryland invasion"
+    - "Lincoln issues the Preliminary Emancipation Proclamation (22 September 1862), taking effect 1 January 1863"
+    - "Chancellor of the Exchequer W.E. Gladstone's Newcastle speech (7 October 1862) declaring Confederate leaders 'have made a nation'"
+    - "Secretary for War Sir George Cornewall Lewis's decisive Cabinet memorandum opposing mediation (17 October 1862); Cabinet rejects Napoleon III's joint mediation proposal (11-12 November 1862)"
+  british_policy_options_debated:
+    - "joint Anglo-French(-Russian) offer of mediation and armistice (proposed by Russell and Napoleon III)"
+    - "recognition of Confederate independence if mediation were refused by Washington"
+    - "strict neutrality due to strategic risk of Anglo-American war and growing anti-slavery moral framing after Emancipation"
+  sources:
+    - "Howard Jones, Union in Peril: The Crisis over British Intervention in the Civil War (Chapel Hill: University of North Carolina Press, 1992), Ch. 6-9"
+    - "Ephraim Douglass Adams, Great Britain and the American Civil War (1925), Vol. II, Ch. X-XII"
+    - "Duncan Andrew Campbell, English Public Opinion and the American Civil War (Woodbridge: Boydell Press, 2003), Ch. 4-5"
+    - "R.J.M. Blackett, Divided Hearts: Britain and the American Civil War (Baton Rouge: Louisiana State University Press, 2001), Ch. 4"
+
+- id: lancashire_workers_address_to_lincoln_1862_1863
+  name: "Manchester Working-Men's Address to President Lincoln and Lincoln's Reply"
+  start: "1862-12-31"
+  end: "1863-01-19"
+  category: social
+  effects_observed:
+    - series: lancashire_poor_relief_1860_1866
+      change: "Delivered at the exact apex of Lancashire destitution: 485,434 persons on relief and 247,230 operatives wholly unemployed in December 1862"
+      by: 1863
+      source: "John Watts, The Facts of the Cotton Famine (1866), p. 227"
+  precursors:
+    - "Issuance of the Preliminary Emancipation Proclamation (22 September 1862) and impending 1 January 1863 effective date"
+    - "Formation of the Union and Emancipation Society in Manchester (1862) alongside rival Southern Independence Associations"
+    - "Mass meeting of ~6,000 working men at the Free Trade Hall, Manchester (31 December 1862), chaired by Mayor Abel Heywood and addressed by radical/anti-slavery speakers"
+    - "President Abraham Lincoln's famous reply praising Lancashire operatives' 'sublime Christian heroism' (19 January 1863)"
+    - "Note: Revisionist historiography documents concurrent pro-Confederate and pro-mediation meetings in harder-hit cotton towns such as Stalybridge, Ashton-under-Lyne, Oldham, and Blackburn (see debates.yaml)"
+  british_policy_options_debated:
+    - "public mobilization against British recognition of the Confederacy on anti-slavery grounds"
+    - "competing Lancashire working-class and commercial petitions urging mediation or recognition to restore cotton supply"
+  sources:
+    - "Roy P. Basler (ed.), The Collected Works of Abraham Lincoln, Vol. VI (New Brunswick: Rutgers University Press, 1953), pp. 63-65"
+    - "Philip S. Foner, British Labor and the American Civil War (New York: Holmes & Meier, 1981), Ch. 3"
+    - "Mary Ellison, Support for Secession: Lancashire and the American Civil War (Chicago: University of Chicago Press, 1972), Ch. 3-5"
+    - "R.J.M. Blackett, Divided Hearts (2001), Ch. 5-6"
+
+- id: css_alabama_and_laird_rams_1862_1863
+  name: "Escape of CSS Alabama and Detention of the Laird Ironclad Rams"
+  start: "1862-07-29"
+  end: "1863-10-09"
+  category: diplomatic
+  effects_observed:
+    - series: raw_cotton_imports_by_origin
+      change: "Prevented Confederate ironclad break-out against the Union blockade; US direct cotton share remained <2% in 1863-1864 (6.4m lb and 14.2m lb) while Indian and Egyptian substitution consolidated"
+      by: 1864
+      source: "UK Board of Trade, Statistical Abstract for the United Kingdom, No. 22 (1860-1874), Table No. 20, pp. 50-51"
+  precursors:
+    - "Confederate naval agent James Dunwoody Bulloch contracts John Laird Sons & Co. (Birkenhead) and Liverpool shipping/financial house Fraser, Trenholm & Co. for commerce raiders and ironclad rams (1861-1862)"
+    - "Hull No. 290 (CSS Alabama) escapes Birkenhead on 'trial run' before Crown detention order arrives (29 July 1862), subsequently capturing/destroying ~65 Union merchant vessels"
+    - "Exchequer Court acquits Confederate gunboat Alexandra (June 1863), exposing loopholes in the British Foreign Enlistment Act of 1819"
+    - "Foreign Secretary Lord John Russell orders provisional detention of the two Laird ironclad rams (El Tousson / El Monassir) on 3 September 1863; U.S. Minister Charles Francis Adams delivers his 'this is war' note on 5 September 1863; formal seizure 9 October 1863 and purchase into Royal Navy as HMS Scorpion and HMS Wivern (1864)"
+    - "Post-war Treaty of Washington (1871) and Geneva Arbitration Tribunal (14 September 1872) awarding the United States $15.5 million (~£3.2 million) for Alabama Claims"
+  british_policy_options_debated:
+    - "strict literal enforcement of the 1819 Foreign Enlistment Act permitting unarmed hull exports by British shipyards"
+    - "executive detention and purchase of the Laird rams to avert Anglo-American war and protect future British maritime neutrality norms"
+  sources:
+    - "Frank J. Merli, Great Britain and the Confederate Navy, 1861-1865 (Bloomington: Indiana University Press, 1970), Ch. 4, 8-10"
+    - "Adrian Cook, The Alabama Claims: American Politics and Anglo-American Relations, 1865-1872 (Ithaca: Cornell University Press, 1975)"
+    - "Howard Jones, Blue & Gray Diplomacy (2010), Ch. 10, pp. 270-303"
+
+- id: public_works_manufacturing_districts_act_1863
+  name: "Public Works (Manufacturing Districts) Act 1863"
+  start: "1863-07-21"
+  end: "1866"
+  category: law
+  effects_observed:
+    - series: lancashire_cotton_employment_1860_1866
+      change: "Wholly unemployed operatives fell from 178,205 (July 1863) to 101,568 (July 1864) and 86,001 (May 1865); directly absorbed ~4,000-7,000 unemployed cotton operatives plus skilled labourers onto municipal infrastructure works"
+      by: 1865
+      source: "John Watts, The Facts of the Cotton Famine (1866), Ch. XVI, pp. 228-229, 286-295, and Appendix No. 2, pp. 468-472"
+  precursors:
+    - "Stalybridge, Ashton-under-Lyne, and Dukinfield bread/relief riots (March 1863) triggered by relief committees shifting from cash to ticket/voucher relief"
+    - "Civil engineer Robert Rawlinson's inspection report to the Poor Law Board (May 1863) identifying urgent sanitary, sewerage, street-paving, waterworks, and public-park needs across Lancashire towns"
+    - "Passage of the Public Works (Manufacturing Districts) Act, 26 & 27 Vict. c. 70 (21 July 1863), authorizing £1,200,000 in 3.5% Treasury loans via the Public Works Loan Commissioners (extended by £350,000 in 1864, 27 & 28 Vict. c. 104, and ~£300,000 further authorizations; total loans sanctioned ~£1.85m across 90 local authorities)"
+  british_policy_options_debated:
+    - "traditional Poor Law 'stone-breaking' labour tests vs useful wage-paying municipal infrastructure works"
+    - "assisted emigration to Australia/Canada (promoted by emigration societies but opposed by many Lancashire mill owners fearing permanent loss of skilled cotton workforce)"
+    - "long-term subsidized Treasury loans to local sanitary authorities (a major precedent for Victorian municipal public health investment)"
+  sources:
+    - "John Watts, The Facts of the Cotton Famine (1866), Ch. XVI, pp. 276-299, and Appendix No. 2, pp. 468-472"
+    - "R. Arthur Arnold, The History of the Cotton Famine (1864), Ch. XI-XIII"
+    - "W.O. Henderson, The Lancashire Cotton Famine, 1861-1865 (1934), Ch. V, pp. 86-102"
+    - "UK Statutes, Public Works (Manufacturing Districts) Act 1863 (26 & 27 Vict. c. 70) and Extension Act 1864 (27 & 28 Vict. c. 104)"
