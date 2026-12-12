@@ -37,17 +37,11 @@
         "baseOutputPerMonth": 62250,
         "supplyElasticity": 0.3,
         "annualShockSd": 0.12
-      },
-      {
-        "good": "coal",
-        "baseOutputPerMonth": 37500,
-        "supplyElasticity": 0.5,
-        "annualShockSd": 0.05
       }
     ],
     "industries": [],
     "calibration": "placeholder-phase0",
-    "notes": "Coal endowment abstracts sea-coal shipped from the Tyne; Newcastle is not yet a node.",
+    "notes": "London has no coal of its own: sea coal comes from the Tyne by collier (Newcastle node, ADR-007).",
     "mapX": 842,
     "mapY": 891,
     "plots": {
@@ -354,6 +348,65 @@
       "riverside": 6,
       "field": 3,
       "pithead": 3
+    }
+  },
+  {
+    "id": "newcastle",
+    "name": "Newcastle upon Tyne",
+    "population1770": 29000,
+    "annualPopulationGrowth": 0.015,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 4800,
+        "targetStock": 4800
+      },
+      {
+        "good": "coal",
+        "initialStock": 40000,
+        "targetStock": 40000
+      },
+      {
+        "good": "hardware",
+        "initialStock": 170,
+        "targetStock": 170
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 170,
+        "targetStock": 170
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 8700,
+        "targetStock": 8700
+      }
+    ],
+    "endowments": [
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 2400,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 20000,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      }
+    ],
+    "industries": [],
+    "calibration": "placeholder-phase0",
+    "notes": "Great Northern Coalfield: coal output sized to supply London's sea coal plus local use (placeholder until Gemini T9 coal series). Map position from britain_layout.json.",
+    "mapX": 471,
+    "mapY": 0,
+    "plots": {
+      "pithead": 6,
+      "wharf": 4,
+      "town": 4,
+      "riverside": 2,
+      "field": 2
     }
   }
 ]

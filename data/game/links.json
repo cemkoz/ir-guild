@@ -217,5 +217,60 @@
     ],
     "calibration": "placeholder-phase0",
     "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+  },
+  {
+    "from": "newcastle",
+    "to": "london",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "coastal_sea",
+        "miles": 300,
+        "lagDays": 14,
+        "capacityTonnesPerMonth": 120000,
+        "notes": "Tyne colliers to the Pool of London"
+      },
+      {
+        "fromYear": 1800,
+        "mode": "coastal_sea",
+        "miles": 300,
+        "lagDays": 12,
+        "capacityTonnesPerMonth": 180000,
+        "notes": "A larger collier fleet"
+      },
+      {
+        "fromYear": 1830,
+        "mode": "coastal_sea",
+        "miles": 300,
+        "lagDays": 10,
+        "capacityTonnesPerMonth": 300000,
+        "notes": "Collier fleet grows with London's demand"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+  },
+  {
+    "from": "newcastle",
+    "to": "sheffield",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 120,
+        "lagDays": 4,
+        "capacityTonnesPerMonth": 300
+      },
+      {
+        "fromYear": 1844,
+        "mode": "rail",
+        "miles": 130,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Railway from the Tyne to Sheffield via York"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
   }
 ]

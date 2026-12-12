@@ -159,7 +159,8 @@ internal static class EconomySystems
                     long carriage = data.Goods[g].WeightTonnes.MulRound(Transport.CostNow(data, s, link.Index, data.Goods[g].Bulk));
                     long net = pTo - pFrom - carriage;
                     long minNet = data.Economy.MinArbitrageMargin.MulRound(pFrom);
-                    if (net > minNet) candidates.Add(((net - minNet) * 1000 / pTo, g));
+                    // Signed: a gap below the carriers' margin winds the standing flow down.
+                    candidates.Add(((net - minNet) * 1000 / Math2.MaxLong(1, pTo), g));
                 }
                 candidates.Sort((x, y) => x.marginPermille != y.marginPermille
                     ? y.marginPermille.CompareTo(x.marginPermille)
@@ -169,18 +170,22 @@ internal static class EconomySystems
                 {
                     // Link capacity is shared by all carriers and firms, both directions (ADR-007).
                     long remaining = Transport.RemainingTonnes(data, s, link.Index);
-                    if (remaining <= 0) break;
                     int ixFrom = s.Ix(from, g), ixTo = s.Ix(to, g);
+                    int flowIx = (link.Index * 2 + dir) * s.GoodCount + g;
                     Fixed weight = data.Goods[g].WeightTonnes;
                     long fits = weight > Fixed.Zero ? (Fixed.FromInt(remaining) / weight).Floor() : long.MaxValue;
                     // Gap-closing volume (ADR-005). With p = p̄(T/S)^η, moving q lowers ln p_to by ≈ ηq/S_to and raises
                     // ln p_from by ≈ ηq/S_from, so the excess margin x closes at q* = x·H/η, H = S_from·S_to/(S_from+S_to).
-                    // Each week carriers ship TraderShareOfStockPerMonth (now: share of the gap per week) of q*; goods afloat count as landed.
+                    // Carriers keep a standing weekly flow and adjust it by TraderShareOfStockPerMonth × q* each week (a PI
+                    // controller): the flow settles where the gap is carriage + margin, with no standing error even when
+                    // the destination consumes steadily during a long voyage. Goods afloat count as landed.
                     long sFrom = Math2.MaxLong(1, s.Stock[ixFrom]), sTo = Math2.MaxLong(1, s.Stock[ixTo] + incoming[ixTo]);
                     long harmonic = (long)((Int128)sFrom * sTo / (sFrom + sTo));
                     Fixed perWeek = data.Economy.TraderShareOfStockPerMonth;
                     long qStar = (Fixed.Ratio(excessPermille, 1000) / data.Economy.PriceFlexibility).MulRound(harmonic);
-                    long qty = Math2.MinLong(Math2.MinLong(perWeek.MulRound(qStar), fits), s.Stock[ixFrom] / 2);
+                    long desired = Math2.MaxLong(0, s.CarrierFlow[flowIx] + perWeek.MulRound(qStar));
+                    long qty = Math2.MaxLong(0, Math2.MinLong(Math2.MinLong(desired, fits), s.Stock[ixFrom] / 2));
+                    s.CarrierFlow[flowIx] = qty;
                     if (qty <= 0) continue;
                     incoming[ixTo] += qty;
                     s.Stock[ixFrom] -= qty;
