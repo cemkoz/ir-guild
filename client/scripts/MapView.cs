@@ -22,7 +22,7 @@ public partial class MapView : Control
     // Which side of the marker a town's name goes (-1 left, +1 right, 2 name and details both above, default name above and details below), so close towns don't collide.
     private static readonly System.Collections.Generic.Dictionary<string, int> LabelSide = new() { ["liverpool"] = -1, ["sheffield"] = 1, ["manchester"] = 2 };
 
-    private static readonly Rect2 World = new(620, 1180, 680, 500); // the Midlands, the North-West and London
+    private static readonly Rect2 World = new(620, 1010, 680, 670); // the Tyne, the Midlands, the North-West and London
     private const string MapTexture = "res://assets/map/britain.svg";
     private const string LayoutJson = "res://assets/map/britain_layout.json";
     private Texture2D? _map;
@@ -35,6 +35,7 @@ public partial class MapView : Control
     private static readonly Dictionary<(string, string), (double lon, double lat)[]> SeaLanes = new()
     {
         [("liverpool", "london")] = new[] { (-3.6, 53.55), (-4.8, 53.45), (-5.5, 52.0), (-5.9, 50.0), (-3.5, 50.15), (-1.2, 50.6), (1.5, 51.05), (1.3, 51.45), (0.6, 51.5) },
+        [("newcastle", "london")] = new[] { (-1.2, 55.0), (-0.9, 54.5), (0.2, 53.9), (0.7, 53.2), (1.8, 52.7), (1.7, 52.0), (1.3, 51.6), (0.6, 51.5) },
         [("sheffield", "london")] = new[] { (-0.8, 53.65), (0.1, 53.65), (0.5, 53.3), (1.8, 52.7), (1.7, 52.0), (1.3, 51.6), (0.6, 51.5) },
     };
 

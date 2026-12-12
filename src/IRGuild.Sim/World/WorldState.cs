@@ -66,6 +66,8 @@ public sealed class WorldState
     public int[] LinkEra { get; }
     /// <summary>Tonnes moved over each link this week by all carriers and firms; reset at each week start.</summary>
     public long[] LinkTonnesThisWeek { get; }
+    /// <summary>Background carriers' standing weekly flow per [(link·2 + direction)·goods + good] (ADR-007).</summary>
+    public long[] CarrierFlow { get; }
 
     /// <summary>Derived shortest paths for the current eras. Not state: not hashed, rebuilt on demand.</summary>
     internal sealed class TransportPathCache
@@ -105,6 +107,7 @@ public sealed class WorldState
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = new int[data.Links.Count];
         LinkTonnesThisWeek = new long[data.Links.Count];
+        CarrierFlow = new long[data.Links.Count * 2 * GoodCount];
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
         AiRng = Rng.ForSubsystem(seed, "ai-firms");
     }
@@ -134,6 +137,7 @@ public sealed class WorldState
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();
+        CarrierFlow = (long[])o.CarrierFlow.Clone();
     }
 
     internal WorldState Clone() => new(this);
