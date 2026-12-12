@@ -5,7 +5,7 @@
     "recipe": "farm_grain",
     "buildCostFarthings": 576000,
     "wagesPerMonthFarthings": 9600,
-    "batchesPerMonth": 9,
+    "batchesPerMonth": 8,
     "calibration": "placeholder-phase0",
     "requiresResource": "grain",
     "plotKinds": [
@@ -18,7 +18,7 @@
     "recipe": "mine_coal",
     "buildCostFarthings": 480000,
     "wagesPerMonthFarthings": 9600,
-    "batchesPerMonth": 13,
+    "batchesPerMonth": 12,
     "calibration": "placeholder-phase0",
     "requiresResource": "coal",
     "plotKinds": [
@@ -31,7 +31,7 @@
     "recipe": "mine_iron_ore",
     "buildCostFarthings": 480000,
     "wagesPerMonthFarthings": 9600,
-    "batchesPerMonth": 26,
+    "batchesPerMonth": 24,
     "calibration": "placeholder-phase0",
     "requiresResource": "iron_ore",
     "plotKinds": [
@@ -44,7 +44,7 @@
     "recipe": "import_raw_cotton",
     "buildCostFarthings": 768000,
     "wagesPerMonthFarthings": 7680,
-    "batchesPerMonth": 6,
+    "batchesPerMonth": 8,
     "calibration": "placeholder-phase0",
     "requiresResource": "raw_cotton",
     "plotKinds": [
@@ -57,7 +57,7 @@
     "recipe": "smelt_pig_iron",
     "buildCostFarthings": 1440000,
     "wagesPerMonthFarthings": 24000,
-    "batchesPerMonth": 41,
+    "batchesPerMonth": 40,
     "calibration": "placeholder-phase0",
     "plotKinds": [
       "field",
@@ -70,7 +70,7 @@
     "recipe": "forge_hardware",
     "buildCostFarthings": 576000,
     "wagesPerMonthFarthings": 14400,
-    "batchesPerMonth": 14,
+    "batchesPerMonth": 16,
     "calibration": "placeholder-phase0",
     "plotKinds": [
       "town"
@@ -82,7 +82,7 @@
     "recipe": "forge_cutlery",
     "buildCostFarthings": 576000,
     "wagesPerMonthFarthings": 14400,
-    "batchesPerMonth": 23,
+    "batchesPerMonth": 24,
     "calibration": "placeholder-phase0",
     "plotKinds": [
       "riverside",
@@ -95,7 +95,7 @@
     "recipe": "spin_yarn",
     "buildCostFarthings": 1440000,
     "wagesPerMonthFarthings": 24000,
-    "batchesPerMonth": 181,
+    "batchesPerMonth": 180,
     "calibration": "placeholder-phase0",
     "plotKinds": [
       "riverside"
@@ -107,7 +107,7 @@
     "recipe": "weave_cloth",
     "buildCostFarthings": 672000,
     "wagesPerMonthFarthings": 14400,
-    "batchesPerMonth": 189,
+    "batchesPerMonth": 200,
     "calibration": "placeholder-phase0",
     "plotKinds": [
       "riverside",
