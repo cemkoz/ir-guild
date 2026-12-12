@@ -31,7 +31,8 @@ public sealed record TrendFile(
     [property: JsonPropertyName("annualSd")] decimal AnnualSd,
     [property: JsonPropertyName("announcedYear")] int AnnouncedYear,
     [property: JsonPropertyName("calibration")] string Calibration,
-    [property: JsonPropertyName("notes")] string? Notes = null);
+    [property: JsonPropertyName("notes")] string? Notes = null,
+    [property: JsonPropertyName("cities")] IReadOnlyList<string>? Cities = null);
 
 public sealed record MarketFile(
     [property: JsonPropertyName("good")] string Good,
@@ -60,7 +61,10 @@ public sealed record CityFile(
     [property: JsonPropertyName("notes")] string? Notes,
     [property: JsonPropertyName("mapX")] int MapX = 0,
     [property: JsonPropertyName("mapY")] int MapY = 0,
-    [property: JsonPropertyName("plots")] IReadOnlyDictionary<string, int>? Plots = null);
+    [property: JsonPropertyName("plots")] IReadOnlyDictionary<string, int>? Plots = null,
+    [property: JsonPropertyName("abroad")] bool Abroad = false,
+    [property: JsonPropertyName("region")] string? Region = null,
+    [property: JsonPropertyName("marketDepthMultiplier")] long? MarketDepthMultiplier = null);
 
 public sealed record GoodQuantityFile(
     [property: JsonPropertyName("good")] string Good,
@@ -89,7 +93,9 @@ public sealed record LinkEraFile(
     [property: JsonPropertyName("miles")] long Miles,
     [property: JsonPropertyName("lagDays")] int LagDays,
     [property: JsonPropertyName("capacityTonnesPerMonth")] long CapacityTonnesPerMonth,
-    [property: JsonPropertyName("notes")] string? Notes = null);
+    [property: JsonPropertyName("notes")] string? Notes = null,
+    [property: JsonPropertyName("privateTrade")] bool PrivateTrade = true,
+    [property: JsonPropertyName("lossRate")] decimal LossRate = 0m);
 
 public sealed record TransportModeFile(
     [property: JsonPropertyName("bulkFarthingsPerTonMile")] long BulkFarthingsPerTonMile,
@@ -117,7 +123,8 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("creditCollateralShare")] decimal CreditCollateralShare = 0m,
     [property: JsonPropertyName("creditInterestAnnual")] decimal CreditInterestAnnual = 0m,
     [property: JsonPropertyName("transportModes")] IReadOnlyDictionary<string, TransportModeFile>? TransportModes = null,
-    [property: JsonPropertyName("congestionThreshold")] decimal CongestionThreshold = 0.8m);
+    [property: JsonPropertyName("congestionThreshold")] decimal CongestionThreshold = 0.8m,
+    [property: JsonPropertyName("insuranceLoading")] decimal InsuranceLoading = 1.3m);
 
 public sealed record BuildingTypeFile(
     [property: JsonPropertyName("id")] string Id,

@@ -30,6 +30,8 @@ public sealed class Firm
     /// <summary>Overdraft the firm's bankers allow, secured on plant and stock; reviewed each month end (ADR-006).</summary>
     public long CreditLimit { get; internal set; }
     public long InterestThisMonth { get; internal set; }
+    /// <summary>Marine insurance premiums paid less claims received this month (ADR-008).</summary>
+    public long InsuranceThisMonth { get; internal set; }
     /// <summary>Cash the firm can spend now: its balance plus the undrawn credit line.</summary>
     public long Spendable => Cash + CreditLimit;
 
@@ -39,25 +41,25 @@ public sealed class Firm
         Cash = Cash, Bankrupt = Bankrupt, MonthsInDebt = MonthsInDebt, SalesThisMonth = SalesThisMonth,
         PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
         CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
-        CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth,
+        CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth, InsuranceThisMonth = InsuranceThisMonth,
         LastMonth = LastMonth,
     };
 
     internal void CloseMonth()
     {
         LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth,
-            MarketFeesThisMonth, InterestThisMonth);
+            MarketFeesThisMonth, InterestThisMonth, InsuranceThisMonth);
         LastMonthProfit = OperatingProfitThisMonth;
         SalesThisMonth = PurchasesThisMonth = WagesThisMonth = ProductionCostsThisMonth = CarriageThisMonth = InvestmentThisMonth = 0;
-        MarketFeesThisMonth = InterestThisMonth = 0;
+        MarketFeesThisMonth = InterestThisMonth = InsuranceThisMonth = 0;
     }
 
     internal long OperatingProfitThisMonth =>
-        SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth - InterestThisMonth;
+        SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth - InterestThisMonth - InsuranceThisMonth;
 }
 
 public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
-    long MarketFees = 0, long Interest = 0);
+    long MarketFees = 0, long Interest = 0, long Insurance = 0);
 
 /// <summary>A building owned by a firm. Capacity, wages and cost scale with Level.</summary>
 public sealed class Building
@@ -101,13 +103,15 @@ public sealed class TradeRoute
     public long QuantityPerMonth { get; internal set; }
     public bool BuyAtOrigin { get; internal set; }
     public bool SellAtDestination { get; internal set; }
+    /// <summary>Insure each cargo with the underwriters (ADR-008): pay a premium, recover the value if lost.</summary>
+    public bool Insured { get; internal set; }
     public long ShippedLastMonth { get; internal set; }
     public long ShippedThisMonth { get; internal set; }
 
     internal TradeRoute Clone() => new()
     {
         Id = Id, Firm = Firm, From = From, To = To, Good = Good, QuantityPerMonth = QuantityPerMonth,
-        BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, ShippedLastMonth = ShippedLastMonth, ShippedThisMonth = ShippedThisMonth,
+        BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, Insured = Insured, ShippedLastMonth = ShippedLastMonth, ShippedThisMonth = ShippedThisMonth,
     };
 }
 

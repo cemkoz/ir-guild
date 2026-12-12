@@ -39,6 +39,22 @@ public partial class MapView : Control
         [("sheffield", "london")] = new[] { (-0.8, 53.65), (0.1, 53.65), (0.5, 53.3), (1.8, 52.7), (1.7, 52.0), (1.3, 51.6), (0.6, 51.5) },
     };
 
+    // Foreign ports sit as badges on the edges of the map (fraction of height; left = Americas, right = Europe and the East).
+    private static readonly Dictionary<string, (bool right, float y)> AbroadEdge = new()
+    {
+        ["new_york"] = (false, 0.30f), ["us_south"] = (false, 0.60f),
+        ["hamburg"] = (true, 0.22f), ["bombay"] = (true, 0.56f), ["canton"] = (true, 0.70f),
+    };
+    // Where ocean shipping leaves British waters from each home port (lon, lat).
+    private static readonly Dictionary<string, (double lon, double lat)[]> OceanExit = new()
+    {
+        ["liverpool"] = new[] { (-3.6, 53.55), (-4.8, 53.45) },
+        ["london"] = new[] { (0.6, 51.5), (1.3, 51.45) },
+        ["newcastle"] = new[] { (-1.2, 55.0) },
+    };
+
+    private bool IsAbroad(string id) => _game!.Snap.Cities.FirstOrDefault(c => c.Id == id)?.Abroad ?? false;
+
     public void Bind(GameSession game)
     {
         ClipContents = true;
@@ -77,6 +93,7 @@ public partial class MapView : Control
 
     private Vector2 CityPos(string id)
     {
+        if (AbroadEdge.TryGetValue(id, out var edge)) return new Vector2(edge.right ? Size.X - 96 : 96, Size.Y * edge.y);
         if (_cityXY.TryGetValue(id, out var xy)) return ToScreen(xy);
         var c = _game!.City(id); // fall back to the sim's schematic coordinates (x = (lon+3.5)·250, y = (54.2−lat)·330)
         return ToScreen(Project(c.MapX / 250.0 - 3.5, 54.2 - c.MapY / 330.0));
@@ -93,7 +110,7 @@ public partial class MapView : Control
         foreach (var c in _game!.Snap.Cities)
         {
             float d = CityPos(c.Id).DistanceTo(pos);
-            if (d < CityRadius(c.Population) + 18 && d < bestD) { best = c.Id; bestD = d; }
+            if (d < (c.Abroad ? 60 : CityRadius(c.Population) + 18) && d < bestD) { best = c.Id; bestD = d; }
         }
         return best;
     }
@@ -148,7 +165,8 @@ public partial class MapView : Control
                     DrawLine(a, b, Palette.PaperLight, 1.5f, true);
                     break;
                 case "coastal_sea":
-                case "ocean": DrawSeaLane(l.CityA, l.CityB); break;
+                case "ocean":
+                case "ocean_steam": DrawSeaLane(l.CityA, l.CityB, l.PrivateTrade ? 1f : 0.3f); break;
                 default:
                     DrawLine(a, b, UiTheme.Canal, 3f, true);
                     var n = (b - a).Orthogonal().Normalized() * 5;
@@ -174,8 +192,24 @@ public partial class MapView : Control
             else DrawCircle(p, 2f, new Color(UiTheme.InkSoft, 0.45f));
         }
 
+        // Foreign ports: badges on the map's edge.
+        foreach (var c in snap.Cities.Where(c => c.Abroad))
+        {
+            var p = CityPos(c.Id);
+            string region = c.Region ?? "";
+            var ns = font.GetStringSize(c.Name, HorizontalAlignment.Left, -1, Ui.Scale(14));
+            var rs = font.GetStringSize(region, HorizontalAlignment.Left, -1, Ui.Scale(12));
+            float w = Mathf.Max(ns.X, rs.X) + 20, h = ns.Y + rs.Y + 10;
+            var box = new Rect2(p - new Vector2(w / 2, h / 2), new Vector2(w, h));
+            if (c.Id == SelectedCity) DrawRect(box.Grow(5), new Color(UiTheme.Gold, 0.5f));
+            DrawRect(box, new Color(UiTheme.Parchment, c.Id == _hover ? 1f : 0.92f));
+            DrawRect(box, UiTheme.SeaRoute, false, 2f);
+            DrawString(font, new Vector2(p.X - ns.X / 2, box.Position.Y + ns.Y), c.Name, HorizontalAlignment.Left, -1, Ui.Scale(14), UiTheme.Ink);
+            DrawString(font, new Vector2(p.X - rs.X / 2, box.Position.Y + ns.Y + rs.Y + 2), region, HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.InkSoft);
+        }
+
         // Cities.
-        foreach (var c in snap.Cities)
+        foreach (var c in snap.Cities.Where(c => !c.Abroad))
         {
             var p = CityPos(c.Id);
             float r = CityRadius(c.Population);
@@ -222,21 +256,30 @@ public partial class MapView : Control
         DrawLine(lg + new Vector2(0, 20), lg + new Vector2(40, 20), UiTheme.Canal, 3f);
         DrawString(font, lg + new Vector2(50, 25), "River / canal (cheap)", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
         DrawDashedLine(lg + new Vector2(0, 40), lg + new Vector2(40, 40), UiTheme.SeaRoute, 2f, 8f);
-        DrawString(font, lg + new Vector2(50, 45), "Coastal shipping", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
+        DrawString(font, lg + new Vector2(50, 45), "Coastal and ocean shipping", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
         DrawCircle(lg + new Vector2(20, 60), 5f, UiTheme.Gold);
         DrawString(font, lg + new Vector2(50, 65), "Your cargo (grey: rivals)", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
     }
 
     private Vector2[] LanePoints(string a, string b)
     {
+        bool aAb = IsAbroad(a), bAb = IsAbroad(b);
+        if (aAb && bAb) return new[] { CityPos(a), CityPos(b) };
+        if (aAb || bAb)
+        {
+            string home = aAb ? b : a, away = aAb ? a : b;
+            var exit = OceanExit.TryGetValue(home, out var e) ? e.Select(q => ToScreen(Project(q.lon, q.lat))) : Enumerable.Empty<Vector2>();
+            var pts = exit.Prepend(CityPos(home)).Append(CityPos(away)).ToArray();
+            return aAb ? pts.Reverse().ToArray() : pts;
+        }
         if (SeaLanes.TryGetValue((a, b), out var wp)) return wp.Select(p => ToScreen(Project(p.lon, p.lat))).Prepend(CityPos(a)).Append(CityPos(b)).ToArray();
         if (SeaLanes.TryGetValue((b, a), out wp)) return wp.Reverse().Select(p => ToScreen(Project(p.lon, p.lat))).Prepend(CityPos(a)).Append(CityPos(b)).ToArray();
         return new[] { CityPos(a), CityPos(b) };
     }
 
-    private void DrawSeaLane(string a, string b)
+    private void DrawSeaLane(string a, string b, float alpha = 1f)
     {
         var pts = LanePoints(a, b);
-        for (int i = 0; i + 1 < pts.Length; i++) DrawDashedLine(pts[i], pts[i + 1], UiTheme.SeaRoute, 2f, 8f);
+        for (int i = 0; i + 1 < pts.Length; i++) DrawDashedLine(pts[i], pts[i + 1], new Color(UiTheme.SeaRoute, alpha), 2f, 8f);
     }
 }

@@ -61,3 +61,12 @@ Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) 
 - `RouteSnapshot.LagDays` replaces `LagMonths`. New `WorldSnapshot.Links` (`LinkSnapshot`).
 - `GameData.Paths` removed: use `Simulation.Path(from, to, good)` (path + freight per tonne at current congestion).
 - Data: `links.json` entries have `eras`; `economy.transportModes`, `economy.congestionThreshold`; `goods.freightClass`.
+
+## ADR-008 additions (2026-12-12)
+- `CreateRouteCommand` gains optional `bool Insured = false`.
+- `CitySnapshot.Abroad`, `CitySnapshot.Region`; `RouteSnapshot.Insured`, `LossPermille`, `ClosedBecause`;
+  `LinkSnapshot.PrivateTrade`, `LossPermille`; `FirmSnapshot.Insurance` (premiums less claims, last month).
+- `Simulation.PathRisk(path)` → (loss permille, closed-because or null) for clients.
+- State: `SupplyTrend`/`DemandTrend`/`TrendLevel` are indexed per city·good (`Ix(c, g)`); `Shipment.Lost`, `Shipment.InsuredValue`.
+- Data: `cities.abroad`, `cities.region`, `cities.marketDepthMultiplier`; link eras `privateTrade`, `lossRate`; modes `ocean`,
+  `ocean_steam`; `economy.insuranceLoading`; `goods.trends[].cities`. `import_house` and `import_raw_cotton` removed.

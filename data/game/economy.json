@@ -47,7 +47,20 @@
       "merchandiseFarthingsPerTonMile": 10,
       "terminalFarthingsPerTonne": 192,
       "congestionPremium": 1.0
+    },
+    "ocean": {
+      "bulkFarthingsPerTonMile": 1,
+      "merchandiseFarthingsPerTonMile": 2,
+      "terminalFarthingsPerTonne": 480,
+      "congestionPremium": 1.0
+    },
+    "ocean_steam": {
+      "bulkFarthingsPerTonMile": 1,
+      "merchandiseFarthingsPerTonMile": 2,
+      "terminalFarthingsPerTonne": 400,
+      "congestionPremium": 1.0
     }
   },
-  "congestionThreshold": 0.8
+  "congestionThreshold": 0.8,
+  "insuranceLoading": 1.3
 }

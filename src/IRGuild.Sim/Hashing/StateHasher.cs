@@ -28,6 +28,7 @@ public static class StateHasher
         foreach (var x in s.SupplyTrend) W(x.Raw);
         foreach (var x in s.DemandTrend) W(x.Raw);
         foreach (var x in s.TrendRate) W(x.Raw);
+        foreach (var x in s.TrendLevel) W(x.Raw);
         foreach (var r in s.TrendRng) U(r.State);
         foreach (var x in s.LinkEra) W(x);
         foreach (var x in s.LinkTonnesThisWeek) W(x);
@@ -36,7 +37,7 @@ public static class StateHasher
         foreach (var sh in s.InTransit)
         {
             W(sh.ArrivalTick); W(sh.ToCity); W(sh.Good); W(sh.Quantity);
-            W(sh.Firm); W(sh.SellOnArrival ? 1 : 0); W(sh.FromCity); W(sh.DepartTick);
+            W(sh.Firm); W(sh.SellOnArrival ? 1 : 0); W(sh.FromCity); W(sh.DepartTick); W(sh.Lost ? 1 : 0); W(sh.InsuredValue);
         }
         W(s.Firms.Count);
         foreach (var f in s.Firms)
@@ -45,7 +46,7 @@ public static class StateHasher
             W(f.SalesThisMonth); W(f.PurchasesThisMonth); W(f.WagesThisMonth); W(f.ProductionCostsThisMonth);
             W(f.CarriageThisMonth); W(f.InvestmentThisMonth); W(f.MarketFeesThisMonth); W(f.LastMonth.MarketFees);
             W(f.LastMonth.Sales); W(f.LastMonth.Purchases); W(f.LastMonth.Wages); W(f.LastMonth.ProductionCosts);
-            W(f.LastMonth.Carriage); W(f.LastMonth.Investment); W(f.CreditLimit); W(f.InterestThisMonth); W(f.LastMonth.Interest);
+            W(f.LastMonth.Carriage); W(f.LastMonth.Investment); W(f.CreditLimit); W(f.InterestThisMonth); W(f.LastMonth.Interest); W(f.InsuranceThisMonth); W(f.LastMonth.Insurance);
             foreach (var x in f.Inventory) W(x);
         }
         W(s.Buildings.Count);
@@ -59,7 +60,7 @@ public static class StateHasher
         foreach (var r in s.Routes)
         {
             W(r.Id); W(r.Firm); W(r.From); W(r.To); W(r.Good); W(r.QuantityPerMonth);
-            W(r.BuyAtOrigin ? 1 : 0); W(r.SellAtDestination ? 1 : 0); W(r.ShippedLastMonth); W(r.ShippedThisMonth);
+            W(r.BuyAtOrigin ? 1 : 0); W(r.SellAtDestination ? 1 : 0); W(r.ShippedLastMonth); W(r.ShippedThisMonth); W(r.Insured ? 1 : 0);
         }
         W(s.Events.Count);
         foreach (var e in s.Events) { W(e.Tick); W(e.Firm); U(Fnv1a.Hash64(e.Message)); }
