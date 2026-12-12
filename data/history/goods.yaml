@@ -1,0 +1,381 @@
+- id: raw_cotton
+  name: Raw cotton
+  category: raw_material
+  qualities:
+  - west_indies_surinam
+  - brazil_pernambuco
+  - american_upland
+  - east_india_surat
+  - levant_smyrna
+  first_available: 1700
+  sources:
+  - 'Thomas Tooke, A History of Prices, Vol. II (London: Longman, 1838), Appendix pp. 401-402'
+  - 'James A. Mann, The Cotton Trade of Great Britain (London: Simpkin, Marshall & Co., 1860), Table No. 2, p. 95'
+  - 'Edward Baines, History of the Cotton Manufacture in Great Britain (London: H. Fisher, 1835), Ch. XIII'
+  notes: Imported raw cotton wool; West Indies and Brazilian Pernambuco dominated British supply in 1770-1792 before American
+    Bowed Georgia / Upland entered rapidly after 1793. Matches Phase 1 game ID raw_cotton.
+- id: cotton_yarn
+  name: Cotton yarn
+  category: intermediate
+  qualities:
+  - water_twist_20s_40s
+  - jenny_weft_16s_24s
+  - mule_fine_60s_100s
+  first_available: 1700
+  sources:
+  - James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 100s Mule Yarn 1786-1800)
+  - Edward Baines, History of the Cotton Manufacture in Great Britain (1835), Ch. IX-X
+  notes: Spun cotton thread graded by count (hanks of 840 yards per lb). Water frame produced strong warp (water-twist); jenny
+    produced softer weft; Crompton mule (1779) spun both warp and fine counts up to 100s+. Matches Phase 1 game ID cotton_yarn.
+- id: cotton_cloth
+  name: Cotton cloth
+  category: consumer
+  qualities:
+  - fustian_mixed
+  - calico_plain
+  - muslin_fine
+  - printed_calico
+  first_available: 1700
+  sources:
+  - Edward Baines, History of the Cotton Manufacture in Great Britain (1835), Ch. X, XIII
+  - A.P. Wadsworth and J. de L. Mann, The Cotton Trade and Industrial Lancashire, 1600-1780 (Manchester University Press,
+    1931)
+  notes: Woven cotton fabrics. Prior to 1774 (14 Geo. III c. 72), pure-cotton calicoes faced excise restrictions and most
+    Lancashire output was linen-warp fustians; water-frame warp enabled pure-cotton calicoes from 1773-74. Matches Phase 1
+    game ID cotton_cloth.
+- id: raw_wool
+  name: Raw sheep wool
+  category: raw_material
+  qualities:
+  - english_short_staple_southdown
+  - english_long_staple_lincoln
+  - spanish_merino_leonesa
+  first_available: 1700
+  sources:
+  - Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 420 (Spanish Leonesa wool)
+  - B.R. Mitchell, British Historical Statistics (Cambridge University Press, 1988), Prices tables
+  - 'J. de L. Mann, The Cloth Industry in the West of England from 1640 to 1880 (Oxford: Clarendon Press, 1971)'
+  notes: Domestic English fleece wool (export prohibited by statute until 1824) plus imported fine Spanish Leonesa/Merino
+    wool for superfine broadcloths.
+- id: woollen_yarn
+  name: Woollen and worsted yarn
+  category: intermediate
+  qualities:
+  - carded_woollen
+  - combed_worsted
+  first_available: 1700
+  sources:
+  - 'Pat Hudson, The Genesis of Industrial Capital: A Study of the West Riding Wool Textile Industry c. 1750-1850 (Cambridge
+    University Press, 1986)'
+  - 'John James, History of the Worsted Manufacture in England (London: Longman, 1857)'
+  notes: Carded short-staple woollen yarn (fulled into broadcloth) and combed long-staple worsted yarn (woven into lighter
+    stuffs).
+- id: woollen_cloth
+  name: Woollen cloth (broadcloth and kersey)
+  category: consumer
+  qualities:
+  - superfine_broadcloth
+  - yorkshire_narrow_cloth
+  - kersey_baize
+  first_available: 1700
+  sources:
+  - J. de L. Mann, The Cloth Industry in the West of England from 1640 to 1880 (1971)
+  - Pat Hudson, The Genesis of Industrial Capital (1986)
+  notes: Fulled and sheared heavy woollen cloth; West Riding of Yorkshire overtook the West Country in total yardage during
+    1770-1800.
+- id: worsted_cloth
+  name: Worsted stuffs
+  category: consumer
+  qualities:
+  - norwich_crape_camlet
+  - yorkshire_shalloon_calimanco
+  first_available: 1700
+  sources:
+  - John James, History of the Worsted Manufacture in England (1857)
+  - 'D.T. Jenkins and K.G. Ponting, The British Wool Textile Industry, 1770-1914 (London: Heinemann, 1982)'
+  notes: Unfulled light fabrics woven from combed long-staple wool; major centres shifted from Norwich/East Anglia toward
+    Bradford and Halifax in 1770-1800.
+- id: coal
+  name: Coal (pit-coal / sea-coal)
+  category: raw_material
+  qualities:
+  - tyne_sea_coal
+  - lancashire_coal
+  - staffordshire_thick_coal
+  - south_yorkshire_coal
+  first_available: 1700
+  sources:
+  - 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (Oxford: Clarendon Press, 1984)'
+  - 'John Aikin, A Description of the Country from Thirty to Forty Miles round Manchester (London: Stockdale, 1795), p. 115'
+  notes: Primary thermal energy source for domestic heating, steam engines, brewing, pottery kilns, salt-boiling, and (via
+    coking or reverberatory furnaces) iron metallurgy. Matches Phase 1 game ID coal.
+- id: coke
+  name: Coke
+  category: intermediate
+  qualities:
+  - metallurgical_coke
+  - malting_coke
+  first_available: 1709
+  sources:
+  - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (Princeton University Press, 1977), Ch.
+    2
+  - 'Harry Scrivenor, A Comprehensive History of the Iron Trade (London: Longman, 1854), pp. 86-96'
+  notes: De-volatilised coal roasted in open heaps (meilers) to drive off sulphur before charging blast furnaces or drying
+    malt.
+- id: charcoal
+  name: Charcoal
+  category: intermediate
+  qualities:
+  - coppice_hardwood_charcoal
+  first_available: 1700
+  sources:
+  - G. Hammersley, "The Charcoal Iron Industry and Its Fuel, 1540-1750", Economic History Review 26(4), 1973, pp. 593-613
+  - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 2-3
+  notes: Traditional wood-derived metallurgical fuel; by 1788 charcoal blast furnaces produced only 13,100 tons of pig iron
+    vs. 55,200 tons from coke furnaces (Scrivenor 1854), though charcoal remained essential in fineries and blister-steel
+    cementation.
+- id: iron_ore
+  name: Iron ore (ironstone)
+  category: raw_material
+  qualities:
+  - coal_measures_clayband
+  - cumberland_haematite
+  - forest_of_dean_ore
+  first_available: 1700
+  sources:
+  - Harry Scrivenor, A Comprehensive History of the Iron Trade (1854), pp. 86-137
+  - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977)
+  notes: Primarily coal-measures clayband ironstone (~30-35% Fe raw, roasted before smelting) mined alongside coal in Shropshire,
+    South Staffordshire, South Wales, and South Yorkshire. Matches Phase 1 game ID iron_ore.
+- id: limestone
+  name: Limestone (blast-furnace flux)
+  category: raw_material
+  qualities:
+  - metallurgical_flux_limestone
+  first_available: 1700
+  sources:
+  - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 2
+  - Harry Scrivenor, A Comprehensive History of the Iron Trade (1854)
+  notes: Calcium carbonate flux charged into blast furnaces to bind silica and coal-derived sulphur into fusible slag; coke
+    smelting required substantially higher flux ratios than charcoal smelting.
+- id: pig_iron
+  name: Pig iron
+  category: intermediate
+  qualities:
+  - coke_foundry_pig
+  - coke_forge_pig
+  - charcoal_pig
+  first_available: 1700
+  sources:
+  - Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 (English Iron in Pigs, 1782-1800)
+  - Harry Scrivenor, A Comprehensive History of the Iron Trade (1854), pp. 86-97 (1788 and 1796 furnace surveys)
+  notes: Crude high-carbon cast iron tapped from blast furnaces; British annual output rose from 68,300 tons in 1788 to 125,079
+    tons in 1796 (Scrivenor 1854, p. 137). Matches Phase 1 game ID pig_iron.
+- id: bar_iron
+  name: Bar iron (wrought iron)
+  category: intermediate
+  qualities:
+  - english_puddled_bar
+  - english_charcoal_bar
+  - russian_bar_in_bond
+  - swedish_oregrund_bar
+  first_available: 1700
+  sources:
+  - Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 406 (Russian Bar Iron in Bond, 1782-1800)
+  - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 5
+  - T.S. Ashton, Iron and Steel in the Industrial Revolution (Manchester University Press, 1924)
+  notes: Malleable low-carbon wrought iron refined from pig iron via charcoal fineries, stamping-and-potting, or (from 1784)
+    Henry Cort puddling and grooved rolling. Imported Russian and Swedish bars supplied over half of British bar consumption
+    in the 1770s-80s.
+- id: steel
+  name: Steel (blister, shear, and crucible cast)
+  category: intermediate
+  qualities:
+  - blister_steel
+  - shear_steel
+  - huntsman_crucible_steel
+  first_available: 1700
+  sources:
+  - 'K.C. Barraclough, Steelmaking Before Bessemer, Vol. 1: Blister Steel; Vol. 2: Crucible Steel (London: Metals Society,
+    1984)'
+  - T.S. Ashton, Iron and Steel in the Industrial Revolution (1924), Ch. III
+  notes: Carburised Swedish Dannemora bar iron produced by cementation (blister steel) or remelted in clay crucibles using
+    Benjamin Huntsman process (commercial in Sheffield from 1740s-70s) for uniform high-grade cutlery and watch-springs.
+- id: copper
+  name: Copper (British cake and sheet)
+  category: intermediate
+  qualities:
+  - british_cake_copper
+  - sheathing_copper
+  first_available: 1700
+  sources:
+  - Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 400 (Copper, British, in Cakes, 1782-1800)
+  - 'J.R. Harris, The Copper King: A Biography of Thomas Williams of Llanidan (Liverpool University Press, 1964)'
+  notes: Smelted chiefly in Swansea/South Wales and Lancashire from Cornish and Anglesey (Parys Mountain) ores; essential
+    input for Birmingham brassware, buttons, coinage, and ships coppering.
+- id: brass
+  name: Brass
+  category: intermediate
+  qualities:
+  - sheet_brass
+  - foundry_brass
+  first_available: 1700
+  sources:
+  - 'Henry Hamilton, The English Brass and Copper Industries to 1800 (London: Longmans, 1926)'
+  - 'Maxine Berg, The Age of Manufactures, 1700-1820 (London: Routledge, 2nd ed., 1994)'
+  notes: Copper-zinc (calamine) alloy produced at Bristol, Cheadle, and Birmingham; key material for Birmingham buttons, buckles,
+    candlesticks, and steam-engine fittings.
+- id: hardware
+  name: Hardware and "toys" (buttons, buckles, nails, locks)
+  category: consumer
+  qualities:
+  - birmingham_toys_gilt_brass
+  - black_country_nails_locks
+  - japanned_ironware
+  first_available: 1700
+  sources:
+  - Maxine Berg, The Age of Manufactures, 1700-1820 (1994), Ch. 12
+  - Sir Frederick Morton Eden, The State of the Poor, Vol. II (London, 1797), p. 655 (Wolverhampton hardware/toys)
+  - 'Eric Hopkins, Birmingham: The First Manufacturing Town in the World, 1760-1840 (London: Weidenfeld & Nicolson, 1989)'
+  notes: 'Small metal goods ("toys" meant personal metal trinkets: buckles, buttons, watch-chains, snuff-boxes) and domestic
+    ironmongery concentrated in Birmingham and the Black Country. Matches Phase 1 game ID hardware.'
+- id: cutlery
+  name: Cutlery and edge tools
+  category: consumer
+  qualities:
+  - table_knives_forks
+  - spring_penknives
+  - razors_scissors
+  - files_saws_scythes
+  first_available: 1700
+  sources:
+  - 'G.I.H. Lloyd, The Cutlery Trades: An Historical Essay in the Economics of Small-Scale Production (London: Longmans, 1913)'
+  - Sir Frederick Morton Eden, The State of the Poor, Vol. III (1797), Sheffield report
+  - 'David Hey, The Fiery Blades of Hallamshire: Sheffield and Its Neighbourhood, 1660-1740 (Leicester University Press, 1991)'
+  notes: Bladed instruments and edge tools dominated by Sheffield and Hallamshire workshops using crucible/shear steel and
+    water-powered grinding wheels. Matches Phase 1 game ID cutlery.
+- id: potters_clay
+  name: Potter clay (ball clay and Cornish china clay)
+  category: raw_material
+  qualities:
+  - dorset_devon_ball_clay
+  - cornish_kaolin_china_clay
+  - staffordshire_coarse_clay
+  first_available: 1700
+  sources:
+  - Lorna Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (Manchester University Press, 1971)
+  - 'John Thomas, The Rise of the Staffordshire Potteries (Bath: Adams & Dart, 1971)'
+  notes: White-firing ball clay shipped coastally from Poole (Dorset) and Devon via Liverpool/Runcorn and inland via the Trent
+    and Mersey Canal (1777) to the Staffordshire Potteries.
+- id: flint
+  name: Calcined flint
+  category: raw_material
+  qualities:
+  - ground_calcined_flint
+  first_available: 1720
+  sources:
+  - Lorna Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971)
+  - W.T. Jackman, The Development of Transportation in Modern England, Vol. I (Cambridge University Press, 1916)
+  notes: Chalk-belt flints shipped from southern/eastern England, calcined and water-milled, mixed into ball clay to produce
+    strong white-bodied earthenware (creamware).
+- id: earthenware
+  name: Pottery and earthenware (creamware, stoneware)
+  category: consumer
+  qualities:
+  - staffordshire_creamware_queens_ware
+  - salt_glazed_stoneware
+  - coarse_redware
+  first_available: 1700
+  sources:
+  - Neil McKendrick, "Josiah Wedgwood and Cost Accounting in the Industrial Revolution", Economic History Review 23(1), 1970,
+    pp. 45-67
+  - Lorna Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971)
+  notes: Mass-market glazed tableware led by Josiah Wedgwood (Etruria works opened 1769) and North Staffordshire potters;
+    Trent and Mersey Canal cut Liverpool freight from 50s to 13s 4d/ton (Jackman 1916, Vol. II, p. 724).
+- id: barley
+  name: Barley
+  category: food
+  qualities:
+  - malting_barley
+  first_available: 1700
+  sources:
+  - B.R. Mitchell, British Historical Statistics (1988), Agriculture and Prices tables
+  - Peter Mathias, The Brewing Industry in England, 1700-1830 (Cambridge University Press, 1959)
+  notes: Principal brewing grain, measured in Winchester quarters (~400 lb / 181.4 kg per quarter).
+- id: malt
+  name: Malt
+  category: intermediate
+  qualities:
+  - pale_malt
+  - brown_porter_malt
+  - amber_malt
+  first_available: 1700
+  sources:
+  - Peter Mathias, The Brewing Industry in England, 1700-1830 (1959), Ch. XII and Appendix
+  - 'William Beveridge, Prices and Wages in England from the Twelfth to the Nineteenth Century, Vol. I (London: Longmans,
+    1939)'
+  notes: Germinated and kiln-dried barley (~336 lb / 152.4 kg per quarter); heavily excised and the dominant cost input in
+    English brewing.
+- id: hops
+  name: Hops
+  category: raw_material
+  qualities:
+  - kent_yearlings
+  - farnham_fine
+  - worcester_hops
+  first_available: 1700
+  sources:
+  - Thomas Tooke, A History of Prices, Vol. II (1838), Appendix p. 404 (Hops, Kent Yearlings, 1782-1800)
+  - Peter Mathias, The Brewing Industry in England, 1700-1830 (1959)
+  notes: Bittering and preservative flower cones grown mainly in Kent, Sussex, and Worcestershire; notoriously volatile annual
+    harvest prices (40s to 378s/cwt in 1782-1800, Tooke p. 404).
+- id: beer
+  name: Beer and London porter
+  category: food
+  qualities:
+  - london_porter
+  - strong_ale
+  - small_table_beer
+  first_available: 1700
+  sources:
+  - Peter Mathias, The Brewing Industry in England, 1700-1830 (1959), Ch. I-II, XI
+  - William Beveridge, Prices and Wages in England, Vol. I (1939)
+  notes: Fermented malt beverage; London common brewers (Whitbread, Truman, Barclay Perkins, Thrale) industrialised dark porter
+    brewing into Britain largest capital-intensive food-processing plants by 1770-1800. Sold by the 36-gallon barrel.
+- id: wheat
+  name: Wheat (grain)
+  category: food
+  qualities:
+  - english_red_white_wheat
+  - danzig_baltic_wheat
+  first_available: 1700
+  sources:
+  - James A. Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (Gazette wheat averages 1770-1800)
+  - Thomas Tooke, A History of Prices, Vol. II (1838), Appendix pp. 387-390
+  notes: Primary bread grain in southern and central England (measured in Winchester quarters of 8 bushels, ~480 lb / 217.7
+    kg). Corresponds to Phase 1 game ID grain.
+- id: wheat_flour
+  name: Wheat flour
+  category: intermediate
+  qualities:
+  - fine_wheaten_flour
+  - standard_household_flour
+  first_available: 1700
+  sources:
+  - 'Christian Petersen, Bread and the British Economy, c. 1770-1870 (Aldershot: Scolar Press, 1995)'
+  - B.R. Mitchell, British Historical Statistics (1988)
+  notes: Milled wheat sold wholesale in London by the statutory sack of 280 lb (127.0 kg); extraction rate for standard household
+    wheaten flour averaged ~75%.
+- id: bread
+  name: Wheaten bread (quartern loaf)
+  category: food
+  qualities:
+  - wheaten_assize_loaf
+  - household_loaf
+  first_available: 1700
+  sources:
+  - Christian Petersen, Bread and the British Economy, c. 1770-1870 (1995)
+  - William Beveridge, Prices and Wages in England, Vol. I (1939)
+  - B.R. Mitchell, British Historical Statistics (1988), Prices tables (London quartern loaf)
+  notes: Urban dietary staple regulated in London by the statutory Assize of Bread until 1815; standard quartern loaf weighed
+    4 lb 5 oz 8 dr (1.970 kg).
