@@ -1,0 +1,185 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Warehouse</title><style>@font-face{font-family:"Caslon";src:url(../fonts/LibreCaslonText-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"Caslon";font-style:italic;src:url(../fonts/LibreCaslonText-Italic-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"CaslonDisplay";src:url(../fonts/LibreCaslonDisplay-Regular.ttf)}
+@font-face{font-family:"Franklin";src:url(../fonts/LibreFranklin-Variable.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:1080px;overflow:hidden}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#B7C6C4;font:400 18px/1.4 Caslon,serif;color:#2B2420}
+.n,.caps{font-family:Franklin,sans-serif;font-weight:500;font-feature-settings:"tnum" 1}
+.caps{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44}
+.box{position:absolute}
+.sheet{border:12px solid;border-image:url(png/panel_sheet@2x.png) 24 fill/12px}
+.well{border:6px solid;border-image:url(png/panel_well@2x.png) 12 fill/6px}
+.title{font:700 24px Caslon;letter-spacing:.04em;font-variant-caps:small-caps}
+.ital{font-style:italic;color:#5A4E44;font-size:17px}
+.profit{color:#3A6A5D}.loss{color:#9E3826}
+.sep{width:1px;height:32px;background:#C9B892}
+/* top bar */
+#top{left:0;top:0;width:1920px;height:64px;background:#EFE6D2;border-bottom:1px solid #C9B892;display:flex;align-items:center;padding:0 32px;gap:32px}
+#top:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-top:1px solid #8C7E6E}
+.fam{font:700 22px Caslon;letter-spacing:.04em;font-variant-caps:small-caps;display:flex;align-items:center;gap:12px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .v{font-size:26px;line-height:1.05;display:block}
+.stat .caps{display:block;line-height:1.1}
+.mid{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:28px;pointer-events:none}
+.date{font:400 22px Caslon;display:flex;align-items:center;gap:10px}
+.spd{display:flex;gap:6px}
+.b{width:44px;height:44px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;display:flex;align-items:center;justify-content:center}
+.b img{width:24px}.b.on{border-image-source:url(png/button_pressed@2x.png)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 12px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 18px Caslon;height:46px;white-space:nowrap}
+.btn img{width:24px}
+.btn.pri{border-image-source:url(png/button_primary_normal@2x.png);color:#F7F1E3}
+.btn.pri img{filter:grayscale(1) invert(1) brightness(1.5)}
+.badge{background:#B5432F;color:#F7F1E3;font:500 13px Franklin;border-radius:10px;padding:1px 8px}
+.label{position:absolute;font:400 20px Caslon;letter-spacing:.12em;text-transform:uppercase;color:#2B2420;white-space:nowrap;
+ text-shadow:-3px 0 #EFE6D2,3px 0 #EFE6D2,0 -3px #EFE6D2,0 3px #EFE6D2,-2px -2px #EFE6D2,2px 2px #EFE6D2,-2px 2px #EFE6D2,2px -2px #EFE6D2}
+.tag{position:absolute;font:500 14px Franklin;background:#F7F1E3;border:1px solid #2B2420;padding:1px 8px;color:#2B2420;white-space:nowrap}
+.mock{position:absolute;font:500 13px Franklin;letter-spacing:.07em;color:#2F4F6F;text-transform:uppercase;background:#EFE6D2;padding:2px 8px;border:1px solid #C9B892}
+.alert{display:flex;align-items:center;gap:12px;padding:0 16px 0 14px;border:8px solid;border-image:url(png/alert_bar_warning@2x.png) 16 fill/8px;height:60px;font-size:18px}
+.alert img{width:24px}.alert .ts{margin-left:auto;font:500 13px Franklin;letter-spacing:.07em;color:#5A4E44}.alert b{font-weight:700}
+.tabs{display:flex;gap:4px;padding-left:4px;position:relative;z-index:2;margin-bottom:-1px}
+.tab{height:40px;border:8px solid;border-bottom:0;border-image:url(png/tab_inactive@2x.png) 16 16 0 16 fill/8px 8px 0 8px;padding:5px 18px 0;font:700 17px Caslon;color:#5A4E44;margin-top:4px;height:36px}
+.tab.act{border-image-source:url(png/tab_active@2x.png);color:#2B2420;height:41px;margin-top:0}
+.pbody{border-top:1px solid #5A4E44;position:relative;z-index:1}
+.rule{display:block;margin:0 auto}
+
+.vc{display:flex;align-items:center;gap:8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420}
+.vc i.s{display:block;flex:none}.pfi{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mgi{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420;margin:0 1px}
+.lsi{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
+body{background:#B7C6C4}
+.ital{font-style:italic;color:#5A4E44}
+.tip{background:#F7F1E3;border:1px solid #2B2420;padding:14px 18px;outline:1px solid #C9B892;outline-offset:-5px;z-index:20}
+.tip .tt{font:700 18px Caslon}.tip .tn{font:500 16px Franklin}
+.notch{position:absolute;width:14px;height:14px;background:#F7F1E3;transform:rotate(45deg)}
+.gl{border-bottom:2px dotted #2F4F6F;cursor:help;white-space:nowrap}
+.gl.open{background:#F7F1E3;box-shadow:0 0 0 3px #F7F1E3,0 0 0 4px #2F4F6F}
+/* verdict chips: shape + colour */
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #5A4E44;background:#F7F1E3;padding:2px 10px 2px 8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420;white-space:nowrap;line-height:1.3;height:26px}
+.chip i{display:block;flex:none}
+.pf i{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mg i{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420}
+.ls i{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
+.lk{border-style:dashed;border-color:#8C7E6E;color:#5A4E44}.lk img{width:15px;opacity:.75}
+.lk.dot{border-style:dotted;border-width:2px;font-style:italic}
+.lk.dash{border-style:dashed}
+/* range bar */
+.rbar{position:relative;height:8px;width:100px;background:#E2D5B8;border:1px solid #8C7E6E;margin-top:3px}
+.rbar b{position:absolute;top:-1px;bottom:-1px;border:1px solid #2B2420}
+.rbar u{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1px solid #2B2420}
+/* section heading inside folio */
+.fh{display:flex;align-items:center;gap:12px;font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;margin:0 0 6px}
+.fh:after{content:"";flex:1;border-top:1px solid #C9B892}
+.fh em{font:700 13px Caslon;font-style:normal;color:#2B2420;letter-spacing:0}
+.lnk{color:#2F4F6F;border-bottom:1px solid #2F4F6F;white-space:nowrap}
+.hatch{background:repeating-linear-gradient(135deg,transparent 0 5px,#C9B892 5px 6px),#EFE6D2}
+.stamp{display:inline-block;border:3px double #B5432F;color:#B5432F;padding:3px 12px 2px;font:700 14px Caslon;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg);line-height:1.2;text-align:center}
+.stamp small{display:block;font:500 12px Franklin;letter-spacing:.1em}
+.seg{display:flex}.seg div{height:44px;display:flex;align-items:center;padding:0 16px;margin-left:-2px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 17px Caslon;color:#5A4E44}
+.seg div.on{border-image-source:url(png/button_pressed@2x.png);color:#2B2420;font-weight:700}
+
+body{background:#7A5434}
+#desk{position:absolute;inset:0;background:#7A5434}
+#desk:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,#6C4A2E 22px 23px)}
+.pg{position:absolute;left:36px;top:76px;width:1848px;height:990px;background:#EFE6D2;border:2px solid #2B2420;outline:5px solid #4A4440;padding:18px 32px 0}
+.pg:after{content:"";position:absolute;inset:8px;border:1px solid #C9B892;pointer-events:none}
+h1{font:400 46px "CaslonDisplay",Caslon;letter-spacing:.02em;line-height:1}
+.hd{display:flex;align-items:center;gap:20px;height:64px}
+.book{display:flex;align-items:center;gap:26px;height:44px;border-top:1px solid #2B2420;border-bottom:1px solid #C9B892;background:#E2D5B8;padding:0 14px;margin-top:6px;font-size:17px}
+.book .k{display:flex;align-items:baseline;gap:8px}
+svg text.ax{font:500 14px Franklin;fill:#5A4E44}svg text.ev{font:italic 400 15px Caslon;fill:#2F4F6F}svg text.cur{font:500 17px Franklin;fill:#2B2420}
+svg text.gr{font:italic 400 20px Caslon;fill:#5A4E44}svg text.gr2{font:400 15px Caslon;fill:#5A4E44;font-style:italic}
+svg text.evl{font:700 17px Caslon;fill:#2B2420}svg text.evs{font:400 15px Caslon;fill:#5A4E44;font-style:italic}
+.tr{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;margin-bottom:12px;background:#F7F1E3;min-height:68px}
+.tr .cf{font:500 12px Franklin;text-transform:uppercase;letter-spacing:.08em;color:#2B2420;font-style:normal}
+.tg{width:26px;display:flex;justify-content:center}
+.sc{display:flex;align-items:center;gap:14px;border:1px solid #C9B892;background:#F7F1E3;padding:10px 22px;flex:1;height:88px}
+.sc.hl{border:2px solid #2F4F6F}
+.is{display:flex;align-items:center;gap:16px;flex:1;border:1px solid #C9B892;background:#F7F1E3;padding:12px 20px;height:84px}
+.is.own{border:1px solid #2B2420;outline:1px solid #C9B892;outline-offset:-5px}
+.sh{margin:0 0 6px}
+.loss{color:#9E3826}
+*{font-variant-ligatures:no-common-ligatures}
+.pg{position:absolute;left:28px;top:84px;right:28px;bottom:24px;background:#EFE6D2;border:2px solid #2B2420;outline:5px solid #4A4440;padding:16px 30px}
+.pg:after{content:"";position:absolute;inset:7px;border:1px solid #C9B892;pointer-events:none}
+.term{color:#2F4F6F;border-bottom:1.5px dotted #2F4F6F;cursor:help}
+.step{display:inline-flex;align-items:center;gap:10px;font:700 18px Caslon;color:#8C7E6E}
+.step b{width:28px;height:28px;border-radius:50%;border:2px solid #8C7E6E;display:inline-flex;align-items:center;justify-content:center;font:700 16px Franklin}
+.step.done{color:#2B2420}.step.done b{background:#2B2420;border-color:#2B2420;color:#EFE6D2}
+.step.now{color:#2F4F6F}.step.now b{border-color:#2F4F6F;color:#2F4F6F}
+table.lg{width:100%;border-collapse:collapse;font-size:19px}
+table.lg th{font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;text-align:right;padding:6px 7px;border-bottom:1.5px solid #2B2420;white-space:nowrap}
+table.lg th:first-child{text-align:left}
+table.lg td{padding:9px 7px;border-bottom:1px solid #D8CBAA;text-align:right;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+table.lg td:first-child{text-align:left}
+table.lg tr.pick td{background:#E4EAEC;border-top:2px solid #2F4F6F;border-bottom:2px solid #2F4F6F}
+table.lg tr.pick td:first-child{border-left:2px solid #2F4F6F}table.lg tr.pick td:last-child{border-right:2px solid #2F4F6F}
+table.lg tr.lossrow td{color:#8C7E6E}
+.gd{display:flex;align-items:center;gap:10px;font:700 20px Caslon}.gd img{width:34px}
+.own{display:inline-block;white-space:nowrap;margin:3px 0 0 44px;background:#F6EBCB;border-left:3px solid #B08D3C;padding:1px 8px;font:500 12px Franklin;letter-spacing:.05em;text-transform:uppercase;color:#7A5A1A}
+.pos{color:#346454;font-weight:700}.neg{color:#9E3826}
+.cap{display:inline-block;width:64px;height:10px;background:#E2D5B8;border:1px solid #8C7E6E;position:relative;vertical-align:middle}
+.cap b{position:absolute;left:0;top:0;bottom:0;background:#6F7F3F}
+.foot{position:absolute;left:30px;right:30px;bottom:18px;height:118px;border-top:2px solid #2B2420;display:flex;align-items:center;gap:34px;padding-top:6px}
+.qty{display:flex;align-items:center;border:1.5px solid #2B2420;background:#FBF6E8}
+.qty span{font:700 26px Franklin;width:44px;text-align:center;color:#2B2420}
+.qty b{font:700 26px Caslon;padding:4px 22px;border-left:1px solid #C9B892;border-right:1px solid #C9B892;font-variant-numeric:tabular-nums}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:20px;margin-right:16px}
+.tog i{width:20px;height:20px;border:2px solid #2B2420;display:inline-block;position:relative}
+.tog.on i{background:#2F4F6F;border-color:#2F4F6F}
+.tog.on i:after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #EFE6D2;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.lbl{font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;display:block;margin-bottom:6px}
+.bigp{font:700 46px Caslon;color:#346454;line-height:1;font-variant-numeric:lining-nums}
+.bigp small{font:italic 20px Caslon;color:#5A4E44}
+.cta{white-space:nowrap;background:#2F4F6F;color:#EFE6D2;font:700 24px Caslon;padding:16px 34px;border:2px solid #2B2420;box-shadow:3px 3px 0 #2B2420}
+.hov{position:absolute;background:#FBF6E8;border:1.5px solid #2B2420;box-shadow:4px 4px 0 rgba(43,36,32,.25);padding:12px 16px;font-size:17px;line-height:1.35;width:330px}
+.hov h4{margin:0 0 4px;font:700 19px Caslon}
+
+.slot{color:#2F4F6F;border-bottom:2px solid #2F4F6F;font-weight:700;white-space:nowrap}
+.sent{font:400 21px Caslon;line-height:1.35}
+.ord{display:flex;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid #D8CBAA;background:#FBF6E8}
+.ord .h{color:#8C7E6E;font:700 18px Franklin;letter-spacing:-2px;cursor:grab}
+.ord .no{font:700 15px Franklin;color:#EFE6D2;background:#2B2420;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex:none}
+.ord .lw{margin-left:auto;text-align:right;font:500 13px Franklin;letter-spacing:.06em;text-transform:uppercase;color:#5A4E44;white-space:nowrap}
+.ord .lw b{display:block;font:700 18px Caslon;letter-spacing:0;text-transform:none;color:#2B2420}
+.ord.off{background:#EFE6D2}.ord.off .sent{color:#8C7E6E}.ord.off .slot{color:#8C7E6E;border-color:#8C7E6E}
+.sw{width:42px;height:22px;border-radius:11px;background:#2F4F6F;position:relative;flex:none}.sw:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#EFE6D2}
+.sw.off{background:#C9B892}.sw.off:after{right:auto;left:3px}
+.own{display:inline-block;background:#F6EBCB;border-left:3px solid #B08D3C;padding:1px 8px;font:500 12px Franklin;letter-spacing:.05em;text-transform:uppercase;color:#7A5A1A}
+.capbar{position:relative;width:260px;height:14px;background:#E2D5B8;border:1px solid #8C7E6E}.capbar b{position:absolute;left:0;top:0;bottom:0;background:#7A5434}
+.pill{display:inline-flex;align-items:center;gap:8px;border:2px solid #2F4F6F;background:#FBF6E8;padding:2px 12px;color:#2F4F6F;font-weight:700;white-space:nowrap;line-height:1.25}
+.pill:after{content:"▾";font-size:.7em}
+.dd{position:absolute;background:#FBF6E8;border:1.5px solid #2B2420;box-shadow:4px 4px 0 rgba(43,36,32,.25);font-size:19px;width:470px}
+.dd div{padding:9px 14px;border-bottom:1px solid #E2D5B8;display:flex;justify-content:space-between}.dd .on{background:#E4EAEC}
+.dd small{font:italic 15px Caslon;color:#5A4E44}
+.seg{display:inline-flex;border:1.5px solid #2B2420}.seg span{padding:6px 16px;font:400 19px Caslon;background:#FBF6E8;border-right:1px solid #C9B892;white-space:nowrap}
+.seg span:last-child{border-right:none}.seg .on{background:#2F4F6F;color:#EFE6D2}
+.slider{position:relative;height:40px;width:100%}
+.slider .str{position:absolute;left:0;right:0;top:18px;height:5px;background:#E2D5B8;border:1px solid #8C7E6E}
+.slider .sfl{position:absolute;top:18px;height:5px;background:#9E3826;opacity:.35}
+.slider .skn{position:absolute;top:8px;width:16px;height:24px;background:#2F4F6F;border:1.5px solid #2B2420;margin-left:-8px}
+.slider .snow{position:absolute;top:2px;height:36px;border-left:2px solid #2B2420}
+.slider .slb{position:absolute;top:-16px;font:500 12px Franklin;letter-spacing:.05em;text-transform:uppercase;color:#5A4E44;white-space:nowrap;transform:translateX(-50%)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;align-items:baseline}
+.card{border:1px solid #C9B892;background:#F7F1E3;padding:12px 18px}
+.held{color:#9E3826;font:700 15px Franklin;letter-spacing:.05em;text-transform:uppercase}
+</style></head><body>
+<div id="desk"></div><div id="top" class="box">
+ <div class="fam"><svg width="26" height="30" viewBox="0 0 26 30" style=""><path d="M2 2H24V15C24 22 18 26 13 28C8 26 2 22 2 15Z" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 7L16 12L13 17L10 12Z" fill="#B08D3C" stroke="#2B2420" stroke-width=".9" stroke-linejoin="round"/><path d="M6 19Q13 16 20 19" fill="none" stroke="#EFE6D2" stroke-width="1"/></svg>House of Ashworth</div><div class="sep"></div>
+ <div class="stat"><img src="png/icons/48/money.png" width="32"><div><span class="caps">Treasury</span><span class="n v">£6,412.50</span></div></div>
+ <div class="mid"><div class="date"><img src="png/icons/48/date.png" width="28">Thu 4 May 1815</div><div class="seg" style="pointer-events:auto"><div class="">Pause</div><div class="on">Day</div><div class="">Week</div><div class="">Month</div></div></div>
+ <div class="sp"></div>
+ <div class="btn"><img src="png/icons/48/ledger.png">Ledger</div>
+ <div class="btn"><img src="png/icons/48/alert.png">Dispatches<span class="badge">3</span></div>
+ <div class="btn" style="padding:0 8px"><img src="png/icons/48/settings.png"></div>
+</div><div class="pg"><div class="hd" style="height:52px"><h1 style="font-size:40px">Manchester warehouse</h1><span class="ital" style="font-size:20px">Your goods here wait for your orders. Nothing sells unless an order says so.</span><div style="margin-left:auto;display:flex;gap:14px;align-items:center"><div style="text-align:right"><span class="lbl">Space</span><div class="capbar"><b style="width:52%"></b></div><div class="ital" style="font-size:15px">62 of 120 ton · upkeep £0.40 a month</div></div><div class="btn">‹ Back to the town</div></div></div>
+<div style="margin-top:14px"><table class="lg"><tr><th>Good</th><th>On hand</th><th>Your works</th><th><span class="term">Reserved</span></th><th><span class="term">On offer</span></th><th><span class="term">Afloat</span></th><th><span class="term">Weeks of cover</span></th></tr><tr><td><span class="gd"><img src="../goods/png/64/cotton_yarn.png">Cotton yarn<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ lb</span></span></td><td style="font-size:22px"><b>3,900</b></td><td><span class="own">make 1,200 / wk · use 1,200 / wk</span></td><td>2,400</td><td>—</td><td class="ital" style="font-size:17px">→ 1,000 to Liverpool</td><td>3.3 wk</td></tr><tr><td><span class="gd"><img src="../goods/png/64/cotton_cloth.png">Cotton cloth<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ yd</span></span></td><td style="font-size:22px"><b>9,200</b></td><td><span class="own">make 1,600 / wk</span></td><td>—</td><td>2,000</td><td class="ital" style="font-size:17px">—</td><td>—</td></tr><tr><td><span class="gd"><img src="../goods/png/64/raw_cotton.png">Raw cotton<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ lb</span></span></td><td style="font-size:22px"><b>5,200</b></td><td><span class="own">use 1,200 / wk</span></td><td>2,400</td><td>—</td><td class="ital" style="font-size:17px">← 4,800 from Liverpool, 2 days</td><td>4.3 wk</td></tr><tr><td><span class="gd"><img src="../goods/png/64/coal.png">Coal<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ ton</span></span></td><td style="font-size:22px"><b>31</b></td><td><span class="own">use 9 / wk</span></td><td>—</td><td>—</td><td class="ital" style="font-size:17px">—</td><td>3.4 wk</td></tr></table></div>
+<div class="fh" style="margin-top:22px"><em>Standing orders</em>run every week, top to bottom · each sees only what the ones above left · drag to reorder</div>
+<div style="border:1px solid #C9B892"><div class="ord"><span class="h">⋮⋮</span><span class="no">1</span><span class="sent"><span class="slot">Keep</span> <span class="slot">cotton yarn</span> for my works here <span class="slot">2 weeks’ use</span> <span class="ital">≈ 2,400 lb</span></span><span class="lw">last week<b>reserved 2,400 lb</b></span><span class="sw"></span></div><div class="ord"><span class="h">⋮⋮</span><span class="no">2</span><span class="sent"><span class="slot">Send</span> any surplus <span class="slot">cotton yarn</span> over <span class="slot">1,000 lb</span> to <span class="slot">Liverpool</span> → <span class="slot">on offer there</span>, no lower than <span class="slot">£0.12/lb</span></span><span class="lw">last week<b>sent 1,200 lb</b></span><span class="sw"></span></div><div class="ord"><span class="h">⋮⋮</span><span class="no">3</span><span class="sent"><span class="slot">Offer</span> <span class="slot">cotton cloth</span> surplus over <span class="slot">0</span> here, no lower than <span class="slot">£0.11/yd</span></span><span class="lw">last week<b>sold 1,480 yd</b></span><span class="sw"></span></div><div class="ord"><span class="h">⋮⋮</span><span class="no">4</span><span class="sent"><span class="slot">Keep</span> <span class="slot">raw cotton</span> for my works here <span class="slot">2 weeks’ use</span> <span class="ital">≈ 2,400 lb</span></span><span class="lw">last week<b>reserved 2,400 lb</b></span><span class="sw"></span></div><div class="ord off"><span class="h">⋮⋮</span><span class="no">5</span><span class="sent"><span class="slot">Buy</span> <span class="slot">coal</span> up to <span class="slot">40 ton</span>, no dearer than <span class="slot">£0.55/ton</span></span><span class="lw">last week<b>bought —</b></span><span class="sw off"></span></div></div>
+<div style="display:flex;align-items:center;gap:20px;margin-top:14px">
+ <div class="btn pri">+ New order</div>
+ <div class="sent" style="font-size:19px;color:#5A4E44"><span class="caps" style="display:inline;margin-right:8px">Last week</span>
+ made 1,200 lb yarn and 1,600 yd cloth · kept 2,400 lb yarn · <b style="color:#2B2420">sent 1,200 lb to Liverpool</b> · offered 2,000 yd here · <b style="color:#346454">sold 1,480 yd for £179</b></div></div>
+</div>
+<div class="mock" style="left:36px;bottom:2px">MOCK — placeholder numbers, not game data · Warehouse screen (logistics redesign 1/5)</div></body></html>
