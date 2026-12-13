@@ -13,6 +13,8 @@ namespace IRGuild.Sim.Systems;
 internal static class AiSystem
 {
     private const int ClosureAgeDays = 24 * GameClock.DaysPerMonth;
+    /// <summary>Diagnostics only (never set in play): receives a line per candidate a review considers.</summary>
+    internal static Action<string>? Trace;
 
     public static void Run(GameData data, WorldState s)
     {
@@ -43,7 +45,8 @@ internal static class AiSystem
             if (spec.Trader)
             {
                 if ((month + f.Index) % tradeEvery == 0) TradeReview(data, s, f, spec, diff);
-                continue;
+                // A merchant with no venture worth sailing for two years puts his capital into works instead.
+                if (!Idle(s, f) || s.Routes.Any(r => r.Firm == f.Index && r.BuyAtOrigin && r.SellAtDestination)) continue;
             }
             if ((month + f.Index) % every != 0) continue;
             // Always draw exactly one number per review so the AI stream doesn't depend on choices. A less able house
@@ -84,20 +87,26 @@ internal static class AiSystem
             // (m+1)·L(m+1) − m·L(m) of one site's output, not just L(m+1).
             // An Old-fashioned head of family builds only with methods that have proved themselves (ADR-013 "Character traits").
             int waitYears = Dynasty.StatusQuery.MinMethodAge(data, s, f.Index);
+            // A house that has found nothing worth building in its own trade for two years looks beyond it, in its own towns.
+            bool diversify = Idle(s, f);
             Fixed nextLoss = nextManaged ? MarginalAgencyLoss(eco, Math2.MaxInt(1, load + 1 - eco.FamilySpanOfControl)) : Fixed.Zero;
             for (int c = 0; c < s.CityCount; c++)
                 for (int t = 0; t < data.BuildingTypes.Count; t++)
                 {
                     var bt = data.BuildingTypes[t];
-                    if (!InFocus(spec.Focus, t) || !spec.BuildsIn(c)) continue;
+                    if ((!diversify && !InFocus(spec.Focus, t)) || !spec.BuildsIn(c)) continue;
                     if (!FirmActions.CanBuildAt(data, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
                     // A new works uses the cheapest method the trade offers now (ADR-012).
                     var method = Technology.BestNew(data, s, t, waitYears, f.Index);
                     if (!Technology.Buildable(data, s, method, f.Index)) continue;
                     long buildCost = method.BuildCostPerLevel;
-                    if (buildCost + buildCost / 4 > free) continue;
                     var o = Evaluate(data, s, c, t, method);
+                    Trace?.Invoke($"{s.Tick / GameClock.DaysPerMonth} {f.Id} build {data.Cities[c].Id} {bt.Id} cost £{buildCost / 960} free £{free / 960} profit/m £{(o is null ? -1 : o.Value.MonthlyProfit / 960)} ret {(o is null ? 0 : o.Value.MonthlyProfit * 12 * 1000 / buildCost)} hurdle {hurdle}");
+                    if (buildCost + buildCost / 4 > free) continue;
                     if (o is null) continue;
+                    // Output in a trade the family doesn't know comes out short (ADR-013 know-how): an unfamiliar works is
+                    // judged at the output the family could actually get from it.
+                    o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - (Fixed.One - FamilyKnowHow(data, s, f, t)).MulRound(Math2.MaxLong(0, o.Value.Revenue)) };
                     if (nextManaged)
                         o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - eco.ManagerSalaryPerMonthFarthings - nextLoss.MulRound(Math2.MaxLong(0, o.Value.Revenue)) };
                     long annualPermille = o.Value.MonthlyProfit * 12 * 1000 / buildCost;
@@ -139,10 +148,21 @@ internal static class AiSystem
                 options.Sort((a, b) => a.ReturnPermille != b.ReturnPermille ? b.ReturnPermille.CompareTo(a.ReturnPermille)
                     : a.City != b.City ? a.City.CompareTo(b.City) : a.Type != b.Type ? a.Type.CompareTo(b.Type)
                     : a.UpgradeId != b.UpgradeId ? a.UpgradeId.CompareTo(b.UpgradeId) : a.Retrofit.CompareTo(b.Retrofit));
-                var choice = options[(int)(pick % (uint)Math2.MinInt(diff.ChoiceSpread, options.Count))];
-                long need = choice.Cost + choice.Cost / 4 - cash;
-                // No house borrows to expand while its books show a loss.
-                if (need > 0 && (f.LastMonthProfit < 0 || Raise(data, s, f, spec, diff, need, plant: true) < need)) goto trade;
+                // The house settles on one of its top few projects; if the bankers won't fund it, it falls back down the
+                // list to the best one it can pay for, rather than sitting on its cash. No house borrows to expand while
+                // its books show a loss.
+                int first = (int)(pick % (uint)Math2.MinInt(diff.ChoiceSpread, options.Count));
+                Option? funded = null;
+                // It asks the bankers once, for the project it chose; whatever that raises stays in hand for the next best.
+                long want = options[first].Cost + options[first].Cost / 4 - cash;
+                if (want > 0 && f.LastMonthProfit >= 0) cash += Raise(data, s, f, spec, diff, want, plant: true);
+                for (int k = 0; k < options.Count; k++)
+                {
+                    var o = options[(first + k) % options.Count];
+                    if (o.Cost + o.Cost / 4 <= cash) { funded = o; break; }
+                }
+                if (funded is null) goto trade;
+                var choice = funded.Value;
                 Building? built;
                 if (choice.Retrofit)
                 {
@@ -255,6 +275,29 @@ internal static class AiSystem
     }
 
     /// <summary>A specialised house builds only in its own trades; an empty focus is a generalist.</summary>
+    /// <summary>The know-how factor the family would bring to a new works of this type (its own best, no appointee).</summary>
+    private static Fixed FamilyKnowHow(GameData data, WorldState s, Firm f, int type)
+    {
+        var dd = data.Dynasty;
+        if (dd is null || !s.Dynasty.Enabled) return Fixed.One;
+        var fam = s.Dynasty.OfFirm(f.Index);
+        int n = dd.IndustryOfBuildingType[type];
+        if (fam is null || n < 0) return Fixed.One;
+        var kh = dd.File.KnowHow;
+        Fixed floor = Dynasty.DynastyData.F(kh.ProductivityFloor);
+        return floor + (Fixed.One - floor) * Fixed.Min(Fixed.One, fam.KnowHow[n] / Dynasty.DynastyData.F(kh.FrontierThreshold));
+    }
+
+    private const long IdleTicks = 24L * GameClock.DaysPerMonth;
+
+    /// <summary>No works built for two years (or ever, two years in): the house's own trade offers it nothing.</summary>
+    private static bool Idle(WorldState s, Firm f)
+    {
+        long last = 0;
+        foreach (var b in s.Buildings) if (b.Firm == f.Index && b.BuiltTick > last) last = b.BuiltTick;
+        return s.Tick - last >= IdleTicks;
+    }
+
     private static bool InFocus(int[] focus, int type) => focus.Length == 0 || Array.IndexOf(focus, type) >= 0;
 
     private static readonly long[] TradeLots = { 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000 };
@@ -314,6 +357,7 @@ internal static class AiSystem
                         var (margin, cost) = TradeMargin(data, s, f, spec, diff, c, d, g, q, extraLoad: 1);
                         if (cost <= 0 || cost + agencyFee > budget) break;
                         if (agencyFee > 0) margin -= data.Economy.AgencyUpkeepPerMonthFarthings;
+                        Trace?.Invoke($"{s.Tick / GameClock.DaysPerMonth} {f.Id} trade {data.Cities[c].Id}->{data.Cities[d].Id} {data.Goods[g].Id} q{q} cost £{cost / 960} budget £{budget / 960} margin £{margin / 960} ret {(margin > 0 ? margin * 12 * 1000 / (cost * months) : 0)} hurdle {hurdle}");
                         if (margin <= 0) continue;
                         long ret = margin * 12 * 1000 / (cost * months);
                         if (ret < hurdle) continue;

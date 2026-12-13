@@ -70,28 +70,34 @@ public class AiHouseTests
     [Fact]
     public void Specialised_houses_build_only_in_their_trades_and_deal_only_in_its_goods()
     {
+        // Out of their trade only after two idle years (no works built in the 24 months before), and traders likewise.
         var data = TestData.Load();
         var sim = new Simulation(data, 42, "merchant", aiHouses: 8);
         int built = 0;
+        long idle = 24L * Simulation.TicksPerMonth;
+        var checkedIds = new HashSet<long>();
         for (int m = 0; m < 30 * 12; m++)
         {
             sim.StepMonth();
-            if (m % 12 != 11) continue;
             var snap = sim.Snapshot();
-            foreach (var b in snap.Buildings.Where(b => Focus.ContainsKey(b.Firm)))
+            foreach (var b in snap.Buildings.Where(b => b.Firm.StartsWith("ai_") && checkedIds.Add(b.Id)))
             {
-                Assert.Contains(b.Type, Focus[b.Firm]);
-                built++;
+                bool trader = b.Firm is "ai_tavener" or "ai_pemberton";
+                if (!trader && Focus.ContainsKey(b.Firm) && Focus[b.Firm].Contains(b.Type)) { built++; continue; }
+                if (!trader && !Focus.ContainsKey(b.Firm)) continue;
+                Assert.DoesNotContain(snap.Buildings, o => o.Firm == b.Firm && o.Id != b.Id && o.BuiltTick < b.BuiltTick && b.BuiltTick - o.BuiltTick < idle);
+                Assert.True(b.BuiltTick >= idle, $"{b.Firm} left its trade for {b.Type} before two years were out");
             }
-            Assert.DoesNotContain(snap.Buildings, b => b.Firm is "ai_tavener" or "ai_pemberton");
+            if (m % 12 != 11) continue;
             foreach (var r in snap.Routes.Where(r => r.BuyAtOrigin && Focus.ContainsKey(r.Firm)))
             {
-                var goods = Focus[r.Firm].Select(t => data.Recipes[data.BuildingTypes[data.BuildingTypeIndex(t)].Recipe])
+                var types = Focus[r.Firm].Concat(snap.Buildings.Where(b => b.Firm == r.Firm).Select(b => b.Type)).Distinct();
+                var goods = types.Select(t => data.Recipes[data.BuildingTypes[data.BuildingTypeIndex(t)].Recipe])
                     .SelectMany(rc => rc.Inputs.Concat(rc.Outputs)).Select(g => data.Goods[g.Good].Id);
                 Assert.Contains(r.Good, goods);
             }
         }
-        Assert.True(built > 0, "the manufacturing houses built nothing");
+        Assert.True(built > 0, "the manufacturing houses built nothing in their own trades");
     }
 
     [Fact]
@@ -108,10 +114,10 @@ public class AiHouseTests
             foreach (var id in new[] { "ai_tavener", "ai_pemberton" })
             {
                 var spec = data.Scenario.AiFirms.First(a => a.Id == id);
-                var rs = snap.Routes.Where(r => r.Firm == id).ToList();
+                // Ventures (buy here, sell there); a merchant that has bought into works also ships their goods.
+                var rs = snap.Routes.Where(r => r.Firm == id && r.BuyAtOrigin && r.SellAtDestination).ToList();
                 Assert.True(rs.Count <= spec.MaxRoutes);
                 Assert.True(rs.Count(r => Abroad(r.From) || Abroad(r.To)) <= spec.MaxOverseas);
-                Assert.All(rs, r => Assert.True(r.BuyAtOrigin && r.SellAtDestination));
                 if (spec.Insure) Assert.All(rs.Where(r => Abroad(r.From) || Abroad(r.To)), r => Assert.True(r.Insured));
             }
             tavener |= snap.Routes.Any(r => r.Firm == "ai_tavener");
