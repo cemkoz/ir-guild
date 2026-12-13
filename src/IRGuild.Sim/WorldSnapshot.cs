@@ -42,7 +42,8 @@ public sealed record WorldSnapshot(
             {
                 long? occupant = null;
                 foreach (var b in s.Buildings) if (b.City == c && b.Plot == p) { occupant = b.Id; break; }
-                plots.Add(new PlotSnapshot(FirmActions.PlotId(data, s, c, p), FirmActions.PlotKind(data, s, c, p), occupant));
+                int reserved = FirmActions.PlotReservedFor(data, s, c, p);
+                plots.Add(new PlotSnapshot(FirmActions.PlotId(data, s, c, p), FirmActions.PlotKind(data, s, c, p), occupant, reserved >= 0 ? s.Firms[reserved].Id : null));
             }
             cities.Add(new CitySnapshot(cd.Id, cd.Name, s.Population[c], markets, plots, cd.Abroad, cd.Region));
         }
@@ -130,7 +131,8 @@ public sealed record CitySnapshot(string Id, string Name, long Population, IRead
     IReadOnlyList<PlotSnapshot> Plots, bool Abroad = false, string? Region = null);
 
 /// <summary>A building plot in a city. Building is the id of the works standing on it, if any.</summary>
-public sealed record PlotSnapshot(string Id, string Kind, long? Building);
+/// <param name="ReservedFor">Firm id a private-Act plot is reserved for (ADR-011); null for open plots.</param>
+public sealed record PlotSnapshot(string Id, string Kind, long? Building, string? ReservedFor = null);
 /// <param name="Produced">Cumulative units made in this town since 1770, by background producers and works (ADR-018).</param>
 public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true, long Produced = 0);
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
