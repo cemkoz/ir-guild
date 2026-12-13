@@ -32,7 +32,7 @@ for name in ["goods", "recipes", "cities", "links", "economy", "buildings", "sce
     check(game / f"{name}.json", load_schema("game", name))
 
 hist = ROOT / "data" / "history"
-named = {"goods", "recipes", "technologies", "events", "debates", "acts"}
+named = {"goods", "recipes", "technologies", "events", "debates", "acts", "dynasties"}
 checked = 0
 for path in sorted(hist.rglob("*")):
     if path.suffix not in (".yaml", ".yml", ".json"):
