@@ -14,7 +14,7 @@ observations:
 - year: 1790
   breakdown: raw_cotton__liverpool
   value: 16.5
-  value_normalised: 36.38
+  value_normalised: 36.3763
   type: observed
   confidence: high
   source: Thomas Tooke, History of Prices, Vol. II (1838), p. 401 (West India cotton); James A. Mann (1860), p.
@@ -23,7 +23,7 @@ observations:
 - year: 1790
   breakdown: raw_cotton__manchester_spread_over_liverpool
   value: 0.12
-  value_normalised: 0.26
+  value_normalised: 0.2646
   type: estimate
   confidence: medium
   source: W.T. Jackman (1916), Vol. II, p. 518; Edwin A. Pratt (1906), p. 25
@@ -32,7 +32,7 @@ observations:
 - year: 1824
   breakdown: raw_cotton__liverpool
   value: 8.5
-  value_normalised: 18.74
+  value_normalised: 18.7393
   type: observed
   confidence: high
   source: James A. Mann, The Cotton Trade of Great Britain (1860), p. 95; Thomas Ellison (1886)
@@ -40,9 +40,9 @@ observations:
 - year: 1824
   breakdown: raw_cotton__manchester_spread_over_liverpool
   value: 0.13
-  value_normalised: 0.29
+  value_normalised: 0.2866
   type: estimate
-  confidence: high
+  confidence: medium
   source: W.T. Jackman (1916), Vol. II, p. 518 (15s/ton water carriage = 0.080 d/lb) + Liverpool brokerage 0.5%
     (~0.043 d/lb)
   notes: Exact transport+handling wedge ~0.12-0.14 d/lb (1.5% of price); road emergency cartage at 40-60s/ton added
@@ -50,16 +50,16 @@ observations:
 - year: 1831
   breakdown: raw_cotton__manchester_spread_over_liverpool
   value: 0.09
-  value_normalised: 0.2
+  value_normalised: 0.1984
   type: estimate
-  confidence: high
+  confidence: medium
   source: W.T. Jackman (1916), Vol. II, p. 529 (10s/ton L&MR rail carriage = 0.054 d/lb) + handling/brokerage
   notes: L&MR opening cut Liverpool-Manchester raw-cotton freight from 15s to 10s/ton (0.054 d/lb) and eliminated
     frost/wind delays
 - year: 1860
   breakdown: raw_cotton__liverpool
   value: 6.25
-  value_normalised: 13.78
+  value_normalised: 13.7789
   type: observed
   confidence: high
   source: Thomas Ellison, The Cotton Trade of Great Britain (1886); W. Walker Hanlon (2015)
@@ -67,15 +67,15 @@ observations:
 - year: 1860
   breakdown: raw_cotton__manchester_spread_over_liverpool
   value: 0.08
-  value_normalised: 0.18
+  value_normalised: 0.1764
   type: estimate
-  confidence: high
+  confidence: medium
   source: Thomas Ellison (1886); D.A. Farnie (1979)
   notes: Rail carriage ~8-9s/ton (0.045 d/lb) + 0.5% brokerage (0.031 d/lb) = ~0.08 d/lb (~1.3% of raw cotton value)
 - year: 1900
   breakdown: raw_cotton__liverpool
   value: 5.47
-  value_normalised: 12.06
+  value_normalised: 12.0593
   type: observed
   confidence: high
   source: B.R. Mitchell, British Historical Statistics (1988); UK Board of Trade Statistical Abstract No. 62
@@ -84,7 +84,7 @@ observations:
 - year: 1815
   breakdown: cotton_cloth_grey__manchester
   value: 24.0
-  value_normalised: 52.91
+  value_normalised: 52.9109
   type: estimate
   confidence: medium
   source: Thomas Ellison, The Cotton Trade of Great Britain (1886); G.R. Porter (1851), Sec. II, Ch. II
@@ -93,7 +93,7 @@ observations:
 - year: 1815
   breakdown: cotton_cloth_grey__london_spread_over_manchester
   value: 1.25
-  value_normalised: 2.76
+  value_normalised: 2.7558
   type: estimate
   confidence: low
   source: W.T. Jackman (1916), Vol. II; Gerard Turnbull (1979); D.A. Farnie (1979)
@@ -101,7 +101,7 @@ observations:
 - year: 1850
   breakdown: cotton_cloth_grey__manchester
   value: 11.5
-  value_normalised: 25.35
+  value_normalised: 25.3532
   type: estimate
   confidence: medium
   source: Thomas Ellison (1886); UK Board of Trade Statistical Abstract
@@ -110,7 +110,7 @@ observations:
 - year: 1850
   breakdown: cotton_cloth_grey__london_spread_over_manchester
   value: 0.45
-  value_normalised: 0.99
+  value_normalised: 0.9921
   type: estimate
   confidence: low
   source: D.A. Farnie (1979); G.R. Hawke (1970)
@@ -119,7 +119,7 @@ observations:
 - year: 1900
   breakdown: cotton_cloth_grey__manchester
   value: 9.8
-  value_normalised: 21.61
+  value_normalised: 21.6053
   type: estimate
   confidence: medium
   source: UK Board of Trade Statistical Abstract No. 62; D.A. Farnie (1979)
@@ -127,7 +127,7 @@ observations:
 - year: 1900
   breakdown: cotton_cloth_grey__london_spread_over_manchester
   value: 0.25
-  value_normalised: 0.55
+  value_normalised: 0.5512
   type: estimate
   confidence: low
   source: D.A. Farnie (1979); Board of Trade Railway Returns

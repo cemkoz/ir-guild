@@ -763,6 +763,8 @@ public partial class Main : Control
         _cityBody.AddChild(Ui.Label(c.Name.ToUpperInvariant(), 24, UiTheme.Ink));
         string tier = c.Population >= 200_000 ? "Metropolis" : c.Population >= 50_000 ? "Great town" : c.Population >= 20_000 ? "Borough" : "Market town";
         _cityBody.AddChild(Ui.Label($"{tier} · {Ui.Qty(c.Population)} souls", 15, UiTheme.InkSoft));
+        if (c.Abroad && !g.HasAgency(c.Id))   // ADR-024: no trading here without an agency
+            _cityBody.AddChild(InfoLink("overseas", c.Id, "No agency here: open one to buy, sell or run routes"));
         var tabs = Ui.Row();
         tabs.AddThemeConstantOverride("separation", 4);
         foreach (var (id, label) in new[] { ("market", "Market"), ("industry", "Industry"), ("routes", "Routes") })
@@ -1169,16 +1171,16 @@ public partial class Main : Control
         bool abroad = g.OverseasOpen;
         foreach (var c in g.Snap.Cities)
         {
-            if (!g.Market(c.Id, _chartGood).HasMarket || (c.Abroad && !abroad)) { ci++; continue; }
+            if (!g.Market(c.Id, _chartGood).HasMarket || !g.HasAgency(c.Id)) { ci++; continue; }
             chart.Series.Add((c.Name, UiTheme.CityPalette[ci++ % UiTheme.CityPalette.Length], g.PriceHistory[c.Id + "/" + _chartGood]));
         }
         _marketsBody.AddChild(chart);
         _marketsBody.AddChild(Ui.Button("Open the Price-Current (every good, every town)", () => ShowPriceBook(_chartGood)));
         _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town."
-            + (abroad ? "" : " Ports abroad are left out until you trade overseas (Intelligence › Overseas lists them)."), 13, UiTheme.InkSoft, true));
+            + (abroad ? "" : " Ports abroad show only where you keep an agency (open one in Intelligence › Overseas)."), 13, UiTheme.InkSoft, true));
         foreach (var gd in g.Data.Goods.Where(g.Known))
         {
-            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket && (abroad || !c.Abroad))
+            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket && g.HasAgency(c.Id))
                 .Select(c => (c, p: g.Market(c.Id, gd.Id).PriceFarthings)).OrderBy(x => x.p).ToList();
             if (quotes.Count == 0) continue;
             var lo = quotes[0];

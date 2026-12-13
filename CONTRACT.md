@@ -108,6 +108,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   `dynasty.json → traits.list`), `FamilySnapshot.GamblingLastYear` (farthings, won > 0), `RetrofitCostPermille` (the head's
   re-equipping cost factor). StatusQuery: `RetrofitCostFactor`, `AiRetrofitAppetite`, `AiLeverageFactor`, `MinMethodAge`, `Oratory`,
   `Leaning`, `HeadTraits`.
+- Family tree (ADR-013): `PersonSnapshot.FatherId`, `MotherId`, `DeathYear`; `FamilySnapshot.Kin` (player family only): the dead of the last
+  two generations (role `deceased`, age at death) and living daughters married out (role `daughter-out`).
 ## ADR-012 (technology vintages, 2026-12-13)
 - Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
 - `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,
