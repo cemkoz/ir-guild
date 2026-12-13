@@ -82,6 +82,7 @@ public partial class Main : Control
             if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "guide" }.ToList().IndexOf(tab);
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
             if (_args.TryGetValue("pricebook", out var pb)) ShowPriceBook(pb);
+            if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
         }
         else
         {
@@ -231,7 +232,7 @@ public partial class Main : Control
         cardStack.AddChild(_buildCard);
         root.AddChild(_card);
 
-        _cityBody = AddTab("City", BuildCityHeader());
+        _cityBody = AddTab("Town", BuildCityHeader());
         _firmBody = AddTab("Your firm", BuildFirmHeader());
         _marketsBody = AddTab("Markets", BuildMarketsHeader());
         _rivalsBody = AddTab("Rivals", null);
@@ -673,10 +674,25 @@ public partial class Main : Control
         var g = _game!;
         Ui.Clear(_cityBody);
         var c = g.CitySnap(_city);
-        _cityBody.AddChild(Ui.Heading($"{c.Name}  ·  population {Ui.Qty(c.Population)}"));
+        // Town card head (_mock_hud): name, tier and souls, then Market · Industry · Routes.
+        _cityBody.AddChild(Ui.Label(c.Name.ToUpperInvariant(), 24, UiTheme.Ink));
+        string tier = c.Population >= 200_000 ? "Metropolis" : c.Population >= 50_000 ? "Great town" : c.Population >= 20_000 ? "Borough" : "Market town";
+        _cityBody.AddChild(Ui.Label($"{tier} · {Ui.Qty(c.Population)} souls", 15, UiTheme.InkSoft));
+        var tabs = Ui.Row();
+        tabs.AddThemeConstantOverride("separation", 4);
+        foreach (var (id, label) in new[] { ("market", "Market"), ("industry", "Industry"), ("routes", "Routes") })
+        {
+            var b = Ui.Button(label, () => { _townTab = id; RefreshCity(); });
+            b.ToggleMode = true;
+            b.SetPressedNoSignal(_townTab == id);
+            b.CustomMinimumSize = new Vector2(110, 0);
+            tabs.AddChild(b);
+        }
+        _cityBody.AddChild(tabs);
+        if (_townTab == "industry") { TownIndustry(c); return; }
+        if (_townTab == "routes") { TownRoutes(c); return; }
 
         // Market: one row per good (price · vs normal · yours here), buy/sell on the row, detail on click.
-        _cityBody.AddChild(Ui.Label("Market", 17));
         foreach (var m in c.Markets.Where(m => m.HasMarket))
         {
             var good = g.Good(m.Good);
@@ -716,9 +732,44 @@ public partial class Main : Control
         }
         var noMarket = c.Markets.Where(m => !m.HasMarket).Select(m => g.Good(m.Good).Name).ToList();
         if (noMarket.Count > 0) _cityBody.AddChild(Ui.Label("No market here for: " + string.Join(", ", noMarket) + ". Ship them elsewhere.", 12, UiTheme.InkSoft, true));
+        _cityBody.AddChild(Ui.Button("Open the Price-Current", () => ShowPriceBook(), "Every good in every town"));
+    }
 
-        // Works in town.
+    private string _townTab = "market";
+
+    private void TownRoutes(CitySnapshot c)
+    {
+        var g = _game!;
+        var links = (g.Snap.Links ?? Array.Empty<LinkSnapshot>()).Where(l => l.CityA == _city || l.CityB == _city).ToList();
+        _cityBody.AddChild(Ui.Label("Carriage from " + c.Name, 17));
+        foreach (var l in links.OrderBy(l => l.LagDays))
+        {
+            string other = l.CityA == _city ? l.CityB : l.CityA;
+            string mode = l.Mode switch { "road" => "Turnpike road", "canal" or "river_canal" => "River / canal", "rail" => "Railway", "coastal_sea" => "Coastal shipping", "ocean" => "Ocean shipping", _ => l.Mode.Replace("_", " ") };
+            Folio.AddRow(_cityBody, "townlinks", other, null, $"{g.City(other).Name}", mode + (l.PrivateTrade ? "" : " · closed to private trade"),
+                new List<Folio.Figure>
+                {
+                    new("Days", l.LagDays.ToString(CultureInfo.InvariantCulture)),
+                    new("Bulk / ton", Ui.Money(l.BulkFarthingsPerTonne)),
+                    new("Goods / ton", Ui.Money(l.MerchandiseFarthingsPerTonne)),
+                    new("Busy", l.WeeklyCapacityTonnes > 0 ? $"{l.TonnesThisWeek * 100 / l.WeeklyCapacityTonnes}%" : "–", l.WeeklyCapacityTonnes > 0 && l.TonnesThisWeek * 10 > l.WeeklyCapacityTonnes * 8 ? UiTheme.Bad : null, "Share of the link's weekly carrying capacity in use"),
+                },
+                l.PrivateTrade ? Folio.Verdict.Neutral : Folio.Verdict.Locked, l.PrivateTrade ? null : "MONOPOLY",
+                () => Ui.Label(l.Notes ?? (l.NextEraYear is int y ? $"Expected to change around {y}" + (l.NextEraMode != null ? $" ({l.NextEraMode})." : ".") : "No change expected."), 13, UiTheme.InkSoft, true),
+                RefreshCity);
+        }
+        var mine = g.Snap.Routes.Where(r => r.Firm == g.Me && (r.From == _city || r.To == _city)).ToList();
         _cityBody.AddChild(Ui.Rule());
+        _cityBody.AddChild(Ui.Label("Your routes here", 17));
+        if (mine.Count == 0) _cityBody.AddChild(Ui.Label("None yet.", 13, UiTheme.InkSoft));
+        foreach (var r in mine)
+            _cityBody.AddChild(Ui.Label($"{g.City(r.From).Name} → {g.City(r.To).Name}: {Ui.Qty(r.QuantityPerMonth)} {g.Good(r.Good).Unit} {g.Good(r.Good).Name.ToLowerInvariant()} a month", 14, UiTheme.Ink, true));
+        _cityBody.AddChild(Ui.Button("+ New trade route…", OpenRouteDialog));
+    }
+
+    private void TownIndustry(CitySnapshot c)
+    {
+        var g = _game!;
         _cityBody.AddChild(Ui.Label("Works in " + c.Name, 17));
         var here = g.Snap.Buildings.Where(b => b.City == _city).ToList();
         if (here.Count == 0) _cityBody.AddChild(Ui.Label("No firm owns works here yet.", 13, UiTheme.InkSoft));
