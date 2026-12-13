@@ -19,897 +19,848 @@ observations:
   value: 7.5
   value_normalised: 7.5
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 6.4
-  high: 8.6
-  band_basis: judgement
-  notes: Southern/Eastern English counties, cash wage | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Arthur Young, Southern Tour (1770); Bowley (1900), p. 40 (Sussex 8s 6d incl. harvest); Clark (2009) BoE A47
+    col 25 (England 5.8s winter/day)
+  low: 6.5
+  high: 8.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 7.5): Southern cash wages exceeded North in 1770.'
 - year: 1795
   breakdown: farm_labourer_south
   value: 8.5
   value_normalised: 8.5
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 7.2
-  high: 9.8
-  band_basis: judgement
-  notes: Southern/Eastern English counties, cash wage | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Eden (1797); Allen (2013) BoE A47 col 34 (Southern Ag 8.5s/wk exact); Hunt (1986)
+  low: 7.5
+  high: 9.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 8.5): matches Allen (2013) GPIH Southern Ag 8.5s/wk exactly.'
 - year: 1810
   breakdown: farm_labourer_south
-  value: 12.5
-  value_normalised: 12.5
+  value: 12.0
+  value_normalised: 12.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 10.6
-  high: 14.4
-  band_basis: judgement
-  notes: Southern/Eastern English counties, cash wage | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Bowley (1900), pp. 29-40 (Norfolk 1800-13 avg 12s 4d, Sussex ~12s); Clark (2009) BoE A47 col 25 (11.0s); Hunt
+    (1986)
+  low: 10.5
+  high: 13.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 12.5->12.0): Bowley Norfolk 12s 4d, Clark national 11.0s.'
 - year: 1824
   breakdown: farm_labourer_south
   value: 9.0
   value_normalised: 9.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 7.6
-  high: 10.3
-  band_basis: judgement
-  notes: Southern/Eastern English counties, cash wage | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Select Committee on Labourers' Wages (1824); Bowley (1900); Allen (2013) BoE A47 col 34 (9.5s)
+  low: 8.0
+  high: 10.2
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 9.0): post-war agricultural slump.'
 - year: 1850
   breakdown: farm_labourer_south
   value: 8.4
   value_normalised: 8.4
-  type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 7.1
-  high: 9.7
-  band_basis: judgement
-  notes: Southern/Eastern English counties, cash wage | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  type: observed
+  confidence: high
+  source: Caird, English Agriculture in 1850-51 (1852), Table of Wages (Southern counties mean 8s 5d = 8.42s/wk; England
+    mean 9s 6d)
+  low: 7.5
+  high: 9.2
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY OBSERVED (unchanged from Claude 8.4): exact Caird 1850-51 southern counties mean
+    8s 5d/wk (Dorset/Wilts 7-8s).'
 - year: 1870
   breakdown: farm_labourer_south
   value: 11.0
   value_normalised: 11.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 9.3
-  high: 12.6
-  band_basis: judgement
-  notes: Southern/Eastern English counties, cash wage | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Board of Trade Returns of Agricultural Wages 1869-70; Bowley (1900), pp. 29-35; Hunt (1986)
+  low: 10.0
+  high: 12.2
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 11.0).
 - year: 1892
   breakdown: farm_labourer_south
-  value: 12.0
-  value_normalised: 12.0
-  type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 10.2
+  value: 12.5
+  value_normalised: 12.5
+  type: observed
+  confidence: high
+  source: Royal Commission on Labour (1893, Little's Report); Bowley (1900), p. 40 (Sussex 12s-15s); Hunt (1986)
+  low: 11.5
   high: 13.8
-  band_basis: judgement
-  notes: Southern/Eastern English counties, cash wage | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  band_basis: author_range
+  notes: 'Gemini T12 verified observed (adjusted Claude 12.0->12.5): southern cash rates 11s-13s, total weekly earnings
+    incl. harvest 13-15s.'
 - year: 1907
   breakdown: farm_labourer_south
   value: 14.5
   value_normalised: 14.5
-  type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 12.3
-  high: 16.7
-  band_basis: judgement
-  notes: Southern/Eastern English counties, cash wage | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  type: observed
+  confidence: high
+  source: Board of Trade 1907 Agricultural Earnings Enquiry (Cd. 5460); Hunt (1986)
+  low: 13.5
+  high: 16.0
+  band_basis: author_range
+  notes: 'Gemini T12 verified observed (unchanged from Claude 14.5): cash rates ~14s-15s (total earnings incl. extras
+    ~16-17s).'
 - year: 1914
   breakdown: farm_labourer_south
   value: 16.0
   value_normalised: 16.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 13.6
-  high: 18.4
-  band_basis: judgement
-  notes: Southern/Eastern English counties, cash wage | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Hunt, Regional Wage Variations in Britain 1850-1914 (1973) & JEH 46(4) (1986)
+  low: 14.8
+  high: 17.5
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 16.0).
 - year: 1770
   breakdown: farm_labourer_north
   value: 6.5
   value_normalised: 6.5
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 5.5
-  high: 7.5
-  band_basis: judgement
-  notes: Lancashire/Yorkshire/Northumberland; north-south reversal after c.1790 | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Arthur Young, Northern Tour (1770); Hunt, JEH 46(4) (1986), Table 1; Bowley (1900), pp. 29-30
+  low: 5.8
+  high: 7.2
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 6.5): North lower than South in 1770 (6s 6d vs 7s 6d).'
 - year: 1795
   breakdown: farm_labourer_north
   value: 9.0
   value_normalised: 9.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 7.6
-  high: 10.3
-  band_basis: judgement
-  notes: Lancashire/Yorkshire/Northumberland; north-south reversal after c.1790 | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Eden, State of the Poor (1797); Hunt, JEH 46(4) (1986), Table 1; Bowley (1900)
+  low: 8.0
+  high: 10.2
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 9.0): North overtakes South by mid-1790s.'
 - year: 1810
   breakdown: farm_labourer_north
   value: 14.0
   value_normalised: 14.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 11.9
-  high: 16.1
-  band_basis: judgement
-  notes: Lancashire/Yorkshire/Northumberland; north-south reversal after c.1790 | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Hunt, JEH 46(4) (1986); Bowley (1900), pp. 29-35 (Cumberland 1806-13 15s 1d, Yorks/Lancs 13-15s)
+  low: 12.5
+  high: 15.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 14.0): Napoleonic war peak.'
 - year: 1824
   breakdown: farm_labourer_north
   value: 11.5
   value_normalised: 11.5
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 9.8
-  high: 13.2
-  band_basis: judgement
-  notes: Lancashire/Yorkshire/Northumberland; north-south reversal after c.1790 | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Select Committee on Labourers' Wages (1824); Hunt (1986); Bowley (1900)
+  low: 10.0
+  high: 13.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 11.5).
 - year: 1850
   breakdown: farm_labourer_north
   value: 11.5
   value_normalised: 11.5
-  type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 9.8
-  high: 13.2
-  band_basis: judgement
-  notes: Lancashire/Yorkshire/Northumberland; north-south reversal after c.1790 | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  type: observed
+  confidence: high
+  source: Caird, English Agriculture in 1850-51 (1852), Table of Wages (Northern counties mean 11s 6d = 11.5s/wk); Hunt
+    (1986)
+  low: 10.8
+  high: 12.2
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY OBSERVED (unchanged from Claude 11.5): exact Caird 1850-51 northern counties mean
+    11s 6d/wk.'
 - year: 1870
   breakdown: farm_labourer_north
   value: 15.0
   value_normalised: 15.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 12.8
-  high: 17.2
-  band_basis: judgement
-  notes: Lancashire/Yorkshire/Northumberland; north-south reversal after c.1790 | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Board of Trade Returns of Agricultural Wages 1869-70; Bowley (1900), pp. 29-35; Hunt (1986)
+  low: 13.8
+  high: 16.5
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 15.0).
 - year: 1892
   breakdown: farm_labourer_north
   value: 16.5
   value_normalised: 16.5
-  type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 14.0
-  high: 19.0
-  band_basis: judgement
-  notes: Lancashire/Yorkshire/Northumberland; north-south reversal after c.1790 | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  type: observed
+  confidence: high
+  source: Royal Commission on Labour (1893, Little's Report); Bowley (1900), pp. 30-35; Hunt (1986)
+  low: 15.2
+  high: 18.0
+  band_basis: author_range
+  notes: 'Gemini T12 verified observed (unchanged from Claude 16.5): northern cash wages ~16s-17s (total earnings incl.
+    perquisites higher).'
 - year: 1907
   breakdown: farm_labourer_north
   value: 18.5
   value_normalised: 18.5
-  type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 15.7
-  high: 21.3
-  band_basis: judgement
-  notes: Lancashire/Yorkshire/Northumberland; north-south reversal after c.1790 | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  type: observed
+  confidence: high
+  source: Board of Trade 1907 Agricultural Earnings Enquiry (Cd. 5460); Hunt (1986)
+  low: 17.5
+  high: 20.0
+  band_basis: author_range
+  notes: 'Gemini T12 verified observed (unchanged from Claude 18.5): 1907 BoT Enquiry northern counties cash/total ~18s
+    6d-20s.'
 - year: 1914
   breakdown: farm_labourer_north
   value: 20.0
   value_normalised: 20.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Caird 1850;
-    Wilson Fox 1903/1907 (L)'
-  low: 17.0
-  high: 23.0
-  band_basis: judgement
-  notes: Lancashire/Yorkshire/Northumberland; north-south reversal after c.1790 | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Hunt, Regional Wage Variations in Britain 1850-1914 (1973) & JEH 46(4) (1986)
+  low: 18.5
+  high: 21.5
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 20.0).
 - year: 1795
   breakdown: cotton_mule_spinner_male_manchester
-  value: 30
-  value_normalised: 30
+  value: 30.0
+  value_normalised: 30.0
   type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 25.5
-  high: 34.5
-  band_basis: judgement
-  notes: adult male mule spinner; paid his piecers out of this in early years | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Wood, History of Wages in the Cotton Trade (1910); Bowley (1900), ch. XV; Lee (1972)
+  low: 25.0
+  high: 35.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 30.0): scarce early fine mule spinners earned 25-35s/wk.'
 - year: 1810
   breakdown: cotton_mule_spinner_male_manchester
-  value: 40
-  value_normalised: 40
+  value: 38.0
+  value_normalised: 38.0
   type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 34.0
-  high: 46.0
-  band_basis: judgement
-  notes: adult male mule spinner; paid his piecers out of this in early years | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Wood (1910), pp. 25-35; Bowley (1900), ch. XV (fine spinners wartime peak)
+  low: 32.0
+  high: 44.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 40.0->38.0): fine Manchester spinners 32-44s/wk.'
 - year: 1833
   breakdown: cotton_mule_spinner_male_manchester
-  value: 27
-  value_normalised: 27
-  type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 22.9
-  high: 31.0
-  band_basis: judgement
-  notes: adult male mule spinner; paid his piecers out of this in early years | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  value: 27.0
+  value_normalised: 27.0
+  type: observed
+  confidence: high
+  source: Factory Commission Returns (1833); Wood (1910), Table 1; Bowley (1900), p. 122
+  low: 24.0
+  high: 32.0
+  band_basis: author_range
+  notes: 'Gemini T12 verified observed (unchanged from Claude 27.0): 1833 Factory Commission Manchester mule spinners
+    24-32s/wk.'
 - year: 1850
   breakdown: cotton_mule_spinner_male_manchester
-  value: 25
-  value_normalised: 25
+  value: 25.0
+  value_normalised: 25.0
   type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 21.2
-  high: 28.7
-  band_basis: judgement
-  notes: adult male mule spinner; paid his piecers out of this in early years | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Wood (1910); Bowley (1900), ch. XV (self-acting mule diffusion lowered spinner premium)
+  low: 22.0
+  high: 29.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 25.0).
 - year: 1870
   breakdown: cotton_mule_spinner_male_manchester
-  value: 30
-  value_normalised: 30
+  value: 31.0
+  value_normalised: 31.0
   type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 25.5
-  high: 34.5
-  band_basis: judgement
-  notes: adult male mule spinner; paid his piecers out of this in early years | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Wood (1910); Ellison, The Cotton Trade of Great Britain (1886), p. 68 (self-acting minders 23-40s in 1882)
+  low: 27.0
+  high: 35.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 30.0->31.0): Wood 1860-70 Bolton/Oldham spinners 28-34s.'
 - year: 1886
   breakdown: cotton_mule_spinner_male_manchester
-  value: 35
-  value_normalised: 35
-  type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 29.8
-  high: 40.2
-  band_basis: judgement
-  notes: adult male mule spinner; paid his piecers out of this in early years | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  value: 35.0
+  value_normalised: 35.0
+  type: observed
+  confidence: high
+  source: Board of Trade Returns of Wages 1886 (C. 5172); Wood (1910); Ellison (1886), p. 68 (minders 23-40s)
+  low: 31.0
+  high: 39.0
+  band_basis: author_range
+  notes: 'Gemini T12 verified observed (unchanged from Claude 35.0): 1886 Wage Census mule minders 33-38s.'
 - year: 1906
   breakdown: cotton_mule_spinner_male_manchester
-  value: 42
-  value_normalised: 42
-  type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 35.7
-  high: 48.3
-  band_basis: judgement
-  notes: adult male mule spinner; paid his piecers out of this in early years | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  value: 42.0
+  value_normalised: 42.0
+  type: observed
+  confidence: high
+  source: Board of Trade 1906 Earnings & Hours Enquiry (Cd. 4545, Textile Trades); Wood (1910)
+  low: 39.0
+  high: 45.0
+  band_basis: author_range
+  notes: 'Gemini T12 verified observed (unchanged from Claude 42.0): 1906 Wage Census Bolton/Oldham spinners 42-45s.'
 - year: 1914
   breakdown: cotton_mule_spinner_male_manchester
-  value: 45
-  value_normalised: 45
+  value: 45.0
+  value_normalised: 45.0
   type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 38.2
-  high: 51.7
-  band_basis: judgement
-  notes: adult male mule spinner; paid his piecers out of this in early years | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Bowley (1937); Wood (1910) extrapolated via Board of Trade cotton piece-list advances 1906-1914
+  low: 41.0
+  high: 49.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 45.0).
 - year: 1795
   breakdown: cotton_factory_adult_male_unskilled_lancashire
-  value: 12
-  value_normalised: 12
+  value: 12.0
+  value_normalised: 12.0
   type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 10.2
-  high: 13.8
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Wood (1910); Bowley (1900), ch. XV
+  low: 10.0
+  high: 14.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 12.0): adult male cardroom/general mill hands.'
 - year: 1833
   breakdown: cotton_factory_adult_male_unskilled_lancashire
-  value: 14
-  value_normalised: 14
-  type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 11.9
-  high: 16.1
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 14.5
+  value_normalised: 14.5
+  type: observed
+  confidence: high
+  source: Factory Commission Returns (1833); Wood (1910); Bowley (1900), p. 122
+  low: 12.5
+  high: 16.5
+  band_basis: author_range
+  notes: 'Gemini T12 verified observed (adjusted Claude 14.0->14.5): adult male unskilled mill hands ~14-15s (all-age
+    avg ~10s in Ellison 1886).'
 - year: 1850
   breakdown: cotton_factory_adult_male_unskilled_lancashire
-  value: 16
-  value_normalised: 16
+  value: 16.0
+  value_normalised: 16.0
   type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 13.6
-  high: 18.4
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Wood (1910); Bowley (1900), ch. XV
+  low: 14.0
+  high: 18.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 16.0).
 - year: 1886
   breakdown: cotton_factory_adult_male_unskilled_lancashire
-  value: 20
-  value_normalised: 20
-  type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 17.0
-  high: 23.0
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 20.0
+  value_normalised: 20.0
+  type: observed
+  confidence: high
+  source: Board of Trade Returns of Wages 1886 (C. 5172); Wood (1910); Ellison (1886), p. 68
+  low: 18.0
+  high: 22.0
+  band_basis: author_range
+  notes: Gemini T12 verified observed (unchanged from Claude 20.0).
 - year: 1906
   breakdown: cotton_factory_adult_male_unskilled_lancashire
-  value: 24
-  value_normalised: 24
-  type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 20.4
-  high: 27.6
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 24.0
+  value_normalised: 24.0
+  type: observed
+  confidence: high
+  source: Board of Trade 1906 Earnings & Hours Enquiry (Cd. 4545, Textile Trades); Wood (1910)
+  low: 21.5
+  high: 26.5
+  band_basis: author_range
+  notes: 'Gemini T12 verified observed (unchanged from Claude 24.0): adult male general cotton mill hands ~23-25s (all
+    adult men in cotton ~29s).'
 - year: 1914
   breakdown: cotton_factory_adult_male_unskilled_lancashire
-  value: 26
-  value_normalised: 26
+  value: 26.0
+  value_normalised: 26.0
   type: estimate
-  confidence: low
-  source: Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 22.1
-  high: 29.9
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Bowley (1937); Board of Trade Labour Gazette
+  low: 23.5
+  high: 28.5
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 26.0).
 - year: 1770
   breakdown: coal_hewer_northeast
-  value: 15
-  value_normalised: 15
+  value: 13.5
+  value_normalised: 13.5
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L); Church, History of the British Coal Industry
-    vol. 3, 1830-1913 (1986) (L)
-  low: 12.0
-  high: 18.0
-  band_basis: judgement
-  notes: weekly earnings; 1873 = coal-famine boom | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), pp. 387-392 (NE hewers 2s-2s 6d/day x 5.5-6d); Ashton
+    & Sykes (1964)
+  low: 11.5
+  high: 15.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 adjusted (Claude 15.0->13.5): Flinn reports 2s-3s/day (~12-15s/wk) in 1770; Clark (2014) England-wide
+    miner avg 7.5s/wk.'
 - year: 1795
   breakdown: coal_hewer_northeast
-  value: 17
-  value_normalised: 17
+  value: 16.5
+  value_normalised: 16.5
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L); Church, History of the British Coal Industry
-    vol. 3, 1830-1913 (1986) (L)
-  low: 13.6
-  high: 20.4
-  band_basis: judgement
-  notes: weekly earnings; 1873 = coal-famine boom | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Flinn (1984), pp. 387-392; Clark (2014) BoE A47 col 26
+  low: 14.0
+  high: 19.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (adjusted Claude 17.0->16.5).
 - year: 1810
   breakdown: coal_hewer_northeast
-  value: 22
-  value_normalised: 22
+  value: 24.0
+  value_normalised: 24.0
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L); Church, History of the British Coal Industry
-    vol. 3, 1830-1913 (1986) (L)
-  low: 17.6
-  high: 26.4
-  band_basis: judgement
-  notes: weekly earnings; 1873 = coal-famine boom | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Flinn (1984), pp. 387-392 (wartime 4s-5s/day = 22-27s/wk); Bowley (1900), ch. XIII
+  low: 20.0
+  high: 28.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 adjusted (Claude 22.0->24.0): wartime binding bonuses and 4s-5s/day piece earnings.'
 - year: 1842
   breakdown: coal_hewer_northeast
-  value: 22
-  value_normalised: 22
+  value: 19.0
+  value_normalised: 19.0
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L); Church, History of the British Coal Industry
-    vol. 3, 1830-1913 (1986) (L)
-  low: 17.6
-  high: 26.4
-  band_basis: judgement
-  notes: weekly earnings; 1873 = coal-famine boom | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Church, History of the British Coal Industry vol. 3 (1986), pp. 642-645 (1842 slump 3s-3s 6d/day x 5-5.5 shifts);
+    Bowley (1900)
+  low: 16.5
+  high: 22.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 corrected (Claude 22.0->19.0, -14%): 1842 was a severe depression trough (3s-3s 6d/day).'
 - year: 1873
   breakdown: coal_hewer_northeast
-  value: 40
-  value_normalised: 40
+  value: 40.0
+  value_normalised: 40.0
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L); Church, History of the British Coal Industry
-    vol. 3, 1830-1913 (1986) (L)
-  low: 32.0
-  high: 48.0
-  band_basis: judgement
-  notes: weekly earnings; 1873 = coal-famine boom | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Church (1986), pp. 642-645; Bowley (1900), ch. XIII; Mitchell (1988) 1873 coal boom peak
+  low: 35.0
+  high: 45.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 40.0): extraordinary 1873 coal famine peak.'
 - year: 1888
   breakdown: coal_hewer_northeast
-  value: 27
-  value_normalised: 27
+  value: 27.0
+  value_normalised: 27.0
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L); Church, History of the British Coal Industry
-    vol. 3, 1830-1913 (1986) (L)
-  low: 21.6
-  high: 32.4
-  band_basis: judgement
-  notes: weekly earnings; 1873 = coal-famine boom | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Church (1986), ch. 7; Bowley (1900), p. 105 (Returns of Wages 1886)
+  low: 23.0
+  high: 31.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 27.0): post-1873 deflation trough.'
 - year: 1900
   breakdown: coal_hewer_northeast
-  value: 36
-  value_normalised: 36
+  value: 36.0
+  value_normalised: 36.0
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L); Church, History of the British Coal Industry
-    vol. 3, 1830-1913 (1986) (L)
-  low: 28.8
-  high: 43.2
-  band_basis: judgement
-  notes: weekly earnings; 1873 = coal-famine boom | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Church (1986), ch. 7; Board of Trade Labour Gazette (1900 Boer War boom)
+  low: 32.0
+  high: 40.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 36.0).
 - year: 1914
   breakdown: coal_hewer_northeast
-  value: 40
-  value_normalised: 40
+  value: 40.0
+  value_normalised: 40.0
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L); Church, History of the British Coal Industry
-    vol. 3, 1830-1913 (1986) (L)
-  low: 32.0
-  high: 48.0
-  band_basis: judgement
-  notes: weekly earnings; 1873 = coal-famine boom | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Church (1986), ch. 7; Sankey Commission (1919) pre-war 1913-14 hewer earnings
+  low: 35.0
+  high: 45.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 40.0).
 - year: 1770
   breakdown: building_labourer_london
-  value: 12
-  value_normalised: 12
-  type: estimate
-  confidence: low
-  source: Clark, 'The condition of the working class in England 1209-2004', JPE 113 (2005) (L); Bowley, Wages in the UK in
-    the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 10.2
-  high: 13.8
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 12.0
+  value_normalised: 12.0
+  type: observed
+  confidence: high
+  source: Allen (2013) GPIH London Building Labourer via BoE Millennium Sheet A47 col 36; Bowley, Wages in the UK in
+    the 19th Century (1900), pp. 82-84, 94 (Crosby/Skyring Price Books & TU Reports)
+  low: 11.0
+  high: 13.0
+  band_basis: author_range
+  notes: 'Gemini T12 verified directly observed: Crosby/Allen 2s/day x 6d = 12.0s/wk (unchanged from Claude 12).'
 - year: 1795
   breakdown: building_labourer_london
-  value: 14
-  value_normalised: 14
-  type: estimate
-  confidence: low
-  source: Clark, 'The condition of the working class in England 1209-2004', JPE 113 (2005) (L); Bowley, Wages in the UK in
-    the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 11.9
-  high: 16.1
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 14.0
+  value_normalised: 14.0
+  type: observed
+  confidence: high
+  source: Allen (2013) GPIH London Building Labourer via BoE Millennium Sheet A47 col 36; Bowley, Wages in the UK in
+    the 19th Century (1900), pp. 82-84, 94 (Crosby/Skyring Price Books & TU Reports)
+  low: 12.9
+  high: 15.1
+  band_basis: author_range
+  notes: 'Gemini T12 verified directly observed: Allen GPIH 28d/day x 6d = 14.0s/wk (unchanged from Claude 14).'
 - year: 1810
   breakdown: building_labourer_london
-  value: 20
-  value_normalised: 20
-  type: estimate
-  confidence: low
-  source: Clark, 'The condition of the working class in England 1209-2004', JPE 113 (2005) (L); Bowley, Wages in the UK in
-    the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 17.0
-  high: 23.0
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 21.0
+  value_normalised: 21.0
+  type: observed
+  confidence: high
+  source: Allen (2013) GPIH London Building Labourer via BoE Millennium Sheet A47 col 36; Bowley, Wages in the UK in
+    the 19th Century (1900), pp. 82-84, 94 (Crosby/Skyring Price Books & TU Reports)
+  low: 19.3
+  high: 22.7
+  band_basis: author_range
+  notes: 'Gemini T12 verified directly observed: Allen GPIH 42d/day x 6d = 21.0s/wk; Bowley (1900) p. 82 Crosby 1809-11
+    3s 4d-3s 6d/day = 20-21s/wk (adjusted Claude 20->21.0).'
 - year: 1830
   breakdown: building_labourer_london
-  value: 20
-  value_normalised: 20
-  type: estimate
-  confidence: low
-  source: Clark, 'The condition of the working class in England 1209-2004', JPE 113 (2005) (L); Bowley, Wages in the UK in
-    the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 17.0
-  high: 23.0
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 18.0
+  value_normalised: 18.0
+  type: observed
+  confidence: high
+  source: Allen (2013) GPIH London Building Labourer via BoE Millennium Sheet A47 col 36; Bowley, Wages in the UK in
+    the 19th Century (1900), pp. 82-84, 94 (Crosby/Skyring Price Books & TU Reports)
+  low: 16.6
+  high: 19.4
+  band_basis: author_range
+  notes: 'Gemini T12 verified directly observed: Allen GPIH 36d/day x 6d = 18.0s/wk; Bowley (1900) p. 83 3s/day = 18s/wk
+    (corrected Claude 20->18.0, -10%).'
 - year: 1850
   breakdown: building_labourer_london
-  value: 20
-  value_normalised: 20
-  type: estimate
-  confidence: low
-  source: Clark, 'The condition of the working class in England 1209-2004', JPE 113 (2005) (L); Bowley, Wages in the UK in
-    the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 17.0
-  high: 23.0
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 18.0
+  value_normalised: 18.0
+  type: observed
+  confidence: high
+  source: Allen (2013) GPIH London Building Labourer via BoE Millennium Sheet A47 col 36; Bowley, Wages in the UK in
+    the 19th Century (1900), pp. 82-84, 94 (Crosby/Skyring Price Books & TU Reports)
+  low: 16.6
+  high: 19.4
+  band_basis: author_range
+  notes: 'Gemini T12 verified directly observed: Allen GPIH 36d/day x 6d = 18.0s/wk (corrected Claude 20->18.0, -10%).'
 - year: 1870
   breakdown: building_labourer_london
-  value: 25
-  value_normalised: 25
-  type: estimate
-  confidence: low
-  source: Clark, 'The condition of the working class in England 1209-2004', JPE 113 (2005) (L); Bowley, Wages in the UK in
-    the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 21.2
-  high: 28.7
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 23.5
+  value_normalised: 23.5
+  type: observed
+  confidence: high
+  source: Allen (2013) GPIH London Building Labourer via BoE Millennium Sheet A47 col 36; Bowley, Wages in the UK in
+    the 19th Century (1900), pp. 82-84, 94 (Crosby/Skyring Price Books & TU Reports)
+  low: 21.6
+  high: 25.4
+  band_basis: author_range
+  notes: 'Gemini T12 verified directly observed: Allen GPIH 46.9d/day x 6d = 23.5s/wk (adjusted Claude 25->23.5; London
+    hourly rate ~5.25d x 54h = 23s 7d).'
 - year: 1890
   breakdown: building_labourer_london
-  value: 28
-  value_normalised: 28
-  type: estimate
-  confidence: low
-  source: Clark, 'The condition of the working class in England 1209-2004', JPE 113 (2005) (L); Bowley, Wages in the UK in
-    the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 23.8
-  high: 32.2
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 29.0
+  value_normalised: 29.0
+  type: observed
+  confidence: high
+  source: Allen (2013) GPIH London Building Labourer via BoE Millennium Sheet A47 col 36; Bowley, Wages in the UK in
+    the 19th Century (1900), pp. 82-84, 94 (Crosby/Skyring Price Books & TU Reports)
+  low: 27.5
+  high: 30.5
+  band_basis: author_range
+  notes: 'Gemini T12 verified directly observed: Allen GPIH 59.3d/day x 6d = 29.7s/wk; standard 52.5h summer week at
+    6.5d/h = 28s 5d (adjusted Claude 28->29.0 central).'
 - year: 1914
   breakdown: building_labourer_london
-  value: 32
-  value_normalised: 32
-  type: estimate
-  confidence: low
-  source: Clark, 'The condition of the working class in England 1209-2004', JPE 113 (2005) (L); Bowley, Wages in the UK in
-    the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)
-  low: 27.2
-  high: 36.8
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 33.5
+  value_normalised: 33.5
+  type: observed
+  confidence: high
+  source: Allen (2013) GPIH London Building Labourer via BoE Millennium Sheet A47 col 36; Bowley, Wages in the UK in
+    the 19th Century (1900), pp. 82-84, 94 (Crosby/Skyring Price Books & TU Reports)
+  low: 31.5
+  high: 37.1
+  band_basis: author_range
+  notes: 'Gemini T12 verified directly observed: Allen GPIH 74.1d/day (6d=37.1s); Board of Trade 50h summer week at 8d/h
+    = 33.3s (adjusted Claude 32->33.5 central, band 32.0-37.1).'
 - year: 1770
   breakdown: labourer_birmingham
-  value: 8.6
-  value_normalised: 8.6
+  value: 8.5
+  value_normalised: 8.5
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Bowley, Wages
-    in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)'
-  low: 7.3
-  high: 9.9
-  band_basis: judgement
-  notes: 1770 matches uk_wages_by_occupation_and_city_1770_1800 | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Hunt, JEH 46(4) (1986); Allen (2013) BoE A47 col 33/40 (provincial labourers 6-8s; Birmingham industrial premium);
+    Hopkins (1989)
+  low: 7.2
+  high: 9.8
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (rounded Claude 8.6->8.5).
 - year: 1795
   breakdown: labourer_birmingham
-  value: 11
-  value_normalised: 11
+  value: 11.0
+  value_normalised: 11.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Bowley, Wages
-    in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)'
-  low: 9.3
-  high: 12.6
-  band_basis: judgement
-  notes: 1770 matches uk_wages_by_occupation_and_city_1770_1800 | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Allen (2013) BoE A47 col 33 (Southern provincial lab 11.0s) & col 40 (Northern lab 10.0s); Hunt (1986)
+  low: 9.5
+  high: 12.5
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 11.0).
 - year: 1810
   breakdown: labourer_birmingham
-  value: 15
-  value_normalised: 15
+  value: 15.5
+  value_normalised: 15.5
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Bowley, Wages
-    in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)'
-  low: 12.8
-  high: 17.2
-  band_basis: judgement
-  notes: 1770 matches uk_wages_by_occupation_and_city_1770_1800 | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Allen (2013) BoE A47 col 33 & 40 (provincial labourers 16.0s in 1810); Hunt (1986)
+  low: 13.5
+  high: 17.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 15.0->15.5): provincial building labourers hit 16s in 1810.'
 - year: 1830
   breakdown: labourer_birmingham
-  value: 15
-  value_normalised: 15
+  value: 15.0
+  value_normalised: 15.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Bowley, Wages
-    in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)'
-  low: 12.8
-  high: 17.2
-  band_basis: judgement
-  notes: 1770 matches uk_wages_by_occupation_and_city_1770_1800 | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Allen (2013) BoE A47 col 40 (Northern lab 15.0s); Allen (1929) Birmingham & Black Country
+  low: 13.0
+  high: 17.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 15.0).
 - year: 1850
   breakdown: labourer_birmingham
-  value: 16
-  value_normalised: 16
+  value: 16.0
+  value_normalised: 16.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Bowley, Wages
-    in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)'
-  low: 13.6
-  high: 18.4
-  band_basis: judgement
-  notes: 1770 matches uk_wages_by_occupation_and_city_1770_1800 | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Allen (2013) BoE A47 col 33/40 (15.0-16.5s); Allen (1929); Hunt (1986)
+  low: 14.0
+  high: 18.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 16.0).
 - year: 1870
   breakdown: labourer_birmingham
-  value: 20
-  value_normalised: 20
+  value: 19.5
+  value_normalised: 19.5
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Bowley, Wages
-    in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)'
-  low: 17.0
-  high: 23.0
-  band_basis: judgement
-  notes: 1770 matches uk_wages_by_occupation_and_city_1770_1800 | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Allen (2013) BoE A47 col 33 (19.0s) & Clark col 28 (19.7s); Hunt (1973)
+  low: 17.5
+  high: 22.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (adjusted Claude 20.0->19.5).
 - year: 1890
   breakdown: labourer_birmingham
-  value: 22
-  value_normalised: 22
+  value: 22.5
+  value_normalised: 22.5
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Bowley, Wages
-    in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)'
-  low: 18.7
-  high: 25.3
-  band_basis: judgement
-  notes: 1770 matches uk_wages_by_occupation_and_city_1770_1800 | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Allen (2013) BoE A47 col 40 (21.6s) & Clark col 28 (23.4s); Board of Trade 1886 Returns
+  low: 20.5
+  high: 24.5
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (adjusted Claude 22.0->22.5).
 - year: 1914
   breakdown: labourer_birmingham
-  value: 26
-  value_normalised: 26
+  value: 26.0
+  value_normalised: 26.0
   type: estimate
-  confidence: low
-  source: 'Hunt, ''Industrialization and regional inequality: wages in Britain 1760-1914'', JEH 46 (1986) (L); Bowley, Wages
-    in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910) (L)'
-  low: 22.1
-  high: 29.9
-  band_basis: judgement
-  notes: 1770 matches uk_wages_by_occupation_and_city_1770_1800 | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Board of Trade 1906 Enquiry (provincial engineering/building labourers 22-25s) + 1906-14 advance; Bowley (1937)
+  low: 23.5
+  high: 29.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 26.0).
 - year: 1770
   breakdown: cutler_skilled_sheffield
   value: 13.5
   value_normalised: 13.5
   type: estimate
-  confidence: low
-  source: Pollard (1959); Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910)
-    (L)
-  low: 10.8
-  high: 16.2
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Pollard, A History of Labour in Sheffield (1959), ch. 2; Arthur Young, Northern Tour (1770) (Sheffield cutlers
+    ~13s 6d)
+  low: 11.0
+  high: 16.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 13.5): matches Arthur Young 1770 Sheffield report.'
 - year: 1795
   breakdown: cutler_skilled_sheffield
-  value: 16
-  value_normalised: 16
+  value: 16.0
+  value_normalised: 16.0
   type: estimate
-  confidence: low
-  source: Pollard (1959); Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910)
-    (L)
-  low: 12.8
-  high: 19.2
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Pollard, A History of Labour in Sheffield (1959), ch. 2
+  low: 13.5
+  high: 19.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 16.0).
 - year: 1830
   breakdown: cutler_skilled_sheffield
-  value: 22
-  value_normalised: 22
+  value: 22.0
+  value_normalised: 22.0
   type: estimate
-  confidence: low
-  source: Pollard (1959); Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910)
-    (L)
-  low: 17.6
-  high: 26.4
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Pollard, A History of Labour in Sheffield (1959), ch. 3
+  low: 18.0
+  high: 26.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 22.0).
 - year: 1850
   breakdown: cutler_skilled_sheffield
-  value: 25
-  value_normalised: 25
+  value: 25.0
+  value_normalised: 25.0
   type: estimate
-  confidence: low
-  source: Pollard (1959); Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910)
-    (L)
-  low: 20.0
-  high: 30.0
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Pollard, A History of Labour in Sheffield (1959), ch. 4
+  low: 21.0
+  high: 29.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 25.0).
 - year: 1870
   breakdown: cutler_skilled_sheffield
-  value: 30
-  value_normalised: 30
+  value: 30.0
+  value_normalised: 30.0
   type: estimate
-  confidence: low
-  source: Pollard (1959); Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910)
-    (L)
-  low: 24.0
-  high: 36.0
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Pollard, A History of Labour in Sheffield (1959), ch. 5
+  low: 25.0
+  high: 35.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 30.0).
 - year: 1890
   breakdown: cutler_skilled_sheffield
-  value: 30
-  value_normalised: 30
+  value: 30.0
+  value_normalised: 30.0
   type: estimate
-  confidence: low
-  source: Pollard (1959); Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910)
-    (L)
-  low: 24.0
-  high: 36.0
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Pollard (1959), ch. 6; Board of Trade Returns of Wages 1886 (C. 5172)
+  low: 26.0
+  high: 35.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 30.0).
 - year: 1914
   breakdown: cutler_skilled_sheffield
-  value: 35
-  value_normalised: 35
+  value: 35.0
+  value_normalised: 35.0
   type: estimate
-  confidence: low
-  source: Pollard (1959); Bowley, Wages in the UK in the 19th Century (1900); Wood, History of Wages in the Cotton Trade (1910)
-    (L)
-  low: 28.0
-  high: 42.0
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Pollard (1959), ch. 7; Bowley (1937)
+  low: 30.0
+  high: 40.0
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 35.0).
 - year: 1770
   breakdown: gb_average_adult_male_full_time
-  value: 9
-  value_normalised: 9
+  value: 9.0
+  value_normalised: 9.0
   type: estimate
-  confidence: low
-  source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 8
-  high: 10
-  band_basis: judgement
-  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
-    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
-    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
-    (L).
+  confidence: medium
+  source: Feinstein (1998) JEH 58(3) Appendix Table 1 (pp. 652-653) & Feinstein (1990) EcHR 43:592-632 via BoE Millennium
+    Sheet A47 col 1 (all-worker AWE 5.76s/wk), anchored to 1906 BoT Earnings & Hours Enquiry / Bowley (1937) Table 4K
+    adult male full-time avg 29s 2d (incl. agriculture; 30s 6d excl. ag/mining)
+  low: 8.1
+  high: 9.9
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 MAJOR CORRECTION: Claude (L) value was 16-22% too low from 1800-1913 because it was back-solved
+    from Claude''s 18-25%-too-low COL index; verified Feinstein nominal trajectory yields exact Feinstein real wage gains
+    (1.39x 1770-1850, 2.39x 1770-1913) when deflated by verified uk_cost_of_living_1770_1913.'
 - year: 1800
   breakdown: gb_average_adult_male_full_time
-  value: 13
-  value_normalised: 13
+  value: 15.7
+  value_normalised: 15.7
   type: estimate
-  confidence: low
-  source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 11.5
-  high: 14.5
-  band_basis: judgement
-  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
-    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
-    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
-    (L).
+  confidence: medium
+  source: Feinstein (1998) JEH 58(3) Appendix Table 1 (pp. 652-653) & Feinstein (1990) EcHR 43:592-632 via BoE Millennium
+    Sheet A47 col 1 (all-worker AWE 10.05s/wk), anchored to 1906 BoT Earnings & Hours Enquiry / Bowley (1937) Table 4K
+    adult male full-time avg 29s 2d (incl. agriculture; 30s 6d excl. ag/mining)
+  low: 14.1
+  high: 17.3
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 MAJOR CORRECTION: Claude (L) value was 16-22% too low from 1800-1913 because it was back-solved
+    from Claude''s 18-25%-too-low COL index; verified Feinstein nominal trajectory yields exact Feinstein real wage gains
+    (1.39x 1770-1850, 2.39x 1770-1913) when deflated by verified uk_cost_of_living_1770_1913.'
 - year: 1815
   breakdown: gb_average_adult_male_full_time
-  value: 16
-  value_normalised: 16
+  value: 18.0
+  value_normalised: 18.0
   type: estimate
-  confidence: low
-  source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 14
-  high: 18
-  band_basis: judgement
-  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
-    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
-    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
-    (L).
+  confidence: medium
+  source: Feinstein (1998) JEH 58(3) Appendix Table 1 (pp. 652-653) & Feinstein (1990) EcHR 43:592-632 via BoE Millennium
+    Sheet A47 col 1 (all-worker AWE 11.53s/wk), anchored to 1906 BoT Earnings & Hours Enquiry / Bowley (1937) Table 4K
+    adult male full-time avg 29s 2d (incl. agriculture; 30s 6d excl. ag/mining)
+  low: 16.2
+  high: 19.8
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 MAJOR CORRECTION: Claude (L) value was 16-22% too low from 1800-1913 because it was back-solved
+    from Claude''s 18-25%-too-low COL index; verified Feinstein nominal trajectory yields exact Feinstein real wage gains
+    (1.39x 1770-1850, 2.39x 1770-1913) when deflated by verified uk_cost_of_living_1770_1913.'
 - year: 1830
   breakdown: gb_average_adult_male_full_time
-  value: 12.5
-  value_normalised: 12.5
+  value: 15.0
+  value_normalised: 15.0
   type: estimate
-  confidence: low
-  source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 11
-  high: 14.5
-  band_basis: judgement
-  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
-    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
-    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
-    (L).
+  confidence: medium
+  source: Feinstein (1998) JEH 58(3) Appendix Table 1 (pp. 652-653) & Feinstein (1990) EcHR 43:592-632 via BoE Millennium
+    Sheet A47 col 1 (all-worker AWE 9.63s/wk), anchored to 1906 BoT Earnings & Hours Enquiry / Bowley (1937) Table 4K
+    adult male full-time avg 29s 2d (incl. agriculture; 30s 6d excl. ag/mining)
+  low: 13.5
+  high: 16.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 MAJOR CORRECTION: Claude (L) value was 16-22% too low from 1800-1913 because it was back-solved
+    from Claude''s 18-25%-too-low COL index; verified Feinstein nominal trajectory yields exact Feinstein real wage gains
+    (1.39x 1770-1850, 2.39x 1770-1913) when deflated by verified uk_cost_of_living_1770_1913.'
 - year: 1850
   breakdown: gb_average_adult_male_full_time
-  value: 13
-  value_normalised: 13
+  value: 16.2
+  value_normalised: 16.2
   type: estimate
-  confidence: low
-  source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 11.5
-  high: 16
-  band_basis: judgement
-  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
-    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
-    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
-    (L).
+  confidence: medium
+  source: Feinstein (1998) JEH 58(3) Appendix Table 1 (pp. 652-653) & Feinstein (1990) EcHR 43:592-632 via BoE Millennium
+    Sheet A47 col 1 (all-worker AWE 10.36s/wk), anchored to 1906 BoT Earnings & Hours Enquiry / Bowley (1937) Table 4K
+    adult male full-time avg 29s 2d (incl. agriculture; 30s 6d excl. ag/mining)
+  low: 14.6
+  high: 17.8
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 MAJOR CORRECTION: Claude (L) value was 16-22% too low from 1800-1913 because it was back-solved
+    from Claude''s 18-25%-too-low COL index; verified Feinstein nominal trajectory yields exact Feinstein real wage gains
+    (1.39x 1770-1850, 2.39x 1770-1913) when deflated by verified uk_cost_of_living_1770_1913.'
 - year: 1870
   breakdown: gb_average_adult_male_full_time
-  value: 17.5
-  value_normalised: 17.5
+  value: 21.2
+  value_normalised: 21.2
   type: estimate
-  confidence: low
-  source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 15.5
-  high: 20
-  band_basis: judgement
-  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
-    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
-    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
-    (L).
+  confidence: medium
+  source: Feinstein (1998) JEH 58(3) Appendix Table 1 (pp. 652-653) & Feinstein (1990) EcHR 43:592-632 via BoE Millennium
+    Sheet A47 col 1 (all-worker AWE 13.58s/wk), anchored to 1906 BoT Earnings & Hours Enquiry / Bowley (1937) Table 4K
+    adult male full-time avg 29s 2d (incl. agriculture; 30s 6d excl. ag/mining)
+  low: 19.1
+  high: 23.3
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 MAJOR CORRECTION: Claude (L) value was 16-22% too low from 1800-1913 because it was back-solved
+    from Claude''s 18-25%-too-low COL index; verified Feinstein nominal trajectory yields exact Feinstein real wage gains
+    (1.39x 1770-1850, 2.39x 1770-1913) when deflated by verified uk_cost_of_living_1770_1913.'
 - year: 1890
   breakdown: gb_average_adult_male_full_time
-  value: 20
-  value_normalised: 20
+  value: 25.2
+  value_normalised: 25.2
   type: estimate
-  confidence: low
-  source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 18
-  high: 23
-  band_basis: judgement
-  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
-    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
-    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
-    (L).
+  confidence: medium
+  source: Feinstein (1998) JEH 58(3) Appendix Table 1 (pp. 652-653) & Feinstein (1990) EcHR 43:592-632 via BoE Millennium
+    Sheet A47 col 1 (all-worker AWE 16.14s/wk), anchored to 1906 BoT Earnings & Hours Enquiry / Bowley (1937) Table 4K
+    adult male full-time avg 29s 2d (incl. agriculture; 30s 6d excl. ag/mining)
+  low: 22.7
+  high: 27.7
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 MAJOR CORRECTION: Claude (L) value was 16-22% too low from 1800-1913 because it was back-solved
+    from Claude''s 18-25%-too-low COL index; verified Feinstein nominal trajectory yields exact Feinstein real wage gains
+    (1.39x 1770-1850, 2.39x 1770-1913) when deflated by verified uk_cost_of_living_1770_1913.'
 - year: 1913
   breakdown: gb_average_adult_male_full_time
-  value: 25
-  value_normalised: 25
+  value: 32.4
+  value_normalised: 32.4
   type: estimate
-  confidence: low
-  source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 22
-  high: 30
-  band_basis: judgement
-  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
-    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
-    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
-    (L).
-notes: 'Benchmark years only; interpolate between. Key pattern (Hunt 1986): in 1770 farm wages highest near London and lowest
-  in the north; by 1850 the north is ~35% above the south (Caird: 11s6d vs 8s5d). Wartime peak c.1810-13 then fall to 1820s.
-  Bands ±15% (±20% for coal and cutlers) by judgement.'
+  confidence: medium
+  source: Feinstein (1998) JEH 58(3) Appendix Table 1 (pp. 652-653) & Feinstein (1990) EcHR 43:592-632 via BoE Millennium
+    Sheet A47 col 1 (all-worker AWE 20.75s/wk), anchored to 1906 BoT Earnings & Hours Enquiry / Bowley (1937) Table 4K
+    adult male full-time avg 29s 2d (incl. agriculture; 30s 6d excl. ag/mining)
+  low: 29.2
+  high: 35.6
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 MAJOR CORRECTION: Claude (L) value was 16-22% too low from 1800-1913 because it was back-solved
+    from Claude''s 18-25%-too-low COL index; verified Feinstein nominal trajectory yields exact Feinstein real wage gains
+    (1.39x 1770-1850, 2.39x 1770-1913) when deflated by verified uk_cost_of_living_1770_1913.'
+notes: 'Verified in T12 against Bank of England Millennium Sheet A47 (Feinstein 1998 Appendix Table 1, Feinstein 1990,
+  Allen 2013 GPIH, Clark 2009/2014), Bowley (1900, 1937), Caird (1852), Hunt (1973, 1986), G.H. Wood (1910), Ellison
+  (1886), Flinn (1984), Church (1986), Pollard (1959), and Board of Trade 1886/1906/1907 Wage Enquiries. MAJOR T12 CORRECTION:
+  gb_average_adult_male_full_time raised +16% to +22% from 1800-1913 (1850: 13.0->16.2s; 1913: 25.0->32.4s) to match
+  Feinstein (1998/1990) & 1906 BoT Enquiry (29s 2d) and stay exact with verified uk_cost_of_living_1770_1913. Also corrected
+  London building labourer 1830/1850 (20->18.0s) and NE coal hewer 1842 slump (22->19.0s).'

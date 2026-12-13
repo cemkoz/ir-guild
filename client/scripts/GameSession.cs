@@ -144,12 +144,13 @@ public sealed class GameSession
     /// <summary>False for a good whose markets open later (ADR-019 fromYear): lists leave it out until then.</summary>
     public bool Known(Good gd) => gd.FromYear <= Snap.Year;
 
-    /// <summary>Whether this house trades overseas (Cem: ports abroad stay out of the price and route screens until you engage
-    /// with them). True once any route or cargo of yours touches a port abroad. Ports are still listed in Intelligence › Overseas,
-    /// and the new-route form can include them on request.</summary>
-    public bool OverseasOpen =>
-        Snap.Routes.Any(r => r.Firm == Me && (City(r.From).Abroad || City(r.To).Abroad))
-        || Snap.Shipments.Any(x => x.Firm == Me && (City(x.From).Abroad || City(x.To).Abroad));
+    /// <summary>Whether this house trades overseas (Cem: ports abroad stay out of the price and route screens until you
+    /// engage with them): it holds an agency at some port abroad (ADR-024). Ports are still listed in Intelligence › Overseas,
+    /// where agencies are opened.</summary>
+    public bool OverseasOpen => Player.Agencies is { Count: > 0 };
+
+    /// <summary>A port abroad where this house has an agency; home towns always count.</summary>
+    public bool HasAgency(string city) => !City(city).Abroad || (Player.Agencies?.Contains(city) ?? false);
     public bool Known(string id) => Known(Good(id));
 
     /// <summary>Whether a works type can be built now (Cem: no electric power stations in 1770). With technology data: some

@@ -8,407 +8,400 @@ breakdown:
 observations:
 - year: 1770
   breakdown: gb_cost_of_living
-  value: 100
-  value_normalised: 100
+  value: 100.0
+  value_normalised: 100.0
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 94
-  high: 106
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    92.2 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 97.0
+  high: 103.0
   band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  notes: 'Gemini T12 verification: replaced Claude (L) 100 with exact Feinstein index 100.0 (+0.0%); Clark (2009/2014)=100.0,
+    Allen (2007)=100.0.'
 - year: 1775
   breakdown: gb_cost_of_living
-  value: 101
-  value_normalised: 101
+  value: 108.9
+  value_normalised: 108.9
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 95
-  high: 107
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    100.4 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 104.5
+  high: 113.3
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 101 with exact Feinstein index 108.9 (+7.8%); Clark (2009/2014)=113.0,
+    Allen (2007)=106.2.'
 - year: 1780
   breakdown: gb_cost_of_living
-  value: 106
-  value_normalised: 106
+  value: 103.6
+  value_normalised: 103.6
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 100
-  high: 112
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    95.5 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 99.5
+  high: 107.7
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 106 with exact Feinstein index 103.6 (-2.3%); Clark (2009/2014)=103.0,
+    Allen (2007)=106.1.'
 - year: 1785
   breakdown: gb_cost_of_living
-  value: 106
-  value_normalised: 106
+  value: 104.3
+  value_normalised: 104.3
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 100
-  high: 112
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    96.2 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 100.1
+  high: 110.7
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 106 with exact Feinstein index 104.3 (-1.6%); Clark (2009/2014)=110.7,
+    Allen (2007)=104.1.'
 - year: 1790
   breakdown: gb_cost_of_living
-  value: 113
-  value_normalised: 113
+  value: 113.8
+  value_normalised: 113.8
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 106
-  high: 120
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    104.9 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 109.2
+  high: 118.4
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 113 with exact Feinstein index 113.8 (+0.7%); Clark (2009/2014)=118.3,
+    Allen (2007)=113.3.'
 - year: 1795
   breakdown: gb_cost_of_living
-  value: 136
-  value_normalised: 136
+  value: 139.0
+  value_normalised: 139.0
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 125
-  high: 147
-  band_basis: judgement
-  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
-    1770=100; verify against the tables.
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    128.2 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 133.4
+  high: 144.6
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 136 with exact Feinstein index 139.0 (+2.2%); Clark (2009/2014)=140.0,
+    Allen (2007)=140.2.'
 - year: 1800
   breakdown: gb_cost_of_living
-  value: 168
-  value_normalised: 168
+  value: 204.3
+  value_normalised: 204.3
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 155
-  high: 181
-  band_basis: judgement
-  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
-    1770=100; verify against the tables.
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    188.4 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 186.3
+  high: 212.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 168 with exact Feinstein index 204.3 (+21.6%); Clark (2009/2014)=186.3,
+    Allen (2007)=190.4.'
 - year: 1805
   breakdown: gb_cost_of_living
-  value: 165
-  value_normalised: 165
+  value: 176.6
+  value_normalised: 176.6
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 152
-  high: 178
-  band_basis: judgement
-  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
-    1770=100; verify against the tables.
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    162.8 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 169.5
+  high: 183.7
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 165 with exact Feinstein index 176.6 (+7.0%); Clark (2009/2014)=174.8,
+    Allen (2007)=178.6.'
 - year: 1810
   breakdown: gb_cost_of_living
-  value: 189
-  value_normalised: 189
+  value: 195.7
+  value_normalised: 195.7
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 174
-  high: 204
-  band_basis: judgement
-  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
-    1770=100; verify against the tables.
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    180.4 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 187.9
+  high: 203.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 189 with exact Feinstein index 195.7 (+3.5%); Clark (2009/2014)=200.1,
+    Allen (2007)=198.4.'
 - year: 1813
   breakdown: gb_cost_of_living
-  value: 197
-  value_normalised: 197
+  value: 222.1
+  value_normalised: 222.1
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 181
-  high: 213
-  band_basis: judgement
-  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
-    1770=100; verify against the tables.
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    204.8 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 213.2
+  high: 231.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 197 with exact Feinstein index 222.1 (+12.7%); Clark (2009/2014)=221.2,
+    Allen (2007)=217.1.'
 - year: 1815
   breakdown: gb_cost_of_living
-  value: 176
-  value_normalised: 176
+  value: 170.8
+  value_normalised: 170.8
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 162
-  high: 190
-  band_basis: judgement
-  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
-    1770=100; verify against the tables.
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    157.5 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 164.0
+  high: 183.7
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 176 with exact Feinstein index 170.8 (-3.0%); Clark (2009/2014)=183.7,
+    Allen (2007)=171.9.'
 - year: 1820
   breakdown: gb_cost_of_living
-  value: 151
-  value_normalised: 151
+  value: 164.2
+  value_normalised: 164.2
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 142
-  high: 160
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    151.4 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 157.6
+  high: 171.9
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 151 with exact Feinstein index 164.2 (+8.7%); Clark (2009/2014)=171.9,
+    Allen (2007)=170.8.'
 - year: 1825
   breakdown: gb_cost_of_living
-  value: 136
-  value_normalised: 136
+  value: 159.7
+  value_normalised: 159.7
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 128
-  high: 144
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    147.2 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 153.3
+  high: 167.9
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 136 with exact Feinstein index 159.7 (+17.4%); Clark (2009/2014)=167.9,
+    Allen (2007)=164.0.'
 - year: 1830
   breakdown: gb_cost_of_living
-  value: 126
-  value_normalised: 126
+  value: 145.6
+  value_normalised: 145.6
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 118
-  high: 134
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    134.2 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 139.8
+  high: 153.4
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 126 with exact Feinstein index 145.6 (+15.6%); Clark (2009/2014)=153.4,
+    Allen (2007)=152.3.'
 - year: 1835
   breakdown: gb_cost_of_living
-  value: 117
-  value_normalised: 117
+  value: 128.3
+  value_normalised: 128.3
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 110
-  high: 124
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    118.3 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 123.2
+  high: 133.4
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 117 with exact Feinstein index 128.3 (+9.7%); Clark (2009/2014)=131.2,
+    Allen (2007)=130.0.'
 - year: 1840
   breakdown: gb_cost_of_living
-  value: 131
-  value_normalised: 131
+  value: 155.3
+  value_normalised: 155.3
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 123
-  high: 139
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    143.2 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 149.1
+  high: 161.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 131 with exact Feinstein index 155.3 (+18.5%); Clark (2009/2014)=153.7,
+    Allen (2007)=150.4.'
 - year: 1845
   breakdown: gb_cost_of_living
-  value: 115
-  value_normalised: 115
+  value: 137.0
+  value_normalised: 137.0
   type: estimate
-  confidence: low
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 108
-  high: 122
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  confidence: medium
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    126.3 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 129.4
+  high: 142.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 115 with exact Feinstein index 137.0 (+19.1%); Clark (2009/2014)=135.0,
+    Allen (2007)=129.4.'
 - year: 1850
   breakdown: gb_cost_of_living
-  value: 106
-  value_normalised: 106
+  value: 129.1
+  value_normalised: 129.1
   type: estimate
   confidence: medium
-  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
-    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
-  low: 101
-  high: 111
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    119.0 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 123.9
+  high: 134.3
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 106 with exact Feinstein index 129.1 (+21.8%); Clark (2009/2014)=124.2,
+    Allen (2007)=125.0.'
 - year: 1855
   breakdown: gb_cost_of_living
-  value: 128
-  value_normalised: 128
+  value: 163.0
+  value_normalised: 163.0
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 122
-  high: 134
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    150.3 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 149.9
+  high: 169.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 128 with exact Feinstein index 163.0 (+27.3%); Clark (2009/2014)=149.9,
+    Allen (2007)=152.0.'
 - year: 1860
   breakdown: gb_cost_of_living
-  value: 122
-  value_normalised: 122
+  value: 156.6
+  value_normalised: 156.6
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 116
-  high: 128
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    144.4 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 144.1
+  high: 162.9
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 122 with exact Feinstein index 156.6 (+28.4%); Clark (2009/2014)=144.1,
+    Allen (2007)=146.4.'
 - year: 1865
   breakdown: gb_cost_of_living
-  value: 122
-  value_normalised: 122
+  value: 152.1
+  value_normalised: 152.1
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 116
-  high: 128
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    140.2 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 136.6
+  high: 158.2
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 122 with exact Feinstein index 152.1 (+24.7%); Clark (2009/2014)=136.6,
+    Allen (2007)=140.6.'
 - year: 1870
   breakdown: gb_cost_of_living
-  value: 124
-  value_normalised: 124
+  value: 155.0
+  value_normalised: 155.0
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 118
-  high: 130
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    142.9 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 147.2
+  high: 162.8
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 124 with exact Feinstein index 155.0 (+25.0%); BoE RPI splice=153.3.'
 - year: 1875
   breakdown: gb_cost_of_living
-  value: 124
-  value_normalised: 124
+  value: 157.4
+  value_normalised: 157.4
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 118
-  high: 130
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    145.1 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 149.5
+  high: 165.3
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 124 with exact Feinstein index 157.4 (+26.9%); BoE RPI splice=159.2.'
 - year: 1880
   breakdown: gb_cost_of_living
-  value: 120
-  value_normalised: 120
+  value: 148.9
+  value_normalised: 148.9
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 114
-  high: 126
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein, 'Pessimism perpetuated', JEH 58(3) (1998), Appendix Table 1, pp. 652-653 (raw 1778/82=100 index
+    137.3 rebased to 1770=92.2=100 via BoE Millennium Sheet A47 col 62)
+  low: 141.5
+  high: 156.3
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 120 with exact Feinstein index 148.9 (+24.1%); BoE RPI splice=151.8.'
 - year: 1885
   breakdown: gb_cost_of_living
-  value: 108
-  value_normalised: 108
+  value: 137.3
+  value_normalised: 137.3
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 103
-  high: 113
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein (1991) cost-of-living index (1900=100 raw 100.2), spliced at 1882 to Feinstein (1998) Appendix Table
+    1 (pp. 652-653) via BoE Millennium Sheet A47 cols 62 & 74
+  low: 130.4
+  high: 144.2
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 108 with exact Feinstein index 137.3 (+27.1%); BoE RPI splice=142.4.'
 - year: 1890
   breakdown: gb_cost_of_living
-  value: 103
-  value_normalised: 103
+  value: 134.7
+  value_normalised: 134.7
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 98
-  high: 108
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein (1991) cost-of-living index (1900=100 raw 98.3), spliced at 1882 to Feinstein (1998) Appendix Table
+    1 (pp. 652-653) via BoE Millennium Sheet A47 cols 62 & 74
+  low: 128.0
+  high: 142.6
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 103 with exact Feinstein index 134.7 (+30.8%); BoE RPI splice=142.6.'
 - year: 1895
   breakdown: gb_cost_of_living
-  value: 96
-  value_normalised: 96
+  value: 128.4
+  value_normalised: 128.4
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 91
-  high: 101
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein (1991) cost-of-living index (1900=100 raw 93.7), spliced at 1882 to Feinstein (1998) Appendix Table
+    1 (pp. 652-653) via BoE Millennium Sheet A47 cols 62 & 74
+  low: 122.0
+  high: 138.9
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 96 with exact Feinstein index 128.4 (+33.8%); BoE RPI splice=138.9.'
 - year: 1900
   breakdown: gb_cost_of_living
-  value: 103
-  value_normalised: 103
+  value: 137.0
+  value_normalised: 137.0
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 98
-  high: 108
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein (1991) cost-of-living index (1900=100 raw 100.0), spliced at 1882 to Feinstein (1998) Appendix Table
+    1 (pp. 652-653) via BoE Millennium Sheet A47 cols 62 & 74
+  low: 130.2
+  high: 149.2
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 103 with exact Feinstein index 137.0 (+33.0%); BoE RPI splice=149.2.'
 - year: 1905
   breakdown: gb_cost_of_living
-  value: 103
-  value_normalised: 103
+  value: 138.1
+  value_normalised: 138.1
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 98
-  high: 108
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein (1991) cost-of-living index (1900=100 raw 100.8), spliced at 1882 to Feinstein (1998) Appendix Table
+    1 (pp. 652-653) via BoE Millennium Sheet A47 cols 62 & 74
+  low: 131.2
+  high: 150.9
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 103 with exact Feinstein index 138.1 (+34.1%); BoE RPI splice=150.9.'
 - year: 1910
   breakdown: gb_cost_of_living
-  value: 108
-  value_normalised: 108
+  value: 145.2
+  value_normalised: 145.2
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 103
-  high: 113
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
+  source: Feinstein (1991) cost-of-living index (1900=100 raw 106.0), spliced at 1882 to Feinstein (1998) Appendix Table
+    1 (pp. 652-653) via BoE Millennium Sheet A47 cols 62 & 74
+  low: 137.9
+  high: 155.6
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 108 with exact Feinstein index 145.2 (+34.4%); BoE RPI splice=155.6.'
 - year: 1913
   breakdown: gb_cost_of_living
-  value: 113
-  value_normalised: 113
+  value: 150.7
+  value_normalised: 150.7
   type: estimate
   confidence: medium
-  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
-    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
-  low: 107
-  high: 119
-  band_basis: judgement
-  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
-    the tables.'
-notes: "Deflator for uk_nominal_wages_by_region_1770_1914. Pre-1850 Feinstein (1998); 1850-1913 Feinstein (1991)/Bowley spliced\
-  \ at 1850. Clark (2005) and Allen (2009) give similar shape; Clark's index rises somewhat less in 1795-1815, implying larger\
-  \ real gains. Bands \xB16% (\xB18% war years, \xB15% after 1850) by judgement."
+  source: Feinstein (1991) cost-of-living index (1900=100 raw 110.0), spliced at 1882 to Feinstein (1998) Appendix Table
+    1 (pp. 652-653) via BoE Millennium Sheet A47 cols 62 & 74
+  low: 143.2
+  high: 159.8
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verification: replaced Claude (L) 113 with exact Feinstein index 150.7 (+33.4%); BoE RPI splice=159.8.'
+notes: 'Verified in T12 from Bank of England ''A Millennium of Macroeconomic Data for the UK'' (Thomas & Dimsdale 2017),
+  Sheet A47: Feinstein (1998) Appendix Table 1 (pp. 652-653, 1770-1882) spliced identically at 1882 to Feinstein (1991)
+  (1882-1913; 1870-1882 overlap ratio constant at 1.2634). Rebased 1770=100.0 (Feinstein raw 1770=92.2 on 1778/82=100).
+  MAJOR T12 CORRECTION: Claude''s (L) draft was 15-25% too low from 1800 to 1913 (e.g. 1850 was 106 vs Feinstein 129.1;
+  1913 was 113 vs Feinstein 150.7). Bands reflect range across Feinstein (1998/1991), Clark (2009/2014), Allen (2007),
+  and O''Donoghue et al. (2004) RPI splice.'
