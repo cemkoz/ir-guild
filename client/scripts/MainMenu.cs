@@ -60,7 +60,7 @@ public partial class Main
     private Button MenuItem(string text, Action onPress, string hint, bool disabled = false)
     {
         var b = Ui.Button(text, onPress, hint, disabled);
-        b.AddThemeFontSizeOverride("font_size", Ui.Scale(24));
+        b.AddThemeFontSizeOverride("font_size", Ui.Scale(20));
         b.Alignment = HorizontalAlignment.Left;
         b.Flat = true;
         return b;
@@ -70,16 +70,14 @@ public partial class Main
     private void ShowStartScreen()
     {
         GetWindow().Title = GameTitle;
-        var col = Ui.Column(6);
+        var col = Ui.Column(2);
         var logo = Tex("res://assets/brand/png/logo_full@2x.png");
-        if (logo != null)
-            col.AddChild(new TextureRect { Texture = logo, CustomMinimumSize = new Vector2(400, 175), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
-        else
+        if (logo == null)
         {
-            col.AddChild(Ui.Label(GameTitle, 34));
-            col.AddChild(Ui.Label("Industry and Dynasty, 1770–1914", 16, UiTheme.InkSoft));
+            col.AddChild(Ui.Label(GameTitle, 30));
+            col.AddChild(Ui.Label("Industry and Dynasty, 1770–1914", 14, UiTheme.InkSoft));
+            col.AddChild(Ui.Spacer(0, 8));
         }
-        col.AddChild(Ui.Spacer(0, 10));
         col.AddChild(MenuItem("New game", ShowNewGameHouse, "Begin a new house in 1770"));
         col.AddChild(MenuItem("Multiplayer", ShowMultiplayer, "Host a game for up to four houses, or join a friend's"));
         col.AddChild(MenuItem("Overview of the game", () => ShowProspectus(0, false), "Six short pages on how the game works"));
@@ -88,7 +86,15 @@ public partial class Main
         col.AddChild(MenuItem("Quit", () => GetTree().Quit(), "Close the game"));
         col.AddChild(Ui.Spacer(0, 8));
         col.AddChild(Ui.Label("Prototype. Numbers are placeholders, not yet calibrated to history.", 11, UiTheme.InkSoft, true));
-        ShowMenuPage(col, 440, left: true);
+        ShowMenuPage(col, 340, left: true);
+        // _mock_menu_title: the cartouche stands on its own, top centre, over the vignette.
+        if (logo != null && _overlay != null)
+        {
+            var tr = new TextureRect { Texture = logo, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
+            tr.SetAnchorsPreset(LayoutPreset.CenterTop);
+            tr.OffsetLeft = -330; tr.OffsetRight = 330; tr.OffsetTop = 24; tr.OffsetBottom = 300;
+            _overlay.AddChild(tr);
+        }
     }
 
     /// <summary>New game, page 1 of 2: choose your house.</summary>

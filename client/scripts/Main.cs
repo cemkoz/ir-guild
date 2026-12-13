@@ -259,7 +259,9 @@ public partial class Main : Control
         col.Name = title.Replace(" ", "");
         if (header != null) col.AddChild(header);
         var body = Ui.Column(6);
-        col.AddChild(Ui.Scroll(Ui.Pad(body, 4)));
+        var inner = Ui.Pad(body, 4);
+        inner.AddThemeConstantOverride("margin_right", 16); // clear of the scrollbar
+        col.AddChild(Ui.Scroll(inner));
         _tabs.AddChild(Ui.Pad(col, 8));
         _tabs.SetTabTitle(_tabs.GetTabCount() - 1, title);
         return body;
@@ -337,19 +339,20 @@ public partial class Main : Control
     }
 
     // ── Resolution: a bigger window shows more (native pixels, crisp text), not the same layout blown up.
-    // UI scale = the screen's DPI scale × the player's zoom (Ctrl +/−/0), shrunk only if the window is
-    // too small for the 1280×720 minimum layout. F11 toggles full screen.
+    // F11 toggles full screen.
     private float _uiZoom = 1f;
 
     private void ApplyUiScale()
     {
+        // Scale from the window's height, not from Windows' display scaling (which made everything 1.5× on
+        // laptops): 1080p ≈ 0.95× (a 2020×1140 canvas), 1440p ≈ 1.1×, 4K ≈ 1.34×, so a larger screen shows
+        // more at native resolution with text that stays readable. Ctrl +/−/0 adjusts on top.
         var win = GetWindow();
         var size = win.Size;
         if (size.X <= 0 || size.Y <= 0) return;
-        float dpi = Mathf.Clamp(DisplayServer.ScreenGetDpi(win.CurrentScreen) / 96f, 1f, 3f);
-        float f = dpi * _uiZoom;
-        f = Mathf.Min(f, Mathf.Min(size.X / 1280f, size.Y / 720f));
-        f = Mathf.Max(f, 0.5f);
+        float f = Mathf.Pow(size.Y / 1200f, 0.5f) * _uiZoom;
+        f = Mathf.Min(f, Mathf.Min(size.X / 1280f, size.Y / 720f)); // never below the 1280×720 minimum layout
+        f = Mathf.Clamp(f, 0.5f, 3f);
         win.ContentScaleSize = new Vector2I(Mathf.RoundToInt(size.X / f), Mathf.RoundToInt(size.Y / f));
     }
 
@@ -1099,7 +1102,7 @@ public partial class Main : Control
         H("Tips");
         P("Untick 'Sell output here' on a works whose town is glutted, and route the output somewhere dearer instead. Watch the Markets tab for red (dear) prices. Don't spend your last pound on a building: wages are due every month.");
         H("About this build");
-        P("This is the Phase 1 prototype: the supply-chain core. Families, politics, inventions and the Empire come in later phases. All numbers are placeholders, not yet calibrated to history.");
+        P("A playable prototype: supply chains, credit, overseas trade and Parliament's Acts are in; family and marriage, technology vintages and fuller politics are being built. Numbers are still being calibrated to history, so treat them as indicative.");
     }
 
     private void ShowGameOver()

@@ -57,10 +57,10 @@ public static class UiTheme
         t.SetStylebox("tab_selected", "TabContainer", Box(Parchment, Rule, 1, 2, 10, 4));
         t.SetStylebox("tab_unselected", "TabContainer", Box(ParchmentDark, Rule, 1, 2, 10, 4));
         t.SetStylebox("tab_hovered", "TabContainer", Box(new Color("efe3c4"), Rule, 1, 2, 10, 4));
-        t.SetStylebox("normal", "Button", Box(new Color("dccb9f"), Rule, 1, 3, 8, 3));
-        t.SetStylebox("hover", "Button", Box(new Color("e9dbb5"), Rule, 1, 3, 8, 3));
-        t.SetStylebox("pressed", "Button", Box(new Color("c7b282"), Ink, 1, 3, 8, 3));
-        t.SetStylebox("disabled", "Button", Box(new Color("e8dfc8"), new Color(Rule, 0.5f), 1, 3, 8, 3));
+        t.SetStylebox("normal", "Button", Box(new Color("dccb9f"), Rule, 1, 3, 12, 4));
+        t.SetStylebox("hover", "Button", Box(new Color("e9dbb5"), Rule, 1, 3, 12, 4));
+        t.SetStylebox("pressed", "Button", Box(new Color("c7b282"), Ink, 1, 3, 12, 4));
+        t.SetStylebox("disabled", "Button", Box(new Color("e8dfc8"), new Color(Rule, 0.5f), 1, 3, 12, 4));
         t.SetStylebox("focus", "Button", new StyleBoxEmpty());
         t.SetStylebox("normal", "OptionButton", Box(new Color("dccb9f"), Rule, 1, 3, 8, 3));
         t.SetStylebox("hover", "OptionButton", Box(new Color("e9dbb5"), Rule, 1, 3, 8, 3));
