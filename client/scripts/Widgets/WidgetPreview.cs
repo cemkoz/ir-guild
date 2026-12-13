@@ -8,7 +8,7 @@ namespace IRGuild.Client.Widgets;
 /// <summary>
 /// Headless harness: lays the widgets out like the v3.1 mocks with the mocks' placeholder numbers, so a
 /// screenshot can be compared side by side with client/assets/ui/_mock_v3_*.png. Not part of the game.
-/// godot --path client res://scripts/Widgets/WidgetPreview.tscn -- --page commodity|works|era|portraits|tree --shot /tmp/w.png
+/// godot --path client res://scripts/Widgets/WidgetPreview.tscn -- --page commodity|works|era|portraits|tree|estate|civic --shot /tmp/w.png
 /// </summary>
 public partial class WidgetPreview : Control
 {
@@ -34,7 +34,7 @@ public partial class WidgetPreview : Control
         sheet.Position = new Vector2(36, 76) * Kit.U;
         sheet.Size = new Vector2(1848, 990) * Kit.U;
         AddChild(sheet);
-        sheet.AddChild(page == "works" ? Works() : page == "era" ? Eras() : page == "portraits" ? Portraits() : page == "tree" ? Tree() : Commodity());
+        sheet.AddChild(page == "works" ? Works() : page == "era" ? Eras() : page == "portraits" ? Portraits() : page == "tree" ? Tree() : page == "estate" ? Estate() : page == "civic" ? Civic() : Commodity());
     }
 
     public override void _Process(double delta)
@@ -64,6 +64,57 @@ public partial class WidgetPreview : Control
             new TreeNode(7, "William", "7", 1, P(7, true, 7)),
         };
         return t;
+    }
+
+    private partial class SeatDemo : Control
+    {
+        public override void _Draw()
+        {
+            EstateHouse.DrawSeat(this, new Vector2(70, 90), 1.2f, new Color("2F4F6F"), "built", true);
+            EstateHouse.DrawSeat(this, new Vector2(210, 90), 1.0f, new Color("6F7F3F"), "building", false);
+        }
+    }
+
+    private static Control Civic()
+    {
+        var grid = new GridContainer { Columns = 5 };
+        string[] styles = { "Palladian", "Greek Revival", "Gothic Revival", "Italianate" }, orns = { "plain", "columned", "towered", "domed" }, mats = { "brick", "stone", "terracotta" };
+        for (int i = 0; i < 4; i++)
+        {
+            foreach (var o in orns)
+                grid.AddChild(new CivicElevation { Look = new CivicLook(styles[i], i == 2 ? "brick" : "stone", o), Frieze = "Ashworth Institute", CustomMinimumSize = new Vector2(340, 232) * Kit.U });
+            grid.AddChild(i < 3 ? new CivicElevation { Look = new CivicLook("Italianate", mats[i], "plain"), CustomMinimumSize = new Vector2(340, 232) * Kit.U } : new SeatDemo { CustomMinimumSize = new Vector2(340, 232) * Kit.U });
+        }
+        return grid;
+    }
+
+    private static Control Estate()
+    {
+        IRGuild.Sim.Dynasty.PersonSnapshot P(long id, string name, bool m, int age, string role, long? manages = null, bool eligible = false, string edu = "none",
+            string? appr = null, string[]? tr = null, long[]? kh = null, int? died = null, string? spouseFam = null, long jointure = 0) =>
+            new(id, name, m, age, role, null, null, spouseFam, kh ?? new long[7], edu, appr, edu != "none", manages, 1000, false, eligible, jointure, "Ashworth", tr, DeathYear: died);
+        var members = new[]
+        {
+            P(1, "Thomas Ashworth", true, 52, "head", manages: 11, tr: new[] { "Counting-house mind" }, kh: new long[] { 0, 60, 0, 0, 640, 300, 0 }),
+            P(2, "Mary Ashworth", false, 47, "wife"),
+            P(3, "Edward Ashworth", true, 24, "son", manages: 12, kh: new long[] { 0, 0, 0, 0, 640, 120, 0 }),
+            P(4, "Charlotte Ashworth", false, 19, "daughter", eligible: true),
+            P(5, "William Ashworth", true, 16, "son", edu: "grammar school", appr: "iron", tr: new[] { "Mechanical turn", "Chess player" }, kh: new long[] { 0, 180, 220, 0, 90, 40, 0 }),
+            P(6, "Ned Ashworth", true, 8, "son"), P(7, "Sophy Ashworth", false, 6, "daughter"),
+            P(8, "Ann Ashworth", false, 74, "widow", jointure: 120 * 960),
+        };
+        var sils = new[] { P(9, "James Ridley", true, 31, "son-in-law", manages: 13, kh: new long[] { 0, 520, 200, 0, 0, 0, 0 }) };
+        var kin = new[] { P(20, "Josiah Ashworth", true, 71, "deceased", died: 1809), P(21, "Hannah Ashworth", false, 66, "deceased", died: 1806),
+                          P(22, "Eliza Halden", false, 27, "daughter-out", spouseFam: "Halden") };
+        var suitors = new[] { new IRGuild.Sim.Dynasty.SuitorListSnapshot(4, new IRGuild.Sim.Dynasty.SuitorSnapshot[3]) };
+        var fam = new IRGuild.Sim.Dynasty.FamilySnapshot("ashworth", "Ashworth", "player", "Manufacturer", "Anglican", 0, 0, 0, "Gentleman", true, 0, 1,
+            14_200 * 960, 620, "built", 410 * 960, 0, 1, new long[7], 0, 1000, 0, false, members, sils, suitors, DrawingsPerYear: 780 * 960, Kin: kin);
+        string? Works(long id) => id switch { 11 => "spinning mill", 12 => "weaving shed at Manchester", 13 => "coal pit at Wigan", _ => null };
+        var names = new[] { "Agriculture", "Mining", "Ironmaking", "Hardware", "Spinning and weaving", "Trade and carrying", "Banking" };
+        var m = EstateHouse.FromFamily(fam, 1815, names, Works, "Hatherley Park", "Cheshire");
+        var body = EstateHouse.Build(m, null, id => new[] { new EstateAction("Apprentice to iron · Wigan", () => { }, true), new EstateAction("Send to university · £90 a yr", () => { }) });
+        body.CustomMinimumSize = new Vector2(1800, 960) * Kit.U;
+        return body;
     }
 
     private static Control Portraits()
