@@ -249,3 +249,13 @@ See `docs/research/claude-takeover/T4-supply-chains.md` for context.
 1. Consols yield, annual 1770–1914 (Homer & Sylla; Mitchell).
 2. Agricultural land price (years' purchase) and rent per acre, 1770–1914 (Clark 2002; Thompson; Offer).
 3. Urban ground rents and house rents, if available.
+
+## T17. Historical industrial and commercial dynasties, 1770–1914 (priority: after T16; requested by the Creative Director 2026-12-13)
+
+**Why:** a "rival houses of history" feature: the player's house wealth is benchmarked against the leading real families of each era ("are you keeping up with the Peels in 1810, the Guests in 1850, the Wills in 1900?"). Also calibrates AI houses and the dynasty layer (decline across generations, gentrification, marriage alliances).
+
+**Deliverables**
+1. `data/history/dynasties.yaml` (propose a schema in `data/schemas/history/dynasties.schema.json`): one record per family, ~40 families covering cotton (Arkwright, Peel, Strutt, Greg, Horrocks, Fielden, Ashworth), iron/steel/engineering (Darby, Crawshay, Guest, Wilkinson, Boulton, Armstrong, Vickers, Brown), coal (Lambton/Durham, Londonderry, Fitzwilliam), pottery (Wedgwood), brewing (Whitbread, Guinness, Bass, Allsopp), chemicals (Brunner, Mond, Tennant), textiles/thread (Coats, Salt, Lister), consumer goods (Wills, Lever, Cadbury, Rowntree), banking/merchants (Baring, Rothschild, Gurney, Overend, Rathbone, Jardine/Matheson). For each: founder and generations with dates; sector and seat (city); **wealth at peak and at each death of head (probate value, Rubinstein; with year)**; firm capital/output where known; political power (MPs, baronetcies/peerages with year, offices); marriages that mattered; land purchases (acres, year); fate (expanded / gentrified out / failed, with year and cause).
+2. Series `uk_leading_family_wealth_by_era`: for each decade 1770–1910, wealth of the 1st, 5th and 10th richest *business* families (probate or estimate, £ current), plus the top landed fortune for comparison (Rubinstein's top wealth-holders; Thompson; Beckett). This is the benchmark table for the in-game comparison.
+3. Moments for the dynasty layer: share of founder firms surviving to 3rd generation; share of 2nd/3rd generation heirs who left business for land/politics (Rubinstein; Crouzet *The First Industrialists*; Nicholas 1999 on gentrification); average years from founding to baronetcy/peerage.
+Sources: Rubinstein, *Men of Property* (1981) and "British millionaires 1809–1949"; Crouzet (1985); ODNB entries; Thorne/History of Parliament; Chapman on merchant banks; company histories. Bands where estimates differ.
