@@ -175,6 +175,13 @@ public sealed class Simulation
         return (p, Transport.PathCostNow(Data, State, p, Data.Goods[good].Bulk));
     }
 
+    /// <summary>Risk on a path now: chance of loss in permille, and why it is closed to private firms (null if open).</summary>
+    public (long LossPermille, string? ClosedBecause) PathRisk(PathInfo p)
+    {
+        int cl = Transport.ClosedLink(Data, State, p);
+        return (Transport.PathLossRate(Data, State, p).MulRound(1000), cl >= 0 ? Transport.Era(Data, State, cl).Notes ?? "closed to private trade" : null);
+    }
+
     /// <summary>Planning helper for clients: what buying qty now would cost (no state change).</summary>
     public long QuoteBuy(string city, string good, long qty)
     {

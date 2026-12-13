@@ -137,6 +137,18 @@
           "minimum": 0,
           "maximum": 64
         }
+      },
+      "abroad": {
+        "type": "boolean",
+        "description": "Overseas port (ADR-008): trade only, no plots."
+      },
+      "region": {
+        "type": "string"
+      },
+      "marketDepthMultiplier": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Overrides economy.marketDepthMultiplier for this town."
       }
     },
     "required": [

@@ -536,6 +536,7 @@ public partial class Main : Control
         Line("Wages", p.Wages, true); Line("Running costs", p.ProductionCosts, true);
         Line("Carriage", p.Carriage, true); Line("Building", p.Investment, true);
         Line("Interest", p.Interest, true);
+        if (p.Insurance != 0) Line(p.Insurance > 0 ? "Insurance (premiums less claims)" : "Insurance (claims less premiums)", p.Insurance, true);
         Line("Market fees (in the above)", p.MarketFees, true);
         acc.AddChild(Ui.Label("Operating profit", 14));
         acc.AddChild(Ui.Label((p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit), 14, Ui.ProfitColor(p.LastMonthProfit)));
@@ -576,11 +577,13 @@ public partial class Main : Control
         foreach (var r in routes)
         {
             var good = g.Good(r.Good);
-            string flags = (r.BuyAtOrigin ? "buys at origin · " : "") + (r.SellAtDestination ? "sells on arrival · " : "");
+            string flags = (r.BuyAtOrigin ? "buys at origin · " : "") + (r.SellAtDestination ? "sells on arrival · " : "")
+                + (r.LossPermille > 0 ? $"{r.LossPermille / 10.0:0.#}% of cargoes lost · " : "") + (r.Insured ? "insured · " : "");
             long id = r.Id;
             _firmBody.AddChild(Ui.Row(
                 Ui.Label($"{g.City(r.From).Name} → {g.City(r.To).Name}: {Ui.Qty(r.QuantityPerMonth)} {good.Unit} {good.Name.ToLowerInvariant()}/mo", 14),
                 Ui.Button("✕", () => g.Do(new DeleteRouteCommand(g.Tick, g.Me, id)), "Cancel this route")));
+            if (r.ClosedBecause != null) _firmBody.AddChild(Ui.Label($"   Suspended: {r.ClosedBecause}", 12, UiTheme.Bad, true));
             _firmBody.AddChild(Ui.Label($"   {flags}shipped {Ui.Qty(r.ShippedLastMonth)} last month · carriage {Ui.Money(r.CarriagePerUnitFarthings)}/{good.Unit} · {Ui.Days(r.LagDays)} on the way", 12,
                 r.ShippedLastMonth == 0 ? UiTheme.Bad : UiTheme.InkSoft, true));
         }
@@ -693,6 +696,7 @@ public partial class Main : Control
         P("Under 'Build here', put up farms, coal pits, mines, mills and workshops. Mines and farms need local deposits. Each works pays wages every month, buys its inputs in the town (if ticked) and sells its output there (if ticked). The estimate shows the monthly profit at today's prices.");
         H("Supply chains and shipping");
         P("The money is in moving goods from where they're cheap to where they're dear, and in turning cheap inputs into dear outputs. Use 'Your firm' → 'New trade route' to ship goods every month between your warehouses, optionally buying at the start and selling on arrival. Roads are dear and slow, rivers, canals and the coast are cheap. Example chain: import raw cotton at Liverpool → ship to a spinning mill in Manchester → weave cloth → sell in London.");
+        P("Overseas: five foreign ports sit on the map's edges (the American South and New York, Hamburg, Bombay, Canton). Ship there from Liverpool or London with a trade route. Voyages take weeks, some cargoes are lost at sea (far more in wartime), and you can insure each cargo for a premium. The East India Company keeps India closed to private traders until 1814 and China until 1834; a route over a closed sea waits until it opens.");
         H("Tips");
         P("Untick 'Sell output here' on a works whose town is glutted, and route the output somewhere dearer instead. Watch the Markets tab for red (dear) prices. Don't spend your last pound on a building: wages are due every month.");
         H("About this build");

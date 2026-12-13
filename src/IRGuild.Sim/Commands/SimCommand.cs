@@ -125,7 +125,7 @@ public sealed record SellCommand(long Tick, string Firm, string City, string Goo
 }
 
 public sealed record CreateRouteCommand(long Tick, string Firm, string From, string To, string Good, long QuantityPerMonth,
-    bool BuyAtOrigin, bool SellAtDestination) : SimCommand(Tick)
+    bool BuyAtOrigin, bool SellAtDestination, bool Insured = false) : SimCommand(Tick)
 {
     internal override void Apply(GameData data, WorldState s)
     {
@@ -137,7 +137,7 @@ public sealed record CreateRouteCommand(long Tick, string Firm, string From, str
         s.Routes.Add(new TradeRoute
         {
             Id = s.NextEntityId++, Firm = f.Index, From = a, To = b, Good = g,
-            QuantityPerMonth = QuantityPerMonth, BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination,
+            QuantityPerMonth = QuantityPerMonth, BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, Insured = Insured,
         });
         s.Log(f.Index, $"New route: {QuantityPerMonth} {data.Goods[g].Unit} of {data.Goods[g].Name} a month, {data.Cities[a].Name} → {data.Cities[b].Name}.");
     }

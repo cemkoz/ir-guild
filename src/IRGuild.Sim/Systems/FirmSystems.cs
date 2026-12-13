@@ -115,6 +115,7 @@ internal static class FirmSystems
             long perWeek = GameClock.Slice(rt.QuantityPerMonth, week, GameClock.WeeksPerMonth);
             var path = Transport.Path(data, s, rt.From, rt.To, rt.Good);
             if (!path.Reachable) continue;
+            if (Transport.ClosedLink(data, s, path) >= 0) continue; // chartered monopoly: private firms may not trade here yet
             Fixed tonnesPerUnit = data.Goods[rt.Good].WeightTonnes;
             // The carriers' space is shared with everyone on the way (ADR-007): ship no more than is left this week.
             if (tonnesPerUnit > Fixed.Zero)
@@ -149,8 +150,19 @@ internal static class FirmSystems
             }
             f.CarriageThisMonth += carriage;
             rt.ShippedThisMonth += qty;
+            // Marine risk (ADR-008): the cargo may be lost; insured cargoes pay a premium and recover their value.
+            Fixed loss = Transport.PathLossRate(data, s, path);
+            long insured = 0;
+            if (rt.Insured && loss > Fixed.Zero)
+            {
+                insured = qty * Markets.UnitValue(data, s, rt.From, rt.Good);
+                long premium = (loss * data.Economy.InsuranceLoading).MulRound(insured);
+                f.Cash -= premium;
+                f.InsuranceThisMonth += premium;
+            }
+            bool lost = Transport.DrawLoss(s, loss, rt.Firm, rt.From, rt.To, rt.Good);
             s.InTransit.Add(new Shipment(s.Tick + path.LagDays, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)
-                { FromCity = rt.From, DepartTick = s.Tick });
+                { FromCity = rt.From, DepartTick = s.Tick, Lost = lost, InsuredValue = insured });
         }
     }
 

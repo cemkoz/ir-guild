@@ -12,6 +12,10 @@ public readonly record struct Shipment(long ArrivalTick, int ToCity, int Good, l
 {
     public int FromCity { get; init; }
     public long DepartTick { get; init; }
+    /// <summary>Decided at departure (ADR-008): the cargo will not arrive.</summary>
+    public bool Lost { get; init; }
+    /// <summary>Sum the underwriters pay if the cargo is lost (0 = uninsured).</summary>
+    public long InsuredValue { get; init; }
 }
 
 /// <summary>
@@ -33,11 +37,13 @@ public sealed class WorldState
     /// <summary>Annual supply shock multiplier per [city * goodCount + good].</summary>
     public Fixed[] SupplyShock { get; }
     public List<Shipment> InTransit { get; } = new();
-    /// <summary>Cumulative secular-trend multipliers per good (ADR-004): base supply and household demand.</summary>
+    /// <summary>Cumulative secular-trend multipliers per [city·goods + good] (ADR-004, city-scoped since ADR-008).</summary>
     public Fixed[] SupplyTrend { get; }
     public Fixed[] DemandTrend { get; }
     /// <summary>This year's realised growth rate per trend (0 when inactive), indexed like GameData.Trends.</summary>
     public Fixed[] TrendRate { get; }
+    /// <summary>Each trend's own cumulative level (what the trend has done so far), indexed like GameData.Trends.</summary>
+    public Fixed[] TrendLevel { get; }
     internal Rng[] TrendRng { get; }
 
     // Cumulative diagnostics (hashed too, they are part of state).
@@ -92,9 +98,10 @@ public sealed class WorldState
         Stock = new long[CityCount * GoodCount];
         PriceFarthings = new long[CityCount * GoodCount];
         SupplyShock = new Fixed[CityCount * GoodCount];
-        SupplyTrend = Enumerable.Repeat(Fixed.One, GoodCount).ToArray();
-        DemandTrend = Enumerable.Repeat(Fixed.One, GoodCount).ToArray();
+        SupplyTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
+        DemandTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
         TrendRate = new Fixed[data.Trends.Count];
+        TrendLevel = Enumerable.Repeat(Fixed.One, data.Trends.Count).ToArray();
         // One stream per trend, so adding a trend never shifts another's draws.
         TrendRng = data.Trends.Select(t => Rng.ForSubsystem(seed, "trend:" + t.Id)).ToArray();
         for (int c = 0; c < CityCount; c++)
@@ -123,6 +130,7 @@ public sealed class WorldState
         SupplyTrend = (Fixed[])o.SupplyTrend.Clone();
         DemandTrend = (Fixed[])o.DemandTrend.Clone();
         TrendRate = (Fixed[])o.TrendRate.Clone();
+        TrendLevel = (Fixed[])o.TrendLevel.Clone();
         TrendRng = o.TrendRng.Select(r => r.Clone()).ToArray();
         InTransit = new List<Shipment>(o.InTransit);
         PriceClampHits = o.PriceClampHits;

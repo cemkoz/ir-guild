@@ -138,6 +138,11 @@
       "exclusiveMinimum": 0,
       "exclusiveMaximum": 1,
       "description": "Utilisation above which freight rates rise."
+    },
+    "insuranceLoading": {
+      "type": "number",
+      "minimum": 1,
+      "description": "Marine premium = loss rate \u00d7 loading \u00d7 cargo value."
     }
   },
   "required": [
