@@ -36,7 +36,9 @@ Cloudflare account. We want "click Host, read out a code, friends type it" with 
   game takes back the seat with their name, or an idle one, and replays the journal to the present (`resume`).
   New seats can't be added mid-game (sim firms are fixed at start).
 
-## Amendment 2 (2026-12-13): speech classifier on the relay
+## Amendment 2 (2026-12-13): speech classifier on the relay — SUPERSEDED the same day
+**Superseded** by ADR-011 addendum "the clerk". The relay no longer classifies speeches or holds an API key, and the host labels speeches itself. Kept for the record:
+
 Great Debates (ADR-011 §3b) score speeches from closed-list labels. Free-text speeches need an LLM to produce them, and the
 key must not ship in the game. So the relay labels speeches for the room's host:
 - Guest → host `{"t":"speech","text":…}`; the host broadcasts `said` (everyone sees the text), sends the relay

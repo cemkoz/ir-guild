@@ -31,7 +31,7 @@ public sealed class NetMessage
     /// <summary>start/resume: rival skill ("easy", "normal", "hard"); null = the scenario default. Must be equal on every peer.</summary>
     public string? AiDifficulty { get; set; }
     public string? Text { get; set; }
-    /// <summary>welcome/resume: the host can label free-text debate speeches.</summary>
+    /// <summary>welcome/resume: free-text debate speeches are on (the host's clerk labels them; always true since the clerk).</summary>
     public bool Classify { get; set; }
     /// <summary>hello: the guest's build label and game-data fingerprint (version check).</summary>
     public string? Build { get; set; }

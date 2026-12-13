@@ -766,6 +766,112 @@
         ],
         "additionalProperties": false
       }
+    },
+    "speech": {
+      "description": "The clerk's lexicon: free-text debate speeches -> closed-list labels without an LLM (ADR-011 addendum: the clerk).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calibration",
+        "addressees",
+        "frames",
+        "manipulation",
+        "anachronisms"
+      ],
+      "properties": {
+        "calibration": {
+          "type": "string"
+        },
+        "maxFrames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "addressees": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "frames": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "manipulation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "anachronisms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "phrase",
+              "fromYear"
+            ],
+            "properties": {
+              "phrase": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fromYear": {
+                "type": "integer"
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "populationWords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "dearer": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cheaper": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "passed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "negations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "required": [

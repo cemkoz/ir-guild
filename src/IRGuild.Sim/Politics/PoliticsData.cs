@@ -29,7 +29,18 @@ public sealed record PoliticsFile(
     Dictionary<string, string>? GoodFactions = null,
     Dictionary<string, string>? StartFactions = null,
     List<PartyFile>? Parties = null,
-    decimal PartyCohesion = 0m);
+    decimal PartyCohesion = 0m,
+    SpeechLexiconFile? Speech = null);
+
+/// <summary>
+/// The clerk's lexicon for free-text speeches (ADR-011 addendum: the clerk). Phrases are lowercase words; a trailing
+/// <c>*</c> matches any word that starts with the stem. Keys are faction / frame ids.
+/// </summary>
+public sealed record SpeechLexiconFile(string Calibration, Dictionary<string, List<string>> Addressees, Dictionary<string, List<string>> Frames,
+    List<string> Manipulation, List<AnachronismFile> Anachronisms, int MaxFrames = 2,
+    List<string>? PopulationWords = null, List<string>? Dearer = null, List<string>? Cheaper = null,
+    List<string>? Passed = null, List<string>? Negations = null);
+public sealed record AnachronismFile(string Phrase, int FromYear, string? Source = null);
 
 /// <summary>A parliamentary party (ADR-011 addendum: parties). Interests split between parties into blocs.</summary>
 public sealed record PartyFile(string Id, string Name, string Adjective, List<PartyRenameFile>? Renames = null, string? Source = null);
@@ -157,6 +168,8 @@ public sealed class PoliticsData
     public Fixed DebateMin = Fixed.FromDecimal(0.8m), DebateMax = Fixed.FromDecimal(1.3m), DebateGain, FrameDecay, EvidenceBonus,
         FalseClaimPenalty, RefutationBonus, AnachronismPenalty, RebuttalWeight, ClaimTolerance, SwingStakeBand;
     public int MaxClaims = 3;
+    /// <summary>The clerk's lexicon (free-text speeches → labels). Null = free text goes in unlabelled.</summary>
+    public SpeechLexiconFile? Speech { get; init; }
     /// <summary>Faction whose members produce each good (stakes for bounty/duty bills), -1 = none.</summary>
     public int[] GoodFaction { get; init; } = Array.Empty<int>();
     /// <summary>Faction of each start option (player families); AI firms are manufacturers.</summary>
@@ -257,6 +270,14 @@ public sealed class PoliticsData
         if (f.SessionMonth is < 0 or > 11) throw new GameDataException("politics: sessionMonth must be 0–11.");
         if (d.MinMultiplier > 1m || d.MaxMultiplier < 1m) throw new GameDataException("politics: debate multiplier bounds must bracket 1.");
         int OptFac(string id) { for (int i = 0; i < factions.Length; i++) if (factions[i].Id == id) return i; return -1; }
+        SpeechLexiconFile? Lexicon(SpeechLexiconFile? x)
+        {
+            if (x is null) return null;
+            foreach (var k in x.Addressees.Keys) if (OptFac(k) < 0) throw new GameDataException($"politics: speech lexicon names unknown faction '{k}'.");
+            foreach (var k in x.Frames.Keys) if (!frames.Any(fr => fr.Id == k)) throw new GameDataException($"politics: speech lexicon names unknown frame '{k}'.");
+            if (x.MaxFrames < 1) throw new GameDataException("politics: speech maxFrames must be at least 1.");
+            return x;
+        }
         return new PoliticsData
         {
             SessionMonth = f.SessionMonth,
@@ -283,7 +304,7 @@ public sealed class PoliticsData
             EvidenceBonus = F(d.EvidenceBonus), FalseClaimPenalty = F(d.FalseClaimPenalty), RefutationBonus = F(d.RefutationBonus),
             MaxClaims = d.MaxClaims, AnachronismPenalty = F(d.AnachronismPenalty), RebuttalWeight = F(d.RebuttalWeight),
             ClaimTolerance = F(d.ClaimTolerance), SwingStakeBand = F(d.SwingStakeBand),
-            GoodFaction = goodFaction, StartFaction = startFaction,
+            GoodFaction = goodFaction, StartFaction = startFaction, Speech = Lexicon(f.Speech),
             ManufacturerFaction = OptFac("manufacturers"), LandedFaction = OptFac("landed"), RadicalFaction = OptFac("radicals"),
         };
     }
