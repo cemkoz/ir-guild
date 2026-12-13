@@ -110,6 +110,27 @@ public sealed class GameSession
         Changed?.Invoke();
     }
 
+    /// <summary>
+    /// Rebuild a saved game by replaying its command log (ADR-001: same seed, start and commands give the same
+    /// state). Returns false if the replay's state hash differs from the one saved, e.g. after a rules change.
+    /// </summary>
+    public bool Replay(IReadOnlyList<SimCommand> commands, long tick, string hash)
+    {
+        int i = 0, guard = 0;
+        while (true)
+        {
+            while (i < commands.Count && commands[i].Tick == Sim.Tick) Sim.Execute(commands[i++]);
+            if (Sim.Tick >= tick && i >= commands.Count) break;
+            long before = Sim.Tick;
+            Sim.Step();
+            if (Sim.Tick == before) { if (++guard > 64) break; } else guard = 0; // a debate waiting on a vote the log lacks
+            if (GameClock.IsMonthStart(Sim.Tick)) { Snap = Sim.Snapshot(); Record(); }
+        }
+        Snap = Sim.Snapshot();
+        NewWeek = true;
+        return hash == "" || Sim.StateHash() == hash;
+    }
+
     public long Tick => Snap.Tick;
     public string Me { get; }
 
