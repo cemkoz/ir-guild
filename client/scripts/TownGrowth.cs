@@ -31,6 +31,8 @@ public partial class Main
             _cityBody.AddChild(Ui.Label($"Historically about {Ui.Qty(gr.Census)} souls by now; your town can range from {Ui.Qty(gr.MinTarget)} to {Ui.Qty(gr.MaxTarget)}.",
                 14, UiTheme.InkSoft, true));
 
+        if (gr.Civic is { } civ) CivicSection(c, civ);
+
         // People: the works' payrolls against the rest of the town.
         Section("Where the people come from");
         long total = Math.Max(1, gr.BasePeople + gr.WorksPeople);
