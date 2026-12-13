@@ -111,6 +111,7 @@ public sealed class Simulation
             {
                 int week = GameClock.WeekOfMonth(State.Tick);
                 Array.Clear(State.LinkTonnesThisWeek);
+                Trade.Logistics.RollOfftake(State);
                 EconomySystems.Endowments(Data, State, week);
                 EconomySystems.Industries(Data, State, week);
                 EconomySystems.Trade(Data, State, week);
@@ -162,6 +163,8 @@ public sealed class Simulation
         {
             Index = State.Firms.Count, Id = id, Name = name, IsPlayer = isPlayer, IsAi = isAi, HomeCity = home,
             Inventory = new long[State.CityCount * State.GoodCount], Agencies = new bool[State.CityCount],
+            OnOffer = new long[State.CityCount * State.GoodCount], OfferFloor = new long[State.CityCount * State.GoodCount],
+            WarehouseTonnes = Enumerable.Repeat(Data.Economy.WarehouseBaseTonnes, State.CityCount).ToArray(),
         };
         f.Cash = cash;
         State.Firms.Add(f);
@@ -223,14 +226,17 @@ public sealed class Simulation
         {
             int week = GameClock.WeekOfMonth(t);
             Array.Clear(State.LinkTonnesThisWeek);
+            Trade.Logistics.RollOfftake(State);
             EconomySystems.Endowments(Data, State, week);
             EconomySystems.Industries(Data, State, week);
             EconomySystems.BoomEntrants(Data, State, week);
+            Trade.Logistics.BuyOrders(Data, State);
             FirmSystems.Buildings(Data, State, week);
-            FirmSystems.Routes(Data, State, week);
+            Trade.Logistics.WarehousePass(Data, State, week);
             EconomySystems.Trade(Data, State, week);
             EconomySystems.Households(Data, State, week);
-            FirmSystems.WeeklySales(Data, State);
+            if (Trade.Logistics.Paced(Data)) Trade.Logistics.Fills(Data, State);
+            else FirmSystems.WeeklySales(Data, State);
             Lines.LineSystem.Weekly(Data, State);
         }
         if (GameClock.IsMonthEnd(t))
@@ -242,6 +248,7 @@ public sealed class Simulation
             CreditSystem.MonthEnd(Data, State);
             Dynasty.DynastySystem.MonthEnd(Data, State);
             Lines.LineSystem.MonthEnd(Data, State);
+            Trade.Logistics.MonthEnd(Data, State);
             FirmSystems.Accounts(Data, State);
             BoomSystem.MonthEnd(Data, State);
         }
@@ -290,6 +297,13 @@ public sealed class Simulation
     {
         int c = Data.CityIndex(city), g = Data.GoodIndex(good);
         return Data.Cities[c].HasMarket[g] ? Markets.SaleRevenue(Data, State, c, g, qty) : 0;
+    }
+
+    /// <summary>What an instant sale to the dealers (SellCommand) would raise now: the market quote less the dealer discount (ADR-027).</summary>
+    public long QuoteSellNow(string city, string good, long qty)
+    {
+        long q = QuoteSell(city, good, qty);
+        return q - Data.Economy.DealerDiscount.MulRound(q);
     }
 
     /// <summary>
