@@ -50,6 +50,19 @@ public class CreditTests
     }
 
     [Fact]
+    public void Build_CanUseAnArrangedOverdraft()
+    {
+        var sim = Gentry();
+        sim.Execute(new ArrangeOverdraftCommand(0, P, sim.Snapshot().Credit!.Banks.Single(b => b.City == "birmingham").Id));
+        var p = sim.Snapshot().Player!;
+        long cost = sim.Data.BuildingTypes.Single(b => b.Id == "hardware_workshop").BuildCostFarthings;
+        Assert.True(p.Cash < cost && p.Cash + p.CreditLimit >= cost, $"setup: cash {p.Cash}, line {p.CreditLimit}, cost {cost}");
+        sim.Execute(new BuildCommand(0, P, "birmingham", "hardware_workshop"));
+        Assert.Contains(sim.Snapshot().Buildings, b => b.Firm == P && b.Type == "hardware_workshop");
+        Assert.True(sim.Snapshot().Player!.Cash < 0);
+    }
+
+    [Fact]
     public void Overdraft_NeedsAnEstablishedAccount()
     {
         var sim = new Simulation(TestData.Load(), 42, "merchant");

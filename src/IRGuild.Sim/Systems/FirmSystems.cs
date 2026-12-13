@@ -80,12 +80,12 @@ internal static class FirmSystems
     }
 
     /// <summary>
-    /// Daily: works set to sell locally sell their output in even slices over the rest of the week
+    /// Weekly, after production and shipping: works set to sell locally sell the week's output in one sale
     /// (never pushing the price down more than AutoSellFloor). One sale per firm, town and good, in canonical order.
+    /// Weekly rather than daily so markets and treasuries move once a week, with production (Cem, 2026-12-13; ADR-004).
     /// </summary>
-    public static void DailySales(GameData data, WorldState s)
+    public static void WeeklySales(GameData data, WorldState s)
     {
-        int daysLeft = GameClock.DaysPerWeek - GameClock.DayOfWeek(s.Tick);
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
@@ -101,8 +101,7 @@ internal static class FirmSystems
             {
                 if (!sells[ix] || f.Inventory[ix] <= 0) continue;
                 int city = ix / s.GoodCount, good = ix % s.GoodCount;
-                long slice = (f.Inventory[ix] + daysLeft - 1) / daysLeft;
-                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, slice, Markets.AutoSellFloor));
+                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, f.Inventory[ix], Markets.AutoSellFloor));
             }
         }
     }
