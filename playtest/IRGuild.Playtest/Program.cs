@@ -38,6 +38,21 @@ if (args[0] == "trace")
         args[1], args.Length > 4 ? args[4] : "merchant", Console.Out);
     return 0;
 }
+if (args[0] == "league-trace")
+{
+    // irguild-playtest league-trace <seed> <years> <seat> <fromYear> <toYear>: the standard league, one seat's events and monthly books
+    var d = GameData.LoadFromDirectory(FindDataDir());
+    int seat = int.Parse(args[3], CultureInfo.InvariantCulture), y0 = int.Parse(args[4], CultureInfo.InvariantCulture), y1 = int.Parse(args[5], CultureInfo.InvariantCulture);
+    GameRunner.Run(d, ulong.Parse(args[1], CultureInfo.InvariantCulture), int.Parse(args[2], CultureInfo.InvariantCulture), standard, "league", "merchant",
+        (sim, s, ids) =>
+        {
+            if (s.Year < y0 || s.Year > y1) return;
+            var f = s.Firms.First(f => f.Id == ids[seat]);
+            Console.WriteLine($"{s.Year}-{s.Month:00} cash £{f.Cash / 960.0:F0} NW £{f.NetWorth / 960.0:F0} profit £{f.LastMonthProfit / 960.0:F0} works {s.Buildings.Count(b => b.Firm == f.Id)} routes {s.Routes.Count(r => r.Firm == f.Id)}");
+            foreach (var e in s.Events.Where(e => e.Tick >= sim.Tick - IRGuild.Sim.Simulation.TicksPerMonth && e.Firm == f.Id)) Console.WriteLine($"   {e.Message}");
+        });
+    return 0;
+}
 if (args[0] == "economics")
 {
     // irguild-playtest economics [seeds] > econ.csv
