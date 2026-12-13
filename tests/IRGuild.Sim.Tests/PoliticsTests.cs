@@ -33,6 +33,50 @@ public class PoliticsTests
         Assert.Contains(p.Acts, a => a.Id == "corn_law_repeal" && a.Major);
     }
 
+    // ------------------------------------------------------------ parties (ADR-011 addendum)
+
+    [Fact]
+    public void Parties_SplitInterestsIntoBlocs_PartyQuestionsDivideThem_FreeVotesDoNot()
+    {
+        var sim = NewSim();
+        var p = sim.Data.Politics;
+        int tory = Array.FindIndex(p.Parties, q => q.Id == "tory"), whig = Array.FindIndex(p.Parties, q => q.Id == "whig");
+        int landed = p.FactionIndex("landed");
+        Assert.All(p.Factions, f => Assert.Equal(1m, decimal.Round(f.PartyShare.Aggregate(Fixed.Zero, (a, b) => a + b).ToDecimal(), 6)));
+
+        // Reform 1832 is a party question: Whig squires are pulled toward it, Tory squires away; c = 0.4.
+        var reform = Act(sim, "reform_act_1832");
+        var whigLanded = PoliticsSystem.BlocLean(p, reform, landed, whig).ToDecimal();
+        var toryLanded = PoliticsSystem.BlocLean(p, reform, landed, tory).ToDecimal();
+        Assert.InRange(whigLanded, -0.081m, -0.079m);   // 0.6·(−0.8) + 0.4·1
+        Assert.InRange(toryLanded, -0.881m, -0.879m);   // 0.6·(−0.8) + 0.4·(−1)
+        // The Corn Law of 1815 is a free vote: both parties' squires vote their interest.
+        var corn = Act(sim, "corn_law_1815");
+        Assert.Equal(corn.Stakes[landed], PoliticsSystem.BlocLean(p, corn, landed, tory));
+        Assert.Equal(corn.Stakes[landed], PoliticsSystem.BlocLean(p, corn, landed, whig));
+        Assert.Equal(corn.Stakes[landed], PoliticsSystem.InterestLean(p, corn, landed));
+    }
+
+    [Fact]
+    public void Parties_Snapshot_NamesBlocs_SumsSeats_AndRenamesOverTime()
+    {
+        var sim = NewSim();
+        var pol = sim.Snapshot().Politics!;
+        Assert.Equal(new[] { "Tories", "Whigs" }, pol.Parties!.Select(q => q.Name));
+        Assert.InRange(pol.Parties!.Sum(q => q.SeatsPermille), 998, 1002);
+        Assert.InRange(pol.Blocs!.Sum(b => b.SeatsPermille), 997, 1003);
+        Assert.Contains(pol.Blocs!, b => b.Name == "Tory landed interest" && b.Party == "tory" && b.Faction == "landed");
+        Assert.DoesNotContain(pol.Blocs!, b => b.Faction == "radicals" && b.Party == "tory");   // zero share: no bloc
+        var reform = pol.Acts.Single(a => a.Id == "reform_act_1832");
+        Assert.NotNull(reform.PartyLine);
+        Assert.Equal(8, reform.Leans!.Count);
+        Assert.Null(pol.Acts.Single(a => a.Id == "corn_law_1815").PartyLine);
+        var p = sim.Data.Politics;
+        Assert.Equal("Conservatives", p.Parties.Single(q => q.Id == "tory").In(1846).Name);
+        Assert.Equal("Whigs", p.Parties.Single(q => q.Id == "whig").In(1858).Name);
+        Assert.Equal("Liberal", p.Parties.Single(q => q.Id == "whig").In(1859).Adjective);
+    }
+
     [Fact]
     public void Logistic_IsMonotoneAndCentred()
     {

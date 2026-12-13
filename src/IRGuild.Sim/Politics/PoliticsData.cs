@@ -27,13 +27,22 @@ public sealed record PoliticsFile(
     string BreadCity,
     string BreadGood,
     Dictionary<string, string>? GoodFactions = null,
-    Dictionary<string, string>? StartFactions = null);
+    Dictionary<string, string>? StartFactions = null,
+    List<PartyFile>? Parties = null,
+    decimal PartyCohesion = 0m);
+
+/// <summary>A parliamentary party (ADR-011 addendum: parties). Interests split between parties into blocs.</summary>
+public sealed record PartyFile(string Id, string Name, string Adjective, List<PartyRenameFile>? Renames = null, string? Source = null);
+public sealed record PartyRenameFile(int From, string Name, string Adjective);
 
 public sealed record HazardFile(decimal Beta, decimal Gamma, decimal Theta, decimal TullockR, decimal BlockAdvantage,
     decimal OpinionDecay, decimal BaseOrganisedPounds, decimal DivisionGateOffset, decimal DivisionOffset,
     decimal BreadWeight, decimal ThreatWeight, decimal BreadMemory, decimal StatusEffortWeight);
 
-public sealed record FactionFile(string Id, string Name, decimal Seats, decimal Organisation, string? Notes = null);
+/// <param name="Party">Share of the interest's members sitting with each party (normalised); omitted = no party split.</param>
+/// <param name="Short">Short name used in bloc names ("landed interest" in "Tory landed interest").</param>
+public sealed record FactionFile(string Id, string Name, decimal Seats, decimal Organisation, string? Notes = null,
+    Dictionary<string, decimal>? Party = null, string? Short = null);
 
 public sealed record GroupFile(string Id, string Name, decimal Weight, decimal BreadIncidence);
 
@@ -54,7 +63,8 @@ public sealed record ActEffectsFile(
 
 public sealed record ActFile(string Id, string Name, int Year, bool Major, int ProposedFrom, int AgitationFrom,
     decimal Alpha, decimal OpinionInflow, Dictionary<string, decimal> Stakes, decimal BreadTrigger, decimal ThreatTrigger,
-    List<string>? Requires, ActEffectsFile Effects, List<string>? RelevantGoods, string Calibration, string Source, string? Notes = null);
+    List<string>? Requires, ActEffectsFile Effects, List<string>? RelevantGoods, string Calibration, string Source, string? Notes = null,
+    Dictionary<string, decimal>? PartyLine = null);
 
 public sealed record BoroughFile(int Count, long PriceFarthings, decimal PriceGrowth, string Lever, decimal SeatEffortPounds, string Calibration);
 public sealed record PlaceFile(int Count, long CostFarthings, long SalaryPerYearFarthings, decimal MinSigma, string Lever, string Calibration);
@@ -67,7 +77,23 @@ public sealed record DebateFile(decimal MinMultiplier, decimal MaxMultiplier, de
     decimal FalseClaimPenalty, decimal RefutationBonus, int MaxClaims, decimal AnachronismPenalty, decimal RebuttalWeight,
     decimal ClaimTolerance, decimal SwingStakeBand, string Calibration);
 
-public sealed record Faction(int Index, string Id, string Name, Fixed Seats, Fixed Organisation);
+public sealed record Faction(int Index, string Id, string Name, Fixed Seats, Fixed Organisation)
+{
+    /// <summary>Share of this interest's members in each party (sums to 1), empty when parties are off.</summary>
+    public Fixed[] PartyShare { get; init; } = Array.Empty<Fixed>();
+    public string Short { get; init; } = "";
+}
+
+/// <summary>A party; its name and adjective change over time (Tories → Conservatives, Whigs → Liberals).</summary>
+public sealed record Party(int Index, string Id, string Name, string Adjective, (int From, string Name, string Adjective)[] Renames)
+{
+    public (string Name, string Adjective) In(int year)
+    {
+        var r = (Name, Adjective);
+        foreach (var x in Renames) if (year >= x.From) r = (x.Name, x.Adjective);
+        return r;
+    }
+}
 public sealed record Group(int Index, string Id, string Name, Fixed Weight, Fixed BreadIncidence);
 public sealed record Lever(int Index, string Id, string Name, bool InitiallyOn, Fixed Visibility, Fixed[] Incidence);
 public sealed record Frame(int Index, string Id, string Name, int FromYear, Fixed[] Receptivity);
@@ -83,7 +109,11 @@ public sealed record ActEffects(int[] LeversOff, int[] LeversOn, Fixed[] SeatShi
 /// <summary>A public Act in the register (historical, abstracted into game effects).</summary>
 public sealed record ActDef(int Index, string Id, string Name, int Year, bool Major, int ProposedFrom, int AgitationFrom,
     Fixed Alpha, Fixed OpinionInflow, Fixed[] Stakes, Fixed BreadTrigger, Fixed ThreatTrigger, int[] Requires,
-    ActEffects Effects, int[] RelevantGoods, string Calibration);
+    ActEffects Effects, int[] RelevantGoods, string Calibration)
+{
+    /// <summary>The party line on a "party question", per party in [-1, 1]; null = a free vote (no whip).</summary>
+    public Fixed[]? PartyLine { get; init; }
+}
 
 /// <summary>Resolved politics data (dense arrays in canonical id order). Empty = politics switched off.</summary>
 public sealed class PoliticsData
@@ -96,6 +126,10 @@ public sealed class PoliticsData
         DivisionGateOffset, DivisionOffset, BreadWeight, ThreatWeight, BreadMemory, StatusEffortWeight;
     public int BreadCity = -1, BreadGood = -1;
     public Faction[] Factions { get; init; } = Array.Empty<Faction>();
+    /// <summary>Parties (ADR-011 addendum). Empty = no party model; bloc leans then equal interest stakes.</summary>
+    public Party[] Parties { get; init; } = Array.Empty<Party>();
+    /// <summary>Weight c of the party line in a bloc's lean on a party question: lean = (1−c)·stake + c·line.</summary>
+    public Fixed PartyCohesion;
     public Group[] Groups { get; init; } = Array.Empty<Group>();
     public Fixed GrievancePersistence, BreadSensitivity, ThreatKappa, ThreatMidpoint, RiotScale, RevolutionScale;
     public long RiotDamagePermille, RevolutionExpropriationPermille;
@@ -144,8 +178,29 @@ public sealed class PoliticsData
     public static PoliticsData Build(PoliticsFile f, GameData g)
     {
         static Fixed F(decimal d) => Fixed.FromDecimal(d);
+        var parties = (f.Parties ?? new()).OrderBy(x => x.Id, StringComparer.Ordinal)
+            .Select((x, i) => new Party(i, x.Id, x.Name, x.Adjective,
+                (x.Renames ?? new()).OrderBy(r => r.From).Select(r => (r.From, r.Name, r.Adjective)).ToArray())).ToArray();
+        int Pty(string id) { for (int i = 0; i < parties.Length; i++) if (parties[i].Id == id) return i; throw new GameDataException($"politics: unknown party '{id}'."); }
+        Fixed[] ByParty(Dictionary<string, decimal>? d)
+        {
+            var a = new Fixed[parties.Length];
+            if (d != null) foreach (var k in d.Keys.OrderBy(k => k, StringComparer.Ordinal)) a[Pty(k)] = F(d[k]);
+            return a;
+        }
+        Fixed[] Shares(FactionFile x)
+        {
+            if (parties.Length == 0) return Array.Empty<Fixed>();
+            if (x.Party is null) throw new GameDataException($"politics: faction '{x.Id}' needs a party split when parties are defined.");
+            var a = ByParty(x.Party);
+            Fixed sum = Fixed.Zero;
+            foreach (var v in a) { if (v < Fixed.Zero) throw new GameDataException($"politics: negative party share for '{x.Id}'."); sum += v; }
+            if (sum <= Fixed.Zero) throw new GameDataException($"politics: party shares for '{x.Id}' sum to zero.");
+            for (int i = 0; i < a.Length; i++) a[i] = a[i] / sum;
+            return a;
+        }
         var factions = f.Factions.OrderBy(x => x.Id, StringComparer.Ordinal)
-            .Select((x, i) => new Faction(i, x.Id, x.Name, F(x.Seats), F(x.Organisation))).ToArray();
+            .Select((x, i) => new Faction(i, x.Id, x.Name, F(x.Seats), F(x.Organisation)) { PartyShare = Shares(x), Short = x.Short ?? x.Name }).ToArray();
         var groups = f.Groups.OrderBy(x => x.Id, StringComparer.Ordinal)
             .Select((x, i) => new Group(i, x.Id, x.Name, F(x.Weight), F(x.BreadIncidence))).ToArray();
         int Fac(string id) { for (int i = 0; i < factions.Length; i++) if (factions[i].Id == id) return i; throw new GameDataException($"politics: unknown faction '{id}'."); }
@@ -183,7 +238,8 @@ public sealed class PoliticsData
                 (e.Flags ?? new()).ToArray());
             return new ActDef(i, a.Id, a.Name, a.Year, a.Major, a.ProposedFrom, a.AgitationFrom, F(a.Alpha), F(a.OpinionInflow),
                 ByFaction(a.Stakes), F(a.BreadTrigger), F(a.ThreatTrigger), (a.Requires ?? new()).Select(ActIx).ToArray(), eff,
-                (a.RelevantGoods ?? new()).Select(Gd).ToArray(), a.Calibration);
+                (a.RelevantGoods ?? new()).Select(Gd).ToArray(), a.Calibration)
+            { PartyLine = a.PartyLine is null || parties.Length == 0 ? null : ByParty(a.PartyLine) };
         }).ToArray();
         var goodFaction = Enumerable.Repeat(-1, g.Goods.Count).ToArray();
         if (f.GoodFactions != null) foreach (var k in f.GoodFactions.Keys.OrderBy(k => k, StringComparer.Ordinal)) goodFaction[Gd(k)] = Fac(f.GoodFactions[k]);
@@ -193,6 +249,7 @@ public sealed class PoliticsData
         for (int k = 0; k < fee.Length; k++)
             fee[k] = f.PrivateActs.FeeFarthings.TryGetValue(GameData.PlotKindNames[k], out var v) ? v : -1;
         var h = f.Hazard; var gr = f.Grievance; var d = f.Debate;
+        if (f.PartyCohesion is < 0m or > 1m) throw new GameDataException("politics: partyCohesion must be in [0, 1].");
         if (f.SessionMonth is < 0 or > 11) throw new GameDataException("politics: sessionMonth must be 0–11.");
         if (d.MinMultiplier > 1m || d.MaxMultiplier < 1m) throw new GameDataException("politics: debate multiplier bounds must bracket 1.");
         int OptFac(string id) { for (int i = 0; i < factions.Length; i++) if (factions[i].Id == id) return i; return -1; }
@@ -203,7 +260,7 @@ public sealed class PoliticsData
             OpinionDecay = F(h.OpinionDecay), BaseOrganisedPounds = F(h.BaseOrganisedPounds), DivisionGateOffset = F(h.DivisionGateOffset),
             DivisionOffset = F(h.DivisionOffset), BreadWeight = F(h.BreadWeight), ThreatWeight = F(h.ThreatWeight), BreadMemory = F(h.BreadMemory), StatusEffortWeight = F(h.StatusEffortWeight),
             BreadCity = g.CityIndex(f.BreadCity), BreadGood = Gd(f.BreadGood),
-            Factions = factions, Groups = groups,
+            Factions = factions, Groups = groups, Parties = parties, PartyCohesion = F(f.PartyCohesion),
             GrievancePersistence = F(gr.Persistence), BreadSensitivity = F(gr.BreadSensitivity), ThreatKappa = F(gr.ThreatKappa),
             ThreatMidpoint = F(gr.ThreatMidpoint), RiotScale = F(gr.RiotScale), RiotDamagePermille = (long)gr.RiotDamagePermille,
             RevolutionScale = F(gr.RevolutionScale), RevolutionExpropriationPermille = (long)gr.RevolutionExpropriationPermille,

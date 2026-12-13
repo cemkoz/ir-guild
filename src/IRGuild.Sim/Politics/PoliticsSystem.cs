@@ -225,7 +225,7 @@ public static class PoliticsSystem
         var p = data.Politics; var ps = s.Politics;
         Fixed hist = a.Alpha + p.Gamma * a.Opinion;
         Fixed pressure = Fixed.Zero;
-        for (int f = 0; f < p.Factions.Length; f++) pressure += ps.FactionSeats[f] * a.Stakes[f];
+        for (int f = 0; f < p.Factions.Length; f++) pressure += ps.FactionSeats[f] * InterestLean(p, a, f);
         hist += p.Beta * pressure;
         if (a.Def >= 0)
         {
@@ -248,6 +248,30 @@ public static class PoliticsSystem
         return (hist, p.Theta * (share - Fixed.Half));
     }
 
+    /// <summary>The party line if this is a party question (register Acts only), else null.</summary>
+    internal static Fixed[]? PartyLineOf(PoliticsData p, ActState a) =>
+        p.Parties.Length > 0 && a.Def >= 0 ? p.Acts[a.Def].PartyLine : null;
+
+    /// <summary>
+    /// Lean of the bloc (interest f, party q) on an Act: its interest's stake, pulled toward the party line on a party
+    /// question: (1−c)·stake + c·line. On a free vote every bloc of an interest leans as the interest does.
+    /// </summary>
+    internal static Fixed BlocLean(PoliticsData p, ActState a, int f, int q)
+    {
+        var line = PartyLineOf(p, a);
+        if (line is null) return a.Stakes[f];
+        return (Fixed.One - p.PartyCohesion) * a.Stakes[f] + p.PartyCohesion * line[q];
+    }
+
+    /// <summary>Seat-weighted lean of a whole interest across its party blocs (= its stake on a free vote).</summary>
+    internal static Fixed InterestLean(PoliticsData p, ActState a, int f)
+    {
+        if (PartyLineOf(p, a) is null) return a.Stakes[f];
+        Fixed l = Fixed.Zero;
+        for (int q = 0; q < p.Parties.Length; q++) l += p.Factions[f].PartyShare[q] * BlocLean(p, a, f, q);
+        return l;
+    }
+
     /// <summary>Tullock share S = (B_pro + x_pro)^r / [(B_pro + x_pro)^r + (B_con + x_con)^r], blocking cheaper by BlockAdvantage.</summary>
     internal static Fixed ContestShare(GameData data, WorldState s, ActState a, Fixed[]? m)
     {
@@ -257,7 +281,12 @@ public static class PoliticsSystem
             for (int f = 0; f < p.Factions.Length; f++)
             {
                 Fixed w = ps.FactionSeats[f] * p.Factions[f].Organisation;
-                if (a.Stakes[f] > Fixed.Zero) bp += w * a.Stakes[f]; else bc -= w * a.Stakes[f];
+                if (PartyLineOf(p, a) is null) { if (a.Stakes[f] > Fixed.Zero) bp += w * a.Stakes[f]; else bc -= w * a.Stakes[f]; continue; }
+                for (int q = 0; q < p.Parties.Length; q++)   // on a party question each bloc organises on its own lean
+                {
+                    Fixed l = BlocLean(p, a, f, q), wq = w * p.Factions[f].PartyShare[q];
+                    if (l > Fixed.Zero) bp += wq * l; else bc -= wq * l;
+                }
             }
         bp = bp * p.BaseOrganisedPounds;
         bc = bc * p.BaseOrganisedPounds;

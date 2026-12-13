@@ -55,3 +55,19 @@ Until it lands, σ = wealth rank among solvent families and the push calls are n
 - Act register, faction weights, receptivities and costs are placeholders until Gemini T7 (Acts) and T11 (status, boroughs, places).
   Re-run `politics-calibrate --write` after any change to the register or hazard parameters.
 - Effects flagged only (`bank_charter`, `limited_liability`, …) wait for the credit and company-law systems to read them.
+
+## Addendum (2026-12-13): parties and blocs
+Cem: "make it more explicitly Tory/Whig … breaking down into subgroups, i.e. Tory landed interest, Whig manufacturer …
+which means they differ from issue to issue."
+
+- `politics.json` gains `parties` (Tories → Conservatives from 1834; Whigs → Liberals from 1859), each faction gains a `party`
+  split (share of its members per party) and a `short` name, and an Act may carry a `partyLine` (per party, in [−1, 1]) when it
+  is a *party question*. `partyCohesion` = c.
+- A bloc is (interest f, party q) with seats `seats_f · share_fq`. Its lean on an Act is
+  `lean_fq = (1−c)·stake_f + c·line_q` on a party question, and `stake_f` on a free vote. The hazard's pressure term becomes
+  `Σ_f seats_f · Σ_q share_fq · lean_fq`, and the contest's organised baselines split by bloc lean. Without `partyLine` this is
+  identical to the interest-only model, so free-vote Acts keep their calibration; α was re-fitted for the party questions.
+- Snapshot: `PoliticsSnapshot.Parties` (current name, adjective, seat share), `Blocs` ("Tory landed interest", seats),
+  `PartyCohesionPermille`; `ActSnapshot.PartyLine` and `Leans` (every bloc's lean, permille).
+- Splits, lines and c are placeholder-phase0 (research to source from party-in-Parliament series). Party seat shares move only
+  through interest seat shifts (e.g. Reform 1832 moves landed seats to commerce, which is mostly Whig).
