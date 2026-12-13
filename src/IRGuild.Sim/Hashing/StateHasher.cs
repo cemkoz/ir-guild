@@ -53,12 +53,13 @@ public static class StateHasher
             W(f.LastMonth.Sales); W(f.LastMonth.Purchases); W(f.LastMonth.Wages); W(f.LastMonth.ProductionCosts);
             W(f.LastMonth.Carriage); W(f.LastMonth.Investment); W(f.CreditLimit); W(f.InterestThisMonth); W(f.LastMonth.Interest); W(f.InsuranceThisMonth); W(f.LastMonth.Insurance); W(f.FamilyThisMonth); W(f.LastMonth.Family);
             foreach (var x in f.Inventory) W(x);
+            foreach (var a in f.Agencies) W(a ? 1 : 0);
         }
         W(s.Buildings.Count);
         foreach (var b in s.Buildings)
         {
             W(b.Id); W(b.Firm); W(b.City); W(b.Type); W(b.Plot); W(b.Level); W(b.Method); W(b.BuiltTick);
-            W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0);
+            W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0); W(b.PayPremiumPercent);
             W(b.BatchesLastMonth); W(b.BatchesThisMonth); W(b.ProfitThisMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
             W(b.ProfitToDate); W(b.MonthsClosed); foreach (var p in b.ProfitRing) W(p);
             foreach (var p in b.AcctThisMonth) W(p); foreach (var p in b.AcctRing) W(p);
@@ -84,6 +85,7 @@ public static class StateHasher
         s.Credit.Hash(W, U);
         s.Lines.Hash(W, U);
         s.Wages.Hash(W);
+        s.Towns.Hash(W);
         s.Booms.Hash(W);
 
         return Convert.ToHexString(SHA256.HashData(ms.ToArray())).ToLowerInvariant();

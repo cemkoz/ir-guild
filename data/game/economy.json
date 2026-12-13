@@ -64,5 +64,7 @@
     }
   },
   "congestionThreshold": 0.8,
-  "insuranceLoading": 1.3
+  "insuranceLoading": 1.3,
+  "agencyFeeFarthings": 288000,
+  "agencyUpkeepPerMonthFarthings": 4800
 }

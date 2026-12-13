@@ -39,6 +39,8 @@ public sealed class Firm
     public long FamilyThisMonth { get; internal set; }
     /// <summary>Cash the firm can spend now: its balance plus the undrawn credit line.</summary>
     public long Spendable => Cash + CreditLimit;
+    /// <summary>Overseas agencies, by city (ADR-024): a firm trades at an abroad port only through its own agent there.</summary>
+    public bool[] Agencies { get; init; } = Array.Empty<bool>();
 
     internal Firm Clone() => new()
     {
@@ -47,7 +49,7 @@ public sealed class Firm
         PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
         CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
         CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth, InsuranceThisMonth = InsuranceThisMonth, FamilyThisMonth = FamilyThisMonth,
-        LastMonth = LastMonth,
+        LastMonth = LastMonth, Agencies = (bool[])Agencies.Clone(),
     };
 
     internal void CloseMonth()
@@ -81,6 +83,8 @@ public sealed class Building
     public int Method { get; internal set; }
     public bool AutoBuyInputs { get; internal set; } = true;
     public bool AutoSellOutputs { get; internal set; } = true;
+    /// <summary>Pay over the town rate, in percent (ADR-026 set_pay): raises the wage bill and the works' pull on the town.</summary>
+    public int PayPremiumPercent { get; internal set; }
     public long BatchesLastMonth { get; internal set; }
     public long BatchesThisMonth { get; internal set; }
     public long ProfitThisMonth { get; internal set; }
@@ -138,7 +142,7 @@ public sealed class Building
     {
         Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Plot = Plot, Level = Level, Method = Method, AutoBuyInputs = AutoBuyInputs,
         AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, BatchesThisMonth = BatchesThisMonth, ProfitThisMonth = ProfitThisMonth, ProfitLastMonth = ProfitLastMonth,
-        ProfitTrend = ProfitTrend, Status = Status, ProfitToDate = ProfitToDate, MonthsClosed = MonthsClosed, ProfitRing = (long[])ProfitRing.Clone(),
+        ProfitTrend = ProfitTrend, Status = Status, PayPremiumPercent = PayPremiumPercent, ProfitToDate = ProfitToDate, MonthsClosed = MonthsClosed, ProfitRing = (long[])ProfitRing.Clone(),
         AcctThisMonth = (long[])AcctThisMonth.Clone(), AcctRing = (long[])AcctRing.Clone(),
     };
 }

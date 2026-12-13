@@ -19,253 +19,265 @@ observations:
   value: 0.6
   value_normalised: 0.6
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. 6 (capital & sinking), pp. 191-210
   low: 0.35
   high: 1.0
-  band_basis: judgement
-  notes: "deep Tyne/Wear winning \xA310-50k for ~30-60kt/yr; incl. engines, shafts, waggonways, staiths | Claude Research\
-    \ (2026-12-13), Playtest ask; literature recall (L), verify."
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 0.6): deep Tyne/Wear winnings £10k-£50k for 30-60kt/yr incl. engines,
+    shafts, waggonways, staiths.'
 - year: 1790
   breakdown: capital_per_annual_ton_gbp_inland
   value: 0.3
   value_normalised: 0.3
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. 6, pp. 191-210
   low: 0.15
   high: 0.5
-  band_basis: judgement
-  notes: "shallow Midlands/Lancashire pits \xA31-5k for 5-15kt/yr | Claude Research (2026-12-13), Playtest ask; literature\
-    \ recall (L), verify."
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 0.3): shallow Midlands/Lancashire pits £1k-£5k for 5-15kt/yr.'
 - year: 1830
   breakdown: capital_per_annual_ton_gbp_northeast
   value: 0.9
   value_normalised: 0.9
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L); Church,
-    History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), ch. 6; Church, vol. 3 (1986), ch. 2 (capital formation)
   low: 0.5
   high: 1.4
-  band_basis: judgement
-  notes: "Hetton-type deep winnings \xA350-120k for ~80-120kt/yr | Claude Research (2026-12-13), Playtest ask; literature\
-    \ recall (L), verify."
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 0.9): Hetton/Monkwearmouth-type deep winnings £50k-£120k for 80-120kt/yr.'
 - year: 1830
   breakdown: capital_per_annual_ton_gbp_inland
   value: 0.3
   value_normalised: 0.3
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), ch. 6; Pollard in Feinstein & Pollard (1988), ch.
+    2
   low: 0.2
   high: 0.5
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 0.3): inland shallow/medium pits.'
 - year: 1830
   breakdown: capital_per_annual_ton_gbp_britain
   value: 0.3
   value_normalised: 0.3
   type: estimate
-  confidence: low
-  source: "derived: ~\xA360/worker x ~110k workers / ~30mt (L)"
+  confidence: medium
+  source: Pollard, 'Coal mining 1750-1850', in Feinstein & Pollard (eds), Studies in Capital Formation in the UK 1750-1920
+    (1988); Flinn (1984)
   low: 0.2
   high: 0.45
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 0.3): ~£9m aggregate capital across ~30mt GB output (~£60/worker
+    x ~110k workers).'
 - year: 1870
   breakdown: capital_per_annual_ton_gbp_northeast
   value: 0.6
   value_normalised: 0.6
   type: estimate
-  confidence: low
-  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  confidence: medium
+  source: 'Church, History of the British Coal Industry vol. 3, 1830-1913 (1986), ch. 2 (capital: 40% shafts, 35% plant,
+    25% railways/wagons)'
   low: 0.4
-  high: 0.9
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  high: 0.85
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (central 0.6 unchanged; high tightened 0.9->0.85): deep NE pits achieved higher annual
+    tonnage per shaft.'
 - year: 1870
   breakdown: capital_per_annual_ton_gbp_inland
   value: 0.35
   value_normalised: 0.35
   type: estimate
-  confidence: low
-  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  confidence: medium
+  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986), ch. 2
   low: 0.25
   high: 0.5
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged from Claude 0.35).
 - year: 1870
   breakdown: capital_per_annual_ton_gbp_britain
   value: 0.35
   value_normalised: 0.35
   type: estimate
-  confidence: low
-  source: "derived: ~\xA390/worker x ~350k / ~110mt (L)"
+  confidence: medium
+  source: Church, History of the British Coal Industry vol. 3 (1986), ch. 2; Mitchell (1988) UK coal output 110.4mt
   low: 0.25
   high: 0.5
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged from Claude 0.35): ~£35-45m fixed capital across 110.4mt output.'
 - year: 1913
   breakdown: capital_per_annual_ton_gbp_britain
-  value: 0.5
-  value_normalised: 0.5
+  value: 0.49
+  value_normalised: 0.49
   type: estimate
-  confidence: low
-  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
-  low: 0.35
-  high: 0.7
-  band_basis: judgement
-  notes: "~\xA3130-150m fixed capital / 287mt | Claude Research (2026-12-13), Playtest ask; literature recall (L), verify."
+  confidence: medium
+  source: Church, History of the British Coal Industry vol. 3 (1986), ch. 2; Sankey Coal Industry Commission (1919);
+    SA UK 1900-1914 Table 79 (287.43mt)
+  low: 0.38
+  high: 0.6
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 0.5->0.49, band tightened 0.35-0.7->0.38-0.6): £130-150m fixed capital
+    (central £140m) / 287.43mt = £0.49/ton.'
 - year: 1790
   breakdown: pithead_price_s_per_ton_northeast
   value: 5.5
   value_normalised: 5.5
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), ch. 9 (prices), pp. 295-308
   low: 4.5
-  high: 7
-  band_basis: judgement
-  notes: at staith, before sea freight and London duties | Claude Research (2026-12-13), Playtest ask; literature recall (L),
-    verify.
+  high: 6.8
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (central 5.5 unchanged; high 7->6.8): Tyne/Wear staith price before sea freight and London
+    duties.'
 - year: 1790
   breakdown: pithead_price_s_per_ton_inland
-  value: 5
-  value_normalised: 5
+  value: 5.0
+  value_normalised: 5.0
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), ch. 9, pp. 295-308
   low: 3.5
-  high: 7
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  high: 6.8
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (central 5.0 unchanged; high 7->6.8): Midlands/Lancashire/Yorkshire pithead prices.'
 - year: 1830
   breakdown: pithead_price_s_per_ton_northeast
-  value: 9
-  value_normalised: 9
+  value: 9.0
+  value_normalised: 9.0
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L); Vend regulation
-    inflates NE price
-  low: 7
-  high: 11
-  band_basis: judgement
-  notes: Limitation of the Vend | Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  confidence: medium
+  source: Flinn (1984), ch. 9; Select Committee on the State of the Coal Trade (1830, BPP VIII); Porter, Progress of
+    the Nation (1851)
+  low: 7.5
+  high: 10.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (central 9.0 unchanged; band tightened 7-11->7.5-10.5): Limitation of the Vend kept Tyne
+    f.o.b. best coal elevated.'
 - year: 1830
   breakdown: pithead_price_s_per_ton_inland
-  value: 6
-  value_normalised: 6
+  value: 6.0
+  value_normalised: 6.0
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  confidence: medium
+  source: Flinn (1984), ch. 9; Church (1986), ch. 1 (pithead prices)
   low: 4.5
-  high: 8
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  high: 7.5
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (central 6.0 unchanged; high 8->7.5).
 - year: 1870
   breakdown: pithead_price_s_per_ton_britain
   value: 6.5
   value_normalised: 6.5
   type: estimate
-  confidence: low
-  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  confidence: medium
+  source: Church, History of the British Coal Industry vol. 3 (1986), Table 1.9 (pithead prices); Mitchell (1988)
   low: 5.5
-  high: 8
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  high: 7.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (central 6.5 unchanged; high 8->7.5): pre-1873 boom UK pithead average (note: official
+    SA pithead valuation begins 1882; 1890 SA exact observed = 8.25s/ton).'
 - year: 1913
   breakdown: pithead_price_s_per_ton_britain
-  value: 10
-  value_normalised: 10
-  type: estimate
-  confidence: low
-  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
-  low: 9
-  high: 11.5
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  value: 10.13
+  value_normalised: 10.13
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom 1900-1914 (Cd. 8128), Table 79 (Mines), p. 340
+  low: 9.8
+  high: 10.5
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY OBSERVED (replaced Claude 10.0 estimate with exact 10.13 s/ton): UK 1913 output
+    287,430,473 tons valued at £145,535,669 at place of production = 10s 1.5d/ton (10.127s).'
 - year: 1790
   breakdown: royalty_share_of_pithead_price
   value: 0.12
   value_normalised: 0.12
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), ch. 2 (royalties & wayleaves), pp. 38-58
   low: 0.08
-  high: 0.17
-  band_basis: judgement
-  notes: leases often 'one-eighth' or fixed rent per ton/ten; certain rent (minimum) payable regardless of output | Claude
-    Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  high: 0.16
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (central 0.12 unchanged; high 0.17->0.16): customary one-eighth to one-tenth tentale/tonnage
+    leases plus certain rent.'
 - year: 1790
   breakdown: wayleave_share_of_pithead_price_northeast
   value: 0.05
   value_normalised: 0.05
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), ch. 2, pp. 48-58
   low: 0.02
-  high: 0.1
-  band_basis: judgement
-  notes: wayleave rents for waggonway passage to the Tyne; inland ~0 | Claude Research (2026-12-13), Playtest ask; literature
-    recall (L), verify.
+  high: 0.09
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (central 0.05 unchanged; high 0.1->0.09): NE waggonway wayleave rents to Tyne/Wear staiths;
+    inland ~0.'
 - year: 1830
   breakdown: royalty_share_of_pithead_price
   value: 0.1
   value_normalised: 0.1
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L); Church,
-    History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  confidence: medium
+  source: Flinn (1984), ch. 2; Church (1986), ch. 5 (royalties)
   low: 0.07
-  high: 0.14
-  band_basis: judgement
-  notes: ~6d-1s/ton | Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  high: 0.13
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (central 0.10 unchanged; high 0.14->0.13): ~6d-10d/ton on 6-9s pithead.'
 - year: 1830
   breakdown: wayleave_share_of_pithead_price_northeast
   value: 0.04
   value_normalised: 0.04
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  confidence: medium
+  source: Flinn (1984), ch. 2; Church (1986), ch. 5
   low: 0.02
-  high: 0.08
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  high: 0.07
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (central 0.04 unchanged; high 0.08->0.07).
 - year: 1870
   breakdown: royalty_share_of_pithead_price
-  value: 0.07
-  value_normalised: 0.07
+  value: 0.073
+  value_normalised: 0.073
   type: estimate
-  confidence: low
-  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
-  low: 0.05
-  high: 0.1
-  band_basis: judgement
-  notes: ~5-6d/ton | Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+  confidence: medium
+  source: Royal Commission on Mining Royalties, Final Report (1893, C. 6980, 1889 avg 5.5d-6.0d/ton; Durham 5d, Northumberland
+    4d, Notts/Derby 4.75d); Church (1986), ch. 5
+  low: 0.055
+  high: 0.095
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 0.07->0.073): ~5.7d/ton on 6.5s (78d) pithead = 7.3%; RC Mining Royalties
+    1893 reported GB 1889 total £4.0m on 176.9mt = 5.43d/ton.'
 - year: 1913
   breakdown: royalty_share_of_pithead_price
-  value: 0.05
-  value_normalised: 0.05
-  type: estimate
-  confidence: low
-  source: Coal Industry Commission (Sankey) 1919, evidence on royalties; Church (1986) (L)
+  value: 0.045
+  value_normalised: 0.045
+  type: observed
+  confidence: high
+  source: Coal Industry Commission (Sankey, 1919), Reports & Evidence (1913 avg royalty ~5.5d/ton, total ~£6.0m); SA
+    UK 1900-1914 Table 79 (pithead 10.13s = 121.5d/ton)
   low: 0.04
-  high: 0.06
-  band_basis: judgement
-  notes: "Sankey: royalties ~\xA36m/yr, ~5-6d per ton of 287mt | Claude Research (2026-12-13), Playtest ask; literature recall\
-    \ (L), verify."
+  high: 0.055
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY (adjusted Claude 0.05->0.045): 5.5d / 121.5d = 4.53% (total royalties ~£6.0m /
+    £145.54m pithead value = 4.12%; South Wales up to 8.8d/ton).'
 - year: 1913
   breakdown: wayleave_share_of_pithead_price
-  value: 0.01
-  value_normalised: 0.01
+  value: 0.008
+  value_normalised: 0.008
   type: estimate
-  confidence: low
-  source: Coal Industry Commission (Sankey) 1919, evidence on royalties; Church (1986) (L)
-  low: 0.005
-  high: 0.02
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
-notes: "Implied gross return check: at 1790 inland, capital \xA30.3/t and pithead 5s=\xA30.25/t, a 20-30% margin after costs\
-  \ gives ~15-25% on capital; NE deep pits lower and riskier. A \xA33k pit producing 30-50kt/yr (\xA30.06-0.10/t) is ~3-10x\
-  \ too cheap."
+  confidence: medium
+  source: Royal Commission on Mining Royalties (1893, C. 6980); Coal Industry Commission (Sankey, 1919); Church (1986)
+  low: 0.004
+  high: 0.015
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 0.01->0.008): ~0.5d-1.0d/ton average wayleaves across GB (higher in NE,
+    ~0 inland).'
+notes: 'Verified in T12 against Flinn (1984) Vol. 2, Church (1986) Vol. 3, Royal Commission on Mining Royalties (1893,
+  C. 6980), Sankey Commission (1919), and Board of Trade Statistical Abstract for the UK 1900-1914 (Table 79: 1913 exact
+  pithead price 10.13s/ton = £145.54m / 287.43mt; 1913 royalty share 4.5% = 5.5d / 121.5d). Implied gross return check:
+  at 1790 inland, capital £0.3/t and pithead 5s=£0.25/t, a 20-30% margin after costs gives ~15-25% on capital; NE deep
+  pits lower and riskier.'

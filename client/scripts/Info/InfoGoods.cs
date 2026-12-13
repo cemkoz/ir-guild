@@ -35,7 +35,7 @@ public partial class Main
                     (Ui.Money(now), null),
                     (yearAgo is long y && y > 0 ? ChangeText(now, y) : "–", null),
                     (TrendGlyph(sup, dem), null),
-                }, widths));
+                }, widths, link: "good:" + gd.Id));
             }
         }
         if (_infoRow == null || !g.Data.Goods.Any(x => x.Id == _infoRow))

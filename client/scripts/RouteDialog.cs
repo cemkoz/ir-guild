@@ -15,7 +15,7 @@ public partial class RouteDialog : VBoxContainer
     private readonly CheckBox _buy = new() { Text = "Buy the goods at the origin market (if your warehouse there runs short)", ButtonPressed = true };
     private readonly CheckBox _sell = new() { Text = "Sell them on arrival", ButtonPressed = true };
     private readonly CheckBox _insure = new() { Text = "Insure each cargo at Lloyd's (premium = risk × 1.3; repaid in full if lost)", ButtonPressed = false };
-    private readonly CheckBox _abroad = new() { Text = "Include ports abroad (America, Europe, the East)" };
+    private readonly CheckBox _abroad = new() { Text = "Include ports where you keep an agency" };
     private int[] _cities = Array.Empty<int>();   // OptionButton item → Data.Cities index
     private readonly Label _info;
     public event Action? Cancelled;
@@ -27,6 +27,7 @@ public partial class RouteDialog : VBoxContainer
         AddThemeConstantOverride("separation", 10);
         AddChild(Ui.Label("New trade route", 22));
         _abroad.ButtonPressed = game.OverseasOpen;
+        _abroad.Visible = game.OverseasOpen;   // no agencies: nothing abroad to route to (open one in Intelligence › Overseas)
         FillCities();
         foreach (var gd in game.Data.Goods)
         {
@@ -64,7 +65,7 @@ public partial class RouteDialog : VBoxContainer
 
     private void FillCities()
     {
-        _cities = Enumerable.Range(0, _game.Data.Cities.Count).Where(i => _abroad.ButtonPressed || !_game.Data.Cities[i].Abroad).ToArray();
+        _cities = Enumerable.Range(0, _game.Data.Cities.Count).Where(i => !_game.Data.Cities[i].Abroad || (_abroad.ButtonPressed && _game.HasAgency(_game.Data.Cities[i].Id))).ToArray();
         _from.Clear(); _to.Clear();
         foreach (int i in _cities) { var c = _game.Data.Cities[i]; _from.AddItem(c.Abroad ? $"{c.Name} (abroad)" : c.Name); _to.AddItem(c.Abroad ? $"{c.Name} (abroad)" : c.Name); }
     }

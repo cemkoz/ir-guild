@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using IRGuild.Sim.Data;
+using IRGuild.Sim.Numerics;
 using IRGuild.Sim.Systems;
 using IRGuild.Sim.World;
 
@@ -18,10 +19,14 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(RetrofitBuildingCommand), "retrofit_building")]
 [JsonDerivedType(typeof(DemolishBuildingCommand), "demolish_building")]
 [JsonDerivedType(typeof(SetBuildingAutomationCommand), "set_building_automation")]
+[JsonDerivedType(typeof(FundTownCommand), "fund_town")]
+[JsonDerivedType(typeof(SetPayCommand), "set_pay")]
 [JsonDerivedType(typeof(BuyCommand), "buy")]
 [JsonDerivedType(typeof(SellCommand), "sell")]
 [JsonDerivedType(typeof(CreateRouteCommand), "create_route")]
 [JsonDerivedType(typeof(DeleteRouteCommand), "delete_route")]
+[JsonDerivedType(typeof(Trade.OpenAgencyCommand), "open_agency")]
+[JsonDerivedType(typeof(Trade.CloseAgencyCommand), "close_agency")]
 [JsonDerivedType(typeof(Politics.LobbyCommand), "lobby")]
 [JsonDerivedType(typeof(Politics.BuyBoroughCommand), "buy_borough")]
 [JsonDerivedType(typeof(Politics.BuyPlaceCommand), "buy_place")]
@@ -146,6 +151,46 @@ public sealed record SetBuildingAutomationCommand(long Tick, string Firm, long B
     }
 }
 
+/// <summary>
+/// Give money to a town's improvement fund (ADR-026): spent on civic works over the following months, which raise the town's pull.
+/// Counts as philanthropy for the family's status (ADR-013).
+/// </summary>
+public sealed record FundTownCommand(long Tick, string Firm, string City, long Farthings) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        if (f is null || !TryIndex(() => data.CityIndex(City), out int c)) { Reject(s, f, "unknown firm or town."); return; }
+        if (!TownSystem.Grows(data, c) || !s.Towns.Enabled) { Reject(s, f, $"{data.Cities[c].Name} has no improvement fund."); return; }
+        if (f.Bankrupt) { Reject(s, f, "the firm is bankrupt."); return; }
+        if (Farthings <= 0) { Reject(s, f, "the amount must be positive."); return; }
+        if (f.Spendable < Farthings) { Reject(s, f, "not enough cash or credit for the gift."); return; }
+        f.Cash -= Farthings;
+        f.FamilyThisMonth += Farthings;
+        TownSystem.Give(s, c, f.Index, Farthings);
+        if (data.Dynasty != null && s.Dynasty.OfFirm(f.Index) is { } fam)
+        {
+            fam.Status += Dynasty.DynastyData.F(data.Dynasty.File.Status.PhilanthropyStatusPerThousandPounds) * Fixed.Ratio(Farthings, 960_000);
+            Dynasty.DynastySystem.Recompute(data, s);
+        }
+        if (f.IsPlayer) s.Log(f.Index, $"The family gives {Money.Format(Farthings)} to the improvement of {data.Cities[c].Name}.");
+    }
+}
+
+/// <summary>Pay a works' hands over the town rate (ADR-026): 0 to the data maximum (50%) percent. Costs wages; draws people to the town.</summary>
+public sealed record SetPayCommand(long Tick, string Firm, long BuildingId, int PremiumPercent) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        var b = s.Buildings.FirstOrDefault(x => x.Id == BuildingId);
+        if (f is null || b is null || b.Firm != f.Index) { Reject(s, f, "no such building."); return; }
+        int max = data.Towns?.File.MaxPayPremiumPercent ?? 50;
+        if (PremiumPercent < 0 || PremiumPercent > max) { Reject(s, f, $"pay over the town rate must be 0 to {max}%."); return; }
+        b.PayPremiumPercent = PremiumPercent;
+    }
+}
+
 public sealed record BuyCommand(long Tick, string Firm, string City, string Good, long Quantity) : SimCommand(Tick)
 {
     internal override void Apply(GameData data, WorldState s)
@@ -155,6 +200,7 @@ public sealed record BuyCommand(long Tick, string Firm, string City, string Good
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
         if (!s.Introduced(data, g)) { Reject(s, f, $"{data.Goods[g].Name} is not made or sold before {data.Goods[g].FromYear}."); return; }
+        if (!Trade.Agencies.MayTrade(data, f, c)) { Reject(s, f, $"you have no agent at {data.Cities[c].Name}: open an agency there first."); return; }
         var (q, cost) = Markets.Buy(data, s, f, c, g, Quantity);
         if (q == 0) Reject(s, f, "nothing bought (no stock or no cash).");
         else if (f.IsPlayer) s.Log(f.Index, $"Bought {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(cost)}.");
@@ -170,6 +216,7 @@ public sealed record SellCommand(long Tick, string Firm, string City, string Goo
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
         if (!s.Introduced(data, g)) { Reject(s, f, $"{data.Goods[g].Name} is not made or sold before {data.Goods[g].FromYear}."); return; }
+        if (!Trade.Agencies.MayTrade(data, f, c)) { Reject(s, f, $"you have no agent at {data.Cities[c].Name}: open an agency there first."); return; }
         var (q, rev) = Markets.Sell(data, s, f, c, g, Quantity);
         if (q == 0) Reject(s, f, "nothing to sell in that warehouse.");
         else if (f.IsPlayer) s.Log(f.Index, $"Sold {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(rev)}.");
@@ -187,6 +234,8 @@ public sealed record CreateRouteCommand(long Tick, string Firm, string From, str
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Goods[g].Tradable) { Reject(s, f, $"{data.Goods[g].Name} cannot be carried between towns."); return; }
         if (a == b || QuantityPerMonth <= 0 || !Systems.Transport.Path(data, s, a, b, g).Reachable) { Reject(s, f, "a route needs two connected cities and a positive quantity."); return; }
+        foreach (int c in new[] { a, b })
+            if (!Trade.Agencies.MayTrade(data, f, c)) { Reject(s, f, $"you have no agent at {data.Cities[c].Name}: open an agency there first."); return; }
         s.Routes.Add(new TradeRoute
         {
             Id = s.NextEntityId++, Firm = f.Index, From = a, To = b, Good = g,

@@ -91,8 +91,8 @@ internal static class AiSystem
                     if (!InFocus(spec.Focus, t) || !spec.BuildsIn(c)) continue;
                     if (!FirmActions.CanBuildAt(data, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
                     // A new works uses the cheapest method the trade offers now (ADR-012).
-                    var method = Technology.BestNew(data, s, t, waitYears);
-                    if (!Technology.Buildable(data, s, method)) continue;
+                    var method = Technology.BestNew(data, s, t, waitYears, f.Index);
+                    if (!Technology.Buildable(data, s, method, f.Index)) continue;
                     long buildCost = method.BuildCostPerLevel;
                     if (buildCost + buildCost / 4 > free) continue;
                     var o = Evaluate(data, s, c, t, method);
@@ -246,6 +246,11 @@ internal static class AiSystem
             if (TradeMargin(data, s, f, spec, diff, r.From, r.To, r.Good, r.QuantityPerMonth, extraLoad: 0).margin <= 0)
                 s.Routes.Remove(r);
         }
+        // An agent at a port the house no longer trades with is let go (ADR-024).
+        for (int c = 0; c < s.CityCount; c++)
+            if (f.Agencies[c] && !s.Routes.Any(r => r.Firm == f.Index && (r.From == c || r.To == c))
+                && !s.InTransit.Any(sh => sh.Firm == f.Index && (sh.ToCity == c || sh.FromCity == c)))
+                Trade.Agencies.Close(data, s, f, c);
         int ventures = s.Routes.Count(r => r.Firm == f.Index && r.BuyAtOrigin && r.SellAtDestination);
         if (ventures >= maxRoutes) return;
         // Capital: a merchant keeps a reserve and spreads the rest over the ventures it may still open.
@@ -262,6 +267,9 @@ internal static class AiSystem
                 if (d == c || (data.Cities[c].Abroad && data.Cities[d].Abroad)) continue;
                 bool overseas = data.Cities[c].Abroad || data.Cities[d].Abroad;
                 if (overseas && overseasCount >= maxOverseas) continue;
+                // A port abroad needs the house's own agent there (ADR-024): the first venture carries the agency's fee.
+                int port = data.Cities[c].Abroad ? c : data.Cities[d].Abroad ? d : -1;
+                long agencyFee = port >= 0 && !f.Agencies[port] ? data.Economy.AgencyFeeFarthings : 0;
                 for (int g = 0; g < data.Goods.Count; g++)
                 {
                     if (!spec.DealsIn(g)) continue;
@@ -273,7 +281,8 @@ internal static class AiSystem
                     foreach (long q in TradeLots)
                     {
                         var (margin, cost) = TradeMargin(data, s, f, spec, diff, c, d, g, q, extraLoad: 1);
-                        if (cost <= 0 || cost > budget) break;
+                        if (cost <= 0 || cost + agencyFee > budget) break;
+                        if (agencyFee > 0) margin -= data.Economy.AgencyUpkeepPerMonthFarthings;
                         if (margin <= 0) continue;
                         long ret = margin * 12 * 1000 / (cost * months);
                         if (ret < hurdle) continue;
@@ -291,6 +300,8 @@ internal static class AiSystem
             if (gap > 0 && Raise(data, s, f, spec, diff, gap, plant: false) < gap) return;
         }
         bool insure = spec.Insure && (data.Cities[best.from].Abroad || data.Cities[best.to].Abroad);
+        foreach (int c in new[] { best.from, best.to })
+            if (data.Cities[c].Abroad && !f.Agencies[c]) Trade.Agencies.Open(data, s, f, c);
         s.Routes.Add(new TradeRoute
         {
             Id = s.NextEntityId++, Firm = f.Index, From = best.from, To = best.to, Good = best.good,

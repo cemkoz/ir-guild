@@ -33,7 +33,7 @@ public partial class Main
             int util = b.CapacityPerMonth > 0 ? (int)(100 * b.BatchesLastMonth / b.CapacityPerMonth) : 0;
             list.AddChild(InfoRow("w" + b.Id.ToString(CultureInfo.InvariantCulture), CityView.Icon(b.Type), BuildingName(b.Type) + (b.Level > 1 ? $" (size {b.Level})" : ""),
                 g.City(b.City).Name + (b.Status == "Working" ? "" : " · " + StatusText(b.Status)),
-                new (string, Color?)[] { (Signed(b.ProfitLastMonth), Ui.ProfitColor(b.ProfitLastMonth)), ($"{util}%", util < 50 ? UiTheme.Bad : null) }, widths));
+                new (string, Color?)[] { (Signed(b.ProfitLastMonth), Ui.ProfitColor(b.ProfitLastMonth)), ($"{util}%", util < 50 ? UiTheme.Bad : null) }, widths, link: "arts:" + b.Type));
         }
         var sel = mine.FirstOrDefault(b => "w" + b.Id.ToString(CultureInfo.InvariantCulture) == _infoRow) ?? mine[0];
         _infoRow = "w" + sel.Id.ToString(CultureInfo.InvariantCulture);
@@ -98,12 +98,14 @@ public partial class Main
             {
                 col.AddChild(Ui.Label("OTHER METHODS FOR THIS WORKS", 12, UiTheme.InkSoft));
                 // The head of family's character scales re-equipping (Innovator cheaper, Old-fashioned dearer).
-                long retroPm = g.Snap.Families?.FirstOrDefault(f => f.Firm == g.Me)?.RetrofitCostPermille ?? 1000;
+                var myFam = g.Snap.Families?.FirstOrDefault(f => f.Firm == g.Me);
+                long retroPm = myFam?.RetrofitCostPermille ?? 1000;
+                int early = myFam?.EarlyAccessYears ?? 0;
                 foreach (var t in alts)
                 {
                     var tm = tech!.Methods.FirstOrDefault(m => m.Id == t.Id);
                     string prod = tm is null ? "" : $"productivity ×{((double)tm.LabourProductivity.ToDecimal()).ToString("0.00", CultureInfo.InvariantCulture)} · ";
-                    string state = !t.Available ? $"from {t.FromYear}" : t.Obsolete ? "obsolete" : t.Improves.Contains(b.Method) ? $"re-equip for {Ui.Money(t.RetrofitCostPerLevel * b.Level * retroPm / 1000)}" : "build new";
+                    string state = !t.Available && t.FromYear > g.Snap.Year + early ? $"from {t.FromYear}" : t.Obsolete ? "obsolete" : t.Improves.Contains(b.Method) ? $"re-equip for {Ui.Money(t.RetrofitCostPerLevel * b.Level * retroPm / 1000)}" : "build new";
                     col.AddChild(Ui.Label($"{t.Name}: {prod}{Ui.Money(t.UnitCostPerBatch)} a batch at national prices · {state}", 14, t.Available ? UiTheme.Ink : UiTheme.InkSoft, true));
                 }
                 if (ms != null) col.AddChild(Ui.Label($"This works' method: {Ui.Money(ms.UnitCostPerBatch)} a batch at national prices. Re-equip from the works card.", 13, UiTheme.InkSoft, true));
