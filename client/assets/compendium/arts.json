@@ -1,0 +1,4029 @@
+{
+ "source": "data/history/technologies.yaml",
+ "families": [
+  {
+   "id": "spinning",
+   "name": "Spinning",
+   "group": "Textiles",
+   "simTypes": [
+    "spinning_mill"
+   ]
+  },
+  {
+   "id": "weaving",
+   "name": "Weaving",
+   "group": "Textiles",
+   "simTypes": [
+    "weaving_shed"
+   ]
+  },
+  {
+   "id": "ironmaking",
+   "name": "Iron & steel",
+   "group": "Metals",
+   "simTypes": [
+    "blast_furnace"
+   ]
+  },
+  {
+   "id": "metal_trades",
+   "name": "Hardware & cutlery",
+   "group": "Metals",
+   "simTypes": [
+    "hardware_workshop",
+    "cutlery_workshop"
+   ]
+  },
+  {
+   "id": "mining",
+   "name": "Coal mining",
+   "group": "Fuel",
+   "simTypes": [
+    "coal_pit",
+    "iron_mine"
+   ]
+  },
+  {
+   "id": "power",
+   "name": "Motive power",
+   "group": "Fuel",
+   "simTypes": []
+  },
+  {
+   "id": "pottery",
+   "name": "Pottery",
+   "group": "Other",
+   "simTypes": []
+  },
+  {
+   "id": "chemicals",
+   "name": "Chemicals",
+   "group": "Other",
+   "simTypes": []
+  },
+  {
+   "id": "farming",
+   "name": "Farming",
+   "group": "Other",
+   "simTypes": [
+    "farm"
+   ]
+  },
+  {
+   "id": "transport",
+   "name": "Carriage",
+   "group": "Transport",
+   "simTypes": []
+  },
+  {
+   "id": "communications",
+   "name": "Post & wire",
+   "group": "Transport",
+   "simTypes": []
+  },
+  {
+   "id": "electrical",
+   "name": "Electricity",
+   "group": "Fuel",
+   "simTypes": []
+  },
+  {
+   "id": "motor",
+   "name": "Motor",
+   "group": "Transport",
+   "simTypes": []
+  }
+ ],
+ "methods": [
+  {
+   "id": "hand_spinning_wheel",
+   "name": "Hand wheel",
+   "fullName": "Single-spindle hand spinning wheel",
+   "does": "One spinner, one spindle: the cottage wheel that every later method is measured against.",
+   "family": "spinning",
+   "era": 1,
+   "kind": "new_building",
+   "building": "cottage_spinning_workshop",
+   "art": "terraced_housing",
+   "inventor": "Traditional pre-industrial craft",
+   "inventionYear": null,
+   "year": 1530,
+   "place": "Great Britain (widespread by 1700)",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "cotton_yarn",
+   "outputUnit": "lb",
+   "labourHours": 150.0,
+   "labourRange": [
+    120.0,
+    180.0
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 1.0,
+   "capitalNote": "Wooden single-spindle great wheel or Saxony treadle wheel + hand cards (~£1)",
+   "power": "manual",
+   "horsepower": 0.0,
+   "coalPerUnit": null,
+   "coalUnit": "lb coal per lb yarn",
+   "inputs": [
+    {
+     "good": "raw_cotton",
+     "qty": 1.1,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Robert C. Allen, The British Industrial Revolution in Global Perspective (2009), Ch. 8, pp. 184-194; Harold Catling, The Spinning Mule (1…",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1770,
+     "metric": "share of British cotton yarn output",
+     "value": "~90% (pre-jenny/water-frame takeoff)",
+     "source": "Edward Baines, History of the Cotton Manufacture (1835), Ch. VIII; Robert C. Allen (2009), Ch. 8"
+    }
+   ],
+   "notes": "Baseline Era 1 domestic cotton spinning method (~150 hrs/lb for medium counts; coarse weft ~100 hrs/lb, fine counts >250 hrs/lb). Supplied weak weft yarn requiring linen warps (fustians) until Arkwright's water frame.",
+   "sources": [
+    "Edward Baines, History of the Cotton Manufacture in Great Britain (London: H. Fisher, 1835), Ch. VIII-IX",
+    "Robert C. Allen, The British Industrial Revolution in Global Perspective (Cambridge University Press, 2009), Ch. 8, pp. 184-194",
+    "Harold Catling, The Spinning Mule (Newton Abbot: David & Charles, 1970)"
+   ]
+  },
+  {
+   "id": "spinning_jenny",
+   "name": "Spinning jenny",
+   "fullName": "Spinning jenny",
+   "does": "A hand-worked frame that turns many spindles at once; cottage work, but only soft weft yarn.",
+   "family": "spinning",
+   "era": 1,
+   "kind": "upgrade",
+   "building": "cottage_spinning_workshop",
+   "art": "terraced_housing",
+   "inventor": "James Hargreaves",
+   "inventionYear": 1764,
+   "year": 1767,
+   "place": "Blackburn / Nottingham",
+   "replaces": [
+    "hand_spinning_wheel"
+   ],
+   "requires": [],
+   "outputGood": "cotton_yarn",
+   "outputUnit": "lb",
+   "labourHours": 20.0,
+   "labourRange": [
+    15.0,
+    25.0
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 5.0,
+   "capitalNote": "24-40 spindle Hargreaves spinning jenny (~£5; aligns with T2 recipes.yaml)",
+   "power": "manual",
+   "horsepower": 0.0,
+   "coalPerUnit": null,
+   "coalUnit": "lb coal per lb yarn",
+   "inputs": [
+    {
+     "good": "raw_cotton",
+     "qty": 1.12,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Robert C. Allen (2009), Ch. 8, pp. 184-194; Edward Baines (1835), Ch. IX, pp. 155-163",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1787,
+     "metric": "jennies in Great Britain",
+     "value": "20070",
+     "source": "Patrick Colquhoun 1788 survey cited in Edward Baines (1835), p. 217"
+    }
+   ],
+   "notes": "Domestic cottage upgrade multiplying spindles from 8 (1764) to 24-40 (1775) and 80+ (1780s); spun soft weft yarn only.",
+   "sources": [
+    "Edward Baines, History of the Cotton Manufacture (1835), Ch. IX, pp. 155-163, 217",
+    "Robert C. Allen, The British Industrial Revolution in Global Perspective (2009), Ch. 8, pp. 184-194",
+    "A.P. Wadsworth and Julia de Lacy Mann, The Cotton Trade and Industrial Lancashire 1600-1780 (MUP, 1931)"
+   ]
+  },
+  {
+   "id": "water_frame",
+   "name": "Water frame",
+   "fullName": "Water frame (roller-spinning mill)",
+   "does": "Rollers draw the cotton and a water wheel drives them: strong warp yarn, and the first true mills.",
+   "family": "spinning",
+   "era": 1,
+   "kind": "new_building",
+   "building": "spinning_mill",
+   "art": "spinning_mill",
+   "inventor": "Richard Arkwright (attribution contested: Thomas Highs / Lewis Paul & John Wyatt 1738 rollers)",
+   "inventionYear": 1769,
+   "year": 1771,
+   "place": "Cromford, Derbyshire",
+   "replaces": [
+    "spinning_jenny"
+   ],
+   "requires": [
+    "water_wheel_breastshot_iron"
+   ],
+   "outputGood": "cotton_yarn",
+   "outputUnit": "lb",
+   "labourHours": 8.0,
+   "labourRange": [
+    6.0,
+    10.0
+   ],
+   "skill": "unskilled",
+   "capitalPounds": 4000.0,
+   "capitalNote": "Arkwright water-powered spinning mill (~1,000 spindles, carding + water frames; £3,000-£5,000, midpoint £4,000)",
+   "power": "water",
+   "horsepower": 15.0,
+   "coalPerUnit": null,
+   "coalUnit": "lb coal per lb yarn",
+   "inputs": [
+    {
+     "good": "raw_cotton",
+     "qty": 1.15,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "R.S. Fitton & A.P. Wadsworth, The Strutts and the Arkwrights 1758-1830 (1958), pp. 191-225; S.D. Chapman (1972); Edward Baines (1835), Ch…",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1780,
+     "metric": "Arkwright-type water mills in GB",
+     "value": "20",
+     "source": "S.D. Chapman, The Cotton Industry in the Industrial Revolution (1972)"
+    },
+    {
+     "year": 1787,
+     "metric": "water-powered cotton mills in GB",
+     "value": "143",
+     "source": "Patrick Colquhoun 1788 survey cited in Edward Baines (1835), p. 217"
+    }
+   ],
+   "notes": "Created the modern factory system and strong all-cotton warp yarn ('water-twist'), enabling all-cotton British calicoes (repeal of Calico Act restriction 1774).",
+   "sources": [
+    "Edward Baines, History of the Cotton Manufacture (1835), Ch. IX, pp. 148-197",
+    "R.S. Fitton and A.P. Wadsworth, The Strutts and the Arkwrights, 1758-1830 (MUP, 1958), pp. 191-225",
+    "S.D. Chapman, The Cotton Industry in the Industrial Revolution (Macmillan, 1972)"
+   ]
+  },
+  {
+   "id": "spinning_mule_hand",
+   "name": "Mule",
+   "fullName": "Crompton hand-powered spinning mule",
+   "does": "Joins the frame's rollers to the jenny's moving carriage, spinning finer and stronger yarn than either.",
+   "family": "spinning",
+   "era": 1,
+   "kind": "upgrade",
+   "building": "spinning_mill",
+   "art": "spinning_mill_mule",
+   "inventor": "Samuel Crompton",
+   "inventionYear": 1779,
+   "year": 1780,
+   "place": "Hall-i'-th'-Wood, Bolton",
+   "replaces": [
+    "spinning_jenny",
+    "water_frame"
+   ],
+   "requires": [],
+   "outputGood": "cotton_yarn",
+   "outputUnit": "lb",
+   "labourHours": 6.0,
+   "labourRange": [
+    4.5,
+    7.5
+   ],
+   "skill": "skilled",
+   "capitalPounds": 40.0,
+   "capitalNote": "Crompton hand mule, 144-200 spindles (~£40 machine only; aligns with T2 recipes.yaml)",
+   "power": "manual",
+   "horsepower": 0.0,
+   "coalPerUnit": null,
+   "coalUnit": "lb coal per lb yarn",
+   "inputs": [
+    {
+     "good": "raw_cotton",
+     "qty": 1.18,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Harold Catling, The Spinning Mule (1970); Edward Baines (1835), Ch. X; James A. Mann (1860), p. 95",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1787,
+     "metric": "hand mules in GB",
+     "value": "550",
+     "source": "Colquhoun 1788 survey in Baines (1835), p. 217"
+    },
+    {
+     "year": 1811,
+     "metric": "mule spindles in GB",
+     "value": "4209570",
+     "source": "Samuel Crompton 1811 census cited in Baines (1835), p. 204 (vs 310,516 throstle/water-frame and 155,880 jenny spindles)"
+    }
+   ],
+   "notes": "Combined Arkwright's drafting rollers with Hargreaves's moving carriage, producing fine, strong muslin yarns (40s-150s+) that out-competed Indian hand-spun muslins.",
+   "sources": [
+    "Edward Baines, History of the Cotton Manufacture (1835), Ch. X, pp. 198-212",
+    "Harold Catling, The Spinning Mule (Newton Abbot: David & Charles, 1970)",
+    "G.W. Daniels, The Early English Cotton Industry (MUP, 1920)"
+   ]
+  },
+  {
+   "id": "power_assisted_mule",
+   "name": "Power mule",
+   "fullName": "Steam-powered / power-assisted spinning mule",
+   "does": "The mule driven by a steam engine, so mills can leave the river valleys for the towns.",
+   "family": "spinning",
+   "era": 1,
+   "kind": "new_building",
+   "building": "spinning_mill",
+   "art": "spinning_mill_mule",
+   "inventor": "William Kelly (1790 water-driven carriage) / Richard Wright & Manchester millwrights",
+   "inventionYear": 1790,
+   "year": 1790,
+   "place": "New Lanark & Manchester (Drinkwater's Piccadilly Mill)",
+   "replaces": [
+    "spinning_mule_hand"
+   ],
+   "requires": [
+    "watt_rotative_steam_engine"
+   ],
+   "outputGood": "cotton_yarn",
+   "outputUnit": "lb",
+   "labourHours": 2.5,
+   "labourRange": [
+    2.2,
+    4.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 10000.0,
+   "capitalNote": "Multi-storey fireproof steam cotton spinning mill (~10,000-15,000 mule spindles + 30 hp Watt rotative engine; ~£10,000)",
+   "power": "steam",
+   "horsepower": 30.0,
+   "coalPerUnit": 2.5,
+   "coalUnit": "lb coal per lb yarn",
+   "inputs": [
+    {
+     "good": "raw_cotton",
+     "qty": 1.12,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 59, 65-67; G.N. von Tunzelmann, Steam Power and British Industrialization (…",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1820,
+     "metric": "total UK cotton spindles (predominantly power mules)",
+     "value": "7000000",
+     "source": "Thomas Ellison, The Cotton Trade of Great Britain (1886), p. 65 (citing John Kennedy)"
+    },
+    {
+     "year": 1830,
+     "metric": "total UK cotton spindles",
+     "value": "10000000",
+     "source": "Thomas Ellison (1886), p. 65"
+    }
+   ],
+   "notes": "Allowed urban concentration in Manchester, Oldham, and Bolton via Watt rotative steam engines (300-400 spindles per mule by 1825). Raw cotton waste ~11% (Ellison p. 59: 119.6m lb cotton -> 106.5m lb yarn = 1.123 lb/lb).",
+   "sources": [
+    "Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), pp. 59, 65-67",
+    "G.N. von Tunzelmann, Steam Power and British Industrialization to 1860 (OUP, 1978), Ch. 7",
+    "Harold Catling, The Spinning Mule (1970)"
+   ]
+  },
+  {
+   "id": "throstle_frame",
+   "name": "Throstle",
+   "fullName": "Throstle spinning frame",
+   "does": "A continuous spinning frame descended from the water frame, worked by young hands on coarser warp.",
+   "family": "spinning",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "spinning_mill",
+   "art": "spinning_mill",
+   "inventor": "Anonymous Lancashire machine-makers (continuous-cylinder refinement of water frame)",
+   "inventionYear": 1800,
+   "year": 1805,
+   "place": "Lancashire",
+   "replaces": [
+    "water_frame"
+   ],
+   "requires": [
+    "watt_rotative_steam_engine"
+   ],
+   "outputGood": "cotton_yarn",
+   "outputUnit": "lb",
+   "labourHours": 2.2,
+   "labourRange": [
+    1.8,
+    2.8
+   ],
+   "skill": "unskilled",
+   "capitalPounds": 8000.0,
+   "capitalNote": "Throstle warp-spinning mill (~8,000 spindles + steam engine; ~£8,000)",
+   "power": "steam",
+   "horsepower": 25.0,
+   "coalPerUnit": 2.8,
+   "coalUnit": "lb coal per lb yarn",
+   "inputs": [
+    {
+     "good": "raw_cotton",
+     "qty": 1.12,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. III, pp. 33-34; Edward Baines (1835), pp. 207-210",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1811,
+     "metric": "water-frame & throstle spindles in GB",
+     "value": "310516",
+     "source": "Crompton 1811 census in Baines (1835), p. 204"
+    },
+    {
+     "year": 1850,
+     "metric": "share of UK cotton spindles",
+     "value": "~15-20% (coarse-medium warp specialist)",
+     "source": "Thomas Ellison (1886), p. 33; D.A. Farnie (1979)"
+    }
+   ],
+   "notes": "Continuous-spinning successor to Arkwright's water frame producing strong warp yarn (up to ~40s) tended by female/juvenile piecers, though higher power draw and lower speed than the self-acting mule.",
+   "sources": [
+    "Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. III, pp. 33-34",
+    "Edward Baines, History of the Cotton Manufacture (1835), pp. 207-210"
+   ]
+  },
+  {
+   "id": "self_acting_mule",
+   "name": "Self-acting mule",
+   "fullName": "Roberts self-acting spinning mule",
+   "does": "A mule that winds and backs off by itself; one minder tends far more spindles.",
+   "family": "spinning",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "spinning_mill",
+   "art": "spinning_mill_mule",
+   "inventor": "Richard Roberts (Sharp, Roberts & Co., Manchester)",
+   "inventionYear": 1825,
+   "year": 1830,
+   "place": "Manchester / Stalybridge (Birley's & Ashton's mills)",
+   "replaces": [
+    "power_assisted_mule"
+   ],
+   "requires": [
+    "watt_rotative_steam_engine"
+   ],
+   "outputGood": "cotton_yarn",
+   "outputUnit": "lb",
+   "labourHours": 1.15,
+   "labourRange": [
+    0.9,
+    1.4
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 15000.0,
+   "capitalNote": "Self-acting mule spinning mill (~20,000-25,000 spindles, pairs of 600-960 spindle mules + 60 hp engine; ~£15,000)",
+   "power": "steam",
+   "horsepower": 60.0,
+   "coalPerUnit": 1.8,
+   "coalUnit": "lb coal per lb yarn",
+   "inputs": [
+    {
+     "good": "raw_cotton",
+     "qty": 1.12,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 33, 59, 65-67; Harold Catling, The Spinning Mule (1970)",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1834,
+     "metric": "self-acting mule spindles installed",
+     "value": "400000",
+     "source": "Edward Baines (1835), p. 207 (over 60 mills in Lancashire)"
+    },
+    {
+     "year": 1850,
+     "metric": "total UK cotton spindles (Factory Returns)",
+     "value": "20977000",
+     "source": "Thomas Ellison (1886), p. 65 (1850 Factory Inspectors' Return)"
+    }
+   ],
+   "notes": "Automated backing-off and cop-winding via Roberts's quadrant mechanism, enabling pairs of 800-1,000+ spindle mules tended by 1 minder + 2 piecers. Ellison p. 33 documents 1,920 self-acting mule spindles spinning 1,673 lb of 36s twist in 58 hrs at £2 13s wages vs £5 0s on throstles.",
+   "sources": [
+    "Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 33, 59, 65-67",
+    "Edward Baines, History of the Cotton Manufacture (1835), pp. 206-208",
+    "Harold Catling, The Spinning Mule (1970)",
+    "William Lazonick, 'Industrial Relations and Technical Change: The Case of the Self-Acting Mule', Cambridge Journal of Economics 3(3), 1979"
+   ]
+  },
+  {
+   "id": "ring_spinning_frame",
+   "name": "Ring frame",
+   "fullName": "Ring and traveller spinning frame (Era 3-4 pointer)",
+   "does": "Fast continuous spinning that needs little skill to tend.",
+   "family": "spinning",
+   "era": 3,
+   "kind": "upgrade",
+   "building": "spinning_mill",
+   "art": "spinning_mill_ring",
+   "inventor": "John Thorp (USA 1828); perfected by Rabbeth spindle (1878)",
+   "inventionYear": 1828,
+   "year": 1875,
+   "place": "Lancashire (UK commercial adoption; US from 1830s)",
+   "replaces": [
+    "throstle_frame",
+    "self_acting_mule"
+   ],
+   "requires": [
+    "high_pressure_cornish_and_compound_engine"
+   ],
+   "outputGood": "cotton_yarn",
+   "outputUnit": "lb",
+   "labourHours": 0.55,
+   "labourRange": [
+    0.45,
+    0.65
+   ],
+   "skill": "unskilled",
+   "capitalPounds": 20000.0,
+   "capitalNote": "Ring spinning mill (~30,000 ring spindles + compound engine; ~£20,000)",
+   "power": "steam",
+   "horsepower": 100.0,
+   "coalPerUnit": 1.4,
+   "coalUnit": "lb coal per lb yarn",
+   "inputs": [
+    {
+     "good": "raw_cotton",
+     "qty": 1.08,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Lars G. Sandberg, Lancashire in Decline (1974), Ch. 2; Thomas Ellison (1886), pp. 34, 59 (7% waste by 1880-82)",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1885,
+     "metric": "UK ring spindles (% of ~43m total)",
+     "value": "~2% (vs >50% in USA)",
+     "source": "Lars Sandberg, Lancashire in Decline (1974), Ch. 2; Thomas Ellison (1886), p. 34"
+    },
+    {
+     "year": 1913,
+     "metric": "UK ring spindles (% of 55.6m total)",
+     "value": "~19% (10.4m ring vs 45.2m mule)",
+     "source": "Lars Sandberg (1974), Table 2"
+    }
+   ],
+   "notes": "Faster continuous warp spinning with lower-paid unskilled tenders, though British fine-spinning and vertically disintegrated transport of heavy wooden ring bobbins favoured mules until 1914 (Sandberg vs Lazonick debate).",
+   "sources": [
+    "Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 34, 59, 67",
+    "Lars G. Sandberg, Lancashire in Decline: A Study in Entrepreneurship, Technology, and International Trade (Ohio State UP, 1974), Ch. 2"
+   ]
+  },
+  {
+   "id": "handloom_flying_shuttle",
+   "name": "Handloom",
+   "fullName": "Handloom with flying shuttle",
+   "does": "The weaver's loom with the flying shuttle: one person throws the weft across a wide cloth.",
+   "family": "weaving",
+   "era": 1,
+   "kind": "new_building",
+   "building": "weaving_shed",
+   "art": "terraced_housing",
+   "inventor": "John Kay (flying shuttle 1733)",
+   "inventionYear": 1733,
+   "year": 1760,
+   "place": "Lancashire & West Riding",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "cotton_cloth",
+   "outputUnit": "yard",
+   "labourHours": 26.0,
+   "labourRange": [
+    22.0,
+    30.0
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 2.5,
+   "capitalNote": "Wooden handloom with flying shuttle (~£2 10s; aligns with T2 recipes.yaml)",
+   "power": "manual",
+   "horsepower": 0.0,
+   "coalPerUnit": null,
+   "coalUnit": "lb coal per 28-yd piece",
+   "inputs": [
+    {
+     "good": "cotton_yarn",
+     "qty": 5.0,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Duncan Bythell, The Handloom Weavers (CUP, 1969), Ch. 2; Edward Baines (1835), Ch. X & XVII",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1820,
+     "metric": "cotton handlooms in Great Britain",
+     "value": "240000",
+     "source": "John Kennedy estimate cited in Thomas Ellison (1886), p. 65"
+    },
+    {
+     "year": 1845,
+     "metric": "cotton handlooms in Great Britain",
+     "value": "60000",
+     "source": "Thomas Ellison (1886), p. 66 (down from ~225,000 in 1830)"
+    }
+   ],
+   "notes": "",
+   "sources": [
+    "Duncan Bythell, The Handloom Weavers: A Study in the English Cotton Industry during the Industrial Revolution (CUP, 1969), Ch. 2",
+    "Edward Baines, History of the Cotton Manufacture (1835), Ch. X & XVII",
+    "Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 65-67"
+   ]
+  },
+  {
+   "id": "early_power_loom",
+   "name": "Early power loom",
+   "fullName": "Early steam power loom (Cartwright / Horrocks)",
+   "does": "A loom driven by an engine; it breaks threads often and suits only plain coarse cloth.",
+   "family": "weaving",
+   "era": 1,
+   "kind": "new_building",
+   "building": "weaving_shed",
+   "art": "weaving_shed",
+   "inventor": "Edmund Cartwright (1785) & William Horrocks (1803-13 iron frame + Radcliffe/Johnson dressing machine 1803)",
+   "inventionYear": 1785,
+   "year": 1805,
+   "place": "Stockport & Glasgow (commercial takeoff post-1813)",
+   "replaces": [
+    "handloom_flying_shuttle"
+   ],
+   "requires": [
+    "watt_rotative_steam_engine"
+   ],
+   "outputGood": "cotton_cloth",
+   "outputUnit": "yard",
+   "labourHours": 12.0,
+   "labourRange": [
+    10.0,
+    15.0
+   ],
+   "skill": "unskilled",
+   "capitalPounds": 6000.0,
+   "capitalNote": "Power-loom weaving shed (100 iron Horrocks looms + dressing frames + 20 hp engine; ~£6,000)",
+   "power": "steam",
+   "horsepower": 20.0,
+   "coalPerUnit": 4.0,
+   "coalUnit": "lb coal per 28-yd piece",
+   "inputs": [
+    {
+     "good": "cotton_yarn",
+     "qty": 5.0,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Edward Baines, History of the Cotton Manufacture (1835), Ch. XI, pp. 228-242; Duncan Bythell (1969), Ch. 4",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1813,
+     "metric": "power looms in Great Britain",
+     "value": "2400",
+     "source": "Edward Baines (1835), p. 235"
+    },
+    {
+     "year": 1820,
+     "metric": "power looms in Great Britain",
+     "value": "14150",
+     "source": "Edward Baines (1835), p. 235; Ellison (1886), p. 65"
+    },
+    {
+     "year": 1829,
+     "metric": "power looms in Great Britain",
+     "value": "55500",
+     "source": "Edward Baines (1835), p. 235"
+    }
+   ],
+   "notes": "Early power looms broke threads frequently and were limited to plain coarse calicoes until Roberts (1822) and Kenworthy & Bullough (1841); handloom weavers persisted in fancy/fine goods until the 1840s.",
+   "sources": [
+    "Edward Baines, History of the Cotton Manufacture (1835), Ch. XI, pp. 228-242",
+    "Duncan Bythell, The Handloom Weavers (1969), Ch. 4",
+    "Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 65-67"
+   ]
+  },
+  {
+   "id": "lancashire_power_loom",
+   "name": "Lancashire loom",
+   "fullName": "Improved Lancashire power loom (Roberts / Bullough-Kenworthy)",
+   "does": "An improved power loom that stops itself when the weft breaks, so one weaver tends several.",
+   "family": "weaving",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "weaving_shed",
+   "art": "weaving_shed",
+   "inventor": "Richard Roberts (1822 cast-iron loom) & James Bullough / William Kenworthy (1841 weft-fork stop-motion)",
+   "inventionYear": 1822,
+   "year": 1825,
+   "place": "Blackburn & Manchester (standard Lancashire loom from 1842)",
+   "replaces": [
+    "early_power_loom"
+   ],
+   "requires": [
+    "watt_rotative_steam_engine"
+   ],
+   "outputGood": "cotton_cloth",
+   "outputUnit": "yard",
+   "labourHours": 6.0,
+   "labourRange": [
+    4.0,
+    7.5
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 10000.0,
+   "capitalNote": "Single-storey north-light weaving shed (250 Lancashire power looms + sizing + 40 hp engine; ~£10,000)",
+   "power": "steam",
+   "horsepower": 40.0,
+   "coalPerUnit": 2.8,
+   "coalUnit": "lb coal per 28-yd piece",
+   "inputs": [
+    {
+     "good": "cotton_yarn",
+     "qty": 4.9,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 59, 66-68; D.A. Farnie, The English Cotton Industry (1979)",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1835,
+     "metric": "cotton power looms in UK (Factory Return)",
+     "value": "108751",
+     "source": "Factory Inspectors' Return 1835; Mitchell (1988)"
+    },
+    {
+     "year": 1850,
+     "metric": "cotton power looms in UK (Factory Return)",
+     "value": "249627",
+     "source": "Thomas Ellison (1886), p. 66 (1850 Factory Return)"
+    },
+    {
+     "year": 1861,
+     "metric": "cotton power looms in UK (Factory Return)",
+     "value": "399992",
+     "source": "Thomas Ellison (1886), p. 66"
+    }
+   ],
+   "notes": "Automatic weft-stop motion allowed a single weaver to tend 3-4 looms (up to 6 by 1882, Ellison p. 68), completing the extinction of cotton handloom weaving in Britain by 1860.",
+   "sources": [
+    "Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 59, 66-68",
+    "D.A. Farnie, The English Cotton Industry and the World Market, 1815-1896 (OUP, 1979)",
+    "Duncan Bythell, The Handloom Weavers (1969)"
+   ]
+  },
+  {
+   "id": "jacquard_loom",
+   "name": "Jacquard loom",
+   "fullName": "Jacquard punched-card figured loom",
+   "does": "Punched cards choose the warp threads, so figured cloth no longer needs a draw-boy.",
+   "family": "weaving",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "weaving_shed",
+   "art": "terraced_housing",
+   "inventor": "Joseph Marie Jacquard (France 1804; built on Bouchon, Falcon, Vaucanson)",
+   "inventionYear": 1804,
+   "year": 1820,
+   "place": "Spitalfields (London) & Macclesfield (Britain)",
+   "replaces": [
+    "handloom_flying_shuttle"
+   ],
+   "requires": [],
+   "outputGood": "cotton_cloth",
+   "outputUnit": "yard",
+   "labourHours": 18.0,
+   "labourRange": [
+    14.0,
+    24.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 30.0,
+   "capitalNote": "Hand/power loom fitted with Jacquard punched-card head mechanism (~£25-£35, midpoint £30)",
+   "power": "manual",
+   "horsepower": 0.0,
+   "coalPerUnit": null,
+   "coalUnit": "lb coal per 28-yd piece",
+   "inputs": [
+    {
+     "good": "cotton_yarn",
+     "qty": 5.2,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Joel Mokyr, The Lever of Riches (OUP, 1990), Ch. 5; Select Committee on the Silk Trade (1832)",
+   "confidence": "low",
+   "diffusion": [
+    {
+     "year": 1832,
+     "metric": "Jacquard looms in British silk & figured-cloth trades",
+     "value": "~5,000-8,000 (Spitalfields, Macclesfield, Coventry, Manchester)",
+     "source": "Select Committee on the Silk Trade (1832); G.R. Porter (1851)"
+    }
+   ],
+   "notes": "Branch upgrade for figured damasks, brocades, and fancy cottons/silks; automated warp-thread selection via chained punched cards, eliminating the draw-boy and cutting figured-weaving time by ~60-65%.",
+   "sources": [
+    "Joel Mokyr, The Lever of Riches: Technological Creativity and Economic Progress (OUP, 1990), Ch. 5",
+    "House of Commons Select Committee on the Silk Trade (Parliamentary Papers, 1831-32)"
+   ]
+  },
+  {
+   "id": "charcoal_blast_furnace",
+   "name": "Charcoal furnace",
+   "fullName": "Charcoal blast furnace (water-blown)",
+   "does": "Smelts ore with charcoal, so it sits by woods and streams and is dear in fuel.",
+   "family": "ironmaking",
+   "era": 1,
+   "kind": "new_building",
+   "building": "blast_furnace",
+   "art": "blast_furnace",
+   "inventor": "Traditional pre-industrial indirect ironmaking",
+   "inventionYear": null,
+   "year": 1496,
+   "place": "Weald of Sussex (widespread by 1700)",
+   "replaces": [],
+   "requires": [
+    "water_wheel_breastshot_iron"
+   ],
+   "outputGood": "pig_iron",
+   "outputUnit": "long_ton",
+   "labourHours": 30.0,
+   "labourRange": [
+    25.0,
+    35.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 1500.0,
+   "capitalNote": "Charcoal blast furnace with waterwheel bellows (~500-550 tons/yr; ~£1,500; aligns with T2 recipes.yaml)",
+   "power": "water",
+   "horsepower": 10.0,
+   "coalPerUnit": null,
+   "coalUnit": "long_ton coal per long_ton pig_iron",
+   "inputs": [
+    {
+     "good": "iron_ore",
+     "qty": 2.8,
+     "unit": "long_ton"
+    },
+    {
+     "good": "charcoal",
+     "qty": 1.8,
+     "unit": "long_ton"
+    },
+    {
+     "good": "limestone",
+     "qty": 0.4,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Charles K. Hyde, Technological Change and the British Iron Industry 1700-1870 (1977), Ch. 2-3; Harry Scrivenor (1854), p. 87",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1740,
+     "metric": "charcoal blast furnaces in England & Wales",
+     "value": "59",
+     "source": "Harry Scrivenor, History of the Iron Trade (1854), pp. 57, 87 (17,350 tons output)"
+    },
+    {
+     "year": 1788,
+     "metric": "charcoal blast furnaces in England & Wales",
+     "value": "24",
+     "source": "Harry Scrivenor (1854), p. 87 (13,100 tons; avg 545 tons/furnace)"
+    }
+   ],
+   "notes": "Constrained by seasonal stream flow and local coppice woodland radius (~2x higher fuel cost than coke pig iron by 1780).",
+   "sources": [
+    "Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (Princeton UP, 1977), Ch. 2-3",
+    "Harry Scrivenor, A Comprehensive History of the Iron Trade (London: Longman, 1854), pp. 86-87",
+    "G. Hammersley, 'The Charcoal Iron Industry and its Fuel, 1540-1750', Economic History Review 26(4), 1973"
+   ]
+  },
+  {
+   "id": "coke_blast_furnace_cold_blast",
+   "name": "Coke furnace",
+   "fullName": "Cold-blast coke blast furnace (steam-blown)",
+   "does": "Smelts ore with coke made from coal, freeing ironmaking from the woods.",
+   "family": "ironmaking",
+   "era": 1,
+   "kind": "new_building",
+   "building": "blast_furnace",
+   "art": "blast_furnace",
+   "inventor": "Abraham Darby I (1709 coke smelting) & John Wilkinson (1776 Watt steam blowing cylinder)",
+   "inventionYear": 1709,
+   "year": 1709,
+   "place": "Coalbrookdale, Shropshire (steam-blown national takeoff 1776)",
+   "replaces": [
+    "charcoal_blast_furnace"
+   ],
+   "requires": [
+    "watt_separate_condenser_pumping"
+   ],
+   "outputGood": "pig_iron",
+   "outputUnit": "long_ton",
+   "labourHours": 24.0,
+   "labourRange": [
+    20.0,
+    28.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 3000.0,
+   "capitalNote": "Cold-blast coke blast furnace + Watt steam blowing cylinder (~1,000 tons/yr; ~£3,000; aligns with T2 recipes.yaml)",
+   "power": "steam",
+   "horsepower": 30.0,
+   "coalPerUnit": 4.5,
+   "coalUnit": "long_ton coal per long_ton pig_iron",
+   "inputs": [
+    {
+     "good": "iron_ore",
+     "qty": 3.0,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 4.5,
+     "unit": "long_ton"
+    },
+    {
+     "good": "limestone",
+     "qty": 0.75,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Charles K. Hyde (1977), Ch. 2-4; Robert C. Allen (2009), Ch. 9, pp. 217-230; Harry Scrivenor (1854), pp. 86-97",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1788,
+     "metric": "coke blast furnaces in Great Britain",
+     "value": "53",
+     "source": "Harry Scrivenor (1854), pp. 87-88 (55,200 tons coke pig vs 13,100 tons charcoal pig)"
+    },
+    {
+     "year": 1806,
+     "metric": "coke blast furnaces in Great Britain",
+     "value": "216",
+     "source": "Harry Scrivenor (1854), p. 97 (243,851 tons pig iron)"
+    },
+    {
+     "year": 1825,
+     "metric": "UK pig iron output (98%+ coke)",
+     "value": "581367",
+     "source": "Harry Scrivenor (1854), p. 136"
+    }
+   ],
+   "notes": "Raw coal equivalent per ton pig fell from ~7-8t (1750s) to ~4.5t (1780s-90s, ~2.25t coke + engine/roasting coal) and ~3.5t in Wales/Staffordshire by 1820s (still ~8t with Scottish splint coal before hot blast).",
+   "sources": [
+    "Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 2-4",
+    "Robert C. Allen, The British Industrial Revolution in Global Perspective (2009), Ch. 9, pp. 217-230",
+    "Harry Scrivenor, A Comprehensive History of the Iron Trade (1854), pp. 86-97"
+   ]
+  },
+  {
+   "id": "hot_blast_furnace",
+   "name": "Hot blast",
+   "fullName": "Neilson hot-blast iron smelting",
+   "does": "Heats the blast air before it enters the furnace, saving much fuel and allowing raw coal.",
+   "family": "ironmaking",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "blast_furnace",
+   "art": "blast_furnace",
+   "inventor": "James Beaumont Neilson (Glasgow Gas Works)",
+   "inventionYear": 1828,
+   "year": 1829,
+   "place": "Clyde Iron Works, Lanarkshire, Scotland",
+   "replaces": [
+    "coke_blast_furnace_cold_blast"
+   ],
+   "requires": [
+    "coke_blast_furnace_cold_blast"
+   ],
+   "outputGood": "pig_iron",
+   "outputUnit": "long_ton",
+   "labourHours": 14.0,
+   "labourRange": [
+    11.0,
+    17.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 5000.0,
+   "capitalNote": "Hot-blast iron furnace with cast-iron pipe heating stoves (~4,000-6,000 tons/yr; ~£5,000)",
+   "power": "steam",
+   "horsepower": 50.0,
+   "coalPerUnit": 2.5,
+   "coalUnit": "long_ton coal per long_ton pig_iron",
+   "inputs": [
+    {
+     "good": "iron_ore",
+     "qty": 2.8,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 2.5,
+     "unit": "long_ton"
+    },
+    {
+     "good": "limestone",
+     "qty": 0.55,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Harry Scrivenor, History of the Iron Trade (1854), p. 261; Charles K. Hyde (1977), Ch. 8, pp. 146-164",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1830,
+     "metric": "Scottish pig iron output (pre-hot-blast boom)",
+     "value": "37500",
+     "source": "Harry Scrivenor (1854), p. 261 (8 works)"
+    },
+    {
+     "year": 1840,
+     "metric": "Scottish pig iron output (near-100% hot blast)",
+     "value": "241000",
+     "source": "Charles K. Hyde (1977), Ch. 8; Scrivenor (1854), p. 293"
+    },
+    {
+     "year": 1852,
+     "metric": "UK pig iron output (tons)",
+     "value": "2701000",
+     "source": "Harry Scrivenor (1854), p. 302 (775,000t in Scotland alone)"
+    }
+   ],
+   "notes": "Preheating blast air to 600°F allowed direct smelting with raw Scottish splint coal (skipping coking) and unlocked Lanarkshire blackband ironstone, cutting Scottish pig-iron cost by ~50% and total UK furnace fuel ~35-50% (2.26t furnace coal + ~0.25-0.4t stove coal -> ~2.5t representative UK hot-blast total).",
+   "sources": [
+    "Harry Scrivenor, A Comprehensive History of the Iron Trade (1854), pp. 260-262, 293-302",
+    "Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 8, pp. 146-164",
+    "Robert C. Allen (2009), Ch. 9"
+   ]
+  },
+  {
+   "id": "charcoal_finery_chafery",
+   "name": "Finery forge",
+   "fullName": "Charcoal finery and chafery forge (Walloon process)",
+   "does": "Refines pig into bar iron over charcoal hearths; slow and costly in fuel.",
+   "family": "ironmaking",
+   "era": 1,
+   "kind": "new_building",
+   "building": "iron_forge",
+   "art": "puddling_forge",
+   "inventor": "Traditional pre-industrial wrought-iron refining",
+   "inventionYear": null,
+   "year": 1500,
+   "place": "Weald / Midlands / South Wales",
+   "replaces": [],
+   "requires": [
+    "water_wheel_breastshot_iron"
+   ],
+   "outputGood": "bar_iron",
+   "outputUnit": "long_ton",
+   "labourHours": 65.0,
+   "labourRange": [
+    55.0,
+    75.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 1500.0,
+   "capitalNote": "Charcoal finery/chafery forge with water-driven helve hammer (~250 tons/yr; ~£1,500)",
+   "power": "water",
+   "horsepower": 12.0,
+   "coalPerUnit": null,
+   "coalUnit": "long_ton coal per long_ton bar_iron",
+   "inputs": [
+    {
+     "good": "pig_iron",
+     "qty": 1.35,
+     "unit": "long_ton"
+    },
+    {
+     "good": "charcoal",
+     "qty": 2.4,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Charles K. Hyde, Technological Change and the British Iron Industry 1700-1870 (1977), Ch. 5, pp. 76-86",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1788,
+     "metric": "bar iron made in charcoal fineries (England & Wales)",
+     "value": "~15,000-20,000 tons (rapidly displaced by potting and Cort puddling)",
+     "source": "Charles K. Hyde (1977), Ch. 5"
+    }
+   ],
+   "notes": "High charcoal cost left Britain dependent on Swedish and Russian bar-iron imports (~40,000-50,000 tons/yr in 1770s-80s) until mineral-fuel refining succeeded.",
+   "sources": [
+    "Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 5",
+    "T.S. Ashton, Iron and Steel in the Industrial Revolution (MUP, 1924)"
+   ]
+  },
+  {
+   "id": "potting_and_stamping",
+   "name": "Potting & stamping",
+   "fullName": "Potting and stamping (coal-fired bar-iron refining)",
+   "does": "Refines pig iron with coal by sealing it in clay pots; a stopgap before puddling.",
+   "family": "ironmaking",
+   "era": 1,
+   "kind": "new_building",
+   "building": "iron_forge",
+   "art": "puddling_forge",
+   "inventor": "Charles & John Wood (1761) and John Wright & Richard Jesson (1773)",
+   "inventionYear": 1761,
+   "year": 1766,
+   "place": "West Midlands & Shropshire (Wren's Nest / Coalbrookdale)",
+   "replaces": [
+    "charcoal_finery_chafery"
+   ],
+   "requires": [
+    "coke_blast_furnace_cold_blast"
+   ],
+   "outputGood": "bar_iron",
+   "outputUnit": "long_ton",
+   "labourHours": 48.0,
+   "labourRange": [
+    40.0,
+    56.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 2500.0,
+   "capitalNote": "Potting & stamping refinery forge with reverberatory furnaces and water helve (~500 tons/yr; ~£2,500)",
+   "power": "water",
+   "horsepower": 15.0,
+   "coalPerUnit": 3.5,
+   "coalUnit": "long_ton coal per long_ton bar_iron",
+   "inputs": [
+    {
+     "good": "pig_iron",
+     "qty": 1.45,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 3.5,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Charles K. Hyde (1977), Ch. 5, pp. 82-89",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1788,
+     "metric": "share of British wrought iron made by potting & stamping",
+     "value": "~50% (transitional bridge before Cort puddling dominated in 1790s)",
+     "source": "Charles K. Hyde (1977), Ch. 5, pp. 82-89"
+    }
+   ],
+   "notes": "Crucial transitional technology that accounted for ~half of British bar iron by 1788, but high clay-pot breakage and heavy pig-iron loss (~1.45t/ton) made it succumb rapidly to Cort's puddling and rolling in the 1790s.",
+   "sources": [
+    "Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 5, pp. 82-89"
+   ]
+  },
+  {
+   "id": "puddling_and_rolling",
+   "name": "Puddling & rolling",
+   "fullName": "Cort dry puddling and grooved rolling",
+   "does": "Stirs molten pig iron in a coal-fired furnace and rolls the bloom into bars between grooved rolls.",
+   "family": "ironmaking",
+   "era": 1,
+   "kind": "new_building",
+   "building": "iron_forge",
+   "art": "puddling_forge",
+   "inventor": "Henry Cort (1783-84) & Richard Crawshay / Peter Onions (1783-89 Welsh perfection)",
+   "inventionYear": 1783,
+   "year": 1787,
+   "place": "Cyfarthfa (Merthyr Tydfil) & Penydarren, South Wales",
+   "replaces": [
+    "charcoal_finery_chafery",
+    "potting_and_stamping"
+   ],
+   "requires": [
+    "coke_blast_furnace_cold_blast",
+    "watt_rotative_steam_engine"
+   ],
+   "outputGood": "bar_iron",
+   "outputUnit": "long_ton",
+   "labourHours": 35.0,
+   "labourRange": [
+    30.0,
+    42.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 5000.0,
+   "capitalNote": "Cort puddling furnaces + steam-driven grooved rolling mill (~1,500-2,000 tons/yr; ~£5,000; aligns with T2 recipes.yaml)",
+   "power": "steam",
+   "horsepower": 40.0,
+   "coalPerUnit": 2.5,
+   "coalUnit": "long_ton coal per long_ton bar_iron",
+   "inputs": [
+    {
+     "good": "pig_iron",
+     "qty": 1.35,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 2.5,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Charles K. Hyde (1977), Ch. 5, pp. 86-112; Harry Scrivenor (1854), pp. 119-126",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1790,
+     "metric": "bar iron output at Cyfarthfa puddling works",
+     "value": "~1,500 tons/yr (rising to ~10,000t by 1803)",
+     "source": "Charles K. Hyde (1977), Ch. 5; Scrivenor (1854), pp. 119-126"
+    },
+    {
+     "year": 1805,
+     "metric": "share of British bar iron made by puddling",
+     "value": ">80% (Britain shifted from net importer to major net exporter)",
+     "source": "Charles K. Hyde (1977), Ch. 5, pp. 104-112"
+    }
+   ],
+   "notes": "Grooved rolling processed 15 tons of bar iron in the time a water tilt-hammer processed 1 ton, transforming Britain into the workshop of the world's iron trade.",
+   "sources": [
+    "Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 5, pp. 86-112",
+    "Harry Scrivenor, A Comprehensive History of the Iron Trade (1854), pp. 119-126",
+    "R.A. Mott, Henry Cort: The Great Finer (Metals Society, 1983)"
+   ]
+  },
+  {
+   "id": "wet_puddling_pig_boiling",
+   "name": "Wet puddling",
+   "fullName": "Wet puddling / pig boiling (Joseph Hall)",
+   "does": "Puddling with an iron-oxide lining that makes the charge boil, wasting far less iron.",
+   "family": "ironmaking",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "iron_forge",
+   "art": "puddling_forge",
+   "inventor": "Joseph Hall (Bloomfield Ironworks, Tipton) & Samuel Baldwin Rogers (iron furnace bottom 1818)",
+   "inventionYear": 1816,
+   "year": 1830,
+   "place": "Bloomfield Ironworks, Tipton, Staffordshire",
+   "replaces": [
+    "puddling_and_rolling"
+   ],
+   "requires": [
+    "puddling_and_rolling"
+   ],
+   "outputGood": "bar_iron",
+   "outputUnit": "long_ton",
+   "labourHours": 24.0,
+   "labourRange": [
+    20.0,
+    28.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 6000.0,
+   "capitalNote": "Upgraded iron-bottom wet-puddling forge & railway-rail rolling mill (~£6,000)",
+   "power": "steam",
+   "horsepower": 60.0,
+   "coalPerUnit": 2.0,
+   "coalUnit": "long_ton coal per long_ton bar_iron",
+   "inputs": [
+    {
+     "good": "pig_iron",
+     "qty": 1.12,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 2.0,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Charles K. Hyde (1977), Ch. 9; W.K.V. Gale, The Black Country Iron Industry (1966)",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1845,
+     "metric": "share of British wrought iron produced by wet puddling",
+     "value": "Majority in Staffordshire/Midlands; universal across UK by 1860 (peak ~7,000+ puddling furnaces in 1870s)",
+     "source": "Charles K. Hyde (1977), Ch. 9; W.K.V. Gale, The Black Country Iron Industry (1966)"
+    }
+   ],
+   "notes": "Adding iron-oxide mill scale and 'bulldog' lining caused vigorous decarburisation ('boiling') directly from grey hot-blast pig iron, cutting iron waste from ~25% to ~10% and supplying the vast wrought-iron rail boom of 1835-1865.",
+   "sources": [
+    "Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 9",
+    "W.K.V. Gale, The Black Country Iron Industry (Iron & Steel Institute, 1966)"
+   ]
+  },
+  {
+   "id": "crucible_cast_steel",
+   "name": "Crucible steel",
+   "fullName": "Huntsman crucible cast steel",
+   "does": "Melts blister steel in clay crucibles for pure cast steel: fine, but dear and in small lots.",
+   "family": "ironmaking",
+   "era": 1,
+   "kind": "new_building",
+   "building": "steelworks",
+   "art": "foundry",
+   "inventor": "Benjamin Huntsman",
+   "inventionYear": 1742,
+   "year": 1751,
+   "place": "Attercliffe, Sheffield",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "steel",
+   "outputUnit": "long_ton",
+   "labourHours": 120.0,
+   "labourRange": [
+    100.0,
+    140.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 2000.0,
+   "capitalNote": "Cementation furnace + 12-hole Huntsman crucible melting shop (~£2,000; aligns with T2 recipes.yaml)",
+   "power": "manual",
+   "horsepower": 0.0,
+   "coalPerUnit": 6.0,
+   "coalUnit": "long_ton coal equivalent per long_ton steel",
+   "inputs": [
+    {
+     "good": "bar_iron",
+     "qty": 1.05,
+     "unit": "long_ton"
+    },
+    {
+     "good": "charcoal",
+     "qty": 0.15,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coke",
+     "qty": 3.0,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "K.C. Barraclough, Steelmaking Before Bessemer, Vol. 1-2 (1984); T.S. Ashton (1924), Ch. III",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1800,
+     "metric": "Sheffield annual steel output (cementation + crucible)",
+     "value": "~3,000-5,000 tons",
+     "source": "K.C. Barraclough, Steelmaking Before Bessemer, Vol. 2 (1984)"
+    },
+    {
+     "year": 1850,
+     "metric": "UK crucible & blister steel output",
+     "value": "~40,000-50,000 tons (90% in Sheffield)",
+     "source": "K.C. Barraclough (1984), Vol. 2"
+    }
+   ],
+   "notes": "Produced high-purity cast steel for Sheffield cutlery, springs, and clockwork at £45-£60/ton, far too costly for structural or railway uses until Bessemer.",
+   "sources": [
+    "K.C. Barraclough, Steelmaking Before Bessemer, Vol. 1 & 2 (Metals Society, 1984)",
+    "T.S. Ashton, Iron and Steel in the Industrial Revolution (1924), Ch. III"
+   ]
+  },
+  {
+   "id": "bessemer_converter",
+   "name": "Bessemer converter",
+   "fullName": "Bessemer pneumatic steel converter (Era 3 pointer)",
+   "does": "Blows air through molten pig iron to make steel in minutes, cheaply and in bulk.",
+   "family": "ironmaking",
+   "era": 3,
+   "kind": "new_building",
+   "building": "steelworks",
+   "art": "bessemer_works",
+   "inventor": "Henry Bessemer (1855-56) & Robert Forester Mushet (1856 spiegeleisen recarburisation)",
+   "inventionYear": 1856,
+   "year": 1858,
+   "place": "Sheffield (Henry Bessemer & Co.)",
+   "replaces": [
+    "crucible_cast_steel",
+    "wet_puddling_pig_boiling"
+   ],
+   "requires": [
+    "hot_blast_furnace",
+    "high_pressure_cornish_and_compound_engine"
+   ],
+   "outputGood": "steel",
+   "outputUnit": "long_ton",
+   "labourHours": 6.0,
+   "labourRange": [
+    4.5,
+    8.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 20000.0,
+   "capitalNote": "Two 5-ton Bessemer converters + hydraulic cranes + blowing engines (~£20,000)",
+   "power": "steam",
+   "horsepower": 150.0,
+   "coalPerUnit": 0.4,
+   "coalUnit": "long_ton coal per long_ton steel",
+   "inputs": [
+    {
+     "good": "pig_iron",
+     "qty": 1.18,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 0.4,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "D.L. Burn, The Economic History of Steelmaking, 1867-1939 (CUP, 1940); Charles K. Hyde (1977), Ch. 10",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1868,
+     "metric": "UK Bessemer steel ingot output (tons)",
+     "value": "110000",
+     "source": "B.R. Mitchell, British Historical Statistics (1988), Iron & Steel Table"
+    },
+    {
+     "year": 1880,
+     "metric": "UK Bessemer steel ingot output (tons)",
+     "value": "1044000",
+     "source": "B.R. Mitchell (1988)"
+    }
+   ],
+   "notes": "Oxidation of silicon and carbon supplies the heat exothermically, cutting steel conversion time from 10+ days to ~20 minutes.",
+   "sources": [
+    "D.L. Burn, The Economic History of Steelmaking, 1867-1939 (CUP, 1940)",
+    "Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 10"
+   ]
+  },
+  {
+   "id": "water_wheel_breastshot_iron",
+   "name": "Iron water wheel",
+   "fullName": "Improved overshot / iron breastshot waterwheel",
+   "does": "A larger, iron-built wheel: power with no fuel bill, wherever a river falls.",
+   "family": "power",
+   "era": 1,
+   "kind": "new_building",
+   "building": "mill_powerhouse",
+   "art": "water_mill",
+   "inventor": "John Smeaton (1759 scientific tests) & William Fairbairn (1820s iron ventilated buckets)",
+   "inventionYear": 1759,
+   "year": 1760,
+   "place": "Great Britain (millwright standard 1760-1840)",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "mechanical_power",
+   "outputUnit": "hp_hour",
+   "labourHours": 0.5,
+   "labourRange": [
+    0.3,
+    0.8
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 1000.0,
+   "capitalNote": "25 hp overshot/breastshot wheel + masonry weir, goit, and sluices (~£1,000; site-dependent £500-£2,000)",
+   "power": "water",
+   "horsepower": 25.0,
+   "coalPerUnit": null,
+   "coalUnit": "lb coal per 100 hp_hour",
+   "inputs": [],
+   "methodSource": "Terry S. Reynolds, Stronger Than a Hundred Men: A History of the Vertical Water Wheel (Johns Hopkins UP, 1983); G.N. von Tunzelmann (1978…",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1800,
+     "metric": "total British industrial waterpower (hp)",
+     "value": "120000",
+     "source": "John Kanefsky, 'Motive Power in British Industry and the Accuracy of the 1870 Factory Return', EcHR 32(3), 1979 (vs ~35,000 hp steam in 1…"
+    },
+    {
+     "year": 1830,
+     "metric": "total British industrial waterpower (hp)",
+     "value": "165000",
+     "source": "John Kanefsky (1979) (still matching ~165,000 hp steam in 1830!)"
+    }
+   ],
+   "notes": "Zero fuel cost made water power cheaper per hp-year than steam wherever good river fall existed well into the 1830s, but constrained sites to rural valleys and suffered summer droughts and winter freezes.",
+   "sources": [
+    "Terry S. Reynolds, Stronger Than a Hundred Men: A History of the Vertical Water Wheel (1983), Ch. 4-5",
+    "John Kanefsky, 'Motive Power in British Industry', Economic History Review 32(3), 1979, pp. 360-375",
+    "G.N. von Tunzelmann, Steam Power and British Industrialization to 1860 (OUP, 1978)"
+   ]
+  },
+  {
+   "id": "newcomen_atmospheric_engine",
+   "name": "Newcomen engine",
+   "fullName": "Newcomen atmospheric steam pumping engine",
+   "does": "An atmospheric engine that pumps water from mines; it burns coal ravenously.",
+   "family": "power",
+   "era": 1,
+   "kind": "new_building",
+   "building": "engine_house",
+   "art": "steam_mill",
+   "inventor": "Thomas Newcomen (improved by John Smeaton 1772)",
+   "inventionYear": 1712,
+   "year": 1712,
+   "place": "Conygree Coalworks, Dudley Castle, Staffordshire",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "mechanical_power",
+   "outputUnit": "hp_hour",
+   "labourHours": 4.0,
+   "labourRange": [
+    3.0,
+    5.5
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 1500.0,
+   "capitalNote": "20 hp Newcomen atmospheric pumping engine + boiler & engine house (~£1,200-£1,800, midpoint £1,500)",
+   "power": "steam",
+   "horsepower": 20.0,
+   "coalPerUnit": 2500.0,
+   "coalUnit": "lb coal per 100 hp_hour",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 1.12,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "John Kanefsky & John Robey, Technology and Culture 21(2), 1980; G.N. von Tunzelmann (1978), Ch. 4; Alessandro Nuvolari et al. (2011)",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1775,
+     "metric": "Newcomen engines erected in Britain (cumulative 1712-75)",
+     "value": "600",
+     "source": "John Kanefsky & John Robey, 'Steam Engines in 18th-Century Britain', Technology and Culture 21(2), 1980"
+    },
+    {
+     "year": 1800,
+     "metric": "Newcomen engines built in 18th-c Britain (cumulative)",
+     "value": "1030",
+     "source": "Kanefsky & Robey (1980) (outnumbered Watt's ~478 engines even in 1800, chiefly at coalmines)"
+    }
+   ],
+   "notes": "Extremely fuel-hungry (~25 lb coal/hp-hr = 1.12 long tons per 100 hp-hr; 17-20 lb on Smeaton's best engines) because cold-water injection chilled the cylinder on every stroke; economical mainly at coal pitheads burning unsaleable slack.",
+   "sources": [
+    "John Kanefsky and John Robey, 'Steam Engines in 18th-Century Britain: A Quantitative Assessment', Technology and Culture 21(2), 1980, pp.…",
+    "Alessandro Nuvolari, Bart Verspagen, and Nick von Tunzelmann, 'The Early Diffusion of the Steam Engine in Britain, 1700-1800', Cliometric…",
+    "G.N. von Tunzelmann, Steam Power and British Industrialization to 1860 (OUP, 1978), Ch. 4"
+   ]
+  },
+  {
+   "id": "watt_separate_condenser_pumping",
+   "name": "Watt pumping engine",
+   "fullName": "Watt separate-condenser pumping engine",
+   "does": "Watt's separate condenser keeps the cylinder hot and cuts the coal burnt.",
+   "family": "power",
+   "era": 1,
+   "kind": "upgrade",
+   "building": "engine_house",
+   "art": "steam_mill",
+   "inventor": "James Watt (with Matthew Boulton & John Wilkinson's precision boring mill 1774)",
+   "inventionYear": 1769,
+   "year": 1776,
+   "place": "Bloomfield Colliery (Tipton) & Willey Ironworks (Broseley)",
+   "replaces": [
+    "newcomen_atmospheric_engine"
+   ],
+   "requires": [
+    "coke_blast_furnace_cold_blast"
+   ],
+   "outputGood": "mechanical_power",
+   "outputUnit": "hp_hour",
+   "labourHours": 2.5,
+   "labourRange": [
+    2.0,
+    3.2
+   ],
+   "skill": "skilled",
+   "capitalPounds": 2000.0,
+   "capitalNote": "30 hp Boulton & Watt separate-condenser pumping engine + boiler/house (~£2,000, excl. annual 1/3 fuel-savings patent royalty)",
+   "power": "steam",
+   "horsepower": 30.0,
+   "coalPerUnit": 850.0,
+   "coalUnit": "lb coal per 100 hp_hour",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.38,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "G.N. von Tunzelmann (1978), Ch. 4; Kanefsky & Robey (1980); Nuvolari et al. (2011)",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1785,
+     "metric": "Boulton & Watt pumping engines installed (chiefly Cornwall & ironworks)",
+     "value": "85",
+     "source": "Kanefsky & Robey (1980); Jennifer Tann (1981)"
+    },
+    {
+     "year": 1800,
+     "metric": "total Boulton & Watt engines erected (pumping + rotative)",
+     "value": "478",
+     "source": "Kanefsky & Robey (1980) (~190 pumping, ~288 rotative)"
+    }
+   ],
+   "notes": "Separate condenser kept the main cylinder continuously hot, slashing fuel consumption to ~7-10 lb coal/hp-hr (0.38 tons per 100 hp-hr). Wilkinson's 1774 cannon-boring mill was an essential complementary precision-engineering prerequisite.",
+   "sources": [
+    "G.N. von Tunzelmann, Steam Power and British Industrialization to 1860 (OUP, 1978), Ch. 4",
+    "John Kanefsky and John Robey, Technology and Culture 21(2), 1980",
+    "Alessandro Nuvolari, Bart Verspagen, and Nick von Tunzelmann, Cliometrica 5(3), 2011"
+   ]
+  },
+  {
+   "id": "watt_rotative_steam_engine",
+   "name": "Rotative engine",
+   "fullName": "Watt double-acting rotative steam engine",
+   "does": "Watt's engine made to turn a shaft, so it can drive mills and works anywhere.",
+   "family": "power",
+   "era": 1,
+   "kind": "new_building",
+   "building": "engine_house",
+   "art": "steam_mill",
+   "inventor": "James Watt (1781 sun-and-planet gear, 1782 double-acting, 1784 parallel motion, 1788 centrifugal governor)",
+   "inventionYear": 1782,
+   "year": 1784,
+   "place": "Whitbread Brewery & Albion Flour Mill (London); Papplewick Cotton Mill (1785)",
+   "replaces": [
+    "watt_separate_condenser_pumping",
+    "water_wheel_breastshot_iron"
+   ],
+   "requires": [
+    "watt_separate_condenser_pumping"
+   ],
+   "outputGood": "mechanical_power",
+   "outputUnit": "hp_hour",
+   "labourHours": 2.5,
+   "labourRange": [
+    2.0,
+    3.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 1800.0,
+   "capitalNote": "20-25 hp Boulton & Watt rotative factory engine + wagon boiler + engine house (~£1,800)",
+   "power": "steam",
+   "horsepower": 25.0,
+   "coalPerUnit": 900.0,
+   "coalUnit": "lb coal per 100 hp_hour",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.4,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "G.N. von Tunzelmann (1978), Ch. 4 & 7; Richard L. Hills, Power from Steam (CUP, 1989)",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1800,
+     "metric": "rotative steam engines in Britain (B&W + rivals)",
+     "value": "760",
+     "source": "Kanefsky & Robey (1980) (~288 B&W + ~470 cranked atmospheric/rival rotatives)"
+    },
+    {
+     "year": 1830,
+     "metric": "total British industrial steam power (hp)",
+     "value": "165000",
+     "source": "John Kanefsky (1979)"
+    }
+   ],
+   "notes": "Converted steam from a mine-drainage pump into a general-purpose factory prime mover for urban cotton mills, breweries, flour mills, and iron rolling mills (~8-11 lb coal/hp-hr).",
+   "sources": [
+    "G.N. von Tunzelmann, Steam Power and British Industrialization to 1860 (OUP, 1978)",
+    "Richard L. Hills, Power from Steam: A History of the Stationary Steam Engine (CUP, 1989)",
+    "John Kanefsky and John Robey, Technology and Culture 21(2), 1980"
+   ]
+  },
+  {
+   "id": "high_pressure_cornish_and_compound_engine",
+   "name": "High-pressure engine",
+   "fullName": "High-pressure expansive (Trevithick / Cornish) & Woolf compound engine",
+   "does": "Higher steam pressure used expansively; far less coal per horsepower, and small enough to move.",
+   "family": "power",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "engine_house",
+   "art": "steam_mill",
+   "inventor": "Richard Trevithick (1800-02 high-pressure) & Arthur Woolf (1804 compound) / Cornish collective invention (1812-40)",
+   "inventionYear": 1802,
+   "year": 1812,
+   "place": "Wheal Prosper & Dolcoath Mines, Cornwall (Lancashire McNaught compounding from 1845)",
+   "replaces": [
+    "watt_separate_condenser_pumping",
+    "watt_rotative_steam_engine"
+   ],
+   "requires": [
+    "watt_rotative_steam_engine",
+    "puddling_and_rolling"
+   ],
+   "outputGood": "mechanical_power",
+   "outputUnit": "hp_hour",
+   "labourHours": 1.8,
+   "labourRange": [
+    1.4,
+    2.2
+   ],
+   "skill": "skilled",
+   "capitalPounds": 2500.0,
+   "capitalNote": "60-80 hp high-pressure Cornish / Lancashire compound engine + Cornish flue boilers (~£2,500)",
+   "power": "steam",
+   "horsepower": 80.0,
+   "coalPerUnit": 300.0,
+   "coalUnit": "lb coal per 100 hp_hour",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.134,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Alessandro Nuvolari, Cambridge Journal of Economics 28(3), 2004; G.N. von Tunzelmann (1978), Ch. 4; Richard L. Hills (1989)",
+   "confidence": "high",
+   "diffusion": [
+    {
+     "year": 1835,
+     "metric": "average Cornish pumping engine duty (million ft-lb/bushel)",
+     "value": "47.8",
+     "source": "Alessandro Nuvolari, 'Collective Invention during the British Industrial Revolution: The Case of the Cornish Pumping Engine', Cambridge J…"
+    },
+    {
+     "year": 1850,
+     "metric": "UK industrial steam power (hp, rapid high-pressure/compound share)",
+     "value": "500000",
+     "source": "John Kanefsky (1979)"
+    }
+   ],
+   "notes": "High-pressure steam (30-50 psi) with early cutoff expansion and cylindrical Cornish boilers cut coal burn by two-thirds relative to Watt's low-pressure engines (and enabled railway locomotives & steamships).",
+   "sources": [
+    "Alessandro Nuvolari, 'Collective Invention during the British Industrial Revolution: The Case of the Cornish Pumping Engine', Cambridge J…",
+    "G.N. von Tunzelmann, Steam Power and British Industrialization to 1860 (OUP, 1978)",
+    "Richard L. Hills, Power from Steam (CUP, 1989)"
+   ]
+  },
+  {
+   "id": "shallow_shaft_horse_gin",
+   "name": "Horse-gin pit",
+   "fullName": "Shallow-shaft colliery with horse gin and drainage adit",
+   "does": "A shallow pit wound by a horse and drained by a sough; flooding limits its depth.",
+   "family": "mining",
+   "era": 1,
+   "kind": "new_building",
+   "building": "coal_pit",
+   "art": "colliery",
+   "inventor": "Traditional pre-steam British coalmining",
+   "inventionYear": null,
+   "year": 1650,
+   "place": "North East, Midlands & Lancashire coalfields",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "coal",
+   "outputUnit": "long_ton",
+   "labourHours": 15.0,
+   "labourRange": [
+    12.0,
+    18.0
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 800.0,
+   "capitalNote": "Shallow shaft (<150 ft) with horse-whim gin, wooden corves, and drainage sough (~£800)",
+   "power": "animal",
+   "horsepower": 4.0,
+   "coalPerUnit": null,
+   "coalUnit": "long_ton coal per long_ton coal raised",
+   "inputs": [],
+   "methodSource": "Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (OUP, 1984), Ch. 3 & 6",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1770,
+     "metric": "shallow horse-wound collieries",
+     "value": "Predominant outside deep Tyneside/Wearside drained pits",
+     "source": "Michael W. Flinn, History of the British Coal Industry, Vol. 2 (1984), Ch. 3"
+    }
+   ],
+   "notes": "Flooding above water-table and slow horse-gin hoisting capped shaft depth (~150-200 ft) and annual pit output (~5,000-15,000 tons/yr).",
+   "sources": [
+    "Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (OUP, 1984), Ch. 3, 6, 11",
+    "Robert L. Galloway, Annals of Coal Mining and the Coal Trade (London: Colliery Guardian, 1898)"
+   ]
+  },
+  {
+   "id": "steam_pumped_and_wound_colliery",
+   "name": "Steam colliery",
+   "fullName": "Steam-pumped and steam-wound colliery",
+   "does": "Engines pump and wind the pit, so shafts go deeper and output rises.",
+   "family": "mining",
+   "era": 1,
+   "kind": "upgrade",
+   "building": "coal_pit",
+   "art": "colliery",
+   "inventor": "Newcomen/Watt pumping + John Curr (1788 wooden/iron shaft guides) & steam whimsey winding (1784-90s)",
+   "inventionYear": 1784,
+   "year": 1784,
+   "place": "Walker Colliery (Tyneside) & Sheffield Park Colliery",
+   "replaces": [
+    "shallow_shaft_horse_gin"
+   ],
+   "requires": [
+    "newcomen_atmospheric_engine",
+    "watt_rotative_steam_engine"
+   ],
+   "outputGood": "coal",
+   "outputUnit": "long_ton",
+   "labourHours": 12.0,
+   "labourRange": [
+    10.0,
+    14.0
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 3000.0,
+   "capitalNote": "Steam-drained & steam-wound shaft colliery (~30,000-50,000 tons/yr; ~£3,000; aligns with T2 recipes.yaml)",
+   "power": "steam",
+   "horsepower": 40.0,
+   "coalPerUnit": 0.08,
+   "coalUnit": "long_ton coal burned per long_ton raised",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.08,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Michael W. Flinn (1984), Ch. 3, 6, 11; Robert L. Galloway, Annals of Coal Mining (1898), pp. 285-315",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1800,
+     "metric": "UK coal output (million long tons/yr)",
+     "value": "15.0",
+     "source": "Michael W. Flinn (1984), Table 1.2 (up from ~8.5m tons in 1770)"
+    },
+    {
+     "year": 1830,
+     "metric": "UK coal output (million long tons/yr)",
+     "value": "30.4",
+     "source": "Michael W. Flinn (1984), Table 1.2"
+    }
+   ],
+   "notes": "",
+   "sources": [
+    "Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (OUP, 1984)",
+    "Robert L. Galloway, Annals of Coal Mining and the Coal Trade (1898)"
+   ]
+  },
+  {
+   "id": "deep_shaft_cage_and_safety_lamp_colliery",
+   "name": "Deep colliery",
+   "fullName": "Deep-shaft colliery (Davy lamp, iron pit-cage, wire rope & furnace ventilation)",
+   "does": "Safety lamps, iron cages and wire rope open the deep, gassy seams.",
+   "family": "mining",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "coal_pit",
+   "art": "colliery",
+   "inventor": "Humphry Davy / George Stephenson (1815 safety lamp, contested priority); T.Y. Hall (Dec 1834 iron cage & guides); R.S. Newall (1840 wire rope)",
+   "inventionYear": 1815,
+   "year": 1834,
+   "place": "South Hetton Colliery, County Durham (first full iron pit-cage system, Dec 1834)",
+   "replaces": [
+    "steam_pumped_and_wound_colliery"
+   ],
+   "requires": [
+    "high_pressure_cornish_and_compound_engine",
+    "puddling_and_rolling"
+   ],
+   "outputGood": "coal",
+   "outputUnit": "long_ton",
+   "labourHours": 8.5,
+   "labourRange": [
+    7.5,
+    9.8
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 15000.0,
+   "capitalNote": "Deep twin-shaft Durham/Lancashire winning (>1,000 ft, iron tubbing, guided cages, wire ropes, 100 hp winding/pumping; ~£15,000-£50,000, representative £15,000)",
+   "power": "steam",
+   "horsepower": 100.0,
+   "coalPerUnit": 0.06,
+   "coalUnit": "long_ton coal burned per long_ton raised",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.06,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Roy Church, The History of the British Coal Industry, Vol. 3: 1830-1913 (OUP, 1986), Ch. 4-5; Robert L. Galloway (1898), pp. 417-436, 488",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1850,
+     "metric": "UK coal output (million long tons/yr)",
+     "value": "56.0",
+     "source": "Roy Church, History of the British Coal Industry, Vol. 3: 1830-1913 (OUP, 1986), Table 1.1"
+    },
+    {
+     "year": 1870,
+     "metric": "UK coal output (million long tons/yr)",
+     "value": "110.4",
+     "source": "Roy Church (1986), Table 1.1"
+    }
+   ],
+   "notes": "Safety lamps allowed working gassy deep seams (ironically increasing total fatalities initially by extending mining into deeper fiery strata until split-air ventilation & Mines Inspection Act 1850); guided iron cages + iron-wire ropes raised shaft throughput 3x-5x.",
+   "sources": [
+    "Roy Church, The History of the British Coal Industry, Vol. 3: 1830-1913 (OUP, 1986), Ch. 4-5",
+    "Robert L. Galloway, Annals of Coal Mining and the Coal Trade (1898), pp. 417-436 (Davy lamp & T.Y. Hall Dec 1834 cage at South Hetton)"
+   ]
+  },
+  {
+   "id": "traditional_slipware_potbank",
+   "name": "Slipware potbank",
+   "fullName": "Traditional Staffordshire slipware potbank",
+   "does": "A small workshop throwing local clay on a kick wheel; many pots are lost in the kiln.",
+   "family": "pottery",
+   "era": 1,
+   "kind": "new_building",
+   "building": "potbank",
+   "art": "pottery_kiln",
+   "inventor": "Traditional North Staffordshire workshop craft",
+   "inventionYear": null,
+   "year": 1680,
+   "place": "Burslem, Staffordshire",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "earthenware",
+   "outputUnit": "long_ton",
+   "labourHours": 240.0,
+   "labourRange": [
+    200.0,
+    280.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 300.0,
+   "capitalNote": "Small family potbank (1 small coal oven, kick wheels, drying shed; ~£300)",
+   "power": "manual",
+   "horsepower": 0.0,
+   "coalPerUnit": 4.5,
+   "coalUnit": "long_ton coal per long_ton earthenware",
+   "inputs": [
+    {
+     "good": "potters_clay",
+     "qty": 1.8,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 4.5,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Lorna Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (MUP, 1971), Ch. 2-4",
+   "confidence": "low",
+   "diffusion": [
+    {
+     "year": 1750,
+     "metric": "North Staffordshire potworks",
+     "value": "~130 small family potbanks",
+     "source": "Lorna Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (MUP, 1971)"
+    }
+   ],
+   "notes": "Small unspecialised workshops throwing local red/buff clays on hand/kick wheels with high kiln-waster rates (~20-25%) and heavy coal consumption per ton of saleable ware.",
+   "sources": [
+    "Lorna Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (MUP, 1971)",
+    "John Thomas, The Rise of the Staffordshire Potteries (1971)"
+   ]
+  },
+  {
+   "id": "wedgwood_factory_potbank",
+   "name": "Factory potbank",
+   "fullName": "Wedgwood Etruria factory potbank (creamware, flint-mill, engine-turning & transfer printing)",
+   "does": "Fine white ware made by divided labour, with canal-borne clay and flint and engine-turned shapes.",
+   "family": "pottery",
+   "era": 1,
+   "kind": "new_building",
+   "building": "potbank",
+   "art": "pottery_kiln",
+   "inventor": "Josiah Wedgwood (1765 creamware, 1769 Etruria division of labour, 1782 Watt steam flint mill); John Sadler (1756 transfer printing)",
+   "inventionYear": 1765,
+   "year": 1769,
+   "place": "Etruria Works, Stoke-upon-Trent (adjacent to Trent & Mersey Canal)",
+   "replaces": [
+    "traditional_slipware_potbank"
+   ],
+   "requires": [],
+   "outputGood": "earthenware",
+   "outputUnit": "long_ton",
+   "labourHours": 160.0,
+   "labourRange": [
+    130.0,
+    190.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 1500.0,
+   "capitalNote": "Staffordshire industrial potbank (throwing/turning shops, sliphouse, 2 bottle ovens; ~£1,500; aligns with T2 recipes.yaml)",
+   "power": "manual",
+   "horsepower": 10.0,
+   "coalPerUnit": 3.5,
+   "coalUnit": "long_ton coal per long_ton earthenware",
+   "inputs": [
+    {
+     "good": "potters_clay",
+     "qty": 1.4,
+     "unit": "long_ton"
+    },
+    {
+     "good": "flint",
+     "qty": 0.35,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 3.5,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Neil McKendrick, EcHR 23(1), 1970; Lorna Weatherill (1971); John Thomas, The Rise of the Staffordshire Potteries (1971)",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1785,
+     "metric": "Staffordshire potteries workforce",
+     "value": "~15,000-20,000 operatives (exporting >80% of creamware)",
+     "source": "Josiah Wedgwood 1785 testimony; Neil McKendrick (1970)"
+    }
+   ],
+   "notes": "Combined calcined white ground flint + Dorset/Devon ball clay shipped via Trent & Mersey Canal, strict task specialisation, engine-turning lathes, and Boulton & Watt steam flint grinding (from 1782).",
+   "sources": [
+    "Neil McKendrick, 'Josiah Wedgwood and Cost Accounting in the Industrial Revolution', Economic History Review 23(1), 1970",
+    "Lorna Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971)",
+    "John Thomas, The Rise of the Staffordshire Potteries (Adams & Dart, 1971)"
+   ]
+  },
+  {
+   "id": "steam_jigger_jolley_potbank",
+   "name": "Steam potbank",
+   "fullName": "Steam-powered jigger/jolley & bone-china industrial potbank",
+   "does": "Steam-driven moulding machines shape standard wares with much less labour.",
+   "family": "pottery",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "potbank",
+   "art": "pottery_kiln",
+   "inventor": "Josiah Spode II (c. 1794-1800 bone china) & Staffordshire machinists (1830s-40s rotary jigger/jolley & steam blungers)",
+   "inventionYear": 1835,
+   "year": 1840,
+   "place": "Stoke-upon-Trent, Burslem & Hanley",
+   "replaces": [
+    "wedgwood_factory_potbank"
+   ],
+   "requires": [
+    "watt_rotative_steam_engine"
+   ],
+   "outputGood": "earthenware",
+   "outputUnit": "long_ton",
+   "labourHours": 95.0,
+   "labourRange": [
+    75.0,
+    120.0
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 3000.0,
+   "capitalNote": "Steam-powered potbank with rotary jiggers/jolleys, steam blungers, and multiple bottle kilns (~£3,000)",
+   "power": "steam",
+   "horsepower": 15.0,
+   "coalPerUnit": 2.8,
+   "coalUnit": "long_ton coal per long_ton earthenware",
+   "inputs": [
+    {
+     "good": "potters_clay",
+     "qty": 1.35,
+     "unit": "long_ton"
+    },
+    {
+     "good": "flint",
+     "qty": 0.35,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 2.8,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "John Thomas, The Rise of the Staffordshire Potteries (1971); Richard Whipp, Patterns of Labour (1990)",
+   "confidence": "low",
+   "diffusion": [
+    {
+     "year": 1851,
+     "metric": "Staffordshire pottery industry employment",
+     "value": "~36,000 operatives (Census 1851; rapid post-1845 jigger adoption despite craft union resistance)",
+     "source": "Richard Whipp, Patterns of Labour: Work and Social Change in the Pottery Industry (1990)"
+    }
+   ],
+   "notes": "Steam-driven slip-preparation and jigger/jolley moulding cut forming labour ~40% on standardized wares while larger multi-mouth bottle ovens improved kiln fuel economy (~2.8t coal/ton ware).",
+   "sources": [
+    "John Thomas, The Rise of the Staffordshire Potteries (1971)",
+    "Richard Whipp, Patterns of Labour: Work and Social Change in the Pottery Industry (Routledge, 1990)"
+   ]
+  },
+  {
+   "id": "manual_smithy_and_cutlery_workshop",
+   "name": "Smithy & workshop",
+   "fullName": "Manual smithy, fly-press & water-ground cutlery workshop",
+   "does": "Hand forging, fly-presses and water-driven grinding: the small masters of Birmingham and Sheffield.",
+   "family": "metal_trades",
+   "era": 1,
+   "kind": "new_building",
+   "building": "hardware_workshop",
+   "art": "cutlers_workshop",
+   "inventor": "Traditional Birmingham & Sheffield small-workshop metal trades",
+   "inventionYear": null,
+   "year": 1700,
+   "place": "Birmingham, Black Country & Sheffield",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "hardware",
+   "outputUnit": "cwt",
+   "labourHours": 40.0,
+   "labourRange": [
+    25.0,
+    60.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 100.0,
+   "capitalNote": "Birmingham hand-stamp/fly-press workshop (~£100; aligns with T2 recipes.yaml)",
+   "power": "manual",
+   "horsepower": 0.0,
+   "coalPerUnit": 1.5,
+   "coalUnit": "cwt coal per cwt hardware",
+   "inputs": [
+    {
+     "good": "bar_iron",
+     "qty": 0.9,
+     "unit": "cwt"
+    },
+    {
+     "good": "brass",
+     "qty": 0.25,
+     "unit": "cwt"
+    },
+    {
+     "good": "coal",
+     "qty": 1.5,
+     "unit": "cwt"
+    }
+   ],
+   "methodSource": "Maxine Berg, The Age of Manufactures 1700-1820 (1994), Ch. 12; Eric Hopkins, Birmingham: The First Manufacturing Town in the World (1989)",
+   "confidence": "low",
+   "diffusion": [
+    {
+     "year": 1785,
+     "metric": "Birmingham & Sheffield metal workshops",
+     "value": "Thousands of small master workshops (hand fly-presses, drop stamps, rented water-wheel troughs)",
+     "source": "Maxine Berg, The Age of Manufactures (1994), Ch. 12; G.I.H. Lloyd (1913)"
+    }
+   ],
+   "notes": "",
+   "sources": [
+    "Maxine Berg, The Age of Manufactures, 1700-1820 (Routledge, 1994), Ch. 12",
+    "Eric Hopkins, Birmingham: The First Manufacturing Town in the World, 1760-1840 (1989)",
+    "G.I.H. Lloyd, The Cutlery Trades (1913)"
+   ]
+  },
+  {
+   "id": "water_steam_rolling_and_slitting_mill",
+   "name": "Slitting mill",
+   "fullName": "Water/steam rolling and slitting mill",
+   "does": "Rolls iron into sheet and slits it into rods for the nailers and small-ware makers.",
+   "family": "metal_trades",
+   "era": 1,
+   "kind": "new_building",
+   "building": "iron_forge",
+   "art": "puddling_forge",
+   "inventor": "Bevis Bulmer (1588 slitting) & 18th-c Midlands/Cort steam-driven sheet & rod rolling mills",
+   "inventionYear": 1783,
+   "year": 1785,
+   "place": "Black Country, Birmingham & Sheffield",
+   "replaces": [
+    "manual_smithy_and_cutlery_workshop"
+   ],
+   "requires": [
+    "puddling_and_rolling",
+    "watt_rotative_steam_engine"
+   ],
+   "outputGood": "hardware",
+   "outputUnit": "cwt",
+   "labourHours": 8.0,
+   "labourRange": [
+    6.0,
+    12.0
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 2000.0,
+   "capitalNote": "Steam-driven rolling & slitting mill supplying strip/sheet/rod stock (~£2,000)",
+   "power": "steam",
+   "horsepower": 25.0,
+   "coalPerUnit": 0.8,
+   "coalUnit": "cwt coal per cwt rolled stock",
+   "inputs": [
+    {
+     "good": "bar_iron",
+     "qty": 1.08,
+     "unit": "cwt"
+    },
+    {
+     "good": "coal",
+     "qty": 0.8,
+     "unit": "cwt"
+    }
+   ],
+   "methodSource": "W.K.V. Gale, The Black Country Iron Industry (1966); Maxine Berg (1994), Ch. 12",
+   "confidence": "low",
+   "diffusion": [
+    {
+     "year": 1815,
+     "metric": "steam rolling & slitting mills in Midlands/Yorkshire",
+     "value": "Universal supplier of strip, sheet, wire, and nail-rod stock to hardware/cutlery workshops",
+     "source": "W.K.V. Gale (1966); Maxine Berg (1994)"
+    }
+   ],
+   "notes": "Upstream intermediate mechanisation: supplied uniform rolled sheet, strip, and slit nail-rods to Birmingham button/lock/nail makers and Sheffield blade forgers, drastically cutting manual hammering time.",
+   "sources": [
+    "W.K.V. Gale, The Black Country Iron Industry (1966)",
+    "Maxine Berg, The Age of Manufactures, 1700-1820 (1994), Ch. 12"
+   ]
+  },
+  {
+   "id": "steam_stamping_and_grinding_factory",
+   "name": "Stamping works",
+   "fullName": "Steam-powered stamping, coining & Sheffield steam grinding factory",
+   "does": "Steam presses blank, stamp and pierce; steam grinding frees cutlers from the river.",
+   "family": "metal_trades",
+   "era": 1,
+   "kind": "new_building",
+   "building": "hardware_workshop",
+   "art": "hardware_workshop",
+   "inventor": "Matthew Boulton (1788 Soho steam coining/stamping presses) & Sheffield steam grinding hulls (1786)",
+   "inventionYear": 1786,
+   "year": 1788,
+   "place": "Soho Manufactory (Birmingham) & Sheffield",
+   "replaces": [
+    "manual_smithy_and_cutlery_workshop"
+   ],
+   "requires": [
+    "watt_rotative_steam_engine"
+   ],
+   "outputGood": "hardware",
+   "outputUnit": "cwt",
+   "labourHours": 18.0,
+   "labourRange": [
+    12.0,
+    24.0
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": 1500.0,
+   "capitalNote": "Steam-driven Birmingham stamping/button manufactory or multi-trough Sheffield steam grinding hull (~£1,500)",
+   "power": "steam",
+   "horsepower": 20.0,
+   "coalPerUnit": 1.8,
+   "coalUnit": "cwt coal per cwt hardware",
+   "inputs": [
+    {
+     "good": "bar_iron",
+     "qty": 0.88,
+     "unit": "cwt"
+    },
+    {
+     "good": "brass",
+     "qty": 0.24,
+     "unit": "cwt"
+    },
+    {
+     "good": "coal",
+     "qty": 1.8,
+     "unit": "cwt"
+    }
+   ],
+   "methodSource": "Eric Hopkins, Birmingham: The First Manufacturing Town in the World (1989); David Hey, The Fiery Blades of Hallamshire (1991)",
+   "confidence": "low",
+   "diffusion": [
+    {
+     "year": 1835,
+     "metric": "steam power in Birmingham & Sheffield light metal trades",
+     "value": "169 steam engines (2,700 hp) in Birmingham by 1835; >50% of Sheffield grinding troughs steam-driven by 1840s",
+     "source": "Eric Hopkins (1989), Ch. 2; David Hey, The Fiery Blades of Hallamshire (1991)"
+    }
+   ],
+   "notes": "Mechanized blanking, stamping, piercing, and grinding (including Boulton's Soho Mint striking 84 coins/min and Sheffield's multi-tenant steam grinding hulls freeing cutlers from Don/Sheaf seasonal drought).",
+   "sources": [
+    "Eric Hopkins, Birmingham: The First Manufacturing Town in the World, 1760-1840 (1989)",
+    "David Hey, The Fiery Blades of Hallamshire: Sheffield and its Neighbourhood, 1660-1740 (1991)",
+    "Maxine Berg, The Age of Manufactures, 1700-1820 (1994)"
+   ]
+  },
+  {
+   "id": "nasmyth_steam_hammer_forge",
+   "name": "Steam hammer",
+   "fullName": "Nasmyth direct-acting steam hammer forge",
+   "does": "A steam-driven hammer that forges the heaviest shafts and axles in one piece.",
+   "family": "metal_trades",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "iron_forge",
+   "art": "foundry",
+   "inventor": "James Nasmyth (sketched Nov 1839; independently built by François Bourdon at Le Creusot 1841)",
+   "inventionYear": 1839,
+   "year": 1843,
+   "place": "Bridgewater Foundry, Patricroft (Manchester)",
+   "replaces": [
+    "water_steam_rolling_and_slitting_mill",
+    "steam_stamping_and_grinding_factory"
+   ],
+   "requires": [
+    "high_pressure_cornish_and_compound_engine",
+    "wet_puddling_pig_boiling"
+   ],
+   "outputGood": "hardware",
+   "outputUnit": "cwt",
+   "labourHours": 6.0,
+   "labourRange": [
+    4.0,
+    9.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": 3000.0,
+   "capitalNote": "Heavy forge fitted with 30-50 cwt Nasmyth steam hammer, reheating furnaces & jib cranes (~£3,000)",
+   "power": "steam",
+   "horsepower": 40.0,
+   "coalPerUnit": 1.4,
+   "coalUnit": "cwt coal per cwt heavy forgings",
+   "inputs": [
+    {
+     "good": "bar_iron",
+     "qty": 1.06,
+     "unit": "cwt"
+    },
+    {
+     "good": "coal",
+     "qty": 1.4,
+     "unit": "cwt"
+    }
+   ],
+   "methodSource": "A.E. Musson & Eric Robinson, Science and Technology in the Industrial Revolution (MUP, 1969), Ch. XV; James Nasmyth, Autobiography (1883)",
+   "confidence": "medium",
+   "diffusion": [
+    {
+     "year": 1856,
+     "metric": "Nasmyth steam hammers built at Bridgewater Foundry alone",
+     "value": "490",
+     "source": "A.E. Musson & Eric Robinson, Science and Technology in the Industrial Revolution (1969), Ch. XV"
+    }
+   ],
+   "notes": "Solved the heavy-forging bottleneck (originally conceived to forge the 30-inch paddle shaft of Brunel's SS Great Britain); enabled single-piece forging of marine shafts, anchors, locomotive crank axles, and puddled-iron blooms.",
+   "sources": [
+    "A.E. Musson and Eric Robinson, Science and Technology in the Industrial Revolution (MUP, 1969), Ch. XV",
+    "James Nasmyth, James Nasmyth, Engineer: An Autobiography (ed. Samuel Smiles, London: John Murray, 1883)"
+   ]
+  },
+  {
+   "id": "northrop_automatic_loom",
+   "name": "Automatic loom",
+   "fullName": "Automatic (Northrop) loom",
+   "does": "Refills its own shuttle, so one weaver can mind a whole row of looms.",
+   "family": "weaving",
+   "era": 4,
+   "kind": "upgrade",
+   "building": "weaving_shed",
+   "art": "weaving_shed",
+   "inventor": "",
+   "inventionYear": 1894,
+   "year": 1902,
+   "place": "",
+   "replaces": [
+    "lancashire_power_loom"
+   ],
+   "requires": [
+    "electric_motor_drive"
+   ],
+   "outputGood": "cotton_cloth",
+   "outputUnit": "yard",
+   "labourHours": 2.4,
+   "labourRange": [
+    1.714,
+    3.333
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 40.0,
+   "coalPerUnit": 2.4,
+   "coalUnit": "lb coal per 28-yd piece",
+   "inputs": [
+    {
+     "good": "cotton_yarn",
+     "qty": 4.9,
+     "unit": "lb"
+    }
+   ],
+   "methodSource": "Lazonick (1990) Competitive Advantage on the Shop Floor; Sandberg (1974) ch. 4; Bythell [Claude T3b; labour hours = predecessor hours / o…",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "US Northrop 1894-5; British Northrop Loom Co. from 1902. A weaver tends 16-24 automatic looms vs 4-6 Lancashire looms, but cloth quality and yarn needs differ; under 2% of UK looms automatic by 1914 (L). requires is a game simplification: historically powered by line shafting. Diffusion: ~2% of British looms automatic by 1914 vs ~40% in the US (Wikipedia, Northrop Loom; secondary, unverified). British Northrop Loom Co. formed 1904 after Ashton Bros import of 500 looms; first imports 1902. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Lazonick (1990) Competitive Advantage on the Shop Floor",
+    "Sandberg (1974) ch. 4",
+    "Bythell"
+   ]
+  },
+  {
+   "id": "cleveland_furnace_cowper_stoves",
+   "name": "Cowper-stove furnace",
+   "fullName": "Large furnace with regenerative (Cowper) hot-blast stoves",
+   "does": "Tall furnaces whose firebrick stoves recycle waste gas to heat the blast far hotter.",
+   "family": "ironmaking",
+   "era": 3,
+   "kind": "upgrade",
+   "building": "blast_furnace",
+   "art": "blast_furnace",
+   "inventor": "",
+   "inventionYear": 1857,
+   "year": 1860,
+   "place": "",
+   "replaces": [
+    "hot_blast_furnace"
+   ],
+   "requires": [
+    "high_pressure_cornish_and_compound_engine"
+   ],
+   "outputGood": "pig_iron",
+   "outputUnit": "long_ton",
+   "labourHours": 7.0,
+   "labourRange": [
+    4.667,
+    9.333
+   ],
+   "skill": "skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 50.0,
+   "coalPerUnit": 1.9,
+   "coalUnit": "long_ton coal per long_ton pig_iron",
+   "inputs": [
+    {
+     "good": "iron_ore",
+     "qty": 2.8,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 2.5,
+     "unit": "long_ton"
+    },
+    {
+     "good": "limestone",
+     "qty": 0.55,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Birch (1967) Economic History of the British Iron and Steel Industry; Allen (1981) 'Entrepreneurship and technical progress in the northe…",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Cowper patent 1857; Cleveland furnaces grew from ~50 ft to 80-100 ft high in the 1860s-70s. Coke rates fell to ~1.1-1.3 t coke (~1.8-2.0 t coal) per ton pig (L). Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Birch (1967) Economic History of the British Iron and Steel Industry",
+    "Allen (1981) 'Entrepreneurship and technical progress in the northeast coast pig iron industry'"
+   ]
+  },
+  {
+   "id": "siemens_martin_open_hearth",
+   "name": "Open hearth",
+   "fullName": "Siemens-Martin open hearth",
+   "does": "A regenerative gas-fired hearth that makes steel slowly but to a close specification.",
+   "family": "ironmaking",
+   "era": 3,
+   "kind": "new_building",
+   "building": "steelworks",
+   "art": "bessemer_works",
+   "inventor": "",
+   "inventionYear": 1864,
+   "year": 1869,
+   "place": "",
+   "replaces": [
+    "bessemer_converter",
+    "wet_puddling_pig_boiling"
+   ],
+   "requires": [
+    "cleveland_furnace_cowper_stoves"
+   ],
+   "outputGood": "steel",
+   "outputUnit": "long_ton",
+   "labourHours": 7.5,
+   "labourRange": [
+    6.0,
+    10.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 150.0,
+   "coalPerUnit": 1.0,
+   "coalUnit": "long_ton coal (producer gas) per long_ton steel",
+   "inputs": [
+    {
+     "good": "pig_iron",
+     "qty": 1.18,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 0.4,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Birch (1967); Burn (1940) Economic History of Steelmaking [Claude T3b; labour hours = predecessor hours / outputPerWorker (P)]",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Slower than Bessemer per heat but controllable quality and can use scrap; overtook Bessemer in UK output by ~1894 (L). outputPerWorker <1 vs Bessemer is deliberate: the gain is quality/scrap use, not labour. Diffusion: acid Bessemer output peaked 1889 and open hearth overtook it in the early 1890s (King, Historical Metallurgy); UK 1915 steel 8.35m t of which 1.30m t Bessemer. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Birch (1967)",
+    "Burn (1940) Economic History of Steelmaking"
+   ]
+  },
+  {
+   "id": "gilchrist_thomas_basic_process",
+   "name": "Basic process",
+   "fullName": "Basic (Gilchrist-Thomas) lining",
+   "does": "A limestone lining that draws phosphorus out, so common phosphoric ores make good steel.",
+   "family": "ironmaking",
+   "era": 4,
+   "kind": "upgrade",
+   "building": "steelworks",
+   "art": "bessemer_works",
+   "inventor": "",
+   "inventionYear": 1877,
+   "year": 1879,
+   "place": "",
+   "replaces": [
+    "bessemer_converter"
+   ],
+   "requires": [
+    "bessemer_converter"
+   ],
+   "outputGood": "steel",
+   "outputUnit": "long_ton",
+   "labourHours": 6.0,
+   "labourRange": [
+    6.0,
+    6.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 150.0,
+   "coalPerUnit": 0.4,
+   "coalUnit": "long_ton coal per long_ton steel",
+   "inputs": [
+    {
+     "good": "pig_iron",
+     "qty": 1.18,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 0.4,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Birch (1967); Allen (1979) 'International competition in iron and steel, 1850-1913' [Claude T3b; labour hours = predecessor hours / outpu…",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "First commercial blow at Bolckow Vaughan, Middlesbrough, April 1879 (L). Its main effect is on inputs, not labour; diffused faster in Germany than Britain, a key Era 4 competitive pressure. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Birch (1967)",
+    "Allen (1979) 'International competition in iron and steel, 1850-1913'"
+   ]
+  },
+  {
+   "id": "triple_expansion_engine",
+   "name": "Triple expansion",
+   "fullName": "Triple-expansion engine",
+   "does": "Steam used three times over in successive cylinders: much less coal per horsepower.",
+   "family": "power",
+   "era": 3,
+   "kind": "upgrade",
+   "building": "engine_house",
+   "art": "steam_mill",
+   "inventor": "",
+   "inventionYear": 1874,
+   "year": 1881,
+   "place": "",
+   "replaces": [
+    "high_pressure_cornish_and_compound_engine"
+   ],
+   "requires": [],
+   "outputGood": "mechanical_power",
+   "outputUnit": "hp_hour",
+   "labourHours": 1.5,
+   "labourRange": [
+    1.5,
+    1.5
+   ],
+   "skill": "skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 80.0,
+   "coalPerUnit": 150.0,
+   "coalUnit": "lb coal per 100 hp_hour",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.134,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Smith (1938) A Short History of Naval and Marine Engineering; von Tunzelmann (1978) [Claude T3b; labour hours = predecessor hours / outpu…",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "SS Aberdeen 1881 (Kirk). ~1.3-1.7 lb coal per ihp-hr at sea; mill engines similar by 1890s (L). Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Smith (1938) A Short History of Naval and Marine Engineering",
+    "von Tunzelmann (1978)"
+   ]
+  },
+  {
+   "id": "gas_engine",
+   "name": "Gas engine",
+   "fullName": "Gas engine (Otto cycle)",
+   "does": "An engine fired by town gas: no boiler, and economical for small works.",
+   "family": "power",
+   "era": 3,
+   "kind": "new_building",
+   "building": "engine_house",
+   "art": "gasworks",
+   "inventor": "",
+   "inventionYear": 1876,
+   "year": 1877,
+   "place": "",
+   "replaces": [
+    "high_pressure_cornish_and_compound_engine"
+   ],
+   "requires": [],
+   "outputGood": "mechanical_power",
+   "outputUnit": "hp_hour",
+   "labourHours": 1.2,
+   "labourRange": [
+    1.2,
+    1.2
+   ],
+   "skill": "skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 80.0,
+   "coalPerUnit": 120.0,
+   "coalUnit": "lb coal (as town or producer gas) per 100 hp_hour",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.134,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Bryant (1967) 'The development of the internal combustion engine' [Claude T3b; labour hours = predecessor hours / outputPerWorker (P)]",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Crossley Brothers, Manchester, licensed Otto 1876-77. Suited small workshops (Birmingham, Sheffield): gives small firms power without a boiler house. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Bryant (1967) 'The development of the internal combustion engine'"
+   ]
+  },
+  {
+   "id": "steam_turbine",
+   "name": "Steam turbine",
+   "fullName": "Steam turbine (Parsons)",
+   "does": "Steam spins a bladed rotor directly: smooth, fast power for dynamos and ships.",
+   "family": "power",
+   "era": 4,
+   "kind": "new_building",
+   "building": "engine_house",
+   "art": "steam_mill",
+   "inventor": "",
+   "inventionYear": 1884,
+   "year": 1890,
+   "place": "",
+   "replaces": [
+    "triple_expansion_engine"
+   ],
+   "requires": [],
+   "outputGood": "mechanical_power",
+   "outputUnit": "hp_hour",
+   "labourHours": 1.0,
+   "labourRange": [
+    1.0,
+    1.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 80.0,
+   "coalPerUnit": 130.0,
+   "coalUnit": "lb coal per 100 hp_hour (central station)",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.134,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Hannah (1979) Electricity before Nationalisation; Parsons [Claude T3b; labour hours = predecessor hours / outputPerWorker (P)]",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Patent 1884; Forth Banks station Newcastle 1890; Turbinia 1897. Feeds the electricity good, not a single building. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Hannah (1979) Electricity before Nationalisation",
+    "Parsons"
+   ]
+  },
+  {
+   "id": "electric_motor_drive",
+   "name": "Electric drive",
+   "fullName": "Electric motor drive (purchased power)",
+   "does": "Machines driven by their own motors on bought current, not by shafts from one engine.",
+   "family": "power",
+   "era": 4,
+   "kind": "upgrade",
+   "building": "engine_house",
+   "art": "steam_mill",
+   "inventor": "",
+   "inventionYear": 1888,
+   "year": 1900,
+   "place": "",
+   "replaces": [
+    "triple_expansion_engine",
+    "gas_engine"
+   ],
+   "requires": [
+    "central_power_station"
+   ],
+   "outputGood": "mechanical_power",
+   "outputUnit": "hp_hour",
+   "labourHours": 1.304,
+   "labourRange": [
+    1.154,
+    1.429
+   ],
+   "skill": "skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 80.0,
+   "coalPerUnit": null,
+   "coalUnit": "coal replaced by purchased electricity",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.134,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Devine (1983) 'From shafts to wires', J. Econ. Hist.; Hannah (1979) [Claude T3b; labour hours = predecessor hours / outputPerWorker (L)]",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Gains come from unit drive and plant layout, not the motor itself (Devine). ~25% of UK manufacturing power electric by 1912 (L, contested). Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Devine (1983) 'From shafts to wires', J. Econ. Hist.",
+    "Hannah (1979)"
+   ]
+  },
+  {
+   "id": "guibal_fan_ventilation",
+   "name": "Fan ventilation",
+   "fullName": "Mechanical fan ventilation",
+   "does": "A great engine-driven fan draws air through the workings in place of a furnace.",
+   "family": "mining",
+   "era": 3,
+   "kind": "upgrade",
+   "building": "coal_pit",
+   "art": "colliery",
+   "inventor": "",
+   "inventionYear": 1858,
+   "year": 1862,
+   "place": "",
+   "replaces": [
+    "deep_shaft_cage_and_safety_lamp_colliery"
+   ],
+   "requires": [],
+   "outputGood": "coal",
+   "outputUnit": "long_ton",
+   "labourHours": 7.727,
+   "labourRange": [
+    7.727,
+    7.727
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 100.0,
+   "coalPerUnit": 0.06,
+   "coalUnit": "long_ton coal burned per long_ton raised",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.06,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Church (1986) History of the British Coal Industry vol. 3 [Claude T3b; labour hours = predecessor hours / outputPerWorker (P)]",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Replaces furnace ventilation; enables deeper, gassier seams. Its main game effect is access to deep seams and fewer disasters. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Church (1986) History of the British Coal Industry vol. 3"
+   ]
+  },
+  {
+   "id": "coal_cutting_machine",
+   "name": "Coal cutter",
+   "fullName": "Mechanical coal cutter and conveyor",
+   "does": "Machines undercut the seam and carry coal away, saving the hewer's labour.",
+   "family": "mining",
+   "era": 4,
+   "kind": "upgrade",
+   "building": "coal_pit",
+   "art": "colliery",
+   "inventor": "",
+   "inventionYear": 1863,
+   "year": 1895,
+   "place": "",
+   "replaces": [
+    "guibal_fan_ventilation"
+   ],
+   "requires": [
+    "electric_motor_drive"
+   ],
+   "outputGood": "coal",
+   "outputUnit": "long_ton",
+   "labourHours": 5.944,
+   "labourRange": [
+    4.829,
+    7.025
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 100.0,
+   "coalPerUnit": 0.05,
+   "coalUnit": "long_ton coal burned per long_ton raised",
+   "inputs": [
+    {
+     "good": "coal",
+     "qty": 0.06,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Church (1986); Greasley (1982) 'The diffusion of machine cutting in the British coal industry', EEH [Claude T3b; labour hours = predecess…",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "~8% of UK output machine-cut in 1913 vs ~50% in the US (L). UK output per man-year fell from ~1880s as seams deepened (diminishing returns, not technical regress) - Engine should model depletion separately. VERIFIED: 8% of GB output machine-cut in 1913 (Secretary for Mines, HC Deb 13 Dec 1933 vol 284 cc380-1W); by coalfield 1913 from ~1% South Wales to 21.7% Scotland (HC Deb 1930 written answers). Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Church (1986)",
+    "Greasley (1982) 'The diffusion of machine cutting in the British coal industry', EEH"
+   ]
+  },
+  {
+   "id": "screw_making_machinery",
+   "name": "Screw machinery",
+   "fullName": "Automatic screw-making machinery",
+   "does": "Automatic lathes turn and thread screws by the gross without a skilled hand.",
+   "family": "metal_trades",
+   "era": 3,
+   "kind": "upgrade",
+   "building": "hardware_workshop",
+   "art": "hardware_workshop",
+   "inventor": "",
+   "inventionYear": 1849,
+   "year": 1854,
+   "place": "",
+   "replaces": [
+    "steam_stamping_and_grinding_factory"
+   ],
+   "requires": [],
+   "outputGood": "hardware",
+   "outputUnit": "cwt",
+   "labourHours": 6.0,
+   "labourRange": [
+    3.6,
+    9.0
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 20.0,
+   "coalPerUnit": 1.6,
+   "coalUnit": "cwt coal per cwt hardware",
+   "inputs": [
+    {
+     "good": "bar_iron",
+     "qty": 0.88,
+     "unit": "cwt"
+    },
+    {
+     "good": "brass",
+     "qty": 0.24,
+     "unit": "cwt"
+    },
+    {
+     "good": "coal",
+     "qty": 1.8,
+     "unit": "cwt"
+    }
+   ],
+   "methodSource": "Allen (1929) The Industrial Development of Birmingham and the Black Country [Claude T3b; labour hours = predecessor hours / outputPerWork…",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Nettlefold & Chamberlain bought the US Sloan patents 1854; near-monopoly of British screws by 1870s. A model of Era 3 capital-intensive consolidation of a craft trade. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Allen (1929) The Industrial Development of Birmingham and the Black Country"
+   ]
+  },
+  {
+   "id": "electroplating",
+   "name": "Electroplating",
+   "fullName": "Electroplating",
+   "does": "Deposits silver on base metal by electric current: cheap plate for the many.",
+   "family": "metal_trades",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "cutlery_workshop",
+   "art": "cutlers_workshop",
+   "inventor": "",
+   "inventionYear": 1840,
+   "year": 1840,
+   "place": "",
+   "replaces": [
+    "steam_stamping_and_grinding_factory"
+   ],
+   "requires": [],
+   "outputGood": "hardware",
+   "outputUnit": "cwt",
+   "labourHours": 12.0,
+   "labourRange": [
+    12.0,
+    12.0
+   ],
+   "skill": "semi_skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 20.0,
+   "coalPerUnit": 1.8,
+   "coalUnit": "cwt coal per cwt goods",
+   "inputs": [
+    {
+     "good": "bar_iron",
+     "qty": 0.88,
+     "unit": "cwt"
+    },
+    {
+     "good": "brass",
+     "qty": 0.24,
+     "unit": "cwt"
+    },
+    {
+     "good": "coal",
+     "qty": 1.8,
+     "unit": "cwt"
+    }
+   ],
+   "methodSource": "Elkington patents 1840; Hey (1991) The Fiery Blades of Hallamshire [Claude T3b; labour hours = predecessor hours / outputPerWorker (P)]",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Killed Sheffield plate (fused) in the 1840s. Raises value of output more than volume: better modelled as a higher-price good (EPNS). Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Elkington patents 1840",
+    "Hey (1991) The Fiery Blades of Hallamshire"
+   ]
+  },
+  {
+   "id": "interchangeable_parts_machine_shop",
+   "name": "Machine shop",
+   "fullName": "American system: interchangeable-parts machine shop",
+   "does": "Jigs, gauges and machine tools make identical parts that fit without filing.",
+   "family": "metal_trades",
+   "era": 3,
+   "kind": "new_building",
+   "building": "engineering_works",
+   "art": "railway_works",
+   "inventor": "",
+   "inventionYear": 1850,
+   "year": 1855,
+   "place": "",
+   "replaces": [
+    "nasmyth_steam_hammer_forge"
+   ],
+   "requires": [
+    "screw_making_machinery"
+   ],
+   "outputGood": "hardware",
+   "outputUnit": "cwt",
+   "labourHours": 2.4,
+   "labourRange": [
+    1.5,
+    4.0
+   ],
+   "skill": "skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 40.0,
+   "coalPerUnit": 1.2,
+   "coalUnit": "cwt coal per cwt machined goods",
+   "inputs": [
+    {
+     "good": "bar_iron",
+     "qty": 1.06,
+     "unit": "cwt"
+    },
+    {
+     "good": "coal",
+     "qty": 1.4,
+     "unit": "cwt"
+    }
+   ],
+   "methodSource": "Rosenberg (1969) The American System of Manufactures; Hounshell (1984) [Claude T3b; labour hours = predecessor hours / outputPerWorker (P)]",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "RSAF Enfield 1855 with US machinery; BSA 1861; sewing machines and bicycles (Coventry) 1870s-90s, which leads to motor cars. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Rosenberg (1969) The American System of Manufactures",
+    "Hounshell (1984)"
+   ]
+  },
+  {
+   "id": "stainless_steel",
+   "name": "Stainless steel",
+   "fullName": "Stainless steel",
+   "does": "Chromium steel that does not rust; new at the very end of the period.",
+   "family": "ironmaking",
+   "era": 4,
+   "kind": "upgrade",
+   "building": "steelworks",
+   "art": "foundry",
+   "inventor": "",
+   "inventionYear": 1913,
+   "year": 1914,
+   "place": "",
+   "replaces": [
+    "siemens_martin_open_hearth"
+   ],
+   "requires": [
+    "electric_arc_furnace_pointer"
+   ],
+   "outputGood": "steel",
+   "outputUnit": "long_ton",
+   "labourHours": 7.5,
+   "labourRange": [
+    7.5,
+    7.5
+   ],
+   "skill": "skilled",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "steam",
+   "horsepower": 150.0,
+   "coalPerUnit": null,
+   "coalUnit": "n/a",
+   "inputs": [
+    {
+     "good": "pig_iron",
+     "qty": 1.18,
+     "unit": "long_ton"
+    },
+    {
+     "good": "coal",
+     "qty": 0.4,
+     "unit": "long_ton"
+    }
+   ],
+   "methodSource": "Brearley, Sheffield 1913 [Claude T3b; labour hours = predecessor hours / outputPerWorker (P)]",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Brearley, Sheffield 1913"
+   ]
+  },
+  {
+   "id": "canal_navigation",
+   "name": "Canal",
+   "fullName": "Canal (dead-water navigation)",
+   "does": "Still-water navigation: a horse draws many tons, and bulk carriage costs fall steeply.",
+   "family": "transport",
+   "era": 1,
+   "kind": "new_building",
+   "building": "network_transport",
+   "art": "warehouse",
+   "inventor": "",
+   "inventionYear": 1759,
+   "year": 1761,
+   "place": "",
+   "replaces": [
+    "turnpike_road_wagon"
+   ],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "medium",
+   "diffusion": [],
+   "notes": "Bridgewater Canal 1761. Built by private Act (status/Acts mechanics). Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "see docs/research/transport-credit-starter.md and Gemini T9 uk_freight_rates_by_mode_1770_1914"
+   ]
+  },
+  {
+   "id": "turnpike_road_wagon",
+   "name": "Turnpike & wagon",
+   "fullName": "Turnpike road and broad-wheeled wagon",
+   "does": "Trust-kept toll roads carrying broad-wheeled wagons and packhorses.",
+   "family": "transport",
+   "era": 1,
+   "kind": "new_building",
+   "building": "network_transport",
+   "art": "warehouse",
+   "inventor": "",
+   "inventionYear": 1663,
+   "year": 1706,
+   "place": "",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "medium",
+   "diffusion": [],
+   "notes": "Base mode in 1770. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Bogart (2005)",
+    "Gerhold (1996)"
+   ]
+  },
+  {
+   "id": "steam_railway",
+   "name": "Railway",
+   "fullName": "Steam railway",
+   "does": "Locomotives on iron rails: fast, all-weather carriage for goods and people.",
+   "family": "transport",
+   "era": 2,
+   "kind": "new_building",
+   "building": "network_transport",
+   "art": "railway_station",
+   "inventor": "",
+   "inventionYear": 1804,
+   "year": 1830,
+   "place": "",
+   "replaces": [
+    "canal_navigation",
+    "turnpike_road_wagon"
+   ],
+   "requires": [
+    "high_pressure_cornish_and_compound_engine"
+   ],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "medium",
+   "diffusion": [],
+   "notes": "Liverpool & Manchester 1830. Main gain for goods is speed and reliability, not rate (Hawke social savings ~4-11% of GDP for passengers+freight, contested). Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Hawke (1970)",
+    "Leunig (2006) 'Time is money'"
+   ]
+  },
+  {
+   "id": "iron_screw_steamship",
+   "name": "Screw steamer",
+   "fullName": "Iron screw steamship",
+   "does": "An iron hull driven by a screw: larger, steadier ships on regular sailings.",
+   "family": "transport",
+   "era": 2,
+   "kind": "new_building",
+   "building": "network_transport",
+   "art": "shipyard",
+   "inventor": "",
+   "inventionYear": 1838,
+   "year": 1845,
+   "place": "",
+   "replaces": [
+    "sailing_ship_pointer"
+   ],
+   "requires": [
+    "high_pressure_cornish_and_compound_engine"
+   ],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "SS Great Britain 1845. Sail kept bulk long-haul trades until the compound engine and Suez. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Harley (1988) 'Ocean freight rates and productivity'",
+    "Gemini T9 voyage series"
+   ]
+  },
+  {
+   "id": "compound_steamship",
+   "name": "Compound steamer",
+   "fullName": "Compound-engine steamship",
+   "does": "Compound engines burn so little coal that steam beats sail on the long ocean routes.",
+   "family": "transport",
+   "era": 3,
+   "kind": "upgrade",
+   "building": "network_transport",
+   "art": "shipyard",
+   "inventor": "",
+   "inventionYear": 1854,
+   "year": 1866,
+   "place": "",
+   "replaces": [
+    "iron_screw_steamship"
+   ],
+   "requires": [
+    "triple_expansion_engine"
+   ],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Made steam competitive to China via Suez (1869). requires is simplified: compound predates triple expansion historically; Engine may drop it. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Harley (1988)",
+    "Holt's Agamemnon 1866"
+   ]
+  },
+  {
+   "id": "electric_telegraph",
+   "name": "Telegraph",
+   "fullName": "Electric telegraph",
+   "does": "News and prices along the wire in minutes rather than days.",
+   "family": "communications",
+   "era": 2,
+   "kind": "new_building",
+   "building": "network_communications",
+   "art": "telegraph_office",
+   "inventor": "",
+   "inventionYear": 1837,
+   "year": 1839,
+   "place": "",
+   "replaces": [
+    "mail_coach_post_pointer"
+   ],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "medium",
+   "diffusion": [],
+   "notes": "Cooke-Wheatstone on the GWR 1839; Dover-Calais cable 1851; Atlantic cable 1866 (durable). Steinwender: the 1866 cable cut the NY-Liverpool cotton price gap by about a third. Key for the game's information-as-asset mechanic. Steinwender (AER 2018, 108(3)): mean NY-Liverpool cotton price gap fell from 2.56 to 1.65 d/lb after July 1866 (as reported by Richmond Fed Econ Focus 2018Q2); efficiency gain ~8% of export value. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Kieve (1973) The Electric Telegraph",
+    "Steinwender (2018) 'Real effects of information frictions', AER"
+   ]
+  },
+  {
+   "id": "telephone",
+   "name": "Telephone",
+   "fullName": "Telephone exchange",
+   "does": "Speech over the wire, through exchanges in the great towns.",
+   "family": "communications",
+   "era": 4,
+   "kind": "new_building",
+   "building": "network_communications",
+   "art": "telegraph_office",
+   "inventor": "",
+   "inventionYear": 1876,
+   "year": 1879,
+   "place": "",
+   "replaces": [
+    "electric_telegraph"
+   ],
+   "requires": [
+    "central_power_station"
+   ],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "First London exchange 1879. Cem's end-game frontier tech. requires is a simplification. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Perry (1977) 'The British Post Office and the telephone'"
+   ]
+  },
+  {
+   "id": "central_power_station",
+   "name": "Power station",
+   "fullName": "Central electricity generating station",
+   "does": "One central station sells electricity to many users along its mains.",
+   "family": "electrical",
+   "era": 4,
+   "kind": "new_building",
+   "building": "power_station",
+   "art": "gasworks",
+   "inventor": "",
+   "inventionYear": 1881,
+   "year": 1882,
+   "place": "",
+   "replaces": [],
+   "requires": [
+    "steam_turbine"
+   ],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Godalming 1881; Holborn Viaduct 1882; Deptford 1889. London's fragmented supply (Electric Lighting Act 1882) is an Acts hook. US average was ~7 lb/kWh in 1899 (USBM Minerals Yearbook 1940 review); UK stations burned 4.9m t coal in 1913 (HC Deb 18 Dec 1934). UK per-kWh series still to source. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Hannah (1979)",
+    "Hughes (1983) Networks of Power"
+   ]
+  },
+  {
+   "id": "leblanc_soda",
+   "name": "Leblanc soda",
+   "fullName": "Leblanc soda process",
+   "does": "Makes soda from salt, sulphuric acid and coal for soap, glass and textiles; foul by-products.",
+   "family": "chemicals",
+   "era": 2,
+   "kind": "new_building",
+   "building": "alkali_works",
+   "art": "chemical_works",
+   "inventor": "",
+   "inventionYear": 1791,
+   "year": 1823,
+   "place": "",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Muspratt, Liverpool 1823 after salt duty repeal (1823). Supplies glass, soap and textile bleaching. Alkali Act 1863 (pollution) is an Acts hook. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Hardie (1950) A History of the Chemical Industry in Widnes",
+    "Musson"
+   ]
+  },
+  {
+   "id": "bleaching_powder",
+   "name": "Bleaching powder",
+   "fullName": "Chlorine bleaching powder",
+   "does": "Chlorine bound in lime bleaches cloth in days instead of months on the grass.",
+   "family": "chemicals",
+   "era": 1,
+   "kind": "new_building",
+   "building": "alkali_works",
+   "art": "chemical_works",
+   "inventor": "",
+   "inventionYear": 1799,
+   "year": 1799,
+   "place": "",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "medium",
+   "diffusion": [],
+   "notes": "Tennant, St Rollox, Glasgow 1799. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Clow & Clow (1952) The Chemical Revolution"
+   ]
+  },
+  {
+   "id": "solvay_ammonia_soda",
+   "name": "Solvay soda",
+   "fullName": "Solvay ammonia-soda process",
+   "does": "Makes soda with ammonia, more cheaply and cleanly than the Leblanc works.",
+   "family": "chemicals",
+   "era": 3,
+   "kind": "upgrade",
+   "building": "alkali_works",
+   "art": "chemical_works",
+   "inventor": "",
+   "inventionYear": 1861,
+   "year": 1874,
+   "place": "",
+   "replaces": [
+    "leblanc_soda"
+   ],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Cheaper and cleaner; Leblanc producers merged defensively into United Alkali 1890, a cartel hook. 1880s cost estimates put Leblanc soda ash ~70% dearer than Solvay (ACS Chemical Chronicles); Solvay plants cost more to build. United Alkali formed 1 Nov 1890 from 48 Leblanc firms. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Lischka",
+    "Brunner Mond, Winnington 1874"
+   ]
+  },
+  {
+   "id": "synthetic_dyes",
+   "name": "Coal-tar dyes",
+   "fullName": "Coal-tar synthetic dyes",
+   "does": "Bright dyes made from coal tar instead of plants and insects.",
+   "family": "chemicals",
+   "era": 3,
+   "kind": "new_building",
+   "building": "dye_works",
+   "art": "chemical_works",
+   "inventor": "",
+   "inventionYear": 1856,
+   "year": 1857,
+   "place": "",
+   "replaces": [],
+   "requires": [
+    "leblanc_soda"
+   ],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Perkin's mauveine 1856, Greenford works 1857. Britain lost the industry to Germany by 1880s: a showcase of Era 3-4 know-how (research labs) mattering. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Murmann (2003) Knowledge and Competitive Advantage"
+   ]
+  },
+  {
+   "id": "superphosphate_fertiliser",
+   "name": "Superphosphate",
+   "fullName": "Superphosphate fertiliser",
+   "does": "Bones or rock treated with acid: a manufactured fertiliser that lifts yields.",
+   "family": "farming",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "farm",
+   "art": "farm",
+   "inventor": "",
+   "inventionYear": 1842,
+   "year": 1843,
+   "place": "",
+   "replaces": [
+    "norfolk_four_course"
+   ],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Part of 'high farming' with imported guano and oilcake. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Lawes patent 1842, Deptford works 1843",
+    "Thompson (1968) 'The second agricultural revolution'"
+   ]
+  },
+  {
+   "id": "norfolk_four_course",
+   "name": "Four-course rotation",
+   "fullName": "Four-course rotation (turnips, clover)",
+   "does": "Turnips and clover in rotation with grain, feeding stock and the soil.",
+   "family": "farming",
+   "era": 1,
+   "kind": "upgrade",
+   "building": "farm",
+   "art": "farm",
+   "inventor": "",
+   "inventionYear": 1700,
+   "year": 1730,
+   "place": "",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "medium",
+   "diffusion": [],
+   "notes": "Base farming method in 1770 (game's farm_grain recipe). Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Overton (1996) Agricultural Revolution in England"
+   ]
+  },
+  {
+   "id": "threshing_machine",
+   "name": "Threshing machine",
+   "fullName": "Threshing machine",
+   "does": "Beats grain from the straw by horse or steam power instead of the flail.",
+   "family": "farming",
+   "era": 1,
+   "kind": "upgrade",
+   "building": "farm",
+   "art": "farm",
+   "inventor": "",
+   "inventionYear": 1786,
+   "year": 1790,
+   "place": "",
+   "replaces": [
+    "norfolk_four_course"
+   ],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Meikle 1786. Displaced winter threshing labour; a target of the Swing riots 1830 (grievance hook in status-mechanic.md). Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Macdonald (1975) 'The progress of the early threshing machine', AgHR"
+   ]
+  },
+  {
+   "id": "tile_drainage",
+   "name": "Tile drainage",
+   "fullName": "Tile under-drainage",
+   "does": "Clay pipes laid under heavy land carry off water and open it to better crops.",
+   "family": "farming",
+   "era": 2,
+   "kind": "upgrade",
+   "building": "farm",
+   "art": "farm",
+   "inventor": "",
+   "inventionYear": 1823,
+   "year": 1840,
+   "place": "",
+   "replaces": [
+    "norfolk_four_course"
+   ],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Smith of Deanston; Public Money Drainage Act 1846 offered state loans (an Acts and credit hook). Payoff on heavy clay only. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Phillips (1989) The Underdraining of Farmland in England"
+   ]
+  },
+  {
+   "id": "mechanical_reaper",
+   "name": "Reaper",
+   "fullName": "Mechanical reaper",
+   "does": "A horse-drawn machine cuts the harvest that gangs once cut by hand.",
+   "family": "farming",
+   "era": 3,
+   "kind": "upgrade",
+   "building": "farm",
+   "art": "farm",
+   "inventor": "",
+   "inventionYear": 1831,
+   "year": 1855,
+   "place": "",
+   "replaces": [
+    "threshing_machine"
+   ],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "McCormick and Hussey reapers shown 1851; British adoption slow until harvest wages rose in the 1860s-70s. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Collins (1969) 'Labour supply and demand in European agriculture'"
+   ]
+  },
+  {
+   "id": "internal_combustion_engine",
+   "name": "Petrol engine",
+   "fullName": "Petrol internal-combustion engine",
+   "does": "A light, fast engine burning petrol: the motor car and the motor lorry.",
+   "family": "motor",
+   "era": 4,
+   "kind": "new_building",
+   "building": "engineering_works",
+   "art": "railway_works",
+   "inventor": "",
+   "inventionYear": 1885,
+   "year": 1896,
+   "place": "",
+   "replaces": [
+    "gas_engine"
+   ],
+   "requires": [
+    "oil_refining_pointer",
+    "interchangeable_parts_machine_shop"
+   ],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "medium",
+   "diffusion": [],
+   "notes": "Daimler (Coventry) 1896. The deepest supply chain in the game: steel + rubber + oil + precision engineering. Cem's end-game frontier. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Saul (1962) 'The motor industry in Britain to 1914', Business History"
+   ]
+  },
+  {
+   "id": "pneumatic_tyre",
+   "name": "Pneumatic tyre",
+   "fullName": "Pneumatic tyre",
+   "does": "An air-filled rubber tyre: a smoother ride for bicycles, then motor cars.",
+   "family": "motor",
+   "era": 4,
+   "kind": "new_building",
+   "building": "rubber_works",
+   "art": "chemical_works",
+   "inventor": "",
+   "inventionYear": 1888,
+   "year": 1889,
+   "place": "",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "medium",
+   "diffusion": [],
+   "notes": "First for bicycles (Coventry bicycle boom), then motor cars. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Du Cros",
+    "Dunlop patent 1888"
+   ]
+  },
+  {
+   "id": "sailing_ship_pointer",
+   "name": "Sailing ship",
+   "fullName": "Ocean sailing ship (wooden, then iron clipper)",
+   "does": "Wooden, later iron, ocean sailing ships on the long trades.",
+   "family": "transport",
+   "era": 1,
+   "kind": "new_building",
+   "building": "network_transport",
+   "art": "dock",
+   "inventor": "",
+   "inventionYear": 1600,
+   "year": 1770,
+   "place": "",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "medium",
+   "diffusion": [],
+   "notes": "Base international carrier in 1770. Sail kept bulk long-haul routes into the 1880s. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Harley (1988) JEH 48(4)",
+    "Gemini T9 voyage series"
+   ]
+  },
+  {
+   "id": "mail_coach_post_pointer",
+   "name": "Mail coach",
+   "fullName": "Mail coach and post",
+   "does": "Fast scheduled coaches carry the post, and with it prices and news.",
+   "family": "communications",
+   "era": 1,
+   "kind": "new_building",
+   "building": "network_communications",
+   "art": "counting_house",
+   "inventor": "",
+   "inventionYear": 1784,
+   "year": 1784,
+   "place": "",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "medium",
+   "diffusion": [],
+   "notes": "Base information channel; the overland letter lag sets pre-telegraph price-information delays. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Palmer's mail coach, Bristol-London 2 Aug 1784",
+    "Penny Post 1840"
+   ]
+  },
+  {
+   "id": "oil_refining_pointer",
+   "name": "Oil refining",
+   "fullName": "Petroleum refining (imported crude)",
+   "does": "Distils imported crude into lamp oil, lubricants and later motor spirit.",
+   "family": "chemicals",
+   "era": 4,
+   "kind": "new_building",
+   "building": "oil_refinery",
+   "art": "chemical_works",
+   "inventor": "",
+   "inventionYear": 1859,
+   "year": 1890,
+   "place": "",
+   "replaces": [],
+   "requires": [],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Needed by the petrol engine; an import/empire input (US, Russia, Persia). Dates placeholder. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "James Young's paraffin works 1851",
+    "Anglo-Persian Oil Co 1909"
+   ]
+  },
+  {
+   "id": "electric_arc_furnace_pointer",
+   "name": "Electric furnace",
+   "fullName": "Electric arc steel furnace",
+   "does": "Melts steel by electric arc for the finest alloy grades.",
+   "family": "ironmaking",
+   "era": 4,
+   "kind": "upgrade",
+   "building": "steelworks",
+   "art": "foundry",
+   "inventor": "",
+   "inventionYear": 1900,
+   "year": 1910,
+   "place": "",
+   "replaces": [
+    "crucible_cast_steel"
+   ],
+   "requires": [
+    "central_power_station"
+   ],
+   "outputGood": "",
+   "outputUnit": "unit",
+   "labourHours": null,
+   "labourRange": null,
+   "skill": "",
+   "capitalPounds": null,
+   "capitalNote": "",
+   "power": "",
+   "horsepower": null,
+   "coalPerUnit": null,
+   "coalUnit": "",
+   "inputs": [],
+   "methodSource": "",
+   "confidence": "low",
+   "diffusion": [],
+   "notes": "Enables stainless steel (1913). Literature recall unless marked VERIFIED; values tagged (P) are placeholders.",
+   "sources": [
+    "Héroult 1900",
+    "first British arc furnace commonly dated c.1910 at Sheffield (L)"
+   ]
+  }
+ ]
+}

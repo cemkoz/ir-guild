@@ -76,6 +76,7 @@ public static class Ui
             // ShowNever (Auto, not Disabled): the content's width must not propagate up, or the side panel and the
             // map/panel split resize every time a number on screen gets wider.
             HorizontalScrollMode = ScrollContainer.ScrollMode.Auto };
+        content.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; // fill the panel; still scrolls if wider
         s.AddChild(content);
         return s;
     }

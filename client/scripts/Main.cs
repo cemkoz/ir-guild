@@ -31,8 +31,10 @@ public partial class Main : Control
     private TabContainer _tabs = null!;
     private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!;
     private RichTextLabel _log = null!;
+    private Button _logToggle = null!;
+    private string _latestEvent = "";
     private Label _netStatus = null!;
-    private Label _date = null!, _cash = null!, _worth = null!, _profit = null!;
+    private Label _date = null!, _cash = null!, _profit = null!, _house = null!;
     private readonly List<Button> _speedButtons = new();
     private Control? _overlay;
     private RouteDialog _routeDialog = null!;
@@ -44,6 +46,8 @@ public partial class Main : Control
     public override void _Ready()
     {
         Theme = UiTheme.Build();
+        GetWindow().SizeChanged += ApplyUiScale;
+        ApplyUiScale();
         var bg = new ColorRect { Color = UiTheme.Background };
         bg.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(bg);
@@ -179,9 +183,18 @@ public partial class Main : Control
         _cityView.PlotClicked += OnPlotClicked;
         stack.AddChild(_cityView);
         left.AddChild(stack);
-        var logPanel = new PanelContainer { CustomMinimumSize = new Vector2(0, 96) }; // four lines: the map gets the room
-        _log = new RichTextLabel { BbcodeEnabled = true, ScrollFollowing = false, SizeFlagsVertical = SizeFlags.ExpandFill };
-        logPanel.AddChild(_log);
+        // Ledger drawer: one line (latest entry) until clicked; then the last fourteen entries.
+        var logPanel = new PanelContainer();
+        var logBox = new VBoxContainer();
+        logBox.AddThemeConstantOverride("separation", 2);
+        _logToggle = Ui.Button("", ToggleLedger, "Show or hide the ledger of recent events");
+        _logToggle.Flat = true;
+        _logToggle.Alignment = HorizontalAlignment.Left;
+        _logToggle.ClipText = true;
+        logBox.AddChild(_logToggle);
+        _log = new RichTextLabel { BbcodeEnabled = true, ScrollFollowing = false, CustomMinimumSize = new Vector2(0, 200), Visible = false };
+        logBox.AddChild(_log);
+        logPanel.AddChild(logBox);
         left.AddChild(logPanel);
         split.AddChild(left);
 
@@ -226,31 +239,86 @@ public partial class Main : Control
         _date.CustomMinimumSize = new Vector2(175, 0);
         row.AddChild(_date);
         // Fixed widths so the bar doesn't shuffle as figures change.
-        _cash = Ui.Label("", 16);
-        _cash.CustomMinimumSize = new Vector2(150, 0);
-        _worth = Ui.Label("", 16);
-        _worth.CustomMinimumSize = new Vector2(185, 0);
-        _profit = Ui.Label("", 16);
-        _profit.CustomMinimumSize = new Vector2(195, 0);
+        // House · one Treasury figure (hover for the breakdown) · segmented speed · step menu.
+        _house = Ui.Label("", 16, UiTheme.InkSoft);
+        _house.CustomMinimumSize = new Vector2(200, 0);
+        _house.ClipText = true;
+        row.AddChild(_house);
+        _cash = Ui.Label("", 18);
+        _cash.CustomMinimumSize = new Vector2(190, 0);
+        _cash.MouseFilter = MouseFilterEnum.Stop;
         row.AddChild(_cash);
-        row.AddChild(_worth);
+        _profit = Ui.Label("", 15);
+        _profit.CustomMinimumSize = new Vector2(150, 0);
+        _profit.MouseFilter = MouseFilterEnum.Stop;
         row.AddChild(_profit);
         row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-        string[] labels = { "❚❚ Pause", "▶ Slow", "▶▶ Normal", "▶▶▶ Fast" };
+        var seg = new HBoxContainer();
+        seg.AddThemeConstantOverride("separation", 0);
+        string[] labels = { "❚❚", "▶", "▶▶", "▶▶▶" };
+        string[] tips = { "Pause (Space)", "Slow", "Normal", "Fast" };
         for (int i = 0; i < labels.Length; i++)
         {
             int idx = i;
-            var b = Ui.Button(labels[i], () => SetSpeed(idx), i == 0 ? "Pause (Space)" : $"{Speeds[i]} days per second");
+            var b = Ui.Button(labels[i], () => SetSpeed(idx), i == 0 ? tips[0] : $"{tips[i]}: {Speeds[i]} days per second");
             b.ToggleMode = true;
+            b.CustomMinimumSize = new Vector2(52, 0);
             _speedButtons.Add(b);
-            row.AddChild(b);
+            seg.AddChild(b);
         }
+        row.AddChild(seg);
         _netStatus = Ui.Label("", 14);
         row.AddChild(_netStatus);
-        row.AddChild(Ui.Button("Next week ›", () => { _game!.AdvanceDays(7); if (_game.GameOver) ShowGameOver(); }, "Advance one week"));
-        row.AddChild(Ui.Button("Next month »", () => { _game!.AdvanceMonth(); if (_game.GameOver) ShowGameOver(); }, "Advance to the start of next month, when prices are posted and accounts close"));
+        var step = new MenuButton { Text = "Step ▾", Flat = false, TooltipText = "Advance the clock by hand" };
+        step.AddThemeFontSizeOverride("font_size", 16);
+        var pop = step.GetPopup();
+        pop.AddThemeFontSizeOverride("font_size", 16);
+        pop.AddItem("Next week", 0);
+        pop.AddItem("Next month (prices posted, accounts close)", 1);
+        pop.IdPressed += id =>
+        {
+            if (id == 0) _game!.AdvanceDays(7); else _game!.AdvanceMonth();
+            if (_game.GameOver) ShowGameOver();
+        };
+        row.AddChild(step);
+        row.AddChild(Ui.Button("☰", ShowPauseSheet, "Menu (Esc)"));
         bar.AddChild(row);
         return bar;
+    }
+
+    // ── Resolution: a bigger window shows more (native pixels, crisp text), not the same layout blown up.
+    // UI scale = the screen's DPI scale × the player's zoom (Ctrl +/−/0), shrunk only if the window is
+    // too small for the 1280×720 minimum layout. F11 toggles full screen.
+    private float _uiZoom = 1f;
+
+    private void ApplyUiScale()
+    {
+        var win = GetWindow();
+        var size = win.Size;
+        if (size.X <= 0 || size.Y <= 0) return;
+        float dpi = Mathf.Clamp(DisplayServer.ScreenGetDpi(win.CurrentScreen) / 96f, 1f, 3f);
+        float f = dpi * _uiZoom;
+        f = Mathf.Min(f, Mathf.Min(size.X / 1280f, size.Y / 720f));
+        f = Mathf.Max(f, 0.5f);
+        win.ContentScaleSize = new Vector2I(Mathf.RoundToInt(size.X / f), Mathf.RoundToInt(size.Y / f));
+    }
+
+    public override void _Input(InputEvent e)
+    {
+        if (e is not InputEventKey { Pressed: true, Echo: false } k) return;
+        if (k.Keycode == Key.F11)
+        {
+            var win = GetWindow();
+            win.Mode = win.Mode == Window.ModeEnum.Fullscreen ? Window.ModeEnum.Windowed : Window.ModeEnum.Fullscreen;
+            GetViewport().SetInputAsHandled();
+        }
+        else if (k.CtrlPressed && k.Keycode is Key.Equal or Key.Plus or Key.KpAdd or Key.Minus or Key.KpSubtract or Key.Key0 or Key.Kp0)
+        {
+            _uiZoom = k.Keycode is Key.Key0 or Key.Kp0 ? 1f
+                : Mathf.Clamp(_uiZoom + (k.Keycode is Key.Minus or Key.KpSubtract ? -0.1f : 0.1f), 0.7f, 1.6f);
+            ApplyUiScale();
+            GetViewport().SetInputAsHandled();
+        }
     }
 
     public override void _UnhandledInput(InputEvent e)
@@ -261,6 +329,12 @@ public partial class Main : Control
             if (_overlay != null && !_inMenu) { CloseOverlay(); GetViewport().SetInputAsHandled(); }
             else if (_overlay == null && _game != null && !_game.GameOver) { ShowPauseSheet(); GetViewport().SetInputAsHandled(); }
         }
+    }
+
+    private void ToggleLedger()
+    {
+        _log.Visible = !_log.Visible;
+        Refresh();
     }
 
     private void SetSpeed(int s)
@@ -398,11 +472,14 @@ public partial class Main : Control
         var g = _game;
         var p = g.Player;
         _date.Text = $"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
-        _cash.Text = "Cash " + Ui.Money(p.Cash);
+        _house.Text = p.Name;
+        _cash.Text = "Treasury " + Ui.Money(p.Cash);
         _cash.AddThemeColorOverride("font_color", p.Cash < 0 ? UiTheme.Bad : UiTheme.Ink);
-        _worth.Text = "Net worth " + Ui.Money(p.NetWorth);
-        _profit.Text = "Last month " + (p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit);
+        string treasuryTip = $"Cash in hand {Ui.Money(p.Cash)}\nCredit available {Ui.Money(p.CreditLimit)}\nNet worth {Ui.Money(p.NetWorth)} (cash, stock and works)\nLast month {(p.LastMonthProfit >= 0 ? "+" : "")}{Ui.Money(p.LastMonthProfit)}";
+        _cash.TooltipText = treasuryTip;
+        _profit.Text = (p.LastMonthProfit >= 0 ? "▲ +" : "▼ ") + Ui.Money(p.LastMonthProfit) + " /mo";
         _profit.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
+        _profit.TooltipText = treasuryTip;
         SetSpeed(_speed);
         _map.QueueRedraw();
         _cityView.QueueRedraw();
@@ -429,6 +506,10 @@ public partial class Main : Control
             string color = mine ? (e.Message.StartsWith("Cannot") ? "#9b2c2c" : "#2b2116") : "#7a6a55";
             return $"[color=#7a6a55]{when}[/color]  [color={color}]{e.Message}[/color]";
         });
+        var last = g.Snap.Events.LastOrDefault();
+        _latestEvent = last == null ? "No entries yet" : last.Message;
+        _logToggle.Text = (_log.Visible ? "▾ Ledger" : "▸ Ledger") + "   " + (g.Player.MonthsInDebt > 0 ? $"OVERDRAWN {g.Player.MonthsInDebt} mo · " : "") + _latestEvent;
+        _logToggle.AddThemeColorOverride("font_color", g.Player.MonthsInDebt > 0 ? UiTheme.Bad : UiTheme.InkSoft);
         string warn = g.Player.MonthsInDebt > 0
             ? $"[color=#9b2c2c][b]Overdrawn for {g.Player.MonthsInDebt} month(s): bankruptcy after {g.Data.Scenario.BankruptcyMonths}.[/b][/color]\n" : "";
         if (g.Net != null)
