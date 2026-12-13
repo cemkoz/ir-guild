@@ -91,10 +91,16 @@ public partial class MapView : Control
         QueueRedraw();
     }
 
+    /// <summary>Width on the right covered by the floating card: Britain is fitted into the rest.</summary>
+    public float InsetRight { get; set; }
+
+    private Vector2 Area => new(Mathf.Max(200, Size.X - InsetRight), Size.Y);
+
     private (float scale, Vector2 offset) Transform()
     {
-        float scale = Mathf.Min(Size.X / World.Size.X, Size.Y / World.Size.Y);
-        var offset = (Size - World.Size * scale) / 2 - World.Position * scale;
+        var area = Area;
+        float scale = Mathf.Min(area.X / World.Size.X, area.Y / World.Size.Y);
+        var offset = (area - World.Size * scale) / 2 - World.Position * scale;
         return (scale, offset);
     }
 
@@ -106,7 +112,7 @@ public partial class MapView : Control
 
     private Vector2 CityPos(string id)
     {
-        if (AbroadEdge.TryGetValue(id, out var edge)) return new Vector2(edge.right ? Size.X - 96 : 96, Size.Y * edge.y);
+        if (AbroadEdge.TryGetValue(id, out var edge)) return new Vector2(edge.right ? Area.X - 96 : 96, Size.Y * edge.y);
         if (_cityXY.TryGetValue(id, out var xy)) return ToScreen(xy);
         var c = _game!.City(id); // fall back to the sim's schematic coordinates (x = (lon+3.5)·250, y = (54.2−lat)·330)
         return ToScreen(Project(c.MapX / 250.0 - 3.5, 54.2 - c.MapY / 330.0));

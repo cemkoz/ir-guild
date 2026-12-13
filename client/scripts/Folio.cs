@@ -32,10 +32,10 @@ public static class Folio
         var head = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Stop };
         head.AddThemeConstantOverride("separation", 12);
         if (icon != null)
-            head.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(56, 42), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+            head.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(44, 38), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         var titles = Ui.Column(0);
         titles.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-        titles.AddChild(Ui.Label(name, 17, verdict == Verdict.Locked ? UiTheme.InkSoft : UiTheme.Ink));
+        titles.AddChild(Ui.Label(name, 17, verdict == Verdict.Locked ? UiTheme.InkSoft : UiTheme.Ink, true));
         if (descriptor != "") titles.AddChild(Ui.Label(descriptor, 13, UiTheme.InkSoft, true));
         head.AddChild(titles);
         head.AddChild(Chip(verdict, verdictText));
@@ -43,8 +43,8 @@ public static class Folio
         col.AddChild(head);
 
         var figs = new HBoxContainer();
-        figs.AddThemeConstantOverride("separation", 28);
-        if (icon != null) figs.AddChild(Ui.Spacer(56));
+        figs.AddThemeConstantOverride("separation", 20);
+        if (icon != null) figs.AddChild(Ui.Spacer(44));
         foreach (var f in figures)
         {
             var fc = Ui.Column(0);

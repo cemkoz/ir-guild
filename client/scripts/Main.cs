@@ -27,13 +27,18 @@ public partial class Main : Control
 
     private MapView _map = null!;
     private CityView _cityView = null!;
-    private HSplitContainer _split = null!;
     private TabContainer _tabs = null!;
     private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!;
     private RichTextLabel _log = null!;
-    private Button _logToggle = null!;
+    private PanelContainer _card = null!, _dispatches = null!;
+    private VBoxContainer _buildCard = null!;
+    private Label _strip = null!, _stripCash = null!;
+    private Sparkline _spark = null!;
+    private Button _dispatchBtn = null!;
+    private const int TopBarHeight = 60, StripHeight = 46, CardWidth = 640, CardMargin = 12;
     private string _latestEvent = "";
     private Label _netStatus = null!;
+    private Control _treasuryBox = null!;
     private Label _date = null!, _cash = null!, _profit = null!, _house = null!;
     private readonly List<Button> _speedButtons = new();
     private Control? _overlay;
@@ -159,49 +164,70 @@ public partial class Main : Control
         _city = _game.Data.Cities[_game.Data.CityIndex(_game.Player.HomeCity)].Id;
         _speed = 0;
 
-        var root = new VBoxContainer();
+        // Frame (v3, _mock_hud / _mock_city_view): the map or town plan fills the window; the top bar, the
+        // Price-Current strip and a floating card on the right sit over it.
+        var root = new Control();
         root.SetAnchorsPreset(LayoutPreset.FullRect);
-        root.AddThemeConstantOverride("separation", 0);
+        root.MouseFilter = MouseFilterEnum.Ignore;
         AddChild(root);
-        root.AddChild(BuildTopBar());
 
-        var split = _split = new HSplitContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SplitOffset = 240 };
-        root.AddChild(split);
-
-        var left = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        left.AddThemeConstantOverride("separation", 0);
-        _map = new MapView { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Stop };
+        var stage = new Control { ClipContents = true, MouseFilter = MouseFilterEnum.Pass };
+        stage.SetAnchorsPreset(LayoutPreset.FullRect);
+        stage.OffsetTop = TopBarHeight;
+        stage.OffsetBottom = -StripHeight;
+        root.AddChild(stage);
+        _map = new MapView { MouseFilter = MouseFilterEnum.Stop, InsetRight = CardWidth + 2 * CardMargin };
+        _map.SetAnchorsPreset(LayoutPreset.FullRect);
         _map.Bind(_game);
         _map.Select(_city);
         _map.CityClicked += EnterCity;
-        var stack = new Control { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill, ClipContents = true };
-        _map.SetAnchorsPreset(LayoutPreset.FullRect);
-        stack.AddChild(_map);
-        _cityView = new CityView { Visible = false };
+        stage.AddChild(_map);
+        _cityView = new CityView { Visible = false, InsetRight = CardWidth + 2 * CardMargin };
         _cityView.SetAnchorsPreset(LayoutPreset.FullRect);
         _cityView.Bind(_game);
         _cityView.BackRequested += LeaveCity;
         _cityView.PlotClicked += OnPlotClicked;
-        stack.AddChild(_cityView);
-        left.AddChild(stack);
-        // Ledger drawer: one line (latest entry) until clicked; then the last fourteen entries.
-        var logPanel = new PanelContainer();
-        var logBox = new VBoxContainer();
-        logBox.AddThemeConstantOverride("separation", 2);
-        _logToggle = Ui.Button("", ToggleLedger, "Show or hide the ledger of recent events");
-        _logToggle.Flat = true;
-        _logToggle.Alignment = HorizontalAlignment.Left;
-        _logToggle.ClipText = true;
-        logBox.AddChild(_logToggle);
-        _log = new RichTextLabel { BbcodeEnabled = true, ScrollFollowing = false, CustomMinimumSize = new Vector2(0, 200), Visible = false };
-        logBox.AddChild(_log);
-        logPanel.AddChild(logBox);
-        left.AddChild(logPanel);
-        split.AddChild(left);
+        stage.AddChild(_cityView);
 
-        _tabs = new TabContainer { CustomMinimumSize = new Vector2(700, 0), ClipContents = true };
+        var top = BuildTopBar();
+        top.SetAnchorsPreset(LayoutPreset.TopWide);
+        top.CustomMinimumSize = new Vector2(0, TopBarHeight);
+        root.AddChild(top);
+
+        root.AddChild(BuildPriceCurrent());
+
+        // Dispatches: the event log, opened from the top bar or the strip, above the strip on the left.
+        _dispatches = new PanelContainer { Visible = false };
+        _dispatches.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Rule, 1, 2, 14, 10));
+        _dispatches.SetAnchorsPreset(LayoutPreset.BottomLeft);
+        _dispatches.OffsetLeft = CardMargin;
+        _dispatches.OffsetRight = CardMargin + 640;
+        _dispatches.OffsetBottom = -StripHeight - CardMargin;
+        _dispatches.OffsetTop = -StripHeight - CardMargin - 300;
+        var dcol = Ui.Column(6);
+        dcol.AddChild(Ui.Row(Ui.Heading("Dispatches"), new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }, Ui.Button("Close", ToggleLedger)));
+        _log = new RichTextLabel { BbcodeEnabled = true, ScrollFollowing = false, SizeFlagsVertical = SizeFlags.ExpandFill };
+        dcol.AddChild(_log);
+        _dispatches.AddChild(dcol);
+        root.AddChild(_dispatches);
+
+        // The floating card: town, your firm, markets, rivals, guide. A plot's Build list replaces it in the town view.
+        _card = new PanelContainer();
+        _card.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Rule, 1, 2, 10, 8));
+        _card.SetAnchorsPreset(LayoutPreset.RightWide);
+        _card.OffsetLeft = -CardWidth - CardMargin;
+        _card.OffsetRight = -CardMargin;
+        _card.OffsetTop = TopBarHeight + CardMargin;
+        _card.OffsetBottom = -StripHeight - CardMargin;
+        var cardStack = new VBoxContainer();
+        _card.AddChild(cardStack);
+        _tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill, ClipContents = true };
         _tabs.TabChanged += _ => { if (_ready) Refresh(); };
-        split.AddChild(_tabs);
+        cardStack.AddChild(_tabs);
+        _buildCard = new VBoxContainer { Visible = false, SizeFlagsVertical = SizeFlags.ExpandFill };
+        cardStack.AddChild(_buildCard);
+        root.AddChild(_card);
+
         _cityBody = AddTab("City", BuildCityHeader());
         _firmBody = AddTab("Your firm", BuildFirmHeader());
         _marketsBody = AddTab("Markets", BuildMarketsHeader());
@@ -231,31 +257,38 @@ public partial class Main : Control
 
     private Control BuildTopBar()
     {
+        // _mock_hud: crest · House · Treasury | date · speed | Ledger · Dispatches · Compendium · ⚙
         var bar = new PanelContainer();
-        bar.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.ParchmentDark, UiTheme.Rule, 1, 0, 12, 6));
+        bar.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.ParchmentDark, UiTheme.Rule, 1, 0, 16, 6));
         var row = Ui.Row();
-        row.AddThemeConstantOverride("separation", 12);
-        // The game title lives in the window title bar; the top bar keeps room for the figures.
-        _date = Ui.Label("", 18);
-        _date.CustomMinimumSize = new Vector2(175, 0);
-        row.AddChild(_date);
-        // Fixed widths so the bar doesn't shuffle as figures change.
-        // House · one Treasury figure (hover for the breakdown) · segmented speed · step menu.
-        _house = Ui.Label("", 16, UiTheme.InkSoft);
-        _house.CustomMinimumSize = new Vector2(200, 0);
+        row.AddThemeConstantOverride("separation", 14);
+        if (ResourceLoader.Exists("res://assets/brand/icon.svg"))
+            row.AddChild(new TextureRect { Texture = GD.Load<Texture2D>("res://assets/brand/icon.svg"), CustomMinimumSize = new Vector2(34, 34),
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+        _house = Ui.Label("", 19, UiTheme.Ink);
+        _house.CustomMinimumSize = new Vector2(230, 0);
         _house.ClipText = true;
         row.AddChild(_house);
-        _cash = Ui.Label("", 18);
-        _cash.CustomMinimumSize = new Vector2(190, 0);
-        _cash.MouseFilter = MouseFilterEnum.Stop;
-        row.AddChild(_cash);
-        _profit = Ui.Label("", 15);
-        _profit.CustomMinimumSize = new Vector2(150, 0);
+        row.AddChild(new VSeparator());
+        var treasury = Ui.Column(0);
+        treasury.AddChild(Ui.Label("TREASURY", 11, UiTheme.InkSoft));
+        _cash = Ui.Label("", 22);
+        _cash.CustomMinimumSize = new Vector2(170, 0);
+        treasury.AddChild(_cash);
+        treasury.MouseFilter = MouseFilterEnum.Stop;
+        row.AddChild(treasury);
+        _treasuryBox = treasury;
+        _profit = Ui.Label("", 14);
+        _profit.CustomMinimumSize = new Vector2(120, 0);
         _profit.MouseFilter = MouseFilterEnum.Stop;
         row.AddChild(_profit);
         row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        _date = Ui.Label("", 20);
+        _date.CustomMinimumSize = new Vector2(190, 0);
+        _date.HorizontalAlignment = HorizontalAlignment.Right;
+        row.AddChild(_date);
         var seg = new HBoxContainer();
-        seg.AddThemeConstantOverride("separation", 0);
+        seg.AddThemeConstantOverride("separation", 4);
         string[] labels = { "❚❚", "▶", "▶▶", "▶▶▶" };
         string[] tips = { "Pause (Space)", "Slow", "Normal", "Fast" };
         for (int i = 0; i < labels.Length; i++)
@@ -263,14 +296,13 @@ public partial class Main : Control
             int idx = i;
             var b = Ui.Button(labels[i], () => SetSpeed(idx), i == 0 ? tips[0] : $"{tips[i]}: {Speeds[i]} days per second");
             b.ToggleMode = true;
-            b.CustomMinimumSize = new Vector2(52, 0);
+            b.CustomMinimumSize = new Vector2(44, 40);
             _speedButtons.Add(b);
             seg.AddChild(b);
         }
         row.AddChild(seg);
-        _netStatus = Ui.Label("", 14);
-        row.AddChild(_netStatus);
-        var step = new MenuButton { Text = "Step ▾", Flat = false, TooltipText = "Advance the clock by hand" };
+        var step = new MenuButton { Text = "▾", Flat = false, TooltipText = "Step the clock: next week or next month" };
+        step.CustomMinimumSize = new Vector2(30, 40);
         step.AddThemeFontSizeOverride("font_size", 16);
         var pop = step.GetPopup();
         pop.AddThemeFontSizeOverride("font_size", 16);
@@ -282,8 +314,14 @@ public partial class Main : Control
             if (_game.GameOver) ShowGameOver();
         };
         row.AddChild(step);
-        row.AddChild(Ui.Button("Compendium", () => Compendium.Open(this), "The reference book: arts and methods, goods, towns, glossary (F1)"));
-        row.AddChild(Ui.Button("☰", ShowPauseSheet, "Menu (Esc)"));
+        _netStatus = Ui.Label("", 14);
+        row.AddChild(_netStatus);
+        row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        row.AddChild(Ui.Button("Ledger", () => { ShowCardTabs(); _tabs.CurrentTab = 1; }, "Your house's accounts, works and routes"));
+        _dispatchBtn = Ui.Button("Dispatches", ToggleLedger, "News of your house and its rivals");
+        row.AddChild(_dispatchBtn);
+        row.AddChild(Ui.Button("Compendium", () => Compendium.Open(this), "The reference book (F1)"));
+        row.AddChild(Ui.Button("⚙", ShowPauseSheet, "Menu (Esc)"));
         bar.AddChild(row);
         return bar;
     }
@@ -334,6 +372,7 @@ public partial class Main : Control
         if (e is InputEventKey { Pressed: true, Keycode: Key.Escape })
         {
             if (_overlay != null && !_inMenu) { CloseOverlay(); GetViewport().SetInputAsHandled(); }
+            else if (_overlay == null && _buildCard.Visible) { ShowCardTabs(); GetViewport().SetInputAsHandled(); }
             else if (_overlay == null && _game != null && !_game.GameOver) { ShowPauseSheet(); GetViewport().SetInputAsHandled(); }
         }
     }
@@ -346,10 +385,59 @@ public partial class Main : Control
         return b;
     }
 
+    private long _dispatchesSeenTick = -1;
+
     private void ToggleLedger()
     {
-        _log.Visible = !_log.Visible;
+        _dispatches.Visible = !_dispatches.Visible;
+        if (_dispatches.Visible) _dispatchesSeenTick = _game!.Tick;
         Refresh();
+    }
+
+    /// <summary>The bottom strip (_mock_hud "Price-Current"): cash sparkline and the latest dispatch.</summary>
+    private Control BuildPriceCurrent()
+    {
+        var bar = new PanelContainer { MouseFilter = MouseFilterEnum.Stop };
+        bar.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.ParchmentDark, UiTheme.Rule, 1, 0, 16, 6));
+        bar.SetAnchorsPreset(LayoutPreset.BottomWide);
+        bar.OffsetTop = -StripHeight;
+        var row = Ui.Row();
+        row.AddThemeConstantOverride("separation", 16);
+        var title = Ui.Label("PRICE-CURRENT", 15, UiTheme.Ink);
+        title.TooltipText = "The house's running account";
+        row.AddChild(title);
+        row.AddChild(new VSeparator());
+        row.AddChild(Ui.Label("NET WORTH, 2 YEARS", 11, UiTheme.InkSoft));
+        _spark = new Sparkline { CustomMinimumSize = new Vector2(130, 26) };
+        row.AddChild(_spark);
+        _stripCash = Ui.Label("", 15);
+        _stripCash.CustomMinimumSize = new Vector2(110, 0);
+        row.AddChild(_stripCash);
+        row.AddChild(new VSeparator());
+        var latest = new Button { Flat = true, Alignment = HorizontalAlignment.Left, ClipText = true, SizeFlagsHorizontal = SizeFlags.ExpandFill, TooltipText = "Open the dispatches" };
+        latest.Pressed += ToggleLedger;
+        _strip = new Label { ClipText = true, SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
+        _strip.AddThemeFontSizeOverride("font_size", Ui.Scale(15));
+        latest.AddChild(_strip);
+        _strip.SetAnchorsPreset(LayoutPreset.FullRect);
+        row.AddChild(latest);
+        row.AddChild(Ui.Label("LATEST DISPATCH", 11, UiTheme.InkSoft));
+        bar.AddChild(row);
+        return bar;
+    }
+
+    private void ShowCardTabs()
+    {
+        _buildCard.Visible = false;
+        _tabs.Visible = true;
+    }
+
+    private void ShowBuildCard(Control content)
+    {
+        Ui.Clear(_buildCard);
+        _buildCard.AddChild(content);
+        _tabs.Visible = false;
+        _buildCard.Visible = true;
     }
 
     private void SetSpeed(int s)
@@ -379,7 +467,6 @@ public partial class Main : Control
         _cityView.Open(id);
         _map.Visible = false;
         _cityView.Visible = true;
-        _split.SplitOffset = 600; // the town plan gets the room; the side panel shrinks to its minimum
         _cityView.Modulate = new Color(1, 1, 1, 0);
         _cityView.Scale = new Vector2(0.94f, 0.94f);
         _cityView.PivotOffset = _cityView.Size / 2;
@@ -394,7 +481,7 @@ public partial class Main : Control
         if (_overlay != null) return;
         _cityView.Visible = false;
         _map.Visible = true;
-        _split.SplitOffset = 240;
+        ShowCardTabs();
         Refresh();
     }
 
@@ -410,7 +497,8 @@ public partial class Main : Control
         }
         else
         {
-            content.AddChild(Ui.Heading($"Build on a {CityView.KindName(plot.Kind)} plot in {g.City(_city).Name}"));
+            content.AddChild(Ui.Label("BUILD", 22, UiTheme.Ink));
+            content.AddChild(Ui.Label($"Vacant {CityView.KindName(plot.Kind)} plot · {g.City(_city).Name}", 15, UiTheme.InkSoft));
             content.AddChild(Ui.Label("Click a row for details. Profit is per month at today's local prices, after wages and your own price impact.", 13, UiTheme.InkSoft, true));
             var list = Ui.Column(0);
             var types = g.Data.BuildingTypes.OrderBy(t => t.FitsPlot(plot.Kind) ? 0 : 1).ThenBy(t => t.BuildCostFarthings).ToList();
@@ -420,13 +508,19 @@ public partial class Main : Control
                 foreach (var bt in types) AddBuildRow(list, bt, plot, plotId, Fill);
             }
             Fill();
-            var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(0, 520), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+            var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
             list.SizeFlagsHorizontal = SizeFlags.ExpandFill;
             scroll.AddChild(list);
             content.AddChild(scroll);
         }
-        content.AddChild(Ui.Row(Ui.Button("Close", CloseOverlay, "Esc")));
-        ShowOverlay(content, 720);
+        content.SizeFlagsVertical = SizeFlags.ExpandFill;
+        var back = Ui.Button("‹ Back", ShowCardTabs, "Back to the town card (Esc)");
+        back.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
+        content.AddChild(back);
+        content.MoveChild(back, 0);
+        var padded = Ui.Pad(content, 6);
+        padded.SizeFlagsVertical = SizeFlags.ExpandFill;
+        ShowBuildCard(padded);
     }
 
     private void AddBuildRow(VBoxContainer list, IRGuild.Sim.Data.BuildingType bt, PlotSnapshot plot, string plotId, Action refill)
@@ -472,7 +566,7 @@ public partial class Main : Control
             }
             f.AddChild(Ui.Label(string.Join("\n", needs), 14, null, true));
             string id = bt.Id;
-            f.AddChild(Ui.Row(Ui.Button("Build " + Ui.Money(bt.BuildCostFarthings), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId)); CloseOverlay(); },
+            f.AddChild(Ui.Row(Ui.Button("Build " + Ui.Money(bt.BuildCostFarthings), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId)); ShowCardTabs(); },
                 affordable ? "Starts work next week" : "Not enough cash and credit", !fits || !resourceOk || !affordable)));
             return f;
         }, refill);
@@ -488,11 +582,16 @@ public partial class Main : Control
         var g = _game;
         var p = g.Player;
         _date.Text = $"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
-        _house.Text = p.Name;
-        _cash.Text = "Treasury " + Ui.Money(p.Cash);
+        _house.Text = p.Name.ToUpperInvariant();
+        _cash.Text = Ui.Money(p.Cash);
         _cash.AddThemeColorOverride("font_color", p.Cash < 0 ? UiTheme.Bad : UiTheme.Ink);
         string treasuryTip = $"Cash in hand {Ui.Money(p.Cash)}\nCredit available {Ui.Money(p.CreditLimit)}\nNet worth {Ui.Money(p.NetWorth)} (cash, stock and works)\nLast month {(p.LastMonthProfit >= 0 ? "+" : "")}{Ui.Money(p.LastMonthProfit)}";
         _cash.TooltipText = treasuryTip;
+        _treasuryBox.TooltipText = treasuryTip;
+        if (g.NetWorthHistory.TryGetValue(p.Id, out var nw)) _spark.Values = nw.Skip(Math.Max(0, nw.Count - 24)).ToList();
+        _spark.QueueRedraw();
+        _stripCash.Text = (p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit);
+        _stripCash.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
         _profit.Text = (p.LastMonthProfit >= 0 ? "▲ +" : "▼ ") + Ui.Money(p.LastMonthProfit) + " /mo";
         _profit.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
         _profit.TooltipText = treasuryTip;
@@ -524,8 +623,10 @@ public partial class Main : Control
         });
         var last = g.Snap.Events.LastOrDefault();
         _latestEvent = last == null ? "No entries yet" : last.Message;
-        _logToggle.Text = (_log.Visible ? "▾ Ledger" : "▸ Ledger") + "   " + (g.Player.MonthsInDebt > 0 ? $"OVERDRAWN {g.Player.MonthsInDebt} mo · " : "") + _latestEvent;
-        _logToggle.AddThemeColorOverride("font_color", g.Player.MonthsInDebt > 0 ? UiTheme.Bad : UiTheme.InkSoft);
+        _strip.Text = (g.Player.MonthsInDebt > 0 ? $"OVERDRAWN {g.Player.MonthsInDebt} mo · " : "") + _latestEvent;
+        _strip.AddThemeColorOverride("font_color", g.Player.MonthsInDebt > 0 ? UiTheme.Bad : UiTheme.Ink);
+        int mine = g.Snap.Events.Count(e => e.Firm == g.Me && e.Tick > _dispatchesSeenTick);
+        _dispatchBtn.Text = mine > 0 ? $"Dispatches  {mine}" : "Dispatches";
         string warn = g.Player.MonthsInDebt > 0
             ? $"[color=#9b2c2c][b]Overdrawn for {g.Player.MonthsInDebt} month(s): bankruptcy after {g.Data.Scenario.BankruptcyMonths}.[/b][/color]\n" : "";
         if (g.Net != null)
@@ -648,7 +749,7 @@ public partial class Main : Control
     {
         var g = _game!;
         var p = g.Player;
-        void Then(IRGuild.Sim.Commands.SimCommand c) { g.Do(c); if (closeAfter) CloseOverlay(); }
+        void Then(IRGuild.Sim.Commands.SimCommand c) { g.Do(c); if (closeAfter) { CloseOverlay(); ShowCardTabs(); } }
         var box = new PanelContainer();
         var col = Ui.Column(4);
         col.AddChild(Ui.Row(

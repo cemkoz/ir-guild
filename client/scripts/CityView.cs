@@ -165,11 +165,17 @@ public partial class CityView : Control
     private bool _dragging;
     private const float MaxZoom = 3;
 
+    /// <summary>Width on the right covered by the floating card: the plan is fitted into the rest.</summary>
+    public float InsetRight { get; set; }
+
+    private Vector2 Area => new(Mathf.Max(200, Size.X - InsetRight), Size.Y);
+
     private (float s, Vector2 o) Xf()
     {
-        float fit = Mathf.Min(Size.X / _size.X, Size.Y / _size.Y);
+        var area = Area;
+        float fit = Mathf.Min(area.X / _size.X, area.Y / _size.Y);
         float s = fit * _zoom;
-        return (s, (Size - _size * s) / 2 + _pan);
+        return (s, (area - _size * s) / 2 + _pan);
     }
 
     private void ZoomAbout(Vector2 screen, float factor)
@@ -383,11 +389,11 @@ public partial class CityView : Control
         var tsz = font.GetStringSize(title, HorizontalAlignment.Left, -1, Ui.Scale(26));
         var ssz = font.GetStringSize(sub, HorizontalAlignment.Left, -1, Ui.Scale(13));
         float w = Mathf.Max(tsz.X, ssz.X) + 32;
-        var box = new Rect2(new Vector2((Size.X - w) / 2, 10), new Vector2(w, tsz.Y + ssz.Y + 14));
+        var box = new Rect2(new Vector2((Area.X - w) / 2, 10), new Vector2(w, tsz.Y + ssz.Y + 14));
         DrawRect(box, new Color(UiTheme.Parchment, 0.92f));
         DrawRect(box, UiTheme.Ink, false, 1.2f);
-        DrawString(font, new Vector2((Size.X - tsz.X) / 2, box.Position.Y + tsz.Y), title, HorizontalAlignment.Left, -1, Ui.Scale(26), UiTheme.Ink);
-        DrawString(font, new Vector2((Size.X - ssz.X) / 2, box.Position.Y + tsz.Y + ssz.Y + 4), sub, HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.InkSoft);
+        DrawString(font, new Vector2((Area.X - tsz.X) / 2, box.Position.Y + tsz.Y), title, HorizontalAlignment.Left, -1, Ui.Scale(26), UiTheme.Ink);
+        DrawString(font, new Vector2((Area.X - ssz.X) / 2, box.Position.Y + tsz.Y + ssz.Y + 4), sub, HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.InkSoft);
 
         // Key.
         var key = new Vector2(14, Size.Y - 14);
