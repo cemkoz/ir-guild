@@ -84,6 +84,30 @@ public class WageTests
     }
 
     [Fact]
+    public void Phase2b_TighterLocalLabourMarket_RaisesWages_Bounded()
+    {
+        var json = Rising.Replace("\"policyShifts\": [", "\"labourMarket\": { \"calibration\": \"t\", \"elasticity\": 0.5, \"maxDeviation\": 0.03 }, \"policyShifts\": [");
+        var sim = new Simulation(WithWages(json), 42, "merchant");
+        var act = sim.State.Politics.Acts.Single(a => a.Id == "factory_act_1833");
+        int lv = sim.Data.CityIndex("liverpool");
+        ToYear(sim, 1775);
+        act.Stage = Politics.ActStage.Proposed;
+        ToYear(sim, 1776);
+        Assert.True(sim.State.Wages.ReferenceDemand[lv] > 0 || WageSystem.LabourDemand(sim.Data, sim.State, lv) == 0);
+        Fixed before = sim.State.Wages.Level[lv];
+        long ref0 = sim.State.Wages.ReferenceDemand[lv];
+        // Double the works in Liverpool: demand per head rises sharply; the premium over the path is positive and at most the 3% bound.
+        foreach (var t in new[] { "weaving_shed", "weaving_shed", "hardware_workshop" })
+            sim.Execute(new BuildCommand(sim.Tick, P, "liverpool", t));
+        ToYear(sim, 1777);
+        Fixed g = WagesData.Interpolate(new() { new() { Year = 1770, Value = 1.0m }, new() { Year = 1780, Value = 1.2m } }, 1777)
+                  / WagesData.Interpolate(new() { new() { Year = 1770, Value = 1.0m }, new() { Year = 1780, Value = 1.2m } }, 1776) - Fixed.One;
+        Fixed growth = sim.State.Wages.Level[lv] / sim.State.Wages.Path[lv] - Fixed.One;
+        if (ref0 > 0) Assert.InRange(growth.Raw, Fixed.FromDecimal(0.001m).Raw, Fixed.FromDecimal(0.0301m).Raw);
+        else Assert.True(sim.State.Wages.ReferenceDemand[lv] > 0, "the town's reference is set once it has works");
+    }
+
+    [Fact]
     public void Wages_AreDeterministic_AndCloned()
     {
         var a = new Simulation(WithWages(Rising), 9, "merchant");

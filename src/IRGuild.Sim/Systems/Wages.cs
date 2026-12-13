@@ -37,6 +37,19 @@ public sealed class AdaptiveDef
     /// <summary>"proposed" (the debate has begun) or "passed".</summary>
     public string TriggerStage { get; init; } = "proposed";
     public List<PolicyShift> PolicyShifts { get; init; } = new();
+    public LabourMarketDef LabourMarket { get; init; } = new();
+}
+
+/// <summary>
+/// Phase 2b: local labour demand. Tightness = works' base wage bill in the town per head of population, relative to its level when
+/// wages turned adaptive (or when the town first had works). The town's wage = its trend-and-policy path × (1 + elasticity ×
+/// (tightness − 1)), the premium bounded by ±MaxDeviation: a level effect, so it cannot compound away from the path.
+/// </summary>
+public sealed class LabourMarketDef
+{
+    public string Calibration { get; init; } = "";
+    public decimal Elasticity { get; init; }
+    public decimal MaxDeviation { get; init; } = 0.2m;
 }
 
 /// <summary>An Act's wage effect: a total proportional shift spread evenly over Years from the January after it passes.</summary>
@@ -103,19 +116,25 @@ public sealed class WageState
 {
     public bool Enabled { get; private init; }
     public Fixed[] Level { get; private init; } = Array.Empty<Fixed>();
+    /// <summary>Trend-and-policy path the level is built on (Phase 2a); Level adds the labour-market premium.</summary>
+    public Fixed[] Path { get; private init; } = Array.Empty<Fixed>();
+    /// <summary>Reference labour demand per head (farthings of base wage bill per 1,000 people), set when wages turn adaptive. 0 = not yet.</summary>
+    public long[] ReferenceDemand { get; private init; } = Array.Empty<long>();
     /// <summary>Year wages turned adaptive (-1 = still on the historical path).</summary>
     public int AdaptiveFromYear { get; internal set; } = -1;
     public int LastYear { get; internal set; } = -1;
 
     public static WageState Disabled() => new() { Enabled = false };
-    internal static WageState Create(int cities) => new() { Enabled = true, Level = Enumerable.Repeat(Fixed.One, cities).ToArray() };
-    internal WageState Clone() => new() { Enabled = Enabled, Level = (Fixed[])Level.Clone(), AdaptiveFromYear = AdaptiveFromYear, LastYear = LastYear };
+    internal static WageState Create(int cities) => new() { Enabled = true, Level = Enumerable.Repeat(Fixed.One, cities).ToArray(), Path = Enumerable.Repeat(Fixed.One, cities).ToArray(), ReferenceDemand = new long[cities] };
+    internal WageState Clone() => new() { Enabled = Enabled, Level = (Fixed[])Level.Clone(), Path = (Fixed[])Path.Clone(), ReferenceDemand = (long[])ReferenceDemand.Clone(), AdaptiveFromYear = AdaptiveFromYear, LastYear = LastYear };
 
     internal void Hash(Action<long> w)
     {
         w(Enabled ? 1 : 0);
         if (!Enabled) return;
         foreach (var l in Level) w(l.Raw);
+        foreach (var l in Path) w(l.Raw);
+        foreach (var d in ReferenceDemand) w(d);
         w(AdaptiveFromYear); w(LastYear);
     }
 }
@@ -123,7 +142,7 @@ public sealed class WageState
 /// <summary>
 /// Wages (ADR-017). Phase 1: each town's wage level follows its historical index. Phase 2a: from the January after the first
 /// labour Act reaches its trigger stage, levels move by the index's historical growth plus the wage effects of Acts that have
-/// passed (data), so the timing of Acts, not the calendar, moves wages. Phase 2b (a local labour-market term) is not built.
+/// passed (data), so the timing of Acts, not the calendar, moves wages, plus a bounded local labour-demand term (Phase 2b).
 /// </summary>
 public static class WageSystem
 {
@@ -162,16 +181,33 @@ public static class WageSystem
         if (ws.AdaptiveFromYear < 0 && !first && Triggered(wd, s)) ws.AdaptiveFromYear = year;
         if (ws.AdaptiveFromYear < 0)
         {
-            for (int c = 0; c < s.CityCount; c++) ws.Level[c] = wd.Historical(c, year);
+            for (int c = 0; c < s.CityCount; c++) ws.Level[c] = ws.Path[c] = wd.Historical(c, year);
             return;
         }
         Fixed policy = PolicyGrowth(wd, s, year);
+        var lm = wd.File.Adaptive.LabourMarket;
+        Fixed beta = Fixed.FromDecimal(lm.Elasticity), cap = Fixed.FromDecimal(lm.MaxDeviation);
         for (int c = 0; c < s.CityCount; c++)
         {
             Fixed prev = wd.Historical(c, year - 1), now = wd.Historical(c, year);
             Fixed g = prev > Fixed.Zero ? now / prev - Fixed.One : Fixed.Zero;
-            ws.Level[c] = Fixed.Max(Fixed.Zero, ws.Level[c] * (Fixed.One + g + policy));
+            long demand = LabourDemand(data, s, c);
+            Fixed labour = Fixed.Zero;
+            if (ws.ReferenceDemand[c] <= 0) ws.ReferenceDemand[c] = demand;
+            else labour = Fixed.Clamp(beta * (Fixed.Ratio(demand, ws.ReferenceDemand[c]) - Fixed.One), -cap, cap);
+            ws.Path[c] = Fixed.Max(Fixed.Zero, ws.Path[c] * (Fixed.One + g + policy));
+            ws.Level[c] = ws.Path[c] * (Fixed.One + labour);
         }
+    }
+
+    /// <summary>Labour demand per head: firms' works' base wage bill in the town (levels counted) per 1,000 people.</summary>
+    public static long LabourDemand(GameData data, WorldState s, int city)
+    {
+        long bill = 0;
+        foreach (var b in s.Buildings)
+            if (b.City == city && !s.Firms[b.Firm].Bankrupt) bill += data.BuildingTypes[b.Type].WagesPerMonthFarthings * b.Level;
+        long pop = s.Population[city];
+        return pop <= 0 ? 0 : bill * 1000 / pop;
     }
 
     private static bool Triggered(WagesData wd, WorldState s)

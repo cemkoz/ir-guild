@@ -115,6 +115,6 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 
 ## ADR-017 (wage model, 2026-12-13)
 - `data/game/wages.json` (schema `wages.schema.json`): national and per-town wage index, regional factors, background labour share,
-  adaptive trigger Acts and per-Act wage shifts.
+  adaptive trigger Acts, per-Act wage shifts and the labour-market elasticity.
 - `WorldSnapshot.Wages` (null without wages.json): `TownWageSnapshot(City, LevelPermille, HistoricalPermille)` and `AdaptiveFromYear`.
 - Works' wages are `level × wagesPerMonthFarthings` per level; `Simulation.EstimateBuilding` uses the town's level.

@@ -138,6 +138,30 @@
               }
             }
           }
+        },
+        "labourMarket": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "calibration",
+            "elasticity",
+            "maxDeviation"
+          ],
+          "properties": {
+            "calibration": {
+              "type": "string",
+              "minLength": 1
+            },
+            "elasticity": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maxDeviation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
         }
       }
     }

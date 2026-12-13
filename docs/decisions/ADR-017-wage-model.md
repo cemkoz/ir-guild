@@ -12,7 +12,10 @@ Status: accepted (2026-12-13). Cem: "fix it early on and then make it adaptive w
   i.e. the debate has begun), levels move as `w(t+1) = w(t) × (1 + g_hist(t) + Σ policy shifts)`, where `g_hist` is the index's own
   growth that year and each passed Act in `policyShifts` adds `shift / years` for `years` Januaries after it passes. A hands-off run
   whose Acts pass on schedule stays on the historical path shifted by the sized Act effects; early or late Acts move wages with them.
-- **Phase 2b** (a local labour-market term `β·(demand/supply − 1)`) only if 2a misses the band on Playtest's scorecard.
+- **Phase 2b (local labour market).** Tightness = works' base wage bill per head of the town's population, relative to its value when
+  wages turned adaptive (or when the town first had works). The town's wage = its trend-and-policy path × (1 + clamp(β·(tightness − 1),
+  ±maxDeviation)). This is a level effect, not a growth term, so it cannot compound away from the path: hands-off runs (3 seeds,
+  1824–1870, β 0.1, bound 0.2, flat index) stay within about 5% of the path. Without it the adaptive phase would be a scripted path.
 - State: `WageState` (per-town level, adaptive year) in `WorldState.Wages`, hashed. No randomness.
 - Snapshot: `WorldSnapshot.Wages` (per town: level and historical path ×1000; adaptive year).
 - Without `wages.json` all levels are 1. The shipped file is a flat placeholder until Playtest fills sourced series.

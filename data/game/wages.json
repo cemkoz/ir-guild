@@ -1,14 +1,27 @@
 {
   "calibration": "placeholder-phase0: flat index until Playtest fills sourced series (Research is sourcing them; uk_wages_by_occupation_and_city_1770_1800 covers 1770-1800)",
   "nationalIndex": [
-    { "year": 1770, "value": 1.0 }
+    {
+      "year": 1770,
+      "value": 1.0
+    }
   ],
   "towns": [],
   "backgroundLabourShare": 0.5,
   "adaptive": {
     "calibration": "placeholder-phase0: triggers are the labour Acts in politics.json; policy shifts to be sized by Research",
-    "triggerActs": ["repeal_combination_acts", "factory_act_1833", "ten_hours_act", "trade_union_act"],
+    "triggerActs": [
+      "repeal_combination_acts",
+      "factory_act_1833",
+      "ten_hours_act",
+      "trade_union_act"
+    ],
     "triggerStage": "proposed",
-    "policyShifts": []
+    "policyShifts": [],
+    "labourMarket": {
+      "calibration": "placeholder-phase0: elasticity and bound to be tuned by Playtest so hands-off runs stay in the band",
+      "elasticity": 0.1,
+      "maxDeviation": 0.2
+    }
   }
 }
