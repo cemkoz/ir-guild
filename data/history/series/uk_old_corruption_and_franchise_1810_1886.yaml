@@ -1,0 +1,131 @@
+id: uk_old_corruption_and_franchise_1810_1886
+title: 'Old Corruption and the franchise: electorate, nomination seats, sinecure costs (units in breakdown name)'
+unit_source: mixed (see breakdown)
+unit_normalised: mixed (see breakdown)
+geography: Great Britain / United Kingdom
+breakdown:
+- boroughs_disfranchised_1832
+- english_welsh_electorate
+- nomination_borough_seats_england
+- sinecures_and_pensions_cost_gbp_per_year
+observations:
+- year: 1831
+  breakdown: english_welsh_electorate
+  value: 440000
+  value_normalised: 440000
+  type: estimate
+  confidence: medium
+  source: O'Gorman, Voters, Patrons and Parties (1989)
+  low: 400000
+  high: 480000
+  band_basis: judgement
+  notes: pre-reform | Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall;
+    bands are judgement.
+- year: 1833
+  breakdown: english_welsh_electorate
+  value: 650000
+  value_normalised: 650000
+  type: estimate
+  confidence: medium
+  source: O'Gorman (1989); Brock (1973)
+  low: 620000
+  high: 680000
+  band_basis: judgement
+  notes: after 1832 Act | Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall;
+    bands are judgement.
+- year: 1866
+  breakdown: english_welsh_electorate
+  value: 1060000
+  value_normalised: 1060000
+  type: estimate
+  confidence: medium
+  source: Smith (1966)
+  low: 1000000
+  high: 1120000
+  band_basis: judgement
+  notes: Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall; bands are judgement.
+- year: 1869
+  breakdown: english_welsh_electorate
+  value: 1990000
+  value_normalised: 1990000
+  type: estimate
+  confidence: medium
+  source: Smith (1966)
+  low: 1900000
+  high: 2100000
+  band_basis: judgement
+  notes: after 1867 Act | Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall;
+    bands are judgement.
+- year: 1883
+  breakdown: english_welsh_electorate
+  value: 2600000
+  value_normalised: 2600000
+  type: estimate
+  confidence: medium
+  source: Jones (1972)
+  low: 2450000
+  high: 2750000
+  band_basis: judgement
+  notes: Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall; bands are judgement.
+- year: 1886
+  breakdown: english_welsh_electorate
+  value: 4400000
+  value_normalised: 4400000
+  type: estimate
+  confidence: medium
+  source: Jones (1972)
+  low: 4200000
+  high: 4600000
+  band_basis: judgement
+  notes: after 1884 Act | Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall;
+    bands are judgement.
+- year: 1831
+  breakdown: nomination_borough_seats_england
+  value: 200
+  value_normalised: 200
+  type: estimate
+  confidence: low
+  source: Namier; O'Gorman (1989); Brock (1973)
+  low: 150
+  high: 250
+  band_basis: judgement
+  notes: seats effectively controlled by patrons | Claude Research T11 takeover (2026-12-13), after Gemini usage
+    ran out. Literature recall; bands are judgement.
+- year: 1832
+  breakdown: boroughs_disfranchised_1832
+  value: 56
+  value_normalised: 56
+  type: observed
+  confidence: high
+  source: Reform Act 1832 Schedule A
+  low: 56
+  high: 56
+  band_basis: author_range
+  notes: plus 30 reduced to one seat (Schedule B) | Claude Research T11 takeover (2026-12-13), after Gemini usage
+    ran out. Literature recall; bands are judgement.
+- year: 1810
+  breakdown: sinecures_and_pensions_cost_gbp_per_year
+  value: 1000000
+  value_normalised: 1000000
+  type: estimate
+  confidence: low
+  source: Rubinstein, "The end of Old Corruption", Past & Present 1983; Harling (1996)
+  low: 600000
+  high: 1500000
+  band_basis: judgement
+  notes: civil list, sinecures and pensions; contested scale | Claude Research T11 takeover (2026-12-13), after
+    Gemini usage ran out. Literature recall; bands are judgement.
+- year: 1850
+  breakdown: sinecures_and_pensions_cost_gbp_per_year
+  value: 300000
+  value_normalised: 300000
+  type: estimate
+  confidence: low
+  source: Harling (1996)
+  low: 150000
+  high: 500000
+  band_basis: judgement
+  notes: waning before and after 1832 | Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall; bands are judgement.
+notes: T11 item 4. Capture levers and their removal (status-mechanic.md §4-5). Claude Research T11 takeover (2026-12-13),
+  after Gemini usage ran out. Literature recall; bands are judgement.
