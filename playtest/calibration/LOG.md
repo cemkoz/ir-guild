@@ -104,3 +104,15 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
   went bankrupt by 1786–1805 in every default-lineup seed and never opened an agency. Traders pay the spread on both sides,
   so the thinnest markets cost them up to 40% a round trip. At 0.35/0.12 the house survives and opens agencies in 1787–1791
   (seeds 1–4), which matches ADR-025 off. Halden (cotton) dies in all variants, including with ADR-025 fully off, so it is not this.
+
+## 2026-12-13 — output per works cut (Cem: "nerf some of the buildings by having them produce less")
+- Diagnosis (1780 default methods, base prices): capital per £ of annual value added was engineering 0.41, steel 0.27,
+  hardware 0.79, cutlery 0.69, blast furnace 1.54, forge 1.44. Industrial K/VA of the period is ~1–1.5 (Feinstein; Crafts).
+  Labour share of VA is ~50% except forge 2% and spinning 6% (the ADR-012 1770-mix normalisation; spinning fix pending).
+- buildings.json batches/wages cut at the same build cost (unit costs unchanged): engineering 3→1, hardware 16→6, cutlery 24→12,
+  blast furnace 40→24, steelworks 6→2. Forge left alone: cutting it (and the furnace to 18) stopped forges being built at all.
+  Weaving was left alone too, because the town-growth and tech tests pin its labour.
+- Sector ROA 1770–84/1785–99/1800–14 (8 seeds × 45 yrs; league): engineering 45/36/34 → 17/16/28; hardware 16/34/17 → 11/15/17;
+  cutlery 64/38/29 → 15/29/26; blast furnace 28/24/42 → 36/23/18; steel 36/34/146 → 39/53/48 (crucible steel still high).
+  Pooled league 30/19/24 → 28/15/21. Integrated works now earn more than spot works (45/29/32 vs 30/19/24).
+- towns.json refitted (towns-calibrate, gap 8.1%).

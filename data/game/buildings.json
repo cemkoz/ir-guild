@@ -43,8 +43,8 @@
     "name": "Coke blast furnace",
     "recipe": "smelt_pig_iron",
     "buildCostFarthings": 2304000,
-    "wagesPerMonthFarthings": 24000,
-    "batchesPerMonth": 40,
+    "wagesPerMonthFarthings": 14400,
+    "batchesPerMonth": 24,
     "calibration": "historical:uk_fixed_capital_by_sector_1770_1913 (buildCost only: coke blast furnace £6,000 in 1790 (band 3,500-9,500) for ~1,200 t/yr = £5/t-yr; 480 t/yr -> £2,400); wages and batches placeholder-phase0",
     "plotKinds": [
       "field",
@@ -56,8 +56,8 @@
     "name": "Hardware workshop",
     "recipe": "forge_hardware",
     "buildCostFarthings": 576000,
-    "wagesPerMonthFarthings": 14400,
-    "batchesPerMonth": 16,
+    "wagesPerMonthFarthings": 5400,
+    "batchesPerMonth": 6,
     "calibration": "placeholder-phase0",
     "plotKinds": [
       "town"
@@ -68,8 +68,8 @@
     "name": "Cutlers' workshop",
     "recipe": "forge_cutlery",
     "buildCostFarthings": 576000,
-    "wagesPerMonthFarthings": 14400,
-    "batchesPerMonth": 24,
+    "wagesPerMonthFarthings": 7200,
+    "batchesPerMonth": 12,
     "calibration": "placeholder-phase0",
     "plotKinds": [
       "riverside",
@@ -120,8 +120,8 @@
     "name": "Steelworks",
     "recipe": "make_steel",
     "buildCostFarthings": 1920000,
-    "wagesPerMonthFarthings": 65000,
-    "batchesPerMonth": 6,
+    "wagesPerMonthFarthings": 21667,
+    "batchesPerMonth": 2,
     "plotKinds": [
       "riverside",
       "town",
@@ -134,8 +134,8 @@
     "name": "Engineering works",
     "recipe": "build_machinery",
     "buildCostFarthings": 1440000,
-    "wagesPerMonthFarthings": 30000,
-    "batchesPerMonth": 3,
+    "wagesPerMonthFarthings": 10000,
+    "batchesPerMonth": 1,
     "plotKinds": [
       "town",
       "wharf",
