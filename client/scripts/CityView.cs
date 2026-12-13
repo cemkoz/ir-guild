@@ -304,6 +304,17 @@ public partial class CityView : Control
 
     // ───────────── drawing ─────────────
 
+    private static readonly Dictionary<string, Texture2D?> Icons = new();
+
+    /// <summary>The building's elevation, for list icons.</summary>
+    public static Texture2D? Icon(string type)
+    {
+        if (Icons.TryGetValue(type, out var t)) return t;
+        string path = $"res://assets/buildings/{type}.svg";
+        if (!ResourceLoader.Exists(path) && SpriteFile.TryGetValue(type, out var f)) path = $"res://assets/buildings/{f}.svg";
+        return Icons[type] = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
+    }
+
     private Texture2D? Sprite(string type)
     {
         if (_sprites.TryGetValue(type, out var t)) return t;
