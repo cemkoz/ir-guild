@@ -100,5 +100,47 @@
       "riverside",
       "town"
     ]
+  },
+  {
+    "id": "iron_forge",
+    "name": "Iron forge",
+    "recipe": "refine_bar_iron",
+    "buildCostFarthings": 2400000,
+    "wagesPerMonthFarthings": 20000,
+    "batchesPerMonth": 4,
+    "plotKinds": [
+      "riverside",
+      "wharf",
+      "field"
+    ],
+    "calibration": "historical:technologies.yaml#potting_and_stamping (~500 t/yr, ~2,500 GBP; 48 labour hours per t -> ~8 forgemen)"
+  },
+  {
+    "id": "steelworks",
+    "name": "Steelworks",
+    "recipe": "make_steel",
+    "buildCostFarthings": 1920000,
+    "wagesPerMonthFarthings": 65000,
+    "batchesPerMonth": 6,
+    "plotKinds": [
+      "riverside",
+      "town",
+      "wharf"
+    ],
+    "calibration": "historical:technologies.yaml#crucible_cast_steel (cementation furnace + 12-hole crucible shop, ~2,000 GBP; 120 labour hours per t)"
+  },
+  {
+    "id": "engineering_works",
+    "name": "Engineering works",
+    "recipe": "build_machinery",
+    "buildCostFarthings": 1440000,
+    "wagesPerMonthFarthings": 30000,
+    "batchesPerMonth": 3,
+    "plotKinds": [
+      "town",
+      "wharf",
+      "riverside"
+    ],
+    "calibration": "placeholder-phase0"
   }
 ]

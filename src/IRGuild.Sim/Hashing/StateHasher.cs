@@ -23,6 +23,7 @@ public static class StateHasher
         W(s.GoodCount);
         foreach (var p in s.Population) W(p);
         foreach (var x in s.Stock) W(x);
+        foreach (var x in s.Produced) W(x);
         foreach (var x in s.PriceFarthings) W(x);
         foreach (var x in s.SupplyShock) W(x.Raw);
         foreach (var x in s.SupplyTrend) W(x.Raw);

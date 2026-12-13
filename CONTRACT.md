@@ -126,6 +126,11 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - `WorldSnapshot.Wages` (null without wages.json): `TownWageSnapshot(City, LevelPermille, HistoricalPermille)` and `AdaptiveFromYear`.
 - Works' wages are `level × wagesPerMonthFarthings` per level; `Simulation.EstimateBuilding` uses the town's level.
 
+## ADR-018 (bar iron, steel and engineering, 2026-12-13)
+- New goods `bar_iron`, `steel`, `machinery` (category `capital`) and works types `iron_forge`, `steelworks`, `engineering_works` (with methods).
+- `MarketSnapshot.Produced`: cumulative units made in the town since 1770 (background and works). CLI `--metrics` adds `produced_cumulative`.
+- Data: `goods.householdDemandPer1000PerMonth` is a number (decimal). A method's recipe may use other input goods than its type's base recipe
+  (outputs must match).
 ## Links (2026-12-13)
 - Link eras may set `freightMultiplier` (default 1; e.g. war-time freight). New mode name `coastal_steam` (rates come from `economy.json` `transportModes`).
 

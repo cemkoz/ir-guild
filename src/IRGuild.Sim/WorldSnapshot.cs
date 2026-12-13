@@ -32,7 +32,7 @@ public sealed record WorldSnapshot(
         {
             var markets = new List<MarketSnapshot>(s.GoodCount);
             for (int g = 0; g < s.GoodCount; g++)
-                markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g]));
+                markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g], s.Produced[s.Ix(c, g)]));
             var cd = data.Cities[c];
             int nPlots = FirmActions.PlotCount(data, s, c);
             var plots = new List<PlotSnapshot>(nPlots);
@@ -126,7 +126,8 @@ public sealed record CitySnapshot(string Id, string Name, long Population, IRead
 
 /// <summary>A building plot in a city. Building is the id of the works standing on it, if any.</summary>
 public sealed record PlotSnapshot(string Id, string Kind, long? Building);
-public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true);
+/// <param name="Produced">Cumulative units made in this town since 1770, by background producers and works (ADR-018).</param>
+public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true, long Produced = 0);
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,

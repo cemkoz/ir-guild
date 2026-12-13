@@ -89,8 +89,8 @@ public partial class Main
         }
         if (lines.Count == 0) lines.Add("No native output or local trades beyond the households.");
         foreach (var l in lines) col.AddChild(Ui.Label(l, 14, UiTheme.Ink, true));
-        var wants = d.Goods.Where(x => x.HouseholdDemandPer1000PerMonth > 0 && cd.HasMarket[x.Index])
-            .Select(x => (x, q: c.Population / 1000 * x.HouseholdDemandPer1000PerMonth)).OrderByDescending(x => x.q * x.x.BasePriceFarthings).Take(6).ToList();
+        var wants = d.Goods.Where(x => x.HouseholdDemandPer1000PerMonth > IRGuild.Sim.Numerics.Fixed.Zero && cd.HasMarket[x.Index])
+            .Select(x => (x, q: x.HouseholdDemandPer1000PerMonth.MulRound(c.Population) / 1000)).OrderByDescending(x => x.q * x.x.BasePriceFarthings).Take(6).ToList();
         if (wants.Count > 0)
             col.AddChild(Ui.Label("Households buy, at normal prices: " + string.Join(", ", wants.Select(w => $"{Ui.Qty(w.q)} {w.x.Unit} {w.x.Name.ToLowerInvariant()}")) + ".", 14, UiTheme.InkSoft, true));
         var res = d.Goods.Where(x => x.Index < cd.HasResource.Length && cd.HasResource[x.Index]).Select(x => x.Name.ToLowerInvariant()).ToList();
