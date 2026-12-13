@@ -64,7 +64,8 @@ jobs:
         run: |
           url="${{ steps.deploy.outputs.deployment-url }}"
           echo "Relay URL: $url" | tee -a "$GITHUB_STEP_SUMMARY"
-          [ -z "$url" ] || curl -sf "$url/health"
+          # A new custom domain can take a few minutes to get its certificate.
+          if [ -n "$url" ]; then for i in $(seq 1 30); do curl -sf "$url/health" && break; sleep 10; done; curl -sf "$url/health"; fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-dotnet@v4
         with: { global-json-file: global.json }
