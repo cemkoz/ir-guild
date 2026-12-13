@@ -116,6 +116,7 @@ public partial class Main : Control
                 if (page == "house") ShowNewGameHouse();
                 else if (page == "begin") ShowNewGameBegin();
                 else if (page == "prospectus") ShowProspectus(1, true);
+                else if (page == "mp") ShowMultiplayer();
                 else if (page == "begin-game") { ShowNewGameBegin(); BeginNewGame(); }
             }
         }
@@ -357,12 +358,14 @@ public partial class Main : Control
         bar.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.ParchmentDark, UiTheme.Rule, 1, 0, 16, 6));
         var row = Ui.Row();
         row.AddThemeConstantOverride("separation", 14);
-        if (ResourceLoader.Exists("res://assets/brand/icon.svg"))
+        if (_game?.Crest is { } arms)
+            row.AddChild(new TextureRect { Texture = CrestArt.Shield(arms, 96), CustomMinimumSize = new Vector2(34, 38),
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+        else if (ResourceLoader.Exists("res://assets/brand/icon.svg"))
             row.AddChild(new TextureRect { Texture = GD.Load<Texture2D>("res://assets/brand/icon.svg"), CustomMinimumSize = new Vector2(34, 34),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         _house = Ui.Label("", 19, UiTheme.Ink);
         _house.CustomMinimumSize = new Vector2(230, 0);
-        _house.ClipText = true;
         row.AddChild(_house);
         row.AddChild(new VSeparator());
         var treasury = Ui.Column(0);
@@ -639,7 +642,7 @@ public partial class Main : Control
         var g = _game;
         var p = g.Player;
         _date.Text = $"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
-        _house.Text = p.Name.ToUpperInvariant();
+        _house.Text = g.HouseTitle.ToUpperInvariant();
         _cash.Text = Ui.Money(p.Cash);
         _cash.AddThemeColorOverride("font_color", p.Cash < 0 ? UiTheme.Bad : UiTheme.Ink);
         string treasuryTip = $"Cash in hand {Ui.Money(p.Cash)}\nCredit lines {Ui.Money(p.CreditLimit)}\nNet worth {Ui.Money(p.NetWorth)} (cash, stock and works)\nLast month {(p.LastMonthProfit >= 0 ? "+" : "")}{Ui.Money(p.LastMonthProfit)}";
@@ -886,6 +889,7 @@ public partial class Main : Control
         var g = _game!;
         string file;
         var fam = g.Snap.Families?.FirstOrDefault(f => f.Firm == firmId);
+        if (firmId == g.Me && g.Crest is { } mine) return CrestArt.Shield(mine, 96);
         if (firmId == g.Me && fam != null)
             file = fam.Class switch { "Gentry" or "Peer" => "crest_ex8_stag_bend", "Merchant" => "crest_ex4_ship_chief", "Manufacturer" => "crest_ex1_cog_pale", _ => "crest_ex2_beehive" };
         else

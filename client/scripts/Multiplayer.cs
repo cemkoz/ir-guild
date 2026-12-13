@@ -31,43 +31,6 @@ public partial class Main
         catch (System.IO.IOException) { }
     }
 
-    private void ShowMultiplayer()
-    {
-        var data = GameData.LoadEmbedded();
-        var col = Ui.Column(10);
-        col.AddChild(Ui.Label("Multiplayer", 30));
-        col.AddChild(Ui.Label("Up to four families compete in the same Britain. One player hosts; the others join the host's address. "
-            + $"Everyone needs the same build of the game (this is build {Wire.Build}).", 14, UiTheme.InkSoft, true));
-        var name = new LineEdit { Text = System.Environment.UserName is { Length: > 0 } u ? u : "Player", CustomMinimumSize = new Vector2(240, 0) };
-        col.AddChild(Ui.Row(Ui.Label("Your name", 15), name));
-        col.AddChild(Ui.Rule());
-
-        col.AddChild(Ui.Label("Host a game", 19));
-        var start = new OptionButton();
-        foreach (var o in data.Scenario.StartOptions) start.AddItem(o.Name);
-        var port = new LineEdit { Text = Wire.DefaultPort.ToString(CultureInfo.InvariantCulture), CustomMinimumSize = new Vector2(90, 0) };
-        col.AddChild(Ui.Row(Ui.Label("Every family begins as", 15), start, Ui.Label("Port", 15), port));
-        bool online = RelayUrl().Length > 0;
-        col.AddChild(Ui.Row(
-            Ui.Button("Host online (room code)", () => HostLobby(name.Text, data.Scenario.StartOptions[start.Selected].Id, Wire.DefaultPort, true),
-                online ? "Get a room code; friends anywhere type it to join. Nothing to set up." : "This build has no online relay", !online),
-            Ui.Button("Host by IP address", () =>
-            {
-                int p = int.TryParse(port.Text, out var pp) ? pp : Wire.DefaultPort;
-                HostLobby(name.Text, data.Scenario.StartOptions[start.Selected].Id, p, false);
-            }, "Friends connect to this computer directly: same PC, same network, Tailscale or a forwarded port")));
-        col.AddChild(Ui.Rule());
-
-        col.AddChild(Ui.Label("Join a game", 19));
-        var addr = new LineEdit { Text = "", PlaceholderText = "room code (e.g. MILL-4821) or address (e.g. 127.0.0.1)", CustomMinimumSize = new Vector2(360, 0) };
-        col.AddChild(Ui.Row(Ui.Label("Room code or address", 15), addr, Ui.Button("Join", () => JoinLobby(name.Text, addr.Text))));
-        col.AddChild(Ui.Label("Online: type the host's room code. Same PC: 127.0.0.1. Same network: the host's LAN address (shown in their lobby). "
-            + "See README.txt.", 13, UiTheme.InkSoft, true));
-        if (_lobbyError.Length > 0) col.AddChild(Ui.Label(_lobbyError, 14, UiTheme.Bad, true));
-        col.AddChild(Ui.Row(Ui.Button("Back", () => { _lobbyError = ""; CloseOverlay(); ShowStartScreen(); }, "Esc")));
-        ShowOverlay(col, 720);
-    }
-
     private void HostLobby(string name, string start, int port, bool online)
     {
         try

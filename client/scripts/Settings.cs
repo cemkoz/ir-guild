@@ -10,6 +10,7 @@ public partial class Main
 
     private void LoadSettings()
     {
+        LoadBeginChoice();
         var cfg = new ConfigFile();
         if (cfg.Load(SettingsPath) != Error.Ok) return;
         _uiZoom = Mathf.Clamp((float)cfg.GetValue("ui", "zoom", 1f), 0.7f, 1.6f);
@@ -20,6 +21,7 @@ public partial class Main
     private void SaveSettings()
     {
         var cfg = new ConfigFile();
+        cfg.Load(SettingsPath); // keep other sections (new-game choices)
         cfg.SetValue("ui", "zoom", _uiZoom);
         cfg.SetValue("ui", "fullscreen", GetWindow().Mode == Window.ModeEnum.Fullscreen);
         cfg.SetValue("game", "autosave", _autosaveOn);
