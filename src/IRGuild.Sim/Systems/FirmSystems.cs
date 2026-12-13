@@ -30,18 +30,28 @@ internal static class FirmSystems
             long wages = GameClock.Slice(WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;
+            b.Book(Building.Acct.Wages, wages);
 
             long cap = GameClock.Slice(method.BatchesPerLevel * b.Level, week, GameClock.WeeksPerMonth);
             // The method's running cost (and any patent licence) replaces the recipe's (ADR-012).
             long margin = Markets.BatchMargin(data, s, b.City, r) + r.ConversionCostFarthings - convPerBatch;
             bool runs = !b.AutoSellOutputs || margin > 0;
+            long inVal = 0, units = 0; // input value per batch at the prices the margin used
+            foreach (var i in r.Inputs) { inVal += i.Quantity * Markets.UnitValue(data, s, b.City, i.Good); units += i.Quantity; }
 
             if (b.AutoBuyInputs && runs)
                 foreach (var i in r.Inputs)
                 {
                     long need = cap * i.Quantity - f.Inventory[s.Ix(b.City, i.Good)];
-                    if (need > 0) Markets.Buy(data, s, f, b.City, i.Good,
-                        Markets.BuyableWithin(data, s, b.City, i.Good, need, Markets.AutoBuyCeiling));
+                    if (need <= 0) continue;
+                    long mid = Markets.UnitValue(data, s, b.City, i.Good);
+                    var (got, paid) = Markets.Buy(data, s, f, b.City, i.Good, Markets.BuyableWithin(data, s, b.City, i.Good, need, Markets.AutoBuyCeiling));
+                    if (got <= 0) continue;
+                    // What buying through the market cost over its middle price: the broker's commission, and the rest is the spread.
+                    long fee = Markets.FeeIn(data.Economy, paid, purchase: true);
+                    b.Book(Building.Acct.InputUnitsBought, got);
+                    b.Book(Building.Acct.Commission, fee);
+                    b.Book(Building.Acct.Spread, Math2.MaxLong(0, paid - fee - got * mid));
                 }
 
             long batches = runs ? cap : 0;
@@ -69,6 +79,11 @@ internal static class FirmSystems
                 long conv = batches * convPerBatch;
                 f.Cash -= conv;
                 f.ProductionCostsThisMonth += conv;
+                // Sales − inputs − running − wages = the works' profit (value added at local prices, as ProfitThisMonth).
+                b.Book(Building.Acct.Sales, batches * (margin + inVal + convPerBatch));
+                b.Book(Building.Acct.Inputs, batches * inVal);
+                b.Book(Building.Acct.Running, conv);
+                b.Book(Building.Acct.InputUnitsUsed, batches * units);
             }
             b.BatchesThisMonth += batches;
             b.ProfitThisMonth += batches * margin - wages;
@@ -178,6 +193,7 @@ internal static class FirmSystems
             b.BatchesLastMonth = b.BatchesThisMonth;
             b.ProfitLastMonth = b.ProfitThisMonth;
             b.ProfitTrend += (b.ProfitLastMonth - b.ProfitTrend) / 6;
+            b.CloseMonth(b.ProfitLastMonth);
             b.BatchesThisMonth = b.ProfitThisMonth = 0;
         }
         foreach (var r in s.Routes) { r.ShippedLastMonth = r.ShippedThisMonth; r.ShippedThisMonth = 0; }

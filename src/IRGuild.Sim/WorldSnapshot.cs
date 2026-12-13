@@ -76,7 +76,8 @@ public sealed record WorldSnapshot(
             return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
                 b.BatchesLastMonth, Tech.Technology.Of(data, b).BatchesPerLevel * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
                 FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b),
-                Tech.Technology.Of(data, b).Id);
+                Tech.Technology.Of(data, b).Id, b.ProfitToDate, b.RecentProfits(),
+                b.RecentAccounts().Select(a => new WorksMonth(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7])).ToList());
         }).ToList();
 
         var routes = s.Routes.Select(r =>
@@ -135,7 +136,17 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
     long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
-    string Plot, bool Managed = false, string Method = "");
+    string Plot, bool Managed = false, string Method = "", long ProfitToDate = 0, IReadOnlyList<long>? RecentProfits = null,
+    IReadOnlyList<WorksMonth>? RecentAccounts = null);
+/// <summary>
+/// One closed month of a works' accounts (farthings at local prices): Sales − Inputs − Wages − Running = profit. Input units used and
+/// bought in the market by its own auto-buy (the rest came from the firm's warehouse: own supply); on those purchases, the broker's
+/// commission and the spread paid over the middle price.
+/// </summary>
+public sealed record WorksMonth(long Sales, long Inputs, long Wages, long Running, long InputUnitsUsed, long InputUnitsBought, long Commission, long Spread)
+{
+    public long Profit => Sales - Inputs - Wages - Running;
+}
 
 /// <summary>
 /// A production method (ADR-012). Share = its share of background capacity in Britain, OutputShare = of background output,
