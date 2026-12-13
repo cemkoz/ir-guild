@@ -117,6 +117,7 @@ public partial class Main : Control
                 else if (page == "begin") ShowNewGameBegin();
                 else if (page == "prospectus") ShowProspectus(1, true);
                 else if (page == "mp") ShowMultiplayer();
+                else if (page == "settings") ShowSettings(false);
                 else if (page == "begin-game") { ShowNewGameBegin(); BeginNewGame(); }
             }
         }
@@ -664,6 +665,7 @@ public partial class Main : Control
             fromTick = false;
         }
         MaybeAutosave(g);
+        MaybeNewSurvey(g);
         SetSpeed(_speed);
         _debate?.Sync(g);
         _map.QueueRedraw();
@@ -686,18 +688,36 @@ public partial class Main : Control
         _cityView.QueueRedraw();
     }
 
+    // Client-side dispatches (not sim events): the towns' new surveys when an era edition of the plans arrives.
+    private static readonly int[] SurveyYears = { 1815, 1835, 1848, 1871, 1895 };
+    private readonly List<(long Tick, string Message)> _clientDispatches = new();
+    private int _surveyYear;
+
+    private void MaybeNewSurvey(GameSession g)
+    {
+        int y = g.Snap.Year;
+        if (_surveyYear == 0) { _surveyYear = y; return; }   // loaded or started mid-era: no announcement
+        if (y <= _surveyYear) return;
+        foreach (int era in SurveyYears)
+            if (era > _surveyYear && era <= y && CityView.PeriodEditions)
+                _clientDispatches.Add((g.Snap.Tick, $"A new survey of the towns, {era}: the town plans now show the {era} streets."));
+        _surveyYear = y;
+    }
+
     private void RefreshLog()
     {
         var g = _game!;
-        var lines = g.Snap.Events.AsEnumerable().Reverse().Take(14).Select(e =>
+        var entries = g.Snap.Events.Select(e => (e.Tick, e.Message, Mine: e.Firm == g.Me, Client: false))
+            .Concat(_clientDispatches.Select(c => (c.Tick, c.Message, Mine: true, Client: true)))
+            .OrderBy(e => e.Tick).ToList();
+        var lines = entries.AsEnumerable().Reverse().Take(14).Select(e =>
         {
             string when = $"{GameClock.DayOfMonth(e.Tick) + 1} {Ui.MonthName(GameClock.MonthOfYear(e.Tick))[..3]} {g.Data.Economy.StartYear + e.Tick / GameClock.DaysPerYear}";
-            bool mine = e.Firm == g.Me;
-            string color = mine ? (e.Message.StartsWith("Cannot") ? "#9b2c2c" : "#2b2116") : "#7a6a55";
+            string color = e.Client ? "#2b5c8a" : e.Mine ? (e.Message.StartsWith("Cannot") ? "#9b2c2c" : "#2b2116") : "#7a6a55";
             return $"[color=#7a6a55]{when}[/color]  [color={color}]{e.Message}[/color]";
         });
-        var last = g.Snap.Events.LastOrDefault();
-        _latestEvent = last == null ? "No entries yet" : last.Message;
+        var last = entries.LastOrDefault();
+        _latestEvent = last.Message ?? "No entries yet";
         _strip.Text = (g.Player.MonthsInDebt > 0 ? $"OVERDRAWN {g.Player.MonthsInDebt} mo · " : "") + _latestEvent;
         _strip.AddThemeColorOverride("font_color", g.Player.MonthsInDebt > 0 ? UiTheme.Bad : UiTheme.Ink);
         int mine = g.Snap.Events.Count(e => e.Firm == g.Me && e.Tick > _dispatchesSeenTick);

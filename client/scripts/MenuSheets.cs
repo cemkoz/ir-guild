@@ -230,7 +230,7 @@ public partial class Main
         col.AddChild(TitleItem("menu_load", "Load game", saves.Count == 0 ? "No saved games yet." : $"{saves.Count} saved game{(saves.Count == 1 ? "" : "s")}.", ShowLoadScreen, hint, saves.Count == 0));
         col.AddChild(TitleItem("menu_multiplayer", "Multiplayer", "Up to four houses in the same Britain, online or by address.", ShowMultiplayer, hint));
         col.AddChild(TitleItem("menu_compendium", "Compendium", "The reference book: arts and methods, goods, towns, glossary.", () => Compendium.Open(this), hint));
-        col.AddChild(TitleItem("menu_settings", "Settings", "Interface size, full screen, autosave.", () => ShowSettings(false), hint));
+        col.AddChild(TitleItem("menu_settings", "Settings", "Interface size, full screen, autosave, period towns.", () => ShowSettings(false), hint));
         col.AddChild(TitleItem("menu_quit", "Quit", "Close the game.", () => GetTree().Quit(), hint));
         var rule = new ColorRect { Color = Palette.PaperEdge, CustomMinimumSize = new Vector2(0, 1) };
         col.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(10)) });
