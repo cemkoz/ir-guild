@@ -125,3 +125,6 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   adaptive trigger Acts, per-Act wage shifts and the labour-market elasticity.
 - `WorldSnapshot.Wages` (null without wages.json): `TownWageSnapshot(City, LevelPermille, HistoricalPermille)` and `AdaptiveFromYear`.
 - Works' wages are `level × wagesPerMonthFarthings` per level; `Simulation.EstimateBuilding` uses the town's level.
+
+## Links (2026-12-13)
+- Link eras may set `freightMultiplier` (default 1; e.g. war-time freight). New mode name `coastal_steam` (rates come from `economy.json` `transportModes`).
