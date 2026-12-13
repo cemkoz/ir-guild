@@ -13,6 +13,57 @@ public enum StatusRank { None, Magistrate, MemberOfParliament, Baronet, Peer }
 /// </summary>
 public static class StatusQuery
 {
+    // ───────── Character traits of the head of a firm's family (ADR-013 addendum "Character traits") ─────────
+
+    private static Fixed HeadProduct(GameData data, WorldState s, int firm, Func<Trait, Fixed> f)
+    {
+        var fam = s.Dynasty.OfFirm(firm);
+        return data.Dynasty is null || fam is null ? Fixed.One : Traits.Head(data.Dynasty, s.Dynasty, fam, f);
+    }
+
+    private static Fixed HeadSum(GameData data, WorldState s, int firm, Func<Trait, Fixed> f)
+    {
+        var fam = s.Dynasty.OfFirm(firm);
+        return data.Dynasty is null || fam is null ? Fixed.Zero : Traits.Sum(data.Dynasty, Traits.HeadOf(s.Dynasty, fam), f);
+    }
+
+    /// <summary>Cost multiplier on re-equipping a works (Innovator below 1, Old-fashioned above). Applies to every house.</summary>
+    public static Fixed RetrofitCostFactor(GameData data, WorldState s, int firm) => HeadProduct(data, s, firm, t => t.RetrofitCost);
+
+    /// <summary>AI appetite for re-equipping: multiplies the return an AI house sees on a retrofit.</summary>
+    public static Fixed AiRetrofitAppetite(GameData data, WorldState s, int firm) => HeadProduct(data, s, firm, t => t.AiRetrofit);
+
+    /// <summary>AI leverage temperament: multiplies the house's leverage target (Gambler above 1).</summary>
+    public static Fixed AiLeverageFactor(GameData data, WorldState s, int firm) => HeadProduct(data, s, firm, t => t.AiLeverage);
+
+    /// <summary>Years an AI head waits after a method appears before re-equipping with it (Old-fashioned).</summary>
+    public static int MinMethodAge(GameData data, WorldState s, int firm)
+    {
+        var fam = s.Dynasty.OfFirm(firm);
+        var head = fam is null ? null : Traits.HeadOf(s.Dynasty, fam);
+        if (data.Dynasty is null || head is null) return 0;
+        int m = 0;
+        for (int i = 0; i < data.Dynasty.Traits.Length; i++) if (head.Has(i)) m = Math2.MaxInt(m, data.Dynasty.Traits[i].MinMethodAge);
+        return m;
+    }
+
+    /// <summary>Persuasion multiplier from the head's oratory (Orator 1.25). For the debate's persuasion score.</summary>
+    public static Fixed Oratory(GameData data, WorldState s, int firm) => HeadProduct(data, s, firm, t => t.Oratory);
+
+    /// <summary>Political leaning of the head: −1 radical … +1 ultra-Tory, 0 none. Hook for politics.</summary>
+    public static Fixed Leaning(GameData data, WorldState s, int firm) => HeadSum(data, s, firm, t => t.Leaning);
+
+    /// <summary>Trait ids of the head of a firm's family, in data order.</summary>
+    public static IReadOnlyList<string> HeadTraits(GameData data, WorldState s, int firm)
+    {
+        var fam = s.Dynasty.OfFirm(firm);
+        var head = fam is null ? null : Traits.HeadOf(s.Dynasty, fam);
+        var list = new List<string>();
+        if (data.Dynasty is null || head is null) return list;
+        for (int i = 0; i < data.Dynasty.Traits.Length; i++) if (head.Has(i)) list.Add(data.Dynasty.Traits[i].Def.Id);
+        return list;
+    }
+
     /// <summary>Positional status: percentile rank of the family's status stock among living families, in [0, 1].</summary>
     public static Fixed Sigma(GameData data, WorldState s, int firm) => s.Dynasty.OfFirm(firm)?.Sigma ?? Fixed.Half;
 

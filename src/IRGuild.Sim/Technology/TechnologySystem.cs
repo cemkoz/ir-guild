@@ -117,7 +117,9 @@ public static class Technology
         return null;
     }
 
-    public static long RetrofitCost(GameData data, Building b, Method m) => m.RetrofitShare.MulRound(m.BuildCostPerLevel * b.Level);
+    /// <summary>Cost of re-equipping b with m; the owner's head's character scales it (Innovator cheaper, Old-fashioned dearer).</summary>
+    public static long RetrofitCost(GameData data, WorldState s, Building b, Method m) =>
+        Dynasty.StatusQuery.RetrofitCostFactor(data, s, b.Firm).MulRound(m.RetrofitShare.MulRound(m.BuildCostPerLevel * b.Level));
 
     /// <summary>Methods this works could be re-equipped with now, cheapest unit cost first.</summary>
     public static IReadOnlyList<Method> RetrofitOptions(GameData data, WorldState s, Building b) =>
@@ -141,7 +143,7 @@ public static class Technology
             foreach (var i in data.Recipes[x.Recipe].Inputs) inputs += i.Quantity * NationalPrice(data, s, i.Good);
             return batches * (value - inputs - ConversionPerBatch(data, s, x)) - Systems.WageSystem.Monthly(data, s, b.City, x.WagesPerLevel) * b.Level;
         }
-        return (Monthly(m) - Monthly(cur), RetrofitCost(data, b, m));
+        return (Monthly(m) - Monthly(cur), RetrofitCost(data, s, b, m));
     }
 
     // ───────── background economy ─────────

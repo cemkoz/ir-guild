@@ -500,7 +500,12 @@ public static class PoliticsSystem
         var ps = s.Politics; var d = ps.Debate!;
         var p = data.Politics;
         var m = Enumerable.Repeat(Fixed.One, ps.FirmCount).ToArray();
-        for (int i = 0; i < d.Seats.Length; i++) m[d.Seats[i]] = Persuasion.Multiplier(data, s, d, i);
+        for (int i = 0; i < d.Seats.Length; i++)
+        {
+            m[d.Seats[i]] = Persuasion.Multiplier(data, s, d, i);
+            // A born orator carries a speech further (dynasty trait, via StatusQuery). Only when they spoke.
+            if (d.Bids[i].Speech != null && !d.Bids[i].Abstained) m[d.Seats[i]] *= Dynasty.StatusQuery.Oratory(data, s, d.Seats[i]);
+        }
         // Frame uses feed diminishing returns in later debates.
         for (int i = 0; i < d.Seats.Length; i++)
             if (d.Bids[i].Speech is { } sp && !d.Bids[i].Abstained)

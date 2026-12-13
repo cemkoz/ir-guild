@@ -116,15 +116,19 @@ internal static class AiSystem
                 long owned = s.Buildings.Count(x => x.Firm == f.Index && x.City == b.City && x.Type == b.Type);
                 options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), UpgradeId = b.Id, Cost = cost });
             }
-            // Re-equipping a works with a later method of its lineage (ADR-012), judged on the gain at national prices.
+            // Re-equipping a works with a later method of its lineage (ADR-012), judged on the gain at national prices. The
+            // head's character colours the judgement: an Innovator sees more in it, an Old-fashioned head less, and waits
+            // until a method has proved itself for years (ADR-013 addendum "Character traits").
+            Fixed appetite = Dynasty.StatusQuery.AiRetrofitAppetite(data, s, f.Index);
+            int waitYears = Dynasty.StatusQuery.MinMethodAge(data, s, f.Index);
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index).OrderBy(b => b.Id))
             {
-                var opts = Technology.RetrofitOptions(data, s, b);
+                var opts = Technology.RetrofitOptions(data, s, b).Where(x => s.Year(data) - x.FromYear >= waitYears).ToList();
                 if (opts.Count == 0) continue;
                 var m = opts[0];
                 var (gain, cost) = Technology.RetrofitGain(data, s, b, m);
                 if (gain <= 0 || cost <= 0 || cost + cost / 4 > free) continue;
-                long annualPermille = gain * 12 * 1000 / cost;
+                long annualPermille = appetite.MulRound(gain * 12 * 1000 / cost);
                 if (annualPermille < hurdle) continue;
                 options.Add(new Option(b.City, b.Type, b.City, gain, ReturnPermille: annualPermille, UpgradeId: b.Id, Method: m.Index, Retrofit: true, Cost: cost));
             }
@@ -355,7 +359,7 @@ internal static class AiSystem
     internal static long Headroom(GameData data, WorldState s, Firm f, AiFirmSpec spec, AiDifficulty diff)
     {
         if (data.Credit is null || !s.Credit.Enabled) return 0;
-        Fixed target = spec.Leverage * diff.LeverageScale * (Fixed.One - diff.PanicCaution * Stress(data, s));
+        Fixed target = spec.Leverage * diff.LeverageScale * Dynasty.StatusQuery.AiLeverageFactor(data, s, f.Index) * (Fixed.One - diff.PanicCaution * Stress(data, s));
         if (target <= Fixed.Zero) return 0;
         // Debt as a share of assets after borrowing x: (D + x) / (A + x) ≤ t  ⇔  x ≤ (tA − D) / (1 − t).
         long a = Assets(data, s, f), d = Debt(s, f);
