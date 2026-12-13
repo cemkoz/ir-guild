@@ -108,7 +108,7 @@ internal static class EconomySystems
             {
                 var r = data.Recipes[ind.Recipe];
                 // Background producers (putting-out system) are less efficient than a firm's manufactory.
-                long margin = -data.Economy.BackgroundCostMultiplier.MulRound(r.ConversionCostFarthings);
+                long margin = -(data.Economy.BackgroundCostMultiplier * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
                 foreach (var o in r.Outputs) margin += o.Quantity * s.PriceFarthings[s.Ix(c, o.Good)];
                 foreach (var i in r.Inputs) margin -= i.Quantity * s.PriceFarthings[s.Ix(c, i.Good)];
                 if (margin <= 0) continue;

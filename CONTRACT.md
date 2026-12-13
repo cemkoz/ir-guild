@@ -112,3 +112,9 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   `FirmSnapshot.Interest` now includes all finance costs: interest, discounts, arrangement fees, commissions and partners' profit shares.
 - Tick pipeline: January runs the credit year (bank capacity, new banks, AI lines) after the dynasty year; month end runs the credit month
   (relationships, panics, bank failures) before firms' accounts; each firm's accounts first settle its contracts.
+
+## ADR-017 (wage model, 2026-12-13)
+- `data/game/wages.json` (schema `wages.schema.json`): national and per-town wage index, regional factors, background labour share,
+  adaptive trigger Acts and per-Act wage shifts.
+- `WorldSnapshot.Wages` (null without wages.json): `TownWageSnapshot(City, LevelPermille, HistoricalPermille)` and `AdaptiveFromYear`.
+- Works' wages are `level × wagesPerMonthFarthings` per level; `Simulation.EstimateBuilding` uses the town's level.

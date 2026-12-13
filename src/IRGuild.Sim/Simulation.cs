@@ -65,6 +65,7 @@ public sealed class Simulation
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
         CreditSystem.Init(data, State);
+        WageSystem.Init(data, State);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
 
@@ -140,6 +141,7 @@ public sealed class Simulation
             EconomySystems.Annual(Data, State);
             Dynasty.DynastySystem.Annual(Data, State);
             CreditSystem.Annual(Data, State);
+            WageSystem.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
         }
         EconomySystems.Arrivals(Data, State);
@@ -223,7 +225,7 @@ public sealed class Simulation
         var bt = Data.BuildingTypes[Data.BuildingTypeIndex(buildingType)];
         var r = Data.Recipes[bt.Recipe];
         long cap = bt.BatchesPerMonth;
-        long m = -bt.WagesPerMonthFarthings - cap * r.ConversionCostFarthings;
+        long m = -WageSystem.Monthly(Data, State, c, bt) - cap * r.ConversionCostFarthings;
         foreach (var i in r.Inputs)
             m -= Data.Cities[c].HasMarket[i.Good] ? Markets.BuyCost(Data, State, c, i.Good, cap * i.Quantity)
                 : cap * i.Quantity * Data.Goods[i.Good].BasePriceFarthings;
