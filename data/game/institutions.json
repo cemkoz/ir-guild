@@ -15,6 +15,12 @@
   "restyleEveryYears": 10,
   "ornamentCostStep": 0.15,
   "statusYearlyShare": 0.05,
+  "mechanicsLabourSaving": 0.03,
+  "universityRetrofitSaving": 0.25,
+  "universityLearnBoost": 1.0,
+  "litAndPhilEarlyYears": 1,
+  "aiFoundCashMultiple": 20,
+  "aiFoundEveryYears": 15,
   "services": [
     { "id": "health", "name": "Health" },
     { "id": "streets", "name": "Streets" },

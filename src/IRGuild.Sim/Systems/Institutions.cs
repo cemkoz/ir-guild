@@ -30,6 +30,18 @@ public sealed class InstitutionsFile
     public decimal OrnamentCostStep { get; init; } = 0.15m;
     /// <summary>Status each January while the institution is funded, as a share of the status its founding gave.</summary>
     public decimal StatusYearlyShare { get; init; } = 0.05m;
+    /// <summary>Learning effects (phase 2): a mechanics' institute cuts local works' wages by this share at full learning coverage.</summary>
+    public decimal MechanicsLabourSaving { get; init; } = 0.03m;
+    /// <summary>A university college cuts the cost of re-equipping local works by this share at full learning coverage.</summary>
+    public decimal UniversityRetrofitSaving { get; init; } = 0.25m;
+    /// <summary>A university college in a family's home town raises its know-how learning by this share at full learning coverage.</summary>
+    public decimal UniversityLearnBoost { get; init; } = 1m;
+    /// <summary>Years early a house that patronises a funded Literary and Philosophical Society may adopt new methods.</summary>
+    public int LitAndPhilEarlyYears { get; init; } = 1;
+    /// <summary>AI houses found an institution in their home town when their cash is at least this multiple of its capital…</summary>
+    public decimal AiFoundCashMultiple { get; init; } = 20;
+    /// <summary>…at most once in this many years.</summary>
+    public int AiFoundEveryYears { get; init; } = 15;
     public List<NamedDef> Services { get; init; } = new();
     public List<LookPartDef> Styles { get; init; } = new();
     public List<LookPartDef> Materials { get; init; } = new();
@@ -89,6 +101,9 @@ public sealed class InstitutionsData
     public required int[] BgCity { get; init; }
     public required int[] BgType { get; init; }
     public required long[] BgAt { get; init; }
+    /// <summary>Type indexes with special effects (−1 if absent).</summary>
+    public required int MechanicsType, UniversityType, LitAndPhilType;
+    public required Fixed MechanicsSaving, UniversitySaving, UniversityLearn, AiCashMultiple;
     public required Fixed H0, H1, StreetsPull, CulturePull, LearningPull, DecayMonthly, RecoverMonthly, OrnamentStep, RestyleShare, StatusYearly;
 
     public int TypeIndex(string id)
@@ -148,6 +163,11 @@ public sealed class InstitutionsData
         Fixed F(decimal d) => Fixed.FromDecimal(d);
         return new InstitutionsData
         {
+            MechanicsType = file.Types.FindIndex(t => t.Id == "mechanics_institute"),
+            UniversityType = file.Types.FindIndex(t => t.Id == "university_college"),
+            LitAndPhilType = file.Types.FindIndex(t => t.Id == "lit_and_phil"),
+            MechanicsSaving = F(file.MechanicsLabourSaving), UniversitySaving = F(file.UniversityRetrofitSaving),
+            UniversityLearn = F(file.UniversityLearnBoost), AiCashMultiple = F(file.AiFoundCashMultiple),
             File = file, TypeService = svc, TypeCapital = cap, TypeUpkeep = up, BgCity = bc, BgType = bt, BgAt = at,
             H0 = F(file.HealthFactorNone), H1 = F(file.HealthFactorFull), StreetsPull = F(file.StreetsPull), CulturePull = F(file.CulturePull),
             LearningPull = F(file.LearningPull), DecayMonthly = F(file.QualityDecayAnnual) / Fixed.FromInt(12),
@@ -315,6 +335,108 @@ public static class InstitutionSystem
     internal static Fixed CivicPull(InstitutionsData civic, Fixed[] cov) =>
         (Fixed.One + civic.StreetsPull * cov[Service.Streets]) * (Fixed.One + civic.CulturePull * cov[Service.Culture])
         * (Fixed.One + civic.LearningPull * cov[Service.Learning]);
+
+    private static bool Has(WorldState s, int city, int type)
+    {
+        if (type < 0) return false;
+        foreach (var i in s.Towns.Institutions) if (i.City == city && i.Type == type && i.Quality >= Fixed.Half) return true;
+        return false;
+    }
+
+    private static Fixed Learning(WorldState s, int city) => s.Towns.Coverage.Length == 0 ? Fixed.Zero : s.Towns.Coverage[city * Service.Count + Service.Learning];
+
+    /// <summary>Multiplier on a works' wage bill: a mechanics' institute in the town trains hands (1 − saving × learning coverage).</summary>
+    public static Fixed WageFactor(GameData data, WorldState s, int city)
+    {
+        var civic = data.Civic;
+        if (civic is null || !s.Towns.Enabled || !Has(s, city, civic.MechanicsType)) return Fixed.One;
+        return Fixed.One - civic.MechanicsSaving * Learning(s, city);
+    }
+
+    /// <summary>Multiplier on the cost of re-equipping a works: a university college in the town (1 − saving × learning coverage).</summary>
+    public static Fixed RetrofitFactor(GameData data, WorldState s, int city)
+    {
+        var civic = data.Civic;
+        if (civic is null || !s.Towns.Enabled || !Has(s, city, civic.UniversityType)) return Fixed.One;
+        return Fixed.One - civic.UniversitySaving * Learning(s, city);
+    }
+
+    /// <summary>Multiplier on a family's know-how learning: a university college in its home town (1 + boost × learning coverage).</summary>
+    public static Fixed LearnFactor(GameData data, WorldState s, int firm)
+    {
+        var civic = data.Civic;
+        if (civic is null || !s.Towns.Enabled || firm < 0 || firm >= s.Firms.Count) return Fixed.One;
+        int city = s.Firms[firm].HomeCity;
+        if (!Has(s, city, civic.UniversityType)) return Fixed.One;
+        return Fixed.One + civic.UniversityLearn * Learning(s, city);
+    }
+
+    /// <summary>Years early a firm may adopt new methods: it patronises a funded Literary and Philosophical Society.</summary>
+    public static int EarlyAccessYears(GameData data, WorldState s, int firm)
+    {
+        var civic = data.Civic;
+        if (civic is null || !s.Towns.Enabled || firm < 0 || civic.LitAndPhilType < 0) return 0;
+        foreach (var i in s.Towns.Institutions)
+            if (i.Patron == firm && i.Type == civic.LitAndPhilType && i.Funded && i.Quality >= Fixed.Half) return civic.File.LitAndPhilEarlyYears;
+        return 0;
+    }
+
+    /// <summary>
+    /// Each January, an AI house rich enough (cash ≥ multiple × capital) founds the institution its home town lacks most (the service
+    /// with the lowest coverage; the cheapest type of it that is open), at most once in AiFoundEveryYears. Status-seeking, not profit.
+    /// </summary>
+    internal static void AiFound(GameData data, WorldState s)
+    {
+        var civic = data.Civic;
+        if (civic is null || !s.Towns.Enabled || s.Month != 0) return;
+        int year = s.Year(data);
+        bool any = false;
+        foreach (var f in s.Firms)
+        {
+            if (!f.IsAi || f.Bankrupt) continue;
+            int c = f.HomeCity;
+            if (data.Towns?.OfCity[c] is null) continue;
+            int last = int.MinValue;
+            foreach (var i in s.Towns.Institutions) if (i.Patron == f.Index) last = Math2.MaxInt(last, i.Founded);
+            if (last != int.MinValue && year < last + civic.File.AiFoundEveryYears) continue;
+            int best = -1;
+            Fixed bestCov = Fixed.MaxValue;
+            for (int k = 0; k < civic.File.Types.Count; k++)
+            {
+                if (Locked(data, s, c, k) != null) continue;
+                Fixed cov = s.Towns.Coverage[c * Service.Count + civic.TypeService[k]];
+                if (cov < bestCov || (cov == bestCov && civic.TypeCapital[k] < civic.TypeCapital[best])) { best = k; bestCov = cov; }
+            }
+            if (best < 0 || f.Cash < civic.AiCashMultiple.MulRound(civic.TypeCapital[best])) continue;
+            long cost = civic.TypeCapital[best];
+            f.Cash -= cost;
+            f.FamilyThisMonth += cost;
+            var inst = new Institution
+            {
+                Id = s.Towns.NextInstitutionId++, City = c, Type = best, Patron = f.Index, Founded = year, Capital = cost,
+                Name = $"The {f.Name} {civic.File.Types[best].Name}", Restyled = year, Style = LatestPart(civic.File.Styles, year),
+                Material = LatestPart(civic.File.Materials, year),
+            };
+            if (data.Dynasty != null && s.Dynasty.OfFirm(f.Index) is { } fam)
+            {
+                inst.FoundingStatus = Dynasty.DynastyData.F(data.Dynasty.File.Status.PhilanthropyStatusPerThousandPounds) * Fixed.Ratio(cost, 960_000)
+                                      * Fixed.FromDecimal(civic.File.Types[best].Prestige);
+                fam.Status += inst.FoundingStatus;
+            }
+            s.Towns.Institutions.Add(inst);
+            any = true;
+            foreach (var p in s.Firms)
+                if (p.IsPlayer) s.Log(p.Index, $"{data.Cities[c].Name}: {f.Name} founds {inst.Name}.");
+        }
+        if (any && data.Dynasty != null) Dynasty.DynastySystem.Recompute(data, s);
+    }
+
+    private static int LatestPart(List<LookPartDef> parts, int year)
+    {
+        int best = 0;
+        for (int i = 0; i < parts.Count; i++) if (parts[i].FromYear <= year && parts[i].FromYear >= parts[best].FromYear) best = i;
+        return best;
+    }
 
     internal static Institution? Find(WorldState s, long id)
     {

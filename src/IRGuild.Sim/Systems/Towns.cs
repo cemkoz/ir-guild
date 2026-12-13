@@ -320,6 +320,7 @@ public static class TownSystem
         int year = s.Year(data), month = s.Month;
         var civic = data.Civic;
         InstitutionSystem.Monthly(data, s);
+        InstitutionSystem.AiFound(data, s);
 
         // Provisions: mean basket cost over the growing towns relative to this town's.
         long total = 0;

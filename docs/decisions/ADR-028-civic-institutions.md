@@ -125,5 +125,16 @@ elevation preview and the cost of each choice). The graphics thread draws the mo
 - μ went from 30 to 20; `towns-calibrate` was re-fitted (16 seeds, worst gap 8.2%).
 - `irguild-sim towns-civic --seeds N --town ID` runs the complement check and payoff ÷ cost per type (first run in Newcastle before
   the capacity cut: worst 26%).
-- Not yet built (phase 2): Lit and Phil early methods, mechanics' institute −3% labour, university know-how/diffusion, AI founding,
-  epidemics, Act gating (`needsAct` is supported, but no type uses it yet).
+- Still open: epidemics, Act gating (`needsAct` is supported, but no type uses it yet). Phase 2 below.
+
+## Phase 2 as built (2026-12-13; sim only, client UI goes to the GUI team)
+Learning effects. An institution needs quality of at least 0.5 to have any effect.
+- **Mechanics' institute:** local works' wage bill × (1 − 0.03 × learning coverage).
+- **University college:**
+  - re-equipping local works costs × (1 − 0.25 × learning coverage);
+  - families whose home town has one learn know-how × (1 + learning coverage).
+- **Lit and Phil:** its patron may adopt new methods `litAndPhilEarlyYears` (1) early. This stacks with Innovator.
+
+**AI founding.** Each January, an AI house founds an institution in its home town when its cash is at least 20 × the institution's capital, at most once in 15 years. It picks the service with the lowest coverage and the cheapest type of it that is open. In a hands-off run AI houses found 3–6 institutions by 1911, mostly Lit and Phils and improvement commissions.
+
+**Recalibration.** Base paths were re-fitted on 16 seeds; the worst hands-off gap is 3.9%.

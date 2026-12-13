@@ -29,6 +29,7 @@ internal static class FirmSystems
             long salary = Dynasty.DynastyManagement.PaysSalary(data, s, b, managed) ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
             long payroll = WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level;
             if (b.PayPremiumPercent > 0) payroll += payroll * b.PayPremiumPercent / 100; // ADR-026 set_pay
+            payroll = InstitutionSystem.WageFactor(data, s, b.City).MulRound(payroll); // ADR-028 mechanics' institute
             long wages = GameClock.Slice(payroll, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;

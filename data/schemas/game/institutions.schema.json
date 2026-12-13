@@ -34,6 +34,12 @@
     "restyleEveryYears": { "type": "integer", "minimum": 0 },
     "ornamentCostStep": { "type": "number", "minimum": 0 },
     "statusYearlyShare": { "$ref": "#/$defs/share" },
+    "mechanicsLabourSaving": { "$ref": "#/$defs/share" },
+    "universityRetrofitSaving": { "$ref": "#/$defs/share" },
+    "universityLearnBoost": { "type": "number", "minimum": 0 },
+    "litAndPhilEarlyYears": { "type": "integer", "minimum": 0 },
+    "aiFoundCashMultiple": { "type": "number", "minimum": 0 },
+    "aiFoundEveryYears": { "type": "integer", "minimum": 1 },
     "services": {
       "type": "array", "minItems": 4, "maxItems": 4,
       "items": { "type": "object", "additionalProperties": false, "required": ["id", "name"],
