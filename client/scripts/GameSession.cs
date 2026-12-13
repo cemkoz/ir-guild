@@ -4,6 +4,7 @@ using System.Linq;
 using IRGuild.Sim;
 using IRGuild.Sim.Commands;
 using IRGuild.Sim.Data;
+using IRGuild.Net;
 
 namespace IRGuild.Client;
 
@@ -27,12 +28,47 @@ public sealed class GameSession
         StartOption = startOption;
         Seed = seed;
         Sim = new Simulation(GameData.LoadEmbedded(), seed, startOption);
+        Me = Simulation.PlayerFirmId;
         Snap = Sim.Snapshot();
         Record();
     }
 
-    public FirmSnapshot Player => Snap.Player!;
-    public bool GameOver => Player.Bankrupt || Snap.Year >= EndYear;
+    /// <summary>A multiplayer game: the lockstep peer owns the clock (host) or follows it (guest). See ADR-009.</summary>
+    public GameSession(LockstepPeer net)
+    {
+        Net = net;
+        StartOption = net.StartOption ?? "";
+        Seed = net.Seed;
+        Sim = net.Sim ?? throw new InvalidOperationException("Match not started.");
+        Me = net.MyFirm ?? throw new InvalidOperationException("No seat.");
+        net.Stepped += () => { if (GameClock.IsMonthStart(Sim.Tick)) { Snap = Sim.Snapshot(); Record(); } };
+        net.Notice += s => NetLog.Add(s);
+        Snap = Sim.Snapshot();
+        Record();
+    }
+
+    /// <summary>Null in single player.</summary>
+    public LockstepPeer? Net { get; }
+    public bool IsGuest => Net is { IsHost: false };
+    /// <summary>Joins, leaves, chat and sync warnings, oldest first.</summary>
+    public readonly List<string> NetLog = new();
+
+    /// <summary>Apply whatever the network delivered since last frame. True when the world changed.</summary>
+    public bool PumpNet()
+    {
+        if (Net is null) return false;
+        long t = Sim.Tick; int n = Sim.CommandLog.Count, logs = NetLog.Count;
+        Net.Poll();
+        if (t == Sim.Tick && n == Sim.CommandLog.Count && logs == NetLog.Count) return false;
+        Snap = Sim.Snapshot();
+        NewWeek = Sim.Tick / GameClock.DaysPerWeek != t / GameClock.DaysPerWeek || n != Sim.CommandLog.Count || t == Sim.Tick;
+        Changed?.Invoke();
+        return true;
+    }
+
+    public FirmSnapshot Player => Snap.Firms.First(f => f.Id == Me);
+    public bool IsMe(FirmSnapshot f) => f.Id == Me;
+    public bool GameOver => (Net is null && Player.Bankrupt) || Snap.Year >= EndYear;
 
     /// <summary>True when the last advance crossed into a new week (panels refresh then; the top bar and map every day).</summary>
     public bool NewWeek { get; private set; } = true;
@@ -43,8 +79,10 @@ public sealed class GameSession
     public void AdvanceDays(int days)
     {
         if (GameOver) return;
+        if (IsGuest) return; // the host owns the clock
         for (int i = 0; i < days; i++)
         {
+            if (Net is LockstepHost host) { host.StepOnce(); continue; }
             Sim.Step();
             if (GameClock.IsMonthStart(Sim.Tick)) { Snap = Sim.Snapshot(); Record(); }
         }
@@ -62,6 +100,7 @@ public sealed class GameSession
     /// <summary>Apply the player's order immediately (between months).</summary>
     public void Do(SimCommand cmd)
     {
+        if (Net != null) { Net.Submit(cmd); if (Net.IsHost) PumpNet(); return; }
         Sim.Execute(cmd);
         Snap = Sim.Snapshot();
         NewWeek = true;
@@ -69,7 +108,7 @@ public sealed class GameSession
     }
 
     public long Tick => Snap.Tick;
-    public string Me => Simulation.PlayerFirmId;
+    public string Me { get; }
 
     public Good Good(string id) => Data.Goods[Data.GoodIndex(id)];
     public City City(string id) => Data.Cities[Data.CityIndex(id)];

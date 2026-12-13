@@ -87,7 +87,7 @@ observations:
   value: 2.21
   value_normalised: 522.02
   type: estimate
-  confidence: high
+  confidence: medium
   source: B.R. Mitchell, British Historical Statistics (1988); Griffiths' Guide to the Iron Trade (1873)
   notes: Scotch pig iron warrants Glasgow ~44s 3d (GBP 2.21)/ton
 - year: 1850

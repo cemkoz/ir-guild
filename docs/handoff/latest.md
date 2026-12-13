@@ -28,3 +28,10 @@
 - City plots (ADR-003): plot counts per city by kind; `build` takes an optional `plot`; land binds, so AI builds about 75 works in 30 years instead of about 170.
 - Town layer L1: `client/scripts/CityView.cs`. Click a town to zoom in. Hover a plot for a tooltip; click an empty plot for the build popup; click your own works to manage them. The plan is procedural until the graphics thread's `client/assets/city/<city>/plots.json` + `plan.svg` land. Then adapt `CityView.Open` to their schema.
 - Next: read the graphics plots.json; L2 per-works screen; collapsed ledger drawer; plots that open as towns grow; AI should leave some room (cap per firm per town?).
+
+## Engine, 2026-12-12 (international trade, ADR-008)
+- Foreign ports (Southern ports, New York, Hamburg, Bombay, Canton) as abroad cities with markets; ocean links with war-time
+  loss rates, EIC monopoly closures (India to 1814, China to 1834), Union blockade 1861–65; insurance on routes.
+- Raw cotton now only arrives by sea. Carrier controller floor fix (see ADR-008): 1 of 66 markets flagged.
+- Next: Hamburg yarn supply; Cotton Famine magnitude (×2.8 vs ×3–4); pithead coal drift; trader-only CAGR check with
+  ports (playtest); credit panics; family know-how and marriage; UI v3.1 Row→Folio.

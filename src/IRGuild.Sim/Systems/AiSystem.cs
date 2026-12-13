@@ -135,6 +135,8 @@ internal static class AiSystem
         int bestCity = -1;
         for (int d = 0; d < s.CityCount; d++)
         {
+            // AI manufacturers sell at home; overseas ventures are the merchant's game (ADR-008).
+            if (data.Cities[d].Abroad) continue;
             if (!Transport.Path(data, s, c, d, r.Outputs[0].Good).Reachable) continue;
             long revenue = 0;
             bool ok = true;

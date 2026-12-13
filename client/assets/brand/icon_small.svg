@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>app icon, small sizes</title>
+<g stroke-linecap="round" stroke-linejoin="round">
+<circle cx="32" cy="32" r="30" fill="#8E2F3A" stroke="#2B2420" stroke-width="4"/>
+<g stroke="#2B2420" stroke-width="3" fill="#F7F1E3">
+<path d="M13 25L9 40M13 25L21 40M51 25L43 40M51 25L55 40" fill="none" stroke="#F7F1E3" stroke-width="2.6"/>
+<path d="M12 25H52" stroke-width="7" fill="none"/><path d="M12 25H52" stroke="#F7F1E3" stroke-width="3.2" fill="none"/>
+<path d="M27.5 26L24 49H40L36.5 26Z"/>
+<path d="M6.5 40H24.5Q23.5 48.5 15.5 48.5Q7.5 48.5 6.5 40Z" fill="#B08D3C"/>
+<path d="M39.5 40H57.5Q56.5 48.5 48.5 48.5Q40.5 48.5 39.5 40Z" fill="#B08D3C"/>
+<path d="M24 12L22.5 21H41.5L40 12L36 15.5L32 10L28 15.5Z" fill="#B08D3C" stroke-width="2.4"/>
+</g>
+</g>
+</svg>

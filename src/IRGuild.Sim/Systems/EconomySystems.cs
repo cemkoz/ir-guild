@@ -29,8 +29,10 @@ internal static class EconomySystems
             Fixed rate = active ? Fixed.Clamp(t.MeanAnnualGrowth + t.AnnualSd * z, -TrendRateLimit, TrendRateLimit) : Fixed.Zero;
             s.TrendRate[t.Index] = rate;
             if (!active) continue;
+            s.TrendLevel[t.Index] = s.TrendLevel[t.Index] * (Fixed.One + rate);
             var levels = t.IsSupply ? s.SupplyTrend : s.DemandTrend;
-            levels[t.Good] = levels[t.Good] * (Fixed.One + rate);
+            for (int c = 0; c < s.CityCount; c++)
+                if (t.AppliesTo(c)) levels[s.Ix(c, t.Good)] = levels[s.Ix(c, t.Good)] * (Fixed.One + rate);
         }
         for (int c = 0; c < s.CityCount; c++)
         {
@@ -62,6 +64,16 @@ internal static class EconomySystems
         foreach (var sh in arrived)
         {
             int ix = s.Ix(sh.ToCity, sh.Good);
+            if (sh.Lost)
+            {
+                if (sh.Firm < 0) continue;
+                var owner = s.Firms[sh.Firm];
+                if (sh.InsuredValue > 0 && !owner.Bankrupt) { owner.Cash += sh.InsuredValue; owner.InsuranceThisMonth -= sh.InsuredValue; }
+                if (owner.IsPlayer)
+                    s.Log(sh.Firm, $"Your cargo of {sh.Quantity} {data.Goods[sh.Good].Unit} {data.Goods[sh.Good].Name.ToLowerInvariant()} bound for {data.Cities[sh.ToCity].Name} was lost at sea."
+                        + (sh.InsuredValue > 0 ? $" The underwriters pay {Money.Format(sh.InsuredValue)}." : " It was not insured."));
+                continue;
+            }
             if (sh.Firm < 0) { s.Stock[ix] += sh.Quantity; continue; }
             var firm = s.Firms[sh.Firm];
             firm.Inventory[ix] += sh.Quantity;
@@ -80,7 +92,7 @@ internal static class EconomySystems
                 int ix = s.Ix(c, e.Good);
                 Fixed relPrice = Fixed.Ratio(s.PriceFarthings[ix], data.Goods[e.Good].BasePriceFarthings);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, e.SupplyElasticity), ResponseFloor, ResponseCeiling);
-                Fixed factor = growth * s.SupplyShock[ix] * response * s.SupplyTrend[e.Good];
+                Fixed factor = growth * s.SupplyShock[ix] * response * s.SupplyTrend[ix];
                 s.Stock[ix] += GameClock.Slice(factor.MulRound(e.BaseOutputPerMonth), week, GameClock.WeeksPerMonth);
             }
         }
@@ -102,7 +114,7 @@ internal static class EconomySystems
                 if (margin <= 0) continue;
 
                 // Secular supply trends of the main output scale background industry too (e.g. mechanised spinning).
-                Fixed trend = s.SupplyTrend[r.Outputs[0].Good];
+                Fixed trend = s.SupplyTrend[s.Ix(c, r.Outputs[0].Good)];
                 long batches = GameClock.Slice((growth * trend).MulRound(ind.BatchesPerMonth), week, GameClock.WeeksPerMonth);
                 foreach (var i in r.Inputs) batches = Math2.MinLong(batches, s.Stock[s.Ix(c, i.Good)] / i.Quantity);
                 if (batches <= 0) continue;
@@ -124,7 +136,7 @@ internal static class EconomySystems
                 int ix = s.Ix(c, g);
                 Fixed relPrice = Fixed.Ratio(good.BasePriceFarthings, s.PriceFarthings[ix]);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, good.DemandElasticity), ResponseFloor, ResponseCeiling);
-                long demand = GameClock.Slice((response * s.DemandTrend[g]).MulRound(s.Population[c] * good.HouseholdDemandPer1000PerMonth / 1000), day, GameClock.DaysPerMonth);
+                long demand = GameClock.Slice((response * s.DemandTrend[ix]).MulRound(s.Population[c] * good.HouseholdDemandPer1000PerMonth / 1000), day, GameClock.DaysPerMonth);
                 long consumed = Math2.MinLong(demand, s.Stock[ix]);
                 s.Stock[ix] -= consumed;
                 s.UnmetDemandUnits += demand - consumed;
@@ -158,8 +170,10 @@ internal static class EconomySystems
                     long pTo = Markets.PriceAt(data, s, to, g, s.Stock[s.Ix(to, g)] + incoming[s.Ix(to, g)]);
                     long carriage = data.Goods[g].WeightTonnes.MulRound(Transport.CostNow(data, s, link.Index, data.Goods[g].Bulk));
                     long net = pTo - pFrom - carriage;
-                    long minNet = data.Economy.MinArbitrageMargin.MulRound(pFrom);
-                    if (net > minNet) candidates.Add(((net - minNet) * 1000 / pTo, g));
+                    // Carriers price in the risk of losing the cargo on the passage (ADR-008).
+                    long minNet = (data.Economy.MinArbitrageMargin + Transport.Era(data, s, link.Index).LossRate).MulRound(pFrom);
+                    // Signed: a gap below the carriers' margin winds the standing flow down.
+                    candidates.Add(((net - minNet) * 1000 / Math2.MaxLong(1, pTo), g));
                 }
                 candidates.Sort((x, y) => x.marginPermille != y.marginPermille
                     ? y.marginPermille.CompareTo(x.marginPermille)
@@ -169,24 +183,32 @@ internal static class EconomySystems
                 {
                     // Link capacity is shared by all carriers and firms, both directions (ADR-007).
                     long remaining = Transport.RemainingTonnes(data, s, link.Index);
-                    if (remaining <= 0) break;
                     int ixFrom = s.Ix(from, g), ixTo = s.Ix(to, g);
+                    int flowIx = (link.Index * 2 + dir) * s.GoodCount + g;
                     Fixed weight = data.Goods[g].WeightTonnes;
                     long fits = weight > Fixed.Zero ? (Fixed.FromInt(remaining) / weight).Floor() : long.MaxValue;
                     // Gap-closing volume (ADR-005). With p = p̄(T/S)^η, moving q lowers ln p_to by ≈ ηq/S_to and raises
                     // ln p_from by ≈ ηq/S_from, so the excess margin x closes at q* = x·H/η, H = S_from·S_to/(S_from+S_to).
-                    // Each week carriers ship TraderShareOfStockPerMonth (now: share of the gap per week) of q*; goods afloat count as landed.
-                    long sFrom = Math2.MaxLong(1, s.Stock[ixFrom]), sTo = Math2.MaxLong(1, s.Stock[ixTo] + incoming[ixTo]);
+                    // Carriers keep a standing weekly flow and adjust it by TraderShareOfStockPerMonth × q* each week (a PI
+                    // controller): the flow settles where the gap is carriage + margin, with no standing error even when
+                    // the destination consumes steadily during a long voyage. Goods afloat count as landed.
+                    // A stocked-out destination sits on the price ceiling, where the local slope says nothing; floor its
+                    // stock at a tenth of normal so the controller still responds to a famine (else the gain collapses to 0).
+                    long sFrom = Math2.MaxLong(1, s.Stock[ixFrom]);
+                    long sTo = Math2.MaxLong(Math2.MaxLong(1, Markets.TargetStock(data, s, to, g) / 10), s.Stock[ixTo] + incoming[ixTo]);
                     long harmonic = (long)((Int128)sFrom * sTo / (sFrom + sTo));
                     Fixed perWeek = data.Economy.TraderShareOfStockPerMonth;
                     long qStar = (Fixed.Ratio(excessPermille, 1000) / data.Economy.PriceFlexibility).MulRound(harmonic);
-                    long qty = Math2.MinLong(Math2.MinLong(perWeek.MulRound(qStar), fits), s.Stock[ixFrom] / 2);
+                    long desired = Math2.MaxLong(0, s.CarrierFlow[flowIx] + perWeek.MulRound(qStar));
+                    long qty = Math2.MaxLong(0, Math2.MinLong(Math2.MinLong(desired, fits), s.Stock[ixFrom] / 2));
+                    s.CarrierFlow[flowIx] = qty;
                     if (qty <= 0) continue;
                     incoming[ixTo] += qty;
                     s.Stock[ixFrom] -= qty;
                     s.LinkTonnesThisWeek[link.Index] += (weight * qty).Ceiling();
                     long lag = Transport.Era(data, s, link.Index).LagDays;
-                    s.InTransit.Add(new Shipment(s.Tick + lag, to, g, qty) { FromCity = from, DepartTick = s.Tick });
+                    bool lost = Transport.DrawLoss(s, Transport.Era(data, s, link.Index).LossRate, -1, from, to, g);
+                    s.InTransit.Add(new Shipment(s.Tick + lag, to, g, qty) { FromCity = from, DepartTick = s.Tick, Lost = lost });
                 }
             }
         }

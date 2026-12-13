@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 
-config/name="IR Guild"
+config/name="A Nation of Shopkeepers"
 config/description="A family firm in industrialising Britain, 1770–1914."
 run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.8", "C#", "GL Compatibility")

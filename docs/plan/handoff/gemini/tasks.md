@@ -47,9 +47,11 @@ Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 
 ---
 
-## T3. Technology and invention register, 1760–1914 (priority 2: do T3a immediately after T2; reprioritised 2026-12-12)
+## T3. Technology and invention register, 1760–1914 (T3a delivered and merged 2026-12-13; **T3b is now priority 1, before T7 and T10**: the Creative Director's current focus is technology)
 
-**T3a first (needed now by the game's technology pages):** method lineages with coefficients for the core families, Eras I–II (1770–1850): spinning (hand wheel → jenny → water frame → mule → self-acting mule; throstle; ring from the later eras as a pointer), weaving (handloom → power loom), ironmaking (charcoal → coke smelting; finery → puddling; cold → hot blast), power (water wheel → Newcomen → Watt → high-pressure steam), coal mining (pumping and winding), pottery, and metal trades (forge, rolling and slitting, steam stamping). Use the extended `technologies.yaml` format in schemas.md §4 (`family`, `kind`, `era`, `method` coefficients). **Then T3b:** the rest of the register below.
+**T3b scope now:** every family in Eras III–IV (1850–1914), plus Era I–II families not yet covered (transport, chemicals, farming, communications), with the same `method` coefficients and full `inputs_chain`. Use `docs/research/technology-starter/technologies.starter.json` as the checklist of methods to source or correct. Every L/P value there is a claim to verify.
+
+**T3a (done) (needed now by the game's technology pages):** method lineages with coefficients for the core families, Eras I–II (1770–1850): spinning (hand wheel → jenny → water frame → mule → self-acting mule; throstle; ring from the later eras as a pointer), weaving (handloom → power loom), ironmaking (charcoal → coke smelting; finery → puddling; cold → hot blast), power (water wheel → Newcomen → Watt → high-pressure steam), coal mining (pumping and winding), pottery, and metal trades (forge, rolling and slitting, steam stamping). Use the extended `technologies.yaml` format in schemas.md §4 (`family`, `kind`, `era`, `method` coefficients). **Then T3b:** the rest of the register below.
 
 **Deliverables**
 - About 80–100 technologies (including electricity generation and distribution, the telephone, synthetic dyes, the Solvay process, internal-combustion engines, motor cars, pneumatic tyres, oil refining).
@@ -173,7 +175,7 @@ Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 3. **Firm survival and exit:** entry and exit rates where known (Honeyman on Lancashire spinners; Hudson on West Riding wool). Bankruptcy counts by year from the *London Gazette* (Hoppit 1987, *Risk and Failure*, 1700–1800; Duffy; Marriner), especially around 1793, 1797, 1810, 1825–26, 1837–42, 1847, 1857 and 1866.
 4. **Regional price gaps by link, good and decade (1770s, 1800s, 1840s):** cross-reference T9 item 3. Same deliverable; give it the uncertainty band here.
 
-Write series under `data/history/series/` with ids prefixed `moment_` and a `band` in each observation's notes until the schema gains it. Claude research will add a schema field if needed.
+Write series under `data/history/series/` with ids prefixed `moment_`. Each observation gives `low` and `high` (in `unit_normalised`), `band_basis` (`range_of_estimates`, `ci90`, `ci95`, `plus_minus_1se`, `author_range` or `judgement`), and optionally `central` (schemas.md §1). Where estimates disagree, use `range_of_estimates` and name each side in `notes`.
 
 ## T11. Status, peerage and Old Corruption, 1770–1914 (priority 3: after T7; added 2026-12-12)
 

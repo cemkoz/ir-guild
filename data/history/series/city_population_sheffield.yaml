@@ -1,0 +1,114 @@
+id: city_population_sheffield
+title: Population of Sheffield (c. 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Sheffield, West Riding of Yorkshire, England
+notes: 'Boundary guide: 1801-1831 exact sum of the 6 townships of Sheffield Ancient Parish (Sheffield, Ecclesall-Bierlow,
+  Brightside-Bierlow, Attercliffe-with-Darnall, Nether Hallam, Upper Hallam), which became the 1843 Municipal Borough;
+  1851-1911 Sheffield C.B. (extended 1901).'
+observations:
+- year: 1770
+  value: 26000
+  value_normalised: 26000
+  type: estimate
+  confidence: medium
+  source: C.W. Chalklin (1974); David Hey, A History of Sheffield (1998)
+  notes: 'Method: Chalklin (1974) & David Hey (1998) reconstruction for Sheffield Parish interpolating between the
+    1736 Thomas Gosling local survey (14,105 parish; 9,695 town) and 1788-1796 local counts (Eden 1797 Vol. III
+    estimated ~35,000 in township by 1796; 1801 Census 45,755 parish). Range ~25k-27k c. 1770.'
+- year: 1801
+  value: 45755
+  value_normalised: 45755
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), Sheffield Parish
+  notes: Sum of 6 Sheffield Parish townships (Sheffield township alone 31,314).
+- year: 1811
+  value: 53231
+  value_normalised: 53231
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), Sheffield Parish
+  notes: Sum of 6 Sheffield Parish townships.
+- year: 1821
+  value: 65275
+  value_normalised: 65275
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), Sheffield Parish
+  notes: Sum of 6 Sheffield Parish townships.
+- year: 1831
+  value: 91692
+  value_normalised: 91692
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), Sheffield Parish
+  notes: Official printed 1831 total for Sheffield Parish (Sheffield township 59,011).
+- year: 1841
+  value: 111091
+  value_normalised: 111091
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988); B.R. Mitchell (1988)'
+  notes: Sheffield Parish / Borough (1843 Municipal Borough boundary; Sheffield township alone 68,186).
+- year: 1851
+  value: 135310
+  value_normalised: 135310
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: Sheffield C.B. (consistent 1901 boundary).
+- year: 1861
+  value: 192382
+  value_normalised: 192382
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sheffield C.B. (consistent 1911 Census boundary).
+- year: 1871
+  value: 248704
+  value_normalised: 248704
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sheffield C.B. (consistent 1911 Census boundary).
+- year: 1881
+  value: 296229
+  value_normalised: 296229
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sheffield C.B. (consistent 1911 Census boundary).
+- year: 1891
+  value: 339170
+  value_normalised: 339170
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sheffield C.B. (consistent 1911 Census boundary).
+- year: 1901
+  value: 409070
+  value_normalised: 409070
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sheffield C.B. (consistent 1911 Census boundary).
+- year: 1911
+  value: 454632
+  value_normalised: 454632
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sheffield C.B. (consistent 1911 Census boundary).

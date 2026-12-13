@@ -1,123 +1,116 @@
 - id: cotton_famine_causes
-  question: Was the Lancashire Cotton Famine (1861-1865) primarily caused by the American Civil War raw-cotton
-    blockade, or by prior 1858-1861 overproduction and glutted cloth markets?
+  question: Was the Lancashire Cotton Famine (1861-1865) primarily caused by the American Civil War raw-cotton blockade,
+    or by prior 1858-1861 overproduction and glutted cloth markets?
   positions:
-  - view: 'Blockade and raw-cotton supply shock primary cause: The collapse of US raw cotton imports (-98.8%
-      from 1860 to 1862) and the quadrupling of Liverpool raw cotton prices (6.25d to 27.50d/lb annual
-      avg) constituted an unprecedented physical and cost shock that forced mass mill stoppages, short-time
-      working, and pauperism across Lancashire for over three years, far beyond any ordinary cyclical
-      inventory adjustment.'
+  - view: 'Blockade and raw-cotton supply shock primary cause: The collapse of US raw cotton imports (-98.8% from
+      1860 to 1862) and the quadrupling of Liverpool raw cotton prices (6.25d to 27.50d/lb annual avg) constituted
+      an unprecedented physical and cost shock that forced mass mill stoppages, short-time working, and pauperism
+      across Lancashire for over three years, far beyond any ordinary cyclical inventory adjustment.'
     proponents:
     - John Watts (1866)
     - R. Arthur Arnold (1864)
     - Sven Beckert (2014)
     - W. Walker Hanlon (2015, 2017)
     sources:
-    - 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), pp. 110-130,
-      227-229'
+    - 'John Watts, The Facts of the Cotton Famine (London: Simpkin, Marshall & Co., 1866), pp. 110-130, 227-229'
     - 'Sven Beckert, Empire of Cotton: A Global History (New York: Knopf, 2014), Ch. 9, pp. 242-273'
-    - 'W. Walker Hanlon, ''Necessity Is the Mother of Invention: Input Supplies and Directed Technical
-      Change'', Econometrica 83(1), 2015, pp. 67-100'
-    - 'W. Walker Hanlon, ''Temporary Shocks and Persistent Effects in Urban Economies: Evidence from British
-      Cities after the U.S. Civil War'', Review of Economics and Statistics 99(1), 2017, pp. 67-79'
-  - view: 'Overproduction / glut thesis: Record 1858-1860 US harvests and a 60% expansion in UK power
-      looms (1850-1861) created a massive surplus of ~294-300 million lb of unsold yarn and cloth in Britain,
-      India, and China by early 1862. Mill stoppages in late 1861 and early 1862 reflected a severe commercial
-      glut and collapsing profit margins rather than an immediate physical absence of raw cotton; the
-      war actually enabled large manufacturers and shippers to liquidate surplus cloth inventories at
-      inflated prices.'
+    - 'W. Walker Hanlon, ''Necessity Is the Mother of Invention: Input Supplies and Directed Technical Change'',
+      Econometrica 83(1), 2015, pp. 67-100'
+    - 'W. Walker Hanlon, ''Temporary Shocks and Persistent Effects in Urban Economies: Evidence from British Cities
+      after the U.S. Civil War'', Review of Economics and Statistics 99(1), 2017, pp. 67-79'
+  - view: 'Overproduction / glut thesis: Record 1858-1860 US harvests and a 60% expansion in UK power looms (1850-1861)
+      created a massive surplus of ~294-300 million lb of unsold yarn and cloth in Britain, India, and China by
+      early 1862. Mill stoppages in late 1861 and early 1862 reflected a severe commercial glut and collapsing profit
+      margins rather than an immediate physical absence of raw cotton; the war actually enabled large manufacturers
+      and shippers to liquidate surplus cloth inventories at inflated prices.'
     proponents:
     - Eugene A. Brady (1963)
     - Thomas Ellison (1886) [partial precursor]
     - W.O. Henderson (1934) [early phase]
     sources:
-    - Eugene A. Brady, 'A Reconsideration of the Lancashire "Cotton Famine"', Agricultural History 37(3),
-      July 1963, pp. 156-162
-    - 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, p.
-      76'
-    - W.O. Henderson, The Lancashire Cotton Famine, 1861-1865 (Manchester University Press, 1934), Ch.
-      I-II, pp. 1-34
-  - view: 'Two-phase / interaction synthesis: Overproduction and bloated yarn/cloth stocks (rising from
-      189.1m lb Jan 1860 to 293.8m lb Jan 1862) cushioned the initial 1861 shock and caused the first
-      wave of voluntary short-time working in autumn 1861, but once finished-goods inventories liquidated
-      by mid-to-late 1862, the physical shortage of American long-staple cotton, high input prices, and
-      technical bottlenecks in retooling for short-staple Indian Surat drove the prolonged 1862-1865 distress.'
+    - Eugene A. Brady, 'A Reconsideration of the Lancashire "Cotton Famine"', Agricultural History 37(3), July 1963,
+      pp. 156-162
+    - 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, p. 76'
+    - W.O. Henderson, The Lancashire Cotton Famine, 1861-1865 (Manchester University Press, 1934), Ch. I-II, pp.
+      1-34
+  - view: 'Two-phase / interaction synthesis: Overproduction and bloated yarn/cloth stocks (rising from 189.1m lb
+      Jan 1860 to 293.8m lb Jan 1862) cushioned the initial 1861 shock and caused the first wave of voluntary short-time
+      working in autumn 1861, but once finished-goods inventories liquidated by mid-to-late 1862, the physical shortage
+      of American long-staple cotton, high input prices, and technical bottlenecks in retooling for short-staple
+      Indian Surat drove the prolonged 1862-1865 distress.'
     proponents:
     - D.A. Farnie (1979)
     - David G. Surdam (1998)
     - W.O. Henderson (1934/1969)
     sources:
-    - 'D.A. Farnie, The English Cotton Industry and the World Market, 1815-1896 (Oxford: Clarendon Press,
-      1979), Ch. 4, pp. 135-170'
-    - 'David G. Surdam, ''King Cotton: Monarch or Pretender? The State of the Market for Raw Cotton on
-      the Eve of the American Civil War'', Economic History Review 51(1), Feb. 1998, pp. 113-132'
+    - 'D.A. Farnie, The English Cotton Industry and the World Market, 1815-1896 (Oxford: Clarendon Press, 1979),
+      Ch. 4, pp. 135-170'
+    - 'David G. Surdam, ''King Cotton: Monarch or Pretender? The State of the Market for Raw Cotton on the Eve of
+      the American Civil War'', Economic History Review 51(1), Feb. 1998, pp. 113-132'
     - R. Arthur Arnold, The History of the Cotton Famine (1864), Ch. III, pp. 79-82
 - id: lancashire_workers_civil_war_opinion
-  question: Were Lancashire cotton operatives overwhelmingly pro-Union and anti-slavery during the Cotton
-    Famine, or was there substantial working-class support for the Confederacy and mediation?
+  question: Were Lancashire cotton operatives overwhelmingly pro-Union and anti-slavery during the Cotton Famine,
+    or was there substantial working-class support for the Confederacy and mediation?
   positions:
-  - view: 'Traditional pro-Union solidarity account: Despite severe hunger and unemployment, Lancashire
-      cotton workers overwhelmingly backed the Union and abolition—exemplified by the 31 December 1862
-      Manchester Free Trade Hall address to Lincoln, union/radical rallies, and opposition to Southern
-      slavery—helping deter Palmerston''s government from recognizing the Confederacy.'
+  - view: 'Traditional pro-Union solidarity account: Despite severe hunger and unemployment, Lancashire cotton workers
+      overwhelmingly backed the Union and abolition—exemplified by the 31 December 1862 Manchester Free Trade Hall
+      address to Lincoln, union/radical rallies, and opposition to Southern slavery—helping deter Palmerston''s
+      government from recognizing the Confederacy.'
     proponents:
     - John Bright & Richard Cobden (contemporary)
     - Karl Marx (1862)
     - Royden Harrison (1965)
     - Philip S. Foner (1981)
     sources:
-    - 'Philip S. Foner, British Labor and the American Civil War (New York: Holmes & Meier, 1981), Ch.
-      2-4'
-    - 'Royden Harrison, Before the Socialists: Studies in Labour and Politics, 1861-1881 (London: Routledge,
-      1965), Ch. 2'
+    - 'Philip S. Foner, British Labor and the American Civil War (New York: Holmes & Meier, 1981), Ch. 2-4'
+    - 'Royden Harrison, Before the Socialists: Studies in Labour and Politics, 1861-1881 (London: Routledge, 1965),
+      Ch. 2'
     - Roy P. Basler (ed.), The Collected Works of Abraham Lincoln, Vol. VI (1953), pp. 63-65
-  - view: 'Revisionist pro-secession / economic-distress account: Drawing extensively on Lancashire local
-      newspapers and town meetings (especially in Stalybridge, Ashton-under-Lyne, Oldham, Stockport, Blackburn,
-      and Preston), Ellison argues that the traditional pro-Union narrative is a liberal myth; widespread
-      resentment of the Union blockade, Northern tariffs (Morrill Tariff), and acute distress generated
-      substantial working-class and regional support for Confederate independence and mediation.'
+  - view: 'Revisionist pro-secession / economic-distress account: Drawing extensively on Lancashire local newspapers
+      and town meetings (especially in Stalybridge, Ashton-under-Lyne, Oldham, Stockport, Blackburn, and Preston),
+      Ellison argues that the traditional pro-Union narrative is a liberal myth; widespread resentment of the Union
+      blockade, Northern tariffs (Morrill Tariff), and acute distress generated substantial working-class and regional
+      support for Confederate independence and mediation.'
     proponents:
     - Mary Ellison (1972)
     sources:
-    - 'Mary Ellison, Support for Secession: Lancashire and the American Civil War (Chicago: University
-      of Chicago Press, 1972), Ch. 2-6, pp. 21-155'
-  - view: 'Post-revisionist pluralist / contested-opinion synthesis: Neither simple pro-Union heroism
-      nor pro-Confederate consensus captures Lancashire opinion. Working-class attitudes varied sharply
-      by town, trade, religious denomination, and political tradition (radical/Chartist/Nonconformist
-      vs Tory-populist), shifted substantially toward the Union after the Emancipation Proclamation (late
-      1862-1863) and tours by African American abolitionists, and generally prioritized rapid peace and
-      neutrality over military intervention.'
+    - 'Mary Ellison, Support for Secession: Lancashire and the American Civil War (Chicago: University of Chicago
+      Press, 1972), Ch. 2-6, pp. 21-155'
+  - view: 'Post-revisionist pluralist / contested-opinion synthesis: Neither simple pro-Union heroism nor pro-Confederate
+      consensus captures Lancashire opinion. Working-class attitudes varied sharply by town, trade, religious denomination,
+      and political tradition (radical/Chartist/Nonconformist vs Tory-populist), shifted substantially toward the
+      Union after the Emancipation Proclamation (late 1862-1863) and tours by African American abolitionists, and
+      generally prioritized rapid peace and neutrality over military intervention.'
     proponents:
     - R.J.M. Blackett (2001)
     - Duncan Andrew Campbell (2003)
     - Hugh Dubrulle (2018)
     sources:
-    - 'R.J.M. Blackett, Divided Hearts: Britain and the American Civil War (Baton Rouge: Louisiana State
-      University Press, 2001), Ch. 5-6'
-    - 'Duncan Andrew Campbell, English Public Opinion and the American Civil War (Woodbridge: Boydell
-      Press, 2003), Ch. 6, pp. 180-220'
-    - 'Hugh Dubrulle, Ambivalent Nation: How Britain Imagined the American Civil War (Baton Rouge: Louisiana
-      State University Press, 2018)'
+    - 'R.J.M. Blackett, Divided Hearts: Britain and the American Civil War (Baton Rouge: Louisiana State University
+      Press, 2001), Ch. 5-6'
+    - 'Duncan Andrew Campbell, English Public Opinion and the American Civil War (Woodbridge: Boydell Press, 2003),
+      Ch. 6, pp. 180-220'
+    - 'Hugh Dubrulle, Ambivalent Nation: How Britain Imagined the American Civil War (Baton Rouge: Louisiana State
+      University Press, 2018)'
 - id: king_cotton_embargo_vs_blockade
-  question: Was the 1861-1862 collapse in Southern raw cotton exports to Britain caused primarily by the
-    Confederate informal embargo ('King Cotton' diplomacy) or by the Union naval blockade?
+  question: Was the 1861-1862 collapse in Southern raw cotton exports to Britain caused primarily by the Confederate
+    informal embargo ('King Cotton' diplomacy) or by the Union naval blockade?
   positions:
-  - view: 'Confederate self-embargo decisive in 1861-1862: During the first year of the war the Union
-      Navy lacked ships to seal 3,500 miles of coastline effectively; it was primarily the South''s voluntary
-      embargo by planters, factors, and local committees—withholding the 1861 crop to coerce European
-      recognition—that prevented cotton from reaching Liverpool before the blockade tightened in 1862-1863.'
+  - view: 'Confederate self-embargo decisive in 1861-1862: During the first year of the war the Union Navy lacked
+      ships to seal 3,500 miles of coastline effectively; it was primarily the South''s voluntary embargo by planters,
+      factors, and local committees—withholding the 1861 crop to coerce European recognition—that prevented cotton
+      from reaching Liverpool before the blockade tightened in 1862-1863.'
     proponents:
     - Frank Lawrence Owsley (1931)
     - David G. Surdam (1998, 2001)
     sources:
-    - 'Frank Lawrence Owsley, King Cotton Diplomacy (Chicago: University of Chicago Press, 1931), Ch.
-      I-III'
-    - 'David G. Surdam, Northern Naval Superiority and the Economics of the American Civil War (Columbia:
-      University of South Carolina Press, 2001), Ch. 2-3'
-  - view: 'Union naval blockade and wartime disruption decisive: While the informal embargo slowed shipments
-      in summer-autumn 1861, the blockade rapidly escalated insurance rates, deterred large neutral bulk
-      carriers, forced trade into small high-cost blockade-runners via Nassau/Bermuda/Matamoros, and permanently
-      severed direct bulk transatlantic cotton transport from 1862 to 1865.'
+    - 'Frank Lawrence Owsley, King Cotton Diplomacy (Chicago: University of Chicago Press, 1931), Ch. I-III'
+    - 'David G. Surdam, Northern Naval Superiority and the Economics of the American Civil War (Columbia: University
+      of South Carolina Press, 2001), Ch. 2-3'
+  - view: 'Union naval blockade and wartime disruption decisive: While the informal embargo slowed shipments in
+      summer-autumn 1861, the blockade rapidly escalated insurance rates, deterred large neutral bulk carriers,
+      forced trade into small high-cost blockade-runners via Nassau/Bermuda/Matamoros, and permanently severed direct
+      bulk transatlantic cotton transport from 1862 to 1865.'
     proponents:
     - Stanley Lebergott (1981)
     - Sven Beckert (2014)
@@ -125,32 +118,32 @@
     sources:
     - 'Stanley Lebergott, ''Through the Blockade: The Profitability and Extent of Cotton Smuggling, 1861-1865'',
       Journal of Economic History 41(4), Dec. 1981, pp. 867-888'
-    - 'Stephen R. Wise, Lifeline of the Confederacy: Blockade Running during the Civil War (Columbia:
-      University of South Carolina Press, 1988)'
+    - 'Stephen R. Wise, Lifeline of the Confederacy: Blockade Running during the Civil War (Columbia: University
+      of South Carolina Press, 1988)'
     - Sven Beckert, Empire of Cotton (2014), Ch. 9, pp. 244-252
 - id: british_non_intervention_1862
-  question: Why did Lord Palmerston's Cabinet decline to recognize the Confederacy or intervene diplomatically
-    in autumn 1862 despite Lancashire distress?
+  question: Why did Lord Palmerston's Cabinet decline to recognize the Confederacy or intervene diplomatically in
+    autumn 1862 despite Lancashire distress?
   positions:
-  - view: 'Strategic realism and national interest: Palmerston, Russell (after Antietam), and decisive
-      Cabinet opponent Sir George Cornewall Lewis concluded that mediation or recognition would provoke
-      war with the United States, exposing undefended Canada, British merchant shipping, and vital Northern
-      wheat imports, while undermining Britain''s long-term legal interest in strong naval blockades.
-      Cotton shortages were also offset by war-boom gains in British shipping, woollens, linens, and munitions.'
+  - view: 'Strategic realism and national interest: Palmerston, Russell (after Antietam), and decisive Cabinet opponent
+      Sir George Cornewall Lewis concluded that mediation or recognition would provoke war with the United States,
+      exposing undefended Canada, British merchant shipping, and vital Northern wheat imports, while undermining
+      Britain''s long-term legal interest in strong naval blockades. Cotton shortages were also offset by war-boom
+      gains in British shipping, woollens, linens, and munitions.'
     proponents:
     - Ephraim Douglass Adams (1925)
     - Howard Jones (1992, 2010)
     - Duncan Andrew Campbell (2003)
     sources:
-    - 'Howard Jones, Union in Peril: The Crisis over British Intervention in the Civil War (Chapel Hill:
-      University of North Carolina Press, 1992), Ch. 8-9'
+    - 'Howard Jones, Union in Peril: The Crisis over British Intervention in the Civil War (Chapel Hill: University
+      of North Carolina Press, 1992), Ch. 8-9'
     - Ephraim Douglass Adams, Great Britain and the American Civil War (1925), Vol. II, Ch. X-XII
     - Duncan Andrew Campbell, English Public Opinion and the American Civil War (2003), Ch. 4-5
-  - view: 'Anti-slavery political constraint and Emancipation: Although strategic calculations mattered,
-      Britain''s deeply entrenched post-1833 abolitionist identity made open alliance with a slaveholding
-      republic politically toxic once Lincoln''s Emancipation Proclamation (Sept 1862 / Jan 1863) placed
-      abolition at the centre of the Union cause, mobilizing radical MPs (Bright, Cobden, Forster), Nonconformists,
-      and large segments of working-class opinion.'
+  - view: 'Anti-slavery political constraint and Emancipation: Although strategic calculations mattered, Britain''s
+      deeply entrenched post-1833 abolitionist identity made open alliance with a slaveholding republic politically
+      toxic once Lincoln''s Emancipation Proclamation (Sept 1862 / Jan 1863) placed abolition at the centre of the
+      Union cause, mobilizing radical MPs (Bright, Cobden, Forster), Nonconformists, and large segments of working-class
+      opinion.'
     proponents:
     - R.J.M. Blackett (2001)
     - Philip S. Foner (1981)
@@ -158,86 +151,250 @@
     sources:
     - 'R.J.M. Blackett, Divided Hearts: Britain and the American Civil War (2001), Ch. 4-5'
     - Philip S. Foner, British Labor and the American Civil War (1981), Ch. 3-4
-    - 'Amanda Foreman, A World on Fire: Britain''s Crucial Role in the American Civil War (New York: Random
-      House, 2010)'
-- id: railway_social_savings
-  question: How large were the direct economic 'social savings' of British railways relative to an expanded
-    canal, coastal-shipping, and road counterfactual in the mid-nineteenth century?
+    - 'Amanda Foreman, A World on Fire: Britain''s Crucial Role in the American Civil War (New York: Random House,
+      2010)'
+- id: urban_penalty_and_mortality
+  question: How severe and prolonged was the 19th-century British "urban penalty" in industrial cities (Manchester,
+    Liverpool, London), and what drove its eventual decline?
   positions:
-  - view: 'Large social savings (~7-11% of national income in England & Wales by 1865): G.R. Hawke''s
-      cliometric study found that freight savings (~4.1% of national income, dominated by coal and minerals)
-      plus passenger savings (~2.6-7.1% depending on comfort valuation) made British railways substantially
-      more transformative as a share of GDP than Fogel''s 4-6% estimate for antebellum US railways, because
-      British inland waterways faced steeper terrain, lock bottlenecks, and higher monopolistic tolls
-      on key mineral routes.'
+  - view: 'Rapid, unregulated industrialisation caused a sharp, prolonged mortality deterioration in large industrial
+      cities between the 1820s and 1850s ("Four Ds": disruption, deprivation, disease, death), depressing life expectancy
+      at birth into the mid-to-late 20s in central Liverpool and Manchester; recovery required deliberate municipal
+      public-health and sanitary intervention from the 1870s rather than rising wages alone.'
+    proponents:
+    - Simon Szreter
+    - Graham Mooney
+    - Friedrich Engels (contemporary)
+    - Edwin Chadwick (contemporary)
+    sources:
+    - 'Simon Szreter and Graham Mooney, "Urbanization, Mortality, and the Standard of Living Debate: New Estimates
+      of the Expectation of Life at Birth in Nineteenth-Century British Cities", Economic History Review 51(1),
+      1998, pp. 84-112'
+    - Simon Szreter, "The Importance of Social Intervention in Britain's Mortality Decline c. 1850-1914", Social
+      History of Medicine 1(1), 1988, pp. 1-37
+  - view: While urban mortality was genuinely much higher than rural mortality, the worst Szreter-Mooney figures
+      disproportionately reflect inner-core slum registration districts (such as central Liverpool Parish) rather
+      than wider built-up cities; national life expectancy remained relatively stable or edged upward (38-41 years
+      across 1811-1861) along a continuous settlement-size gradient, and London achieved substantial mortality gains
+      well before late-Victorian municipalisation.
+    proponents:
+    - Robert Woods
+    - Romola Davenport
+    - Jeffrey G. Williamson
+    sources:
+    - Robert Woods, The Demography of Victorian England and Wales (Cambridge University Press, 2000), Ch. 9 ("Urban
+      Mortality")
+    - Romola Davenport, "Urbanization and Mortality in Britain, c. 1800-50", Economic History Review 73(2), 2020,
+      pp. 455-485
+    - Jeffrey G. Williamson, Coping with City Growth during the British Industrial Revolution (Cambridge University
+      Press, 1990)
+  - view: Urban mortality decline after 1870 owed as much to rising real wages, improved nutrition, and autonomous
+      declines in pathogen virulence (notably scarlet fever and tuberculosis) as to water and sewerage investment,
+      though sanitary engineering clearly eliminated waterborne cholera and typhoid.
+    proponents:
+    - Thomas McKeown
+    - R.G. Record
+    - Robert Fogel
+    sources:
+    - Thomas McKeown and R.G. Record, "Reasons for the Decline of Mortality in England and Wales during the Nineteenth
+      Century", Population Studies 16(2), 1962, pp. 94-122
+    - 'Thomas McKeown, The Modern Rise of Population (London: Edward Arnold, 1976)'
+- id: pre_1801_urban_population_estimates
+  question: How reliable are pre-1801 British urban population estimates (1770-1800), and what boundaries should
+    be used when linking them to the 1801-1911 Censuses?
+  positions:
+  - view: Late-18th-century local enumerations (such as Enfield 1773 in Liverpool, 1773-74 in Manchester & Salford,
+      and Hutton 1778-81 in Birmingham), combined with house-count multipliers and parish baptism/burial series,
+      yield reliable order-of-magnitude urban series (typically +/-10-15%) that accurately capture the dramatic
+      1770-1800 takeoff of provincial industrial towns.
+    proponents:
+    - C.W. Chalklin
+    - C.M. Law
+    - Penelope Corfield
+    sources:
+    - 'C.W. Chalklin, The Provincial Towns of Georgian England: A Study of the Building Process, 1740-1820 (London:
+      Edward Arnold, 1974), Appendix'
+    - C.M. Law, "The Growth of Urban Population in England and Wales, 1801-1911", Transactions of the Institute
+      of British Geographers 41, 1967, pp. 125-143
+    - Penelope Corfield, The Impact of English Towns, 1700-1800 (Oxford University Press, 1982)
+  - view: Pre-1801 town figures suffer from acute boundary ambiguity (parish vs township vs built-up suburbs), unstable
+      persons-per-house multipliers (ranging from 4.5 to over 6.0 in crowded industrial courts), and under-registration
+      of Nonconformist baptisms and burials in fast-growing industrial parishes; even the 1801-1831 Censuses require
+      careful boundary standardisation before computing urban growth rates.
+    proponents:
+    - E.A. Wrigley
+    - R.S. Schofield
+    - B.T. Robson
+    sources:
+    - E.A. Wrigley, The Early English Censuses (Oxford University Press / British Academy, 2011)
+    - 'E.A. Wrigley, "Urban Growth and Agricultural Change: England and the Continent in the Early Modern Period",
+      Journal of Interdisciplinary History 15(4), 1985, pp. 683-728'
+    - 'B.T. Robson, Urban Growth: An Approach (London: Methuen, 1973)'
+- id: allen_high_wage_cheap_energy
+  question: Was the British Industrial Revolution primarily induced by Britain's uniquely high wages and cheap coal
+    (Allen's induced-innovation thesis), or by supply-side scientific/craft human capital and institutions?
+  positions:
+  - view: 'Induced innovation from high wages and cheap coal: Robert C. Allen argues that Britain''s unique 18th-century
+      factor-price ratio (London/Lancashire wages ~3-4x subsistence alongside extraordinarily cheap pithead coal
+      in Newcastle/Lancashire) made labour-saving, capital- and energy-intensive macro-inventions (spinning jenny,
+      water frame, coke smelting, Newcomen/Watt steam engines) profitable ONLY in Britain, inducing sustained R&D
+      and learning-by-doing that later lowered costs enough for global adoption.'
+    proponents:
+    - Robert C. Allen (2009, 2011)
+    sources:
+    - Robert C. Allen, The British Industrial Revolution in Global Perspective (Cambridge University Press, 2009),
+      Ch. 6-9
+    - 'Robert C. Allen, ''Why the Industrial Revolution Was British: Commerce, Induced Invention, and the Scientific
+      Revolution'', Economic History Review 64(2), 2011, pp. 357-384'
+  - view: 'Critique of wage data and emphasis on skilled artisans & institutions: Jane Humphries, Judy Stephenson,
+      Morgan Kelly, Joel Mokyr, and Cormac Ó Gráda challenge Allen''s wage benchmarks (arguing London builders''
+      rates overstated actual take-home wages and female/child textile wages were low) and emphasize Britain''s
+      exceptional density of skilled mechanical artisans (millwrights, clockmakers, instrument makers), apprenticeship
+      institutions, and scientific culture as the primary driver of invention.'
+    proponents:
+    - Joel Mokyr (2009)
+    - Judy Z. Stephenson (2018)
+    - Jane Humphries & Benjamin Schneider (2019)
+    - Morgan Kelly, Joel Mokyr & Cormac Ó Gráda (2023)
+    sources:
+    - Judy Z. Stephenson, '"Real" Wages? Contractors, Workers, and Pay in London Building Trades, 1650-1800', Economic
+      History Review 71(1), 2018, pp. 106-132
+    - Jane Humphries and Benjamin Schneider, 'Spinning the Industrial Revolution', Economic History Review 72(1),
+      2019, pp. 126-155
+    - Morgan Kelly, Joel Mokyr, and Cormac Ó Gráda, 'The Mechanics of the Industrial Revolution', Journal of Political
+      Economy 131(1), 2023, pp. 59-94
+- id: mokyr_industrial_enlightenment
+  question: How decisive was Joel Mokyr's 'Industrial Enlightenment'—the bridge between propositional scientific
+    knowledge and prescriptive artisanal craft—in generating sustained British technological progress?
+  positions:
+  - view: 'Knowledge-economy / Industrial Enlightenment decisive: Joel Mokyr (building on Musson & Robinson) argues
+      that Baconian open science, learned societies (Royal Society, Lunar Society of Birmingham, Manchester Literary
+      & Philosophical Society), encyclopaedias, and lower access costs to useful knowledge allowed savants and skilled
+      fabricants (Watt, Smeaton, Wedgwood, Davy) to turn sporadic craft tinkering into sustained, cumulative micro-inventions.'
+    proponents:
+    - Joel Mokyr (2002, 2009)
+    - A.E. Musson & Eric Robinson (1969)
+    - Margaret Jacob (2014)
+    sources:
+    - 'Joel Mokyr, The Gifts of Athena: Historical Origins of the Knowledge Economy (Princeton UP, 2002)'
+    - 'Joel Mokyr, The Enlightened Economy: An Economic History of Britain 1700-1850 (Yale UP, 2009)'
+    - A.E. Musson and Eric Robinson, Science and Technology in the Industrial Revolution (MUP, 1969)
+  - view: 'Empirical trial-and-error and economic incentives primary: Skeptics (including Allen, Landes, and Mathias)
+      note that flagship Era 1 inventions—the spinning jenny, water frame, mule, coke smelting, and Cort''s puddling—owed
+      little to formal natural philosophy, relying instead on practical tinkering by textile and iron artisans responding
+      to commercial demand; moreover, France had equally strong Enlightenment science yet industrialized later.'
+    proponents:
+    - Peter Mathias (1972)
+    - Robert C. Allen (2009)
+    - Gregory Clark (2007)
+    sources:
+    - Peter Mathias, 'Who Unbound Prometheus? Science and Technical Change, 1600-1800', in Science and Society 1600-1900
+      (CUP, 1972)
+    - Robert C. Allen, The British Industrial Revolution in Global Perspective (2009), Ch. 10
+- id: watt_patent_and_diffusion
+  question: Did the British patent system—and specifically Parliament's 1775 25-year extension of James Watt's separate-condenser
+    patent—stimulate or delay British steam-engine innovation and diffusion?
+  positions:
+  - view: 'Patent monopoly delayed steam diffusion and blocked high-pressure engines: Michele Boldrin & David Levine
+      (and partially Kanefsky & Nuvolari) argue that Boulton & Watt''s aggressive enforcement of the broad 1769/1775
+      patent until 1800 blocked competing engineers (Hornblower''s compound engine, Trevithick''s high-pressure
+      engine, Bull''s Cornish engines), kept royalties high (~1/3 fuel savings), and slowed steam horsepower growth—which
+      surged dramatically after 1800 alongside open ''collective invention'' in Cornwall.'
+    proponents:
+    - Michele Boldrin & David K. Levine (2008)
+    - Alessandro Nuvolari (2004) [on post-1800 Cornish collective invention]
+    sources:
+    - Michele Boldrin and David K. Levine, Against Intellectual Monopoly (CUP, 2008), Ch. 1
+    - 'Alessandro Nuvolari, ''Collective Invention during the British Industrial Revolution: The Case of the Cornish
+      Pumping Engine'', Cambridge Journal of Economics 28(3), 2004, pp. 347-363'
+  - view: 'Patent protection enabled heavy R&D financing and precision engineering: George Selgin & John Turner,
+      H.I. Dutton, and Christine MacLeod counter that without the 1775 Act Matthew Boulton could not have risked
+      ~£40,000+ financing 10 years of unprofitable development (including rotary gear, parallel motion, and Soho
+      Foundry precision tooling); moreover, Boldrin & Levine misread Kanefsky & Robey''s post-1800 counts, and coal-rich
+      regions freely built unpatented Newcomen/Smeaton engines throughout 1775-1800.'
+    proponents:
+    - George Selgin & John L. Turner (2011)
+    - H.I. Dutton (1984)
+    - Christine MacLeod (1988)
+    sources:
+    - George Selgin and John L. Turner, 'Strong Steam, Weak Patents, or the Myth of Watt's Innovation-Blocking Monopoly,
+      Exploded', Journal of Law and Economics 54(4), 2011, pp. 841-861
+    - H.I. Dutton, The Patent System and Inventive Activity during the Industrial Revolution, 1750-1852 (MUP, 1984)
+    - 'Christine MacLeod, Inventing the Industrial Revolution: The English Patent System, 1660-1800 (CUP, 1988)'
+- id: railway_social_savings
+  question: How large were the direct economic 'social savings' of British railways relative to an expanded canal,
+    coastal-shipping, and road counterfactual in the mid-nineteenth century?
+  positions:
+  - view: 'Large social savings (~7-11% of national income in England & Wales by 1865): G.R. Hawke''s cliometric
+      study found that freight savings (~4.1% of national income, dominated by coal and minerals) plus passenger
+      savings (~2.6-7.1% depending on comfort valuation) made British railways substantially more transformative
+      as a share of GDP than Fogel''s 4-6% estimate for antebellum US railways, because British inland waterways
+      faced steeper terrain, lock bottlenecks, and higher monopolistic tolls on key mineral routes.'
     proponents:
     - G.R. Hawke (1970)
     - T.R. Gourvish (1980)
     sources:
-    - 'G.R. Hawke, Railways and Economic Growth in England and Wales, 1840-1870 (Oxford: Clarendon Press,
-      1970), Ch. 4 & Ch. 16'
+    - 'G.R. Hawke, Railways and Economic Growth in England and Wales, 1840-1870 (Oxford: Clarendon Press, 1970),
+      Ch. 4 & Ch. 16'
     - 'T.R. Gourvish, Railways and the British Economy, 1830-1914 (London: Macmillan, 1980)'
-  - view: 'Bounded / Fogel-style counterfactual modesty (~3-5% of GDP on freight; wider growth effects
-      contested): Drawing on Robert Fogel''s (1964) US counterfactual methodology and later critiques
-      by Foreman-Peck and Leunig, skeptics note that Britain''s dense coastline, screw steam colliers
-      (which retained >50% of London coal supply in 1905), and unmodernised canals could have carried
-      much bulk traffic at lower cost had canal amalgamations and lock-widening been pursued instead of
-      railway buyouts; moreover, passenger time-savings valuations are sensitive to leisure-wage assumptions.'
+  - view: 'Bounded / Fogel-style counterfactual modesty (~3-5% of GDP on freight; wider growth effects contested):
+      Drawing on Robert Fogel''s (1964) US counterfactual methodology and later critiques by Foreman-Peck and Leunig,
+      skeptics note that Britain''s dense coastline, screw steam colliers (which retained >50% of London coal supply
+      in 1905), and unmodernised canals could have carried much bulk traffic at lower cost had canal amalgamations
+      and lock-widening been pursued instead of railway buyouts; moreover, passenger time-savings valuations are
+      sensitive to leisure-wage assumptions.'
     proponents:
     - Robert W. Fogel (1964) [methodological benchmark]
     - James Foreman-Peck (1991)
     - Timothy Leunig (2006)
     sources:
-    - 'Robert W. Fogel, Railroads and American Economic Growth: Essays in Econometric History (Baltimore:
-      Johns Hopkins Press, 1964)'
-    - 'Timothy Leunig, ''Time is Money: A Re-Assessment of the Passenger Social Savings from Victorian
-      British Railways'', Journal of Economic History 66(3), 2006, pp. 635-673'
+    - 'Robert W. Fogel, Railroads and American Economic Growth: Essays in Econometric History (Baltimore: Johns
+      Hopkins Press, 1964)'
+    - 'Timothy Leunig, ''Time is Money: A Re-Assessment of the Passenger Social Savings from Victorian British Railways'',
+      Journal of Economic History 66(3), 2006, pp. 635-673'
     - Royal Commission on Canals and Waterways, Final Report (Cd. 4979, 1909)
 - id: canals_vs_roads_market_integration
-  question: Was pre-railway British domestic market integration driven primarily by canals and inland
-    waterways or by turnpike roads and coastal shipping?
+  question: Was pre-railway British domestic market integration driven primarily by canals and inland waterways
+    or by turnpike roads and coastal shipping?
   positions:
-  - view: 'Canals as the decisive low-cost energy and bulk-integration engine: Turnbull, Hadfield, and
-      Maw argue that canals uniquely broke the overland bulk-freight barrier for coal, iron, stone, salt,
-      and pottery—halving Manchester coal prices (7d to 3.5d-4d/cwt) and cutting Liverpool-Midlands carriage
-      to one-quarter of road rates—creating the regional industrial complexes (Lancashire, Black Country,
-      Potteries) that roads could never have fuelled.'
+  - view: 'Canals as the decisive low-cost energy and bulk-integration engine: Turnbull, Hadfield, and Maw argue
+      that canals uniquely broke the overland bulk-freight barrier for coal, iron, stone, salt, and pottery—halving
+      Manchester coal prices (7d to 3.5d-4d/cwt) and cutting Liverpool-Midlands carriage to one-quarter of road
+      rates—creating the regional industrial complexes (Lancashire, Black Country, Potteries) that roads could never
+      have fuelled.'
     proponents:
     - Gerard Turnbull (1987)
     - Charles Hadfield (1950, 1966)
     - Peter Maw (2013)
     sources:
-    - Gerard Turnbull, 'Canals, Coal and Regional Growth during the Industrial Revolution', Economic History
-      Review 40(4), 1987, pp. 537-560
-    - 'Peter Maw, Transport and the Industrial City: Manchester and the Canal Age, 1750-1850 (Manchester
-      University Press, 2013), Ch. 2'
-    - W.T. Jackman, The Development of Transportation in Modern England (CUP, 1916), Vol. II, Appendix
-      8, p. 724
-  - view: 'Turnpike roads and road carriers as broad, pervasive market integrators: Dan Bogart and Dorian
-      Gerhold demonstrate that turnpike trusts slashed real road freight charges by ~40% between 1750
-      and 1800, eliminated winter mud seasonality, doubled wagon payloads and speeds, and knitted the
-      entire national economy together—including regions without canals—for textiles, manufactures, grain,
-      livestock, and commercial information.'
+    - Gerard Turnbull, 'Canals, Coal and Regional Growth during the Industrial Revolution', Economic History Review
+      40(4), 1987, pp. 537-560
+    - 'Peter Maw, Transport and the Industrial City: Manchester and the Canal Age, 1750-1850 (Manchester University
+      Press, 2013), Ch. 2'
+    - W.T. Jackman, The Development of Transportation in Modern England (CUP, 1916), Vol. II, Appendix 8, p. 724
+  - view: 'Turnpike roads and road carriers as broad, pervasive market integrators: Dan Bogart and Dorian Gerhold
+      demonstrate that turnpike trusts slashed real road freight charges by ~40% between 1750 and 1800, eliminated
+      winter mud seasonality, doubled wagon payloads and speeds, and knitted the entire national economy together—including
+      regions without canals—for textiles, manufactures, grain, livestock, and commercial information.'
     proponents:
     - Dan Bogart (2005, 2009)
     - Dorian Gerhold (1988, 1993)
     - Rick Szostak (1991)
     sources:
-    - Dan Bogart, 'Turnpike Trusts and the Transportation Revolution in 18th Century England', Explorations
-      in Economic History 42(4), 2005, pp. 479-508
-    - Dorian Gerhold, 'The Growth of the London Carrying Trade, 1681-1838', Economic History Review 41(3),
-      1988, pp. 392-410
+    - Dan Bogart, 'Turnpike Trusts and the Transportation Revolution in 18th Century England', Explorations in Economic
+      History 42(4), 2005, pp. 479-508
+    - Dorian Gerhold, 'The Growth of the London Carrying Trade, 1681-1838', Economic History Review 41(3), 1988,
+      pp. 392-410
     - 'Dorian Gerhold, Road Transport before the Railways: Russell''s London Flying Waggons (CUP, 1993)'
 - id: pre_railway_transport_constraint
-  question: Did pre-railway transport infrastructure constitute a binding bottleneck on British industrial
-    growth before 1830, or did incremental road, canal, and coastal productivity gains largely keep pace
-    with demand?
+  question: Did pre-railway transport infrastructure constitute a binding bottleneck on British industrial growth
+    before 1830, or did incremental road, canal, and coastal productivity gains largely keep pace with demand?
   positions:
-  - view: 'Binding bottleneck thesis (traditional view): Jackman, Clapham, and contemporary railway promoters
-      (e.g., Joseph Sandars, 1824) emphasise acute pre-1830 congestion on key industrial arteries—notably
-      Liverpool-Manchester water carriage slowed to 30 hours average by tidal Mersey winds, winter frosts
-      closing canals for 2-6 weeks, summer summit droughts, fragmented narrow-lock gauges (160 locks Birmingham-Thames),
-      and monopolistic canal tolls forcing merchants onto expensive road cartage.'
+  - view: 'Binding bottleneck thesis (traditional view): Jackman, Clapham, and contemporary railway promoters (e.g.,
+      Joseph Sandars, 1824) emphasise acute pre-1830 congestion on key industrial arteries—notably Liverpool-Manchester
+      water carriage slowed to 30 hours average by tidal Mersey winds, winter frosts closing canals for 2-6 weeks,
+      summer summit droughts, fragmented narrow-lock gauges (160 locks Birmingham-Thames), and monopolistic canal
+      tolls forcing merchants onto expensive road cartage.'
     proponents:
     - W.T. Jackman (1916)
     - J.H. Clapham (1926)
@@ -246,18 +403,18 @@
     - W.T. Jackman, The Development of Transportation in Modern England (CUP, 1916), Vol. II, pp. 515-530
     - 'Edwin A. Pratt, British Canals (London: John Murray, 1906), Ch. III-IV, pp. 24-35'
     - Royal Commission on Canals and Waterways, Vol. XI (1911), p. 14
-  - view: 'Pre-railway productivity revisionism: Dorian Gerhold and Dan Bogart argue that pre-railway
-      road and water transport was far more responsive and productive than railway-era polemics claimed—stronger
-      selective horse breeding, improved wagon design, turnpike surfacing, and relay ''flying'' services
-      sustained rapid growth in carrying capacity (1681-1838) without systemic paralysis, while coastal
-      shipping and canals expanded steadily even after railways opened (Bridgewater tonnage more than
-      doubled from 675k tons in 1824-26 to 1.45m tons in 1848-50).'
+  - view: 'Pre-railway productivity revisionism: Dorian Gerhold and Dan Bogart argue that pre-railway road and water
+      transport was far more responsive and productive than railway-era polemics claimed—stronger selective horse
+      breeding, improved wagon design, turnpike surfacing, and relay ''flying'' services sustained rapid growth
+      in carrying capacity (1681-1838) without systemic paralysis, while coastal shipping and canals expanded steadily
+      even after railways opened (Bridgewater tonnage more than doubled from 675k tons in 1824-26 to 1.45m tons
+      in 1848-50).'
     proponents:
     - Dorian Gerhold (1993, 1996)
     - Dan Bogart (2005)
     - F.C. Mather (1970)
     sources:
-    - Dorian Gerhold, 'Productivity Change in Road Transport before and after Turnpiking, 1690-1840',
-      Economic History Review 49(3), 1996, pp. 491-515
+    - Dorian Gerhold, 'Productivity Change in Road Transport before and after Turnpiking, 1690-1840', Economic History
+      Review 49(3), 1996, pp. 491-515
     - F.C. Mather, After the Canal Duke (OUP, 1970), pp. 340-349
     - G.R. Porter, The Progress of the Nation (1851), p. 622

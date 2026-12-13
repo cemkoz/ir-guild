@@ -104,6 +104,13 @@
             },
             "notes": {
               "type": "string"
+            },
+            "cities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Towns the trend applies to (default all)."
             }
           }
         }

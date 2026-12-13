@@ -37,17 +37,11 @@
         "baseOutputPerMonth": 62250,
         "supplyElasticity": 0.3,
         "annualShockSd": 0.12
-      },
-      {
-        "good": "coal",
-        "baseOutputPerMonth": 37500,
-        "supplyElasticity": 0.5,
-        "annualShockSd": 0.05
       }
     ],
     "industries": [],
     "calibration": "placeholder-phase0",
-    "notes": "Coal endowment abstracts sea-coal shipped from the Tyne; Newcastle is not yet a node.",
+    "notes": "London has no coal of its own: sea coal comes from the Tyne by collier (Newcastle node, ADR-007).",
     "mapX": 842,
     "mapY": 891,
     "plots": {
@@ -268,17 +262,11 @@
         "baseOutputPerMonth": 1700,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
-      },
-      {
-        "good": "raw_cotton",
-        "baseOutputPerMonth": 40000,
-        "supplyElasticity": 0.8,
-        "annualShockSd": 0.15
       }
     ],
     "industries": [],
     "calibration": "placeholder-phase0",
-    "notes": "Raw cotton endowment abstracts Atlantic imports; Phase 5 replaces it with an overseas-market model.",
+    "notes": "Raw cotton arrives by sea from the American South and India (ADR-008).",
     "mapX": 130,
     "mapY": 261,
     "plots": {
@@ -355,5 +343,485 @@
       "field": 3,
       "pithead": 3
     }
+  },
+  {
+    "id": "newcastle",
+    "name": "Newcastle upon Tyne",
+    "population1770": 29000,
+    "annualPopulationGrowth": 0.015,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 4800,
+        "targetStock": 4800
+      },
+      {
+        "good": "coal",
+        "initialStock": 40000,
+        "targetStock": 40000
+      },
+      {
+        "good": "hardware",
+        "initialStock": 170,
+        "targetStock": 170
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 170,
+        "targetStock": 170
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 8700,
+        "targetStock": 8700
+      }
+    ],
+    "endowments": [
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 2400,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 20000,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      }
+    ],
+    "industries": [],
+    "calibration": "placeholder-phase0",
+    "notes": "Great Northern Coalfield: coal output sized to supply London's sea coal plus local use (placeholder until Gemini T9 coal series). Map position from britain_layout.json.",
+    "mapX": 471,
+    "mapY": 0,
+    "plots": {
+      "pithead": 6,
+      "wharf": 4,
+      "town": 4,
+      "riverside": 2,
+      "field": 2
+    }
+  },
+  {
+    "id": "us_south",
+    "name": "Southern ports",
+    "population1770": 60000,
+    "annualPopulationGrowth": 0.02,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 4000,
+        "targetStock": 4000
+      },
+      {
+        "good": "coal",
+        "initialStock": 2000,
+        "targetStock": 2000
+      },
+      {
+        "good": "hardware",
+        "initialStock": 150,
+        "targetStock": 150
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 100,
+        "targetStock": 100
+      },
+      {
+        "good": "raw_cotton",
+        "initialStock": 80000,
+        "targetStock": 80000
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 18000,
+        "targetStock": 18000
+      }
+    ],
+    "endowments": [
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 3000,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "cotton_cloth",
+        "baseOutputPerMonth": 2700,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "cutlery",
+        "baseOutputPerMonth": 80,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 5000,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "hardware",
+        "baseOutputPerMonth": 120,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "raw_cotton",
+        "baseOutputPerMonth": 40000,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.15
+      }
+    ],
+    "industries": [],
+    "calibration": "placeholder-phase0",
+    "notes": "American South and West Indies: raw cotton for Liverpool; buys British cloth and hardware. Effective market size, not the region's population (ADR-008).",
+    "mapX": 0,
+    "mapY": 0,
+    "plots": {},
+    "abroad": true,
+    "region": "America (cotton South)",
+    "marketDepthMultiplier": 20
+  },
+  {
+    "id": "new_york",
+    "name": "New York",
+    "population1770": 80000,
+    "annualPopulationGrowth": 0.03,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 4000,
+        "targetStock": 4000
+      },
+      {
+        "good": "coal",
+        "initialStock": 2000,
+        "targetStock": 2000
+      },
+      {
+        "good": "hardware",
+        "initialStock": 150,
+        "targetStock": 150
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 100,
+        "targetStock": 100
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 24000,
+        "targetStock": 24000
+      }
+    ],
+    "endowments": [
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 4000,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "cotton_cloth",
+        "baseOutputPerMonth": 3600,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "cutlery",
+        "baseOutputPerMonth": 110,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 9000,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "hardware",
+        "baseOutputPerMonth": 170,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.05
+      }
+    ],
+    "industries": [],
+    "calibration": "placeholder-phase0",
+    "notes": "Northern states: grain to spare; buys British cloth and hardware. Effective market size, not the region's population (ADR-008).",
+    "mapX": 0,
+    "mapY": 0,
+    "plots": {},
+    "abroad": true,
+    "region": "America",
+    "marketDepthMultiplier": 20
+  },
+  {
+    "id": "hamburg",
+    "name": "Hamburg",
+    "population1770": 120000,
+    "annualPopulationGrowth": 0.008,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 4000,
+        "targetStock": 4000
+      },
+      {
+        "good": "coal",
+        "initialStock": 2000,
+        "targetStock": 2000
+      },
+      {
+        "good": "hardware",
+        "initialStock": 150,
+        "targetStock": 150
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 100,
+        "targetStock": 100
+      },
+      {
+        "good": "cotton_yarn",
+        "initialStock": 40000,
+        "targetStock": 40000
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 36000,
+        "targetStock": 36000
+      }
+    ],
+    "endowments": [
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 6000,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "cotton_cloth",
+        "baseOutputPerMonth": 9000,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "cutlery",
+        "baseOutputPerMonth": 170,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 13000,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "hardware",
+        "baseOutputPerMonth": 250,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.05
+      }
+    ],
+    "industries": [
+      {
+        "recipe": "weave_cloth",
+        "batchesPerMonth": 600
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Gateway to northern Europe: Baltic grain; continental weavers buy British yarn. Effective market size, not the region's population (ADR-008).",
+    "mapX": 0,
+    "mapY": 0,
+    "plots": {},
+    "abroad": true,
+    "region": "Europe",
+    "marketDepthMultiplier": 20
+  },
+  {
+    "id": "bombay",
+    "name": "Bombay",
+    "population1770": 120000,
+    "annualPopulationGrowth": 0.01,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 4000,
+        "targetStock": 4000
+      },
+      {
+        "good": "coal",
+        "initialStock": 2000,
+        "targetStock": 2000
+      },
+      {
+        "good": "hardware",
+        "initialStock": 150,
+        "targetStock": 150
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 100,
+        "targetStock": 100
+      },
+      {
+        "good": "raw_cotton",
+        "initialStock": 60000,
+        "targetStock": 60000
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 36000,
+        "targetStock": 36000
+      }
+    ],
+    "endowments": [
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 6000,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "cotton_cloth",
+        "baseOutputPerMonth": 14000,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "cutlery",
+        "baseOutputPerMonth": 170,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 10000,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "hardware",
+        "baseOutputPerMonth": 250,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "raw_cotton",
+        "baseOutputPerMonth": 20000,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.2
+      }
+    ],
+    "industries": [],
+    "calibration": "placeholder-phase0",
+    "notes": "Western India: Surat raw cotton; handloom cloth that Lancashire may undersell. EIC monopoly until 1813. Effective market size, not the region's population (ADR-008).",
+    "mapX": 0,
+    "mapY": 0,
+    "plots": {},
+    "abroad": true,
+    "region": "India",
+    "marketDepthMultiplier": 20
+  },
+  {
+    "id": "canton",
+    "name": "Canton",
+    "population1770": 100000,
+    "annualPopulationGrowth": 0.005,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 4000,
+        "targetStock": 4000
+      },
+      {
+        "good": "coal",
+        "initialStock": 2000,
+        "targetStock": 2000
+      },
+      {
+        "good": "hardware",
+        "initialStock": 150,
+        "targetStock": 150
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 100,
+        "targetStock": 100
+      },
+      {
+        "good": "raw_cotton",
+        "initialStock": 30000,
+        "targetStock": 30000
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 30000,
+        "targetStock": 30000
+      },
+      {
+        "good": "cotton_yarn",
+        "initialStock": 20000,
+        "targetStock": 20000
+      }
+    ],
+    "endowments": [
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 5000,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "cotton_cloth",
+        "baseOutputPerMonth": 12500,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "cutlery",
+        "baseOutputPerMonth": 170,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 8300,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "hardware",
+        "baseOutputPerMonth": 250,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.05
+      }
+    ],
+    "industries": [
+      {
+        "recipe": "spin_yarn",
+        "batchesPerMonth": 400
+      },
+      {
+        "recipe": "weave_cloth",
+        "batchesPerMonth": 400
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "The Canton system: Chinese weavers buy Indian raw cotton; nankeens. EIC monopoly until 1834. Effective market size, not the region's population (ADR-008).",
+    "mapX": 0,
+    "mapY": 0,
+    "plots": {},
+    "abroad": true,
+    "region": "China",
+    "marketDepthMultiplier": 20
   }
 ]

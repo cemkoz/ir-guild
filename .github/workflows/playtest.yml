@@ -1,0 +1,41 @@
+name: Playtest
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "data/**", "playtest/**", ".github/workflows/playtest.yml"]
+  pull_request:
+    paths: ["src/**", "data/**", "playtest/**", ".github/workflows/playtest.yml"]
+  workflow_dispatch:
+    inputs:
+      seeds: { description: "Seeds per lineup", default: "50" }
+      years: { description: "Years per world", default: "50" }
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  playtest:
+    name: Bot harness tests + balance smoke batch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas
+      - run: dotnet build playtest/IRGuild.Playtest.sln -c Release
+      - run: dotnet test playtest/IRGuild.Playtest.sln -c Release --no-build
+      - name: Smoke batch (solo + pairs) and report
+        run: |
+          S=${{ github.event.inputs.seeds || '8' }}; Y=${{ github.event.inputs.years || '30' }}
+          A=passive,greedy:utility,cautious:utility,trader:utility,industrialist:utility,integrator:utility,balanced:utility,balanced:random
+          run() { dotnet playtest/IRGuild.Playtest/bin/Release/net8.0/irguild-playtest.dll batch "$@"; }
+          run --modes solo --agents baseline_no_player,exploit_split_pump,$A --seeds $S --years $Y --out out/solo
+          run --modes pairs --agents $A --seeds $(( S < 8 ? S : 8 )) --years $Y --out out/pairs
+          python3 playtest/tools/report.py out/solo out/pairs --md out/report.md
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: playtest-batch, path: out/ }

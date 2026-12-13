@@ -1,0 +1,76 @@
+name: Relay
+
+# Multiplayer relay on Cloudflare Workers (relay/, ADR-010).
+# test:   runs the relay locally (wrangler dev) and plays host + guests through it with the .NET lockstep code.
+# deploy: on main, publishes the Worker with the repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+
+on:
+  push:
+    branches: [main]
+    paths: ["relay/**", "src/IRGuild.Net/**", ".github/workflows/relay.yml"]
+  pull_request:
+    paths: ["relay/**", "src/IRGuild.Net/**", "tests/IRGuild.Sim.Tests/RelayTests.cs", ".github/workflows/relay.yml"]
+  workflow_dispatch:
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  test:
+    name: Relay end-to-end (wrangler dev)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - run: npm ci
+        working-directory: relay
+      - name: Start relay
+        working-directory: relay
+        run: |
+          nohup npx wrangler dev --port 8787 --ip 127.0.0.1 > ../wrangler.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8787/health && break; sleep 1; done
+      - run: dotnet build IRGuild.sln -c Release
+      - name: Lockstep through the relay
+        env: { IRGUILD_RELAY_URL: "http://127.0.0.1:8787" }
+        run: |
+          dotnet test IRGuild.sln -c Release --no-build --filter "FullyQualifiedName~RelayTests" --logger "console;verbosity=normal"
+          grep -q "GET /join/" wrangler.log || { echo "::error::relay tests did not reach the relay"; cat wrangler.log; exit 1; }
+
+  deploy:
+    name: Deploy to Cloudflare
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm ci
+        working-directory: relay
+      - id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: relay
+          command: deploy
+      - name: Health check
+        id: health
+        run: |
+          url="${{ steps.deploy.outputs.deployment-url }}"
+          echo "Relay URL: $url" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ -z "$url" ] || curl -sf "$url/health"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - name: Play host + guests through the live relay
+        if: steps.health.outputs.url != ''
+        env: { IRGUILD_RELAY_URL: "${{ steps.health.outputs.url }}" }
+        run: |
+          dotnet build IRGuild.sln -c Release
+          dotnet test IRGuild.sln -c Release --no-build --filter "FullyQualifiedName~RelayTests"
