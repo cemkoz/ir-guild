@@ -149,6 +149,7 @@ internal static class FirmActions
         else if (m.BuildingType != type) error = $"{m.Name} is not a method for {Article(bt.Name)} {bt.Name}.";
         else if (m.BackgroundOnly) error = $"{m.Name} is not worked in a manufactory.";
         else if (!free && !Tech.Technology.Available(data, s, m)) error = $"{m.Name} is not available until {m.FromYear}.";
+        else if (!free && Tech.Technology.Obsolete(data, s, m)) error = $"Nobody builds {m.Name} any more; the trade has moved on.";
         else if (!free && f.Spendable < cost) error = $"Not enough cash or credit to build {Article(bt.Name)} {bt.Name}.";
         if (error != null) return null;
 

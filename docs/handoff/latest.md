@@ -57,9 +57,9 @@
 - Hooks in core: WorldState/StateHasher/Simulation (Init + January), Management (appointees), FirmSystems (salary, loss, know-how
   factor), Credit.Limit (status multiplier + land), SimCommand registrations, WorldSnapshot.Families, GameData.Dynasty.
 - Politics: `StatusQuery` is the interface (Sigma, Rank, SeatsHeld/SetSeatsHeld, AddStatus). Parliament's StatusBridge swaps to it.
-- Calibration v1 (2026-12-13): `irguild-sim dynasty-report` against the T8/T11 series puts 15 of 17 moments in band.
+- Calibration v1 (2026-12-13): `irguild-sim dynasty-report` against the T8/T11 series puts all 17 moments in band (v1.1).
   See `docs/research/dynasty-calibration.md`. Values are edited in `tools/gen_dynasty.py`.
-  Open misses: elite remarriage is 0.13 against 0.27 nationally, and the business share of peerages after 1885 is about 0.95 against 0.35.
+  v1.1: all 17 moments are in band. Honours are a seeded lottery among qualifying families, there are 6 greater-gentry families, and widows marry to age 45.
 - Loans: `StatusQuery.LandValue/KinLenders/ForecloseLand` feed the engine's loan contracts (ADR-014). The engine removes
   `CreditMultiplier`/`LandCollateral` from Credit.Limit.
 - Next: AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;

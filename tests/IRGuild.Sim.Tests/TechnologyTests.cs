@@ -116,32 +116,47 @@ public class TechnologyTests
     [Fact]
     public void Retrofit_OnlyAlongTheLineage_ForRetrofitKinds_AndChargesTheShare()
     {
-        var sim = To1850.Value.Sim.Clone();
+        var sim = new Simulation(Data, 7, "merchant");
+        sim.RunTicks(Simulation.TicksPerYear * 22); // 1792: hand mules and steam mule mills exist
         long t = sim.Tick;
         sim.Enqueue(new BuildCommand(t, P, "manchester", "spinning_mill", Method: "water_frame"));
         sim.Enqueue(new BuildCommand(t, P, "manchester", "weaving_shed", Method: "handloom_flying_shuttle"));
         sim.Step();
         var mill = sim.Snapshot().Buildings.Single(x => x.Firm == P && x.Type == "spinning_mill");
         var shed = sim.Snapshot().Buildings.Single(x => x.Firm == P && x.Type == "weaving_shed");
-        Assert.Equal("handloom_flying_shuttle", shed.Method);
+        Assert.Equal("water_frame", mill.Method);
 
         var opts = sim.RetrofitOptions(mill.Id).Select(o => o.Method).ToList();
-        Assert.Contains("throstle_frame", opts);            // retrofit of the water frame
-        Assert.Contains("spinning_mule_hand", opts);
-        Assert.DoesNotContain("power_assisted_mule", opts); // a rebuild: needs a new mill
-        Assert.DoesNotContain("self_acting_mule", opts);    // improves the steam mule, not the water frame
-        Assert.Empty(sim.RetrofitOptions(shed.Id));         // power looms need a new shed
+        Assert.Equal(new[] { "spinning_mule_hand" }, opts);  // the mule fits a water-frame mill
+        Assert.Empty(sim.RetrofitOptions(shed.Id));          // power looms need a new shed (and aren't out yet)
+        // Through a rebuild (the steam mule mill) the self-actor can't reach a water-frame mill.
+        Assert.False(Technology.IsRetrofitAncestor(Data, M("water_frame"), M("self_acting_mule")));
+        Assert.True(Technology.IsRetrofitAncestor(Data, M("power_assisted_mule"), M("self_acting_mule")));
+        Assert.True(Technology.IsRetrofitAncestor(Data, M("water_frame"), M("throstle_frame")));
 
         long cash = sim.Snapshot().Player!.Cash;
-        var throstle = Data.Technology.Methods[M("throstle_frame")];
-        sim.Execute(new RetrofitBuildingCommand(sim.Tick, P, mill.Id, "throstle_frame"));
-        sim.Execute(new RetrofitBuildingCommand(sim.Tick, P, shed.Id, "early_power_loom"));
+        var mule = Data.Technology.Methods[M("spinning_mule_hand")];
+        sim.Execute(new RetrofitBuildingCommand(sim.Tick, P, mill.Id, mule.Id));
+        sim.Execute(new RetrofitBuildingCommand(sim.Tick, P, mill.Id, "power_assisted_mule"));
         var snap = sim.Snapshot();
-        Assert.Equal("throstle_frame", snap.Buildings.Single(x => x.Id == mill.Id).Method);
-        Assert.Equal(throstle.BatchesPerLevel, snap.Buildings.Single(x => x.Id == mill.Id).CapacityPerMonth);
-        Assert.Equal(cash - throstle.RetrofitShare.MulRound(throstle.BuildCostPerLevel), snap.Player!.Cash);
-        Assert.Equal("handloom_flying_shuttle", snap.Buildings.Single(x => x.Id == shed.Id).Method);
+        Assert.Equal(mule.Id, snap.Buildings.Single(x => x.Id == mill.Id).Method);
+        Assert.Equal(mule.BatchesPerLevel, snap.Buildings.Single(x => x.Id == mill.Id).CapacityPerMonth);
+        Assert.Equal(cash - mule.RetrofitShare.MulRound(mule.BuildCostPerLevel), snap.Player!.Cash);
         Assert.Contains(snap.Events, e => e.Firm == P && e.Message.Contains("needs a new works"));
+    }
+
+    [Fact]
+    public void ObsoleteMethods_CannotBeBuiltOnceTheTradeHasMovedOn()
+    {
+        var sim = To1850.Value.Sim.Clone();
+        sim.RunTicks(Simulation.TicksPerYear * 10); // 1860: power looms carry the trade
+        var hand = Data.Technology.Methods[M("handloom_flying_shuttle")];
+        Assert.True(Technology.Obsolete(Data, sim.State, hand));
+        Assert.True(sim.Snapshot().Technologies!.Single(x => x.Id == hand.Id).Obsolete);
+        Assert.NotEqual(hand.Id, sim.DefaultMethod("weaving_shed"));
+        sim.Execute(new BuildCommand(sim.Tick, P, "manchester", "weaving_shed", Method: hand.Id));
+        Assert.DoesNotContain(sim.Snapshot().Buildings, x => x.Firm == P && x.Method == hand.Id);
+        Assert.False(Technology.Obsolete(Data, sim.State, Data.Technology.Methods[M("lancashire_power_loom")]));
     }
 
     [Fact]

@@ -37,6 +37,24 @@ public static class Technology
 
     public static bool Patented(GameData data, WorldState s, Method m) => s.Year(data) < m.PatentUntilYear;
 
+    /// <summary>
+    /// Obsolete: the trade has abandoned the method (under 2% of background capacity while a later method of the type holds the
+    /// majority). Nobody builds new works with it any more (machine makers, trained hands); existing works keep running.
+    /// </summary>
+    public static bool Obsolete(GameData data, WorldState s, Method m)
+    {
+        var tech = data.Technology;
+        if (!tech.Enabled || !s.Technology.Seeded[m.Index] || s.Technology.Share[m.Index] >= ObsoleteShare) return false;
+        foreach (int k in tech.MethodsOf[m.BuildingType])
+            if (tech.Methods[k].FromYear > m.FromYear && s.Technology.Share[k] > Fixed.Half) return true;
+        return false;
+    }
+
+    private static readonly Fixed ObsoleteShare = Fixed.FromDecimal(0.02m);
+
+    /// <summary>Whether a firm can put up a new works with this method now.</summary>
+    public static bool Buildable(GameData data, WorldState s, Method m) => !m.BackgroundOnly && Available(data, s, m) && !Obsolete(data, s, m);
+
     /// <summary>Running cost per batch for a firm's works: the method's running cost plus any patent licence.</summary>
     public static long ConversionPerBatch(GameData data, WorldState s, Method m) =>
         m.ConversionPerBatch + (Patented(data, s, m) ? m.LicencePerBatch : 0);
@@ -62,12 +80,13 @@ public static class Technology
     public static Method BestNew(GameData data, WorldState s, int type)
     {
         var tech = data.Technology;
+        // Fall back to the base (a type whose base is not yet available is refused by Build); otherwise the cheapest buildable.
         Method best = tech.Methods[tech.BaseOf[type]];
-        Fixed bestCost = UnitCost(data, s, best);
+        Fixed bestCost = Buildable(data, s, best) ? UnitCost(data, s, best) : Fixed.MaxValue;
         foreach (int k in tech.MethodsOf[type])
         {
             var m = tech.Methods[k];
-            if (m.BackgroundOnly || !Available(data, s, m) || k == best.Index) continue;
+            if (!Buildable(data, s, m) || k == best.Index) continue;
             Fixed c = UnitCost(data, s, m);
             if (c <= bestCost) { best = m; bestCost = c; }
         }

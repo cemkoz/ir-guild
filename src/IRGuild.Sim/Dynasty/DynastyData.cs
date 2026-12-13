@@ -108,6 +108,8 @@ public sealed class MarriageDef
     public string Calibration { get; init; } = "";
     public int WomenFromAge { get; init; } = 18;
     public int WomenToAge { get; init; } = 35;
+    /// <summary>Upper age for widows in the market (0 = same as WomenToAge).</summary>
+    public int WidowToAge { get; init; }
     public int MenFromAge { get; init; } = 21;
     public int MenToAge { get; init; } = 45;
     /// <summary>Chance an eligible single is "in the market" in a given year (search friction).</summary>

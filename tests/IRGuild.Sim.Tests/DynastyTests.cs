@@ -79,8 +79,9 @@ public class DynastyTests(ITestOutputHelper output)
         {
             Assert.True(f.Head >= 0 && st.People[f.Head].Alive && st.People[f.Head].Family == f.Index, $"family {f.Id} has a living head");
         }
-        // Some deaths of the 1770 generation must have happened, and the player was told.
-        Assert.Contains(sim.State.Events, e => e.Message.Contains("is now head of the family") || e.Message.Contains("has died"));
+        // Some of the 1770 generation must have died. (Not checked via State.Events: that log keeps only the
+        // last WorldState.MaxEvents entries, so a busy economy can scroll the death notices out.)
+        Assert.Contains(st.People.Take(startAlive), p => !p.Alive);
     }
 
     [Fact]
@@ -327,6 +328,27 @@ public class DynastyTests(ITestOutputHelper output)
         Assert.Equal(5500L * 960, StatusQuery.ForecloseLand(data, sim.State, 0, long.MaxValue / 2)); // capped at holdings
         Assert.Empty(fam.Land);
         Assert.Equal(0, StatusQuery.ForecloseLand(data, sim.State, 0, 960));
+    }
+
+    /// <summary>A widowed head who remarries out of the family (or leaves) hands it on in the same January, not a year later.</summary>
+    [Theory]
+    [InlineData(3UL)]
+    [InlineData(7UL)]
+    [InlineData(12UL)]
+    public void Heads_AreAlwaysLivingMembers_AfterEveryJanuary(ulong seed)
+    {
+        var sim = NewSim(seed: seed);
+        var st = sim.State.Dynasty;
+        for (int y = 0; y < 80; y++)
+        {
+            RunYears(sim, 1);
+            foreach (var f in st.Families.Where(f => !f.Extinct))
+            {
+                Assert.True(f.Head >= 0, $"{f.Id} has no head in {sim.State.Year(sim.Data)}");
+                var h = st.People[f.Head];
+                Assert.True(h.Alive && h.Family == f.Index, $"{f.Id}: head {h.Id} alive={h.Alive} family={h.Family} in {sim.State.Year(sim.Data)}");
+            }
+        }
     }
 
     [Fact]

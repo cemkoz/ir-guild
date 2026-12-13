@@ -141,7 +141,7 @@ public sealed record BuildingSnapshot(long Id, string Firm, string City, string 
 public sealed record TechnologySnapshot(string Id, string Name, string BuildingType, string Kind, int FromYear, bool Available,
     bool BackgroundOnly, string[] Improves, long SharePermille, long OutputSharePermille, int PatentUntilYear, string? HistoryId,
     long BatchesPerLevel, long WagesPerLevel, long ConversionPerBatch, long BuildCostPerLevel, long RetrofitCostPerLevel,
-    long LicencePerBatch, long UnitCostPerBatch)
+    long LicencePerBatch, long UnitCostPerBatch, bool Obsolete = false)
 {
     internal static IReadOnlyList<TechnologySnapshot> All(GameData data, WorldState s)
     {
@@ -152,7 +152,7 @@ public sealed record TechnologySnapshot(string Id, string Name, string BuildingT
             m.Improves.Select(k => tech.Methods[k].Id).ToArray(), s.Technology.Share[m.Index].MulRound(1000),
             Tech.Technology.OutputShare(data, s, m).MulRound(1000), m.PatentUntilYear, m.HistoryId,
             m.BatchesPerLevel, m.WagesPerLevel, m.ConversionPerBatch, m.BuildCostPerLevel, m.RetrofitShare.MulRound(m.BuildCostPerLevel),
-            m.LicencePerBatch, Tech.Technology.UnitCost(data, s, m).Round())).ToList();
+            m.LicencePerBatch, Tech.Technology.UnitCost(data, s, m).Round(), Tech.Technology.Obsolete(data, s, m))).ToList();
     }
 }
 public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
