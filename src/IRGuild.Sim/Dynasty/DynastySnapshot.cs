@@ -1,0 +1,104 @@
+using IRGuild.Sim.Data;
+using IRGuild.Sim.Numerics;
+using IRGuild.Sim.World;
+
+namespace IRGuild.Sim.Dynasty;
+
+/// <summary>
+/// A family as the client sees it. Shares and ranks are per mille. Members, sons-in-law and suitors are filled for
+/// firm-backed families (suitors only for non-AI ones: the player and multiplayer seats); background families carry ranks only.
+/// KnowHowPermille is indexed like sim.Data.Dynasty.Industries.
+/// </summary>
+public sealed record FamilySnapshot(string Id, string Surname, string? Firm, string Class, string Denomination,
+    long StatusMilli, long SigmaPermille, long WealthRankPermille, string Rank, bool Magistrate, int Title, int Seats,
+    long LandFarthings, long LandMaturePermille, string House, long LandRentLastYear, long PatronageLastYear, long? HeadId,
+    long[] KnowHowPermille, int FrontierIndustries, long CreditMultiplierPermille, long VisibleTradePermille, bool Extinct,
+    IReadOnlyList<PersonSnapshot> Members, IReadOnlyList<PersonSnapshot> SonsInLaw, IReadOnlyList<SuitorListSnapshot> Suitors);
+
+public sealed record PersonSnapshot(long Id, string Name, bool Male, int Age, string Role, long? SpouseId, string? SpouseName,
+    string? SpouseFamily, long[] KnowHowPermille, string Education, string? ApprenticeIndustry, bool Schooled, long? Manages,
+    long LambdaPermille, bool Held, bool Eligible, long JointureFarthings, string BirthFamily);
+
+public sealed record SuitorListSnapshot(long PersonId, IReadOnlyList<SuitorSnapshot> Suitors);
+
+/// <summary>A candidate for one of the family's children, with the surplus decomposed and the portion the market expects.</summary>
+public sealed record SuitorSnapshot(long Id, string Name, string Family, string FamilyId, int Age, string Class, string Denomination,
+    long SigmaPermille, long StatusPermille, long MoneyPermille, long KnowHowPermille, long ReligionPermille, long AgePermille,
+    long PrestigePermille, long AffectionPermille, long CostPermille, long TotalPermille, long PortionFarthings, long[] FamilyKnowHowPermille);
+
+public static class DynastySnapshots
+{
+    private static long Pm(Fixed x) => x.MulRound(1000);
+
+    internal static IReadOnlyList<FamilySnapshot>? From(GameData data, WorldState s)
+    {
+        var dd = data.Dynasty;
+        var st = s.Dynasty;
+        if (dd is null || !st.Enabled) return null;
+        int year = s.Year(data);
+        int marketYear = st.LastAnnualYear < year ? year : year + 1; // the next January market
+        var list = new List<FamilySnapshot>(st.Families.Count);
+        foreach (var fam in st.Families)
+        {
+            bool firm = fam.Firm >= 0;
+            string surname = DynastySystem.Surname(dd, s, fam);
+            var members = new List<PersonSnapshot>();
+            var sils = new List<PersonSnapshot>();
+            var suitors = new List<SuitorListSnapshot>();
+            if (firm && !fam.Extinct)
+            {
+                foreach (var p in st.Members(fam.Index)) members.Add(Person(data, s, fam, p, year, marketYear));
+                foreach (var p in st.SonsInLaw(fam.Index)) sils.Add(Person(data, s, fam, p, year, marketYear));
+                if (!s.Firms[fam.Firm].IsAi)
+                    foreach (var p in st.Members(fam.Index))
+                    {
+                        if (!Marriage.Eligible(dd, st, p, marketYear)) continue;
+                        var sl = Marriage.Suitors(data, s, p, marketYear, dd.File.Marriage.SuitorsShown).Select(x =>
+                        {
+                            var cf = st.Families[x.Candidate.Family];
+                            var u = x.Surplus;
+                            return new SuitorSnapshot(x.Candidate.Id, DynastySystem.FullName(dd, s, x.Candidate), DynastySystem.Surname(dd, s, cf), cf.Id,
+                                x.Candidate.Age(year), cf.Class.ToString(), cf.Denomination.ToString(), Pm(cf.Sigma), Pm(u.Status), Pm(u.Money),
+                                Pm(u.KnowHow), Pm(u.Religion), Pm(u.Age), Pm(u.Prestige), Pm(u.Affection), Pm(u.Cost), Pm(u.Total), x.Portion,
+                                cf.KnowHow.Select(Pm).ToArray());
+                        }).ToList();
+                        suitors.Add(new SuitorListSnapshot(p.Id, sl));
+                    }
+            }
+            long mature = 0, land = fam.LandValue;
+            foreach (var parcel in fam.Land)
+                mature += Fixed.Ratio(Math2.MinInt(year - parcel.YearBought, dd.File.Status.LandMaturityYears), Math2.MaxInt(1, dd.File.Status.LandMaturityYears)).MulRound(parcel.Farthings);
+            string house = fam.HouseStarted < 0 ? "none" : year - fam.HouseStarted >= dd.File.Status.CountryHouseBuildYears ? "built" : "building";
+            list.Add(new FamilySnapshot(fam.Id, surname, firm ? s.Firms[fam.Firm].Id : null, fam.Class.ToString(), fam.Denomination.ToString(),
+                fam.Status.MulRound(1000), Pm(fam.Sigma), Pm(fam.WealthRank),
+                firm ? StatusQuery.Rank(data, s, fam.Firm).ToString() : fam.Title >= 2 ? "Peer" : fam.Title == 1 ? "Baronet" : fam.Magistrate ? "Magistrate" : "None",
+                fam.Magistrate, fam.Title, fam.Seats, land, land <= 0 ? 0 : mature * 1000 / land, house, fam.LastLandRent, fam.LastPatronage,
+                fam.Head >= 0 ? fam.Head : null, fam.KnowHow.Select(Pm).ToArray(),
+                firm ? Productivity.FrontierIndustries(data, s, fam.Firm) : 0,
+                firm ? Pm(StatusQuery.CreditMultiplier(data, s, fam.Firm)) : 1000,
+                Pm(DynastySystem.VisibleTrade(data, s, fam)), fam.Extinct, members, sils, suitors));
+        }
+        return list;
+    }
+
+    private static PersonSnapshot Person(GameData data, WorldState s, FamilyState fam, Person p, int year, int marketYear)
+    {
+        var dd = data.Dynasty!;
+        var st = s.Dynasty;
+        string role;
+        var spouse = p.Spouse >= 0 ? st.People[p.Spouse] : null;
+        if (fam.Head == p.Id) role = "head";
+        else if (p.Family != fam.Index) role = "son-in-law";
+        else if (spouse != null && fam.Head == spouse.Id) role = "wife";
+        else if (spouse != null && !spouse.Alive && p.BirthFamily != fam.Index) role = "widow";
+        else if (p.BirthFamily != fam.Index) role = p.Male ? "member" : "daughter-in-law";
+        else role = p.Male ? "son" : "daughter";
+        string? ind = p.ApprenticeIndustry >= 0 ? dd.Industries[p.ApprenticeIndustry].Id : null;
+        return new PersonSnapshot(p.Id, DynastySystem.FullName(dd, s, p), p.Male, p.Age(year), role,
+            spouse != null && spouse.Alive ? spouse.Id : null, spouse != null && spouse.Alive ? DynastySystem.FullName(dd, s, spouse) : null,
+            spouse != null && spouse.Alive ? DynastySystem.Surname(dd, s, st.Families[spouse.BirthFamily]) : null,
+            p.KnowHow.Select(Pm).ToArray(), p.Education.ToString().ToLowerInvariant(), ind, p.Schooled, p.Manages >= 0 ? p.Manages : null,
+            p.Family == fam.Index ? 1000 : Pm(p.Lambda), p.Held, Marriage.Eligible(dd, st, p, marketYear), p.Jointure,
+            DynastySystem.Surname(dd, s, st.Families[p.BirthFamily]));
+    }
+}

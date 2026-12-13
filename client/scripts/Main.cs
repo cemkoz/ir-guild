@@ -28,7 +28,8 @@ public partial class Main : Control
     private MapView _map = null!;
     private CityView _cityView = null!;
     private TabContainer _tabs = null!;
-    private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!;
+    private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!, _familyBody = null!;
+    private int _councilYear;
     private ParliamentPanel _parliament = null!;
     private DebateOverlay _debate = null!;
     private RichTextLabel _log = null!;
@@ -79,7 +80,9 @@ public partial class Main : Control
             if (_args.TryGetValue("city", out var city)) SelectCity(city);
             if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
-            if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "guide" }.ToList().IndexOf(tab);
+            if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3
+            if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "family", "guide" }.ToList().IndexOf(tab);
+            if (_args.ContainsKey("open")) Refresh();
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
             if (_args.TryGetValue("pricebook", out var pb)) ShowPriceBook(pb);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
@@ -225,7 +228,7 @@ public partial class Main : Control
         _card.OffsetBottom = -StripHeight - CardMargin;
         var cardStack = new VBoxContainer();
         _card.AddChild(cardStack);
-        _tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill, ClipContents = true };
+        _tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill, ClipContents = true, ClipTabs = true };
         _tabs.TabChanged += _ => { if (_ready) Refresh(); };
         cardStack.AddChild(_tabs);
         _buildCard = new VBoxContainer { Visible = false, SizeFlagsVertical = SizeFlags.ExpandFill };
@@ -239,6 +242,7 @@ public partial class Main : Control
         _parliament = new ParliamentPanel();
         AddTab("Parliament", null).AddChild(_parliament);
         _parliament.Bind(_game, Refresh);
+        _familyBody = AddTab("Family", null);
         var guide = AddTab("How to play", null);
         BuildGuide(guide);
 
@@ -608,6 +612,14 @@ public partial class Main : Control
         _profit.Text = (p.LastMonthProfit >= 0 ? "▲ +" : "▼ ") + Ui.Money(p.LastMonthProfit) + " /mo";
         _profit.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
         _profit.TooltipText = treasuryTip;
+        // The family council meets each January, after the marriage market: pause and open the Family tab.
+        if (g.Snap.Families != null && g.Snap.Month == 0 && g.Snap.Tick > 0 && g.Snap.Year > _councilYear && !g.IsGuest)
+        {
+            _councilYear = g.Snap.Year;
+            if (g.Net is null) _speed = 0;
+            _tabs.CurrentTab = 5;
+            fromTick = false;
+        }
         SetSpeed(_speed);
         _debate?.Sync(g);
         _map.QueueRedraw();
@@ -620,6 +632,7 @@ public partial class Main : Control
             case 2: RefreshMarkets(); break;
             case 3: RefreshRivals(); break;
             case 4: _parliament.Refresh(); break;
+            case 5: FamilyCouncil.Build(_familyBody, g, Refresh); break;
         }
         RefreshLog();
         _map.QueueRedraw();

@@ -71,6 +71,7 @@ public static class StateHasher
         U(s.ShockRng.State);
         U(s.ShockRng.Increment);
         s.Politics.Write(W, U);
+        s.Dynasty.Hash(W, U);
 
         return Convert.ToHexString(SHA256.HashData(ms.ToArray())).ToLowerInvariant();
     }

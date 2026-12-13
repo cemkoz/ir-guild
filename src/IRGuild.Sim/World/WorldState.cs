@@ -61,6 +61,8 @@ public sealed class WorldState
     public List<TradeRoute> Routes { get; } = new();
     public List<GameEvent> Events { get; } = new();
     public long NextEntityId { get; internal set; } = 1;
+    /// <summary>Families, people, marriages and status (src/IRGuild.Sim/Dynasty). Disabled when the data has no dynasty.json.</summary>
+    public Dynasty.DynastyState Dynasty { get; internal set; } = IRGuild.Sim.Dynasty.DynastyState.Disabled();
     public const int MaxEvents = 200;
 
     /// <summary>Derived price-curve constants (pure function of data + target stock). Not state: not hashed, rebuilt on clone.</summary>
@@ -146,6 +148,7 @@ public sealed class WorldState
         Routes = o.Routes.Select(r => r.Clone()).ToList();
         Events = new List<GameEvent>(o.Events);
         NextEntityId = o.NextEntityId;
+        Dynasty = o.Dynasty.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();

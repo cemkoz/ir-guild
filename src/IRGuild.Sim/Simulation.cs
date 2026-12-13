@@ -63,6 +63,7 @@ public sealed class Simulation
         State.Politics = Politics.PoliticsState.Create(data, seed, State.Firms.Count, interactiveDebates);
         Transport.UpdateEras(data, State, log: false);
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
+        Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
 
@@ -136,6 +137,7 @@ public sealed class Simulation
         if (GameClock.IsMonthStart(t) && State.Month == 0)
         {
             EconomySystems.Annual(Data, State);
+            Dynasty.DynastySystem.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
         }
         EconomySystems.Arrivals(Data, State);

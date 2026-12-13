@@ -30,6 +30,8 @@ public sealed class GameData
         if (file != null) Politics = IRGuild.Sim.Politics.PoliticsData.Build(file, this);
         return this;
     }
+    /// <summary>Families, marriage and status (data/game/dynasty.json). Null = the dynasty layer is off.</summary>
+    public Dynasty.DynastyData? Dynasty { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
 
     public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
@@ -55,7 +57,7 @@ public sealed class GameData
                    ?? throw new GameDataException($"Empty data file: {path}");
         }
         string politicsPath = Path.Combine(dir, "politics.json");
-        return Build(
+        var gd = Build(
             Read<List<GoodFile>>("goods.json"),
             Read<List<CityFile>>("cities.json"),
             Read<List<RecipeFile>>("recipes.json"),
@@ -64,6 +66,9 @@ public sealed class GameData
             File.Exists(Path.Combine(dir, "buildings.json")) ? Read<List<BuildingTypeFile>>("buildings.json") : null,
             File.Exists(Path.Combine(dir, "scenario.json")) ? Read<ScenarioFile>("scenario.json") : null)
             .WithPolitics(File.Exists(politicsPath) ? IRGuild.Sim.Politics.PoliticsData.Parse(File.ReadAllText(politicsPath)) : null);
+        string dyn = Path.Combine(dir, "dynasty.json");
+        if (File.Exists(dyn)) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(File.ReadAllText(dyn), gd);
+        return gd;
     }
 
     /// <summary>Loads the copy of data/game compiled into this assembly (used by the game client).</summary>
@@ -77,10 +82,13 @@ public sealed class GameData
             return JsonSerializer.Deserialize<T>(stream, new JsonSerializerOptions { ReadCommentHandling = JsonCommentHandling.Skip })
                    ?? throw new GameDataException($"Empty embedded data file: {file}");
         }
-        return Build(Read<List<GoodFile>>("goods.json"), Read<List<CityFile>>("cities.json"),
+        var gd = Build(Read<List<GoodFile>>("goods.json"), Read<List<CityFile>>("cities.json"),
             Read<List<RecipeFile>>("recipes.json"), Read<List<LinkFile>>("links.json"), Read<EconomyFile>("economy.json"),
             Read<List<BuildingTypeFile>>("buildings.json"), Read<ScenarioFile>("scenario.json"))
             .WithPolitics(asm.GetManifestResourceStream("IRGuild.Data.politics.json") is { } ps ? IRGuild.Sim.Politics.PoliticsData.Parse(ps) : null);
+        using (var dyn = asm.GetManifestResourceStream("IRGuild.Data.dynasty.json"))
+            if (dyn != null) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(new StreamReader(dyn).ReadToEnd(), gd);
+        return gd;
     }
 
     public static GameData Build(

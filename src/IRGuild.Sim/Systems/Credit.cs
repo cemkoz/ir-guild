@@ -29,6 +29,11 @@ public static class Credit
         return plant + stock;
     }
 
+    /// <summary>
+    /// The line: a share of plant and stock, plus a share of the family's land, times a bounded status multiplier
+    /// (bankers lent on character; status-mechanic.md §2). Both dynasty terms are neutral when the layer is off.
+    /// </summary>
     public static long Limit(GameData data, WorldState s, Firm f) =>
-        f.Bankrupt ? 0 : data.Economy.CreditCollateralShare.MulRound(Collateral(data, s, f));
+        f.Bankrupt ? 0 : Dynasty.StatusQuery.CreditMultiplier(data, s, f.Index).MulRound(
+            data.Economy.CreditCollateralShare.MulRound(Collateral(data, s, f)) + Dynasty.StatusQuery.LandCollateral(data, s, f.Index));
 }

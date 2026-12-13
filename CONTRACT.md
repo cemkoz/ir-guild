@@ -87,3 +87,11 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   grievance by group, threat, bread index, levers, families (boroughs, places, seats, σ, spend/income, hostility), leagues,
   open `Debate` (pledges sealed until the pledge phase ends), `LastDivision` (probability with historical / resources / persuasion logits),
   available frames. Plots may include `"<kind>-x<n>"` extra plots from private Acts.
+
+## ADR-013 (dynasty layer, 2026-12-13)
+- Commands: `buy_land`, `sell_land`, `build_country_house`, `philanthropy`, `set_education`, `appoint_manager`, `dismiss_manager`,
+  `propose_match`, `set_marriage_hold` (people referenced by numeric `person` id from `FamilySnapshot.Members`).
+- `WorldSnapshot.Families` (null when `data/game/dynasty.json` is absent): `FamilySnapshot`, `PersonSnapshot`, `SuitorSnapshot`.
+  Know-how vectors are per mille, indexed like `sim.Data.Dynasty.Industries`.
+- Tick pipeline: step 2 (January) now also runs the dynasty year after the economy's annual step.
+- Other modules read and write status through `IRGuild.Sim.Dynasty.StatusQuery`.

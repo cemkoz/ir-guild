@@ -34,6 +34,15 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(Politics.DebateRebuttalCommand), "debate_rebuttal")]
 [JsonDerivedType(typeof(Politics.DebateAbstainCommand), "debate_abstain")]
 [JsonDerivedType(typeof(Politics.DebateAdvanceCommand), "debate_advance")]
+[JsonDerivedType(typeof(BuyLandCommand), "buy_land")]
+[JsonDerivedType(typeof(SellLandCommand), "sell_land")]
+[JsonDerivedType(typeof(BuildCountryHouseCommand), "build_country_house")]
+[JsonDerivedType(typeof(PhilanthropyCommand), "philanthropy")]
+[JsonDerivedType(typeof(SetEducationCommand), "set_education")]
+[JsonDerivedType(typeof(AppointManagerCommand), "appoint_manager")]
+[JsonDerivedType(typeof(DismissManagerCommand), "dismiss_manager")]
+[JsonDerivedType(typeof(ProposeMatchCommand), "propose_match")]
+[JsonDerivedType(typeof(SetMarriageHoldCommand), "set_marriage_hold")]
 public abstract record SimCommand(long Tick)
 {
     internal abstract void Apply(GameData data, WorldState state);
