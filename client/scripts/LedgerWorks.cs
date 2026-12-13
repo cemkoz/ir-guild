@@ -80,7 +80,7 @@ public partial class Main
         names.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         var nm = Ui.Row(Ui.Label(BuildingName(b.Type) + (b.Level > 1 ? $" ×{b.Level}" : ""), 17, UiTheme.Ink), Ui.Label("· " + g.City(b.City).Name, 16, UiTheme.InkSoft));
         names.AddChild(nm);
-        names.AddChild(Ui.Italic(InOut(b) + (b.Status == "Working" ? "" : " · " + StatusText(b.Status)), 13, b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad));
+        names.AddChild(Ui.Italic(InOut(b) + (b.Status == "Working" ? "" : " · " + StatusText(b)), 13, b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad));
         row.AddChild(names);
 
         var p = Ui.Label(Signed(b.ProfitLastMonth), 17, Ui.ProfitColor(b.ProfitLastMonth));

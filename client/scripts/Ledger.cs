@@ -340,15 +340,18 @@ public partial class Main
 
     // ───────────── Helpers.
 
-    /// <summary>"Made 6,400 of 7,000 yard cotton cloth": a works' last month in its main output, not in recipe batches.</summary>
+    /// <summary>"Made 6,400 of 7,000 yard cotton cloth": a works' last month in its main output, not in recipe batches (or "new this month").</summary>
     internal static string OutputText(IRGuild.Sim.Data.GameData d, BuildingSnapshot b)
     {
         var bt = d.BuildingTypes[d.BuildingTypeIndex(b.Type)];
         var r = d.Recipes[bt.Recipe];
-        if (r.Outputs.Length == 0) return $"Ran at {(b.CapacityPerMonth > 0 ? 100 * b.BatchesLastMonth / b.CapacityPerMonth : 0)}% of capacity";
+        // Built this month: no month has closed yet, so "made 0 last month" would read as a fault.
+        if (_statusGame is { } g && b.BuiltTick > 0 && IRGuild.Sim.GameClock.MonthIndex(b.BuiltTick) == IRGuild.Sim.GameClock.MonthIndex(g.Tick))
+            return "New this month: first output counted at month end";
+        if (r.Outputs.Length == 0) return $"Ran at {(b.CapacityPerMonth > 0 ? 100 * b.BatchesLastMonth / b.CapacityPerMonth : 0)}% of capacity last month";
         var o = r.Outputs[0];
         var good = d.Goods[o.Good];
-        return $"Made {Ui.Qty(b.BatchesLastMonth * o.Quantity)} of {Ui.Qty(b.CapacityPerMonth * o.Quantity)} {good.Unit} {good.Name.ToLowerInvariant()}";
+        return $"Made {Ui.Qty(b.BatchesLastMonth * o.Quantity)} of {Ui.Qty(b.CapacityPerMonth * o.Quantity)} {good.Unit} {good.Name.ToLowerInvariant()} last month";
     }
 
     private static Control EmptyFolio(string title, string text)
