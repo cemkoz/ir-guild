@@ -46,6 +46,15 @@ public static class StatusQuery
         if (DynastySystem.IsPlayer(s, f) && reason.Length > 0) s.Log(firm, $"Standing {(amount >= Fixed.Zero ? "rises" : "falls")}: {reason}");
     }
 
+    /// <summary>As above without GameData: the stock changes now, sigma is re-ranked at the next annual step or recompute.</summary>
+    public static void AddStatus(WorldState s, int firm, Fixed amount, string reason)
+    {
+        var f = s.Dynasty.OfFirm(firm);
+        if (f is null) return;
+        f.Status = Fixed.Max(Fixed.Zero, f.Status + amount);
+        if (DynastySystem.IsPlayer(s, f) && reason.Length > 0) s.Log(firm, $"Standing {(amount >= Fixed.Zero ? "rises" : "falls")}: {reason}");
+    }
+
     /// <summary>Bankers lend on character: credit line multiplier 1 + slope·(σ − ½), bounded (status-mechanic.md §2).</summary>
     public static Fixed CreditMultiplier(GameData data, WorldState s, int firm)
     {

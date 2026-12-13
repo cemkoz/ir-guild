@@ -1,0 +1,711 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/game/politics.schema.json",
+  "title": "IR Guild game data: Parliament and politics (ADR-011)",
+  "type": "object",
+  "properties": {
+    "calibration": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sessionMonth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 11
+    },
+    "breadCity": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "breadGood": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "hazard": {
+      "type": "object",
+      "properties": {
+        "beta": {
+          "type": "number"
+        },
+        "gamma": {
+          "type": "number"
+        },
+        "theta": {
+          "type": "number"
+        },
+        "tullockR": {
+          "type": "number"
+        },
+        "blockAdvantage": {
+          "type": "number"
+        },
+        "opinionDecay": {
+          "type": "number"
+        },
+        "baseOrganisedPounds": {
+          "type": "number"
+        },
+        "divisionGateOffset": {
+          "type": "number"
+        },
+        "divisionOffset": {
+          "type": "number"
+        },
+        "breadWeight": {
+          "type": "number"
+        },
+        "threatWeight": {
+          "type": "number"
+        },
+        "breadMemory": {
+          "type": "number"
+        },
+        "statusEffortWeight": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "beta",
+        "gamma",
+        "theta",
+        "tullockR",
+        "blockAdvantage",
+        "opinionDecay",
+        "baseOrganisedPounds",
+        "divisionGateOffset",
+        "divisionOffset",
+        "breadWeight",
+        "threatWeight",
+        "breadMemory",
+        "statusEffortWeight"
+      ],
+      "additionalProperties": false
+    },
+    "factions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "seats": {
+            "type": "number"
+          },
+          "organisation": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "seats",
+          "organisation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "breadIncidence": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "weight",
+          "breadIncidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "grievance": {
+      "type": "object",
+      "properties": {
+        "persistence": {
+          "type": "number"
+        },
+        "breadSensitivity": {
+          "type": "number"
+        },
+        "threatKappa": {
+          "type": "number"
+        },
+        "threatMidpoint": {
+          "type": "number"
+        },
+        "riotScale": {
+          "type": "number"
+        },
+        "riotDamagePermille": {
+          "type": "number"
+        },
+        "revolutionScale": {
+          "type": "number"
+        },
+        "revolutionExpropriationPermille": {
+          "type": "number"
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "persistence",
+        "breadSensitivity",
+        "threatKappa",
+        "threatMidpoint",
+        "riotScale",
+        "riotDamagePermille",
+        "revolutionScale",
+        "revolutionExpropriationPermille",
+        "calibration"
+      ],
+      "additionalProperties": false
+    },
+    "levers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "initiallyOn": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "number"
+          },
+          "incidence": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "initiallyOn",
+          "visibility"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "fromYear": {
+            "type": "integer"
+          },
+          "receptivity": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "fromYear",
+          "receptivity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "acts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1700,
+            "maximum": 1950
+          },
+          "major": {
+            "type": "boolean"
+          },
+          "proposedFrom": {
+            "type": "integer"
+          },
+          "agitationFrom": {
+            "type": "integer"
+          },
+          "alpha": {
+            "type": "number"
+          },
+          "opinionInflow": {
+            "type": "number"
+          },
+          "stakes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "breadTrigger": {
+            "type": "number"
+          },
+          "threatTrigger": {
+            "type": "number"
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
+          "effects": {
+            "type": "object",
+            "properties": {
+              "leversOff": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              },
+              "leversOn": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              },
+              "seatShift": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "moneyEffortMultiplier": {
+                "type": "number"
+              },
+              "grievanceShift": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "dutyPermille": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              },
+              "regulatedBuildings": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              },
+              "regulationPermilleOfWages": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "flags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "relevantGoods": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
+          "calibration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "year",
+          "major",
+          "proposedFrom",
+          "agitationFrom",
+          "alpha",
+          "opinionInflow",
+          "stakes",
+          "breadTrigger",
+          "threatTrigger",
+          "effects",
+          "calibration",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "boroughs": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "priceFarthings": {
+          "type": "integer"
+        },
+        "priceGrowth": {
+          "type": "number"
+        },
+        "lever": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "seatEffortPounds": {
+          "type": "number"
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "count",
+        "priceFarthings",
+        "priceGrowth",
+        "lever",
+        "seatEffortPounds",
+        "calibration"
+      ],
+      "additionalProperties": false
+    },
+    "places": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "costFarthings": {
+          "type": "integer"
+        },
+        "salaryPerYearFarthings": {
+          "type": "integer"
+        },
+        "minSigma": {
+          "type": "number"
+        },
+        "lever": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "count",
+        "costFarthings",
+        "salaryPerYearFarthings",
+        "minSigma",
+        "lever",
+        "calibration"
+      ],
+      "additionalProperties": false
+    },
+    "seats": {
+      "type": "object",
+      "properties": {
+        "contestCostFarthings": {
+          "type": "integer"
+        },
+        "baseChance": {
+          "type": "number"
+        },
+        "sigmaWeight": {
+          "type": "number"
+        },
+        "maxSeatsPerFamily": {
+          "type": "integer"
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "contestCostFarthings",
+        "baseChance",
+        "sigmaWeight",
+        "maxSeatsPerFamily",
+        "calibration"
+      ],
+      "additionalProperties": false
+    },
+    "bills": {
+      "type": "object",
+      "properties": {
+        "proposalFeeFarthings": {
+          "type": "integer"
+        },
+        "patronageFeeFarthings": {
+          "type": "integer"
+        },
+        "alpha": {
+          "type": "number"
+        },
+        "opinionInflow": {
+          "type": "number"
+        },
+        "producerStake": {
+          "type": "number"
+        },
+        "consumerStake": {
+          "type": "number"
+        },
+        "regulationStake": {
+          "type": "number"
+        },
+        "burdenAlpha": {
+          "type": "number"
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "proposalFeeFarthings",
+        "patronageFeeFarthings",
+        "alpha",
+        "opinionInflow",
+        "producerStake",
+        "consumerStake",
+        "regulationStake",
+        "burdenAlpha",
+        "calibration"
+      ],
+      "additionalProperties": false
+    },
+    "privateActs": {
+      "type": "object",
+      "properties": {
+        "feeFarthings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "alpha": {
+          "type": "number"
+        },
+        "scarcityWeight": {
+          "type": "number"
+        },
+        "maxSessions": {
+          "type": "integer"
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "feeFarthings",
+        "alpha",
+        "scarcityWeight",
+        "maxSessions",
+        "calibration"
+      ],
+      "additionalProperties": false
+    },
+    "leagues": {
+      "type": "object",
+      "properties": {
+        "foundCostFarthings": {
+          "type": "integer"
+        },
+        "memberEffortMultiplier": {
+          "type": "number"
+        },
+        "opinionPerMember": {
+          "type": "number"
+        },
+        "hostilityDiscount": {
+          "type": "number"
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "foundCostFarthings",
+        "memberEffortMultiplier",
+        "opinionPerMember",
+        "hostilityDiscount",
+        "calibration"
+      ],
+      "additionalProperties": false
+    },
+    "debate": {
+      "type": "object",
+      "properties": {
+        "minMultiplier": {
+          "type": "number"
+        },
+        "maxMultiplier": {
+          "type": "number"
+        },
+        "gain": {
+          "type": "number"
+        },
+        "frameDecay": {
+          "type": "number"
+        },
+        "evidenceBonus": {
+          "type": "number"
+        },
+        "falseClaimPenalty": {
+          "type": "number"
+        },
+        "refutationBonus": {
+          "type": "number"
+        },
+        "anachronismPenalty": {
+          "type": "number"
+        },
+        "rebuttalWeight": {
+          "type": "number"
+        },
+        "claimTolerance": {
+          "type": "number"
+        },
+        "swingStakeBand": {
+          "type": "number"
+        },
+        "maxClaims": {
+          "type": "integer"
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "minMultiplier",
+        "maxMultiplier",
+        "gain",
+        "frameDecay",
+        "evidenceBonus",
+        "falseClaimPenalty",
+        "refutationBonus",
+        "anachronismPenalty",
+        "rebuttalWeight",
+        "claimTolerance",
+        "swingStakeBand",
+        "maxClaims",
+        "calibration"
+      ],
+      "additionalProperties": false
+    },
+    "goodFactions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "startFactions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    }
+  },
+  "required": [
+    "calibration",
+    "sessionMonth",
+    "breadCity",
+    "breadGood",
+    "hazard",
+    "factions",
+    "groups",
+    "grievance",
+    "levers",
+    "frames",
+    "acts",
+    "boroughs",
+    "places",
+    "seats",
+    "bills",
+    "privateActs",
+    "leagues",
+    "debate"
+  ],
+  "additionalProperties": false
+}

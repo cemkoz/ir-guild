@@ -50,6 +50,9 @@ public sealed class WorldState
     public long PriceClampHits { get; internal set; }
     public long UnmetDemandUnits { get; internal set; }
 
+    /// <summary>Parliament and politics (ADR-011). Created with 0 firms here; Simulation re-creates it once firms exist.</summary>
+    public Politics.PoliticsState Politics { get; internal set; }
+
     internal Rng ShockRng { get; }
     internal Rng AiRng { get; }
 
@@ -119,6 +122,7 @@ public sealed class WorldState
         CarrierFlow = new long[data.Links.Count * 2 * GoodCount];
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
         AiRng = Rng.ForSubsystem(seed, "ai-firms");
+        Politics = global::IRGuild.Sim.Politics.PoliticsState.Create(data, seed, 0, false);
     }
 
     /// <summary>Deep copy. Everything reachable from state is copied; GameData is immutable and shared.</summary>
@@ -149,6 +153,7 @@ public sealed class WorldState
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();
         CarrierFlow = (long[])o.CarrierFlow.Clone();
+        Politics = o.Politics.Clone();
     }
 
     internal WorldState Clone() => new(this);

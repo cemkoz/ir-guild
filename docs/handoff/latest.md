@@ -43,6 +43,14 @@
 - Knowledge state is date-based for now (known ≤ year, expected ≤ +15, rumoured ≤ +30, else unknown). Replace with per-firm tech state once the sim has it.
 - Screenshot harness: `godot --path client res://scripts/Compendium/CompendiumPreview.tscn -- --start merchant --demo --advance 3 --compendium arts:spinning --shot /tmp/c.png`.
 - Caslon italic: `liga` off (its "st" ligature renders as long-s).
+## Politics, 2026-12-13 (ADR-011)
+- Shipped: `src/IRGuild.Sim/Politics/` + `data/game/politics.json`. 24 public Acts 1782–1911 (placeholder register until Gemini T7),
+  hazard calibrated so hands-off medians match statute years (64 full runs: all medians within ±2 years; `irguild-sim politics-report`).
+- Lobbying (Tullock r=0.5, blocking ×1.5), pocket boroughs (gone after 1832), places, seats, bills from templates, private Acts →
+  extra plots `<kind>-x<n>` reserved for the promoter, Leagues, grievance → threat → Reform hazards, riots, revolution tail.
+- Great Debates: pause with `interactiveDebates: true`; sealed pledges, label-only speeches, one rebuttal, division with decomposition.
+- Open: wire import duties into arrivals (engine); dynasty `StatusQuery` swap in `StatusBridge`; multiplayer host buffering + relay
+  `/classify`; client Parliament screen (none yet); AI lobbying; Gemini T7/T11 data then `politics-calibrate --write`.
 ## Dynasty, 2026-12-13 (ADR-013)
 - Shipped: `src/IRGuild.Sim/Dynasty/` (families, people, know-how, marriage market, sons-in-law as managers, positional status,
   offices and honours, patronage), `data/game/dynasty.json` (+ schema), Family tab (`client/scripts/FamilyCouncil.cs`), opens each January.

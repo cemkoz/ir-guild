@@ -75,6 +75,19 @@ Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) 
 No sim API change. Multiplayer seats are `externalFirms` with `withPlayer: false`; clients must identify "me" by firm id,
 not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code lives in `src/IRGuild.Net`.
 
+## ADR-011 (Parliament and politics, 2026-12-13)
+- `Simulation(data, seed, start, withPlayer, externalFirms, interactiveDebates = false)`; `sim.DebateOpen` (game paused: `Step()` applies
+  due commands but does not advance `Tick`). Lockstep peers must agree on `interactiveDebates`.
+- Commands: `lobby {firm, act, side: aye|no, farthings}`, `buy_borough`, `buy_place`, `stand_for_seat`,
+  `propose_bill {firm, template: register|bounty|duty|regulation|burden, act?, good?, buildingType?, targetFirm?, permille}`,
+  `promote_private_act {firm, city, plotKind}`, `found_league {firm, act, side}`, `join_league {firm, league}`,
+  `debate_pledge {firm, act, side, farthings}`, `debate_speech {firm, act, speechHash, labels}`, `debate_rebuttal {firm, act, labels}`,
+  `debate_abstain {firm, act}`, `debate_advance {act}` (host timer). `labels` = `SpeechLabels {addressees[], frames[], claims[{kind, city?, good?, act?, value}], flags[], contests?[{firm, claim}]}`.
+- `WorldSnapshot.Politics` (`PoliticsSnapshot`): Acts (stage, odds now/last session, pro/con effort, stakes), factions' seat shares,
+  grievance by group, threat, bread index, levers, families (boroughs, places, seats, σ, spend/income, hostility), leagues,
+  open `Debate` (pledges sealed until the pledge phase ends), `LastDivision` (probability with historical / resources / persuasion logits),
+  available frames. Plots may include `"<kind>-x<n>"` extra plots from private Acts.
+
 ## ADR-013 (dynasty layer, 2026-12-13)
 - Commands: `buy_land`, `sell_land`, `build_country_house`, `philanthropy`, `set_education`, `appoint_manager`, `dismiss_manager`,
   `propose_match`, `set_marriage_hold` (people referenced by numeric `person` id from `FamilySnapshot.Members`).

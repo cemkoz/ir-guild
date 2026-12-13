@@ -21,6 +21,19 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(SellCommand), "sell")]
 [JsonDerivedType(typeof(CreateRouteCommand), "create_route")]
 [JsonDerivedType(typeof(DeleteRouteCommand), "delete_route")]
+[JsonDerivedType(typeof(Politics.LobbyCommand), "lobby")]
+[JsonDerivedType(typeof(Politics.BuyBoroughCommand), "buy_borough")]
+[JsonDerivedType(typeof(Politics.BuyPlaceCommand), "buy_place")]
+[JsonDerivedType(typeof(Politics.StandForSeatCommand), "stand_for_seat")]
+[JsonDerivedType(typeof(Politics.ProposeBillCommand), "propose_bill")]
+[JsonDerivedType(typeof(Politics.PromotePrivateActCommand), "promote_private_act")]
+[JsonDerivedType(typeof(Politics.FoundLeagueCommand), "found_league")]
+[JsonDerivedType(typeof(Politics.JoinLeagueCommand), "join_league")]
+[JsonDerivedType(typeof(Politics.DebatePledgeCommand), "debate_pledge")]
+[JsonDerivedType(typeof(Politics.DebateSpeechCommand), "debate_speech")]
+[JsonDerivedType(typeof(Politics.DebateRebuttalCommand), "debate_rebuttal")]
+[JsonDerivedType(typeof(Politics.DebateAbstainCommand), "debate_abstain")]
+[JsonDerivedType(typeof(Politics.DebateAdvanceCommand), "debate_advance")]
 [JsonDerivedType(typeof(BuyLandCommand), "buy_land")]
 [JsonDerivedType(typeof(SellLandCommand), "sell_land")]
 [JsonDerivedType(typeof(BuildCountryHouseCommand), "build_country_house")]
@@ -65,7 +78,7 @@ public sealed record BuildCommand(long Tick, string Firm, string City, string Bu
         if (f is null || !TryIndex(() => data.CityIndex(City), out int c) || !TryIndex(() => data.BuildingTypeIndex(BuildingType), out int t))
         { Reject(s, f, "unknown firm, city or building type."); return; }
         int plot = -1;
-        if (Plot != null && (plot = data.Cities[c].PlotIndex(Plot)) < 0)
+        if (Plot != null && (plot = FirmActions.PlotIndex(data, s, c, Plot)) < 0)
         { Reject(s, f, $"{data.Cities[c].Name} has no plot '{Plot}'."); return; }
         if (FirmActions.Build(data, s, f, c, t, out var err, plot: plot) is null) Reject(s, f, err!);
     }

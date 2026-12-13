@@ -21,6 +21,15 @@ public sealed class GameData
     public Scenario Scenario { get; init; } = Scenario.Empty;
     /// <summary>Secular supply and demand trends, sorted by id (ADR-004).</summary>
     public IReadOnlyList<Trend> Trends { get; init; } = Array.Empty<Trend>();
+    /// <summary>Parliament and politics (ADR-011). Empty (disabled) when politics.json is absent.</summary>
+    public Politics.PoliticsData Politics { get; private set; } = IRGuild.Sim.Politics.PoliticsData.Empty;
+
+    /// <summary>Attach politics data (resolved against this data's ids).</summary>
+    public GameData WithPolitics(Politics.PoliticsFile? file)
+    {
+        if (file != null) Politics = IRGuild.Sim.Politics.PoliticsData.Build(file, this);
+        return this;
+    }
     /// <summary>Families, marriage and status (data/game/dynasty.json). Null = the dynasty layer is off.</summary>
     public Dynasty.DynastyData? Dynasty { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
@@ -47,6 +56,7 @@ public sealed class GameData
             return JsonSerializer.Deserialize<T>(File.ReadAllText(path), opts)
                    ?? throw new GameDataException($"Empty data file: {path}");
         }
+        string politicsPath = Path.Combine(dir, "politics.json");
         var gd = Build(
             Read<List<GoodFile>>("goods.json"),
             Read<List<CityFile>>("cities.json"),
@@ -54,7 +64,8 @@ public sealed class GameData
             Read<List<LinkFile>>("links.json"),
             Read<EconomyFile>("economy.json"),
             File.Exists(Path.Combine(dir, "buildings.json")) ? Read<List<BuildingTypeFile>>("buildings.json") : null,
-            File.Exists(Path.Combine(dir, "scenario.json")) ? Read<ScenarioFile>("scenario.json") : null);
+            File.Exists(Path.Combine(dir, "scenario.json")) ? Read<ScenarioFile>("scenario.json") : null)
+            .WithPolitics(File.Exists(politicsPath) ? IRGuild.Sim.Politics.PoliticsData.Parse(File.ReadAllText(politicsPath)) : null);
         string dyn = Path.Combine(dir, "dynasty.json");
         if (File.Exists(dyn)) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(File.ReadAllText(dyn), gd);
         return gd;
@@ -73,7 +84,8 @@ public sealed class GameData
         }
         var gd = Build(Read<List<GoodFile>>("goods.json"), Read<List<CityFile>>("cities.json"),
             Read<List<RecipeFile>>("recipes.json"), Read<List<LinkFile>>("links.json"), Read<EconomyFile>("economy.json"),
-            Read<List<BuildingTypeFile>>("buildings.json"), Read<ScenarioFile>("scenario.json"));
+            Read<List<BuildingTypeFile>>("buildings.json"), Read<ScenarioFile>("scenario.json"))
+            .WithPolitics(asm.GetManifestResourceStream("IRGuild.Data.politics.json") is { } ps ? IRGuild.Sim.Politics.PoliticsData.Parse(ps) : null);
         using (var dyn = asm.GetManifestResourceStream("IRGuild.Data.dynasty.json"))
             if (dyn != null) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(new StreamReader(dyn).ReadToEnd(), gd);
         return gd;
