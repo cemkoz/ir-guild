@@ -241,8 +241,14 @@ internal static class EconomySystems
         // Goods already on the way to each market (all carriers), so traders don't pile into the same gap.
         var incoming = new long[s.Stock.Length];
         foreach (var sh in s.InTransit) if (sh.Firm < 0) incoming[s.Ix(sh.ToCity, sh.Good)] = Math2.SatAdd(incoming[s.Ix(sh.ToCity, sh.Good)], sh.Quantity);
+        // News (ADR-023): this week's stocks go into the ring; a carrier sees a far market as it was when the last ship
+        // or packet left it, until the telegraph or a cable joins the two ends.
+        int cells = s.Stock.Length;
+        Array.Copy(s.Stock, 0, s.StockHistory, (int)(s.NewsWeek % WorldState.NewsWeeks) * cells, cells);
         foreach (var link in data.Links)
         {
+            int newsWeeks = (int)Math2.MinLong(Transport.NewsLagWeeks(data, s, link.Index), s.NewsWeek);
+            int newsSlot = (int)((s.NewsWeek - newsWeeks) % WorldState.NewsWeeks) * cells;
             for (int dir = 0; dir < 2; dir++)
             {
                 int from = dir == 0 ? link.CityA : link.CityB;
@@ -255,7 +261,7 @@ internal static class EconomySystems
                     // Carriers price off stocks (what a trade would actually pay), counting goods already afloat
                     // to the destination as if landed, so weekly shipments don't overshoot slow posted prices.
                     long pFrom = Markets.PriceAt(data, s, from, g, s.Stock[s.Ix(from, g)]);
-                    long pTo = Markets.PriceAt(data, s, to, g, Math2.SatAdd(s.Stock[s.Ix(to, g)], incoming[s.Ix(to, g)]));
+                    long pTo = Markets.PriceAt(data, s, to, g, Math2.SatAdd(s.StockHistory[newsSlot + s.Ix(to, g)], incoming[s.Ix(to, g)]));
                     long carriage = data.Goods[g].WeightTonnes.MulRound(Transport.CostNow(data, s, link.Index, data.Goods[g].Bulk));
                     long net = pTo - pFrom - carriage;
                     // Carriers price in the risk of losing the cargo on the passage (ADR-008).
@@ -283,7 +289,7 @@ internal static class EconomySystems
                     // A stocked-out destination sits on the price ceiling, where the local slope says nothing; floor its
                     // stock at a tenth of normal so the controller still responds to a famine (else the gain collapses to 0).
                     long sFrom = Math2.MaxLong(1, s.Stock[ixFrom]);
-                    long sTo = Math2.MaxLong(Math2.MaxLong(1, Markets.TargetStock(data, s, to, g) / 10), Math2.SatAdd(s.Stock[ixTo], incoming[ixTo]));
+                    long sTo = Math2.MaxLong(Math2.MaxLong(1, Markets.TargetStock(data, s, to, g) / 10), Math2.SatAdd(s.StockHistory[newsSlot + ixTo], incoming[ixTo]));
                     long harmonic = (long)((Int128)sFrom * sTo / (sFrom + sTo));
                     Fixed perWeek = data.Economy.TraderShareOfStockPerMonth;
                     long qStar = (Fixed.Ratio(excessPermille, 1000) / data.Economy.PriceFlexibility).MulRound(harmonic);
@@ -300,6 +306,7 @@ internal static class EconomySystems
                 }
             }
         }
+        s.NewsWeek++;
     }
 
     /// <summary>Iso-elastic stock pricing: p = p̄ (S*/S)^η, clamped to [floor·p̄, ceiling·p̄].</summary>

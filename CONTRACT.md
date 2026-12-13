@@ -183,3 +183,5 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   While at `bill`, lobby on `ActId` with the existing `lobby` command (aye to hasten, no to block).
 - Commands: `promote_line {firm, project}` (pays `ActFeeFarthings`), `subscribe_line {firm, project, farthings}` (stage bill or building; capped at capital left).
 - Tick pipeline: January `LineSystem.Annual` (one draw per project, stream `lines:<id>`) before eras update; weekly `LineSystem.Weekly` after sales; month end `LineSystem.MonthEnd` before accounts.
+## ADR-023 (news lags and the telegraph, 2026-12-13)
+- `links.json` links take an optional `telegraphYear`. `LinkSnapshot` adds `NewsLagDays` (days, a multiple of 7: how stale background carriers' news of the far end is) and `TelegraphYear` (null = none). Background carriers price the far end off its stock `NewsLagDays` ago; firms' commands are unchanged.

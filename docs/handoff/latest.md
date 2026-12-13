@@ -166,3 +166,7 @@
 - `irguild-sim run --lines f.csv` gives openings and returns per project per year.
 - AI houses subscribe spare cash to lines (ADR-022 addendum).
 - Next: UI (engine thread); a ledger row for dividends; turnpikes/telegraph; colliery depth/exhaustion rule (playtest suggestion) for realistic pit capital.
+
+## Technology thread, 2026-12-13 (ADR-023: telegraph)
+- Background carriers on sea links trade on news as old as the passage, until the link's `telegraphYear` (domestic 1847/1850, Hamburg 1853, Atlantic 1866, Bombay 1870, China 1871). Overland news is fresh. Effect: coastal coal gap dispersion and London coal volatility fall after 1850. `LinkSnapshot.NewsLagDays` and `TelegraphYear` are available for the client (e.g. "news from New York: 5 weeks old").
+- Next (needs Cem/contract): hide stale abroad prices from players without the telegraph or an agent (information as an asset).

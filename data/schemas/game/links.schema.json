@@ -84,6 +84,10 @@
       },
       "notes": {
         "type": "string"
+      },
+      "telegraphYear": {
+        "type": "integer",
+        "description": "Year the telegraph or a cable joins the two ends (ADR-023); news to carriers is then fresh."
       }
     },
     "required": [
