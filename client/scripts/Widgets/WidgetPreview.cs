@@ -8,7 +8,7 @@ namespace IRGuild.Client.Widgets;
 /// <summary>
 /// Headless harness: lays the widgets out like the v3.1 mocks with the mocks' placeholder numbers, so a
 /// screenshot can be compared side by side with client/assets/ui/_mock_v3_*.png. Not part of the game.
-/// godot --path client res://scripts/Widgets/WidgetPreview.tscn -- --page commodity|works|era|portraits|tree|estate --shot /tmp/w.png
+/// godot --path client res://scripts/Widgets/WidgetPreview.tscn -- --page commodity|works|era|portraits|tree|estate|civic --shot /tmp/w.png
 /// </summary>
 public partial class WidgetPreview : Control
 {
@@ -34,7 +34,7 @@ public partial class WidgetPreview : Control
         sheet.Position = new Vector2(36, 76) * Kit.U;
         sheet.Size = new Vector2(1848, 990) * Kit.U;
         AddChild(sheet);
-        sheet.AddChild(page == "works" ? Works() : page == "era" ? Eras() : page == "portraits" ? Portraits() : page == "tree" ? Tree() : page == "estate" ? Estate() : Commodity());
+        sheet.AddChild(page == "works" ? Works() : page == "era" ? Eras() : page == "portraits" ? Portraits() : page == "tree" ? Tree() : page == "estate" ? Estate() : page == "civic" ? Civic() : Commodity());
     }
 
     public override void _Process(double delta)
@@ -64,6 +64,28 @@ public partial class WidgetPreview : Control
             new TreeNode(7, "William", "7", 1, P(7, true, 7)),
         };
         return t;
+    }
+
+    private partial class SeatDemo : Control
+    {
+        public override void _Draw()
+        {
+            EstateHouse.DrawSeat(this, new Vector2(70, 90), 1.2f, new Color("2F4F6F"), "built", true);
+            EstateHouse.DrawSeat(this, new Vector2(210, 90), 1.0f, new Color("6F7F3F"), "building", false);
+        }
+    }
+
+    private static Control Civic()
+    {
+        var grid = new GridContainer { Columns = 5 };
+        string[] styles = { "Palladian", "Greek Revival", "Gothic Revival", "Italianate" }, orns = { "plain", "columned", "towered", "domed" }, mats = { "brick", "stone", "terracotta" };
+        for (int i = 0; i < 4; i++)
+        {
+            foreach (var o in orns)
+                grid.AddChild(new CivicElevation { Look = new CivicLook(styles[i], i == 2 ? "brick" : "stone", o), Frieze = "Ashworth Institute", CustomMinimumSize = new Vector2(340, 232) * Kit.U });
+            grid.AddChild(i < 3 ? new CivicElevation { Look = new CivicLook("Italianate", mats[i], "plain"), CustomMinimumSize = new Vector2(340, 232) * Kit.U } : new SeatDemo { CustomMinimumSize = new Vector2(340, 232) * Kit.U });
+        }
+        return grid;
     }
 
     private static Control Estate()

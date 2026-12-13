@@ -183,6 +183,42 @@ public static partial class EstateHouse
         }
     }
 
+    /// <summary>The country-seat glyph for the Britain map (mock _mock_estate_map.png): the house elevation in its
+    /// park, a pennant in the family colour; scaffolding while houseState is "building"; a gilt ring when yours.
+    /// pos is the house centre in the canvas's current coordinates; scale 1 ≈ 100 px wide. Leaves the transform reset.</summary>
+    public static void DrawSeat(CanvasItem ci, Vector2 pos, float scale, Color familyColour, string houseState, bool yours)
+    {
+        ci.DrawSetTransform(pos, 0, new Vector2(scale, scale));
+        void Rr(float x, float y, float w, float h, Color f, float sw = 1.2f) { ci.DrawRect(new Rect2(x, y, w, h), f); ci.DrawRect(new Rect2(x, y, w, h), Ink, false, sw); }
+        Vector2[] El(float cx, float cy, float rx, float ry) => Enumerable.Range(0, 40).Select(i => new Vector2(cx + rx * Mathf.Cos(i * Mathf.Tau / 40), cy + ry * Mathf.Sin(i * Mathf.Tau / 40))).ToArray();
+        if (yours) { var ring = El(0, 8, 52, 27).ToList(); ring.Add(ring[0]); ci.DrawPolyline(ring.ToArray(), Gilt, 3, true); }
+        var park = El(0, 8, 44, 20);
+        ci.DrawColoredPolygon(park, new Color("A7B07A") with { A = 0.6f });
+        var pl = park.ToList(); pl.Add(park[0]);
+        Kit.Line(ci, pl, Sap, 1.2f, Kit.Dash.Dashed);
+        foreach (var (dx, dy) in new[] { (-34f, 6f), (-26f, 16f), (30f, 4f), (36f, 14f), (22f, 20f) })
+        { ci.DrawCircle(new Vector2(dx, dy), 4.5f, Sap); ci.DrawArc(new Vector2(dx, dy), 4.5f, 0, Mathf.Tau, 12, Ink, 0.8f, true); }
+        if (houseState == "building")
+        {
+            Rr(-20, -6, 40, 18, Paper); Rr(-20, 4, 16, 8, new Color("E8DCC0"), 1);
+            foreach (var (a, b) in new[] { (new Vector2(-24, 14), new Vector2(-24, -14)), (new Vector2(24, 14), new Vector2(24, -14)), (new Vector2(-24, -10), new Vector2(24, -10)), (new Vector2(-24, 2), new Vector2(24, 2)), (new Vector2(-24, -10), new Vector2(-12, 2)), (new Vector2(12, 2), new Vector2(24, -10)) })
+                ci.DrawLine(a, b, Umber, 1.6f, true);
+        }
+        else
+        {
+            Rr(-28, -2, 12, 14, new Color("E8DCC0")); Rr(16, -2, 12, 14, new Color("E8DCC0"));
+            Rr(-16, -10, 32, 22, new Color("F2EAD6"), 1.4f);
+            var ped = new[] { new Vector2(-9, -10), new Vector2(0, -17), new Vector2(9, -10) };
+            ci.DrawColoredPolygon(ped, new Color("F2EAD6")); ci.DrawPolyline(ped.Append(ped[0]).ToArray(), Ink, 1.2f, true);
+            foreach (var dx in new[] { -6f, -2f, 2f, 6f }) ci.DrawLine(new Vector2(dx, -10), new Vector2(dx, 12), Ink, 1, true);
+            foreach (var dx in new[] { -14f, -11f, 8f, 11f }) { ci.DrawRect(new Rect2(dx, -6, 3, 4), Soot); ci.DrawRect(new Rect2(dx, 2, 3, 4), Soot); }
+        }
+        ci.DrawLine(new Vector2(0, -17), new Vector2(0, -34), Ink, 1.4f, true);
+        var flag = new[] { new Vector2(0, -34), new Vector2(16, -34), new Vector2(12, -29), new Vector2(16, -24), new Vector2(0, -24) };
+        ci.DrawColoredPolygon(flag, familyColour); ci.DrawPolyline(flag.Append(flag[0]).ToArray(), Ink, 1, true);
+        ci.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+    }
+
     // ───────── placing a family in its house ─────────
 
     /// <summary>Places a family's people in rooms by what they are doing. industryNames is indexed like KnowHowPermille;

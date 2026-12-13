@@ -46,3 +46,11 @@ sons-in-law → away; widows → dowager's rooms; under-10s → nursery; marriag
 schooling/apprentices → library; the dead (Kin) → hall gallery; daughters married out → away + a letter on the hall
 table). `actions(personId)` returns `EstateAction(label, run, primary)` buttons; the screen owns the commands.
 House state "building" draws scaffolding; "none" shows the town house note. Preview: `--page estate`.
+Map glyph: `EstateHouse.DrawSeat(ci, pos, scale, familyColour, houseState, yours)` (house in its park, family pennant,
+scaffolding while building, gilt ring when yours). Preview: `--page civic` (bottom-right cell).
+
+## Civic buildings (CivicArt.cs)
+Kit approved 2026-12-13 (`_mock_institutions_kit.png`, prototype `tools/art/ui/civic_kit.py`). `CivicArt.Draw(ci, rect,
+new CivicLook(style, material, ornament), frieze?)` draws an institution's elevation from parts (4 styles × 3 materials ×
+4 ornaments); ids match loosely ("gothic_revival" = "Gothic Revival"). `CivicElevation { Look, Frieze }` is the control
+for the look picker tiles and live preview. `CivicArt.OrnamentStep(ornament)` = 0..3 (+15% capital each). Preview: `--page civic`.
