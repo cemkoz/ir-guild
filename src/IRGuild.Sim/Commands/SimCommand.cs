@@ -28,6 +28,8 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(Politics.StandForSeatCommand), "stand_for_seat")]
 [JsonDerivedType(typeof(Politics.ProposeBillCommand), "propose_bill")]
 [JsonDerivedType(typeof(Politics.PromotePrivateActCommand), "promote_private_act")]
+[JsonDerivedType(typeof(Lines.PromoteLineCommand), "promote_line")]
+[JsonDerivedType(typeof(Lines.SubscribeLineCommand), "subscribe_line")]
 [JsonDerivedType(typeof(Politics.FoundLeagueCommand), "found_league")]
 [JsonDerivedType(typeof(Politics.JoinLeagueCommand), "join_league")]
 [JsonDerivedType(typeof(Politics.DebatePledgeCommand), "debate_pledge")]

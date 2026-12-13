@@ -153,3 +153,8 @@
 - Rail links never gained capacity after opening, so every main line was at 97–100% use from 1850 (London–Birmingham since 1850). This starved Birmingham of magnetos, so car output fell to 2.6k a year. Added widening eras to links.json, e.g. London–Birmingham rail capacity goes 40k → 120k (1868) → 240k (1890) → 360k (1900). These are placeholders following the UK railway goods-tonnage path.
 - Motor demand refit: 0.003 per 1000 at +21.5%/yr; supply and magnetos +23.5%. Hands-off: cars 5.0k in 1913 at £298 (UK 34k/6 ≈ 5.7k); steel 1.14M (benchmark 1.28M); pig iron 2.11M (benchmark 1.71M); diffusion RMSE 0.076.
 - Bessemer k 0.18 → 0.45. 1860 works were earning about 1,800% a year. Playtest's SectorProbe also counted capital at the type's base cost, not the method's (told them).
+
+## Technology thread, 2026-12-13 (ADR-022: canals and railways as projects)
+- Canals and railways are now projects (`data/game/lines.json`, `src/IRGuild.Sim/Lines/`). Each needs a private Act and capital, and players can promote, subscribe or lobby for and against. Outside investors promote on a time and traffic hazard. Hands-off openings are within about 2 years of history (table in the ADR). Railway returns are about 8%.
+- `irguild-sim run --lines f.csv` gives openings and returns per project per year.
+- Next: UI (engine thread); AI houses subscribing; a ledger row for dividends; turnpikes/telegraph; colliery depth/exhaustion rule (playtest suggestion) for realistic pit capital.

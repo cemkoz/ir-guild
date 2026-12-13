@@ -176,3 +176,10 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   coming competition (negative = slump). Booms and slumps log a public dispatch (firm = null).
 - Tick pipeline: weekly `EconomySystems.BoomEntrants` after background industries (entrants' output); month end runs `BoomSystem.MonthEnd`
   after firms' accounts. One RNG stream `booms`, one draw per town × good per month.
+## ADR-022 (canals and railways as projects, 2026-12-13)
+- `data/game/lines.json` (schema `lines.schema.json`, optional). A link era that names a project opens when the project opens; later same-mode eras on that link also wait for it.
+- `WorldSnapshot.Lines` (null without it): `LineSnapshot(Id, Name, Kind, Links, Stage, Promoter, AvailableYear, HistoricalYear, CapitalFarthings, ActFeeFarthings,
+  BuildMonths, SubscribedFarthings, Subscriptions, ActId, OpensTick, OpenedYear, RevenueLastMonthFarthings, CapitalNowFarthings, Notes)`. Stage: unpromoted | bill | building | open.
+  While at `bill`, lobby on `ActId` with the existing `lobby` command (aye to hasten, no to block).
+- Commands: `promote_line {firm, project}` (pays `ActFeeFarthings`), `subscribe_line {firm, project, farthings}` (stage bill or building; capped at capital left).
+- Tick pipeline: January `LineSystem.Annual` (one draw per project, stream `lines:<id>`) before eras update; weekly `LineSystem.Weekly` after sales; month end `LineSystem.MonthEnd` before accounts.

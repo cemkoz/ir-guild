@@ -36,6 +36,8 @@ public sealed class GameData
     public Tech.TechnologyData Technology { get; internal set; } = null!;
     /// <summary>Banks, loan contracts and panics (data/game/lenders.json, ADR-014). Null = the ADR-006 credit line.</summary>
     public Systems.CreditData? Credit { get; internal set; }
+    /// <summary>Canal and railway projects (ADR-021); null = every link era opens on its date.</summary>
+    public Lines.LinesData? Lines { get; internal set; }
     /// <summary>Town wage levels by year and the adaptive phase (data/game/wages.json, ADR-017). Null = base wages throughout.</summary>
     public Systems.WagesData? Wages { get; internal set; }
     /// <summary>Entry booms and busts (data/game/booms.json, ADR-021). Null = background capacity follows trends only.</summary>
@@ -84,6 +86,8 @@ public sealed class GameData
         if (File.Exists(wages)) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(File.ReadAllText(wages), gd);
         string booms = Path.Combine(dir, "booms.json");
         if (File.Exists(booms)) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(File.ReadAllText(booms), gd);
+        string lines = Path.Combine(dir, "lines.json");
+        if (File.Exists(lines)) gd.Lines = IRGuild.Sim.Lines.LinesData.Parse(File.ReadAllText(lines), gd);
         return gd;
     }
 
@@ -112,6 +116,8 @@ public sealed class GameData
             if (wages != null) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(new StreamReader(wages).ReadToEnd(), gd);
         using (var booms = asm.GetManifestResourceStream("IRGuild.Data.booms.json"))
             if (booms != null) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(new StreamReader(booms).ReadToEnd(), gd);
+        using (var lines = asm.GetManifestResourceStream("IRGuild.Data.lines.json"))
+            if (lines != null) gd.Lines = IRGuild.Sim.Lines.LinesData.Parse(new StreamReader(lines).ReadToEnd(), gd);
         return gd;
     }
 
