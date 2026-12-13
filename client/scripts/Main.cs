@@ -822,6 +822,15 @@ public partial class Main : Control
 
     private string _townTab = "market";
 
+    /// <summary>How old news is by this link (ADR-023): days by post or packet until the telegraph reaches it.</summary>
+    private static string NewsText(GameSession g, LinkSnapshot l)
+    {
+        string tel = l.TelegraphYear is int ty && ty > g.Snap.Year ? $" The telegraph is expected about {ty}." : "";
+        return l.NewsLagDays <= 0
+            ? (l.TelegraphYear is int y ? $"News by telegraph since {y}: prices here are known the same day." : "News arrives the same day.")
+            : $"News by this way is {l.NewsLagDays} days old when it arrives.{tel}";
+    }
+
     private void TownRoutes(CitySnapshot c)
     {
         var g = _game!;
@@ -840,7 +849,7 @@ public partial class Main : Control
                     new("Busy", l.WeeklyCapacityTonnes > 0 ? $"{l.TonnesThisWeek * 100 / l.WeeklyCapacityTonnes}%" : "–", l.WeeklyCapacityTonnes > 0 && l.TonnesThisWeek * 10 > l.WeeklyCapacityTonnes * 8 ? UiTheme.Bad : null, "Share of the link's weekly carrying capacity in use"),
                 },
                 l.PrivateTrade ? Folio.Verdict.Neutral : Folio.Verdict.Locked, l.PrivateTrade ? null : "MONOPOLY",
-                () => Ui.Label(l.Notes ?? (l.NextEraYear is int y ? $"Expected to change around {y}" + (l.NextEraMode != null ? $" ({l.NextEraMode})." : ".") : "No change expected."), 13, UiTheme.InkSoft, true),
+                () => Ui.Label(NewsText(g, l) + " " + (l.Notes ?? (l.NextEraYear is int y ? $"Expected to change around {y}" + (l.NextEraMode != null ? $" ({l.NextEraMode})." : ".") : "No change expected.")), 13, UiTheme.InkSoft, true),
                 RefreshCity);
         }
         var mine = g.Snap.Routes.Where(r => r.Firm == g.Me && (r.From == _city || r.To == _city)).ToList();
