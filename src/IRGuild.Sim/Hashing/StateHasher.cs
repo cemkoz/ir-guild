@@ -66,6 +66,7 @@ public static class StateHasher
         foreach (var e in s.Events) { W(e.Tick); W(e.Firm); U(Fnv1a.Hash64(e.Message)); }
         W(s.NextEntityId);
         U(s.AiRng.State);
+        W(s.AiDifficulty);
         W(s.PriceClampHits);
         W(s.UnmetDemandUnits);
         U(s.ShockRng.State);

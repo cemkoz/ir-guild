@@ -113,3 +113,9 @@
   insurance and a 1/40-of-stock cap. Probe: `irguild-playtest houses SEEDS YEARS OUT N`; report `playtest/reports/2026-12-13-ai-houses.md`.
 - Next (same thread): difficulty setting (Easy/Normal/Hard) with Normal ≈ a competent new player; wire tech vintages
   (Technology.BestNew, retrofits) into AiSystem.Evaluate once PR 85 is on main.
+
+## AI difficulty (2026-12-13, ADR-015 addendum)
+- Easy/Normal/Hard rival skill (`scenario.aiDifficulties`), picker beside the house count on the new-game page and host lobby,
+  saves, protocol 6. Houses build only in home towns; AI uses BestNew methods, re-equips, sources inputs from other towns.
+- Report: `playtest/reports/2026-12-13-ai-difficulty.md`. Open: Halden (cotton) survives 6–12/12 hands-off; playtest to rescore
+  firm size/exit moments (`irguild-playtest sectors 8 131 D` + scorecard).

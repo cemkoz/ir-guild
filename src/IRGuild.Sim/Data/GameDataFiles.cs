@@ -163,7 +163,8 @@ public sealed record AiFirmFile(
     [property: JsonPropertyName("maxOverseas")] int MaxOverseas = 0,
     [property: JsonPropertyName("insure")] bool Insure = false,
     [property: JsonPropertyName("minAnnualReturn")] decimal? MinAnnualReturn = null,
-    [property: JsonPropertyName("tradeGoods")] string? TradeGoods = null);
+    [property: JsonPropertyName("tradeGoods")] string? TradeGoods = null,
+    [property: JsonPropertyName("towns")] IReadOnlyList<string>? Towns = null);
 
 public sealed record ScenarioFile(
     [property: JsonPropertyName("startOptions")] IReadOnlyList<StartOptionFile> StartOptions,
@@ -174,4 +175,19 @@ public sealed record ScenarioFile(
     [property: JsonPropertyName("demolishRefundShare")] decimal DemolishRefundShare,
     [property: JsonPropertyName("calibration")] string Calibration,
     [property: JsonPropertyName("aiPlotReserveShare")] decimal AiPlotReserveShare = 0m,
-    [property: JsonPropertyName("defaultAiHouses")] int? DefaultAiHouses = null);
+    [property: JsonPropertyName("defaultAiHouses")] int? DefaultAiHouses = null,
+    [property: JsonPropertyName("aiDifficulties")] IReadOnlyList<AiDifficultyFile>? AiDifficulties = null,
+    [property: JsonPropertyName("defaultAiDifficulty")] string? DefaultAiDifficulty = null);
+
+public sealed record AiDifficultyFile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("description")] string? Description,
+    [property: JsonPropertyName("reviewEveryMonths")] int ReviewEveryMonths,
+    [property: JsonPropertyName("tradeReviewEveryMonths")] int TradeReviewEveryMonths,
+    [property: JsonPropertyName("hurdleAdd")] decimal HurdleAdd,
+    [property: JsonPropertyName("choiceSpread")] int ChoiceSpread,
+    [property: JsonPropertyName("lotStockDivisor")] int LotStockDivisor,
+    [property: JsonPropertyName("routeShare")] decimal RouteShare,
+    [property: JsonPropertyName("startCashShare")] decimal StartCashShare,
+    [property: JsonPropertyName("creditUse")] decimal CreditUse = 0m);

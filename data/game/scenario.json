@@ -38,7 +38,10 @@
         "weaving_shed"
       ],
       "tradeGoods": "focus",
-      "maxRoutes": 2
+      "maxRoutes": 2,
+      "towns": [
+        "manchester"
+      ]
     },
     {
       "id": "ai_corvell",
@@ -53,7 +56,10 @@
         "hardware_workshop"
       ],
       "tradeGoods": "focus",
-      "maxRoutes": 2
+      "maxRoutes": 2,
+      "towns": [
+        "birmingham"
+      ]
     },
     {
       "id": "ai_marrick",
@@ -68,7 +74,10 @@
         "blast_furnace"
       ],
       "tradeGoods": "focus",
-      "maxRoutes": 2
+      "maxRoutes": 2,
+      "towns": [
+        "sheffield"
+      ]
     },
     {
       "id": "ai_tavener",
@@ -91,7 +100,10 @@
         "coal_pit",
         "iron_mine"
       ],
-      "minAnnualReturn": 0.12
+      "minAnnualReturn": 0.12,
+      "towns": [
+        "newcastle"
+      ]
     },
     {
       "id": "ai_pemberton",
@@ -114,7 +126,10 @@
         "weaving_shed"
       ],
       "tradeGoods": "focus",
-      "maxRoutes": 2
+      "maxRoutes": 2,
+      "towns": [
+        "manchester"
+      ]
     },
     {
       "id": "ai_ellerby",
@@ -130,5 +145,47 @@
   "demolishRefundShare": 0.5,
   "aiPlotReserveShare": 0.34,
   "calibration": "placeholder-phase0",
-  "defaultAiHouses": 4
+  "defaultAiHouses": 4,
+  "aiDifficulties": [
+    {
+      "id": "easy",
+      "name": "Easy",
+      "description": "Slow, cautious houses: they review once a year, settle for any decent project, and trade in small lots. They start with half the capital.",
+      "reviewEveryMonths": 12,
+      "tradeReviewEveryMonths": 4,
+      "hurdleAdd": 0.1,
+      "choiceSpread": 6,
+      "lotStockDivisor": 100,
+      "routeShare": 0.4,
+      "startCashShare": 0.5,
+      "creditUse": 0.0
+    },
+    {
+      "id": "normal",
+      "name": "Normal",
+      "description": "Steady houses: they review three times a year and take a good project, not always the best. They never borrow to build.",
+      "reviewEveryMonths": 4,
+      "tradeReviewEveryMonths": 2,
+      "hurdleAdd": 0.03,
+      "choiceSpread": 3,
+      "lotStockDivisor": 60,
+      "routeShare": 0.6,
+      "startCashShare": 0.8,
+      "creditUse": 0.0
+    },
+    {
+      "id": "hard",
+      "name": "Hard",
+      "description": "Sharp houses: monthly reviews, always the best project, full-sized ventures, and a quarter of their credit line put to work.",
+      "reviewEveryMonths": 1,
+      "tradeReviewEveryMonths": 1,
+      "hurdleAdd": -0.05,
+      "choiceSpread": 1,
+      "lotStockDivisor": 25,
+      "routeShare": 1.0,
+      "startCashShare": 1.0,
+      "creditUse": 0.25
+    }
+  ],
+  "defaultAiDifficulty": "normal"
 }

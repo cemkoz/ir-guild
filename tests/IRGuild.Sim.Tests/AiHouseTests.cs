@@ -138,4 +138,41 @@ public class AiHouseTests
         Assert.InRange(spec.DefaultAiHouses, 0, spec.AiFirms.Length);
         Assert.All(spec.AiFirms, a => Assert.True(a.MaxOverseas <= a.MaxRoutes));
     }
+
+    [Fact]
+    public void Difficulty_is_a_setup_choice_with_normal_as_default_and_changes_only_ai_behaviour_and_capital()
+    {
+        var data = TestData.Load();
+        Assert.Equal(new[] { "easy", "normal", "hard" }, data.Scenario.AiDifficulties.Select(d => d.Id).ToArray());
+        Assert.Equal("normal", new Simulation(data, 1, "merchant").AiDifficultyId);
+        Assert.Throws<ArgumentException>(() => new Simulation(data, 1, "merchant", aiDifficulty: "brutal"));
+        var easy = new Simulation(data, 1, "merchant", aiDifficulty: "easy").Snapshot();
+        var hard = new Simulation(data, 1, "merchant", aiDifficulty: "hard").Snapshot();
+        // The player's start is the same; only the houses' opening capital differs (never above the scenario's figure).
+        Assert.Equal(easy.Firms.First(f => f.IsPlayer).Cash, hard.Firms.First(f => f.IsPlayer).Cash);
+        foreach (var a in data.Scenario.AiFirms.Take(4))
+        {
+            Assert.True(easy.Firms.First(f => f.Id == a.Id).Cash < hard.Firms.First(f => f.Id == a.Id).Cash);
+            Assert.True(hard.Firms.First(f => f.Id == a.Id).Cash <= a.Cash);
+        }
+        string Run(string d)
+        {
+            var sim = new Simulation(data, 9, "merchant", aiDifficulty: d);
+            for (int m = 0; m < 24; m++) sim.StepMonth();
+            return sim.StateHash();
+        }
+        Assert.Equal(Run("hard"), Run("hard"));
+        Assert.NotEqual(Run("hard"), Run("easy"));
+        Assert.Equal("easy", new Simulation(data, 1, "merchant", aiDifficulty: "easy").Clone().AiDifficultyId);
+    }
+
+    [Fact]
+    public void Houses_build_only_in_their_home_towns()
+    {
+        var data = TestData.Load();
+        var sim = new Simulation(data, 7, "merchant", aiHouses: 8, aiDifficulty: "hard");
+        for (int m = 0; m < 30 * 12; m++) sim.StepMonth();
+        foreach (var a in data.Scenario.AiFirms.Where(a => a.Towns is not null))
+            Assert.All(sim.Snapshot().Buildings.Where(b => b.Firm == a.Id), b => Assert.True(a.BuildsIn(data.CityIndex(b.City)), $"{a.Id} built in {b.City}"));
+    }
 }
