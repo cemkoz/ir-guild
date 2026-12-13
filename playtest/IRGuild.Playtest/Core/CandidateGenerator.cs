@@ -323,6 +323,43 @@ public sealed class CandidateGenerator
         return prem < self ? (lr, true, (long)prem) : (lr, false, (long)self);
     }
 
+    /// <summary>Own trading-route volume (buy at origin) out of (a, g) and (sell at destination) into (b, g), excluding route `skip`.
+    /// Routes are quoted at the margin on top of these, so several routes on one market don't each assume the whole book.</summary>
+    public static (long Bought, long Sold) OwnFlow(BotContext x, int a, int b, int g, long skip = -1)
+    {
+        var d = x.Data;
+        long bought = 0, sold = 0;
+        foreach (var r in x.MyRoutes)
+        {
+            if (r.Id == skip || r.Good != d.Goods[g].Id) continue;
+            if (r.BuyAtOrigin && r.From == d.Cities[a].Id) bought += r.QuantityPerMonth;
+            if (r.SellAtDestination && r.To == d.Cities[b].Id) sold += r.QuantityPerMonth;
+        }
+        return (bought, sold);
+    }
+
+    /// <summary>Marginal buy cost and sale revenue of q more units on top of own flows.</summary>
+    public static (long Buy, long Sell) MarginalQuote(BotContext x, int a, int b, int g, long q, long skip = -1)
+    {
+        var (ob, os) = OwnFlow(x, a, b, g, skip);
+        long buy = x.QuoteBuy(a, g, ob + q) - x.QuoteBuy(a, g, ob);
+        long sell = x.QuoteSell(b, g, os + q) - x.QuoteSell(b, g, os);
+        return (buy, sell);
+    }
+
+    /// <summary>Monthly margin of an existing trading route at the margin of the firm's other routes; -1 when the path is closed.</summary>
+    public static long RouteMargin(BotContext x, RouteSnapshot r)
+    {
+        var d = x.Data;
+        int a = d.CityIndex(r.From), b = d.CityIndex(r.To), g = d.GoodIndex(r.Good);
+        if (x.Risk(a, b, g).Closed is not null) return -1;
+        long q = r.QuantityPerMonth;
+        var (buy, sell) = MarginalQuote(x, a, b, g, q, r.Id);
+        double lr = x.Risk(a, b, g).LossRate;
+        long riskCost = r.Insured ? (long)(lr * InsuranceLoading(x) * buy) : (long)(lr * sell);
+        return sell - buy - x.Carriage(a, b, g, q) - riskCost;
+    }
+
     private IEnumerable<Plan> Routes(BotContext x)
     {
         var d = x.Data;
@@ -342,8 +379,7 @@ public sealed class CandidateGenerator
                 {
                     long q = (long)(x.Stock(a, g) * share);
                     if (q <= 0) continue;
-                    long buy = x.QuoteBuy(a, g, q);
-                    long sell = x.QuoteSell(b, g, q);
+                    var (buy, sell) = MarginalQuote(x, a, b, g, q);
                     var (risk, insure, riskCost) = RiskCost(x, a, b, g, buy, sell);
                     long profit = (long)(sell * (1 - ShippingHaircut)) - buy - x.Carriage(a, b, g, q) - riskCost;
                     long workingCapital = (buy + x.Carriage(a, b, g, q)) * (x.LagMonths(a, b, g) + 1);
@@ -361,15 +397,12 @@ public sealed class CandidateGenerator
     private IEnumerable<Plan> Closures(BotContext x)
     {
         var d = x.Data;
+        var gone = x.Issued.OfType<DeleteRouteCommand>().Select(c => c.RouteId).ToHashSet();
         foreach (var r in x.MyRoutes)
         {
+            if (gone.Contains(r.Id)) continue; // already dropped by housekeeping this month
             if (!r.BuyAtOrigin || !r.SellAtDestination) continue; // in-house legs are judged with their works
-            int a = d.CityIndex(r.From), b = d.CityIndex(r.To), g = d.GoodIndex(r.Good);
-            long q = r.QuantityPerMonth;
-            long sell = x.QuoteSell(b, g, q), buy = x.QuoteBuy(a, g, q);
-            double lr = x.Risk(a, b, g).LossRate;
-            long riskCost = r.Insured ? (long)(lr * InsuranceLoading(x) * buy) : (long)(lr * sell);
-            long margin = x.Risk(a, b, g).Closed is not null ? -1 : sell - buy - x.Carriage(a, b, g, q) - riskCost;
+            long margin = RouteMargin(x, r);
             if (margin < 0)
                 yield return new Plan($"close route #{r.Id} {r.Good} {r.From}->{r.To}", PlanKind.Close,
                     new SimCommand[] { new DeleteRouteCommand(x.Tick, x.FirmId, r.Id) }, Array.Empty<FollowUp>(), 0, -margin);
