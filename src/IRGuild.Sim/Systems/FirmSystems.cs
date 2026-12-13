@@ -27,7 +27,9 @@ internal static class FirmSystems
             long convPerBatch = Tech.Technology.ConversionPerBatch(data, s, method);
             bool managed = Management.IsManaged(data, s, b);
             long salary = Dynasty.DynastyManagement.PaysSalary(data, s, b, managed) ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
-            long wages = GameClock.Slice(WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level, week, GameClock.WeeksPerMonth) + salary;
+            long payroll = WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level;
+            if (b.PayPremiumPercent > 0) payroll += payroll * b.PayPremiumPercent / 100; // ADR-026 set_pay
+            long wages = GameClock.Slice(payroll, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;
             b.Book(Building.Acct.Wages, wages);
