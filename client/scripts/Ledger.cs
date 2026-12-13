@@ -241,6 +241,7 @@ public partial class Main
         var routes = g.Snap.Routes.Where(r => r.Firm == g.Me).OrderBy(r => r.Id).ToList();
         var widths = new float[] { 110, 110 };
         var top = Ui.Row(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill },
+            Ui.Button("Logistics map", OpenLogisticsMap, "Every standing order as a flow on the map, and what needs you"),
             Ui.Button("＋ New trade route…", () => { CloseLedger(); ShowCardTabs(); _tabs.CurrentTab = 1; OpenRouteDialog(); }, "Ship goods every month between your warehouses"));
         list.AddChild(top);
         list.AddChild(LedgerColumnHeads("ROUTE", widths, "PLANNED / MO", "SHIPPED"));
@@ -336,6 +337,9 @@ public partial class Main
         else col.AddChild(Ui.Label("There is no market for it here: ship it to a town that buys it.", 15, UiTheme.InkSoft, true));
         acts.AddChild(Ui.Button("Plan a shipment", () => { CloseLedger(); OpenRoutePlanner(city, null, gid); }, "Open the route planner with this good"));
         acts.AddChild(Ui.Button("Price-Current", () => { ShowPriceBook(gid); }));
+        acts.AddChild(Ui.Button($"{g.City(city).Name} warehouse ›", () => OpenWarehouse(city), "Its stock, your works' flows and the standing orders that run on it"));
+        acts.AddChild(Ui.Button("Selling desk", () => OpenSellingDesk(gid), "What you have on offer, town by town"));
+        acts.AddChild(Ui.Button("Logistics map", OpenLogisticsMap, "Every standing order as a flow on the map, and what needs you"));
         col.AddChild(acts);
         return col;
     }
