@@ -41,7 +41,7 @@ public static class HouseProbe
                 foreach (var f in s.Firms)
                 {
                     var bs = s.Buildings.Where(b => b.Firm == f.Id).ToList();
-                    double plant = bs.Sum(b => data.BuildingTypes[data.BuildingTypeIndex(b.Type)].BuildCostFarthings * (double)b.Level / 960.0);
+                    double plant = bs.Sum(b => Capital.PerLevel(data, b) * (double)b.Level / 960.0);
                     double nw = f.NetWorth / 960.0;
                     double debt = (s.Credit?.Firms.FirstOrDefault(x => x.Firm == f.Id)?.DebtToAssetsPermille ?? 0) / 1000.0;
                     rows.Add(new Row(l.Name, seed, year, f.Id, f.IsAi, f.Bankrupt, nw, plant, bs.Count, bs.Sum(b => b.Level),

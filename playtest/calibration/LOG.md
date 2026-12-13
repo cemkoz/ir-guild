@@ -60,3 +60,18 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
   are steel (1860s 1,446%) and coal (650–870%) since the metal and frontier chains (ADR-018/019), so it's not the levers. Late spinning and
   weaving rents (200–450%) need the yarn and cloth price paths refitted, because mechanisation should drive prices down ~80% (1800–1850),
   but booms can't do that.
+
+## 2026-12-13 — probe capital fix; colliery capital refit (Cem: "Refit pit capital per ton")
+- **Probe bug (found by the technology thread):** `sectors` and `houses` valued each works at its *type's* base build cost. Since ADR-012 the
+  capital is the *method's* `BuildCostPerLevel` (base × capitalPerOutput × scale). All returns from ~1830 on were overstated, and the
+  ADR-021 entry above is inflated: the corrected main @ d758518 (levers merged) gives hands-off pooled [79, 52, 73, 153, 95]%, J 10,534.
+- **buildings.json coal_pit buildCost £500 → £1,000** (`uk_colliery_capital_and_royalties_1790_1913`, research PR 120: capital per
+  annual ton NE 0.6 (1790), 0.9 (1830), 0.6 (1870); inland 0.3; GB 0.35 (1870), 0.5 (1913)). Horse-gin pit = £0.7/t. Later methods keep
+  their ratios, so steam is £0.24/t and deep £0.2/t, still below the series. Raising their k to the series (2.3–3.8) stalls diffusion:
+  horse-gin pits keep 81% in 1880. Steam pits historically spread because shallow seams ran out, and the sim has no depth/exhaustion
+  mechanic, so cost alone can't carry them. Diffusion with ×2 base: coal shares match baseline within ±0.1; RMSE 0.048 → 0.072, mostly
+  the 1788 finery share (0.60 → 0.70) and machine cutting 1913 (0.07 → 0.04), over 3 seeds.
+- Coal pit returns: hands-off 36–91% → 17–56%, league 33–73% → 13–28% (target 1850: 10%, band 6–15). Coal-mining z² 1,143 → 253,
+  colliery size z² 385 → 23. J excluding the economy-wide rate: 6,336 → 4,461. League J 5,254 → 3,425.
+- The hands-off economy-wide rate (1870) is a seed lottery on the 1860s Bessemer rent (steelworks 650–1,200% in seeds that build one).
+  Total hands-off J 10,534 → 28,567 is that noise. The tech thread is moving Bessemer k 0.18 → 0.45.
