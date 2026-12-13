@@ -407,8 +407,9 @@ public partial class CityView : Control
         var b = Occupant(id);
         if (b == null)
         {
-            var fits = _game.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)).Select(t => t.Name).ToList();
-            return $"Empty {kind} plot\nSuits: {string.Join(", ", fits)}\nClick to build.";
+            var fits = _game.Data.BuildingTypes.Where(t => plot.Suits(_game.Data, t)).Select(t => t.Name).ToList();
+            string dep = plot.DepositLine() is { } line ? line + "\n" : "";
+            return $"Empty {kind} plot\n{dep}Suits: {(fits.Count == 0 ? "nothing yet" : string.Join(", ", fits))}\nClick to build.";
         }
         var firm = _game.Snap.Firms.First(f => f.Id == b.Firm);
         string name = _game.Data.BuildingTypes[_game.Data.BuildingTypeIndex(b.Type)].Name;
@@ -523,10 +524,11 @@ public partial class CityView : Control
         Color figColor = UiTheme.Ink;
         if (b == null)
         {
-            var fits = _game!.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)).ToList();
+            var fits = _game!.Data.BuildingTypes.Where(t => plot.Suits(_game.Data, t)).ToList();
             title = $"Vacant plot · {Cap(KindName(plot.Kind))}";
             figure = fits.Count == 0 ? "Nothing fits here" : "from " + Ui.Money(fits.Min(t => t.BuildCostFarthings));
-            note = fits.Count == 0 ? "" : "Suits " + string.Join(", ", fits.Select(t => t.Name.ToLowerInvariant())) + ". Click to build.";
+            note = (plot.DepositLine() is { } dl ? dl + " " : "")
+                + (fits.Count == 0 ? "" : "Suits " + string.Join(", ", fits.Select(t => t.Name.ToLowerInvariant())) + ". Click to build.");
         }
         else
         {

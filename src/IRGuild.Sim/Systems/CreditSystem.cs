@@ -717,6 +717,45 @@ public static class CreditSystem
         f.CreditLimit = Credit.Limit(data, s, f);
     }
 
+    /// <summary>
+    /// Before bankruptcy: a firm still beyond its line at the deadline sells works under the hammer, worst (lowest profit trend)
+    /// first, at the ordinary sale value less the distress discount, until it is back within its line. A mortgagee is paid off
+    /// from the sale of its works; works worth no more than their mortgage are not sold. Returns whether anything was sold.
+    /// </summary>
+    internal static bool DistressSale(GameData data, WorldState s, Firm f)
+    {
+        if (data.Credit is null || !s.Credit.Enabled || f.Bankrupt) return false;
+        Fixed keep = Fixed.One - CreditData.F(data.Credit.File.Distress.SaleDiscount);
+        bool sold = false;
+        while (f.Cash < -f.CreditLimit)
+        {
+            Building? worst = null;
+            long worstNet = 0;
+            Loan? worstLoan = null;
+            foreach (var b in s.Buildings)
+            {
+                if (b.Firm != f.Index) continue;
+                long invested = 0, unit = Tech.Technology.Of(data, b).BuildCostPerLevel;
+                for (int l = 1; l <= b.Level; l++) invested += unit * l;
+                long price = keep.MulRound(data.Scenario.DemolishRefundShare.MulRound(invested));
+                Loan? m = null;
+                foreach (var l in s.Credit.Loans) if (l.Kind == LoanKind.Mortgage && l.CollateralBuilding == b.Id) m = l;
+                long net = price - (m?.Principal ?? 0);
+                if (net <= 0) continue;
+                if (worst is null || b.ProfitTrend < worst.ProfitTrend || (b.ProfitTrend == worst.ProfitTrend && b.Id < worst.Id))
+                    (worst, worstNet, worstLoan) = (b, net, m);
+            }
+            if (worst is null) break;
+            if (worstLoan != null) s.Credit.Loans.Remove(worstLoan);
+            s.Buildings.Remove(worst);
+            f.Cash += worstNet;
+            f.CreditLimit = Credit.Limit(data, s, f);
+            sold = true;
+            s.Log(f.Index, $"{f.Name}, pressed by its creditors, sells its {data.BuildingTypes[worst.Type].Name} in {data.Cities[worst.City].Name} under the hammer for {Money.Format(worstNet)}{(worstLoan != null ? " after the mortgage" : "")}.");
+        }
+        return sold;
+    }
+
     /// <summary>A bankrupt firm's contracts are written off: banks book the bills and the drawn overdraft as losses.</summary>
     internal static void OnBankrupt(GameData data, WorldState s, Firm f)
     {

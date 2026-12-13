@@ -601,7 +601,8 @@ public partial class Main : Control
             content.AddChild(Ui.Label("Click a row for details. Profit is per month at today's local prices, after wages and your own price impact.", 13, UiTheme.InkSoft, true));
             var list = Ui.Column(0);
             content.AddChild(BuildHeader());
-            var types = g.Data.BuildingTypes.OrderBy(t => t.FitsPlot(plot.Kind) ? 0 : 1).ThenBy(t => t.BuildCostFarthings).ToList();
+            if (plot.DepositLine() is { } dline) content.AddChild(Ui.Label(dline, 14, UiTheme.Ink, true));
+            var types = g.Data.BuildingTypes.OrderBy(t => plot.Suits(g.Data, t) ? 0 : 1).ThenBy(t => t.BuildCostFarthings).ToList();
             void Fill()
             {
                 Ui.Clear(list);
@@ -645,7 +646,7 @@ public partial class Main : Control
     private void AddBuildRow(VBoxContainer list, IRGuild.Sim.Data.BuildingType bt, PlotSnapshot plot, string plotId, Action refill)
     {
         var g = _game!;
-        bool fits = bt.FitsPlot(plot.Kind);
+        bool fits = plot.Suits(g.Data, bt);
         bool resourceOk = bt.RequiresResource < 0 || g.City(_city).HasResource[bt.RequiresResource];
         // Production methods (ADR-012): the player's pick, else the cheapest available now.
         var methods = MethodsFor(bt.Id);

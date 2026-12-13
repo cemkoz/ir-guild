@@ -73,6 +73,7 @@ public sealed class Simulation
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
         CreditSystem.Init(data, State);
         WageSystem.Init(data, State);
+        Deposits.Init(data, State);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
 
@@ -151,6 +152,7 @@ public sealed class Simulation
             Dynasty.DynastySystem.Annual(Data, State);
             CreditSystem.Annual(Data, State);
             WageSystem.Annual(Data, State);
+            Deposits.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
         }
         EconomySystems.Arrivals(Data, State);

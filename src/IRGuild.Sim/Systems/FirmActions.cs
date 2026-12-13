@@ -7,8 +7,13 @@ namespace IRGuild.Sim.Systems;
 /// <summary>Validated firm actions shared by player commands and the AI. Each returns false with a reason on rejection.</summary>
 internal static class FirmActions
 {
-    public static bool CanBuildAt(GameData data, int city, BuildingType bt) =>
-        bt.RequiresResource < 0 || data.Cities[city].HasResource[bt.RequiresResource];
+    /// <summary>Whether the town has what the works type needs underground: a proven deposit of its mineral (ADR-019).</summary>
+    public static bool CanBuildAt(GameData data, WorldState s, int city, BuildingType bt) =>
+        bt.RequiresResource < 0 || Deposits.TownHas(data, s, city, bt.RequiresResource);
+
+    /// <summary>Whether the works type may stand on this plot (plot kind and, for pithead plots, the deposit under it).</summary>
+    public static bool Fits(GameData data, WorldState s, int city, int plot, BuildingType bt) =>
+        Deposits.Fits(data, s, city, plot, bt, PlotKind(data, s, city, plot));
 
     // Plots: the city's data plots (indices 0..n-1), then extra plots created by private Acts (ADR-011), ids "<kind>-x<n>",
     // in the order the Acts passed. An extra plot is reserved for its promoter.
@@ -84,7 +89,7 @@ internal static class FirmActions
     {
         int n = PlotCount(data, s, city);
         for (int p = 0; p < n; p++)
-            if (bt.FitsPlot(PlotKind(data, s, city, p)) && !PlotTaken(s, city, p) && UsableBy(data, s, city, p, firm)) return p;
+            if (Fits(data, s, city, p, bt) && !PlotTaken(s, city, p) && UsableBy(data, s, city, p, firm)) return p;
         return -1;
     }
 
@@ -106,7 +111,7 @@ internal static class FirmActions
         for (int p = 0; p < n; p++)
         {
             string kind = PlotKind(data, s, city, p);
-            if (!bt.FitsPlot(kind) || PlotTaken(s, city, p) || !UsableBy(data, s, city, p, firm)) continue;
+            if (!Fits(data, s, city, p, bt) || PlotTaken(s, city, p) || !UsableBy(data, s, city, p, firm)) continue;
             long total = 0, free = 0;
             for (int q = 0; q < n; q++)
             {
@@ -123,10 +128,10 @@ internal static class FirmActions
 
     /// <summary>Whether a firm could put this building up in the city now (resources and a free suitable plot).</summary>
     public static bool CanBuildNow(GameData data, WorldState s, int city, BuildingType bt) =>
-        CanBuildAt(data, city, bt) && FreePlot(data, s, city, bt) >= 0;
+        CanBuildAt(data, s, city, bt) && FreePlot(data, s, city, bt) >= 0;
 
     public static bool CanBuildNow(GameData data, WorldState s, int city, BuildingType bt, int firm) =>
-        CanBuildAt(data, city, bt) && FreePlot(data, s, city, bt, firm) >= 0;
+        CanBuildAt(data, s, city, bt) && FreePlot(data, s, city, bt, firm) >= 0;
 
     /// <param name="method">Production method (ADR-012); -1 = the cheapest available now.</param>
     public static Building? Build(GameData data, WorldState s, Firm f, int city, int type, out string? error, bool free = false, int plot = -1, int method = -1)
@@ -138,12 +143,13 @@ internal static class FirmActions
         error = null;
         if (plot < 0) plot = FreePlot(data, s, city, bt, f.Index);
         if (f.Bankrupt) error = "The firm is bankrupt.";
-        else if (!CanBuildAt(data, city, bt))
-            error = $"{char.ToUpperInvariant(Article(bt.Name)[0])}{Article(bt.Name)[1..]} {bt.Name} needs local {data.Goods[bt.RequiresResource].Name.ToLowerInvariant()} deposits, which {data.Cities[city].Name} lacks.";
+        else if (!CanBuildAt(data, s, city, bt))
+            error = $"{char.ToUpperInvariant(Article(bt.Name)[0])}{Article(bt.Name)[1..]} {bt.Name} needs a proven {data.Goods[bt.RequiresResource].Name.ToLowerInvariant()} deposit, which {data.Cities[city].Name} lacks.";
         else if (plot < 0 || plot >= PlotCount(data, s, city))
             error = $"There is no free {PlotPhrase(bt)} in {c.Name} for {Article(bt.Name)} {bt.Name}.";
         else if (!bt.FitsPlot(PlotKind(data, s, city, plot)))
             error = $"{Cap(Article(bt.Name))} {bt.Name} can't go on a {PlotKind(data, s, city, plot)} plot; it needs a {PlotPhrase(bt)}.";
+        else if (!Fits(data, s, city, plot, bt)) error = DepositMismatch(data, s, city, plot, bt);
         else if (PlotTaken(s, city, plot)) error = $"That plot in {c.Name} is already taken.";
         else if (!UsableBy(data, s, city, plot, f.Index)) error = $"That plot in {c.Name} was granted by private Act to another family.";
         else if (m.BuildingType != type) error = $"{m.Name} is not a method for {Article(bt.Name)} {bt.Name}.";
@@ -162,6 +168,16 @@ internal static class FirmActions
         s.Buildings.Add(b);
         if (!free) s.Log(f.Index, $"{f.Name} built {Article(bt.Name)} {bt.Name} in {data.Cities[city].Name}.");
         return b;
+    }
+
+    private static string DepositMismatch(GameData data, WorldState s, int city, int plot, BuildingType bt)
+    {
+        var d = Deposits.At(s, city, plot);
+        if (d is null) return $"There is no {data.Goods[bt.RequiresResource].Name.ToLowerInvariant()} under that plot.";
+        if (!d.Discovered) return "That ground is unproven: nothing can be sunk or built there yet.";
+        if (d.Remaining <= 0) return $"The {d.Name} there is worked out.";
+        if (bt.RequiresResource < 0) return $"That plot holds the {d.Name}; only a mine for its {data.Goods[d.Mineral].Name.ToLowerInvariant()} may go there.";
+        return $"That plot holds {data.Goods[d.Mineral].Name.ToLowerInvariant()} (the {d.Name}), not {data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}.";
     }
 
     private static string Cap(string w) => char.ToUpperInvariant(w[0]) + w[1..];

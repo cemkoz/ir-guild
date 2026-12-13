@@ -71,6 +71,7 @@ public sealed class WorldState
     public Systems.CreditState Credit { get; internal set; } = Systems.CreditState.Disabled();
     /// <summary>Town wage levels (ADR-017). Disabled when the data has no wages.json.</summary>
     public Systems.WageState Wages { get; internal set; } = Systems.WageState.Disabled();
+    public Systems.DepositState Deposits { get; internal set; } = Systems.DepositState.Disabled();
     public const int MaxEvents = 200;
 
     /// <summary>Derived price-curve constants (pure function of data + target stock). Not state: not hashed, rebuilt on clone.</summary>
@@ -162,6 +163,7 @@ public sealed class WorldState
         Dynasty = o.Dynasty.Clone();
         Credit = o.Credit.Clone();
         Wages = o.Wages.Clone();
+        Deposits = o.Deposits.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();

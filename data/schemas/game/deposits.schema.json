@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mineral deposits under pithead plots (ADR-019)",
+  "type": "object",
+  "required": ["calibration", "sizeLevelYears", "depthCostMax", "deposits"],
+  "additionalProperties": false,
+  "properties": {
+    "calibration": { "type": "string", "minLength": 1 },
+    "sizeLevelYears": { "type": "object", "additionalProperties": { "type": "number", "exclusiveMinimum": 0 } },
+    "depthCostMax": { "type": "number", "minimum": 0 },
+    "deposits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["city", "plot", "mineral", "name", "size", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "city": { "type": "string" },
+          "plot": { "type": "string", "pattern": "^pithead-[0-9]+$" },
+          "mineral": { "type": "string" },
+          "name": { "type": "string", "minLength": 1 },
+          "size": { "type": "string" },
+          "discoveredYear": { "type": "integer", "minimum": 0 },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["city", "mineral", "name", "size"],
+        "additionalProperties": false,
+        "properties": {
+          "city": { "type": "string" }, "mineral": { "type": "string" },
+          "name": { "type": "string", "minLength": 1 }, "size": { "type": "string" }
+        }
+      }
+    }
+  }
+}

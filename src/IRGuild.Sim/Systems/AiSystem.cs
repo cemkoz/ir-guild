@@ -72,7 +72,7 @@ internal static class AiSystem
                 {
                     var bt = data.BuildingTypes[t];
                     if (!InFocus(spec.Focus, t)) continue;
-                    if (!FirmActions.CanBuildAt(data, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
+                    if (!FirmActions.CanBuildAt(data, s, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
                     if (bt.BuildCostFarthings + bt.BuildCostFarthings / 4 > free) continue;
                     var o = Evaluate(data, s, c, t);
                     if (o is null) continue;

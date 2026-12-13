@@ -38,6 +38,8 @@ public sealed class GameData
     public Systems.CreditData? Credit { get; internal set; }
     /// <summary>Town wage levels by year and the adaptive phase (data/game/wages.json, ADR-017). Null = base wages throughout.</summary>
     public Systems.WagesData? Wages { get; internal set; }
+    /// <summary>Mineral deposits under pithead plots (ADR-019); null = legacy town-wide resources.</summary>
+    public Systems.DepositsData? Deposits { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
 
     public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
@@ -80,6 +82,8 @@ public sealed class GameData
         if (File.Exists(lenders)) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(File.ReadAllText(lenders), gd);
         string wages = Path.Combine(dir, "wages.json");
         if (File.Exists(wages)) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(File.ReadAllText(wages), gd);
+        string deposits = Path.Combine(dir, "deposits.json");
+        if (File.Exists(deposits)) gd.Deposits = IRGuild.Sim.Systems.DepositsData.Parse(File.ReadAllText(deposits), gd);
         return gd;
     }
 
@@ -106,6 +110,8 @@ public sealed class GameData
             if (lenders != null) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(new StreamReader(lenders).ReadToEnd(), gd);
         using (var wages = asm.GetManifestResourceStream("IRGuild.Data.wages.json"))
             if (wages != null) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(new StreamReader(wages).ReadToEnd(), gd);
+        using (var deposits = asm.GetManifestResourceStream("IRGuild.Data.deposits.json"))
+            if (deposits != null) gd.Deposits = IRGuild.Sim.Systems.DepositsData.Parse(new StreamReader(deposits).ReadToEnd(), gd);
         return gd;
     }
 

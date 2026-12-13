@@ -213,6 +213,7 @@ public sealed record PromotePrivateActCommand(long Tick, string Firm, string Cit
         bool hasKind = false;
         foreach (var kind in data.Cities[c].PlotKinds) if (kind == PlotKind) hasKind = true;
         if (!hasKind) return $"{data.Cities[c].Name} has no {PlotKind} land to extend.";
+        if (PlotKind == "pithead" && !Systems.Deposits.CanExtend(data, c)) return $"{data.Cities[c].Name} has no proven seam to open a new pit on.";
         if (Pay(s, f, p.PrivateFeeByKind[k]) is { } e) return e;
         var a = new ActState
         {

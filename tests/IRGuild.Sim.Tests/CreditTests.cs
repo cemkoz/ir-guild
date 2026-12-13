@@ -199,4 +199,33 @@ public class CreditTests
         Assert.Equal(a.StateHash(), b.StateHash());
         Assert.Equal(a.StateHash(), a.Clone().StateHash());
     }
+
+    [Fact]
+    public void SolventFirmBeyondItsLine_SellsWorksInsteadOfFailing()
+    {
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        var f = sim.State.Firms[0];
+        int c = sim.Data.CityIndex("manchester");
+        int mill = sim.Data.BuildingTypeIndex("spinning_mill");
+        for (int i = 0; i < 3; i++) Assert.NotNull(FirmActions.Build(sim.Data, sim.State, f, c, mill, out _, free: true));
+        int works = sim.State.Buildings.Count(b => b.Firm == f.Index);
+        f.Cash = -f.CreditLimit - 960 * 100; // £100 beyond the line, with three mills to sell
+        f.MonthsInDebt = sim.Data.Scenario.BankruptcyMonths - 1;
+        sim.StepMonth();
+        Assert.False(f.Bankrupt);
+        Assert.True(sim.State.Buildings.Count(b => b.Firm == f.Index) < works);
+        Assert.Contains(sim.State.Events, e => e.Message.Contains("under the hammer"));
+    }
+
+    [Fact]
+    public void FirmWithNothingToSell_StillFails()
+    {
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        var f = sim.State.Firms[0];
+        foreach (var b in sim.State.Buildings.Where(b => b.Firm == f.Index).ToList()) sim.State.Buildings.Remove(b);
+        f.Cash = -f.CreditLimit - 960 * 100_000;
+        f.MonthsInDebt = sim.Data.Scenario.BankruptcyMonths - 1;
+        sim.StepMonth();
+        Assert.True(f.Bankrupt);
+    }
 }
