@@ -30,6 +30,7 @@ table.lg tr.pick td{background:#E4EAEC;border-top:2px solid #2F4F6F;border-botto
 table.lg tr.pick td:first-child{border-left:2px solid #2F4F6F}table.lg tr.pick td:last-child{border-right:2px solid #2F4F6F}
 table.lg tr.lossrow td{color:#8C7E6E}
 .gd{display:flex;align-items:center;gap:10px;font:700 20px Caslon}.gd img{width:34px}
+.own{display:inline-block;white-space:nowrap;margin:3px 0 0 44px;background:#F6EBCB;border-left:3px solid #B08D3C;padding:1px 8px;font:500 12px Franklin;letter-spacing:.05em;text-transform:uppercase;color:#7A5A1A}
 .pos{color:#346454;font-weight:700}.neg{color:#9E3826}
 .cap{display:inline-block;width:64px;height:10px;background:#E2D5B8;border:1px solid #8C7E6E;position:relative;vertical-align:middle}
 .cap b{position:absolute;left:0;top:0;bottom:0;background:#6F7F3F}
@@ -44,7 +45,7 @@ table.lg tr.lossrow td{color:#8C7E6E}
 .lbl{font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;display:block;margin-bottom:6px}
 .bigp{font:700 46px Caslon;color:#346454;line-height:1;font-variant-numeric:lining-nums}
 .bigp small{font:italic 20px Caslon;color:#5A4E44}
-.cta{background:#2F4F6F;color:#EFE6D2;font:700 24px Caslon;padding:16px 34px;border:2px solid #2B2420;box-shadow:3px 3px 0 #2B2420}
+.cta{white-space:nowrap;background:#2F4F6F;color:#EFE6D2;font:700 24px Caslon;padding:16px 34px;border:2px solid #2B2420;box-shadow:3px 3px 0 #2B2420}
 .hov{position:absolute;background:#FBF6E8;border:1.5px solid #2B2420;box-shadow:4px 4px 0 rgba(43,36,32,.25);padding:12px 16px;font-size:17px;line-height:1.35;width:330px}
 .hov h4{margin:0 0 4px;font:700 19px Caslon}
 """
@@ -58,9 +59,6 @@ def map_panel(w=740, h=610):
     # other towns: faint, clickable
     for (x, y), n in ((BHM, "Birmingham"), (SHF, "Sheffield"), (PRE, "Preston")):
         o.append(f'<circle cx="{x}" cy="{y}" r="3.2" fill="#EFE6D2" stroke="{INK}" stroke-width=".9"/><text x="{x+5}" y="{y+1.6}" font-size="6.2" fill="{SOFT}">{n}</text>')
-    # alternative: turnpike road, faded and dashed
-    o.append(f'<path d="M{LIV[0]},{LIV[1]} C866,1296 893,1294 {MAN[0]},{MAN[1]}" fill="none" stroke="{FAINT}" stroke-width="1.4" stroke-dasharray="3 2.4"/>')
-    o.append(f'<g font-size="5.4" fill="{SOFT}" font-style="italic"><text x="868" y="1290">by road · 1 day · 3s 4d a cwt</text></g>')
     # chosen: Mersey & Irwell / Bridgewater canal, in ink with a casing
     path = f"M{LIV[0]},{LIV[1]} C862,1322 880,1318 892,1312 S910,1306 {MAN[0]},{MAN[1]}"
     o.append(f'<path d="{path}" fill="none" stroke="#EFE6D2" stroke-width="5.2" stroke-linecap="round"/>')
@@ -70,7 +68,7 @@ def map_panel(w=740, h=610):
     mx, my = 884, 1316.5
     o.append(f'<g transform="translate({mx},{my})"><circle r="6.2" fill="#EFE6D2" stroke="{PRU}" stroke-width="1.2"/>'
              f'<path d="M-3.4,-3 L-3.4,3 M3.4,-3 L3.4,3 M-3.4,-1 L0,1.2 L3.4,-1" fill="none" stroke="{PRU}" stroke-width="1.1"/></g>')
-    o.append(f'<g transform="translate({mx+5},{my+5})"><rect width="50" height="13" fill="{PRU}"/><text x="25" y="9.2" font-size="7.2" fill="#EFE6D2" text-anchor="middle" font-weight="700">Canal · 2 days</text></g>')
+    o.append(f'<g transform="translate({mx-27},{my-21})"><rect width="50" height="13" fill="{PRU}"/><text x="25" y="9.2" font-size="7.2" fill="#EFE6D2" text-anchor="middle" font-weight="700">Canal · 2 days</text></g>')
     # arrow head at destination
     o.append(f'<path d="M{MAN[0]-8},{MAN[1]-3.4} L{MAN[0]-3},{MAN[1]+0.2} L{MAN[0]-8.2},{MAN[1]+3.6}" fill="none" stroke="{PRU}" stroke-width="1.6" stroke-linejoin="round"/>')
     # origin / destination markers
@@ -80,11 +78,20 @@ def map_panel(w=740, h=610):
         tx, y = (x - 6, y + 21) if dx < 0 else (x + 11, y)
         o.append(f'<text x="{tx}" y="{y-1}" font-size="9.2" font-weight="700" fill="{INK}" text-anchor="{anchor}">{lab}</text>'
                  f'<text x="{tx}" y="{y+6.4}" font-size="5" letter-spacing=".6" fill="{SOFT}" text-anchor="{anchor}" font-family="Franklin">{sub}</text>')
+    # the house's own works: gilt plates under its towns
+    for (x, y), lines in ((LIV, ["Your works", "6,400 yd cloth a month"]), (MAN, ["Your works", "1,200 lb yarn a month", "use 4,800 lb cotton"])):
+        bx, by = (x - 6, y + 27) if x < 880 else (x + 11, y - 38)
+        hh = 4 + 6.2 * len(lines)
+        o.append(f'<rect x="{bx}" y="{by}" width="58" height="{hh}" fill="#F6EBCB" stroke="{GILT}" stroke-width="1"/><rect x="{bx}" y="{by}" width="2.4" height="{hh}" fill="{GILT}"/>')
+        for i, t in enumerate(lines):
+            st = 'font-family="Franklin" font-size="4.2" letter-spacing=".5" fill="#8A6A22"' if i == 0 else f'font-size="5.4" fill="{INK}" font-weight="700"'
+            o.append(f'<text x="{bx+5}" y="{by+5.6+6.2*i}" {st}>{t.upper() if i == 0 else t}</text>')
     o.append("</svg>")
     return "".join(o)
 
 ROWS = [  # good, icon, buy there, sell here, carriage, stock/capacity, pick?
-    ("Raw cotton", "raw_cotton", "lb", 0.290, 0.372, 0.014, 0.72, True),
+    ("Raw cotton", "raw_cotton", "lb", 0.290, 0.372, 0.014, 0.58, True),
+    ("Cotton cloth", "cotton_cloth", "yd", 0.118, 0.124, 0.003, 0.80, False),
     ("Sugar", "sugar", "cwt", 2.10, 2.46, 0.14, 0.40, False),
     ("Timber", "timber", "load", 3.40, 3.82, 0.29, 0.55, False),
     ("Salt", "salt", "bushel", 0.090, 0.112, 0.012, 0.90, False),
@@ -92,18 +99,21 @@ ROWS = [  # good, icon, buy there, sell here, carriage, stock/capacity, pick?
     ("Tobacco", "tobacco", "lb", 0.122, 0.124, 0.004, 0.30, False),
     ("Wool", "wool", "lb", 0.081, 0.078, 0.004, 0.25, False),
 ]
-LOAD = {"Raw cotton": 6000, "Sugar": 60, "Timber": 40, "Salt": 900, "Tea": 2000, "Tobacco": 3000, "Wool": 3000}
+LOAD = {"Raw cotton": 4800, "Cotton cloth": 6400, "Sugar": 60, "Timber": 40, "Salt": 900, "Tea": 2000, "Tobacco": 3000, "Wool": 3000}
 
 def money(x, d=2):
     return f"£{x:,.{d}f}"
 
+OWN = {"Cotton cloth": "you make 6,400 yd a month here", "Raw cotton": "your mill here uses 4,800 lb a month"}
+
 def table():
     rows = []
-    for name, icon, unit, buy, sell, carr, cap, pick in sorted(ROWS, key=lambda r: -(r[4] - r[3] - r[5]) * LOAD[r[0]]):
-        deliv = buy + carr; marg = sell - deliv; trip = marg * LOAD[name]; month = trip * 6
+    for name, icon, unit, buy, sell, carr, cap, pick in sorted(ROWS, key=lambda r: (r[0] not in OWN, -(r[4] - r[3] - r[5]) * LOAD[r[0]])):
+        deliv = buy + carr; marg = sell - deliv; month = marg * LOAD[name]
         cls = "pick" if pick else ("lossrow" if marg <= 0 else "")
         sign = "pos" if marg > 0 else "neg"
-        rows.append(f'<tr class="{cls}"><td><span class="gd"><img src="../goods/png/64/{icon}.png">{name}<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ {unit}</span></span></td>'
+        rows.append(f'<tr class="{cls}"><td><span class="gd"><img src="../goods/png/64/{icon}.png">{name}<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ {unit}</span></span>'
+                    + (f'<div class="own">{OWN[name]}</div>' if name in OWN else '') + '</td>'
                     f'<td>{money(buy, 3)}</td><td>{money(sell, 3)}</td><td>{money(carr, 3)}</td><td>{money(deliv, 3)}</td>'
                     f'<td class="{sign}">{"+" if marg > 0 else "−"}{money(abs(marg), 3)}</td>'
                     f'<td class="{sign}" style="font-size:22px">{"+" if month > 0 else "−"}{money(abs(month), 0)}</td>'
@@ -120,18 +130,17 @@ steps = ('<div style="display:flex;gap:26px;align-items:center;margin:2px 0 12px
 
 modes = ('<div style="display:flex;gap:12px;margin-top:12px;align-items:center"><span class="lbl" style="margin:0">Way</span>'
          '<span class="chip" style="border:2px solid #2F4F6F;height:32px;font-size:15px">Canal · 2 days · £0.014/lb</span>'
-         '<span class="chip lk dash" style="height:32px;font-size:15px">Road · 1 day · £0.031/lb</span>'
          '</div><div class="ital" style="font-size:17px;margin-top:8px">Click a town for the origin, then the destination. Ports abroad show where you keep an <span class="term">agency</span>.</div>')
 
-hover = ('<div class="hov" style="left:1290px;top:648px"><div style="position:absolute;left:150px;top:-26px;height:24px;border-left:1.5px solid #2B2420"></div><h4>Delivered cost</h4>What a pound of cotton costs you on the Manchester quay: '
+hover = ('<div class="hov" style="left:1420px;top:560px"><h4>Delivered cost</h4>What a pound of cotton costs you on the Manchester quay: '
          'the Liverpool price <b>£0.290</b> plus canal carriage and tolls <b>£0.014</b>. Sell above <b>£0.304</b> and the trip pays.</div>')
 
 foot = f"""<div class="foot">
- <div><span class="lbl">Load a trip</span><div class="qty"><span>−</span><b>6,000 lb</b><span>+</span></div><div class="ital" style="font-size:15px;margin-top:4px">one flat · 72% of Liverpool stock</div></div>
+ <div><span class="lbl">Load each month</span><div class="qty"><span>−</span><b>4,800 lb</b><span>+</span></div><div style="font:500 13px Franklin;letter-spacing:.06em;text-transform:uppercase;color:#7A5A1A;margin-top:5px">= your mill's use</div></div>
  <div><span class="lbl">Orders</span><span class="tog on"><i></i>Buy there</span><span class="tog on"><i></i>Sell here</span><span class="tog"><i></i><span class="term">Insure</span></span></div>
- <div><span class="lbl">Risk</span><div style="font:700 26px Caslon">1% <span class="ital" style="font:italic 16px Caslon;color:#5A4E44">loss a trip</span></div></div>
- <div><span class="lbl">News</span><div style="font:700 22px Caslon;color:#8E5A1A">prices 2 days old</div><div class="ital" style="font-size:15px">Manchester price by the canal packet</div></div>
- <div style="margin-left:auto;text-align:right"><div class="bigp">+£408 <small>a trip</small></div><div class="ital" style="font-size:16px;color:#5A4E44">≈ +£2,450 a month at 6 trips</div></div>
+ <div><span class="lbl">Risk</span><div style="font:700 26px Caslon;white-space:nowrap">1% <span class="ital" style="font:italic 16px Caslon;color:#5A4E44">loss</span></div></div>
+ <div><span class="lbl">News</span><div style="font:700 22px Caslon;color:#8E5A1A">prices 2 days old</div><div class="ital" style="font-size:15px">by the canal packet</div></div>
+ <div style="margin-left:auto;text-align:right"><div class="bigp">+£326 <small>a month</small></div><div class="ital" style="font-size:16px;color:#5A4E44">one load · 58% of stock there</div></div>
  <div class="cta">Create route ›</div>
 </div>"""
 
@@ -142,7 +151,7 @@ body = f"""<div class="pg">
 <div style="display:flex;gap:30px">
  <div style="width:740px">{map_panel()}{modes}</div>
  <div style="flex:1"><div class="fh"><em>What pays on this road</em>Liverpool → Manchester · best first · click a row to pick</div>{table()}
-  <div class="ital" style="font-size:16px;margin-top:8px;color:#5A4E44">Per month assumes six trips at the load below. Greyed goods lose money on this road; they stay listed so you can see why.</div></div>
+  <div class="ital" style="font-size:16px;margin-top:8px;color:#5A4E44">Your own goods first (gilt tags). Greyed goods lose money here.</div></div>
 </div>
 {hover}{foot}
 </div>"""

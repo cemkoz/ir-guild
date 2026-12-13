@@ -28,8 +28,8 @@ public class AiBorrowingTests
     public void A_house_short_of_cash_raises_it_through_its_preferred_contracts_within_its_leverage()
     {
         // Path-dependent: at some dates every works is already mortgaged, there are no in-laws and the bank's bill line
-        // is full, so nothing can be raised. Year 11 of seed 42 (with household drawings) has an unmortgaged source.
-        var (sim, f, spec) = Grown("ai_corvell", "normal", years: 11);
+        // is full, so nothing can be raised. Year 8 of seed 42 (with paced selling, ADR-027) has an unmortgaged source.
+        var (sim, f, spec) = Grown("ai_corvell", "normal", years: 8);
         var s = sim.State;
         Assert.False(f.Bankrupt);
         f.Cash = 0;
@@ -63,6 +63,10 @@ public class AiBorrowingTests
             var (sim, f, spec) = Grown("ai_halden", id, years: 20);
             if (f.Bankrupt) continue;
             var s = sim.State;
+            // Appetite, not history: a house may already be borrowed or overdrawn up to its target by now (ADR-027 changed the
+            // paths), so start both from a clean balance sheet.
+            s.Credit.Loans.RemoveAll(l => l.Firm == f.Index && l.Kind != LoanKind.Overdraft);
+            f.Cash = 0;
             s.Credit.PanicMonthsLeft = 3;
             s.Credit.PanicSeverity = Fixed.FromDecimal(0.3m);
             var diff = Diff(sim, id);

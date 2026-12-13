@@ -9,10 +9,18 @@ import city_lib
 from city_lib import SIZE
 ROOT = os.path.join(HERE, '..', '..', '..', 'client', 'assets', 'city')
 MAP = {'waterside': 'riverside', 'canal': 'wharf', 'street': 'town', 'edge': 'field'}
+GROWTH = json.load(open(os.path.join(HERE, 'growth_plots.json'))) if os.path.exists(os.path.join(HERE, 'growth_plots.json')) else {}
+
+def spec_of(name):
+    """The town spec plus its growth plots (ADR-026, placed by growth_plots.py), so every edition keeps their ground clear."""
+    spec = importlib.import_module(name).SPEC
+    have = {p['id'] for p in spec['plots']}
+    spec['plots'] = spec['plots'] + [dict(g) for g in GROWTH.get(name, []) if g['id'] not in have]
+    return spec
 def editions(name):
     """Era editions beside plan.svg (the 1770 edition): plan_<era>.svg, plus plan_<era>_rail.svg when the spec has a
     railway open by that era. The client picks the newest edition <= the game year (rail only with a sim rail link)."""
-    spec = importlib.import_module(name).SPEC
+    spec = spec_of(name)
     d = os.path.join(ROOT, name)
     for era in city_lib.EDITIONS[1:]:
         for rail in (False, True):
@@ -29,7 +37,7 @@ if args and args[0] == '--eras':
     for name in args[1:]: editions(name)
     sys.exit(0)
 for name in (args or ['liverpool', 'sheffield', 'london']):
-    m = importlib.import_module(name); spec = m.SPEC
+    m = importlib.import_module(name); spec = spec_of(name)
     svg, geo, nb, nf = city_lib.build(spec)
     d = os.path.join(ROOT, name); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'plan.svg'), 'w').write(svg)
@@ -44,7 +52,9 @@ for name in (args or ['liverpool', 'sheffield', 'london']):
         fs = (w/64*0.95) if (p['building'] or '').startswith('filler') else sc
         r = dict(id=p['id'], kind=p['kind'], polygon=poly, anchor=[cx, cy + h/2 - 6], size=p['size'], terrain=p['terrain'],
                  initial_state=p['initial_state'], building=p['building'], draw_scale=round(fs,3), notes=p['notes'])
-        if old:
+        if p.get('sim_id'):   # growth plot: id fixed by data/game/towns.json, not counted in sim_plot_counts
+            r['sim_id'] = p['sim_id']; r['sim_kind'] = p['sim_id'].rsplit('-', 1)[0]
+        elif old:
             r['sim_id'] = old.get(p['id'], {}).get('sim_id'); r['sim_kind'] = old.get(p['id'], {}).get('sim_kind')
         elif p['kind'] == 'fixture' or p['initial_state'] == 'unavailable':
             r['sim_id'] = None; r['sim_kind'] = None

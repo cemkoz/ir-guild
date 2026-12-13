@@ -146,7 +146,7 @@ public partial class Main
         pin.ToggleMode = true;
         pin.SetPressedNoSignal(_pinnedGood == sel.Id);
         var acts = Ui.Row(
-            Ui.Button("Plan a shipment", () => { CloseOverlay(); ShowCardTabs(); _tabs.CurrentTab = 1; OpenRouteDialog(); }, "Open the route planner"),
+            Ui.Button("Plan a shipment", () => { OpenRoutePlanner(null, null, sel.Id); }, "Open the route planner with this good"),
             pin,
             Ui.Button("In the Compendium", () => Compendium.Open(this, "goods:" + sel.Id), "The good's history and uses"));
         right.body.AddChild(acts);

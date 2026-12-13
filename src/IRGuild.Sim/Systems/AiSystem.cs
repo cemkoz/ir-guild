@@ -173,8 +173,8 @@ internal static class AiSystem
 
     /// <summary>
     /// Stock a house holds in a town beyond two months of what its own works there use and its own routes carry out of it
-    /// (output left behind by a closed route or works, cargo for a works since sold) is sold locally, no lower than the
-    /// auto-sell floor. Stock ties up money (ADR-025's carry charge) and a house does not hoard it.
+    /// (output piling up past a route's volume) goes on offer there, paced (ADR-027), no lower than the auto-sell floor. Stock
+    /// that nothing of the house's uses or ships is Logistics.ClearDeadStock's. Stock ties up money (ADR-025's carry charge).
     /// </summary>
     private static void ClearSurplusStock(GameData data, WorldState s, Firm f)
     {
@@ -194,9 +194,10 @@ internal static class AiSystem
                 }
                 foreach (var r in s.Routes)
                     if (r.Firm == f.Index && r.From == c && r.Good == g) need = Math2.SatAdd(need, r.QuantityPerMonth);
+                // Stock nothing of the house's uses or ships is Logistics.ClearDeadStock's (ADR-027); this is the surplus over a need.
                 long surplus = have - 2 * need;
-                if (surplus <= 0) continue;
-                Markets.Sell(data, s, f, c, g, Markets.SellableWithin(data, s, c, g, surplus, Markets.AutoSellFloor));
+                if (need == 0 || surplus <= 0) continue;
+                Trade.Logistics.Offer(data, s, f, c, g, surplus, Markets.AutoSellFloor.MulRound(s.PriceFarthings[s.Ix(c, g)]));
             }
     }
 

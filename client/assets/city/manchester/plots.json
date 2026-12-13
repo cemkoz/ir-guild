@@ -204,8 +204,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Irwell, north of the Irk; fall for a wheel.",
-   "sim_kind": "riverside",
-   "sim_id": "riverside-1"
+   "sim_id": "riverside-1",
+   "sim_kind": "riverside"
   },
   {
    "id": "irwell_east_2",
@@ -238,8 +238,8 @@
    "building": null,
    "draw_scale": 1.4,
    "notes": "Irwell, below Bridge Street; good head of water.",
-   "sim_kind": "riverside",
-   "sim_id": "riverside-2"
+   "sim_id": "riverside-2",
+   "sim_kind": "riverside"
   },
   {
    "id": "irwell_east_3",
@@ -272,8 +272,8 @@
    "building": "water_mill",
    "draw_scale": 1.125,
    "notes": "Old corn mill on the Irwell.",
-   "sim_kind": "riverside",
-   "sim_id": "riverside-3"
+   "sim_id": "riverside-3",
+   "sim_kind": "riverside"
   },
   {
    "id": "irwell_east_4",
@@ -306,8 +306,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Irwell near Castlefield.",
-   "sim_kind": "riverside",
-   "sim_id": "riverside-4"
+   "sim_id": "riverside-4",
+   "sim_kind": "riverside"
   },
   {
    "id": "irwell_west_1",
@@ -340,8 +340,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Salford bank, meadows behind.",
-   "sim_kind": "riverside",
-   "sim_id": "riverside-5"
+   "sim_id": "riverside-5",
+   "sim_kind": "riverside"
   },
   {
    "id": "irwell_west_2",
@@ -408,8 +408,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Irk bank; dyers and bleachers' ground.",
-   "sim_kind": "riverside",
-   "sim_id": "riverside-6"
+   "sim_id": "riverside-6",
+   "sim_kind": "riverside"
   },
   {
    "id": "irk_2",
@@ -442,8 +442,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Irk, upstream; little river, steady flow.",
-   "sim_kind": "riverside",
-   "sim_id": "riverside-7"
+   "sim_id": "riverside-7",
+   "sim_kind": "riverside"
   },
   {
    "id": "irk_3",
@@ -476,8 +476,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Irk, upper reach.",
-   "sim_kind": "riverside",
-   "sim_id": "riverside-8"
+   "sim_id": "riverside-8",
+   "sim_kind": "riverside"
   },
   {
    "id": "medlock_1",
@@ -510,8 +510,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Medlock south bank.",
-   "sim_kind": "riverside",
-   "sim_id": "riverside-9"
+   "sim_id": "riverside-9",
+   "sim_kind": "riverside"
   },
   {
    "id": "canal_1",
@@ -544,8 +544,8 @@
    "building": "warehouse",
    "draw_scale": 0.875,
    "notes": "Duke's warehouse on the basin.",
-   "sim_kind": "wharf",
-   "sim_id": "wharf-1"
+   "sim_id": "wharf-1",
+   "sim_kind": "wharf"
   },
   {
    "id": "canal_2",
@@ -578,8 +578,8 @@
    "building": null,
    "draw_scale": 0.875,
    "notes": "Quay between the basin fingers.",
-   "sim_kind": "wharf",
-   "sim_id": "wharf-2"
+   "sim_id": "wharf-2",
+   "sim_kind": "wharf"
   },
   {
    "id": "canal_3",
@@ -612,8 +612,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "South quay of the basin.",
-   "sim_kind": "wharf",
-   "sim_id": "wharf-3"
+   "sim_id": "wharf-3",
+   "sim_kind": "wharf"
   },
   {
    "id": "canal_4",
@@ -646,8 +646,8 @@
    "building": "counting_house",
    "draw_scale": 1.125,
    "notes": "Canal company office at the basin head.",
-   "sim_kind": "wharf",
-   "sim_id": "wharf-4"
+   "sim_id": "wharf-4",
+   "sim_kind": "wharf"
   },
   {
    "id": "street_1",
@@ -680,8 +680,8 @@
    "building": "counting_house",
    "draw_scale": 0.875,
    "notes": "Merchant's counting house, Market Street.",
-   "sim_kind": "town",
-   "sim_id": "town-1"
+   "sim_id": "town-1",
+   "sim_kind": "town"
   },
   {
    "id": "street_2",
@@ -714,8 +714,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Deansgate frontage.",
-   "sim_kind": "town",
-   "sim_id": "town-2"
+   "sim_id": "town-2",
+   "sim_kind": "town"
   },
   {
    "id": "street_3",
@@ -748,8 +748,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Backland off Market Street.",
-   "sim_kind": "town",
-   "sim_id": "town-3"
+   "sim_id": "town-3",
+   "sim_kind": "town"
   },
   {
    "id": "street_4",
@@ -782,8 +782,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Oldham Road frontage.",
-   "sim_kind": "town",
-   "sim_id": "town-4"
+   "sim_id": "town-4",
+   "sim_kind": "town"
   },
   {
    "id": "street_5",
@@ -816,8 +816,8 @@
    "building": null,
    "draw_scale": 1.4,
    "notes": "London Road, wide plot with yard.",
-   "sim_kind": "town",
-   "sim_id": "town-5"
+   "sim_id": "town-5",
+   "sim_kind": "town"
   },
   {
    "id": "street_6",
@@ -884,8 +884,8 @@
    "building": null,
    "draw_scale": 1.4,
    "notes": "Open ground beyond Oldham Road.",
-   "sim_kind": "field",
-   "sim_id": "field-1"
+   "sim_id": "field-1",
+   "sim_kind": "field"
   },
   {
    "id": "edge_2",
@@ -918,8 +918,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Fields on London Road.",
-   "sim_kind": "field",
-   "sim_id": "field-2"
+   "sim_id": "field-2",
+   "sim_kind": "field"
   },
   {
    "id": "edge_3",
@@ -952,8 +952,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Fields west of the Bury road.",
-   "sim_kind": "field",
-   "sim_id": "field-3"
+   "sim_id": "field-3",
+   "sim_kind": "field"
   },
   {
    "id": "edge_4",
@@ -986,8 +986,8 @@
    "building": null,
    "draw_scale": 1.4,
    "notes": "South of the Medlock.",
-   "sim_kind": "pithead",
-   "sim_id": "pithead-1"
+   "sim_id": "pithead-1",
+   "sim_kind": "pithead"
   },
   {
    "id": "edge_5",
@@ -1020,8 +1020,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Chester road, beyond the Medlock.",
-   "sim_kind": "pithead",
-   "sim_id": "pithead-2"
+   "sim_id": "pithead-2",
+   "sim_kind": "pithead"
   },
   {
    "id": "edge_6",
@@ -1056,6 +1056,278 @@
    "notes": "Salford glebe land.",
    "sim_id": null,
    "sim_kind": null
+  },
+  {
+   "id": "growth_riverside-10",
+   "kind": "plot",
+   "polygon": [
+    [
+     352.0,
+     378.0
+    ],
+    [
+     496.0,
+     378.0
+    ],
+    [
+     496.0,
+     438.0
+    ],
+    [
+     352.0,
+     438.0
+    ]
+   ],
+   "anchor": [
+    424,
+    432.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 46,500 people).",
+   "sim_id": "riverside-10",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "growth_town-6",
+   "kind": "plot",
+   "polygon": [
+    [
+     1536.0,
+     1162.0
+    ],
+    [
+     1680.0,
+     1162.0
+    ],
+    [
+     1680.0,
+     1222.0
+    ],
+    [
+     1536.0,
+     1222.0
+    ]
+   ],
+   "anchor": [
+    1608,
+    1216.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 90,700 people).",
+   "sim_id": "town-6",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_wharf-5",
+   "kind": "plot",
+   "polygon": [
+    [
+     1232.0,
+     202.0
+    ],
+    [
+     1376.0,
+     202.0
+    ],
+    [
+     1376.0,
+     262.0
+    ],
+    [
+     1232.0,
+     262.0
+    ]
+   ],
+   "anchor": [
+    1304,
+    256.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 132,400 people).",
+   "sim_id": "wharf-5",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "growth_riverside-11",
+   "kind": "plot",
+   "polygon": [
+    [
+     176.0,
+     234.0
+    ],
+    [
+     320.0,
+     234.0
+    ],
+    [
+     320.0,
+     294.0
+    ],
+    [
+     176.0,
+     294.0
+    ]
+   ],
+   "anchor": [
+    248,
+    288.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 228,800 people).",
+   "sim_id": "riverside-11",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "growth_town-7",
+   "kind": "plot",
+   "polygon": [
+    [
+     1248.0,
+     1354.0
+    ],
+    [
+     1392.0,
+     1354.0
+    ],
+    [
+     1392.0,
+     1414.0
+    ],
+    [
+     1248.0,
+     1414.0
+    ]
+   ],
+   "anchor": [
+    1320,
+    1408.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 340,800 people).",
+   "sim_id": "town-7",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_field-4",
+   "kind": "plot",
+   "polygon": [
+    [
+     414.0,
+     262.0
+    ],
+    [
+     594.0,
+     262.0
+    ],
+    [
+     594.0,
+     330.0
+    ],
+    [
+     414.0,
+     330.0
+    ]
+   ],
+   "anchor": [
+    504,
+    324.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Opens as the town grows (about 497,300 people).",
+   "sim_id": "field-4",
+   "sim_kind": "field"
+  },
+  {
+   "id": "growth_town-8",
+   "kind": "plot",
+   "polygon": [
+    [
+     1904.0,
+     714.0
+    ],
+    [
+     2048.0,
+     714.0
+    ],
+    [
+     2048.0,
+     774.0
+    ],
+    [
+     1904.0,
+     774.0
+    ]
+   ],
+   "anchor": [
+    1976,
+    768.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 619,600 people).",
+   "sim_id": "town-8",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_wharf-6",
+   "kind": "plot",
+   "polygon": [
+    [
+     1600.0,
+     202.0
+    ],
+    [
+     1744.0,
+     202.0
+    ],
+    [
+     1744.0,
+     262.0
+    ],
+    [
+     1600.0,
+     262.0
+    ]
+   ],
+   "anchor": [
+    1672,
+    256.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 765,000 people).",
+   "sim_id": "wharf-6",
+   "sim_kind": "wharf"
   }
  ],
  "props": [

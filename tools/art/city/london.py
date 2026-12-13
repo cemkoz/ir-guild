@@ -28,7 +28,8 @@ SPEC = dict(
     ([(1600,880),(1620,1100),(1640,1290)], 14),
   ],
   places=[ [(1330,740),(1440,740),(1440,830),(1330,830)] ],                                         # Leadenhall market place
-  keepouts=[cath_keep, fort_keep],
+  keepouts=[[(1815,980),(2190,980),(2190,1256),(1815,1256)],   # the Tower and its moat
+    cath_keep, fort_keep],
   town=[(1100,900,900,520),(1700,700,500,300),(300,1050,330,220)],
   compass=(2250,1478,60), scalebar=(1830,1500),
   ground_extras=[],
@@ -39,6 +40,10 @@ SPEC = dict(
          dict(asset="filler/cart", x=1180, y=1285, s=1.0), dict(asset="filler/cart", x=1750, y=1288, s=1.0), dict(asset="filler/lamp", x=1330, y=738, s=1.0),
          dict(asset="filler/tree", x=2200, y=700, s=1.2), dict(asset="filler/tree", x=1300, y=250, s=1.2)],
   park=dict(name="Victoria Park", **{"from": 1845}, poly=[(90,660),(330,650),(340,770),(100,785)]),
+  # London Dock (1805), dug behind the river front and let into the Thames by a cut: stylised, not surveyed.
+  # Its quays take the later growth wharfs (ADR-026).
+  docks=[dict(name="London Dock", **{"from": 1805}, poly=[(1480,1150),(1640,1150),(1640,1262),(1480,1262)],
+              cut=[(1620,1255),(1680,1320),(1680,1380)], cut_w=30)],
   rails=[
     dict(name="Euston", **{"from": 1837}, path=[(1272,40),(1272,250)],
          station=[(1215,180),(1330,180),(1330,320),(1215,320)]),

@@ -1192,6 +1192,278 @@
    "notes": "Market-garden fields.",
    "sim_id": "field-4",
    "sim_kind": "field"
+  },
+  {
+   "id": "growth_town-13",
+   "kind": "plot",
+   "polygon": [
+    [
+     1632.0,
+     346.0
+    ],
+    [
+     1776.0,
+     346.0
+    ],
+    [
+     1776.0,
+     406.0
+    ],
+    [
+     1632.0,
+     406.0
+    ]
+   ],
+   "anchor": [
+    1704,
+    400.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 803,500 people).",
+   "sim_id": "town-13",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_wharf-7",
+   "kind": "plot",
+   "polygon": [
+    [
+     1968.0,
+     1370.0
+    ],
+    [
+     2112.0,
+     1370.0
+    ],
+    [
+     2112.0,
+     1430.0
+    ],
+    [
+     1968.0,
+     1430.0
+    ]
+   ],
+   "anchor": [
+    2040,
+    1424.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 860,900 people).",
+   "sim_id": "wharf-7",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "growth_town-14",
+   "kind": "plot",
+   "polygon": [
+    [
+     2128.0,
+     522.0
+    ],
+    [
+     2272.0,
+     522.0
+    ],
+    [
+     2272.0,
+     582.0
+    ],
+    [
+     2128.0,
+     582.0
+    ]
+   ],
+   "anchor": [
+    2200,
+    576.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 1,091,000 people).",
+   "sim_id": "town-14",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_riverside-7",
+   "kind": "plot",
+   "polygon": [
+    [
+     2144.0,
+     1354.0
+    ],
+    [
+     2288.0,
+     1354.0
+    ],
+    [
+     2288.0,
+     1414.0
+    ],
+    [
+     2144.0,
+     1414.0
+    ]
+   ],
+   "anchor": [
+    2216,
+    1408.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 1,447,100 people).",
+   "sim_id": "riverside-7",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "growth_wharf-8",
+   "kind": "plot",
+   "polygon": [
+    [
+     1328.0,
+     1162.0
+    ],
+    [
+     1472.0,
+     1162.0
+    ],
+    [
+     1472.0,
+     1222.0
+    ],
+    [
+     1328.0,
+     1222.0
+    ]
+   ],
+   "anchor": [
+    1400,
+    1216.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 2,104,800 people).",
+   "sim_id": "wharf-8",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "growth_town-15",
+   "kind": "plot",
+   "polygon": [
+    [
+     672.0,
+     330.0
+    ],
+    [
+     816.0,
+     330.0
+    ],
+    [
+     816.0,
+     390.0
+    ],
+    [
+     672.0,
+     390.0
+    ]
+   ],
+   "anchor": [
+    744,
+    384.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 2,760,400 people).",
+   "sim_id": "town-15",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_field-5",
+   "kind": "plot",
+   "polygon": [
+    [
+     430.0,
+     390.0
+    ],
+    [
+     610.0,
+     390.0
+    ],
+    [
+     610.0,
+     458.0
+    ],
+    [
+     430.0,
+     458.0
+    ]
+   ],
+   "anchor": [
+    520,
+    452.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Opens as the town grows (about 3,478,000 people).",
+   "sim_id": "field-5",
+   "sim_kind": "field"
+  },
+  {
+   "id": "growth_wharf-9",
+   "kind": "plot",
+   "polygon": [
+    [
+     1648.0,
+     1194.0
+    ],
+    [
+     1792.0,
+     1194.0
+    ],
+    [
+     1792.0,
+     1254.0
+    ],
+    [
+     1648.0,
+     1254.0
+    ]
+   ],
+   "anchor": [
+    1720,
+    1248.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 4,186,400 people).",
+   "sim_id": "wharf-9",
+   "sim_kind": "wharf"
   }
  ],
  "props": [

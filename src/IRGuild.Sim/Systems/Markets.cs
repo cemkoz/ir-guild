@@ -128,17 +128,39 @@ internal static class Markets
         return (e.MarketFeeShare / factor).MulRound(amount);
     }
 
+    /// <summary>
+    /// The stock the price reads (ADR-027): dealers' stock plus κ × all firms' goods on offer there, since buyers know a glut
+    /// is waiting. Equal to the stock when nothing is on offer (and always under the pre-ADR-027 rules, κ = 0).
+    /// </summary>
+    public static long Seen(GameData data, WorldState s, int ix)
+    {
+        var k = data.Economy.OfferPriceWeight;
+        if (k <= Fixed.Zero) return s.Stock[ix];
+        long offered = s.OnOfferTotal(ix);
+        return offered == 0 ? s.Stock[ix] : Math2.SatAdd(s.Stock[ix], k.MulRound(offered));
+    }
+
+    /// <summary>Bid for one unit at the stock the price reads: what a fill of goods on offer earns a unit (ADR-027).</summary>
+    public static long UnitBid(GameData data, WorldState s, int city, int good)
+    {
+        long p = PriceAt(data, s, city, good, Seen(data, s, s.Ix(city, good)));
+        return Math2.MaxLong(0, p - Wedge(data, s, city, good).MulRound(p));
+    }
+
+    /// <summary>The market-fee part of a fill's revenue.</summary>
+    internal static long WedgeFee(GameData d, WorldState s, int c, int g, long revenue) => FeeIn(d, s, c, g, revenue, purchase: false);
+
     /// <summary>Total cost of buying qty now: ∫ p dS over the stock removed, plus half the bid-ask spread.</summary>
     public static long BuyCost(GameData data, WorldState s, int city, int good, long qty)
     {
-        long stock = s.Stock[s.Ix(city, good)];
+        long stock = Seen(data, s, s.Ix(city, good));
         return Ask(data, s, city, good, stock) - Ask(data, s, city, good, stock - qty);
     }
 
     /// <summary>Total revenue from selling qty now: ∫ p dS over the stock added.</summary>
     public static long SaleRevenue(GameData data, WorldState s, int city, int good, long qty)
     {
-        long stock = s.Stock[s.Ix(city, good)];
+        long stock = Seen(data, s, s.Ix(city, good));
         return Bid(data, s, city, good, stock + qty) - Bid(data, s, city, good, stock);
     }
 
@@ -158,6 +180,7 @@ internal static class Markets
         }
         if (qty <= 0) return (0, 0);
         s.Stock[ix] -= qty;
+        s.Offtake[ix] = Math2.SatAdd(s.Offtake[ix], qty);
         f.Inventory[ix] += qty;
         f.Cash -= cost;
         f.PurchasesThisMonth += cost;
@@ -188,7 +211,7 @@ internal static class Markets
     public static long SellableWithin(GameData data, WorldState s, int city, int good, long maxQty, Fixed minFraction)
     {
         if (maxQty <= 0 || !data.Cities[city].HasMarket[good]) return 0;
-        long stock = s.Stock[s.Ix(city, good)];
+        long stock = Seen(data, s, s.Ix(city, good));
         long floor = minFraction.MulRound(PriceAt(data, s, city, good, stock));
         if (PriceAt(data, s, city, good, stock + maxQty) >= floor) return maxQty;
         long lo = 0, hi = maxQty; // invariant: lo ok, hi not ok
@@ -204,8 +227,8 @@ internal static class Markets
     public static long BuyableWithin(GameData data, WorldState s, int city, int good, long maxQty, Fixed maxFactor)
     {
         if (maxQty <= 0 || !data.Cities[city].HasMarket[good]) return 0;
-        long stock = s.Stock[s.Ix(city, good)];
-        maxQty = Math2.MinLong(maxQty, stock);
+        maxQty = Math2.MinLong(maxQty, s.Stock[s.Ix(city, good)]);
+        long stock = Seen(data, s, s.Ix(city, good));
         long ceiling = maxFactor.MulRound(PriceAt(data, s, city, good, stock));
         if (PriceAt(data, s, city, good, stock - maxQty) <= ceiling) return maxQty;
         long lo = 0, hi = maxQty;
@@ -213,6 +236,39 @@ internal static class Markets
         {
             long mid = lo + (hi - lo) / 2;
             if (PriceAt(data, s, city, good, stock - mid) <= ceiling) lo = mid; else hi = mid;
+        }
+        return lo;
+    }
+
+    /// <summary>Largest q ≤ maxQty whose sale keeps the price at or above <paramref name="minPrice"/> (farthings a unit).</summary>
+    public static long SellableAbove(GameData data, WorldState s, int city, int good, long maxQty, long minPrice)
+    {
+        if (maxQty <= 0 || !data.Cities[city].HasMarket[good]) return 0;
+        long stock = Seen(data, s, s.Ix(city, good));
+        if (PriceAt(data, s, city, good, stock + maxQty) >= minPrice) return maxQty;
+        if (PriceAt(data, s, city, good, stock) < minPrice) return 0;
+        long lo = 0, hi = maxQty;
+        while (hi - lo > 1)
+        {
+            long mid = lo + (hi - lo) / 2;
+            if (PriceAt(data, s, city, good, stock + mid) >= minPrice) lo = mid; else hi = mid;
+        }
+        return lo;
+    }
+
+    /// <summary>Largest q ≤ maxQty whose purchase keeps the price at or below <paramref name="maxPrice"/> (farthings a unit).</summary>
+    public static long BuyableBelow(GameData data, WorldState s, int city, int good, long maxQty, long maxPrice)
+    {
+        if (maxQty <= 0 || !data.Cities[city].HasMarket[good]) return 0;
+        maxQty = Math2.MinLong(maxQty, s.Stock[s.Ix(city, good)]);
+        long stock = Seen(data, s, s.Ix(city, good));
+        if (PriceAt(data, s, city, good, stock - maxQty) <= maxPrice) return maxQty;
+        if (PriceAt(data, s, city, good, stock) > maxPrice) return 0;
+        long lo = 0, hi = maxQty;
+        while (hi - lo > 1)
+        {
+            long mid = lo + (hi - lo) / 2;
+            if (PriceAt(data, s, city, good, stock - mid) <= maxPrice) lo = mid; else hi = mid;
         }
         return lo;
     }

@@ -30,6 +30,11 @@ All are data-gated. With the new keys at their defaults the state hash is unchan
    works or route stranded its stock for decades: soda and machinery worth £20–60k sat in one house's warehouses while still being
    counted as net worth. Under the carry charge that stock bled the house, and AI-house survival fell from 50 to 37 of 64
    house-runs. With the fix it is 54/64, and the leading house's share falls from 60% to 52%.
+   With ADR-027 (paced selling) it offers the surplus through `Logistics.Offer`; stock nothing of the house's uses is
+   `Logistics.ClearDeadStock`'s. The carry charge covers goods on offer, and the per-market spread feeds `UnitBid`/`WedgeFee`.
+   A works selling locally pauses while more than two months of its output waits on offer unsold. Otherwise Manchester mills
+   piled up 90k units of yarn on offer, and survival was 41/64; with the pause it is 47/64. Most deaths are the two trading
+   houses, which die about as often with the carry charge off.
 6. **Capital refits** with sources in buildings.json and build_methods.py: iron forge £2,500 → £5,000, blast furnace
    £1,500 → £2,400, puddling k 0.57 → 0.8 (and farm £600 → £1,560, PR 151).
 
