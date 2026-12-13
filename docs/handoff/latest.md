@@ -19,9 +19,15 @@
   rationing. Panics from sourced shock windows + bank utilisation; bank failures; renewals refused; sleeping partners give notice.
 - Client: Ledger → Loans tab (`client/scripts/LedgerLoans.cs`). Accounts "Interest" is now "Finance costs" (fees, discounts, partners' shares).
 - Calibration (12 seeds × 60y): 1825 panic in 12/12 runs, ~15% of banks fail (target ~10–14%); 1793/1797/1810/1815–16 panics appear.
-  Open: AI houses never draw credit (AiSystem plans on Cash), so debt/assets ≈ 0 and panics bankrupt no one. AI-houses thread told.
+  AI houses now borrow (ADR-015 addendum, 2026-12-13), but are cash-rich after 1800, so debt/assets stays ≈0.01–0.04 until surplus cash has an outlet.
 - Also fixed a dynasty bug: a widowed head who remarried out left the family headless until next January (second Succession pass).
 - Next: AI use of bills/mortgages; Bank of England as lender of last resort (1866 vs 1825); country bank note issue; tune with Playtest.
+
+## Mineral deposits and distress sales, 2026-12-13 (ADR-021, ADR-014 amendment)
+- Each pithead plot holds one deposit (`data/game/deposits.json`); only the matching mine may use it; reserves deplete with rising cost;
+  Cleveland ironstone is proven in 1850. `PlotSnapshot.Deposit` / `Suits()`; CLI `--deposits`. Code: `Systems/Deposits.cs`.
+- A firm still beyond its line at the bankruptcy deadline sells works worst-first at 35% below sale value (`CreditSystem.DistressSale`).
+- Open: coal-mining return is ~10× target (worse with deposit rents); map icons (graphics); prospecting; background endowment depletion.
 
 ## Known issues / next
 - Balance: AI rivals compound fast (~20%/yr); late-century thin markets still spike (pig iron in Sheffield). Research proposes
@@ -78,6 +84,11 @@
 - Next: AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;
   Playtest moments: top-σ persistence, share of AI wealth in land, firm survival with and without the layer.
 
+## Engine — chemicals, electricity, rubber, motor (ADR-019, 2026-12-13)
+- `goods.fromYear` and `goods.tradable` (engine). Soda (kelp → Leblanc → Solvay), electricity (from 1882, local only), raw rubber
+  from the new port `para` (from 1840), motor cars (from 1896, steel + machinery + rubber). Data from `tools/tech/build_chains.py`.
+- Open: client `MapView.AbroadEdge["para"]`, greying of not-yet goods; petrol, magnetos and dyes not modelled; all trends placeholder.
+
 ## Engine — bar iron, steel and engineering (ADR-018, 2026-12-13)
 - Goods bar_iron, steel, machinery; works iron_forge, steelworks, engineering_works with 11 methods (finery → puddling → wet puddling;
   crucible → Bessemer → open hearth / basic; millwrights → machine tools → standard parts on steel). Generators: `tools/tech/build_chains.py`
@@ -122,3 +133,16 @@
   insurance and a 1/40-of-stock cap. Probe: `irguild-playtest houses SEEDS YEARS OUT N`; report `playtest/reports/2026-12-13-ai-houses.md`.
 - Next (same thread): difficulty setting (Easy/Normal/Hard) with Normal ≈ a competent new player; wire tech vintages
   (Technology.BestNew, retrofits) into AiSystem.Evaluate once PR 85 is on main.
+
+## AI difficulty (2026-12-13, ADR-015 addendum)
+- Easy/Normal/Hard rival skill (`scenario.aiDifficulties`), picker beside the house count on the new-game page and host lobby,
+  saves, protocol 6. Houses build only in home towns; AI uses BestNew methods, re-equips, sources inputs from other towns.
+- Report: `playtest/reports/2026-12-13-ai-difficulty.md`. Open: Halden (cotton) survives 6–12/12 hands-off; playtest to rescore
+  firm size/exit moments (`irguild-playtest sectors 8 131 D` + scorecard).
+
+## AI borrowing (2026-12-13, ADR-015 addendum)
+- `AiSystem.Headroom/Raise/ManageDebt`: houses borrow within a per-house leverage target, through the lenders' offers, with
+  difficulty-scaled caution (stress = panic or bank utilisation past threshold). Probe: `irguild-playtest houses 8 100 OUT default normal`
+  now prints house debt/assets by period and whether house failures fall in panic years.
+- Open: houses hoard cash after ~1800, so leverage stays low and panics rarely bite. Needs a surplus-cash outlet (drawings into
+  land/funds), a Cem decision; `aiLandShareOfSurplus` can't simply be raised (tuned against the peerage moment).

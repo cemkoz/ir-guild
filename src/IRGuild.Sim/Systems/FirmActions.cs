@@ -7,7 +7,7 @@ namespace IRGuild.Sim.Systems;
 /// <summary>Validated firm actions shared by player commands and the AI. Each returns false with a reason on rejection.</summary>
 internal static class FirmActions
 {
-    /// <summary>Whether the town has what the works type needs underground: a proven deposit of its mineral (ADR-019).</summary>
+    /// <summary>Whether the town has what the works type needs underground: a proven deposit of its mineral (ADR-021).</summary>
     public static bool CanBuildAt(GameData data, WorldState s, int city, BuildingType bt) =>
         bt.RequiresResource < 0 || Deposits.TownHas(data, s, city, bt.RequiresResource);
 

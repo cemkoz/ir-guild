@@ -25,6 +25,8 @@ public sealed class Simulation
     public string? StartOptionId { get; }
     /// <summary>Rival AI houses seated at the start (the first N of <see cref="Scenario.AiFirms"/>).</summary>
     public int AiHouses { get; }
+    /// <summary>Rival skill chosen at setup (an id from <see cref="Scenario.AiDifficulties"/>).</summary>
+    public string AiDifficultyId { get; } = "normal";
 
     /// <param name="startOption">Player start (e.g. "merchant", "gentry"). Null = the scenario's first option.
     /// Ignored when the data has no scenario (no firms at all).</param>
@@ -35,8 +37,10 @@ public sealed class Simulation
     /// start option's cash and buildings. Ids must be unique and not "player". Created after the player, before AI firms.</param>
     /// <param name="aiHouses">How many rival AI houses to seat, 0..<see cref="Scenario.AiFirms"/>.Length: the first N of the scenario's
     /// house list, in list order. Null = <see cref="Scenario.DefaultAiHouses"/>. Must be equal on all lockstep peers.</param>
+    /// <param name="aiDifficulty">Rival skill, an id from <see cref="Scenario.AiDifficulties"/> (e.g. "easy", "normal", "hard").
+    /// Null = <see cref="Scenario.DefaultAiDifficulty"/>. Must be equal on all lockstep peers.</param>
     public Simulation(GameData data, ulong seed, string? startOption = null, bool withPlayer = true,
-        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false, int? aiHouses = null)
+        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false, int? aiHouses = null, string? aiDifficulty = null)
     {
         Data = data;
         State = new WorldState(data, seed);
@@ -65,8 +69,12 @@ public sealed class Simulation
         AiHouses = aiHouses ?? scen.DefaultAiHouses;
         if (AiHouses < 0 || AiHouses > scen.AiFirms.Length)
             throw new ArgumentOutOfRangeException(nameof(aiHouses), $"AI houses must be 0..{scen.AiFirms.Length}, got {AiHouses}.");
+        int diff = scen.AiDifficultyIndex(aiDifficulty ?? scen.DefaultAiDifficulty);
+        if (diff < 0) throw new ArgumentException($"Unknown AI difficulty '{aiDifficulty}'.", nameof(aiDifficulty));
+        State.AiDifficulty = diff;
+        AiDifficultyId = scen.AiDifficulties[diff].Id;
         foreach (var ai in scen.AiFirms.Take(AiHouses).OrderBy(a => a.Id, StringComparer.Ordinal))
-            AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, ai.Cash);
+            AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, scen.AiDifficulties[diff].StartCashShare.MulRound(ai.Cash));
         State.Politics = Politics.PoliticsState.Create(data, seed, State.Firms.Count, interactiveDebates);
         Transport.UpdateEras(data, State, log: false);
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
@@ -74,7 +82,55 @@ public sealed class Simulation
         CreditSystem.Init(data, State);
         WageSystem.Init(data, State);
         Deposits.Init(data, State);
+        BurnIn(BurnInMonths);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
+    }
+
+    /// <summary>Months of background economy run before 1 January 1770, so the opening prices are settled ones.</summary>
+    public const int BurnInMonths = 36;
+
+    /// <summary>
+    /// Burn-in (Cem, 2026-12-13): run the background economy (hinterland output, background industry, carriers, households,
+    /// overhang, posted prices) for <paramref name="months"/> months before the game starts, with no firm acting and no annual
+    /// step, then set the clock back to day 0. Goods still on the road keep their remaining journey. Part of the start state:
+    /// deterministic, identical on every lockstep peer, and before any command, so saves and replays start after it.
+    /// </summary>
+    private void BurnIn(int months)
+    {
+        // Draw 1770's trend step, harvest shocks and population first, so the burn-in settles prices under the conditions
+        // of the opening year; Step skips this draw on day 0 (one draw per year, as before).
+        EconomySystems.Annual(Data, State);
+        for (long t = 0; t < (long)months * TicksPerMonth; t++)
+        {
+            EconomySystems.Arrivals(Data, State);
+            if (GameClock.IsWeekStart(State.Tick))
+            {
+                int week = GameClock.WeekOfMonth(State.Tick);
+                Array.Clear(State.LinkTonnesThisWeek);
+                EconomySystems.Endowments(Data, State, week);
+                EconomySystems.Industries(Data, State, week);
+                EconomySystems.Trade(Data, State, week);
+                EconomySystems.Households(Data, State, week);
+            }
+            if (GameClock.IsMonthEnd(State.Tick))
+            {
+                EconomySystems.Overhang(Data, State);
+                EconomySystems.Prices(Data, State);
+            }
+            State.Tick++;
+        }
+        long shift = State.Tick;
+        State.Tick = 0;
+        for (int i = 0; i < State.InTransit.Count; i++)
+        {
+            var sh = State.InTransit[i];
+            State.InTransit[i] = sh with { ArrivalTick = sh.ArrivalTick - shift, DepartTick = sh.DepartTick - shift };
+        }
+        Array.Clear(State.LinkTonnesThisWeek);
+        Array.Clear(State.Produced);
+        State.Events.Clear();
+        State.PriceClampHits = 0;
+        State.UnmetDemandUnits = 0;
     }
 
     private Simulation(Simulation o)
@@ -83,6 +139,7 @@ public sealed class Simulation
         State = o.State.Clone();
         StartOptionId = o.StartOptionId;
         AiHouses = o.AiHouses;
+        AiDifficultyId = o.AiDifficultyId;
         _pending.AddRange(o._pending);
         CommandLog.AddRange(o.CommandLog);
         _seq = o._seq;
@@ -147,7 +204,8 @@ public sealed class Simulation
         if (Politics.PoliticsSystem.Paused(State)) return; // Great Debate open: the game is paused (ADR-011)
         if (GameClock.IsMonthStart(t) && State.Month == 0)
         {
-            EconomySystems.Annual(Data, State);
+            if (t > 0) EconomySystems.Annual(Data, State); // 1770's trends and harvest shocks were drawn before the burn-in
+
             Tech.TechnologySystem.Annual(Data, State);
             Dynasty.DynastySystem.Annual(Data, State);
             CreditSystem.Annual(Data, State);

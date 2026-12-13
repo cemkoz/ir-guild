@@ -57,6 +57,8 @@ public sealed class WorldState
 
     internal Rng ShockRng { get; }
     internal Rng AiRng { get; }
+    /// <summary>Index into Scenario.AiDifficulties: how capable the rival houses are (ADR-015). Fixed at setup.</summary>
+    public int AiDifficulty { get; internal set; }
 
     public List<Firm> Firms { get; } = new();
     public List<Building> Buildings { get; } = new();
@@ -155,6 +157,7 @@ public sealed class WorldState
         UnmetDemandUnits = o.UnmetDemandUnits;
         ShockRng = o.ShockRng.Clone();
         AiRng = o.AiRng.Clone();
+        AiDifficulty = o.AiDifficulty;
         Firms = o.Firms.Select(f => f.Clone()).ToList();
         Buildings = o.Buildings.Select(b => b.Clone()).ToList();
         Routes = o.Routes.Select(r => r.Clone()).ToList();
@@ -181,6 +184,9 @@ public sealed class WorldState
     public int DayOfMonth => GameClock.DayOfMonth(Tick);
 
     /// <summary>Population relative to 1770, used to scale capacities in Phase 0.</summary>
+    /// <summary>Whether a good exists yet (ADR-021).</summary>
+    public bool Introduced(GameData data, int good) => Year(data) >= data.Goods[good].FromYear;
+
     public Fixed GrowthFactor(GameData data, int city) =>
         Fixed.Ratio(Population[city], data.Cities[city].Population1770);
 }

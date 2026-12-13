@@ -92,7 +92,7 @@ internal static class Markets
     }
 
     /// <summary>The market-fee part of a purchase cost or sale revenue (for the accounts; already inside the amount).</summary>
-    private static long FeeIn(Economy e, long amount, bool purchase)
+    internal static long FeeIn(Economy e, long amount, bool purchase)
     {
         if (e.MarketFeeShare <= Fixed.Zero || amount <= 0) return 0;
         Fixed factor = purchase ? Fixed.One + Wedge(e) : Fixed.One - Wedge(e);
@@ -116,7 +116,7 @@ internal static class Markets
     /// <summary>Firm buys up to qty (limited by market stock and the firm's cash). Returns (bought, cost).</summary>
     public static (long qty, long cost) Buy(GameData data, WorldState s, Firm f, int city, int good, long qty)
     {
-        if (qty <= 0 || !data.Cities[city].HasMarket[good]) return (0, 0);
+        if (qty <= 0 || !data.Cities[city].HasMarket[good] || !s.Introduced(data, good)) return (0, 0);
         int ix = s.Ix(city, good);
         qty = Math2.MinLong(qty, s.Stock[ix]);
         if (qty <= 0) return (0, 0);
@@ -139,7 +139,7 @@ internal static class Markets
     /// <summary>Firm sells up to qty from its warehouse in this city. Returns (sold, revenue).</summary>
     public static (long qty, long revenue) Sell(GameData data, WorldState s, Firm f, int city, int good, long qty)
     {
-        if (qty <= 0 || !data.Cities[city].HasMarket[good]) return (0, 0);
+        if (qty <= 0 || !data.Cities[city].HasMarket[good] || !s.Introduced(data, good)) return (0, 0);
         int ix = s.Ix(city, good);
         qty = Math2.MinLong(qty, f.Inventory[ix]);
         if (qty <= 0) return (0, 0);

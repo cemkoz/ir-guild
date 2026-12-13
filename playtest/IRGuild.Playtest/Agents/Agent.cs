@@ -62,7 +62,11 @@ public static class Housekeeping
             }
             return;
         }
-        // 3. Sell stranded stock: goods no own works or in-house route will use, or input stock above 3 months' need.
+        // 3. Between reviews, drop trading routes that lose money at the margin of the firm's other routes
+        //    (a glutted origin or destination can turn a route into a monthly bleed long before the next review).
+        foreach (var r in x.MyRoutes.Where(r => r.BuyAtOrigin && r.SellAtDestination).OrderBy(r => r.Id).ToList())
+            if (CandidateGenerator.RouteMargin(x, r) < 0) x.Issue(new DeleteRouteCommand(x.Tick, x.FirmId, r.Id));
+        // 4. Sell stranded stock: goods no own works or in-house route will use, or input stock above 3 months' need.
         foreach (var inv in x.Firm.Inventory)
         {
             int c = d.CityIndex(inv.City), g = d.GoodIndex(inv.Good);

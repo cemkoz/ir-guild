@@ -15,27 +15,6 @@ namespace IRGuild.Client;
 /// </summary>
 public partial class Main
 {
-    // Monthly profit per works, recorded by the client as months close (the sim keeps only last month's).
-    private GameSession? _worksTrackGame;
-    private int _worksTrackMonths = -1;
-    private (int Year, int Month)? _worksTrackSince;
-    private readonly Dictionary<long, List<long>> _worksProfits = new();
-
-    private void TrackWorks()
-    {
-        var g = _game;
-        if (g is null) return;
-        if (!ReferenceEquals(g, _worksTrackGame)) { _worksTrackGame = g; _worksProfits.Clear(); _worksTrackMonths = g.MyMonths.Count; _worksTrackSince = null; return; }
-        if (g.MyMonths.Count == _worksTrackMonths) return;
-        _worksTrackMonths = g.MyMonths.Count;
-        _worksTrackSince ??= (g.Snap.Year, g.Snap.Month);
-        foreach (var b in g.Snap.Buildings.Where(b => b.Firm == g.Me))
-        {
-            if (!_worksProfits.TryGetValue(b.Id, out var list)) _worksProfits[b.Id] = list = new List<long>();
-            list.Add(b.ProfitLastMonth);
-        }
-    }
-
     public void OpenWorks(long buildingId) => OpenInfo("works", "w" + buildingId.ToString(CultureInfo.InvariantCulture));
 
     private Control InfoWorks(VBoxContainer list)
@@ -138,27 +117,26 @@ public partial class Main
             long unitsFull = Math.Max(1, main.Quantity * capacity);
             long unitsLast = main.Quantity * b.BatchesLastMonth;
             InfoSection(col, "Cost and price", $"per {Ui.PerUnit(mg)} of {mg.Name.ToLowerInvariant()}, at today's local prices, running full");
-            long inputsPerBatch = recipe.Inputs.Sum(i => i.Quantity * Local(i.Good));
-            long byproducts = recipe.Outputs.Skip(1).Sum(o => o.Quantity * Local(o.Good));
-            long PerLot(long perMonthOrBatchTotal, long units) => perMonthOrBatchTotal * lot / Math.Max(1, units);
-            long cInputs = PerLot(inputsPerBatch, main.Quantity);
-            long cWages = PerLot(wages, unitsFull);
-            long cMgr = PerLot(salary, unitsFull);
-            long cRun = PerLot(running, main.Quantity);
-            long cLic = PerLot(licence, main.Quantity);
-            long cBy = PerLot(byproducts, main.Quantity);
-            long price = Local(main.Good) * lot;
-            long cAgency = price * agency / 1000;
-            long unit = cInputs + cWages + cMgr + cRun + cLic + cAgency - cBy;
+            var eco = WorksEconomics.Unit(g, b)!;
+            long PerLot(long total, long units) => total * lot / Math.Max(1, units);
+            long unit = eco.UnitCost, price = eco.PriceHere;
             var rows = new List<(string, string, string?)>();
-            foreach (var i in recipe.Inputs)
-                rows.Add(($"{d.Goods[i.Good].Name}", $"{Ui.Money(PerLot(i.Quantity * Local(i.Good), main.Quantity))}   ({Ui.Qty(i.Quantity)} {d.Goods[i.Good].Unit} a batch at {Ui.UnitPrice(Local(i.Good), d.Goods[i.Good])})", null));
-            rows.Add(("Wages", Ui.Money(cWages), $"{Ui.Money(wages)} a month over {Ui.Qty(unitsFull)} {mg.Unit} at full capacity"));
-            if (cMgr > 0) rows.Add(("Manager's salary", Ui.Money(cMgr), null));
-            rows.Add(("Running cost", Ui.Money(cRun), null));
-            if (cLic > 0) rows.Add(("Patent licence", Ui.Money(cLic), null));
-            if (cAgency > 0) rows.Add(("Lost to agency", Ui.Money(cAgency), $"{Permille(agency)} of output goes astray at hired-managed works"));
-            if (cBy > 0) rows.Add(("Less by-products", "−" + Ui.Money(cBy), string.Join(", ", recipe.Outputs.Skip(1).Select(o => d.Goods[o.Good].Name.ToLowerInvariant()))));
+            foreach (var l in eco.Lines)
+            {
+                if (l.Kind == "input")
+                {
+                    var ig = g.Good(l.Good!);
+                    var iq = recipe.Inputs.First(x => d.Goods[x.Good].Id == l.Good);
+                    rows.Add((l.Label, $"{Ui.Money(l.PerLot)}   ({Ui.Qty(iq.Quantity)} {ig.Unit} a batch at {Ui.UnitPrice(Local(iq.Good), ig)})", null));
+                }
+                else rows.Add((l.Label, l.PerLot < 0 ? "−" + Ui.Money(-l.PerLot) : Ui.Money(l.PerLot), l.Kind switch
+                {
+                    "wages" => $"{Ui.Money(eco.WagesPerMonth)} a month over {Ui.Qty(unitsFull)} {mg.Unit} at full capacity",
+                    "agency" => $"{Permille(eco.AgencyPermille)} of output goes astray at hired-managed works",
+                    "byproduct" => string.Join(", ", recipe.Outputs.Skip(1).Select(o => d.Goods[o.Good].Name.ToLowerInvariant())),
+                    _ => null,
+                }));
+            }
             col.AddChild(InfoNumbers(rows.ToArray()));
             col.AddChild(InfoFigures(
                 ("Unit cost", Ui.Money(unit), null),
@@ -180,26 +158,23 @@ public partial class Main
 
         // ── 3. Profit over time.
         InfoSection(col, "Profit", "operating profit of this works, after wages and running costs");
-        var hist = _worksProfits.TryGetValue(b.Id, out var h) ? h : new List<long>();
-        long last12 = hist.Skip(Math.Max(0, hist.Count - 12)).Sum();
+        var hist = b.RecentProfits ?? Array.Empty<long>();
+        long last12 = hist.Sum();
         long capital = (method?.BuildCostPerLevel ?? bt.BuildCostFarthings) * (1 + (long)b.Level * (b.Level - 1) / 2);
-        long annual = hist.Count >= 12 ? last12 : b.ProfitLastMonth * 12;
-        string since = _worksTrackSince is { } s ? $"{Ui.MonthName(s.Month)[..3]} {s.Year}" : "–";
+        long annual = hist.Count >= 12 ? last12 : hist.Count > 0 ? last12 * 12 / hist.Count : b.ProfitLastMonth * 12;
         col.AddChild(InfoNumbers(
             ("Last month", Signed(b.ProfitLastMonth), null),
-            ("Trend", b.ProfitTrend == 0 ? "–" : Signed(b.ProfitTrend) + " a month", "The sim's smoothed monthly profit"),
-            (hist.Count >= 12 ? "Last 12 months" : $"Last {hist.Count} months", hist.Count == 0 ? "–" : Signed(last12), $"Recorded since {since} in this sitting"),
-            ("Recorded to date", hist.Count == 0 ? "–" : Signed(hist.Sum()) + $" over {hist.Count} months", $"Since {since}: earlier months (before loading) are not yet kept by the game"),
+            ("Trend", b.ProfitTrend == 0 ? "–" : Signed(b.ProfitTrend) + " a month", "The smoothed monthly profit"),
+            (hist.Count >= 12 ? "Last 12 months" : $"Last {hist.Count} months", hist.Count == 0 ? "–" : Signed(last12), null),
+            ("Since it was built", Signed(b.ProfitToDate), $"All operating profit since {InfoDate(b.BuiltTick)}"),
             ("Capital laid out", "≈ " + Ui.Money(capital), "Building and expansions at this method's prices"),
-            ("Return on capital", capital > 0 ? Permille(annual * 1000 / capital) + " a year" : "–", hist.Count >= 12 ? "Last 12 months' profit over capital" : "Last month's profit × 12 over capital"),
-            ("Payback", annual > 0 ? (capital / (double)annual).ToString("0.0", CultureInfo.InvariantCulture) + " years" : "not at this rate", null)));
+            ("Return on capital", capital > 0 ? Permille(annual * 1000 / capital) + " a year" : "–", hist.Count >= 12 ? "Last 12 months' profit over capital" : "Recent months' profit at a yearly rate, over capital"),
+            ("Payback", annual > 0 ? (capital / (double)annual).ToString("0.0", CultureInfo.InvariantCulture) + " years" : "not at this rate", null),
+            ("Repaid so far", capital > 0 ? Permille(Math.Max(0, b.ProfitToDate) * 1000 / capital) + " of capital" : "–", "Profit to date over capital laid out")));
         if (hist.Count > 1)
         {
-            var cum = new List<long>(hist.Count);
-            long run = 0;
-            foreach (var v in hist) cum.Add(run += v);
-            var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 160), Title = "Profit, month by month", Format = Ui.Money, FromZero = false, Window = 240 };
-            chart.Series.Add(("Monthly", UiTheme.Ink, hist));
+            var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 160), Title = "Profit, month by month (last 12)", Format = Ui.Money, FromZero = false, Window = 12 };
+            chart.Series.Add(("Monthly", UiTheme.Ink, hist.ToList()));
             col.AddChild(chart);
         }
 

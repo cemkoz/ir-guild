@@ -32,49 +32,69 @@
       "name": "Halden & Sons",
       "cash": 4800000,
       "homeCity": "manchester",
+      "leverage": 0.25,
+      "funding": ["bill", "mortgage", "kin"],
       "description": "Manchester cotton masters: spinning and weaving.",
       "focus": [
         "spinning_mill",
         "weaving_shed"
       ],
       "tradeGoods": "focus",
-      "maxRoutes": 2
+      "maxRoutes": 2,
+      "towns": [
+        "manchester"
+      ]
     },
     {
       "id": "ai_corvell",
       "name": "Corvell Iron Co.",
       "cash": 2880000,
       "homeCity": "birmingham",
-      "description": "Birmingham ironmasters: coal, ore, furnaces and hardware.",
+      "leverage": 0.3,
+      "funding": ["mortgage", "kin", "bill"],
+      "description": "Birmingham ironmasters: coal, ore, furnaces, forges, hardware and engines.",
       "focus": [
         "coal_pit",
         "iron_mine",
         "blast_furnace",
-        "hardware_workshop"
+        "hardware_workshop",
+        "iron_forge",
+        "engineering_works"
       ],
       "tradeGoods": "focus",
-      "maxRoutes": 2
+      "maxRoutes": 2,
+      "towns": [
+        "birmingham"
+      ]
     },
     {
       "id": "ai_marrick",
       "name": "Marrick Cutlers",
       "cash": 2400000,
       "homeCity": "sheffield",
-      "description": "Sheffield cutlers, with their own coal and iron.",
+      "leverage": 0.2,
+      "funding": ["kin", "mortgage", "bill"],
+      "description": "Sheffield cutlers and steelmakers, with their own coal and iron.",
       "focus": [
         "cutlery_workshop",
         "coal_pit",
         "iron_mine",
-        "blast_furnace"
+        "blast_furnace",
+        "steelworks"
       ],
       "tradeGoods": "focus",
-      "maxRoutes": 2
+      "maxRoutes": 2,
+      "towns": [
+        "sheffield"
+      ]
     },
     {
       "id": "ai_tavener",
       "name": "Tavener & Lowe",
       "cash": 2880000,
       "homeCity": "liverpool",
+      "leverage": 0.4,
+      "funding": ["bill", "partner"],
       "description": "Liverpool merchants: buy cheap in one town, sell dear in another.",
       "trader": true,
       "maxRoutes": 5,
@@ -85,19 +105,26 @@
       "name": "Ashworth Estates",
       "cash": 1440000,
       "homeCity": "newcastle",
+      "leverage": 0.3,
+      "funding": ["land", "mortgage"],
       "description": "Tyneside landed gentry: home farms and coal under their own acres. Patient money, a low hurdle.",
       "focus": [
         "farm",
         "coal_pit",
         "iron_mine"
       ],
-      "minAnnualReturn": 0.12
+      "minAnnualReturn": 0.12,
+      "towns": [
+        "newcastle"
+      ]
     },
     {
       "id": "ai_pemberton",
       "name": "Pemberton, Lacey & Co.",
       "cash": 4800000,
       "homeCity": "london",
+      "leverage": 0.5,
+      "funding": ["bill", "partner"],
       "description": "London overseas merchants: colonial and foreign ventures, every cargo insured.",
       "trader": true,
       "maxRoutes": 5,
@@ -109,18 +136,25 @@
       "name": "Garside Brothers",
       "cash": 1440000,
       "homeCity": "manchester",
+      "leverage": 0.3,
+      "funding": ["bill", "mortgage"],
       "description": "Fustian weavers who sell their own pieces in the country towns.",
       "focus": [
         "weaving_shed"
       ],
       "tradeGoods": "focus",
-      "maxRoutes": 2
+      "maxRoutes": 2,
+      "towns": [
+        "manchester"
+      ]
     },
     {
       "id": "ai_ellerby",
       "name": "Ellerby & Pollard",
       "cash": 2880000,
       "homeCity": "london",
+      "leverage": 0.25,
+      "funding": ["bill", "mortgage", "kin"],
       "description": "London projectors: they put money into whatever pays best this year."
     }
   ],
@@ -130,5 +164,56 @@
   "demolishRefundShare": 0.5,
   "aiPlotReserveShare": 0.34,
   "calibration": "placeholder-phase0",
-  "defaultAiHouses": 4
+  "defaultAiHouses": 4,
+  "aiDifficulties": [
+    {
+      "id": "easy",
+      "name": "Easy",
+      "description": "Slow, cautious houses: they review once a year, settle for any decent project, and trade in small lots. They start with half the capital.",
+      "reviewEveryMonths": 12,
+      "tradeReviewEveryMonths": 4,
+      "hurdleAdd": 0.1,
+      "choiceSpread": 6,
+      "lotStockDivisor": 100,
+      "routeShare": 0.4,
+      "startCashShare": 0.5,
+      "creditUse": 0.0,
+      "leverageScale": 0.6,
+      "panicCaution": 0,
+      "matchMaturity": false
+    },
+    {
+      "id": "normal",
+      "name": "Normal",
+      "description": "Steady houses: they review three times a year and take a good project, not always the best. They never borrow to build.",
+      "reviewEveryMonths": 4,
+      "tradeReviewEveryMonths": 2,
+      "hurdleAdd": 0.03,
+      "choiceSpread": 3,
+      "lotStockDivisor": 60,
+      "routeShare": 0.6,
+      "startCashShare": 0.8,
+      "creditUse": 0.0,
+      "leverageScale": 1.0,
+      "panicCaution": 0.5,
+      "matchMaturity": true
+    },
+    {
+      "id": "hard",
+      "name": "Hard",
+      "description": "Sharp houses: monthly reviews, always the best project, full-sized ventures, and a quarter of their credit line put to work.",
+      "reviewEveryMonths": 1,
+      "tradeReviewEveryMonths": 1,
+      "hurdleAdd": -0.05,
+      "choiceSpread": 1,
+      "lotStockDivisor": 25,
+      "routeShare": 1.0,
+      "startCashShare": 1.0,
+      "creditUse": 0.25,
+      "leverageScale": 1.0,
+      "panicCaution": 1.0,
+      "matchMaturity": true
+    }
+  ],
+  "defaultAiDifficulty": "normal"
 }

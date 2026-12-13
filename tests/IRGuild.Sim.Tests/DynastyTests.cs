@@ -351,6 +351,25 @@ public class DynastyTests(ITestOutputHelper output)
         }
     }
 
+    /// <summary>Family money shows in the accounts: land is capital (Building), gifts and portions are family drawings (Family).</summary>
+    [Fact]
+    public void FamilyFlows_AppearInTheLedger_BelowOperatingProfit()
+    {
+        var sim = NewSim("gentry");
+        var f = sim.State.Firms[0];
+        long profit = f.OperatingProfitThisMonth;
+        sim.Execute(new BuyLandCommand(sim.Tick, P, 96_000));
+        Assert.Equal(96_000, f.InvestmentThisMonth);
+        sim.Execute(new PhilanthropyCommand(sim.Tick, P, 9_600));
+        Assert.Equal(9_600, f.FamilyThisMonth);
+        DynastySystem.Pay(sim.State, PlayerFamily(sim), -4_800); // rent received
+        Assert.Equal(4_800, f.FamilyThisMonth);
+        Assert.Equal(profit, f.OperatingProfitThisMonth);
+        sim.StepMonth(); // January also brings the year's land rent in
+        Assert.Equal(f.LastMonth.Family, sim.Snapshot().Firms.First(x => x.IsPlayer).Family);
+        Assert.True(f.LastMonth.Family < 4_800, "rent received lowers net family drawings");
+    }
+
     [Fact]
     public void YearSeries_InterpolatesAndHoldsFlat()
     {

@@ -4,7 +4,7 @@ using IRGuild.Sim.World;
 
 namespace IRGuild.Sim.Tests;
 
-/// <summary>Mineral deposits under pithead plots (ADR-019).</summary>
+/// <summary>Mineral deposits under pithead plots (ADR-021).</summary>
 public class DepositTests
 {
     private static GameData WithDeposits(string json)

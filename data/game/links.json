@@ -671,5 +671,31 @@
     ],
     "calibration": "placeholder-phase0",
     "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+  },
+  {
+    "from": "liverpool",
+    "to": "para",
+    "calibration": "placeholder-phase0",
+    "notes": "Liverpool-Para packet trade (Booth Line steamers from 1866).",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "ocean",
+        "miles": 4400,
+        "lagDays": 45,
+        "capacityTonnesPerMonth": 2000,
+        "notes": "Sailing ships",
+        "lossRate": 0.03
+      },
+      {
+        "fromYear": 1866,
+        "mode": "ocean_steam",
+        "miles": 4400,
+        "lagDays": 18,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Booth Line steamers",
+        "lossRate": 0.01
+      }
+    ]
   }
 ]

@@ -26,11 +26,11 @@ public sealed class GameSession
     public readonly List<(int Year, int Month, FirmSnapshot Accounts)> MyMonths = new();
 
     /// <param name="aiHouses">Rival AI houses (ADR-015); null = the scenario default.</param>
-    public GameSession(string startOption, ulong seed, int? aiHouses = null)
+    public GameSession(string startOption, ulong seed, int? aiHouses = null, string? aiDifficulty = null)
     {
         StartOption = startOption;
         Seed = seed;
-        Sim = new Simulation(GameData.LoadEmbedded(), seed, startOption, interactiveDebates: true, aiHouses: aiHouses); // Great Debates pause the game (ADR-011)
+        Sim = new Simulation(GameData.LoadEmbedded(), seed, startOption, interactiveDebates: true, aiHouses: aiHouses, aiDifficulty: aiDifficulty); // Great Debates pause the game (ADR-011)
         Me = Simulation.PlayerFirmId;
         Snap = Sim.Snapshot();
         Record();
@@ -136,6 +136,9 @@ public sealed class GameSession
     public string Me { get; }
 
     public Good Good(string id) => Data.Goods[Data.GoodIndex(id)];
+    /// <summary>False for a good whose markets open later (ADR-019 fromYear): lists leave it out until then.</summary>
+    public bool Known(Good gd) => gd.FromYear <= Snap.Year;
+    public bool Known(string id) => Known(Good(id));
     public City City(string id) => Data.Cities[Data.CityIndex(id)];
     public CitySnapshot CitySnap(string id) => Snap.Cities.First(c => c.Id == id);
     public MarketSnapshot Market(string city, string good) => CitySnap(city).Markets.First(m => m.Good == good);

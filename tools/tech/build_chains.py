@@ -181,23 +181,126 @@ for good, name in (("pig_iron", "Cleveland furnaces (Middlesbrough)"), ("iron_or
         "Placeholder: Cleveland made about a third of British pig iron by the early 1870s from nothing in 1850 (literature recall). Newcastle stands for Teesside.")
 
 
+# ================================================================ ADR-019: chemicals, electricity, rubber, motor
+def T1(id, name, kind, a, b, r, cities, note, sd=0.02):
+    return {"id": id, "name": name, "kind": kind, "startYear": a, "endYear": b, "meanAnnualGrowth": r, "annualSd": sd,
+            "announcedYear": a - 1, "cities": cities, "calibration": PH, "notes": note}
+
+
+goods2 = [
+    {"id": "soda", "name": "Soda ash", "category": "intermediate", "unit": "ton", "weightKgPerUnit": 1016,
+     "basePriceFarthings": 14400, "householdDemandPer1000PerMonth": 0.12, "demandElasticity": 0.8, "freightClass": "bulk",
+     "calibration": PH, "notes": "Alkali for soap, glass and bleaching. Kelp and barilla ash before Leblanc soda. Price and 1770 volume placeholder-phase0 (literature recall: UK Leblanc soda ~140 kt in the early 1850s).",
+     "trends": [T1("soap_glass_bleach", "Soap, glass and bleachworks", "demand", 1780, 1913, 0.02, BRITISH, "Placeholder.")]},
+    {"id": "electricity", "name": "Electricity", "category": "consumer", "unit": "MWh", "weightKgPerUnit": 0.001,
+     "basePriceFarthings": 24000, "householdDemandPer1000PerMonth": 0.2, "demandElasticity": 1.2, "freightClass": "merchandise",
+     "fromYear": 1882, "tradable": False, "overhangLossPerMonth": 0.5,
+     "calibration": PH, "notes": "Public supply for light, traction and motors; sold where it is made (cannot be carried). 6d per Board of Trade unit in the 1880s-90s is literature recall (Hannah 1979). Current is not stored: half of any surplus over the target is lost each month (the schema's maximum).",
+     "trends": [T1("electric_light_and_power", "Electric light, trams and motors", "demand", 1883, 1913, 0.1, BRITISH,
+                   "Placeholder: public supply grew by an order of magnitude a decade after 1890 (literature recall, Hannah 1979).")]},
+    {"id": "raw_rubber", "name": "Raw rubber", "category": "raw_material", "unit": "cwt", "weightKgPerUnit": 50.8,
+     "basePriceFarthings": 14400, "householdDemandPer1000PerMonth": 0.05, "demandElasticity": 0.8, "freightClass": "merchandise",
+     "fromYear": 1840, "calibration": PH,
+     "notes": "Wild Para rubber from the Amazon. Final demand stands for waterproofs, hose, belting and tyres (Hancock's vulcanising patent 1843). Price ~15 GBP per cwt (about 2s 8d a lb) is literature recall; the 1910 spike is not modelled.",
+     "trends": [T1("rubber_goods", "Vulcanised goods, then tyres", "demand", 1845, 1913, 0.04, BRITISH, "Placeholder.")]},
+    {"id": "motor_car", "name": "Motor cars", "category": "consumer", "unit": "car", "weightKgPerUnit": 1000,
+     "basePriceFarthings": 240000, "householdDemandPer1000PerMonth": 0.002, "demandElasticity": 1.5, "freightClass": "merchandise",
+     "fromYear": 1896, "calibration": PH,
+     "notes": "Cars and light vans. 250 GBP is placeholder (Saul 1962: most British cars 200-600 GBP before 1914); UK output ~34,000 in 1913 is literature recall (Saul 1962).",
+     "trends": [T1("motoring", "Motoring catches on", "demand", 1897, 1913, 0.2, BRITISH, "Placeholder.", sd=0.04)]},
+]
+
+recipes2 = [
+    {"id": "make_soda_kelp", "name": "Alkali (kelp and barilla)", "inputs": [{"good": "coal", "quantity": 2}],
+     "outputs": [{"good": "soda", "quantity": 5}], "conversionCostFarthings": 30000, "calibration": PH,
+     "notes": "Batch of 5 t. Kelp and barilla ash are not goods: their cost is in the conversion."},
+    {"id": "make_soda_leblanc", "name": "Soda ash (Leblanc)", "inputs": [{"good": "coal", "quantity": 10}],
+     "outputs": [{"good": "soda", "quantity": 5}], "conversionCostFarthings": 30000,
+     "calibration": "historical:technologies.yaml#leblanc_soda (2 t coal per t soda ash)", "notes": "Salt, pyrites and limestone are in the method's otherCostFactor."},
+    {"id": "make_soda_solvay", "name": "Soda ash (ammonia-soda)", "inputs": [{"good": "coal", "quantity": 5}],
+     "outputs": [{"good": "soda", "quantity": 5}], "conversionCostFarthings": 30000,
+     "calibration": "historical:technologies.yaml#solvay_ammonia_soda (1 t coal per t)", "notes": ""},
+    {"id": "generate_electricity", "name": "Electricity (engines and dynamos)", "inputs": [{"good": "coal", "quantity": 11}],
+     "outputs": [{"good": "electricity", "quantity": 5}], "conversionCostFarthings": 40000,
+     "calibration": "historical:technologies.yaml#central_power_station (5 lb coal per kWh c.1900 = 2.2 t per MWh)", "notes": "Batch of 5 MWh."},
+    {"id": "generate_electricity_turbine", "name": "Electricity (steam turbines)", "inputs": [{"good": "coal", "quantity": 7}],
+     "outputs": [{"good": "electricity", "quantity": 5}], "conversionCostFarthings": 40000,
+     "calibration": "historical:technologies.yaml#central_power_station (2.5-3 lb per kWh by 1913)", "notes": ""},
+    {"id": "build_motor_car", "name": "Motor cars", "inputs": [{"good": "steel", "quantity": 4}, {"good": "machinery", "quantity": 1},
+                                                               {"good": "raw_rubber", "quantity": 2}, {"good": "coal", "quantity": 3}],
+     "outputs": [{"good": "motor_car", "quantity": 5}], "conversionCostFarthings": 400000, "calibration": PH,
+     "notes": "Batch of 5 cars: chassis and body steel, engines and gears (machinery), tyres (~25 kg of rubber a car). Petrol and magnetos are not goods."},
+]
+
+buildings2 = [
+    {"id": "alkali_works", "name": "Alkali works", "recipe": "make_soda_kelp", "buildCostFarthings": 2400000, "wagesPerMonthFarthings": 14400,
+     "batchesPerMonth": 4, "plotKinds": ["wharf", "riverside", "field"], "calibration": PH},
+    {"id": "power_station", "name": "Power station", "recipe": "generate_electricity", "buildCostFarthings": 19200000, "wagesPerMonthFarthings": 20000,
+     "batchesPerMonth": 20, "plotKinds": ["town", "wharf", "riverside"],
+     "calibration": "placeholder-phase0"},
+    {"id": "motor_works", "name": "Motor works", "recipe": "build_motor_car", "buildCostFarthings": 19200000, "wagesPerMonthFarthings": 60000,
+     "batchesPerMonth": 2, "plotKinds": ["town", "riverside"], "calibration": PH},
+]
+
+PARA = {"id": "para", "name": "Pará (Amazon)", "population1770": 20000, "annualPopulationGrowth": 0.01,
+        "markets": [{"good": "raw_rubber", "initialStock": 400, "targetStock": 400}],
+        "endowments": [{"good": "raw_rubber", "baseOutputPerMonth": 50, "supplyElasticity": 0.6, "annualShockSd": 0.15}],
+        "industries": [], "calibration": PH,
+        "notes": "Belém do Pará: wild Hevea rubber tapped across the Amazon, shipped to Liverpool. Effective market size, not the region's population (ADR-008). Malayan plantations (after ~1910) are not modelled.",
+        "mapX": 0, "mapY": 0, "plots": {}, "abroad": True, "region": "Brazil (Amazon rubber)", "marketDepthMultiplier": 20}
+PARA_LINK = {"from": "liverpool", "to": "para", "calibration": PH,
+             "notes": "Liverpool-Para packet trade (Booth Line steamers from 1866).",
+             "eras": [{"fromYear": 1770, "mode": "ocean", "miles": 4400, "lagDays": 45, "capacityTonnesPerMonth": 2000, "notes": "Sailing ships", "lossRate": 0.03},
+                      {"fromYear": 1866, "mode": "ocean_steam", "miles": 4400, "lagDays": 18, "capacityTonnesPerMonth": 20000, "notes": "Booth Line steamers", "lossRate": 0.01}]}
+
+MARKETS2 = {"soda": BRITISH, "electricity": BRITISH, "raw_rubber": BRITISH, "motor_car": BRITISH,
+            "steel": ["london", "manchester", "birmingham"], "machinery": ["london", "manchester", "birmingham"]}
+INDUSTRIES2 = {
+    "liverpool": [("make_soda_kelp", 12), ("generate_electricity", 1)],
+    "newcastle": [("make_soda_kelp", 8), ("generate_electricity", 1)],
+    "london": [("generate_electricity", 30)],
+    "manchester": [("generate_electricity", 1), ("build_motor_car", 1)],
+    "birmingham": [("generate_electricity", 1), ("build_motor_car", 1)],
+    "sheffield": [("generate_electricity", 1)],
+}
+EXTRA_TRENDS2 = {
+    "soda": district("alkali_districts", "Widnes, St Helens and Tyneside alkali", "soda", ["liverpool", "newcastle"],
+                     [(1823, 1880, 0.02)], "Placeholder: Leblanc works multiply after the salt duty goes (1823)."),
+    "electricity": district("supply_undertakings", "Supply companies and municipal stations", "electricity", BRITISH,
+                            [(1883, 1913, 0.1)], "Placeholder: matches the demand trend so towns stay supplied."),
+    "raw_rubber": district("amazon_boom", "The Amazon rubber boom", "raw_rubber", ["para"], [(1851, 1910, 0.055)],
+                           "Placeholder: about 17 kt of UK rubber use by 1913 at the 1/6 scale (order of magnitude, literature recall)."),
+    "motor_car": district("motor_towns", "Coventry, Birmingham and Trafford Park", "motor_car", ["manchester", "birmingham"],
+                          [(1897, 1913, 0.03)], "Placeholder."),
+}
+
+
 def main():
     g = load("goods")
-    for x in goods:
+    for x in goods + goods2:
         upsert(g, x)
     for x in g:
-        for t in EXTRA_TRENDS.get(x["id"], []):
+        for t in EXTRA_TRENDS.get(x["id"], []) + EXTRA_TRENDS2.get(x["id"], []):
             upsert(x.setdefault("trends", []), t)
     save("goods", g)
     r = load("recipes")
-    for x in recipes:
+    for x in recipes + recipes2:
         upsert(r, x)
     save("recipes", r)
     b = load("buildings")
-    for x in buildings:
+    for x in buildings + buildings2:
         upsert(b, x)
     save("buildings", b)
     cities = load("cities")
+    upsert(cities, PARA)
+    for good, where in MARKETS2.items():
+        for w in where:
+            MARKETS.setdefault(good, [])
+            if w not in MARKETS[good]: MARKETS[good].append(w)
+    for cid, inds in INDUSTRIES2.items():
+        INDUSTRIES.setdefault(cid, []).extend(inds)
+    for x in goods2:
+        DEMAND[x["id"]] = x["householdDemandPer1000PerMonth"]
     for c in cities:
         cid = c["id"]
         for good, where in MARKETS.items():
@@ -217,7 +320,15 @@ def main():
         for e in c["endowments"]:
             e["baseOutputPerMonth"] = ENDOWMENT_SCALE.get((cid, e["good"]), e["baseOutputPerMonth"])
     save("cities", cities)
-    print(f"{len(goods)} goods, {len(recipes)} recipes, {len(buildings)} works types")
+    links = load("links")
+    for i, l in enumerate(links):
+        if (l["from"], l["to"]) == (PARA_LINK["from"], PARA_LINK["to"]):
+            links[i] = PARA_LINK
+            break
+    else:
+        links.append(PARA_LINK)
+    save("links", links)
+    print(f"{len(goods) + len(goods2)} goods, {len(recipes) + len(recipes2)} recipes, {len(buildings) + len(buildings2)} works types")
 
 
 if __name__ == "__main__":

@@ -67,7 +67,7 @@ public sealed record WorldSnapshot(
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
-                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance);
+                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family);
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -76,7 +76,8 @@ public sealed record WorldSnapshot(
             return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
                 b.BatchesLastMonth, Tech.Technology.Of(data, b).BatchesPerLevel * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
                 FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b),
-                Tech.Technology.Of(data, b).Id);
+                Tech.Technology.Of(data, b).Id, b.ProfitToDate, b.RecentProfits(),
+                b.RecentAccounts().Select(a => new WorksMonth(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7])).ToList());
         }).ToList();
 
         var routes = s.Routes.Select(r =>
@@ -125,10 +126,10 @@ public sealed record CitySnapshot(string Id, string Name, long Population, IRead
     IReadOnlyList<PlotSnapshot> Plots, bool Abroad = false, string? Region = null);
 
 /// <summary>A building plot in a city. Building is the id of the works standing on it, if any.</summary>
-/// <param name="Deposit">The mineral deposit under a pithead plot (ADR-019), or null for ordinary ground.</param>
+/// <param name="Deposit">The mineral deposit under a pithead plot (ADR-021), or null for ordinary ground.</param>
 public sealed record PlotSnapshot(string Id, string Kind, long? Building, DepositSnapshot? Deposit = null)
 {
-    /// <summary>Whether a works type may go on this plot: its kind fits and, under ADR-019, only the matching mine on a proven,
+    /// <summary>Whether a works type may go on this plot: its kind fits and, under ADR-021, only the matching mine on a proven,
     /// unexhausted deposit, and nothing else on deposit ground.</summary>
     public bool Suits(Data.GameData data, Data.BuildingType bt)
     {
@@ -152,10 +153,20 @@ public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
     IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0, int Establishments = 0, int SpanOfControl = 0, int AgencyLossPermille = 0,
-    long CreditLimit = 0, long Interest = 0, long Insurance = 0);
+    long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
-    string Plot, bool Managed = false, string Method = "");
+    string Plot, bool Managed = false, string Method = "", long ProfitToDate = 0, IReadOnlyList<long>? RecentProfits = null,
+    IReadOnlyList<WorksMonth>? RecentAccounts = null);
+/// <summary>
+/// One closed month of a works' accounts (farthings at local prices): Sales − Inputs − Wages − Running = profit. Input units used and
+/// bought in the market by its own auto-buy (the rest came from the firm's warehouse: own supply); on those purchases, the broker's
+/// commission and the spread paid over the middle price.
+/// </summary>
+public sealed record WorksMonth(long Sales, long Inputs, long Wages, long Running, long InputUnitsUsed, long InputUnitsBought, long Commission, long Spread)
+{
+    public long Profit => Sales - Inputs - Wages - Running;
+}
 
 /// <summary>
 /// A production method (ADR-012). Share = its share of background capacity in Britain, OutputShare = of background output,

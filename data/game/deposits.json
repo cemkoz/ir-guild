@@ -1,5 +1,5 @@
 {
-  "calibration": "Placement historical (literature recall, sources per deposit); size classes, depthCostMax and extensions placeholder-judgement (ADR-019), to be tuned against the playtest scorecard.",
+  "calibration": "Placement historical (literature recall, sources per deposit); size classes, depthCostMax and extensions placeholder-judgement (ADR-021), to be tuned against the playtest scorecard.",
   "sizeLevelYears": { "small": 350, "medium": 1750, "large": 5000 },
   "depthCostMax": 0.5,
   "deposits": [

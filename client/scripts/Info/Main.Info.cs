@@ -39,7 +39,6 @@ public partial class Main
     /// <summary>Called from Main.Refresh: the open book follows each month and each command.</summary>
     private void RefreshInfo(bool fromTick)
     {
-        TrackWorks();
         if (!InfoOpen || _game is null) return;
         if (fromTick && _game.MyMonths.Count == _infoMonths && !(_infoSection is "dispatches" or "afloat" && _game.NewWeek)) return;
         ShowInfo();
@@ -124,6 +123,8 @@ public partial class Main
         };
         left.body.AddChild(Ui.Scroll(list));
         spread.AddChild(right.page);
+        // A good's commodity page (_mock_v3_commodity) takes the whole spread; its Back returns to the list.
+        if (_infoSection == "goods" && _infoRow != null) left.page.Visible = false;
         var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; // folios wrap to the page; they never scroll sideways
         var inset = new MarginContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };

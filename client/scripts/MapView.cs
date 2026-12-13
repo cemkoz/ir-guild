@@ -51,7 +51,7 @@ public partial class MapView : Control
     // Foreign ports sit as badges on the edges of the map (fraction of height; left = Americas, right = Europe and the East).
     private static readonly Dictionary<string, (bool right, float y)> AbroadEdge = new()
     {
-        ["new_york"] = (false, 0.30f), ["us_south"] = (false, 0.60f),
+        ["new_york"] = (false, 0.30f), ["us_south"] = (false, 0.60f), ["para"] = (false, 0.82f),
         ["hamburg"] = (true, 0.22f), ["bombay"] = (true, 0.56f), ["canton"] = (true, 0.70f),
     };
     // Where ocean shipping leaves British waters from each home port (lon, lat).
@@ -100,7 +100,7 @@ public partial class MapView : Control
     {
         var area = Area;
         float scale = Mathf.Min(area.X / World.Size.X, area.Y / World.Size.Y);
-        var offset = (area - World.Size * scale) / 2 - World.Position * scale;
+        var offset = (area - World.Size * scale) / 2 - World.Position * scale + _pan;
         return (scale, offset);
     }
 
@@ -122,6 +122,19 @@ public partial class MapView : Control
 
     private string? _hover;
 
+    // Drag to nudge Britain about (Cem: "move the map a little by dragging"). Left-drag past a few pixels pans
+    // instead of clicking; right/middle drag always pans. Clamped so the Midlands stay on screen.
+    private Vector2 _pan, _pressAt;
+    private bool _pressed, _panning;
+    private const float DragSlop = 6;
+
+    private void PanBy(Vector2 d)
+    {
+        var lim = Area * 0.3f;
+        _pan = new Vector2(Mathf.Clamp(_pan.X + d.X, -lim.X, lim.X), Mathf.Clamp(_pan.Y + d.Y, -lim.Y, lim.Y));
+        QueueRedraw();
+    }
+
     private string? CityAt(Vector2 pos)
     {
         string? best = null;
@@ -139,12 +152,27 @@ public partial class MapView : Control
         if (_game is null) return;
         if (e is InputEventMouseMotion mm)
         {
+            if ((mm.ButtonMask & (MouseButtonMask.Right | MouseButtonMask.Middle)) != 0) { PanBy(mm.Relative); AcceptEvent(); return; }
+            if (_pressed && (mm.ButtonMask & MouseButtonMask.Left) != 0)
+            {
+                if (!_panning && mm.Position.DistanceTo(_pressAt) > DragSlop) { _panning = true; PanBy(mm.Position - _pressAt); }
+                else if (_panning) PanBy(mm.Relative);
+                if (_panning) { MouseDefaultCursorShape = CursorShape.Drag; AcceptEvent(); return; }
+            }
             var h = CityAt(mm.Position);
             if (h != _hover) { _hover = h; QueueRedraw(); }
             MouseDefaultCursorShape = h != null ? CursorShape.PointingHand : CursorShape.Arrow;
             return;
         }
-        if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left or MouseButton.WheelUp } mb) return;
+        if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left } lb)
+        {
+            if (lb.Pressed) { _pressed = true; _panning = false; _pressAt = lb.Position; AcceptEvent(); return; }
+            bool wasPan = _panning;
+            _pressed = _panning = false;
+            if (wasPan) { MouseDefaultCursorShape = CursorShape.Arrow; AcceptEvent(); return; }
+        }
+        else if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.WheelUp }) return;
+        var mb = (InputEventMouseButton)e;
         var best = CityAt(mb.Position);
         if (best != null)
         {
@@ -220,21 +248,8 @@ public partial class MapView : Control
             else DrawCircle(p, 2f, new Color(UiTheme.InkSoft, 0.45f));
         }
 
-        // Foreign ports: badges on the map's edge.
-        foreach (var c in snap.Cities.Where(c => c.Abroad))
-        {
-            var p = CityPos(c.Id);
-            string region = c.Region ?? "";
-            var ns = font.GetStringSize(c.Name, HorizontalAlignment.Left, -1, Ui.Scale(14));
-            var rs = font.GetStringSize(region, HorizontalAlignment.Left, -1, Ui.Scale(12));
-            float w = Mathf.Max(ns.X, rs.X) + 20, h = ns.Y + rs.Y + 10;
-            var box = new Rect2(p - new Vector2(w / 2, h / 2), new Vector2(w, h));
-            if (c.Id == SelectedCity) DrawRect(box.Grow(5), new Color(UiTheme.Gold, 0.5f));
-            DrawRect(box, new Color(UiTheme.Parchment, c.Id == _hover ? 1f : 0.92f));
-            DrawRect(box, UiTheme.SeaRoute, false, 2f);
-            DrawString(font, new Vector2(p.X - ns.X / 2, box.Position.Y + ns.Y), c.Name, HorizontalAlignment.Left, -1, Ui.Scale(14), UiTheme.Ink);
-            DrawString(font, new Vector2(p.X - rs.X / 2, box.Position.Y + ns.Y + rs.Y + 2), region, HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.InkSoft);
-        }
+        // Foreign ports: house-style cartouches on the map's edge, a chevron pointing out to sea.
+        foreach (var c in snap.Cities.Where(c => c.Abroad)) DrawPortCartouche(c);
 
         // Cities.
         foreach (var c in snap.Cities.Where(c => !c.Abroad))
@@ -280,7 +295,8 @@ public partial class MapView : Control
             // Label on a paper halo, no box.
             DrawStringOutline(font, labelPos, name, HorizontalAlignment.Left, -1, Ui.Scale(17), 6, UiTheme.Parchment);
             DrawString(font, labelPos, name, HorizontalAlignment.Left, -1, Ui.Scale(17), UiTheme.Ink);
-            if (c.Id == _hover || c.Id == SelectedCity)
+            // One details line at a time: the town under the pointer, else the selected one.
+            if (c.Id == (_hover != null && !IsAbroad(_hover) ? _hover : SelectedCity))
             {
                 DrawStringOutline(font, subPos, sub, HorizontalAlignment.Left, -1, Ui.Scale(12), 5, UiTheme.Parchment);
                 DrawString(font, subPos, sub, HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.InkSoft);
@@ -299,6 +315,43 @@ public partial class MapView : Control
         DrawString(font, lg + new Vector2(50, 45), "Coastal and ocean shipping", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
         DrawCircle(lg + new Vector2(20, 60), 5f, UiTheme.Gold);
         DrawString(font, lg + new Vector2(50, 65), "Your cargo (grey: rivals)", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
+    }
+
+    private void DrawPortCartouche(CitySnapshot c)
+    {
+        var p = CityPos(c.Id);
+        bool right = AbroadEdge.TryGetValue(c.Id, out var edge) && edge.right;
+        bool hover = c.Id == _hover, sel = c.Id == SelectedCity;
+        var nameFont = IRGuild.Client.Widgets.Kit.Bold;
+        var regionFont = IRGuild.Client.Widgets.Kit.Italic;
+        int ns = Ui.Scale(13), rs = Ui.Scale(11);
+        string name = c.Name, region = c.Region ?? "";
+        float tw = Mathf.Max(nameFont.GetStringSize(name, HorizontalAlignment.Left, -1, ns).X, regionFont.GetStringSize(region, HorizontalAlignment.Left, -1, rs).X);
+        float w = Mathf.Max(150, tw + 58), h = 50;
+        // Hang the cartouche off the sheet's edge: chevron 6 px in from the screen edge.
+        float x0 = right ? Area.X - 18 - w : 18;
+        var box = new Rect2(new Vector2(x0, p.Y - h / 2), new Vector2(w, h));
+        // Chevron to the open sea, so it reads as "this way, off the sheet".
+        float cx = right ? box.End.X : box.Position.X, dir = right ? 1 : -1;
+        var chev = new[] { new Vector2(cx, p.Y - 11), new Vector2(cx + dir * 12, p.Y), new Vector2(cx, p.Y + 11) };
+        var paper = hover ? Palette.PaperLight : Palette.Paper;
+        if (sel) DrawRect(box.Grow(5), new Color(Palette.Gilt, 0.55f));
+        DrawRect(box, paper);
+        DrawColoredPolygon(chev, paper);
+        var edgeCol = hover || sel ? Palette.Prussian : Palette.Ink;
+        DrawPolyline(new[] { chev[0], chev[1], chev[2] }, edgeCol, 1.5f, true);
+        DrawRect(box, edgeCol, false, 1.5f);
+        DrawRect(box.Grow(-4), Palette.PaperEdge, false, 1);
+        // Ship glyph on the inboard side.
+        var ship = IRGuild.Client.Widgets.Kit.Icon("ship");
+        float textL = box.Position.X + (right ? 40 : 14), textR = box.End.X - (right ? 12 : 40);
+        if (ship != null)
+            DrawTextureRect(ship, new Rect2(right ? box.Position.X + 9 : box.End.X - 35, p.Y - 13, 26, 26), false, new Color(1, 1, 1, 0.8f));
+        float tc = (textL + textR) / 2;
+        var nsz = nameFont.GetStringSize(name, HorizontalAlignment.Left, -1, ns);
+        var rsz = regionFont.GetStringSize(region, HorizontalAlignment.Left, -1, rs);
+        DrawString(nameFont, new Vector2(tc - nsz.X / 2, p.Y - 3), name, HorizontalAlignment.Left, -1, ns, Palette.Ink);
+        DrawString(regionFont, new Vector2(tc - rsz.X / 2, p.Y + 15), region, HorizontalAlignment.Left, -1, rs, Palette.InkSoft);
     }
 
     private Vector2[] LanePoints(string a, string b)

@@ -395,5 +395,131 @@
     "conversionCostFarthings": 48000,
     "calibration": "placeholder-phase0",
     "notes": "Steel forgings replace wrought iron. Placeholder-judgement."
+  },
+  {
+    "id": "make_soda_kelp",
+    "name": "Alkali (kelp and barilla)",
+    "inputs": [
+      {
+        "good": "coal",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "good": "soda",
+        "quantity": 5
+      }
+    ],
+    "conversionCostFarthings": 30000,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 5 t. Kelp and barilla ash are not goods: their cost is in the conversion."
+  },
+  {
+    "id": "make_soda_leblanc",
+    "name": "Soda ash (Leblanc)",
+    "inputs": [
+      {
+        "good": "coal",
+        "quantity": 10
+      }
+    ],
+    "outputs": [
+      {
+        "good": "soda",
+        "quantity": 5
+      }
+    ],
+    "conversionCostFarthings": 30000,
+    "calibration": "historical:technologies.yaml#leblanc_soda (2 t coal per t soda ash)",
+    "notes": "Salt, pyrites and limestone are in the method's otherCostFactor."
+  },
+  {
+    "id": "make_soda_solvay",
+    "name": "Soda ash (ammonia-soda)",
+    "inputs": [
+      {
+        "good": "coal",
+        "quantity": 5
+      }
+    ],
+    "outputs": [
+      {
+        "good": "soda",
+        "quantity": 5
+      }
+    ],
+    "conversionCostFarthings": 30000,
+    "calibration": "historical:technologies.yaml#solvay_ammonia_soda (1 t coal per t)",
+    "notes": ""
+  },
+  {
+    "id": "generate_electricity",
+    "name": "Electricity (engines and dynamos)",
+    "inputs": [
+      {
+        "good": "coal",
+        "quantity": 11
+      }
+    ],
+    "outputs": [
+      {
+        "good": "electricity",
+        "quantity": 5
+      }
+    ],
+    "conversionCostFarthings": 40000,
+    "calibration": "historical:technologies.yaml#central_power_station (5 lb coal per kWh c.1900 = 2.2 t per MWh)",
+    "notes": "Batch of 5 MWh."
+  },
+  {
+    "id": "generate_electricity_turbine",
+    "name": "Electricity (steam turbines)",
+    "inputs": [
+      {
+        "good": "coal",
+        "quantity": 7
+      }
+    ],
+    "outputs": [
+      {
+        "good": "electricity",
+        "quantity": 5
+      }
+    ],
+    "conversionCostFarthings": 40000,
+    "calibration": "historical:technologies.yaml#central_power_station (2.5-3 lb per kWh by 1913)",
+    "notes": ""
+  },
+  {
+    "id": "build_motor_car",
+    "name": "Motor cars",
+    "inputs": [
+      {
+        "good": "steel",
+        "quantity": 4
+      },
+      {
+        "good": "machinery",
+        "quantity": 1
+      },
+      {
+        "good": "raw_rubber",
+        "quantity": 2
+      },
+      {
+        "good": "coal",
+        "quantity": 3
+      }
+    ],
+    "outputs": [
+      {
+        "good": "motor_car",
+        "quantity": 5
+      }
+    ],
+    "conversionCostFarthings": 400000,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 5 cars: chassis and body steel, engines and gears (machinery), tyres (~25 kg of rubber a car). Petrol and magnetos are not goods."
   }
 ]

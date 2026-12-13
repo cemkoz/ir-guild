@@ -1,3 +1,5 @@
+using IRGuild.Sim.Data;
+
 namespace IRGuild.Sim.World;
 
 /// <summary>A firm (the player's family firm or an AI rival). Owns cash, warehouses in every city, buildings and routes.</summary>
@@ -32,6 +34,9 @@ public sealed class Firm
     public long InterestThisMonth { get; internal set; }
     /// <summary>Marine insurance premiums paid less claims received this month (ADR-008).</summary>
     public long InsuranceThisMonth { get; internal set; }
+    /// <summary>Net paid out to and for the family this month (portions, jointures, schooling, gifts) less land rent and portions
+    /// received (ADR-013). Below operating profit: drawings, not a cost of the business.</summary>
+    public long FamilyThisMonth { get; internal set; }
     /// <summary>Cash the firm can spend now: its balance plus the undrawn credit line.</summary>
     public long Spendable => Cash + CreditLimit;
 
@@ -41,17 +46,17 @@ public sealed class Firm
         Cash = Cash, Bankrupt = Bankrupt, MonthsInDebt = MonthsInDebt, SalesThisMonth = SalesThisMonth,
         PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
         CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
-        CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth, InsuranceThisMonth = InsuranceThisMonth,
+        CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth, InsuranceThisMonth = InsuranceThisMonth, FamilyThisMonth = FamilyThisMonth,
         LastMonth = LastMonth,
     };
 
     internal void CloseMonth()
     {
         LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth,
-            MarketFeesThisMonth, InterestThisMonth, InsuranceThisMonth);
+            MarketFeesThisMonth, InterestThisMonth, InsuranceThisMonth, FamilyThisMonth);
         LastMonthProfit = OperatingProfitThisMonth;
         SalesThisMonth = PurchasesThisMonth = WagesThisMonth = ProductionCostsThisMonth = CarriageThisMonth = InvestmentThisMonth = 0;
-        MarketFeesThisMonth = InterestThisMonth = InsuranceThisMonth = 0;
+        MarketFeesThisMonth = InterestThisMonth = InsuranceThisMonth = FamilyThisMonth = 0;
     }
 
     internal long OperatingProfitThisMonth =>
@@ -59,7 +64,7 @@ public sealed class Firm
 }
 
 public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
-    long MarketFees = 0, long Interest = 0, long Insurance = 0);
+    long MarketFees = 0, long Interest = 0, long Insurance = 0, long Family = 0);
 
 /// <summary>A building owned by a firm. Capacity, wages and cost scale with Level.</summary>
 public sealed class Building
@@ -83,12 +88,58 @@ public sealed class Building
     /// <summary>Exponentially smoothed monthly profit (weight 1/6 on the newest month).</summary>
     public long ProfitTrend { get; internal set; }
     public BuildingStatus Status { get; internal set; } = BuildingStatus.Working;
+    /// <summary>Sum of every closed month's ProfitLastMonth since the works was built.</summary>
+    public long ProfitToDate { get; internal set; }
+    /// <summary>Closed months counted; the ring below holds the last min(MonthsClosed, 12).</summary>
+    public long MonthsClosed { get; internal set; }
+    internal long[] ProfitRing = new long[ProfitRingMonths];
+    public const int ProfitRingMonths = 12;
+
+    /// <summary>The last (up to) 12 monthly profits, oldest first.</summary>
+    public long[] RecentProfits()
+    {
+        int n = (int)Math2.MinLong(MonthsClosed, ProfitRingMonths);
+        var r = new long[n];
+        for (int i = 0; i < n; i++) r[i] = ProfitRing[(int)((MonthsClosed - n + i) % ProfitRingMonths)];
+        return r;
+    }
+
+    /// <summary>Per-works monthly account lines (indices <see cref="Acct"/>): this month so far, and a ring of the last 12 closed months.</summary>
+    internal long[] AcctThisMonth = new long[AcctLines];
+    internal long[] AcctRing = new long[AcctLines * ProfitRingMonths];
+    public const int AcctLines = 8;
+    public enum Acct { Sales = 0, Inputs = 1, Wages = 2, Running = 3, InputUnitsUsed = 4, InputUnitsBought = 5, Commission = 6, Spread = 7 }
+
+    internal void Book(Acct line, long amount) => AcctThisMonth[(int)line] = Math2.SatAdd(AcctThisMonth[(int)line], amount);
+
+    /// <summary>The last (up to) 12 closed months' account lines, oldest first.</summary>
+    public long[][] RecentAccounts()
+    {
+        int n = (int)Math2.MinLong(MonthsClosed, ProfitRingMonths);
+        var r = new long[n][];
+        for (int i = 0; i < n; i++)
+        {
+            int slot = (int)((MonthsClosed - n + i) % ProfitRingMonths);
+            r[i] = AcctRing.AsSpan(slot * AcctLines, AcctLines).ToArray();
+        }
+        return r;
+    }
+
+    internal void CloseMonth(long profit)
+    {
+        Array.Copy(AcctThisMonth, 0, AcctRing, (int)(MonthsClosed % ProfitRingMonths) * AcctLines, AcctLines);
+        Array.Clear(AcctThisMonth);
+        ProfitToDate = Math2.SatAdd(ProfitToDate, profit);
+        ProfitRing[(int)(MonthsClosed % ProfitRingMonths)] = profit;
+        MonthsClosed++;
+    }
 
     internal Building Clone() => new()
     {
         Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Plot = Plot, Level = Level, Method = Method, AutoBuyInputs = AutoBuyInputs,
         AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, BatchesThisMonth = BatchesThisMonth, ProfitThisMonth = ProfitThisMonth, ProfitLastMonth = ProfitLastMonth,
-        ProfitTrend = ProfitTrend, Status = Status,
+        ProfitTrend = ProfitTrend, Status = Status, ProfitToDate = ProfitToDate, MonthsClosed = MonthsClosed, ProfitRing = (long[])ProfitRing.Clone(),
+        AcctThisMonth = (long[])AcctThisMonth.Clone(), AcctRing = (long[])AcctRing.Clone(),
     };
 }
 

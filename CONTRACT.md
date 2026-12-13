@@ -100,6 +100,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   Credit contracts (engine) read `Sigma`, `Rank`, `LandValue` (farthings) and `KinLenders` (count and wealth of living
   in-law families), and call `ForecloseLand` (removes newest parcels first, costs standing) when a mortgage is called in.
 
+- `FirmSnapshot.Family` (ADR-013): last month's net family drawings (portions, jointures, schooling, gifts out; land rent and
+  portions in). Not part of `LastMonthProfit`. Land and house purchases count under `Investment`.
 ## ADR-012 (technology vintages, 2026-12-13)
 - Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
 - `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,
@@ -126,6 +128,19 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - `WorldSnapshot.Wages` (null without wages.json): `TownWageSnapshot(City, LevelPermille, HistoricalPermille)` and `AdaptiveFromYear`.
 - Works' wages are `level × wagesPerMonthFarthings` per level; `Simulation.EstimateBuilding` uses the town's level.
 
+## ADR-021 (mineral deposits, 2026-12-13)
+- `data/game/deposits.json` (schema `deposits.schema.json`): one deposit per pithead plot (city, plot id, mineral good, name, size class,
+  optional `discoveredYear`), size classes in level-years, depth cost, and per-town extensions for pithead plots granted by private Act.
+- `PlotSnapshot.Deposit` (`DepositSnapshot(Mineral, MineralName, Name, Size, Reserves, Remaining, Proven)`, null on ordinary ground).
+  An unproven deposit shows as `Proven = false` with empty mineral, name and size. `PlotSnapshot.Suits(data, type)` is the build rule:
+  a mine only on a proven, unexhausted deposit of its mineral; any other works only on ground without a deposit.
+- `build` rejects a mine on the wrong deposit, any works on deposit ground, and anything on unproven ground. A worked-out mine stops.
+- CLI `run --deposits FILE.csv`: year-end rows per deposit (reserves, remaining, proven, occupant).
+
+## ADR-014 amendment (distress sale, 2026-12-13)
+- At the bankruptcy deadline a firm sells works, lowest profit trend first, at the demolish value less `lenders.json distress.saleDiscount`
+  (mortgagee paid first), until back within its line; it is declared bankrupt only if that is not enough.
+
 ## ADR-018 (bar iron, steel and engineering, 2026-12-13)
 - New goods `bar_iron`, `steel`, `machinery` (category `capital`) and works types `iron_forge`, `steelworks`, `engineering_works` (with methods).
 - `MarketSnapshot.Produced`: cumulative units made in the town since 1770 (background and works). CLI `--metrics` adds `produced_cumulative`.
@@ -140,4 +155,19 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - `AiFirmSpec` gains `Description`, `Focus`, `Trader`, `MaxRoutes`, `MaxOverseas`, `Insure`, `MinAnnualReturn`, `TradeGoods`.
 - Net protocol 5: `NetMessage.AiHouses` on `start`/`resume`; `LockstepHost.StartMatch(seed, start, debates, aiHouses)`;
   `LockstepPeer.CreateSimulation(..., aiHouses)`.
+- Difficulty (ADR-015 addendum): `Simulation(..., aiDifficulty = null)` takes an id from `Scenario.AiDifficulties`
+  ("easy"/"normal"/"hard"; null = `Scenario.DefaultAiDifficulty`); `sim.AiDifficultyId`. Protocol 6: `NetMessage.AiDifficulty`;
+  `StartMatch(..., aiHouses, aiDifficulty)`; `CreateSimulation(..., aiHouses, aiDifficulty)`. `AiFirmSpec.Towns`/`BuildsIn`.
 
+
+## Works profit history (2026-12-13, additive)
+- `BuildingSnapshot.ProfitToDate`: sum of every closed month's `ProfitLastMonth` since the works was built (farthings).
+- `BuildingSnapshot.RecentProfits`: the last up-to-12 monthly profits, oldest first (`ProfitLastMonth` is the final entry).
+  Kept in `WorldState` (hashed), so saves (command-log replay) restore it exactly.
+- `BuildingSnapshot.RecentAccounts`: the same months as `WorksMonth { Sales, Inputs, Wages, Running, InputUnitsUsed, InputUnitsBought,
+  Commission, Spread }` (Sales − Inputs − Wages − Running = that month's profit; units bought by its own auto-buy, the rest own supply).
+## ADR-019 (chemicals, electricity, rubber, motor, 2026-12-13)
+- Data: `goods.fromYear` (closed before it: no trade, production, demand or price change; markets open at target that January) and
+  `goods.tradable` (false: no path, no carriers, `create_route` refused). Abroad ports may omit consumer-good markets.
+- New goods `soda`, `electricity` (not tradable, from 1882), `raw_rubber` (from 1840), `motor_car` (from 1896). New works `alkali_works`,
+  `power_station`, `motor_works`, and a new abroad port `para`. Buying or selling a good before its year is refused.
