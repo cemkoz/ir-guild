@@ -1,0 +1,104 @@
+From d3ba51f3845774dd3a7bc40ac1cfa6e8ade2e7ca Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 13 Dec 2026 03:56:07 +0000
+Subject: [PATCH] Deposit badges on town plans and the Britain map (ADR-021)
+
+DepositBadge: the mineral's roundel with a ring for what is left (verdigris >
+1/2, gamboge > 1/5, vermilion), dashed '?' for unproven ground, struck-through
+when worked out. Town plans: top-left of each pithead plot. Britain map: a row
+beside each town's marker.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01WKcqR3ewh3BDafiGeu5Cmz
+---
+ client/scripts/CityView.cs          |  8 +++++++
+ client/scripts/MapView.cs           | 12 +++++++++++
+ client/scripts/Widgets/WidgetKit.cs | 33 +++++++++++++++++++++++++++++
+ 3 files changed, 53 insertions(+)
+
+diff --git a/client/scripts/CityView.cs b/client/scripts/CityView.cs
+index 3e90914..d5c83e2 100644
+--- a/client/scripts/CityView.cs
++++ b/client/scripts/CityView.cs
+@@ -511,6 +511,14 @@ public partial class CityView : Control
+                 DrawCircle(r.Position + new Vector2(10, r.Size.Y - 10), 6, UiTheme.Bad);
+         }
+ 
++        // Mineral deposits (ADR-021): a badge in the top-left corner of each pithead plot, ring = what is left.
++        foreach (var plot in snap.Plots)
++        {
++            if (plot.Deposit is not { } dep || !_plots.TryGetValue(plot.Id, out var wr)) continue;
++            var sr = ToScreen(wr);
++            IRGuild.Client.Widgets.DepositBadge.Draw(this, sr.Position + new Vector2(19, 19), 14, dep);
++        }
++
+         DrawHoverCard(font, snap);
+     }
+ 
+diff --git a/client/scripts/MapView.cs b/client/scripts/MapView.cs
+index 6163483..d7baa19 100644
+--- a/client/scripts/MapView.cs
++++ b/client/scripts/MapView.cs
+@@ -295,6 +295,18 @@ public partial class MapView : Control
+             // Label on a paper halo, no box.
+             DrawStringOutline(font, labelPos, name, HorizontalAlignment.Left, -1, Ui.Scale(17), 6, UiTheme.Parchment);
+             DrawString(font, labelPos, name, HorizontalAlignment.Left, -1, Ui.Scale(17), UiTheme.Ink);
++            // Mineral deposits under the town (ADR-021): a row of small badges beside the marker, below it when
++            // the name sits on the right.
++            var deps = c.Plots.Where(pl => pl.Deposit != null).Select(pl => pl.Deposit!).ToList();
++            if (deps.Count > 0)
++            {
++                const float br = 8, step = 21;
++                var start = side == 1
++                    ? p + new Vector2(-(deps.Count - 1) * step / 2, r + 14)
++                    : p + new Vector2(r + 14, side == 2 ? 10 : r * 0.55f + 6);
++                for (int i = 0; i < deps.Count; i++)
++                    IRGuild.Client.Widgets.DepositBadge.Draw(this, start + new Vector2(i * step, 0), br, deps[i]);
++            }
+             // One details line at a time: the town under the pointer, else the selected one.
+             if (c.Id == (_hover != null && !IsAbroad(_hover) ? _hover : SelectedCity))
+             {
+diff --git a/client/scripts/Widgets/WidgetKit.cs b/client/scripts/Widgets/WidgetKit.cs
+index 49621ed..fbab03e 100644
+--- a/client/scripts/Widgets/WidgetKit.cs
++++ b/client/scripts/Widgets/WidgetKit.cs
+@@ -278,3 +278,36 @@ public partial class PostedStamp : MockControl
+         DrawSetTransform(Vector2.Zero, 0, new Vector2(Kit.U, Kit.U));
+     }
+ }
++
++/// <summary>
++/// Mineral deposit badge (ADR-021) for the town plans and the Britain map: the mineral's good roundel with a ring
++/// showing how much is left (verdigris above half, gamboge above a fifth, vermilion below); unproven ground is a
++/// dashed ring with "?"; a worked-out deposit is the faded roundel struck through. Drawn in the caller's units.
++/// </summary>
++public static class DepositBadge
++{
++    public static void Draw(CanvasItem ci, Vector2 c, float r, IRGuild.Sim.Systems.DepositSnapshot d)
++    {
++        if (!d.Proven)
++        {
++            ci.DrawCircle(c, r, new Color(Palette.PaperLight, 0.92f));
++            int n = 16;
++            for (int i = 0; i < n; i += 2)
++                ci.DrawArc(c, r, i * Mathf.Tau / n, (i + 1) * Mathf.Tau / n, 4, Palette.InkSoft, 1.4f, true);
++            int fs = Mathf.Max(8, (int)(r * 1.3f));
++            Kit.Text(ci, Kit.BoldItalic, fs, c + new Vector2(0, fs * 0.36f), "?", Palette.InkSoft, HorizontalAlignment.Center);
++            return;
++        }
++        float left = d.Reserves > 0 ? Mathf.Clamp((float)d.Remaining / d.Reserves, 0, 1) : 0;
++        ci.DrawCircle(c, r + 2.5f, Palette.PaperLight);
++        Kit.Picture(ci, Kit.GoodIcon(d.Mineral), new Rect2(c - new Vector2(r, r), new Vector2(2 * r, 2 * r)), left > 0 ? 1 : 0.35f);
++        if (left <= 0)
++        {
++            ci.DrawLine(c + new Vector2(-r, r) * 0.75f, c + new Vector2(r, -r) * 0.75f, Palette.Ink, 2, true);
++            return;
++        }
++        ci.DrawArc(c, r + 2.5f, 0, Mathf.Tau, 32, Palette.PaperEdge, 2.5f, true);
++        var col = left > 0.5f ? Palette.Verdigris : left > 0.2f ? Palette.Gamboge : Palette.Vermilion;
++        ci.DrawArc(c, r + 2.5f, -Mathf.Pi / 2, -Mathf.Pi / 2 + Mathf.Tau * left, 32, col, 2.5f, true);
++    }
++}
+-- 
+2.43.0
+
