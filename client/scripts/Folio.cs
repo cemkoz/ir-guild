@@ -21,7 +21,7 @@ public static class Folio
 
     /// <summary>Adds one row (and its folio, built lazily, if open) to <paramref name="parent"/>.</summary>
     public static void AddRow(Container parent, string list, string id, Texture2D? icon, string name, string descriptor,
-        IReadOnlyList<Figure> figures, Verdict verdict, string? verdictText, Func<Control> folio, Action? onChanged)
+        IReadOnlyList<Figure> figures, Verdict verdict, string? verdictText, Func<Control> folio, Action? onChanged, Control? actions = null)
     {
         bool open = OpenRow.TryGetValue(list, out var o) && o == id;
         var card = new PanelContainer();
@@ -53,6 +53,12 @@ public static class Folio
             if (f.Tooltip != null) { v.MouseFilter = Control.MouseFilterEnum.Pass; v.TooltipText = f.Tooltip; }
             fc.AddChild(v);
             figs.AddChild(fc);
+        }
+        if (actions != null)
+        {
+            figs.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Pass });
+            actions.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
+            figs.AddChild(actions);
         }
         col.AddChild(figs);
 
