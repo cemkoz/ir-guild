@@ -492,6 +492,7 @@ public partial class CityView : Control
                 DrawCircle(r.Position + new Vector2(10, r.Size.Y - 10), 6, UiTheme.Bad);
         }
 
+        DrawPlotKey(font, snap);
         DrawHoverCard(font, snap);
     }
 
@@ -593,12 +594,7 @@ public partial class CityView : Control
                     DrawPreviewPlate(font, new Vector2(ToScreen(anchor).X, Mathf.Min(top, topLeft.Y) - 6), pv);
                 }));
             }
-            else if (b == null)
-            {
-                DrawColoredPolygon(pts, new Color(UiTheme.Parchment, hover ? 0.85f : 0.45f));
-                for (int i = 0; i < pts.Length; i++)
-                    DrawDashedLine(pts[i], pts[(i + 1) % pts.Length], hover ? Palette.Prussian : new Color(UiTheme.Ink, 0.6f), hover ? 3f : 1.5f, 6);
-            }
+            else if (b == null) DrawVacantPlot(pts, plot, hover, s);
             else
             {
                 DrawColoredPolygon(pts, new Color(mine ? UiTheme.Gold : UiTheme.Rival, hover ? 0.5f : 0.28f));

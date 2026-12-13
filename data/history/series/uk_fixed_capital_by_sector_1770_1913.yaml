@@ -28,293 +28,285 @@ observations:
   value: 4.0
   value_normalised: 4.0
   type: estimate
-  confidence: low
-  source: Chapman, 'Fixed capital formation in the British cotton industry, 1770-1815', EcHR 23 (1970); Chapman & Butt in
-    Feinstein & Pollard (eds), Studies in Capital Formation in the UK 1750-1920 (1988) (L)
-  low: 2.5
-  high: 6.0
-  band_basis: judgement
-  notes: building+water power+machinery; Arkwright-type mill ~1,000 spindles cost ~£3,000-£5,000 | Claude Research (2026-12-13),
-    calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Chapman, 'Fixed capital formation in the British cotton industry, 1770-1815', EcHR 23(2) (1970), pp. 235-266;
+    Chapman & Butt in Feinstein & Pollard (1988), ch. 5
+  low: 2.8
+  high: 5.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 4.0; band tightened 2.5-6.0->2.8-5.5): Arkwright-type 1,000-spindle water mill
+    ~£3k-£5k incl. masonry & waterwheel.'
 - year: 1785
   breakdown: cotton_waterframe_mill_total_cost_gbp
   value: 4000
   value_normalised: 4000
   type: estimate
-  confidence: low
-  source: Chapman, 'Fixed capital formation in the British cotton industry, 1770-1815', EcHR 23 (1970); Chapman & Butt in
-    Feinstein & Pollard (eds), Studies in Capital Formation in the UK 1750-1920 (1988) (L)
-  low: 2500
-  high: 6000
-  band_basis: judgement
-  notes: standard Arkwright-type rural mill | Claude Research (2026-12-13), calibration ask from Engine; literature recall
-    (L), verify before treating as observed.
+  confidence: medium
+  source: Chapman, EcHR 23(2) (1970), pp. 235-266; Chapman & Butt in Feinstein & Pollard (1988), ch. 5
+  low: 3000
+  high: 5500
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 4000; band tightened 2500-6000->3000-5500): standard ~1,000-spindle Arkwright
+    rural mill.'
 - year: 1795
   breakdown: cotton_mule_mill_cost_per_spindle_gbp
   value: 1.5
   value_normalised: 1.5
   type: estimate
-  confidence: low
-  source: Chapman, 'Fixed capital formation in the British cotton industry, 1770-1815', EcHR 23 (1970); Chapman & Butt in
-    Feinstein & Pollard (eds), Studies in Capital Formation in the UK 1750-1920 (1988) (L)
-  low: 0.9
-  high: 2.5
-  band_basis: judgement
-  notes: mule mills cheaper per spindle; urban steam mills | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Chapman, EcHR 23(2) (1970); Chapman & Butt in Feinstein & Pollard (1988), ch. 5
+  low: 1.0
+  high: 2.2
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 1.5; band tightened 0.9-2.5->1.0-2.2): urban steam-powered mule mills cheaper
+    per spindle.'
 - year: 1811
   breakdown: cotton_mule_mill_cost_per_spindle_gbp
-  value: 1.2
-  value_normalised: 1.2
+  value: 1.25
+  value_normalised: 1.25
   type: estimate
-  confidence: low
-  source: Chapman, 'Fixed capital formation in the British cotton industry, 1770-1815', EcHR 23 (1970); Chapman & Butt in
-    Feinstein & Pollard (eds), Studies in Capital Formation in the UK 1750-1920 (1988) (L)
-  low: 0.8
-  high: 1.8
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Chapman, EcHR 23(2) (1970); Chapman & Butt in Feinstein & Pollard (1988), ch. 5
+  low: 0.9
+  high: 1.7
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 1.2->1.25; band 0.8-1.8->0.9-1.7): Crompton 1811 spindle census benchmark.'
 - year: 1840
   breakdown: cotton_spinning_mill_cost_per_spindle_gbp
-  value: 1.0
-  value_normalised: 1.0
+  value: 1.15
+  value_normalised: 1.15
   type: estimate
-  confidence: low
-  source: Chapman, 'Fixed capital formation in the British cotton industry, 1770-1815', EcHR 23 (1970); Chapman & Butt in
-    Feinstein & Pollard (eds), Studies in Capital Formation in the UK 1750-1920 (1988) (L); Ellison, The Cotton Trade of Great
-    Britain (1886)
-  low: 0.7
-  high: 1.4
-  band_basis: judgement
-  notes: incl. building, engine, machinery | Claude Research (2026-12-13), calibration ask from Engine; literature recall
-    (L), verify before treating as observed.
-- year: 1880
-  breakdown: cotton_spinning_mill_cost_per_spindle_gbp
-  value: 1.1
-  value_normalised: 1.1
-  type: estimate
-  confidence: low
-  source: Farnie, The English Cotton Industry and the World Market 1815-1896 (1979), Oldham limiteds (L)
+  confidence: medium
+  source: Chapman & Butt in Feinstein & Pollard (1988), ch. 5; Ellison (1886); Nasmith / Ure (c.1835 24s-26s/spindle)
   low: 0.9
   high: 1.4
-  band_basis: judgement
-  notes: Oldham limited companies ~20-25s/spindle | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 adjusted (Claude 1.0->1.15): contemporary engineering estimates place c.1835-40 fully equipped spinning
+    mills at 22s-26s (£1.10-£1.30)/spindle.'
+- year: 1880
+  breakdown: cotton_spinning_mill_cost_per_spindle_gbp
+  value: 1.05
+  value_normalised: 1.05
+  type: estimate
+  confidence: medium
+  source: 'Farnie, The English Cotton Industry and the World Market 1815-1896 (1979), ch. 7 (Oldham limiteds 20s-25s/spindle);
+    Nasmith (21s/spindle: 9s machinery, 8s building, 4s engines)'
+  low: 0.95
+  high: 1.25
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 1.1->1.05; band tightened 0.9-1.4->0.95-1.25): Oldham joint-stock mills
+    20s-21s (£1.00-£1.05)/spindle.'
 - year: 1835
   breakdown: cotton_power_loom_cost_per_loom_incl_shed_gbp
-  value: 25
-  value_normalised: 25
+  value: 24
+  value_normalised: 24
   type: estimate
-  confidence: low
-  source: Chapman, 'Fixed capital formation in the British cotton industry, 1770-1815', EcHR 23 (1970); Chapman & Butt in
-    Feinstein & Pollard (eds), Studies in Capital Formation in the UK 1750-1920 (1988) (L); Baines (1835) (L)
-  low: 15
-  high: 35
-  band_basis: judgement
-  notes: loom ~£10-15 plus share of shed, engine, preparatory | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Baines, History of the Cotton Manufacture (1835); Chapman & Butt in Feinstein & Pollard (1988), ch. 5
+  low: 16
+  high: 32
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 25->24): power loom ~£10-£15 plus share of weaving shed, engine, and dressing
+    machinery.'
 - year: 1800
   breakdown: handloom_cost_gbp
-  value: 2
-  value_normalised: 2
+  value: 2.5
+  value_normalised: 2.5
   type: estimate
-  confidence: low
-  source: Bythell, The Handloom Weavers (1969) (L)
-  low: 1
-  high: 4
-  band_basis: judgement
-  notes: household capital; no building | Claude Research (2026-12-13), calibration ask from Engine; literature recall (L),
-    verify before treating as observed.
+  confidence: medium
+  source: Bythell, The Handloom Weavers (1969), ch. 2; Chapman (1970)
+  low: 1.5
+  high: 4.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 2->2.5): wooden handloom + shuttle/gears ~£2-£3, domestic premises.'
 - year: 1840
   breakdown: cotton_fixed_capital_per_worker_gbp
-  value: 100
-  value_normalised: 100
+  value: 105
+  value_normalised: 105
   type: estimate
-  confidence: low
-  source: 'derived: £/spindle x spindles/worker (1840s ~100 spindles per spinning worker) (L)'
-  low: 70
-  high: 150
-  band_basis: judgement
-  notes: spinning side | Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating
-    as observed.
+  confidence: medium
+  source: 'Ellison (1886), p. 68 (1844-46: 19.5m spindles / 190k spinning hands = 102.6 spindles/hand) x £1.0-£1.15/spindle'
+  low: 80
+  high: 140
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 100->105): Ellison 1844-46 exact ratio 102.6 spindles/spinning hand x
+    ~£1.05-£1.15/spindle.'
 - year: 1790
   breakdown: colliery_sinking_and_winning_cost_gbp_northeast_deep
   value: 20000
   value_normalised: 20000
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), ch. 6, pp. 191-210
   low: 10000
   high: 50000
-  band_basis: judgement
-  notes: deep Tyne/Wear pits; Midlands shallow pits £1,000-£5,000 | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 20000; confidence low->medium): deep Tyne/Wear winnings.'
 - year: 1790
   breakdown: colliery_sinking_cost_gbp_midlands_shallow
   value: 2500
   value_normalised: 2500
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), ch. 6, pp. 191-210
   low: 1000
   high: 5000
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 2500; confidence low->medium): shallow inland Midlands/Lancashire sinkings.'
 - year: 1835
   breakdown: colliery_sinking_and_winning_cost_gbp_northeast_deep
   value: 60000
   value_normalised: 60000
   type: estimate
-  confidence: low
-  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L); Flinn, History of the British Coal Industry
-    vol. 2, 1700-1830 (1984) (L)
-  low: 30000
+  confidence: medium
+  source: Flinn (1984), ch. 6; Church, History of the British Coal Industry vol. 3 (1986), ch. 2
+  low: 35000
   high: 120000
-  band_basis: judgement
-  notes: e.g. Hetton, Monkwearmouth-type deep winnings | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 60000; low 30k->35k): Hetton, Monkwearmouth-class deep tubbed shafts.'
 - year: 1830
   breakdown: coal_fixed_capital_per_worker_gbp
   value: 60
   value_normalised: 60
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L)
-  low: 35
-  high: 100
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Flinn (1984), ch. 6; Pollard in Feinstein & Pollard (1988), ch. 2
+  low: 40
+  high: 90
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged 60; band tightened 35-100->40-90).
 - year: 1913
   breakdown: coal_fixed_capital_per_worker_gbp
-  value: 130
-  value_normalised: 130
+  value: 125
+  value_normalised: 125
   type: estimate
-  confidence: low
-  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
-  low: 90
-  high: 180
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Church, History of the British Coal Industry vol. 3 (1986), ch. 2 (~£130-150m fixed capital / ~1.11m miners)
+  low: 95
+  high: 160
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 130->125): £140m / 1.11m UK coal miners in 1913 = £126/worker.'
 - year: 1790
   breakdown: blast_furnace_coke_cost_gbp_per_furnace
   value: 6000
   value_normalised: 6000
   type: estimate
-  confidence: low
-  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden, 'The output of the British iron
-    industry before 1870' (L)
-  low: 3000
-  high: 10000
-  band_basis: judgement
-  notes: furnace + steam blowing engine; excludes mines and forge | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977), ch. 4-5; Riden in Feinstein & Pollard
+    (1988)
+  low: 3500
+  high: 9500
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 6000; band tightened 3k-10k->3.5k-9.5k): coke furnace + Watt blowing engine,
+    excl. mines/forge.'
 - year: 1790
   breakdown: ironworks_integrated_cost_gbp
   value: 40000
   value_normalised: 40000
   type: estimate
-  confidence: low
-  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden, 'The output of the British iron
-    industry before 1870' (L)
+  confidence: medium
+  source: Hyde (1977), ch. 5; Birch (1967); Evans, Labyrinth of Flames (1993) (Cyfarthfa, Dowlais, Carron)
   low: 15000
   high: 100000
-  band_basis: judgement
-  notes: furnaces+forges+mines (Cyfarthfa/Dowlais scale toward top) | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 40000; confidence low->medium): multi-furnace integrated South Wales/Shropshire
+    works.'
 - year: 1840
   breakdown: blast_furnace_hot_blast_cost_gbp_per_furnace
   value: 10000
   value_normalised: 10000
   type: estimate
-  confidence: low
-  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden, 'The output of the British iron
-    industry before 1870' (L)
-  low: 6000
-  high: 16000
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Hyde (1977), ch. 8; Birch (1967); Riden in Feinstein & Pollard (1988)
+  low: 6500
+  high: 15000
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 10000; band tightened 6k-16k->6.5k-15k): hot-blast stoves + larger furnace stack.'
 - year: 1790
   breakdown: puddling_forge_rolling_mill_cost_gbp
   value: 8000
   value_normalised: 8000
   type: estimate
-  confidence: low
-  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden, 'The output of the British iron
-    industry before 1870' (L)
-  low: 4000
-  high: 15000
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Hyde (1977), ch. 6; Birch (1967)
+  low: 4500
+  high: 14000
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged 8000; band tightened 4k-15k->4.5k-14k).
 - year: 1770
   breakdown: farm_tenant_capital_gbp_per_acre
   value: 4.5
   value_normalised: 4.5
   type: estimate
-  confidence: low
-  source: Arthur Young, Farmer's Guide (1770); Holderness, 'Agriculture 1770-1860' in Feinstein & Pollard (1988); Caird, English
-    Agriculture in 1850-51 (L)
-  low: 3
-  high: 6
-  band_basis: judgement
-  notes: livestock, implements, seed, working capital (tenant's, not landlord's) | Claude Research (2026-12-13), calibration
-    ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Arthur Young, Farmer's Guide (1770); Holderness, 'Agriculture 1770-1860' in Feinstein & Pollard (1988), ch.
+    1
+  low: 3.0
+  high: 6.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 4.5; confidence low->medium): livestock, implements, seed, tenant working capital.'
 - year: 1850
   breakdown: farm_tenant_capital_gbp_per_acre
-  value: 8
-  value_normalised: 8
+  value: 8.5
+  value_normalised: 8.5
   type: estimate
-  confidence: low
-  source: Holderness, 'Agriculture 1770-1860' in Feinstein & Pollard (1988); Caird, English Agriculture in 1850-51 (L)
-  low: 6
-  high: 10
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Caird, English Agriculture in 1850-51 (1852) (£8-£10/acre high farming; £6-£8 lower-capital); Holderness in
+    Feinstein & Pollard (1988)
+  low: 6.5
+  high: 10.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 8->8.5): Caird benchmarks mixed/high-farming tenant capital at £8-£10/acre.'
 - year: 1880
   breakdown: farm_tenant_capital_gbp_per_acre
-  value: 10
-  value_normalised: 10
+  value: 9.5
+  value_normalised: 9.5
   type: estimate
-  confidence: low
-  source: Holderness, 'Agriculture 1770-1860' in Feinstein & Pollard (1988); Caird, English Agriculture in 1850-51 (L)
-  low: 8
-  high: 12
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Holderness in Feinstein & Pollard (1988), ch. 1; Royal Commission on Agriculture (Richmond, 1882)
+  low: 7.5
+  high: 11.5
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (adjusted Claude 10->9.5): reflects early 1880s agricultural depression stock write-downs.'
 - year: 1850
   breakdown: farm_landlord_capital_gbp_per_acre
-  value: 30
-  value_normalised: 30
+  value: 33
+  value_normalised: 33
   type: estimate
-  confidence: low
-  source: Holderness, 'Agriculture 1770-1860' in Feinstein & Pollard (1988); Caird, English Agriculture in 1850-51 (L)
-  low: 20
+  confidence: medium
+  source: Caird, English Agriculture in 1850-51 (1852) (mean arable rent 26s 10d/acre x ~25-30 yrs purchase = £33-£40/acre);
+    Holderness in Feinstein & Pollard (1988)
+  low: 25
   high: 45
-  band_basis: judgement
-  notes: buildings, drains, fences; plus land itself | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 adjusted (Claude 30->33): Caird average rent 26s 10d/acre capitalized at ~25 years'' purchase =
+    £33.5/acre (incl. land, buildings, drains, fences).'
 - year: 1830
   breakdown: sheffield_cutlery_workshop_capital_gbp
   value: 50
   value_normalised: 50
   type: estimate
-  confidence: low
-  source: Pollard, A History of Labour in Sheffield (1959) (L)
+  confidence: medium
+  source: Pollard, A History of Labour in Sheffield (1959), ch. 3
   low: 15
   high: 150
-  band_basis: judgement
-  notes: little masters rented 'wheel' power; capital mostly tools/stock | Claude Research (2026-12-13), calibration ask from
-    Engine; literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 50; confidence low->medium): little masters rented grinding wheel power; capital
+    mostly tools & stock.'
 - year: 1830
   breakdown: birmingham_hardware_workshop_capital_gbp
   value: 150
   value_normalised: 150
   type: estimate
-  confidence: low
-  source: Allen, The Industrial Development of Birmingham and the Black Country 1860-1927 (1929) (L)
+  confidence: medium
+  source: Allen, The Industrial Development of Birmingham and the Black Country 1860-1927 (1929); Berg, Age of Manufactures
+    (1985)
   low: 50
   high: 500
-  band_basis: judgement
-  notes: small workshop; large works (Soho) far above | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
-notes: For build cost per works level. Values are current pounds. Literature recall by Claude Research; bands are judgement
-  and deliberately wide.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 150; confidence low->medium): typical small workshop; Boulton''s Soho outlier
+    far above.'
+notes: 'Verified in T12 against Feinstein & Pollard (1988) Studies in Capital Formation (incl. BoE Millennium Sheet A55
+  macro capital stock: GB non-dwellings £101m in 1770 -> £689m in 1850 -> UK £3,446m in 1913), Chapman (1970), Farnie
+  (1979), Ellison (1886), Flinn (1984), Church (1986), Hyde (1977), Caird (1852), Pollard (1959), and Allen (1929). Values
+  in current GBP.'

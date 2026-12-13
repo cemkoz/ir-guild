@@ -53,7 +53,8 @@ public static class Folio
 
     /// <summary>Adds one row (and its folio, built lazily, if open) to <paramref name="parent"/>.</summary>
     public static void AddRow(Container parent, string list, string id, Texture2D? icon, string name, string descriptor,
-        IReadOnlyList<Figure> figures, Verdict verdict, string? verdictText, Func<Control> folio, Action? onChanged, Control? actions = null)
+        IReadOnlyList<Figure> figures, Verdict verdict, string? verdictText, Func<Control> folio, Action? onChanged, Control? actions = null,
+        Control? lead = null)
     {
         bool open = OpenRow.TryGetValue(list, out var o) && o == id;
         var card = new PanelContainer();
@@ -63,7 +64,9 @@ public static class Folio
 
         var head = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Stop };
         head.AddThemeConstantOverride("separation", 12);
-        if (icon != null)
+        // `lead` (e.g. a portrait) takes the icon's place and is the same width as its indent below.
+        if (lead != null) { lead.SizeFlagsVertical = Control.SizeFlags.ShrinkBegin; head.AddChild(lead); }
+        else if (icon != null)
             head.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(44, 38), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         var titles = Ui.Column(0);
         titles.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
@@ -80,7 +83,8 @@ public static class Folio
         figs.AddThemeConstantOverride("separation", 20);
         figs.AddThemeConstantOverride("h_separation", 20);
         figs.AddThemeConstantOverride("v_separation", 4);
-        if (icon != null) figs.AddChild(Ui.Spacer(44));
+        if (lead != null) figs.AddChild(Ui.Spacer((int)lead.CustomMinimumSize.X));
+        else if (icon != null) figs.AddChild(Ui.Spacer(44));
         if (Headed.Contains(list))
         {
             figs.AddThemeConstantOverride("separation", 12);
