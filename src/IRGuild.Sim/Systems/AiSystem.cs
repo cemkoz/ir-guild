@@ -38,6 +38,7 @@ internal static class AiSystem
             // warehouse (over two months' worth) is stopped; the works' own local buying covers any later need.
             s.Routes.RemoveAll(r => r.Firm == f.Index && r.BuyAtOrigin && !r.SellAtDestination
                 && f.Inventory[s.Ix(r.To, r.Good)] > 2 * r.QuantityPerMonth);
+            ClearSurplusStock(data, s, f);
             // A trading house reviews monthly: its commitments are a month's cargo, not a mill.
             if (spec.Trader)
             {
@@ -168,6 +169,35 @@ internal static class AiSystem
             InvestInLines(data, s, f, diff, hurdle);
             if (spec.MaxRoutes > 0) TradeReview(data, s, f, spec, diff);
         }
+    }
+
+    /// <summary>
+    /// Stock a house holds in a town beyond two months of what its own works there use and its own routes carry out of it
+    /// (output left behind by a closed route or works, cargo for a works since sold) is sold locally, no lower than the
+    /// auto-sell floor. Stock ties up money (ADR-025's carry charge) and a house does not hoard it.
+    /// </summary>
+    private static void ClearSurplusStock(GameData data, WorldState s, Firm f)
+    {
+        int goods = s.GoodCount;
+        for (int c = 0; c < data.Cities.Count; c++)
+            for (int g = 0; g < goods; g++)
+            {
+                long have = f.Inventory[s.Ix(c, g)];
+                if (have <= 0 || !data.Cities[c].HasMarket[g]) continue;
+                long need = 0;
+                foreach (var b in s.Buildings)
+                {
+                    if (b.Firm != f.Index || b.City != c) continue;
+                    var m = Technology.Of(data, b);
+                    foreach (var i in data.Recipes[m.Recipe].Inputs)
+                        if (i.Good == g) need = Math2.SatAdd(need, i.Quantity * m.BatchesPerLevel * b.Level);
+                }
+                foreach (var r in s.Routes)
+                    if (r.Firm == f.Index && r.From == c && r.Good == g) need = Math2.SatAdd(need, r.QuantityPerMonth);
+                long surplus = have - 2 * need;
+                if (surplus <= 0) continue;
+                Markets.Sell(data, s, f, c, g, Markets.SellableWithin(data, s, c, g, surplus, Markets.AutoSellFloor));
+            }
     }
 
     /// <summary>Sell a works (and the sell routes that only it fed).</summary>

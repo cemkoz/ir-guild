@@ -87,3 +87,14 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
   Rollout 18.7% → 17.1%, utility 9.8% → 7.7%.
 - Still open: the forge margin (bar £18 − 1.5 t pig − 3.5 t coal − conversion ≈ £4.3/t on £5.2/t-yr of capital ≈ 80% before
   local price effects). Asked research for forge conversion costs 1770–1800.
+
+## 2026-12-13 — ADR-025 integration frictions (Cem: "hand it off to calibration")
+- economy.json: bidAskSpread 0.06 → 0.03, spreadDepthExponent 0.5, bidAskSpreadMax 0.20, restartCostMonthsOfWages 1.0,
+  stockCarryShareOfBankRate 1.0 (all judgement). booms.json: riskPremium 0.08 → 0.01, entrantCostMultiplier 1.6 → 1.3.
+- iron_forge £2,500 → £5,000 (puddling forge ~£8,000 for 1,750 t in 1790 plus working stock); blast_furnace £1,500 → £2,400
+  (coke furnace ~£6,000 for ~1,200 t/yr); puddling k 0.57 → 0.8.
+- Results (8 seeds × 20 yrs, solo): rollout 18.7% → 15.8%, balanced utility 9.8% → 3.6%, integrator (fixed: builds only linked
+  works) 9.3%. Works ROA 1770–1814: spot 43% → 36%, own-sourced 49% → 49% (premium +6 pp → +13 pp).
+- AI houses stranded stock (closed works/routes) and hoarded it; the carry charge made that fatal (survival 50 → 37/64). Fixed with
+  AiSystem.ClearSurplusStock: survival 54/64, top-house share 52% (8 seeds × 60 yrs). towns.json refitted (towns-calibrate, gap 9.7%).
+- Open: early iron, engineering and hardware rents; first-five-year ×4 (before booms can fire); diffusion RMSE 0.048 → 0.062.

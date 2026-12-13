@@ -198,7 +198,6 @@ internal static class FirmSystems
         }
     }
 
-    /// <summary>Close the month: record profit and bankrupt firms that stay in debt too long.</summary>
     /// <summary>Value of each firm's stock (warehouses and own goods on the road) at local prices; null when the carry charge is off.</summary>
     private static long[]? StockCarried(GameData data, WorldState s)
     {
@@ -217,6 +216,7 @@ internal static class FirmSystems
         return v;
     }
 
+    /// <summary>Close the month: record profit and bankrupt firms that stay in debt too long.</summary>
     public static void Accounts(GameData data, WorldState s)
     {
         foreach (var b in s.Buildings)

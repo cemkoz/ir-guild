@@ -190,6 +190,13 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 ## ADR-024 (overseas agencies, 2026-12-13)
 - Commands `open_agency {firm, port}` (pays `Economy.AgencyFeeFarthings`) and `close_agency {firm, port}` (ends the firm's routes there). `buy`, `sell` and `create_route` touching a port abroad are rejected without an agency there.
 - `FirmSnapshot.Agencies` (port ids). Upkeep `Economy.AgencyUpkeepPerMonthFarthings` per agency per month, in the firm's Carriage line.
+## ADR-025 (integration frictions, 2026-12-13, additive)
+- economy.json gains `runHysteresis`, `spreadDepthExponent`, `bidAskSpreadMax`, `restartCostMonthsOfWages` and `stockCarryShareOfBankRate`,
+  all off by default. `Markets.Spread(d,s,c,g)` is the per-market spread. Quotes, Buy and Sell use it through the wedge, and clients
+  showing a spread should call it rather than `Economy.BidAskSpread`.
+- Restart costs appear in a works' Wages. The stock carry charge appears in the firm's InterestThisMonth.
+- AI houses sell surplus stock monthly (beyond two months of own works' use plus own routes out of the town).
+
 ## ADR-026 (towns grow from what is built in them, 2026-12-13)
 - `data/game/towns.json` (schema `towns.schema.json`, optional). Towns listed there grow each month toward
   `Pull × (B(t) + μ × Σ works' labour bill × (1 + pay premium)^ηw)`; others keep `annualPopulationGrowth`. Growth plots are in

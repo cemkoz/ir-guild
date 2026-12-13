@@ -52,4 +52,20 @@ public class IntegrationFrictionTests
         without.StepMonth();
         Assert.True(with.State.Firms[0].Cash < without.State.Firms[0].Cash, "holding stock costs interest");
     }
+
+    [Fact]
+    public void AiHouse_SellsStockNoWorksOrRouteOfItsNeeds()
+    {
+        // Stock left behind by a closed works or route used to sit for decades (and, with the carry charge, bleed the house).
+        var d = TestData.Load();
+        var sim = new Simulation(d, 1, "merchant", aiHouses: 8);
+        var s = sim.State;
+        var house = s.Firms.First(f => f.IsAi);
+        int c = City(d, "london"), g = Good(d, "coal");
+        Assert.DoesNotContain(s.Buildings, b => b.Firm == house.Index && b.City == c);
+        house.Inventory[s.Ix(c, g)] += 500;
+        long before = house.Inventory[s.Ix(c, g)];
+        sim.StepMonth();
+        Assert.True(house.Inventory[s.Ix(c, g)] < before, $"{house.Id} still holds {house.Inventory[s.Ix(c, g)]} of {before}");
+    }
 }
