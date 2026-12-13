@@ -4,6 +4,7 @@ using System.Net.Sockets;
 using IRGuild.Sim;
 using IRGuild.Sim.Commands;
 using IRGuild.Sim.Data;
+using IRGuild.Sim.Politics;
 
 namespace IRGuild.Net;
 
@@ -30,6 +31,8 @@ public abstract class LockstepPeer : IDisposable
     public bool Disconnected { get; protected set; }
     public string? StartOption { get; protected set; }
     public ulong Seed { get; protected set; }
+    /// <summary>Great Debates pause the match for player pledges and speeches (ADR-011).</summary>
+    public bool InteractiveDebates { get; protected set; }
 
     /// <summary>Raised after every sim tick this peer applies (for month-start bookkeeping in the client).</summary>
     public event Action? Stepped;
@@ -52,8 +55,16 @@ public abstract class LockstepPeer : IDisposable
     protected void RaiseStarted() => MatchStarted?.Invoke();
 
     /// <summary>Every seat is an external firm named after its player; no seat is the single-player "player" firm.</summary>
-    public static Simulation CreateSimulation(GameData data, ulong seed, string start, IReadOnlyList<LobbySeat> seats) =>
-        new(data, seed, start, withPlayer: false, externalFirms: seats.OrderBy(s => s.Seat).Select(s => s.FirmId).ToList());
+    public static Simulation CreateSimulation(GameData data, ulong seed, string start, IReadOnlyList<LobbySeat> seats, bool debates = false)
+    {
+        var sim = new Simulation(data, seed, start, withPlayer: false, externalFirms: seats.OrderBy(s => s.Seat).Select(s => s.FirmId).ToList(),
+            interactiveDebates: debates);
+        TestSetup?.Invoke(sim);
+        return sim;
+    }
+
+    /// <summary>Tests only: applied identically to every peer's new world on this thread (e.g. to stage a debate).</summary>
+    [ThreadStatic] internal static Action<Simulation>? TestSetup;
 
     /// <summary>A firm id from a player name: printable, unique among seats, not a reserved or AI firm id.</summary>
     public static string FirmIdFor(GameData data, string name, IEnumerable<string> taken)
@@ -126,14 +137,16 @@ public sealed class LockstepHost : LockstepPeer
     }
 
     /// <summary>Close the lobby and start the match for everyone seated.</summary>
-    public void StartMatch(ulong seed, string start)
+    /// <param name="debates">Pause for Great Debates (players pledge, speak, rebut). Off until the client has the debate screens.</param>
+    public void StartMatch(ulong seed, string start, bool debates = false)
     {
         if (Started) return;
         Seed = seed;
         StartOption = start;
-        Sim = CreateSimulation(Data, seed, start, Seats);
+        InteractiveDebates = debates;
+        Sim = CreateSimulation(Data, seed, start, Seats, debates);
         _hashes[0] = Sim.StateHash();
-        Broadcast(new NetMessage { T = "start", Seed = seed, Start = start, Seats = Seats.ToArray() });
+        Broadcast(new NetMessage { T = "start", Seed = seed, Start = start, Seats = Seats.ToArray(), Debates = debates });
         foreach (var (conn, _) in _guests) conn.Flush();
         RaiseStarted();
     }
@@ -157,6 +170,7 @@ public sealed class LockstepHost : LockstepPeer
     {
         if (Sim is null) return;
         Poll(0); // stamp any queued orders first, so they apply on this tick everywhere
+        if (Sim.DebateOpen) return; // a Great Debate holds the clock; it moves on by orders and the host's timer
         Broadcast(new NetMessage { T = "step", Tick = Sim.Tick });
         long before = Sim.Tick;
         Sim.Step();
@@ -186,8 +200,9 @@ public sealed class LockstepHost : LockstepPeer
             while (conn.Inbox.TryDequeue(out var m)) seat = Handle(conn, seat, m);
             _guests[i] = (conn, seat);
         }
-        foreach (var cmd in _local) Exec(cmd);
+        foreach (var cmd in _local) Route(cmd);
         _local.Clear();
+        RunDebate();
         // Drop the departed.
         for (int i = _guests.Count - 1; i >= 0; i--)
         {
@@ -239,7 +254,7 @@ public sealed class LockstepHost : LockstepPeer
                     // Hot-join: take back your own seat (same name), or an idle one, and replay the match so far.
                     seat = FreeSeatFor(m.Name)!;
                     conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat });
-                    conn.Send(new NetMessage { T = "resume", Seed = Seed, Start = StartOption, Seats = Seats.ToArray(), Ops = _journal.ToArray(), Speed = Speed });
+                    conn.Send(new NetMessage { T = "resume", Seed = Seed, Start = StartOption, Seats = Seats.ToArray(), Ops = _journal.ToArray(), Speed = Speed, Debates = InteractiveDebates });
                     conn.Flush();
                     RaiseNotice($"{m.Name} joined the running game as {seat.Name}'s house.");
                     Broadcast(new NetMessage { T = "notice", Text = $"{m.Name} joined the running game as {seat.Name}'s house." });
@@ -256,7 +271,7 @@ public sealed class LockstepHost : LockstepPeer
             case "cmd":
                 if (seat.Seat < 0 || m.Cmd is null || Sim is null) break;
                 if (Wire.FirmOf(m.Cmd) != seat.FirmId) break; // a seat may only order its own firm
-                Exec(m.Cmd);
+                Route(m.Cmd);
                 break;
             case "hash":
                 if (seat.Seat < 0 || m.Hash is null) break;
@@ -285,6 +300,53 @@ public sealed class LockstepHost : LockstepPeer
 
     /// <summary>Seats with a player connected right now (the host's always).</summary>
     public int ConnectedSeats => 1 + _guests.Count(g => g.seat.Seat > 0 && !g.conn.Closed);
+
+    // ── Great Debates (ADR-011) ──
+    /// <summary>Seconds each debate phase waits for players before the host moves it on.</summary>
+    public int DebatePhaseSeconds { get; set; } = 120;
+    private readonly List<DebatePledgeCommand> _sealed = new();
+    private string? _debateKey;
+    private readonly System.Diagnostics.Stopwatch _phaseClock = new();
+
+    /// <summary>Pledges are sealed: held here until every seat has pledged (or abstained) or the phase times out,
+    /// then released together in seat order, so nobody sees another's pledge before making their own.</summary>
+    private void Route(SimCommand cmd)
+    {
+        if (cmd is DebatePledgeCommand p && Sim is { DebateOpen: true })
+        {
+            if (_sealed.All(x => x.Firm != p.Firm)) _sealed.Add(p);
+            return;
+        }
+        Exec(cmd);
+    }
+
+    private void RunDebate()
+    {
+        if (Sim is null || !Sim.DebateOpen) { _debateKey = null; _sealed.Clear(); _phaseClock.Reset(); return; }
+        var d = Sim.Snapshot().Politics?.Debate;
+        if (d is null) return;
+        string key = d.Act + "/" + d.Phase + "/" + d.OpenedTick;
+        if (key != _debateKey) { _debateKey = key; _phaseClock.Restart(); }
+        bool pledgePhase = d.Phase.Equals("pledge", StringComparison.OrdinalIgnoreCase);
+        bool timedOut = _phaseClock.Elapsed.TotalSeconds >= DebatePhaseSeconds;
+        if (pledgePhase && _sealed.Count > 0)
+        {
+            var waiting = d.Seats.Where(s => !s.Pledged && !s.Abstained).Select(s => s.Firm).ToHashSet();
+            if (timedOut || waiting.All(f => _sealed.Any(x => x.Firm == f)))
+            {
+                var order = Seats.OrderBy(s => s.Seat).Select(s => s.FirmId).ToList();
+                foreach (var p in _sealed.OrderBy(x => order.IndexOf(x.Firm) is var i && i < 0 ? int.MaxValue : i)) Exec(p);
+                _sealed.Clear();
+                return; // the sim auto-advances when every seat has acted
+            }
+        }
+        if (timedOut)
+        {
+            _sealed.Clear();
+            Exec(new DebateAdvanceCommand(Sim.Tick, d.Act));
+            _phaseClock.Restart();
+        }
+    }
 
     private void Exec(SimCommand cmd)
     {
@@ -379,7 +441,8 @@ public sealed class LockstepGuest : LockstepPeer
                     Seed = m.Seed;
                     StartOption = m.Start;
                     Speed = m.Speed;
-                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats);
+                    InteractiveDebates = m.Debates;
+                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats, m.Debates);
                     foreach (var op in m.Ops ?? Array.Empty<JournalOp>())
                     {
                         if (op.Cmd != null) { Sim.Execute(op.Cmd); continue; }
@@ -392,7 +455,8 @@ public sealed class LockstepGuest : LockstepPeer
                     Seats = m.Seats ?? Seats;
                     Seed = m.Seed;
                     StartOption = m.Start;
-                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats);
+                    InteractiveDebates = m.Debates;
+                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats, m.Debates);
                     SendHash();
                     RaiseStarted();
                     break;

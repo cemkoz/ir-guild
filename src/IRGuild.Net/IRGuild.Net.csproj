@@ -7,6 +7,9 @@
     <AssemblyName>IRGuild.Net</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="IRGuild.Sim.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\IRGuild.Sim\IRGuild.Sim.csproj" />
   </ItemGroup>
 </Project>
