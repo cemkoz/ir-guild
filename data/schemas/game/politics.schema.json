@@ -553,6 +553,14 @@
         "calibration": {
           "type": "string",
           "minLength": 1
+        },
+        "maxSessions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cooldownYears": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [

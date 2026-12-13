@@ -21,6 +21,8 @@ public sealed class ActState
     public int Promoter = -1;
     public ActStage Stage;
     public int ProposedYear, PassedYear, Sessions;
+    /// <summary><see cref="Sessions"/> when a family brought the Act in (bills, early register Acts); its lapse clock.</summary>
+    public int StartSessions;
     public Fixed Alpha, OpinionInflow, Opinion;
     public Fixed[] Stakes = Array.Empty<Fixed>();
     public BillTemplate Template;
@@ -103,6 +105,8 @@ public sealed class PoliticsState
     public int BoroughsSold, PlacesTaken;
     public Fixed[] Hostility = Array.Empty<Fixed>();
     public Fixed[] Notoriety = Array.Empty<Fixed>();
+    /// <summary>Per firm: year it last brought in a bill (int.MinValue = never); one bill per cooldown.</summary>
+    public int[] LastBillYear = Array.Empty<int>();
     public List<League> Leagues = new();
     public List<ExtraPlot> ExtraPlots = new();
     public Debate? Debate;
@@ -131,6 +135,7 @@ public sealed class PoliticsState
             Boroughs = new int[firms], Places = new int[firms], Seats = new int[firms], SeatExpiryYear = new int[firms],
             StandingForSeat = new bool[firms],
             Hostility = new Fixed[firms * firms], Notoriety = new Fixed[firms],
+            LastBillYear = Enumerable.Repeat(int.MinValue, firms).ToArray(),
             SpendThisMonth = new long[firms], SpendLastMonth = new long[firms],
             IncomeThisMonth = new long[firms], IncomeLastMonth = new long[firms],
             FrameUses = new int[firms * p.Frames.Length],
@@ -165,7 +170,7 @@ public sealed class PoliticsState
         c.DutyPermille = (int[])DutyPermille.Clone();
         c.Boroughs = (int[])Boroughs.Clone(); c.Places = (int[])Places.Clone(); c.Seats = (int[])Seats.Clone();
         c.SeatExpiryYear = (int[])SeatExpiryYear.Clone(); c.StandingForSeat = (bool[])StandingForSeat.Clone();
-        c.Hostility = (Fixed[])Hostility.Clone(); c.Notoriety = (Fixed[])Notoriety.Clone();
+        c.Hostility = (Fixed[])Hostility.Clone(); c.Notoriety = (Fixed[])Notoriety.Clone(); c.LastBillYear = (int[])LastBillYear.Clone();
         c.Leagues = Leagues.Select(l => l.Clone()).ToList();
         c.ExtraPlots = new List<ExtraPlot>(ExtraPlots);
         c.Debate = Debate?.Clone();
@@ -201,14 +206,14 @@ public sealed class PoliticsState
         foreach (var a in Acts)
         {
             w(a.Def); w((long)a.Kind); u(Fnv1a.Hash64(a.Id)); u(Fnv1a.Hash64(a.Name)); w(a.Major ? 1 : 0); w(a.Promoter); w((long)a.Stage);
-            w(a.ProposedYear); w(a.PassedYear); w(a.Sessions); F(a.Alpha); F(a.OpinionInflow); F(a.Opinion); Fa(a.Stakes);
+            w(a.ProposedYear); w(a.PassedYear); w(a.Sessions); w(a.StartSessions); F(a.Alpha); F(a.OpinionInflow); F(a.Opinion); Fa(a.Stakes);
             w((long)a.Template); w(a.Good); w(a.TargetFirm); w(a.BuildingType); w(a.Permille); w(a.City); w(a.PlotKind); w(a.Line);
             Fa(a.EffortPro); Fa(a.EffortCon); Ia(a.Stance); w(a.LastProbabilityPermille); w(a.LastContestPermille); F(a.PendingDraw);
             u(a.Rng.State); u(a.Rng.Increment);
         }
         Ba(LeverOn); Fa(FactionSeats); F(MoneyEffort); Fa(Grievance); F(Threat); F(BreadEma); F(BreadExcess); Ia(DutyPermille);
         Ia(Boroughs); Ia(Places); Ia(Seats); Ia(SeatExpiryYear); Ba(StandingForSeat); w(BoroughsSold); w(PlacesTaken);
-        Fa(Hostility); Fa(Notoriety);
+        Fa(Hostility); Fa(Notoriety); Ia(LastBillYear);
         w(Leagues.Count);
         foreach (var l in Leagues) { w(l.Id); w(l.Act); w(l.Side); w(l.Founder); Ba(l.Members); }
         w(ExtraPlots.Count);

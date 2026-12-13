@@ -167,7 +167,7 @@ public static class PoliticsSystem
                 Fixed q = Logistic(L + p.DivisionGateOffset);
                 Fixed pd = Logistic(L + p.DivisionOffset);
                 a.LastProbabilityPermille = (q * pd).MulRound(1000);
-                if (gate >= q) { a.Sessions++; ClearEfforts(a); continue; }
+                if (gate >= q) { a.Sessions++; ClearEfforts(a); LapseIfStale(data, s, a); continue; }
                 if (ps.InteractiveDebates && seatsExist)
                 {
                     a.PendingDraw = draw;
@@ -210,8 +210,31 @@ public static class PoliticsSystem
             if (a.Line >= 0) Lines.LineSystem.Lapsed(data, s, a.Line);
             s.Log(a.Promoter, $"The private bill for {a.Name} has lapsed.");
         }
-        else if (a.Kind != ActKind.Public && a.Promoter >= 0)
-            s.Log(a.Promoter, $"Your bill, the {a.Name}, failed this session. It stays before Parliament.");
+        else if (!LapseIfStale(data, s, a) && a.Kind != ActKind.Public && a.Promoter >= 0)
+            s.Log(a.Promoter, $"Your bill, the {a.Name}, failed this session. {data.Politics.BillMaxSessions - (a.Sessions - a.StartSessions)} more before it lapses.");
+    }
+
+    /// <summary>
+    /// A family's bill lapses after <see cref="PoliticsData.BillMaxSessions"/> failed sessions; a register Act a family brought in
+    /// early falls back into the register (it returns by itself in its historical window). True if it lapsed.
+    /// </summary>
+    private static bool LapseIfStale(GameData data, WorldState s, ActState a)
+    {
+        var p = data.Politics;
+        if (a.Stage != ActStage.Proposed || a.Promoter < 0 || a.Kind == ActKind.Private) return false;
+        if (a.Sessions - a.StartSessions < p.BillMaxSessions) return false;
+        if (a.Kind == ActKind.Bill)
+        {
+            a.Stage = ActStage.Lapsed;
+            s.Log(a.Promoter, $"The {a.Name} has lapsed after {p.BillMaxSessions} sessions.");
+        }
+        else
+        {
+            s.Log(a.Promoter, $"The {a.Name}, brought in early by {s.Firms[a.Promoter].Name}, has lapsed after {p.BillMaxSessions} sessions and returns to the register.");
+            a.Stage = ActStage.Dormant;
+            a.Promoter = -1;
+        }
+        return true;
     }
 
     private static void ClearEfforts(ActState a)
@@ -246,6 +269,13 @@ public static class PoliticsSystem
         }
         Fixed share = ContestShare(data, s, a, m);
         return (hist, p.Theta * (share - Fixed.Half));
+    }
+
+    /// <summary>First year the firm may bring in another bill (private Acts are not counted).</summary>
+    internal static int NextBillYear(GameData data, WorldState s, int firm)
+    {
+        int last = s.Politics.LastBillYear[firm];
+        return last == int.MinValue ? int.MinValue : last + data.Politics.BillCooldownYears;
     }
 
     /// <summary>The party line if this is a party question (register Acts only), else null.</summary>

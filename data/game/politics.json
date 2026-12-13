@@ -479,7 +479,7 @@
       "major": true,
       "proposedFrom": 1785,
       "agitationFrom": 1815,
-      "alpha": -5.930,
+      "alpha": -5.93,
       "opinionInflow": 0.6,
       "stakes": {
         "manufacturers": 0.8,
@@ -579,7 +579,7 @@
       "major": false,
       "proposedFrom": 1810,
       "agitationFrom": 1810,
-      "alpha": -4.860,
+      "alpha": -4.86,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.5,
@@ -853,7 +853,7 @@
       "major": false,
       "proposedFrom": 1867,
       "agitationFrom": 1865,
-      "alpha": -3.490,
+      "alpha": -3.49,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.5,
@@ -1065,7 +1065,9 @@
     "consumerStake": 0.3,
     "regulationStake": 0.6,
     "burdenAlpha": -2.5,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0; maxSessions and cooldownYears are design rules (Cem, 2026-12-13), not historical",
+    "maxSessions": 3,
+    "cooldownYears": 3
   },
   "privateActs": {
     "feeFarthings": {

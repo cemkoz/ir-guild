@@ -231,11 +231,47 @@ public class PoliticsTests
     // ------------------------------------------------------------ player bills
 
     [Fact]
+    public void Bills_OnePerHouseEveryThreeYears_PrivateActsNotCounted()
+    {
+        var sim = NewSim();
+        sim.Execute(new ProposeBillCommand(0, P, "bounty", Good: "grain", Permille: 100));
+        sim.Execute(new ProposeBillCommand(0, P, "regulation", BuildingType: "spinning_mill", Permille: 50));
+        sim.Execute(new PromotePrivateActCommand(0, P, "manchester", "riverside"));
+        var ps = sim.State.Politics;
+        Assert.Single(ps.Acts, a => a.Kind == ActKind.Bill);           // the second bill was refused
+        Assert.Single(ps.Acts, a => a.Kind == ActKind.Private);        // a petition for land is not a bill
+        Assert.Equal(1773, sim.Snapshot().Politics!.Families.Single(f => f.Firm == P).NextBillYear);
+        sim.RunTicks(3L * Simulation.TicksPerYear);
+        sim.Execute(new ProposeBillCommand(sim.Tick, P, "regulation", BuildingType: "spinning_mill", Permille: 50));
+        Assert.Equal(2, ps.Acts.Count(a => a.Kind == ActKind.Bill && a.Promoter == 0));
+    }
+
+    [Fact]
+    public void Bills_LapseAfterThreeFailedSessions_EarlyRegisterActsReturnToTheRegister()
+    {
+        var sim = NewSim();
+        sim.Execute(new ProposeBillCommand(0, P, "burden", TargetFirm: sim.State.Firms.First(f => f.IsAi).Id, Permille: 20));
+        var bill = sim.State.Politics.Acts.Single(a => a.Kind == ActKind.Bill);
+        bill.Alpha = Fixed.FromInt(-12);                              // cannot pass
+        sim.State.Politics.LastBillYear[0] = int.MinValue;
+        sim.Execute(new ProposeBillCommand(0, P, "register", Act: "combination_acts"));
+        var early = Act(sim, "combination_acts");
+        Assert.Equal(ActStage.Proposed, early.Stage);
+        early.Alpha = Fixed.FromInt(-12);
+        sim.RunTicks(2L * Simulation.TicksPerYear + 8 * Simulation.TicksPerMonth);   // sessions of 1770, 1771, 1772
+        Assert.Equal(ActStage.Lapsed, bill.Stage);
+        Assert.Equal(ActStage.Dormant, early.Stage);
+        Assert.Equal(-1, early.Promoter);
+        Assert.Equal(sim.StateHash(), sim.Clone().StateHash());
+    }
+
+    [Fact]
     public void BountyBill_PaysProducers_AndBurdenBillLeviesTheTarget()
     {
         var sim = new Simulation(TestData.Load(), 42, "gentry", externalFirms: new[] { "rival" });
         sim.State.Firms[0].Cash += 10_000 * Money.FarthingsPerPound;
         sim.Execute(new ProposeBillCommand(0, P, "bounty", Good: "grain", Permille: 100));
+        sim.State.Politics.LastBillYear[0] = int.MinValue;   // this test needs two bills at once; the cooldown has its own test
         sim.Execute(new ProposeBillCommand(0, P, "burden", TargetFirm: "rival", Permille: 50));
         var bills = sim.State.Politics.Acts.Where(a => a.Kind == ActKind.Bill).ToList();
         Assert.Equal(2, bills.Count);

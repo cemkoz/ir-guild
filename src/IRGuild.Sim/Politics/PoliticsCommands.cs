@@ -130,6 +130,9 @@ public sealed record ProposeBillCommand(long Tick, string Firm, string Template,
     {
         var p = data.Politics; var ps = s.Politics;
         long fee = p.Bills.ProposalFeeFarthings + (ps.Boroughs[f.Index] + ps.Seats[f.Index] > 0 ? 0 : p.Bills.PatronageFeeFarthings);
+        int year = s.Year(data);
+        if (PoliticsSystem.NextBillYear(data, s, f.Index) is var next && year < next)
+            return $"your house may bring in one bill every {p.BillCooldownYears} years; the next in {next}.";
         if (Template == "register")
         {
             int i = Act is null ? -1 : PoliticsSystem.ActIndex(ps, Act);
@@ -138,7 +141,8 @@ public sealed record ProposeBillCommand(long Tick, string Firm, string Template,
             if (a.Stage != ActStage.Dormant) return $"the {a.Name} is not dormant.";
             if (!PoliticsSystem.RequirementsMet(p, ps, p.Acts[a.Def])) return "it needs earlier Acts first.";
             if (Pay(s, f, fee) is { } e0) return e0;
-            a.Stage = ActStage.Proposed; a.ProposedYear = s.Year(data); a.Promoter = f.Index;
+            a.Stage = ActStage.Proposed; a.ProposedYear = s.Year(data); a.Promoter = f.Index; a.StartSessions = a.Sessions;
+            ps.LastBillYear[f.Index] = year;
             s.Log(-1, $"{f.Name} has the {a.Name} brought in early.");
             return null;
         }
@@ -191,6 +195,7 @@ public sealed record ProposeBillCommand(long Tick, string Firm, string Template,
             }
         }
         if (Pay(s, f, fee) is { } e) return e;
+        ps.LastBillYear[f.Index] = year;
         bill.Id = $"bill-{ps.NextId++}";
         bill.Rng = Random.Rng.ForSubsystem(s.Seed, "politics:bill:" + bill.Id);
         ps.Acts.Add(bill);

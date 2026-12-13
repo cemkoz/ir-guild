@@ -70,7 +70,8 @@ public sealed record BoroughFile(int Count, long PriceFarthings, decimal PriceGr
 public sealed record PlaceFile(int Count, long CostFarthings, long SalaryPerYearFarthings, decimal MinSigma, string Lever, string Calibration);
 public sealed record SeatFile(long ContestCostFarthings, decimal BaseChance, decimal SigmaWeight, int MaxSeatsPerFamily, string Calibration);
 public sealed record BillFile(long ProposalFeeFarthings, long PatronageFeeFarthings, decimal Alpha, decimal OpinionInflow,
-    decimal ProducerStake, decimal ConsumerStake, decimal RegulationStake, decimal BurdenAlpha, string Calibration);
+    decimal ProducerStake, decimal ConsumerStake, decimal RegulationStake, decimal BurdenAlpha, string Calibration,
+    int MaxSessions = 3, int CooldownYears = 3);
 public sealed record PrivateActFile(Dictionary<string, long> FeeFarthings, decimal Alpha, decimal ScarcityWeight, int MaxSessions, string Calibration);
 public sealed record LeagueFile(long FoundCostFarthings, decimal MemberEffortMultiplier, decimal OpinionPerMember, decimal HostilityDiscount, string Calibration);
 public sealed record DebateFile(decimal MinMultiplier, decimal MaxMultiplier, decimal Gain, decimal FrameDecay, decimal EvidenceBonus,
@@ -144,6 +145,9 @@ public sealed class PoliticsData
     public SeatFile Seats { get; init; } = null!;
     public Fixed SeatBaseChance, SeatSigmaWeight;
     public BillFile Bills { get; init; } = null!;
+    /// <summary>Cem 2026-12-13: a house brings in at most one bill per <see cref="BillCooldownYears"/>; a family's bill lapses
+    /// (an early register Act falls back into the register) after <see cref="BillMaxSessions"/> sessions without passing.</summary>
+    public int BillMaxSessions = 3, BillCooldownYears = 3;
     public Fixed BillAlpha, BillOpinionInflow, ProducerStake, ConsumerStake, RegulationStake, BurdenAlpha;
     public long[] PrivateFeeByKind { get; init; } = Array.Empty<long>();
     public Fixed PrivateAlpha, PrivateScarcityWeight;
@@ -269,7 +273,7 @@ public sealed class PoliticsData
             BoroughSeatEffortPounds = F(f.Boroughs.SeatEffortPounds),
             Places = f.Places, PlaceLever = Lev(f.Places.Lever), PlaceMinSigma = F(f.Places.MinSigma),
             Seats = f.Seats, SeatBaseChance = F(f.Seats.BaseChance), SeatSigmaWeight = F(f.Seats.SigmaWeight),
-            Bills = f.Bills, BillAlpha = F(f.Bills.Alpha), BillOpinionInflow = F(f.Bills.OpinionInflow), ProducerStake = F(f.Bills.ProducerStake),
+            Bills = f.Bills, BillMaxSessions = f.Bills.MaxSessions, BillCooldownYears = f.Bills.CooldownYears, BillAlpha = F(f.Bills.Alpha), BillOpinionInflow = F(f.Bills.OpinionInflow), ProducerStake = F(f.Bills.ProducerStake),
             ConsumerStake = F(f.Bills.ConsumerStake), RegulationStake = F(f.Bills.RegulationStake), BurdenAlpha = F(f.Bills.BurdenAlpha),
             PrivateFeeByKind = fee, PrivateAlpha = F(f.PrivateActs.Alpha), PrivateScarcityWeight = F(f.PrivateActs.ScarcityWeight),
             PrivateMaxSessions = f.PrivateActs.MaxSessions,
