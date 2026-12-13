@@ -202,10 +202,15 @@ Write series under `data/history/series/` with ids prefixed `moment_`. Each obse
 **Why:** while Gemini was out, Claude Research filled T3b–T11 and several calibration series from memory. Each such value says "(L)" or "literature recall" in `source`/`notes`. Playtest is calibrating the game to these numbers now, so errors propagate.
 
 **Deliverables (in this order):**
-1. `uk_nominal_wages_by_region_1770_1914`, `uk_cost_of_living_1770_1913` (Feinstein 1998 table values; Feinstein 1991 / Bowley after 1850), `uk_fixed_capital_by_sector_1770_1913`, `uk_colliery_capital_and_royalties_1790_1913`, `uk_establishment_size_1790_1851`, `uk_wage_effects_of_policy_1825_1912`.
+1. First `uk_colliery_capital_and_royalties_1790_1913` (capital per annual ton, royalty share), then `moment_profit_rates_by_sector`; then `uk_nominal_wages_by_region_1770_1914`, `uk_cost_of_living_1770_1913` (Feinstein 1998 table values; Feinstein 1991 / Bowley after 1850), `uk_fixed_capital_by_sector_1770_1913`, `uk_colliery_capital_and_royalties_1790_1913`, `uk_establishment_size_1790_1851`, `uk_wage_effects_of_policy_1825_1912`.
 2. The T10 moments: `moment_profit_rates_by_sector`, `moment_firm_size_distribution`, `moment_business_failures` (add the Silberling/NBER bankruptcy series we could not reach), `moment_regional_price_gaps`.
 3. T3b methods in `data/history/technologies.yaml` whose notes say "claude-T3b" (Eras III–IV).
 For each value: replace with the sourced figure (keep the id/breakdown), set `type: observed` where it is, tighten the band if the source allows, and write in `notes` what changed. Do not delete breakdowns; flag any you think are wrong in HANDOFF.md.
+
+## T12b. Playtest's priority additions (do right after T12 item 1)
+1. **Cotton yarn and grey cloth prices, annual 1780–1860** (e.g. 40s twist per lb; printing cloth per piece/yard). Sources: Ellison; Harley (1998); Sandberg; Mitchell. Needed to refit supply trends: in-game spinning/weaving returns stay 200–450% because prices fall too little.
+2. **Retained share of profits in family firms, 1780–1880** (literature suggests 60–80%). Crouzet, *Capital Formation in the Industrial Revolution*; Pollard; firm histories (McConnel & Kennedy, Greg, Boulton & Watt, Crawshay).
+3. **Concentration anchor:** largest firm's share of output or capital in cotton, coal and iron c.1840 and c.1870 (e.g. Dowlais, Cyfarthfa/Crawshay in iron; Lambton, Londonderry in coal; Horrocks, McConnel in cotton), plus top-5 shares where known.
 
 ## T13. Credit panics: 1825, 1847, 1857, 1866 (priority 2)
 
