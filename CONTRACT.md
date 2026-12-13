@@ -160,3 +160,12 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   `goods.tradable` (false: no path, no carriers, `create_route` refused). Abroad ports may omit consumer-good markets.
 - New goods `soda`, `electricity` (not tradable, from 1882), `raw_rubber` (from 1840), `motor_car` (from 1896). New works `alkali_works`,
   `power_station`, `motor_works`, and a new abroad port `para`. Buying or selling a good before its year is refused.
+
+## ADR-021 (profit-rate levers: convex agency loss, entry booms, 2026-12-13)
+- `economy.json` `agencyLossExponent` (int ≥ 1, default 1): agency loss per managed establishment = `agencyLossPerSpan × (managed/span)^exponent`,
+  capped. `Management.AgencyLoss(data, managed)` is the one formula; AI and bots call it.
+- `data/game/booms.json` (schema `booms.schema.json`, optional). `WorldSnapshot.Booms` (null without it): `SectorBoomSnapshot(City, Good,
+  ExcessReturnPermille, RunMonths, HazardPermillePerYear, CapacityPermille, LastEventYear, EntrantOutputPerMonth)`; a rising `HazardPermillePerYear` is the rumour of
+  coming competition (negative = slump). Booms and slumps log a public dispatch (firm = null).
+- Tick pipeline: weekly `EconomySystems.BoomEntrants` after background industries (entrants' output); month end runs `BoomSystem.MonthEnd`
+  after firms' accounts. One RNG stream `booms`, one draw per town × good per month.

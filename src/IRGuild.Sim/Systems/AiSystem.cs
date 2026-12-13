@@ -470,12 +470,7 @@ internal static class AiSystem
     }
 
     /// <summary>Agency loss share at <paramref name="managed"/> sites beyond the span; mirrors <see cref="Management.LossShare"/>.</summary>
-    private static Fixed AgencyLossAt(Economy eco, int managed)
-    {
-        if (managed <= 0 || eco.FamilySpanOfControl <= 0) return Fixed.Zero;
-        Fixed loss = eco.AgencyLossPerSpan * Fixed.Ratio(managed, eco.FamilySpanOfControl);
-        return loss > eco.AgencyLossCap ? eco.AgencyLossCap : loss;
-    }
+    private static Fixed AgencyLossAt(Economy eco, int managed) => Management.AgencyLoss(eco, managed);
 
     /// <summary>Output share lost across the firm by taking the managed count from m−1 to m, per site of output:
     /// m·L(m) − (m−1)·L(m−1). Under a rising L this exceeds L(m), because every managed site leaks more.</summary>

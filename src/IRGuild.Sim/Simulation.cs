@@ -81,6 +81,7 @@ public sealed class Simulation
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
         CreditSystem.Init(data, State);
         WageSystem.Init(data, State);
+        BoomSystem.Init(data, State);
         BurnIn(BurnInMonths);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
@@ -218,6 +219,7 @@ public sealed class Simulation
             Array.Clear(State.LinkTonnesThisWeek);
             EconomySystems.Endowments(Data, State, week);
             EconomySystems.Industries(Data, State, week);
+            EconomySystems.BoomEntrants(Data, State, week);
             FirmSystems.Buildings(Data, State, week);
             FirmSystems.Routes(Data, State, week);
             EconomySystems.Trade(Data, State, week);
@@ -233,6 +235,7 @@ public sealed class Simulation
             CreditSystem.MonthEnd(Data, State);
             Dynasty.DynastySystem.MonthEnd(Data, State);
             FirmSystems.Accounts(Data, State);
+            BoomSystem.MonthEnd(Data, State);
         }
         State.Tick++;
     }

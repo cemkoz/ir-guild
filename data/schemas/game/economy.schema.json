@@ -83,6 +83,12 @@
       "maximum": 1,
       "description": "Output share lost at managed establishments per span's worth of them."
     },
+    "agencyLossExponent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "Convexity of the agency loss in managed load (1 = linear)."
+    },
     "agencyLossCap": {
       "type": "number",
       "minimum": 0,

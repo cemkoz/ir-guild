@@ -42,3 +42,21 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
   (hourly effect: output per level isn't cut), Trade Union Act +5% over 10 yrs (10% premium × ~half coverage). backgroundLabourShare 0.5 (judgement).
 - Scorecard, hands-off (8 seeds × 131 yrs, main @ PR 91): J 10,838 → 9,719. Cotton exit 0.45 → 0.41; economy-wide return 1870 70% → 61%,
   1900 107% → 94%. Seed 1, 100 yrs: level/historical within ±3% until the adaptive phase, then up to +14% (London 1850) as Ten Hours stacks.
+
+## 2026-12-13 — profit-rate levers (ADR-021: convex agency loss, entry booms)
+- **economy.json**: agency loss `0.08·(m/span)^2`, cap 0.6 (was `0.03·m/4`, cap 0.25). Judgement: two managed sites lose 2% each, eight 32%.
+- **booms.json** (placeholder-judgement): ρ 0.08 over bank rate, 24-month EMA, run ≥ 36 months (Cem: "only after long periods of excess
+  profit, say 2–3 years"), λ0 0.25/yr + 1.0·E, closeShare 0.6, maxStep 0.35 of the town's output, busts at half the hazard.
+- The first version scaled *background* capacity and saturated at 8× where firms dominate (Birmingham machinery, Sheffield steel) while
+  rents stayed at 30–40%. Entrants are now sized by the whole town's output and run the background recipe (they buy inputs).
+- Pooled return on operating assets, hands-off (8 seeds × 131 yrs, main @ dd3afa4), by 30-year period from 1770:
+  base [116, 110, 185, 501, 338]%, convex only [127, 147, 271, 1091, 387]%, both [75, 77, 131, 599, 323]%.
+  League: base [57, 66, 81, 167, 180]%, both [39, 49, 84, 260, 181]%. Coal pits: 174–869% → 52–352% (hands-off), 46–263% (league).
+- Scorecard hands-off J 275,097 → 425,844. Without the economy-wide rate: 95,746 → 19,662 (coal-mining z² 89,246 → 14,530; colliery size 1,800 → 281).
+  The economy-wide rate rises because 1860s steelworks returns rise further (1,446% → 1,762%). League J 44,577 → 23,010.
+- Convex loss alone *raises* measured returns: it selects for compact, high-return firms. It stays in for firm size. Mean employees per mill
+  1850 hands-off 13 → 52, for a target of 171.
+- **Main regression to chase**: at PR 93 the hands-off economy-wide rate was 61% (1870) and 94% (1900); now it is 808% and 317%. The causes
+  are steel (1860s 1,446%) and coal (650–870%) since the metal and frontier chains (ADR-018/019), so it's not the levers. Late spinning and
+  weaving rents (200–450%) need the yarn and cloth price paths refitted, because mechanisation should drive prices down ~80% (1800–1850),
+  but booms can't do that.

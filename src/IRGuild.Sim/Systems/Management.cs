@@ -51,9 +51,22 @@ public static class Management
     public static Fixed LossShare(GameData data, WorldState s, int firm)
     {
         var e = data.Economy;
-        int managed = Managed(data, s, firm);
-        if (managed == 0) return Fixed.Zero;
-        Fixed loss = e.AgencyLossPerSpan * Fixed.Ratio(managed, e.FamilySpanOfControl);
+        return AgencyLoss(data, Managed(data, s, firm));
+    }
+
+    /// <summary>Agency loss share at a given managed load: perSpan × (managed / span)^exponent, capped. Convex for exponent &gt; 1,
+    /// so each establishment beyond the family's span costs more than the last.</summary>
+    public static Fixed AgencyLoss(GameData data, int managed) => AgencyLoss(data.Economy, managed);
+
+    public static Fixed AgencyLoss(Economy e, int managed)
+    {
+        if (managed <= 0 || e.FamilySpanOfControl <= 0) return Fixed.Zero;
+        Fixed r = Fixed.Ratio(managed, e.FamilySpanOfControl), loss = e.AgencyLossPerSpan;
+        for (int k = 0; k < Math2.MaxInt(1, e.AgencyLossExponent); k++)
+        {
+            loss = loss * r;
+            if (loss > e.AgencyLossCap) return e.AgencyLossCap;
+        }
         return loss > e.AgencyLossCap ? e.AgencyLossCap : loss;
     }
 
