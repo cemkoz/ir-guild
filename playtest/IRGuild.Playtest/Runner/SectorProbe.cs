@@ -45,8 +45,14 @@ public static class SectorProbe
                 {
                     var r = data.Recipes[data.BuildingTypes[data.BuildingTypeIndex(b.Type)].Recipe];
                     long outQ = r.Outputs.Length == 0 ? 0 : b.BatchesLastMonth * r.Outputs[0].Quantity;
+                    // Integration (ADR-025): share of inputs used over the last 12 months that the works did not buy on the spot
+                    // market (own supply), its last 12 months' profit and its capital at the method's cost.
+                    long used = 0, bought = 0;
+                    foreach (var m in b.RecentAccounts ?? Array.Empty<WorksMonth>()) { used += m.InputUnitsUsed; bought += m.InputUnitsBought; }
+                    double own = used > 0 ? Math.Clamp(1.0 - (double)bought / used, 0, 1) : -1;
+                    long p12 = (b.RecentProfits ?? Array.Empty<long>()).Sum();
                     worksRows.Add(string.Create(CultureInfo.InvariantCulture,
-                        $"{l.Name},{seed},{year},{b.Id},{b.Firm},{b.Type},{b.Method},{b.Level},{b.BuiltTick},{b.BatchesLastMonth},{outQ}\n"));
+                        $"{l.Name},{seed},{year},{b.Id},{b.Firm},{b.Type},{b.Method},{b.Level},{b.BuiltTick},{b.BatchesLastMonth},{outQ},{own:F3},{p12 / 960.0:F0},{Capital.PerLevel(data, b) * b.Level / 960.0:F0}\n"));
                 }
                 for (int t = 0; t < nt; t++)
                 {
@@ -58,7 +64,7 @@ public static class SectorProbe
             });
         });
         File.WriteAllText(Path.Combine(outDir, "works.csv"),
-            "lineup,seed,year,id,firm,type,method,level,built_tick,batches_month,output_month\n" + string.Concat(worksRows.OrderBy(x => x, StringComparer.Ordinal)));
+            "lineup,seed,year,id,firm,type,method,level,built_tick,batches_month,output_month,own_input_share,profit_12m_gbp,capital_gbp\n" + string.Concat(worksRows.OrderBy(x => x, StringComparer.Ordinal)));
         File.WriteAllText(Path.Combine(outDir, "tech.csv"),
             "lineup,seed,year,type,method,share_permille,output_share_permille,unit_cost_farthings\n" + string.Concat(techRows.OrderBy(x => x, StringComparer.Ordinal)));
         File.WriteAllText(Path.Combine(outDir, "sectors.csv"),

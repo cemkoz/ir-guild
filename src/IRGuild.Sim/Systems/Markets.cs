@@ -90,25 +90,41 @@ internal static class Markets
     // Ask/bid curves: the integral scaled by (1 ± (spread/2 + market fee)), rounded as a function of S, so that
     // order splitting still telescopes exactly (no rounding leak either way). The fee (brokerage, search, carting;
     // ADR-004) is what a firm saves by feeding its works from its own production instead of the market.
-    private static Fixed Wedge(Economy e) => e.BidAskSpread * Fixed.Half + e.MarketFeeShare;
+    // ADR-025: the spread widens in thin markets, s = s₀ · (Q_ref / S*)^κ capped at s_max, where Q_ref is the good's deepest
+    // British market and S* this market's (grown) reference stock. Deep markets trade near s₀; a thin town's spread makes
+    // in-house supply (no wedge) pay, and it narrows as the town deepens. κ = 0 is the old uniform spread.
+    private static Fixed Wedge(GameData d, WorldState s, int c, int g) => Spread(d, s, c, g) * Fixed.Half + d.Economy.MarketFeeShare;
+
+    /// <summary>Full bid-ask spread in this market now (share of price).</summary>
+    public static Fixed Spread(GameData d, WorldState s, int c, int g)
+    {
+        var e = d.Economy;
+        if (e.SpreadDepthExponent == Fixed.Zero) return e.BidAskSpread;
+        long refStock = 1;
+        foreach (var city in d.Cities) if (!city.Abroad) refStock = Math2.MaxLong(refStock, city.TargetStock[g]);
+        Fixed widen = FixedMath.Pow(Fixed.Max(Fixed.One, Fixed.Ratio(refStock, Math2.MaxLong(1, Target(d, s, c, g)))), e.SpreadDepthExponent);
+        return Fixed.Min(e.BidAskSpreadMax, e.BidAskSpread * widen);
+    }
 
     private static long Ask(GameData d, WorldState s, int c, int g, long stock)
     {
         long f = Integral(d, s, c, g, stock);
-        return f + Wedge(d.Economy).MulRound(f);
+        return f + Wedge(d, s, c, g).MulRound(f);
     }
 
     private static long Bid(GameData d, WorldState s, int c, int g, long stock)
     {
         long f = Integral(d, s, c, g, stock);
-        return f - Wedge(d.Economy).MulRound(f);
+        return f - Wedge(d, s, c, g).MulRound(f);
     }
 
     /// <summary>The market-fee part of a purchase cost or sale revenue (for the accounts; already inside the amount).</summary>
-    internal static long FeeIn(Economy e, long amount, bool purchase)
+    internal static long FeeIn(GameData d, WorldState s, int c, int g, long amount, bool purchase)
     {
+        var e = d.Economy;
         if (e.MarketFeeShare <= Fixed.Zero || amount <= 0) return 0;
-        Fixed factor = purchase ? Fixed.One + Wedge(e) : Fixed.One - Wedge(e);
+        Fixed w = Wedge(d, s, c, g);
+        Fixed factor = purchase ? Fixed.One + w : Fixed.One - w;
         return (e.MarketFeeShare / factor).MulRound(amount);
     }
 
@@ -145,7 +161,7 @@ internal static class Markets
         f.Inventory[ix] += qty;
         f.Cash -= cost;
         f.PurchasesThisMonth += cost;
-        f.MarketFeesThisMonth += FeeIn(data.Economy, cost, purchase: true);
+        f.MarketFeesThisMonth += FeeIn(data, s, city, good, cost, purchase: true);
         return (qty, cost);
     }
 
@@ -161,7 +177,7 @@ internal static class Markets
         f.Inventory[ix] -= qty;
         f.Cash += revenue;
         f.SalesThisMonth += revenue;
-        f.MarketFeesThisMonth += FeeIn(data.Economy, revenue, purchase: false);
+        f.MarketFeesThisMonth += FeeIn(data, s, city, good, revenue, purchase: false);
         return (qty, revenue);
     }
 

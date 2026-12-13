@@ -39,6 +39,14 @@ internal static class FirmSystems
             // re-manning a pit is not free), so works don't chatter on and off around break-even.
             long band = data.Economy.RunHysteresis == Fixed.Zero ? 0 : (data.Economy.RunHysteresis * UnitOutputValue(data, s, b.City, r)).Floor();
             bool runs = !b.AutoSellOutputs || (b.Status == BuildingStatus.Unprofitable ? margin > band : margin > -band);
+            if (runs && b.Status == BuildingStatus.Unprofitable && data.Economy.RestartCostMonthsOfWages > Fixed.Zero)
+            {
+                // ADR-025: starting an idle works again costs months of its wage bill (relighting, re-manning, re-finding custom).
+                long restart = data.Economy.RestartCostMonthsOfWages.MulRound(WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level);
+                f.Cash -= restart;
+                f.WagesThisMonth += restart;
+                b.Book(Building.Acct.Wages, restart);
+            }
             long inVal = 0, units = 0; // input value per batch at the prices the margin used
             foreach (var i in r.Inputs) { inVal += i.Quantity * Markets.UnitValue(data, s, b.City, i.Good); units += i.Quantity; }
 
@@ -51,7 +59,7 @@ internal static class FirmSystems
                     var (got, paid) = Markets.Buy(data, s, f, b.City, i.Good, Markets.BuyableWithin(data, s, b.City, i.Good, need, Markets.AutoBuyCeiling));
                     if (got <= 0) continue;
                     // What buying through the market cost over its middle price: the broker's commission, and the rest is the spread.
-                    long fee = Markets.FeeIn(data.Economy, paid, purchase: true);
+                    long fee = Markets.FeeIn(data, s, b.City, i.Good, paid, purchase: true);
                     b.Book(Building.Acct.InputUnitsBought, got);
                     b.Book(Building.Acct.Commission, fee);
                     b.Book(Building.Acct.Spread, Math2.MaxLong(0, paid - fee - got * mid));
@@ -189,6 +197,24 @@ internal static class FirmSystems
     }
 
     /// <summary>Close the month: record profit and bankrupt firms that stay in debt too long.</summary>
+    /// <summary>Value of each firm's stock (warehouses and own goods on the road) at local prices; null when the carry charge is off.</summary>
+    private static long[]? StockCarried(GameData data, WorldState s)
+    {
+        if (data.Economy.StockCarryShareOfBankRate == Fixed.Zero) return null;
+        var v = new long[s.Firms.Count];
+        foreach (var f in s.Firms)
+        {
+            if (f.Bankrupt) continue;
+            for (int ix = 0; ix < f.Inventory.Length; ix++)
+                if (f.Inventory[ix] > 0)
+                    v[f.Index] = Math2.SatAdd(v[f.Index], f.Inventory[ix] * Markets.UnitValue(data, s, ix / s.GoodCount, ix % s.GoodCount));
+        }
+        foreach (var sh in s.InTransit)
+            if (sh.Firm >= 0 && !s.Firms[sh.Firm].Bankrupt)
+                v[sh.Firm] = Math2.SatAdd(v[sh.Firm], sh.Quantity * Markets.UnitValue(data, s, sh.ToCity, sh.Good));
+        return v;
+    }
+
     public static void Accounts(GameData data, WorldState s)
     {
         foreach (var b in s.Buildings)
@@ -200,9 +226,18 @@ internal static class FirmSystems
             b.BatchesThisMonth = b.ProfitThisMonth = 0;
         }
         foreach (var r in s.Routes) { r.ShippedLastMonth = r.ShippedThisMonth; r.ShippedThisMonth = 0; }
+        long[]? carried = StockCarried(data, s);
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
+            if (carried is not null && carried[f.Index] > 0)
+            {
+                // ADR-025: stock in warehouses and on the road ties up working capital, financed at the bank rate.
+                Fixed rate = (data.Credit is { } cd ? cd.BankRate(s.Year(data)) : data.Economy.CreditInterestAnnual) * data.Economy.StockCarryShareOfBankRate;
+                long carry = (rate / Fixed.FromInt(12)).MulRound(carried[f.Index]);
+                f.Cash -= carry;
+                f.InterestThisMonth += carry;
+            }
             // Interest, fees, partners' shares and contracts falling due (ADR-014; the ADR-006 line without lenders.json).
             CreditSystem.FirmMonthEnd(data, s, f);
             f.CloseMonth();

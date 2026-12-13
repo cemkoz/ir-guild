@@ -89,6 +89,10 @@
       "maximum": 4,
       "description": "Convexity of the agency loss in managed load (1 = linear)."
     },
+    "spreadDepthExponent": { "type": "number", "minimum": 0, "maximum": 2, "description": "ADR-025: spread widening with thinness, (Q_ref/S*)^k (0 = uniform)." },
+    "bidAskSpreadMax": { "type": "number", "minimum": 0, "maximum": 1, "description": "ADR-025: cap on the full bid-ask spread." },
+    "restartCostMonthsOfWages": { "type": "number", "minimum": 0, "maximum": 12, "description": "ADR-025: months of wages an idle works pays to start again." },
+    "stockCarryShareOfBankRate": { "type": "number", "minimum": 0, "maximum": 3, "description": "ADR-025: working-capital charge on stock and goods in transit, as a share of the bank rate." },
     "runHysteresis": {
       "type": "number",
       "minimum": 0,
