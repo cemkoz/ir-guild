@@ -15,25 +15,25 @@ observations:
   value: 72868
   value_normalised: 72868
   type: observed
-  confidence: medium
-  source: Lardner, Railway Economy (1850); Bagwell (1974)
-  low: 65000
-  high: 80000
-  band_basis: judgement
-  notes: 'Act obtained 1833 after 1832 Lords rejection | Claude Research T7 takeover (2026-12-13): literature recall;
-    verify against the cited tables before hard calibration.'
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, p. 334 (£72,868 = £648/mile)
+  low: 72868
+  high: 72868
+  band_basis: author_range
+  notes: Verified exact in T14 against Porter (1851), p. 334 table of Parliamentary expenses incurred in obtaining
+    Acts of Incorporation.
 - year: 1835
   breakdown: great_western_railway_parliamentary_cost
   value: 89197
   value_normalised: 89197
   type: observed
-  confidence: medium
-  source: Lardner (1850); MacDermot, History of the GWR
-  low: 80000
-  high: 100000
-  band_basis: judgement
-  notes: 'Act 1835 after 1834 Lords rejection | Claude Research T7 takeover (2026-12-13): literature recall; verify
-    against the cited tables before hard calibration.'
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, p. 334 (£89,197 = £756/mile)
+  low: 89197
+  high: 89197
+  band_basis: author_range
+  notes: Verified exact in T14 against Porter (1851), p. 334 table of Parliamentary expenses incurred in obtaining
+    Acts of Incorporation.
 - year: 1845
   breakdown: railway_parliamentary_cost_per_mile_typical
   value: 700
@@ -71,5 +71,5 @@ observations:
   notes: '£ per Act, parliamentary costs only | Claude Research T7 takeover (2026-12-13): literature recall; verify
     against the cited tables before hard calibration.'
 notes: 'T7 item 3 (costs) and item 4 (lobbying spend, partial). Units differ by breakdown suffix: per Act, per mile,
-  per acre. Claude Research T7 takeover (2026-12-13): literature recall; verify against the cited tables before
-  hard calibration.'
+  per acre. Claude Research T7 takeover (2026-12-13): literature recall; verify against the cited tables before hard
+  calibration.'

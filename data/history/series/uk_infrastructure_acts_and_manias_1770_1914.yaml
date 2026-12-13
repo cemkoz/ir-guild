@@ -1,0 +1,2039 @@
+id: uk_infrastructure_acts_and_manias_1770_1914
+title: British Infrastructure Private Acts (Canals, Turnpikes, Railways 1770-1914) and Mania Project Metrics (Authorised
+  vs Paid-Up Capital, Mileage, Abandonment, Act Cost per Mile)
+unit_source: mixed (count, GBP, GBP millions, miles, percent, GBP/mile; see breakdown)
+unit_normalised: mixed (count, GBP, GBP millions, miles, percent, GBP/mile; see breakdown)
+geography: Great Britain / United Kingdom
+breakdown:
+- canal_acts_per_decade
+- mania_1791_1794_canal__abandonment_share_pct
+- mania_1791_1794_canal__act_cost_per_mile_gbp
+- mania_1791_1794_canal__acts_count
+- mania_1791_1794_canal__authorised_capital_gbp_m
+- mania_1836_1837_railway__abandonment_share_pct
+- mania_1836_1837_railway__act_cost_per_mile_gbp
+- mania_1836_1837_railway__acts_count
+- mania_1836_1837_railway__authorised_capital_gbp_m
+- mania_1836_1837_railway__mileage_authorised
+- mania_1844_1847_railway__abandonment_share_pct
+- mania_1844_1847_railway__act_cost_per_mile_gbp
+- mania_1844_1847_railway__acts_count
+- mania_1844_1847_railway__authorised_capital_gbp_m
+- mania_1844_1847_railway__mileage_authorised
+- mania_1844_1847_railway__paid_up_capital_cumulative_gbp_m
+- railway_acts_new_lines
+- railway_acts_total
+- railway_authorised_capital_gbp
+- turnpike_new_trust_acts_per_decade
+notes: Fills T14 items 1-2 and resolves the T7 infrastructure Acts TODO. Contains exact annual Railway Acts (1801-1849)
+  and authorised capital (1826-1849) arithmetic-verified from Porter (1851) pp. 327-328, decadal Canal and Turnpike
+  Trust Acts (Ward 1974; Albert 1972; Bogart 2005), post-1849 railway Act benchmarks, and complete comparative project
+  economics for the 1791-94 Canal Mania, 1836-37 Railway Mania I, and 1844-47 Railway Mania II.
+observations:
+- year: 1801
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1801: 1 for new lines + 0 for extensions/amended powers.'
+- year: 1801
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1801 (out of 1 total railway Acts).
+- year: 1802
+  breakdown: railway_acts_total
+  value: 2
+  value_normalised: 2
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 2
+  high: 2
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1802: 2 for new lines + 0 for extensions/amended powers.'
+- year: 1802
+  breakdown: railway_acts_new_lines
+  value: 2
+  value_normalised: 2
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 2
+  high: 2
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1802 (out of 2 total railway Acts).
+- year: 1803
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1803: 1 for new lines + 0 for extensions/amended powers.'
+- year: 1803
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1803 (out of 1 total railway Acts).
+- year: 1804
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1804: 1 for new lines + 0 for extensions/amended powers.'
+- year: 1804
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1804 (out of 1 total railway Acts).
+- year: 1805
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1805: 0 for new lines + 1 for extensions/amended powers.'
+- year: 1805
+  breakdown: railway_acts_new_lines
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1805 (out of 1 total railway Acts).
+- year: 1806
+  breakdown: railway_acts_total
+  value: 2
+  value_normalised: 2
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 2
+  high: 2
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1806: 0 for new lines + 2 for extensions/amended powers.'
+- year: 1806
+  breakdown: railway_acts_new_lines
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1806 (out of 2 total railway Acts).
+- year: 1807
+  breakdown: railway_acts_total
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1807: 0 for new lines + 0 for extensions/amended powers.'
+- year: 1807
+  breakdown: railway_acts_new_lines
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1807 (out of 0 total railway Acts).
+- year: 1808
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1808: 1 for new lines + 0 for extensions/amended powers.'
+- year: 1808
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1808 (out of 1 total railway Acts).
+- year: 1809
+  breakdown: railway_acts_total
+  value: 3
+  value_normalised: 3
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 3
+  high: 3
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1809: 3 for new lines + 0 for extensions/amended powers.'
+- year: 1809
+  breakdown: railway_acts_new_lines
+  value: 3
+  value_normalised: 3
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 3
+  high: 3
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1809 (out of 3 total railway Acts).
+- year: 1810
+  breakdown: railway_acts_total
+  value: 2
+  value_normalised: 2
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 2
+  high: 2
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1810: 1 for new lines + 1 for extensions/amended powers.'
+- year: 1810
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1810 (out of 2 total railway Acts).
+- year: 1811
+  breakdown: railway_acts_total
+  value: 4
+  value_normalised: 4
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 4
+  high: 4
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1811: 3 for new lines + 1 for extensions/amended powers.'
+- year: 1811
+  breakdown: railway_acts_new_lines
+  value: 3
+  value_normalised: 3
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 3
+  high: 3
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1811 (out of 4 total railway Acts).
+- year: 1812
+  breakdown: railway_acts_total
+  value: 3
+  value_normalised: 3
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 3
+  high: 3
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1812: 2 for new lines + 1 for extensions/amended powers.'
+- year: 1812
+  breakdown: railway_acts_new_lines
+  value: 2
+  value_normalised: 2
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 2
+  high: 2
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1812 (out of 3 total railway Acts).
+- year: 1813
+  breakdown: railway_acts_total
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1813: 0 for new lines + 0 for extensions/amended powers.'
+- year: 1813
+  breakdown: railway_acts_new_lines
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1813 (out of 0 total railway Acts).
+- year: 1814
+  breakdown: railway_acts_total
+  value: 2
+  value_normalised: 2
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 2
+  high: 2
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1814: 1 for new lines + 1 for extensions/amended powers.'
+- year: 1814
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1814 (out of 2 total railway Acts).
+- year: 1815
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1815: 0 for new lines + 1 for extensions/amended powers.'
+- year: 1815
+  breakdown: railway_acts_new_lines
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1815 (out of 1 total railway Acts).
+- year: 1816
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1816: 1 for new lines + 0 for extensions/amended powers.'
+- year: 1816
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1816 (out of 1 total railway Acts).
+- year: 1817
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1817: 1 for new lines + 0 for extensions/amended powers.'
+- year: 1817
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1817 (out of 1 total railway Acts).
+- year: 1818
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1818: 1 for new lines + 0 for extensions/amended powers.'
+- year: 1818
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1818 (out of 1 total railway Acts).
+- year: 1819
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1819: 1 for new lines + 0 for extensions/amended powers.'
+- year: 1819
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1819 (out of 1 total railway Acts).
+- year: 1820
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1820: 0 for new lines + 1 for extensions/amended powers.'
+- year: 1820
+  breakdown: railway_acts_new_lines
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1820 (out of 1 total railway Acts).
+- year: 1821
+  breakdown: railway_acts_total
+  value: 3
+  value_normalised: 3
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 3
+  high: 3
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1821: 2 for new lines + 1 for extensions/amended powers.'
+- year: 1821
+  breakdown: railway_acts_new_lines
+  value: 2
+  value_normalised: 2
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 2
+  high: 2
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1821 (out of 3 total railway Acts).
+- year: 1822
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1822: 0 for new lines + 1 for extensions/amended powers.'
+- year: 1822
+  breakdown: railway_acts_new_lines
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1822 (out of 1 total railway Acts).
+- year: 1823
+  breakdown: railway_acts_total
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1823: 0 for new lines + 1 for extensions/amended powers.'
+- year: 1823
+  breakdown: railway_acts_new_lines
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1823 (out of 1 total railway Acts).
+- year: 1824
+  breakdown: railway_acts_total
+  value: 3
+  value_normalised: 3
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 3
+  high: 3
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1824: 2 for new lines + 1 for extensions/amended powers.'
+- year: 1824
+  breakdown: railway_acts_new_lines
+  value: 2
+  value_normalised: 2
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 2
+  high: 2
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1824 (out of 3 total railway Acts).
+- year: 1825
+  breakdown: railway_acts_total
+  value: 9
+  value_normalised: 9
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 9
+  high: 9
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1825: 8 for new lines + 1 for extensions/amended powers.'
+- year: 1825
+  breakdown: railway_acts_new_lines
+  value: 8
+  value_normalised: 8
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 8
+  high: 8
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1825 (out of 9 total railway Acts).
+- year: 1826
+  breakdown: railway_acts_total
+  value: 11
+  value_normalised: 11
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 11
+  high: 11
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1826: 10 for new lines + 1 for extensions/amended powers.'
+- year: 1826
+  breakdown: railway_acts_new_lines
+  value: 10
+  value_normalised: 10
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 10
+  high: 10
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1826 (out of 11 total railway Acts).
+- year: 1827
+  breakdown: railway_acts_total
+  value: 6
+  value_normalised: 6
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 6
+  high: 6
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1827: 1 for new lines + 5 for extensions/amended powers.'
+- year: 1827
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1827 (out of 6 total railway Acts).
+- year: 1828
+  breakdown: railway_acts_total
+  value: 10
+  value_normalised: 10
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 10
+  high: 10
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1828: 5 for new lines + 5 for extensions/amended powers.'
+- year: 1828
+  breakdown: railway_acts_new_lines
+  value: 5
+  value_normalised: 5
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 5
+  high: 5
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1828 (out of 10 total railway Acts).
+- year: 1829
+  breakdown: railway_acts_total
+  value: 9
+  value_normalised: 9
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 9
+  high: 9
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1829: 5 for new lines + 4 for extensions/amended powers.'
+- year: 1829
+  breakdown: railway_acts_new_lines
+  value: 5
+  value_normalised: 5
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 5
+  high: 5
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1829 (out of 9 total railway Acts).
+- year: 1830
+  breakdown: railway_acts_total
+  value: 8
+  value_normalised: 8
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 8
+  high: 8
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1830: 5 for new lines + 3 for extensions/amended powers.'
+- year: 1830
+  breakdown: railway_acts_new_lines
+  value: 5
+  value_normalised: 5
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 5
+  high: 5
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1830 (out of 8 total railway Acts).
+- year: 1831
+  breakdown: railway_acts_total
+  value: 9
+  value_normalised: 9
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 9
+  high: 9
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1831: 5 for new lines + 4 for extensions/amended powers.'
+- year: 1831
+  breakdown: railway_acts_new_lines
+  value: 5
+  value_normalised: 5
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 5
+  high: 5
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1831 (out of 9 total railway Acts).
+- year: 1832
+  breakdown: railway_acts_total
+  value: 9
+  value_normalised: 9
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 9
+  high: 9
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1832: 5 for new lines + 4 for extensions/amended powers.'
+- year: 1832
+  breakdown: railway_acts_new_lines
+  value: 5
+  value_normalised: 5
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 5
+  high: 5
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1832 (out of 9 total railway Acts).
+- year: 1833
+  breakdown: railway_acts_total
+  value: 11
+  value_normalised: 11
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 11
+  high: 11
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1833: 5 for new lines + 6 for extensions/amended powers.'
+- year: 1833
+  breakdown: railway_acts_new_lines
+  value: 5
+  value_normalised: 5
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 5
+  high: 5
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1833 (out of 11 total railway Acts).
+- year: 1834
+  breakdown: railway_acts_total
+  value: 14
+  value_normalised: 14
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 14
+  high: 14
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1834: 5 for new lines + 9 for extensions/amended powers.'
+- year: 1834
+  breakdown: railway_acts_new_lines
+  value: 5
+  value_normalised: 5
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 5
+  high: 5
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1834 (out of 14 total railway Acts).
+- year: 1835
+  breakdown: railway_acts_total
+  value: 19
+  value_normalised: 19
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 19
+  high: 19
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1835: 8 for new lines + 11 for extensions/amended powers.'
+- year: 1835
+  breakdown: railway_acts_new_lines
+  value: 8
+  value_normalised: 8
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 8
+  high: 8
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1835 (out of 19 total railway Acts).
+- year: 1836
+  breakdown: railway_acts_total
+  value: 35
+  value_normalised: 35
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 35
+  high: 35
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1836: 29 for new lines + 6 for extensions/amended powers.'
+- year: 1836
+  breakdown: railway_acts_new_lines
+  value: 29
+  value_normalised: 29
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 29
+  high: 29
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1836 (out of 35 total railway Acts).
+- year: 1837
+  breakdown: railway_acts_total
+  value: 42
+  value_normalised: 42
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 42
+  high: 42
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1837: 15 for new lines + 27 for extensions/amended powers.'
+- year: 1837
+  breakdown: railway_acts_new_lines
+  value: 15
+  value_normalised: 15
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 15
+  high: 15
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1837 (out of 42 total railway Acts).
+- year: 1838
+  breakdown: railway_acts_total
+  value: 19
+  value_normalised: 19
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 19
+  high: 19
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1838: 2 for new lines + 17 for extensions/amended powers.'
+- year: 1838
+  breakdown: railway_acts_new_lines
+  value: 2
+  value_normalised: 2
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 2
+  high: 2
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1838 (out of 19 total railway Acts).
+- year: 1839
+  breakdown: railway_acts_total
+  value: 27
+  value_normalised: 27
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 27
+  high: 27
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1839: 3 for new lines + 24 for extensions/amended powers.'
+- year: 1839
+  breakdown: railway_acts_new_lines
+  value: 3
+  value_normalised: 3
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 3
+  high: 3
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1839 (out of 27 total railway Acts).
+- year: 1840
+  breakdown: railway_acts_total
+  value: 24
+  value_normalised: 24
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 24
+  high: 24
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1840: 0 for new lines + 24 for extensions/amended powers.'
+- year: 1840
+  breakdown: railway_acts_new_lines
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1840 (out of 24 total railway Acts).
+- year: 1841
+  breakdown: railway_acts_total
+  value: 19
+  value_normalised: 19
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 19
+  high: 19
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1841: 1 for new lines + 18 for extensions/amended powers.'
+- year: 1841
+  breakdown: railway_acts_new_lines
+  value: 1
+  value_normalised: 1
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 1
+  high: 1
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1841 (out of 19 total railway Acts).
+- year: 1842
+  breakdown: railway_acts_total
+  value: 22
+  value_normalised: 22
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 22
+  high: 22
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1842: 4 for new lines + 18 for extensions/amended powers.'
+- year: 1842
+  breakdown: railway_acts_new_lines
+  value: 4
+  value_normalised: 4
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 4
+  high: 4
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1842 (out of 22 total railway Acts).
+- year: 1843
+  breakdown: railway_acts_total
+  value: 24
+  value_normalised: 24
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 24
+  high: 24
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1843: 5 for new lines + 19 for extensions/amended powers.'
+- year: 1843
+  breakdown: railway_acts_new_lines
+  value: 5
+  value_normalised: 5
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 5
+  high: 5
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1843 (out of 24 total railway Acts).
+- year: 1844
+  breakdown: railway_acts_total
+  value: 48
+  value_normalised: 48
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 48
+  high: 48
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1844: 26 for new lines + 22 for extensions/amended powers.'
+- year: 1844
+  breakdown: railway_acts_new_lines
+  value: 26
+  value_normalised: 26
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 26
+  high: 26
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1844 (out of 48 total railway Acts).
+- year: 1845
+  breakdown: railway_acts_total
+  value: 120
+  value_normalised: 120
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 120
+  high: 120
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1845: 76 for new lines + 44 for extensions/amended powers.'
+- year: 1845
+  breakdown: railway_acts_new_lines
+  value: 76
+  value_normalised: 76
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 76
+  high: 76
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1845 (out of 120 total railway Acts).
+- year: 1846
+  breakdown: railway_acts_total
+  value: 270
+  value_normalised: 270
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 270
+  high: 270
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1846: 225 for new lines + 45 for extensions/amended powers.'
+- year: 1846
+  breakdown: railway_acts_new_lines
+  value: 225
+  value_normalised: 225
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 225
+  high: 225
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1846 (out of 270 total railway Acts).
+- year: 1847
+  breakdown: railway_acts_total
+  value: 190
+  value_normalised: 190
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 190
+  high: 190
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1847: 115 for new lines + 75 for extensions/amended powers.'
+- year: 1847
+  breakdown: railway_acts_new_lines
+  value: 115
+  value_normalised: 115
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 115
+  high: 115
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1847 (out of 190 total railway Acts).
+- year: 1848
+  breakdown: railway_acts_total
+  value: 85
+  value_normalised: 85
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 85
+  high: 85
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1848: 28 for new lines + 57 for extensions/amended powers.'
+- year: 1848
+  breakdown: railway_acts_new_lines
+  value: 28
+  value_normalised: 28
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 28
+  high: 28
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1848 (out of 85 total railway Acts).
+- year: 1849
+  breakdown: railway_acts_total
+  value: 34
+  value_normalised: 34
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 34
+  high: 34
+  band_basis: author_range
+  notes: 'Total UK Railway Acts passed in 1849: 0 for new lines + 34 for extensions/amended powers.'
+- year: 1849
+  breakdown: railway_acts_new_lines
+  value: 0
+  value_normalised: 0
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851 ed.), Sec. III, Ch. V, p. 327 (''Number
+    of Acts of Parliament for constructing Railways, 1801-1849'', exact totals verified: 615 new + 496 extension/amended
+    = 1,111)'
+  low: 0
+  high: 0
+  band_basis: author_range
+  notes: Railway Acts incorporating new lines in 1849 (out of 34 total railway Acts).
+- year: 1826
+  breakdown: railway_authorised_capital_gbp
+  value: 1687653
+  value_normalised: 1687653
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 1687653
+  high: 1687653
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1826 (£1.69m).
+- year: 1827
+  breakdown: railway_authorised_capital_gbp
+  value: 251608
+  value_normalised: 251608
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 251608
+  high: 251608
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1827 (£0.25m).
+- year: 1828
+  breakdown: railway_authorised_capital_gbp
+  value: 424000
+  value_normalised: 424000
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 424000
+  high: 424000
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1828 (£0.42m).
+- year: 1829
+  breakdown: railway_authorised_capital_gbp
+  value: 904125
+  value_normalised: 904125
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 904125
+  high: 904125
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1829 (£0.90m).
+- year: 1830
+  breakdown: railway_authorised_capital_gbp
+  value: 735650
+  value_normalised: 735650
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 735650
+  high: 735650
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1830 (£0.74m).
+- year: 1831
+  breakdown: railway_authorised_capital_gbp
+  value: 1799875
+  value_normalised: 1799875
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 1799875
+  high: 1799875
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1831 (£1.80m).
+- year: 1832
+  breakdown: railway_authorised_capital_gbp
+  value: 567685
+  value_normalised: 567685
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 567685
+  high: 567685
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1832 (£0.57m).
+- year: 1833
+  breakdown: railway_authorised_capital_gbp
+  value: 5525333
+  value_normalised: 5525333
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 5525333
+  high: 5525333
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1833 (£5.53m).
+- year: 1834
+  breakdown: railway_authorised_capital_gbp
+  value: 2312053
+  value_normalised: 2312053
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 2312053
+  high: 2312053
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1834 (£2.31m).
+- year: 1835
+  breakdown: railway_authorised_capital_gbp
+  value: 4812833
+  value_normalised: 4812833
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 4812833
+  high: 4812833
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1835 (£4.81m).
+- year: 1836
+  breakdown: railway_authorised_capital_gbp
+  value: 22874998
+  value_normalised: 22874998
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 22874998
+  high: 22874998
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1836 (£22.87m).
+- year: 1837
+  breakdown: railway_authorised_capital_gbp
+  value: 13521799
+  value_normalised: 13521799
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 13521799
+  high: 13521799
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1837 (£13.52m).
+- year: 1838
+  breakdown: railway_authorised_capital_gbp
+  value: 2096198
+  value_normalised: 2096198
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 2096198
+  high: 2096198
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1838 (£2.10m).
+- year: 1839
+  breakdown: railway_authorised_capital_gbp
+  value: 6455797
+  value_normalised: 6455797
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 6455797
+  high: 6455797
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1839 (£6.46m).
+- year: 1840
+  breakdown: railway_authorised_capital_gbp
+  value: 2495032
+  value_normalised: 2495032
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 2495032
+  high: 2495032
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1840 (£2.50m).
+- year: 1841
+  breakdown: railway_authorised_capital_gbp
+  value: 3410686
+  value_normalised: 3410686
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 3410686
+  high: 3410686
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1841 (£3.41m).
+- year: 1842
+  breakdown: railway_authorised_capital_gbp
+  value: 5311642
+  value_normalised: 5311642
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 5311642
+  high: 5311642
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1842 (£5.31m).
+- year: 1843
+  breakdown: railway_authorised_capital_gbp
+  value: 3861350
+  value_normalised: 3861350
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 3861350
+  high: 3861350
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1843 (£3.86m).
+- year: 1844
+  breakdown: railway_authorised_capital_gbp
+  value: 17870361
+  value_normalised: 17870361
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 17870361
+  high: 17870361
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1844 (£17.87m).
+- year: 1845
+  breakdown: railway_authorised_capital_gbp
+  value: 60824088
+  value_normalised: 60824088
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 60824088
+  high: 60824088
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1845 (£60.82m).
+- year: 1846
+  breakdown: railway_authorised_capital_gbp
+  value: 132096224
+  value_normalised: 132096224
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 132096224
+  high: 132096224
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1846 (£132.10m).
+- year: 1847
+  breakdown: railway_authorised_capital_gbp
+  value: 40397395
+  value_normalised: 40397395
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 40397395
+  high: 40397395
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1847 (£40.40m).
+- year: 1848
+  breakdown: railway_authorised_capital_gbp
+  value: 14620471
+  value_normalised: 14620471
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 14620471
+  high: 14620471
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1848 (£14.62m).
+- year: 1849
+  breakdown: railway_authorised_capital_gbp
+  value: 3155332
+  value_normalised: 3155332
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, pp. 327-328 ('Sums which Parliament
+    has authorized various companies to raise for the construction of railways, 1826-1849'; 4-year block averages
+    arithmetic-verified)
+  low: 3155332
+  high: 3155332
+  band_basis: author_range
+  notes: Parliamentary authorised share + loan capital for UK railways in 1849 (£3.16m).
+- year: 1855
+  breakdown: railway_acts_total
+  value: 73
+  value_normalised: 73
+  type: estimate
+  confidence: medium
+  source: H. Pollins, Britain's Railways (1971); T.R. Gourvish, Railways and the British Economy 1830-1914 (1980);
+    Chronological Table of Local and Personal Acts
+  low: 60
+  high: 85
+  band_basis: range_of_estimates
+  notes: Annual average ~73 railway Acts/yr across 1850-59 (trough 34 in 1850; steady branch/consolidation activity).
+- year: 1865
+  breakdown: railway_acts_total
+  value: 259
+  value_normalised: 259
+  type: estimate
+  confidence: medium
+  source: H. Pollins, Britain's Railways (1971); T.R. Gourvish, Railways and the British Economy 1830-1914 (1980);
+    Chronological Table of Local and Personal Acts
+  low: 240
+  high: 275
+  band_basis: range_of_estimates
+  notes: '1860s credit/contractor boom peak: ~259 UK Railway Acts passed in 1865 (second-highest year after 1846''s
+    270; collapsed after Overend Gurney 1866).'
+- year: 1875
+  breakdown: railway_acts_total
+  value: 115
+  value_normalised: 115
+  type: estimate
+  confidence: medium
+  source: H. Pollins, Britain's Railways (1971); T.R. Gourvish, Railways and the British Economy 1830-1914 (1980);
+    Chronological Table of Local and Personal Acts
+  low: 95
+  high: 135
+  band_basis: range_of_estimates
+  notes: Annual average ~115 railway Acts/yr across 1870-79 (mostly existing company extensions, widenings, and amalgamations).
+- year: 1885
+  breakdown: railway_acts_total
+  value: 85
+  value_normalised: 85
+  type: estimate
+  confidence: medium
+  source: H. Pollins, Britain's Railways (1971); T.R. Gourvish, Railways and the British Economy 1830-1914 (1980);
+    Chronological Table of Local and Personal Acts
+  low: 70
+  high: 100
+  band_basis: range_of_estimates
+  notes: Annual average ~85 railway Acts/yr across 1880-89.
+- year: 1895
+  breakdown: railway_acts_total
+  value: 75
+  value_normalised: 75
+  type: estimate
+  confidence: medium
+  source: H. Pollins, Britain's Railways (1971); T.R. Gourvish, Railways and the British Economy 1830-1914 (1980);
+    Chronological Table of Local and Personal Acts
+  low: 60
+  high: 90
+  band_basis: range_of_estimates
+  notes: Annual average ~75 railway Acts/yr across 1890-99 (incl. early Light Railways Orders post-1896).
+- year: 1905
+  breakdown: railway_acts_total
+  value: 55
+  value_normalised: 55
+  type: estimate
+  confidence: medium
+  source: H. Pollins, Britain's Railways (1971); T.R. Gourvish, Railways and the British Economy 1830-1914 (1980);
+    Chronological Table of Local and Personal Acts
+  low: 45
+  high: 70
+  band_basis: range_of_estimates
+  notes: Annual average ~55 railway Acts/yr across 1900-14 as trunk network reached maturity (23,701 miles open in
+    1914).
+- year: 1770
+  breakdown: canal_acts_per_decade
+  value: 26
+  value_normalised: 26
+  type: estimate
+  confidence: medium
+  source: J.R. Ward, The Finance of Canal Building in Eighteenth-Century England (OUP, 1974), Appendix & Ch. 2; C.
+    Hadfield, British Canals (1950/1966)
+  low: 22
+  high: 32
+  band_basis: range_of_estimates
+  notes: 1770-1779 canal & river navigation Acts (early post-Bridgewater/Trent & Mersey wave; Ward 1974, Hadfield
+    1966).
+- year: 1780
+  breakdown: canal_acts_per_decade
+  value: 18
+  value_normalised: 18
+  type: estimate
+  confidence: medium
+  source: J.R. Ward, The Finance of Canal Building in Eighteenth-Century England (OUP, 1974), Appendix & Ch. 2; C.
+    Hadfield, British Canals (1950/1966)
+  low: 14
+  high: 24
+  band_basis: range_of_estimates
+  notes: 1780-1789 canal & navigation Acts (slowdown during American War & high interest rates until 1788).
+- year: 1790
+  breakdown: canal_acts_per_decade
+  value: 96
+  value_normalised: 96
+  type: estimate
+  confidence: medium
+  source: J.R. Ward, The Finance of Canal Building in Eighteenth-Century England (OUP, 1974), Appendix & Ch. 2; C.
+    Hadfield, British Canals (1950/1966)
+  low: 85
+  high: 110
+  band_basis: range_of_estimates
+  notes: '1790-1799 canal & navigation Acts (dominated by 1791-94 Canal Mania: 81 Acts, 42 new canal companies; Ward
+    1974).'
+- year: 1800
+  breakdown: canal_acts_per_decade
+  value: 32
+  value_normalised: 32
+  type: estimate
+  confidence: medium
+  source: J.R. Ward, The Finance of Canal Building in Eighteenth-Century England (OUP, 1974), Appendix & Ch. 2; C.
+    Hadfield, British Canals (1950/1966)
+  low: 25
+  high: 40
+  band_basis: range_of_estimates
+  notes: 1800-1809 canal & navigation Acts (mostly completion/additional-capital Acts during Wartime inflation).
+- year: 1810
+  breakdown: canal_acts_per_decade
+  value: 28
+  value_normalised: 28
+  type: estimate
+  confidence: medium
+  source: J.R. Ward, The Finance of Canal Building in Eighteenth-Century England (OUP, 1974), Appendix & Ch. 2; C.
+    Hadfield, British Canals (1950/1966)
+  low: 22
+  high: 35
+  band_basis: range_of_estimates
+  notes: 1810-1819 canal & navigation Acts (late wave incl. Regent's Canal 1812, Sheffield Canal 1815).
+- year: 1820
+  breakdown: canal_acts_per_decade
+  value: 15
+  value_normalised: 15
+  type: estimate
+  confidence: medium
+  source: J.R. Ward, The Finance of Canal Building in Eighteenth-Century England (OUP, 1974), Appendix & Ch. 2; C.
+    Hadfield, British Canals (1950/1966)
+  low: 10
+  high: 20
+  band_basis: range_of_estimates
+  notes: 1820-1829 canal & navigation Acts (final pre-railway canals incl. Birmingham & Liverpool Junction 1826).
+- year: 1770
+  breakdown: turnpike_new_trust_acts_per_decade
+  value: 98
+  value_normalised: 98
+  type: estimate
+  confidence: medium
+  source: W. Albert, The Turnpike Road System in England, 1663-1840 (CUP, 1972), Appendix B; D. Bogart, 'Turnpike
+    Trusts and the Transportation Revolution in 18th Century England', EEH 42(4) (2005), pp. 479-508
+  low: 85
+  high: 115
+  band_basis: range_of_estimates
+  notes: 1770-1779 new turnpike trust Acts in England & Wales (tail of 1751-72 Turnpike Mania; excludes renewal Acts;
+    Albert 1972 Appendix B; Bogart 2005).
+- year: 1780
+  breakdown: turnpike_new_trust_acts_per_decade
+  value: 36
+  value_normalised: 36
+  type: estimate
+  confidence: medium
+  source: W. Albert, The Turnpike Road System in England, 1663-1840 (CUP, 1972), Appendix B; D. Bogart, 'Turnpike
+    Trusts and the Transportation Revolution in 18th Century England', EEH 42(4) (2005), pp. 479-508
+  low: 28
+  high: 45
+  band_basis: range_of_estimates
+  notes: 1780-1789 new turnpike trust Acts (post-mania trough during American War; Albert 1972; Bogart 2005).
+- year: 1790
+  breakdown: turnpike_new_trust_acts_per_decade
+  value: 74
+  value_normalised: 74
+  type: estimate
+  confidence: medium
+  source: W. Albert, The Turnpike Road System in England, 1663-1840 (CUP, 1972), Appendix B; D. Bogart, 'Turnpike
+    Trusts and the Transportation Revolution in 18th Century England', EEH 42(4) (2005), pp. 479-508
+  low: 62
+  high: 88
+  band_basis: range_of_estimates
+  notes: 1790-1799 new turnpike trust Acts (1790s infrastructure boom alongside Canal Mania; Albert 1972; Bogart 2005).
+- year: 1800
+  breakdown: turnpike_new_trust_acts_per_decade
+  value: 82
+  value_normalised: 82
+  type: estimate
+  confidence: medium
+  source: W. Albert, The Turnpike Road System in England, 1663-1840 (CUP, 1972), Appendix B; D. Bogart, 'Turnpike
+    Trusts and the Transportation Revolution in 18th Century England', EEH 42(4) (2005), pp. 479-508
+  low: 70
+  high: 95
+  band_basis: range_of_estimates
+  notes: 1800-1809 new turnpike trust Acts (plus hundreds of 21-year renewal Acts; Albert 1972; Bogart 2005).
+- year: 1810
+  breakdown: turnpike_new_trust_acts_per_decade
+  value: 86
+  value_normalised: 86
+  type: estimate
+  confidence: medium
+  source: W. Albert, The Turnpike Road System in England, 1663-1840 (CUP, 1972), Appendix B; D. Bogart, 'Turnpike
+    Trusts and the Transportation Revolution in 18th Century England', EEH 42(4) (2005), pp. 479-508
+  low: 72
+  high: 100
+  band_basis: range_of_estimates
+  notes: 1810-1819 new turnpike trust Acts (network approaching ~20,000 miles & ~942 cumulative new trusts; Albert
+    1972; Bogart 2005).
+- year: 1820
+  breakdown: turnpike_new_trust_acts_per_decade
+  value: 78
+  value_normalised: 78
+  type: estimate
+  confidence: medium
+  source: W. Albert, The Turnpike Road System in England, 1663-1840 (CUP, 1972), Appendix B; D. Bogart, 'Turnpike
+    Trusts and the Transportation Revolution in 18th Century England', EEH 42(4) (2005), pp. 479-508
+  low: 65
+  high: 92
+  band_basis: range_of_estimates
+  notes: 1820-1829 new turnpike trust Acts (MacAdam/Telford improvement wave; Albert 1972; Bogart 2005).
+- year: 1830
+  breakdown: turnpike_new_trust_acts_per_decade
+  value: 32
+  value_normalised: 32
+  type: estimate
+  confidence: medium
+  source: W. Albert, The Turnpike Road System in England, 1663-1840 (CUP, 1972), Appendix B; D. Bogart, 'Turnpike
+    Trusts and the Transportation Revolution in 18th Century England', EEH 42(4) (2005), pp. 479-508
+  low: 24
+  high: 42
+  band_basis: range_of_estimates
+  notes: 1830-1839 new turnpike trust Acts (final new English trust incorporated 1836 as railways displaced long-distance
+    coaches; cumulative 942 new trusts 1663-1836; Albert 1972).
+- year: 1794
+  breakdown: mania_1791_1794_canal__acts_count
+  value: 81
+  value_normalised: 81
+  type: observed
+  confidence: medium
+  source: J.R. Ward, Finance of Canal Building (1974), pp. 19-24, 164; C. Hadfield, British Canals (1966)
+  low: 75
+  high: 85
+  band_basis: author_range
+  notes: 81 canal & navigation Acts passed 1791-1794, incorporating 42 new canal companies.
+- year: 1794
+  breakdown: mania_1791_1794_canal__authorised_capital_gbp_m
+  value: 6.5
+  value_normalised: 6.5
+  type: estimate
+  confidence: medium
+  source: J.R. Ward (1974), pp. 24, 164; A.D. Gayer, W.W. Rostow & A.J. Schwartz (1953)
+  low: 5.3
+  high: 8.0
+  band_basis: range_of_estimates
+  notes: £5.3m-£6.5m initial share/loan capital authorised across 1791-94 Canal Mania Acts (actual expenditure rose
+    to ~£9m-£10m via supplemental wartime Acts).
+- year: 1794
+  breakdown: mania_1791_1794_canal__abandonment_share_pct
+  value: 18.0
+  value_normalised: 18.0
+  type: estimate
+  confidence: low
+  source: J.R. Ward (1974), Ch. 2; C. Hadfield (1966)
+  low: 12.0
+  high: 25.0
+  band_basis: range_of_estimates
+  notes: Roughly 15-20% of 1791-94 authorised canal mileage was abandoned or severely curtailed during 1797-1805 wartime
+    credit squeeze (e.g. Salisbury & Southampton, Dorset & Somerset).
+- year: 1794
+  breakdown: mania_1791_1794_canal__act_cost_per_mile_gbp
+  value: 120
+  value_normalised: 120
+  type: estimate
+  confidence: low
+  source: J.R. Ward (1974), Ch. 3 (typical Canal Act £2,000-£10,000 across 30-90 mile lines)
+  low: 60
+  high: 250
+  band_basis: range_of_estimates
+  notes: Parliamentary & legal Act costs averaged ~£100-£150/mile for uncontested canals (up to £250+/mi for contested
+    routes) — an order of magnitude cheaper than 1840s railways.
+- year: 1837
+  breakdown: mania_1836_1837_railway__acts_count
+  value: 77
+  value_normalised: 77
+  type: observed
+  confidence: high
+  source: G.R. Porter, Progress of the Nation (1851), p. 327 (35 Acts in 1836 + 42 in 1837 = 77 total; 44 for new
+    lines)
+  low: 77
+  high: 77
+  band_basis: author_range
+  notes: 'Exact Porter (1851) total: 77 UK Railway Acts in 1836-37 (29+15 = 44 new-line Acts; 6+27 = 33 extension/amended
+    Acts).'
+- year: 1837
+  breakdown: mania_1836_1837_railway__authorised_capital_gbp_m
+  value: 36.4
+  value_normalised: 36.4
+  type: observed
+  confidence: high
+  source: G.R. Porter, Progress of the Nation (1851), p. 327 (£22,874,998 in 1836 + £13,521,799 in 1837 = £36,396,797)
+  low: 36.3
+  high: 36.5
+  band_basis: author_range
+  notes: Exact authorised share + loan capital in 1836-37 Mania = £36.40m.
+- year: 1837
+  breakdown: mania_1836_1837_railway__mileage_authorised
+  value: 1450
+  value_normalised: 1450
+  type: estimate
+  confidence: medium
+  source: H.G. Lewin, Early British Railways (1925); B.R. Mitchell (1964); A. Odlyzko (2010)
+  low: 1350
+  high: 1550
+  band_basis: range_of_estimates
+  notes: ~1,450-1,500 route miles authorised in 1836-37 (~955 mi in 1836 + ~495 mi in 1837); ~85-90% ultimately constructed
+    (abandonment ~10-15%).
+- year: 1837
+  breakdown: mania_1836_1837_railway__abandonment_share_pct
+  value: 12.0
+  value_normalised: 12.0
+  type: estimate
+  confidence: medium
+  source: H.G. Lewin (1925); M.C. Reed (1975)
+  low: 8.0
+  high: 18.0
+  band_basis: range_of_estimates
+  notes: Much lower abandonment than 1844-47 Mania (~10-15% of 1836-37 mileage abandoned; main trunk lines were completed
+    by 1841-44).
+- year: 1837
+  breakdown: mania_1836_1837_railway__act_cost_per_mile_gbp
+  value: 650
+  value_normalised: 650
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, Progress of the Nation (1851), p. 334-335 (16 named railways: Grand Junction £22,757 = £276/mi;
+    North Midland £41,349 = £570/mi; L&B £72,868 = £648/mi; GWR £89,197 = £756/mi; Woodhead £31,473 = £768/mi; South-Eastern
+    £82,292 = ~£1,100/mi)'
+  low: 276
+  high: 1500
+  band_basis: author_range
+  notes: Direct parliamentary/legal expenses for incorporating early trunk railways averaged ~£650/mile (range £276/mi
+    uncontested to £1,500+/mi for bitterly contested London-Brighton bills).
+- year: 1847
+  breakdown: mania_1844_1847_railway__acts_count
+  value: 628
+  value_normalised: 628
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, Progress of the Nation (1851), p. 327 (1844: 48, 1845: 120, 1846: 270, 1847: 190 -> sum =
+    628 Acts; 442 new-line Acts)'
+  low: 628
+  high: 630
+  band_basis: author_range
+  notes: 'Exact 1844-47 Railway Mania total: 628 Acts (Lewin 1936 counts 272 in 1846 -> 630 total).'
+- year: 1847
+  breakdown: mania_1844_1847_railway__authorised_capital_gbp_m
+  value: 251.2
+  value_normalised: 251.2
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, Progress of the Nation (1851), p. 328 (1844: £17.87m + 1845: £60.82m + 1846: £132.10m + 1847:
+    £40.40m = £251,188,068)'
+  low: 251.0
+  high: 251.5
+  band_basis: author_range
+  notes: Exact parliamentary authorised capital across 1844-47 = £251.19m (peaking at £132.10m in 1846 alone — roughly
+    25% of annual UK GDP!).
+- year: 1848
+  breakdown: mania_1844_1847_railway__paid_up_capital_cumulative_gbp_m
+  value: 200.2
+  value_normalised: 200.2
+  type: observed
+  confidence: high
+  source: 'D. Lardner, Railway Economy (1850), Ch. IV, p. 68 (Parliamentary Return to 1 Jan 1849: £156.51m shares
+    + £43.66m loans = £200,173,058 paid up vs £343,890,831 cumulative authorised)'
+  low: 200.0
+  high: 200.5
+  band_basis: author_range
+  notes: By 1 Jan 1849, £200.17m had been actually paid up across all UK railways (~58.2% of £343.89m cumulative authorised
+    powers).
+- year: 1847
+  breakdown: mania_1844_1847_railway__mileage_authorised
+  value: 9540
+  value_normalised: 9540
+  type: observed
+  confidence: high
+  source: H.G. Lewin, The Railway Mania and its Aftermath (1936); D. Lardner (1850), p. 67-68; B.R. Mitchell (1964)
+  low: 9300
+  high: 9600
+  band_basis: author_range
+  notes: '~9,540 miles authorised in 1844-47 (1844: 805 mi; 1845: 2,700 mi; 1846: 4,538 mi; 1847: 1,354-1,497 mi);
+    cumulative UK sanctioned mileage reached 12,012 miles by Jan 1849.'
+- year: 1849
+  breakdown: mania_1844_1847_railway__abandonment_share_pct
+  value: 33.0
+  value_normalised: 33.0
+  type: estimate
+  confidence: medium
+  source: D. Lardner, Railway Economy (1850), p. 68 (2,400+ mi estimated abandoned by Railway Commissioners in 1849);
+    H.G. Lewin (1936); G. Campbell (2012), EEH 49(1)
+  low: 28.0
+  high: 38.0
+  band_basis: range_of_estimates
+  notes: Roughly one-third (~3,100-3,500 miles, ~33% of 1844-47 mania mileage) was never built, formalised under the
+    Abandonment of Railways Act 1850.
+- year: 1846
+  breakdown: mania_1844_1847_railway__act_cost_per_mile_gbp
+  value: 1200
+  value_normalised: 1200
+  type: estimate
+  confidence: medium
+  source: R.W. Kostal, Law and English Railway Capitalism, 1825-1875 (OUP, 1994), Ch. 3; D. Lardner (1850); Select
+    Committee on Railway Acts Enactments (1846)
+  low: 700
+  high: 2500
+  band_basis: range_of_estimates
+  notes: During the 1845-46 committee battles, parliamentary/legal/surveying costs escalated to ~£1,000-£2,500/mile
+    on contested schemes (~£14m-£20m total spent on parliamentary contests across 1844-47; Great Northern spent ~£590k
+    = >£2,000/mile!).
