@@ -270,11 +270,17 @@ public partial class CityView : Control
     private Vector2 _mouse;
     private const float MaxZoom = 3;
 
+    /// <summary>Width on the right covered by the floating card: the plan is fitted into the rest.</summary>
+    public float InsetRight { get; set; }
+
+    private Vector2 Area => new(Mathf.Max(200, Size.X - InsetRight), Size.Y);
+
     private (float s, Vector2 o) Xf()
     {
-        float fit = Mathf.Min(Size.X / _size.X, Size.Y / _size.Y);
+        var area = Area;
+        float fit = Mathf.Min(area.X / _size.X, area.Y / _size.Y);
         float s = fit * _zoom;
-        return (s, (Size - _size * s) / 2 + _pan);
+        return (s, (area - _size * s) / 2 + _pan);
     }
 
     private void ZoomAbout(Vector2 screen, float factor)
@@ -517,7 +523,7 @@ public partial class CityView : Control
         foreach (var l in noteLines) w = Mathf.Max(w, italic.GetStringSize(l, HorizontalAlignment.Left, -1, ns).X + 36);
         float h = 16 + ts + 8 + fs + 6 + noteLines.Count * (ns + 6) + 10;
         var pos = _mouse + new Vector2(22, 18);
-        if (pos.X + w > Size.X - 8) pos.X = _mouse.X - w - 18;
+        if (pos.X + w > Area.X - 8) pos.X = _mouse.X - w - 18;
         if (pos.Y + h > Size.Y - 8) pos.Y = Size.Y - 8 - h;
         var r = new Rect2(pos, new Vector2(w, h));
         DrawRect(new Rect2(pos + new Vector2(3, 4), r.Size), new Color(0, 0, 0, 0.18f));

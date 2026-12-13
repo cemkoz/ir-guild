@@ -91,10 +91,16 @@ public partial class MapView : Control
         QueueRedraw();
     }
 
+    /// <summary>Width on the right covered by the floating card: Britain is fitted into the rest.</summary>
+    public float InsetRight { get; set; }
+
+    private Vector2 Area => new(Mathf.Max(200, Size.X - InsetRight), Size.Y);
+
     private (float scale, Vector2 offset) Transform()
     {
-        float scale = Mathf.Min(Size.X / World.Size.X, Size.Y / World.Size.Y);
-        var offset = (Size - World.Size * scale) / 2 - World.Position * scale;
+        var area = Area;
+        float scale = Mathf.Min(area.X / World.Size.X, area.Y / World.Size.Y);
+        var offset = (area - World.Size * scale) / 2 - World.Position * scale;
         return (scale, offset);
     }
 
@@ -106,7 +112,7 @@ public partial class MapView : Control
 
     private Vector2 CityPos(string id)
     {
-        if (AbroadEdge.TryGetValue(id, out var edge)) return new Vector2(edge.right ? Size.X - 96 : 96, Size.Y * edge.y);
+        if (AbroadEdge.TryGetValue(id, out var edge)) return new Vector2(edge.right ? Area.X - 96 : 96, Size.Y * edge.y);
         if (_cityXY.TryGetValue(id, out var xy)) return ToScreen(xy);
         var c = _game!.City(id); // fall back to the sim's schematic coordinates (x = (lon+3.5)·250, y = (54.2−lat)·330)
         return ToScreen(Project(c.MapX / 250.0 - 3.5, 54.2 - c.MapY / 330.0));
@@ -154,7 +160,15 @@ public partial class MapView : Control
         if (_map != null)
         {
             var (sc, _) = Transform();
-            DrawTextureRect(_map, new Rect2(ToScreen(Vector2.Zero), new Vector2(1600, 2000) * sc), false);
+            // Skip the sheet's printed neat-line (a few px at the edges): with the full-screen frame it would show
+            // as dark ticks beside the floating card.
+            const float trim = 16;
+            var src = new Rect2(trim, trim, 1600 - 2 * trim, 2000 - 2 * trim);
+            var tex = _map.GetSize();
+            var srcPx = new Rect2(src.Position * tex / new Vector2(1600, 2000), src.Size * tex / new Vector2(1600, 2000));
+            DrawTextureRectRegion(_map, new Rect2(ToScreen(src.Position), src.Size * sc), srcPx);
+            // Behind the floating card: plain sea, so the sheet's margin marks don't peek out around it.
+            if (InsetRight > 0) DrawRect(new Rect2(Area.X, 0, Size.X - Area.X, Size.Y), UiTheme.Sea);
         }
         if (_game is null) return;
         var font = GetThemeDefaultFont();
