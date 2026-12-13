@@ -639,14 +639,14 @@
             "crucible_cast_steel"
           ],
           "labourProductivity": 20.0,
-          "capitalPerOutput": 0.18,
+          "capitalPerOutput": 0.45,
           "otherCostFactor": 0.8,
           "scale": 30.0,
           "recipe": "make_steel_bessemer",
           "patentUntilYear": 1870,
           "licenceFarthingsPerBatch": 4800,
           "calibration": "derived:history:bessemer_converter; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
-          "notes": "p = 120/6 labour hours (register). Capital 20,000 GBP (register) for ~20 kt/yr (placeholder-judgement) -> k = 1.0/5.6 per t-yr. Licence 1 GBP a ton is placeholder-judgement (Bessemer licensed at a royalty per ton; rate not in the register)."
+          "notes": "p = 120/6 labour hours (register). Capital 20,000 GBP (register) for ~8 kt/yr, an early two-converter shop (placeholder-judgement; was 20 kt/yr, which gave 1860s works ~1,800% a year) -> k = 2.5/5.6 per t-yr. Licence 1 GBP a ton is placeholder-judgement (Bessemer licensed at a royalty per ton; rate not in the register)."
         },
         {
           "id": "siemens_martin_open_hearth",

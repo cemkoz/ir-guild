@@ -205,10 +205,10 @@ goods2 = [
      "notes": "Wild Para rubber from the Amazon. Final demand stands for waterproofs, hose, belting and tyres (Hancock's vulcanising patent 1843). Price ~15 GBP per cwt (about 2s 8d a lb) is literature recall; the 1910 spike is not modelled.",
      "trends": [T1("rubber_goods", "Vulcanised goods, then tyres", "demand", 1845, 1913, 0.04, BRITISH, "Placeholder.")]},
     {"id": "motor_car", "name": "Motor cars", "category": "consumer", "unit": "car", "weightKgPerUnit": 1000,
-     "basePriceFarthings": 240000, "householdDemandPer1000PerMonth": 0.002, "demandElasticity": 1.5, "freightClass": "merchandise",
+     "basePriceFarthings": 240000, "householdDemandPer1000PerMonth": 0.003, "demandElasticity": 1.5, "freightClass": "merchandise",
      "fromYear": 1896, "calibration": PH,
      "notes": "Cars and light vans. 250 GBP is placeholder (Saul 1962: most British cars 200-600 GBP before 1914); UK output ~34,000 in 1913 is literature recall (Saul 1962).",
-     "trends": [T1("motoring", "Motoring catches on", "demand", 1897, 1913, 0.2, BRITISH, "Placeholder.", sd=0.04)]},
+     "trends": [T1("motoring", "Motoring catches on", "demand", 1897, 1913, 0.215, BRITISH, "Placeholder: aims at UK output ~34,000 cars in 1913 (Saul 1962) at the 1/6 scale, ~5,700 a year.", sd=0.04)]},
 ]
 
 recipes2 = [
@@ -273,7 +273,7 @@ EXTRA_TRENDS2 = {
     "raw_rubber": district("amazon_boom", "The Amazon rubber boom", "raw_rubber", ["para"], [(1851, 1910, 0.055)],
                            "Placeholder: about 17 kt of UK rubber use by 1913 at the 1/6 scale (order of magnitude, literature recall)."),
     "motor_car": district("motor_towns", "Coventry, Birmingham and Trafford Park", "motor_car", ["manchester", "birmingham"],
-                          [(1897, 1913, 0.21)], "Placeholder."),
+                          [(1897, 1913, 0.235)], "Placeholder."),
 }
 
 
@@ -293,7 +293,7 @@ goods3 = [
     {"id": "magneto", "name": "Magnetos", "category": "intermediate", "unit": "magneto", "weightKgPerUnit": 5,
      "basePriceFarthings": 9600, "householdDemandPer1000PerMonth": 0, "demandElasticity": 0.8, "freightClass": "merchandise",
      "fromYear": 1896, "calibration": PH,
-     "trends": [T1("motor_ignition", "Motor works buy more magnetos", "demand", 1897, 1913, 0.19, ["london", "manchester", "birmingham"],
+     "trends": [T1("motor_ignition", "Motor works buy more magnetos", "demand", 1897, 1913, 0.235, ["london", "manchester", "birmingham"],
                    "No household demand, so this only deepens the magneto markets as the motor trade grows (ADR-020 market depth); matches motor_towns.")],
      "notes": "Ignition magnetos for motor engines. Bosch (Stuttgart) supplied most of the world before 1914; Britain made few (literature recall), the gap exposed in 1914. 10 GBP placeholder."},
     {"id": "telephony", "name": "Telephone service", "category": "consumer", "unit": "line-month", "weightKgPerUnit": 0.001,
@@ -349,7 +349,7 @@ EXTRA_TRENDS3 = {
                          "Placeholder: German firms made ~85% of world dyes by 1913 (literature recall, Murmann 2003). Hamburg stands for Germany and Switzerland.")
                 + district("british_dyes", "Perkin, Read Holliday and Levinstein", "dyestuff", ["manchester", "london"], [(1858, 1913, 0.07)],
                            "Placeholder: British dye-making grew slowly and lost the lead after 1873 (Perkin sold out 1874)."),
-    "magneto": district("bosch_magnetos", "Bosch magnetos", "magneto", ["hamburg"], [(1897, 1913, 0.19)], "Placeholder: matches motor output."),
+    "magneto": district("bosch_magnetos", "Bosch magnetos", "magneto", ["hamburg"], [(1897, 1913, 0.235)], "Placeholder: matches motor output."),
     "telephony": district("telephone_companies", "National Telephone Company and the Post Office", "telephony", BRITISH,
                           [(1880, 1913, 0.12)], "Placeholder: matches the demand trend so towns stay supplied."),
 }

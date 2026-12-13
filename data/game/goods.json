@@ -920,7 +920,7 @@
     "unit": "car",
     "weightKgPerUnit": 1000,
     "basePriceFarthings": 240000,
-    "householdDemandPer1000PerMonth": 0.002,
+    "householdDemandPer1000PerMonth": 0.003,
     "demandElasticity": 1.5,
     "freightClass": "merchandise",
     "fromYear": 1896,
@@ -933,7 +933,7 @@
         "kind": "demand",
         "startYear": 1897,
         "endYear": 1913,
-        "meanAnnualGrowth": 0.2,
+        "meanAnnualGrowth": 0.215,
         "annualSd": 0.04,
         "announcedYear": 1896,
         "cities": [
@@ -945,7 +945,7 @@
           "newcastle"
         ],
         "calibration": "placeholder-phase0",
-        "notes": "Placeholder."
+        "notes": "Placeholder: aims at UK output ~34,000 cars in 1913 (Saul 1962) at the 1/6 scale, ~5,700 a year."
       },
       {
         "id": "motor_towns_1",
@@ -953,7 +953,7 @@
         "kind": "supply",
         "startYear": 1897,
         "endYear": 1913,
-        "meanAnnualGrowth": 0.21,
+        "meanAnnualGrowth": 0.235,
         "annualSd": 0.02,
         "announcedYear": 1896,
         "cities": [
@@ -1117,7 +1117,7 @@
         "kind": "demand",
         "startYear": 1897,
         "endYear": 1913,
-        "meanAnnualGrowth": 0.19,
+        "meanAnnualGrowth": 0.235,
         "annualSd": 0.02,
         "announcedYear": 1896,
         "cities": [
@@ -1134,7 +1134,7 @@
         "kind": "supply",
         "startYear": 1897,
         "endYear": 1913,
-        "meanAnnualGrowth": 0.19,
+        "meanAnnualGrowth": 0.235,
         "annualSd": 0.02,
         "announcedYear": 1896,
         "cities": [
