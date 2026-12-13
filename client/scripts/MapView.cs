@@ -192,6 +192,7 @@ public partial class MapView : Control
                     DrawLine(a, b, Palette.PaperLight, 1.5f, true);
                     break;
                 case "coastal_sea":
+                case "coastal_steam":
                 case "ocean":
                 case "ocean_steam": DrawSeaLane(l.CityA, l.CityB, l.PrivateTrade ? 1f : 0.3f); break;
                 default:
