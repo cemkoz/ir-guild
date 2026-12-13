@@ -33,8 +33,11 @@ public class AiBorrowingTests
         var s = sim.State;
         Assert.False(f.Bankrupt);
         f.Cash = 0;
-        // Start from a clean balance sheet: the house may already have borrowed on everything it owns.
+        // Start from a clean balance sheet in calm markets: the house may already have borrowed on everything it owns,
+        // and no one lends on property in a panic.
         s.Credit.Loans.RemoveAll(l => l.Firm == f.Index && l.Kind != LoanKind.Overdraft);
+        s.Credit.PanicMonthsLeft = 0;
+        Assert.NotEmpty(s.Buildings.Where(b => b.Firm == f.Index));
         var diff = Diff(sim, "normal");
         long room = AiSystem.Headroom(sim.Data, s, f, spec, diff);
         Assert.True(room > 0, "a solvent house with plant has borrowing room");
