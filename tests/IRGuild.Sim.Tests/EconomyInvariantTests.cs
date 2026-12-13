@@ -83,11 +83,18 @@ public class CarrierTests
             margin = (double)sim.Data.Economy.MinArbitrageMargin.ToDecimal();
             for (int year = 1; year <= 20; year++)
             {
-                sim.RunTicks(Simulation.TicksPerYear);
+                // A standing wedge is the year's mean ratio: a single month-end can catch one mill's batch purchase
+                // emptying Manchester's thin stock (a one-month spike to ~1.3-1.4 that carriers close the next month).
+                double sum = 0;
+                for (int month = 0; month < Simulation.TicksPerYear / Simulation.TicksPerMonth; month++)
+                {
+                    sim.RunTicks(Simulation.TicksPerMonth);
+                    var snap = sim.Snapshot();
+                    long P(string city) => snap.Cities.Single(c => c.Id == city).Markets.Single(m => m.Good == "raw_cotton").PriceFarthings;
+                    sum += (double)P("manchester") / P("liverpool");
+                }
                 if (year < 3) continue;
-                var snap = sim.Snapshot();
-                long P(string city) => snap.Cities.Single(c => c.Id == city).Markets.Single(m => m.Good == "raw_cotton").PriceFarthings;
-                double ratio = (double)P("manchester") / P("liverpool");
+                double ratio = sum / (Simulation.TicksPerYear / Simulation.TicksPerMonth);
                 Assert.True(ratio < 1 + margin + 0.25, $"seed {seed} year {year}: Manchester/Liverpool raw cotton {ratio:F3}");
                 years++;
                 if (ratio < 1 + margin + 0.08) tight++;

@@ -20,6 +20,8 @@ public sealed record Plan(
     public IReadOnlyList<(int City, int Type)> Plots { get; init; } = Array.Empty<(int, int)>();
     /// <summary>Gross monthly sales of the new activity, if known (used to price agency loss on it).</summary>
     public long EstMonthlyRevenue { get; init; }
+    /// <summary>True when the new works would supply, or be supplied by, an own works in the same town.</summary>
+    public bool Linked { get; init; }
     public double AnnualReturn => Outlay <= 0 ? (EstMonthlyProfit > 0 ? 10 : 0) : 12.0 * EstMonthlyProfit / Outlay;
     public static Plan Hold(long tick) => new("hold", PlanKind.Hold, Array.Empty<SimCommand>(), Array.Empty<FollowUp>(), 0, 0);
 }

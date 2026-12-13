@@ -75,3 +75,26 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
   colliery size z² 385 → 23. J excluding the economy-wide rate: 6,336 → 4,461. League J 5,254 → 3,425.
 - The hands-off economy-wide rate (1870) is a seed lottery on the 1860s Bessemer rent (steelworks 650–1,200% in seeds that build one).
   Total hands-off J 10,534 → 28,567 is that noise. The tech thread is moving Bessemer k 0.18 → 0.45.
+
+## 2026-12-13 — Cem's playtest ("£100k+ in 20 years, solved by 1790"; forge/mine see-saw)
+- Measured on main @ c5c7ee9 (8 seeds × 20 yrs, solo): median CAGR rollout bot 18.7% (×31 by 1790; NW £2.2k → £8.9k by 1773),
+  utility bots 8.9–9.9%, integrator −7.7%. The first decade carries it: 40–60% a year, then a plateau. Early returns by type
+  (league, 1770–77): farm 42%, iron forge 220%, cutlery 77%, spinning 65%, engineering 52%.
+- **economy.json runHysteresis 0.05** (judgement): an auto-selling works stops below −5% of a batch's output value and restarts
+  above +5%. Newcastle mine + furnace + forge, 4 seeds × 10 yrs: on/off switches 12–26 → 4–12. Price volatility is unchanged
+  (mean |Δlog ore| 0.011–0.025 per week): the swings come from the works' own sales moving a thin local market, not from switching.
+- **buildings.json farm buildCost £600 → £1,560** (uk_fixed_capital_by_sector farm_tenant_capital 4.5 £/acre 1770 × ~350 acres).
+  Rollout 18.7% → 17.1%, utility 9.8% → 7.7%.
+- Still open: the forge margin (bar £18 − 1.5 t pig − 3.5 t coal − conversion ≈ £4.3/t on £5.2/t-yr of capital ≈ 80% before
+  local price effects). Asked research for forge conversion costs 1770–1800.
+
+## 2026-12-13 — ADR-025 integration frictions (Cem: "hand it off to calibration")
+- economy.json: bidAskSpread 0.06 → 0.03, spreadDepthExponent 0.5, bidAskSpreadMax 0.20, restartCostMonthsOfWages 1.0,
+  stockCarryShareOfBankRate 1.0 (all judgement). booms.json: riskPremium 0.08 → 0.01, entrantCostMultiplier 1.6 → 1.3.
+- iron_forge £2,500 → £5,000 (puddling forge ~£8,000 for 1,750 t in 1790 plus working stock); blast_furnace £1,500 → £2,400
+  (coke furnace ~£6,000 for ~1,200 t/yr); puddling k 0.57 → 0.8.
+- Results (8 seeds × 20 yrs, solo): rollout 18.7% → 15.8%, balanced utility 9.8% → 3.6%, integrator (fixed: builds only linked
+  works) 9.3%. Works ROA 1770–1814: spot 43% → 36%, own-sourced 49% → 49% (premium +6 pp → +13 pp).
+- AI houses stranded stock (closed works/routes) and hoarded it; the carry charge made that fatal (survival 50 → 37/64). Fixed with
+  AiSystem.ClearSurplusStock: survival 54/64, top-house share 52% (8 seeds × 60 yrs). towns.json refitted (towns-calibrate, gap 9.7%).
+- Open: early iron, engineering and hardware rents; first-five-year ×4 (before booms can fire); diffusion RMSE 0.048 → 0.062.
