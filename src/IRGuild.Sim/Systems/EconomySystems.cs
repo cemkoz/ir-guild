@@ -74,7 +74,7 @@ internal static class EconomySystems
                         + (sh.InsuredValue > 0 ? $" The underwriters pay {Money.Format(sh.InsuredValue)}." : " It was not insured."));
                 continue;
             }
-            if (sh.Firm < 0) { s.Stock[ix] += sh.Quantity; continue; }
+            if (sh.Firm < 0) { s.Stock[ix] = Math2.SatAdd(s.Stock[ix], sh.Quantity); continue; }
             var firm = s.Firms[sh.Firm];
             firm.Inventory[ix] += sh.Quantity;
             if (sh.SellOnArrival && !firm.Bankrupt) Markets.Sell(data, s, firm, sh.ToCity, sh.Good, sh.Quantity);
@@ -93,7 +93,7 @@ internal static class EconomySystems
                 Fixed relPrice = Fixed.Ratio(s.PriceFarthings[ix], data.Goods[e.Good].BasePriceFarthings);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, e.SupplyElasticity), ResponseFloor, ResponseCeiling);
                 Fixed factor = growth * s.SupplyShock[ix] * response * s.SupplyTrend[ix];
-                s.Stock[ix] += GameClock.Slice(factor.MulRound(e.BaseOutputPerMonth), week, GameClock.WeeksPerMonth);
+                s.Stock[ix] = Math2.SatAdd(s.Stock[ix], GameClock.Slice(factor.MulRound(e.BaseOutputPerMonth), week, GameClock.WeeksPerMonth));
             }
         }
     }
@@ -119,13 +119,13 @@ internal static class EconomySystems
                 foreach (var i in r.Inputs) batches = Math2.MinLong(batches, s.Stock[s.Ix(c, i.Good)] / i.Quantity);
                 if (batches <= 0) continue;
                 foreach (var i in r.Inputs) s.Stock[s.Ix(c, i.Good)] -= batches * i.Quantity;
-                foreach (var o in r.Outputs) s.Stock[s.Ix(c, o.Good)] += batches * o.Quantity;
+                foreach (var o in r.Outputs) s.Stock[s.Ix(c, o.Good)] = Math2.SatAdd(s.Stock[s.Ix(c, o.Good)], batches * o.Quantity);
             }
         }
     }
 
-    /// <summary>Household consumption: pop/1000 × base × (p̄/p)^ε_d, limited by stock.</summary>
-    public static void Households(GameData data, WorldState s, int day)
+    /// <summary>Household consumption, weekly: pop/1000 × base × (p̄/p)^ε_d, limited by stock.</summary>
+    public static void Households(GameData data, WorldState s, int week)
     {
         for (int c = 0; c < s.CityCount; c++)
         {
@@ -136,7 +136,7 @@ internal static class EconomySystems
                 int ix = s.Ix(c, g);
                 Fixed relPrice = Fixed.Ratio(good.BasePriceFarthings, s.PriceFarthings[ix]);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, good.DemandElasticity), ResponseFloor, ResponseCeiling);
-                long demand = GameClock.Slice((response * s.DemandTrend[ix]).MulRound(s.Population[c] * good.HouseholdDemandPer1000PerMonth / 1000), day, GameClock.DaysPerMonth);
+                long demand = GameClock.Slice((response * s.DemandTrend[ix]).MulRound(s.Population[c] * good.HouseholdDemandPer1000PerMonth / 1000), week, GameClock.WeeksPerMonth);
                 long consumed = Math2.MinLong(demand, s.Stock[ix]);
                 s.Stock[ix] -= consumed;
                 s.UnmetDemandUnits += demand - consumed;
@@ -153,7 +153,7 @@ internal static class EconomySystems
         var candidates = new List<(long marginPermille, int good)>(s.GoodCount);
         // Goods already on the way to each market (all carriers), so traders don't pile into the same gap.
         var incoming = new long[s.Stock.Length];
-        foreach (var sh in s.InTransit) if (sh.Firm < 0) incoming[s.Ix(sh.ToCity, sh.Good)] += sh.Quantity;
+        foreach (var sh in s.InTransit) if (sh.Firm < 0) incoming[s.Ix(sh.ToCity, sh.Good)] = Math2.SatAdd(incoming[s.Ix(sh.ToCity, sh.Good)], sh.Quantity);
         foreach (var link in data.Links)
         {
             for (int dir = 0; dir < 2; dir++)
@@ -167,7 +167,7 @@ internal static class EconomySystems
                     // Carriers price off stocks (what a trade would actually pay), counting goods already afloat
                     // to the destination as if landed, so weekly shipments don't overshoot slow posted prices.
                     long pFrom = Markets.PriceAt(data, s, from, g, s.Stock[s.Ix(from, g)]);
-                    long pTo = Markets.PriceAt(data, s, to, g, s.Stock[s.Ix(to, g)] + incoming[s.Ix(to, g)]);
+                    long pTo = Markets.PriceAt(data, s, to, g, Math2.SatAdd(s.Stock[s.Ix(to, g)], incoming[s.Ix(to, g)]));
                     long carriage = data.Goods[g].WeightTonnes.MulRound(Transport.CostNow(data, s, link.Index, data.Goods[g].Bulk));
                     long net = pTo - pFrom - carriage;
                     // Carriers price in the risk of losing the cargo on the passage (ADR-008).
@@ -195,7 +195,7 @@ internal static class EconomySystems
                     // A stocked-out destination sits on the price ceiling, where the local slope says nothing; floor its
                     // stock at a tenth of normal so the controller still responds to a famine (else the gain collapses to 0).
                     long sFrom = Math2.MaxLong(1, s.Stock[ixFrom]);
-                    long sTo = Math2.MaxLong(Math2.MaxLong(1, Markets.TargetStock(data, s, to, g) / 10), s.Stock[ixTo] + incoming[ixTo]);
+                    long sTo = Math2.MaxLong(Math2.MaxLong(1, Markets.TargetStock(data, s, to, g) / 10), Math2.SatAdd(s.Stock[ixTo], incoming[ixTo]));
                     long harmonic = (long)((Int128)sFrom * sTo / (sFrom + sTo));
                     Fixed perWeek = data.Economy.TraderShareOfStockPerMonth;
                     long qStar = (Fixed.Ratio(excessPermille, 1000) / data.Economy.PriceFlexibility).MulRound(harmonic);
@@ -215,6 +215,23 @@ internal static class EconomySystems
     }
 
     /// <summary>Iso-elastic stock pricing: p = p̄ (S*/S)^η, clamped to [floor·p̄, ceiling·p̄].</summary>
+    /// <summary>
+    /// Monthly: a share of each market's stock above its target is lost (ADR-014). Without it, supply trends that
+    /// outrun demand pile up stock without bound (hundreds of millions of units by 1914) and overflow sums.
+    /// </summary>
+    public static void Overhang(GameData data, WorldState s)
+    {
+        for (int c = 0; c < s.CityCount; c++)
+            for (int g = 0; g < s.GoodCount; g++)
+            {
+                if (!data.Cities[c].HasMarket[g]) continue;
+                int ix = s.Ix(c, g);
+                long excess = s.Stock[ix] - Markets.TargetStock(data, s, c, g);
+                if (excess <= 0) continue;
+                s.Stock[ix] -= data.Goods[g].OverhangLossPerMonth.MulRound(excess);
+            }
+    }
+
     public static void Prices(GameData data, WorldState s, bool immediate = false)
     {
         for (int c = 0; c < s.CityCount; c++)
