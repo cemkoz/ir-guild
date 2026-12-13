@@ -126,7 +126,7 @@
         "type": "number",
         "minimum": 0,
         "maximum": 0.5,
-        "description": "Share of market stock above target lost each month (ADR-014). Default by category: food/consumer 0.02, intermediate 0.01, raw 0.005."
+        "description": "Share of market stock above target lost each month (ADR-016). Default by category: food/consumer 0.02, intermediate 0.01, raw 0.005."
       }
     },
     "required": [

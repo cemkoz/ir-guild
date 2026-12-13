@@ -216,7 +216,7 @@ internal static class EconomySystems
 
     /// <summary>Iso-elastic stock pricing: p = p̄ (S*/S)^η, clamped to [floor·p̄, ceiling·p̄].</summary>
     /// <summary>
-    /// Monthly: a share of each market's stock above its target is lost (ADR-014). Without it, supply trends that
+    /// Monthly: a share of each market's stock above its target is lost (ADR-016). Without it, supply trends that
     /// outrun demand pile up stock without bound (hundreds of millions of units by 1914) and overflow sums.
     /// </summary>
     public static void Overhang(GameData data, WorldState s)

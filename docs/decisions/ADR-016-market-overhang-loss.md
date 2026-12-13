@@ -1,4 +1,4 @@
-# ADR-014: Market overhang loss and saturating stock sums
+# ADR-016: Market overhang loss and saturating stock sums
 
 Status: accepted (2026-12-13)
 

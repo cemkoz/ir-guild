@@ -91,7 +91,7 @@ public sealed class GameData
         return gd;
     }
 
-    /// <summary>Placeholder overhang loss by category (ADR-014): food and finished goods 2%/month, intermediates 1%, raw materials 0.5%.</summary>
+    /// <summary>Placeholder overhang loss by category (ADR-016): food and finished goods 2%/month, intermediates 1%, raw materials 0.5%.</summary>
     private static decimal DefaultOverhangLoss(string? category) => category switch
     {
         "food" or "consumer" => 0.02m,
@@ -333,7 +333,7 @@ public sealed record Good(int Index, string Id, string Name, string Unit, Fixed 
     public string Category { get; init; } = "";
     /// <summary>
     /// Share of a market's stock above its target that is lost each month (spoilage, storage, goods carried off to
-    /// markets the model does not represent). Bounds overhangs at roughly surplus ÷ rate. ADR-014.
+    /// markets the model does not represent). Bounds overhangs at roughly surplus ÷ rate. ADR-016.
     /// </summary>
     public Fixed OverhangLossPerMonth { get; init; }
 }
