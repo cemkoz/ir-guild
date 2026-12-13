@@ -4,12 +4,12 @@ using IRGuild.Sim;
 using IRGuild.Sim.Data;
 
 // Headless runner for the IR Guild simulation.
-//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--start merchant|gentry|none] [--quiet]
+//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--tech-metrics FILE.csv] [--start merchant|gentry|none] [--quiet]
 // Prints the final state hash on the last line as `hash=<sha256>` (CI compares these across OSes).
 
 static int Usage()
 {
-    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--start merchant|gentry|none] [--quiet]");
+    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--tech-metrics FILE.csv] [--start merchant|gentry|none] [--quiet]");
     return 2;
 }
 
@@ -35,6 +35,7 @@ int years = 100;
 string? dataDir = null;
 string? metricsPath = null;
 string? monthlyPath = null;
+string? techPath = null;
 bool quiet = false;
 string start = "merchant";
 for (int i = 1; i < args.Length; i++)
@@ -47,6 +48,7 @@ for (int i = 1; i < args.Length; i++)
         case "--data": dataDir = Next(); break;
         case "--metrics": metricsPath = Next(); break;
         case "--monthly-metrics": monthlyPath = Next(); break;
+        case "--tech-metrics": techPath = Next(); break;
         case "--quiet": quiet = true; break;
         case "--start": start = Next(); break;
         default: return Usage();
@@ -61,6 +63,14 @@ catch (GameDataException e) { Console.Error.WriteLine($"data error: {e.Message}"
 var sim = start == "none" ? new Simulation(data, seed, withPlayer: false) : new Simulation(data, seed, start);
 var csv = metricsPath is null ? null : new StringBuilder("year,city,good,price_farthings,stock\n");
 var monthly = monthlyPath is null ? null : new StringBuilder("month,city,good,price_farthings,stock\n");
+var tech = techPath is null ? null : new StringBuilder("year,type,method,share_permille,output_share_permille,unit_cost_farthings,firm_levels\n");
+void TechRows(WorldSnapshot snap, int year)
+{
+    foreach (var t in snap.Technologies ?? Array.Empty<TechnologySnapshot>())
+        tech!.Append(CultureInfo.InvariantCulture,
+            $"{year},{t.BuildingType},{t.Id},{t.SharePermille},{t.OutputSharePermille},{t.UnitCostPerBatch},{snap.Buildings.Where(b => b.Method == t.Id).Sum(b => b.Level)}\n");
+}
+if (tech != null) TechRows(sim.Snapshot(), data.Economy.StartYear - 1); // the 1770 mix, before its first diffusion step
 var wall = System.Diagnostics.Stopwatch.StartNew();
 
 for (int y = 0; y < years; y++)
@@ -79,10 +89,12 @@ for (int y = 0; y < years; y++)
         foreach (var c in snap.Cities)
             foreach (var m in c.Markets)
                 csv.Append(CultureInfo.InvariantCulture, $"{snap.Year - 1},{c.Id},{m.Good},{m.PriceFarthings},{m.Stock}\n");
+    if (tech != null) TechRows(snap, snap.Year - 1);
 }
 
 if (csv != null) File.WriteAllText(metricsPath!, csv.ToString());
 if (monthly != null) File.WriteAllText(monthlyPath!, monthly.ToString());
+if (tech != null) File.WriteAllText(techPath!, tech.ToString());
 
 var final = sim.Snapshot();
 if (!quiet)

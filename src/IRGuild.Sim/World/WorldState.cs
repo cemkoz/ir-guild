@@ -63,6 +63,8 @@ public sealed class WorldState
     public long NextEntityId { get; internal set; } = 1;
     /// <summary>Families, people, marriages and status (src/IRGuild.Sim/Dynasty). Disabled when the data has no dynasty.json.</summary>
     public Dynasty.DynastyState Dynasty { get; internal set; } = IRGuild.Sim.Dynasty.DynastyState.Disabled();
+    /// <summary>Background mix of production methods (ADR-012).</summary>
+    public Tech.TechnologyState Technology { get; internal set; }
     /// <summary>Banks, loan contracts and panics (ADR-014). Disabled when the data has no lenders.json.</summary>
     public Systems.CreditState Credit { get; internal set; } = Systems.CreditState.Disabled();
     public const int MaxEvents = 200;
@@ -125,6 +127,7 @@ public sealed class WorldState
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
         AiRng = Rng.ForSubsystem(seed, "ai-firms");
         Politics = global::IRGuild.Sim.Politics.PoliticsState.Create(data, seed, 0, false);
+        Technology = Tech.TechnologyState.Create(data);
     }
 
     /// <summary>Deep copy. Everything reachable from state is copied; GameData is immutable and shared.</summary>
@@ -157,6 +160,7 @@ public sealed class WorldState
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();
         CarrierFlow = (long[])o.CarrierFlow.Clone();
         Politics = o.Politics.Clone();
+        Technology = o.Technology.Clone();
     }
 
     internal WorldState Clone() => new(this);

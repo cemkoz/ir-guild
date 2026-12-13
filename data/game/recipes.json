@@ -142,5 +142,47 @@
     ],
     "conversionCostFarthings": 300,
     "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "spin_yarn_fine",
+    "name": "Spinning (mule, throstle, ring)",
+    "inputs": [
+      {
+        "good": "raw_cotton",
+        "quantity": 11
+      }
+    ],
+    "outputs": [
+      {
+        "good": "cotton_yarn",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 500,
+    "calibration": "historical:technologies.yaml#power_assisted_mule (waste 1.12 lb raw per lb yarn); conversion cost unused for methods (ADR-012)",
+    "notes": "Recipe override for later spinning methods (technologies.json)."
+  },
+  {
+    "id": "smelt_pig_iron_hot_blast",
+    "name": "Hot-blast furnace",
+    "inputs": [
+      {
+        "good": "iron_ore",
+        "quantity": 3
+      },
+      {
+        "good": "coal",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 1
+      }
+    ],
+    "conversionCostFarthings": 1500,
+    "calibration": "historical:technologies.yaml#hot_blast_furnace (coal 4.5 -> 2.5 t per t scaled to the base recipe's 4)",
+    "notes": "Recipe override for hot blast and later furnaces (technologies.json)."
   }
 ]
