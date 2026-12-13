@@ -81,7 +81,52 @@ public sealed class Simulation
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
         CreditSystem.Init(data, State);
         WageSystem.Init(data, State);
+        BurnIn(BurnInMonths);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
+    }
+
+    /// <summary>Months of background economy run before 1 January 1770, so the opening prices are settled ones.</summary>
+    public const int BurnInMonths = 12;
+
+    /// <summary>
+    /// Burn-in (Cem, 2026-12-13): run the background economy (hinterland output, background industry, carriers, households,
+    /// overhang, posted prices) for <paramref name="months"/> months before the game starts, with no firm acting and no annual
+    /// step, then set the clock back to day 0. Goods still on the road keep their remaining journey. Part of the start state:
+    /// deterministic, identical on every lockstep peer, and before any command, so saves and replays start after it.
+    /// </summary>
+    private void BurnIn(int months)
+    {
+        for (long t = 0; t < (long)months * TicksPerMonth; t++)
+        {
+            EconomySystems.Arrivals(Data, State);
+            if (GameClock.IsWeekStart(State.Tick))
+            {
+                int week = GameClock.WeekOfMonth(State.Tick);
+                Array.Clear(State.LinkTonnesThisWeek);
+                EconomySystems.Endowments(Data, State, week);
+                EconomySystems.Industries(Data, State, week);
+                EconomySystems.Trade(Data, State, week);
+                EconomySystems.Households(Data, State, week);
+            }
+            if (GameClock.IsMonthEnd(State.Tick))
+            {
+                EconomySystems.Overhang(Data, State);
+                EconomySystems.Prices(Data, State);
+            }
+            State.Tick++;
+        }
+        long shift = State.Tick;
+        State.Tick = 0;
+        for (int i = 0; i < State.InTransit.Count; i++)
+        {
+            var sh = State.InTransit[i];
+            State.InTransit[i] = sh with { ArrivalTick = sh.ArrivalTick - shift, DepartTick = sh.DepartTick - shift };
+        }
+        Array.Clear(State.LinkTonnesThisWeek);
+        Array.Clear(State.Produced);
+        State.Events.Clear();
+        State.PriceClampHits = 0;
+        State.UnmetDemandUnits = 0;
     }
 
     private Simulation(Simulation o)
