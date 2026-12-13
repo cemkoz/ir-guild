@@ -176,7 +176,7 @@ public partial class Main : Control
         _cityView.PlotClicked += OnPlotClicked;
         stack.AddChild(_cityView);
         left.AddChild(stack);
-        var logPanel = new PanelContainer { CustomMinimumSize = new Vector2(0, 150) };
+        var logPanel = new PanelContainer { CustomMinimumSize = new Vector2(0, 96) }; // four lines: the map gets the room
         _log = new RichTextLabel { BbcodeEnabled = true, ScrollFollowing = false, SizeFlagsVertical = SizeFlags.ExpandFill };
         logPanel.AddChild(_log);
         left.AddChild(logPanel);
@@ -253,7 +253,11 @@ public partial class Main : Control
     public override void _UnhandledInput(InputEvent e)
     {
         if (_game != null && e is InputEventKey { Pressed: true, Keycode: Key.Space }) SetSpeed(_speed == 0 ? 2 : 0);
-        if (_overlay != null && !_inMenu && e is InputEventKey { Pressed: true, Keycode: Key.Escape }) { CloseOverlay(); GetViewport().SetInputAsHandled(); }
+        if (e is InputEventKey { Pressed: true, Keycode: Key.Escape })
+        {
+            if (_overlay != null && !_inMenu) { CloseOverlay(); GetViewport().SetInputAsHandled(); }
+            else if (_overlay == null && _game != null && !_game.GameOver) { ShowPauseSheet(); GetViewport().SetInputAsHandled(); }
+        }
     }
 
     private void SetSpeed(int s)
@@ -459,35 +463,44 @@ public partial class Main : Control
         var c = g.CitySnap(_city);
         _cityBody.AddChild(Ui.Heading($"{c.Name}  ·  population {Ui.Qty(c.Population)}"));
 
-        // Market table.
+        // Market: one row per good (price · vs normal · yours here), buy/sell on the row, detail on click.
         _cityBody.AddChild(Ui.Label("Market", 17));
-        var grid = new GridContainer { Columns = 6 };
-        grid.AddThemeConstantOverride("h_separation", 8);
-        foreach (var h in new[] { "Good", "Price", "vs normal", "Yours here", "", "" })
-            grid.AddChild(Ui.Label(h, 13, UiTheme.InkSoft));
         foreach (var m in c.Markets.Where(m => m.HasMarket))
         {
             var good = g.Good(m.Good);
             long mine = g.Holding(_city, m.Good);
-            var name = Ui.Label(good.Name, 15, null, true);
-            name.CustomMinimumSize = new Vector2(140, 0);
-            grid.AddChild(name);
-            var price = Ui.Label($"{Ui.Money(m.PriceFarthings)} /{good.Unit}", 15);
-            price.CustomMinimumSize = new Vector2(125, 0);
-            price.MouseFilter = MouseFilterEnum.Pass;
-            price.TooltipText = $"{Ui.Qty(m.Stock)} {good.Unit} on the market here.\nNormal price {Ui.Money(good.BasePriceFarthings)}.";
-            grid.AddChild(price);
-            grid.AddChild(Ui.RelPrice(m.PriceFarthings, good.BasePriceFarthings));
-            grid.AddChild(Ui.Label(mine > 0 ? Ui.Qty(mine) : "–", 15));
             long qBuy = g.Sim.QuoteBuy(_city, m.Good, _tradeSize);
             long qSell = g.Sim.QuoteSell(_city, m.Good, Math.Min(_tradeSize, mine));
             string goodId = m.Good;
-            grid.AddChild(Ui.Button($"Buy {Ui.Qty(_tradeSize)}", () => g.Do(new BuyCommand(g.Tick, g.Me, _city, goodId, _tradeSize)),
-                $"Costs about {Ui.Money(qBuy)} (the price rises as you buy, plus the merchant's margin)", qBuy > g.Player.Cash + g.Player.CreditLimit || m.Stock == 0));
-            grid.AddChild(Ui.Button(mine >= _tradeSize ? $"Sell {Ui.Qty(_tradeSize)}" : "Sell all", () => g.Do(new SellCommand(g.Tick, g.Me, _city, goodId, Math.Min(_tradeSize, mine))),
-                $"Raises about {Ui.Money(qSell)}", mine == 0));
+            double rel = m.PriceFarthings / (double)Math.Max(1, good.BasePriceFarthings);
+            var verdict = rel <= 0.9 ? Folio.Verdict.Profitable : rel >= 1.1 ? Folio.Verdict.LossMaking : Folio.Verdict.Neutral;
+            string? chip = rel <= 0.9 ? "CHEAP" : rel >= 1.1 ? "DEAR" : null;
+            var actions = Ui.Row(
+                Ui.Button("Buy", () => g.Do(new BuyCommand(g.Tick, g.Me, _city, goodId, _tradeSize)),
+                    $"Buy {Ui.Qty(_tradeSize)}: costs about {Ui.Money(qBuy)} (the price rises as you buy, plus the merchant's margin)", qBuy > g.Player.Cash + g.Player.CreditLimit || m.Stock == 0),
+                Ui.Button("Sell", () => g.Do(new SellCommand(g.Tick, g.Me, _city, goodId, Math.Min(_tradeSize, mine))),
+                    $"Sell {Ui.Qty(Math.Min(_tradeSize, mine))}: raises about {Ui.Money(qSell)}", mine == 0));
+            var mm = m;
+            Folio.AddRow(_cityBody, "market", m.Good, GoodIcon(m.Good), good.Name, "",
+                new List<Folio.Figure>
+                {
+                    new("Price", $"{Ui.Money(m.PriceFarthings)} /{good.Unit}"),
+                    new("Vs normal", "×" + rel.ToString("0.00", CultureInfo.InvariantCulture), rel <= 0.9 ? UiTheme.Good : rel >= 1.1 ? UiTheme.Bad : null),
+                    new("Yours here", mine > 0 ? Ui.Qty(mine) : "–"),
+                },
+                verdict, chip, () =>
+                {
+                    var f = Ui.Column(6);
+                    var dearest = g.Snap.Cities.Where(x => x.Id != _city && g.Market(x.Id, goodId).HasMarket)
+                        .OrderByDescending(x => g.Market(x.Id, goodId).PriceFarthings).FirstOrDefault();
+                    f.AddChild(Folio.Numbers(
+                        ("On the market", $"{Ui.Qty(mm.Stock)} {good.Unit}", "Stock held by the town's merchants"),
+                        ("Normal price", Ui.Money(good.BasePriceFarthings), null),
+                        ("Buying " + Ui.Qty(_tradeSize), Ui.Money(qBuy), "Including your own price impact and the merchant's margin"),
+                        ("Dearest elsewhere", dearest is null ? "–" : $"{dearest.Name} {Ui.Money(g.Market(dearest.Id, goodId).PriceFarthings)}", "Before carriage")));
+                    return f;
+                }, RefreshCity, actions);
         }
-        _cityBody.AddChild(grid);
         var noMarket = c.Markets.Where(m => !m.HasMarket).Select(m => g.Good(m.Good).Name).ToList();
         if (noMarket.Count > 0) _cityBody.AddChild(Ui.Label("No market here for: " + string.Join(", ", noMarket) + ". Ship them elsewhere.", 12, UiTheme.InkSoft, true));
 
@@ -506,6 +519,14 @@ public partial class Main : Control
 
         _cityBody.AddChild(Ui.Rule());
         _cityBody.AddChild(Ui.Label(_cityView.Visible ? "To build, click an empty plot on the town plan." : "To build, open the town: click it on the map.", 14, UiTheme.InkSoft, true));
+    }
+
+    private static readonly Dictionary<string, Texture2D?> GoodIcons = new();
+    private static Texture2D? GoodIcon(string good)
+    {
+        if (GoodIcons.TryGetValue(good, out var t)) return t;
+        string path = $"res://assets/goods/{good}.svg";
+        return GoodIcons[good] = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
     }
 
     private string BuildingName(string typeId) => _game!.Data.BuildingTypes[_game.Data.BuildingTypeIndex(typeId)].Name;
@@ -718,21 +739,41 @@ public partial class Main : Control
             chart.Series.Add((c.Name, UiTheme.CityPalette[ci++ % UiTheme.CityPalette.Length], g.PriceHistory[c.Id + "/" + _chartGood]));
         }
         _marketsBody.AddChild(chart);
-        _marketsBody.AddChild(Ui.Label("Prices everywhere (× normal). Green is cheap, red is dear: buy green, ship, sell red.", 13, UiTheme.InkSoft, true));
-        var grid = new GridContainer { Columns = g.Snap.Cities.Count + 1 };
-        grid.AddThemeConstantOverride("h_separation", 14);
-        grid.AddChild(Ui.Label("", 12));
-        foreach (var c in g.Snap.Cities) grid.AddChild(Ui.Label(c.Name, 13, UiTheme.InkSoft));
+        _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town.", 13, UiTheme.InkSoft, true));
         foreach (var gd in g.Data.Goods)
         {
-            grid.AddChild(Ui.Label(gd.Name, 13));
-            foreach (var c in g.Snap.Cities)
-            {
-                var m = g.Market(c.Id, gd.Id);
-                grid.AddChild(m.HasMarket ? Ui.RelPrice(m.PriceFarthings, gd.BasePriceFarthings) : Ui.Label("–", 13, UiTheme.InkSoft));
-            }
+            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket)
+                .Select(c => (c, p: g.Market(c.Id, gd.Id).PriceFarthings)).OrderBy(x => x.p).ToList();
+            if (quotes.Count == 0) continue;
+            var lo = quotes[0];
+            var hi = quotes[^1];
+            double spread = hi.p / (double)Math.Max(1, lo.p);
+            string Rel(long p) => "×" + (p / (double)Math.Max(1, gd.BasePriceFarthings)).ToString("0.00", CultureInfo.InvariantCulture);
+            var gid = gd.Id;
+            Folio.AddRow(_marketsBody, "markets", gd.Id, GoodIcon(gd.Id), gd.Name, "",
+                new List<Folio.Figure>
+                {
+                    new("Cheapest", $"{lo.c.Name} {Rel(lo.p)}", UiTheme.Good),
+                    new("Dearest", $"{hi.c.Name} {Rel(hi.p)}", UiTheme.Bad),
+                    new("Spread", "×" + spread.ToString("0.00", CultureInfo.InvariantCulture), null, "Dearest price ÷ cheapest, before carriage and risk"),
+                },
+                spread >= 1.5 ? Folio.Verdict.Profitable : spread >= 1.2 ? Folio.Verdict.Marginal : Folio.Verdict.Neutral,
+                spread >= 1.5 ? "WIDE GAP" : spread >= 1.2 ? "GAP" : null, () =>
+                {
+                    var grid = new GridContainer { Columns = 3 };
+                    grid.AddThemeConstantOverride("h_separation", 18);
+                    foreach (var (c, p) in quotes)
+                    {
+                        grid.AddChild(Ui.Label(c.Name + (c.Abroad ? $" ({c.Region})" : ""), 14));
+                        grid.AddChild(Ui.Label($"{Ui.Money(p)} /{gd.Unit}", 14));
+                        grid.AddChild(Ui.RelPrice(p, gd.BasePriceFarthings));
+                    }
+                    var f = Ui.Column(6);
+                    f.AddChild(grid);
+                    f.AddChild(Ui.Label("Carriage and, overseas, the risk of loss eat into any gap: check a route's net before you commit.", 12, UiTheme.InkSoft, true));
+                    return f;
+                }, RefreshMarkets);
         }
-        _marketsBody.AddChild(grid);
     }
 
     // ───────────────────────── Rivals tab ─────────────────────────
@@ -746,19 +787,31 @@ public partial class Main : Control
         foreach (var f in g.Snap.Firms)
             chart.Series.Add((g.IsMe(f) ? "You" : f.Name, g.IsMe(f) ? UiTheme.Gold : UiTheme.CityPalette[i++ % UiTheme.CityPalette.Length], g.NetWorthHistory[f.Id]));
         _rivalsBody.AddChild(chart);
-        var grid = new GridContainer { Columns = 5 };
-        grid.AddThemeConstantOverride("h_separation", 18);
-        foreach (var h in new[] { "House", "Net worth", "Cash", "Works", "Last month" }) grid.AddChild(Ui.Label(h, 13, UiTheme.InkSoft));
         foreach (var f in g.Snap.Firms.OrderByDescending(f => f.NetWorth))
         {
-            var col = g.IsMe(f) ? UiTheme.Gold : UiTheme.Ink;
-            grid.AddChild(Ui.Label((g.IsMe(f) ? "You" : f.Name) + (f.Bankrupt ? " (bankrupt)" : ""), 14, col));
-            grid.AddChild(Ui.Label(Ui.Money(f.NetWorth), 14, col));
-            grid.AddChild(Ui.Label(Ui.Money(f.Cash), 14));
-            grid.AddChild(Ui.Label(g.Snap.Buildings.Count(b => b.Firm == f.Id).ToString(CultureInfo.InvariantCulture), 14));
-            grid.AddChild(Ui.Label((f.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(f.LastMonthProfit), 14, Ui.ProfitColor(f.LastMonthProfit)));
+            var works = g.Snap.Buildings.Where(b => b.Firm == f.Id).ToList();
+            var main = works.GroupBy(b => b.Type).OrderByDescending(x => x.Count()).ThenBy(x => x.Key).FirstOrDefault();
+            string trade = main is null ? (g.Snap.Routes.Any(r => r.Firm == f.Id) ? "Trading" : "No works yet") : $"Mainly {BuildingName(main.Key).ToLowerInvariant()}s";
+            var ff = f;
+            Folio.AddRow(_rivalsBody, "rivals", f.Id, null, (g.IsMe(f) ? "You" : f.Name) + (f.Bankrupt ? " (bankrupt)" : ""), trade,
+                new List<Folio.Figure>
+                {
+                    new("Net worth", Ui.Money(f.NetWorth), g.IsMe(f) ? UiTheme.Gold : null),
+                    new("Last month", (f.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(f.LastMonthProfit), Ui.ProfitColor(f.LastMonthProfit)),
+                    new("Works", works.Count.ToString(CultureInfo.InvariantCulture)),
+                },
+                f.Bankrupt ? Folio.Verdict.LossMaking : Folio.Verdict.Neutral, f.Bankrupt ? "BANKRUPT" : null, () =>
+                {
+                    var c = Ui.Column(4);
+                    c.AddChild(Ui.Label($"Cash {Ui.Money(ff.Cash)}.", 14));
+                    foreach (var town in works.GroupBy(b => b.City).OrderBy(x => x.Key))
+                        c.AddChild(Ui.Label($"{g.City(town.Key).Name}: " + string.Join(", ", town.GroupBy(b => b.Type).Select(t =>
+                            $"{BuildingName(t.Key)}{(t.Count() > 1 ? " ×" + t.Count() : "")}")), 14, null, true));
+                    int routes = g.Snap.Routes.Count(r => r.Firm == ff.Id);
+                    if (routes > 0) c.AddChild(Ui.Label($"{routes} standing trade routes.", 14, UiTheme.InkSoft));
+                    return c;
+                }, RefreshRivals);
         }
-        _rivalsBody.AddChild(grid);
     }
 
     // ───────────────────────── Guide & game over ─────────────────────────
