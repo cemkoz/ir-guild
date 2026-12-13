@@ -59,6 +59,9 @@ public static class Marriage
                 if (dd.Complement[a, b] != Fixed.Zero) kdot += fi.KnowHow[a] * dd.Complement[a, b] * fj.KnowHow[b];
         }
         Fixed know = DynastyData.F(m.KnowHowComplementarity) * kdot / Fixed.FromInt(dd.IndustryCount);
+        // Occupational networks: merchants marry merchants, manufacturers manufacturers (Davidoff & Hall's within-group share).
+        if (fi.Class == fj.Class && fi.Class is SocialClass.Merchant or SocialClass.Manufacturer or SocialClass.Professions)
+            know += DynastyData.F(m.SameTradeNetwork);
         Fixed religion = Fixed.Zero;
         if (fi.Denomination == fj.Denomination) religion += DynastyData.F(m.SameDenomination);
         bool quakerEra = year < m.QuakerDisownmentEndYear;
@@ -216,7 +219,7 @@ public static class Marriage
         Fixed gap = hi.Sigma - lo.Sigma;
         if (gap > Fixed.Zero && hi.Index != lo.Index)
         {
-            Fixed titled = hi.Title > 0 ? Fixed.One + DynastyData.F(m.PrestigeTitledMultiplier) : Fixed.One;
+            Fixed titled = hi.Title > 0 ? Fixed.One + DynastyData.F(m.WeddingTitledMultiplier) : Fixed.One;
             Fixed loss = DynastyData.F(m.WeddingPrestigeLoss) * gap * titled * hi.Status;
             hi.Status = Fixed.Max(Fixed.Zero, hi.Status - loss);
             lo.Status += DynastyData.F(m.WeddingPrestigeGain) * gap * hi.Status;

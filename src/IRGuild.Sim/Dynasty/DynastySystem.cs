@@ -234,6 +234,30 @@ public static class DynastySystem
         return Math2.MaxLong(0, f.Cash + Credit.Collateral(data, s, f) + fam.LandValue);
     }
 
+    /// <summary>Take land out of the estate, newest parcels first (the last bought is the first sold). Returns farthings removed.</summary>
+    internal static long RemoveLand(FamilyState fam, long farthings)
+    {
+        long left = Math2.MinLong(farthings, fam.LandValue), removed = left;
+        while (left > 0 && fam.Land.Count > 0)
+        {
+            int last = fam.Land.Count - 1;
+            for (int i = 0; i < fam.Land.Count; i++) if (fam.Land[i].YearBought > fam.Land[last].YearBought) last = i;
+            var p = fam.Land[last];
+            if (p.Farthings <= left) { left -= p.Farthings; fam.Land.RemoveAt(last); }
+            else { fam.Land[last] = p with { Farthings = p.Farthings - left }; left = 0; }
+        }
+        return removed;
+    }
+
+    /// <summary>Primary sterility, fixed per woman from the seed (no draw from the demography stream).</summary>
+    internal static bool Sterile(DynastyData dd, ulong seed, Person woman)
+    {
+        decimal share = dd.File.Demography.SterileShare;
+        if (share <= 0) return false;
+        var rng = Rng.ForSubsystem(seed ^ Rng.SplitMix64((ulong)(uint)woman.Id), "dynasty-sterility");
+        return rng.NextUnit() < DynastyData.F(share);
+    }
+
     private static Fixed MortalityAt(DynastyData dd, int age)
     {
         for (int i = 0; i < dd.MortalityToAge.Length; i++) if (age < dd.MortalityToAge[i]) return dd.MortalityRate[i];
@@ -246,7 +270,9 @@ public static class DynastySystem
         var st = s.Dynasty;
         var demo = dd.File.Demography;
         var rng = st.Demography;
-        Fixed birthRate = DynastyData.F(demo.AnnualBirthRate), maleShare = DynastyData.F(demo.MaleBirthShare);
+        Fixed birthRate = DynastyData.F(demo.AnnualBirthRate) * DynastyData.AtYear(demo.FertilityTrend, year, Fixed.One);
+        Fixed maleShare = DynastyData.F(demo.MaleBirthShare);
+        Fixed deathTrend = DynastyData.AtYear(demo.MortalityTrend, year, Fixed.One);
         int n = st.People.Count; // births this year are not processed until next year
         for (int i = 0; i < n; i++)
         {
@@ -255,10 +281,11 @@ public static class DynastySystem
             // Three draws per living person per year, whatever happens.
             Fixed uDeath = rng.NextUnit(), uBirth = rng.NextUnit(), uSex = rng.NextUnit();
             int age = p.Age(year);
-            if (uDeath < MortalityAt(dd, age)) { Die(data, s, p, year); continue; }
+            // Mortality over the year just past, by completed age at its start: a child born last January faces the infant rate.
+            if (uDeath < MortalityAt(dd, age - 1) * deathTrend) { Die(data, s, p, year); continue; }
             if (p.Male || p.Spouse < 0 || age < demo.FertileFromAge || age > demo.FertileToAge) continue;
             var husband = st.People[p.Spouse];
-            if (!husband.Alive || uBirth >= birthRate) continue;
+            if (!husband.Alive || uBirth >= birthRate || Sterile(dd, s.Seed, p)) continue;
             bool male = uSex < maleShare;
             var child = NewPerson(dd, st, p.Family, male, year, (int)((uBirth.Raw ^ uSex.Raw) % (male ? dd.File.Names.Male.Count : dd.File.Names.Female.Count)),
                 husband.Id, p.Id);
@@ -607,6 +634,12 @@ public static class DynastySystem
                 Fixed tenure = Fixed.Ratio(Math2.MinInt(year - parcel.YearBought, sd.LandMaturityYears), Math2.MaxInt(1, sd.LandMaturityYears));
                 h += landPerK * Fixed.Ratio(parcel.Farthings, 960_000) * tenure;
             }
+            // Diminishing returns: past a great estate, more acres add little standing.
+            if (sd.LandStatusFullUpToFarthings > 0)
+            {
+                Fixed cap = landPerK * Fixed.Ratio(sd.LandStatusFullUpToFarthings, 960_000);
+                if (h > cap) h = cap + (h - cap) * DynastyData.F(sd.LandStatusAboveCapShare);
+            }
             if (fam.HouseStarted >= 0 && year - fam.HouseStarted >= sd.CountryHouseBuildYears) h += DynastyData.F(sd.CountryHouseStatusPerYear);
             if (fam.Head >= 0 && st.People[fam.Head].Schooled) h += DynastyData.F(sd.SchooledHeadStatusPerYear);
             if (fam.Magistrate) h += DynastyData.F(sd.MagistrateStatusPerYear);
@@ -624,6 +657,13 @@ public static class DynastySystem
         Denomination.Jewish => year >= 1858,
         _ => year >= dd.File.Status.DissenterOfficeYear,
     };
+
+    private static bool ClassOpen(TitleDef def, SocialClass cls, int year)
+    {
+        foreach (var c in def.ClassFromYear)
+            if (DynastyData.ParseClass(c.Class) == cls && year < c.Year) return false;
+        return true;
+    }
 
     private static void Offices(GameData data, WorldState s, int year)
     {
@@ -645,15 +685,18 @@ public static class DynastySystem
         for (int t = 0; t < sd.Titles.Count; t++)
         {
             var def = sd.Titles[t];
-            st.TitleBacklog[t] = Fixed.Min(st.TitleBacklog[t] + DynastyData.F(def.PerDecade) / Fixed.FromInt(10), Fixed.FromInt(3));
+            Fixed supply = DynastyData.AtYear(def.PerDecadeByYear, year, DynastyData.F(def.PerDecade));
+            st.TitleBacklog[t] = Fixed.Min(st.TitleBacklog[t] + supply / Fixed.FromInt(10), Fixed.FromInt(3));
             while (st.TitleBacklog[t] >= Fixed.One)
             {
                 FamilyState? best = null;
                 foreach (var fam in st.Families)
                 {
                     if (fam.Extinct || fam.Title > t || fam.Sigma < DynastyData.F(def.MinSigma)) continue;
-                    if (t > 0 && fam.Title < t && fam.Class != SocialClass.Peer) continue; // a peerage goes to a baronet or a landed family already high
-                    if (fam.LandValue < sd.MagistrateMinLandFarthings) continue;
+                    // A peerage goes to a landed family, or to a business family only once it holds the lesser honour.
+                    if (t > 0 && fam.Title < t && fam.Class is SocialClass.Merchant or SocialClass.Manufacturer or SocialClass.Artisan) continue;
+                    if (fam.LandValue < Math2.MaxLong(sd.MagistrateMinLandFarthings, def.MinLandFarthings)) continue;
+                    if (!ClassOpen(def, fam.Class, year)) continue;
                     if (best is null || fam.Sigma > best.Sigma) best = fam;
                 }
                 if (best is null) break;
@@ -688,15 +731,39 @@ public static class DynastySystem
         var st = s.Dynasty;
         var newMoney = dd.File.BackgroundFamilies.Where(t => t.Class is "merchant" or "manufacturer").ToList();
         if (newMoney.Count == 0) return;
-        int extinct = st.Families.Count(f => f.Extinct && f.Firm < 0 && f.Head != -2);
-        foreach (var f in st.Families) if (f.Extinct && f.Firm < 0 && f.Head != -2) f.Head = -2; // replaced marker
-        for (int i = 0; i < extinct; i++)
+        int n = st.Families.Count;
+        bool any = false;
+        for (int i = 0; i < n; i++)
         {
-            var t = newMoney[(int)st.Spawn.NextUInt((uint)newMoney.Count)];
-            SpawnBackground(dd, st, t, year, null, newMoney: true);
+            var f = st.Families[i];
+            if (!f.Extinct || f.Firm >= 0 || f.Head == -2) continue;
+            f.Head = -2; // replaced marker
+            any = true;
+            // Landed and professional lines pass to an heir-at-law (a cousin takes the name, the estate and any title);
+            // a business line that dies out is replaced by new money.
+            string cls = ClassId(f.Class);
+            var heirs = dd.File.BackgroundFamilies.Where(t => t.Class == cls && t.Class is not ("merchant" or "manufacturer")).ToList();
+            var pool = heirs.Count > 0 ? heirs : newMoney;
+            var t = pool[(int)st.Spawn.NextUInt((uint)pool.Count)];
+            var heir = SpawnBackground(dd, st, t, year, null, newMoney: heirs.Count == 0);
+            if (heirs.Count > 0)
+            {
+                heir.Land.Clear();
+                heir.Land.AddRange(f.Land);
+                f.Land.Clear();
+                heir.Title = f.Title;
+                heir.Status = Fixed.Max(heir.Status, f.Status);
+                heir.Wealth = Math2.MaxLong(heir.Wealth, f.Wealth);
+            }
         }
-        if (extinct > 0) Recompute(data, s);
+        if (any) Recompute(data, s);
     }
+
+    private static string ClassId(SocialClass c) => c switch
+    {
+        SocialClass.Peer => "peer", SocialClass.Gentry => "gentry", SocialClass.Professions => "professions",
+        SocialClass.Merchant => "merchant", SocialClass.Manufacturer => "manufacturer", _ => "artisan",
+    };
 
     // ---------------------------------------------------------------------------------------------------------------
     // Names

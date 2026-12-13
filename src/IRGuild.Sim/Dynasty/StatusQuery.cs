@@ -55,6 +55,52 @@ public static class StatusQuery
         if (DynastySystem.IsPlayer(s, f) && reason.Length > 0) s.Log(firm, $"Standing {(amount >= Fixed.Zero ? "rises" : "falls")}: {reason}");
     }
 
+    /// <summary>Market value of the family's land in farthings (mortgageable collateral). Zero with the dynasty layer off.</summary>
+    public static long LandValue(WorldState s, int firm) => s.Dynasty.OfFirm(firm)?.LandValue ?? 0;
+
+    /// <summary>
+    /// Families joined to this one by a living marriage (wives' birth families, daughters' husbands' families), in family-index
+    /// order: the pool for partner capital and family loans. Count of distinct living families and their combined wealth.
+    /// </summary>
+    public static (int Count, long Wealth) KinLenders(WorldState s, int firm)
+    {
+        var st = s.Dynasty;
+        var fam = st.OfFirm(firm);
+        if (fam is null) return (0, 0);
+        var seen = new bool[st.Families.Count];
+        foreach (var p in st.People)
+        {
+            if (!p.Alive || p.Spouse < 0) continue;
+            var sp = st.People[p.Spouse];
+            if (!sp.Alive) continue;
+            int other = -1;
+            if (p.Family == fam.Index && p.BirthFamily != fam.Index) other = p.BirthFamily;      // a wife who married in
+            else if (p.BirthFamily == fam.Index && p.Family != fam.Index) other = p.Family;      // a daughter who married out
+            if (other >= 0 && other != fam.Index && !st.Families[other].Extinct) seen[other] = true;
+        }
+        int n = 0; long w = 0;
+        for (int i = 0; i < seen.Length; i++) if (seen[i]) { n++; w += st.Families[i].Wealth; }
+        return (n, w);
+    }
+
+    /// <summary>
+    /// A mortgagee takes land: parcels go newest first, and the family loses standing in proportion (status-mechanic.md:
+    /// a forced sale is public). Returns the farthings of land actually taken (at most what the family holds).
+    /// </summary>
+    public static long ForecloseLand(GameData data, WorldState s, int firm, long farthings)
+    {
+        var dd = data.Dynasty;
+        var f = s.Dynasty.OfFirm(firm);
+        if (dd is null || f is null || farthings <= 0) return 0;
+        long taken = DynastySystem.RemoveLand(f, farthings);
+        if (taken <= 0) return 0;
+        Fixed loss = DynastyData.F(dd.File.Status.ForeclosureStatusPerThousandPounds) * Fixed.FromInt(taken / 960) / Fixed.FromInt(1000);
+        f.Status = Fixed.Max(Fixed.Zero, f.Status - loss);
+        DynastySystem.Recompute(data, s);
+        if (DynastySystem.IsPlayer(s, f)) s.Log(firm, $"The mortgagee has foreclosed on {Money.Format(taken)} of the family's land. The county talks of nothing else.");
+        return taken;
+    }
+
     /// <summary>Bankers lend on character: credit line multiplier 1 + slope·(σ − ½), bounded (status-mechanic.md §2).</summary>
     public static Fixed CreditMultiplier(GameData data, WorldState s, int firm)
     {

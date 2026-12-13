@@ -95,3 +95,5 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   Know-how vectors are per mille, indexed like `sim.Data.Dynasty.Industries`.
 - Tick pipeline: step 2 (January) now also runs the dynasty year after the economy's annual step.
 - Other modules read and write status through `IRGuild.Sim.Dynasty.StatusQuery`.
+  Credit contracts (engine) read `Sigma`, `Rank`, `LandValue` (farthings) and `KinLenders` (count and wealth of living
+  in-law families), and call `ForecloseLand` (removes newest parcels first, costs standing) when a mortgage is called in.

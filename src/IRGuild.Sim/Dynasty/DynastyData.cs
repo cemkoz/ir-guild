@@ -39,6 +39,13 @@ public sealed class AgeRate
     public decimal Rate { get; init; }
 }
 
+/// <summary>A value at a year; between points it is interpolated linearly, outside them held flat.</summary>
+public sealed class YearValue
+{
+    public int Year { get; init; }
+    public decimal Value { get; init; }
+}
+
 public sealed class DemographyDef
 {
     public string Calibration { get; init; } = "";
@@ -52,6 +59,12 @@ public sealed class DemographyDef
     public int HeadMinAge { get; init; } = 18;
     /// <summary>Younger sons who neither head, are heir, nor run a works leave the family's books at this age (with wife and children).</summary>
     public int DepartAge { get; init; } = 26;
+    /// <summary>Multiplier on every mortality band by calendar year (the mortality decline). Empty = 1.</summary>
+    public List<YearValue> MortalityTrend { get; init; } = new();
+    /// <summary>Multiplier on the birth rate by calendar year (the fertility transition). Empty = 1.</summary>
+    public List<YearValue> FertilityTrend { get; init; } = new();
+    /// <summary>Share of women who never bear a child (primary sterility; fixed per woman from the seed).</summary>
+    public decimal SterileShare { get; init; }
 }
 
 public sealed class KnowHowDef
@@ -102,6 +115,8 @@ public sealed class MarriageDef
     public decimal StatusComplementarity { get; init; } = 1.0m;     // a
     public decimal StatusForMoney { get; init; } = 0.4m;            // b
     public decimal KnowHowComplementarity { get; init; } = 0.3m;    // c
+    /// <summary>Surplus bonus when both families are of the same business or professional class (occupational endogamy).</summary>
+    public decimal SameTradeNetwork { get; init; }
     public decimal SameDenomination { get; init; } = 0.3m;          // d
     /// <summary>Extra endogamy for Quakers while marrying out meant disownment (to QuakerDisownmentEndYear).</summary>
     public decimal QuakerEndogamy { get; init; } = 1.0m;
@@ -111,6 +126,8 @@ public sealed class MarriageDef
     /// <summary>The prestige cost families internalise when matching below their rank (kappa) and its titled multiplier (nu).</summary>
     public decimal PrestigeCostRank { get; init; } = 0.8m;
     public decimal PrestigeTitledMultiplier { get; init; } = 1.5m;
+    /// <summary>Extra standing a titled family loses at the wedding when it marries down (1 + this, times the base loss).</summary>
+    public decimal WeddingTitledMultiplier { get; init; } = 1.5m;
     public decimal AffectionSd { get; init; } = 0.15m;
     public decimal MarriageCost { get; init; } = 0.3m;
     /// <summary>Maximum rank distance (in sigma) at which two families' children ever meet.</summary>
@@ -135,6 +152,18 @@ public sealed class TitleDef
     public decimal MinSigma { get; init; }
     public decimal StatusPerYear { get; init; }
     public decimal OnAward { get; init; }
+    /// <summary>Supply per decade by calendar year (overrides PerDecade where given).</summary>
+    public List<YearValue> PerDecadeByYear { get; init; } = new();
+    /// <summary>Earliest year a family of this class can receive the honour (e.g. first manufacturing peerage).</summary>
+    public List<ClassFromYear> ClassFromYear { get; init; } = new();
+    /// <summary>Land the family must hold (farthings); 0 = the magistrate's qualification. A peerage wanted an estate to support it.</summary>
+    public long MinLandFarthings { get; init; }
+}
+
+public sealed class ClassFromYear
+{
+    public string Class { get; init; } = "";
+    public int Year { get; init; }
 }
 
 public sealed class StatusDef
@@ -148,6 +177,10 @@ public sealed class StatusDef
     public int LandMaturityYears { get; init; } = 25;
     public decimal LandRentAnnual { get; init; } = 0.03m;
     public decimal LandCollateralShare { get; init; } = 0.3m;
+    public decimal ForeclosureStatusPerThousandPounds { get; init; } = 0.1m;
+    /// <summary>Land counts for status in full up to this value (0 = no cap); beyond it at LandStatusAboveCapShare.</summary>
+    public long LandStatusFullUpToFarthings { get; init; }
+    public decimal LandStatusAboveCapShare { get; init; } = 0.25m;
     public long CountryHouseCostFarthings { get; init; }
     public int CountryHouseBuildYears { get; init; } = 4;
     public decimal CountryHouseStatusPerYear { get; init; } = 0.6m;
@@ -244,6 +277,22 @@ public sealed class DynastyData
     }
 
     public static Fixed F(decimal d) => Fixed.FromDecimal(d);
+
+    /// <summary>Piecewise-linear value of a year series; <paramref name="otherwise"/> when the series is empty.</summary>
+    public static Fixed AtYear(List<YearValue> series, int year, Fixed otherwise)
+    {
+        if (series.Count == 0) return otherwise;
+        if (year <= series[0].Year) return F(series[0].Value);
+        for (int i = 1; i < series.Count; i++)
+        {
+            var a = series[i - 1];
+            var b = series[i];
+            if (year > b.Year) continue;
+            Fixed t = Fixed.FromInt(year - a.Year) / Fixed.FromInt(b.Year - a.Year);
+            return F(a.Value) + (F(b.Value) - F(a.Value)) * t;
+        }
+        return F(series[^1].Value);
+    }
 
     public static readonly JsonSerializerOptions JsonOptions = new()
     {
