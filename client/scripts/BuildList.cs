@@ -5,6 +5,7 @@ using System.Linq;
 using Godot;
 using IRGuild.Sim;
 using IRGuild.Sim.Commands;
+using IRGuild.Client.Widgets;
 
 namespace IRGuild.Client;
 
@@ -179,7 +180,8 @@ public partial class Main
             : o.NotYet ? ("◌ not yet available", Palette.InkFaint)
             : o.Estimate <= 0 ? ("▼ loss-making", Palette.Vermilion)
             : PaybackYears(o.Cost, o.Estimate) <= 5 ? ("● profitable", Palette.Verdigris) : ("◆ marginal", Palette.Gamboge);
-        names.AddChild(Ui.Caps(vt, 10, vc));
+        if (o.Buildable) names.AddChild(new VerdictPill(o.Estimate <= 0 ? Verdict.LossMaking : PaybackYears(o.Cost, o.Estimate) <= 5 ? Verdict.Profitable : Verdict.Marginal));
+        else names.AddChild(Ui.Caps(vt, 10, vc));
         head.AddChild(names);
 
         Control Fig(string label, Control value, float w)
@@ -202,7 +204,8 @@ public partial class Main
             pl.TooltipText = $"Today {(o.Estimate < 0 ? "−" : "+")}{Ui.Money(Math.Abs(o.Estimate))} a month. The range re-prices inputs and output at each of the last 12 months' prices here.";
             pl.MouseFilter = MouseFilterEnum.Pass;
             prof.AddChild(pl);
-            prof.AddChild(new RangeBarMini { Low = o.Low, High = o.High, Now = o.Estimate, CustomMinimumSize = new Vector2(80, 6) });
+            double top = Math.Max(1, Math.Max(Math.Abs(o.Low), Math.Abs(o.High)) * 1.25);
+            prof.AddChild(new RangeBar(Math.Min(0, o.Low * 1.25), top, o.Low, o.High, o.Estimate, 96));
         }
         else prof.AddChild(Ui.Label("–", 16, UiTheme.InkSoft));
         head.AddChild(Fig("Profit / mo", prof, 100));
@@ -259,32 +262,9 @@ public partial class Main
         // 1 What it does: inputs → works → outputs, a week at full staff.
         f.AddChild(SectionRule(1, "What it does"));
         f.AddChild(Ui.Label(Turns(bt, o.Method) + (o.Tech != null ? $", using {o.Tech.Name.ToLowerInvariant()}." : "."), 15, UiTheme.Ink, true));
-        var flowBox = new PanelContainer();
-        var fb = new StyleBoxFlat { BgColor = new Color(Palette.PaperDeep, 0.6f), BorderColor = Palette.PaperEdge };
-        fb.SetBorderWidthAll(1);
-        fb.ContentMarginLeft = fb.ContentMarginRight = 12; fb.ContentMarginTop = fb.ContentMarginBottom = 8;
-        flowBox.AddThemeStyleboxOverride("panel", fb);
-        var flow = new HFlowContainer { Alignment = FlowContainer.AlignmentMode.Center };
-        flow.AddThemeConstantOverride("h_separation", 14);
-        Control Node(Texture2D? tex, string caption)
-        {
-            var c = Ui.Column(2);
-            c.AddChild(new TextureRect { Texture = tex, CustomMinimumSize = new Vector2(38, 34), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
-            var l = Ui.Caps(caption, 10, UiTheme.Ink);
-            l.HorizontalAlignment = HorizontalAlignment.Center;
-            c.AddChild(l);
-            return c;
-        }
-        Control Arrow() { var a = Ui.Label("⟶", 22, UiTheme.InkSoft); a.SizeFlagsVertical = SizeFlags.ShrinkCenter; return a; }
         string Q(IRGuild.Sim.Data.GoodQty q) => $"{Ui.Qty(q.Quantity * batches / weeks)} {d.Goods[q.Good].Unit}";
-        foreach (var q in r.Inputs) flow.AddChild(Node(GoodIcon(d.Goods[q.Good].Id), Q(q)));
-        if (r.Inputs.Length > 0) flow.AddChild(Arrow());
-        flow.AddChild(Node(CityView.Icon(bt.Id), bt.Name));
-        flow.AddChild(Arrow());
-        foreach (var q in r.Outputs) flow.AddChild(Node(GoodIcon(d.Goods[q.Good].Id), Q(q)));
-        flowBox.AddChild(flow);
-        f.AddChild(flowBox);
+        f.AddChild(new FlowDiagram(r.Inputs.Select(q => new FlowToken(d.Goods[q.Good].Id, Q(q))).ToList(), bt.Id, bt.Name,
+            r.Outputs.Select(q => new FlowToken(d.Goods[q.Good].Id, Q(q))).ToList()));
         f.AddChild(Ui.Italic("A week at full staff.", 13));
 
         // 2 Numbers: two columns, value and an italic subline, a rule under each.
@@ -372,21 +352,3 @@ public partial class Main
     }
 }
 
-/// <summary>A small low–high bar under a profit range: track, filled span, a tick at today's figure.</summary>
-public partial class RangeBarMini : Control
-{
-    public long Low, High, Now;
-
-    public override void _Draw()
-    {
-        float w = Size.X, h = Size.Y;
-        DrawRect(new Rect2(0, h / 2 - 1, w, 2), Palette.PaperEdge);
-        long span = Math.Max(1, Math.Max(Math.Abs(Low), Math.Abs(High)) * 5 / 4);
-        // Scale: zero at the left, the larger magnitude at the right (losses clamp to the left edge).
-        float X(long v) => Math.Clamp(v, 0, span) / (float)span * w;
-        float a = X(Low), b = X(High);
-        DrawRect(new Rect2(a, 0, Math.Max(2, b - a), h), High <= 0 ? Palette.Vermilion : Palette.Verdigris);
-        float t = X(Now);
-        DrawRect(new Rect2(t - 1, -2, 2, h + 4), Palette.Ink);
-    }
-}

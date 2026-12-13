@@ -26,7 +26,7 @@ public partial class Main
     private void ShowLedger(string? section = null, string? row = null)
     {
         if (_game is null) return;
-        if (section != null) { _ledgerSection = section; _ledgerRow = row; }
+        if (section != null) { _ledgerSection = section; _ledgerRow = row; if (section == "works") _worksOpen = row; }
         CloseOverlay();
         _inMenu = false;
         var g = _game;

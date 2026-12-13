@@ -747,7 +747,7 @@ public partial class Main : Control
 
         // Market: one row per good (price · vs normal · yours here), buy/sell on the row, detail on click.
         Folio.Header(_cityBody, "market", "Good", "Price", "Vs normal", "Yours here");
-        foreach (var m in c.Markets.Where(m => m.HasMarket))
+        foreach (var m in c.Markets.Where(m => m.HasMarket && g.Known(m.Good)))
         {
             var good = g.Good(m.Good);
             long mine = g.Holding(_city, m.Good);
@@ -1132,7 +1132,7 @@ public partial class Main : Control
         _marketsBody.AddChild(chart);
         _marketsBody.AddChild(Ui.Button("Open the Price-Current (every good, every town)", () => ShowPriceBook(_chartGood)));
         _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town.", 13, UiTheme.InkSoft, true));
-        foreach (var gd in g.Data.Goods)
+        foreach (var gd in g.Data.Goods.Where(g.Known))
         {
             var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket)
                 .Select(c => (c, p: g.Market(c.Id, gd.Id).PriceFarthings)).OrderBy(x => x.p).ToList();

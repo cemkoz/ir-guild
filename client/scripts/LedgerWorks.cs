@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using Godot;
 using IRGuild.Sim;
+using IRGuild.Client.Widgets;
 
 namespace IRGuild.Client;
 
@@ -89,15 +90,7 @@ public partial class Main
         row.AddChild(p);
 
         int util = b.CapacityPerMonth > 0 ? (int)(100 * b.BatchesLastMonth / b.CapacityPerMonth) : 0;
-        var uc = Ui.Column(2);
-        uc.CustomMinimumSize = new Vector2(WUtil, 0);
-        uc.SizeFlagsHorizontal = SizeFlags.Fill;
-        uc.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        var ul = Ui.Label($"{util}%", 16, UiTheme.Ink);
-        ul.HorizontalAlignment = HorizontalAlignment.Right;
-        uc.AddChild(ul);
-        var bar = new UtilBarMini { Fraction = util / 100f, CustomMinimumSize = new Vector2(WUtil, 5), Tint = util >= 75 ? Palette.Verdigris : util >= 50 ? Palette.Ochre : Palette.Vermilion };
-        uc.AddChild(bar);
+        var uc = new UtilBar(util / 100f) { CustomMinimumSize = new Vector2(WUtil, 0) };
         row.AddChild(uc);
 
         var (days, daysTip) = StockDays(b);
@@ -109,11 +102,10 @@ public partial class Main
         sd.MouseFilter = MouseFilterEnum.Pass;
         row.AddChild(sd);
 
-        var (vt, vc) = WorksVerdict(b);
-        var v = Ui.Caps(vt, 10, vc);
-        v.CustomMinimumSize = new Vector2(WVerdict, 0);
-        v.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        var v = new VerdictPill(WorksVerdict(b));
         var vbox = Ui.Pad(v, 0);
+        vbox.CustomMinimumSize = new Vector2(WVerdict, 0);
+        vbox.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         vbox.AddThemeConstantOverride("margin_left", 14);
         row.AddChild(vbox);
         var chev = Ui.Label(open ? "⌄" : "›", 20, UiTheme.InkSoft);
@@ -178,12 +170,12 @@ public partial class Main
         return ((int)Math.Min(999, Held(o.Good) / made), $"Days of output ({d.Goods[o.Good].Name.ToLowerInvariant()}) held unsold in your {g.City(b.City).Name} warehouse");
     }
 
-    private static (string text, Color color) WorksVerdict(BuildingSnapshot b)
+    private static Verdict WorksVerdict(BuildingSnapshot b)
     {
         long sales = b.RecentAccounts is { Count: > 0 } a ? a[^1].Sales : 0;
-        if (b.ProfitLastMonth < 0) return ("▼ loss-making", Palette.Vermilion);
-        if (b.ProfitLastMonth == 0 || (sales > 0 && b.ProfitLastMonth * 10 < sales) || b.ProfitTrend < 0) return ("◆ marginal", Palette.Gamboge);
-        return ("● profitable", Palette.Verdigris);
+        if (b.ProfitLastMonth < 0) return Verdict.LossMaking;
+        if (b.ProfitLastMonth == 0 || (sales > 0 && b.ProfitLastMonth * 10 < sales) || b.ProfitTrend < 0) return Verdict.Marginal;
+        return Verdict.Profitable;
     }
 
     /// <summary>The open row: monthly accounts for the last three months beside the works' facts.</summary>
@@ -377,10 +369,7 @@ public partial class Main
                 top.AddChild(wk);
                 sc.AddChild(top);
             }
-            sc.AddChild(new SourcingBarMini { Own = (float)own, CustomMinimumSize = new Vector2(0, 16) });
-            var legend = Ui.Row(Ui.Label("■", 13, Palette.Madder), Ui.Label($"Own supply {(int)Math.Round(own * 100)}% · {Ui.Qty(used - bought)}", 13, UiTheme.Ink),
-                new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }, Ui.Label("■", 13, Palette.Sea), Ui.Label($"Market {(int)Math.Round((1 - own) * 100)}% · {Ui.Qty(bought)}", 13, UiTheme.Ink));
-            sc.AddChild(legend);
+            sc.AddChild(new SourcingBar((float)own, $"{(int)Math.Round(own * 100)}% · {Ui.Qty(used - bought)}", $"{(int)Math.Round((1 - own) * 100)}% · {Ui.Qty(bought)}"));
             sc.AddChild(Ui.Italic(used == 0 ? "It used no inputs last month."
                 : sel.AutoBuyInputs ? $"Own supply is what your {g.City(sel.City).Name} warehouse already held (from your routes and works); the rest its own buying took from the market."
                 : "Its own buying is off: everything it used came from your warehouse.", 13, UiTheme.InkSoft, true));
@@ -400,27 +389,9 @@ public partial class Main
             sv.HorizontalAlignment = HorizontalAlignment.Right;
             saving.AddChild(sv);
             sc.AddChild(saving);
-            var card = new PanelContainer();
-            card.AddThemeStyleboxOverride("panel", UiTheme.Box(Palette.PaperLight, Palette.Ink, 1, 0, 12, 8));
-            var cg = Ui.Column(3);
-            cg.AddChild(Ui.Row(Ui.Label("Own-supply saving", 15, UiTheme.Ink), Ui.Italic($"{Ui.Money(commission + spread)}", 13)));
-            cg.AddChild(Ui.Label("What you did not pay by using goods already in your warehouse instead of buying them through a broker.", 13, UiTheme.Ink, true));
-            void CL(string k, long v, bool bold = false)
-            {
-                var rr = Ui.Row(Ui.Label(k, 14, UiTheme.Ink));
-                var vv = Ui.Label(Ui.Money(v), bold ? 15 : 14, UiTheme.Ink);
-                vv.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-                vv.HorizontalAlignment = HorizontalAlignment.Right;
-                rr.AddChild(vv);
-                cg.AddChild(rr);
-                cg.AddChild(new HSeparator());
-            }
-            CL("Broker's commission", commission);
-            CL("Buy / sell spread", spread);
-            CL("Total", commission + spread, true);
-            cg.AddChild(Ui.Italic("Carriage on your own routes is in the Routes ledger.", 12, UiTheme.InkSoft, true));
-            card.AddChild(cg);
-            sc.AddChild(card);
+            sc.AddChild(new CostBreakdownCard("Own-supply saving", $"last {months.Count} months {Ui.Money(commission + spread)}",
+                "What you did not pay by using goods already in your warehouse instead of buying them through a broker. Carriage on your own routes is in the Routes ledger.",
+                new[] { ("Broker's commission", Ui.Money(commission)), ("Buy / sell spread", Ui.Money(spread)) }, "Total", Ui.Money(commission + spread)));
         }
         src.AddChild(sc);
         col.AddChild(src);
@@ -467,29 +438,3 @@ public partial class Main
     }
 }
 
-/// <summary>Utilisation bar (mock): a thin track filled to the share of capacity used.</summary>
-public partial class UtilBarMini : Control
-{
-    public float Fraction;
-    public Color Tint = Palette.Verdigris;
-
-    public override void _Draw()
-    {
-        DrawRect(new Rect2(0, 0, Size.X, Size.Y), Palette.PaperEdge);
-        DrawRect(new Rect2(0, 0, Size.X * Math.Clamp(Fraction, 0, 1), Size.Y), Tint);
-    }
-}
-
-/// <summary>Own supply (madder) against market (sea) as one bar.</summary>
-public partial class SourcingBarMini : Control
-{
-    public float Own;
-
-    public override void _Draw()
-    {
-        float w = Size.X * Math.Clamp(Own, 0, 1);
-        DrawRect(new Rect2(0, 0, Size.X, Size.Y), Palette.Sea);
-        DrawRect(new Rect2(0, 0, w, Size.Y), Palette.Madder);
-        DrawRect(new Rect2(0, 0, Size.X, Size.Y), Palette.InkSoft, false, 1);
-    }
-}
