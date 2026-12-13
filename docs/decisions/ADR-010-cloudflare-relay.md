@@ -35,3 +35,17 @@ Cloudflare account. We want "click Host, read out a code, friends type it" with 
 - **Hot-join.** The host keeps a journal of its operation stream (orders and runs of steps). A player joining a running
   game takes back the seat with their name, or an idle one, and replays the journal to the present (`resume`).
   New seats can't be added mid-game (sim firms are fixed at start).
+
+## Amendment 2 (2026-12-13): speech classifier on the relay
+Great Debates (ADR-011 §3b) score speeches from closed-list labels. Free-text speeches need an LLM to produce them, and the
+key must not ship in the game. So the relay labels speeches for the room's host:
+- Guest → host `{"t":"speech","text":…}`; the host broadcasts `said` (everyone sees the text), sends the relay
+  `{"classify":{rid,text,year,act,addressees,frames,cities,goods,acts}}`, and on `{"ev":"labels",rid,labels|error}` submits
+  `DebateSpeechCommand(firm, act, sha256(text), labels)` through the normal sealed/stamped path. Error or 25 s timeout →
+  `SpeechLabels.Empty`. The labels, not the text, enter the deterministic sim, so every copy stays in sync.
+- Only hosts of open rooms can ask (bounded spend); caps: 150 per room, 1500 per UTC day. Text ≤2000 chars; the speech is
+  wrapped as untrusted data; output constrained by a JSON schema whose enums are the request's id lists; ids re-checked
+  on the relay and again by the sim.
+- The room frame carries `classify:true` when the key is set; the host tells guests in `welcome` (protocol v4). Without it,
+  or for LAN/IP hosts, players use the menu speeches.
+- Rebuttals stay menu-only for now.

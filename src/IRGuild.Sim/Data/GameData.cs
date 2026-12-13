@@ -114,7 +114,7 @@ public sealed class GameData
                 throw new GameDataException($"Good '{g.Id}': freightClass must be bulk or merchandise.");
             return new Good(i, g.Id, g.Name, g.Unit, Fixed.FromDecimal(g.WeightKgPerUnit / 1000m), g.BasePriceFarthings, g.HouseholdDemandPer1000PerMonth,
                 Fixed.FromDecimal(g.DemandElasticity))
-            { Bulk = g.FreightClass is null ? g.Category is "raw_material" or "food" : g.FreightClass == "bulk" };
+            { Bulk = g.FreightClass is null ? g.Category is "raw_material" or "food" : g.FreightClass == "bulk", Category = g.Category ?? "" };
         }).ToList();
 
         var trends = goodsSorted.SelectMany((g, gi) => (g.Trends ?? Array.Empty<TrendFile>()).Select(t => (t, gi)))
@@ -318,6 +318,8 @@ public sealed record Good(int Index, string Id, string Name, string Unit, Fixed 
 {
     /// <summary>Bulk goods (coal, grain, raw materials) travel at the cheaper bulk freight rate (ADR-007).</summary>
     public bool Bulk { get; init; }
+    /// <summary>food, raw_material, intermediate or consumer (goods.json); clients group by it.</summary>
+    public string Category { get; init; } = "";
 }
 public readonly record struct GoodQty(int Good, long Quantity);
 /// <summary>

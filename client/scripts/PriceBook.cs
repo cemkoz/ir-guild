@@ -1,0 +1,198 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Godot;
+
+namespace IRGuild.Client;
+
+/// <summary>
+/// The Price-Current book (_mock_ledger_screen): a two-page spread over the map. Left, every good × every
+/// home town, shaded by distance from the national mean; right, the selected good's history by town.
+/// </summary>
+public partial class Main
+{
+    private string _bookGood = "wheat";
+    private string _bookFilter = "all";
+
+    private static readonly Color CheapDeep = new("4f8a7b"), CheapLight = new("a9c7b4"), DearLight = new("e6b9a3"), DearDeep = new("bf4a33");
+
+    private void ShowPriceBook(string? good = null)
+    {
+        if (_game is null) return;
+        if (good != null) _bookGood = good;
+        if (!_game.Data.Goods.Any(x => x.Id == _bookGood)) _bookGood = _game.Data.Goods[0].Id;
+        CloseOverlay();
+        _inMenu = false;
+        var g = _game;
+
+        var dim = new ColorRect { Color = new Color("6b4a2e"), MouseFilter = MouseFilterEnum.Stop };
+        dim.SetAnchorsPreset(LayoutPreset.FullRect);
+        dim.OffsetTop = TopBarHeight;
+        var frame = new PanelContainer();
+        frame.AddThemeStyleboxOverride("panel", UiTheme.Box(new Color("3b3430"), new Color("2b2420"), 2, 2, 10, 10));
+        frame.SetAnchorsPreset(LayoutPreset.FullRect);
+        frame.OffsetLeft = 28; frame.OffsetRight = -28; frame.OffsetTop = 22; frame.OffsetBottom = -22;
+        dim.AddChild(frame);
+        var spread = new HBoxContainer();
+        spread.AddThemeConstantOverride("separation", 6);
+        frame.AddChild(spread);
+
+        // ── Left page: the grid.
+        var left = Page();
+        left.page.SizeFlagsStretchRatio = 1.4f;
+        spread.AddChild(left.page);
+        var head = Ui.Row();
+        var titles = Ui.Column(0);
+        titles.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        titles.AddChild(Ui.Label("Price-Current", 34, UiTheme.Ink));
+        titles.AddChild(Ui.Label($"Prices at market, {g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}, in pounds", 15, UiTheme.InkSoft));
+        head.AddChild(titles);
+        var back = Ui.Button("← Back to map", CloseOverlay, "Esc");
+        back.SizeFlagsVertical = SizeFlags.ShrinkBegin;
+        head.AddChild(back);
+        left.body.AddChild(head);
+
+        var filters = Ui.Row();
+        foreach (var (id, label) in new[] { ("all", "All goods"), ("food", "Food"), ("raw_material", "Raw materials"), ("intermediate", "Intermediate"), ("consumer", "Consumer") })
+        {
+            var b = Ui.Button(label, () => { _bookFilter = id; ShowPriceBook(); });
+            b.ToggleMode = true;
+            b.SetPressedNoSignal(_bookFilter == id);
+            filters.AddChild(b);
+        }
+        left.body.AddChild(filters);
+
+        var towns = g.Snap.Cities.Where(c => !g.City(c.Id).Abroad).ToList();
+        var grid = new GridContainer { Columns = towns.Count + 1 };
+        grid.AddThemeConstantOverride("h_separation", 2);
+        grid.AddThemeConstantOverride("v_separation", 2);
+        grid.AddChild(Ui.Label("GOOD", 12, UiTheme.InkSoft));
+        foreach (var t in towns)
+        {
+            var l = Ui.Label(Short(t.Name).ToUpperInvariant(), 12, UiTheme.InkSoft);
+            l.HorizontalAlignment = HorizontalAlignment.Right;
+            l.CustomMinimumSize = new Vector2(80, 0);
+            grid.AddChild(l);
+        }
+        foreach (var gd in g.Data.Goods.Where(x => _bookFilter == "all" || x.Category == _bookFilter))
+        {
+            var quotes = towns.Select(t => g.Market(t.Id, gd.Id)).ToList();
+            var live = quotes.Where(q => q.HasMarket).Select(q => (double)q.PriceFarthings).ToList();
+            double mean = live.Count == 0 ? 1 : live.Average();
+            string gid = gd.Id;
+            var name = Ui.Row(GoodIconRect(gid, 28));
+            var nm = Ui.Column(0);
+            var nml = Ui.Label(gd.Name, 16, UiTheme.Ink, true);
+            nml.CustomMinimumSize = new Vector2(130, 0);
+            nm.AddChild(nml);
+            nm.AddChild(Ui.Label("per " + gd.Unit, 12, UiTheme.InkSoft));
+            nm.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            name.AddChild(nm);
+            grid.AddChild(Cell(name, gid == _bookGood ? new Color("fbf6e8") : new Color("f3ead5"), () => { _bookGood = gid; ShowPriceBook(); }, 180));
+            for (int i = 0; i < towns.Count; i++)
+            {
+                var q = quotes[i];
+                if (!q.HasMarket) { grid.AddChild(Cell(Ui.Label("–", 15, UiTheme.InkSoft), new Color("f3ead5"), null, 80, right: true)); continue; }
+                double rel = q.PriceFarthings / mean;
+                var (bg, ink) = rel <= 0.85 ? (CheapDeep, new Color("fbf6e8")) : rel <= 0.95 ? (CheapLight, UiTheme.Ink)
+                    : rel < 1.05 ? (new Color("f3ead5"), UiTheme.Ink) : rel < 1.15 ? (DearLight, UiTheme.Ink) : (DearDeep, new Color("fbf6e8"));
+                var v = Ui.Label(Ui.Money(q.PriceFarthings), 16, ink);
+                v.HorizontalAlignment = HorizontalAlignment.Right;
+                var c = Cell(v, bg, () => { _bookGood = gid; ShowPriceBook(); }, 80, right: true);
+                c.TooltipText = $"{gd.Name} in {towns[i].Name}: {Ui.Money(q.PriceFarthings)} per {gd.Unit}, {(rel - 1) * 100:+0;-0}% vs the national mean";
+                grid.AddChild(c);
+            }
+        }
+        left.body.AddChild(Ui.Scroll(grid));
+        var key = Ui.Row();
+        foreach (var (col, lbl) in new[] { (CheapDeep, "CHEAP"), (CheapLight, ""), (new Color("f3ead5"), "MEAN"), (DearLight, ""), (DearDeep, "DEAR") })
+        {
+            key.AddChild(new ColorRect { Color = col, CustomMinimumSize = new Vector2(26, 12) });
+            if (lbl != "") key.AddChild(Ui.Label(lbl, 11, UiTheme.InkSoft));
+        }
+        key.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        key.AddChild(Ui.Label("Shading: distance from the national mean", 13, UiTheme.InkSoft));
+        left.body.AddChild(key);
+
+        // ── Right page: the selected good.
+        var right = Page();
+        spread.AddChild(right.page);
+        var sel = g.Good(_bookGood);
+        right.body.AddChild(Ui.Label("SELECTED", 12, UiTheme.InkSoft));
+        var st = Ui.Row(GoodIconRect(sel.Id, 40), Ui.Label(sel.Name, 32, UiTheme.Ink), Ui.Label("per " + sel.Unit, 17, UiTheme.InkSoft));
+        right.body.AddChild(st);
+        var here = g.Market(_city, sel.Id);
+        var homeLive = towns.Select(t => g.Market(t.Id, sel.Id)).Where(m => m.HasMarket).Select(m => (double)m.PriceFarthings).ToList();
+        double nmean = homeLive.Count == 0 ? 0 : homeLive.Average();
+        var figs = Ui.Row();
+        figs.AddThemeConstantOverride("separation", 36);
+        figs.AddChild(Fig(g.City(_city).Name.ToUpperInvariant(), here.HasMarket ? Ui.Money(here.PriceFarthings) : "–", UiTheme.Ink));
+        figs.AddChild(Fig("NATIONAL MEAN", nmean > 0 ? Ui.Money((long)Math.Round(nmean)) : "–", UiTheme.Ink));
+        if (here.HasMarket && nmean > 0)
+        {
+            double d = (here.PriceFarthings / nmean - 1) * 100;
+            figs.AddChild(Fig("VS MEAN", d.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "%", d > 0 ? UiTheme.Bad : UiTheme.Good));
+        }
+        right.body.AddChild(figs);
+        var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 300),
+            Title = sel.Name + " by town, last ten years", Format = Ui.Money, Window = 120, FromZero = false };
+        int ci = 0;
+        foreach (var c in g.Snap.Cities)
+        {
+            if (!g.Market(c.Id, sel.Id).HasMarket || g.City(c.Id).Abroad) { ci++; continue; }
+            if (g.PriceHistory.TryGetValue(c.Id + "/" + sel.Id, out var hist))
+                chart.Series.Add((c.Name, UiTheme.CityPalette[ci % UiTheme.CityPalette.Length], hist));
+            ci++;
+        }
+        right.body.AddChild(chart);
+        var acts = Ui.Row(
+            Ui.Button("Plan a shipment", () => { CloseOverlay(); ShowCardTabs(); _tabs.CurrentTab = 1; OpenRouteDialog(); }, "Open the route planner"),
+            Ui.Button("In the Compendium", () => Compendium.Open(this, "goods:" + sel.Id), "The good's history and uses"));
+        right.body.AddChild(acts);
+
+        AddChild(dim);
+        _overlay = dim;
+
+        static (PanelContainer page, VBoxContainer body) Page()
+        {
+            var p = new PanelContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+            p.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Rule, 1, 0, 34, 26));
+            var b = Ui.Column(14);
+            p.AddChild(b);
+            return (p, b);
+        }
+
+        static Control Fig(string label, string value, Color color)
+        {
+            var c = Ui.Column(0);
+            c.AddChild(Ui.Label(label, 12, UiTheme.InkSoft));
+            c.AddChild(Ui.Label(value, 28, color));
+            return c;
+        }
+    }
+
+    private static string Short(string town) => town.Replace(" upon Tyne", "");
+
+    private Control GoodIconRect(string good, int px) => new TextureRect
+    {
+        Texture = GoodIcon(good), CustomMinimumSize = new Vector2(px, px),
+        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+        SizeFlagsVertical = SizeFlags.ShrinkCenter,
+    };
+
+    private static PanelContainer Cell(Control content, Color bg, Action? onClick, float minWidth, bool right = false)
+    {
+        var p = new PanelContainer { CustomMinimumSize = new Vector2(minWidth, 44), MouseFilter = MouseFilterEnum.Stop };
+        p.AddThemeStyleboxOverride("panel", UiTheme.Box(bg, bg, 0, 0, 6, 3));
+        if (right) content.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        content.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        p.AddChild(content);
+        if (onClick != null)
+        {
+            p.MouseDefaultCursorShape = CursorShape.PointingHand;
+            p.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) onClick(); };
+        }
+        return p;
+    }
+}

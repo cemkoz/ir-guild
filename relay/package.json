@@ -2,6 +2,6 @@
   "name": "irguild-relay",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "test": "node test/smoke.mjs" },
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "test": "node --test test/classify.test.mjs" },
   "devDependencies": { "wrangler": "^4" }
 }

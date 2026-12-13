@@ -1,0 +1,63 @@
+id: uk_supply_shift_evidence
+title: Evidence on technology-driven supply shifts (units in breakdown name)
+unit_source: mixed (see breakdown)
+unit_normalised: mixed (see breakdown)
+geography: United Kingdom
+breakdown:
+- bessemer_vs_crucible_steel_price_ratio
+- cotton_yarn_no100_price_shillings_per_lb
+- hot_blast_coal_saving_share
+observations:
+- year: 1786
+  breakdown: cotton_yarn_no100_price_shillings_per_lb
+  value: 38.0
+  value_normalised: 38.0
+  type: observed
+  confidence: medium
+  source: Baines, History of the Cotton Manufacture (1835)
+  low: 34.2
+  high: 41.8
+  band_basis: judgement
+  notes: fine yarn; the canonical supply-shift example | Claude Research T6/T4 takeover (2026-12-13), after Gemini
+    usage ran out. Literature recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against
+    Mitchell tables before hard calibration.
+- year: 1832
+  breakdown: cotton_yarn_no100_price_shillings_per_lb
+  value: 3.0
+  value_normalised: 3.0
+  type: observed
+  confidence: medium
+  source: Baines (1835)
+  low: 2.55
+  high: 3.45
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1856
+  breakdown: bessemer_vs_crucible_steel_price_ratio
+  value: 0.15
+  value_normalised: 0.15
+  type: estimate
+  confidence: low
+  source: Burn (1940); Gemini T3a bessemer_converter notes (~£50 to ~£7/ton by 1875)
+  low: 0.105
+  high: 0.195
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1830
+  breakdown: hot_blast_coal_saving_share
+  value: 0.6
+  value_normalised: 0.6
+  type: estimate
+  confidence: medium
+  source: Gemini T3a hot_blast_furnace (Clyde series)
+  low: 0.51
+  high: 0.69
+  band_basis: judgement
+  notes: coal per ton pig fell ~60% | Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before
+    hard calibration.
+notes: T6 item 2. Links to data/history/technologies.yaml ids. Claude Research T6/T4 takeover (2026-12-13), after
+  Gemini usage ran out. Literature recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify
+  against Mitchell tables before hard calibration.

@@ -1,0 +1,446 @@
+id: uk_output_benchmarks_1770_1913
+title: UK output and consumption benchmarks for core goods (units in breakdown name)
+unit_source: mixed (see breakdown)
+unit_normalised: mixed (see breakdown)
+geography: United Kingdom
+breakdown:
+- coal_output_million_long_tons
+- pig_iron_output_million_long_tons
+- raw_cotton_consumption_million_lb
+- steel_output_million_long_tons
+observations:
+- year: 1775
+  breakdown: coal_output_million_long_tons
+  value: 8.8
+  value_normalised: 8.8
+  type: observed
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984)
+  low: 7.04
+  high: 10.56
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1800
+  breakdown: coal_output_million_long_tons
+  value: 15.0
+  value_normalised: 15.0
+  type: observed
+  confidence: medium
+  source: Flinn (1984)
+  low: 12.75
+  high: 17.25
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1830
+  breakdown: coal_output_million_long_tons
+  value: 30.0
+  value_normalised: 30.0
+  type: observed
+  confidence: medium
+  source: Flinn (1984); Church (1986)
+  low: 25.5
+  high: 34.5
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1850
+  breakdown: coal_output_million_long_tons
+  value: 50.0
+  value_normalised: 50.0
+  type: observed
+  confidence: medium
+  source: Church (1986)
+  low: 45.0
+  high: 55.0
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1870
+  breakdown: coal_output_million_long_tons
+  value: 110.4
+  value_normalised: 110.4
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 104.88
+  high: 115.92
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1890
+  breakdown: coal_output_million_long_tons
+  value: 181.6
+  value_normalised: 181.6
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 176.152
+  high: 187.048
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1900
+  breakdown: coal_output_million_long_tons
+  value: 225.2
+  value_normalised: 225.2
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 218.444
+  high: 231.956
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: coal_output_million_long_tons
+  value: 287.4
+  value_normalised: 287.4
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 281.652
+  high: 293.148
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1788
+  breakdown: pig_iron_output_million_long_tons
+  value: 0.068
+  value_normalised: 0.068
+  type: observed
+  confidence: medium
+  source: Scrivenor (1854)
+  low: 0.061
+  high: 0.075
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1806
+  breakdown: pig_iron_output_million_long_tons
+  value: 0.25
+  value_normalised: 0.25
+  type: observed
+  confidence: medium
+  source: Hyde (1977)
+  low: 0.225
+  high: 0.275
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1830
+  breakdown: pig_iron_output_million_long_tons
+  value: 0.68
+  value_normalised: 0.68
+  type: observed
+  confidence: medium
+  source: Mitchell, British Historical Statistics (1988)
+  low: 0.626
+  high: 0.734
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1840
+  breakdown: pig_iron_output_million_long_tons
+  value: 1.4
+  value_normalised: 1.4
+  type: observed
+  confidence: medium
+  source: Mitchell, British Historical Statistics (1988)
+  low: 1.288
+  high: 1.512
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1850
+  breakdown: pig_iron_output_million_long_tons
+  value: 2.25
+  value_normalised: 2.25
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 2.137
+  high: 2.363
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1870
+  breakdown: pig_iron_output_million_long_tons
+  value: 5.96
+  value_normalised: 5.96
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 5.781
+  high: 6.139
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1880
+  breakdown: pig_iron_output_million_long_tons
+  value: 7.75
+  value_normalised: 7.75
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 7.518
+  high: 7.982
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1900
+  breakdown: pig_iron_output_million_long_tons
+  value: 8.96
+  value_normalised: 8.96
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 8.691
+  high: 9.229
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: pig_iron_output_million_long_tons
+  value: 10.26
+  value_normalised: 10.26
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 9.952
+  high: 10.568
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1870
+  breakdown: steel_output_million_long_tons
+  value: 0.24
+  value_normalised: 0.24
+  type: observed
+  confidence: medium
+  source: Burn (1940); Mitchell
+  low: 0.192
+  high: 0.288
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1880
+  breakdown: steel_output_million_long_tons
+  value: 1.3
+  value_normalised: 1.3
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 1.235
+  high: 1.365
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1890
+  breakdown: steel_output_million_long_tons
+  value: 3.58
+  value_normalised: 3.58
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 3.473
+  high: 3.687
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1900
+  breakdown: steel_output_million_long_tons
+  value: 4.9
+  value_normalised: 4.9
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 4.753
+  high: 5.047
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: steel_output_million_long_tons
+  value: 7.66
+  value_normalised: 7.66
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 7.43
+  high: 7.89
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1770
+  breakdown: raw_cotton_consumption_million_lb
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: medium
+  source: Mitchell, British Historical Statistics (1988) (retained imports)
+  low: 3.0
+  high: 5.0
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1780
+  breakdown: raw_cotton_consumption_million_lb
+  value: 6.6
+  value_normalised: 6.6
+  type: observed
+  confidence: medium
+  source: Mitchell, British Historical Statistics (1988)
+  low: 5.28
+  high: 7.92
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1790
+  breakdown: raw_cotton_consumption_million_lb
+  value: 31.0
+  value_normalised: 31.0
+  type: observed
+  confidence: medium
+  source: Mitchell, British Historical Statistics (1988)
+  low: 27.9
+  high: 34.1
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1800
+  breakdown: raw_cotton_consumption_million_lb
+  value: 52.0
+  value_normalised: 52.0
+  type: observed
+  confidence: medium
+  source: Mitchell, British Historical Statistics (1988)
+  low: 46.8
+  high: 57.2
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1810
+  breakdown: raw_cotton_consumption_million_lb
+  value: 124.0
+  value_normalised: 124.0
+  type: observed
+  confidence: medium
+  source: Mitchell, British Historical Statistics (1988)
+  low: 111.6
+  high: 136.4
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1820
+  breakdown: raw_cotton_consumption_million_lb
+  value: 120.0
+  value_normalised: 120.0
+  type: observed
+  confidence: medium
+  source: Mitchell, British Historical Statistics (1988)
+  low: 108.0
+  high: 132.0
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1830
+  breakdown: raw_cotton_consumption_million_lb
+  value: 248.0
+  value_normalised: 248.0
+  type: observed
+  confidence: medium
+  source: Mitchell, British Historical Statistics (1988)
+  low: 228.16
+  high: 267.84
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1840
+  breakdown: raw_cotton_consumption_million_lb
+  value: 459.0
+  value_normalised: 459.0
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 436.05
+  high: 481.95
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1850
+  breakdown: raw_cotton_consumption_million_lb
+  value: 588.0
+  value_normalised: 588.0
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 558.6
+  high: 617.4
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1860
+  breakdown: raw_cotton_consumption_million_lb
+  value: 1084.0
+  value_normalised: 1084.0
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 1029.8
+  high: 1138.2
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1870
+  breakdown: raw_cotton_consumption_million_lb
+  value: 1075.0
+  value_normalised: 1075.0
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 1021.25
+  high: 1128.75
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1880
+  breakdown: raw_cotton_consumption_million_lb
+  value: 1373.0
+  value_normalised: 1373.0
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 1304.35
+  high: 1441.65
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1900
+  breakdown: raw_cotton_consumption_million_lb
+  value: 1737.0
+  value_normalised: 1737.0
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 1650.15
+  high: 1823.85
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: raw_cotton_consumption_million_lb
+  value: 2178.0
+  value_normalised: 2178.0
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 2069.1
+  high: 2286.9
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+notes: T6 item 1. Hands-off runs should reproduce these trend paths (log-linear segments). Claude Research T6/T4
+  takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard benchmarks (Mitchell, Deane &
+  Cole, Church, Flinn); verify against Mitchell tables before hard calibration.

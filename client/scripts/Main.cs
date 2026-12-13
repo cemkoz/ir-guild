@@ -30,6 +30,8 @@ public partial class Main : Control
     private TabContainer _tabs = null!;
     private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!, _familyBody = null!;
     private int _councilYear;
+    private ParliamentPanel _parliament = null!;
+    private DebateOverlay _debate = null!;
     private RichTextLabel _log = null!;
     private PanelContainer _card = null!, _dispatches = null!;
     private VBoxContainer _buildCard = null!;
@@ -79,9 +81,10 @@ public partial class Main : Control
             if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
             if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3
-            if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "family", "guide" }.ToList().IndexOf(tab);
+            if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "family", "guide" }.ToList().IndexOf(tab);
             if (_args.ContainsKey("open")) Refresh();
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
+            if (_args.TryGetValue("pricebook", out var pb)) ShowPriceBook(pb);
         }
         else
         {
@@ -117,7 +120,7 @@ public partial class Main : Control
             CheckDropped();
             if (_game.IsGuest) { if (_speed != _game.Net.Speed) SetSpeed(_game.Net.Speed); return; }
         }
-        if (_game is null || _game.GameOver || _speed == 0) return;
+        if (_game is null || _game.GameOver || _speed == 0 || _game.Sim.DebateOpen) return; // a Great Debate pauses the game
         _acc += delta * Speeds[_speed];
         while (_acc >= 1)
         {
@@ -235,12 +238,18 @@ public partial class Main : Control
         _firmBody = AddTab("Your firm", BuildFirmHeader());
         _marketsBody = AddTab("Markets", BuildMarketsHeader());
         _rivalsBody = AddTab("Rivals", null);
+        _parliament = new ParliamentPanel();
+        AddTab("Parliament", null).AddChild(_parliament);
+        _parliament.Bind(_game, Refresh);
         _familyBody = AddTab("Family", null);
         var guide = AddTab("How to play", null);
         BuildGuide(guide);
 
         _routeDialog = new RouteDialog(_game, cmd => { _game.Do(cmd); CloseRouteDialog(); });
         _routeDialog.Cancelled += CloseRouteDialog;
+        _debate = new DebateOverlay();
+        _debate.Closed += () => Refresh();
+        AddChild(_debate);
         _ready = true;
         Refresh();
     }
@@ -407,8 +416,8 @@ public partial class Main : Control
         bar.OffsetTop = -StripHeight;
         var row = Ui.Row();
         row.AddThemeConstantOverride("separation", 16);
-        var title = Ui.Label("PRICE-CURRENT", 15, UiTheme.Ink);
-        title.TooltipText = "The house's running account";
+        var title = Ui.Button("PRICE-CURRENT", () => ShowPriceBook(), "Open the Price-Current: every good in every town");
+        title.Flat = true;
         row.AddChild(title);
         row.AddChild(new VSeparator());
         row.AddChild(Ui.Label("NET WORTH, 2 YEARS", 11, UiTheme.InkSoft));
@@ -604,10 +613,11 @@ public partial class Main : Control
         {
             _councilYear = g.Snap.Year;
             if (g.Net is null) _speed = 0;
-            _tabs.CurrentTab = 4;
+            _tabs.CurrentTab = 5;
             fromTick = false;
         }
         SetSpeed(_speed);
+        _debate?.Sync(g);
         _map.QueueRedraw();
         _cityView.QueueRedraw();
         if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
@@ -617,7 +627,8 @@ public partial class Main : Control
             case 1: RefreshFirm(); break;
             case 2: RefreshMarkets(); break;
             case 3: RefreshRivals(); break;
-            case 4: FamilyCouncil.Build(_familyBody, g, Refresh); break;
+            case 4: _parliament.Refresh(); break;
+            case 5: FamilyCouncil.Build(_familyBody, g, Refresh); break;
         }
         RefreshLog();
         _map.QueueRedraw();
@@ -954,6 +965,7 @@ public partial class Main : Control
             chart.Series.Add((c.Name, UiTheme.CityPalette[ci++ % UiTheme.CityPalette.Length], g.PriceHistory[c.Id + "/" + _chartGood]));
         }
         _marketsBody.AddChild(chart);
+        _marketsBody.AddChild(Ui.Button("Open the Price-Current (every good, every town)", () => ShowPriceBook(_chartGood)));
         _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town.", 13, UiTheme.InkSoft, true));
         foreach (var gd in g.Data.Goods)
         {

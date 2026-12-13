@@ -567,3 +567,75 @@
     sources:
     - Rubinstein (1993)
     - Thompson (2001)
+- id: growth_rate_industrial_revolution
+  question: How fast did the British economy grow during the Industrial Revolution?
+  positions:
+  - view: 'Fast take-off: national output growth accelerated sharply after 1780 (about 2% a year in industry and
+      more).'
+    proponents:
+    - Deane & Cole, British Economic Growth 1688-1959 (1962/1967)
+    - Rostow
+    sources:
+    - Deane & Cole (1967)
+  - view: 'Slow growth: aggregate growth was ~1.3-2% a year with rapid change confined to a few sectors (cotton,
+      iron); TFP growth was modest.'
+    proponents:
+    - Crafts, British Economic Growth during the Industrial Revolution (1985)
+    - Crafts & Harley, EcHR 1992
+    - Broadberry et al., British Economic Growth 1270-1870 (2015)
+    sources:
+    - Crafts & Harley (1992)
+- id: living_standards_debate
+  question: Did working-class living standards rise during the Industrial Revolution (to c.1850)?
+  positions:
+  - view: 'Optimists: real wages rose substantially, especially after 1820.'
+    proponents:
+    - Lindert & Williamson, EcHR 1983
+    sources:
+    - Lindert & Williamson (1983)
+  - view: 'Pessimists: real wages stagnated until the 1840s (Engels'' pause), while heights, urban mortality and
+      child labour worsened.'
+    proponents:
+    - Feinstein, JEH 1998
+    - Allen, EEH 2009
+    - Humphries, Childhood and Child Labour (2010)
+    - Komlos on heights
+    sources:
+    - Feinstein (1998)
+    - Allen (2009)
+- id: british_climacteric
+  question: Did British entrepreneurs fail after 1870?
+  positions:
+  - view: 'Yes: slow adoption of new technologies (ring spinning, basic steel, electricity, chemicals) and institutional
+      rigidities caused relative decline.'
+    proponents:
+    - Landes, The Unbound Prometheus (1969)
+    - Elbaum & Lazonick, The Decline of the British Economy (1986)
+    sources:
+    - Landes (1969)
+  - view: 'No: British firms chose rationally given factor prices and markets; relative decline was catch-up by
+      others.'
+    proponents:
+    - McCloskey, "Did Victorian Britain fail?", EcHR 1970
+    - Sandberg, Lancashire in Decline (1974)
+    - 'Leunig, "A British industrial success: productivity in the Lancashire and New England cotton spinning industries",
+      EEH 2003'
+    sources:
+    - McCloskey (1970)
+    - Sandberg (1974)
+- id: capital_exports
+  question: Did Britain's capital exports (to ~1913) starve domestic industry?
+  positions:
+  - view: 'Yes: the London capital market was biased toward overseas and government securities, at the expense of
+      domestic industry.'
+    proponents:
+    - Kennedy, Industrial Structure, Capital Markets and the Origins of British Economic Decline (1987)
+    sources:
+    - Kennedy (1987)
+  - view: 'No: overseas investment earned higher risk-adjusted returns and responded to opportunities; domestic
+      industry relied on retained earnings.'
+    proponents:
+    - Edelstein, Overseas Investment in the Age of High Imperialism (1982)
+    - Davis & Huttenback (1986) on empire returns
+    sources:
+    - Edelstein (1982)
