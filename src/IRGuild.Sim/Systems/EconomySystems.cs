@@ -117,7 +117,7 @@ internal static class EconomySystems
                 for (int k = 0; k < r.Inputs.Length; k++)
                     perBatch[k] = type >= 0 ? Tech.Technology.InputPerBatch(data, s, type, c, k) : Fixed.FromInt(r.Inputs[k].Quantity);
                 // Background producers (putting-out system) are less efficient than a firm's manufactory.
-                long margin = -(data.Economy.BackgroundCostMultiplier * costFactor).MulRound(r.ConversionCostFarthings);
+                long margin = -(data.Economy.BackgroundCostMultiplier * costFactor * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
                 foreach (var o in r.Outputs) margin += o.Quantity * s.PriceFarthings[s.Ix(c, o.Good)];
                 for (int k = 0; k < r.Inputs.Length; k++) margin -= perBatch[k].MulRound(s.PriceFarthings[s.Ix(c, r.Inputs[k].Good)]);
                 if (margin <= 0) continue;

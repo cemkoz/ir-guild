@@ -139,7 +139,7 @@ public static class Technology
             foreach (var o in data.Recipes[x.Recipe].Outputs) value += o.Quantity * NationalPrice(data, s, o.Good);
             long inputs = 0;
             foreach (var i in data.Recipes[x.Recipe].Inputs) inputs += i.Quantity * NationalPrice(data, s, i.Good);
-            return batches * (value - inputs - ConversionPerBatch(data, s, x)) - x.WagesPerLevel * b.Level;
+            return batches * (value - inputs - ConversionPerBatch(data, s, x)) - Systems.WageSystem.Monthly(data, s, b.City, x.WagesPerLevel) * b.Level;
         }
         return (Monthly(m) - Monthly(cur), RetrofitCost(data, b, m));
     }
