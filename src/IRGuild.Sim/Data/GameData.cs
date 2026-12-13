@@ -297,6 +297,7 @@ public sealed class GameData
             InsuranceLoading = Fixed.FromDecimal(economy.InsuranceLoading),
             FamilySpanOfControl = economy.FamilySpanOfControl,
             ManagerSalaryPerMonthFarthings = economy.ManagerSalaryPerMonthFarthings,
+            AgencyFeeFarthings = economy.AgencyFeeFarthings, AgencyUpkeepPerMonthFarthings = economy.AgencyUpkeepPerMonthFarthings,
             AgencyLossPerSpan = Fixed.FromDecimal(economy.AgencyLossPerSpan),
             AgencyLossCap = Fixed.FromDecimal(economy.AgencyLossCap),
             AgencyLossExponent = economy.AgencyLossExponent,
@@ -568,6 +569,10 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     public int FamilySpanOfControl { get; init; }
     /// <summary>Salary of a hired manager (works) or agent (route), per establishment beyond the span.</summary>
     public long ManagerSalaryPerMonthFarthings { get; init; }
+    /// <summary>Opening an overseas agency (ADR-024): the agent's engagement, passage and first commission.</summary>
+    public long AgencyFeeFarthings { get; init; }
+    /// <summary>An agency's standing cost per month (clerk, correspondence, retainer).</summary>
+    public long AgencyUpkeepPerMonthFarthings { get; init; }
     /// <summary>Output lost at hired-managed establishments per span's worth of them (shirking, pilferage, slow decisions).</summary>
     public Fixed AgencyLossPerSpan { get; init; } = Fixed.Zero;
     public Fixed AgencyLossCap { get; init; } = Fixed.Zero;

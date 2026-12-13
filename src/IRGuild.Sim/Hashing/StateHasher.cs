@@ -53,6 +53,7 @@ public static class StateHasher
             W(f.LastMonth.Sales); W(f.LastMonth.Purchases); W(f.LastMonth.Wages); W(f.LastMonth.ProductionCosts);
             W(f.LastMonth.Carriage); W(f.LastMonth.Investment); W(f.CreditLimit); W(f.InterestThisMonth); W(f.LastMonth.Interest); W(f.InsuranceThisMonth); W(f.LastMonth.Insurance); W(f.FamilyThisMonth); W(f.LastMonth.Family);
             foreach (var x in f.Inventory) W(x);
+            foreach (var a in f.Agencies) W(a ? 1 : 0);
         }
         W(s.Buildings.Count);
         foreach (var b in s.Buildings)

@@ -27,6 +27,7 @@ public class InternationalTests
     public void EastIndiaCompany_ClosesLondonBombay_ToPrivateTrade()
     {
         var sim = new Simulation(TestData.Load(), 42, "merchant");
+        sim.Enqueue(new IRGuild.Sim.Trade.OpenAgencyCommand(0, P, "bombay")); // ADR-024
         sim.Enqueue(new CreateRouteCommand(0, P, "manchester", "bombay", "cotton_cloth", 1000, BuyAtOrigin: true, SellAtDestination: true));
         sim.StepMonth();
         var r = sim.Snapshot().Routes.Single(x => x.Firm == P && x.To == "bombay");
@@ -42,6 +43,7 @@ public class InternationalTests
     public void InsuredAtlanticRoute_PaysAPremium()
     {
         var sim = new Simulation(TestData.Load(), 42, "merchant");
+        sim.Enqueue(new IRGuild.Sim.Trade.OpenAgencyCommand(0, P, "new_york")); // ADR-024
         sim.Enqueue(new CreateRouteCommand(0, P, "manchester", "new_york", "cotton_cloth", 2000, BuyAtOrigin: true, SellAtDestination: true, Insured: true));
         sim.StepMonth();
         var snap = sim.Snapshot();
