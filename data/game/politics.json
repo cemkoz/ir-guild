@@ -296,7 +296,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources",
+      "source": "Civil Establishment Act 1782 (22 Geo. III c. 82); not yet in data/history/acts.yaml",
       "notes": "Burke's economical reform; trims the civil list."
     },
     {
@@ -324,7 +324,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#combination_act_1799 (passed year)"
     },
     {
       "id": "corn_law_1815",
@@ -356,7 +356,7 @@
         "grain"
       ],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources",
+      "source": "data/history/acts.yaml#corn_law_1815 (passed year)",
       "notes": "Duty permille is a placeholder stand-in for the 80s/quarter prohibition price."
     },
     {
@@ -389,7 +389,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#combination_laws_repeal_1824 (passed year)"
     },
     {
       "id": "test_corporation_repeal",
@@ -416,7 +416,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#sacramental_test_act_1828 (passed year)"
     },
     {
       "id": "catholic_emancipation",
@@ -446,7 +446,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#roman_catholic_relief_act_1829 (passed year)"
     },
     {
       "id": "reform_act_1832",
@@ -482,7 +482,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#reform_act_1832 (passed year)"
     },
     {
       "id": "factory_act_1833",
@@ -511,7 +511,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#factory_act_1833 (passed year)"
     },
     {
       "id": "poor_law_amendment",
@@ -538,7 +538,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#poor_law_amendment_act_1834 (passed year)"
     },
     {
       "id": "sinecure_abolition",
@@ -565,7 +565,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources",
+      "source": "placeholder year (no single Act); Rubinstein 1983, Harling 1996; Gemini T11",
       "notes": "Stands for the 1810s–1830s abolitions (Rubinstein 1983; Harling 1996); year is a placeholder midpoint, Gemini T11."
     },
     {
@@ -595,7 +595,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#municipal_corporations_act_1835 (passed year)"
     },
     {
       "id": "bank_charter_act",
@@ -622,7 +622,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#bank_charter_act_1844 (passed year)"
     },
     {
       "id": "joint_stock_companies",
@@ -649,7 +649,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#joint_stock_companies_act_1844 (passed year)"
     },
     {
       "id": "corn_law_repeal",
@@ -683,7 +683,7 @@
         "grain"
       ],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#corn_law_repeal_1846 (passed year)"
     },
     {
       "id": "ten_hours_act",
@@ -714,7 +714,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#ten_hours_act_1847 (passed year)"
     },
     {
       "id": "navigation_repeal",
@@ -741,7 +741,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#navigation_acts_repeal_1849 (passed year)"
     },
     {
       "id": "limited_liability",
@@ -768,7 +768,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#limited_liability_act_1855 (passed year)"
     },
     {
       "id": "reform_act_1867",
@@ -800,7 +800,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#reform_act_1867 (passed year)"
     },
     {
       "id": "education_act",
@@ -827,7 +827,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#elementary_education_act_1870 (passed year)"
     },
     {
       "id": "trade_union_act",
@@ -856,7 +856,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#trade_union_act_1871 (passed year)"
     },
     {
       "id": "ballot_act",
@@ -886,7 +886,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#ballot_act_1872 (passed year)"
     },
     {
       "id": "corrupt_practices_act",
@@ -913,7 +913,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#corrupt_and_illegal_practices_act_1883 (passed year)"
     },
     {
       "id": "reform_act_1884",
@@ -943,7 +943,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#reform_act_1884 (passed year)"
     },
     {
       "id": "parliament_act_1911",
@@ -970,7 +970,7 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+      "source": "data/history/acts.yaml#parliament_act_1911 (passed year)"
     }
   ],
   "boroughs": {
