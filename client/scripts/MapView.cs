@@ -26,6 +26,15 @@ public partial class MapView : Control
     private const string MapTexture = "res://assets/map/britain.svg";
     private const string LayoutJson = "res://assets/map/britain_layout.json";
     private Texture2D? _map;
+    private readonly System.Collections.Generic.Dictionary<string, Texture2D> _markers = new();
+    private Texture2D? _ringSel, _ringHover;
+
+    // Tier by population (names match britain_layout.json tiers).
+    private Texture2D? Marker(long pop)
+    {
+        string t = pop >= 200_000 ? "metropolis" : pop >= 50_000 ? "great_town" : pop >= 20_000 ? "borough" : "town";
+        return _markers.TryGetValue(t, out var tex) ? tex : null;
+    }
     private readonly Dictionary<string, Vector2> _cityXY = new();
 
     public static Vector2 Project(double lon, double lat) =>
@@ -59,6 +68,10 @@ public partial class MapView : Control
     {
         ClipContents = true;
         if (ResourceLoader.Exists(MapTexture)) _map = GD.Load<Texture2D>(MapTexture);
+        foreach (var t in new[] { "town", "borough", "great_town", "metropolis" })
+            if (ResourceLoader.Exists($"res://assets/map/city_{t}.svg")) _markers[t] = GD.Load<Texture2D>($"res://assets/map/city_{t}.svg");
+        if (ResourceLoader.Exists("res://assets/map/city_ring_selected.svg")) _ringSel = GD.Load<Texture2D>("res://assets/map/city_ring_selected.svg");
+        if (ResourceLoader.Exists("res://assets/map/city_ring_hover.svg")) _ringHover = GD.Load<Texture2D>("res://assets/map/city_ring_hover.svg");
         if (FileAccess.FileExists(LayoutJson))
         {
             var root = Json.ParseString(FileAccess.GetFileAsString(LayoutJson)).AsGodotDictionary();
@@ -213,9 +226,16 @@ public partial class MapView : Control
         {
             var p = CityPos(c.Id);
             float r = CityRadius(c.Population);
-            if (c.Id == SelectedCity) DrawCircle(p, r + 6, new Color(UiTheme.Gold, 0.45f));
-            DrawCircle(p, r, new Color("8c2d19"));
-            DrawArc(p, r, 0, Mathf.Tau, 40, UiTheme.Ink, 1.5f, true);
+            // Tier marker (assets/map/city_*.svg, 48x48 centred) with hover/selected rings.
+            var marker = Marker(c.Population);
+            float ms = Mathf.Max(50f, (r + 6) * 2.4f);
+            var mrect = new Rect2(p - new Vector2(ms, ms) / 2, new Vector2(ms, ms));
+            if (marker != null) DrawTextureRect(marker, mrect, false);
+            else { DrawCircle(p, r, new Color("8c2d19")); DrawArc(p, r, 0, Mathf.Tau, 40, UiTheme.Ink, 1.5f, true); }
+            var ring = c.Id == SelectedCity ? _ringSel : c.Id == _hover ? _ringHover : null;
+            if (ring != null) DrawTextureRect(ring, mrect.Grow(ms * 0.12f), false);
+            else if (c.Id == SelectedCity) DrawCircle(p, r + 6, new Color(UiTheme.Gold, 0.45f));
+            r = Mathf.Max(r, ms * 0.36f); // labels clear the marker
             int mine = snap.Buildings.Count(b => b.City == c.Id && b.Firm == _game.Me);
             int rivals = snap.Buildings.Count(b => b.City == c.Id && b.Firm != _game.Me);
             string name = c.Name;
@@ -242,9 +262,14 @@ public partial class MapView : Control
                 labelPos = side < 0 ? p + new Vector2(-gap - size.X, 2) : p + new Vector2(gap, 2);
                 subPos = side < 0 ? p + new Vector2(-gap - subSize.X, 18) : p + new Vector2(gap, 18);
             }
-            DrawRect(new Rect2(labelPos + new Vector2(-4, -size.Y + 4), size + new Vector2(8, 2)), new Color(UiTheme.Parchment, 0.85f));
+            // Label on a paper halo, no box.
+            DrawStringOutline(font, labelPos, name, HorizontalAlignment.Left, -1, Ui.Scale(17), 6, UiTheme.Parchment);
             DrawString(font, labelPos, name, HorizontalAlignment.Left, -1, Ui.Scale(17), UiTheme.Ink);
-            if (c.Id == _hover || c.Id == SelectedCity) DrawString(font, subPos, sub, HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.InkSoft);
+            if (c.Id == _hover || c.Id == SelectedCity)
+            {
+                DrawStringOutline(font, subPos, sub, HorizontalAlignment.Left, -1, Ui.Scale(12), 5, UiTheme.Parchment);
+                DrawString(font, subPos, sub, HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.InkSoft);
+            }
         }
 
         // Legend.
