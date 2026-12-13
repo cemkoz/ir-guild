@@ -112,6 +112,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   `Leaning`, `HeadTraits`.
 - Family tree (ADR-013): `PersonSnapshot.FatherId`, `MotherId`, `DeathYear`; `FamilySnapshot.Kin` (player family only): the dead of the last
   two generations (role `deceased`, age at death) and living daughters married out (role `daughter-out`).
+- Country seat (ADR-013): `FamilySnapshot.Seat {Name, CountyId, County, MapX, MapY}` (Britain-map units of
+  client/assets/map/britain_layout.json); null until the family first holds land or begins a house. `House` says none/building/built.
 ## ADR-012 (technology vintages, 2026-12-13)
 - Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
 - `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,

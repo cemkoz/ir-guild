@@ -69,6 +69,38 @@ TRAITS={"calibration":"placeholder-phase0 (design values; list approved by Cem 2
   tr("chess","Chess player","flavour","Plays by post with a curate in Bath.",0.05),
  ]}
 GREATER=6
+
+# Country seats (map placement of a family's estate). Counties: a rural point inside each county (lat/lon, approximate),
+# projected with client/assets/map/britain_layout.json: x = 800 + (lon+3.5)*0.580703*165, y = 1000 - (lat-55.3)*165.
+def cty(id,name,lat,lon,near=()):
+    return {"id":id,"name":name,"x":round(800+(lon+3.5)*0.580703*165),"y":round(1000-(lat-55.3)*165),"near":list(near)}
+SEATS={"calibration":"placeholder-phase0 (design values for map placement; county points are approximate rural locations, not historical seats). A family gets a seat when it first holds land or begins a country house: a county near its firm's home town (background families: any county), a generated name and a small offset.",
+ "jitter":14,
+ "stems":["Ash","Thorn","Brack","Hol","Wel","Lang","Cran","Mar","Stan","Ald","Bel","Hart","Kirk","Lyn","Oak","Ral","Har","Hal","Mel","Brad","Chal","Ever","Fen","Gar","Hen","Kel","Lox","Ross","Sel","Wyn"],
+ "endings":["ley","ton","by","ford","wood","combe","mere","field","worth","stead","holme","bury"],
+ "kinds":["Park","Hall","Grange","Court","House","Manor","Abbey","Place"],
+ "counties":[
+   cty("surrey","Surrey",51.24,-0.45,["london"]), cty("kent","Kent",51.2,0.75,["london"]),
+   cty("hertfordshire","Hertfordshire",51.85,-0.25,["london"]), cty("essex","Essex",51.8,0.55,["london"]),
+   cty("buckinghamshire","Buckinghamshire",51.78,-0.8,["london"]), cty("berkshire","Berkshire",51.45,-1.2,["london"]),
+   cty("sussex","Sussex",50.95,-0.3,["london"]),
+   cty("cheshire","Cheshire",53.2,-2.55,["manchester","liverpool"]), cty("lancashire","Lancashire",53.9,-2.6,["manchester","liverpool"]),
+   cty("derbyshire","Derbyshire",53.1,-1.6,["manchester","sheffield","birmingham"]), cty("west_riding","West Riding",53.95,-1.75,["manchester","sheffield"]),
+   cty("denbighshire","Denbighshire",53.1,-3.35,["liverpool"]),
+   cty("warwickshire","Warwickshire",52.3,-1.6,["birmingham"]), cty("worcestershire","Worcestershire",52.2,-2.2,["birmingham"]),
+   cty("staffordshire","Staffordshire",52.8,-2.0,["birmingham","manchester"]), cty("shropshire","Shropshire",52.65,-2.75,["birmingham"]),
+   cty("nottinghamshire","Nottinghamshire",53.15,-1.0,["sheffield"]), cty("leicestershire","Leicestershire",52.7,-1.0,["birmingham"]),
+   cty("northumberland","Northumberland",55.2,-2.0,["newcastle"]), cty("durham","Durham",54.7,-1.8,["newcastle"]),
+   cty("north_riding","North Riding",54.3,-1.3,["newcastle"]),
+   cty("norfolk","Norfolk",52.7,1.0), cty("suffolk","Suffolk",52.2,1.0), cty("lincolnshire","Lincolnshire",53.1,-0.3),
+   cty("gloucestershire","Gloucestershire",51.8,-2.2), cty("wiltshire","Wiltshire",51.3,-1.9), cty("somerset","Somerset",51.1,-2.9),
+   cty("devon","Devon",50.75,-3.8), cty("dorset","Dorset",50.8,-2.3), cty("hampshire","Hampshire",51.05,-1.3),
+   cty("oxfordshire","Oxfordshire",51.8,-1.3), cty("northamptonshire","Northamptonshire",52.3,-0.9),
+   cty("herefordshire","Herefordshire",52.1,-2.8), cty("cumberland","Cumberland",54.6,-3.0),
+   cty("westmorland","Westmorland",54.45,-2.65), cty("east_riding","East Riding",53.9,-0.6),
+   cty("cambridgeshire","Cambridgeshire",52.3,0.05), cty("perthshire","Perthshire",56.5,-3.8),
+ ]}
+
 doc={
  "calibration":"fitted-v1.1 (2026-12-13) by simulated method of moments: irguild-sim dynasty-report, 24 seeds 1770-1914, targets from data/history series uk_demography_by_class_1750_1911, moment_elite_marriage_sorting, uk_marriage_settlements_1770_1880, uk_peerage_size_and_creations_1780_1914 (T8/T11, literature recall, low-medium confidence). Results: docs/research/dynasty-calibration.md. Know-how, managers and status-conversion rates remain placeholder-phase0. Money scaled to the game economy (merchant start £2,500).",
  "industries":inds,
@@ -101,6 +133,7 @@ doc={
    "creditSlope":0.4,"creditMin":0.8,"creditMax":1.2,"patronageMinSigma":0.7,"patronageAnnualFarthings":L(400),
    "aiLandShareOfSurplus":0.04,"aiCashReserveFarthings":L(3000),"backgroundWealthGrowth":0.05,"drawingsBaseFarthings":L(150),"drawingsWealthRate":0.02,"drawingsStatusSlope":1.0,"drawingsReserveFarthings":L(500),"wealthStatusPerThousandPounds":0.03,"wealthStatusCapFarthings":L(20000)},
  "traits":TRAITS,
+ "seats":SEATS,
  "names":{"male":names_m,"female":names_f,"surnames":surnames},
  "startOptions":[
    {"id":"merchant","surname":"Ashworth","class":"merchant","denomination":"unitarian","status":6,

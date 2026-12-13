@@ -23,6 +23,21 @@
     "managers": {"$ref": "#/$defs/block"},
     "marriage": {"$ref": "#/$defs/block"},
     "status": {"$ref": "#/$defs/block"},
+    "seats": {
+      "type": "object", "required": ["calibration", "stems", "endings", "kinds", "counties"], "additionalProperties": false,
+      "description": "Country seats: where a family's estate sits on the Britain map (client/assets/map/britain_layout.json units).",
+      "properties": {
+        "calibration": {"type": "string", "minLength": 1},
+        "jitter": {"type": "integer", "minimum": 0},
+        "stems": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "endings": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "kinds": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "counties": {"type": "array", "items": {
+          "type": "object", "required": ["id", "name", "x", "y"], "additionalProperties": false,
+          "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "x": {"type": "integer"}, "y": {"type": "integer"},
+            "near": {"type": "array", "items": {"type": "string"}}}}}
+      }
+    },
     "traits": {
       "type": "object", "required": ["calibration", "list"], "additionalProperties": false,
       "description": "Character traits (ADR-013 addendum 'Character traits').",

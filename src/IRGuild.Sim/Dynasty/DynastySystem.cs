@@ -515,6 +515,7 @@ public static class DynastySystem
         var dd = data.Dynasty;
         var st = s.Dynasty;
         if (dd is null || !st.Enabled) return;
+        Seats.Ensure(data, s);
         int year = s.Year(data);
         int adult = dd.File.Demography.AdultAge;
         Fixed silDiscount = DynastyData.F(dd.File.KnowHow.SonInLawFamilyDiscount);
@@ -826,6 +827,7 @@ public static class DynastySystem
                 heir.Land.Clear();
                 heir.Land.AddRange(f.Land);
                 f.Land.Clear();
+                Seats.Transfer(f, heir);
                 heir.Title = f.Title;
                 heir.Status = Fixed.Max(heir.Status, f.Status);
                 heir.Wealth = Math2.MaxLong(heir.Wealth, f.Wealth);
