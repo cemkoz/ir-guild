@@ -68,7 +68,17 @@ public partial class Main : Control
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
             if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "guide" }.ToList().IndexOf(tab);
         }
-        else ShowStartScreen();
+        else
+        {
+            ShowStartScreen();
+            if (_args.TryGetValue("menu", out var page))
+            {
+                if (page == "house") ShowNewGameHouse();
+                else if (page == "begin") ShowNewGameBegin();
+                else if (page == "prospectus") ShowProspectus(1, true);
+                else if (page == "begin-game") { ShowNewGameBegin(); BeginNewGame(); }
+            }
+        }
     }
 
     private void ParseArgs()
@@ -105,49 +115,10 @@ public partial class Main : Control
 
     // ───────────────────────── Start screen ─────────────────────────
 
-    private void ShowStartScreen()
-    {
-        var data = IRGuild.Sim.Data.GameData.LoadEmbedded();
-        var col = Ui.Column(14);
-        col.Alignment = BoxContainer.AlignmentMode.Center;
-        col.AddChild(Ui.Label("IR Guild", 44));
-        col.AddChild(Ui.Label("A family firm in industrialising Britain, 1770–1914", 20, UiTheme.InkSoft));
-        col.AddChild(Ui.Label("Build works, buy and sell in five towns, and ship goods along roads, rivers and the coast. "
-            + "Prices answer to supply: flood a market and it collapses, starve one and it soars. Four rival houses are doing the same. "
-            + "Grow your family's fortune, and don't go bankrupt.", 15, null, true));
-        col.AddChild(Ui.Spacer(0, 8));
-        col.AddChild(Ui.Label("Choose how your family begins:", 17));
-        var cards = Ui.Row();
-        cards.AddThemeConstantOverride("separation", 20);
-        foreach (var opt in data.Scenario.StartOptions)
-        {
-            var card = new PanelContainer { CustomMinimumSize = new Vector2(380, 0) };
-            var c = Ui.Column(8);
-            c.AddChild(Ui.Label(opt.Name, 22));
-            c.AddChild(Ui.Label(opt.Description, 14, UiTheme.InkSoft, true));
-            c.AddChild(Ui.Label("Cash: " + Ui.Money(opt.Cash), 15));
-            c.AddChild(Ui.Label("Home: " + data.Cities[opt.HomeCity].Name, 15));
-            if (opt.Buildings.Length > 0)
-                c.AddChild(Ui.Label("Owns: " + string.Join(", ", opt.Buildings.Select(b => data.BuildingTypes[b.Type].Name + " near " + data.Cities[b.City].Name)), 15, null, true));
-            string id = opt.Id;
-            c.AddChild(Ui.Button("Begin as " + opt.Name.ToLowerInvariant(), () =>
-            {
-                CloseOverlay();
-                StartGame(id, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000);
-            }));
-            card.AddChild(Ui.Pad(c, 12));
-            cards.AddChild(card);
-        }
-        col.AddChild(cards);
-        col.AddChild(Ui.Row(Ui.Button("Multiplayer…", ShowMultiplayer, "Host a game for up to four players, or join a friend's")));
-        col.AddChild(Ui.Spacer(0, 6));
-        col.AddChild(Ui.Label("Prototype (Phase 1). All numbers are placeholders, not yet calibrated to history.", 12, UiTheme.InkSoft));
-        ShowOverlay(col, 860);
-    }
-
     private void ShowOverlay(Control content, float width)
     {
         CloseOverlay();
+        _inMenu = false;
         var dim = new ColorRect { Color = new Color(0, 0, 0, 0.35f), MouseFilter = MouseFilterEnum.Stop };
         dim.SetAnchorsPreset(LayoutPreset.FullRect);
         var center = new CenterContainer();
@@ -247,7 +218,7 @@ public partial class Main : Control
         bar.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.ParchmentDark, UiTheme.Rule, 1, 0, 12, 6));
         var row = Ui.Row();
         row.AddThemeConstantOverride("separation", 18);
-        row.AddChild(Ui.Label("IR Guild", 22));
+        row.AddChild(Ui.Label(GameTitle, 20));
         _date = Ui.Label("", 18);
         _date.CustomMinimumSize = new Vector2(150, 0);
         row.AddChild(_date);
@@ -278,7 +249,7 @@ public partial class Main : Control
     public override void _UnhandledInput(InputEvent e)
     {
         if (_game != null && e is InputEventKey { Pressed: true, Keycode: Key.Space }) SetSpeed(_speed == 0 ? 2 : 0);
-        if (_overlay != null && e is InputEventKey { Pressed: true, Keycode: Key.Escape }) { CloseOverlay(); GetViewport().SetInputAsHandled(); }
+        if (_overlay != null && !_inMenu && e is InputEventKey { Pressed: true, Keycode: Key.Escape }) { CloseOverlay(); GetViewport().SetInputAsHandled(); }
     }
 
     private void SetSpeed(int s)
