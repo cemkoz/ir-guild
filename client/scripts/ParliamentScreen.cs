@@ -101,13 +101,7 @@ public partial class ParliamentScreen : Control
         int rivalSeats = pol.Families.Where(f => f.Firm != g.Me).Sum(f => f.Seats + f.Boroughs);
         var chamber = new Chamber(pol, members, mySeats, rivalSeats, debateAct != null) { CustomMinimumSize = new Vector2(0, 380), SizeFlagsVertical = SizeFlags.ExpandFill };
         left.AddChild(chamber);
-        var legend = new HFlowContainer();
-        legend.AddThemeConstantOverride("h_separation", 26);
-        foreach (var f in pol.Factions.OrderByDescending(f => f.SeatsPermille))
-            legend.AddChild(Ui.Label($"● {f.Name}  {(f.SeatsPermille * members + 500) / 1000}", 15, SeatColor(f.Id)));
-        legend.AddChild(Ui.Label($"◯ Your seats  {mySeats}", 15, UiTheme.Gold));
-        legend.AddChild(Ui.Label($"◌ Rival houses  {rivalSeats}", 15, Palette.Vermilion));
-        left.AddChild(legend);
+        left.AddChild(Legend(pol, members, mySeats, rivalSeats));
         var lower = new HBoxContainer();
         lower.AddThemeConstantOverride("separation", 18);
         lower.AddChild(TemperCard(pol));
@@ -123,6 +117,7 @@ public partial class ParliamentScreen : Control
         body.AddChild(_rightScroll);
         right.AddChild(Caption("ORDER PAPER", $"Session of {g.Snap.Year} · bills by their odds this session · click one to act on it"));
         right.AddChild(OrderPaper(g, pol));
+        if (SplitAct(pol, debateAct) is { } splitAct && pol.Blocs is { Count: > 0 }) right.AddChild(SplitCard(pol, splitAct));
         var decided = pol.Acts.Where(a => a.Stage == "Passed").OrderByDescending(a => a.PassedYear).Take(4).ToList();
         if (decided.Count > 0 || pol.LastDivision != null)
         {
@@ -260,7 +255,8 @@ public partial class ParliamentScreen : Control
             "Bill" => mine ? "your bill" : $"{ParliamentPanel.FirmName(g, a.Promoter)}'s bill",
             _ => a.Major ? "major Act · Great Debate" : "public bill",
         };
-        c.AddChild(Ui.Italic(kind, 13, UiTheme.InkSoft, true));
+        if (a.SessionsLeft > 0) kind += a.SessionsLeft == 1 ? " · last session" : $" · {a.SessionsLeft} sessions left";
+        c.AddChild(Ui.Italic(kind, 13, a.SessionsLeft == 1 ? Palette.Vermilion : UiTheme.InkSoft, true));
         var odds = Ui.Row(Ui.Label("ODDS", 11, UiTheme.InkSoft));
         var bar = new OddsBar(a.ProbabilityNowPermille) { CustomMinimumSize = new Vector2(60, 12), SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter };
         odds.AddChild(bar);
@@ -379,43 +375,158 @@ public partial class ParliamentScreen : Control
         }
     }
 
-    /// <summary>The Commons: government benches above, opposition below, the Speaker's chair, the table and the bar.</summary>
+    /// <summary>Interest names as the mock writes them in bloc rows.</summary>
+    public static string InterestLabel(string faction) => faction switch
+    {
+        "landed" => "Landed", "crown_church" => "Crown & Church", "manufacturers" => "Commerce", "radicals" => "Radicals", _ => faction,
+    };
+
+    /// <summary>Party colour for the TORY / WHIG tags (Tory madder, Whig Prussian), as in the v2 mock.</summary>
+    public static Color PartyColor(string party) => party == "tory" ? SeatColor("crown_church") : SeatColor("manufacturers");
+
+    private static int Seats(long permille, int members) => (int)((permille * members + 500) / 1000);
+
+    private static Control Legend(PoliticsSnapshot pol, int members, int mySeats, int rivalSeats)
+    {
+        var col = Ui.Column(2);
+        if (pol.Parties is { Count: > 0 } parties && pol.Blocs is { } blocs)
+        {
+            foreach (var q in parties.OrderByDescending(q => q.SeatsPermille))
+            {
+                var row = new HFlowContainer();
+                row.AddThemeConstantOverride("h_separation", 20);
+                var tag = Ui.Label($"{q.Adjective.ToUpperInvariant()} {Seats(q.SeatsPermille, members)}", 17, PartyColor(q.Id));
+                tag.CustomMinimumSize = new Vector2(170, 0);
+                row.AddChild(tag);
+                foreach (var b in blocs.Where(b => b.Party == q.Id).OrderByDescending(b => b.SeatsPermille))
+                    row.AddChild(Ui.Label($"● {InterestLabel(b.Faction)} {Seats(b.SeatsPermille, members)}", 15, SeatColor(b.Faction)));
+                col.AddChild(row);
+            }
+            var foot = Ui.Row(Ui.Italic("Colour = interest; bench = party. The same interest sits on both sides.", 14, UiTheme.InkSoft));
+            foot.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+            foot.AddChild(Ui.Label($"◯ You {mySeats}", 15, UiTheme.Gold));
+            foot.AddChild(Ui.Label($"◌ Rivals {rivalSeats}", 15, Palette.Vermilion));
+            col.AddChild(foot);
+            return col;
+        }
+        var legend = new HFlowContainer();
+        legend.AddThemeConstantOverride("h_separation", 26);
+        foreach (var f in pol.Factions.OrderByDescending(f => f.SeatsPermille))
+            legend.AddChild(Ui.Label($"● {f.Name}  {Seats(f.SeatsPermille, members)}", 15, SeatColor(f.Id)));
+        legend.AddChild(Ui.Label($"◯ Your seats  {mySeats}", 15, UiTheme.Gold));
+        legend.AddChild(Ui.Label($"◌ Rival houses  {rivalSeats}", 15, Palette.Vermilion));
+        col.AddChild(legend);
+        return col;
+    }
+
+    /// <summary>The Act the split card explains: the one you opened, else the debate, else the likeliest great question.</summary>
+    private ActSnapshot? SplitAct(PoliticsSnapshot pol, ActSnapshot? debateAct)
+    {
+        var open = pol.Acts.Where(a => a.Stage == "Proposed" && a.Leans != null).ToList();
+        return open.FirstOrDefault(a => a.Id == _selected) ?? debateAct
+            ?? open.Where(a => a.Major).OrderByDescending(a => a.ProbabilityNowPermille).FirstOrDefault()
+            ?? open.OrderByDescending(a => a.ProbabilityNowPermille).FirstOrDefault();
+    }
+
+    /// <summary>"How they split": every bloc's expected share of Ayes on one bill, and whether the whips are on.</summary>
+    private static Control SplitCard(PoliticsSnapshot pol, ActSnapshot a)
+    {
+        var card = Card();
+        var c = Ui.Column(4);
+        card.AddChild(c);
+        bool partyQ = a.PartyLine != null;
+        var head = Ui.Row(Ui.Label($"HOW THEY SPLIT · {ParliamentPanel.ShortName(a.Name).ToUpperInvariant()}", 14, UiTheme.Ink),
+            Ui.Label("EXPECTED AYES ·", 12, UiTheme.InkSoft),
+            Ui.Label(partyQ ? "PARTY QUESTION · WHIPS ON" : "NOT A PARTY QUESTION", 12, Palette.Vermilion));
+        c.AddChild(head);
+        var adj = (pol.Parties ?? Array.Empty<PartySnapshot>()).ToDictionary(q => q.Id, q => q.Adjective.ToUpperInvariant());
+        var rows = pol.Blocs!.Select(b => (b, lean: a.Leans!.FirstOrDefault(l => l.Faction == b.Faction && l.Party == b.Party)?.Permille ?? 0))
+            .OrderByDescending(x => x.lean).ToList();
+        foreach (var (b, lean) in rows)
+        {
+            long ayes = Math.Clamp((1000 + lean) / 2, 0, 1000);   // lean −1..1 → share of the bloc voting Aye
+            var r = new HBoxContainer();
+            r.AddThemeConstantOverride("separation", 10);
+            var tag = Ui.Label(adj.TryGetValue(b.Party, out var t) ? t : b.Party, 13, PartyColor(b.Party));
+            tag.CustomMinimumSize = new Vector2(120, 0);
+            r.AddChild(tag);
+            var name = Ui.Label($"● {InterestLabel(b.Faction)}", 16, SeatColor(b.Faction));
+            name.CustomMinimumSize = new Vector2(170, 0);
+            name.TooltipText = $"{b.Name}: {b.SeatsPermille / 10.0:0.#}% of the House";
+            name.MouseFilter = MouseFilterEnum.Pass;
+            r.AddChild(name);
+            r.AddChild(new OddsBar(ayes) { CustomMinimumSize = new Vector2(120, 12), SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter });
+            r.AddChild(Ui.Label(ParliamentPanel.Pct(ayes), 16, UiTheme.Ink));
+            c.AddChild(r);
+        }
+        c.AddChild(Ui.Italic(partyQ
+            ? "A party question: the whips pull each bench toward its party's line, so members of one interest can vote against each other."
+            : "No whip on this one: each interest votes its own stake, whichever bench it sits on. On a party question such as Reform the whips split them.", 14, UiTheme.InkSoft, true));
+        return card;
+    }
+
+    /// <summary>The Commons: the governing party on the government benches above, the opposition below, members coloured by
+    /// interest; the Speaker's chair, the table and the bar.</summary>
     private partial class Chamber : Control
     {
         private const int Rows = 5;
-        private readonly string[] _seat;                 // faction id per seat, top side then bottom
-        private readonly bool[] _mine, _rival;
-        private readonly int _perSide;
+        private readonly string[] _top, _bottom;          // interest id per seat on each side
+        private readonly bool[] _topMine, _botMine, _topRival, _botRival;
+        private readonly (string tag, Color color, int seats)? _gov, _opp;
         private readonly bool _debate;
         private readonly Dictionary<string, string> _names;
-        private readonly List<(Vector2 at, int seat)> _dots = new();
+        private readonly List<(Vector2 at, string faction, bool mine, bool rival)> _dots = new();
         private float _radius;
+        private static readonly string[] Order = { "crown_church", "landed", "manufacturers", "radicals" };
 
         public Chamber(PoliticsSnapshot pol, int members, int mySeats, int rivalSeats, bool debate)
         {
             _debate = debate;
             _names = pol.Factions.ToDictionary(f => f.Id, f => f.Name);
-            _perSide = (members + 1) / 2;
-            _seat = new string[members];
-            _mine = new bool[members]; _rival = new bool[members];
-            // Seat counts by largest remainder, in a fixed order: landed, Crown & Church, commerce, radicals.
-            string[] order = { "landed", "crown_church", "manufacturers", "radicals" };
-            var facs = order.Select(id => pol.Factions.FirstOrDefault(f => f.Id == id)).Where(f => f != null).Select(f => f!)
-                .Concat(pol.Factions.Where(f => !order.Contains(f.Id))).ToList();
-            long total = Math.Max(1, facs.Sum(f => f.SeatsPermille));
-            var counts = facs.Select(f => (int)(f.SeatsPermille * members / total)).ToArray();
-            var rem = facs.Select((f, i) => (i, r: f.SeatsPermille * members % total)).OrderByDescending(x => x.r).ToList();
-            for (int k = 0; counts.Sum() < members; k++) counts[rem[k % rem.Count].i]++;
-            int s = 0;
-            for (int i = 0; i < facs.Count; i++) for (int n = 0; n < counts[i] && s < members; n++) _seat[s++] = facs[i].Id;
-            while (s < members) _seat[s++] = facs.Count > 0 ? facs[^1].Id : "";
-            // Your members sit with commerce (or the largest bloc), rival houses' with the landed interest, at the gangway end.
-            string myBloc = counts.Length > 2 && counts[2] > 0 ? facs[2].Id : facs.Count > 0 ? facs[0].Id : "";
-            int marked = 0;
-            for (int i = 0; i < members && marked < mySeats; i++) if (_seat[i] == myBloc) { _mine[i] = true; marked++; }
-            marked = 0;
-            for (int i = members - 1; i >= 0 && marked < rivalSeats; i--) if (_seat[i] == facs[0].Id && !_mine[i]) { _rival[i] = true; marked++; }
+            // Seat counts per (side, interest) by largest remainder over all blocs.
+            var cells = new List<(int side, string faction, long permille)>();
+            if (pol.Parties is { Count: > 0 } parties && pol.Blocs is { Count: > 0 } blocs)
+            {
+                var gov = parties.OrderByDescending(q => q.SeatsPermille).First();
+                var opp = parties.Where(q => q.Id != gov.Id).OrderByDescending(q => q.SeatsPermille).FirstOrDefault();
+                foreach (var b in blocs) cells.Add((b.Party == gov.Id ? 0 : 1, b.Faction, b.SeatsPermille));
+                _gov = (gov.Adjective.ToUpperInvariant(), PartyColor(gov.Id), Seats(gov.SeatsPermille, members));
+                if (opp != null) _opp = (opp.Adjective.ToUpperInvariant(), PartyColor(opp.Id), members - _gov.Value.seats);
+            }
+            else
+            {
+                // No parties: the largest interests fill the government side first.
+                long acc = 0;
+                foreach (var f in pol.Factions.OrderByDescending(f => f.SeatsPermille)) { cells.Add((acc < 500 ? 0 : 1, f.Id, f.SeatsPermille)); acc += f.SeatsPermille; }
+            }
+            long total = Math.Max(1, cells.Sum(x => x.permille));
+            var counts = cells.Select(x => (int)(x.permille * members / total)).ToArray();
+            var rem = cells.Select((x, i) => (i, r: x.permille * members % total)).OrderByDescending(x => x.r).ToList();
+            for (int k = 0; counts.Sum() < members && rem.Count > 0; k++) counts[rem[k % rem.Count].i]++;
+            List<string> Side(int side) => cells.Select((x, i) => (x, i)).Where(t => t.x.side == side)
+                .OrderBy(t => Array.IndexOf(Order, t.x.faction) is var o && o < 0 ? 99 : o)
+                .SelectMany(t => Enumerable.Repeat(t.x.faction, counts[t.i])).ToList();
+            _top = Side(0).ToArray(); _bottom = Side(1).ToArray();
+            _topMine = new bool[_top.Length]; _botMine = new bool[_bottom.Length];
+            _topRival = new bool[_top.Length]; _botRival = new bool[_bottom.Length];
+            // Your members sit with commerce, rival houses' with the landed interest, wherever those benches are.
+            Mark(_top, _botMine.Length > 0 ? _bottom : _top, "manufacturers", mySeats, _topMine, _botMine);
+            Mark(_top, _bottom, "landed", rivalSeats, _topRival, _botRival, fromEnd: true);
             MouseFilter = MouseFilterEnum.Pass;
+        }
+
+        private void Mark(string[] top, string[] bottom, string faction, int n, bool[] tm, bool[] bm, bool fromEnd = false)
+        {
+            void Run(string[] side, bool[] m)
+            {
+                for (int k = 0; k < side.Length && n > 0; k++)
+                {
+                    int i = fromEnd ? side.Length - 1 - k : k;
+                    if (side[i] == faction && !_topMine.ElementAtOrDefault(ReferenceEquals(side, _top) ? i : -1) && !(ReferenceEquals(side, _bottom) && _botMine.ElementAtOrDefault(i))) { m[i] = true; n--; }
+                }
+            }
+            Run(bottom, ReferenceEquals(bottom, _bottom) ? bm : tm);
+            Run(top, tm);
         }
 
         public override void _Draw()
@@ -426,19 +537,22 @@ public partial class ParliamentScreen : Control
             for (float x = 6; x < Size.X; x += 7) DrawLine(new Vector2(x, 0), new Vector2(x, Size.Y), new Color(UiTheme.Ink, 0.035f));
             DrawRect(r.Grow(-1), UiTheme.Ink, false, 2);
             DrawRect(r.Grow(-8), new Color(UiTheme.Ink, 0.4f), false, 1);
-            int fs = 18;
-            void Centered(string t, float y, int size, Color c)
+            void Caption(string tag, Color tc, string rest, float y)
             {
-                float w = font.GetStringSize(t, HorizontalAlignment.Left, -1, size).X;
-                DrawString(font, new Vector2((Size.X - w) / 2, y), t, HorizontalAlignment.Left, -1, size, c);
+                int ts = 22, rs = 20;
+                var italic = CompendiumBook.ItalicFont ?? font;
+                float w1 = font.GetStringSize(tag, HorizontalAlignment.Left, -1, ts).X, w2 = italic.GetStringSize(rest, HorizontalAlignment.Left, -1, rs).X;
+                float x0 = (Size.X - w1 - w2 - 8) / 2;
+                if (tag != "") DrawString(font, new Vector2(x0, y), tag, HorizontalAlignment.Left, -1, ts, tc);
+                DrawString(italic, new Vector2(x0 + w1 + 8, y), rest, HorizontalAlignment.Left, -1, rs, UiTheme.Ink);
             }
-            Centered("Government benches", 30, fs, UiTheme.Ink);
-            Centered("Opposition benches", Size.Y - 14, fs, UiTheme.Ink);
+            Caption(_gov?.tag ?? "", _gov?.color ?? UiTheme.Ink, (_gov != null ? "· " : "") + "Government benches" + (_gov != null ? $" · {_gov.Value.seats}" : ""), 32);
+            Caption(_opp?.tag ?? "", _opp?.color ?? UiTheme.Ink, (_opp != null ? "· " : "") + "Opposition benches" + (_opp != null ? $" · {_opp.Value.seats}" : ""), Size.Y - 14);
 
             float left = Size.X * 0.14f, right = Size.X * 0.92f;
-            float benchTop = 46, benchBottom = Size.Y - 40;
-            int cols = (_perSide + Rows - 1) / Rows;
-            float pitch = Mathf.Min((right - left) / cols, (benchBottom - benchTop) * 0.36f / Rows);
+            float benchTop = 48, benchBottom = Size.Y - 40;
+            int cols = (Math.Max(_top.Length, _bottom.Length) + Rows - 1) / Rows;
+            float pitch = Mathf.Min((right - left) / Math.Max(1, cols), (benchBottom - benchTop) * 0.36f / Rows);
             _radius = pitch * 0.42f;
             float sideH = pitch * Rows;
             float topY = benchTop, botY = benchBottom - sideH;
@@ -446,21 +560,21 @@ public partial class ParliamentScreen : Control
             _dots.Clear();
             for (int side = 0; side < 2; side++)
             {
+                var seats = side == 0 ? _top : _bottom;
+                var mine = side == 0 ? _topMine : _botMine;
+                var rival = side == 0 ? _topRival : _botRival;
                 float y0 = side == 0 ? topY : botY;
                 for (int row = 0; row < Rows; row++)
                     DrawRect(new Rect2(left - 4, y0 + row * pitch + 1, cols * pitch + 8, pitch - 2), green);
-                for (int k = 0; k < _perSide; k++)
+                for (int k = 0; k < seats.Length; k++)
                 {
-                    int seat = side * _perSide + k;
-                    if (seat >= _seat.Length) break;
                     int colIx = k / Rows, row = k % Rows;
-                    if (side == 1) colIx = cols - 1 - colIx;               // opposition fills from the bar end
                     var at = new Vector2(left + colIx * pitch + pitch / 2, y0 + row * pitch + pitch / 2);
-                    _dots.Add((at, seat));
-                    DrawCircle(at, _radius, SeatColor(_seat[seat]));
+                    _dots.Add((at, seats[k], mine[k], rival[k]));
+                    DrawCircle(at, _radius, SeatColor(seats[k]));
                     DrawArc(at, _radius, 0, Mathf.Tau, 12, new Color(0, 0, 0, 0.35f), 1);
-                    if (_mine[seat]) DrawArc(at, _radius + 2.5f, 0, Mathf.Tau, 16, UiTheme.Gold, 2.5f);
-                    if (_rival[seat]) for (int a = 0; a < 8; a += 2) DrawArc(at, _radius + 2.5f, a * Mathf.Tau / 8, (a + 1) * Mathf.Tau / 8, 4, Palette.Vermilion, 2f);
+                    if (mine[k]) DrawArc(at, _radius + 2.5f, 0, Mathf.Tau, 16, UiTheme.Gold, 2.5f);
+                    if (rival[k]) for (int a = 0; a < 8; a += 2) DrawArc(at, _radius + 2.5f, a * Mathf.Tau / 8, (a + 1) * Mathf.Tau / 8, 4, Palette.Vermilion, 2f);
                 }
             }
             // Floor: red lines, the table with the mace, the Speaker's chair, the bar of the House.
@@ -482,33 +596,31 @@ public partial class ParliamentScreen : Control
             DrawArc(new Vector2(chair.GetCenter().X, chair.Position.Y - 2), chair.Size.X * 0.4f, Mathf.Pi, Mathf.Tau, 12, UiTheme.Gold, 4);
             DrawCircle(chair.GetCenter(), 9, Palette.PaperLight);
             DrawArc(chair.GetCenter(), 9, 0, Mathf.Tau, 16, UiTheme.Ink, 1.5f);
-            DrawString(font, new Vector2(chair.Position.X, chair.End.Y + 22), "Speaker", HorizontalAlignment.Left, -1, 15, UiTheme.InkSoft);
+            DrawString(CompendiumBook.ItalicFont ?? font, new Vector2(chair.Position.X, chair.End.Y + 22), "Speaker", HorizontalAlignment.Left, -1, 15, UiTheme.InkSoft);
             float barX = Size.X * 0.955f;
             DrawLine(new Vector2(barX, floorTop - 6), new Vector2(barX, floorBot + 6), UiTheme.Ink, 2.5f);
             DrawSetTransform(new Vector2(barX + 8, floorTop), Mathf.Pi / 2, Vector2.One);
-            DrawString(font, Vector2.Zero, "Bar of the House", HorizontalAlignment.Left, -1, 13, UiTheme.InkSoft);
+            DrawString(CompendiumBook.ItalicFont ?? font, Vector2.Zero, "Bar of the House", HorizontalAlignment.Left, -1, 13, UiTheme.InkSoft);
             DrawSetTransform(Vector2.Zero, 0, Vector2.One);
             if (_debate)
             {
-                // Members on their feet at the despatch boxes.
                 foreach (var (x, y, c) in new[] { (table.Position.X + table.Size.X * 0.6f, floorTop + 4, SeatColor("landed")), (table.Position.X + table.Size.X * 0.6f, floorBot - 4, SeatColor("manufacturers")) })
                 {
                     DrawRect(new Rect2(x - 7, y - (y < mid ? 0 : 22), 14, 22), c);
                     DrawCircle(new Vector2(x, y < mid ? y - 6 : y - 28), 7, Palette.PaperLight);
                     DrawArc(new Vector2(x, y < mid ? y - 6 : y - 28), 7, 0, Mathf.Tau, 12, UiTheme.Ink, 1.5f);
                 }
-                Centered("The House is in debate", mid + 6, 16, Palette.Vermilion);
             }
         }
 
         public override string _GetTooltip(Vector2 at)
         {
-            foreach (var (p, seat) in _dots)
+            foreach (var (p, faction, mine, rival) in _dots)
                 if (p.DistanceTo(at) <= _radius + 2)
                 {
-                    string f = _names.TryGetValue(_seat[seat], out var n) ? n : _seat[seat];
-                    int count = _seat.Count(x => x == _seat[seat]);
-                    return $"{f}: {count} members" + (_mine[seat] ? "\nOne of your seats" : _rival[seat] ? "\nA rival house's seat" : "");
+                    string f = _names.TryGetValue(faction, out var n) ? n : faction;
+                    int here = _dots.Count(d => d.faction == faction && (d.at.Y < Size.Y / 2) == (p.Y < Size.Y / 2));
+                    return $"{f}: {here} on these benches" + (mine ? "\nOne of your seats" : rival ? "\nA rival house's seat" : "");
                 }
             return "";
         }
