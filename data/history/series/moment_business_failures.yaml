@@ -1,0 +1,111 @@
+id: moment_business_failures
+title: 'Calibration moments: bankruptcies, bank failures, exit and survival (units in breakdown name)'
+unit_source: mixed (see breakdown)
+unit_normalised: mixed (see breakdown)
+geography: England and Wales
+breakdown:
+- bank_failures_share_england_wales
+- bankruptcies_england_crisis_year
+- bankruptcies_england_trend_per_year
+- cotton_firm_5yr_survival_new_entrants
+- cotton_firm_annual_exit_rate
+- crisis_bankruptcies_over_trend_ratio
+observations:
+- year: 1785
+  breakdown: bankruptcies_england_trend_per_year
+  value: 550
+  value_normalised: 550
+  type: estimate
+  confidence: low
+  source: Hoppit, Risk and Failure in English Business 1700-1800 (1987); Silberling London Gazette series (NBER
+    macrohistory M09042GBM155NNBR; host not reachable from this environment)
+  low: 450
+  high: 650
+  band_basis: judgement
+  notes: trend level 1780s | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1793
+  breakdown: bankruptcies_england_crisis_year
+  value: 1300
+  value_normalised: 1300
+  type: estimate
+  confidence: low
+  source: Hoppit, Risk and Failure in English Business 1700-1800 (1987); Silberling London Gazette series (NBER
+    macrohistory M09042GBM155NNBR; host not reachable from this environment)
+  low: 1100
+  high: 1500
+  band_basis: judgement
+  notes: 1793 crisis spike | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1793
+  breakdown: crisis_bankruptcies_over_trend_ratio
+  value: 2.0
+  value_normalised: 2.0
+  type: estimate
+  confidence: low
+  source: Hoppit, Risk and Failure in English Business 1700-1800 (1987); Silberling London Gazette series (NBER
+    macrohistory M09042GBM155NNBR; host not reachable from this environment)
+  low: 1.6
+  high: 2.5
+  band_basis: judgement
+  notes: 'crisis multiple of trend: robust SMM moment | Claude Research T10 takeover (2026-12-13), after Gemini
+    usage ran out.'
+- year: 1826
+  breakdown: bankruptcies_england_crisis_year
+  value: 2600
+  value_normalised: 2600
+  type: estimate
+  confidence: low
+  source: Silberling series via NBER (L); Nantes, English Bankrupts 1732-1831 (Exeter PhD 2020)
+  low: 2000
+  high: 3200
+  band_basis: judgement
+  notes: 1825-26 crisis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1826
+  breakdown: crisis_bankruptcies_over_trend_ratio
+  value: 2.0
+  value_normalised: 2.0
+  type: estimate
+  confidence: low
+  source: as above
+  low: 1.5
+  high: 2.6
+  band_basis: judgement
+  notes: ' | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
+- year: 1826
+  breakdown: bank_failures_share_england_wales
+  value: 0.1
+  value_normalised: 0.1
+  type: estimate
+  confidence: medium
+  source: Federal Reserve history of the 1825 panic (search result) ; Pressnell (1956)
+  low: 0.08
+  high: 0.12
+  band_basis: judgement
+  notes: 10% of banks in England and Wales failed | Claude Research T10 takeover (2026-12-13), after Gemini usage
+    ran out.
+- year: 1840
+  breakdown: cotton_firm_annual_exit_rate
+  value: 0.07
+  value_normalised: 0.07
+  type: estimate
+  confidence: low
+  source: Honeyman (1982); Gatrell (1977) (L)
+  low: 0.04
+  high: 0.1
+  band_basis: judgement
+  notes: share of firms exiting per year, normal years | Claude Research T10 takeover (2026-12-13), after Gemini
+    usage ran out.
+- year: 1840
+  breakdown: cotton_firm_5yr_survival_new_entrants
+  value: 0.55
+  value_normalised: 0.55
+  type: estimate
+  confidence: low
+  source: Honeyman (1982); Chapman (1967) (L)
+  low: 0.4
+  high: 0.7
+  band_basis: judgement
+  notes: share of new firms surviving five years | Claude Research T10 takeover (2026-12-13), after Gemini usage
+    ran out.
+notes: 'T10 item 3. The NBER/FRED Silberling monthly series 1790-1852 would replace the recall levels: ask to allow
+  fred.stlouisfed.org or nber.org. Crisis bank-failure counts are in Gemini T9 uk_credit_crises_bank_failures_1791_1890.
+  Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
