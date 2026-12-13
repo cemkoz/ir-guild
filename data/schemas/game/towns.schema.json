@@ -28,12 +28,16 @@
     "adjustAnnual": { "$ref": "#/$defs/share" },
     "adjustDownAnnual": { "$ref": "#/$defs/share" },
     "maxPayPremiumPercent": { "type": "integer", "minimum": 0, "maximum": 200 },
+    "minOfCensus": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+    "maxGrowthMultiple": { "type": "number", "minimum": 1 },
+    "maxGrowthAnnual": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+    "maxDeclineAnnual": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
     "towns": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["city", "base", "growthPlots", "stages"],
+        "required": ["city", "census", "base", "growthPlots", "stages"],
         "properties": {
           "city": { "type": "string" },
           "source": { "type": "string", "description": "data/history series id the census comes from" },

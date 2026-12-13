@@ -84,6 +84,10 @@ def main():
         "adjustAnnual": 0.3,
         "adjustDownAnnual": 0.1,
         "maxPayPremiumPercent": 50,
+        "minOfCensus": 0.8,
+        "maxGrowthMultiple": 3,
+        "maxGrowthAnnual": 0.12,
+        "maxDeclineAnnual": 0.04,
         "towns": towns,
     }
     OUT.write_text(json.dumps(doc, indent=2) + "\n")

@@ -101,7 +101,12 @@ public partial class Main : Control
             if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
             // open before plot, so a plot's build folio (--open build:estate_farm) is open when its card is built
             if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3, build:spinning_mill
-            if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
+            if (_args.TryGetValue("plot", out var plot))
+            {
+                // --plot mine: the plot of your first works in this town (crash repro and screenshots)
+                if (plot == "mine") plot = _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Firm == _game.Me)?.Plot ?? plot;
+                OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
+            }
             if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "family", "guide" }.ToList().IndexOf(tab);
             if (_args.ContainsKey("open")) Refresh();
             // --works N (0-based) or --works idle: open that row of Your works on the Firm tab (screenshots)
@@ -1170,7 +1175,7 @@ public partial class Main : Control
     private static string StatusText(BuildingSnapshot b)
     {
         var g = _statusGame;
-        if (b.Status != "NoInputs" || g is null || b.Firm != g.Me) return StatusText(b);
+        if (b.Status != "NoInputs" || g is null || b.Firm != g.Me) return StatusText(b.Status);
         var d = g.Data;
         var r = d.Recipes[d.BuildingTypes[d.BuildingTypeIndex(b.Type)].Recipe];
         var shortOf = new List<string>();
@@ -1181,7 +1186,7 @@ public partial class Main : Control
             var m = g.Market(b.City, good.Id);
             shortOf.Add(good.Name.ToLowerInvariant() + (!m.HasMarket ? " (none to buy here)" : !b.AutoBuyInputs ? " (buying is off)" : m.Stock < i.Quantity ? " (sold out here)" : " (too dear here)"));
         }
-        return shortOf.Count == 0 ? StatusText(b) : "Idle: short of " + string.Join(", ", shortOf);
+        return shortOf.Count == 0 ? StatusText(b.Status) : "Idle: short of " + string.Join(", ", shortOf);
     }
 
     private static string StatusText(string s) => s switch

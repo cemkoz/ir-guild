@@ -27,7 +27,7 @@ static string FindDataDir()
 }
 
 if (args.Length > 0 && args[0] is "politics-calibrate" or "politics-report") return PoliticsTool.Run(args, FindDataDir());
-if (args.Length > 0 && args[0] is "towns-report" or "towns-calibrate") return TownsTool.Run(args, FindDataDir());
+if (args.Length > 0 && args[0] is "towns-report" or "towns-calibrate" or "towns-stress") return TownsTool.Run(args, FindDataDir());
 if (args.Length > 0 && args[0] == "dynasty-report") return DynastyTool.Run(args, FindDataDir());
 if (args.Length == 0 || args[0] != "run") return Usage();
 
