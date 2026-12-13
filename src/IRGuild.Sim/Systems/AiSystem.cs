@@ -32,6 +32,8 @@ internal static class AiSystem
                 if (worst is null) break;
                 Close(data, s, f, worst);
             }
+            // Debt (ADR-014): a bill is rolled over only while the house needs the money; a house with the cash lets it run off.
+            ManageDebt(data, s, f, diff);
             // Materials keep coming only while the works use them: a supply route whose goods are piling up in the
             // warehouse (over two months' worth) is stopped; the works' own local buying covers any later need.
             s.Routes.RemoveAll(r => r.Firm == f.Index && r.BuyAtOrigin && !r.SellAtDestination
@@ -66,8 +68,12 @@ internal static class AiSystem
             // 2. Expand into the best-returning project it can afford with a 25% cash buffer, keeping back three
             // months' wages for the works it already runs (a house that spends its last pound on plant is one bad
             // quarter from the bankers' door).
-            long reserve = 3 * s.Buildings.Where(b => b.Firm == f.Index).Sum(b => WageSystem.Monthly(data, s, b.City, data.BuildingTypes[b.Type]) * b.Level);
+            long reserve = Reserve(data, s, f, diff);
             long free = f.Cash + diff.CreditUse.MulRound(Math2.MaxLong(0, f.CreditLimit)) - reserve;
+            // Beyond its own cash a house may borrow up to its leverage target (ADR-014): plans are judged on cash plus
+            // that headroom, and the money is raised only for the project chosen.
+            long cash = free;
+            free += Headroom(data, s, f, spec, diff);
             var options = new List<Option>();
             // A new site beyond the family's span needs a hired manager: salary plus the agency loss (ADR-005).
             var eco = data.Economy;
@@ -94,7 +100,7 @@ internal static class AiSystem
                     long annualPermille = o.Value.MonthlyProfit * 12 * 1000 / buildCost;
                     if (annualPermille < hurdle) continue;
                     long owned = s.Buildings.Count(b => b.Firm == f.Index && b.City == c && b.Type == t);
-                    options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), Method = method.Index });
+                    options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), Method = method.Index, Cost = buildCost });
                 }
             // Expanding existing works needs no new plot: the outlet for capital once a town fills up. Only works that
             // are paying their way on their own accounts are expanded.
@@ -108,7 +114,7 @@ internal static class AiSystem
                 if (annualPermille < hurdle) continue;
                 if (options.Any(x => x.UpgradeId != 0 && x.City == b.City && x.Type == b.Type)) continue;
                 long owned = s.Buildings.Count(x => x.Firm == f.Index && x.City == b.City && x.Type == b.Type);
-                options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), UpgradeId = b.Id });
+                options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), UpgradeId = b.Id, Cost = cost });
             }
             // Re-equipping a works with a later method of its lineage (ADR-012), judged on the gain at national prices.
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index).OrderBy(b => b.Id))
@@ -120,7 +126,7 @@ internal static class AiSystem
                 if (gain <= 0 || cost <= 0 || cost + cost / 4 > free) continue;
                 long annualPermille = gain * 12 * 1000 / cost;
                 if (annualPermille < hurdle) continue;
-                options.Add(new Option(b.City, b.Type, b.City, gain, ReturnPermille: annualPermille, UpgradeId: b.Id, Method: m.Index, Retrofit: true));
+                options.Add(new Option(b.City, b.Type, b.City, gain, ReturnPermille: annualPermille, UpgradeId: b.Id, Method: m.Index, Retrofit: true, Cost: cost));
             }
             if (options.Count > 0)
             {
@@ -128,6 +134,9 @@ internal static class AiSystem
                     : a.City != b.City ? a.City.CompareTo(b.City) : a.Type != b.Type ? a.Type.CompareTo(b.Type)
                     : a.UpgradeId != b.UpgradeId ? a.UpgradeId.CompareTo(b.UpgradeId) : a.Retrofit.CompareTo(b.Retrofit));
                 var choice = options[(int)(pick % (uint)Math2.MinInt(diff.ChoiceSpread, options.Count))];
+                long need = choice.Cost + choice.Cost / 4 - cash;
+                // No house borrows to expand while its books show a loss.
+                if (need > 0 && (f.LastMonthProfit < 0 || Raise(data, s, f, spec, diff, need, plant: true) < need)) goto trade;
                 Building? built;
                 if (choice.Retrofit)
                 {
@@ -150,6 +159,7 @@ internal static class AiSystem
             }
             // 3. A specialised house also deals in the goods of its own trade (buying its materials where they are
             // cheap, selling its wares where they are dear), within its route allowance.
+            trade:
             if (spec.MaxRoutes > 0) TradeReview(data, s, f, spec, diff);
         }
     }
@@ -233,7 +243,9 @@ internal static class AiSystem
         int ventures = s.Routes.Count(r => r.Firm == f.Index && r.BuyAtOrigin && r.SellAtDestination);
         if (ventures >= maxRoutes) return;
         // Capital: a merchant keeps a reserve and spreads the rest over the ventures it may still open.
-        long budget = Math2.MaxLong(0, f.Cash) / (1 + maxRoutes - ventures);
+        long reserve = Reserve(data, s, f, diff);
+        long own = Math2.MaxLong(0, f.Cash - reserve);
+        long budget = (own + Headroom(data, s, f, spec, diff)) / (1 + maxRoutes - ventures);
         int overseasCount = s.Routes.Count(r => r.Firm == f.Index && r.BuyAtOrigin && r.SellAtDestination && (data.Cities[r.From].Abroad || data.Cities[r.To].Abroad));
         long hurdle = (spec.MinAnnualReturn ?? data.Scenario.AiMinAnnualReturn).MulRound(1000) + diff.HurdleAdd.MulRound(1000);
         (int from, int to, int good, long qty, long margin) best = (-1, -1, -1, 0, 0);
@@ -265,6 +277,13 @@ internal static class AiSystem
             }
         }
         if (best.from < 0) return;
+        // A merchant's working capital is a month's cargo per month at sea; what his own cash doesn't cover he raises.
+        {
+            var bp = Transport.Path(data, s, best.from, best.to, best.good);
+            long tied = Markets.BuyCost(data, s, best.from, best.good, best.qty) * (1 + bp.LagDays / GameClock.DaysPerMonth);
+            long gap = tied - own / (1 + maxRoutes - ventures);
+            if (gap > 0 && Raise(data, s, f, spec, diff, gap, plant: false) < gap) return;
+        }
         bool insure = spec.Insure && (data.Cities[best.from].Abroad || data.Cities[best.to].Abroad);
         s.Routes.Add(new TradeRoute
         {
@@ -297,6 +316,159 @@ internal static class AiSystem
         return (revenue - risk - cost - carriage - agency, cost);
     }
 
+    // ───────────────────────── Borrowing (ADR-014) ─────────────────────────
+
+    /// <summary>Months of wages held back, raised when the money market looks stretched by a house that reads it.</summary>
+    private static long Reserve(GameData data, WorldState s, Firm f, AiDifficulty diff)
+    {
+        long wages = 3 * s.Buildings.Where(b => b.Firm == f.Index).Sum(b => WageSystem.Monthly(data, s, b.City, data.BuildingTypes[b.Type]) * b.Level);
+        Fixed caution = diff.PanicCaution * Stress(data, s);
+        return wages + (Fixed.FromInt(2) * caution).MulRound(wages);
+    }
+
+    /// <summary>0..1, from what anyone can see in the Loans tab: 1 in a panic, else how far the banks' lending is past the
+    /// danger line (utilisation above the threshold, scaled to the rest of the way to full).</summary>
+    internal static Fixed Stress(GameData data, WorldState s)
+    {
+        if (data.Credit is null || !s.Credit.Enabled) return Fixed.Zero;
+        if (s.Credit.InPanic) return Fixed.One;
+        Fixed thr = CreditData.F(data.Credit.File.Panics.UtilisationThreshold), u = CreditSystem.Utilisation(s);
+        if (u <= thr || thr >= Fixed.One) return Fixed.Zero;
+        return Fixed.Min(Fixed.One, (u - thr) / (Fixed.One - thr));
+    }
+
+    /// <summary>Contracted debt: bills, mortgages and partners' capital, plus any overdrawn balance.</summary>
+    internal static long Debt(WorldState s, Firm f)
+    {
+        long d = Math2.MaxLong(0, -f.Cash);
+        if (!s.Credit.Enabled) return d;
+        foreach (var l in s.Credit.Loans)
+            if (l.Firm == f.Index && l.Kind is LoanKind.Bill or LoanKind.Mortgage or LoanKind.Partner) d += l.Principal;
+        return d;
+    }
+
+    /// <summary>Plant, stock, land and cash in hand.</summary>
+    internal static long Assets(GameData data, WorldState s, Firm f) =>
+        Credit.Collateral(data, s, f) + (s.Credit.Enabled ? CreditSystem.LandValue(s, f.Index) : 0) + Math2.MaxLong(0, f.Cash);
+
+    /// <summary>How much more the house will borrow: its leverage target on assets (cut by caution × stress) less its debt.</summary>
+    internal static long Headroom(GameData data, WorldState s, Firm f, AiFirmSpec spec, AiDifficulty diff)
+    {
+        if (data.Credit is null || !s.Credit.Enabled) return 0;
+        Fixed target = spec.Leverage * diff.LeverageScale * (Fixed.One - diff.PanicCaution * Stress(data, s));
+        if (target <= Fixed.Zero) return 0;
+        // Debt as a share of assets after borrowing x: (D + x) / (A + x) ≤ t  ⇔  x ≤ (tA − D) / (1 − t).
+        long a = Assets(data, s, f), d = Debt(s, f);
+        long room = target.MulRound(a) - d;
+        if (room <= 0 || target >= Fixed.One) return 0;
+        return (room * 1000) / Math2.MaxLong(1, 1000 - target.MulRound(1000));
+    }
+
+    /// <summary>
+    /// Raise at least <paramref name="need"/> in cash through the house's preferred contracts, each sized to what is left
+    /// and to what the lender offers. A house that matches maturities funds plant with long money first. Returns cash raised.
+    /// </summary>
+    internal static long Raise(GameData data, WorldState s, Firm f, AiFirmSpec spec, AiDifficulty diff, long need, bool plant)
+    {
+        var cd = data.Credit;
+        if (cd is null || !s.Credit.Enabled || need <= 0) return 0;
+        var order = spec.Funding;
+        if (plant && diff.MatchMaturity && Array.IndexOf(order, "bill") >= 0)
+            order = order.Where(k => k != "bill").Append("bill").ToArray();
+        // In a panic a cautious house signs nothing short.
+        bool shortOk = diff.PanicCaution * Stress(data, s) < Fixed.FromDecimal(0.5m);
+        long raised = 0;
+        foreach (var kind in order)
+        {
+            long left = need - raised;
+            if (left <= 0) break;
+            switch (kind)
+            {
+                case "bill":
+                    if (!shortOk) break;
+                    int tenor = cd.File.Bill.TenorsMonths.Max();
+                    foreach (var b in s.Credit.Banks)
+                    {
+                        if (b.Failed || b.Relationship[f.Index] < 0) continue;
+                        left = need - raised;
+                        if (left <= 0) break;
+                        var (face, _) = CreditSystem.BillOffer(data, s, f, b);
+                        // Face to net `left` after discount and fee (a little over, to be safe).
+                        long want = left + left / 20 + CreditSystem.BillFee(cd, left);
+                        long amt = Math2.MinLong(face, want);
+                        if (amt < 10 * Math2.MaxLong(1, cd.File.Bill.FeeFarthings)) continue;
+                        long before = f.Cash;
+                        CreditSystem.DiscountBill(data, s, f, b, amt, tenor, renew: true);
+                        raised += f.Cash - before;
+                    }
+                    break;
+                case "mortgage":
+                    foreach (var w in s.Buildings.Where(x => x.Firm == f.Index).OrderBy(x => x.Id).ToList())
+                    {
+                        left = need - raised;
+                        if (left <= 0) break;
+                        raised += Mortgage(data, s, f, w.Id, left);
+                    }
+                    break;
+                case "land":
+                    raised += Mortgage(data, s, f, -1, left);
+                    break;
+                case "kin":
+                case "partner":
+                {
+                    bool kin = kind == "kin";
+                    var (cap, _) = CreditSystem.PartnerOffer(data, s, f, kin);
+                    long amt = Math2.MinLong(cap, left + cd.File.Partner.FeeFarthings);
+                    if (amt < 10 * Math2.MaxLong(1, cd.File.Partner.FeeFarthings)) break;
+                    long before = f.Cash;
+                    CreditSystem.TakePartner(data, s, f, amt, kin);
+                    raised += f.Cash - before;
+                    break;
+                }
+            }
+        }
+        if (raised != 0) f.CreditLimit = Credit.Limit(data, s, f);
+        return raised;
+    }
+
+    private static long Mortgage(GameData data, WorldState s, Firm f, long building, long left)
+    {
+        var cd = data.Credit!;
+        var (max, _) = CreditSystem.MortgageOffer(data, s, f, building);
+        long amt = Math2.MinLong(max, left + CreditSystem.MortgageFee(cd, left));
+        if (amt < 10 * Math2.MaxLong(1, cd.File.Mortgage.FeeFarthings)) return 0;
+        long before = f.Cash;
+        CreditSystem.TakeMortgage(data, s, f, building, amt, cd.File.Mortgage.TermsYears.Max());
+        return f.Cash - before;
+    }
+
+    /// <summary>
+    /// Monthly: bills are rolled over only while the house needs the money (cash beyond its reserve doesn't cover them);
+    /// at a review month, surplus cash first buys out sleeping partners, then pays off mortgages, then kin.
+    /// </summary>
+    internal static void ManageDebt(GameData data, WorldState s, Firm f, AiDifficulty diff)
+    {
+        if (data.Credit is null || !s.Credit.Enabled) return;
+        long spare = f.Cash - Reserve(data, s, f, diff);
+        foreach (var l in s.Credit.Loans)
+        {
+            if (l.Firm != f.Index || l.Kind != LoanKind.Bill) continue;
+            bool covered = spare >= l.Principal;
+            l.Renew = !covered;
+            if (covered) spare -= l.Principal;
+        }
+        if (GameClock.MonthIndex(s.Tick) % 12 != (f.Index % 12)) return;
+        foreach (var kind in new[] { (LoanKind.Partner, false), (LoanKind.Mortgage, false), (LoanKind.Partner, true) })
+            foreach (var l in s.Credit.Loans.Where(x => x.Firm == f.Index && x.Kind == kind.Item1 && (kind.Item1 != LoanKind.Partner || x.Kin == kind.Item2) && !x.Notice)
+                         .OrderBy(x => x.Id).ToList())
+            {
+                if (spare < 2 * l.Principal) continue;
+                f.Cash -= l.Principal;
+                spare -= l.Principal;
+                s.Credit.Loans.Remove(l);
+            }
+    }
+
     /// <summary>Agency loss share at <paramref name="managed"/> sites beyond the span; mirrors <see cref="Management.LossShare"/>.</summary>
     private static Fixed AgencyLossAt(Economy eco, int managed)
     {
@@ -314,7 +486,7 @@ internal static class AiSystem
     }
 
     private readonly record struct Option(int City, int Type, int SellCity, long MonthlyProfit, long ReturnPermille = 0, long UpgradeId = 0,
-        long Revenue = 0, int Method = 0, bool Retrofit = false, int[]? Sources = null);
+        long Revenue = 0, int Method = 0, bool Retrofit = false, int[]? Sources = null, long Cost = 0);
 
     /// <summary>
     /// Monthly profit of one level of a works of type t at city c using method m, including the price impact of buying a

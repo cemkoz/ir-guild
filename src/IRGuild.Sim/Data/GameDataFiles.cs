@@ -166,7 +166,9 @@ public sealed record AiFirmFile(
     [property: JsonPropertyName("insure")] bool Insure = false,
     [property: JsonPropertyName("minAnnualReturn")] decimal? MinAnnualReturn = null,
     [property: JsonPropertyName("tradeGoods")] string? TradeGoods = null,
-    [property: JsonPropertyName("towns")] IReadOnlyList<string>? Towns = null);
+    [property: JsonPropertyName("towns")] IReadOnlyList<string>? Towns = null,
+    [property: JsonPropertyName("leverage")] decimal? Leverage = null,
+    [property: JsonPropertyName("funding")] IReadOnlyList<string>? Funding = null);
 
 public sealed record ScenarioFile(
     [property: JsonPropertyName("startOptions")] IReadOnlyList<StartOptionFile> StartOptions,
@@ -192,4 +194,7 @@ public sealed record AiDifficultyFile(
     [property: JsonPropertyName("lotStockDivisor")] int LotStockDivisor,
     [property: JsonPropertyName("routeShare")] decimal RouteShare,
     [property: JsonPropertyName("startCashShare")] decimal StartCashShare,
-    [property: JsonPropertyName("creditUse")] decimal CreditUse = 0m);
+    [property: JsonPropertyName("creditUse")] decimal CreditUse = 0m,
+    [property: JsonPropertyName("leverageScale")] decimal LeverageScale = 1m,
+    [property: JsonPropertyName("panicCaution")] decimal PanicCaution = 0m,
+    [property: JsonPropertyName("matchMaturity")] bool MatchMaturity = false);

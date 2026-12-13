@@ -39,7 +39,6 @@ public partial class Main
     /// <summary>Called from Main.Refresh: the open book follows each month and each command.</summary>
     private void RefreshInfo(bool fromTick)
     {
-        TrackWorks();
         if (!InfoOpen || _game is null) return;
         if (fromTick && _game.MyMonths.Count == _infoMonths && !(_infoSection is "dispatches" or "afloat" && _game.NewWeek)) return;
         ShowInfo();
