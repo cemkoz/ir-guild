@@ -1,5 +1,5 @@
 {
-  "calibration": "placeholder-phase0: structure from docs/research/marriage-market-mechanic.md and status-mechanic.md; values await Gemini T8 (marriage, demography) and T11 (status, honours). Money scaled to the game economy (merchant start \u00a32,500).",
+  "calibration": "fitted-v1 (2026-12-13) by simulated method of moments: irguild-sim dynasty-report, 24 seeds 1770-1914, targets from data/history series uk_demography_by_class_1750_1911, moment_elite_marriage_sorting, uk_marriage_settlements_1770_1880, uk_peerage_size_and_creations_1780_1914 (T8/T11, literature recall, low-medium confidence). Results: docs/research/dynasty-calibration.md. Know-how, managers and status-conversion rates remain placeholder-phase0. Money scaled to the game economy (merchant start \u00a32,500).",
   "industries": [
     {
       "id": "agriculture",
@@ -67,11 +67,11 @@
     }
   ],
   "demography": {
-    "calibration": "placeholder-phase0 (L): elite life tables after Hollingsworth's peerage studies and Wrigley-Schofield; replace with T8",
+    "calibration": "fitted-v1: bands shaped after Hollingsworth (peerage) and Wrigley et al.; level and trend fitted to uk_demography_by_class_1750_1911 (peerage male e0 37 for 1750-99 cohort, 50 for 1850-74; IMR 150; ducal childlessness 1 in 6; 1911 professional completed family size 2.8). sterileShare, fertilityTrend fitted; departAge is a design parameter (younger sons leave the model)",
     "mortality": [
       {
         "toAge": 1,
-        "rate": 0.14
+        "rate": 0.155
       },
       {
         "toAge": 5,
@@ -112,11 +112,56 @@
     ],
     "fertileFromAge": 18,
     "fertileToAge": 44,
-    "annualBirthRate": 0.28,
+    "annualBirthRate": 0.31,
     "maleBirthShare": 0.512,
     "adultAge": 16,
     "headMinAge": 18,
-    "departAge": 26
+    "departAge": 30,
+    "mortalityTrend": [
+      {
+        "year": 1770,
+        "value": 1.3
+      },
+      {
+        "year": 1800,
+        "value": 1.2
+      },
+      {
+        "year": 1850,
+        "value": 0.9
+      },
+      {
+        "year": 1880,
+        "value": 0.75
+      },
+      {
+        "year": 1914,
+        "value": 0.65
+      }
+    ],
+    "fertilityTrend": [
+      {
+        "year": 1870,
+        "value": 1.0
+      },
+      {
+        "year": 1880,
+        "value": 0.8
+      },
+      {
+        "year": 1890,
+        "value": 0.6
+      },
+      {
+        "year": 1900,
+        "value": 0.5
+      },
+      {
+        "year": 1914,
+        "value": 0.45
+      }
+    ],
+    "sterileShare": 0.16
   },
   "knowHow": {
     "calibration": "placeholder-phase0 (P)",
@@ -145,23 +190,25 @@
     "dismissalStatusCost": 0.03
   },
   "marriage": {
-    "calibration": "placeholder-phase0: coefficients to be fitted to T8 sorting tables (Choo-Siow); portion and jointure ratios (L) Habakkuk 1994",
-    "womenFromAge": 19,
-    "womenToAge": 35,
+    "calibration": "fitted-v1 to moment_elite_marriage_sorting (gentry within landed 0.70; middle-class within group 0.55; peers' sons' brides from peerage/baronetage 0.40 to 1849, business 0.10 then 0.20) and uk_demography_by_class_1750_1911 (age at first marriage, never-married share); portions validated against uk_marriage_settlements_1770_1880 (peer \u00a320k, gentry \u00a35k, merchant \u00a33k; jointure 10%). weddingTitledMultiplier is a design choice (Cem: marrying down costs aristocrats more)",
+    "womenFromAge": 20,
+    "womenToAge": 36,
     "menFromAge": 23,
-    "menToAge": 45,
+    "menToAge": 60,
     "annualMeetRate": 0.35,
-    "statusComplementarity": 1.0,
+    "statusComplementarity": 0.0,
     "statusForMoney": 0.4,
     "knowHowComplementarity": 0.3,
+    "sameTradeNetwork": 0.5,
     "sameDenomination": 0.3,
     "quakerEndogamy": 1.0,
     "quakerDisownmentEndYear": 1859,
     "ageGapPenaltyPerYear": 0.03,
-    "preferredAgeGap": 3,
-    "prestigeCostRank": 0.8,
-    "prestigeTitledMultiplier": 1.5,
-    "affectionSd": 0.15,
+    "preferredAgeGap": 5,
+    "prestigeCostRank": 0.9,
+    "prestigeTitledMultiplier": 0.0,
+    "weddingTitledMultiplier": 1.5,
+    "affectionSd": 0.45,
     "marriageCost": 0.3,
     "maxSigmaDistance": 0.6,
     "portionShareOfWealth": 0.08,
@@ -185,14 +232,17 @@
     "suitorsShown": 5
   },
   "status": {
-    "calibration": "placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP \u00a3100/yr land qualification (1744)",
+    "calibration": "conversion rates placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP \u00a3100/yr land qualification (1744). Honours fitted-v1 to uk_peerage_size_and_creations_1780_1914: first manufacturing peerage 1856 (classFromYear), creations ~13% of the peerage stock per decade rising after 1885; land status capped at a great estate and aiLandShareOfSurplus/tradeDepreciation tuned so business families do not take most honours before 1885",
     "baseDepreciation": 0.02,
-    "tradeDepreciation": 0.03,
+    "tradeDepreciation": 0.04,
     "gentryTradeMultiplier": 1.0,
     "landStatusPerThousandPounds": 0.05,
     "landMaturityYears": 25,
     "landRentAnnual": 0.03,
     "landCollateralShare": 0.25,
+    "foreclosureStatusPerThousandPounds": 0.1,
+    "landStatusFullUpToFarthings": 38400000,
+    "landStatusAboveCapShare": 0.25,
     "countryHouseCostFarthings": 5760000,
     "countryHouseBuildYears": 4,
     "countryHouseStatusPerYear": 0.6,
@@ -210,17 +260,38 @@
     "titles": [
       {
         "id": "baronet",
-        "perDecade": 1.5,
+        "perDecade": 0.4,
         "minSigma": 0.8,
         "statusPerYear": 0.5,
         "onAward": 5
       },
       {
         "id": "peer",
-        "perDecade": 0.5,
-        "minSigma": 0.9,
+        "perDecade": 0.3,
+        "minSigma": 0.8,
         "statusPerYear": 1.5,
-        "onAward": 15
+        "onAward": 15,
+        "perDecadeByYear": [
+          {
+            "year": 1770,
+            "value": 0.3
+          },
+          {
+            "year": 1830,
+            "value": 0.3
+          },
+          {
+            "year": 1885,
+            "value": 0.45
+          }
+        ],
+        "classFromYear": [
+          {
+            "class": "manufacturer",
+            "year": 1856
+          }
+        ],
+        "minLandFarthings": 9600000
       }
     ],
     "creditSlope": 0.4,
@@ -228,7 +299,7 @@
     "creditMax": 1.2,
     "patronageMinSigma": 0.7,
     "patronageAnnualFarthings": 384000,
-    "aiLandShareOfSurplus": 0.1,
+    "aiLandShareOfSurplus": 0.04,
     "aiCashReserveFarthings": 2880000,
     "backgroundWealthGrowth": 0.03
   },
@@ -708,7 +779,7 @@
     },
     {
       "class": "gentry",
-      "count": 9,
+      "count": 14,
       "denomination": "anglican",
       "statusMin": 15,
       "statusMax": 35,

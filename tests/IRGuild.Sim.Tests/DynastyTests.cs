@@ -170,8 +170,9 @@ public class DynastyTests(ITestOutputHelper output)
     public void Proposal_ForDaughter_SettlesInJanuary_WithThePortion()
     {
         var sim = NewSim();
-        RunYears(sim, 1);
-        sim.StepMonth(); // past the January 1771 market: Anne (17 in 1770) is 19 at the next one
+        int from = sim.Data.Dynasty!.File.Marriage.WomenFromAge;
+        RunYears(sim, from - 18);
+        sim.StepMonth(); // past this January's market: Anne (17 in 1770) reaches the marriageable age at the next one
         var snap = sim.Snapshot();
         var fam = snap.Families!.First(f => f.Firm == P);
         var anne = fam.Members.First(m => m.Name.StartsWith("Anne"));
@@ -279,6 +280,94 @@ public class DynastyTests(ITestOutputHelper output)
         Assert.Equal(Fixed.One, StatusQuery.Sigma(data, sim.State, 0));
         StatusQuery.AddStatus(data, sim.State, 0, Fixed.FromInt(-10_000), "");
         Assert.Equal(Fixed.Zero, StatusQuery.StatusStock(sim.State, 0));
+    }
+
+    [Fact]
+    public void StatusQuery_LandValue_IsTheEstateAtCost()
+    {
+        var gentry = NewSim("gentry");
+        Assert.Equal(PlayerFamily(gentry).LandValue, StatusQuery.LandValue(gentry.State, 0));
+        Assert.Equal(6000L * 960, StatusQuery.LandValue(gentry.State, 0));
+        Assert.Equal(0, StatusQuery.LandValue(NewSim("merchant").State, 0));
+        Assert.Equal(0, StatusQuery.LandValue(gentry.State, 999));
+    }
+
+    [Fact]
+    public void StatusQuery_KinLenders_AreTheLivingInLawFamilies()
+    {
+        var sim = NewSim("gentry", 3);
+        var st = sim.State.Dynasty;
+        int years = 0;
+        while (years < 20 && StatusQuery.KinLenders(sim.State, 0).Count == 0) { RunYears(sim, 1); years++; }
+        var (n, w) = StatusQuery.KinLenders(sim.State, 0);
+        Assert.True(n > 0, "a gentry family with two marriageable children forms an in-law link within 20 years");
+        var kin = st.People.Where(p => p.Alive && p.Spouse >= 0 && st.People[p.Spouse].Alive)
+            .Select(p => p.Family == 0 && p.BirthFamily != 0 ? p.BirthFamily : p.BirthFamily == 0 && p.Family != 0 ? p.Family : -1)
+            .Where(f => f > 0 && !st.Families[f].Extinct).Distinct().ToList();
+        Assert.Equal(kin.Count, n);
+        Assert.Equal(kin.Sum(f => st.Families[f].Wealth), w);
+        Assert.Equal((0, 0L), StatusQuery.KinLenders(sim.State, 999));
+    }
+
+    [Fact]
+    public void StatusQuery_ForecloseLand_TakesNewestParcelsAndStanding()
+    {
+        var data = TestData.Load();
+        var sim = NewSim("gentry");
+        var fam = PlayerFamily(sim);
+        fam.Land.Add(new LandParcel(1000L * 960, sim.State.Year(data)));   // a recent purchase
+        long before = fam.LandValue;
+        Fixed status = fam.Status;
+        long taken = StatusQuery.ForecloseLand(data, sim.State, 0, 1500L * 960);
+        Assert.Equal(1500L * 960, taken);
+        Assert.Equal(before - taken, fam.LandValue);
+        Assert.Single(fam.Land);                                         // the new parcel went first, then 500 of the old
+        Assert.Equal(5500L * 960, fam.Land[0].Farthings);
+        Assert.True(fam.Status < status);
+        Assert.Equal(5500L * 960, StatusQuery.ForecloseLand(data, sim.State, 0, long.MaxValue / 2)); // capped at holdings
+        Assert.Empty(fam.Land);
+        Assert.Equal(0, StatusQuery.ForecloseLand(data, sim.State, 0, 960));
+    }
+
+    [Fact]
+    public void YearSeries_InterpolatesAndHoldsFlat()
+    {
+        var series = new List<YearValue> { new() { Year = 1800, Value = 1.2m }, new() { Year = 1850, Value = 0.7m } };
+        Assert.Equal(DynastyData.F(1.2m), DynastyData.AtYear(series, 1770, Fixed.One));
+        Assert.Equal(DynastyData.F(0.95m), DynastyData.AtYear(series, 1825, Fixed.One));
+        Assert.Equal(DynastyData.F(0.7m), DynastyData.AtYear(series, 1900, Fixed.One));
+        Assert.Equal(Fixed.One, DynastyData.AtYear(new List<YearValue>(), 1825, Fixed.One));
+    }
+
+    [Fact]
+    public void Sterility_IsFixedPerWoman_AtRoughlyTheDataShare()
+    {
+        var sim = NewSim();
+        var dd = sim.Data.Dynasty!;
+        var women = sim.State.Dynasty.People.Where(p => !p.Male).ToList();
+        int sterile = women.Count(w => DynastySystem.Sterile(dd, sim.State.Seed, w));
+        Assert.Equal(sterile, women.Count(w => DynastySystem.Sterile(dd, sim.State.Seed, w)));
+        double share = sterile / (double)women.Count, target = (double)dd.File.Demography.SterileShare;
+        output.WriteLine($"sterile {sterile}/{women.Count} vs {target}");
+        Assert.InRange(share, target / 3, target * 3);
+    }
+
+    [Fact]
+    public void ExtinctLandedLine_PassesEstateAndTitleToAnHeir()
+    {
+        var sim = NewSim(seed: 9);
+        var st = sim.State.Dynasty;
+        var peer = st.Families.First(f => f.Firm < 0 && f.Class == SocialClass.Peer);
+        long land = peer.LandValue;
+        int classCount = st.Families.Count(f => !f.Extinct && f.Class == SocialClass.Peer);
+        foreach (var p in st.Members(peer.Index).ToList()) p.DeathYear = sim.State.Year(sim.Data);
+        RunYears(sim, 1);
+        Assert.True(peer.Extinct);
+        Assert.Equal(0, peer.LandValue);
+        var heir = st.Families.Last(f => f.Class == SocialClass.Peer && !f.Extinct);
+        Assert.Equal(2, heir.Title);
+        Assert.True(heir.LandValue >= land);
+        Assert.Equal(classCount, st.Families.Count(f => !f.Extinct && f.Class == SocialClass.Peer));
     }
 
     [Fact]

@@ -19,6 +19,36 @@ public static class Folio
 
     public static void Open(string list, string? row) => OpenRow[list] = row;
 
+    /// <summary>Width of one figure column when a list has a shared header row.</summary>
+    public const float FigureWidth = 100;
+    private static readonly HashSet<string> Headed = new();
+
+    /// <summary>
+    /// One header row of column labels for a list (design proposal 2026-12-13, "uniform lists"). Rows of a headed
+    /// list then show right-aligned figures under these labels instead of repeating the label in every row.
+    /// </summary>
+    public static void Header(Container parent, string list, string first, params string[] labels)
+    {
+        Headed.Add(list);
+        var pad = new MarginContainer();
+        pad.AddThemeConstantOverride("margin_left", 12);
+        pad.AddThemeConstantOverride("margin_right", 12 + 10); // row padding + the list's scrollbar
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 12);
+        var f = Ui.Label(first.ToUpperInvariant(), 11, UiTheme.InkSoft);
+        f.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        row.AddChild(f);
+        foreach (var l in labels)
+        {
+            var c = Ui.Label(l.ToUpperInvariant(), 11, UiTheme.InkSoft);
+            c.HorizontalAlignment = HorizontalAlignment.Right;
+            c.CustomMinimumSize = new Vector2(FigureWidth, 0);
+            row.AddChild(c);
+        }
+        pad.AddChild(row);
+        parent.AddChild(pad);
+    }
+
     /// <summary>Adds one row (and its folio, built lazily, if open) to <paramref name="parent"/>.</summary>
     public static void AddRow(Container parent, string list, string id, Texture2D? icon, string name, string descriptor,
         IReadOnlyList<Figure> figures, Verdict verdict, string? verdictText, Func<Control> folio, Action? onChanged, Control? actions = null)
@@ -45,6 +75,21 @@ public static class Folio
         var figs = new HBoxContainer();
         figs.AddThemeConstantOverride("separation", 20);
         if (icon != null) figs.AddChild(Ui.Spacer(44));
+        if (Headed.Contains(list))
+        {
+            figs.AddThemeConstantOverride("separation", 12);
+            if (actions != null) { actions.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter; figs.AddChild(actions); actions = null; }
+            figs.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Pass });
+            foreach (var f in figures)
+            {
+                var v = Ui.Label(f.Value, 16, f.Color ?? UiTheme.Ink);
+                v.HorizontalAlignment = HorizontalAlignment.Right;
+                v.CustomMinimumSize = new Vector2(FigureWidth, 0);
+                if (f.Tooltip != null) { v.MouseFilter = Control.MouseFilterEnum.Pass; v.TooltipText = f.Tooltip; }
+                figs.AddChild(v);
+            }
+            figures = Array.Empty<Figure>();
+        }
         foreach (var f in figures)
         {
             var fc = Ui.Column(0);

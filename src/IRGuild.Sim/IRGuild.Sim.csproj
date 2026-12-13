@@ -15,5 +15,6 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="IRGuild.Sim.Tests" />
+    <InternalsVisibleTo Include="irguild-sim" />
   </ItemGroup>
 </Project>
