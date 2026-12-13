@@ -80,6 +80,8 @@ public sealed class LockstepHost : LockstepPeer
     private readonly Dictionary<long, string> _hashes = new(); // by step sequence
     private readonly Queue<long> _hashOrder = new();
     private long _seq;
+    private string? _dataHashCache;
+    private string _dataHash => _dataHashCache ??= Wire.DataHash(Data);
     private readonly List<SimCommand> _local = new();
     private volatile bool _stopping;
 
@@ -203,7 +205,10 @@ public sealed class LockstepHost : LockstepPeer
         {
             case "hello":
                 if (seat.Seat >= 0) break;
-                string? why = m.Protocol != Wire.ProtocolVersion ? "Different game version: everyone needs the same build."
+                bool sameBuild = m.Protocol == Wire.ProtocolVersion && m.Build == Wire.Build && m.DataHash == _dataHash;
+                string? why = !sameBuild
+                    ? $"The host is on build {Wire.Build}; you have {(m.Build is null ? "an older build" : "build " + m.Build)}. "
+                      + "Everyone needs the same build: download the latest IRGuild-windows.zip from the releases page."
                     : Started ? "The game has already started."
                     : Seats.Count >= MaxSeats ? $"The game is full ({MaxSeats} players)." : null;
                 if (why != null) { conn.Send(new NetMessage { T = "reject", Text = why }); conn.Dispose(); break; }
@@ -278,7 +283,7 @@ public sealed class LockstepGuest : LockstepPeer
     {
         _conn = conn;
         MySeat = -1;
-        _conn.Send(new NetMessage { T = "hello", Protocol = Wire.ProtocolVersion, Name = name });
+        _conn.Send(new NetMessage { T = "hello", Protocol = Wire.ProtocolVersion, Name = name, Build = Wire.Build, DataHash = Wire.DataHash(data) });
     }
 
     /// <summary>Connect to a host ("1.2.3.4", "1.2.3.4:7777" or a host name). Throws on failure.</summary>
