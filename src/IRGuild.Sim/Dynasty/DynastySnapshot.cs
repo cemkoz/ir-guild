@@ -15,7 +15,7 @@ public sealed record FamilySnapshot(string Id, string Surname, string? Firm, str
     long[] KnowHowPermille, int FrontierIndustries, long CreditMultiplierPermille, long VisibleTradePermille, bool Extinct,
     IReadOnlyList<PersonSnapshot> Members, IReadOnlyList<PersonSnapshot> SonsInLaw, IReadOnlyList<SuitorListSnapshot> Suitors,
     IReadOnlyList<StatusDriverSnapshot>? StatusDrivers = null, long StatusTrendMilli = 0, long DrawingsPerYear = 0,
-    long GamblingLastYear = 0, long RetrofitCostPermille = 1000);
+    long GamblingLastYear = 0, long RetrofitCostPermille = 1000, int EarlyAccessYears = 0);
 
 /// <summary>One source of the family's yearly status change, in thousandths of a status point a year (decay is negative).</summary>
 public sealed record StatusDriverSnapshot(string Source, long MilliPerYear);
@@ -92,7 +92,8 @@ public static class DynastySnapshots
                 firm ? Pm(StatusQuery.CreditMultiplier(data, s, fam.Firm)) : 1000,
                 Pm(DynastySystem.VisibleTrade(data, s, fam)), fam.Extinct, members, sils, suitors, drivers, trend,
                 DynastySystem.DrawingsPerYear(data, s, fam), fam.GamblingLastYear,
-                firm ? Pm(StatusQuery.RetrofitCostFactor(data, s, fam.Firm)) : 1000));
+                firm ? Pm(StatusQuery.RetrofitCostFactor(data, s, fam.Firm)) : 1000,
+                firm ? StatusQuery.EarlyAccessYears(data, s, fam.Firm) : 0));
         }
         return list;
     }

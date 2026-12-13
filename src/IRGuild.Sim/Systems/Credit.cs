@@ -6,7 +6,7 @@ namespace IRGuild.Sim.Systems;
 
 /// <summary>
 /// Credit lines. Collateral = plant at half its build cost per level plus warehouse stock at local unit value (half the
-/// reference price where there is no market). Contracts, banks and panics: <see cref="CreditSystem"/> (ADR-014).
+/// reference price where there is no market), plus canal and railway subscriptions at par (ADR-022). Contracts, banks and panics: <see cref="CreditSystem"/> (ADR-014).
 /// A firm is only in distress when it is beyond its line.
 /// </summary>
 public static class Credit
@@ -25,7 +25,7 @@ public static class Credit
                 if (q <= 0) continue;
                 stock += data.Cities[c].HasMarket[g] ? q * s.PriceFarthings[s.Ix(c, g)] : q * data.Goods[g].BasePriceFarthings / 2;
             }
-        return plant + stock;
+        return plant + stock + Lines.LineSystem.Holdings(s, f.Index);
     }
 
     /// <summary>

@@ -87,7 +87,8 @@ public sealed record LinkFile(
     [property: JsonPropertyName("to")] string To,
     [property: JsonPropertyName("eras")] IReadOnlyList<LinkEraFile> Eras,
     [property: JsonPropertyName("calibration")] string Calibration,
-    [property: JsonPropertyName("notes")] string? Notes = null);
+    [property: JsonPropertyName("notes")] string? Notes = null,
+    [property: JsonPropertyName("telegraphYear")] int? TelegraphYear = null);
 
 /// <summary>How a link is worked from a given year (ADR-007): a canal or railway opening changes mode, distance, time and capacity.</summary>
 public sealed record LinkEraFile(
@@ -122,6 +123,8 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("marketFeeShare")] decimal MarketFeeShare = 0m,
     [property: JsonPropertyName("familySpanOfControl")] int FamilySpanOfControl = 0,
     [property: JsonPropertyName("managerSalaryPerMonthFarthings")] long ManagerSalaryPerMonthFarthings = 0,
+    [property: JsonPropertyName("agencyFeeFarthings")] long AgencyFeeFarthings = 0,
+    [property: JsonPropertyName("agencyUpkeepPerMonthFarthings")] long AgencyUpkeepPerMonthFarthings = 0,
     [property: JsonPropertyName("agencyLossPerSpan")] decimal AgencyLossPerSpan = 0m,
     [property: JsonPropertyName("agencyLossCap")] decimal AgencyLossCap = 0m,
     [property: JsonPropertyName("agencyLossExponent")] int AgencyLossExponent = 1,

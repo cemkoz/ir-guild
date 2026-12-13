@@ -55,6 +55,13 @@ public partial class Main
         auto.Toggled += on => { _autosaveOn = on; SaveSettings(); };
         col.AddChild(auto);
 
+        var eras = new CheckBox { Text = "Towns change with the times (off keeps the 1770 look)", ButtonPressed = CityView.PeriodEditions };
+        eras.Toggled += on => { CityView.PeriodEditions = on; _cityView?.QueueRedraw(); ApplyEra(force: true); };
+        col.AddChild(eras);
+
+        col.AddChild(Ui.Label("MUSIC", 12, UiTheme.InkSoft));
+        col.AddChild(MusicControls());
+
         col.AddChild(Ui.Label("Saved games and settings are kept in " + ProjectSettings.GlobalizePath("user://"), 12, UiTheme.InkSoft, true));
         col.AddChild(Ui.Row(Ui.Button("‹ Back", () => { if (inGame) ShowPauseSheet(); else ShowStartScreen(); }, "Esc")));
         if (inGame) ShowOverlay(col, 520); else ShowMenuPage(col, 520);

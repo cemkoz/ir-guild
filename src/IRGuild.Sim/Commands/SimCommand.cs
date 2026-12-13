@@ -22,12 +22,16 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(SellCommand), "sell")]
 [JsonDerivedType(typeof(CreateRouteCommand), "create_route")]
 [JsonDerivedType(typeof(DeleteRouteCommand), "delete_route")]
+[JsonDerivedType(typeof(Trade.OpenAgencyCommand), "open_agency")]
+[JsonDerivedType(typeof(Trade.CloseAgencyCommand), "close_agency")]
 [JsonDerivedType(typeof(Politics.LobbyCommand), "lobby")]
 [JsonDerivedType(typeof(Politics.BuyBoroughCommand), "buy_borough")]
 [JsonDerivedType(typeof(Politics.BuyPlaceCommand), "buy_place")]
 [JsonDerivedType(typeof(Politics.StandForSeatCommand), "stand_for_seat")]
 [JsonDerivedType(typeof(Politics.ProposeBillCommand), "propose_bill")]
 [JsonDerivedType(typeof(Politics.PromotePrivateActCommand), "promote_private_act")]
+[JsonDerivedType(typeof(Lines.PromoteLineCommand), "promote_line")]
+[JsonDerivedType(typeof(Lines.SubscribeLineCommand), "subscribe_line")]
 [JsonDerivedType(typeof(Politics.FoundLeagueCommand), "found_league")]
 [JsonDerivedType(typeof(Politics.JoinLeagueCommand), "join_league")]
 [JsonDerivedType(typeof(Politics.DebatePledgeCommand), "debate_pledge")]
@@ -153,6 +157,7 @@ public sealed record BuyCommand(long Tick, string Firm, string City, string Good
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
         if (!s.Introduced(data, g)) { Reject(s, f, $"{data.Goods[g].Name} is not made or sold before {data.Goods[g].FromYear}."); return; }
+        if (!Trade.Agencies.MayTrade(data, f, c)) { Reject(s, f, $"you have no agent at {data.Cities[c].Name}: open an agency there first."); return; }
         var (q, cost) = Markets.Buy(data, s, f, c, g, Quantity);
         if (q == 0) Reject(s, f, "nothing bought (no stock or no cash).");
         else if (f.IsPlayer) s.Log(f.Index, $"Bought {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(cost)}.");
@@ -168,6 +173,7 @@ public sealed record SellCommand(long Tick, string Firm, string City, string Goo
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
         if (!s.Introduced(data, g)) { Reject(s, f, $"{data.Goods[g].Name} is not made or sold before {data.Goods[g].FromYear}."); return; }
+        if (!Trade.Agencies.MayTrade(data, f, c)) { Reject(s, f, $"you have no agent at {data.Cities[c].Name}: open an agency there first."); return; }
         var (q, rev) = Markets.Sell(data, s, f, c, g, Quantity);
         if (q == 0) Reject(s, f, "nothing to sell in that warehouse.");
         else if (f.IsPlayer) s.Log(f.Index, $"Sold {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(rev)}.");
@@ -185,6 +191,8 @@ public sealed record CreateRouteCommand(long Tick, string Firm, string From, str
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Goods[g].Tradable) { Reject(s, f, $"{data.Goods[g].Name} cannot be carried between towns."); return; }
         if (a == b || QuantityPerMonth <= 0 || !Systems.Transport.Path(data, s, a, b, g).Reachable) { Reject(s, f, "a route needs two connected cities and a positive quantity."); return; }
+        foreach (int c in new[] { a, b })
+            if (!Trade.Agencies.MayTrade(data, f, c)) { Reject(s, f, $"you have no agent at {data.Cities[c].Name}: open an agency there first."); return; }
         s.Routes.Add(new TradeRoute
         {
             Id = s.NextEntityId++, Firm = f.Index, From = a, To = b, Good = g,

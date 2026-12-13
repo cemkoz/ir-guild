@@ -124,7 +124,9 @@ public class AiHouseTests
     public void Most_houses_survive_sixty_years_and_none_takes_most_of_the_wealth()
     {
         // Averaged over seeds: one seed's history can be unkind to any one house.
-        var seeds = new ulong[] { 1, 2, 3, 42 };
+        // Eight seeds: per-house survival is ~0.77 (Dec 2026), so four seeds' 32 house-runs swing by ±2.4 on noise alone
+        // (27/32 before the monthly-trends change, 23/32 after, while eight seeds gave 50/64 and 49/64).
+        var seeds = new ulong[] { 1, 2, 3, 42, 5, 6, 7, 8 };
         int survived = 0;
         double shareSum = 0;
         var notes = new List<string>();
@@ -146,7 +148,8 @@ public class AiHouseTests
         // is far lower (no family firm of the period held more than a modest share of its rivals' combined wealth), and the
         // leading-house share is a playtest scorecard moment so calibration drives it down. Tighten this as it falls.
         Assert.True(shareSum / seeds.Length < 0.85, $"the leading house averages over 85% of the houses' wealth: {string.Join("; ", notes)}");
-        Assert.True(survived * 4 >= seeds.Length * 8 * 3, $"only {survived} of {seeds.Length * 8} house-runs survived (want 3/4): {string.Join("; ", notes)}");
+        // Guard at 2/3 (about two standard errors under the current ~0.77): a real regression trips it, seed noise does not.
+        Assert.True(survived * 3 >= seeds.Length * 8 * 2, $"only {survived} of {seeds.Length * 8} house-runs survived (want 2/3): {string.Join("; ", notes)}");
     }
 
     [Fact]

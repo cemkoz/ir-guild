@@ -189,7 +189,7 @@ public partial class Main
         col.AddChild(MenuItem("Save game", SaveNow, !canSave ? "Only the host can save a multiplayer game"
             : _game?.Net != null ? "Save the match; load it from Load game to host it again, and friends rejoin their houses by name"
             : "Save to a new file; the game also saves itself each January", !canSave));
-        col.AddChild(MenuItem("Settings", () => ShowSettings(true), "Interface size, full screen, autosave"));
+        col.AddChild(MenuItem("Settings", () => ShowSettings(true), "Interface size, full screen, autosave, period towns"));
         if (_saveNotice != null) col.AddChild(Ui.Label(_saveNotice, 13, UiTheme.Good, true));
         _saveNotice = null;
         col.AddChild(MenuItem("Main menu", () => { CloseOverlay(); foreach (var c in GetChildren().Skip(1)) c.QueueFree(); _game = null; ShowStartScreen(); }, "Leave this game (unsaved progress since January's autosave is lost)"));
@@ -285,7 +285,7 @@ public partial class Main
         var session = new GameSession(f.Start, f.Seed, f.AiHouses, f.AiDifficulty) { HouseName = f.HouseName, Crest = CrestSpec.Decode(f.Crest) };
         bool same = session.Replay(f.Commands, f.Tick, f.Hash);
         StartGame(session);
-        _councilYear = session.Snap.Year;
+        _councilYear = session.Snap.Year; _seenTech = null; _notices.Clear();
         _autosaveYear = session.Snap.Year;
         if (!same)
         {

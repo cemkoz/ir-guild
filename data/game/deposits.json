@@ -1,5 +1,5 @@
 {
-  "calibration": "Placement historical (literature recall, sources per deposit); size classes, depthCostMax and extensions placeholder-judgement (ADR-022), to be tuned against the playtest scorecard.",
+  "calibration": "Placement historical (literature recall, sources per deposit); size classes, depthCostMax and extensions placeholder-judgement (ADR-025), to be tuned against the playtest scorecard.",
   "sizeLevelYears": { "small": 350, "medium": 1750, "large": 5000 },
   "depthCostMax": 0.5,
   "methodDepthSensitivity": {
@@ -11,7 +11,7 @@
   },
   "fields": [
     { "mineral": "coal", "shallowReserves": 400000000,
-      "calibration": "placeholder-judgement (ADR-022 addendum): about the cumulative hands-off British coal output to 1880, so the shallow field is about a third worked by 1850 and gone by 1880. Steam pits spread because shallow coal ran out (Flinn 1984, ch. 3; playtest). Playtest fits it and the sensitivities to the diffusion anchors." }
+      "calibration": "placeholder-judgement (ADR-025 addendum): about the cumulative hands-off British coal output to 1880, so the shallow field is about a third worked by 1850 and gone by 1880. Steam pits spread because shallow coal ran out (Flinn 1984, ch. 3; playtest). Playtest fits it and the sensitivities to the diffusion anchors." }
   ],
   "deposits": [
     { "city": "birmingham", "plot": "pithead-1", "mineral": "coal", "name": "Thick Coal (Ten-Yard seam)", "size": "medium",

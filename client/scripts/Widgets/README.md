@@ -25,3 +25,15 @@ viewport is 1600×900). The result is pixel-identical to the mocks at 1080p. Set
 
 Preview against the mocks:
 `godot --path client --resolution 1920x1080 res://scripts/Widgets/WidgetPreview.tscn -- --page commodity|works --shot /tmp/w.png`
+
+## Era kits (EraKit.cs)
+`EraKit.For(year)` → kit for era I–IV (boundaries 1815 / 1848 / 1880; era I always when `CityView.PeriodEditions` is off):
+`Panel()` stylebox, `DrawCorners(ci, rect)`, `RuleControl()` under headings, `TitleFont`/`TitleCaps` for screen titles,
+`Accent` for sub-heads. `EraPanel` is a PanelContainer that dresses itself. Preview: `--page era`.
+
+## Portraits and family tree (Portrait.cs, FamilyTree.cs)
+`new Portrait(new PortraitSpec(person.Id, person.Male, person.Age, snap.Year, family.Class, person.Traits, deceased), width)`:
+an engraved profile bust in the period oval frame. Face seeded by id (stable for life); hair, dress and lines follow
+age, sex, era, class and traits (old_fashioned and over-60s dress one era back; dandy; sickly; robust).
+`PortraitArt.Draw(ci, rect, spec)` draws into any control. `FamilyTree { Nodes = TreeNode[] }`: generations as rows,
+partners beside (`PartnerOf`), head gilt-ruled, `PersonClicked(id)`. Previews: `--page portraits`, `--page tree`.

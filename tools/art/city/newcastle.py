@@ -281,6 +281,11 @@ SPEC = dict(
   props=[dict(asset="filler/cart", x=620, y=int(close_y(620))+22, s=1.0), dict(asset="filler/cart", x=1330, y=int(close_y(1330))+24, s=1.0),
          dict(asset="filler/lamp", x=1030, y=int(close_y(1030))-12, s=1.0), dict(asset="filler/cart", x=790, y=int(bank(790))-12, s=1.0),
          dict(asset="filler/tree", x=250, y=900, s=1.1), dict(asset="filler/tree", x=1700, y=300, s=1.2), dict(asset="filler/tree", x=800, y=470, s=1.0)],
+  park=dict(name="Leazes Park", **{"from": 1848}, poly=[(1500,150),(1700,140),(1720,280),(1510,290)]),
+  rails=[
+    dict(name="Central", **{"from": 1839}, path=[(40,1150),(250,1150),(430,1152)],
+         station=[(420,1130),(640,1130),(640,1175),(420,1175)]),
+  ],
   plots=[
     P("fx_market_hall",1090,1185,"small","street","existing","The Guildhall and Sandhill market by the bridge foot.","filler/market_hall","fixture"),
     P("fx_chapel",500,975,"small","street","existing","Dissenters' meeting house.","filler/chapel","fixture"),

@@ -79,9 +79,10 @@ public partial class Main
 
         InfoSection(col, "The town's own trade", "a month, before prices and shocks");
         var lines = new List<string>();
-        foreach (var e in cd.Endowments.Where(e => e.BaseOutputPerMonth > 0))
+        bool Exists(int good) => d.Goods[good].FromYear <= g.Snap.Year;
+        foreach (var e in cd.Endowments.Where(e => e.BaseOutputPerMonth > 0 && Exists(e.Good)))
             lines.Add($"Native output: {Ui.Qty(e.BaseOutputPerMonth)} {d.Goods[e.Good].Unit} {d.Goods[e.Good].Name.ToLowerInvariant()}");
-        foreach (var ind in cd.Industries.Where(i => i.BatchesPerMonth > 0))
+        foreach (var ind in cd.Industries.Where(i => i.BatchesPerMonth > 0 && d.Recipes[i.Recipe].Outputs.All(o => Exists(o.Good))))
         {
             var r = d.Recipes[ind.Recipe];
             string Part(IRGuild.Sim.Data.GoodQty q) => $"{Ui.Qty(q.Quantity * ind.BatchesPerMonth)} {d.Goods[q.Good].Unit} {d.Goods[q.Good].Name.ToLowerInvariant()}";
@@ -89,7 +90,7 @@ public partial class Main
         }
         if (lines.Count == 0) lines.Add("No native output or local trades beyond the households.");
         foreach (var l in lines) col.AddChild(Ui.Label(l, 14, UiTheme.Ink, true));
-        var wants = d.Goods.Where(x => x.HouseholdDemandPer1000PerMonth > IRGuild.Sim.Numerics.Fixed.Zero && cd.HasMarket[x.Index])
+        var wants = d.Goods.Where(x => x.HouseholdDemandPer1000PerMonth > IRGuild.Sim.Numerics.Fixed.Zero && cd.HasMarket[x.Index] && Exists(x.Index))
             .Select(x => (x, q: x.HouseholdDemandPer1000PerMonth.MulRound(c.Population) / 1000)).OrderByDescending(x => x.q * x.x.BasePriceFarthings).Take(6).ToList();
         if (wants.Count > 0)
             col.AddChild(Ui.Label("Households buy, at normal prices: " + string.Join(", ", wants.Select(w => $"{Ui.Qty(w.q)} {w.x.Unit} {w.x.Name.ToLowerInvariant()}")) + ".", 14, UiTheme.InkSoft, true));
@@ -105,6 +106,13 @@ public partial class Main
             col.AddChild(Ui.Label("Dear: " + string.Join(", ", ms.AsEnumerable().Reverse().Take(3).Select(Rel)), 14, UiTheme.Ink, true));
         }
         col.AddChild(Ui.Label($"{ms.Count} goods traded here. The full list is on the town card's Market tab.", 13, UiTheme.InkSoft, true));
+
+        var talk = TradeTalk(b => b.City == c.Id);
+        if (talk.Count > 0)
+        {
+            InfoSection(col, "Talk in the trade", "rumours of new works and closures here");
+            AddTradeTalkLines(col, talk.Take(6).ToList(), showTown: false, showGood: true);
+        }
 
         if (g.Snap.Credit is { } credit)
         {
@@ -180,6 +188,7 @@ public partial class Main
                 ("Voyage", Ui.Days(l.LagDays), null),
                 ("Freight / ton", $"{Ui.Money(l.BulkFarthingsPerTonne)} bulk", null),
                 ("Cargoes lost", Permille(l.LossPermille), l.LossPermille >= 50 ? UiTheme.Bad : null)));
+            col.AddChild(Ui.Label(NewsText(g, l), 14, l.NewsLagDays > 0 ? UiTheme.InkSoft : UiTheme.Ink, true));   // ADR-023
             if (!l.PrivateTrade) col.AddChild(Ui.Label("Closed to private trade" + (l.Notes != null ? ": " + l.Notes : "."), 15, UiTheme.Bad, true));
             else if (l.Notes != null) col.AddChild(Ui.Label(l.Notes, 14, UiTheme.InkSoft, true));
             if (l.NextEraYear is int y) col.AddChild(Ui.Label($"Expected to change around {y}" + (l.NextEraMode != null ? $" ({ModeName(l.NextEraMode).ToLowerInvariant()})." : "."), 14, UiTheme.InkSoft, true));

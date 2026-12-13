@@ -45,7 +45,7 @@
               "effects": {"type": "object", "additionalProperties": {"type": "number"}, "propertyNames": {"enum": [
                 "drawings", "learn", "mortality", "fertility", "landRent", "retrofitCost", "aiRetrofit", "aiLeverage", "oratory", "patronage",
                 "officeStatus", "tradeDecay", "magistrateSigma", "statusPerYear", "minMethodAge", "gambleLossChance", "gambleLossShare",
-                "gambleWinChance", "gambleWinShare", "leaning"]}},
+                "gambleWinChance", "gambleWinShare", "leaning", "earlyAccessYears"]}},
               "industries": {"type": "array", "items": {"type": "string"}}
             }
           }

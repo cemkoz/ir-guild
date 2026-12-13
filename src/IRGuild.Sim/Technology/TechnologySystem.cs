@@ -33,7 +33,9 @@ public static class Technology
 {
     public static Method Of(GameData data, Building b) => data.Technology.Methods[b.Method];
 
-    public static bool Available(GameData data, WorldState s, Method m) => s.Year(data) >= m.FromYear;
+    /// <summary>Whether the method can be used now; for a firm, its head's character may bring it forward (Innovator, ADR-013).</summary>
+    public static bool Available(GameData data, WorldState s, Method m, int firm = -1) =>
+        s.Year(data) + (firm >= 0 ? Dynasty.StatusQuery.EarlyAccessYears(data, s, firm) : 0) >= m.FromYear;
 
     public static bool Patented(GameData data, WorldState s, Method m) => s.Year(data) < m.PatentUntilYear;
 
@@ -53,7 +55,7 @@ public static class Technology
     private static readonly Fixed ObsoleteShare = Fixed.FromDecimal(0.02m);
 
     /// <summary>Whether a firm can put up a new works with this method now.</summary>
-    public static bool Buildable(GameData data, WorldState s, Method m) => !m.BackgroundOnly && Available(data, s, m) && !Obsolete(data, s, m);
+    public static bool Buildable(GameData data, WorldState s, Method m, int firm = -1) => !m.BackgroundOnly && Available(data, s, m, firm) && !Obsolete(data, s, m);
 
     /// <summary>Running cost per batch for a firm's works: the method's running cost plus any patent licence.</summary>
     public static long ConversionPerBatch(GameData data, WorldState s, Method m) =>
@@ -71,7 +73,7 @@ public static class Technology
     /// <summary>Full unit cost per batch at national prices: non-input cost + inputs (licence included while patented).</summary>
     public static Fixed UnitCost(GameData data, WorldState s, Method m)
     {
-        // Mining methods cost more as the national shallow field is worked out, by their depth sensitivity (ADR-022).
+        // Mining methods cost more as the national shallow field is worked out, by their depth sensitivity (ADR-025).
         Fixed c = Systems.Deposits.MethodCostFactor(data, s, m.BuildingType, m.Index) * m.NonInputCostPerBatch
             + Fixed.FromInt(Patented(data, s, m) ? m.LicencePerBatch : 0);
         foreach (var i in data.Recipes[m.Recipe].Inputs) c += Fixed.FromInt(i.Quantity * NationalPrice(data, s, i.Good));
@@ -82,16 +84,16 @@ public static class Technology
     /// The cheapest method a firm can build now for this type (lowest unit cost at national prices; later wins ties). With
     /// <paramref name="minAgeYears"/> &gt; 0, only methods at least that old are considered (an Old-fashioned head of family).
     /// </summary>
-    public static Method BestNew(GameData data, WorldState s, int type, int minAgeYears = 0)
+    public static Method BestNew(GameData data, WorldState s, int type, int minAgeYears = 0, int firm = -1)
     {
         var tech = data.Technology;
         // Fall back to the base (a type whose base is not yet available is refused by Build); otherwise the cheapest buildable.
         Method best = tech.Methods[tech.BaseOf[type]];
-        Fixed bestCost = Buildable(data, s, best) ? UnitCost(data, s, best) : Fixed.MaxValue;
+        Fixed bestCost = Buildable(data, s, best, firm) ? UnitCost(data, s, best) : Fixed.MaxValue;
         foreach (int k in tech.MethodsOf[type])
         {
             var m = tech.Methods[k];
-            if (!Buildable(data, s, m) || k == best.Index) continue;
+            if (!Buildable(data, s, m, firm) || k == best.Index) continue;
             if (minAgeYears > 0 && s.Year(data) - m.FromYear < minAgeYears) continue;
             Fixed c = UnitCost(data, s, m);
             if (c <= bestCost) { best = m; bestCost = c; }
@@ -117,7 +119,7 @@ public static class Technology
         if (m.BuildingType != b.Type) return $"{m.Name} is not a method for {Systems.FirmActions.Article(bt.Name)} {bt.Name}.";
         if (m.Index == b.Method) return "The works already uses that method.";
         if (m.BackgroundOnly) return $"{m.Name} is not worked in a manufactory.";
-        if (!Available(data, s, m)) return $"{m.Name} is not available until {m.FromYear}.";
+        if (!Available(data, s, m, b.Firm)) return $"{m.Name} is not available until {m.FromYear}.";
         if (m.Kind == MethodKind.Rebuild) return $"{m.Name} needs a new works; it can't be fitted to an old one.";
         if (!IsRetrofitAncestor(data, b.Method, m.Index)) return $"{m.Name} doesn't build on the works' {Of(data, b).Name}.";
         return null;

@@ -48,6 +48,11 @@ SPEC = dict(
          dict(asset="filler/lamp", x=860, y=752, s=1.0), dict(asset="filler/lamp", x=1000, y=752, s=1.0),
          dict(asset="filler/tree", x=700, y=745, s=1.0), dict(asset="filler/tree", x=660, y=748, s=.9),
          dict(asset="filler/cart", x=360, y=560, s=1.0), dict(asset="filler/tree", x=1500, y=1330, s=1.2)],
+  park=dict(name="Prince's Park", **{"from": 1842}, poly=[(1880,1170),(2140,1150),(2160,1290),(1900,1300)]),
+  rails=[
+    dict(name="Lime Street", **{"from": 1836}, path=[(2360,1020),(2100,960),(1830,895)],
+         station=[(1650,872),(1830,872),(1830,915),(1650,915)]),
+  ],
   plots=[
     P("fx_church",760,568,"medium","street","existing","St Nicholas, the sailors' church near the Strand.","filler/church","fixture"),
     P("fx_market_hall",930,720,"medium","street","existing","The Exchange and town hall on the market place.","filler/market_hall","fixture"),

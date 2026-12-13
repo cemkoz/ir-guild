@@ -56,7 +56,20 @@ def rect_poly(cx, cy, w, h):
 SIZE = {  # plot footprint (w, h) and building draw scale (building canvas 128 wide)
     "small": (112, 56, 0.875), "medium": (144, 60, 1.125), "large": (180, 68, 1.4)}
 
-def build(spec):
+# Era editions (docs: "Towns and interface that change by era"). The 1770 layout is the base; later
+# editions keep every base street, plot and block (unless a railway cuts through) and add growth around it.
+# grow: town-ellipse scale; roof: cumulative thresholds brick/brick2/tile/slate (rest thatch); soot: wash over town.
+ERA = {
+    1770: dict(grow=1.00, roof=(.42, .68, .84, .94), soot=0.00, mills=0, smoke=False, park=False, trams=0),
+    1815: dict(grow=1.22, roof=(.45, .72, .84, .96), soot=0.04, mills=7, smoke=False, park=False, trams=0),
+    1835: dict(grow=1.40, roof=(.44, .70, .78, .98), soot=0.07, mills=11, smoke=True, park=False, trams=0),
+    1848: dict(grow=1.58, roof=(.40, .64, .70, .995), soot=0.10, mills=15, smoke=True, park=True, trams=0),
+    1871: dict(grow=1.80, roof=(.36, .58, .62, 1.0), soot=0.12, mills=18, smoke=True, park=True, trams=1),
+    1895: dict(grow=2.00, roof=(.34, .54, .58, 1.0), soot=0.12, mills=20, smoke=True, park=True, trams=2),
+}
+EDITIONS = tuple(ERA)
+
+def build(spec, era=1770, rail=False):
     W, H, FR = spec["W"], spec["H"], spec.get("FR", 48)
     rnd = random.Random(spec["seed"])
     frame = box(FR, FR, W - FR, H - FR)
@@ -94,17 +107,21 @@ def build(spec):
     avoid = prep(unary_union([water.buffer(5), street_union.buffer(1.5), reserved]))
     placed, tree_geoms = [], []
     blocks = []
-    def try_block(c, t, n, ln, dp, row):
+    def try_block(c, t, n, ln, dp, row, sf=None, rg=None, lim=None, av=None, grid=None, gap=1.8):
         ux, uy = t; vx, vy = n
         a, b = ln / 2, dp / 2
         pts = [(c[0] + sx * ux * a + sy * vx * b, c[1] + sx * uy * a + sy * vy * b) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         pg = Polygon(pts)
         if not frame.buffer(-6).contains(pg): return False
-        if score(*c) > {0: 1.0, 1: .6, 2: .8}[row] + rnd.uniform(-.08, .08): return False
-        if avoid.intersects(pg): return False
-        g = pg.buffer(1.8)
-        for q in placed:
-            if q.intersects(g): return False
+        if (sf or score)(*c) > (lim or {0: 1.0, 1: .6, 2: .8})[row] + (rg or rnd).uniform(-.08, .08): return False
+        if (av or avoid).intersects(pg): return False
+        g = pg.buffer(gap)
+        if grid is None:
+            for q in placed:
+                if q.intersects(g): return False
+        else:
+            if any(q.intersects(g) for q in grid.near(g)): return False
+            grid.add(pg)
         placed.append(pg)
         blocks.append((c, (ux, uy), (vx, vy), a, b))
         return True
@@ -149,6 +166,11 @@ def build(spec):
                 try_block((x, y), (tx, ty), (-ty, tx), rnd.uniform(24, 48), rnd.uniform(18, 26), 2)
             gy += 26
     block_union = unary_union(placed) if placed else Polygon()
+    E = ERA[era]
+    street_base = street_union
+    G = grow(spec, era, rail, E, frame, water, street_union, reserved, block_union, placed, blocks, try_block, score, streets)
+    street_union = G["streets"]
+    block_union = unary_union(placed) if placed else Polygon()
     # ---- fields (outside town; subtract everything built)
     fields = []
     fa = math.radians(spec.get("field_angle", 14))
@@ -165,8 +187,8 @@ def build(spec):
             cells.append(affinity.rotate(box(x, y, x + wd, y + hgt), spec.get("field_angle", 14), origin=(0, 0)).buffer(-3.2, join_style=2))
             x += wd
         y += hgt
-    built = unary_union([water.buffer(9), street_union.buffer(3.5), reserved.buffer(2), block_union.buffer(7)])
-    for cell in cells:
+    built = unary_union([water.buffer(9), street_union.buffer(3.5), reserved.buffer(2), block_union.buffer(7), G["built"]])
+    for ci, cell in enumerate(cells):
         c = cell.centroid
         if score(c.x, c.y) < spec.get("field_min_score", 0.9) and not cell.intersection(frame).area < 1: 
             # inside the town: only allow if far from blocks anyway (handled by subtraction)
@@ -176,24 +198,28 @@ def build(spec):
             p = p.buffer(-2.5, join_style=2).buffer(2.5, join_style=2)
             if p.area < 2600 or p.minimum_rotated_rectangle.length < 1: continue
             if score(p.centroid.x, p.centroid.y) < .6: continue
-            fields.append(p)
+            fields.append((p, ci, len(fields)))
+    park = G["park"]
     # ---- compose svg
     o = []
     o.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" stroke-linecap="round" stroke-linejoin="round">')
     o.append(f'<g id="ground"><rect id="land-fill" x="0" y="0" width="{W}" height="{H}" fill="{LAND}"/>')
     tg = unary_union([affinity.scale(Point(cx, cy).buffer(1, 48), rx, ry) for cx, cy, rx, ry in ellipses]).buffer(-60).buffer(40).intersection(frame)
     o.append(f'<path id="town-ground" d="{poly_d(tg)}" fill="{PD}" fill-opacity=".55"/>')
+    if era > 1770:
+        o.append(f'<path id="suburb-ground" d="{poly_d(G["zone"].buffer(-40).buffer(20).difference(tg))}" fill="{PD}" fill-opacity=".38"/>')
     for ex in spec.get("ground_extras", []):
         o.append(ex)
     wash = [(SAP, .20), (SAP, .30), (OCHRE, .14), (SAP, .14), (PD, .6)]
     furrow_d = []
     hedge_d = []
-    for i, p in enumerate(fields):
-        col, op = wash[rnd.randrange(len(wash))]
+    for p, ci, _ in fields:
+        fr = random.Random(f"{spec['seed']}:field:{ci}")
+        col, op = wash[fr.randrange(len(wash))]
         o.append(f'<path d="{poly_d(p)}" fill="{col}" fill-opacity="{op}" fill-rule="evenodd"/>')
         hedge_d.append(boundary_d(p))
-        if (col, op) in ((OCHRE, .14), (PD, .6)) or rnd.random() < .15:
-            ang = rnd.choice([0, 90, 25, -30]) + spec.get("field_angle", 14)
+        if (col, op) in ((OCHRE, .14), (PD, .6)) or fr.random() < .15:
+            ang = fr.choice([0, 90, 25, -30]) + spec.get("field_angle", 14)
             inner = p.buffer(-5)
             if inner.is_empty: continue
             minx, miny, maxx, maxy = inner.bounds
@@ -210,6 +236,8 @@ def build(spec):
     hd = "".join(hedge_d)
     o.append(f'<path id="hedges" d="{hd}" fill="none" stroke="{SOFT}" stroke-width=".8"/>')
     o.append(f'<path id="hedge-dots" d="{hd}" fill="none" stroke="{SAP}" stroke-opacity=".8" stroke-width="3.4" stroke-dasharray="0.1 7"/>')
+    if park is not None:
+        o.extend(park_svg(park, random.Random(f"{spec['seed']}:park")))
     o.append('</g>')
     # water
     o.append('<g id="water">')
@@ -275,9 +303,10 @@ def build(spec):
     # blocks
     cls = {k: [] for k in ("brick", "brick2", "tile", "slate", "thatch")}
     ridge, hatch = [], []
+    t1, t2, t3, t4 = E["roof"]
     for c, u, v, a, b in blocks:
-        r = rnd.random()
-        k = "brick" if r < .42 else "brick2" if r < .68 else "tile" if r < .84 else "slate" if r < .94 else "thatch"
+        r = random.Random(f"{spec['seed']}:roof:{c[0]:.0f}:{c[1]:.0f}").random()
+        k = "brick" if r < t1 else "brick2" if r < t2 else "tile" if r < t3 else "slate" if r < t4 else "thatch"
         pts = [(c[0] + sx * u[0] * a + sy * v[0] * b, c[1] + sx * u[1] * a + sy * v[1] * b) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         cls[k].append("M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z")
         ridge.append(f"M{c[0]-u[0]*a:.1f},{c[1]-u[1]*a:.1f} L{c[0]+u[0]*a:.1f},{c[1]+u[1]*a:.1f}")
@@ -292,6 +321,7 @@ def build(spec):
     o.append(f'<path id="roof-ridges" d="{"".join(ridge)}" fill="none" stroke="{INK}" stroke-opacity=".8" stroke-width=".8"/>')
     o.append(f'<path id="roof-hatching" d="{"".join(hatch)}" fill="none" stroke="{SOFT}" stroke-width=".55"/>')
     o.append('</g>')
+    o.extend(G["svg"])
     # decor: yards, trees, boats, market cross, stone walls
     o.append('<g id="decor">')
     for y in spec.get("yards", []):
@@ -307,14 +337,15 @@ def build(spec):
             x, yy = rnd.uniform(minx, maxx), rnd.uniform(miny, maxy)
             if yp.buffer(-8).contains(Point(x, yy)) and not reserved.difference(unary_union([Polygon(q) for q in spec.get("yards", [])])).buffer(2).contains(Point(x, yy)) and n < 5:
                 tree(x, yy, rnd.uniform(5, 7)); n += 1
-    for p in fields[::1]:
-        if rnd.random() < .55:
+    for p, ci, pi in fields:
+        fr = random.Random(f"{spec['seed']}:trees:{ci}")
+        if fr.random() < .55:
             ip = p.buffer(-8)
             if ip.is_empty: continue
             minx, miny, maxx, maxy = ip.bounds
-            for _ in range(rnd.randint(1, 3)):
-                x, y = rnd.uniform(minx, maxx), rnd.uniform(miny, maxy)
-                if ip.contains(Point(x, y)): tree(x, y, rnd.uniform(5, 8))
+            for _ in range(fr.randint(1, 3)):
+                x, y = fr.uniform(minx, maxx), fr.uniform(miny, maxy)
+                if ip.contains(Point(x, y)): tree(x, y, fr.uniform(5, 8))
     # waterside willows
     for pts, w in spec.get("rivers", []):
         ls = LineString(spline(pts)); s = rnd.uniform(20, 60)
@@ -323,9 +354,9 @@ def build(spec):
             side = rnd.choice((-1, 1)); q = ls.interpolate(min(ls.length, s + 4))
             tx, ty = q.x - p.x, q.y - p.y; d = math.hypot(tx, ty) or 1
             x, y = p.x - ty / d * side * (w / 2 + 9), p.y + tx / d * side * (w / 2 + 9)
-            pt = Point(x, y)
+            pt = Point(x, y); rr = rnd.uniform(4.5, 6.5)
             if frame.buffer(-10).contains(pt) and not reserved.buffer(8).contains(pt) and not street_union.buffer(5).contains(pt) and not block_union.buffer(3).contains(pt):
-                tree(x, y, rnd.uniform(4.5, 6.5))
+                tree(x, y, rr)
             s += rnd.uniform(40, 90)
     # drop trees that fall on built things
     keep = []
@@ -342,8 +373,229 @@ def build(spec):
     o.append('</g>')
     o.append(frame_svg(W, H, FR, spec.get("compass", (W - 160, H - 170, 70)), spec.get("scalebar", (W - 520, H - 110))))
     o.append('</svg>')
-    geo = dict(water=water, streets=street_union, blocks=block_union, reserved=reserved, frame=frame)
+    geo = dict(water=water, streets=street_union, blocks=block_union, reserved=reserved, frame=frame, rail=G["rail"])
     return "\n".join(o), geo, len(blocks), len(fields)
+
+class Grid:
+    """Spatial hash for growth blocks (thousands of them; the base pass's linear scan would be quadratic)."""
+    def __init__(self, cell=80): self.c, self.d = cell, {}
+    def _keys(self, g):
+        x0, y0, x1, y1 = g.bounds; c = self.c
+        return [(i, j) for i in range(int(x0 // c), int(x1 // c) + 1) for j in range(int(y0 // c), int(y1 // c) + 1)]
+    def add(self, g):
+        for k in self._keys(g): self.d.setdefault(k, []).append(g)
+    def near(self, g):
+        seen = {}
+        for k in self._keys(g):
+            for q in self.d.get(k, ()): seen[id(q)] = q
+        return seen.values()
+
+def grow(spec, era, rail, E, frame, water, streets0, reserved, blocks0, placed, blocks, try_block, score, streets):
+    """Era growth: railway corridors (cutting through base blocks), a terrace grid in the widened town ellipses,
+    terrace and back-land blocks, waterside mills with chimneys, trams. Uses its own RNG so the base never shifts."""
+    out = dict(streets=streets0, built=Polygon(), zone=Polygon(), rail=Polygon(), svg=[], park=None)
+    if era <= 1770: return out
+    W, H = spec["W"], spec["H"]
+    rg = random.Random(spec["seed"] * 31 + era)
+    gf = E["grow"]
+    big = [(cx, cy, rx * gf, ry * gf) for cx, cy, rx, ry in spec["town"]]
+    def score2(x, y): return min(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 for cx, cy, rx, ry in big)
+    zone = unary_union([affinity.scale(Point(cx, cy).buffer(1, 64), rx, ry) for cx, cy, rx, ry in big]).intersection(frame)
+    out["zone"] = zone
+    svg = out["svg"]
+    # ---- railways: corridor, demolition, viaducts, stations
+    lines, stations = [], []
+    if rail:
+        for r in spec.get("rails", []):
+            if r["from"] > era: continue
+            lines.append(LineString(spline(r["path"], 8)))
+            stations.append(Polygon(r["station"]))
+    corridor = Polygon()
+    if lines:
+        corridor = unary_union([l.buffer(10, cap_style=2) for l in lines] + [st.buffer(6) for st in stations]).intersection(frame)
+        keep = [(pg, b) for pg, b in zip(placed, blocks) if not pg.intersects(corridor)]
+        placed[:] = [k[0] for k in keep]; blocks[:] = [k[1] for k in keep]
+        out["rail"] = corridor
+    pk = spec.get("park")
+    if pk and pk["from"] <= era:
+        out["park"] = Polygon(pk["poly"])
+        corridor = unary_union([corridor, out["park"].buffer(6)])
+    # ---- terrace grid in the growth ring
+    core = unary_union([affinity.scale(Point(cx, cy).buffer(1, 48), rx * .9, ry * .9) for cx, cy, rx, ry in spec["town"]])
+    base_blocks = unary_union(placed) if placed else Polygon()
+    blockers = unary_union([water.buffer(16), reserved.buffer(12), base_blocks.buffer(8), streets0.buffer(4), corridor.buffer(8), core])
+    ang = math.radians(spec.get("grid_angle", spec.get("field_angle", 14)))
+    ux, uy = math.cos(ang), math.sin(ang); vx, vy = -uy, ux
+    R = max(W, H) * 1.2; cx0, cy0 = W / 2, H / 2
+    sp_ = spec.get("grid_spacing", 82)
+    gl = []
+    k = -R + rg.uniform(0, sp_)
+    while k < R:
+        ln = LineString([(cx0 - ux * R + vx * k, cy0 - uy * R + vy * k), (cx0 + ux * R + vx * k, cy0 + uy * R + vy * k)])
+        g = ln.intersection(zone.buffer(-24)).difference(blockers)
+        gl += [x for x in getattr(g, 'geoms', [g]) if not x.is_empty and x.length > 110]
+        k += sp_
+    k = -R + rg.uniform(0, 200)
+    while k < R:   # cross streets, sparser
+        ln = LineString([(cx0 - vx * R + ux * k, cy0 - vy * R + uy * k), (cx0 + vx * R + ux * k, cy0 + vy * R + uy * k)])
+        g = ln.intersection(zone.buffer(-24)).difference(blockers)
+        gl += [x for x in getattr(g, 'geoms', [g]) if not x.is_empty and x.length > 150]
+        k += rg.uniform(190, 260)
+    gw = 10
+    gpoly = unary_union([l.buffer(gw / 2, cap_style=2) for l in gl]) if gl else Polygon()
+    st_all = unary_union([streets0, gpoly]).intersection(frame)
+    out["streets"] = st_all
+    # ---- growth blocks
+    grid = Grid()
+    for pg in placed: grid.add(pg)
+    av2 = prep(unary_union([water.buffer(5), st_all.buffer(1.5), reserved, corridor.buffer(3)]))
+    lim = {0: 1.0, 1: .9, 2: .95}
+    n0 = len(blocks)
+    def along(ls, w, rows, terrace):
+        L = ls.length
+        for side in (-1, 1):
+            for row, extra in rows:
+                s = rg.uniform(0, 14)
+                while s < L - 8:
+                    p1 = ls.interpolate(max(0, s - 6)); p2 = ls.interpolate(min(L, s + 6))
+                    tx, ty = p2.x - p1.x, p2.y - p1.y; d = math.hypot(tx, ty) or 1; tx, ty = tx / d, ty / d
+                    nx, ny = -ty * side, tx * side
+                    ln = rg.uniform(40, 78) if terrace else rg.uniform(26, 46)
+                    dp = rg.uniform(13, 17) if terrace else rg.uniform(22, 30)
+                    off = w / 2 + 3 + dp / 2 + extra * (dp + (1 if terrace else 6))
+                    pm = ls.interpolate(min(L, s + ln / 2))
+                    ok = try_block((pm.x + nx * off, pm.y + ny * off), (tx, ty), (nx, ny), ln, dp, row,
+                                   sf=score2, rg=rg, lim=lim, av=av2, grid=grid, gap=1.2 if terrace else 1.8)
+                    s += ln + (rg.uniform(1, 3) if ok else rg.uniform(8, 14))
+    for l in gl: along(l, gw, ((0, 0), (1, 1)), True)          # back-to-back terraces
+    for sp, w in streets:
+        if w >= 12: along(LineString(sp), w, ((0, 0), (1, 1)), False)
+    # waterside mills (big blocks with a chimney)
+    mills = []
+    mill_av = prep(unary_union([water.buffer(4), st_all.buffer(2), reserved.buffer(4), corridor.buffer(4)]))
+    wl = [(LineString(spline(p)), w) for p, w in spec.get("rivers", []) + spec.get("canals", [])]
+    tries = 0
+    while len(mills) < E["mills"] and tries < 900 and wl:
+        tries += 1
+        ls, w = wl[rg.randrange(len(wl))]
+        s = rg.uniform(0, ls.length); side = rg.choice((-1, 1))
+        p1 = ls.interpolate(max(0, s - 8)); p2 = ls.interpolate(min(ls.length, s + 8))
+        tx, ty = p2.x - p1.x, p2.y - p1.y; d = math.hypot(tx, ty) or 1; tx, ty = tx / d, ty / d
+        nx, ny = -ty * side, tx * side
+        ln, dp = rg.uniform(58, 84), rg.uniform(26, 34)
+        p = ls.interpolate(s); off = w / 2 + 12 + dp / 2
+        c = (p.x + nx * off, p.y + ny * off)
+        if score2(*c) > 1.05: continue
+        a, b = ln / 2, dp / 2
+        pg = Polygon([(c[0] + sx * tx * a + sy * nx * b, c[1] + sx * ty * a + sy * ny * b) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+        if not frame.buffer(-8).contains(pg) or mill_av.intersects(pg): continue
+        g = pg.buffer(3)
+        if any(q.intersects(g) for q in grid.near(g)): continue
+        grid.add(pg); placed.append(pg)
+        mills.append((c, (tx, ty), (nx, ny), a, b))
+    # back-land infill inside the grown town
+    for passn in range(3):
+        gy = spec.get("FR", 48) + 10 + passn * 9
+        while gy < H - 60:
+            gx = spec.get("FR", 48) + 10 + passn * 11
+            while gx < W - 60:
+                x, y = gx + rg.uniform(-10, 10), gy + rg.uniform(-10, 10); gx += 30
+                if score2(x, y) > .85 or (score(x, y) < .5 and era < 1835): continue
+                rot = rg.random() < .5
+                t = (ux, uy) if not rot else (vx, vy); n = (-t[1], t[0])
+                try_block((x, y), t, n, rg.uniform(30, 60), rg.uniform(14, 18), 2, sf=score2, rg=rg, lim=lim, av=av2, grid=grid, gap=1.4)
+            gy += 30
+    newb = unary_union(placed) if placed else Polygon()
+    out["built"] = unary_union([gpoly.buffer(3.5), newb.buffer(7), corridor.buffer(4)])
+    # ---- svg: mills, soot, railway, stations, trams (drawn above blocks)
+    if mills:
+        md, rd, ch, sm = [], [], [], []
+        for c, u, v, a, b in mills:
+            pts = [(c[0] + sx * u[0] * a + sy * v[0] * b, c[1] + sx * u[1] * a + sy * v[1] * b) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            md.append("M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z")
+            for f in (-.5, 0, .5):   # north-light roof ridges across the short axis
+                rd.append(f"M{c[0]+u[0]*a*f*1.6-v[0]*b*.9:.1f},{c[1]+u[1]*a*f*1.6-v[1]*b*.9:.1f} L{c[0]+u[0]*a*f*1.6+v[0]*b*.9:.1f},{c[1]+u[1]*a*f*1.6+v[1]*b*.9:.1f}")
+            hx, hy = c[0] + u[0] * (a + 9), c[1] + u[1] * (a + 9)
+            ch.append(f"M{hx+4.5:.1f},{hy:.1f} A4.5,4.5 0 1 0 {hx-4.5:.1f},{hy:.1f} A4.5,4.5 0 1 0 {hx+4.5:.1f},{hy:.1f}Z")
+            if E["smoke"]:
+                for i, (dx, dy, r) in enumerate(((7, -7, 5), (17, -13, 7), (30, -17, 9))):
+                    sm.append(f"M{hx+dx+r:.1f},{hy+dy:.1f} A{r},{r} 0 1 0 {hx+dx-r:.1f},{hy+dy:.1f} A{r},{r} 0 1 0 {hx+dx+r:.1f},{hy+dy:.1f}Z")
+        svg.append('<g id="mills">')
+        svg.append(f'<path d="{"".join(md)}" fill="{SOOT}" fill-opacity=".5" stroke="{INK}" stroke-width="1.3"/>')
+        svg.append(f'<path d="{"".join(rd)}" fill="none" stroke="{INK}" stroke-width=".8"/>')
+        svg.append(f'<path d="{"".join(ch)}" fill="{INK}" stroke="{INK}" stroke-width="1"/>')
+        if sm: svg.append(f'<path id="smoke" d="{"".join(sm)}" fill="{SOOT}" fill-opacity=".16" stroke="{SOOT}" stroke-opacity=".3" stroke-width=".8"/>')
+        svg.append('</g>')
+    if E["soot"] > 0:
+        svg.append(f'<path id="soot" d="{poly_d(zone.buffer(-30))}" fill="{SOOT}" fill-opacity="{E["soot"]:.2f}"/>')
+    if lines:
+        ld = "".join(lines_d(l.intersection(frame)) for l in lines)
+        bed = unary_union([l.buffer(7, cap_style=2) for l in lines]).intersection(frame)
+        svg.append('<g id="railway">')
+        svg.append(f'<path d="{poly_d(bed)}" fill="{PL}" stroke="{SOFT}" stroke-width=".8"/>')
+        via = bed.intersection(water.buffer(6))
+        if not via.is_empty:
+            svg.append(f'<path id="viaducts" d="{poly_d(via.buffer(2, cap_style=2))}" fill="{PL}" stroke="{INK}" stroke-width="2.2"/>')
+        svg.append(f'<path d="{ld}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="butt"/>')
+        svg.append(f'<path d="{ld}" fill="none" stroke="{PL}" stroke-width="2.6" stroke-dasharray="11 11" stroke-linecap="butt"/>')
+        for st in stations:
+            mrr = st.minimum_rotated_rectangle; cs = list(mrr.exterior.coords)[:4]
+            e = sorted([(cs[i], cs[(i + 1) % 4]) for i in range(4)], key=lambda q: -math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]))
+            (a0, a1), (b0, b1) = e[0], e[1]
+            gl_d = []
+            for t in [i / 9 for i in range(1, 9)]:
+                p = (a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t)
+                q = (b1[0] + (b0[0] - b1[0]) * t, b1[1] + (b0[1] - b1[1]) * t)
+                gl_d.append(f"M{p[0]:.1f},{p[1]:.1f} L{q[0]:.1f},{q[1]:.1f}")
+            svg.append(f'<path d="{poly_d(st)}" fill="{PRUS}" fill-opacity=".28" stroke="{INK}" stroke-width="2"/>')
+            svg.append(f'<path d="{"".join(gl_d)}" fill="none" stroke="{INK}" stroke-opacity=".7" stroke-width=".8"/>')
+        svg.append('</g>')
+    if E["trams"]:
+        td, pd = [], []
+        for sp, w in streets:
+            if w < 22: continue
+            ls = LineString(sp)
+            for off in (-3, 3):
+                g = ls.parallel_offset(off, 'left' if off > 0 else 'right', join_style=2)
+                td.append(lines_d(g.intersection(zone).difference(water.buffer(4))))
+            if E["trams"] > 1:
+                s = 15
+                while s < ls.length:
+                    p = ls.interpolate(s)
+                    if zone.contains(p) and not water.buffer(6).contains(p): pd.append(f"M{p.x:.1f},{p.y:.1f} l0.1,0")
+                    s += 34
+        svg.append(f'<path id="tramlines" d="{"".join(td)}" fill="none" stroke="{INK}" stroke-opacity=".75" stroke-width=".7"/>')
+        if pd: svg.append(f'<path id="tram-poles" d="{"".join(pd)}" fill="none" stroke="{INK}" stroke-width="3.2"/>')
+    return out
+
+def park_svg(p, rg):
+    """A public park (from 1848): railed boundary, serpentine walks, a pond, trees, bandstand."""
+    o = ['<g id="park">']
+    inner = p.buffer(-6)
+    o.append(f'<path d="{poly_d(p)}" fill="{SAP}" fill-opacity=".36" stroke="{INK}" stroke-width="1.2"/>')
+    o.append(f'<path d="{boundary_d(inner)}" fill="none" stroke="{INK}" stroke-width="1" stroke-dasharray="2 3"/>')
+    walk = inner.buffer(-16, join_style=1)
+    if not walk.is_empty:
+        o.append(f'<path d="{boundary_d(walk)}" fill="none" stroke="{PL}" stroke-width="4"/>')
+        o.append(f'<path d="{boundary_d(walk)}" fill="none" stroke="{SOFT}" stroke-width=".6"/>')
+    c = p.centroid
+    minx, miny, maxx, maxy = p.bounds
+    rx, ry = (maxx - minx) * .14, (maxy - miny) * .12
+    pond = affinity.scale(Point(c.x + rx * .6, c.y).buffer(1, 32), rx, ry).intersection(inner.buffer(-30))
+    if not pond.is_empty:
+        o.append(f'<path d="{poly_d(pond)}" fill="{SEA}" stroke="{INK}" stroke-width="1.2"/>')
+    bx, by = c.x - rx * .9, c.y + ry * .3
+    o.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="7" fill="{PL}" stroke="{INK}" stroke-width="1.2"/><circle cx="{bx:.1f}" cy="{by:.1f}" r="2.5" fill="{MAD}"/>')
+    tr = []
+    for _ in range(80):
+        x, y = rg.uniform(minx, maxx), rg.uniform(miny, maxy)
+        pt = Point(x, y)
+        if inner.buffer(-10).contains(pt) and (pond.is_empty or not pond.buffer(8).contains(pt)) and pt.distance(Point(bx, by)) > 16 and len(tr) < 22:
+            r = rg.uniform(5, 8)
+            tr.append(f"M{x+r:.1f},{y:.1f} A{r:.1f},{r:.1f} 0 1 0 {x-r:.1f},{y:.1f} A{r:.1f},{r:.1f} 0 1 0 {x+r:.1f},{y:.1f}Z")
+    o.append(f'<path d="{"".join(tr)}" fill="{SAP}" fill-opacity=".8" stroke="{INK}" stroke-width="1"/>')
+    o.append('</g>')
+    return o
 
 def frame_svg(W, H, FR, comp, sb):
     o = ['<g id="frame">']

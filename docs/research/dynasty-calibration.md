@@ -162,3 +162,15 @@ every firm house; 4 AI houses × 16 seeds = 64 houses. The baseline has traits d
   re-equipping is rare. It is weak as an AI temperament; for the player it means 15% cheaper re-equipping and 10% faster learning.
 - **Old-fashioned**: decline without bankruptcy. Its works run methods 30 years behind by 1870, net worth is 28% lower in 1870 and
   12% lower in 1910, and bankruptcies stay at the baseline.
+
+### Innovator early access (2026-12-13, Cem: "a year early")
+An Innovator head may now build or re-equip with a method one year before the trade (`earlyAccessYears`, `Technology.Available(…, firm)`).
+I re-ran the probe on the current main economy, whose levels are lower than in the table above, so compare within rows only.
+16 seeds, 64 houses, Innovator forced against random traits:
+
+| | 1870 | 1910 |
+|---|---|---|
+| mean net worth | +23% | +6% |
+| median net worth | about the same | +42% |
+| vintage | 4 years newer | 4 years newer |
+| bankruptcy | | 0.14 vs 0.13 |

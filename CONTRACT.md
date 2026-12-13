@@ -134,7 +134,7 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - `WorldSnapshot.Wages` (null without wages.json): `TownWageSnapshot(City, LevelPermille, HistoricalPermille)` and `AdaptiveFromYear`.
 - Works' wages are `level × wagesPerMonthFarthings` per level; `Simulation.EstimateBuilding` uses the town's level.
 
-## ADR-022 (mineral deposits, 2026-12-13)
+## ADR-025 (mineral deposits, 2026-12-13)
 - `data/game/deposits.json` (schema `deposits.schema.json`): one deposit per pithead plot (city, plot id, mineral good, name, size class,
   optional `discoveredYear`), size classes in level-years, depth cost, and per-town extensions for pithead plots granted by private Act.
 - `PlotSnapshot.Deposit` (`DepositSnapshot(Mineral, MineralName, Name, Size, Reserves, Remaining, Proven)`, null on ordinary ground).
@@ -191,3 +191,15 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   coming competition (negative = slump). Booms and slumps log a public dispatch (firm = null).
 - Tick pipeline: weekly `EconomySystems.BoomEntrants` after background industries (entrants' output); month end runs `BoomSystem.MonthEnd`
   after firms' accounts. One RNG stream `booms`, one draw per town × good per month.
+## ADR-022 (canals and railways as projects, 2026-12-13)
+- `data/game/lines.json` (schema `lines.schema.json`, optional). A link era that names a project opens when the project opens; later same-mode eras on that link also wait for it.
+- `WorldSnapshot.Lines` (null without it): `LineSnapshot(Id, Name, Kind, Links, Stage, Promoter, AvailableYear, HistoricalYear, CapitalFarthings, ActFeeFarthings,
+  BuildMonths, SubscribedFarthings, Subscriptions, ActId, OpensTick, OpenedYear, RevenueLastMonthFarthings, CapitalNowFarthings, Notes)`. Stage: unpromoted | bill | building | open.
+  While at `bill`, lobby on `ActId` with the existing `lobby` command (aye to hasten, no to block).
+- Commands: `promote_line {firm, project}` (pays `ActFeeFarthings`), `subscribe_line {firm, project, farthings}` (stage bill or building; capped at capital left).
+- Tick pipeline: January `LineSystem.Annual` (one draw per project, stream `lines:<id>`) before eras update; weekly `LineSystem.Weekly` after sales; month end `LineSystem.MonthEnd` before accounts.
+## ADR-023 (news lags and the telegraph, 2026-12-13)
+- `links.json` links take an optional `telegraphYear`. `LinkSnapshot` adds `NewsLagDays` (days, a multiple of 7: how stale background carriers' news of the far end is) and `TelegraphYear` (null = none). Background carriers price the far end off its stock `NewsLagDays` ago; firms' commands are unchanged.
+## ADR-024 (overseas agencies, 2026-12-13)
+- Commands `open_agency {firm, port}` (pays `Economy.AgencyFeeFarthings`) and `close_agency {firm, port}` (ends the firm's routes there). `buy`, `sell` and `create_route` touching a port abroad are rejected without an agency there.
+- `FirmSnapshot.Agencies` (port ids). Upkeep `Economy.AgencyUpkeepPerMonthFarthings` per agency per month, in the firm's Carriage line.

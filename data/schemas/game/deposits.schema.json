@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Mineral deposits under pithead plots (ADR-022)",
+  "title": "Mineral deposits under pithead plots (ADR-025)",
   "type": "object",
   "required": ["calibration", "sizeLevelYears", "depthCostMax", "deposits"],
   "additionalProperties": false,

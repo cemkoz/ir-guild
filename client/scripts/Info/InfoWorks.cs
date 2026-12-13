@@ -98,12 +98,14 @@ public partial class Main
             {
                 col.AddChild(Ui.Label("OTHER METHODS FOR THIS WORKS", 12, UiTheme.InkSoft));
                 // The head of family's character scales re-equipping (Innovator cheaper, Old-fashioned dearer).
-                long retroPm = g.Snap.Families?.FirstOrDefault(f => f.Firm == g.Me)?.RetrofitCostPermille ?? 1000;
+                var myFam = g.Snap.Families?.FirstOrDefault(f => f.Firm == g.Me);
+                long retroPm = myFam?.RetrofitCostPermille ?? 1000;
+                int early = myFam?.EarlyAccessYears ?? 0;
                 foreach (var t in alts)
                 {
                     var tm = tech!.Methods.FirstOrDefault(m => m.Id == t.Id);
                     string prod = tm is null ? "" : $"productivity ×{((double)tm.LabourProductivity.ToDecimal()).ToString("0.00", CultureInfo.InvariantCulture)} · ";
-                    string state = !t.Available ? $"from {t.FromYear}" : t.Obsolete ? "obsolete" : t.Improves.Contains(b.Method) ? $"re-equip for {Ui.Money(t.RetrofitCostPerLevel * b.Level * retroPm / 1000)}" : "build new";
+                    string state = !t.Available && t.FromYear > g.Snap.Year + early ? $"from {t.FromYear}" : t.Obsolete ? "obsolete" : t.Improves.Contains(b.Method) ? $"re-equip for {Ui.Money(t.RetrofitCostPerLevel * b.Level * retroPm / 1000)}" : "build new";
                     col.AddChild(Ui.Label($"{t.Name}: {prod}{Ui.Money(t.UnitCostPerBatch)} a batch at national prices · {state}", 14, t.Available ? UiTheme.Ink : UiTheme.InkSoft, true));
                 }
                 if (ms != null) col.AddChild(Ui.Label($"This works' method: {Ui.Money(ms.UnitCostPerBatch)} a batch at national prices. Re-equip from the works card.", 13, UiTheme.InkSoft, true));
@@ -156,6 +158,15 @@ public partial class Main
                     + $" = {Ui.Money(there - carry - risk)}, margin {Signed(there - carry - risk - unit)}.", 14, UiTheme.Ink, true));
             }
             col.AddChild(Ui.Label("Profit in the accounts values output at local prices, so output you ship elsewhere may earn more than it shows.", 13, UiTheme.InkSoft, true));
+        }
+
+        // ── Talk of newcomers or closures in this town's trade in what the works makes.
+        var outs = recipe.Outputs.Select(o => d.Goods[o.Good].Id).ToHashSet();
+        var talk = TradeTalk(x => x.City == b.City && outs.Contains(x.Good));
+        if (talk.Count > 0)
+        {
+            InfoSection(col, "Talk in the trade", "competition coming to this works' trade");
+            AddTradeTalkLines(col, talk, showTown: false, showGood: true);
         }
 
         // ── 3. Profit over time.

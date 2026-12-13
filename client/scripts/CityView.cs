@@ -73,6 +73,7 @@ public partial class CityView : Control
         b.AddThemeFontSizeOverride("font_size", Ui.Scale(16));
         b.AddThemeColorOverride("font_color", UiTheme.Ink);
         b.AddThemeColorOverride("font_hover_color", Palette.Prussian);
+        b.Pressed += onPress;   // was never connected: "Zoom out" and "Britain" did nothing (Cem, build 71)
         return b;
     }
 
@@ -161,7 +162,8 @@ public partial class CityView : Control
         _zoom = 1;
         _pan = Vector2.Zero;
         _plots.Clear();
-        _background = null;
+        _background = _fadingFrom = null;
+        _edition = ""; _fade = 1f;
         _size = new Vector2(1200, 800);
         _poly.Clear(); _anchor.Clear(); _fixtures.Clear(); _props.Clear();
         string path = $"res://assets/city/{city}/plots.json";
@@ -204,8 +206,7 @@ public partial class CityView : Control
         static Vector2 V(Godot.Variant v) { var a = v.AsGodotArray(); return new Vector2((float)a[0].AsDouble(), (float)a[1].AsDouble()); }
         var root = Json.ParseString(FileAccess.GetFileAsString(path)).AsGodotDictionary();
         _size = new Vector2((float)root["width"].AsDouble(), (float)root["height"].AsDouble());
-        string bg = $"res://assets/city/{city}/plan.svg";
-        if (ResourceLoader.Exists(bg)) _background = GD.Load<Texture2D>(bg);
+        SyncEdition(false);   // plan.svg or an era edition (CityEditions.cs)
         foreach (var item in root["plots"].AsGodotArray())
         {
             var d = item.AsGodotDictionary();
@@ -398,28 +399,7 @@ public partial class CityView : Control
         return p?.Building is long b ? _game.Snap.Buildings.FirstOrDefault(x => x.Id == b) : null;
     }
 
-    public override string _GetTooltip(Vector2 atPosition)
-    {
-        if (_game is null) return "";
-        var id = PlotAt(atPosition);
-        if (id == null) return "";
-        var plot = _game.CitySnap(City).Plots.First(p => p.Id == id);
-        string kind = KindName(plot.Kind);
-        var b = Occupant(id);
-        if (b == null)
-        {
-            var fits = _game.Data.BuildingTypes.Where(t => plot.Suits(_game.Data, t)).Select(t => t.Name).ToList();
-            string dep = plot.DepositLine() is { } line ? line + "\n" : "";
-            return $"Empty {kind} plot\n{dep}Suits: {(fits.Count == 0 ? "nothing yet" : string.Join(", ", fits))}\nClick to build.";
-        }
-        var firm = _game.Snap.Firms.First(f => f.Id == b.Firm);
-        string name = _game.Data.BuildingTypes[_game.Data.BuildingTypeIndex(b.Type)].Name;
-        string owner = _game.IsMe(firm) ? "Yours" : $"Owned by {firm.Name}";
-        string size = b.Level > 1 ? $" (size {b.Level})" : "";
-        string profit = (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + " last month";
-        return $"{name}{size}\n{owner}\n{Main.OutputText(_game.Data, b)} · {profit}" +
-               (_game.IsMe(firm) ? "\nClick to manage." : "");
-    }
+    // No _GetTooltip: the styled hover card (DrawHoverCard) is the only hover (Cem saw both at once, 2026-12-13).
 
     public static string KindName(string kind) => kind switch
     {
@@ -459,7 +439,8 @@ public partial class CityView : Control
         if (_game is null || City == "") return;
         var (s, _) = Xf();
         DrawRect(new Rect2(Vector2.Zero, Size), UiTheme.Sea.Lerp(UiTheme.Land, 0.85f));
-        if (_background != null) DrawTextureRect(_background, ToScreen(new Rect2(Vector2.Zero, _size)), false);
+        SyncEdition(true);
+        if (_background != null) DrawBackground();
         else DrawProceduralGround(s);
 
         var font = GetThemeDefaultFont();
@@ -525,7 +506,7 @@ public partial class CityView : Control
         Color figColor = UiTheme.Ink;
         if (b == null)
         {
-            var fits = _game!.Data.BuildingTypes.Where(t => plot.Suits(_game.Data, t)).ToList();
+            var fits = _game!.Data.BuildingTypes.Where(t => plot.Suits(_game.Data, t) && _game.WorksAvailable(t)).ToList();
             title = $"Vacant plot · {Cap(KindName(plot.Kind))}";
             figure = fits.Count == 0 ? "Nothing fits here" : "from " + Ui.Money(fits.Min(t => t.BuildCostFarthings));
             note = (plot.DepositLine() is { } dl ? dl + " " : "")

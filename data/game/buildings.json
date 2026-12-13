@@ -16,10 +16,10 @@
     "id": "coal_pit",
     "name": "Coal pit",
     "recipe": "mine_coal",
-    "buildCostFarthings": 480000,
+    "buildCostFarthings": 960000,
     "wagesPerMonthFarthings": 9600,
     "batchesPerMonth": 12,
-    "calibration": "placeholder-phase0",
+    "calibration": "historical:uk_colliery_capital_and_royalties_1790_1913 (buildCost only: horse-gin pit £1,000 for 1,440 t/yr = £0.7/t; wages and batches placeholder-phase0; see playtest/calibration/LOG.md)",
     "requiresResource": "coal",
     "plotKinds": [
       "pithead"

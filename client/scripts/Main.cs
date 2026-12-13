@@ -55,6 +55,7 @@ public partial class Main : Control
     {
         Theme = UiTheme.Build();
         LoadSettings();
+        StartMusic();
         GetWindow().SizeChanged += ApplyUiScale;
         ApplyUiScale();
         var bg = new ColorRect { Color = UiTheme.Background };
@@ -117,6 +118,7 @@ public partial class Main : Control
                 else if (page == "begin") ShowNewGameBegin();
                 else if (page == "prospectus") ShowProspectus(1, true);
                 else if (page == "mp") ShowMultiplayer();
+                else if (page == "settings") ShowSettings(false);
                 else if (page == "begin-game") { ShowNewGameBegin(); BeginNewGame(); }
             }
         }
@@ -419,6 +421,7 @@ public partial class Main : Control
         _dispatchBtn = Ui.Button("Dispatches", ToggleLedger, "News of your house and its rivals");
         row.AddChild(_dispatchBtn);
         row.AddChild(Ui.Button("Compendium", () => Compendium.Open(this), "The reference book (F1)"));
+        row.AddChild(Ui.Button("♪", ToggleMusicPanel, "Music: volume and tracks"));
         row.AddChild(Ui.Button("⚙", ShowPauseSheet, "Menu (Esc)"));
         bar.AddChild(row);
         return bar;
@@ -624,8 +627,11 @@ public partial class Main : Control
     /// <summary>Methods a firm could build this works type with now (ADR-012), oldest first; empty without technology data.</summary>
     private List<IRGuild.Sim.TechnologySnapshot> MethodsFor(string type) =>
         (_game!.Snap.Technologies ?? Array.Empty<IRGuild.Sim.TechnologySnapshot>())
-            .Where(t => t.BuildingType == type && t.Available && !t.BackgroundOnly && !t.Obsolete)
+            .Where(t => t.BuildingType == type && (t.Available || t.FromYear <= _game.Snap.Year + EarlyYears()) && !t.BackgroundOnly && !t.Obsolete)
             .OrderBy(t => t.FromYear).ToList();
+
+    /// <summary>An Innovator head of family may use new methods ahead of the trade (ADR-013 "Character traits").</summary>
+    private int EarlyYears() => _game!.Snap.Families?.FirstOrDefault(f => f.Firm == _game.Me)?.EarlyAccessYears ?? 0;
 
     private IRGuild.Sim.TechnologySnapshot? TechOf(string? id) =>
         id is null ? null : _game!.Snap.Technologies?.FirstOrDefault(t => t.Id == id);
@@ -655,15 +661,11 @@ public partial class Main : Control
         _profit.Text = (p.LastMonthProfit >= 0 ? "▲ +" : "▼ ") + Ui.Money(p.LastMonthProfit) + " /mo";
         _profit.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
         _profit.TooltipText = treasuryTip;
-        // The family council meets each January, after the marriage market: pause and open the Family tab.
-        if (g.Snap.Families != null && g.Snap.Month == 0 && g.Snap.Tick > 0 && g.Snap.Year > _councilYear && !g.IsGuest)
-        {
-            _councilYear = g.Snap.Year;
-            if (g.Net is null) _speed = 0;
-            _tabs.CurrentTab = 5;
-            fromTick = false;
-        }
+        // News popups and, each January, the year in review (which leads to the family council) (Notices.cs).
+        CheckNotices(g);
         MaybeAutosave(g);
+        MaybeNewSurvey(g);
+        ApplyEra();
         SetSpeed(_speed);
         _debate?.Sync(g);
         _map.QueueRedraw();
@@ -686,18 +688,36 @@ public partial class Main : Control
         _cityView.QueueRedraw();
     }
 
+    // Client-side dispatches (not sim events): the towns' new surveys when an era edition of the plans arrives.
+    private static readonly int[] SurveyYears = { 1815, 1835, 1848, 1871, 1895 };
+    private readonly List<(long Tick, string Message)> _clientDispatches = new();
+    private int _surveyYear;
+
+    private void MaybeNewSurvey(GameSession g)
+    {
+        int y = g.Snap.Year;
+        if (_surveyYear == 0) { _surveyYear = y; return; }   // loaded or started mid-era: no announcement
+        if (y <= _surveyYear) return;
+        foreach (int era in SurveyYears)
+            if (era > _surveyYear && era <= y && CityView.PeriodEditions)
+                _clientDispatches.Add((g.Snap.Tick, $"A new survey of the towns, {era}: the town plans now show the {era} streets."));
+        _surveyYear = y;
+    }
+
     private void RefreshLog()
     {
         var g = _game!;
-        var lines = g.Snap.Events.AsEnumerable().Reverse().Take(14).Select(e =>
+        var entries = g.Snap.Events.Select(e => (e.Tick, e.Message, Mine: e.Firm == g.Me, Client: false))
+            .Concat(_clientDispatches.Select(c => (c.Tick, c.Message, Mine: true, Client: true)))
+            .OrderBy(e => e.Tick).ToList();
+        var lines = entries.AsEnumerable().Reverse().Take(14).Select(e =>
         {
             string when = $"{GameClock.DayOfMonth(e.Tick) + 1} {Ui.MonthName(GameClock.MonthOfYear(e.Tick))[..3]} {g.Data.Economy.StartYear + e.Tick / GameClock.DaysPerYear}";
-            bool mine = e.Firm == g.Me;
-            string color = mine ? (e.Message.StartsWith("Cannot") ? "#9b2c2c" : "#2b2116") : "#7a6a55";
+            string color = e.Client ? "#2b5c8a" : e.Mine ? (e.Message.StartsWith("Cannot") ? "#9b2c2c" : "#2b2116") : "#7a6a55";
             return $"[color=#7a6a55]{when}[/color]  [color={color}]{e.Message}[/color]";
         });
-        var last = g.Snap.Events.LastOrDefault();
-        _latestEvent = last == null ? "No entries yet" : last.Message;
+        var last = entries.LastOrDefault();
+        _latestEvent = last.Message ?? "No entries yet";
         _strip.Text = (g.Player.MonthsInDebt > 0 ? $"OVERDRAWN {g.Player.MonthsInDebt} mo · " : "") + _latestEvent;
         _strip.AddThemeColorOverride("font_color", g.Player.MonthsInDebt > 0 ? UiTheme.Bad : UiTheme.Ink);
         int mine = g.Snap.Events.Count(e => e.Firm == g.Me && e.Tick > _dispatchesSeenTick);
@@ -801,6 +821,15 @@ public partial class Main : Control
 
     private string _townTab = "market";
 
+    /// <summary>How old news is by this link (ADR-023): days by post or packet until the telegraph reaches it.</summary>
+    private static string NewsText(GameSession g, LinkSnapshot l)
+    {
+        string tel = l.TelegraphYear is int ty && ty > g.Snap.Year ? $" The telegraph is expected about {ty}." : "";
+        return l.NewsLagDays <= 0
+            ? (l.TelegraphYear is int y ? $"News by telegraph since {y}: prices here are known the same day." : "News arrives the same day.")
+            : $"News by this way is {l.NewsLagDays} days old when it arrives.{tel}";
+    }
+
     private void TownRoutes(CitySnapshot c)
     {
         var g = _game!;
@@ -819,7 +848,7 @@ public partial class Main : Control
                     new("Busy", l.WeeklyCapacityTonnes > 0 ? $"{l.TonnesThisWeek * 100 / l.WeeklyCapacityTonnes}%" : "–", l.WeeklyCapacityTonnes > 0 && l.TonnesThisWeek * 10 > l.WeeklyCapacityTonnes * 8 ? UiTheme.Bad : null, "Share of the link's weekly carrying capacity in use"),
                 },
                 l.PrivateTrade ? Folio.Verdict.Neutral : Folio.Verdict.Locked, l.PrivateTrade ? null : "MONOPOLY",
-                () => Ui.Label(l.Notes ?? (l.NextEraYear is int y ? $"Expected to change around {y}" + (l.NextEraMode != null ? $" ({l.NextEraMode})." : ".") : "No change expected."), 13, UiTheme.InkSoft, true),
+                () => Ui.Label(NewsText(g, l) + " " + (l.Notes ?? (l.NextEraYear is int y ? $"Expected to change around {y}" + (l.NextEraMode != null ? $" ({l.NextEraMode})." : ".") : "No change expected.")), 13, UiTheme.InkSoft, true),
                 RefreshCity);
         }
         var mine = g.Snap.Routes.Where(r => r.Firm == g.Me && (r.From == _city || r.To == _city)).ToList();
@@ -1135,17 +1164,19 @@ public partial class Main : Control
         Ui.Clear(_marketsBody);
         var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 260), Title = g.Good(_chartGood).Name + " price, per " + Ui.PerUnit(g.Good(_chartGood)), Format = v => Ui.Money(v * Ui.Lot(g.Good(_chartGood))) };
         int ci = 0;
+        bool abroad = g.OverseasOpen;
         foreach (var c in g.Snap.Cities)
         {
-            if (!g.Market(c.Id, _chartGood).HasMarket) { ci++; continue; }
+            if (!g.Market(c.Id, _chartGood).HasMarket || (c.Abroad && !abroad)) { ci++; continue; }
             chart.Series.Add((c.Name, UiTheme.CityPalette[ci++ % UiTheme.CityPalette.Length], g.PriceHistory[c.Id + "/" + _chartGood]));
         }
         _marketsBody.AddChild(chart);
         _marketsBody.AddChild(Ui.Button("Open the Price-Current (every good, every town)", () => ShowPriceBook(_chartGood)));
-        _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town.", 13, UiTheme.InkSoft, true));
+        _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town."
+            + (abroad ? "" : " Ports abroad are left out until you trade overseas (Intelligence › Overseas lists them)."), 13, UiTheme.InkSoft, true));
         foreach (var gd in g.Data.Goods.Where(g.Known))
         {
-            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket)
+            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket && (abroad || !c.Abroad))
                 .Select(c => (c, p: g.Market(c.Id, gd.Id).PriceFarthings)).OrderBy(x => x.p).ToList();
             if (quotes.Count == 0) continue;
             var lo = quotes[0];

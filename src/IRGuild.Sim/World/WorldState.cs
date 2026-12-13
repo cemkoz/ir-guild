@@ -75,6 +75,8 @@ public sealed class WorldState
     public Tech.TechnologyState Technology { get; internal set; }
     /// <summary>Banks, loan contracts and panics (ADR-014). Disabled when the data has no lenders.json.</summary>
     public Systems.CreditState Credit { get; internal set; } = Systems.CreditState.Disabled();
+    /// <summary>Canal and railway projects (ADR-021).</summary>
+    public Lines.LinesState Lines { get; internal set; } = IRGuild.Sim.Lines.LinesState.Disabled();
     /// <summary>Town wage levels (ADR-017). Disabled when the data has no wages.json.</summary>
     public Systems.WageState Wages { get; internal set; } = Systems.WageState.Disabled();
     public Systems.DepositState Deposits { get; internal set; } = Systems.DepositState.Disabled();
@@ -95,6 +97,11 @@ public sealed class WorldState
     public long[] LinkTonnesThisWeek { get; }
     /// <summary>Background carriers' standing weekly flow per [(link·2 + direction)·goods + good] (ADR-007).</summary>
     public long[] CarrierFlow { get; }
+    /// <summary>Weekly stock by market, a ring of <see cref="NewsWeeks"/> weeks (ADR-023): what news from a far market can tell a carrier.</summary>
+    public long[] StockHistory { get; }
+    /// <summary>Weeks of carrier trading so far (indexes <see cref="StockHistory"/>).</summary>
+    public long NewsWeek { get; internal set; }
+    public const int NewsWeeks = 24;
 
     /// <summary>Derived shortest paths for the current eras. Not state: not hashed, rebuilt on demand.</summary>
     internal sealed class TransportPathCache
@@ -141,6 +148,7 @@ public sealed class WorldState
         LinkEra = new int[data.Links.Count];
         LinkTonnesThisWeek = new long[data.Links.Count];
         CarrierFlow = new long[data.Links.Count * 2 * GoodCount];
+        StockHistory = new long[NewsWeeks * CityCount * GoodCount];
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
         AiRng = Rng.ForSubsystem(seed, "ai-firms");
         Politics = global::IRGuild.Sim.Politics.PoliticsState.Create(data, seed, 0, false);
@@ -176,6 +184,7 @@ public sealed class WorldState
         NextEntityId = o.NextEntityId;
         Dynasty = o.Dynasty.Clone();
         Credit = o.Credit.Clone();
+        Lines = o.Lines.Clone();
         Wages = o.Wages.Clone();
         Deposits = o.Deposits.Clone();
         Booms = o.Booms.Clone();
@@ -183,6 +192,8 @@ public sealed class WorldState
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();
         CarrierFlow = (long[])o.CarrierFlow.Clone();
+        StockHistory = (long[])o.StockHistory.Clone();
+        NewsWeek = o.NewsWeek;
         Politics = o.Politics.Clone();
         Technology = o.Technology.Clone();
     }

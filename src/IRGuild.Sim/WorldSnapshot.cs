@@ -22,7 +22,8 @@ public sealed record WorldSnapshot(
     IReadOnlyList<TechnologySnapshot>? Technologies = null,
     CreditSnapshot? Credit = null,
     WagesSnapshot? Wages = null,
-    IReadOnlyList<SectorBoomSnapshot>? Booms = null)
+    IReadOnlyList<SectorBoomSnapshot>? Booms = null,
+    IReadOnlyList<Lines.LineSnapshot>? Lines = null)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -68,7 +69,8 @@ public sealed record WorldSnapshot(
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
-                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family);
+                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family,
+                Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList());
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -108,11 +110,13 @@ public sealed record WorldSnapshot(
             var next = l.Eras.FirstOrDefault(x => x.FromYear > year);
             return new LinkSnapshot(data.Cities[l.CityA].Id, data.Cities[l.CityB].Id, e.Mode, e.Miles, e.LagDays, e.CapacityTonnesPerMonth,
                 s.LinkTonnesThisWeek[l.Index], Transport.WeeklyCapacity(data, s, l.Index), e.BulkFarthingsPerTonne, e.MerchandiseFarthingsPerTonne,
-                Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode, e.PrivateTrade, Permille(e.LossRate));
+                Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode, e.PrivateTrade, Permille(e.LossRate),
+                Transport.NewsLagWeeks(data, s, l.Index) * GameClock.DaysPerWeek, l.TelegraphYear == 0 ? null : l.TelegraphYear);
         }).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
-            TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s), SectorBoomSnapshot.All(data, s));
+            TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s), SectorBoomSnapshot.All(data, s),
+            IRGuild.Sim.Lines.LineSnapshot.All(data, s));
     }
 }
 
@@ -127,10 +131,10 @@ public sealed record CitySnapshot(string Id, string Name, long Population, IRead
     IReadOnlyList<PlotSnapshot> Plots, bool Abroad = false, string? Region = null);
 
 /// <summary>A building plot in a city. Building is the id of the works standing on it, if any.</summary>
-/// <param name="Deposit">The mineral deposit under a pithead plot (ADR-022), or null for ordinary ground.</param>
+/// <param name="Deposit">The mineral deposit under a pithead plot (ADR-025), or null for ordinary ground.</param>
 public sealed record PlotSnapshot(string Id, string Kind, long? Building, DepositSnapshot? Deposit = null)
 {
-    /// <summary>Whether a works type may go on this plot: its kind fits and, under ADR-022, only the matching mine on a proven,
+    /// <summary>Whether a works type may go on this plot: its kind fits and, under ADR-025, only the matching mine on a proven,
     /// unexhausted deposit, and nothing else on deposit ground.</summary>
     public bool Suits(Data.GameData data, Data.BuildingType bt)
     {
@@ -154,7 +158,7 @@ public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
     IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0, int Establishments = 0, int SpanOfControl = 0, int AgencyLossPermille = 0,
-    long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0);
+    long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0, IReadOnlyList<string>? Agencies = null);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
     string Plot, bool Managed = false, string Method = "", long ProfitToDate = 0, IReadOnlyList<long>? RecentProfits = null,
@@ -199,7 +203,8 @@ public sealed record EventSnapshot(long Tick, string? Firm, string Message);
 /// <summary>A transport link as currently worked (ADR-007). Freight is per tonne; congestion is a per-mille multiplier.</summary>
 public sealed record LinkSnapshot(string CityA, string CityB, string Mode, long Miles, int LagDays, long CapacityTonnesPerMonth,
     long TonnesThisWeek, long WeeklyCapacityTonnes, long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, long CongestionPermille,
-    string? Notes, int? NextEraYear, string? NextEraMode, bool PrivateTrade = true, long LossPermille = 0);
+    string? Notes, int? NextEraYear, string? NextEraMode, bool PrivateTrade = true, long LossPermille = 0,
+    int NewsLagDays = 0, int? TelegraphYear = null);
 
 /// <summary>Wage levels (ADR-017): per town, ×1000 of the 1770 base wage, with the historical path for comparison.
 /// AdaptiveFromYear is null while wages follow history.</summary>

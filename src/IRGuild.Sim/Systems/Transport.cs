@@ -14,6 +14,20 @@ public static class Transport
 {
     public static LinkEra Era(GameData data, WorldState s, int link) => data.Links[link].Eras[s.LinkEra[link]];
 
+    /// <summary>
+    /// Weeks a carrier's news of the far end is behind (ADR-023). Overland, the post outruns the freight and news is
+    /// fresh within the week; by sea, news comes with the ships (the era's passage). Zero once the telegraph or a cable
+    /// joins the link. Capped at the history the sim keeps.
+    /// </summary>
+    public static int NewsLagWeeks(GameData data, WorldState s, int link)
+    {
+        var l = data.Links[link];
+        if (l.TelegraphYear > 0 && s.Year(data) >= l.TelegraphYear) return 0;
+        var e = Era(data, s, link);
+        if (e.Mode is not ("coastal_sea" or "coastal_steam" or "ocean" or "ocean_steam")) return 0;
+        return Math2.MinInt(e.LagDays / GameClock.DaysPerWeek, WorldState.NewsWeeks - 1);
+    }
+
     public static long WeeklyCapacity(GameData data, WorldState s, int link) =>
         Era(data, s, link).CapacityTonnesPerMonth / GameClock.WeeksPerMonth;
 
@@ -95,7 +109,8 @@ public static class Transport
         {
             var eras = data.Links[l].Eras;
             int e = 0;
-            for (int i = 0; i < eras.Length; i++) if (eras[i].FromYear <= year) e = i;
+            // A canal or railway era waits for its project (ADR-021); other eras open on their date.
+            for (int i = 0; i < eras.Length; i++) if (Lines.LineSystem.EraAllowed(data, s, l, i, year)) e = i;
             if (e == s.LinkEra[l]) continue;
             s.LinkEra[l] = e;
             changed = true;

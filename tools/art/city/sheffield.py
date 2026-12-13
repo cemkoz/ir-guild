@@ -43,6 +43,11 @@ SPEC = dict(
   ],
   props=[dict(asset="filler/cart", x=880, y=785, s=1.0), dict(asset="filler/lamp", x=820, y=775, s=1.0), dict(asset="filler/lamp", x=940, y=775, s=1.0),
          dict(asset="filler/tree", x=1000, y=545, s=1.0), dict(asset="filler/tree", x=950, y=548, s=.9), dict(asset="filler/tree", x=1700, y=1290, s=1.2)],
+  park=dict(name="Norfolk Park", **{"from": 1848}, poly=[(1650,1100),(1900,1080),(1920,1200),(1670,1220)]),
+  rails=[
+    dict(name="Sheffield station", **{"from": 1840}, path=[(900,1560),(1060,1300),(1110,1160)],
+         station=[(1060,1080),(1180,1080),(1180,1170),(1060,1170)]),
+  ],
   plots=[
     P("fx_church",995,520,"medium","street","existing","The parish church above the Don.","filler/church","fixture"),
     P("fx_market_hall",880,745,"small","street","existing","Market place and its hall.","filler/market_hall","fixture"),

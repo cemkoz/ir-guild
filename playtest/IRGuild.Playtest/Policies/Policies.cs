@@ -89,10 +89,10 @@ public static class Budget
     {
         foreach (var grp in claimed.Concat(need).GroupBy(t => t.City))
         {
-            var free = x.Snap.Cities[grp.Key].Plots.Where(p => p.Building is null).Select(p => p.Kind).ToList();
+            var free = x.Snap.Cities[grp.Key].Plots.Where(p => p.Building is null).ToList();
             foreach (var (_, type) in grp)
             {
-                int i = free.FindIndex(x.Data.BuildingTypes[type].FitsPlot);
+                int i = free.FindIndex(p => p.Suits(x.Data, x.Data.BuildingTypes[type]));
                 if (i < 0) return false;
                 free.RemoveAt(i);
             }

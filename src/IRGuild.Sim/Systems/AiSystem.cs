@@ -91,8 +91,8 @@ internal static class AiSystem
                     if (!InFocus(spec.Focus, t) || !spec.BuildsIn(c)) continue;
                     if (!FirmActions.CanBuildAt(data, s, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
                     // A new works uses the cheapest method the trade offers now (ADR-012).
-                    var method = Technology.BestNew(data, s, t, waitYears);
-                    if (!Technology.Buildable(data, s, method)) continue;
+                    var method = Technology.BestNew(data, s, t, waitYears, f.Index);
+                    if (!Technology.Buildable(data, s, method, f.Index)) continue;
                     long buildCost = method.BuildCostPerLevel;
                     if (buildCost + buildCost / 4 > free) continue;
                     var o = Evaluate(data, s, c, t, method);
@@ -165,6 +165,7 @@ internal static class AiSystem
             // 3. A specialised house also deals in the goods of its own trade (buying its materials where they are
             // cheap, selling its wares where they are dear), within its route allowance.
             trade:
+            InvestInLines(data, s, f, diff, hurdle);
             if (spec.MaxRoutes > 0) TradeReview(data, s, f, spec, diff);
         }
     }
@@ -245,6 +246,11 @@ internal static class AiSystem
             if (TradeMargin(data, s, f, spec, diff, r.From, r.To, r.Good, r.QuantityPerMonth, extraLoad: 0).margin <= 0)
                 s.Routes.Remove(r);
         }
+        // An agent at a port the house no longer trades with is let go (ADR-024).
+        for (int c = 0; c < s.CityCount; c++)
+            if (f.Agencies[c] && !s.Routes.Any(r => r.Firm == f.Index && (r.From == c || r.To == c))
+                && !s.InTransit.Any(sh => sh.Firm == f.Index && (sh.ToCity == c || sh.FromCity == c)))
+                Trade.Agencies.Close(data, s, f, c);
         int ventures = s.Routes.Count(r => r.Firm == f.Index && r.BuyAtOrigin && r.SellAtDestination);
         if (ventures >= maxRoutes) return;
         // Capital: a merchant keeps a reserve and spreads the rest over the ventures it may still open.
@@ -261,6 +267,9 @@ internal static class AiSystem
                 if (d == c || (data.Cities[c].Abroad && data.Cities[d].Abroad)) continue;
                 bool overseas = data.Cities[c].Abroad || data.Cities[d].Abroad;
                 if (overseas && overseasCount >= maxOverseas) continue;
+                // A port abroad needs the house's own agent there (ADR-024): the first venture carries the agency's fee.
+                int port = data.Cities[c].Abroad ? c : data.Cities[d].Abroad ? d : -1;
+                long agencyFee = port >= 0 && !f.Agencies[port] ? data.Economy.AgencyFeeFarthings : 0;
                 for (int g = 0; g < data.Goods.Count; g++)
                 {
                     if (!spec.DealsIn(g)) continue;
@@ -272,7 +281,8 @@ internal static class AiSystem
                     foreach (long q in TradeLots)
                     {
                         var (margin, cost) = TradeMargin(data, s, f, spec, diff, c, d, g, q, extraLoad: 1);
-                        if (cost <= 0 || cost > budget) break;
+                        if (cost <= 0 || cost + agencyFee > budget) break;
+                        if (agencyFee > 0) margin -= data.Economy.AgencyUpkeepPerMonthFarthings;
                         if (margin <= 0) continue;
                         long ret = margin * 12 * 1000 / (cost * months);
                         if (ret < hurdle) continue;
@@ -290,6 +300,8 @@ internal static class AiSystem
             if (gap > 0 && Raise(data, s, f, spec, diff, gap, plant: false) < gap) return;
         }
         bool insure = spec.Insure && (data.Cities[best.from].Abroad || data.Cities[best.to].Abroad);
+        foreach (int c in new[] { best.from, best.to })
+            if (data.Cities[c].Abroad && !f.Agencies[c]) Trade.Agencies.Open(data, s, f, c);
         s.Routes.Add(new TradeRoute
         {
             Id = s.NextEntityId++, Firm = f.Index, From = best.from, To = best.to, Good = best.good,
@@ -319,6 +331,59 @@ internal static class AiSystem
             agency = eco.ManagerSalaryPerMonthFarthings + loss.MulRound(revenue);
         }
         return (revenue - risk - cost - carriage - agency, cost);
+    }
+
+    // ───────────────────────── Canal and railway subscriptions (ADR-022) ─────────────────────────
+
+    /// <summary>
+    /// A house puts spare cash (beyond its reserve; never borrowed) into a line that is before Parliament or being built
+    /// when the line's expected return clears half its plant hurdle: a line is a safer asset than a mill. The expectation
+    /// is what open lines of the same kind earn now on their capital; before any line of that kind is open, half of what
+    /// the other kind earns. Holdings (at par, already in <see cref="Assets"/>) are capped at a quarter of the house's
+    /// assets and a fifth of any one line. No draws.
+    /// </summary>
+    private static void InvestInLines(GameData data, WorldState s, Firm f, AiDifficulty diff, long hurdlePermille)
+    {
+        var d = data.Lines;
+        if (d is null || !s.Lines.Enabled || f.Bankrupt) return;
+        var ls = s.Lines;
+        long spare = f.Cash - Reserve(data, s, f, diff);
+        if (spare <= 0) return;
+        long room = Assets(data, s, f) / LineAssetShareDivisor - Lines.LineSystem.Holdings(s, f.Index);
+        foreach (var p in d.Projects)
+        {
+            if (spare <= 0 || room <= 0) return;
+            if (ls.Stage[p.Index] is not (Lines.LineStage.Bill or Lines.LineStage.Building)) continue;
+            long expected = ExpectedLineReturnPermille(data, s, p.Kind);
+            if (expected <= 0 || expected * 2 < hurdlePermille) continue;
+            long cap = p.CapitalFarthings / LineProjectShareDivisor - ls.Subscribed[p.Index][f.Index];
+            long left = p.CapitalFarthings - ls.SubscribedTotal(p.Index);
+            long amount = Math2.MinLong(Math2.MinLong(spare / 2, room), Math2.MinLong(cap, left));
+            if (amount < MinLineSubscription) continue;
+            f.Cash -= amount;
+            f.InvestmentThisMonth += amount;
+            ls.Subscribed[p.Index][f.Index] += amount;
+            s.Log(f.Index, $"{f.Name} subscribes {Money.Format(amount)} to the {p.Name}.");
+            spare -= amount;
+            room -= amount;
+        }
+    }
+
+    private const long LineAssetShareDivisor = 4, LineProjectShareDivisor = 5, MinLineSubscription = 100 * 960;
+
+    /// <summary>Annual return (‰) that open lines of this kind earn on their capital now; else half the other kind's; else 0.</summary>
+    internal static long ExpectedLineReturnPermille(GameData data, WorldState s, string kind)
+    {
+        long same = 0, other = 0, capSame = 0, capOther = 0;
+        foreach (var p in data.Lines!.Projects)
+        {
+            if (s.Lines.Stage[p.Index] != Lines.LineStage.Open) continue;
+            long rev = s.Lines.RevenueLastMonth[p.Index] * 12, cap = Lines.LineSystem.CapitalNow(data, s, p);
+            if (p.Kind == kind) { same += rev; capSame += cap; }
+            else { other += rev; capOther += cap; }
+        }
+        if (capSame > 0) return same * 1000 / capSame;
+        return capOther > 0 ? other * 500 / capOther : 0;
     }
 
     // ───────────────────────── Borrowing (ADR-014) ─────────────────────────
