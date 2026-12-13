@@ -38,3 +38,13 @@ score as an ordinary command, so it is deterministic for guests), host migration
 - + The full command log on the host already is the replay and save file.
 - − Host advantage: zero latency for the host's own orders. Acceptable among friends.
 - − Host quits ⇒ match ends.
+
+## Amendment: Great Debates (2026-12-13, with ADR-011)
+- `start`/`resume` carry `Debates`; every peer builds its world with the same `interactiveDebates`. Off by default until the
+  client has debate screens (`LockstepHost.StartMatch(..., debates: true)`).
+- While a debate is open the host sends no steps (the sim holds the tick anyway); the debate moves only by orders.
+- Pledges are sealed at the host: `debate_pledge` orders are held until every seat still due has pledged or abstained, or
+  the phase timer (`DebatePhaseSeconds`, default 120 s) expires, then executed together in seat order.
+- The host's timer issues `debate_advance` when a phase stalls. Guests cannot send it (no firm).
+- Speech classification: the host will call a `/classify` endpoint on the relay Worker (LLM key as a Worker secret) and
+  submit `debate_speech` with the returned labels, so every peer applies the same labels. Not built yet.
