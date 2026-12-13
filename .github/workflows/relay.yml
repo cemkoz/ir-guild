@@ -5,12 +5,18 @@ name: Relay
 # deploy: on main, publishes the Worker with the repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 
 on:
+  # Deploy ONLY when the relay itself changes: every deploy restarts all Durable Objects, which drops every open room.
   push:
     branches: [main]
-    paths: ["relay/**", "src/IRGuild.Net/**", ".github/workflows/relay.yml"]
+    paths: ["relay/src/**", "relay/wrangler.toml"]
   pull_request:
     paths: ["relay/**", "src/IRGuild.Net/**", "tests/IRGuild.Sim.Tests/RelayTests.cs", ".github/workflows/relay.yml"]
   workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even while games are being played (drops every open room)
+        type: boolean
+        default: false
 
 env:
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
@@ -52,6 +58,18 @@ jobs:
         with: { node-version: "22" }
       - run: npm ci
         working-directory: relay
+      - name: Wait until nobody is playing
+        if: ${{ !inputs.force }}
+        run: |
+          # A deploy restarts every room. Wait (up to ~5 h) while /status reports active rooms.
+          for i in $(seq 1 64); do
+            s=$(curl -sf https://irguild-relay.cemkozanoglu03.workers.dev/status || echo '{}')
+            rooms=$(echo "$s" | jq -r '.rooms // empty')
+            if [ -z "$rooms" ]; then echo "Relay has no /status yet; deploying."; exit 0; fi
+            [ "$rooms" = 0 ] && { echo "No active rooms."; exit 0; }
+            echo "$rooms room(s) in play; waiting 5 minutes."; sleep 300
+          done
+          echo "::error::Games still running after 5 h; re-run later or dispatch with force."; exit 1
       - id: deploy
         uses: cloudflare/wrangler-action@v3
         with:

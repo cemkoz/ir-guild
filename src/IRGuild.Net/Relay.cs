@@ -116,10 +116,10 @@ public sealed class RelayGuestConnection : Connection
     {
         var ws = Relay.Open(Relay.Endpoint(relayUrl, "/join/" + Uri.EscapeDataString(code.Trim().ToUpperInvariant())), timeoutMs);
         Remote = "room " + code.Trim().ToUpperInvariant();
-        _pipe = new WsPipe(ws, line => { if (Wire.Decode(line) is { } m) Inbox.Enqueue(m); });
+        _pipe = new WsPipe(ws, Receive);
     }
 
-    public override void Send(NetMessage m) { if (_pipe.Closed) IsClosed = true; else _pipe.Send(Wire.Encode(m)); }
+    protected override void SendLines(string lines) { if (_pipe.Closed) IsClosed = true; else _pipe.Send(lines); }
     public override bool Closed => IsClosed || _pipe.Closed;
     public override void Dispose() { IsClosed = true; _pipe.Dispose(); }
 
@@ -162,7 +162,7 @@ public sealed class RelayHostLink : IDisposable
                 _onGuest(g);
                 break;
             case "msg":
-                if (_guests.TryGetValue(id, out var gm) && Wire.Decode((string?)n["data"] ?? "") is { } m) gm.Inbox.Enqueue(m);
+                if (_guests.TryGetValue(id, out var gm)) gm.Deliver((string?)n["data"] ?? "");
                 break;
             case "close":
                 if (_guests.TryRemove(id, out var gc)) gc.MarkClosed();
@@ -172,6 +172,9 @@ public sealed class RelayHostLink : IDisposable
 
     private void SendTo(int id, string line) =>
         _pipe.Send(new JsonObject { ["to"] = id, ["data"] = line }.ToJsonString());
+
+    /// <summary>A frame the relay ignores, to keep the socket warm while the game is paused.</summary>
+    public void Heartbeat() => _pipe.Send("{\"hb\":1}");
 
     private void Kick(int id) => _pipe.Send(new JsonObject { ["kick"] = id }.ToJsonString());
 
@@ -187,11 +190,12 @@ public sealed class RelayHostLink : IDisposable
         private readonly int _id;
         public Guest(RelayHostLink link, int id) { _link = link; _id = id; Remote = $"relay guest {id}"; }
         public override bool Closed => IsClosed || _link.Closed;
-        public override void Send(NetMessage m)
+        protected override void SendLines(string lines)
         {
             if (_link.Closed) IsClosed = true;
-            if (!IsClosed) _link.SendTo(_id, Wire.Encode(m));
+            if (!IsClosed) _link.SendTo(_id, lines);
         }
+        internal void Deliver(string frame) => Receive(frame);
         public override void Dispose() { if (!IsClosed) _link.Kick(_id); IsClosed = true; }
     }
 }

@@ -51,6 +51,7 @@ public partial class Main : Control
         var bg = new ColorRect { Color = UiTheme.Background };
         bg.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(bg);
+        Engine.MaxFps = 60; // no need to redraw faster; leaves CPU/GPU for voice chat and the like
         ParseArgs();
         LoadBuildLabel();
         if (_args.ContainsKey("host") || _args.ContainsKey("join")) { QuickNet(); return; }
@@ -104,6 +105,7 @@ public partial class Main : Control
         if (_game?.Net != null)
         {
             _game.PumpNet();
+            CheckDropped();
             if (_game.IsGuest) { if (_speed != _game.Net.Speed) SetSpeed(_game.Net.Speed); return; }
         }
         if (_game is null || _game.GameOver || _speed == 0) return;
