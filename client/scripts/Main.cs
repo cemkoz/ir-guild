@@ -55,6 +55,7 @@ public partial class Main : Control
     {
         Theme = UiTheme.Build();
         LoadSettings();
+        StartMusic();
         GetWindow().SizeChanged += ApplyUiScale;
         ApplyUiScale();
         var bg = new ColorRect { Color = UiTheme.Background };
@@ -420,6 +421,7 @@ public partial class Main : Control
         _dispatchBtn = Ui.Button("Dispatches", ToggleLedger, "News of your house and its rivals");
         row.AddChild(_dispatchBtn);
         row.AddChild(Ui.Button("Compendium", () => Compendium.Open(this), "The reference book (F1)"));
+        row.AddChild(Ui.Button("♪", ToggleMusicPanel, "Music: volume and tracks"));
         row.AddChild(Ui.Button("⚙", ShowPauseSheet, "Menu (Esc)"));
         bar.AddChild(row);
         return bar;
@@ -1168,17 +1170,19 @@ public partial class Main : Control
         Ui.Clear(_marketsBody);
         var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 260), Title = g.Good(_chartGood).Name + " price, per " + Ui.PerUnit(g.Good(_chartGood)), Format = v => Ui.Money(v * Ui.Lot(g.Good(_chartGood))) };
         int ci = 0;
+        bool abroad = g.OverseasOpen;
         foreach (var c in g.Snap.Cities)
         {
-            if (!g.Market(c.Id, _chartGood).HasMarket) { ci++; continue; }
+            if (!g.Market(c.Id, _chartGood).HasMarket || (c.Abroad && !abroad)) { ci++; continue; }
             chart.Series.Add((c.Name, UiTheme.CityPalette[ci++ % UiTheme.CityPalette.Length], g.PriceHistory[c.Id + "/" + _chartGood]));
         }
         _marketsBody.AddChild(chart);
         _marketsBody.AddChild(Ui.Button("Open the Price-Current (every good, every town)", () => ShowPriceBook(_chartGood)));
-        _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town.", 13, UiTheme.InkSoft, true));
+        _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town."
+            + (abroad ? "" : " Ports abroad are left out until you trade overseas (Intelligence › Overseas lists them)."), 13, UiTheme.InkSoft, true));
         foreach (var gd in g.Data.Goods.Where(g.Known))
         {
-            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket)
+            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket && (abroad || !c.Abroad))
                 .Select(c => (c, p: g.Market(c.Id, gd.Id).PriceFarthings)).OrderBy(x => x.p).ToList();
             if (quotes.Count == 0) continue;
             var lo = quotes[0];
