@@ -28,8 +28,9 @@ def bg(cls,count,den,smin,smax,wealth,land,kh,title=None):
     d={"class":cls,"count":count,"denomination":den,"statusMin":smin,"statusMax":smax,"wealthFarthings":L(wealth),"landFarthings":L(land),"knowHow":kh}
     if title: d["title"]=title
     return d
+GREATER=6
 doc={
- "calibration":"fitted-v1 (2026-12-13) by simulated method of moments: irguild-sim dynasty-report, 24 seeds 1770-1914, targets from data/history series uk_demography_by_class_1750_1911, moment_elite_marriage_sorting, uk_marriage_settlements_1770_1880, uk_peerage_size_and_creations_1780_1914 (T8/T11, literature recall, low-medium confidence). Results: docs/research/dynasty-calibration.md. Know-how, managers and status-conversion rates remain placeholder-phase0. Money scaled to the game economy (merchant start £2,500).",
+ "calibration":"fitted-v1.1 (2026-12-13) by simulated method of moments: irguild-sim dynasty-report, 24 seeds 1770-1914, targets from data/history series uk_demography_by_class_1750_1911, moment_elite_marriage_sorting, uk_marriage_settlements_1770_1880, uk_peerage_size_and_creations_1780_1914 (T8/T11, literature recall, low-medium confidence). Results: docs/research/dynasty-calibration.md. Know-how, managers and status-conversion rates remain placeholder-phase0. Money scaled to the game economy (merchant start £2,500).",
  "industries":inds,
  "demography":{"calibration":"fitted-v1: bands shaped after Hollingsworth (peerage) and Wrigley et al.; level and trend fitted to uk_demography_by_class_1750_1911 (peerage male e0 37 for 1750-99 cohort, 50 for 1850-74; IMR 150; ducal childlessness 1 in 6; 1911 professional completed family size 2.8). sterileShare, fertilityTrend fitted; departAge is a design parameter (younger sons leave the model)",
    "mortality":[{"toAge":1,"rate":0.155},{"toAge":5,"rate":0.025},{"toAge":15,"rate":0.006},{"toAge":30,"rate":0.008},{"toAge":45,"rate":0.011},
@@ -43,9 +44,9 @@ doc={
    "sonInLawLambdaMin":0.4,"sonInLawLambdaMax":0.8,"sonInLawLambdaBase":0.5,"lambdaPerChild":0.05,"lambdaPerSurplus":0.1,
    "widowerLambdaFactor":0.5,"dismissalLambdaPenalty":0.2,"dismissalStatusCost":0.03},
  "marriage":{"calibration":"fitted-v1 to moment_elite_marriage_sorting (gentry within landed 0.70; middle-class within group 0.55; peers' sons' brides from peerage/baronetage 0.40 to 1849, business 0.10 then 0.20) and uk_demography_by_class_1750_1911 (age at first marriage, never-married share); portions validated against uk_marriage_settlements_1770_1880 (peer £20k, gentry £5k, merchant £3k; jointure 10%). weddingTitledMultiplier is a design choice (Cem: marrying down costs aristocrats more)",
-   "womenFromAge":20,"womenToAge":36,"menFromAge":23,"menToAge":60,"annualMeetRate":0.35,
-   "statusComplementarity":0.0,"statusForMoney":0.4,"knowHowComplementarity":0.3,"sameTradeNetwork":0.5,"sameDenomination":0.3,"quakerEndogamy":1.0,"quakerDisownmentEndYear":1859,
-   "ageGapPenaltyPerYear":0.03,"preferredAgeGap":5,"prestigeCostRank":0.9,"prestigeTitledMultiplier":0.0,"weddingTitledMultiplier":1.5,"affectionSd":0.45,"marriageCost":0.3,
+   "womenFromAge":20,"womenToAge":36,"widowToAge":45,"menFromAge":23,"menToAge":60,"annualMeetRate":0.35,
+   "statusComplementarity":0.0,"statusForMoney":0.5,"knowHowComplementarity":0.3,"sameTradeNetwork":0.5,"sameDenomination":0.3,"quakerEndogamy":1.0,"quakerDisownmentEndYear":1859,
+   "ageGapPenaltyPerYear":0.03,"preferredAgeGap":5,"prestigeCostRank":0.5,"prestigeTitledMultiplier":0.0,"weddingTitledMultiplier":1.5,"affectionSd":0.45,"marriageCost":0.3,
    "maxSigmaDistance":0.6,"portionShareOfWealth":0.08,"portionStatusPremium":0.25,"portionMaxShare":0.25,
    "portionGridFarthings":[0]+[L(x) for x in [100,250,500,1000,2500,5000,10000,25000,50000]],
    "jointureRate":0.1,"weddingPrestigeLoss":0.15,"weddingPrestigeGain":0.05,"suitorsShown":5},
@@ -73,6 +74,7 @@ doc={
  "backgroundFamilies":[
    bg("peer",4,"anglican",70,110,40000,40000,{"agriculture":0.5},"peer"),
    bg("gentry",3,"anglican",30,45,12000,15000,{"agriculture":0.6,"mining":0.3},"baronet"),
+   bg("gentry",GREATER,"anglican",30,50,15000,20000,{"agriculture":0.6,"mining":0.3}),
    bg("gentry",14,"anglican",15,35,6000,8000,{"agriculture":0.6,"mining":0.2}),
    bg("gentry",1,"catholic",15,25,5000,8000,{"agriculture":0.6}),
    bg("professions",6,"anglican",8,15,3000,1000,{"banking":0.3}),
