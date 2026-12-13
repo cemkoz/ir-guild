@@ -85,4 +85,54 @@ public class RelayTests
         Until(() => g.Disconnected, () => g.Poll());
         g.Dispose();
     }
+
+    /// <summary>
+    /// A relay started with a fake key and CLASSIFY_URL pointing at a mock Messages API on this machine
+    /// (CI: a second `wrangler dev` with --var). The host's speech is labelled by the mock and lands in every copy.
+    /// </summary>
+    [Fact]
+    public void Speeches_are_labelled_through_the_relay_classifier()
+    {
+        var url = Environment.GetEnvironmentVariable("IRGUILD_RELAY_CLASSIFY_URL");
+        if (string.IsNullOrEmpty(url)) return;
+        int port = int.TryParse(Environment.GetEnvironmentVariable("IRGUILD_CLASSIFY_MOCK_PORT"), out var p) ? p : 8899;
+        using var mock = new System.Net.HttpListener();
+        mock.Prefixes.Add($"http://127.0.0.1:{port}/");
+        mock.Start();
+        string? asked = null;
+        _ = Task.Run(() =>
+        {
+            while (mock.IsListening)
+            {
+                System.Net.HttpListenerContext ctx;
+                try { ctx = mock.GetContext(); } catch (Exception) { return; }
+                asked = new StreamReader(ctx.Request.InputStream).ReadToEnd();
+                var labels = """{"addressees":["radicals"],"frames":["bread_price"],"claims":[{"kind":"bread","value":1300}],"flags":[]}""";
+                var body = System.Text.Json.JsonSerializer.Serialize(new { stop_reason = "end_turn", content = new[] { new { type = "text", text = labels } } });
+                var bytes = System.Text.Encoding.UTF8.GetBytes(body);
+                ctx.Response.ContentType = "application/json";
+                ctx.Response.OutputStream.Write(bytes);
+                ctx.Response.Close();
+            }
+        });
+
+        var (host, gs) = LockstepDebateTests.DebateMatch(url);
+        try
+        {
+            Assert.True(host.CanClassifySpeech);
+            Assert.All(gs, g => Assert.True(g.CanClassifySpeech));
+            LockstepDebateTests.ToSpeeches(host, gs);
+            gs[1].Speak("The bread of the poor costs a third more than it did; reform or riot.");
+            Until(() => host.Sim!.CommandLog.OfType<IRGuild.Sim.Politics.DebateSpeechCommand>().Any(), () => host.Poll(), 30000);
+            var cmd = host.Sim!.CommandLog.OfType<IRGuild.Sim.Politics.DebateSpeechCommand>().Single();
+            Assert.Equal("Brunel", cmd.Firm);
+            Assert.Equal(new[] { "bread_price" }, cmd.Labels.Frames);
+            Assert.Equal(1300, cmd.Labels.Claims.Single().Value);
+            Assert.Contains("reform or riot", asked);
+            Assert.Contains("json_schema", asked);
+            LockstepDebateTests.Sync(host, gs);
+            foreach (var g in gs) Assert.Equal(host.Sim.StateHash(), g.Sim!.StateHash());
+        }
+        finally { LockstepPeer.TestSetup = null; host.Dispose(); foreach (var g in gs) g.Dispose(); mock.Stop(); }
+    }
 }
