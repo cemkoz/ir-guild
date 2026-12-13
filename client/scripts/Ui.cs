@@ -45,10 +45,10 @@ public static class Ui
     }
 
     /// <summary>
-    /// Text sizes in panel code are written at the original 15pt base; this enlarges them by 30% (Cem: larger text, 20% in
-    /// build-30, 30% with the readability pass) and never below the 12 px floor of the type spec.
+    /// Text sizes in panel code are written at the original 15pt base; this enlarges them by 25% (Cem: larger text; 20% in
+    /// build-30, 30% with the readability pass was "marginally too big") and never below the 12 px floor of the type spec.
     /// </summary>
-    public static int Scale(int size) => (Math.Max(size, 12) * 13 + 5) / 10;
+    public static int Scale(int size) => (Math.Max(size, 12) * 5 + 2) / 4;
 
     public static Label Heading(string text) => Label(text, 19, UiTheme.Ink);
 

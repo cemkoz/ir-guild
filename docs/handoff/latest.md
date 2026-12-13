@@ -169,6 +169,11 @@
 - ROI probe (EstimateBuilding ×12 / build cost) for every works type: /mnt/project-files/tech/roi-probe-2026-12-13.txt. Rents are systemic (background cost multiplier 1.6). Sent to playtest.
 - Next: playtest diffusion issues (self-acting mule adopting early, handloom rebuilds in the 1860s), then endogenous transport (canal and railway projects through private Acts plus subscribed capital; the stock market is parked).
 
+## Technology thread, 2026-12-13 (recalibration to Gemini T12b/c)
+- lines.json capital/years from `uk_named_canal_and_railway_lines_1766_1845`; toll share 0.25, GJR/L&B revenue factor 0.3/0.4; railway net returns 1850-99 ≈ 4-7% per trunk line, capital-weighted ≈ 4.6% (history 3.4-4.4%). ADR-022 addendum.
+- Telegraph: London–Liverpool/Manchester 1848; notes cite `uk_telegraph_and_cable_opening_dates_1839_1874`.
+- Agencies: sourced per-port upkeep (£300/yr Europe/US, £500/yr far ports) tried and held back: as a flat cost it bankrupted small AI overseas houses (AI survival 0.70 → 0.65 over 24 seeds) and at a £100 fee one AI house took 95%+ of AI wealth. Next: model the correspondent's 2.5%/5% commission on turnover instead (uk_overseas_merchant_agency_costs_1800).
+
 ## Technology thread, 2026-12-13 (cars, rail capacity, Bessemer capital)
 - Rail links never gained capacity after opening, so every main line was at 97–100% use from 1850 (London–Birmingham since 1850). This starved Birmingham of magnetos, so car output fell to 2.6k a year. Added widening eras to links.json, e.g. London–Birmingham rail capacity goes 40k → 120k (1868) → 240k (1890) → 360k (1900). These are placeholders following the UK railway goods-tonnage path.
 - Motor demand refit: 0.003 per 1000 at +21.5%/yr; supply and magnetos +23.5%. Hands-off: cars 5.0k in 1913 at £298 (UK 34k/6 ≈ 5.7k); steel 1.14M (benchmark 1.28M); pig iron 2.11M (benchmark 1.71M); diffusion RMSE 0.076.

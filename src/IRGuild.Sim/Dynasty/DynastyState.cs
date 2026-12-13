@@ -91,6 +91,13 @@ public sealed class FamilyState
     public long LastLandRent { get; internal set; }
     /// <summary>Last year's gambling result (won &gt; 0, lost &lt; 0), farthings.</summary>
     public long GamblingLastYear { get; internal set; }
+    /// <summary>Country seat (Seats.cs): county index into seats.counties, or -1 until the family first holds land or a house.</summary>
+    public int SeatCounty { get; internal set; } = -1;
+    /// <summary>Generated seat name code (stem, ending, kind).</summary>
+    public int SeatName { get; internal set; }
+    /// <summary>Offset of the seat from its county point, map units.</summary>
+    public int SeatDx { get; internal set; }
+    public int SeatDy { get; internal set; }
 
     public long LandValue { get { long v = 0; foreach (var p in Land) v += p.Farthings; return v; } }
 
@@ -100,6 +107,7 @@ public sealed class FamilyState
         Sigma = Sigma, WealthRank = WealthRank, Wealth = Wealth, Land = new List<LandParcel>(Land), HouseStarted = HouseStarted, Head = Head,
         Extinct = Extinct, Magistrate = Magistrate, Title = Title, Seats = Seats, KnowHow = (Fixed[])KnowHow.Clone(),
         LastPatronage = LastPatronage, LastLandRent = LastLandRent, GamblingLastYear = GamblingLastYear,
+        SeatCounty = SeatCounty, SeatName = SeatName, SeatDx = SeatDx, SeatDy = SeatDy,
     };
 }
 
@@ -197,6 +205,7 @@ public sealed class DynastyState
             w(f.HouseStarted); w(f.Head); w(f.Extinct ? 1 : 0); w(f.Magistrate ? 1 : 0); w(f.Title); w(f.Seats);
             foreach (var k in f.KnowHow) w(k.Raw);
             w(f.LastPatronage); w(f.LastLandRent); w(f.GamblingLastYear);
+            w(f.SeatCounty); w(f.SeatName); w(f.SeatDx); w(f.SeatDy);
         }
         w(People.Count);
         foreach (var p in People)

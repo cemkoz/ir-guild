@@ -23,6 +23,29 @@ public sealed class DynastyFile
     public FamilySpec? DefaultAiFamily { get; init; }
     public List<BackgroundTemplate> BackgroundFamilies { get; init; } = new();
     public TraitsDef Traits { get; init; } = new();
+    public SeatsDef Seats { get; init; } = new();
+}
+
+/// <summary>Country seats: where a family's estate sits on the Britain map (map units of client/assets/map/britain_layout.json).</summary>
+public sealed class SeatsDef
+{
+    public string Calibration { get; init; } = "";
+    /// <summary>Largest offset, in map units, of a seat from its county point (so neighbours do not overlap).</summary>
+    public int Jitter { get; init; }
+    public List<string> Stems { get; init; } = new();
+    public List<string> Endings { get; init; } = new();
+    public List<string> Kinds { get; init; } = new();
+    public List<CountyDef> Counties { get; init; } = new();
+}
+
+public sealed class CountyDef
+{
+    public string Id { get; init; } = "";
+    public string Name { get; init; } = "";
+    public int X { get; init; }
+    public int Y { get; init; }
+    /// <summary>Home towns (city ids) whose families settle here.</summary>
+    public List<string> Near { get; init; } = new();
 }
 
 /// <summary>Character traits (ADR-013 addendum "Character traits"): drawn at birth, partly inherited, small effects.</summary>

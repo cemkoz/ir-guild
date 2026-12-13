@@ -189,7 +189,7 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1847: Electric Telegraph Company trunk lines 1846-48 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1847: London-Birmingham wired along the LNWR 1847 (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
     "telegraphYear": 1847
   },
   {
@@ -286,8 +286,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1847: Electric Telegraph Company trunk lines 1846-48 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
-    "telegraphYear": 1847
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1848: London-Liverpool public telegraph Feb 1848 (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
+    "telegraphYear": 1848
   },
   {
     "from": "manchester",
@@ -303,8 +303,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1847: Electric Telegraph Company trunk lines 1846-48 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
-    "telegraphYear": 1847
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1848: London-Manchester public telegraph Feb 1848 (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
+    "telegraphYear": 1848
   },
   {
     "from": "sheffield",
@@ -517,7 +517,7 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1866: Atlantic cable, July 1866 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1866: permanent Atlantic cable July 1866; the 1858 cable worked only weeks (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
     "telegraphYear": 1866
   },
   {
@@ -607,7 +607,7 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1866: Atlantic cable, July 1866 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1866: permanent Atlantic cable July 1866; the 1858 cable worked only weeks (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
     "telegraphYear": 1866
   },
   {
@@ -661,7 +661,7 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1853: North Sea cables to Holland and Germany, 1853 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1853: Dover-Calais cable Nov 1851 (data/history uk_telegraph_and_cable_opening_dates_1839_1874); through lines to Holland and Germany 1853 (literature recall: Kieve, The Electric Telegraph).",
     "telegraphYear": 1853
   },
   {
@@ -707,7 +707,7 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1870: cable to Bombay, 1870 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1870: all-British submarine cable to Bombay June 1870; the 1865 overland/Persian Gulf line was slow and unreliable (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
     "telegraphYear": 1870
   },
   {
@@ -744,7 +744,7 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1871: cable on to China, 1871 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1871: cable on to Hong Kong and Shanghai June 1871 (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
     "telegraphYear": 1871
   },
   {
@@ -790,14 +790,14 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1871: cable on to China, 1871 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1871: cable on to Hong Kong and Shanghai June 1871 (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
     "telegraphYear": 1871
   },
   {
     "from": "liverpool",
     "to": "para",
     "calibration": "placeholder-phase0",
-    "notes": "Liverpool-Para packet trade (Booth Line steamers from 1866). telegraphYear 1874: Brazil-Europe cable, 1874 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "notes": "Liverpool-Para packet trade (Booth Line steamers from 1866). telegraphYear 1874: Para-Pernambuco coastal cable Dec 1873, Europe-Brazil cable June 1874; through service needs both (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
     "eras": [
       {
         "fromYear": 1770,
