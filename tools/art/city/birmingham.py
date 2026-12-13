@@ -31,6 +31,11 @@ SPEC = dict(
   props=[dict(asset="filler/cart", x=1180, y=900, s=1.1), dict(asset="filler/lamp", x=1215, y=972, s=1.0),
          dict(asset="filler/lamp", x=1355, y=972, s=1.0), dict(asset="filler/tree", x=1170, y=1118, s=1.1),
          dict(asset="filler/tree", x=1300, y=1120, s=1.0)],
+  park=dict(name="Adderley Park", **{"from": 1856}, poly=[(140,1390),(400,1370),(420,1490),(150,1500)]),
+  rails=[
+    dict(name="Curzon Street", **{"from": 1838}, path=[(2360,1180),(2100,1215),(1900,1240),(1700,1245)],
+         station=[(1610,1225),(1780,1225),(1780,1265),(1610,1265)]),
+  ],
   plots=[
     P("fx_church",1232,1085,"medium","street","existing","St Martin's, by the Bull Ring.","filler/church","fixture"),
     P("fx_market_hall",1285,935,"small","street","existing","The Bull Ring market.","filler/market_hall","fixture"),

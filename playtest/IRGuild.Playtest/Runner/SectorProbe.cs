@@ -33,7 +33,7 @@ public static class SectorProbe
                 {
                     int t = data.BuildingTypeIndex(b.Type);
                     prof[t] += b.ProfitLastMonth / 960.0;
-                    cap[t] += data.BuildingTypes[t].BuildCostFarthings * (double)b.Level / 960.0 / 12.0;
+                    cap[t] += Capital.PerLevel(data, b) * (double)b.Level / 960.0 / 12.0;
                     if (month % 12 == 0) { works[t]++; lev[t] += b.Level; }
                 }
                 if (month % 12 != 0) return;

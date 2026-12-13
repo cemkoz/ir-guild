@@ -161,7 +161,8 @@ public partial class CityView : Control
         _zoom = 1;
         _pan = Vector2.Zero;
         _plots.Clear();
-        _background = null;
+        _background = _fadingFrom = null;
+        _edition = ""; _fade = 1f;
         _size = new Vector2(1200, 800);
         _poly.Clear(); _anchor.Clear(); _fixtures.Clear(); _props.Clear();
         string path = $"res://assets/city/{city}/plots.json";
@@ -204,8 +205,7 @@ public partial class CityView : Control
         static Vector2 V(Godot.Variant v) { var a = v.AsGodotArray(); return new Vector2((float)a[0].AsDouble(), (float)a[1].AsDouble()); }
         var root = Json.ParseString(FileAccess.GetFileAsString(path)).AsGodotDictionary();
         _size = new Vector2((float)root["width"].AsDouble(), (float)root["height"].AsDouble());
-        string bg = $"res://assets/city/{city}/plan.svg";
-        if (ResourceLoader.Exists(bg)) _background = GD.Load<Texture2D>(bg);
+        SyncEdition(false);   // plan.svg or an era edition (CityEditions.cs)
         foreach (var item in root["plots"].AsGodotArray())
         {
             var d = item.AsGodotDictionary();
@@ -458,7 +458,8 @@ public partial class CityView : Control
         if (_game is null || City == "") return;
         var (s, _) = Xf();
         DrawRect(new Rect2(Vector2.Zero, Size), UiTheme.Sea.Lerp(UiTheme.Land, 0.85f));
-        if (_background != null) DrawTextureRect(_background, ToScreen(new Rect2(Vector2.Zero, _size)), false);
+        SyncEdition(true);
+        if (_background != null) DrawBackground();
         else DrawProceduralGround(s);
 
         var font = GetThemeDefaultFont();
