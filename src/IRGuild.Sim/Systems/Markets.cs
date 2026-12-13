@@ -92,7 +92,7 @@ internal static class Markets
     }
 
     /// <summary>The market-fee part of a purchase cost or sale revenue (for the accounts; already inside the amount).</summary>
-    private static long FeeIn(Economy e, long amount, bool purchase)
+    internal static long FeeIn(Economy e, long amount, bool purchase)
     {
         if (e.MarketFeeShare <= Fixed.Zero || amount <= 0) return 0;
         Fixed factor = purchase ? Fixed.One + Wedge(e) : Fixed.One - Wedge(e);

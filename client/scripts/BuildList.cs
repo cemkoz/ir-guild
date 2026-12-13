@@ -186,6 +186,7 @@ public partial class Main
         {
             var c = Ui.Column(0);
             c.CustomMinimumSize = new Vector2(w, 0);
+            c.SizeFlagsHorizontal = SizeFlags.Fill;
             c.SizeFlagsVertical = SizeFlags.ShrinkCenter;
             c.AddChild(Ui.Caps(label, 10));
             c.AddChild(value);

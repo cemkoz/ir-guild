@@ -36,4 +36,20 @@ public class WorksProfitHistoryTests
         Assert.Equal(0, b.ProfitToDate);
         Assert.Empty(b.RecentProfits!);
     }
+
+    [Fact]
+    public void Monthly_accounts_add_up_to_the_works_profit()
+    {
+        var sim = new Simulation(GameData.LoadEmbedded(), 5);
+        sim.Execute(new BuildCommand(sim.Tick, Simulation.PlayerFirmId, "manchester", "weaving_shed"));
+        long id = sim.Snapshot().Buildings.Last(b => b.Firm == Simulation.PlayerFirmId).Id;
+        for (int m = 0; m < 4; m++) sim.StepMonth();
+        var b = sim.Snapshot().Buildings.First(x => x.Id == id);
+        Assert.Equal(4, b.RecentAccounts!.Count);
+        for (int i = 0; i < 4; i++) Assert.Equal(b.RecentProfits![i], b.RecentAccounts[i].Profit);
+        var last = b.RecentAccounts[^1];
+        Assert.True(last.Wages > 0);
+        Assert.True(last.InputUnitsBought <= last.InputUnitsUsed + 10_000_000);
+        Assert.Contains(b.RecentAccounts, a => a.Sales > 0 && a.Inputs > 0 && a.InputUnitsBought > 0 && a.Commission + a.Spread > 0);
+    }
 }

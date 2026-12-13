@@ -57,6 +57,7 @@ public static class StateHasher
             W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0);
             W(b.BatchesLastMonth); W(b.BatchesThisMonth); W(b.ProfitThisMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
             W(b.ProfitToDate); W(b.MonthsClosed); foreach (var p in b.ProfitRing) W(p);
+            foreach (var p in b.AcctThisMonth) W(p); foreach (var p in b.AcctRing) W(p);
         }
         W(s.Routes.Count);
         foreach (var r in s.Routes)
