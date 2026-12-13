@@ -43,6 +43,7 @@ public partial class CityView : Control
         ["farm"] = "farm", ["coal_pit"] = "colliery", ["iron_mine"] = "iron_mine", ["import_house"] = "warehouse",
         ["blast_furnace"] = "blast_furnace", ["hardware_workshop"] = "hardware_workshop", ["cutlery_workshop"] = "cutlers_workshop",
         ["spinning_mill"] = "spinning_mill", ["weaving_shed"] = "weaving_shed",
+        ["iron_forge"] = "puddling_forge", ["steelworks"] = "bessemer_works", ["engineering_works"] = "railway_works",
     };
 
     public override void _Ready()
