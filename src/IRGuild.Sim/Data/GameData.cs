@@ -249,9 +249,12 @@ public sealed class GameData
                     if (!modes.TryGetValue(e.Mode, out var m)) throw new GameDataException($"Link {l.From}->{l.To}: unknown transport mode '{e.Mode}'.");
                     if (e.LagDays < 1 || e.Miles <= 0 || e.CapacityTonnesPerMonth <= 0)
                         throw new GameDataException($"Link {l.From}->{l.To} ({e.FromYear}): bad miles, lag or capacity.");
+                    if (e.FreightMultiplier <= 0) throw new GameDataException($"Link {l.From}->{l.To} ({e.FromYear}): freightMultiplier must be > 0.");
+                    // An era's freightMultiplier scales the mode's rates, e.g. war-time freight and insurance (1814 colliers).
+                    var fm = Fixed.FromDecimal(e.FreightMultiplier);
                     return new LinkEra(e.FromYear, e.Mode, e.Miles, e.LagDays, e.CapacityTonnesPerMonth,
-                        e.Miles * m.BulkFarthingsPerTonMile + m.TerminalFarthingsPerTonne,
-                        e.Miles * m.MerchandiseFarthingsPerTonMile + m.TerminalFarthingsPerTonne,
+                        fm.MulRound(e.Miles * m.BulkFarthingsPerTonMile + m.TerminalFarthingsPerTonne),
+                        fm.MulRound(e.Miles * m.MerchandiseFarthingsPerTonMile + m.TerminalFarthingsPerTonne),
                         Fixed.FromDecimal(m.CongestionPremium), e.Notes)
                     { PrivateTrade = e.PrivateTrade, LossRate = Fixed.FromDecimal(e.LossRate) };
                 }).ToArray();

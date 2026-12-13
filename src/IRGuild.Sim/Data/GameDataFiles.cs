@@ -96,7 +96,8 @@ public sealed record LinkEraFile(
     [property: JsonPropertyName("capacityTonnesPerMonth")] long CapacityTonnesPerMonth,
     [property: JsonPropertyName("notes")] string? Notes = null,
     [property: JsonPropertyName("privateTrade")] bool PrivateTrade = true,
-    [property: JsonPropertyName("lossRate")] decimal LossRate = 0m);
+    [property: JsonPropertyName("lossRate")] decimal LossRate = 0m,
+    [property: JsonPropertyName("freightMultiplier")] decimal FreightMultiplier = 1m);
 
 public sealed record TransportModeFile(
     [property: JsonPropertyName("bulkFarthingsPerTonMile")] long BulkFarthingsPerTonMile,
