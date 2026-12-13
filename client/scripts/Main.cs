@@ -945,6 +945,7 @@ public partial class Main : Control
                 "Adds capacity (and wages) equal to the original works", p.Cash + p.CreditLimit < b.UpgradeCost),
             Ui.Button("Sell works", () => Then(new DemolishBuildingCommand(g.Tick, g.Me, id)),
                 $"Recovers {g.Data.Scenario.DemolishRefundShare.ToDecimal():P0} of what you put in")));
+        col.AddChild(InfoLink("works", "w" + id.ToString(CultureInfo.InvariantCulture), "Full accounts: method, costs, inputs and outputs"));
         box.AddChild(col);
         return box;
     }
