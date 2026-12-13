@@ -1,18 +1,26 @@
 name: Windows build
 
 # Builds the playable Godot client for Windows and publishes it as a GitHub Release
-# ("IR Guild prototype, build N"). Cem asked for fewer builds (2026-12-13), so it no longer runs
-# on every push to main: it runs by hand (Actions > Windows build > Run workflow), and every
-# 3 hours on a schedule that publishes only if the game (client/, src/, data/game/) changed on
-# main since the last release. A manual run always publishes.
+# ("IR Guild prototype, build N"). Cem asked for fewer builds (2026-12-13): it runs by hand
+# (Actions > Windows build > Run workflow; always publishes), and on pushes to main and a 3-hourly
+# schedule, which publish only if the game (client/, src/, data/game/) changed since the last
+# release AND that release is at least 3 hours old. (GitHub never fired the schedule alone for
+# 13 hours on 2026-12-13, so pushes trigger it too; a skipped push is caught by the next one.)
 
 on:
+  push:
+    branches: [main]
+    paths: ["client/**", "src/**", "data/game/**"]
   schedule:
     - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: windows-release
+  cancel-in-progress: false
 
 env:
   GODOT_VERSION: "4.8"
@@ -32,11 +40,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           git fetch -q --tags origin
           last=$(git tag -l 'build-*' --sort=-v:refname | head -1)
           if [ -z "$last" ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if git diff --quiet "$last" HEAD -- client src data/game; then
+          made=$(gh api "repos/${{ github.repository }}/releases/tags/$last" --jq .created_at)
+          age=$(( $(date +%s) - $(date -d "$made" +%s) ))
+          if [ "$age" -lt 10800 ]; then
+            echo "Last release $last is only $((age / 60)) minutes old; waiting for 3 hours."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "$last" HEAD -- client src data/game; then
             echo "No game changes since $last; skipping."
             echo "publish=false" >> "$GITHUB_OUTPUT"
           else

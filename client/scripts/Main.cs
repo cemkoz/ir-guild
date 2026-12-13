@@ -55,6 +55,7 @@ public partial class Main : Control
     {
         Theme = UiTheme.Build();
         LoadSettings();
+        StartMusic();
         GetWindow().SizeChanged += ApplyUiScale;
         ApplyUiScale();
         var bg = new ColorRect { Color = UiTheme.Background };
@@ -420,6 +421,7 @@ public partial class Main : Control
         _dispatchBtn = Ui.Button("Dispatches", ToggleLedger, "News of your house and its rivals");
         row.AddChild(_dispatchBtn);
         row.AddChild(Ui.Button("Compendium", () => Compendium.Open(this), "The reference book (F1)"));
+        row.AddChild(Ui.Button("♪", ToggleMusicPanel, "Music: volume and tracks"));
         row.AddChild(Ui.Button("⚙", ShowPauseSheet, "Menu (Esc)"));
         bar.AddChild(row);
         return bar;
