@@ -40,3 +40,8 @@ At each review (`AiSystem.InvestInLines`, after the plant choice), a house puts 
 - **Caps:** holdings may reach a quarter of the house's assets, and a fifth of any one line. Holdings are at par and already counted in `Assets` through collateral, so a house can borrow for plant against them.
 - **RNG:** no draws.
 - **Hands-off result (seeds 1, 2, 3, 42):** houses hold 0–38% of a line's capital. L&M holdings are 20–38% (Liverpool and Manchester merchants), Oxford and GJ canals 5–24%, and the L&B about 0. Houses do not promote lines.
+
+## Addendum (2026-12-13): sourced capital and returns
+- Capital, Act and opening years now come from `data/history/series/uk_named_canal_and_railway_lines_1766_1845` (UK/6): T&M £334k, Oxford £330k, GJC £1.95M, L&M £820k, GJR £1.5M, L&B £5.0M, Birmingham–Derby–Sheffield £4.05M (B&DJR + North Midland), Woodhead £1.75M. York & NM–Newcastle stays at £3M (the series has only the York & NM's £670k, one part of the through route).
+- `tollShareOfCarriage` 0.5 → 0.25, and `otherRevenueFactor` GJR 0.3, L&B 0.4 (tuned: with no parallel competing trunk lines these two stay saturated and earn monopoly rents). Target: `uk_infrastructure_returns_and_costs_1790_1914`, railway net receipts 3.4-4.4% of paid-up capital (1855-1914), canal weighted dividends ~6% (1811-25), top trunk canals far higher.
+- Result, 6 seeds, 1850-1899 mean net return per line (median across seeds): L&M 3.6%, GJR 6.9%, L&B 6.2%, Birmingham–Sheffield 4.1%, Newcastle 2.5%, Woodhead 3.4%; capital-weighted ≈ 4.6%, unweighted median 3.9%. Canals 1790-1835: T&M 19.8%, Oxford 3.3%, GJC 5.5%. Openings unchanged (within ±2 years, except one seed's L&B in 1830).
