@@ -168,7 +168,8 @@ public partial class MapView : Control
 
     private Vector2 CityPos(string id)
     {
-        if (AbroadEdge.TryGetValue(id, out var edge)) return new Vector2(edge.right ? Area.X - 96 : 96, Size.Y * edge.y);
+        // Ports abroad sit at the sheet's edge but move with the map, so lanes to them don't swing as you pan (Cem).
+        if (AbroadEdge.TryGetValue(id, out var edge)) return new Vector2(edge.right ? Area.X - 96 : 96, Size.Y * edge.y) + _pan;
         if (_cityXY.TryGetValue(id, out var xy)) return ToScreen(xy);
         var c = _game!.City(id); // fall back to the sim's schematic coordinates (x = (lon+3.5)·250, y = (54.2−lat)·330)
         return ToScreen(Project(c.MapX / 250.0 - 3.5, 54.2 - c.MapY / 330.0));
@@ -296,13 +297,14 @@ public partial class MapView : Control
 
         DrawPlanPath();
 
-        // Cargo in transit: interpolate along the straight line between endpoints.
+        // Cargo in transit: along the roads, canals, rails and sea lanes it actually takes (Cem: not cross-country).
         float now = snap.Tick + TickProgress;
+        if (_pathMonth != snap.Month) { _pathCache.Clear(); _pathMonth = snap.Month; }
         foreach (var sh in snap.Shipments)
         {
             float span = Mathf.Max(1, sh.ArrivalTick - sh.DepartTick);
             float t = Mathf.Clamp((now - sh.DepartTick) / span, 0, 1);
-            var p = CityPos(sh.From).Lerp(CityPos(sh.To), t);
+            var p = AlongPath(ShipmentPoints(sh), t);
             if (sh.Firm == _game.Me) DrawCircle(p, 5f, UiTheme.Gold);
             else if (sh.Firm != null) DrawCircle(p, 3.5f, UiTheme.Rival);
             else DrawCircle(p, 2f, new Color(UiTheme.InkSoft, 0.45f));
@@ -415,6 +417,56 @@ public partial class MapView : Control
         var rsz = regionFont.GetStringSize(region, HorizontalAlignment.Left, -1, rs);
         DrawString(nameFont, new Vector2(tc - nsz.X / 2, p.Y - 3), name, HorizontalAlignment.Left, -1, ns, Palette.Ink);
         DrawString(regionFont, new Vector2(tc - rsz.X / 2, p.Y + 15), region, HorizontalAlignment.Left, -1, rs, Palette.InkSoft);
+    }
+
+    private readonly Dictionary<(string, string, string), string[]> _pathCache = new();
+    private int _pathMonth = -1;
+
+    /// <summary>The towns a cargo passes through (cached per month: new links change the cheapest path).</summary>
+    private string[] ShipmentTowns(ShipmentSnapshot sh)
+    {
+        var key = (sh.From, sh.To, sh.Good);
+        if (_pathCache.TryGetValue(key, out var towns)) return towns;
+        var d = _game!.Data;
+        towns = new[] { sh.From, sh.To };
+        try
+        {
+            var (path, _) = _game.Sim.Path(d.CityIndex(sh.From), d.CityIndex(sh.To), d.GoodIndex(sh.Good));
+            if (path.Reachable && path.Cities.Length >= 2) towns = path.Cities.Select(c => d.Cities[c].Id).ToArray();
+        }
+        catch (ArgumentException) { }
+        return _pathCache[key] = towns;
+    }
+
+    /// <summary>Screen polyline for a cargo: straight along land links, the drawn sea lanes at sea.</summary>
+    private List<Vector2> ShipmentPoints(ShipmentSnapshot sh)
+    {
+        var towns = ShipmentTowns(sh);
+        var pts = new List<Vector2> { CityPos(towns[0]) };
+        for (int i = 0; i + 1 < towns.Length; i++)
+        {
+            string a = towns[i], b = towns[i + 1];
+            bool sea = (_game!.Snap.Links ?? Array.Empty<LinkSnapshot>()).Any(l => ((l.CityA == a && l.CityB == b) || (l.CityA == b && l.CityB == a))
+                && l.Mode is "coastal_sea" or "coastal_steam" or "ocean" or "ocean_steam");
+            if (sea || IsAbroad(a) || IsAbroad(b)) pts.AddRange(LanePoints(a, b).Skip(1));
+            else pts.Add(CityPos(b));
+        }
+        return pts;
+    }
+
+    private static Vector2 AlongPath(List<Vector2> pts, float t)
+    {
+        if (pts.Count == 1) return pts[0];
+        float total = 0;
+        for (int i = 0; i + 1 < pts.Count; i++) total += pts[i].DistanceTo(pts[i + 1]);
+        float want = total * t;
+        for (int i = 0; i + 1 < pts.Count; i++)
+        {
+            float seg = pts[i].DistanceTo(pts[i + 1]);
+            if (want <= seg || i + 2 == pts.Count) return seg <= 0 ? pts[i + 1] : pts[i].Lerp(pts[i + 1], Mathf.Clamp(want / seg, 0, 1));
+            want -= seg;
+        }
+        return pts[^1];
     }
 
     private Vector2[] LanePoints(string a, string b)
