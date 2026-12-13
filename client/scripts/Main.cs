@@ -246,14 +246,14 @@ public partial class Main : Control
         root.AddChild(_card);
 
         _cityBody = AddTab("Town", BuildCityHeader());
-        _firmBody = AddTab("Your firm", BuildFirmHeader());
+        _firmBody = AddTab("Firm", BuildFirmHeader());
         _marketsBody = AddTab("Markets", BuildMarketsHeader());
         _rivalsBody = AddTab("Rivals", null);
         _parliament = new ParliamentPanel();
         AddTab("Parliament", null).AddChild(_parliament);
         _parliament.Bind(_game, Refresh);
         _familyBody = AddTab("Family", null);
-        var guide = AddTab("How to play", null);
+        var guide = AddTab("Guide", null);
         BuildGuide(guide);
 
         _routeDialog = new RouteDialog(_game, cmd => { _game.Do(cmd); CloseRouteDialog(); });
