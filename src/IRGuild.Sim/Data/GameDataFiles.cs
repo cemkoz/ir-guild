@@ -87,7 +87,8 @@ public sealed record LinkFile(
     [property: JsonPropertyName("to")] string To,
     [property: JsonPropertyName("eras")] IReadOnlyList<LinkEraFile> Eras,
     [property: JsonPropertyName("calibration")] string Calibration,
-    [property: JsonPropertyName("notes")] string? Notes = null);
+    [property: JsonPropertyName("notes")] string? Notes = null,
+    [property: JsonPropertyName("telegraphYear")] int? TelegraphYear = null);
 
 /// <summary>How a link is worked from a given year (ADR-007): a canal or railway opening changes mode, distance, time and capacity.</summary>
 public sealed record LinkEraFile(

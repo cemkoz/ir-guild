@@ -273,10 +273,10 @@ public sealed class GameData
                 }).ToArray();
                 if (eras.Select(e => e.FromYear).Distinct().Count() != eras.Length)
                     throw new GameDataException($"Link {l.From}->{l.To}: two eras start in the same year.");
-                return (a: Math2.MinInt(a, b), b: Math2.MaxInt(a, b), eras);
+                return (a: Math2.MinInt(a, b), b: Math2.MaxInt(a, b), eras, tel: l.TelegraphYear ?? 0);
             })
             .OrderBy(x => x.a).ThenBy(x => x.b)
-            .Select((x, i) => new Link(i, x.a, x.b, x.eras))
+            .Select((x, i) => new Link(i, x.a, x.b, x.eras) { TelegraphYear = x.tel })
             .ToList();
         for (int i = 1; i < links.Count; i++)
             if (links[i].CityA == links[i - 1].CityA && links[i].CityB == links[i - 1].CityB)
@@ -543,7 +543,11 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
     }
     public static readonly Scenario Empty = new(Array.Empty<StartOption>(), Array.Empty<AiFirmSpec>(), 6, 3, Fixed.Zero, Fixed.Zero);
 }
-public sealed record Link(int Index, int CityA, int CityB, LinkEra[] Eras);
+public sealed record Link(int Index, int CityA, int CityB, LinkEra[] Eras)
+{
+    /// <summary>Year the telegraph (or a submarine cable) joins the two ends; 0 = never (ADR-023).</summary>
+    public int TelegraphYear { get; init; }
+}
 /// <summary>A link as worked from FromYear: freight per tonne for bulk and merchandise (miles × rate + terminal charges).</summary>
 public sealed record LinkEra(int FromYear, string Mode, long Miles, int LagDays, long CapacityTonnesPerMonth,
     long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, Fixed CongestionPremium, string? Notes)
