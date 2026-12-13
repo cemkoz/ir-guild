@@ -35,6 +35,8 @@ public abstract class LockstepPeer : IDisposable
     public bool InteractiveDebates { get; protected set; }
     /// <summary>Rival AI houses in this match (ADR-014); null = the scenario default.</summary>
     public int? AiHouses { get; protected set; }
+    /// <summary>Rival skill in this match (ADR-015); null = the scenario default.</summary>
+    public string? AiDifficulty { get; protected set; }
 
     /// <summary>Raised after every sim tick this peer applies (for month-start bookkeeping in the client).</summary>
     public event Action? Stepped;
@@ -73,10 +75,10 @@ public abstract class LockstepPeer : IDisposable
 
     /// <summary>Every seat is an external firm named after its player; no seat is the single-player "player" firm.</summary>
     public static Simulation CreateSimulation(GameData data, ulong seed, string start, IReadOnlyList<LobbySeat> seats, bool debates = false,
-        int? aiHouses = null)
+        int? aiHouses = null, string? aiDifficulty = null)
     {
         var sim = new Simulation(data, seed, start, withPlayer: false, externalFirms: seats.OrderBy(s => s.Seat).Select(s => s.FirmId).ToList(),
-            interactiveDebates: debates, aiHouses: aiHouses);
+            interactiveDebates: debates, aiHouses: aiHouses, aiDifficulty: aiDifficulty);
         TestSetup?.Invoke(sim);
         return sim;
     }
@@ -157,17 +159,50 @@ public sealed class LockstepHost : LockstepPeer
     /// <summary>Close the lobby and start the match for everyone seated.</summary>
     /// <param name="debates">Pause for Great Debates (players pledge, speak, rebut). Off until the client has the debate screens.</param>
     /// <param name="aiHouses">Rival AI houses (0..scenario pool size); null = the scenario default.</param>
-    public void StartMatch(ulong seed, string start, bool debates = false, int? aiHouses = null)
+    /// <param name="aiDifficulty">Rival skill id ("easy", "normal", "hard"); null = the scenario default.</param>
+    public void StartMatch(ulong seed, string start, bool debates = false, int? aiHouses = null, string? aiDifficulty = null)
     {
         if (Started) return;
         Seed = seed;
         StartOption = start;
         InteractiveDebates = debates;
         AiHouses = aiHouses;
-        Sim = CreateSimulation(Data, seed, start, Seats, debates, aiHouses);
+        AiDifficulty = aiDifficulty;
+        Sim = CreateSimulation(Data, seed, start, Seats, debates, aiHouses, aiDifficulty);
         _hashes[0] = Sim.StateHash();
-        Broadcast(new NetMessage { T = "start", Seed = seed, Start = start, Seats = Seats.ToArray(), Debates = debates, AiHouses = aiHouses });
+        Broadcast(new NetMessage { T = "start", Seed = seed, Start = start, Seats = Seats.ToArray(), Debates = debates, AiHouses = aiHouses, AiDifficulty = aiDifficulty });
         foreach (var (conn, _) in _guests) conn.Flush();
+        RaiseStarted();
+    }
+
+    /// <summary>Everything applied so far (orders and runs of steps), oldest first: a saved match is this plus its start.</summary>
+    public IReadOnlyList<JournalOp> Journal => _journal;
+
+    /// <summary>
+    /// Resume a saved match: rebuild the world by replaying its journal. Seats keep their saved names and firms and stand idle
+    /// until their players join; a joiner takes back the seat with their name (or any idle one), as in a hot-join.
+    /// </summary>
+    public void ResumeMatch(ulong seed, string start, IReadOnlyList<LobbySeat> seats, bool debates, int? aiHouses, IEnumerable<JournalOp> journal)
+    {
+        if (Started) return;
+        if (seats.Count == 0 || seats.All(s => s.Seat != 0)) throw new ArgumentException("A saved match needs the host's seat (0).");
+        Seed = seed;
+        StartOption = start;
+        InteractiveDebates = debates;
+        AiHouses = aiHouses;
+        Seats = seats.OrderBy(s => s.Seat).ToArray();
+        MySeat = 0;
+        var sim = CreateSimulation(Data, seed, start, Seats, debates, aiHouses);
+        foreach (var op in journal)
+        {
+            if (op.Cmd != null) sim.Execute(op.Cmd);
+            else for (int i = 0; i < op.Steps; i++) { sim.Step(); _seq++; }
+            _journal.Add(op);
+        }
+        Sim = sim;
+        Speed = 0;
+        _hashes[_seq] = Sim.StateHash();
+        _hashOrder.Enqueue(_seq);
         RaiseStarted();
     }
 
@@ -275,7 +310,7 @@ public sealed class LockstepHost : LockstepPeer
                     // Hot-join: take back your own seat (same name), or an idle one, and replay the match so far.
                     seat = FreeSeatFor(m.Name)!;
                     conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat, Classify = CanClassifySpeech });
-                    conn.Send(new NetMessage { T = "resume", Seed = Seed, Start = StartOption, Seats = Seats.ToArray(), Ops = _journal.ToArray(), Speed = Speed, Debates = InteractiveDebates, AiHouses = AiHouses });
+                    conn.Send(new NetMessage { T = "resume", Seed = Seed, Start = StartOption, Seats = Seats.ToArray(), Ops = _journal.ToArray(), Speed = Speed, Debates = InteractiveDebates, AiHouses = AiHouses, AiDifficulty = AiDifficulty });
                     conn.Flush();
                     RaiseNotice($"{m.Name} joined the running game as {seat.Name}'s house.");
                     Broadcast(new NetMessage { T = "notice", Text = $"{m.Name} joined the running game as {seat.Name}'s house." });
@@ -555,7 +590,8 @@ public sealed class LockstepGuest : LockstepPeer
                     Speed = m.Speed;
                     InteractiveDebates = m.Debates;
                     AiHouses = m.AiHouses;
-                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats, m.Debates, m.AiHouses);
+                    AiDifficulty = m.AiDifficulty;
+                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats, m.Debates, m.AiHouses, m.AiDifficulty);
                     foreach (var op in m.Ops ?? Array.Empty<JournalOp>())
                     {
                         if (op.Cmd != null) { Sim.Execute(op.Cmd); continue; }
@@ -570,7 +606,8 @@ public sealed class LockstepGuest : LockstepPeer
                     StartOption = m.Start;
                     InteractiveDebates = m.Debates;
                     AiHouses = m.AiHouses;
-                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats, m.Debates, m.AiHouses);
+                    AiDifficulty = m.AiDifficulty;
+                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats, m.Debates, m.AiHouses, m.AiDifficulty);
                     SendHash();
                     RaiseStarted();
                     break;

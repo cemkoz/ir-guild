@@ -59,6 +59,8 @@ public sealed class WorldState
 
     internal Rng ShockRng { get; }
     internal Rng AiRng { get; }
+    /// <summary>Index into Scenario.AiDifficulties: how capable the rival houses are (ADR-015). Fixed at setup.</summary>
+    public int AiDifficulty { get; internal set; }
 
     public List<Firm> Firms { get; } = new();
     public List<Building> Buildings { get; } = new();
@@ -159,6 +161,7 @@ public sealed class WorldState
         UnmetDemandUnits = o.UnmetDemandUnits;
         ShockRng = o.ShockRng.Clone();
         AiRng = o.AiRng.Clone();
+        AiDifficulty = o.AiDifficulty;
         Firms = o.Firms.Select(f => f.Clone()).ToList();
         Buildings = o.Buildings.Select(b => b.Clone()).ToList();
         Routes = o.Routes.Select(r => r.Clone()).ToList();

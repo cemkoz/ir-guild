@@ -96,6 +96,12 @@
   "mvp": false
  },
  {
+  "id": "bar_iron",
+  "category": "intermediate",
+  "file": "bar_iron.svg",
+  "mvp": false
+ },
+ {
   "id": "steel",
   "category": "intermediate",
   "file": "steel.svg",

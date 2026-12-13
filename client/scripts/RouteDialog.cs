@@ -25,7 +25,11 @@ public partial class RouteDialog : VBoxContainer
         AddThemeConstantOverride("separation", 10);
         AddChild(Ui.Label("New trade route", 22));
         foreach (var c in game.Data.Cities) { _from.AddItem(c.Name); _to.AddItem(c.Name); }
-        foreach (var gd in game.Data.Goods) _good.AddItem(gd.Name);
+        foreach (var gd in game.Data.Goods)
+        {
+            _good.AddItem(gd.Name + (!gd.Tradable ? " (not carried)" : gd.FromYear > game.Snap.Year ? $" (from {gd.FromYear})" : ""));
+            _good.SetItemDisabled(_good.ItemCount - 1, !gd.Tradable || gd.FromYear > game.Snap.Year);
+        }
         AddChild(Ui.Row(Ui.Label("From", 14), _from, Ui.Label("to", 14), _to));
         AddChild(Ui.Row(Ui.Label("Ship", 14), _qty, Ui.Label("units a month of", 14), _good));
         AddChild(_buy);

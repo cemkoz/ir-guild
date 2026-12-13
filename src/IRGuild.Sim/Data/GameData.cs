@@ -332,12 +332,20 @@ public sealed class GameData
                 else goodsDealt = null;
             }
             if (a.MaxOverseas > a.MaxRoutes) throw new GameDataException($"AI house '{a.Id}': maxOverseas exceeds maxRoutes.");
+            foreach (var t in a.Towns ?? Array.Empty<string>()) C(t); // unknown town ids fail loudly
+            foreach (var k in a.Funding ?? Array.Empty<string>())
+                if (Array.IndexOf(AiFirmSpec.FundingKinds, k) < 0)
+                    throw new GameDataException($"AI house '{a.Id}': funding '{k}' is not one of {string.Join(", ", AiFirmSpec.FundingKinds)}.");
+            if (a.Leverage is < 0m or > 0.9m) throw new GameDataException($"AI house '{a.Id}': leverage must be 0..0.9.");
             return new AiFirmSpec(a.Id, a.Name, a.Cash, C(a.HomeCity))
             {
                 Description = a.Description ?? "", Trader = a.Trader, Focus = focus,
                 MaxRoutes = a.MaxRoutes ?? (a.Trader ? 8 : 0), MaxOverseas = a.MaxOverseas, Insure = a.Insure,
                 MinAnnualReturn = a.MinAnnualReturn is { } m ? Fixed.FromDecimal(m) : null,
                 TradeGoods = goodsDealt,
+                Leverage = a.Leverage is { } lv ? Fixed.FromDecimal(lv) : Fixed.FromDecimal(0.25m),
+                Funding = a.Funding is { Count: > 0 } fu ? fu.ToArray() : AiFirmSpec.DefaultFunding,
+                Towns = a.Towns is { Count: > 0 } ts ? Enumerable.Range(0, cities.Count).Select(i => ts.Contains(cities[i].Id)).ToArray() : null,
             };
         }
 
@@ -355,7 +363,23 @@ public sealed class GameData
             {
                 AiPlotReserveShare = Fixed.FromDecimal(scenarioFile.AiPlotReserveShare),
                 DefaultAiHouses = scenarioFile.DefaultAiHouses ?? scenarioFile.AiFirms.Count,
+                AiDifficulties = scenarioFile.AiDifficulties is { Count: > 0 } ds
+                    ? ds.Select(d => new AiDifficulty(d.Id, d.Name, d.Description ?? "", d.ReviewEveryMonths, d.TradeReviewEveryMonths,
+                        Fixed.FromDecimal(d.HurdleAdd), d.ChoiceSpread, d.LotStockDivisor, Fixed.FromDecimal(d.RouteShare),
+                        Fixed.FromDecimal(d.StartCashShare))
+                    {
+                        CreditUse = Fixed.FromDecimal(d.CreditUse), LeverageScale = Fixed.FromDecimal(d.LeverageScale),
+                        PanicCaution = Fixed.FromDecimal(d.PanicCaution), MatchMaturity = d.MatchMaturity,
+                    }).ToArray()
+                    : new[] { AiDifficulty.Standard(scenarioFile.AiReviewEveryMonths) },
+                DefaultAiDifficulty = scenarioFile.DefaultAiDifficulty ?? "normal",
             };
+            RequireUnique(scenario.AiDifficulties.Select(d => d.Id), "AI difficulty");
+            foreach (var d in scenario.AiDifficulties)
+                if (d.ReviewEveryMonths < 1 || d.TradeReviewEveryMonths < 1 || d.ChoiceSpread < 1 || d.LotStockDivisor < 1)
+                    throw new GameDataException($"scenario.json: AI difficulty '{d.Id}' needs review periods, choice spread and lot divisor ≥ 1.");
+            if (scenario.AiDifficultyIndex(scenario.DefaultAiDifficulty) < 0)
+                throw new GameDataException($"scenario.json: defaultAiDifficulty '{scenario.DefaultAiDifficulty}' is not a difficulty.");
             if (scenario.DefaultAiHouses < 0 || scenario.DefaultAiHouses > scenario.AiFirms.Length)
                 throw new GameDataException($"scenario.json: defaultAiHouses must be 0..{scenario.AiFirms.Length}.");
         }
@@ -453,10 +477,40 @@ public sealed record AiFirmSpec(string Id, string Name, long Cash, int HomeCity)
     public Fixed? MinAnnualReturn { get; init; }
     /// <summary>Goods the house deals in, by good index; null = any good.</summary>
     public bool[]? TradeGoods { get; init; }
+    /// <summary>Towns where the house may build, by city index; null = anywhere. A family firm works where it lives.</summary>
+    public bool[]? Towns { get; init; }
+    public bool BuildsIn(int city) => Towns is null || Towns[city];
+    /// <summary>The house's temperament towards debt (ADR-014): most debt it will carry as a share of its assets.</summary>
+    public Fixed Leverage { get; init; } = Fixed.FromDecimal(0.25m);
+    /// <summary>Where it raises money, in order of preference: bill, mortgage (on its works), land, kin, partner.</summary>
+    public string[] Funding { get; init; } = DefaultFunding;
+    public static readonly string[] FundingKinds = { "bill", "mortgage", "land", "kin", "partner" };
+    public static readonly string[] DefaultFunding = { "bill", "mortgage", "kin" };
     public bool DealsIn(int good) => TradeGoods is null || TradeGoods[good];
 
     /// <summary>A house with no scenario entry: builds anything, no ventures.</summary>
     public static readonly AiFirmSpec Generalist = new("", "", 0, 0);
+}
+/// <summary>
+/// How capable the rival houses are (ADR-015): how often they review, how far down their list of good projects they
+/// may pick, their hurdle, how many ventures they run and how large, and their opening capital. Skill and caution only:
+/// no difficulty changes what anything costs or what the houses can see.
+/// </summary>
+public sealed record AiDifficulty(string Id, string Name, string Description, int ReviewEveryMonths, int TradeReviewEveryMonths,
+    Fixed HurdleAdd, int ChoiceSpread, int LotStockDivisor, Fixed RouteShare, Fixed StartCashShare)
+{
+    /// <summary>Share of the bankers' line the house will spend on new works (0 = cash only).</summary>
+    public Fixed CreditUse { get; init; } = Fixed.Zero;
+    /// <summary>Scales each house's leverage target (ADR-014).</summary>
+    public Fixed LeverageScale { get; init; } = Fixed.One;
+    /// <summary>0..1: how far the house reads the money market. When banks are stretched or in panic it borrows less (target
+    /// × (1 − caution × stress)) and holds more cash (reserve × (1 + 2 × caution × stress)).</summary>
+    public Fixed PanicCaution { get; init; } = Fixed.Zero;
+    /// <summary>Funds plant with long money (mortgages, partners) before bills, whatever its temperament.</summary>
+    public bool MatchMaturity { get; init; }
+    /// <summary>The Phase 1 behaviour, for data without difficulties.</summary>
+    public static AiDifficulty Standard(int reviewEvery) =>
+        new("normal", "Normal", "", reviewEvery, 1, Fixed.Zero, 3, 40, Fixed.One, Fixed.One);
 }
 public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, int BankruptcyMonths,
     int AiReviewEveryMonths, Fixed AiMinAnnualReturn, Fixed DemolishRefundShare)
@@ -466,6 +520,14 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
     public Fixed AiPlotReserveShare { get; init; } = Fixed.Zero;
     /// <summary>Rival houses in a new game unless the setup says otherwise (the first N of <see cref="AiFirms"/>).</summary>
     public int DefaultAiHouses { get; init; }
+    /// <summary>Rival skill levels, easiest first (ADR-015).</summary>
+    public AiDifficulty[] AiDifficulties { get; init; } = { AiDifficulty.Standard(3) };
+    public string DefaultAiDifficulty { get; init; } = "normal";
+    public int AiDifficultyIndex(string id)
+    {
+        for (int i = 0; i < AiDifficulties.Length; i++) if (AiDifficulties[i].Id == id) return i;
+        return -1;
+    }
     public static readonly Scenario Empty = new(Array.Empty<StartOption>(), Array.Empty<AiFirmSpec>(), 6, 3, Fixed.Zero, Fixed.Zero);
 }
 public sealed record Link(int Index, int CityA, int CityB, LinkEra[] Eras);

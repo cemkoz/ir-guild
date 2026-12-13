@@ -33,3 +33,38 @@ Cem asked for houses with distinct strategies, and for the number of rivals to b
 - Building P&L is value added at local prices before the works' own sales move them; for price-making producers it overstates profit.
   The AI therefore retrenches on the firm's books. Flagged to the engine owner.
 - Old saves (no `AiHouses`) load with the default 4; their replay hash differs anyway because the AI changed.
+
+## Addendum (2026-12-13): difficulty, home towns, vintages
+- **Rival skill** (`scenario.aiDifficulties`, default `normal`; `Simulation(..., aiDifficulty)`, `sim.AiDifficultyId`, saves,
+  `NetMessage.AiDifficulty`, protocol 6). Levers are skill and caution only: review period (12/4/1 months), trade-review period,
+  hurdle (+10/+3/−5 pp), choice spread (picks among its top 6/3/1 projects), venture lot cap (1/100, 1/60, 1/25 of stock),
+  share of its venture allowance (0.4/0.6/1.0), opening capital (0.5/0.8/1.0 of the scenario figure, never above it), share of
+  the credit line it will spend (0/0/0.25). No level changes prices, costs, fees or what a house can see. Hashed in `WorldState.AiDifficulty`.
+- **Home towns** (`aiFirms[].towns`): manufacturers build only where they live (Corvell in Birmingham, Marrick in Sheffield,
+  Halden and Garside in Manchester, Ashworth on Tyneside). Before this the Birmingham ironmasters ran the Newcastle–London coal trade.
+- **Vintages (ADR-012):** a new works uses `Technology.BestNew`; upgrades use the works' own method; re-equipping is an option
+  judged on `RetrofitGain`. Inputs are bought where cheapest delivered: another British town via a standing supply route
+  (a cotton master buys at Liverpool), stopped when the warehouse holds over two months' worth.
+- **Audit for unfair advantages** (Cem: "the AIs are way better than me"): no hidden information (houses read the same stocks and
+  quotes the player sees), no free or instant actions the player lacks, same fees, wages, span-of-control and insurance. The real
+  gaps were (a) opening capital: houses started with £3,000–5,000 against the merchant's £2,500 (now 0.5–1.0× by difficulty), and
+  (b) diligence: houses review every option every quarter (trade monthly), which no new player does. Difficulty now scales (b).
+
+## Addendum (2026-12-13): houses borrow (ADR-014)
+- **Temperament** (`aiFirms[].leverage`, `funding`): the most debt (bills, mortgages, partners' capital, overdrawn cash) a house
+  carries as a share of assets (plant, stock, land, cash), and the contracts it uses in order. Halden 0.25 bills→mortgage→kin;
+  Corvell 0.3 mortgage→kin→bill; Marrick 0.2 kin first; Tavener 0.4 and Pemberton 0.5 bills→sleeping partner; Ashworth 0.3 on its
+  land. Values are `placeholder-phase1`.
+- **When:** only for the project a review has chosen, for the part its own cash (less the wage reserve) doesn't cover, and never
+  while the firm's books show a loss. Traders raise a venture's working capital the same way. Every contract goes through the
+  lender's offer (`BillOffer`, `MortgageOffer`, `PartnerOffer`), so eligibility, single-borrower caps, panic rationing and the usury
+  cap apply exactly as to the player. Bills are rolled only while spare cash doesn't cover them; surplus cash buys out sleeping
+  partners, then mortgages, then kin, once a year.
+- **Skill** (`aiDifficulties[].leverageScale`, `panicCaution`, `matchMaturity`): stress = 1 in a panic, else banks' utilisation
+  past the panic threshold (both shown in the Loans tab). A house with caution c borrows to `leverage × scale × (1 − c·stress)`,
+  holds `1 + 2c·stress` times its wage reserve, and signs no bills when `c·stress ≥ 0.5`. Easy 0.6/0/no, Normal 1/0.5/yes,
+  Hard 1/1/yes. Matching maturities funds plant with mortgages and partners before bills.
+- **Finding:** with today's economy the houses are cash-rich from about 1800 (idle cash, few projects above the hurdle), so they borrow
+  only while young and growing: mean house debt/assets 0.04 in 1770–99, ≈0.01 after (8 seeds, Normal). Panics therefore rarely ruin
+  a house after 1800. Historically firms ran 0.2–0.4. Closing the gap needs an outlet for surplus cash (partners' drawings into land
+  or the funds), which Cem parked; see the AI-houses thread.

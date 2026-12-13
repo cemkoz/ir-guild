@@ -17,11 +17,14 @@ public abstract record DynastyCommand(long Tick, string Firm) : SimCommand(Tick)
         return true;
     }
 
-    private protected static bool Pay(WorldState s, Firm f, long amount, string what)
+    /// <summary>Pay from the firm's cash: land and a house are capital (Building line), a gift is family spending (Family line).</summary>
+    private protected static bool Pay(WorldState s, Firm f, long amount, string what, bool capital = true)
     {
         if (amount <= 0) { Reject(s, f, "the amount must be positive."); return false; }
         if (f.Spendable < amount) { Reject(s, f, $"not enough cash or credit for {what}."); return false; }
         f.Cash -= amount;
+        if (capital) f.InvestmentThisMonth += amount;
+        else f.FamilyThisMonth += amount;
         return true;
     }
 }
@@ -32,10 +35,9 @@ public sealed record BuyLandCommand(long Tick, string Firm, long Farthings) : Dy
     internal override void Apply(GameData data, WorldState s)
     {
         if (!Resolve(data, s, out var f, out var fam) || !Pay(s, f!, Farthings, "the land")) return;
-        f!.InvestmentThisMonth += Farthings;
         fam!.Land.Add(new LandParcel(Farthings, s.Year(data)));
         DynastySystem.Recompute(data, s);
-        if (f.IsPlayer) s.Log(f.Index, $"Bought land for {Money.Format(Farthings)}. It will count in full for the family's standing once held for a generation.");
+        if (f!.IsPlayer) s.Log(f.Index, $"Bought land for {Money.Format(Farthings)}. It will count in full for the family's standing once held for a generation.");
     }
 }
 
@@ -49,6 +51,7 @@ public sealed record SellLandCommand(long Tick, string Firm, long Farthings) : D
         if (want <= 0) { Reject(s, f, "the family has no land to sell."); return; }
         DynastySystem.RemoveLand(fam, want);
         f!.Cash += want;
+        f.InvestmentThisMonth -= want; // capital realised
         DynastySystem.Recompute(data, s);
         if (f.IsPlayer) s.Log(f.Index, $"Sold land for {Money.Format(want)}.");
     }
@@ -63,9 +66,8 @@ public sealed record BuildCountryHouseCommand(long Tick, string Firm) : DynastyC
         if (fam!.HouseStarted >= 0) { Reject(s, f, "the family already has a country house."); return; }
         long cost = data.Dynasty!.File.Status.CountryHouseCostFarthings;
         if (!Pay(s, f!, cost, "a country house")) return;
-        f!.InvestmentThisMonth += cost;
         fam.HouseStarted = s.Year(data);
-        if (f.IsPlayer) s.Log(f.Index, $"Work begins on a country house ({Money.Format(cost)}). It will be finished in {data.Dynasty.File.Status.CountryHouseBuildYears} years.");
+        if (f!.IsPlayer) s.Log(f.Index, $"Work begins on a country house ({Money.Format(cost)}). It will be finished in {data.Dynasty.File.Status.CountryHouseBuildYears} years.");
     }
 }
 
@@ -74,7 +76,7 @@ public sealed record PhilanthropyCommand(long Tick, string Firm, long Farthings)
 {
     internal override void Apply(GameData data, WorldState s)
     {
-        if (!Resolve(data, s, out var f, out var fam) || !Pay(s, f!, Farthings, "the gift")) return;
+        if (!Resolve(data, s, out var f, out var fam) || !Pay(s, f!, Farthings, "the gift", capital: false)) return;
         fam!.Status += DynastyData.F(data.Dynasty!.File.Status.PhilanthropyStatusPerThousandPounds) * Fixed.Ratio(Farthings, 960_000);
         DynastySystem.Recompute(data, s);
         if (f!.IsPlayer) s.Log(f.Index, $"The family gives {Money.Format(Farthings)} to good causes.");

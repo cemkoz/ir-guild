@@ -79,9 +79,10 @@ public partial class Main
             col.AddChild(Ui.Spacer(0, 8));
         }
         var saves = SaveGame.List();
-        if (saves.Count > 0)
+        var sp = saves.Where(x => !x.meta.IsMultiplayer).ToList(); // Continue = the latest single-player game
+        if (sp.Count > 0)
         {
-            var (latest, meta, _) = saves[0];
+            var (latest, meta, _) = sp[0];
             col.AddChild(MenuItem("Continue", () => LoadSaved(latest), $"{meta.House}, {Ui.MonthName(meta.Month)} {meta.Year}"));
         }
         col.AddChild(MenuItem("New game", ShowNewGameHouse, "Begin a new house in 1770"));
@@ -177,7 +178,7 @@ public partial class Main
     {
         _inMenu = false;
         CloseOverlay();
-        StartGame(new GameSession(_startChoice, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, AiHousesChoice));
+        StartGame(new GameSession(_startChoice, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, AiHousesChoice, AiDifficultyChoice));
     }
 
     /// <summary>Rival AI houses for the next game (single player or the host's lobby); -1 until chosen = the scenario default.</summary>
@@ -189,6 +190,18 @@ public partial class Main
         {
             var scen = IRGuild.Sim.Data.GameData.LoadEmbedded().Scenario;
             return _aiHouses < 0 ? scen.DefaultAiHouses : Math.Clamp(_aiHouses, 0, scen.AiFirms.Length);
+        }
+    }
+
+    /// <summary>Rival skill for the next game; null until chosen = the scenario default.</summary>
+    private string? _aiDifficulty;
+
+    private string AiDifficultyChoice
+    {
+        get
+        {
+            var scen = IRGuild.Sim.Data.GameData.LoadEmbedded().Scenario;
+            return _aiDifficulty is { } d && scen.AiDifficultyIndex(d) >= 0 ? d : scen.DefaultAiDifficulty;
         }
     }
 
@@ -211,6 +224,19 @@ public partial class Main
         string names = n == 0 ? "None: the towns' own trade and industry only."
             : string.Join(" · ", scen.AiFirms.Take(n).Select(a => a.Name));
         col.AddChild(Ui.Label(names, 13, UiTheme.InkSoft, true));
+        // Rival skill: how often they review, how well they choose, how boldly they trade. Never cheaper costs or more information.
+        var skill = Ui.Row(Ui.Label("Rival skill", 17));
+        skill.AddThemeConstantOverride("separation", 12);
+        string cur = AiDifficultyChoice;
+        foreach (var d in scen.AiDifficulties)
+        {
+            string id = d.Id;
+            if (editable) skill.AddChild(Ui.Button(d.Name, () => { _aiDifficulty = id; redraw(); }, d.Description, id == cur));
+            else if (id == cur) skill.AddChild(Ui.Label(d.Name, 17));
+        }
+        col.AddChild(skill);
+        var curDesc = scen.AiDifficulties[Math.Max(0, scen.AiDifficultyIndex(cur))].Description;
+        if (curDesc.Length > 0) col.AddChild(Ui.Label(curDesc, 13, UiTheme.InkSoft, true));
         return col;
     }
 
@@ -255,8 +281,10 @@ public partial class Main
         col.AddChild(MenuItem("Resume", CloseOverlay, "Back to the game (Esc)"));
         col.AddChild(MenuItem("Overview of the game", () => ShowInGameProspectus(0), "The six-page Prospectus"));
         col.AddChild(MenuItem("Compendium", () => { CloseOverlay(); Compendium.Open(this); }, "The reference book (F1)"));
-        bool canSave = _game is { Net: null };
-        col.AddChild(MenuItem("Save game", SaveNow, canSave ? "Save to a new file; the game also saves itself each January" : "Multiplayer games can't be saved yet", !canSave));
+        bool canSave = _game is { Net: null } || _game?.Net is { IsHost: true };
+        col.AddChild(MenuItem("Save game", SaveNow, !canSave ? "Only the host can save a multiplayer game"
+            : _game?.Net != null ? "Save the match; load it from Load game to host it again, and friends rejoin their houses by name"
+            : "Save to a new file; the game also saves itself each January", !canSave));
         col.AddChild(MenuItem("Settings", () => ShowSettings(true), "Interface size, full screen, autosave"));
         if (_saveNotice != null) col.AddChild(Ui.Label(_saveNotice, 13, UiTheme.Good, true));
         _saveNotice = null;
@@ -288,7 +316,7 @@ public partial class Main
 
     private void SaveNow()
     {
-        if (_game is not { Net: null } g) return;
+        if (_game is not { } g || g.IsGuest) return;
         try { _saveNotice = "Saved as \"" + SaveGame.Save(g) + "\"."; }
         catch (Exception e) when (e is System.IO.IOException or UnauthorizedAccessException) { _saveNotice = "Could not save: " + e.Message; }
         ShowPauseSheet();
@@ -297,9 +325,9 @@ public partial class Main
     /// <summary>Called from Refresh: one autosave each January in single-player.</summary>
     private void MaybeAutosave(GameSession g)
     {
-        if (!_autosaveOn || g.Net != null || g.GameOver || g.Snap.Month != 0 || g.Snap.Tick == 0 || g.Snap.Year <= _autosaveYear) return;
+        if (!_autosaveOn || g.IsGuest || g.GameOver || g.Snap.Month != 0 || g.Snap.Tick == 0 || g.Snap.Year <= _autosaveYear) return;
         _autosaveYear = g.Snap.Year;
-        try { SaveGame.Save(g, SaveGame.AutosaveName); }
+        try { SaveGame.Save(g, g.Net != null ? SaveGame.AutosaveName + "-mp" : SaveGame.AutosaveName); }
         catch (Exception e) when (e is System.IO.IOException or UnauthorizedAccessException) { GD.PushWarning("Autosave failed: " + e.Message); }
     }
 
@@ -316,10 +344,18 @@ public partial class Main
             var row = Ui.Row();
             var info = Ui.Column(0);
             info.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-            info.AddChild(Ui.Label((name == SaveGame.AutosaveName ? "Autosave: " : "") + $"{meta.House}, {Ui.MonthName(meta.Month)} {meta.Year}", 16));
+            info.AddChild(Ui.Label((name.StartsWith(SaveGame.AutosaveName) ? "Autosave: " : "") + $"{meta.House}, {Ui.MonthName(meta.Month)} {meta.Year}", 16));
             info.AddChild(Ui.Label($"Net worth {Ui.Money(meta.NetWorth)} · saved {meta.SavedAt}" + (meta.Build != IRGuild.Net.Wire.Build ? $" · build {meta.Build}" : ""), 12, UiTheme.InkSoft));
+            if (meta.IsMultiplayer)
+                info.AddChild(Ui.Label("Multiplayer: " + string.Join(", ", meta.Seats!.Select(s => s.Name)), 12, UiTheme.InkSoft, true));
             row.AddChild(info);
-            row.AddChild(Ui.Button("Load", () => LoadSaved(n)));
+            if (meta.IsMultiplayer)
+            {
+                bool online = RelayUrl().Length > 0;
+                row.AddChild(Ui.Button("Host online", () => ResumeMultiplayer(n, true), "Get a room code; friends join it and take back their houses by name", !online));
+                row.AddChild(Ui.Button("Host by IP", () => ResumeMultiplayer(n, false), "Friends connect to this computer's address"));
+            }
+            else row.AddChild(Ui.Button("Load", () => LoadSaved(n)));
             row.AddChild(Ui.Button("Delete", () => { SaveGame.Delete(n); ShowLoadScreen(); }, "Removes this file"));
             list.AddChild(row);
         }
@@ -330,11 +366,19 @@ public partial class Main
         ShowMenuPage(col, 620);
     }
 
+    /// <summary>Host a saved multiplayer match again: replay its journal, open a lobby (paused), friends rejoin by name.</summary>
+    private void ResumeMultiplayer(string name, bool online)
+    {
+        var f = SaveGame.Read(name);
+        if (f is not { IsMultiplayer: true }) { ShowLoadScreen(); return; }
+        LockstepHostResume(f, online);
+    }
+
     private void LoadSaved(string name)
     {
         var f = SaveGame.Read(name);
         if (f == null) { ShowLoadScreen(); return; }
-        var session = new GameSession(f.Start, f.Seed, f.AiHouses);
+        var session = new GameSession(f.Start, f.Seed, f.AiHouses, f.AiDifficulty);
         bool same = session.Replay(f.Commands, f.Tick, f.Hash);
         StartGame(session);
         _councilYear = session.Snap.Year;

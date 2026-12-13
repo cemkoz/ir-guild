@@ -26,7 +26,7 @@ public partial class Main
     private void ShowLedger(string? section = null, string? row = null)
     {
         if (_game is null) return;
-        if (section != null) { _ledgerSection = section; _ledgerRow = row; }
+        if (section != null) { _ledgerSection = section; _ledgerRow = row; if (section == "works") _worksOpen = row; }
         CloseOverlay();
         _inMenu = false;
         var g = _game;
@@ -46,7 +46,7 @@ public partial class Main
 
         // ── Left page: section rows.
         var left = LedgerPage();
-        left.page.SizeFlagsStretchRatio = 1.25f;
+        left.page.SizeFlagsStretchRatio = _ledgerSection == "works" ? 2.0f : 1.25f; // the works table is the wide page (v3_1_firm_works)
         spread.AddChild(left.page);
         var head = Ui.Row();
         var titles = Ui.Column(0);
@@ -153,6 +153,7 @@ public partial class Main
         new("interest", "Finance costs", "Interest, bill discounts, arrangement fees, commissions and partners' shares of profit.", f => f.Interest, true),
         new("insurance", "Insurance", "Marine premiums, less claims paid out on lost cargoes.", f => f.Insurance, true),
         new("profit", "Operating profit", "Sales less the costs above. Building is capital spending and sits below this line.", f => f.LastMonthProfit, false),
+        new("family", "Family", "Below the line, like a partner's drawings: daughters' portions, widows' jointures, schooling and gifts paid out, less land rent and sons' brides' portions received. See the Family tab.", f => f.Family, true),
         new("building", "Building", "New works, expansions and plots: capital, not a running cost.", f => f.Investment, true),
         new("networth", "Net worth", "Cash, stock at market prices and works at their written-down value, less debt.", f => f.NetWorth, false),
     };
@@ -169,6 +170,7 @@ public partial class Main
         {
             if (line.Id == "insurance" && months.All(m => m.Accounts.Insurance == 0)) continue;
             if (line.Id == "interest" && months.All(m => m.Accounts.Interest == 0)) continue;
+            if (line.Id == "family" && months.All(m => m.Accounts.Family == 0)) continue;
             if (line.Id == "profit") list.AddChild(Ui.Rule());
             list.AddChild(LedgerRow(line.Id, null, line.Name, "",
                 months.Select(m => AccountCell(line, m.Accounts)), widths));
@@ -226,45 +228,6 @@ public partial class Main
     }
 
     // ───────────── Works.
-
-    private Control LedgerWorks(VBoxContainer list)
-    {
-        var g = _game!;
-        var mine = g.Snap.Buildings.Where(b => b.Firm == g.Me).OrderBy(b => b.City, StringComparer.Ordinal).ThenBy(b => b.Id).ToList();
-        var widths = new float[] { 110, 80 };
-        list.AddChild(LedgerColumnHeads("WORKS", widths, "PROFIT / MO", "RUNNING"));
-        if (mine.Count == 0) { list.AddChild(Ui.Label("None yet. Open a town on the map and build on a plot.", 14, UiTheme.InkSoft, true)); return EmptyFolio("No works", "Your mills, pits, forges and farms will be listed here."); }
-        foreach (var b in mine)
-        {
-            int util = b.CapacityPerMonth > 0 ? (int)(100 * b.BatchesLastMonth / b.CapacityPerMonth) : 0;
-            list.AddChild(LedgerRow("b" + b.Id.ToString(CultureInfo.InvariantCulture), CityView.Icon(b.Type),
-                BuildingName(b.Type) + (b.Level > 1 ? $" (size {b.Level})" : ""),
-                g.City(b.City).Name + (b.Status == "Working" ? "" : " · " + StatusText(b.Status)),
-                new (string, Color?)[] { ((b.ProfitLastMonth >= 0 ? "+" : "−") + Ui.Money(Math.Abs(b.ProfitLastMonth)), Ui.ProfitColor(b.ProfitLastMonth)), ($"{util}%", util < 50 ? UiTheme.Bad : null) },
-                widths));
-        }
-        var sel = mine.FirstOrDefault(b => "b" + b.Id.ToString(CultureInfo.InvariantCulture) == _ledgerRow) ?? mine[0];
-        _ledgerRow = "b" + sel.Id.ToString(CultureInfo.InvariantCulture);
-        var col = Ui.Column(14);
-        col.AddChild(Ui.Label("WORKS", 12, UiTheme.InkSoft));
-        var icon = CityView.Icon(sel.Type);
-        col.AddChild(Ui.Row(
-            new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(44, 44), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered },
-            Ui.Label($"{BuildingName(sel.Type)}, {g.City(sel.City).Name}", 28, UiTheme.Ink)));
-        int u = sel.CapacityPerMonth > 0 ? (int)(100 * sel.BatchesLastMonth / sel.CapacityPerMonth) : 0;
-        var figs = Ui.Row();
-        figs.AddThemeConstantOverride("separation", 36);
-        figs.AddChild(LedgerFig("PROFIT / MONTH", (sel.ProfitLastMonth >= 0 ? "+" : "−") + Ui.Money(Math.Abs(sel.ProfitLastMonth)), Ui.ProfitColor(sel.ProfitLastMonth)));
-        figs.AddChild(LedgerFig("RUNNING", $"{u}%", u < 50 ? UiTheme.Bad : UiTheme.Ink));
-        figs.AddChild(LedgerFig("SIZE", sel.Level.ToString(CultureInfo.InvariantCulture), UiTheme.Ink));
-        col.AddChild(figs);
-        col.AddChild(BuildingCard(sel));
-        var bt = g.Data.BuildingTypes.FirstOrDefault(x => x.Id == sel.Type);
-        var acts = Ui.Row(Ui.Button("Show on the town plan", () => { CloseLedger(); SelectCity(sel.City); EnterCity(sel.City); }, "Opens the town and its plots"));
-        if (bt != null) acts.AddChild(CompendiumLink("arts:" + bt.Id, "In the Compendium"));
-        col.AddChild(acts);
-        return col;
-    }
 
     // ───────────── Routes.
 

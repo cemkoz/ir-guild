@@ -33,7 +33,7 @@ dotnet build client/IRGuildClient.csproj
 godot --path client -- --start merchant --demo --advance 12 --tab firm --screenshot /tmp/shot.png
 # town layer: add --view town [--city manchester] [--plot riverside-2]   # headless check via xvfb-run
 ```
-Windows builds are published by `.github/workflows/release.yml` on every push to main (GitHub Releases).
+Windows builds are published by `.github/workflows/release.yml` (GitHub Releases) by hand or every 3 hours if the game changed on main — not on every push. Threads say "merged"; the coordinator announces releases.
 If `dotnet` is missing: `curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 8.0` then `export PATH=$HOME/.dotnet:$PATH`.
 
 ## Determinism rules (ADR-001) — non-negotiable

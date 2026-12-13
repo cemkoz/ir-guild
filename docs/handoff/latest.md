@@ -19,7 +19,7 @@
   rationing. Panics from sourced shock windows + bank utilisation; bank failures; renewals refused; sleeping partners give notice.
 - Client: Ledger → Loans tab (`client/scripts/LedgerLoans.cs`). Accounts "Interest" is now "Finance costs" (fees, discounts, partners' shares).
 - Calibration (12 seeds × 60y): 1825 panic in 12/12 runs, ~15% of banks fail (target ~10–14%); 1793/1797/1810/1815–16 panics appear.
-  Open: AI houses never draw credit (AiSystem plans on Cash), so debt/assets ≈ 0 and panics bankrupt no one. AI-houses thread told.
+  AI houses now borrow (ADR-015 addendum, 2026-12-13), but are cash-rich after 1800, so debt/assets stays ≈0.01–0.04 until surplus cash has an outlet.
 - Also fixed a dynasty bug: a widowed head who remarried out left the family headless until next January (second Succession pass).
 - Next: AI use of bills/mortgages; Bank of England as lender of last resort (1866 vs 1825); country bank note issue; tune with Playtest.
 
@@ -128,6 +128,18 @@
 - Next (same thread): difficulty setting (Easy/Normal/Hard) with Normal ≈ a competent new player; wire tech vintages
   (Technology.BestNew, retrofits) into AiSystem.Evaluate once PR 85 is on main.
 
+## AI difficulty (2026-12-13, ADR-015 addendum)
+- Easy/Normal/Hard rival skill (`scenario.aiDifficulties`), picker beside the house count on the new-game page and host lobby,
+  saves, protocol 6. Houses build only in home towns; AI uses BestNew methods, re-equips, sources inputs from other towns.
+- Report: `playtest/reports/2026-12-13-ai-difficulty.md`. Open: Halden (cotton) survives 6–12/12 hands-off; playtest to rescore
+  firm size/exit moments (`irguild-playtest sectors 8 131 D` + scorecard).
+
+## AI borrowing (2026-12-13, ADR-015 addendum)
+- `AiSystem.Headroom/Raise/ManageDebt`: houses borrow within a per-house leverage target, through the lenders' offers, with
+  difficulty-scaled caution (stress = panic or bank utilisation past threshold). Probe: `irguild-playtest houses 8 100 OUT default normal`
+  now prints house debt/assets by period and whether house failures fall in panic years.
+- Open: houses hoard cash after ~1800, so leverage stays low and panics rarely bite. Needs a surplus-cash outlet (drawings into
+  land/funds), a Cem decision; `aiLandShareOfSurplus` can't simply be raised (tuned against the peerage moment).
 
 ## Technology thread, 2026-12-13 (ADR-020)
 - Added petroleum (New York; Russian oil via Hamburg from 1884), synthetic dyes (dye_works; Germany via Hamburg), magnetos (Bosch via Hamburg; one per motor car; magneto_works has no British background) and telephony (non-tradable; telephone_exchange in every town; manual → central battery 1900 → Strowger 1912).
