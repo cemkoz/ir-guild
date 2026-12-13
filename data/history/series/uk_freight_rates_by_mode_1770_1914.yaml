@@ -1,0 +1,393 @@
+id: uk_freight_rates_by_mode_1770_1914
+title: British Freight Rates by Transport Mode and Cargo Class, 1770-1914
+unit_source: d/tonne-km
+unit_normalised: d/tonne-km
+geography: Great Britain
+breakdown:
+- packhorse__general_goods__total_rate
+- packhorse__bulk_coal__total_rate
+- road_wagon__general_goods__total_rate
+- road_fly_wagon__merchandise__total_rate
+- canal__general_goods__total_rate
+- canal__merchandise__total_rate
+- canal__bulk_coal__total_rate
+- canal__cotton__total_rate
+- canal__bulk_grain__total_rate
+- canal__general_goods__toll_only
+- river_navigation__general_goods__total_rate
+- coastal_shipping__bulk_coal__carriage_excl_toll
+- railway_merchandise__cotton__total_rate
+- railway_mineral__bulk_coal__total_rate
+- railway_merchandise__merchandise__total_rate
+notes: British freight rates by transport mode (packhorse, road wagon, fly wagon, canal, coastal sail/steam, railway)
+  and cargo class (1770-1914) in d/tonne-km (1 d/long-ton-mile = 0.61157 d/tonne-km). Breakdown encodes mode__cargo_class__component.
+observations:
+- year: 1770
+  breakdown: packhorse__general_goods__total_rate
+  value: 9.846
+  value_normalised: 9.846
+  type: estimate
+  confidence: medium
+  source: Dan Bogart, 'Turnpike Trusts and the Transportation Revolution in 18th Century England', Explorations
+    in Economic History 42(4), 2005, pp. 479-508; Dorian Gerhold, Road Transport before the Railways (CUP, 1993)
+  notes: Approx. 16.1 d/ton-mile (~12% above early wagon rate of 14.4 d/ton-mile); packhorse trains carried ~2-3
+    cwt per horse over unimproved roads; superseded by wagons on turnpiked corridors by 1800
+- year: 1790
+  breakdown: packhorse__bulk_coal__total_rate
+  value: 12.231
+  value_normalised: 12.231
+  type: estimate
+  confidence: low
+  source: W.T. Jackman, The Development of Transportation in Modern England (CUP, 1916), Vol. II, Ch. VII, p. 463;
+    Dorian Gerhold, Road Transport before the Railways (1993)
+  notes: Approx. 18-24 d/ton-mile midpoint (20 d/ton-mile) for rough-track packhorse haulage of coal and inland
+    ores off turnpikes before canals/tramroads; steep terrain premium
+- year: 1770
+  breakdown: road_wagon__general_goods__total_rate
+  value: 8.806
+  value_normalised: 8.806
+  type: estimate
+  confidence: medium
+  source: Dan Bogart, 'Turnpike Trusts and the Transportation Revolution in 18th Century England', Explorations
+    in Economic History 42(4), 2005, Table 2; Quarter Sessions land-carriage assessments
+  notes: 1.20 s/ton-mile = 14.4 d/ton-mile (nominal baseline c. 1750-1770); winter rates on un-turnpiked roads were
+    30-50% above summer rates
+- year: 1777
+  breakdown: road_wagon__general_goods__total_rate
+  value: 7.461
+  value_normalised: 7.461
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England (CUP, 1916), Vol. II, Appendix 8, p.
+    724 (citing Baines, History of Liverpool, pp. 439-440)
+  notes: Liverpool-Birmingham road carriage GBP 5 0s 0d/ton over ~98 miles = 12.24 d/ton-mile (Manchester-Birmingham
+    GBP 4/ton over ~80 miles = 12.0 d/ton-mile)
+- year: 1790
+  breakdown: road_wagon__general_goods__total_rate
+  value: 8.256
+  value_normalised: 8.256
+  type: estimate
+  confidence: medium
+  source: 'Dorian Gerhold, Road Transport before the Railways: Russell''s London Flying Waggons (CUP, 1993); Dan
+    Bogart (2005)'
+  notes: Approx. 13.5 d/ton-mile nominal on turnpiked trunk roads; real road freight rates fell ~40% between 1750
+    and 1800 as turnpike trusts eliminated winter mud bottlenecks
+- year: 1800
+  breakdown: road_wagon__general_goods__total_rate
+  value: 10.702
+  value_normalised: 10.702
+  type: estimate
+  confidence: medium
+  source: Dan Bogart, 'Turnpike Trusts and the Transportation Revolution in 18th Century England', EEH 42(4), 2005;
+    Quarter Sessions assessments
+  notes: 1.46 s/ton-mile = 17.5 d/ton-mile nominal during Napoleonic wartime fodder/oats inflation (real rate ~40%
+    below 1750)
+- year: 1815
+  breakdown: road_wagon__general_goods__total_rate
+  value: 12.17
+  value_normalised: 12.17
+  type: estimate
+  confidence: medium
+  source: Dan Bogart (2005); Dorian Gerhold (1993)
+  notes: 1.66 s/ton-mile = 19.9 d/ton-mile wartime peak nominal (fodder consumed 50-75% of carrying firms' gross
+    receipts)
+- year: 1824
+  breakdown: road_fly_wagon__merchandise__total_rate
+  value: 10.213
+  value_normalised: 10.213
+  type: observed
+  confidence: high
+  source: 'Edwin A. Pratt, British Canals (London: John Murray, 1906), Ch. III, p. 25 (quoting Joseph Sandars, 1824,
+    Liverpool & Manchester Railway prospectus)'
+  notes: Urgent Manchester-Liverpool cotton/manufactures carted by road (36 miles) paid GBP 2 to GBP 3/ton = 13.3-20.0
+    d/ton-mile (midpoint 16.7 d/ton-mile) when Mersey estuary winds/frost delayed water carriage
+- year: 1830
+  breakdown: road_wagon__general_goods__total_rate
+  value: 6.727
+  value_normalised: 6.727
+  type: estimate
+  confidence: medium
+  source: 'Dorian Gerhold, Road Transport before the Railways (CUP, 1993); Gerard Turnbull, Traffic and Transport:
+    An Economic History of Pickfords (1979)'
+  notes: Post-war deflation + macadamised turnpikes reduced typical long-distance road carrier rates to ~9-12 d/ton-mile
+    (~11 d/ton-mile) on trunk routes before railway displacement
+- year: 1840
+  breakdown: road_wagon__general_goods__total_rate
+  value: 5.81
+  value_normalised: 5.81
+  type: estimate
+  confidence: low
+  source: Dorian Gerhold (1993); G.R. Hawke, Railways and Economic Growth in England and Wales, 1840-1870 (OUP,
+    1970)
+  notes: Short-haul feeder and cartage road rates ~8-11 d/ton-mile after trunk railways eliminated long-distance
+    stage wagons
+- year: 1777
+  breakdown: canal__general_goods__total_rate
+  value: 2.244
+  value_normalised: 2.244
+  type: observed
+  confidence: high
+  source: W.T. Jackman, The Development of Transportation in Modern England (CUP, 1916), Vol. II, Appendix 8, p.
+    724 (citing Baines, History of Liverpool, pp. 439-440)
+  notes: Grand Trunk (Trent & Mersey) Canal Liverpool-Birmingham GBP 1 10s/ton (~98 miles) = 3.67 d/ton-mile, one-third
+    to one-quarter of prior GBP 5/ton road rate
+- year: 1781
+  breakdown: canal__general_goods__total_rate
+  value: 1.529
+  value_normalised: 1.529
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, Appendix 8, p. 724 (citing Manchester Collectanea, Chetham Society Vol.
+    LXVIII, p. 136)
+  notes: 'Navigations linking Manchester with Trent, Severn, and Birmingham Canal in 1781: non-perishable goods
+    2.5 d/ton-mile (perishable goods 3.0 d/ton-mile)'
+- year: 1781
+  breakdown: canal__merchandise__total_rate
+  value: 1.835
+  value_normalised: 1.835
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, Appendix 8, p. 724 (citing Manchester Collectanea, Chetham Society Vol.
+    LXVIII, p. 136)
+  notes: 'Perishable/urgent merchandise on Manchester-Midlands canals in 1781: 3.0 d/ton-mile'
+- year: 1790
+  breakdown: canal__bulk_coal__total_rate
+  value: 1.07
+  value_normalised: 1.07
+  type: estimate
+  confidence: medium
+  source: Charles Hadfield, British Canals (1950); Baron Duckham, Inland Waterways (1967); W.T. Jackman (1916),
+    Vol. II
+  notes: Typical bulk coal canal rate ~1.5-2.0 d/ton-mile inclusive of statutory tolls (typically 0.5-1.5 d/ton-mile
+    toll + 0.5-1.0 d/ton-mile boatage)
+- year: 1824
+  breakdown: canal__cotton__total_rate
+  value: 2.202
+  value_normalised: 2.202
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 518 & p. 650 (citing Joseph Sandars, 1824, p. 13; Annual Register, 1832,
+    p. 445)
+  notes: 'Liverpool-Manchester (Bridgewater Canal / Mersey & Irwell, ~50 water miles): light goods/cotton 15s 0d/ton
+    = 3.60 d/ton-mile on 50 water miles (5.14 d/ton-mile on 35 straight-line miles); corn/heavy goods 12s 6d/ton'
+- year: 1824
+  breakdown: canal__bulk_grain__total_rate
+  value: 1.835
+  value_normalised: 1.835
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 518 (citing Joseph Sandars, 1824, p. 13)
+  notes: 'Liverpool-Manchester heavy goods (corn) by water carriers in 1824: 12s 6d/ton over ~50 water miles = 3.00
+    d/ton-mile'
+- year: 1824
+  breakdown: canal__general_goods__toll_only
+  value: 0.538
+  value_normalised: 0.538
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 529 (citing Letter to a Friend on Comparative Merits of Canals and Railways,
+    p. 12)
+  notes: 'Bridgewater Canal toll component Liverpool-Manchester before railway opening: 3s 8d/ton (44d over ~50
+    water miles = 0.88 d/ton-mile); cut to 2s 8d/ton (0.64 d/ton-mile) in 1830-1831 under L&MR competition'
+- year: 1831
+  breakdown: canal__general_goods__toll_only
+  value: 0.391
+  value_normalised: 0.391
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 529
+  notes: Bridgewater Canal toll cut from 3s 8d to 2s 8d/ton (32d over ~50 water miles = 0.64 d/ton-mile) immediately
+    after Liverpool & Manchester Railway opened
+- year: 1850
+  breakdown: canal__bulk_coal__total_rate
+  value: 0.673
+  value_normalised: 0.673
+  type: estimate
+  confidence: medium
+  source: W.T. Jackman (1916), Vol. II, pp. 649-660; G.R. Hawke, Railways and Economic Growth in England and Wales
+    (OUP, 1970)
+  notes: Canal bulk coal rates compressed to ~0.9-1.3 d/ton-mile under railway competition
+- year: 1890
+  breakdown: canal__bulk_coal__total_rate
+  value: 0.52
+  value_normalised: 0.52
+  type: estimate
+  confidence: medium
+  source: Royal Commission on Canals and Waterways, Final Report (1909/1911); Edwin A. Pratt, British Canals (1906)
+  notes: Late-Victorian bulk canal haulage ~0.7-1.0 d/ton-mile on surviving heavy mineral navigations (Aire & Calder,
+    Birmingham, Leeds & Liverpool)
+- year: 1795
+  breakdown: river_navigation__general_goods__total_rate
+  value: 1.761
+  value_normalised: 1.761
+  type: observed
+  confidence: high
+  source: Edwin A. Pratt, British Canals (1906), Ch. II, p. 14; W.T. Jackman (1916), Vol. II
+  notes: 'Mersey & Irwell Navigation Liverpool-Manchester (~50 river/estuary miles): 12s 0d/ton = 2.88 d/ton-mile
+    before 1810s/1820s monopolistic rise to 15s/ton'
+- year: 1829
+  breakdown: river_navigation__general_goods__total_rate
+  value: 1.933
+  value_normalised: 1.933
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 650 & Appendix 8, p. 724 (citing Allnutt, Rivers and Canals West of London,
+    p. 3; Herapath's Railway Journal XI, 1849, p. 1241)
+  notes: River Thames navigation London-Reading (15s/ton over ~57 river miles = 3.16 d/ton-mile; London-Windsor
+    9s/ton; London-Oxford 22s/ton) prior to Great Western Railway
+- year: 1846
+  breakdown: river_navigation__general_goods__total_rate
+  value: 0.966
+  value_normalised: 0.966
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 650 (citing Herapath's Railway and Commercial Journal XI, 1849, p. 1241)
+  notes: 'River Thames water carriage halved after GWR opening: London-Reading cut from 15s to 7s-8s/ton (~1.58
+    d/ton-mile); London-Windsor 9s to 5s 6d-6s; London-Oxford 22s to 10s-12s 6d'
+- year: 1780
+  breakdown: coastal_shipping__bulk_coal__carriage_excl_toll
+  value: 0.196
+  value_normalised: 0.196
+  type: estimate
+  confidence: medium
+  source: 'Michael Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (OUP, 1984); Simon Ville,
+    English Shipowning during the Industrial Revolution (1987); John Armstrong'
+  notes: Peacetime sailing-collier sea freight Newcastle-London ~8-11s/ton over ~370 statute miles = ~0.26-0.36
+    d/ton-mile (midpoint 0.32 d/ton-mile), excluding King's & City duties and Thames lighterage
+- year: 1814
+  breakdown: coastal_shipping__bulk_coal__carriage_excl_toll
+  value: 0.398
+  value_normalised: 0.398
+  type: estimate
+  confidence: medium
+  source: G.R. Porter, Progress of the Nation (1851), pp. 277-278; Michael Flinn (1984)
+  notes: Wartime peak coastal coal freight + convoy/insurance Newcastle-London ~20s/ton (~0.65 d/ton-mile) inferred
+    from 31s 8d London-Newcastle spread less 8s 7d King's+City duties and ~3s lighterage/factors
+- year: 1833
+  breakdown: coastal_shipping__bulk_coal__carriage_excl_toll
+  value: 0.147
+  value_normalised: 0.147
+  type: estimate
+  confidence: medium
+  source: G.R. Porter (1851), pp. 277-278; John Holland, Fossil Fuel and Coal Trade (1835), pp. 371-373
+  notes: Post-duty-repeal sailing-collier freight Newcastle-London ~7s-8s/ton (~0.24 d/ton-mile) excluding City
+    1s 1d duty and unloading
+- year: 1850
+  breakdown: coastal_shipping__bulk_coal__carriage_excl_toll
+  value: 0.116
+  value_normalised: 0.116
+  type: estimate
+  confidence: medium
+  source: 'G.R. Porter (1851), pp. 277-278; Roy Church, History of the British Coal Industry, Vol. 3: 1830-1913
+    (OUP, 1986); John Armstrong'
+  notes: Sailing/early screw collier freight Newcastle-London ~5s 6d-6s 6d/ton (~0.19 d/ton-mile) as iron screw
+    colliers entered Thames trade
+- year: 1880
+  breakdown: coastal_shipping__bulk_coal__carriage_excl_toll
+  value: 0.086
+  value_normalised: 0.086
+  type: estimate
+  confidence: medium
+  source: Roy Church (1986), Vol. 3; John Armstrong, 'The Role of Coastal Shipping in UK Transport', Journal of
+    Transport History (1987)
+  notes: Screw steam collier freight Tyne-London ~4s-4s 6d/ton (~0.14 d/ton-mile), allowing seaborne coal to hold
+    >50% of London market against trunk railways
+- year: 1905
+  breakdown: coastal_shipping__bulk_coal__carriage_excl_toll
+  value: 0.067
+  value_normalised: 0.067
+  type: estimate
+  confidence: medium
+  source: Roy Church (1986), Vol. 3; John Armstrong (1987); Royal Commission on Canals (1909)
+  notes: Large steel steam colliers Tyne-Thames ~3s-3s 9d/ton (~0.11 d/ton-mile)
+- year: 1831
+  breakdown: railway_merchandise__cotton__total_rate
+  value: 2.293
+  value_normalised: 2.293
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 529 & p. 650 (citing Annual Register, 1832, p. 445)
+  notes: 'Liverpool & Manchester Railway (32 miles): undercut canal 15s/ton rate to 10s 0d/ton = 3.75 d/ton-mile
+    (cutting total route freight bill by one-third while slashing transit time from 30 hours to ~2 hours)'
+- year: 1840
+  breakdown: railway_mineral__bulk_coal__total_rate
+  value: 0.764
+  value_normalised: 0.764
+  type: estimate
+  confidence: medium
+  source: G.R. Hawke, Railways and Economic Growth in England and Wales, 1840-1870 (OUP, 1970), Ch. 4; Philip Bagwell,
+    The Transport Revolution (1974)
+  notes: Early trunk railway mineral/coal charges ~1.0-1.5 d/ton-mile (midpoint 1.25 d/ton-mile)
+- year: 1840
+  breakdown: railway_merchandise__merchandise__total_rate
+  value: 1.529
+  value_normalised: 1.529
+  type: estimate
+  confidence: medium
+  source: G.R. Hawke (1970), Ch. 4; W.T. Jackman (1916), Vol. II
+  notes: Early railway general merchandise rates ~2.0-3.0 d/ton-mile (midpoint 2.5 d/ton-mile)
+- year: 1853
+  breakdown: railway_merchandise__merchandise__total_rate
+  value: 1.137
+  value_normalised: 1.137
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 671, note 2
+  notes: 'Liverpool-Birmingham second-class railway goods rate in 1853: 15s/ton over ~97 rail miles = 1.86 d/ton-mile
+    (Manchester-Birmingham 17s 6d/ton over ~85 miles = 2.47 d/ton-mile due to weaker water competition)'
+- year: 1865
+  breakdown: railway_mineral__bulk_coal__total_rate
+  value: 0.459
+  value_normalised: 0.459
+  type: estimate
+  confidence: medium
+  source: G.R. Hawke, Railways and Economic Growth in England and Wales, 1840-1870 (OUP, 1970), Ch. 4 (1865 social-savings
+    benchmark)
+  notes: Mid-Victorian railway mineral/coal freight ~0.5-1.0 d/ton-mile (midpoint 0.75 d/ton-mile; long-haul coal
+    to London ~0.5d/ton-mile)
+- year: 1865
+  breakdown: railway_merchandise__merchandise__total_rate
+  value: 1.07
+  value_normalised: 1.07
+  type: estimate
+  confidence: medium
+  source: G.R. Hawke (1970), Ch. 4
+  notes: Mid-Victorian railway general merchandise average ~1.5-2.0 d/ton-mile
+- year: 1890
+  breakdown: railway_mineral__bulk_coal__total_rate
+  value: 0.398
+  value_normalised: 0.398
+  type: estimate
+  confidence: medium
+  source: Royal Commission on Canals and Waterways (1909); Railway and Canal Traffic Act 1888 statutory revisions;
+    Board of Trade Railway Returns
+  notes: Late-Victorian mineral rail freight ~0.5-0.8 d/ton-mile (typical trunk coal rate ~0.5-0.6d/ton-mile; statutory
+    maximum schedules codified 1891-1892)
+- year: 1890
+  breakdown: railway_merchandise__merchandise__total_rate
+  value: 0.978
+  value_normalised: 0.978
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns; Royal Commission on Canals and Waterways (1909)
+  notes: Late-Victorian general merchandise rail average ~1.4-1.8 d/ton-mile
+- year: 1913
+  breakdown: railway_mineral__bulk_coal__total_rate
+  value: 0.379
+  value_normalised: 0.379
+  type: estimate
+  confidence: medium
+  source: Board of Trade Statistical Abstract No. 62 (1900-1914), Table 76, pp. 330-331 (E&W mineral receipts GBP
+    28.16m on 387.87m tons = 17.4d/ton avg haul ~28 miles)
+  notes: Implied average mineral charge 17.4 d/ton in 1913 (~0.55-0.70 d/ton-mile for ~25-32 mile mean mineral haul;
+    UK railways did not officially publish ton-mile statistics before 1920)
+- year: 1913
+  breakdown: railway_merchandise__merchandise__total_rate
+  value: 0.948
+  value_normalised: 0.948
+  type: estimate
+  confidence: medium
+  source: Board of Trade Statistical Abstract No. 62 (1900-1914), Table 76, pp. 330-331 (E&W merchandise receipts
+    GBP 27.43m on 100.95m tons = 65.2d/ton avg haul ~42 miles)
+  notes: Implied average general merchandise charge 65.2 d/ton in 1913 (~1.4-1.7 d/ton-mile; pre-WWI ceiling before
+    1913 Railway and Canal Traffic Act allowed 4% rate rise)

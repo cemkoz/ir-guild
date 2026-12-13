@@ -1,0 +1,232 @@
+id: uk_transit_times_by_corridor_1770_1914
+title: British Freight and Express Transit Times by Corridor and Mode, 1770-1914
+unit_source: hours
+unit_normalised: hours
+geography: Great Britain
+breakdown:
+- liverpool-manchester__canal_or_water
+- liverpool-manchester__road_wagon
+- liverpool-manchester__railway_goods
+- liverpool-manchester__railway_express
+- birmingham_liverpool__canal_or_water
+- birmingham_liverpool__road_fly_wagon
+- birmingham_liverpool__railway_goods
+- birmingham_liverpool__railway_express
+- birmingham_london__road_wagon
+- birmingham_london__canal_or_water
+- birmingham_london__railway_goods
+- birmingham_london__railway_express
+- liverpool_london__coastal_shipping
+- london-manchester__road_wagon
+- liverpool_london__railway_express
+- london_exeter__railway_express
+- sheffield_hull__canal_or_water
+- sheffield_london__road_wagon
+- sheffield_london__railway_goods
+- sheffield_london__railway_express
+- newcastle-london__coastal_shipping
+- newcastle-london__railway_express
+notes: British domestic freight and express transit times by city-pair corridor and transport mode (1770-1914),
+  extending T2 to 1914. Corridor IDs follow hyphenated city-pair convention (e.g. liverpool-manchester). Breakdown
+  encodes corridor__mode.
+observations:
+- year: 1780
+  breakdown: liverpool-manchester__canal_or_water
+  value: 30.0
+  value_normalised: 30.0
+  type: observed
+  confidence: high
+  source: Edwin A. Pratt, British Canals (1906), Ch. III, p. 25 (quoting Joseph Sandars, 1824)
+  notes: 'Bridgewater Canal & Mersey-Irwell (~50 water miles incl. 18 mi tidal Mersey): best passage 14h, average
+    30h (1.25 days); adverse winds or frost halted vessels for days'
+- year: 1780
+  breakdown: liverpool-manchester__road_wagon
+  value: 24.0
+  value_normalised: 24.0
+  type: estimate
+  confidence: medium
+  source: W.T. Jackman (1916), Vol. II; Pratt (1906), p. 25
+  notes: 36 miles by turnpike carrier wagon (~1 day / 24h incl. loading)
+- year: 1831
+  breakdown: liverpool-manchester__railway_goods
+  value: 2.0
+  value_normalised: 2.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 331; W.T. Jackman (1916), Vol. II, Ch. VII
+  notes: 'Liverpool & Manchester Railway (31.5 miles, opened 15 Sept 1830): ~1.5-2 hours (mail & express ~1.25-1.5h;
+    goods ~2-3h)'
+- year: 1900
+  breakdown: liverpool-manchester__railway_express
+  value: 0.75
+  value_normalised: 0.75
+  type: estimate
+  confidence: high
+  source: Bradshaw's Railway Guide; Philip Bagwell, The Transport Revolution (1974)
+  notes: 40-45 minutes non-stop express; goods trains 1.5-2 hours
+- year: 1790
+  breakdown: birmingham_liverpool__canal_or_water
+  value: 120.0
+  value_normalised: 120.0
+  type: estimate
+  confidence: medium
+  source: Royal Commission on Canals (1911), p. 14 (97.56 miles, 83 locks); Charles Hadfield (1966)
+  notes: 4-6 days (120h midpoint) via Staffordshire & Worcestershire + Trent & Mersey + Bridgewater canals (83 locks
+    averaging 1.18 mi/lock)
+- year: 1800
+  breakdown: birmingham_liverpool__road_fly_wagon
+  value: 60.0
+  value_normalised: 60.0
+  type: estimate
+  confidence: medium
+  source: Gerard Turnbull (1979); Dorian Gerhold (1993)
+  notes: 2-3 days (~60h) by relay fly-wagon (~98 road miles)
+- year: 1837
+  breakdown: birmingham_liverpool__railway_goods
+  value: 5.0
+  value_normalised: 5.0
+  type: estimate
+  confidence: high
+  source: G.R. Porter (1851), p. 331; W.T. Jackman (1916), Vol. II
+  notes: 'Grand Junction Railway opened July 1837 (~97 miles): passenger 4-4.5h, goods 5-8h (<1 day)'
+- year: 1900
+  breakdown: birmingham_liverpool__railway_express
+  value: 2.5
+  value_normalised: 2.5
+  type: estimate
+  confidence: high
+  source: Bradshaw's Railway Guide; Bagwell (1974)
+  notes: ~2.5h passenger, overnight goods delivery (<6h transit)
+- year: 1780
+  breakdown: birmingham_london__road_wagon
+  value: 96.0
+  value_normalised: 96.0
+  type: estimate
+  confidence: medium
+  source: W.T. Jackman (1916), Vol. I; Dorian Gerhold (1993)
+  notes: Stage wagon ~4 days (~96h); fly-wagon ~2-3 days (54-66h) by 1800-1820
+- year: 1805
+  breakdown: birmingham_london__canal_or_water
+  value: 144.0
+  value_normalised: 144.0
+  type: estimate
+  confidence: medium
+  source: Royal Commission on Canals (1911), p. 14 (135.36 miles, 160 locks); Gerard Turnbull, Pickfords (1979)
+  notes: 'Grand Junction Canal completed 1805 (Blisworth Tunnel): 5-7 days (~144h) regular narrow-boat transit across
+    160 locks (0.85 mi/lock); Pickfords non-stop fly-boats ~72-84h'
+- year: 1838
+  breakdown: birmingham_london__railway_goods
+  value: 6.0
+  value_normalised: 6.0
+  type: estimate
+  confidence: high
+  source: G.R. Porter (1851), pp. 328-331
+  notes: 'London & Birmingham Railway opened Sept 1838 (112.5 miles): passenger ~4.5-5h, goods ~6-8h'
+- year: 1900
+  breakdown: birmingham_london__railway_express
+  value: 2.0
+  value_normalised: 2.0
+  type: estimate
+  confidence: high
+  source: Bradshaw's Railway Guide; Bagwell (1974)
+  notes: 2-hour LNWR/GWR express service; overnight goods delivery
+- year: 1780
+  breakdown: liverpool_london__coastal_shipping
+  value: 336.0
+  value_normalised: 336.0
+  type: estimate
+  confidence: low
+  source: John Armstrong (1987); Simon Ville (1987)
+  notes: 1-3 weeks (midpoint 14 days = 336h) around Land's End by sailing coaster, highly weather-dependent
+- year: 1790
+  breakdown: london-manchester__road_wagon
+  value: 120.0
+  value_normalised: 120.0
+  type: observed
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 592 (186 miles London-Manchester)
+  notes: 5 days (120h) by stage wagon (quoted with 5 days' provisions in Jackman Vol. II); Pickfords fly-wagon cut
+    to ~3.5-4 days by 1815
+- year: 1849
+  breakdown: liverpool_london__railway_express
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. III, Ch. V, p. 331
+  notes: 'Verbatim Porter (1851, p. 331): 210 miles London-Liverpool accomplished in 6 hours; London mails departing
+    8pm arrived Manchester & Liverpool before morning business hours'
+- year: 1849
+  breakdown: london_exeter__railway_express
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 331
+  notes: 'Verbatim Porter (1851, p. 331): Great Western broad-gauge 193.75 miles London-Exeter in 4 hours 30 minutes'
+- year: 1900
+  breakdown: liverpool_london__railway_express
+  value: 3.75
+  value_normalised: 3.75
+  type: estimate
+  confidence: high
+  source: Bradshaw's Railway Guide; Bagwell (1974)
+  notes: ~3h 45m express (goods overnight 8-10h)
+- year: 1790
+  breakdown: sheffield_hull__canal_or_water
+  value: 96.0
+  value_normalised: 96.0
+  type: estimate
+  confidence: low
+  source: W.T. Jackman (1916), Vol. II; Charles Hadfield
+  notes: River Don Navigation + Humber (~3-5 days, ~96h) to Hull; onward coastal voyage Hull-London added 1-2 weeks
+    (total Sheffield-London via water 1-3 weeks = 168-504h)
+- year: 1790
+  breakdown: sheffield_london__road_wagon
+  value: 84.0
+  value_normalised: 84.0
+  type: estimate
+  confidence: medium
+  source: Dorian Gerhold (1993); W.T. Jackman (1916), Vol. I
+  notes: 3-4 days (~84h) by London carrier wagon (~162 miles)
+- year: 1845
+  breakdown: sheffield_london__railway_goods
+  value: 9.0
+  value_normalised: 9.0
+  type: estimate
+  confidence: medium
+  source: G.R. Hawke (1970); Bagwell (1974)
+  notes: 'Via Midland Railway (linked 1840-1845): passenger ~5-6h, goods ~8-10h'
+- year: 1900
+  breakdown: sheffield_london__railway_express
+  value: 3.25
+  value_normalised: 3.25
+  type: estimate
+  confidence: high
+  source: Bradshaw's Railway Guide
+  notes: ~3h 15m express (Midland / Great Central); goods overnight
+- year: 1830
+  breakdown: newcastle-london__coastal_shipping
+  value: 168.0
+  value_normalised: 168.0
+  type: estimate
+  confidence: medium
+  source: John Holland (1835), p. 372 (10-15 round-trip voyages/yr); Michael Flinn (1984)
+  notes: Sailing collier ~5-10 days (midpoint 7 days = 168h) one-way depending on North Sea winds; round trip ~3-4
+    weeks incl. Tyne Turn Act queue & Thames discharge
+- year: 1880
+  breakdown: newcastle-london__coastal_shipping
+  value: 36.0
+  value_normalised: 36.0
+  type: estimate
+  confidence: high
+  source: Roy Church (1986), Vol. 3; John Armstrong (1987)
+  notes: Iron/steel screw steam collier Tyne-Thames ~32-40 hours (~36h), making 40-60 voyages/yr
+- year: 1855
+  breakdown: newcastle-london__railway_express
+  value: 7.0
+  value_normalised: 7.0
+  type: estimate
+  confidence: high
+  source: Bagwell (1974); Bradshaw's Railway Guide
+  notes: 'East Coast Main Line (~272 miles): ~6.5-7.5h passenger (falling to ~5.25h by 1900); coal trains ~14-18h'

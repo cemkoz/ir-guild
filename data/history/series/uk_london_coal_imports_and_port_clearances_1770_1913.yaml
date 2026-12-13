@@ -1,0 +1,376 @@
+id: uk_london_coal_imports_and_port_clearances_1770_1913
+title: London Coal Imports by Mode and British Principal Port Shipping Tonnage, 1770-1913
+unit_source: long_tons
+unit_normalised: tonnes
+geography: United Kingdom (London, Liverpool, Newcastle/Tyne, Cardiff, Hull, Glasgow)
+breakdown:
+- london_coal_imports__seaborne
+- london_coal_imports__rail
+- london_coal_imports__canal
+- newcastle_tyne__coastwise_coal_shipped
+- great_britain_all_ports__coastwise_coal_shipped
+- uk_all_ports__foreign_cleared
+- london__foreign_entered
+- liverpool__foreign_entered
+- cardiff__foreign_entered
+- newcastle_tyne__foreign_entered
+- hull__foreign_entered
+- glasgow__foreign_entered
+- bristol__foreign_entered
+- manchester_ship_canal__foreign_entered
+notes: London coal imports by mode (coastal vs rail vs canal) and UK major port shipping clearances/entries (1770-1913)
+  from Porter (1851), Holland (1835), Royal Commission on Canals (1909), and Statistical Abstract No. 62. Breakdown
+  encodes port__trade.
+observations:
+- year: 1800
+  breakdown: london_coal_imports__seaborne
+  value: 1200000
+  value_normalised: 1219256.28
+  type: estimate
+  confidence: medium
+  source: Michael Flinn, History of the British Coal Industry, Vol. 2 (OUP, 1984); B.R. Mitchell, British Historical
+    Statistics (CUP, 1988)
+  notes: Approx. 1.2m tons/yr (~100% seaborne from Tyne/Wear; negligible canal arrivals)
+- year: 1826
+  breakdown: london_coal_imports__seaborne
+  value: 2040291
+  value_normalised: 2073031.35
+  type: observed
+  confidence: high
+  source: John Holland, History and Description of Fossil Fuel, the Collieries, and Coal Trade (1835), Ch. XIX,
+    p. 387
+  notes: 1,600,229 chaldrons converted at statutory 25.5 cwt/chaldron = 2,040,291 tons (duty yielded GBP 467,852
+    at 6s/chaldron)
+- year: 1832
+  breakdown: london_coal_imports__seaborne
+  value: 2139078
+  value_normalised: 2173403.57
+  type: observed
+  confidence: high
+  source: John Holland (1835), Ch. XIX, p. 388
+  notes: 1,677,708 chaldrons = 2,139,078 tons in first full year after repeal of Government coastwise coal duty
+    (1 March 1831)
+- year: 1833
+  breakdown: london_coal_imports__seaborne
+  value: 2014804
+  value_normalised: 2047135.36
+  type: observed
+  confidence: high
+  source: John Holland (1835), Ch. XIX, p. 388 (citing House of Commons Return)
+  notes: Coals brought coastwise and by inland navigation into Port of London (1,060,839t Newcastle + 666,787t Sunderland
+    + 170,690t Stockton + other)
+- year: 1834
+  breakdown: london_coal_imports__seaborne
+  value: 2080547
+  value_normalised: 2113933.33
+  type: observed
+  confidence: high
+  source: John Holland (1835), Ch. XIX, p. 388 (citing House of Commons Return)
+  notes: 1,142,903t Newcastle + 559,105t Sunderland + 64,268t Stockton + other
+- year: 1850
+  breakdown: london_coal_imports__seaborne
+  value: 3150000
+  value_normalised: 3200547.74
+  type: estimate
+  confidence: medium
+  source: Roy Church, History of the British Coal Industry, Vol. 3 (OUP, 1986); B.R. Mitchell, British Historical
+    Statistics (1988)
+  notes: ~90% of ~3.5m tons total London coal arrivals; Great Northern Railway coal deliveries into King's Cross
+    began 1850-1851
+- year: 1850
+  breakdown: london_coal_imports__rail
+  value: 350000
+  value_normalised: 355616.42
+  type: estimate
+  confidence: medium
+  source: Roy Church (1986), Vol. 3; B.R. Mitchell (1988)
+  notes: ~10% of London coal supply in 1850-1851 via LNWR/GNR/Eastern Counties
+- year: 1870
+  breakdown: london_coal_imports__seaborne
+  value: 3150000
+  value_normalised: 3200547.74
+  type: estimate
+  confidence: medium
+  source: Roy Church (1986), Vol. 3; B.R. Mitchell (1988)
+  notes: ~45% of ~7.0m tons total; railways overtook coastal shipping in London coal supply during the 1860s
+- year: 1870
+  breakdown: london_coal_imports__rail
+  value: 3850000
+  value_normalised: 3911780.57
+  type: estimate
+  confidence: medium
+  source: Roy Church (1986), Vol. 3; B.R. Mitchell (1988)
+  notes: ~55% of ~7.0m tons total London coal arrivals
+- year: 1905
+  breakdown: london_coal_imports__seaborne
+  value: 8500000
+  value_normalised: 8636398.65
+  type: estimate
+  confidence: medium
+  source: Royal Commission on Canals and Waterways (1906-1909); Roy Church (1986), Vol. 3
+  notes: ~54% of ~15.6m tons total; screw steam colliers restored seaborne majority in London coal supply
+- year: 1905
+  breakdown: london_coal_imports__rail
+  value: 7100000
+  value_normalised: 7213932.99
+  type: estimate
+  confidence: medium
+  source: Royal Commission on Canals and Waterways (1906-1909); Roy Church (1986), Vol. 3
+  notes: ~46% of ~15.6m tons total
+- year: 1905
+  breakdown: london_coal_imports__canal
+  value: 18000
+  value_normalised: 18288.84
+  type: estimate
+  confidence: medium
+  source: Royal Commission on Canals and Waterways (1906-1909)
+  notes: <0.2% of London coal supply (<19,000t via Grand Junction Canal)
+- year: 1801
+  breakdown: newcastle_tyne__coastwise_coal_shipped
+  value: 1198308
+  value_normalised: 1217537.13
+  type: observed
+  confidence: high
+  source: G.R. Porter, Progress of the Nation (1851), Sec. II, Ch. VI, p. 275
+  notes: Plus 133,562t foreign exports = 1,331,870t total Tyne coal shipments
+- year: 1820
+  breakdown: newcastle_tyne__coastwise_coal_shipped
+  value: 2004759
+  value_normalised: 2036929.17
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 275
+  notes: Plus 118,788t foreign = 2,123,557t total Tyne
+- year: 1830
+  breakdown: newcastle_tyne__coastwise_coal_shipped
+  value: 2167355
+  value_normalised: 2202134.33
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 275
+  notes: Plus 197,308t foreign = 2,364,663t total Tyne
+- year: 1840
+  breakdown: newcastle_tyne__coastwise_coal_shipped
+  value: 2281343
+  value_normalised: 2317951.48
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 275
+  notes: Plus 593,911t foreign = 2,875,254t total Tyne
+- year: 1847
+  breakdown: newcastle_tyne__coastwise_coal_shipped
+  value: 2618941
+  value_normalised: 2660966.88
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 275
+  notes: Plus 1,009,641t foreign = 3,628,582t total Tyne
+- year: 1819
+  breakdown: great_britain_all_ports__coastwise_coal_shipped
+  value: 3459508
+  value_normalised: 3515022.38
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 279
+  notes: Coastwise to GB ports (excl. 669,660t to Ireland); total sea-borne GB coal all destinations = 4,365,040t
+- year: 1840
+  breakdown: great_britain_all_ports__coastwise_coal_shipped
+  value: 7475877
+  value_normalised: 7595841.65
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 279
+  notes: Coastwise to GB & Ireland; total sea-borne GB coal all destinations = 9,082,190t
+- year: 1849
+  breakdown: great_britain_all_ports__coastwise_coal_shipped
+  value: 8552706
+  value_normalised: 8689950.42
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 279
+  notes: Coastwise to GB & Ireland; total sea-borne GB coal all destinations = 11,380,745t
+- year: 1801
+  breakdown: uk_all_ports__foreign_cleared
+  value: 1634804
+  value_normalised: 1661037.54
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), Sec. III, Ch. IX, p. 398 (Custom-house Returns)
+  notes: Net register tons cleared outwards (British 1,177,224t + Foreign 457,580t; excl. coasting & Ireland)
+- year: 1820
+  breakdown: uk_all_ports__foreign_cleared
+  value: 1982836
+  value_normalised: 2014654.37
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 398
+  notes: British 1,549,508t + Foreign 433,328t
+- year: 1830
+  breakdown: uk_all_ports__foreign_cleared
+  value: 2860515
+  value_normalised: 2906417.4
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 398
+  notes: British 2,102,147t + Foreign 758,368t
+- year: 1840
+  breakdown: uk_all_ports__foreign_cleared
+  value: 4781872
+  value_normalised: 4858606.22
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 398
+  notes: British 3,292,984t + Foreign 1,488,888t
+- year: 1849
+  breakdown: uk_all_ports__foreign_cleared
+  value: 7084488
+  value_normalised: 7198172.07
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 398
+  notes: British 4,785,428t + Foreign 2,299,060t
+- year: 1900
+  breakdown: london__foreign_entered
+  value: 9580854
+  value_normalised: 9734597.01
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 59, p. 290
+  notes: Net register tons of British & Foreign vessels entered with cargoes & in ballast from Foreign Countries
+    & British Possessions
+- year: 1905
+  breakdown: london__foreign_entered
+  value: 10814115
+  value_normalised: 10987648.02
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 59, p. 290
+  notes: Net register tons entered
+- year: 1913
+  breakdown: london__foreign_entered
+  value: 13725156
+  value_normalised: 13945402.21
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 61, p. 294
+  notes: Arrived foreign trade (Table 61 incl. calling vessels; Table 59 strict entered = 11,558,541t)
+- year: 1900
+  breakdown: liverpool__foreign_entered
+  value: 6001563
+  value_normalised: 6097869.48
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 59, p. 290
+  notes: Liverpool including Birkenhead
+- year: 1905
+  breakdown: liverpool__foreign_entered
+  value: 7806844
+  value_normalised: 7932119.64
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 59, p. 290
+  notes: Liverpool including Birkenhead
+- year: 1913
+  breakdown: liverpool__foreign_entered
+  value: 12054056
+  value_normalised: 12247486.23
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 61, p. 294
+  notes: Arrived foreign trade including Birkenhead
+- year: 1900
+  breakdown: cardiff__foreign_entered
+  value: 5132523
+  value_normalised: 5214884.08
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 59, p. 290
+  notes: World's premier steam-coal export port
+- year: 1913
+  breakdown: cardiff__foreign_entered
+  value: 7617450
+  value_normalised: 7739686.46
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 61, pp. 294-295
+  notes: Arrived 7,617,450t; departed outwards 10,447,151t (coal export surplus)
+- year: 1900
+  breakdown: newcastle_tyne__foreign_entered
+  value: 3897142
+  value_normalised: 3959679.05
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 59, p. 290
+  notes: Newcastle, North and South Shields (Tyne Ports)
+- year: 1913
+  breakdown: newcastle_tyne__foreign_entered
+  value: 7218833
+  value_normalised: 7334672.89
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 61, p. 294
+  notes: Arrived foreign trade, Tyne Ports
+- year: 1900
+  breakdown: hull__foreign_entered
+  value: 2666598
+  value_normalised: 2709388.63
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 59, p. 290
+  notes: Humber gateway for Yorkshire/Sheffield
+- year: 1913
+  breakdown: hull__foreign_entered
+  value: 4704865
+  value_normalised: 4780363.5
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 61, p. 294
+  notes: Arrived foreign trade
+- year: 1900
+  breakdown: glasgow__foreign_entered
+  value: 1452023
+  value_normalised: 1475323.47
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 59, p. 290
+  notes: Clyde foreign trade entered
+- year: 1913
+  breakdown: glasgow__foreign_entered
+  value: 3573945
+  value_normalised: 3631295.74
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 61, p. 294
+  notes: Arrived foreign trade
+- year: 1900
+  breakdown: bristol__foreign_entered
+  value: 719762
+  value_normalised: 731311.95
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 59, p. 290
+  notes: Avonmouth/Bristol foreign trade entered
+- year: 1913
+  breakdown: bristol__foreign_entered
+  value: 1531199
+  value_normalised: 1555770.0
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 61, p. 294
+  notes: Arrived foreign trade
+- year: 1900
+  breakdown: manchester_ship_canal__foreign_entered
+  value: 860177
+  value_normalised: 873980.17
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 59, p. 290
+  notes: Manchester Ship Canal (opened 1894, incl. Runcorn)
+- year: 1913
+  breakdown: manchester_ship_canal__foreign_entered
+  value: 1878326
+  value_normalised: 1908467.31
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 61, p. 294
+  notes: Arrived foreign trade (excl. Runcorn 49,120t)
