@@ -18,26 +18,24 @@ internal static class EconomySystems
 
     private static readonly Fixed TrendRateLimit = Fixed.FromDecimal(0.4m);
 
-    /// <summary>January: population growth, new annual supply shocks, and this year's step of each secular trend.</summary>
-    public static void Annual(GameData data, WorldState s)
+    /// <summary>
+    /// 1 January: draw the year's trend rates and supply (harvest) shocks, one draw each per year in canonical order.
+    /// Nothing lands on the day (Cem, 2026-12-13: no January jump): <see cref="Monthly"/> compounds trends and population a
+    /// twelfth at a time and phases the harvest in over August–October. <paramref name="immediate"/> sets the shock at once
+    /// (the pre-1770 burn-in, which settles prices under 1770's harvest).
+    /// </summary>
+    public static void Annual(GameData data, WorldState s, bool immediate = false)
     {
         int year = s.Year(data);
         foreach (var t in data.Trends)
         {
             Fixed z = s.TrendRng[t.Index].NextStandardNormalApprox(); // always one draw per trend per year
             bool active = year >= t.StartYear && year <= t.EndYear;
-            Fixed rate = active ? Fixed.Clamp(t.MeanAnnualGrowth + t.AnnualSd * z, -TrendRateLimit, TrendRateLimit) : Fixed.Zero;
-            s.TrendRate[t.Index] = rate;
-            if (!active) continue;
-            s.TrendLevel[t.Index] = s.TrendLevel[t.Index] * (Fixed.One + rate);
-            var levels = t.IsSupply ? s.SupplyTrend : s.DemandTrend;
-            for (int c = 0; c < s.CityCount; c++)
-                if (t.AppliesTo(c)) levels[s.Ix(c, t.Good)] = levels[s.Ix(c, t.Good)] * (Fixed.One + rate);
+            s.TrendRate[t.Index] = active ? Fixed.Clamp(t.MeanAnnualGrowth + t.AnnualSd * z, -TrendRateLimit, TrendRateLimit) : Fixed.Zero;
         }
         for (int c = 0; c < s.CityCount; c++)
         {
             var city = data.Cities[c];
-            s.Population[c] += city.AnnualPopulationGrowth.MulRound(s.Population[c]);
             // A new good (ADR-019) opens with its markets at their reference stock, as the 1770 goods did.
             for (int g = 0; g < s.GoodCount; g++)
                 if (data.Goods[g].FromYear == year)
@@ -52,8 +50,40 @@ internal static class EconomySystems
                 Fixed z = s.ShockRng.NextStandardNormalApprox();
                 Fixed sd = Fixed.Zero;
                 foreach (var e in city.Endowments) if (e.Good == g) sd = e.AnnualShockSd;
-                s.SupplyShock[s.Ix(c, g)] = Fixed.Clamp(Fixed.One + sd * z, ShockFloor, ShockCeiling);
+                int ix = s.Ix(c, g);
+                s.SupplyShockNext[ix] = Fixed.Clamp(Fixed.One + sd * z, ShockFloor, ShockCeiling);
+                if (immediate) s.SupplyShock[ix] = s.SupplyShockNext[ix];
             }
+        }
+    }
+
+    /// <summary>Month 0 = January.</summary>
+    public const int HarvestFirstMonth = 7, HarvestLastMonth = 9; // August–October
+
+    /// <summary>
+    /// First day of each month: a twelfth of each active trend's annual rate and of each town's population growth, and in
+    /// August–October a third (then a half, then the rest) of the way from last year's harvest to this year's.
+    /// </summary>
+    public static void Monthly(GameData data, WorldState s)
+    {
+        int year = s.Year(data);
+        foreach (var t in data.Trends)
+        {
+            if (year < t.StartYear || year > t.EndYear) continue;
+            Fixed step = Fixed.One + s.TrendRate[t.Index] / Fixed.FromInt(12);
+            s.TrendLevel[t.Index] = s.TrendLevel[t.Index] * step;
+            var levels = t.IsSupply ? s.SupplyTrend : s.DemandTrend;
+            for (int c = 0; c < s.CityCount; c++)
+                if (t.AppliesTo(c)) levels[s.Ix(c, t.Good)] = levels[s.Ix(c, t.Good)] * step;
+        }
+        for (int c = 0; c < s.CityCount; c++)
+            s.Population[c] += (data.Cities[c].AnnualPopulationGrowth / Fixed.FromInt(12)).MulRound(s.Population[c]);
+        int m = s.Month;
+        if (m >= HarvestFirstMonth && m <= HarvestLastMonth)
+        {
+            Fixed left = Fixed.FromInt(HarvestLastMonth - m + 1);
+            for (int i = 0; i < s.SupplyShock.Length; i++)
+                s.SupplyShock[i] = s.SupplyShock[i] + (s.SupplyShockNext[i] - s.SupplyShock[i]) / left;
         }
     }
 

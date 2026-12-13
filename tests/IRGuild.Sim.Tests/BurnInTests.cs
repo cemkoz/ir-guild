@@ -39,4 +39,26 @@ public class BurnInTests
         double later = moves.Skip(1).Average();
         Assert.True(moves[0] <= 1.25 * later, $"month 1 moved {moves[0]:P2}, later months {later:P2}");
     }
+
+    [Fact]
+    public void January_brings_no_jump_the_harvest_lands_in_the_autumn()
+    {
+        // Coordinator/Cem: trends compound monthly and the harvest phases in over August–October, so January moves
+        // like any other month.
+        var sim = new Simulation(GameData.LoadEmbedded(), 42);
+        double[] Prices() => sim.Snapshot().Cities.Where(c => !c.Abroad).SelectMany(c => c.Markets)
+            .Where(m => m.HasMarket && m.PriceFarthings > 0).Select(m => (double)m.PriceFarthings).ToArray();
+        var moves = new List<double>();
+        var prev = Prices();
+        for (int mo = 0; mo < 36; mo++)
+        {
+            sim.StepMonth();
+            var p = Prices();
+            moves.Add(p.Select((v, i) => Math.Abs(Math.Log(v / prev[i]))).Average());
+            prev = p;
+        }
+        double typical = moves.Average();
+        foreach (int jan in new[] { 12, 24 }) // the month that ends on 1 February 1771, 1772
+            Assert.True(moves[jan] <= 1.3 * typical, $"January move {moves[jan]:P2} vs typical {typical:P2}");
+    }
 }

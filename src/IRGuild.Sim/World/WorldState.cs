@@ -40,6 +40,8 @@ public sealed class WorldState
     public long[] PriceFarthings { get; }
     /// <summary>Annual supply shock multiplier per [city * goodCount + good].</summary>
     public Fixed[] SupplyShock { get; }
+    /// <summary>This year's drawn supply shock, phased into <see cref="SupplyShock"/> over August–October as the harvest becomes known.</summary>
+    public Fixed[] SupplyShockNext { get; }
     public List<Shipment> InTransit { get; } = new();
     /// <summary>Cumulative secular-trend multipliers per [city·goods + good] (ADR-004, city-scoped since ADR-008).</summary>
     public Fixed[] SupplyTrend { get; }
@@ -118,6 +120,7 @@ public sealed class WorldState
         for (int c = 0; c < CityCount; c++) for (int g = 0; g < GoodCount; g++) IntroPopulation[c * GoodCount + g] = Population[c];
         PriceFarthings = new long[CityCount * GoodCount];
         SupplyShock = new Fixed[CityCount * GoodCount];
+        SupplyShockNext = new Fixed[CityCount * GoodCount];
         SupplyTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
         DemandTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
         TrendRate = new Fixed[data.Trends.Count];
@@ -130,6 +133,7 @@ public sealed class WorldState
                 Stock[Ix(c, g)] = data.Cities[c].InitialStock[g];
                 PriceFarthings[Ix(c, g)] = data.Goods[g].BasePriceFarthings;
                 SupplyShock[Ix(c, g)] = Fixed.One;
+                SupplyShockNext[Ix(c, g)] = Fixed.One;
             }
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = new int[data.Links.Count];
@@ -151,6 +155,7 @@ public sealed class WorldState
         IntroPopulation = (long[])o.IntroPopulation.Clone();
         PriceFarthings = (long[])o.PriceFarthings.Clone();
         SupplyShock = (Numerics.Fixed[])o.SupplyShock.Clone();
+        SupplyShockNext = (Numerics.Fixed[])o.SupplyShockNext.Clone();
         SupplyTrend = (Fixed[])o.SupplyTrend.Clone();
         DemandTrend = (Fixed[])o.DemandTrend.Clone();
         TrendRate = (Fixed[])o.TrendRate.Clone();
