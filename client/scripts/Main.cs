@@ -101,6 +101,8 @@ public partial class Main : Control
             if (_args.ContainsKey("open")) Refresh();
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
             if (_args.TryGetValue("pricebook", out var pb)) ShowPriceBook(pb);
+            if (_args.TryGetValue("pin", out var pinGood)) _pinnedGood = pinGood;
+            if (_args.ContainsKey("dock")) ToggleDock();
             if (_args.TryGetValue("save", out var sv)) GD.Print($"saved {SaveGame.Save(_game!, sv)} tick={_game!.Sim.Tick} hash={_game.Sim.StateHash()}");
             if (_args.TryGetValue("ledger", out var lg)) ShowLedger(lg.Split(':')[0], lg.Contains(':') ? lg.Split(':')[1] : null);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
@@ -114,6 +116,7 @@ public partial class Main : Control
                 if (page == "house") ShowNewGameHouse();
                 else if (page == "begin") ShowNewGameBegin();
                 else if (page == "prospectus") ShowProspectus(1, true);
+                else if (page == "mp") ShowMultiplayer();
                 else if (page == "begin-game") { ShowNewGameBegin(); BeginNewGame(); }
             }
         }
@@ -276,6 +279,7 @@ public partial class Main : Control
         root.AddChild(top);
 
         root.AddChild(BuildPriceCurrent());
+        root.AddChild(BuildDock());
 
         // Dispatches: the event log, opened from the top bar or the strip, above the strip on the left.
         _dispatches = new PanelContainer { Visible = false };
@@ -354,12 +358,14 @@ public partial class Main : Control
         bar.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.ParchmentDark, UiTheme.Rule, 1, 0, 16, 6));
         var row = Ui.Row();
         row.AddThemeConstantOverride("separation", 14);
-        if (ResourceLoader.Exists("res://assets/brand/icon.svg"))
+        if (_game?.Crest is { } arms)
+            row.AddChild(new TextureRect { Texture = CrestArt.Shield(arms, 96), CustomMinimumSize = new Vector2(34, 38),
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+        else if (ResourceLoader.Exists("res://assets/brand/icon.svg"))
             row.AddChild(new TextureRect { Texture = GD.Load<Texture2D>("res://assets/brand/icon.svg"), CustomMinimumSize = new Vector2(34, 34),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         _house = Ui.Label("", 19, UiTheme.Ink);
         _house.CustomMinimumSize = new Vector2(230, 0);
-        _house.ClipText = true;
         row.AddChild(_house);
         row.AddChild(new VSeparator());
         var treasury = Ui.Column(0);
@@ -505,6 +511,9 @@ public partial class Main : Control
         var title = Ui.Button("PRICE-CURRENT", () => ShowPriceBook(), "Open the Price-Current: every good in every town");
         title.Flat = true;
         row.AddChild(title);
+        _dockToggle = Ui.Button("↑", ToggleDock, "Open the dock: this town's prices, your consignments on the way, your pinned good");
+        _dockToggle.Flat = true;
+        row.AddChild(_dockToggle);
         row.AddChild(new VSeparator());
         row.AddChild(Ui.Label("NET WORTH, 2 YEARS", 11, UiTheme.InkSoft));
         _spark = new Sparkline { CustomMinimumSize = new Vector2(130, 26) };
@@ -633,7 +642,7 @@ public partial class Main : Control
         var g = _game;
         var p = g.Player;
         _date.Text = $"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
-        _house.Text = p.Name.ToUpperInvariant();
+        _house.Text = g.HouseTitle.ToUpperInvariant();
         _cash.Text = Ui.Money(p.Cash);
         _cash.AddThemeColorOverride("font_color", p.Cash < 0 ? UiTheme.Bad : UiTheme.Ink);
         string treasuryTip = $"Cash in hand {Ui.Money(p.Cash)}\nCredit lines {Ui.Money(p.CreditLimit)}\nNet worth {Ui.Money(p.NetWorth)} (cash, stock and works)\nLast month {(p.LastMonthProfit >= 0 ? "+" : "")}{Ui.Money(p.LastMonthProfit)}";
@@ -662,6 +671,7 @@ public partial class Main : Control
         if (_ledgerOpen && _overlay != null && (!fromTick || g.MyMonths.Count != _ledgerMonths)) ShowLedger(); // the Ledger follows each month and each command
         RefreshInfo(fromTick); // Intelligence (Info/), likewise
         if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
+        RefreshDock();
         switch (_tabs.CurrentTab)
         {
             case 0: RefreshCity(); break;
@@ -879,6 +889,7 @@ public partial class Main : Control
         var g = _game!;
         string file;
         var fam = g.Snap.Families?.FirstOrDefault(f => f.Firm == firmId);
+        if (firmId == g.Me && g.Crest is { } mine) return CrestArt.Shield(mine, 96);
         if (firmId == g.Me && fam != null)
             file = fam.Class switch { "Gentry" or "Peer" => "crest_ex8_stag_bend", "Merchant" => "crest_ex4_ship_chief", "Manufacturer" => "crest_ex1_cog_pale", _ => "crest_ex2_beehive" };
         else

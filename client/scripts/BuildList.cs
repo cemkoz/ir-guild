@@ -28,7 +28,7 @@ public partial class Main
     private BuildOption Option(IRGuild.Sim.Data.BuildingType bt, PlotSnapshot plot)
     {
         var g = _game!;
-        bool fits = plot.Suits(g.Data, bt); // plot kind and, on pithead ground, the deposit under it (ADR-021)
+        bool fits = plot.Suits(g.Data, bt); // plot kind and, on pithead ground, the deposit under it (ADR-022)
         bool resourceOk = bt.RequiresResource < 0 || g.City(_city).HasResource[bt.RequiresResource];
         var methods = MethodsFor(bt.Id);
         bool notYet = methods.Count == 0 && (g.Snap.Technologies?.Any(t => t.BuildingType == bt.Id) ?? false);

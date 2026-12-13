@@ -1,4 +1,4 @@
-# ADR-021: Mineral deposits under pithead plots
+# ADR-022: Mineral deposits under pithead plots
 
 **Status:** accepted (2026-12-13). **Owner:** Engine (loans/wages thread). Amends ADR-003 (plots). Requested by Cem: "you shouldn't be
 able to choose between coal and iron, there should be specific coal/iron deposits that you build the respective mine on."

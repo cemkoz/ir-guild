@@ -27,12 +27,17 @@ public class AiBorrowingTests
     [Fact]
     public void A_house_short_of_cash_raises_it_through_its_preferred_contracts_within_its_leverage()
     {
-        var (sim, f, spec) = Grown("ai_corvell", "normal");
+        // Path-dependent: at some dates every works is already mortgaged, there are no in-laws and the bank's bill line
+        // is full, so nothing can be raised. Year 11 of seed 42 (with household drawings) has an unmortgaged source.
+        var (sim, f, spec) = Grown("ai_corvell", "normal", years: 11);
         var s = sim.State;
         Assert.False(f.Bankrupt);
         f.Cash = 0;
-        // Start from a clean balance sheet: the house may already have borrowed on everything it owns.
+        // Start from a clean balance sheet in calm markets: the house may already have borrowed on everything it owns,
+        // and no one lends on property in a panic.
         s.Credit.Loans.RemoveAll(l => l.Firm == f.Index && l.Kind != LoanKind.Overdraft);
+        s.Credit.PanicMonthsLeft = 0;
+        Assert.NotEmpty(s.Buildings.Where(b => b.Firm == f.Index));
         var diff = Diff(sim, "normal");
         long room = AiSystem.Headroom(sim.Data, s, f, spec, diff);
         Assert.True(room > 0, "a solvent house with plant has borrowing room");

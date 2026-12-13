@@ -371,6 +371,42 @@ public class DynastyTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void Drawings_ScaleWithWealthAndStanding_AndNeverOverdraw()
+    {
+        var sim = NewSim("gentry");
+        var st = sim.State.Dynasty;
+        long Gbp(FamilyState f) => DynastySystem.DrawingsPerYear(sim.Data, sim.State, f) / 960;
+        var gentry = st.Families.Where(f => f.Firm < 0 && f.Class == SocialClass.Gentry).ToList();
+        var merchants = st.Families.Where(f => f.Firm < 0 && f.Class == SocialClass.Merchant).ToList();
+        double g = gentry.Average(f => (double)Gbp(f)), m = merchants.Average(f => (double)Gbp(f));
+        output.WriteLine($"drawings: gentry £{g:0}, merchant £{m:0}, player squire £{Gbp(PlayerFamily(sim))}");
+        Assert.InRange(g, 600, 3000);     // landed households spend from about £1,000 (Cem's band £1-3k)
+        Assert.InRange(m, 150, 700);      // middling households: a few hundred a year
+        // An idle family with no income runs its cash down to the reserve, never below zero, and never goes bankrupt on drawings.
+        var idle = NewSim("merchant", 4);
+        RunYears(idle, 30);
+        var f0 = idle.State.Firms[0];
+        Assert.False(f0.Bankrupt);
+        Assert.True(f0.Cash >= 0);
+    }
+
+    [Fact]
+    public void Jointure_IsPaidOnlyFromCashOnHand()
+    {
+        var sim = NewSim("merchant");
+        var st = sim.State.Dynasty;
+        var f = sim.State.Firms[0];
+        var fam = PlayerFamily(sim);
+        var head = st.People[fam.Head];
+        var wife = st.People[head.Spouse];
+        wife.Jointure = 10_000_000;                      // a huge jointure
+        head.DeathYear = sim.State.Year(sim.Data);       // and a widow
+        f.Cash = 960;
+        RunYears(sim, 2);
+        Assert.False(f.Bankrupt);
+    }
+
+    [Fact]
     public void YearSeries_InterpolatesAndHoldsFlat()
     {
         var series = new List<YearValue> { new() { Year = 1800, Value = 1.2m }, new() { Year = 1850, Value = 0.7m } };

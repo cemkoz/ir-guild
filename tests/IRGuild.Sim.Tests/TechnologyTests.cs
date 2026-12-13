@@ -118,6 +118,7 @@ public class TechnologyTests
     {
         var sim = new Simulation(Data, 7, "merchant");
         sim.RunTicks(Simulation.TicksPerYear * 22); // 1792: hand mules and steam mule mills exist
+        sim.State.Firms[0].Cash += 9_600_000;        // an idle house has spent down to its reserve on living (ADR-013); fund the test
         long t = sim.Tick;
         sim.Enqueue(new BuildCommand(t, P, "manchester", "spinning_mill", Method: "water_frame"));
         sim.Enqueue(new BuildCommand(t, P, "manchester", "weaving_shed", Method: "handloom_flying_shuttle"));

@@ -35,9 +35,13 @@ public sealed class WorldState
     public long[] Stock { get; }
     /// <summary>Cumulative units made per [city·goods + good] by background producers and firms' works (output metrics; ADR-018).</summary>
     public long[] Produced { get; }
+    /// <summary>Town population when each good came in (ADR-020): 1770 for the original goods, else set when its markets open. Indexed like Stock.</summary>
+    public long[] IntroPopulation { get; }
     public long[] PriceFarthings { get; }
     /// <summary>Annual supply shock multiplier per [city * goodCount + good].</summary>
     public Fixed[] SupplyShock { get; }
+    /// <summary>This year's drawn supply shock, phased into <see cref="SupplyShock"/> over August–October as the harvest becomes known.</summary>
+    public Fixed[] SupplyShockNext { get; }
     public List<Shipment> InTransit { get; } = new();
     /// <summary>Cumulative secular-trend multipliers per [city·goods + good] (ADR-004, city-scoped since ADR-008).</summary>
     public Fixed[] SupplyTrend { get; }
@@ -74,6 +78,7 @@ public sealed class WorldState
     /// <summary>Town wage levels (ADR-017). Disabled when the data has no wages.json.</summary>
     public Systems.WageState Wages { get; internal set; } = Systems.WageState.Disabled();
     public Systems.DepositState Deposits { get; internal set; } = Systems.DepositState.Disabled();
+    public Systems.BoomState Booms { get; internal set; } = Systems.BoomState.Disabled();
     public const int MaxEvents = 200;
 
     /// <summary>Derived price-curve constants (pure function of data + target stock). Not state: not hashed, rebuilt on clone.</summary>
@@ -113,8 +118,11 @@ public sealed class WorldState
         Population = data.Cities.Select(c => c.Population1770).ToArray();
         Stock = new long[CityCount * GoodCount];
         Produced = new long[CityCount * GoodCount];
+        IntroPopulation = new long[CityCount * GoodCount];
+        for (int c = 0; c < CityCount; c++) for (int g = 0; g < GoodCount; g++) IntroPopulation[c * GoodCount + g] = Population[c];
         PriceFarthings = new long[CityCount * GoodCount];
         SupplyShock = new Fixed[CityCount * GoodCount];
+        SupplyShockNext = new Fixed[CityCount * GoodCount];
         SupplyTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
         DemandTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
         TrendRate = new Fixed[data.Trends.Count];
@@ -127,6 +135,7 @@ public sealed class WorldState
                 Stock[Ix(c, g)] = data.Cities[c].InitialStock[g];
                 PriceFarthings[Ix(c, g)] = data.Goods[g].BasePriceFarthings;
                 SupplyShock[Ix(c, g)] = Fixed.One;
+                SupplyShockNext[Ix(c, g)] = Fixed.One;
             }
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = new int[data.Links.Count];
@@ -145,8 +154,10 @@ public sealed class WorldState
         Population = (long[])o.Population.Clone();
         Stock = (long[])o.Stock.Clone();
         Produced = (long[])o.Produced.Clone();
+        IntroPopulation = (long[])o.IntroPopulation.Clone();
         PriceFarthings = (long[])o.PriceFarthings.Clone();
         SupplyShock = (Numerics.Fixed[])o.SupplyShock.Clone();
+        SupplyShockNext = (Numerics.Fixed[])o.SupplyShockNext.Clone();
         SupplyTrend = (Fixed[])o.SupplyTrend.Clone();
         DemandTrend = (Fixed[])o.DemandTrend.Clone();
         TrendRate = (Fixed[])o.TrendRate.Clone();
@@ -167,6 +178,7 @@ public sealed class WorldState
         Credit = o.Credit.Clone();
         Wages = o.Wages.Clone();
         Deposits = o.Deposits.Clone();
+        Booms = o.Booms.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();
@@ -189,4 +201,9 @@ public sealed class WorldState
 
     public Fixed GrowthFactor(GameData data, int city) =>
         Fixed.Ratio(Population[city], data.Cities[city].Population1770);
+
+    /// <summary>Population relative to when the good came in (ADR-020): background capacity and market depth of a
+    /// good introduced after 1770 grow with the town from its introduction, not from 1770. Same as GrowthFactor for 1770 goods.</summary>
+    public Fixed GrowthFactor(GameData data, int city, int good) =>
+        Fixed.Ratio(Population[city], Math2.MaxLong(1, IntroPopulation[Ix(city, good)]));
 }

@@ -81,6 +81,8 @@ internal static class AiSystem
             bool nextManaged = eco.FamilySpanOfControl > 0 && sites >= eco.FamilySpanOfControl;
             // The marginal loss counts the extra leakage on every site already under hired managers too:
             // (m+1)·L(m+1) − m·L(m) of one site's output, not just L(m+1).
+            // An Old-fashioned head of family builds only with methods that have proved themselves (ADR-013 "Character traits").
+            int waitYears = Dynasty.StatusQuery.MinMethodAge(data, s, f.Index);
             Fixed nextLoss = nextManaged ? MarginalAgencyLoss(eco, Math2.MaxInt(1, load + 1 - eco.FamilySpanOfControl)) : Fixed.Zero;
             for (int c = 0; c < s.CityCount; c++)
                 for (int t = 0; t < data.BuildingTypes.Count; t++)
@@ -89,7 +91,7 @@ internal static class AiSystem
                     if (!InFocus(spec.Focus, t) || !spec.BuildsIn(c)) continue;
                     if (!FirmActions.CanBuildAt(data, s, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
                     // A new works uses the cheapest method the trade offers now (ADR-012).
-                    var method = Technology.BestNew(data, s, t);
+                    var method = Technology.BestNew(data, s, t, waitYears);
                     if (!Technology.Buildable(data, s, method)) continue;
                     long buildCost = method.BuildCostPerLevel;
                     if (buildCost + buildCost / 4 > free) continue;
@@ -116,15 +118,18 @@ internal static class AiSystem
                 long owned = s.Buildings.Count(x => x.Firm == f.Index && x.City == b.City && x.Type == b.Type);
                 options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), UpgradeId = b.Id, Cost = cost });
             }
-            // Re-equipping a works with a later method of its lineage (ADR-012), judged on the gain at national prices.
+            // Re-equipping a works with a later method of its lineage (ADR-012), judged on the gain at national prices. The
+            // head's character colours the judgement: an Innovator sees more in it, an Old-fashioned head less, and waits
+            // until a method has proved itself for years (ADR-013 addendum "Character traits").
+            Fixed appetite = Dynasty.StatusQuery.AiRetrofitAppetite(data, s, f.Index);
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index).OrderBy(b => b.Id))
             {
-                var opts = Technology.RetrofitOptions(data, s, b);
+                var opts = Technology.RetrofitOptions(data, s, b).Where(x => s.Year(data) - x.FromYear >= waitYears).ToList();
                 if (opts.Count == 0) continue;
                 var m = opts[0];
                 var (gain, cost) = Technology.RetrofitGain(data, s, b, m);
                 if (gain <= 0 || cost <= 0 || cost + cost / 4 > free) continue;
-                long annualPermille = gain * 12 * 1000 / cost;
+                long annualPermille = appetite.MulRound(gain * 12 * 1000 / cost);
                 if (annualPermille < hurdle) continue;
                 options.Add(new Option(b.City, b.Type, b.City, gain, ReturnPermille: annualPermille, UpgradeId: b.Id, Method: m.Index, Retrofit: true, Cost: cost));
             }
@@ -355,7 +360,7 @@ internal static class AiSystem
     internal static long Headroom(GameData data, WorldState s, Firm f, AiFirmSpec spec, AiDifficulty diff)
     {
         if (data.Credit is null || !s.Credit.Enabled) return 0;
-        Fixed target = spec.Leverage * diff.LeverageScale * (Fixed.One - diff.PanicCaution * Stress(data, s));
+        Fixed target = spec.Leverage * diff.LeverageScale * Dynasty.StatusQuery.AiLeverageFactor(data, s, f.Index) * (Fixed.One - diff.PanicCaution * Stress(data, s));
         if (target <= Fixed.Zero) return 0;
         // Debt as a share of assets after borrowing x: (D + x) / (A + x) ≤ t  ⇔  x ≤ (tA − D) / (1 − t).
         long a = Assets(data, s, f), d = Debt(s, f);
@@ -470,12 +475,7 @@ internal static class AiSystem
     }
 
     /// <summary>Agency loss share at <paramref name="managed"/> sites beyond the span; mirrors <see cref="Management.LossShare"/>.</summary>
-    private static Fixed AgencyLossAt(Economy eco, int managed)
-    {
-        if (managed <= 0 || eco.FamilySpanOfControl <= 0) return Fixed.Zero;
-        Fixed loss = eco.AgencyLossPerSpan * Fixed.Ratio(managed, eco.FamilySpanOfControl);
-        return loss > eco.AgencyLossCap ? eco.AgencyLossCap : loss;
-    }
+    private static Fixed AgencyLossAt(Economy eco, int managed) => Management.AgencyLoss(eco, managed);
 
     /// <summary>Output share lost across the firm by taking the managed count from m−1 to m, per site of output:
     /// m·L(m) − (m−1)·L(m−1). Under a rising L this exceeds L(m), because every managed site leaks more.</summary>

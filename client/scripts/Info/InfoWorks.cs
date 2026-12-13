@@ -97,11 +97,13 @@ public partial class Main
             if (alts.Count > 0)
             {
                 col.AddChild(Ui.Label("OTHER METHODS FOR THIS WORKS", 12, UiTheme.InkSoft));
+                // The head of family's character scales re-equipping (Innovator cheaper, Old-fashioned dearer).
+                long retroPm = g.Snap.Families?.FirstOrDefault(f => f.Firm == g.Me)?.RetrofitCostPermille ?? 1000;
                 foreach (var t in alts)
                 {
                     var tm = tech!.Methods.FirstOrDefault(m => m.Id == t.Id);
                     string prod = tm is null ? "" : $"productivity ×{((double)tm.LabourProductivity.ToDecimal()).ToString("0.00", CultureInfo.InvariantCulture)} · ";
-                    string state = !t.Available ? $"from {t.FromYear}" : t.Obsolete ? "obsolete" : t.Improves.Contains(b.Method) ? $"re-equip for {Ui.Money(t.RetrofitCostPerLevel * b.Level)}" : "build new";
+                    string state = !t.Available ? $"from {t.FromYear}" : t.Obsolete ? "obsolete" : t.Improves.Contains(b.Method) ? $"re-equip for {Ui.Money(t.RetrofitCostPerLevel * b.Level * retroPm / 1000)}" : "build new";
                     col.AddChild(Ui.Label($"{t.Name}: {prod}{Ui.Money(t.UnitCostPerBatch)} a batch at national prices · {state}", 14, t.Available ? UiTheme.Ink : UiTheme.InkSoft, true));
                 }
                 if (ms != null) col.AddChild(Ui.Label($"This works' method: {Ui.Money(ms.UnitCostPerBatch)} a batch at national prices. Re-equip from the works card.", 13, UiTheme.InkSoft, true));

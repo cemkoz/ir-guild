@@ -38,8 +38,10 @@ public sealed class GameData
     public Systems.CreditData? Credit { get; internal set; }
     /// <summary>Town wage levels by year and the adaptive phase (data/game/wages.json, ADR-017). Null = base wages throughout.</summary>
     public Systems.WagesData? Wages { get; internal set; }
-    /// <summary>Mineral deposits under pithead plots (ADR-021); null = legacy town-wide resources.</summary>
+    /// <summary>Mineral deposits under pithead plots (ADR-022); null = legacy town-wide resources.</summary>
     public Systems.DepositsData? Deposits { get; internal set; }
+    /// <summary>Entry booms and busts (data/game/booms.json, ADR-021). Null = background capacity follows trends only.</summary>
+    public Systems.BoomsData? Booms { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
 
     public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
@@ -84,6 +86,8 @@ public sealed class GameData
         if (File.Exists(wages)) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(File.ReadAllText(wages), gd);
         string deposits = Path.Combine(dir, "deposits.json");
         if (File.Exists(deposits)) gd.Deposits = IRGuild.Sim.Systems.DepositsData.Parse(File.ReadAllText(deposits), gd);
+        string booms = Path.Combine(dir, "booms.json");
+        if (File.Exists(booms)) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(File.ReadAllText(booms), gd);
         return gd;
     }
 
@@ -112,6 +116,8 @@ public sealed class GameData
             if (wages != null) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(new StreamReader(wages).ReadToEnd(), gd);
         using (var deposits = asm.GetManifestResourceStream("IRGuild.Data.deposits.json"))
             if (deposits != null) gd.Deposits = IRGuild.Sim.Systems.DepositsData.Parse(new StreamReader(deposits).ReadToEnd(), gd);
+        using (var booms = asm.GetManifestResourceStream("IRGuild.Data.booms.json"))
+            if (booms != null) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(new StreamReader(booms).ReadToEnd(), gd);
         return gd;
     }
 
@@ -293,6 +299,7 @@ public sealed class GameData
             ManagerSalaryPerMonthFarthings = economy.ManagerSalaryPerMonthFarthings,
             AgencyLossPerSpan = Fixed.FromDecimal(economy.AgencyLossPerSpan),
             AgencyLossCap = Fixed.FromDecimal(economy.AgencyLossCap),
+            AgencyLossExponent = economy.AgencyLossExponent,
             CreditCollateralShare = Fixed.FromDecimal(economy.CreditCollateralShare),
             CreditInterestAnnual = Fixed.FromDecimal(economy.CreditInterestAnnual),
         };
@@ -560,6 +567,8 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     /// <summary>Output lost at hired-managed establishments per span's worth of them (shirking, pilferage, slow decisions).</summary>
     public Fixed AgencyLossPerSpan { get; init; } = Fixed.Zero;
     public Fixed AgencyLossCap { get; init; } = Fixed.Zero;
+    /// <summary>Convexity of the agency loss in managed load: loss = perSpan × (managed / span)^exponent, capped (1 = linear, ADR-005).</summary>
+    public int AgencyLossExponent { get; init; } = 1;
     /// <summary>Share of plant (half build cost per level) and stock (local value) that bankers lend against (ADR-006).</summary>
     public Fixed CreditCollateralShare { get; init; } = Fixed.Zero;
     /// <summary>Annual interest on overdrafts. Usury Laws capped it at 5% until 1833 (bills) and 1854 (all loans).</summary>

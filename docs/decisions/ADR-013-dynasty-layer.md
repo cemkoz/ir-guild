@@ -75,3 +75,32 @@ Results and the remaining misses are in `docs/research/dynasty-calibration.md`.
 - Honours go by seeded lottery among the qualifying families (`dynasty-honours` side stream keyed by year and honour), no longer to the highest σ.
 - `marriage.widowToAge`.
 - Succession runs again after the marriage market and departures.
+
+### Household drawings and status drivers (2026-12-13, Cem approved)
+
+**Drawings**
+- Each month every family draws `(drawingsBase + drawingsWealthRate × wealth) × (1 + drawingsStatusSlope × σ) / 12` (`DynastySystem.MonthEnd`, called from the month end before the accounts close).
+- A firm family draws only from cash above `drawingsReserve` plus two months of running costs, and at most a sixth of that excess in any month. It retrenches rather than borrows.
+- Jointures are paid only from cash on hand; arrears lapse.
+- All of this lands on `Firm.FamilyThisMonth`, shown as the Family line of the accounts, below operating profit.
+
+**Status flows**
+- `DynastySystem.FlowsOf` returns the status flows by source.
+- A new source, fortune outside land, is capped.
+- `FamilySnapshot.StatusDrivers`, `StatusTrendMilli` and `DrawingsPerYear` feed a status breakdown tooltip in the Family tab.
+
+### Character traits (2026-12-13, list approved by Cem)
+- `Person.Traits` (ulong bit mask over `dynasty.json → traits.list`, ≤ 64 traits), cloned and hashed. Drawn once at birth from a side
+  stream `dynasty-traits` keyed by seed and person id (fixed draws: two per trait plus one), so traits never shift the demography,
+  marriage or spawn streams. Each heritable trait of a parent passes with p = 0.3 (either parent: 1 − 0.7²); then each trait is drawn
+  fresh at prevalence × class boost. Groups exclude each other (novelty, party, purse, health); 1–3 traits per person (a flavour trait
+  if none drawn). Measured: P(trait | a parent has it) 0.37, P(trait | neither) 0.06.
+- Family conduct follows the head (drawings: head × wife, clamped to [0.4, 4]); learning, mortality and fertility follow the person.
+- Effects (data keys): drawings, learn (by industry), mortality, fertility, landRent, retrofitCost (every house), aiRetrofit,
+  aiLeverage, minMethodAge (AI build and re-equip choices), oratory (debate persuasion multiplier, only when the seat spoke),
+  patronage, officeStatus, tradeDecay, magistrateSigma, statusPerYear (new `character` status driver), gambling
+  (annual side stream `dynasty-gambling`: loss or win as a share of cash on hand; never overdraws), leaning (politics hook).
+- StatusQuery hooks: RetrofitCostFactor, AiRetrofitAppetite, AiLeverageFactor, MinMethodAge, Oratory, Leaning, HeadTraits.
+  `Technology.RetrofitCost` now takes WorldState; `Technology.BestNew` takes an optional minimum method age.
+- `traits.forceOnFirmHouses` / `irguild-sim dynasty-report --force-trait id` force traits on every member of a firm house (probe only).
+- Values are placeholder-phase0 design values, not historical frequencies.

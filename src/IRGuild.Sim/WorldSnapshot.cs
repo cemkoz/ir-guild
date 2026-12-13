@@ -21,7 +21,8 @@ public sealed record WorldSnapshot(
     IReadOnlyList<Dynasty.FamilySnapshot>? Families = null,
     IReadOnlyList<TechnologySnapshot>? Technologies = null,
     CreditSnapshot? Credit = null,
-    WagesSnapshot? Wages = null)
+    WagesSnapshot? Wages = null,
+    IReadOnlyList<SectorBoomSnapshot>? Booms = null)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -111,7 +112,7 @@ public sealed record WorldSnapshot(
         }).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
-            TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s));
+            TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s), SectorBoomSnapshot.All(data, s));
     }
 }
 
@@ -126,10 +127,10 @@ public sealed record CitySnapshot(string Id, string Name, long Population, IRead
     IReadOnlyList<PlotSnapshot> Plots, bool Abroad = false, string? Region = null);
 
 /// <summary>A building plot in a city. Building is the id of the works standing on it, if any.</summary>
-/// <param name="Deposit">The mineral deposit under a pithead plot (ADR-021), or null for ordinary ground.</param>
+/// <param name="Deposit">The mineral deposit under a pithead plot (ADR-022), or null for ordinary ground.</param>
 public sealed record PlotSnapshot(string Id, string Kind, long? Building, DepositSnapshot? Deposit = null)
 {
-    /// <summary>Whether a works type may go on this plot: its kind fits and, under ADR-021, only the matching mine on a proven,
+    /// <summary>Whether a works type may go on this plot: its kind fits and, under ADR-022, only the matching mine on a proven,
     /// unexhausted deposit, and nothing else on deposit ground.</summary>
     public bool Suits(Data.GameData data, Data.BuildingType bt)
     {
@@ -215,3 +216,28 @@ public sealed record WagesSnapshot(IReadOnlyList<TownWageSnapshot> Towns, int? A
 }
 
 public sealed record TownWageSnapshot(string City, long LevelPermille, long HistoricalPermille);
+
+/// <summary>
+/// Entry pressure in a town's trade in one good (ADR-021). ExcessReturnPermille: trailing mean of firms' return on operating assets
+/// over the hurdle (bank rate + risk premium). RunMonths: how long it has stayed positive (negative = losses). HazardPermillePerYear:
+/// the chance a boom (positive) or slump (negative) fires within a year, zero until the run is long enough; a rising value is the
+/// rumour of coming competition. CapacityPermille: background capacity relative to trend (1000 = no boom yet).
+/// Listed for every town × good where firms' works make the good or a boom has fired.
+/// </summary>
+public sealed record SectorBoomSnapshot(string City, string Good, long ExcessReturnPermille, int RunMonths, long HazardPermillePerYear,
+    long CapacityPermille, int? LastEventYear, long EntrantOutputPerMonth = 0)
+{
+    internal static IReadOnlyList<SectorBoomSnapshot>? All(GameData data, WorldState s)
+    {
+        if (data.Booms is null || !s.Booms.Enabled) return null;
+        var b = s.Booms;
+        var list = new List<SectorBoomSnapshot>();
+        for (int ix = 0; ix < b.Factor.Length; ix++)
+        {
+            if (b.Run[ix] == 0 && b.Factor[ix] == Fixed.One && b.Excess[ix] == Fixed.Zero && b.Extra[ix] == 0) continue;
+            list.Add(new SectorBoomSnapshot(data.Cities[ix / s.GoodCount].Id, data.Goods[ix % s.GoodCount].Id, b.Excess[ix].MulRound(1000), b.Run[ix],
+                BoomSystem.Hazard(data, s, ix).MulRound(1000), b.Factor[ix].MulRound(1000), b.LastEventYear[ix] >= 0 ? b.LastEventYear[ix] : null, b.Extra[ix]));
+        }
+        return list;
+    }
+}

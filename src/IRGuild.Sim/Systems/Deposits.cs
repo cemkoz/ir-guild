@@ -5,7 +5,7 @@ using IRGuild.Sim.World;
 
 namespace IRGuild.Sim.Systems;
 
-// Mineral deposits (ADR-021). Raw shape of data/game/deposits.json (schema: data/schemas/game/deposits.schema.json).
+// Mineral deposits (ADR-022). Raw shape of data/game/deposits.json (schema: data/schemas/game/deposits.schema.json).
 
 public sealed class DepositsFile
 {
@@ -140,7 +140,7 @@ public sealed class DepositState
 }
 
 /// <summary>
-/// Mineral deposits (ADR-021). Each pithead plot may hold one deposit of one mineral; only the matching mine may be built on it,
+/// Mineral deposits (ADR-022). Each pithead plot may hold one deposit of one mineral; only the matching mine may be built on it,
 /// and nothing else may use a deposit plot (proven or not). A pithead plot without a deposit is ordinary ground. Mines draw the
 /// deposit down; running cost rises as it is worked out, and a worked-out deposit stops the mine.
 /// </summary>

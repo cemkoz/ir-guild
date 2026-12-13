@@ -7,7 +7,7 @@ namespace IRGuild.Sim.Systems;
 /// <summary>Validated firm actions shared by player commands and the AI. Each returns false with a reason on rejection.</summary>
 internal static class FirmActions
 {
-    /// <summary>Whether the town has what the works type needs underground: a proven deposit of its mineral (ADR-021).</summary>
+    /// <summary>Whether the town has what the works type needs underground: a proven deposit of its mineral (ADR-022).</summary>
     public static bool CanBuildAt(GameData data, WorldState s, int city, BuildingType bt) =>
         bt.RequiresResource < 0 || Deposits.TownHas(data, s, city, bt.RequiresResource);
 
@@ -193,7 +193,7 @@ internal static class FirmActions
     public static bool Retrofit(GameData data, WorldState s, Firm f, Building b, int method, out string? error)
     {
         var m = data.Technology.Methods[method];
-        long cost = Tech.Technology.RetrofitCost(data, b, m);
+        long cost = Tech.Technology.RetrofitCost(data, s, b, m);
         error = f.Bankrupt ? "The firm is bankrupt." : Tech.Technology.RetrofitBlocked(data, s, b, m)
             ?? (f.Spendable < cost ? "Not enough cash or credit to re-equip." : null);
         if (error != null) return false;

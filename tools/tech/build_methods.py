@@ -132,8 +132,8 @@ T("steelworks", 0.3, 0.6, "diffusionRate placeholder, to fit the register's Bess
   M("crucible_cast_steel", "Cementation and crucible shop", 1770, "crucible_cast_steel", base=True, kind="rebuild", share=1,
     cal="derived:history:crucible_cast_steel (base: the type's own figures)", notes="Huntsman's process was a trade secret, never patented (register)."),
   M("bessemer_converter", "Bessemer converters", 1858, "bessemer_converter", kind="rebuild", improves=["crucible_cast_steel"],
-    p=20.0, k=0.18, f=0.8, scale=30.0, recipe="make_steel_bessemer", patent=1870, licence=4800,
-    notes="p = 120/6 labour hours (register). Capital 20,000 GBP (register) for ~20 kt/yr (placeholder-judgement) -> k = 1.0/5.6 per t-yr. Licence 1 GBP a ton is placeholder-judgement (Bessemer licensed at a royalty per ton; rate not in the register)."),
+    p=20.0, k=0.45, f=0.8, scale=30.0, recipe="make_steel_bessemer", patent=1870, licence=4800,
+    notes="p = 120/6 labour hours (register). Capital 20,000 GBP (register) for ~8 kt/yr, an early two-converter shop (placeholder-judgement; was 20 kt/yr, which gave 1860s works ~1,800% a year) -> k = 2.5/5.6 per t-yr. Licence 1 GBP a ton is placeholder-judgement (Bessemer licensed at a royalty per ton; rate not in the register)."),
   M("siemens_martin_open_hearth", "Open-hearth furnaces", 1869, "siemens_martin_open_hearth", kind="rebuild", improves=["bessemer_converter"],
     p=16.0, k=0.25, f=0.65, scale=20.0, recipe="make_steel_open_hearth",
     notes="p = 120/7.5 (register). Less pig per ton (scrap) and more coal than Bessemer: see recipe. Its quality edge for ship plate is not modelled."),
@@ -173,6 +173,27 @@ T("motor_works", 0.5, 0.7, "placeholder-judgement", [
     cal="derived:history:internal_combustion_engine (base)", notes="Daimler at Coventry, 1896."),
   M("flow_assembly", "Flow assembly of standard models", 1911, None, kind="rebuild", improves=["coachbuilt_motor_works"], p=3.0, k=0.6, f=0.8, scale=5.0,
     cal="placeholder-phase0", notes="Ford's Model T assembly at Trafford Park (1911); the moving line came in 1914. p is placeholder-judgement."),
+])
+
+T("dye_works", 0.4, 0.5, "placeholder-judgement: no share anchors in the register", [
+  M("aniline_dye_works", "Aniline dye works", 1857, "synthetic_dyes", base=True, kind="rebuild", share=1,
+    cal="derived:history:synthetic_dyes (base)", notes="Perkin's mauveine works at Greenford, 1857."),
+  M("alizarin_azo_dye_works", "Alizarin and azo colours", 1869, None, improves=["aniline_dye_works"], p=2.0, k=1.0, f=0.7, scale=3.0,
+    cal="placeholder-phase0",
+    notes="Synthetic alizarin (Graebe and Liebermann; Perkin, 1869) and azo dyes. Research laboratories mattered more than plant (Murmann 2003): not modelled, see ADR-020."),
+])
+T("magneto_works", 0.5, 0.7, "placeholder-judgement", [
+  M("magneto_shop", "Magneto shop", 1896, None, base=True, kind="rebuild", share=1, cal="placeholder-phase0",
+    notes="Low-tension, then Bosch's high-tension magneto (1902). No British background works: Britain bought from Bosch."),
+])
+T("telephone_exchange", 0.5, 0.6, "placeholder-judgement", [
+  M("manual_exchange", "Manual exchange (magneto bells)", 1879, "telephone", base=True, kind="rebuild", share=1, patent=1890, licence=9600,
+    cal="derived:history:telephone (base); licence placeholder-judgement",
+    notes="First London exchange 1879. Edison and Bell patents ran to about 1890 (the High Court upheld them against the Post Office in 1880)."),
+  M("central_battery_exchange", "Central-battery exchange", 1900, None, improves=["manual_exchange"], p=1.6, k=0.9, f=0.9, scale=2.0,
+    cal="placeholder-phase0", notes="Common battery at the exchange; operators handle more lines."),
+  M("automatic_exchange", "Automatic exchange (Strowger)", 1912, None, kind="rebuild", improves=["central_battery_exchange"], p=4.0, k=1.4, f=0.8, scale=3.0,
+    cal="placeholder-phase0", notes="First British public automatic exchange at Epsom, 1912 (literature recall)."),
 ])
 
 doc = {

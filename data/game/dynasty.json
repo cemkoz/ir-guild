@@ -233,7 +233,7 @@
     "suitorsShown": 5
   },
   "status": {
-    "calibration": "conversion rates placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP \u00a3100/yr land qualification (1744). Honours fitted-v1 to uk_peerage_size_and_creations_1780_1914: first manufacturing peerage 1856 (classFromYear), creations ~13% of the peerage stock per decade rising after 1885; land status capped at a great estate and aiLandShareOfSurplus/tradeDepreciation tuned so business families do not take most honours before 1885",
+    "calibration": "conversion rates placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP \u00a3100/yr land qualification (1744). Household drawings (Cem 2026-12-13): (\u00a3150 + 2% of wealth) x (1 + sigma) a year, giving a 1770 merchant ~\u00a3330, gentry ~\u00a31,000, a peer ~\u00a33,500 (L: Colquhoun 1803 / Lindert-Williamson social tables put middling households at \u00a3150-500 and landed incomes from \u00a31,000); a firm draws only from cash above \u00a3500 + two months running costs; background wealth grows 5% gross so landed wealth is roughly flat net of drawings (placeholder). Fortune adds 0.03 status per \u00a31,000 outside land up to \u00a320,000 (P). Honours fitted-v1 to uk_peerage_size_and_creations_1780_1914: first manufacturing peerage 1856 (classFromYear), creations ~13% of the peerage stock per decade rising after 1885; land status capped at a great estate and aiLandShareOfSurplus/tradeDepreciation tuned so business families do not take most honours before 1885",
     "baseDepreciation": 0.02,
     "tradeDepreciation": 0.04,
     "gentryTradeMultiplier": 1.0,
@@ -302,7 +302,371 @@
     "patronageAnnualFarthings": 384000,
     "aiLandShareOfSurplus": 0.04,
     "aiCashReserveFarthings": 2880000,
-    "backgroundWealthGrowth": 0.03
+    "backgroundWealthGrowth": 0.05,
+    "drawingsBaseFarthings": 144000,
+    "drawingsWealthRate": 0.02,
+    "drawingsStatusSlope": 1.0,
+    "drawingsReserveFarthings": 480000,
+    "wealthStatusPerThousandPounds": 0.03,
+    "wealthStatusCapFarthings": 19200000
+  },
+  "traits": {
+    "calibration": "placeholder-phase0 (design values; list approved by Cem 2026-12-12). Effects small (+-10-30%) except consumption (coordinator spec: frugal x0.6, spendthrift x2, collector x1.5) and gambling. Prevalences are design choices, not historical frequencies; inheritChance 0.3 per parent.",
+    "inheritChance": 0.3,
+    "maxPerPerson": 3,
+    "minPerPerson": 1,
+    "forceOnFirmHouses": [],
+    "list": [
+      {
+        "id": "mechanical",
+        "name": "Mechanical turn",
+        "category": "specialisation",
+        "description": "Happiest in the engine house. Learns spinning, ironmaking and hardware 30% faster.",
+        "prevalence": 0.08,
+        "heritable": true,
+        "classBoost": {
+          "manufacturer": 1.5,
+          "artisan": 1.5
+        },
+        "effects": {
+          "learn": 1.3
+        },
+        "industries": [
+          "textiles",
+          "iron",
+          "metalwares"
+        ]
+      },
+      {
+        "id": "mineralogist",
+        "name": "Mineralogist",
+        "category": "specialisation",
+        "description": "Reads strata like print. Learns mining and ironmaking 30% faster.",
+        "prevalence": 0.05,
+        "heritable": true,
+        "effects": {
+          "learn": 1.3
+        },
+        "industries": [
+          "mining",
+          "iron"
+        ]
+      },
+      {
+        "id": "counting_house",
+        "name": "Counting-house mind",
+        "category": "specialisation",
+        "description": "Double entry in the blood. Learns trade and banking 30% faster.",
+        "prevalence": 0.08,
+        "heritable": true,
+        "classBoost": {
+          "merchant": 1.5,
+          "professions": 1.3
+        },
+        "effects": {
+          "learn": 1.3
+        },
+        "industries": [
+          "trade",
+          "banking"
+        ]
+      },
+      {
+        "id": "improving_landlord",
+        "name": "Improving landlord",
+        "category": "specialisation",
+        "description": "Drains, enclosures, turnips. Estate rents 20% higher; learns agriculture 30% faster.",
+        "prevalence": 0.06,
+        "classBoost": {
+          "gentry": 2,
+          "peer": 2
+        },
+        "effects": {
+          "landRent": 1.2,
+          "learn": 1.3
+        },
+        "industries": [
+          "agriculture"
+        ]
+      },
+      {
+        "id": "innovator",
+        "name": "Innovator",
+        "category": "specialisation",
+        "description": "Always first to the new machine. Re-equipping costs 15% less; learns a little faster; as head of an AI house, re-equips eagerly.",
+        "prevalence": 0.05,
+        "heritable": true,
+        "group": "novelty",
+        "effects": {
+          "retrofitCost": 0.85,
+          "learn": 1.1,
+          "aiRetrofit": 1.6
+        }
+      },
+      {
+        "id": "old_fashioned",
+        "name": "Old-fashioned",
+        "category": "specialisation",
+        "description": "What served his father serves him. Re-equipping costs 25% more; as head of an AI house, waits 25 years before trusting a new method.",
+        "prevalence": 0.07,
+        "heritable": true,
+        "group": "novelty",
+        "effects": {
+          "retrofitCost": 1.25,
+          "aiRetrofit": 0.4,
+          "minMethodAge": 25
+        }
+      },
+      {
+        "id": "orator",
+        "name": "Orator",
+        "category": "politics",
+        "description": "Holds a room. Speeches in Parliament carry 25% further.",
+        "prevalence": 0.05,
+        "effects": {
+          "oratory": 1.25
+        }
+      },
+      {
+        "id": "well_connected",
+        "name": "Well-connected",
+        "category": "politics",
+        "description": "Knows everyone worth knowing. Patronage 30% richer; the bench takes him a little lower down society.",
+        "prevalence": 0.06,
+        "classBoost": {
+          "gentry": 1.5,
+          "peer": 2
+        },
+        "effects": {
+          "patronage": 1.3,
+          "magistrateSigma": -0.05
+        }
+      },
+      {
+        "id": "radical",
+        "name": "Radical",
+        "category": "politics",
+        "description": "Reform, retrenchment, the rights of man. Office brings him 20% less standing.",
+        "prevalence": 0.04,
+        "group": "party",
+        "classBoost": {
+          "manufacturer": 1.5,
+          "merchant": 1.5,
+          "artisan": 2
+        },
+        "effects": {
+          "officeStatus": 0.8,
+          "leaning": -1
+        }
+      },
+      {
+        "id": "ultra_tory",
+        "name": "Ultra Tory",
+        "category": "politics",
+        "description": "Church and King. Office brings him 10% more standing.",
+        "prevalence": 0.05,
+        "group": "party",
+        "classBoost": {
+          "gentry": 2,
+          "peer": 2
+        },
+        "effects": {
+          "officeStatus": 1.1,
+          "leaning": 1
+        }
+      },
+      {
+        "id": "serious",
+        "name": "Serious-minded",
+        "category": "politics",
+        "description": "Evangelical or Quaker earnestness: plain living, good works. Trade costs the family 15% less standing; household spends 10% less.",
+        "prevalence": 0.06,
+        "heritable": true,
+        "effects": {
+          "tradeDecay": 0.85,
+          "drawings": 0.9
+        }
+      },
+      {
+        "id": "magistrate_temper",
+        "name": "Magistrate's temper",
+        "category": "politics",
+        "description": "Born to the bench. Reaches it a little lower down society; office brings 20% more standing.",
+        "prevalence": 0.05,
+        "classBoost": {
+          "gentry": 2
+        },
+        "effects": {
+          "officeStatus": 1.2,
+          "magistrateSigma": -0.05
+        }
+      },
+      {
+        "id": "frugal",
+        "name": "Frugal",
+        "category": "consumption",
+        "description": "Counts the candles. Household spends 40% less.",
+        "prevalence": 0.08,
+        "heritable": true,
+        "group": "purse",
+        "classBoost": {
+          "merchant": 1.3,
+          "manufacturer": 1.3
+        },
+        "effects": {
+          "drawings": 0.6
+        }
+      },
+      {
+        "id": "spendthrift",
+        "name": "Spendthrift",
+        "category": "consumption",
+        "description": "Never saw a bill he would not sign. Household spends twice as much.",
+        "prevalence": 0.06,
+        "group": "purse",
+        "classBoost": {
+          "peer": 1.5,
+          "gentry": 1.3
+        },
+        "effects": {
+          "drawings": 2
+        }
+      },
+      {
+        "id": "collector",
+        "name": "Collector",
+        "category": "consumption",
+        "description": "Old masters, marbles, rare books. Household spends 50% more; the collection adds a little standing each year.",
+        "prevalence": 0.04,
+        "classBoost": {
+          "peer": 2,
+          "gentry": 1.5
+        },
+        "effects": {
+          "drawings": 1.5,
+          "statusPerYear": 0.15
+        }
+      },
+      {
+        "id": "gambler",
+        "name": "Gambler",
+        "category": "consumption",
+        "description": "Newmarket and the hazard table. Household spends 30% more; each year a 12% chance of losing about 30% of the cash in hand and an 8% chance of winning about 35%; as head of an AI house, borrows 50% more.",
+        "prevalence": 0.04,
+        "heritable": true,
+        "classBoost": {
+          "peer": 2,
+          "gentry": 1.5
+        },
+        "effects": {
+          "drawings": 1.3,
+          "gambleLossChance": 0.12,
+          "gambleLossShare": 0.3,
+          "gambleWinChance": 0.08,
+          "gambleWinShare": 0.35,
+          "aiLeverage": 1.5
+        }
+      },
+      {
+        "id": "robust",
+        "name": "Robust",
+        "category": "health",
+        "description": "Rarely ill. Mortality 25% lower.",
+        "prevalence": 0.1,
+        "heritable": true,
+        "group": "health",
+        "effects": {
+          "mortality": 0.75
+        }
+      },
+      {
+        "id": "sickly",
+        "name": "Sickly",
+        "category": "health",
+        "description": "A weak chest. Mortality 50% higher.",
+        "prevalence": 0.07,
+        "heritable": true,
+        "group": "health",
+        "effects": {
+          "mortality": 1.5
+        }
+      },
+      {
+        "id": "fecund",
+        "name": "Fecund",
+        "category": "health",
+        "description": "Comes of a large family. Births 30% more likely (for a wife).",
+        "prevalence": 0.08,
+        "heritable": true,
+        "effects": {
+          "fertility": 1.3
+        }
+      },
+      {
+        "id": "astronomer",
+        "name": "Amateur astronomer",
+        "category": "flavour",
+        "description": "Has a telescope on the roof and a paper before the Royal Society.",
+        "prevalence": 0.05
+      },
+      {
+        "id": "hunting_man",
+        "name": "Hunting man",
+        "category": "flavour",
+        "description": "Rides to hounds three days a week in the season.",
+        "prevalence": 0.05,
+        "classBoost": {
+          "gentry": 3,
+          "peer": 3
+        }
+      },
+      {
+        "id": "letters",
+        "name": "Writes to the newspapers",
+        "category": "flavour",
+        "description": "Signs himself 'A Ratepayer'.",
+        "prevalence": 0.05
+      },
+      {
+        "id": "bees",
+        "name": "Keeps bees",
+        "category": "flavour",
+        "description": "Twelve skeps behind the kitchen garden.",
+        "prevalence": 0.05
+      },
+      {
+        "id": "hymns",
+        "name": "Hymn-singer",
+        "category": "flavour",
+        "description": "Leads the chapel choir, loudly.",
+        "prevalence": 0.05
+      },
+      {
+        "id": "dandy",
+        "name": "Dandy",
+        "category": "flavour",
+        "description": "Cravats from Bond Street, boots from Hoby.",
+        "prevalence": 0.05,
+        "classBoost": {
+          "peer": 2,
+          "gentry": 1.5
+        }
+      },
+      {
+        "id": "poor_speller",
+        "name": "Poor speller",
+        "category": "flavour",
+        "description": "Spells as he speaks, which is with a strong accent.",
+        "prevalence": 0.05
+      },
+      {
+        "id": "chess",
+        "name": "Chess player",
+        "category": "flavour",
+        "description": "Plays by post with a curate in Bath.",
+        "prevalence": 0.05
+      }
+    ]
   },
   "names": {
     "male": [
@@ -689,161 +1053,6 @@
           "knowHow": {
             "trade": 0.7,
             "textiles": 0.3
-          }
-        },
-        {
-          "role": "spouse",
-          "sex": "f",
-          "age": 35
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 15
-        },
-        {
-          "role": "child",
-          "sex": "f",
-          "age": 13
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 8
-        }
-      ]
-    },
-    {
-      "id": "ai_ashworth",
-      "surname": "Ashworth",
-      "class": "gentry",
-      "denomination": "anglican",
-      "status": 20,
-      "landFarthings": 3840000,
-      "landHeldYears": 60,
-      "countryHouse": true,
-      "landShareOfSurplus": 0.5,
-      "members": [
-        {
-          "role": "head",
-          "sex": "m",
-          "age": 46,
-          "knowHow": {
-            "agriculture": 0.7,
-            "mining": 0.4
-          }
-        },
-        {
-          "role": "spouse",
-          "sex": "f",
-          "age": 35
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 15
-        },
-        {
-          "role": "child",
-          "sex": "f",
-          "age": 13
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 8
-        }
-      ]
-    },
-    {
-      "id": "ai_pemberton",
-      "surname": "Pemberton",
-      "class": "merchant",
-      "denomination": "anglican",
-      "status": 8,
-      "members": [
-        {
-          "role": "head",
-          "sex": "m",
-          "age": 42,
-          "knowHow": {
-            "trade": 0.8
-          }
-        },
-        {
-          "role": "spouse",
-          "sex": "f",
-          "age": 35
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 15
-        },
-        {
-          "role": "child",
-          "sex": "f",
-          "age": 13
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 8
-        }
-      ]
-    },
-    {
-      "id": "ai_garside",
-      "surname": "Garside",
-      "class": "manufacturer",
-      "denomination": "methodist",
-      "status": 2,
-      "members": [
-        {
-          "role": "head",
-          "sex": "m",
-          "age": 36,
-          "knowHow": {
-            "textiles": 0.6
-          }
-        },
-        {
-          "role": "spouse",
-          "sex": "f",
-          "age": 35
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 15
-        },
-        {
-          "role": "child",
-          "sex": "f",
-          "age": 13
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 8
-        }
-      ]
-    },
-    {
-      "id": "ai_ellerby",
-      "surname": "Ellerby",
-      "class": "merchant",
-      "denomination": "quaker",
-      "status": 5,
-      "members": [
-        {
-          "role": "head",
-          "sex": "m",
-          "age": 44,
-          "knowHow": {
-            "trade": 0.4,
-            "metalwares": 0.2,
-            "textiles": 0.2
           }
         },
         {
