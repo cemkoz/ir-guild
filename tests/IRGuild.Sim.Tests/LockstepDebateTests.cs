@@ -116,43 +116,30 @@ public class LockstepDebateTests
     }
 
     [Fact]
-    public void Free_text_speeches_reach_everyone_and_go_in_unlabelled_without_a_classifier()
+    public void Free_text_speeches_reach_everyone_and_the_hosts_clerk_labels_them()
     {
         var (host, gs) = DebateMatch();
         try
         {
-            Assert.False(host.CanClassifySpeech);
-            Assert.All(gs, g => Assert.False(g.CanClassifySpeech));
+            Assert.True(host.CanClassifySpeech);
+            Until(() => gs.All(g => g.CanClassifySpeech), () => { host.Poll(); foreach (var g in gs) g.Poll(); });
             ToSpeeches(host, gs);
 
             var heard = new List<string>();
             gs[1].SpeechHeard += (n, t) => heard.Add(n + ": " + t);
-            const string text = "Bread in Manchester is dearer than in living memory.";
+            const string text = "Gentlemen of the counties: the bread of the poor is a third dearer, and hunger breeds riot.";
             gs[0].Speak(text);
             Until(() => host.Sim!.CommandLog.OfType<DebateSpeechCommand>().Any(c => c.Firm == "Ada"), () => host.Poll());
             var cmd = host.Sim!.CommandLog.OfType<DebateSpeechCommand>().Single(c => c.Firm == "Ada");
             Assert.Equal(LockstepPeer.SpeechHash(text), cmd.SpeechHash);
-            Assert.Empty(cmd.Labels.Frames);
+            Assert.Equal(new[] { "landed" }, cmd.Labels.Addressees);
+            Assert.Contains("bread_price", cmd.Labels.Frames);
+            Assert.Equal(1330, cmd.Labels.Claims.Single(c => c.Kind == "bread").Value);
             Sync(host, gs);
             Until(() => heard.Count > 0, () => gs[1].Poll());
             Assert.Equal("Ada: " + text, heard[0]);
             foreach (var g in gs) Assert.Equal(host.Sim.StateHash(), g.Sim!.StateHash());
         }
         finally { LockstepPeer.TestSetup = null; host.Dispose(); foreach (var g in gs) g.Dispose(); }
-    }
-
-    [Fact]
-    public void Relay_labels_parse_into_speech_labels()
-    {
-        var n = System.Text.Json.Nodes.JsonNode.Parse("""
-            {"addressees":["radicals",3],"frames":["bread_price"],"flags":[],
-             "claims":[{"kind":"price","city":"manchester","good":"grain","value":1200},{"kind":"bread","value":1300},
-                       {"kind":"threat","value":600},{"kind":"population","value":9}]}
-            """);
-        var l = LockstepHost.ParseLabels(n);
-        Assert.Equal(new[] { "radicals" }, l.Addressees);
-        Assert.Equal(3, l.Claims.Length);
-        Assert.Equal(new Claim("price", "manchester", "grain", null, 1200), l.Claims[0]);
-        Assert.Same(SpeechLabels.Empty, LockstepHost.ParseLabels(null));
     }
 }

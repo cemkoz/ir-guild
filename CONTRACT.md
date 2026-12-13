@@ -90,6 +90,7 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   open `Debate` (pledges sealed until the pledge phase ends), `LastDivision` (probability with historical / resources / persuasion logits),
   available frames. Plots may include `"<kind>-x<n>"` extra plots from private Acts.
 
+- Free-text speeches (ADR-011 addendum: the clerk): `SpeechClerk.Label(sim, act, text, menu?)` → `SpeechLabels` for `DebateSpeechCommand`; deterministic, no network. `LockstepPeer.CanClassifySpeech` is always true.
 - Parties (ADR-011 addendum): `PoliticsSnapshot.Parties` / `Blocs` / `PartyCohesionPermille`; `ActSnapshot.PartyLine` (null on a free vote) and `Leans` (lean of every interest × party bloc, permille).
 
 ## ADR-013 (dynasty layer, 2026-12-13)

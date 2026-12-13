@@ -47,8 +47,8 @@ public abstract class LockstepPeer : IDisposable
     /// <summary>A player's free-text debate speech (name, text), shown to everyone as it is made.</summary>
     public event Action<string, string>? SpeechHeard;
 
-    /// <summary>The host can turn free-text speeches into labels (online room with a classifier). Otherwise use the menus.</summary>
-    public bool CanClassifySpeech { get; protected set; }
+    /// <summary>Free-text speeches are on: the host's clerk (<see cref="SpeechClerk"/>) labels them, no network service needed.</summary>
+    public bool CanClassifySpeech { get; protected set; } = true;
 
     /// <summary>Make a free-text speech in the open debate's speech phase. The host labels it (or falls back to no labels)
     /// and submits the <see cref="DebateSpeechCommand"/> for this player's firm. Longer text is cut to <see cref="MaxSpeechChars"/>.</summary>
@@ -133,7 +133,7 @@ public sealed class LockstepHost : LockstepPeer
     {
         Seats = new[] { new LobbySeat(0, name, FirmIdFor(data, name, Array.Empty<string>())) };
         MySeat = 0;
-        if (!string.IsNullOrWhiteSpace(relayUrl)) { _relay = new RelayHostLink(relayUrl, c => _incoming.Enqueue(c)); CanClassifySpeech = _relay.CanClassify; }
+        if (!string.IsNullOrWhiteSpace(relayUrl)) { _relay = new RelayHostLink(relayUrl, c => _incoming.Enqueue(c)); }
         if (port is null) return;
         try
         {
@@ -257,7 +257,6 @@ public sealed class LockstepHost : LockstepPeer
         }
         foreach (var cmd in _local) Route(cmd);
         _local.Clear();
-        DrainSpeeches();
         RunDebate();
         // Drop the departed.
         for (int i = _guests.Count - 1; i >= 0; i--)
@@ -361,83 +360,20 @@ public sealed class LockstepHost : LockstepPeer
     /// <summary>Seats with a player connected right now (the host's always).</summary>
     public int ConnectedSeats => 1 + _guests.Count(g => g.seat.Seat > 0 && !g.conn.Closed);
 
-    // ── Free-text speeches (ADR-010/011 amendment) ──
-    /// <summary>How long a speech waits for the relay's classifier before it goes in with no labels.</summary>
-    public int ClassifyTimeoutMs { get; set; } = 25000;
-    private readonly Dictionary<int, PendingSpeech> _speeches = new();
-    private sealed record PendingSpeech(string Firm, string Act, string Text, System.Diagnostics.Stopwatch Clock);
-
+    // ── Free-text speeches (ADR-011 addendum: the clerk) ──
     public override void Speak(string text) { if (MyFirm != null) HearSpeech(MyFirm, MyName, text); }
 
+    /// <summary>The host hears a speech, shows it to everyone, and its clerk labels it into the command it stamps.</summary>
     private void HearSpeech(string firm, string name, string text)
     {
         text = text.Trim();
         if (text.Length > MaxSpeechChars) text = text[..MaxSpeechChars];
-        var snap = Sim?.Snapshot();
-        var d = snap?.Politics?.Debate;
-        if (snap is null || d is null || !d.Phase.Equals("speech", StringComparison.OrdinalIgnoreCase) || text.Length == 0) return;
-        if (_speeches.Values.Any(p => p.Firm == firm)) return; // one speech in flight per seat
+        var d = Sim?.Snapshot().Politics?.Debate;
+        if (Sim is null || d is null || !d.Phase.Equals("speech", StringComparison.OrdinalIgnoreCase) || text.Length == 0) return;
+        if (d.Seats.Any(x => x.Firm == firm && x.Spoke)) return; // one speech per seat
         Broadcast(new NetMessage { T = "said", Name = name, Text = text });
         RaiseSpeech(name, text);
-        if (!CanClassifySpeech) { Route(new DebateSpeechCommand(Sim!.Tick, firm, d.Act, SpeechHash(text), SpeechLabels.Empty)); return; }
-        var p = Data.Politics;
-        var req = new System.Text.Json.Nodes.JsonObject
-        {
-            ["text"] = text,
-            ["year"] = snap.Year,
-            ["act"] = new System.Text.Json.Nodes.JsonObject { ["id"] = d.Act, ["name"] = p.Acts.FirstOrDefault(a => a.Id == d.Act)?.Name ?? d.Act },
-            ["addressees"] = Named(p.Factions.Select(f => (f.Id, f.Name))),
-            ["frames"] = Named(p.Frames.Where(f => f.FromYear <= snap.Year).Select(f => (f.Id, f.Name))),
-            ["acts"] = Named(p.Acts.Select(a => (a.Id, a.Name))),
-            ["cities"] = new System.Text.Json.Nodes.JsonArray(Data.Cities.Select(c => (System.Text.Json.Nodes.JsonNode)c.Id).ToArray()),
-            ["goods"] = new System.Text.Json.Nodes.JsonArray(Data.Goods.Select(g => (System.Text.Json.Nodes.JsonNode)g.Id).ToArray()),
-        };
-        int rid = _relay!.Classify(req);
-        _speeches[rid] = new PendingSpeech(firm, d.Act, text, System.Diagnostics.Stopwatch.StartNew());
-    }
-
-    private static System.Text.Json.Nodes.JsonArray Named(IEnumerable<(string Id, string Name)> xs) =>
-        new(xs.Select(x => (System.Text.Json.Nodes.JsonNode)new System.Text.Json.Nodes.JsonObject { ["id"] = x.Id, ["name"] = x.Name }).ToArray());
-
-    private void DrainSpeeches()
-    {
-        if (_relay is null) return;
-        while (_relay.Classified.TryDequeue(out var r))
-        {
-            if (!_speeches.Remove(r.Rid, out var sp)) continue;
-            if (r.Error != null) RaiseNotice($"Speech labels unavailable ({r.Error}); the speech stands without them.");
-            SubmitSpeech(sp, ParseLabels(r.Labels));
-        }
-        foreach (var (rid, sp) in _speeches.Where(kv => kv.Value.Clock.ElapsedMilliseconds >= ClassifyTimeoutMs).ToList())
-        {
-            _speeches.Remove(rid);
-            RaiseNotice("The speech classifier did not answer in time; the speech stands without labels.");
-            SubmitSpeech(sp, SpeechLabels.Empty);
-        }
-    }
-
-    private void SubmitSpeech(PendingSpeech sp, SpeechLabels labels)
-    {
-        if (Sim is null) return;
-        Route(new DebateSpeechCommand(Sim.Tick, sp.Firm, sp.Act, SpeechHash(sp.Text), labels));
-    }
-
-    /// <summary>The relay's JSON labels → <see cref="SpeechLabels"/>. The sim ignores unknown ids; this only fixes the shape.</summary>
-    internal static SpeechLabels ParseLabels(System.Text.Json.Nodes.JsonNode? n)
-    {
-        if (n is null) return SpeechLabels.Empty;
-        static string[] Strs(System.Text.Json.Nodes.JsonNode? a) =>
-            a is System.Text.Json.Nodes.JsonArray arr ? arr.Select(x => x?.GetValueKind() == System.Text.Json.JsonValueKind.String ? (string?)x : null).OfType<string>().ToArray() : Array.Empty<string>();
-        var claims = new List<Claim>();
-        if (n["claims"] is System.Text.Json.Nodes.JsonArray cs)
-            foreach (var c in cs)
-            {
-                if (c is not System.Text.Json.Nodes.JsonObject o || claims.Count >= 3) continue;
-                string? S(string k) => o[k]?.GetValueKind() == System.Text.Json.JsonValueKind.String ? (string?)o[k] : null;
-                long v = o["value"]?.GetValueKind() == System.Text.Json.JsonValueKind.Number && o["value"]!.AsValue().TryGetValue<long>(out var l) ? l : 0;
-                if (S("kind") is { } kind) claims.Add(new Claim(kind, S("city"), S("good"), S("act"), v));
-            }
-        return new SpeechLabels(Strs(n["addressees"]), Strs(n["frames"]), claims.ToArray(), Strs(n["flags"]));
+        Route(new DebateSpeechCommand(Sim.Tick, firm, d.Act, SpeechHash(text), SpeechClerk.Label(Sim, d.Act, text)));
     }
 
     // ── Great Debates (ADR-011) ──
