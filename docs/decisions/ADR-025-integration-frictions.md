@@ -16,7 +16,7 @@ All are data-gated. With the new keys at their defaults the state hash is unchan
 1. **Depth-scaled spread.** `Markets.Spread(d,s,c,g) = min(bidAskSpreadMax, bidAskSpread · (refStock_g / target_{c,g})^spreadDepthExponent)`,
    where refStock_g is the largest home-market target stock for g. Wedge = Spread/2 + marketFeeShare, per market. Own inventory
    feeding own works pays no wedge, so the integration premium is endogenous and largest where markets are thin.
-   Values: s₀ 0.03 (was a flat 0.06), exponent 0.5, cap 0.20. A London-depth market therefore pays 3%, and a Newcastle ore market 15–20%.
+   Values: s₀ 0.03 (was a flat 0.06), exponent 0.35, cap 0.12 (0.5 and 0.20 at first, which bankrupted the AI trading house; see LOG.md). A London-depth market pays 3%, and the thinnest markets pay 8–12%.
 2. **Hysteresis** (`runHysteresis`, PR 151): an auto-selling works stops below −h·(batch output value) and restarts only above +h.
    **Restart cost** (`restartCostMonthsOfWages` = 1.0): each Unprofitable → running transition pays a month's wages per level,
    booked as Wages.
