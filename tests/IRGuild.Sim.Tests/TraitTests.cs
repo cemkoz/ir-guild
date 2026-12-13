@@ -138,7 +138,7 @@ public class TraitTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void Old_fashioned_ai_heads_reequip_only_with_methods_a_generation_old()
+    public void Old_fashioned_ai_heads_build_and_reequip_only_with_methods_a_generation_old()
     {
         var sim = Forced("old_fashioned");
         var dd = sim.Data.Dynasty!;
@@ -158,6 +158,13 @@ public class TraitTests(ITestOutputHelper output)
                     if (head != null && head.Has(of))
                         Assert.True(year - sim.Data.Technology.Methods[b.Method].FromYear >= 24,
                             $"{b.Id} re-equipped in {year} with a method from {sim.Data.Technology.Methods[b.Method].FromYear}");
+                }
+                else if (!methodOf.ContainsKey(b.Id) && y > 0 && b.Method != sim.Data.Technology.BaseOf[b.Type])
+                {
+                    var head = Traits.HeadOf(sim.State.Dynasty, sim.State.Dynasty.OfFirm(b.Firm)!);
+                    if (head != null && head.Has(of))
+                        Assert.True(year - sim.Data.Technology.Methods[b.Method].FromYear >= 24,
+                            $"{b.Id} built in {year} with a method from {sim.Data.Technology.Methods[b.Method].FromYear}");
                 }
                 methodOf[b.Id] = b.Method;
             }

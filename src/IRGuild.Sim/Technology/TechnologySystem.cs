@@ -76,8 +76,11 @@ public static class Technology
         return c;
     }
 
-    /// <summary>The cheapest method a firm can build now for this type (lowest unit cost at national prices; later wins ties).</summary>
-    public static Method BestNew(GameData data, WorldState s, int type)
+    /// <summary>
+    /// The cheapest method a firm can build now for this type (lowest unit cost at national prices; later wins ties). With
+    /// <paramref name="minAgeYears"/> &gt; 0, only methods at least that old are considered (an Old-fashioned head of family).
+    /// </summary>
+    public static Method BestNew(GameData data, WorldState s, int type, int minAgeYears = 0)
     {
         var tech = data.Technology;
         // Fall back to the base (a type whose base is not yet available is refused by Build); otherwise the cheapest buildable.
@@ -87,6 +90,7 @@ public static class Technology
         {
             var m = tech.Methods[k];
             if (!Buildable(data, s, m) || k == best.Index) continue;
+            if (minAgeYears > 0 && s.Year(data) - m.FromYear < minAgeYears) continue;
             Fixed c = UnitCost(data, s, m);
             if (c <= bestCost) { best = m; bestCost = c; }
         }

@@ -81,6 +81,8 @@ internal static class AiSystem
             bool nextManaged = eco.FamilySpanOfControl > 0 && sites >= eco.FamilySpanOfControl;
             // The marginal loss counts the extra leakage on every site already under hired managers too:
             // (m+1)·L(m+1) − m·L(m) of one site's output, not just L(m+1).
+            // An Old-fashioned head of family builds only with methods that have proved themselves (ADR-013 "Character traits").
+            int waitYears = Dynasty.StatusQuery.MinMethodAge(data, s, f.Index);
             Fixed nextLoss = nextManaged ? MarginalAgencyLoss(eco, Math2.MaxInt(1, load + 1 - eco.FamilySpanOfControl)) : Fixed.Zero;
             for (int c = 0; c < s.CityCount; c++)
                 for (int t = 0; t < data.BuildingTypes.Count; t++)
@@ -89,7 +91,7 @@ internal static class AiSystem
                     if (!InFocus(spec.Focus, t) || !spec.BuildsIn(c)) continue;
                     if (!FirmActions.CanBuildAt(data, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
                     // A new works uses the cheapest method the trade offers now (ADR-012).
-                    var method = Technology.BestNew(data, s, t);
+                    var method = Technology.BestNew(data, s, t, waitYears);
                     if (!Technology.Buildable(data, s, method)) continue;
                     long buildCost = method.BuildCostPerLevel;
                     if (buildCost + buildCost / 4 > free) continue;
@@ -120,7 +122,6 @@ internal static class AiSystem
             // head's character colours the judgement: an Innovator sees more in it, an Old-fashioned head less, and waits
             // until a method has proved itself for years (ADR-013 addendum "Character traits").
             Fixed appetite = Dynasty.StatusQuery.AiRetrofitAppetite(data, s, f.Index);
-            int waitYears = Dynasty.StatusQuery.MinMethodAge(data, s, f.Index);
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index).OrderBy(b => b.Id))
             {
                 var opts = Technology.RetrofitOptions(data, s, b).Where(x => s.Year(data) - x.FromYear >= waitYears).ToList();

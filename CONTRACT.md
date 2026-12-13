@@ -104,6 +104,10 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   portions in). Not part of `LastMonthProfit`. Land and house purchases count under `Investment`.
   Household drawings are on the same line. `FamilySnapshot.StatusDrivers` (source and milli-points a year), `StatusTrendMilli`,
   `DrawingsPerYear`.
+- Character traits (ADR-013 addendum): `PersonSnapshot.Traits` and `SuitorSnapshot.Traits` (trait ids; names and descriptions in
+  `dynasty.json → traits.list`), `FamilySnapshot.GamblingLastYear` (farthings, won > 0), `RetrofitCostPermille` (the head's
+  re-equipping cost factor). StatusQuery: `RetrofitCostFactor`, `AiRetrofitAppetite`, `AiLeverageFactor`, `MinMethodAge`, `Oratory`,
+  `Leaning`, `HeadTraits`.
 ## ADR-012 (technology vintages, 2026-12-13)
 - Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
 - `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,

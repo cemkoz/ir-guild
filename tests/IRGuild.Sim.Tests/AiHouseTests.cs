@@ -128,9 +128,7 @@ public class AiHouseTests
         var houses = sim.Snapshot().Firms.Where(f => f.IsAi).ToList();
         Assert.True(houses.Count(f => !f.Bankrupt) >= 6, $"only {houses.Count(f => !f.Bankrupt)} of 8 houses survived");
         long total = houses.Where(f => !f.Bankrupt).Sum(f => Math.Max(0, f.NetWorth));
-        // Seed 42 sits near the line: Ashworth held 47% before character traits and 52% after (path variance, not a trait
-        // effect: its head has only a flavour trait). The guard is against one house taking nearly everything.
-        Assert.All(houses, f => Assert.True(f.NetWorth * 5 < total * 3, $"{f.Id} holds over 60% of the houses' wealth"));
+        Assert.All(houses, f => Assert.True(f.NetWorth * 2 < total, $"{f.Id} holds over half the houses' wealth"));
     }
 
     [Fact]

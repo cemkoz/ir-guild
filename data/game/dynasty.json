@@ -407,14 +407,14 @@
         "id": "old_fashioned",
         "name": "Old-fashioned",
         "category": "specialisation",
-        "description": "What served his father serves him. Re-equipping costs 25% more; as head of an AI house, waits 25 years before trusting a new method.",
+        "description": "What served his father serves him. Re-equipping costs 25% more; as head of an AI house, waits 15 years before trusting a new method.",
         "prevalence": 0.07,
         "heritable": true,
         "group": "novelty",
         "effects": {
           "retrofitCost": 1.25,
           "aiRetrofit": 0.4,
-          "minMethodAge": 25
+          "minMethodAge": 15
         }
       },
       {

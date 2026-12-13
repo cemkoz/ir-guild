@@ -141,3 +141,24 @@ Comparison runs: 16 seeds with drawings against 12 seeds without, 1770–1914.
 - Idle player seat: 0.08–0.17 bankrupt by 1870–1910 without; never with. Its cash settles near the £500 reserve.
 
 **Calibration moments.** All 17 stay in band. The business share of peerages after 1885 is 0.50, against a target of 0.35. That is 2 peerages a run, so the sampling noise is large.
+
+## Character traits (2026-12-13)
+All 17 moments stay in band with traits on (16 seeds, 1770–1914). Peerages to business after 1886: 0.31 (target 0.35).
+Inheritance measured: P(trait | a parent has it) 0.37, P(trait | neither) 0.06. Robust people die at 24 on average, sickly ones at 16 (seed 5, all births).
+
+Risky-trait probes: `irguild-sim dynasty-report --seeds 16 --years 144 --brief --force-trait <id>`. The trait is put on every member of
+every firm house; 4 AI houses × 16 seeds = 64 houses. The baseline has traits drawn at random.
+
+| 1910 (1870)     | bankrupt    | mean net worth £ | median £          | CV          | top house share | method vintage |
+|-----------------|-------------|------------------|-------------------|-------------|-----------------|----------------|
+| baseline        | 0.13 (0.13) | 2.31M (519k)     | 1.85M (317k)      | 1.00 (1.03) | 0.59            | 1867 (1837)    |
+| Gambler         | 0.23 (0.23) | 2.07M (435k)     | 0.81M (127k)      | 1.21 (1.21) | 0.72            | 1867 (1827)    |
+| Innovator       | 0.16 (0.16) | 2.71M (490k)     | 1.83M (239k)      | 1.04 (1.04) | 0.59            | 1867 (1830)    |
+| Old-fashioned   | 0.13 (0.13) | 2.04M (373k)     | 1.46M (276k)      | 0.91 (0.84) | 0.54            | 1857 (1806)    |
+
+- **Gambler**: the failures come early. Bankruptcies reach 0.16 by 1810 (baseline 0.06) and the 1830 median house is worth £800 (baseline £35k).
+  Dispersion and concentration rise. Risky, but not a death sentence.
+- **Innovator**: higher mean (+17% in 1910) and more early failures (0.11 by 1810 against 0.06). Its vintage is no newer, because AI
+  re-equipping is rare. It is weak as an AI temperament; for the player it means 15% cheaper re-equipping and 10% faster learning.
+- **Old-fashioned**: decline without bankruptcy. Its works run methods 30 years behind by 1870, net worth is 28% lower in 1870 and
+  12% lower in 1910, and bankruptcies stay at the baseline.
