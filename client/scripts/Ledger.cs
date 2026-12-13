@@ -1,3 +1,4 @@
+using IRGuild.Client.Widgets;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -51,7 +52,7 @@ public partial class Main
         var head = Ui.Row();
         var titles = Ui.Column(0);
         titles.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        titles.AddChild(Ui.Label("Ledger", 34, UiTheme.Ink));
+        titles.AddChild(EraTitle("Ledger", 34));
         titles.AddChild(Ui.Label($"{p.Name}, {g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}", 15, UiTheme.InkSoft));
         head.AddChild(titles);
         var back = Ui.Button("← Back to map", CloseLedger, "Esc");
@@ -365,12 +366,14 @@ public partial class Main
         return c;
     }
 
-    private static (PanelContainer page, VBoxContainer body) LedgerPage()
+    private (PanelContainer page, VBoxContainer body) LedgerPage()
     {
         var p = new PanelContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         p.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Rule, 1, 0, 34, 26));
+        if (CurrentEra > 1) p.AddThemeStyleboxOverride("panel", EraBox(EraKit.Get(CurrentEra), 34, 26));
         var b = Ui.Column(14);
         p.AddChild(b);
+        if (CurrentEra > 1) p.AddChild(EraPageCorners());
         return (p, b);
     }
 }
