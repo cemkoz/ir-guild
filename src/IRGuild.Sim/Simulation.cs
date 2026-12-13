@@ -27,10 +27,12 @@ public sealed class Simulation
     /// <param name="startOption">Player start (e.g. "merchant", "gentry"). Null = the scenario's first option.
     /// Ignored when the data has no scenario (no firms at all).</param>
     /// <param name="withPlayer">False runs only AI firms (for headless balance runs).</param>
+    /// <param name="interactiveDebates">True pauses the game for Great Debates until every human seat has pledged, spoken and
+    /// rebutted (or the host sends debate_advance). Must be equal on all lockstep peers. False resolves debates at once (CLI, bots).</param>
     /// <param name="externalFirms">Extra externally controlled (non-AI) firms, e.g. bots in a league. Each gets the
     /// start option's cash and buildings. Ids must be unique and not "player". Created after the player, before AI firms.</param>
     public Simulation(GameData data, ulong seed, string? startOption = null, bool withPlayer = true,
-        IReadOnlyList<string>? externalFirms = null)
+        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false)
     {
         Data = data;
         State = new WorldState(data, seed);
@@ -58,6 +60,7 @@ public sealed class Simulation
         }
         foreach (var ai in scen.AiFirms.OrderBy(a => a.Id, StringComparer.Ordinal))
             AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, ai.Cash);
+        State.Politics = Politics.PoliticsState.Create(data, seed, State.Firms.Count, interactiveDebates);
         Transport.UpdateEras(data, State, log: false);
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
@@ -94,6 +97,9 @@ public sealed class Simulation
 
     public long Tick => State.Tick;
 
+    /// <summary>A Great Debate is open: Step() applies due commands but does not advance the tick until it closes.</summary>
+    public bool DebateOpen => State.Politics.Debate != null;
+
     /// <summary>Queue a command. Commands for past ticks are rejected; same-tick order is enqueue order.</summary>
     public void Enqueue(SimCommand cmd)
     {
@@ -126,6 +132,7 @@ public sealed class Simulation
     {
         long t = State.Tick;
         ApplyDueCommands();
+        if (Politics.PoliticsSystem.Paused(State)) return; // Great Debate open: the game is paused (ADR-011)
         if (GameClock.IsMonthStart(t) && State.Month == 0)
         {
             EconomySystems.Annual(Data, State);
@@ -148,6 +155,7 @@ public sealed class Simulation
         {
             AiSystem.Run(Data, State);
             EconomySystems.Prices(Data, State);
+            Politics.PoliticsSystem.MonthEnd(Data, State);
             FirmSystems.Accounts(Data, State);
         }
         State.Tick++;
@@ -156,7 +164,7 @@ public sealed class Simulation
     /// <summary>Advance to the start of the next month (a whole month when called at a month start).</summary>
     public void StepMonth()
     {
-        do Step(); while (!GameClock.IsMonthStart(State.Tick));
+        do { Step(); if (DebateOpen) return; } while (!GameClock.IsMonthStart(State.Tick));
     }
 
     public void RunTicks(long ticks)

@@ -1,0 +1,1060 @@
+{
+  "calibration": "placeholder-phase0",
+  "sessionMonth": 6,
+  "breadCity": "london",
+  "breadGood": "grain",
+  "hazard": {
+    "beta": 2.0,
+    "gamma": 1.0,
+    "theta": 4.0,
+    "tullockR": 0.5,
+    "blockAdvantage": 1.5,
+    "opinionDecay": 0.1,
+    "baseOrganisedPounds": 200000,
+    "divisionGateOffset": -1.0,
+    "divisionOffset": 1.5,
+    "breadWeight": 3.0,
+    "threatWeight": 3.0,
+    "breadMemory": 10,
+    "statusEffortWeight": 1.0
+  },
+  "factions": [
+    {
+      "id": "landed",
+      "name": "The landed interest",
+      "seats": 0.6,
+      "organisation": 1.0,
+      "notes": "Country gentlemen and aristocratic patrons."
+    },
+    {
+      "id": "crown_church",
+      "name": "Crown and Church",
+      "seats": 0.2,
+      "organisation": 0.8,
+      "notes": "Placemen, court and Church interest."
+    },
+    {
+      "id": "manufacturers",
+      "name": "Commerce and manufactures",
+      "seats": 0.15,
+      "organisation": 0.5
+    },
+    {
+      "id": "radicals",
+      "name": "Radicals and the people",
+      "seats": 0.05,
+      "organisation": 0.2
+    }
+  ],
+  "groups": [
+    {
+      "id": "labourers",
+      "name": "Labourers",
+      "weight": 0.35,
+      "breadIncidence": 1.0
+    },
+    {
+      "id": "artisans",
+      "name": "Artisans",
+      "weight": 0.25,
+      "breadIncidence": 0.7
+    },
+    {
+      "id": "middle_class",
+      "name": "Middle classes",
+      "weight": 0.2,
+      "breadIncidence": 0.2
+    },
+    {
+      "id": "dissenters",
+      "name": "Dissenters",
+      "weight": 0.1,
+      "breadIncidence": 0.0
+    },
+    {
+      "id": "irish",
+      "name": "The Irish",
+      "weight": 0.1,
+      "breadIncidence": 0.8
+    }
+  ],
+  "grievance": {
+    "persistence": 0.8,
+    "breadSensitivity": 1.0,
+    "threatKappa": 3.0,
+    "threatMidpoint": 1.5,
+    "riotScale": 0.5,
+    "riotDamagePermille": 50,
+    "revolutionScale": 0.002,
+    "revolutionExpropriationPermille": 300,
+    "calibration": "placeholder-phase0"
+  },
+  "levers": [
+    {
+      "id": "pocket_boroughs",
+      "name": "Pocket boroughs",
+      "initiallyOn": true,
+      "visibility": 0.15,
+      "incidence": {
+        "middle_class": 1.0,
+        "artisans": 0.5
+      }
+    },
+    {
+      "id": "sinecures",
+      "name": "Sinecures and places",
+      "initiallyOn": true,
+      "visibility": 0.1,
+      "incidence": {
+        "middle_class": 0.8,
+        "artisans": 0.4
+      }
+    },
+    {
+      "id": "corn_protection",
+      "name": "Corn protection",
+      "initiallyOn": false,
+      "visibility": 0.3,
+      "incidence": {
+        "labourers": 1.0,
+        "artisans": 0.8,
+        "middle_class": 0.5,
+        "irish": 0.3
+      }
+    },
+    {
+      "id": "selective_enforcement",
+      "name": "Combination laws",
+      "initiallyOn": false,
+      "visibility": 0.2,
+      "incidence": {
+        "artisans": 1.0,
+        "labourers": 0.6
+      }
+    },
+    {
+      "id": "test_acts",
+      "name": "Test and Corporation Acts",
+      "initiallyOn": true,
+      "visibility": 0.2,
+      "incidence": {
+        "dissenters": 1.0
+      }
+    },
+    {
+      "id": "catholic_disabilities",
+      "name": "Catholic disabilities",
+      "initiallyOn": true,
+      "visibility": 0.2,
+      "incidence": {
+        "irish": 1.0
+      }
+    },
+    {
+      "id": "closed_corporations",
+      "name": "Closed borough corporations",
+      "initiallyOn": true,
+      "visibility": 0.05,
+      "incidence": {
+        "middle_class": 1.0
+      }
+    },
+    {
+      "id": "vote_buying",
+      "name": "Open voting and treating",
+      "initiallyOn": true,
+      "visibility": 0.05,
+      "incidence": {
+        "middle_class": 0.3,
+        "artisans": 0.3
+      }
+    },
+    {
+      "id": "lords_veto",
+      "name": "Absolute veto of the Lords",
+      "initiallyOn": true,
+      "visibility": 0.05,
+      "incidence": {
+        "labourers": 0.2,
+        "middle_class": 0.2
+      }
+    }
+  ],
+  "frames": [
+    {
+      "id": "bread_price",
+      "name": "The price of bread",
+      "fromYear": 1770,
+      "receptivity": {
+        "radicals": 0.9,
+        "manufacturers": 0.6,
+        "landed": -0.6,
+        "crown_church": 0.1
+      }
+    },
+    {
+      "id": "property_rent",
+      "name": "Property and rent",
+      "fromYear": 1770,
+      "receptivity": {
+        "landed": 0.9,
+        "crown_church": 0.5,
+        "manufacturers": 0.2,
+        "radicals": -0.5
+      }
+    },
+    {
+      "id": "order_stability",
+      "name": "Order and stability",
+      "fromYear": 1770,
+      "receptivity": {
+        "landed": 0.6,
+        "crown_church": 0.9,
+        "manufacturers": 0.4,
+        "radicals": -0.4
+      }
+    },
+    {
+      "id": "national_power",
+      "name": "National power",
+      "fromYear": 1770,
+      "receptivity": {
+        "landed": 0.5,
+        "crown_church": 0.7,
+        "manufacturers": 0.5,
+        "radicals": 0.1
+      }
+    },
+    {
+      "id": "moral_reform",
+      "name": "Moral reform",
+      "fromYear": 1787,
+      "receptivity": {
+        "crown_church": 0.7,
+        "radicals": 0.4,
+        "manufacturers": 0.3,
+        "landed": 0.3
+      }
+    },
+    {
+      "id": "political_economy",
+      "name": "Free trade and political economy",
+      "fromYear": 1776,
+      "receptivity": {
+        "manufacturers": 0.9,
+        "radicals": 0.2,
+        "landed": -0.2,
+        "crown_church": 0.0
+      }
+    },
+    {
+      "id": "rights_of_labour",
+      "name": "The rights of labour",
+      "fromYear": 1791,
+      "receptivity": {
+        "radicals": 0.9,
+        "manufacturers": -0.6,
+        "landed": -0.4,
+        "crown_church": -0.6
+      }
+    },
+    {
+      "id": "religion",
+      "name": "Religion",
+      "fromYear": 1770,
+      "receptivity": {
+        "crown_church": 0.9,
+        "landed": 0.4,
+        "manufacturers": 0.1,
+        "radicals": -0.2
+      }
+    }
+  ],
+  "acts": [
+    {
+      "id": "economical_reform",
+      "name": "Civil Establishment Act (economical reform)",
+      "year": 1782,
+      "major": false,
+      "proposedFrom": 1780,
+      "agitationFrom": 1779,
+      "alpha": -1.238,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 0.4,
+        "radicals": 0.5,
+        "crown_church": -0.6,
+        "landed": -0.1
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "grievanceShift": {
+          "middle_class": -0.2
+        }
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources",
+      "notes": "Burke's economical reform; trims the civil list."
+    },
+    {
+      "id": "combination_acts",
+      "name": "Combination Acts",
+      "year": 1799,
+      "major": false,
+      "proposedFrom": 1798,
+      "agitationFrom": 1797,
+      "alpha": -3.855,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 0.6,
+        "landed": 0.4,
+        "crown_church": 0.5,
+        "radicals": -1.0
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0.5,
+      "requires": [],
+      "effects": {
+        "leversOn": [
+          "selective_enforcement"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "corn_law_1815",
+      "name": "Importation Act (Corn Law)",
+      "year": 1815,
+      "major": true,
+      "proposedFrom": 1813,
+      "agitationFrom": 1813,
+      "alpha": -2.769,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "landed": 1.0,
+        "crown_church": 0.2,
+        "manufacturers": -0.5,
+        "radicals": -0.8
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "leversOn": [
+          "corn_protection"
+        ],
+        "dutyPermille": {
+          "grain": 300
+        }
+      },
+      "relevantGoods": [
+        "grain"
+      ],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources",
+      "notes": "Duty permille is a placeholder stand-in for the 80s/quarter prohibition price."
+    },
+    {
+      "id": "repeal_combination_acts",
+      "name": "Combination Laws Repeal Act",
+      "year": 1824,
+      "major": false,
+      "proposedFrom": 1823,
+      "agitationFrom": 1822,
+      "alpha": -0.779,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "radicals": 0.8,
+        "manufacturers": 0.2,
+        "landed": -0.1,
+        "crown_church": -0.2
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [
+        "combination_acts"
+      ],
+      "effects": {
+        "leversOff": [
+          "selective_enforcement"
+        ],
+        "grievanceShift": {
+          "artisans": -0.3
+        }
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "test_corporation_repeal",
+      "name": "Sacramental Test Act (repeal of the Test and Corporation Acts)",
+      "year": 1828,
+      "major": false,
+      "proposedFrom": 1790,
+      "agitationFrom": 1820,
+      "alpha": -3.674,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 0.4,
+        "radicals": 0.4,
+        "crown_church": -0.6,
+        "landed": -0.1
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "leversOff": [
+          "test_acts"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "catholic_emancipation",
+      "name": "Roman Catholic Relief Act",
+      "year": 1829,
+      "major": true,
+      "proposedFrom": 1805,
+      "agitationFrom": 1823,
+      "alpha": -2.45,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 0.3,
+        "radicals": 0.4,
+        "landed": -0.3,
+        "crown_church": -1.0
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 1.0,
+      "requires": [],
+      "effects": {
+        "leversOff": [
+          "catholic_disabilities"
+        ],
+        "grievanceShift": {
+          "irish": -0.5
+        }
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "reform_act_1832",
+      "name": "Representation of the People Act (Great Reform Act)",
+      "year": 1832,
+      "major": true,
+      "proposedFrom": 1785,
+      "agitationFrom": 1815,
+      "alpha": -5.789,
+      "opinionInflow": 0.6,
+      "stakes": {
+        "manufacturers": 0.8,
+        "radicals": 0.6,
+        "landed": -0.8,
+        "crown_church": -0.5
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 1.0,
+      "requires": [],
+      "effects": {
+        "leversOff": [
+          "pocket_boroughs"
+        ],
+        "seatShift": {
+          "landed": -0.1,
+          "manufacturers": 0.08,
+          "radicals": 0.02
+        },
+        "moneyEffortMultiplier": 0.7,
+        "grievanceShift": {
+          "middle_class": -1.0
+        }
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "factory_act_1833",
+      "name": "Factory Act (textile mills)",
+      "year": 1833,
+      "major": false,
+      "proposedFrom": 1831,
+      "agitationFrom": 1830,
+      "alpha": -3.093,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "radicals": 0.7,
+        "landed": 0.3,
+        "crown_church": 0.2,
+        "manufacturers": -0.6
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "regulatedBuildings": [
+          "spinning_mill",
+          "weaving_shed"
+        ],
+        "regulationPermilleOfWages": 50
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "poor_law_amendment",
+      "name": "Poor Law Amendment Act",
+      "year": 1834,
+      "major": false,
+      "proposedFrom": 1833,
+      "agitationFrom": 1832,
+      "alpha": -3.6,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "landed": 0.4,
+        "manufacturers": 0.5,
+        "crown_church": 0.1,
+        "radicals": -0.8
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "grievanceShift": {
+          "labourers": 0.5
+        }
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "sinecure_abolition",
+      "name": "Abolition of sinecure offices",
+      "year": 1834,
+      "major": false,
+      "proposedFrom": 1810,
+      "agitationFrom": 1810,
+      "alpha": -4.861,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 0.5,
+        "radicals": 0.6,
+        "landed": -0.2,
+        "crown_church": -0.7
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "leversOff": [
+          "sinecures"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources",
+      "notes": "Stands for the 1810s–1830s abolitions (Rubinstein 1983; Harling 1996); year is a placeholder midpoint, Gemini T11."
+    },
+    {
+      "id": "municipal_corporations",
+      "name": "Municipal Corporations Act",
+      "year": 1835,
+      "major": false,
+      "proposedFrom": 1834,
+      "agitationFrom": 1833,
+      "alpha": 0.232,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 0.6,
+        "radicals": 0.3,
+        "crown_church": -0.3,
+        "landed": -0.2
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [
+        "reform_act_1832"
+      ],
+      "effects": {
+        "leversOff": [
+          "closed_corporations"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "bank_charter_act",
+      "name": "Bank Charter Act",
+      "year": 1844,
+      "major": true,
+      "proposedFrom": 1840,
+      "agitationFrom": 1837,
+      "alpha": -4.041,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 0.2,
+        "landed": 0.2,
+        "crown_church": 0.1,
+        "radicals": -0.1
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "flags": [
+          "bank_charter"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "joint_stock_companies",
+      "name": "Joint Stock Companies Act (registration)",
+      "year": 1844,
+      "major": false,
+      "proposedFrom": 1841,
+      "agitationFrom": 1840,
+      "alpha": -4.953,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 0.5,
+        "radicals": 0.0,
+        "landed": 0.0,
+        "crown_church": 0.0
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "flags": [
+          "joint_stock_registration"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "corn_law_repeal",
+      "name": "Importation Act (repeal of the Corn Laws)",
+      "year": 1846,
+      "major": true,
+      "proposedFrom": 1838,
+      "agitationFrom": 1838,
+      "alpha": -1.093,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 1.0,
+        "radicals": 0.7,
+        "landed": -1.0,
+        "crown_church": -0.2
+      },
+      "breadTrigger": 1.5,
+      "threatTrigger": 0,
+      "requires": [
+        "corn_law_1815"
+      ],
+      "effects": {
+        "leversOff": [
+          "corn_protection"
+        ],
+        "dutyPermille": {
+          "grain": 0
+        }
+      },
+      "relevantGoods": [
+        "grain"
+      ],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "ten_hours_act",
+      "name": "Factories Act (Ten Hours Act)",
+      "year": 1847,
+      "major": false,
+      "proposedFrom": 1844,
+      "agitationFrom": 1840,
+      "alpha": -4.094,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "radicals": 0.8,
+        "landed": 0.4,
+        "crown_church": 0.2,
+        "manufacturers": -0.7
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [
+        "factory_act_1833"
+      ],
+      "effects": {
+        "regulatedBuildings": [
+          "spinning_mill",
+          "weaving_shed"
+        ],
+        "regulationPermilleOfWages": 100
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "navigation_repeal",
+      "name": "Navigation Act repeal",
+      "year": 1849,
+      "major": false,
+      "proposedFrom": 1847,
+      "agitationFrom": 1846,
+      "alpha": -1.791,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 0.5,
+        "radicals": 0.2,
+        "landed": -0.2,
+        "crown_church": -0.1
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "flags": [
+          "navigation_repeal"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "limited_liability",
+      "name": "Limited Liability Act",
+      "year": 1855,
+      "major": false,
+      "proposedFrom": 1851,
+      "agitationFrom": 1850,
+      "alpha": -4.889,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "manufacturers": 0.5,
+        "landed": 0.1,
+        "radicals": -0.1,
+        "crown_church": 0.0
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "flags": [
+          "limited_liability"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "reform_act_1867",
+      "name": "Representation of the People Act (Second Reform Act)",
+      "year": 1867,
+      "major": true,
+      "proposedFrom": 1852,
+      "agitationFrom": 1864,
+      "alpha": -0.295,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "radicals": 0.8,
+        "manufacturers": 0.3,
+        "landed": -0.6,
+        "crown_church": -0.3
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 1.0,
+      "requires": [
+        "reform_act_1832"
+      ],
+      "effects": {
+        "seatShift": {
+          "landed": -0.13,
+          "manufacturers": 0.05,
+          "radicals": 0.08
+        },
+        "moneyEffortMultiplier": 0.8
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "education_act",
+      "name": "Elementary Education Act",
+      "year": 1870,
+      "major": false,
+      "proposedFrom": 1867,
+      "agitationFrom": 1865,
+      "alpha": -2.686,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "radicals": 0.5,
+        "manufacturers": 0.3,
+        "crown_church": -0.3,
+        "landed": -0.1
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "flags": [
+          "elementary_education"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "trade_union_act",
+      "name": "Trade Union Act",
+      "year": 1871,
+      "major": false,
+      "proposedFrom": 1869,
+      "agitationFrom": 1867,
+      "alpha": -1.501,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "radicals": 0.9,
+        "landed": -0.1,
+        "crown_church": -0.1,
+        "manufacturers": -0.5
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [
+        "repeal_combination_acts"
+      ],
+      "effects": {
+        "grievanceShift": {
+          "artisans": -0.5
+        }
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "ballot_act",
+      "name": "Ballot Act",
+      "year": 1872,
+      "major": false,
+      "proposedFrom": 1833,
+      "agitationFrom": 1867,
+      "alpha": -2.928,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "radicals": 0.8,
+        "manufacturers": 0.3,
+        "landed": -0.6,
+        "crown_church": -0.3
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [
+        "reform_act_1832"
+      ],
+      "effects": {
+        "leversOff": [
+          "vote_buying"
+        ],
+        "moneyEffortMultiplier": 0.6
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "corrupt_practices_act",
+      "name": "Corrupt and Illegal Practices Prevention Act",
+      "year": 1883,
+      "major": false,
+      "proposedFrom": 1880,
+      "agitationFrom": 1880,
+      "alpha": -1.736,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "radicals": 0.6,
+        "manufacturers": 0.2,
+        "landed": -0.3,
+        "crown_church": -0.1
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [
+        "ballot_act"
+      ],
+      "effects": {
+        "moneyEffortMultiplier": 0.7
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "reform_act_1884",
+      "name": "Representation of the People Act (Third Reform Act)",
+      "year": 1884,
+      "major": true,
+      "proposedFrom": 1877,
+      "agitationFrom": 1880,
+      "alpha": -0.427,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "radicals": 0.9,
+        "manufacturers": 0.2,
+        "landed": -0.7,
+        "crown_church": -0.3
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 1.0,
+      "requires": [
+        "reform_act_1867"
+      ],
+      "effects": {
+        "seatShift": {
+          "landed": -0.1,
+          "radicals": 0.1
+        }
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    },
+    {
+      "id": "parliament_act_1911",
+      "name": "Parliament Act",
+      "year": 1911,
+      "major": true,
+      "proposedFrom": 1907,
+      "agitationFrom": 1909,
+      "alpha": 0.21,
+      "opinionInflow": 0.35,
+      "stakes": {
+        "radicals": 0.8,
+        "manufacturers": 0.2,
+        "landed": -1.0,
+        "crown_church": -0.6
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "leversOff": [
+          "lords_veto"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
+      "source": "Statute year: standard reference (e.g. Chronological Table of the Statutes); Gemini T7 acts register to confirm and add sources"
+    }
+  ],
+  "boroughs": {
+    "count": 40,
+    "priceFarthings": 4800000,
+    "priceGrowth": 0.03,
+    "lever": "pocket_boroughs",
+    "seatEffortPounds": 5000,
+    "calibration": "placeholder-phase0"
+  },
+  "places": {
+    "count": 20,
+    "costFarthings": 1920000,
+    "salaryPerYearFarthings": 1152000,
+    "minSigma": 0.6,
+    "lever": "sinecures",
+    "calibration": "placeholder-phase0"
+  },
+  "seats": {
+    "contestCostFarthings": 2880000,
+    "baseChance": 0.25,
+    "sigmaWeight": 0.5,
+    "maxSeatsPerFamily": 3,
+    "calibration": "placeholder-phase0"
+  },
+  "bills": {
+    "proposalFeeFarthings": 480000,
+    "patronageFeeFarthings": 960000,
+    "alpha": -3.0,
+    "opinionInflow": 0.2,
+    "producerStake": 0.8,
+    "consumerStake": 0.3,
+    "regulationStake": 0.6,
+    "burdenAlpha": -2.5,
+    "calibration": "placeholder-phase0"
+  },
+  "privateActs": {
+    "feeFarthings": {
+      "field": 1440000,
+      "town": 2400000,
+      "wharf": 3840000,
+      "riverside": 1920000,
+      "pithead": 1440000
+    },
+    "alpha": -0.5,
+    "scarcityWeight": 1.5,
+    "maxSessions": 3,
+    "calibration": "placeholder-phase0"
+  },
+  "leagues": {
+    "foundCostFarthings": 2880000,
+    "memberEffortMultiplier": 1.25,
+    "opinionPerMember": 0.1,
+    "hostilityDiscount": 0.25,
+    "calibration": "placeholder-phase0"
+  },
+  "debate": {
+    "minMultiplier": 0.8,
+    "maxMultiplier": 1.3,
+    "gain": 0.4,
+    "frameDecay": 0.6,
+    "evidenceBonus": 0.15,
+    "falseClaimPenalty": 0.2,
+    "refutationBonus": 0.1,
+    "maxClaims": 3,
+    "anachronismPenalty": 0.05,
+    "rebuttalWeight": 0.5,
+    "claimTolerance": 0.1,
+    "swingStakeBand": 1.5,
+    "calibration": "placeholder-phase0"
+  },
+  "goodFactions": {
+    "grain": "landed",
+    "coal": "landed",
+    "iron_ore": "landed",
+    "pig_iron": "manufacturers",
+    "hardware": "manufacturers",
+    "cutlery": "manufacturers",
+    "raw_cotton": "manufacturers",
+    "cotton_yarn": "manufacturers",
+    "cotton_cloth": "manufacturers"
+  },
+  "startFactions": {
+    "gentry": "landed",
+    "merchant": "manufacturers"
+  }
+}

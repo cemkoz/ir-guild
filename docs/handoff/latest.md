@@ -35,3 +35,12 @@
 - Raw cotton now only arrives by sea. Carrier controller floor fix (see ADR-008): 1 of 66 markets flagged.
 - Next: Hamburg yarn supply; Cotton Famine magnitude (×2.8 vs ×3–4); pithead coal drift; trader-only CAGR check with
   ports (playtest); credit panics; family know-how and marriage; UI v3.1 Row→Folio.
+
+## Politics, 2026-12-13 (ADR-011)
+- Shipped: `src/IRGuild.Sim/Politics/` + `data/game/politics.json`. 24 public Acts 1782–1911 (placeholder register until Gemini T7),
+  hazard calibrated so hands-off medians match statute years (64 full runs: all medians within ±2 years; `irguild-sim politics-report`).
+- Lobbying (Tullock r=0.5, blocking ×1.5), pocket boroughs (gone after 1832), places, seats, bills from templates, private Acts →
+  extra plots `<kind>-x<n>` reserved for the promoter, Leagues, grievance → threat → Reform hazards, riots, revolution tail.
+- Great Debates: pause with `interactiveDebates: true`; sealed pledges, label-only speeches, one rebuttal, division with decomposition.
+- Open: wire import duties into arrivals (engine); dynasty `StatusQuery` swap in `StatusBridge`; multiplayer host buffering + relay
+  `/classify`; client Parliament screen (none yet); AI lobbying; Gemini T7/T11 data then `politics-calibrate --write`.

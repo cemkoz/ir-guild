@@ -16,7 +16,8 @@ public sealed record WorldSnapshot(
     IReadOnlyList<ShipmentSnapshot> Shipments,
     IReadOnlyList<EventSnapshot> Events,
     IReadOnlyList<TrendSnapshot> Trends,
-    IReadOnlyList<LinkSnapshot>? Links = null)
+    IReadOnlyList<LinkSnapshot>? Links = null,
+    Politics.PoliticsSnapshot? Politics = null)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -29,12 +30,13 @@ public sealed record WorldSnapshot(
             for (int g = 0; g < s.GoodCount; g++)
                 markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g]));
             var cd = data.Cities[c];
-            var plots = new List<PlotSnapshot>(cd.PlotIds.Length);
-            for (int p = 0; p < cd.PlotIds.Length; p++)
+            int nPlots = FirmActions.PlotCount(data, s, c);
+            var plots = new List<PlotSnapshot>(nPlots);
+            for (int p = 0; p < nPlots; p++)
             {
                 long? occupant = null;
                 foreach (var b in s.Buildings) if (b.City == c && b.Plot == p) { occupant = b.Id; break; }
-                plots.Add(new PlotSnapshot(cd.PlotIds[p], cd.PlotKinds[p], occupant));
+                plots.Add(new PlotSnapshot(FirmActions.PlotId(data, s, c, p), FirmActions.PlotKind(data, s, c, p), occupant));
             }
             cities.Add(new CitySnapshot(cd.Id, cd.Name, s.Population[c], markets, plots, cd.Abroad, cd.Region));
         }
@@ -69,7 +71,7 @@ public sealed record WorldSnapshot(
             var bt = data.BuildingTypes[b.Type];
             return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
                 b.BatchesLastMonth, bt.BatchesPerMonth * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
-                FirmActions.UpgradeCost(data, b), b.BuiltTick, data.Cities[b.City].PlotIds[b.Plot], Management.IsManaged(data, s, b));
+                FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b));
         }).ToList();
 
         var routes = s.Routes.Select(r =>
@@ -102,7 +104,7 @@ public sealed record WorldSnapshot(
                 Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode, e.PrivateTrade, Permille(e.LossRate));
         }).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
-            firms, buildings, routes, shipments, events, trends, links);
+            firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s));
     }
 }
 

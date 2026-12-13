@@ -10,12 +10,81 @@ internal static class FirmActions
     public static bool CanBuildAt(GameData data, int city, BuildingType bt) =>
         bt.RequiresResource < 0 || data.Cities[city].HasResource[bt.RequiresResource];
 
-    /// <summary>First free plot in the city that suits the building type, or -1.</summary>
-    public static int FreePlot(GameData data, WorldState s, int city, BuildingType bt)
+    // Plots: the city's data plots (indices 0..n-1), then extra plots created by private Acts (ADR-011), ids "<kind>-x<n>",
+    // in the order the Acts passed. An extra plot is reserved for its promoter.
+
+    /// <summary>Number of plots in the city now (data plots plus extra plots from private Acts).</summary>
+    public static int PlotCount(GameData data, WorldState s, int city)
+    {
+        int n = data.Cities[city].PlotIds.Length;
+        foreach (var e in s.Politics.ExtraPlots) if (e.City == city) n++;
+        return n;
+    }
+
+    private static int ExtraOrdinal(GameData data, WorldState s, int city, int plot, out Politics.ExtraPlot extra)
+    {
+        int k = plot - data.Cities[city].PlotIds.Length, i = 0;
+        foreach (var e in s.Politics.ExtraPlots)
+        {
+            if (e.City != city) continue;
+            if (i == k) { extra = e; return i; }
+            i++;
+        }
+        extra = default;
+        return -1;
+    }
+
+    /// <summary>Plot kind index into <see cref="GameData.PlotKindNames"/>.</summary>
+    public static int PlotKindIndex(GameData data, WorldState s, int city, int plot)
     {
         var c = data.Cities[city];
-        for (int p = 0; p < c.PlotIds.Length; p++)
-            if (bt.FitsPlot(c.PlotKinds[p]) && !PlotTaken(s, city, p)) return p;
+        if (plot < c.PlotIds.Length) return Array.IndexOf(GameData.PlotKindNames, c.PlotKinds[plot]);
+        return ExtraOrdinal(data, s, city, plot, out var e) >= 0 ? e.Kind : -1;
+    }
+
+    public static string PlotKind(GameData data, WorldState s, int city, int plot) => GameData.PlotKindNames[PlotKindIndex(data, s, city, plot)];
+
+    public static string PlotId(GameData data, WorldState s, int city, int plot)
+    {
+        var c = data.Cities[city];
+        if (plot < c.PlotIds.Length) return c.PlotIds[plot];
+        int k = plot - c.PlotIds.Length, i = 0;
+        var counts = new int[GameData.PlotKindNames.Length];
+        foreach (var e in s.Politics.ExtraPlots)
+        {
+            if (e.City != city) continue;
+            counts[e.Kind]++;
+            if (i++ == k) return $"{GameData.PlotKindNames[e.Kind]}-x{counts[e.Kind]}";
+        }
+        return "?";
+    }
+
+    /// <summary>Plot index for an id ("riverside-2" or "riverside-x1"), or -1.</summary>
+    public static int PlotIndex(GameData data, WorldState s, int city, string plotId)
+    {
+        int i = data.Cities[city].PlotIndex(plotId);
+        if (i >= 0) return i;
+        int n = PlotCount(data, s, city);
+        for (int p = data.Cities[city].PlotIds.Length; p < n; p++) if (PlotId(data, s, city, p) == plotId) return p;
+        return -1;
+    }
+
+    /// <summary>The firm an extra plot is reserved for, or -1 (data plots are open to all).</summary>
+    public static int PlotReservedFor(GameData data, WorldState s, int city, int plot) =>
+        plot >= data.Cities[city].PlotIds.Length && ExtraOrdinal(data, s, city, plot, out var e) >= 0 ? e.Firm : -1;
+
+    private static bool UsableBy(GameData data, WorldState s, int city, int plot, int firm)
+    {
+        int r = PlotReservedFor(data, s, city, plot);
+        return r < 0 || r == firm;
+    }
+
+    /// <summary>First free plot in the city that suits the building type (and is open to the firm), or -1.</summary>
+    public static int FreePlot(GameData data, WorldState s, int city, BuildingType bt, int firm = -1)
+    {
+        int n = PlotCount(data, s, city);
+        for (int p = 0; p < n; p++)
+            if (bt.FitsPlot(PlotKind(data, s, city, p)) && !PlotTaken(s, city, p) && UsableBy(data, s, city, p, firm)) return p;
         return -1;
     }
 
@@ -29,18 +98,19 @@ internal static class FirmActions
     /// The plot an AI firm would take: a free suitable plot whose kind keeps at least the scenario's reserve share of
     /// that kind free afterwards, preferring the kind with the most room. -1 if none.
     /// </summary>
-    public static int AiPlot(GameData data, WorldState s, int city, BuildingType bt)
+    public static int AiPlot(GameData data, WorldState s, int city, BuildingType bt, int firm = -1)
     {
-        var c = data.Cities[city];
+        int n = PlotCount(data, s, city);
         int best = -1;
         long bestNum = -1, bestDen = 1;
-        for (int p = 0; p < c.PlotIds.Length; p++)
+        for (int p = 0; p < n; p++)
         {
-            if (!bt.FitsPlot(c.PlotKinds[p]) || PlotTaken(s, city, p)) continue;
+            string kind = PlotKind(data, s, city, p);
+            if (!bt.FitsPlot(kind) || PlotTaken(s, city, p) || !UsableBy(data, s, city, p, firm)) continue;
             long total = 0, free = 0;
-            for (int q = 0; q < c.PlotIds.Length; q++)
+            for (int q = 0; q < n; q++)
             {
-                if (c.PlotKinds[q] != c.PlotKinds[p]) continue;
+                if (PlotKind(data, s, city, q) != kind) continue;
                 total++;
                 if (!PlotTaken(s, city, q)) free++;
             }
@@ -55,20 +125,24 @@ internal static class FirmActions
     public static bool CanBuildNow(GameData data, WorldState s, int city, BuildingType bt) =>
         CanBuildAt(data, city, bt) && FreePlot(data, s, city, bt) >= 0;
 
+    public static bool CanBuildNow(GameData data, WorldState s, int city, BuildingType bt, int firm) =>
+        CanBuildAt(data, city, bt) && FreePlot(data, s, city, bt, firm) >= 0;
+
     public static Building? Build(GameData data, WorldState s, Firm f, int city, int type, out string? error, bool free = false, int plot = -1)
     {
         var bt = data.BuildingTypes[type];
         var c = data.Cities[city];
         error = null;
-        if (plot < 0) plot = FreePlot(data, s, city, bt);
+        if (plot < 0) plot = FreePlot(data, s, city, bt, f.Index);
         if (f.Bankrupt) error = "The firm is bankrupt.";
         else if (!CanBuildAt(data, city, bt))
             error = $"{char.ToUpperInvariant(Article(bt.Name)[0])}{Article(bt.Name)[1..]} {bt.Name} needs local {data.Goods[bt.RequiresResource].Name.ToLowerInvariant()} deposits, which {data.Cities[city].Name} lacks.";
-        else if (plot < 0 || plot >= c.PlotIds.Length)
+        else if (plot < 0 || plot >= PlotCount(data, s, city))
             error = $"There is no free {PlotPhrase(bt)} in {c.Name} for {Article(bt.Name)} {bt.Name}.";
-        else if (!bt.FitsPlot(c.PlotKinds[plot]))
-            error = $"{Cap(Article(bt.Name))} {bt.Name} can't go on a {c.PlotKinds[plot]} plot; it needs a {PlotPhrase(bt)}.";
+        else if (!bt.FitsPlot(PlotKind(data, s, city, plot)))
+            error = $"{Cap(Article(bt.Name))} {bt.Name} can't go on a {PlotKind(data, s, city, plot)} plot; it needs a {PlotPhrase(bt)}.";
         else if (PlotTaken(s, city, plot)) error = $"That plot in {c.Name} is already taken.";
+        else if (!UsableBy(data, s, city, plot, f.Index)) error = $"That plot in {c.Name} was granted by private Act to another family.";
         else if (!free && f.Spendable < bt.BuildCostFarthings) error = $"Not enough cash or credit to build {Article(bt.Name)} {bt.Name}.";
         if (error != null) return null;
 
