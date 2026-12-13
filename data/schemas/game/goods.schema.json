@@ -33,6 +33,14 @@
         "type": "integer",
         "minimum": 1
       },
+      "fromYear": {
+        "type": "integer",
+        "description": "First year the good exists (ADR-019). Before it, its markets are closed: nobody makes, eats, buys, sells or carries it. At the start of that year every market opens at its target stock."
+      },
+      "tradable": {
+        "type": "boolean",
+        "description": "False for goods that cannot be carried between towns, such as electricity (ADR-019)."
+      },
       "householdDemandPer1000PerMonth": {
         "type": "number",
         "minimum": 0,

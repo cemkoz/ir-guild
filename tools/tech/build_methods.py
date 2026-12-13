@@ -151,6 +151,30 @@ T("engineering_works", 0.3, 0.75, "placeholder-judgement throughout: the registe
     notes="Register p = 6/2.4 against Nasmyth-era work, applied on the machine-tool shop. Takes steel in place of bar iron, so it spreads as steel gets cheap."),
 ])
 
+T("alkali_works", 0.4, 0.5, "placeholder-judgement: no share anchors in the register (Leblanc dominant by the 1850s, Solvay ~half of UK alkali by c.1900, literature recall)", [
+  M("kelp_and_barilla", "Kelp and barilla alkali works", 1770, None, base=True, kind="rebuild", share=1, cal="placeholder-phase0",
+    notes="Burnt seaweed (Scottish kelp) and Spanish barilla, leached and boiled."),
+  M("leblanc_soda", "Leblanc soda works", 1823, "leblanc_soda", kind="rebuild", improves=["kelp_and_barilla"], p=3.0, k=0.8, f=0.5, scale=5.0,
+    recipe="make_soda_leblanc",
+    notes="Muspratt at Liverpool after the salt duty was repealed (1823). Salt, pyrites and limestone in f; p is placeholder-judgement."),
+  M("solvay_ammonia_soda", "Ammonia-soda works", 1874, "solvay_ammonia_soda", kind="rebuild", improves=["leblanc_soda"], p=6.0, k=0.8, f=0.3, scale=8.0,
+    recipe="make_soda_solvay",
+    notes="Brunner Mond, Winnington 1874. Register: output per worker x2 and cost x0.59 against Leblanc; 1 t coal per t."),
+])
+T("power_station", 0.5, 0.4, "placeholder-judgement", [
+  M("central_power_station", "Engine-driven central station", 1882, "central_power_station", base=True, kind="rebuild", share=1,
+    cal="derived:history:central_power_station (base)", notes="Holborn Viaduct and Godalming, 1882."),
+  M("steam_turbine_station", "Turbo-alternator station", 1894, "steam_turbine", improves=["central_power_station"], p=1.6, k=0.7, f=0.9, scale=3.0,
+    recipe="generate_electricity_turbine",
+    notes="Parsons' turbo-generators (Forth Banks 1890; general after 1900). Coal per kWh from the register's c.1900 and 1913 figures; p, k placeholder."),
+])
+T("motor_works", 0.5, 0.7, "placeholder-judgement", [
+  M("coachbuilt_motor_works", "Motor works (craft assembly)", 1896, "internal_combustion_engine", base=True, kind="rebuild", share=1,
+    cal="derived:history:internal_combustion_engine (base)", notes="Daimler at Coventry, 1896."),
+  M("flow_assembly", "Flow assembly of standard models", 1911, None, kind="rebuild", improves=["coachbuilt_motor_works"], p=3.0, k=0.6, f=0.8, scale=5.0,
+    cal="placeholder-phase0", notes="Ford's Model T assembly at Trafford Park (1911); the moving line came in 1914. p is placeholder-judgement."),
+])
+
 doc = {
   "calibration": "ADR-012. Coefficients relative to each type's base (buildings.json). labourProductivity from the register's labour hours (data/history/technologies.yaml); capitalPerOutput from register capital and capacity where given, else placeholder-judgement; diffusion rates fitted by tools/tech/diffusion_report.py.",
   "seedShare": 0.01, "extinctionShare": 0.0005, "patentDrag": 0.5, "capitalChargeAnnual": 0.1,

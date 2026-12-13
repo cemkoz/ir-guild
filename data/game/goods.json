@@ -752,5 +752,217 @@
         "notes": "Placeholder-judgement."
       }
     ]
+  },
+  {
+    "id": "soda",
+    "name": "Soda ash",
+    "category": "intermediate",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 14400,
+    "householdDemandPer1000PerMonth": 0.12,
+    "demandElasticity": 0.8,
+    "freightClass": "bulk",
+    "calibration": "placeholder-phase0",
+    "notes": "Alkali for soap, glass and bleaching. Kelp and barilla ash before Leblanc soda. Price and 1770 volume placeholder-phase0 (literature recall: UK Leblanc soda ~140 kt in the early 1850s).",
+    "trends": [
+      {
+        "id": "soap_glass_bleach",
+        "name": "Soap, glass and bleachworks",
+        "kind": "demand",
+        "startYear": 1780,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.02,
+        "annualSd": 0.02,
+        "announcedYear": 1779,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder."
+      },
+      {
+        "id": "alkali_districts_1",
+        "name": "Widnes, St Helens and Tyneside alkali",
+        "kind": "supply",
+        "startYear": 1823,
+        "endYear": 1880,
+        "meanAnnualGrowth": 0.02,
+        "annualSd": 0.02,
+        "announcedYear": 1822,
+        "cities": [
+          "liverpool",
+          "newcastle"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: Leblanc works multiply after the salt duty goes (1823)."
+      }
+    ]
+  },
+  {
+    "id": "electricity",
+    "name": "Electricity",
+    "category": "consumer",
+    "unit": "MWh",
+    "weightKgPerUnit": 0.001,
+    "basePriceFarthings": 24000,
+    "householdDemandPer1000PerMonth": 0.2,
+    "demandElasticity": 1.2,
+    "freightClass": "merchandise",
+    "fromYear": 1882,
+    "tradable": false,
+    "overhangLossPerMonth": 0.5,
+    "calibration": "placeholder-phase0",
+    "notes": "Public supply for light, traction and motors; sold where it is made (cannot be carried). 6d per Board of Trade unit in the 1880s-90s is literature recall (Hannah 1979). Current is not stored: half of any surplus over the target is lost each month (the schema's maximum).",
+    "trends": [
+      {
+        "id": "electric_light_and_power",
+        "name": "Electric light, trams and motors",
+        "kind": "demand",
+        "startYear": 1883,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.1,
+        "annualSd": 0.02,
+        "announcedYear": 1882,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder: public supply grew by an order of magnitude a decade after 1890 (literature recall, Hannah 1979)."
+      },
+      {
+        "id": "supply_undertakings_1",
+        "name": "Supply companies and municipal stations",
+        "kind": "supply",
+        "startYear": 1883,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.1,
+        "annualSd": 0.02,
+        "announcedYear": 1882,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: matches the demand trend so towns stay supplied."
+      }
+    ]
+  },
+  {
+    "id": "raw_rubber",
+    "name": "Raw rubber",
+    "category": "raw_material",
+    "unit": "cwt",
+    "weightKgPerUnit": 50.8,
+    "basePriceFarthings": 14400,
+    "householdDemandPer1000PerMonth": 0.05,
+    "demandElasticity": 0.8,
+    "freightClass": "merchandise",
+    "fromYear": 1840,
+    "calibration": "placeholder-phase0",
+    "notes": "Wild Para rubber from the Amazon. Final demand stands for waterproofs, hose, belting and tyres (Hancock's vulcanising patent 1843). Price ~15 GBP per cwt (about 2s 8d a lb) is literature recall; the 1910 spike is not modelled.",
+    "trends": [
+      {
+        "id": "rubber_goods",
+        "name": "Vulcanised goods, then tyres",
+        "kind": "demand",
+        "startYear": 1845,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.04,
+        "annualSd": 0.02,
+        "announcedYear": 1844,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder."
+      },
+      {
+        "id": "amazon_boom_1",
+        "name": "The Amazon rubber boom",
+        "kind": "supply",
+        "startYear": 1851,
+        "endYear": 1910,
+        "meanAnnualGrowth": 0.055,
+        "annualSd": 0.02,
+        "announcedYear": 1850,
+        "cities": [
+          "para"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: about 17 kt of UK rubber use by 1913 at the 1/6 scale (order of magnitude, literature recall)."
+      }
+    ]
+  },
+  {
+    "id": "motor_car",
+    "name": "Motor cars",
+    "category": "consumer",
+    "unit": "car",
+    "weightKgPerUnit": 1000,
+    "basePriceFarthings": 240000,
+    "householdDemandPer1000PerMonth": 0.002,
+    "demandElasticity": 1.5,
+    "freightClass": "merchandise",
+    "fromYear": 1896,
+    "calibration": "placeholder-phase0",
+    "notes": "Cars and light vans. 250 GBP is placeholder (Saul 1962: most British cars 200-600 GBP before 1914); UK output ~34,000 in 1913 is literature recall (Saul 1962).",
+    "trends": [
+      {
+        "id": "motoring",
+        "name": "Motoring catches on",
+        "kind": "demand",
+        "startYear": 1897,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.2,
+        "annualSd": 0.04,
+        "announcedYear": 1896,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder."
+      },
+      {
+        "id": "motor_towns_1",
+        "name": "Coventry, Birmingham and Trafford Park",
+        "kind": "supply",
+        "startYear": 1897,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.03,
+        "annualSd": 0.02,
+        "announcedYear": 1896,
+        "cities": [
+          "manchester",
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder."
+      }
+    ]
   }
 ]

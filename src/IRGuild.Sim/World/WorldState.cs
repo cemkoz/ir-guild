@@ -179,6 +179,9 @@ public sealed class WorldState
     public int DayOfMonth => GameClock.DayOfMonth(Tick);
 
     /// <summary>Population relative to 1770, used to scale capacities in Phase 0.</summary>
+    /// <summary>Whether a good exists yet (ADR-019).</summary>
+    public bool Introduced(GameData data, int good) => Year(data) >= data.Goods[good].FromYear;
+
     public Fixed GrowthFactor(GameData data, int city) =>
         Fixed.Ratio(Population[city], data.Cities[city].Population1770);
 }
