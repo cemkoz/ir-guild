@@ -39,7 +39,11 @@ def main():
     hist = yaml.safe_load(open(src))
     by = {t["id"]: t for t in hist}
     out = []
+    adds = json.load(open(HERE / "era3_4_additions.json"))
+    add_ids = {a["id"] for a in adds}
     for t in hist:
+        if t["id"] in add_ids:  # T3b records: game effects come from era3_4_additions.json
+            continue
         m = t["method"]
         rep = t.get("replaces") or []
         hrs = m["labour"]["hours"]
@@ -76,10 +80,14 @@ def main():
             "source": f"data/history/technologies.yaml#{t['id']}",
             "calibration": f"gemini-T3a:{t['id']}",
         })
-    for a in json.load(open(HERE / "era3_4_additions.json")):
+    for a in adds:
         a = dict(a)
         a.setdefault("building", None); a.setdefault("proposedBuilding", None)
-        a["calibration"] = "research-starter-" + ("L" if "P" not in a.get("basis", {}).values() else "LP")
+        if a["id"] in by:  # sourced into the history layer (T3b)
+            a["source"] = f"data/history/technologies.yaml#{a['id']}"
+            a["calibration"] = f"claude-T3b:{a['id']}" + ("" if "P" not in a.get("basis", {}).values() else ":has-placeholders")
+        else:
+            a["calibration"] = "research-starter-" + ("L" if "P" not in a.get("basis", {}).values() else "LP")
         out.append(a)
     ids = {r["id"] for r in out}
     dangling = sorted({x for r in out for x in r["improves"] + r["requires"] if x not in ids})
