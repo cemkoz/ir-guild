@@ -175,6 +175,27 @@ T("motor_works", 0.5, 0.7, "placeholder-judgement", [
     cal="placeholder-phase0", notes="Ford's Model T assembly at Trafford Park (1911); the moving line came in 1914. p is placeholder-judgement."),
 ])
 
+T("dye_works", 0.4, 0.5, "placeholder-judgement: no share anchors in the register", [
+  M("aniline_dye_works", "Aniline dye works", 1857, "synthetic_dyes", base=True, kind="rebuild", share=1,
+    cal="derived:history:synthetic_dyes (base)", notes="Perkin's mauveine works at Greenford, 1857."),
+  M("alizarin_azo_dye_works", "Alizarin and azo colours", 1869, None, improves=["aniline_dye_works"], p=2.0, k=1.0, f=0.7, scale=3.0,
+    cal="placeholder-phase0",
+    notes="Synthetic alizarin (Graebe and Liebermann; Perkin, 1869) and azo dyes. Research laboratories mattered more than plant (Murmann 2003): not modelled, see ADR-020."),
+])
+T("magneto_works", 0.5, 0.7, "placeholder-judgement", [
+  M("magneto_shop", "Magneto shop", 1896, None, base=True, kind="rebuild", share=1, cal="placeholder-phase0",
+    notes="Low-tension, then Bosch's high-tension magneto (1902). No British background works: Britain bought from Bosch."),
+])
+T("telephone_exchange", 0.5, 0.6, "placeholder-judgement", [
+  M("manual_exchange", "Manual exchange (magneto bells)", 1879, "telephone", base=True, kind="rebuild", share=1, patent=1890, licence=9600,
+    cal="derived:history:telephone (base); licence placeholder-judgement",
+    notes="First London exchange 1879. Edison and Bell patents ran to about 1890 (the High Court upheld them against the Post Office in 1880)."),
+  M("central_battery_exchange", "Central-battery exchange", 1900, None, improves=["manual_exchange"], p=1.6, k=0.9, f=0.9, scale=2.0,
+    cal="placeholder-phase0", notes="Common battery at the exchange; operators handle more lines."),
+  M("automatic_exchange", "Automatic exchange (Strowger)", 1912, None, kind="rebuild", improves=["central_battery_exchange"], p=4.0, k=1.4, f=0.8, scale=3.0,
+    cal="placeholder-phase0", notes="First British public automatic exchange at Epsom, 1912 (literature recall)."),
+])
+
 doc = {
   "calibration": "ADR-012. Coefficients relative to each type's base (buildings.json). labourProductivity from the register's labour hours (data/history/technologies.yaml); capitalPerOutput from register capital and capacity where given, else placeholder-judgement; diffusion rates fitted by tools/tech/diffusion_report.py.",
   "seedShare": 0.01, "extinctionShare": 0.0005, "patentDrag": 0.5, "capitalChargeAnnual": 0.1,
