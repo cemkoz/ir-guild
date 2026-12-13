@@ -20,7 +20,8 @@ public sealed record WorldSnapshot(
     Politics.PoliticsSnapshot? Politics = null,
     IReadOnlyList<Dynasty.FamilySnapshot>? Families = null,
     IReadOnlyList<TechnologySnapshot>? Technologies = null,
-    CreditSnapshot? Credit = null)
+    CreditSnapshot? Credit = null,
+    WagesSnapshot? Wages = null)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -109,7 +110,7 @@ public sealed record WorldSnapshot(
         }).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
-            TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s));
+            TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s));
     }
 }
 
@@ -166,3 +167,19 @@ public sealed record EventSnapshot(long Tick, string? Firm, string Message);
 public sealed record LinkSnapshot(string CityA, string CityB, string Mode, long Miles, int LagDays, long CapacityTonnesPerMonth,
     long TonnesThisWeek, long WeeklyCapacityTonnes, long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, long CongestionPermille,
     string? Notes, int? NextEraYear, string? NextEraMode, bool PrivateTrade = true, long LossPermille = 0);
+
+/// <summary>Wage levels (ADR-017): per town, ×1000 of the 1770 base wage, with the historical path for comparison.
+/// AdaptiveFromYear is null while wages follow history.</summary>
+public sealed record WagesSnapshot(IReadOnlyList<TownWageSnapshot> Towns, int? AdaptiveFromYear)
+{
+    internal static WagesSnapshot? From(GameData data, WorldState s)
+    {
+        if (data.Wages is null || !s.Wages.Enabled) return null;
+        int year = s.Year(data);
+        return new WagesSnapshot(Enumerable.Range(0, s.CityCount).Select(c => new TownWageSnapshot(data.Cities[c].Id,
+            s.Wages.Level[c].MulRound(1000), data.Wages.Historical(c, year).MulRound(1000))).ToList(),
+            s.Wages.AdaptiveFromYear >= 0 ? s.Wages.AdaptiveFromYear : null);
+    }
+}
+
+public sealed record TownWageSnapshot(string City, long LevelPermille, long HistoricalPermille);

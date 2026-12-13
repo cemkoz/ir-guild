@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wages: town wage index by year and the adaptive phase (ADR-017)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "calibration",
+    "nationalIndex",
+    "towns",
+    "backgroundLabourShare",
+    "adaptive"
+  ],
+  "properties": {
+    "calibration": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nationalIndex": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "year",
+          "value"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "towns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "city"
+        ],
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "regionalFactor": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "index": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "year",
+                "value"
+              ],
+              "properties": {
+                "year": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "backgroundLabourShare": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "adaptive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calibration",
+        "triggerActs",
+        "triggerStage",
+        "policyShifts"
+      ],
+      "properties": {
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "triggerActs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "triggerStage": {
+          "enum": [
+            "proposed",
+            "passed"
+          ]
+        },
+        "policyShifts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "act",
+              "shift",
+              "years"
+            ],
+            "properties": {
+              "act": {
+                "type": "string"
+              },
+              "shift": {
+                "type": "number"
+              },
+              "years": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "labourMarket": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "calibration",
+            "elasticity",
+            "maxDeviation"
+          ],
+          "properties": {
+            "calibration": {
+              "type": "string",
+              "minLength": 1
+            },
+            "elasticity": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maxDeviation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

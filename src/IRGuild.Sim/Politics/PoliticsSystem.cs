@@ -96,7 +96,7 @@ public static class PoliticsSystem
             var bt = data.BuildingTypes[b.Type];
             if (regulation[b.Type] > 0)
             {
-                long levy = bt.WagesPerMonthFarthings * b.Level * regulation[b.Type] / 1000;
+                long levy = Systems.WageSystem.Monthly(data, s, b.City, bt) * b.Level * regulation[b.Type] / 1000;
                 f.Cash -= levy; f.WagesThisMonth += levy;
             }
             if (b.BatchesLastMonth <= 0) continue;

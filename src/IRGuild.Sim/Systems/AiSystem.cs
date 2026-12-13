@@ -54,7 +54,7 @@ internal static class AiSystem
             // 2. Expand into the best-returning project it can afford with a 25% cash buffer, keeping back three
             // months' wages for the works it already runs (a house that spends its last pound on plant is one bad
             // quarter from the bankers' door).
-            long reserve = 3 * s.Buildings.Where(b => b.Firm == f.Index).Sum(b => data.BuildingTypes[b.Type].WagesPerMonthFarthings * b.Level);
+            long reserve = 3 * s.Buildings.Where(b => b.Firm == f.Index).Sum(b => WageSystem.Monthly(data, s, b.City, data.BuildingTypes[b.Type]) * b.Level);
             long free = f.Cash - reserve;
             var options = new List<Option>();
             // A new site beyond the family's span needs a hired manager: salary plus the agency loss (ADR-005).
@@ -248,7 +248,7 @@ internal static class AiSystem
         var bt = data.BuildingTypes[t];
         var r = data.Recipes[bt.Recipe];
         long cap = bt.BatchesPerMonth;
-        long cost = bt.WagesPerMonthFarthings + cap * r.ConversionCostFarthings;
+        long cost = WageSystem.Monthly(data, s, c, bt) + cap * r.ConversionCostFarthings;
         foreach (var i in r.Inputs)
         {
             if (!data.Cities[c].HasMarket[i.Good]) return null;

@@ -20,3 +20,12 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
 - Coal London/Newcastle gap: 8.6–19.6 → 0.70–0.73 flat (target 0.3–1.8). The wartime highs and post-1846 lows need a falling-freight mode or a war multiplier (engine).
 - Spinning established-firm profit: 2.7%/−1.8% → 8.7%/8.9% (target 12%/10%).
 - New misses to watch: the coal-mining works return is now 96%, and the economy-wide rate is 55–80%.
+
+## 2026-12-13 — bigger mill and shed levels (Cem: "Bigger levels")
+- **tools/tech/build_methods.py scale** (regenerated technologies.json): power-assisted mule 2→3, throstle 1.5→3, self-acting mule 2.5→6,
+  ring 3→12; early power loom 2→3.5, Lancashire loom 3→7, Northrop 3→17. Target ~50 workers per level (workers/level ∝ scale/labourProductivity;
+  water-frame level ≈ 60 at 52 lb/worker-week for the self-actor; `uk_establishment_size_1790_1851` mill 100 (1795) → 171 (1850) in 2–4 levels).
+  σ scales batches, wages and build cost together: unit costs unchanged; diffusion RMSE 0.044 → 0.045 (3 seeds × 144 yrs).
+- Scorecard, bot league (8 seeds, 131 yrs): mean employees per mill 1850 46 → 77, per Lancashire firm 1841 93 → 140 (target 175, z −2.0),
+  share of firms <100 employees 0.55 → 0.37 (target 0.45), cotton exit rate 0.34 → 0.29. Hands-off: firm mills ~absent before and after
+  (AI houses don't build or borrow for them yet), so size moments are scored on the league.

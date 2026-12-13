@@ -120,6 +120,12 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - Tick pipeline: January runs the credit year (bank capacity, new banks, AI lines) after the dynasty year; month end runs the credit month
   (relationships, panics, bank failures) before firms' accounts; each firm's accounts first settle its contracts.
 
+## ADR-017 (wage model, 2026-12-13)
+- `data/game/wages.json` (schema `wages.schema.json`): national and per-town wage index, regional factors, background labour share,
+  adaptive trigger Acts, per-Act wage shifts and the labour-market elasticity.
+- `WorldSnapshot.Wages` (null without wages.json): `TownWageSnapshot(City, LevelPermille, HistoricalPermille)` and `AdaptiveFromYear`.
+- Works' wages are `level × wagesPerMonthFarthings` per level; `Simulation.EstimateBuilding` uses the town's level.
+
 ## ADR-015 (specialised AI houses, 2026-12-13)
 - `Simulation(data, seed, start, withPlayer, externalFirms, interactiveDebates, aiHouses = null)`: seats the first `aiHouses` of
   `Scenario.AiFirms` (0..pool size; null = `Scenario.DefaultAiHouses`). `sim.AiHouses` reports it. Lockstep peers must agree.
