@@ -95,7 +95,8 @@ public static class Transport
         {
             var eras = data.Links[l].Eras;
             int e = 0;
-            for (int i = 0; i < eras.Length; i++) if (eras[i].FromYear <= year) e = i;
+            // A canal or railway era waits for its project (ADR-021); other eras open on their date.
+            for (int i = 0; i < eras.Length; i++) if (Lines.LineSystem.EraAllowed(data, s, l, i, year)) e = i;
             if (e == s.LinkEra[l]) continue;
             s.LinkEra[l] = e;
             changed = true;

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/game/lines.schema.json",
+  "title": "IR Guild game data: canal and railway projects (ADR-022)",
+  "type": "object",
+  "required": ["calibration", "projects"],
+  "additionalProperties": false,
+  "properties": {
+    "calibration": { "type": "string", "pattern": "^(placeholder-phase0|tuned|historical:.+)$" },
+    "notes": { "type": "string" },
+    "hazardSlopePerYear": { "type": "number", "minimum": 0 },
+    "utilisationWeight": { "type": "number", "minimum": 0 },
+    "tollShareOfCarriage": { "type": "number", "minimum": 0, "maximum": 1 },
+    "actAlpha": { "type": "number" },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "links", "capitalFarthings", "buildMonths", "availableYear", "promoteYear", "actFeeFarthings", "calibration"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "name": { "type": "string" },
+          "kind": { "enum": ["canal", "railway"] },
+          "links": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "required": ["from", "to", "fromYear"], "additionalProperties": false,
+              "properties": {
+                "from": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                "to": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                "fromYear": { "type": "integer" }
+              }
+            }
+          },
+          "capitalFarthings": { "type": "integer", "minimum": 1 },
+          "buildMonths": { "type": "integer", "minimum": 1 },
+          "availableYear": { "type": "integer" },
+          "promoteYear": { "type": "integer" },
+          "underway": { "type": "boolean" },
+          "actFeeFarthings": { "type": "integer", "minimum": 0 },
+          "otherRevenueFactor": { "type": "number", "minimum": 0 },
+          "calibration": { "type": "string", "pattern": "^(placeholder-phase0|tuned|historical:.+)$" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

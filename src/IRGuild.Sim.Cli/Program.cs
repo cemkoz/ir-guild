@@ -4,12 +4,12 @@ using IRGuild.Sim;
 using IRGuild.Sim.Data;
 
 // Headless runner for the IR Guild simulation.
-//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--tech-metrics FILE.csv] [--start merchant|gentry|none] [--quiet]
+//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--tech-metrics FILE.csv] [--lines FILE.csv] [--start merchant|gentry|none] [--quiet]
 // Prints the final state hash on the last line as `hash=<sha256>` (CI compares these across OSes).
 
 static int Usage()
 {
-    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--tech-metrics FILE.csv] [--start merchant|gentry|none] [--quiet]");
+    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--tech-metrics FILE.csv] [--lines FILE.csv] [--start merchant|gentry|none] [--quiet]");
     return 2;
 }
 
@@ -38,6 +38,7 @@ string? monthlyPath = null;
 string? wagesPath = null;
 string? creditPath = null;
 string? techPath = null;
+string? linesPath = null;
 bool quiet = false;
 string start = "merchant";
 for (int i = 1; i < args.Length; i++)
@@ -53,6 +54,7 @@ for (int i = 1; i < args.Length; i++)
         case "--wages": wagesPath = Next(); break;
         case "--credit": creditPath = Next(); break;
         case "--tech-metrics": techPath = Next(); break;
+        case "--lines": linesPath = Next(); break;
         case "--quiet": quiet = true; break;
         case "--start": start = Next(); break;
         default: return Usage();
@@ -77,6 +79,7 @@ void TechRows(WorldSnapshot snap, int year)
             $"{year},{t.BuildingType},{t.Id},{t.SharePermille},{t.OutputSharePermille},{t.UnitCostPerBatch},{snap.Buildings.Where(b => b.Method == t.Id).Sum(b => b.Level)}\n");
 }
 if (tech != null) TechRows(sim.Snapshot(), data.Economy.StartYear - 1); // the 1770 mix, before its first diffusion step
+var linesCsv = linesPath is null ? null : new StringBuilder("year,project,kind,stage,historical_year,opened_year,capital_farthings,subscribed_farthings,revenue_last_month_farthings,capital_now_farthings\n");
 var wall = System.Diagnostics.Stopwatch.StartNew();
 
 for (int y = 0; y < years; y++)
@@ -109,6 +112,9 @@ for (int y = 0; y < years; y++)
             foreach (var m in c.Markets)
                 csv.Append(CultureInfo.InvariantCulture, $"{snap.Year - 1},{c.Id},{m.Good},{m.PriceFarthings},{m.Stock},{m.Produced}\n");
     if (tech != null) TechRows(snap, snap.Year - 1);
+    if (linesCsv != null)
+        foreach (var l in snap.Lines ?? Array.Empty<IRGuild.Sim.Lines.LineSnapshot>())
+            linesCsv.Append(CultureInfo.InvariantCulture, $"{snap.Year - 1},{l.Id},{l.Kind},{l.Stage},{l.HistoricalYear},{l.OpenedYear},{l.CapitalFarthings},{l.SubscribedFarthings},{l.RevenueLastMonthFarthings},{l.CapitalNowFarthings}\n");
 }
 
 if (csv != null) File.WriteAllText(metricsPath!, csv.ToString());
@@ -116,6 +122,7 @@ if (wagesCsv != null) File.WriteAllText(wagesPath!, wagesCsv.ToString());
 if (creditCsv != null) File.WriteAllText(creditPath!, creditCsv.ToString());
 if (monthly != null) File.WriteAllText(monthlyPath!, monthly.ToString());
 if (tech != null) File.WriteAllText(techPath!, tech.ToString());
+if (linesCsv != null) File.WriteAllText(linesPath!, linesCsv.ToString());
 
 var final = sim.Snapshot();
 if (!quiet)

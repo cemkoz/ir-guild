@@ -207,6 +207,7 @@ public static class PoliticsSystem
         if (a.Kind == ActKind.Private && a.Sessions >= data.Politics.PrivateMaxSessions)
         {
             a.Stage = ActStage.Lapsed;
+            if (a.Line >= 0) Lines.LineSystem.Lapsed(data, s, a.Line);
             s.Log(a.Promoter, $"The private bill for {a.Name} has lapsed.");
         }
         else if (a.Kind != ActKind.Public && a.Promoter >= 0)
@@ -231,7 +232,7 @@ public static class PoliticsSystem
             var def = p.Acts[a.Def];
             hist += p.BreadWeight * def.BreadTrigger * ps.BreadExcess + p.ThreatWeight * def.ThreatTrigger * ps.Threat;
         }
-        else if (a.Kind == ActKind.Private)
+        else if (a.Kind == ActKind.Private && a.Line < 0)
         {
             long total = 0, taken = 0;
             int n = Systems.FirmActions.PlotCount(data, s, a.City);
@@ -316,6 +317,9 @@ public static class PoliticsSystem
                 }
                 else if (a.Template is BillTemplate.Bounty or BillTemplate.Duty) ps.Notoriety[a.Promoter] += Fixed.One;
                 s.Log(a.Promoter, $"Parliament has passed {s.Firms[a.Promoter].Name}'s bill, the {a.Name} ({year}).");
+                break;
+            case ActKind.Private when a.Line >= 0:
+                Lines.LineSystem.Authorise(data, s, a.Line);
                 break;
             case ActKind.Private:
                 ps.ExtraPlots.Add(new ExtraPlot(a.City, a.PlotKind, a.Promoter));

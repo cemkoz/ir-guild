@@ -75,6 +75,8 @@ public sealed class WorldState
     public Tech.TechnologyState Technology { get; internal set; }
     /// <summary>Banks, loan contracts and panics (ADR-014). Disabled when the data has no lenders.json.</summary>
     public Systems.CreditState Credit { get; internal set; } = Systems.CreditState.Disabled();
+    /// <summary>Canal and railway projects (ADR-021).</summary>
+    public Lines.LinesState Lines { get; internal set; } = IRGuild.Sim.Lines.LinesState.Disabled();
     /// <summary>Town wage levels (ADR-017). Disabled when the data has no wages.json.</summary>
     public Systems.WageState Wages { get; internal set; } = Systems.WageState.Disabled();
     public Systems.BoomState Booms { get; internal set; } = Systems.BoomState.Disabled();
@@ -175,6 +177,7 @@ public sealed class WorldState
         NextEntityId = o.NextEntityId;
         Dynasty = o.Dynasty.Clone();
         Credit = o.Credit.Clone();
+        Lines = o.Lines.Clone();
         Wages = o.Wages.Clone();
         Booms = o.Booms.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
