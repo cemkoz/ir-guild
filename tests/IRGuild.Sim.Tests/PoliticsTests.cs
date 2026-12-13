@@ -33,6 +33,50 @@ public class PoliticsTests
         Assert.Contains(p.Acts, a => a.Id == "corn_law_repeal" && a.Major);
     }
 
+    // ------------------------------------------------------------ parties (ADR-011 addendum)
+
+    [Fact]
+    public void Parties_SplitInterestsIntoBlocs_PartyQuestionsDivideThem_FreeVotesDoNot()
+    {
+        var sim = NewSim();
+        var p = sim.Data.Politics;
+        int tory = Array.FindIndex(p.Parties, q => q.Id == "tory"), whig = Array.FindIndex(p.Parties, q => q.Id == "whig");
+        int landed = p.FactionIndex("landed");
+        Assert.All(p.Factions, f => Assert.Equal(1m, decimal.Round(f.PartyShare.Aggregate(Fixed.Zero, (a, b) => a + b).ToDecimal(), 6)));
+
+        // Reform 1832 is a party question: Whig squires are pulled toward it, Tory squires away; c = 0.4.
+        var reform = Act(sim, "reform_act_1832");
+        var whigLanded = PoliticsSystem.BlocLean(p, reform, landed, whig).ToDecimal();
+        var toryLanded = PoliticsSystem.BlocLean(p, reform, landed, tory).ToDecimal();
+        Assert.InRange(whigLanded, -0.081m, -0.079m);   // 0.6·(−0.8) + 0.4·1
+        Assert.InRange(toryLanded, -0.881m, -0.879m);   // 0.6·(−0.8) + 0.4·(−1)
+        // The Corn Law of 1815 is a free vote: both parties' squires vote their interest.
+        var corn = Act(sim, "corn_law_1815");
+        Assert.Equal(corn.Stakes[landed], PoliticsSystem.BlocLean(p, corn, landed, tory));
+        Assert.Equal(corn.Stakes[landed], PoliticsSystem.BlocLean(p, corn, landed, whig));
+        Assert.Equal(corn.Stakes[landed], PoliticsSystem.InterestLean(p, corn, landed));
+    }
+
+    [Fact]
+    public void Parties_Snapshot_NamesBlocs_SumsSeats_AndRenamesOverTime()
+    {
+        var sim = NewSim();
+        var pol = sim.Snapshot().Politics!;
+        Assert.Equal(new[] { "Tories", "Whigs" }, pol.Parties!.Select(q => q.Name));
+        Assert.InRange(pol.Parties!.Sum(q => q.SeatsPermille), 998, 1002);
+        Assert.InRange(pol.Blocs!.Sum(b => b.SeatsPermille), 997, 1003);
+        Assert.Contains(pol.Blocs!, b => b.Name == "Tory landed interest" && b.Party == "tory" && b.Faction == "landed");
+        Assert.DoesNotContain(pol.Blocs!, b => b.Faction == "radicals" && b.Party == "tory");   // zero share: no bloc
+        var reform = pol.Acts.Single(a => a.Id == "reform_act_1832");
+        Assert.NotNull(reform.PartyLine);
+        Assert.Equal(8, reform.Leans!.Count);
+        Assert.Null(pol.Acts.Single(a => a.Id == "corn_law_1815").PartyLine);
+        var p = sim.Data.Politics;
+        Assert.Equal("Conservatives", p.Parties.Single(q => q.Id == "tory").In(1846).Name);
+        Assert.Equal("Whigs", p.Parties.Single(q => q.Id == "whig").In(1858).Name);
+        Assert.Equal("Liberal", p.Parties.Single(q => q.Id == "whig").In(1859).Adjective);
+    }
+
     [Fact]
     public void Logistic_IsMonotoneAndCentred()
     {
@@ -166,6 +210,7 @@ public class PoliticsTests
     {
         var sim = NewSim();
         sim.Execute(new ProposeBillCommand(0, P, "bounty", Good: "grain", Permille: 100, Title: "  Halden's\tCorn\n Bounty  "));
+        sim.State.Politics.LastBillYear[0] = int.MinValue;   // the one-bill-per-3-years rule is tested elsewhere
         sim.Execute(new ProposeBillCommand(0, P, "bounty", Good: "grain", Permille: 100, Title: "   "));
         sim.Execute(new PromotePrivateActCommand(0, P, "manchester", "riverside", new string('x', 200)));
         var mine = sim.State.Politics.Acts.Where(a => a.Kind != ActKind.Public).ToList();
@@ -202,11 +247,47 @@ public class PoliticsTests
     // ------------------------------------------------------------ player bills
 
     [Fact]
+    public void Bills_OnePerHouseEveryThreeYears_PrivateActsNotCounted()
+    {
+        var sim = NewSim();
+        sim.Execute(new ProposeBillCommand(0, P, "bounty", Good: "grain", Permille: 100));
+        sim.Execute(new ProposeBillCommand(0, P, "regulation", BuildingType: "spinning_mill", Permille: 50));
+        sim.Execute(new PromotePrivateActCommand(0, P, "manchester", "riverside"));
+        var ps = sim.State.Politics;
+        Assert.Single(ps.Acts, a => a.Kind == ActKind.Bill);           // the second bill was refused
+        Assert.Single(ps.Acts, a => a.Kind == ActKind.Private);        // a petition for land is not a bill
+        Assert.Equal(1773, sim.Snapshot().Politics!.Families.Single(f => f.Firm == P).NextBillYear);
+        sim.RunTicks(3L * Simulation.TicksPerYear);
+        sim.Execute(new ProposeBillCommand(sim.Tick, P, "regulation", BuildingType: "spinning_mill", Permille: 50));
+        Assert.Equal(2, ps.Acts.Count(a => a.Kind == ActKind.Bill && a.Promoter == 0));
+    }
+
+    [Fact]
+    public void Bills_LapseAfterThreeFailedSessions_EarlyRegisterActsReturnToTheRegister()
+    {
+        var sim = NewSim();
+        sim.Execute(new ProposeBillCommand(0, P, "burden", TargetFirm: sim.State.Firms.First(f => f.IsAi).Id, Permille: 20));
+        var bill = sim.State.Politics.Acts.Single(a => a.Kind == ActKind.Bill);
+        bill.Alpha = Fixed.FromInt(-12);                              // cannot pass
+        sim.State.Politics.LastBillYear[0] = int.MinValue;
+        sim.Execute(new ProposeBillCommand(0, P, "register", Act: "combination_acts"));
+        var early = Act(sim, "combination_acts");
+        Assert.Equal(ActStage.Proposed, early.Stage);
+        early.Alpha = Fixed.FromInt(-12);
+        sim.RunTicks(2L * Simulation.TicksPerYear + 8 * Simulation.TicksPerMonth);   // sessions of 1770, 1771, 1772
+        Assert.Equal(ActStage.Lapsed, bill.Stage);
+        Assert.Equal(ActStage.Dormant, early.Stage);
+        Assert.Equal(-1, early.Promoter);
+        Assert.Equal(sim.StateHash(), sim.Clone().StateHash());
+    }
+
+    [Fact]
     public void BountyBill_PaysProducers_AndBurdenBillLeviesTheTarget()
     {
         var sim = new Simulation(TestData.Load(), 42, "gentry", externalFirms: new[] { "rival" });
         sim.State.Firms[0].Cash += 10_000 * Money.FarthingsPerPound;
         sim.Execute(new ProposeBillCommand(0, P, "bounty", Good: "grain", Permille: 100));
+        sim.State.Politics.LastBillYear[0] = int.MinValue;   // this test needs two bills at once; the cooldown has its own test
         sim.Execute(new ProposeBillCommand(0, P, "burden", TargetFirm: "rival", Permille: 50));
         var bills = sim.State.Politics.Acts.Where(a => a.Kind == ActKind.Bill).ToList();
         Assert.Equal(2, bills.Count);

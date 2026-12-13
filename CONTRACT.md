@@ -90,6 +90,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   open `Debate` (pledges sealed until the pledge phase ends), `LastDivision` (probability with historical / resources / persuasion logits),
   available frames. Plots may include `"<kind>-x<n>"` extra plots from private Acts.
 
+- Parties (ADR-011 addendum): `PoliticsSnapshot.Parties` / `Blocs` / `PartyCohesionPermille`; `ActSnapshot.PartyLine` (null on a free vote) and `Leans` (lean of every interest × party bloc, permille).
+
 ## ADR-013 (dynasty layer, 2026-12-13)
 - Commands: `buy_land`, `sell_land`, `build_country_house`, `philanthropy`, `set_education`, `appoint_manager`, `dismiss_manager`,
   `propose_match`, `set_marriage_hold` (people referenced by numeric `person` id from `FamilySnapshot.Members`).

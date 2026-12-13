@@ -24,26 +24,46 @@
       "name": "The landed interest",
       "seats": 0.6,
       "organisation": 1.0,
-      "notes": "Country gentlemen and aristocratic patrons."
+      "notes": "Country gentlemen and aristocratic patrons.",
+      "party": {
+        "tory": 0.65,
+        "whig": 0.35
+      },
+      "short": "landed interest"
     },
     {
       "id": "crown_church",
       "name": "Crown and Church",
       "seats": 0.2,
       "organisation": 0.8,
-      "notes": "Placemen, court and Church interest."
+      "notes": "Placemen, court and Church interest.",
+      "party": {
+        "tory": 0.95,
+        "whig": 0.05
+      },
+      "short": "Court and Church men"
     },
     {
       "id": "manufacturers",
       "name": "Commerce and manufactures",
       "seats": 0.15,
-      "organisation": 0.5
+      "organisation": 0.5,
+      "party": {
+        "tory": 0.3,
+        "whig": 0.7
+      },
+      "short": "commercial men"
     },
     {
       "id": "radicals",
       "name": "Radicals and the people",
       "seats": 0.05,
-      "organisation": 0.2
+      "organisation": 0.2,
+      "party": {
+        "tory": 0.0,
+        "whig": 1.0
+      },
+      "short": "Radicals"
     }
   ],
   "groups": [
@@ -278,7 +298,7 @@
       "major": false,
       "proposedFrom": 1780,
       "agitationFrom": 1779,
-      "alpha": -1.238,
+      "alpha": -1.804,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.4,
@@ -297,7 +317,11 @@
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
       "source": "Civil Establishment Act 1782 (22 Geo. III c. 82); not yet in data/history/acts.yaml",
-      "notes": "Burke's economical reform; trims the civil list."
+      "notes": "Burke's economical reform; trims the civil list.",
+      "partyLine": {
+        "whig": 1.0,
+        "tory": -0.5
+      }
     },
     {
       "id": "combination_acts",
@@ -306,7 +330,7 @@
       "major": false,
       "proposedFrom": 1798,
       "agitationFrom": 1797,
-      "alpha": -3.855,
+      "alpha": -3.867,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.6,
@@ -366,7 +390,7 @@
       "major": false,
       "proposedFrom": 1823,
       "agitationFrom": 1822,
-      "alpha": -0.779,
+      "alpha": -0.782,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.8,
@@ -425,7 +449,7 @@
       "major": true,
       "proposedFrom": 1805,
       "agitationFrom": 1823,
-      "alpha": -2.45,
+      "alpha": -2.484,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.3,
@@ -455,7 +479,7 @@
       "major": true,
       "proposedFrom": 1785,
       "agitationFrom": 1815,
-      "alpha": -5.789,
+      "alpha": -5.93,
       "opinionInflow": 0.6,
       "stakes": {
         "manufacturers": 0.8,
@@ -482,7 +506,11 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "data/history/acts.yaml#reform_act_1832 (passed year)"
+      "source": "data/history/acts.yaml#reform_act_1832 (passed year)",
+      "partyLine": {
+        "whig": 1.0,
+        "tory": -1.0
+      }
     },
     {
       "id": "factory_act_1833",
@@ -520,7 +548,7 @@
       "major": false,
       "proposedFrom": 1833,
       "agitationFrom": 1832,
-      "alpha": -3.6,
+      "alpha": -4.012,
       "opinionInflow": 0.35,
       "stakes": {
         "landed": 0.4,
@@ -538,7 +566,11 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "data/history/acts.yaml#poor_law_amendment_act_1834 (passed year)"
+      "source": "data/history/acts.yaml#poor_law_amendment_act_1834 (passed year)",
+      "partyLine": {
+        "whig": 0.6,
+        "tory": 0.3
+      }
     },
     {
       "id": "sinecure_abolition",
@@ -547,7 +579,7 @@
       "major": false,
       "proposedFrom": 1810,
       "agitationFrom": 1810,
-      "alpha": -4.861,
+      "alpha": -4.86,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.5,
@@ -575,7 +607,7 @@
       "major": false,
       "proposedFrom": 1834,
       "agitationFrom": 1833,
-      "alpha": 0.232,
+      "alpha": -0.308,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.6,
@@ -595,7 +627,11 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "data/history/acts.yaml#municipal_corporations_act_1835 (passed year)"
+      "source": "data/history/acts.yaml#municipal_corporations_act_1835 (passed year)",
+      "partyLine": {
+        "whig": 1.0,
+        "tory": -0.3
+      }
     },
     {
       "id": "bank_charter_act",
@@ -658,7 +694,7 @@
       "major": true,
       "proposedFrom": 1838,
       "agitationFrom": 1838,
-      "alpha": -1.093,
+      "alpha": -1.528,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 1.0,
@@ -683,7 +719,11 @@
         "grain"
       ],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "data/history/acts.yaml#corn_law_repeal_1846 (passed year)"
+      "source": "data/history/acts.yaml#corn_law_repeal_1846 (passed year)",
+      "partyLine": {
+        "whig": 1.0,
+        "tory": -0.5
+      }
     },
     {
       "id": "ten_hours_act",
@@ -777,7 +817,7 @@
       "major": true,
       "proposedFrom": 1852,
       "agitationFrom": 1864,
-      "alpha": -0.295,
+      "alpha": -1.525,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.8,
@@ -800,7 +840,11 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "data/history/acts.yaml#reform_act_1867 (passed year)"
+      "source": "data/history/acts.yaml#reform_act_1867 (passed year)",
+      "partyLine": {
+        "tory": 0.6,
+        "whig": 0.3
+      }
     },
     {
       "id": "education_act",
@@ -809,7 +853,7 @@
       "major": false,
       "proposedFrom": 1867,
       "agitationFrom": 1865,
-      "alpha": -2.686,
+      "alpha": -3.49,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.5,
@@ -827,7 +871,11 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "data/history/acts.yaml#elementary_education_act_1870 (passed year)"
+      "source": "data/history/acts.yaml#elementary_education_act_1870 (passed year)",
+      "partyLine": {
+        "whig": 0.6,
+        "tory": 0.0
+      }
     },
     {
       "id": "trade_union_act",
@@ -865,7 +913,7 @@
       "major": false,
       "proposedFrom": 1833,
       "agitationFrom": 1867,
-      "alpha": -2.928,
+      "alpha": -3.095,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.8,
@@ -886,7 +934,11 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "data/history/acts.yaml#ballot_act_1872 (passed year)"
+      "source": "data/history/acts.yaml#ballot_act_1872 (passed year)",
+      "partyLine": {
+        "whig": 1.0,
+        "tory": -1.0
+      }
     },
     {
       "id": "corrupt_practices_act",
@@ -922,7 +974,7 @@
       "major": true,
       "proposedFrom": 1877,
       "agitationFrom": 1880,
-      "alpha": -0.427,
+      "alpha": -1.005,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.9,
@@ -943,7 +995,11 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "data/history/acts.yaml#reform_act_1884 (passed year)"
+      "source": "data/history/acts.yaml#reform_act_1884 (passed year)",
+      "partyLine": {
+        "whig": 1.0,
+        "tory": -0.5
+      }
     },
     {
       "id": "parliament_act_1911",
@@ -952,7 +1008,7 @@
       "major": true,
       "proposedFrom": 1907,
       "agitationFrom": 1909,
-      "alpha": 0.21,
+      "alpha": -0.147,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.8,
@@ -970,7 +1026,11 @@
       },
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
-      "source": "data/history/acts.yaml#parliament_act_1911 (passed year)"
+      "source": "data/history/acts.yaml#parliament_act_1911 (passed year)",
+      "partyLine": {
+        "whig": 1.0,
+        "tory": -1.0
+      }
     }
   ],
   "boroughs": {
@@ -1005,7 +1065,9 @@
     "consumerStake": 0.3,
     "regulationStake": 0.6,
     "burdenAlpha": -2.5,
-    "calibration": "placeholder-phase0"
+    "calibration": "placeholder-phase0; maxSessions and cooldownYears are design rules (Cem, 2026-12-13), not historical",
+    "maxSessions": 3,
+    "cooldownYears": 3
   },
   "privateActs": {
     "feeFarthings": {
@@ -1056,5 +1118,34 @@
   "startFactions": {
     "gentry": "landed",
     "merchant": "manufacturers"
-  }
+  },
+  "partyCohesion": 0.4,
+  "parties": [
+    {
+      "id": "tory",
+      "name": "Tories",
+      "adjective": "Tory",
+      "renames": [
+        {
+          "from": 1834,
+          "name": "Conservatives",
+          "adjective": "Conservative"
+        }
+      ],
+      "source": "Name change: Peel's Tamworth Manifesto (Dec 1834) is the conventional start of 'Conservative'. Seat splits and party lines are placeholder-phase0."
+    },
+    {
+      "id": "whig",
+      "name": "Whigs",
+      "adjective": "Whig",
+      "renames": [
+        {
+          "from": 1859,
+          "name": "Liberals",
+          "adjective": "Liberal"
+        }
+      ],
+      "source": "Name change: the Willis's Rooms meeting (June 1859) is the conventional founding of the Liberal Party. Seat splits and party lines are placeholder-phase0."
+    }
+  ]
 }
