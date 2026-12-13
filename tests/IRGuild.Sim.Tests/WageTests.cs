@@ -32,10 +32,12 @@ public class WageTests
     }
 
     [Fact]
-    public void ShippedData_LeavesBaseWagesUnchanged()
+    public void ShippedData_StartsOnTheHistoricalPath()
     {
+        // Shipped wages.json is the sourced index (playtest/calibration/build_wages.py): towns start at their 1770 regional level.
         var sim = new Simulation(TestData.Load(), 42, "merchant");
-        Assert.All(sim.Snapshot().Wages!.Towns, t => Assert.Equal(1000, t.LevelPermille));
+        Assert.All(sim.Snapshot().Wages!.Towns, t => Assert.Equal(t.HistoricalPermille, t.LevelPermille));
+        Assert.All(sim.Snapshot().Wages!.Towns, t => Assert.InRange(t.LevelPermille, 900, 1400));
     }
 
     [Fact]
