@@ -142,7 +142,9 @@ public class AiHouseTests
         // A runaway house is one that takes nearly everything, on average across histories. Concentration among the houses
         // follows the economy's sector returns (in Dec 2026 Ashworth's Tyneside coal or Corvell's engineering lead with
         // 55–80%, mean ~68%): that is calibration, tracked by `irguild-playtest houses`, whose yardstick is houses against
-        // the player. This guards only against one house swallowing the field.
+        // the player. This guards only against one house swallowing the field. It is a loosening, not the target: the target
+        // is far lower (no family firm of the period held more than a modest share of its rivals' combined wealth), and the
+        // leading-house share is a playtest scorecard moment so calibration drives it down. Tighten this as it falls.
         Assert.True(shareSum / seeds.Length < 0.85, $"the leading house averages over 85% of the houses' wealth: {string.Join("; ", notes)}");
         Assert.True(survived * 4 >= seeds.Length * 8 * 3, $"only {survived} of {seeds.Length * 8} house-runs survived (want 3/4): {string.Join("; ", notes)}");
     }
