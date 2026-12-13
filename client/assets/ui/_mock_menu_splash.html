@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>splash mock</title><style>@font-face{font-family:"Caslon";src:url(../fonts/LibreCaslonText-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"Caslon";font-style:italic;src:url(../fonts/LibreCaslonText-Italic-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"CaslonDisplay";src:url(../fonts/LibreCaslonDisplay-Regular.ttf)}
+@font-face{font-family:"Franklin";src:url(../fonts/LibreFranklin-Variable.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:1080px;overflow:hidden}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#B7C6C4;font:400 18px/1.4 Caslon,serif;color:#2B2420}
+.n,.caps{font-family:Franklin,sans-serif;font-weight:500;font-feature-settings:"tnum" 1}
+.caps{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44}
+.box{position:absolute}
+.sheet{border:12px solid;border-image:url(png/panel_sheet@2x.png) 24 fill/12px}
+.well{border:6px solid;border-image:url(png/panel_well@2x.png) 12 fill/6px}
+.title{font:700 24px Caslon;letter-spacing:.04em;font-variant-caps:small-caps}
+.ital{font-style:italic;color:#5A4E44;font-size:17px}
+.profit{color:#3A6A5D}.loss{color:#9E3826}
+.sep{width:1px;height:32px;background:#C9B892}
+/* top bar */
+#top{left:0;top:0;width:1920px;height:64px;background:#EFE6D2;border-bottom:1px solid #C9B892;display:flex;align-items:center;padding:0 32px;gap:32px}
+#top:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-top:1px solid #8C7E6E}
+.fam{font:700 22px Caslon;letter-spacing:.04em;font-variant-caps:small-caps;display:flex;align-items:center;gap:12px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .v{font-size:26px;line-height:1.05;display:block}
+.stat .caps{display:block;line-height:1.1}
+.mid{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:28px;pointer-events:none}
+.date{font:400 22px Caslon;display:flex;align-items:center;gap:10px}
+.spd{display:flex;gap:6px}
+.b{width:44px;height:44px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;display:flex;align-items:center;justify-content:center}
+.b img{width:24px}.b.on{border-image-source:url(png/button_pressed@2x.png)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 12px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 18px Caslon;height:46px;white-space:nowrap}
+.btn img{width:24px}
+.btn.pri{border-image-source:url(png/button_primary_normal@2x.png);color:#F7F1E3}
+.btn.pri img{filter:grayscale(1) invert(1) brightness(1.5)}
+.badge{background:#B5432F;color:#F7F1E3;font:500 13px Franklin;border-radius:10px;padding:1px 8px}
+.label{position:absolute;font:400 20px Caslon;letter-spacing:.12em;text-transform:uppercase;color:#2B2420;white-space:nowrap;
+ text-shadow:-3px 0 #EFE6D2,3px 0 #EFE6D2,0 -3px #EFE6D2,0 3px #EFE6D2,-2px -2px #EFE6D2,2px 2px #EFE6D2,-2px 2px #EFE6D2,2px -2px #EFE6D2}
+.tag{position:absolute;font:500 14px Franklin;background:#F7F1E3;border:1px solid #2B2420;padding:1px 8px;color:#2B2420;white-space:nowrap}
+.mock{position:absolute;font:500 13px Franklin;letter-spacing:.07em;color:#2F4F6F;text-transform:uppercase;background:#EFE6D2;padding:2px 8px;border:1px solid #C9B892}
+.alert{display:flex;align-items:center;gap:12px;padding:0 16px 0 14px;border:8px solid;border-image:url(png/alert_bar_warning@2x.png) 16 fill/8px;height:60px;font-size:18px}
+.alert img{width:24px}.alert .ts{margin-left:auto;font:500 13px Franklin;letter-spacing:.07em;color:#5A4E44}.alert b{font-weight:700}
+.tabs{display:flex;gap:4px;padding-left:4px;position:relative;z-index:2;margin-bottom:-1px}
+.tab{height:40px;border:8px solid;border-bottom:0;border-image:url(png/tab_inactive@2x.png) 16 16 0 16 fill/8px 8px 0 8px;padding:5px 18px 0;font:700 17px Caslon;color:#5A4E44;margin-top:4px;height:36px}
+.tab.act{border-image-source:url(png/tab_active@2x.png);color:#2B2420;height:41px;margin-top:0}
+.pbody{border-top:1px solid #5A4E44;position:relative;z-index:1}
+.rule{display:block;margin:0 auto}
+body{margin:0;background:#EFE6D2}</style></head><body><img src="../brand/splash.svg" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><div style="position:absolute;left:580px;top:984px;width:760px;height:16px;background:#EFE6D2"></div><div style="position:absolute;left:580px;top:984px;width:760px;height:16px;box-sizing:border-box;border:2px solid #2B2420;background:#EFE6D2;border-radius:3px"></div><div style="position:absolute;left:583px;top:987px;width:448px;height:10px;background:#B5432F;border-radius:2px"></div><div style="position:absolute;left:760px;width:400px;top:952px;height:28px;line-height:28px;text-align:center;font:italic 400 23px/28px Caslon;color:#2B2420;background:#EFE6D2">Posting the price-current&hellip;</div><div style="position:absolute;left:600px;top:742px;width:720px;height:160px"><img src="../brand/loading_tips_frame.svg" style="width:720px;height:160px"><div style="position:absolute;left:32px;width:656px;top:40px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 26px Caslon;color:#2B2420">Tip: carriage by canal costs a fraction of the road.</div></div></body></html>

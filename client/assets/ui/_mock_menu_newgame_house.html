@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><title>A Nation of Shopkeepers new game: your house</title><style>@font-face{font-family:"Caslon";src:url(../fonts/LibreCaslonText-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"Caslon";font-style:italic;src:url(../fonts/LibreCaslonText-Italic-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"CaslonDisplay";src:url(../fonts/LibreCaslonDisplay-Regular.ttf)}
+@font-face{font-family:"Franklin";src:url(../fonts/LibreFranklin-Variable.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:1080px;overflow:hidden}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#B7C6C4;font:400 18px/1.4 Caslon,serif;color:#2B2420}
+.n,.caps{font-family:Franklin,sans-serif;font-weight:500;font-feature-settings:"tnum" 1}
+.caps{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44}
+.box{position:absolute}
+.sheet{border:12px solid;border-image:url(png/panel_sheet@2x.png) 24 fill/12px}
+.well{border:6px solid;border-image:url(png/panel_well@2x.png) 12 fill/6px}
+.title{font:700 24px Caslon;letter-spacing:.04em;font-variant-caps:small-caps}
+.ital{font-style:italic;color:#5A4E44;font-size:17px}
+.profit{color:#3A6A5D}.loss{color:#9E3826}
+.sep{width:1px;height:32px;background:#C9B892}
+/* top bar */
+#top{left:0;top:0;width:1920px;height:64px;background:#EFE6D2;border-bottom:1px solid #C9B892;display:flex;align-items:center;padding:0 32px;gap:32px}
+#top:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-top:1px solid #8C7E6E}
+.fam{font:700 22px Caslon;letter-spacing:.04em;font-variant-caps:small-caps;display:flex;align-items:center;gap:12px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .v{font-size:26px;line-height:1.05;display:block}
+.stat .caps{display:block;line-height:1.1}
+.mid{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:28px;pointer-events:none}
+.date{font:400 22px Caslon;display:flex;align-items:center;gap:10px}
+.spd{display:flex;gap:6px}
+.b{width:44px;height:44px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;display:flex;align-items:center;justify-content:center}
+.b img{width:24px}.b.on{border-image-source:url(png/button_pressed@2x.png)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 12px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 18px Caslon;height:46px;white-space:nowrap}
+.btn img{width:24px}
+.btn.pri{border-image-source:url(png/button_primary_normal@2x.png);color:#F7F1E3}
+.btn.pri img{filter:grayscale(1) invert(1) brightness(1.5)}
+.badge{background:#B5432F;color:#F7F1E3;font:500 13px Franklin;border-radius:10px;padding:1px 8px}
+.label{position:absolute;font:400 20px Caslon;letter-spacing:.12em;text-transform:uppercase;color:#2B2420;white-space:nowrap;
+ text-shadow:-3px 0 #EFE6D2,3px 0 #EFE6D2,0 -3px #EFE6D2,0 3px #EFE6D2,-2px -2px #EFE6D2,2px 2px #EFE6D2,-2px 2px #EFE6D2,2px -2px #EFE6D2}
+.tag{position:absolute;font:500 14px Franklin;background:#F7F1E3;border:1px solid #2B2420;padding:1px 8px;color:#2B2420;white-space:nowrap}
+.mock{position:absolute;font:500 13px Franklin;letter-spacing:.07em;color:#2F4F6F;text-transform:uppercase;background:#EFE6D2;padding:2px 8px;border:1px solid #C9B892}
+.alert{display:flex;align-items:center;gap:12px;padding:0 16px 0 14px;border:8px solid;border-image:url(png/alert_bar_warning@2x.png) 16 fill/8px;height:60px;font-size:18px}
+.alert img{width:24px}.alert .ts{margin-left:auto;font:500 13px Franklin;letter-spacing:.07em;color:#5A4E44}.alert b{font-weight:700}
+.tabs{display:flex;gap:4px;padding-left:4px;position:relative;z-index:2;margin-bottom:-1px}
+.tab{height:40px;border:8px solid;border-bottom:0;border-image:url(png/tab_inactive@2x.png) 16 16 0 16 fill/8px 8px 0 8px;padding:5px 18px 0;font:700 17px Caslon;color:#5A4E44;margin-top:4px;height:36px}
+.tab.act{border-image-source:url(png/tab_active@2x.png);color:#2B2420;height:41px;margin-top:0}
+.pbody{border-top:1px solid #5A4E44;position:relative;z-index:1}
+.rule{display:block;margin:0 auto}
+
+body{background:#B7C6C4}
+.bg{position:absolute;inset:0;width:1920px;height:1080px}
+.veil{position:absolute;inset:0;background:#EFE6D2;opacity:.62}
+.disp{font-family:CaslonDisplay,Caslon,serif;font-weight:400;letter-spacing:.01em}
+.dim{color:#8C7E6E}
+.tagp{display:inline-block;font:500 12px Franklin;letter-spacing:.08em;text-transform:uppercase;border:1px solid #8C7E6E;color:#5A4E44;padding:2px 9px;background:#F7F1E3;white-space:nowrap}
+.tagp.rec{border-color:#3A6A5D;color:#3A6A5D}
+.stamp{position:absolute;border:3px double #B5432F;color:#B5432F;font:500 17px Franklin;letter-spacing:.14em;text-transform:uppercase;padding:6px 18px;transform:rotate(-4deg);background:#F7F1E3}
+/* title */
+#sheetm{left:72px;top:446px;width:440px;padding:10px 10px 14px}
+.mi{display:flex;align-items:center;height:64px;padding:0 20px;font:400 28px Caslon;border-bottom:1px solid #C9B892;position:relative}
+.mi:last-of-type{border-bottom:0}
+.mi.hov{background:#F7F1E3;box-shadow:inset 4px 0 #2F4F6F}
+.mi.hov .t{border-bottom:2px solid #2B2420;padding-bottom:1px}
+.mi.off{color:#8C7E6E}
+.mi .tagp{margin-left:auto}
+.hint{margin:10px 20px 4px;font:italic 400 18px Caslon;color:#5A4E44;border-top:1px solid #C9B892;padding-top:12px}
+/* wizard */
+.page{position:absolute;left:96px;top:48px;width:1728px;height:984px}
+.page .in{padding:30px 48px 0}
+.steps{display:flex;align-items:center;gap:14px}
+.st{display:flex;align-items:center;gap:10px}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid #8C7E6E;font:500 14px Franklin;display:flex;align-items:center;justify-content:center;color:#8C7E6E;background:#F7F1E3}
+.st.done .dot{background:#2B2420;border-color:#2B2420;color:#F7F1E3}
+.st.cur .dot{background:#2F4F6F;border-color:#2B2420;color:#F7F1E3}
+.st .caps{color:#8C7E6E}.st.cur .caps,.st.done .caps{color:#2B2420}
+.sl{width:56px;height:1px;background:#C9B892}
+h1.disp{font-size:52px;line-height:1.1;margin:18px 0 0}
+.nav{position:absolute;left:48px;right:48px;bottom:30px;display:flex;align-items:center}
+.nav .mid{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:12px;align-items:center;pointer-events:none}
+.pd{width:12px;height:12px;border-radius:50%;border:1.5px solid #5A4E44;background:#F7F1E3}.pd.on{background:#2F4F6F;border-color:#2B2420;width:14px;height:14px}.pd.dn{background:#5A4E44}
+.btn.big{height:54px;padding:0 28px;font-size:20px}
+.btn.dis{border-image-source:url(png/button_disabled@2x.png);color:#8C7E6E}
+.card{position:relative;background:#F7F1E3;border:1px solid #8C7E6E;outline:1px solid #C9B892;outline-offset:-6px}
+.card.sel{border:3px solid #2F4F6F;outline:1px solid #C9B892}
+.card .chk{position:absolute;right:16px;top:14px;display:flex;align-items:center;gap:8px}
+.rad{width:22px;height:22px;border-radius:50%;border:2px solid #5A4E44;background:#F7F1E3;display:inline-block;position:relative}
+.rad.on{border-color:#2B2420}.rad.on:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#2F4F6F}
+.fig{display:flex;gap:44px;margin-top:20px}.fig div{line-height:1.25}.fig .v{font-size:24px;display:block}
+.fld{border:1px solid #5A4E44;background:#F7F1E3;height:52px;display:flex;align-items:center;padding:0 16px;font:400 24px Caslon;width:360px;box-shadow:inset 0 2px 0 #E2D5B8}
+.thumb{width:46px;height:46px;border:1px solid #C9B892;background:#F7F1E3;display:flex;align-items:center;justify-content:center}.thumb img{width:34px;height:34px;object-fit:contain}
+.thumb.on{border:2px solid #2F4F6F;background:#EFE6D2}
+.grp{display:flex;flex-direction:column;gap:8px}.grp .row{display:flex;gap:8px}
+/* prospectus book */
+.book{position:absolute;left:96px;top:100px;width:1728px;height:800px;background:#4A4440;border:2px solid #2B2420;padding:14px}
+.pg{position:absolute;top:14px;height:770px;background:#EFE6D2;border:1px solid #C9B892}
+.pg:after{content:"";position:absolute;inset:10px;border:1px solid #C9B892;pointer-events:none}
+.pg.l{left:14px;width:842px}.pg.r{left:872px;width:842px}
+.spine{position:absolute;left:856px;top:14px;width:16px;height:770px;background:#E2D5B8;border-left:1px solid #8C7E6E;border-right:1px solid #8C7E6E}
+.lobbyrow{display:flex;align-items:center;gap:20px;height:64px;border-bottom:1px solid #C9B892;padding:0 8px}
+</style></head><body><img class="bg" src="../menu/png/2x/title_vignette.png"><div class="veil"></div><div class="box sheet page"><div class="in"><div class="steps"><div class="st done"><span class="dot">&#10003;</span><span class="caps">Scenario</span></div><div class="sl"></div><div class="st cur"><span class="dot">2</span><span class="caps">Your house</span></div><div class="sl"></div><div class="st "><span class="dot">3</span><span class="caps">Before you begin</span></div></div>
+<h1 class="disp">Your house</h1><div class="ital" style="margin-top:2px">Choose how your family begins in 1770. You can read more about each start in the Compendium.</div>
+<div style="display:flex;gap:28px;margin-top:22px"><div class="card sel" style="width:812px;height:424px;padding:22px 24px"><div class="chk"><span class="tagp rec">Chosen</span><span class="rad on"></span></div><div style="display:flex;gap:24px"><img src="../menu/png/2x/start_merchant.png" style="width:352px;height:205px;border:1px solid #2B2420;flex:none"><div style="padding-top:6px;padding-right:110px"><div style="font:700 28px Caslon">Merchant-manufacturer</div><div style="font-size:19px;line-height:1.4;margin-top:8px;color:#2B2420">A Manchester fustian merchant with ready money and no land. Free to build, but every pound is at risk.</div></div></div><div class="fig"><div><span class="caps">Cash</span><span class="n v">£2,500.00</span></div><div><span class="caps">Starting works</span><span class="n v" style="font-family:Caslon;font-weight:400;font-size:22px">None yet</span></div><div><span class="caps">Home town</span><span class="v" style="font-size:24px">Manchester</span></div></div><div class="ital" style="position:absolute;left:24px;right:24px;bottom:22px;font-size:19px;border-top:1px solid #C9B892;padding-top:14px">Free to build; every pound at risk.</div></div><div class="card" style="width:812px;height:424px;padding:22px 24px"><div class="chk"><span class="rad"></span></div><div style="display:flex;gap:24px"><img src="../menu/png/2x/start_gentry.png" style="width:352px;height:205px;border:1px solid #2B2420;flex:none"><div style="padding-top:6px;padding-right:110px"><div style="font:700 28px Caslon">Landed gentry</div><div style="font-size:19px;line-height:1.4;margin-top:8px;color:#2B2420">A Warwickshire squire: little cash, but an estate farm and a coal pit near Birmingham. Asset-rich, cash-poor.</div></div></div><div class="fig"><div><span class="caps">Cash</span><span class="n v">£600.00</span></div><div><span class="caps">Starting works</span><span class="n v" style="font-family:Caslon;font-weight:400;font-size:22px">A farm and a coal pit</span></div><div><span class="caps">Home town</span><span class="v" style="font-size:24px">Birmingham</span></div></div><div class="ital" style="position:absolute;left:24px;right:24px;bottom:22px;font-size:19px;border-top:1px solid #C9B892;padding-top:14px">Safe footing, slow start; land is your capital.</div></div></div>
+<div style="display:flex;gap:60px;margin-top:40px;align-items:flex-start"><div><span class="caps">House name</span><div style="display:flex;gap:12px;margin-top:6px"><div class="fld">Ashworth</div><div class="btn big" style="height:52px;padding:0 16px;font-size:18px">Suggest another</div></div></div>
+<div style="flex:1"><span class="caps">Crest</span><div style="margin-top:6px"><div style="display:flex;align-items:center;gap:22px"><img src="../dynasty/png/2x/crest/examples/crest_ex1_cog_pale.png" style="width:96px;height:96px"><div class="grp"><span class="caps">Shield</span><div class="row"><div class="thumb on"><img src="../dynasty/png/2x/crest/shields/shield_english.png"></div><div class="thumb"><img src="../dynasty/png/2x/crest/shields/shield_heater.png"></div><div class="thumb"><img src="../dynasty/png/2x/crest/shields/shield_lozenge.png"></div></div></div><div class="grp"><span class="caps">Division</span><div class="row"><div class="thumb on"><img src="../dynasty/png/2x/crest/divisions/division_per_pale.png"></div><div class="thumb"><img src="../dynasty/png/2x/crest/divisions/division_chevron.png"></div><div class="thumb"><img src="../dynasty/png/2x/crest/divisions/division_chief.png"></div><div class="thumb"><img src="../dynasty/png/2x/crest/divisions/division_quarterly.png"></div></div></div><div class="grp"><span class="caps">Charge</span><div class="row"><div class="thumb on"><img src="../dynasty/png/2x/crest/charges/charge_cog.png"></div><div class="thumb"><img src="../dynasty/png/2x/crest/charges/charge_shuttle.png"></div><div class="thumb"><img src="../dynasty/png/2x/crest/charges/charge_anchor.png"></div><div class="thumb"><img src="../dynasty/png/2x/crest/charges/charge_beehive.png"></div><div class="thumb"><img src="../dynasty/png/2x/crest/charges/charge_wheatsheaf.png"></div></div></div><div class="btn" style="align-self:flex-end;margin-left:6px">Random</div></div></div></div></div></div>
+<div class="nav"><div class="btn big"><img src="png/icons/24/back.png" width="22">Back</div><div class="mid"><span class="pd dn"></span><span class="pd on"></span><span class="pd "></span></div><div class="btn big pri" style="margin-left:auto">Next</div></div></div><div class="mock" style="left:32px;top:1046px;z-index:9">Mock &mdash; placeholder text &mdash; not game data</div><div style="position:absolute;right:136px;top:64px;display:flex;align-items:center;gap:14px;z-index:5"><img src="../brand/png/logo_emblem@2x.png" width="56" height="56"><img src="../brand/png/logo_wordmark@2x.png" width="220"></div></body></html>

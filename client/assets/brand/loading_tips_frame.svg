@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200"><title>loading tips card frame</title>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 6H876A18 18 0 0 0 894 24V176A18 18 0 0 0 876 194H24A18 18 0 0 0 6 176V24A18 18 0 0 0 24 6Z" fill="#F7F1E3" stroke="#2B2420" stroke-width="3"/>
+<path d="M26 16H874A10 10 0 0 0 884 26V174A10 10 0 0 0 874 184H26A10 10 0 0 0 16 174V26A10 10 0 0 0 26 16Z" fill="none" stroke="#2B2420" stroke-width="1"/>
+<g fill="none" stroke="#2B2420" stroke-width="1.2"><path d="M380.0 32H428.0M472.0 32H520.0"/><path d="M380.0 29H410.0M490.0 29H520.0" stroke-width="0.8"/><path d="M380.0 35H410.0M490.0 35H520.0" stroke-width="0.8"/><path d="M432.0 32L450.0 24L468.0 32L450.0 40Z" fill="#8E2F3A"/><circle cx="380.0" cy="32" r="2.2" fill="#2B2420"/><circle cx="520.0" cy="32" r="2.2" fill="#2B2420"/></g>
+<path d="M390.0 170h120" stroke="#C9B892" stroke-width="1.2"/>
+<circle cx="6" cy="6" r="6" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.6"/>
+<circle cx="894" cy="6" r="6" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.6"/>
+<circle cx="6" cy="194" r="6" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.6"/>
+<circle cx="894" cy="194" r="6" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.6"/>
+</g>
+</svg>
