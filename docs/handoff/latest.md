@@ -140,3 +140,11 @@
   now prints house debt/assets by period and whether house failures fall in panic years.
 - Open: houses hoard cash after ~1800, so leverage stays low and panics rarely bite. Needs a surplus-cash outlet (drawings into
   land/funds), a Cem decision; `aiLandShareOfSurplus` can't simply be raised (tuned against the peerage moment).
+
+## Technology thread, 2026-12-13 (ADR-020)
+- Added petroleum (New York; Russian oil via Hamburg from 1884), synthetic dyes (dye_works; Germany via Hamburg), magnetos (Bosch via Hamburg; one per motor car; magneto_works has no British background) and telephony (non-tradable; telephone_exchange in every town; manual → central battery 1900 → Strowger 1912).
+- Engine fix: late goods grow from their introduction (`IntroPopulation`), and their markets deepen with their demand trend. Before this, background telephone exchanges and electricity were sized against 1770 population, and New York oil was oversupplied about 15×.
+- Hands-off: telephones 1.06M line-months/yr by 1913 (~14 per 1000); petroleum £8.4; motor 2.6k/yr at £304; electricity 268 GWh at £27.9. Diffusion RMSE 0.043.
+- Pig iron and steel on main are now below the PR 94 fit (1913 pig 1.53M vs 2.23M; steel 650k vs 1.14M, game units). This comes from main changes since PR 94 (baseline run without ADR-020 shows it), so the playtest thread should refit.
+- ROI probe (EstimateBuilding ×12 / build cost) for every works type: /mnt/project-files/tech/roi-probe-2026-12-13.txt. Rents are systemic (background cost multiplier 1.6). Sent to playtest.
+- Next: playtest diffusion issues (self-acting mule adopting early, handloom rebuilds in the 1860s), then endogenous transport (canal and railway projects through private Acts plus subscribed capital; the stock market is parked).
