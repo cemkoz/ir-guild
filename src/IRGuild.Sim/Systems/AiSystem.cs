@@ -165,6 +165,7 @@ internal static class AiSystem
             // 3. A specialised house also deals in the goods of its own trade (buying its materials where they are
             // cheap, selling its wares where they are dear), within its route allowance.
             trade:
+            InvestInLines(data, s, f, diff, hurdle);
             if (spec.MaxRoutes > 0) TradeReview(data, s, f, spec, diff);
         }
     }
@@ -321,6 +322,59 @@ internal static class AiSystem
         return (revenue - risk - cost - carriage - agency, cost);
     }
 
+    // ───────────────────────── Canal and railway subscriptions (ADR-022) ─────────────────────────
+
+    /// <summary>
+    /// A house puts spare cash (beyond its reserve; never borrowed) into a line that is before Parliament or being built
+    /// when the line's expected return clears half its plant hurdle: a line is a safer asset than a mill. The expectation
+    /// is what open lines of the same kind earn now on their capital; before any line of that kind is open, half of what
+    /// the other kind earns. Holdings (at par, already in <see cref="Assets"/>) are capped at a quarter of the house's
+    /// assets and a fifth of any one line. No draws.
+    /// </summary>
+    private static void InvestInLines(GameData data, WorldState s, Firm f, AiDifficulty diff, long hurdlePermille)
+    {
+        var d = data.Lines;
+        if (d is null || !s.Lines.Enabled || f.Bankrupt) return;
+        var ls = s.Lines;
+        long spare = f.Cash - Reserve(data, s, f, diff);
+        if (spare <= 0) return;
+        long room = Assets(data, s, f) / LineAssetShareDivisor - Lines.LineSystem.Holdings(s, f.Index);
+        foreach (var p in d.Projects)
+        {
+            if (spare <= 0 || room <= 0) return;
+            if (ls.Stage[p.Index] is not (Lines.LineStage.Bill or Lines.LineStage.Building)) continue;
+            long expected = ExpectedLineReturnPermille(data, s, p.Kind);
+            if (expected <= 0 || expected * 2 < hurdlePermille) continue;
+            long cap = p.CapitalFarthings / LineProjectShareDivisor - ls.Subscribed[p.Index][f.Index];
+            long left = p.CapitalFarthings - ls.SubscribedTotal(p.Index);
+            long amount = Math2.MinLong(Math2.MinLong(spare / 2, room), Math2.MinLong(cap, left));
+            if (amount < MinLineSubscription) continue;
+            f.Cash -= amount;
+            f.InvestmentThisMonth += amount;
+            ls.Subscribed[p.Index][f.Index] += amount;
+            s.Log(f.Index, $"{f.Name} subscribes {Money.Format(amount)} to the {p.Name}.");
+            spare -= amount;
+            room -= amount;
+        }
+    }
+
+    private const long LineAssetShareDivisor = 4, LineProjectShareDivisor = 5, MinLineSubscription = 100 * 960;
+
+    /// <summary>Annual return (‰) that open lines of this kind earn on their capital now; else half the other kind's; else 0.</summary>
+    internal static long ExpectedLineReturnPermille(GameData data, WorldState s, string kind)
+    {
+        long same = 0, other = 0, capSame = 0, capOther = 0;
+        foreach (var p in data.Lines!.Projects)
+        {
+            if (s.Lines.Stage[p.Index] != Lines.LineStage.Open) continue;
+            long rev = s.Lines.RevenueLastMonth[p.Index] * 12, cap = Lines.LineSystem.CapitalNow(data, s, p);
+            if (p.Kind == kind) { same += rev; capSame += cap; }
+            else { other += rev; capOther += cap; }
+        }
+        if (capSame > 0) return same * 1000 / capSame;
+        return capOther > 0 ? other * 500 / capOther : 0;
+    }
+
     // ───────────────────────── Borrowing (ADR-014) ─────────────────────────
 
     /// <summary>Months of wages held back, raised when the money market looks stretched by a house that reads it.</summary>
@@ -475,12 +529,7 @@ internal static class AiSystem
     }
 
     /// <summary>Agency loss share at <paramref name="managed"/> sites beyond the span; mirrors <see cref="Management.LossShare"/>.</summary>
-    private static Fixed AgencyLossAt(Economy eco, int managed)
-    {
-        if (managed <= 0 || eco.FamilySpanOfControl <= 0) return Fixed.Zero;
-        Fixed loss = eco.AgencyLossPerSpan * Fixed.Ratio(managed, eco.FamilySpanOfControl);
-        return loss > eco.AgencyLossCap ? eco.AgencyLossCap : loss;
-    }
+    private static Fixed AgencyLossAt(Economy eco, int managed) => Management.AgencyLoss(eco, managed);
 
     /// <summary>Output share lost across the firm by taking the managed count from m−1 to m, per site of output:
     /// m·L(m) − (m−1)·L(m−1). Under a rising L this exceeds L(m), because every managed site leaks more.</summary>

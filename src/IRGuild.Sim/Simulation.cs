@@ -81,6 +81,9 @@ public sealed class Simulation
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
         CreditSystem.Init(data, State);
         WageSystem.Init(data, State);
+        BoomSystem.Init(data, State);
+        Lines.LineSystem.Init(data, State);
+        Transport.UpdateEras(data, State, log: false);
         BurnIn(BurnInMonths);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
@@ -96,9 +99,10 @@ public sealed class Simulation
     /// </summary>
     private void BurnIn(int months)
     {
-        // Draw 1770's trend step, harvest shocks and population first, so the burn-in settles prices under the conditions
-        // of the opening year; Step skips this draw on day 0 (one draw per year, as before).
-        EconomySystems.Annual(Data, State);
+        // Draw 1770's trend rates and harvest first and set the harvest at once, so the burn-in settles prices under the
+        // opening year's conditions; Step skips this draw on day 0 (one draw per year). Trends and population stay at their
+        // 1770 levels through the burn-in and start compounding monthly from 1 January 1770.
+        EconomySystems.Annual(Data, State, immediate: true);
         for (long t = 0; t < (long)months * TicksPerMonth; t++)
         {
             EconomySystems.Arrivals(Data, State);
@@ -209,8 +213,10 @@ public sealed class Simulation
             Dynasty.DynastySystem.Annual(Data, State);
             CreditSystem.Annual(Data, State);
             WageSystem.Annual(Data, State);
+            Lines.LineSystem.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
         }
+        if (GameClock.IsMonthStart(t)) EconomySystems.Monthly(Data, State);
         EconomySystems.Arrivals(Data, State);
         if (GameClock.IsWeekStart(t))
         {
@@ -218,11 +224,13 @@ public sealed class Simulation
             Array.Clear(State.LinkTonnesThisWeek);
             EconomySystems.Endowments(Data, State, week);
             EconomySystems.Industries(Data, State, week);
+            EconomySystems.BoomEntrants(Data, State, week);
             FirmSystems.Buildings(Data, State, week);
             FirmSystems.Routes(Data, State, week);
             EconomySystems.Trade(Data, State, week);
             EconomySystems.Households(Data, State, week);
             FirmSystems.WeeklySales(Data, State);
+            Lines.LineSystem.Weekly(Data, State);
         }
         if (GameClock.IsMonthEnd(t))
         {
@@ -232,7 +240,9 @@ public sealed class Simulation
             Politics.PoliticsSystem.MonthEnd(Data, State);
             CreditSystem.MonthEnd(Data, State);
             Dynasty.DynastySystem.MonthEnd(Data, State);
+            Lines.LineSystem.MonthEnd(Data, State);
             FirmSystems.Accounts(Data, State);
+            BoomSystem.MonthEnd(Data, State);
         }
         State.Tick++;
     }

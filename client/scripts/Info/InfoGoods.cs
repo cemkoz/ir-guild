@@ -212,11 +212,8 @@ public partial class Main
             chart.BandLow = lo;
             chart.BandHigh = hi;
             chart.Series.Add(new ChartSeries(gd.Name, mean, Palette.Prussian));
-            foreach (var t in trends.Where(t => t.Active))
-            {
-                int idx = t.StartYear * 12 - firstMonth;
-                if (idx > 0 && idx < n) chart.Events.Add(new ChartEvent(idx, t.Name));
-            }
+            foreach (var e in trends.Where(t => t.Active).Select(t => (idx: t.StartYear * 12 - firstMonth, t.Name)).Where(e => e.idx > 0 && e.idx < n).GroupBy(e => e.idx))
+                chart.Events.Add(new ChartEvent(e.Key, e.Count() == 1 ? e.First().Name : $"{e.Count()} trends begin"));
         }
         leftCol.AddChild(chart);
 
@@ -232,16 +229,17 @@ public partial class Main
             rightCol.AddChild(card);
         }
         if (trends.Count == 0) rightCol.AddChild(Kit.Label("No trend is reported to be moving this good.", Kit.Italic, 16, Palette.InkSoft, true));
+        AddTradeTalkCards(rightCol, goodId, 3);
         rightCol.AddChild(new LockedTrendCard("More trends unknown", "revealed when the trade reports them, usually a few years before they bite"));
 
         // ── Outlook: dated changes from the known trends and the carriers, then what lies beyond.
-        col.AddChild(new FieldHead("Outlook", "solid = confirmed · dashed = likely"));
+        col.AddChild(new FieldHead("Outlook", "solid = confirmed · dashed = likely · dotted = rumour"));
         double today = g.Snap.Year + g.Snap.Month / 12.0;
         var items = new List<OutlookItem>();
         foreach (var t in trends)
         {
             string what = $"{t.Name}: {t.Kind} {PctSigned(PerDecade(t.MeanPermille))}/dec";
-            if (t.Active) items.Add(new OutlookItem(today, t.EndYear, what, $"to {t.EndYear} · confirmed", Certainty.Confirmed));
+            if (t.Active) { if (t.EndYear <= g.Snap.Year + 15) items.Add(new OutlookItem(t.EndYear, null, $"{t.Name} runs out", $"{t.EndYear} · confirmed", Certainty.Confirmed)); }
             else items.Add(new OutlookItem(t.StartYear, t.EndYear, what, $"c.{t.StartYear}–{t.EndYear} · likely · reported in the trade", Certainty.Likely));
         }
         // Carrier changes on routes between towns that trade this good, one item per year and mode.
@@ -253,10 +251,16 @@ public partial class Main
             string title = $"{ModeName(grp.Key.mode)}: " + (routes.Count == 1 ? routes[0] : $"{routes.Count} routes");
             items.Add(new OutlookItem(grp.Key.year, null, title, $"c.{grp.Key.year} · likely", Certainty.Likely));
         }
-        int horizon = items.Select(i => (int)Math.Ceiling(i.Start)).Where(y => y <= g.Snap.Year + 15).DefaultIfEmpty(g.Snap.Year + 2).Max();
+        // The strongest talk of newcomers or closures, as a rumour for the coming year.
+        if (TradeTalk(b => b.Good == goodId && b.HazardPermillePerYear != 0).FirstOrDefault() is { } talk)
+        {
+            var (title, rate, _, _, _) = TalkLine(talk, showTown: true, showGood: false);
+            items.Add(new OutlookItem(today + 0.5, null, title, $"within the year? {rate} · coffee-house talk", Certainty.Rumour));
+        }
+        int horizon = items.Where(i => i.Certainty != Certainty.Rumour).Select(i => (int)Math.Ceiling(i.Start)).Where(y => y <= g.Snap.Year + 15).DefaultIfEmpty(g.Snap.Year + 2).Max();
         horizon = Math.Max(horizon, g.Snap.Year + 2);
-        double toYear = Math.Max(today + 8, horizon + 4.5);
-        double known = Math.Max(horizon + 1.5, today + 4);
+        double toYear = Math.Max(today + 8, horizon + 5.5);
+        double known = Math.Max(horizon + 2.5, today + 4);
         var tl = new OutlookTimeline { FromYear = today - 0.4, ToYear = toYear, Today = today, KnownUntil = known,
             BeyondNote = "population, wars, Acts and your rivals' building move prices too" };
         foreach (var it in items.OrderBy(i => i.Start).Take(4))
@@ -275,8 +279,9 @@ public partial class Main
         col.AddChild(new FieldHead("Supply chain", "your capacity at each stage"));
         var makers = d.BuildingTypes.Where(bt => d.Recipes[bt.Recipe].Outputs.Any(o => o.Good == gi)).ToList();
         var users = d.BuildingTypes.Where(bt => d.Recipes[bt.Recipe].Inputs.Any(o => o.Good == gi)).ToList();
-        var upstream = makers.SelectMany(bt => d.Recipes[bt.Recipe].Inputs.Select(i => i.Good)).Distinct().Take(2).ToList();
-        var downstream = users.SelectMany(bt => d.Recipes[bt.Recipe].Outputs.Select(o => o.Good)).Where(x => x != gi).Distinct().Take(2).ToList();
+        bool Exists(int good) => d.Goods[good].FromYear <= g.Snap.Year;
+        var upstream = makers.SelectMany(bt => d.Recipes[bt.Recipe].Inputs.Select(i => i.Good)).Where(Exists).Distinct().Take(2).ToList();
+        var downstream = users.SelectMany(bt => d.Recipes[bt.Recipe].Outputs.Select(o => o.Good)).Where(x => x != gi && Exists(x)).Distinct().Take(2).ToList();
         var strip = new ChainStrip(upstream.Concat(new[] { gi }).Concat(downstream).Select(s => ChainStageFor(s, s == gi)).ToList());
         strip.StageClicked += id => { if (id != goodId) { _infoRow = id; ShowInfo(); } };
         col.AddChild(strip);

@@ -8,7 +8,7 @@ namespace IRGuild.Client.Widgets;
 /// <summary>
 /// Headless harness: lays the widgets out like the v3.1 mocks with the mocks' placeholder numbers, so a
 /// screenshot can be compared side by side with client/assets/ui/_mock_v3_*.png. Not part of the game.
-/// godot --path client res://scripts/Widgets/WidgetPreview.tscn -- --page commodity|works --shot /tmp/w.png
+/// godot --path client res://scripts/Widgets/WidgetPreview.tscn -- --page commodity|works|era --shot /tmp/w.png
 /// </summary>
 public partial class WidgetPreview : Control
 {
@@ -34,7 +34,7 @@ public partial class WidgetPreview : Control
         sheet.Position = new Vector2(36, 76) * Kit.U;
         sheet.Size = new Vector2(1848, 990) * Kit.U;
         AddChild(sheet);
-        sheet.AddChild(page == "works" ? Works() : Commodity());
+        sheet.AddChild(page == "works" ? Works() : page == "era" ? Eras() : Commodity());
     }
 
     public override void _Process(double delta)
@@ -44,6 +44,32 @@ public partial class WidgetPreview : Control
             GetViewport().GetTexture().GetImage().SavePng(_shot);
             GetTree().Quit();
         }
+    }
+
+    private static Control Eras()
+    {
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", Kit.Px(24));
+        foreach (var (n, years) in new[] { (1, "1770–1814"), (2, "1815–1847"), (3, "1848–1879"), (4, "1880–1914") })
+        {
+            var k = EraKit.Get(n);
+            var p = new EraPanel { Kit_ = k, CustomMinimumSize = new Vector2(420, 470) * Kit.U, SizeFlagsVertical = SizeFlags.ShrinkBegin };
+            var col = new VBoxContainer();
+            col.AddThemeConstantOverride("separation", Kit.Px(10));
+            var m = new MarginContainer();
+            foreach (var side in new[] { "left", "right", "top", "bottom" }) m.AddThemeConstantOverride("margin_" + side, Kit.Px(34));
+            m.AddChild(col); p.AddChild(m);
+            col.AddChild(Kit.Label($"ERA {new[] { "", "I", "II", "III", "IV" }[n]} · {years}", Kit.Caps, 15, Palette.InkSoft));
+            string title = "Cotton yarn";
+            col.AddChild(Kit.Label(k.TitleCaps ? title.ToUpperInvariant() : title, k.TitleFont, 40, Palette.Ink));
+            col.AddChild(k.RuleControl());
+            col.AddChild(Kit.Label(k.Name, Kit.Italic, 20, k.Accent));
+            col.AddChild(Kit.Label("Price £4.21 a bundle, 3% above normal. Your mills supply half of what your weavers use.", Kit.Serif, 19, Palette.Ink, true));
+            col.AddChild(new VerdictPill(Verdict.Profitable));
+            col.AddChild(new UtilBar(0.72f));
+            row.AddChild(p);
+        }
+        return row;
     }
 
     private static Control Commodity()

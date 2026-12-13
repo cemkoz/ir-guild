@@ -18,26 +18,24 @@ internal static class EconomySystems
 
     private static readonly Fixed TrendRateLimit = Fixed.FromDecimal(0.4m);
 
-    /// <summary>January: population growth, new annual supply shocks, and this year's step of each secular trend.</summary>
-    public static void Annual(GameData data, WorldState s)
+    /// <summary>
+    /// 1 January: draw the year's trend rates and supply (harvest) shocks, one draw each per year in canonical order.
+    /// Nothing lands on the day (Cem, 2026-12-13: no January jump): <see cref="Monthly"/> compounds trends and population a
+    /// twelfth at a time and phases the harvest in over August–October. <paramref name="immediate"/> sets the shock at once
+    /// (the pre-1770 burn-in, which settles prices under 1770's harvest).
+    /// </summary>
+    public static void Annual(GameData data, WorldState s, bool immediate = false)
     {
         int year = s.Year(data);
         foreach (var t in data.Trends)
         {
             Fixed z = s.TrendRng[t.Index].NextStandardNormalApprox(); // always one draw per trend per year
             bool active = year >= t.StartYear && year <= t.EndYear;
-            Fixed rate = active ? Fixed.Clamp(t.MeanAnnualGrowth + t.AnnualSd * z, -TrendRateLimit, TrendRateLimit) : Fixed.Zero;
-            s.TrendRate[t.Index] = rate;
-            if (!active) continue;
-            s.TrendLevel[t.Index] = s.TrendLevel[t.Index] * (Fixed.One + rate);
-            var levels = t.IsSupply ? s.SupplyTrend : s.DemandTrend;
-            for (int c = 0; c < s.CityCount; c++)
-                if (t.AppliesTo(c)) levels[s.Ix(c, t.Good)] = levels[s.Ix(c, t.Good)] * (Fixed.One + rate);
+            s.TrendRate[t.Index] = active ? Fixed.Clamp(t.MeanAnnualGrowth + t.AnnualSd * z, -TrendRateLimit, TrendRateLimit) : Fixed.Zero;
         }
         for (int c = 0; c < s.CityCount; c++)
         {
             var city = data.Cities[c];
-            s.Population[c] += city.AnnualPopulationGrowth.MulRound(s.Population[c]);
             // A new good (ADR-019) opens with its markets at their reference stock, as the 1770 goods did.
             for (int g = 0; g < s.GoodCount; g++)
                 if (data.Goods[g].FromYear == year)
@@ -52,8 +50,40 @@ internal static class EconomySystems
                 Fixed z = s.ShockRng.NextStandardNormalApprox();
                 Fixed sd = Fixed.Zero;
                 foreach (var e in city.Endowments) if (e.Good == g) sd = e.AnnualShockSd;
-                s.SupplyShock[s.Ix(c, g)] = Fixed.Clamp(Fixed.One + sd * z, ShockFloor, ShockCeiling);
+                int ix = s.Ix(c, g);
+                s.SupplyShockNext[ix] = Fixed.Clamp(Fixed.One + sd * z, ShockFloor, ShockCeiling);
+                if (immediate) s.SupplyShock[ix] = s.SupplyShockNext[ix];
             }
+        }
+    }
+
+    /// <summary>Month 0 = January.</summary>
+    public const int HarvestFirstMonth = 7, HarvestLastMonth = 9; // August–October
+
+    /// <summary>
+    /// First day of each month: a twelfth of each active trend's annual rate and of each town's population growth, and in
+    /// August–October a third (then a half, then the rest) of the way from last year's harvest to this year's.
+    /// </summary>
+    public static void Monthly(GameData data, WorldState s)
+    {
+        int year = s.Year(data);
+        foreach (var t in data.Trends)
+        {
+            if (year < t.StartYear || year > t.EndYear) continue;
+            Fixed step = Fixed.One + s.TrendRate[t.Index] / Fixed.FromInt(12);
+            s.TrendLevel[t.Index] = s.TrendLevel[t.Index] * step;
+            var levels = t.IsSupply ? s.SupplyTrend : s.DemandTrend;
+            for (int c = 0; c < s.CityCount; c++)
+                if (t.AppliesTo(c)) levels[s.Ix(c, t.Good)] = levels[s.Ix(c, t.Good)] * step;
+        }
+        for (int c = 0; c < s.CityCount; c++)
+            s.Population[c] += (data.Cities[c].AnnualPopulationGrowth / Fixed.FromInt(12)).MulRound(s.Population[c]);
+        int m = s.Month;
+        if (m >= HarvestFirstMonth && m <= HarvestLastMonth)
+        {
+            Fixed left = Fixed.FromInt(HarvestLastMonth - m + 1);
+            for (int i = 0; i < s.SupplyShock.Length; i++)
+                s.SupplyShock[i] = s.SupplyShock[i] + (s.SupplyShockNext[i] - s.SupplyShock[i]) / left;
         }
     }
 
@@ -102,7 +132,7 @@ internal static class EconomySystems
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, e.SupplyElasticity), ResponseFloor, ResponseCeiling);
                 // Hinterland technique (ADR-012): e.g. steam winding raises a coalfield's output, drainage a county's yields.
                 Fixed tech = Tech.Technology.OutputFactor(data, s, data.Technology.TypeOfGood[e.Good], c);
-                Fixed factor = growth * s.SupplyShock[ix] * response * s.SupplyTrend[ix] * tech;
+                Fixed factor = growth * s.SupplyShock[ix] * response * s.SupplyTrend[ix] * tech * BoomSystem.Factor(s, ix);
                 long made = GameClock.Slice(factor.MulRound(e.BaseOutputPerMonth), week, GameClock.WeeksPerMonth);
                 s.Stock[ix] = Math2.SatAdd(s.Stock[ix], made);
                 s.Produced[ix] = Math2.SatAdd(s.Produced[ix], made);
@@ -120,35 +150,64 @@ internal static class EconomySystems
                 var r = data.Recipes[ind.Recipe];
                 if (!s.Introduced(data, r.Outputs[0].Good)) continue;
                 Fixed growth = s.GrowthFactor(data, c, r.Outputs[0].Good);
-                // Technique (ADR-012): the national mix of methods sets capacity, running cost and input use (1 abroad).
                 int type = data.Technology.TypeOfRecipe[ind.Recipe];
-                Fixed costFactor = type >= 0 ? Tech.Technology.CostFactor(data, s, type, c) : Fixed.One;
                 Fixed outFactor = type >= 0 ? Tech.Technology.OutputFactor(data, s, type, c) : Fixed.One;
-                // Input goods: the union over the type's methods (ADR-018); a recipe with no works type uses its own.
-                int[] inGoods = type >= 0 ? data.Technology.InputGoods[type] : r.Inputs.Select(q => q.Good).ToArray();
-                var perBatch = new Fixed[inGoods.Length];
-                for (int k = 0; k < inGoods.Length; k++)
-                    perBatch[k] = type >= 0 ? Tech.Technology.InputPerBatch(data, s, type, c, k) : Fixed.FromInt(r.Inputs[k].Quantity);
-                // Background producers (putting-out system) are less efficient than a firm's manufactory.
-                long margin = -(data.Economy.BackgroundCostMultiplier * costFactor * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
-                foreach (var o in r.Outputs) margin += o.Quantity * s.PriceFarthings[s.Ix(c, o.Good)];
-                for (int k = 0; k < inGoods.Length; k++) margin -= perBatch[k].MulRound(s.PriceFarthings[s.Ix(c, inGoods[k])]);
-                if (margin <= 0) continue;
-
-                // Secular supply trends of the main output scale background industry too (workforce and capital; technique is above).
-                Fixed trend = s.SupplyTrend[s.Ix(c, r.Outputs[0].Good)];
-                long batches = GameClock.Slice((growth * trend * outFactor).MulRound(ind.BatchesPerMonth), week, GameClock.WeeksPerMonth);
-                for (int k = 0; k < inGoods.Length; k++)
-                    if (perBatch[k] > Fixed.Zero)
-                        batches = Math2.MinLong(batches, (long)(((Int128)s.Stock[s.Ix(c, inGoods[k])] << 32) / perBatch[k].Raw));
-                if (batches <= 0) continue;
-                for (int k = 0; k < inGoods.Length; k++) s.Stock[s.Ix(c, inGoods[k])] -= perBatch[k].MulRound(batches);
-                foreach (var o in r.Outputs)
-                {
-                    s.Stock[s.Ix(c, o.Good)] = Math2.SatAdd(s.Stock[s.Ix(c, o.Good)], batches * o.Quantity);
-                    s.Produced[s.Ix(c, o.Good)] = Math2.SatAdd(s.Produced[s.Ix(c, o.Good)], batches * o.Quantity);
-                }
+                // Secular supply trends of the main output scale background industry too (workforce and capital; technique is in outFactor).
+                // Busts (ADR-021) scale the town's background capacity in its main output down.
+                Fixed trend = s.SupplyTrend[s.Ix(c, r.Outputs[0].Good)] * BoomSystem.Factor(s, s.Ix(c, r.Outputs[0].Good));
+                RunBackground(data, s, c, ind.Recipe, (growth * trend * outFactor).MulRound(ind.BatchesPerMonth), week, data.Economy.BackgroundCostMultiplier);
             }
+        }
+    }
+
+    /// <summary>Entrants drawn in by booms (ADR-021): extra output of a town × good, run like a background workshop (same recipe,
+    /// inputs bought from the town's market) at the entrants' cost, so a boom also bids up its inputs.</summary>
+    public static void BoomEntrants(GameData data, WorldState s, int week)
+    {
+        var bd = data.Booms;
+        if (bd is null || !s.Booms.Enabled) return;
+        for (int ix = 0; ix < s.Booms.Extra.Length; ix++)
+        {
+            long extra = s.Booms.Extra[ix];
+            int rec = bd.EntrantRecipe[ix];
+            if (extra <= 0 || rec < 0) continue;
+            int c = ix / s.GoodCount;
+            var r = data.Recipes[rec];
+            if (!s.Introduced(data, r.Outputs[0].Good)) continue;
+            RunBackground(data, s, c, rec, extra / Math2.MaxLong(1, r.Outputs[0].Quantity), week, bd.EntrantCostMultiplier);
+        }
+    }
+
+    /// <summary>One week of a background workshop running recipe <paramref name="recipe"/> in town c, up to its monthly batches,
+    /// when it pays at local prices and while inputs last.</summary>
+    private static void RunBackground(GameData data, WorldState s, int c, int recipe, long batchesPerMonth, int week, Fixed costMultiplier)
+    {
+        var r = data.Recipes[recipe];
+        // Technique (ADR-012): the national mix of methods sets running cost and input use (1 abroad).
+        int type = data.Technology.TypeOfRecipe[recipe];
+        Fixed costFactor = type >= 0 ? Tech.Technology.CostFactor(data, s, type, c) : Fixed.One;
+        // Input goods: the union over the type's methods (ADR-018); a recipe with no works type uses its own.
+        int[] inGoods = type >= 0 ? data.Technology.InputGoods[type] : r.Inputs.Select(q => q.Good).ToArray();
+        var perBatch = new Fixed[inGoods.Length];
+        for (int k = 0; k < inGoods.Length; k++)
+            perBatch[k] = type >= 0 ? Tech.Technology.InputPerBatch(data, s, type, c, k) : Fixed.FromInt(r.Inputs[k].Quantity);
+        // Background producers (putting-out system) are less efficient than a firm's manufactory; boom entrants are new capital
+        // and run nearer a firm's cost (booms.json entrantCostMultiplier).
+        long margin = -(costMultiplier * costFactor * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
+        foreach (var o in r.Outputs) margin += o.Quantity * s.PriceFarthings[s.Ix(c, o.Good)];
+        for (int k = 0; k < inGoods.Length; k++) margin -= perBatch[k].MulRound(s.PriceFarthings[s.Ix(c, inGoods[k])]);
+        if (margin <= 0) return;
+
+        long batches = GameClock.Slice(batchesPerMonth, week, GameClock.WeeksPerMonth);
+        for (int k = 0; k < inGoods.Length; k++)
+            if (perBatch[k] > Fixed.Zero)
+                batches = Math2.MinLong(batches, (long)(((Int128)s.Stock[s.Ix(c, inGoods[k])] << 32) / perBatch[k].Raw));
+        if (batches <= 0) return;
+        for (int k = 0; k < inGoods.Length; k++) s.Stock[s.Ix(c, inGoods[k])] -= perBatch[k].MulRound(batches);
+        foreach (var o in r.Outputs)
+        {
+            s.Stock[s.Ix(c, o.Good)] = Math2.SatAdd(s.Stock[s.Ix(c, o.Good)], batches * o.Quantity);
+            s.Produced[s.Ix(c, o.Good)] = Math2.SatAdd(s.Produced[s.Ix(c, o.Good)], batches * o.Quantity);
         }
     }
 
@@ -182,8 +241,14 @@ internal static class EconomySystems
         // Goods already on the way to each market (all carriers), so traders don't pile into the same gap.
         var incoming = new long[s.Stock.Length];
         foreach (var sh in s.InTransit) if (sh.Firm < 0) incoming[s.Ix(sh.ToCity, sh.Good)] = Math2.SatAdd(incoming[s.Ix(sh.ToCity, sh.Good)], sh.Quantity);
+        // News (ADR-023): this week's stocks go into the ring; a carrier sees a far market as it was when the last ship
+        // or packet left it, until the telegraph or a cable joins the two ends.
+        int cells = s.Stock.Length;
+        Array.Copy(s.Stock, 0, s.StockHistory, (int)(s.NewsWeek % WorldState.NewsWeeks) * cells, cells);
         foreach (var link in data.Links)
         {
+            int newsWeeks = (int)Math2.MinLong(Transport.NewsLagWeeks(data, s, link.Index), s.NewsWeek);
+            int newsSlot = (int)((s.NewsWeek - newsWeeks) % WorldState.NewsWeeks) * cells;
             for (int dir = 0; dir < 2; dir++)
             {
                 int from = dir == 0 ? link.CityA : link.CityB;
@@ -196,7 +261,7 @@ internal static class EconomySystems
                     // Carriers price off stocks (what a trade would actually pay), counting goods already afloat
                     // to the destination as if landed, so weekly shipments don't overshoot slow posted prices.
                     long pFrom = Markets.PriceAt(data, s, from, g, s.Stock[s.Ix(from, g)]);
-                    long pTo = Markets.PriceAt(data, s, to, g, Math2.SatAdd(s.Stock[s.Ix(to, g)], incoming[s.Ix(to, g)]));
+                    long pTo = Markets.PriceAt(data, s, to, g, Math2.SatAdd(s.StockHistory[newsSlot + s.Ix(to, g)], incoming[s.Ix(to, g)]));
                     long carriage = data.Goods[g].WeightTonnes.MulRound(Transport.CostNow(data, s, link.Index, data.Goods[g].Bulk));
                     long net = pTo - pFrom - carriage;
                     // Carriers price in the risk of losing the cargo on the passage (ADR-008).
@@ -224,7 +289,7 @@ internal static class EconomySystems
                     // A stocked-out destination sits on the price ceiling, where the local slope says nothing; floor its
                     // stock at a tenth of normal so the controller still responds to a famine (else the gain collapses to 0).
                     long sFrom = Math2.MaxLong(1, s.Stock[ixFrom]);
-                    long sTo = Math2.MaxLong(Math2.MaxLong(1, Markets.TargetStock(data, s, to, g) / 10), Math2.SatAdd(s.Stock[ixTo], incoming[ixTo]));
+                    long sTo = Math2.MaxLong(Math2.MaxLong(1, Markets.TargetStock(data, s, to, g) / 10), Math2.SatAdd(s.StockHistory[newsSlot + ixTo], incoming[ixTo]));
                     long harmonic = (long)((Int128)sFrom * sTo / (sFrom + sTo));
                     Fixed perWeek = data.Economy.TraderShareOfStockPerMonth;
                     long qStar = (Fixed.Ratio(excessPermille, 1000) / data.Economy.PriceFlexibility).MulRound(harmonic);
@@ -241,6 +306,7 @@ internal static class EconomySystems
                 }
             }
         }
+        s.NewsWeek++;
     }
 
     /// <summary>Iso-elastic stock pricing: p = p̄ (S*/S)^η, clamped to [floor·p̄, ceiling·p̄].</summary>

@@ -10,6 +10,7 @@ public partial class Main
 
     private void LoadSettings()
     {
+        LoadBeginChoice();
         var cfg = new ConfigFile();
         if (cfg.Load(SettingsPath) != Error.Ok) return;
         _uiZoom = Mathf.Clamp((float)cfg.GetValue("ui", "zoom", 1f), 0.7f, 1.6f);
@@ -20,6 +21,7 @@ public partial class Main
     private void SaveSettings()
     {
         var cfg = new ConfigFile();
+        cfg.Load(SettingsPath); // keep other sections (new-game choices)
         cfg.SetValue("ui", "zoom", _uiZoom);
         cfg.SetValue("ui", "fullscreen", GetWindow().Mode == Window.ModeEnum.Fullscreen);
         cfg.SetValue("game", "autosave", _autosaveOn);
@@ -52,6 +54,10 @@ public partial class Main
         var auto = new CheckBox { Text = "Save the game automatically each January", ButtonPressed = _autosaveOn };
         auto.Toggled += on => { _autosaveOn = on; SaveSettings(); };
         col.AddChild(auto);
+
+        var eras = new CheckBox { Text = "Towns change with the times (off keeps the 1770 look)", ButtonPressed = CityView.PeriodEditions };
+        eras.Toggled += on => { CityView.PeriodEditions = on; _cityView?.QueueRedraw(); ApplyEra(force: true); };
+        col.AddChild(eras);
 
         col.AddChild(Ui.Label("Saved games and settings are kept in " + ProjectSettings.GlobalizePath("user://"), 12, UiTheme.InkSoft, true));
         col.AddChild(Ui.Row(Ui.Button("‹ Back", () => { if (inGame) ShowPauseSheet(); else ShowStartScreen(); }, "Esc")));

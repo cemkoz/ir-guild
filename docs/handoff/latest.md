@@ -56,6 +56,13 @@
 - Knowledge state is date-based for now (known ≤ year, expected ≤ +15, rumoured ≤ +30, else unknown). Replace with per-firm tech state once the sim has it.
 - Screenshot harness: `godot --path client res://scripts/Compendium/CompendiumPreview.tscn -- --start merchant --demo --advance 3 --compendium arts:spinning --shot /tmp/c.png`.
 - Caslon italic: `liga` off (its "st" ligature renders as long-s).
+## Graphics — era editions (2026-12-13, PRs 128/130 + map)
+- Towns: `plan_<era>[_rail].svg` for 1815/1835/1848/1871/1895 in all six towns (`tools/art/city/run.py --eras <town>`; spec keys `rails`, `park`). `CityEditions.cs` picks the newest edition ≤ year (rail only with a working rail link) and cross-fades. Lossy import (~0.6 MB each).
+- UI kits I–IV: `Widgets/EraKit.cs` (boundaries 1815/1848/1880). Engine is wiring it into the frame.
+- Map: `britain_{1815,1848,1880}.svg` (`tools/art/map_editions.py`): cartouche, frame and sea tint; MapView swaps by year.
+- `CityView.PeriodEditions` off → 1770 look everywhere (Settings checkbox, PR 129).
+- Open: deposit badges (local branch `deposit-badges`, commit d3ba51f) waits on PR 116; redo weak drawings (raw_cotton, shipyard, motor_car).
+
 ## Politics, 2026-12-13 (ADR-011)
 - Shipped: `src/IRGuild.Sim/Politics/` + `data/game/politics.json`. 24 public Acts 1782–1911 (placeholder register until Gemini T7),
   hazard calibrated so hands-off medians match statute years (64 full runs: all medians within ±2 years; `irguild-sim politics-report`).
@@ -148,3 +155,18 @@
 - Pig iron and steel on main are now below the PR 94 fit (1913 pig 1.53M vs 2.23M; steel 650k vs 1.14M, game units). This comes from main changes since PR 94 (baseline run without ADR-020 shows it), so the playtest thread should refit.
 - ROI probe (EstimateBuilding ×12 / build cost) for every works type: /mnt/project-files/tech/roi-probe-2026-12-13.txt. Rents are systemic (background cost multiplier 1.6). Sent to playtest.
 - Next: playtest diffusion issues (self-acting mule adopting early, handloom rebuilds in the 1860s), then endogenous transport (canal and railway projects through private Acts plus subscribed capital; the stock market is parked).
+
+## Technology thread, 2026-12-13 (cars, rail capacity, Bessemer capital)
+- Rail links never gained capacity after opening, so every main line was at 97–100% use from 1850 (London–Birmingham since 1850). This starved Birmingham of magnetos, so car output fell to 2.6k a year. Added widening eras to links.json, e.g. London–Birmingham rail capacity goes 40k → 120k (1868) → 240k (1890) → 360k (1900). These are placeholders following the UK railway goods-tonnage path.
+- Motor demand refit: 0.003 per 1000 at +21.5%/yr; supply and magnetos +23.5%. Hands-off: cars 5.0k in 1913 at £298 (UK 34k/6 ≈ 5.7k); steel 1.14M (benchmark 1.28M); pig iron 2.11M (benchmark 1.71M); diffusion RMSE 0.076.
+- Bessemer k 0.18 → 0.45. 1860 works were earning about 1,800% a year. Playtest's SectorProbe also counted capital at the type's base cost, not the method's (told them).
+
+## Technology thread, 2026-12-13 (ADR-022: canals and railways as projects)
+- Canals and railways are now projects (`data/game/lines.json`, `src/IRGuild.Sim/Lines/`). Each needs a private Act and capital, and players can promote, subscribe or lobby for and against. Outside investors promote on a time and traffic hazard. Hands-off openings are within about 2 years of history (table in the ADR). Railway returns are about 8%.
+- `irguild-sim run --lines f.csv` gives openings and returns per project per year.
+- AI houses subscribe spare cash to lines (ADR-022 addendum).
+- Next: UI (engine thread); a ledger row for dividends; turnpikes/telegraph; colliery depth/exhaustion rule (playtest suggestion) for realistic pit capital.
+
+## Technology thread, 2026-12-13 (ADR-023: telegraph)
+- Background carriers on sea links trade on news as old as the passage, until the link's `telegraphYear` (domestic 1847/1850, Hamburg 1853, Atlantic 1866, Bombay 1870, China 1871). Overland news is fresh. Effect: coastal coal gap dispersion and London coal volatility fall after 1850. `LinkSnapshot.NewsLagDays` and `TelegraphYear` are available for the client (e.g. "news from New York: 5 weeks old").
+- Next (needs Cem/contract): hide stale abroad prices from players without the telegraph or an agent (information as an asset).

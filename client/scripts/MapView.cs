@@ -26,6 +26,17 @@ public partial class MapView : Control
     private const string MapTexture = "res://assets/map/britain.svg";
     private const string LayoutJson = "res://assets/map/britain_layout.json";
     private Texture2D? _map;
+    private string _mapFile = "";
+    /// <summary>Era edition of the sheet (tools/art/map_editions.py): britain_1815/1848/1880.svg, same boundaries as EraKit.</summary>
+    private void SyncMapEdition()
+    {
+        int year = _game?.Snap.Year ?? 1770;
+        int era = !CityView.PeriodEditions ? 1770 : year >= 1880 ? 1880 : year >= 1848 ? 1848 : year >= 1815 ? 1815 : 1770;
+        string file = era == 1770 ? MapTexture : $"res://assets/map/britain_{era}.svg";
+        if (file == _mapFile) return;
+        _mapFile = file;
+        if (ResourceLoader.Exists(file)) _map = GD.Load<Texture2D>(file);
+    }
     private readonly System.Collections.Generic.Dictionary<string, Texture2D> _markers = new();
     private Texture2D? _ringSel, _ringHover;
 
@@ -67,7 +78,7 @@ public partial class MapView : Control
     public void Bind(GameSession game)
     {
         ClipContents = true;
-        if (ResourceLoader.Exists(MapTexture)) _map = GD.Load<Texture2D>(MapTexture);
+        if (ResourceLoader.Exists(MapTexture)) { _map = GD.Load<Texture2D>(MapTexture); _mapFile = MapTexture; }
         foreach (var t in new[] { "town", "borough", "great_town", "metropolis" })
             if (ResourceLoader.Exists($"res://assets/map/city_{t}.svg")) _markers[t] = GD.Load<Texture2D>($"res://assets/map/city_{t}.svg");
         if (ResourceLoader.Exists("res://assets/map/city_ring_selected.svg")) _ringSel = GD.Load<Texture2D>("res://assets/map/city_ring_selected.svg");
@@ -185,6 +196,7 @@ public partial class MapView : Control
     public override void _Draw()
     {
         DrawRect(new Rect2(Vector2.Zero, Size), UiTheme.Sea);
+        SyncMapEdition();
         if (_map != null)
         {
             var (sc, _) = Transform();

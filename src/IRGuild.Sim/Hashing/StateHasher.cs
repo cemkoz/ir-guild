@@ -27,6 +27,7 @@ public static class StateHasher
         foreach (var x in s.IntroPopulation) W(x);
         foreach (var x in s.PriceFarthings) W(x);
         foreach (var x in s.SupplyShock) W(x.Raw);
+        foreach (var x in s.SupplyShockNext) W(x.Raw);
         foreach (var x in s.SupplyTrend) W(x.Raw);
         foreach (var x in s.DemandTrend) W(x.Raw);
         foreach (var x in s.TrendRate) W(x.Raw);
@@ -35,6 +36,8 @@ public static class StateHasher
         foreach (var x in s.LinkEra) W(x);
         foreach (var x in s.LinkTonnesThisWeek) W(x);
         foreach (var x in s.CarrierFlow) W(x);
+        foreach (var x in s.StockHistory) W(x);
+        W(s.NewsWeek);
         W(s.InTransit.Count);
         foreach (var sh in s.InTransit)
         {
@@ -79,7 +82,9 @@ public static class StateHasher
         s.Dynasty.Hash(W, U);
         s.Technology.Hash(W);
         s.Credit.Hash(W, U);
+        s.Lines.Hash(W, U);
         s.Wages.Hash(W);
+        s.Booms.Hash(W);
 
         return Convert.ToHexString(SHA256.HashData(ms.ToArray())).ToLowerInvariant();
     }

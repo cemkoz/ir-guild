@@ -37,6 +37,9 @@ public static class SaveGame
         public List<IRGuild.Net.LobbySeat>? Seats { get; set; }
         public List<IRGuild.Net.JournalOp>? Journal { get; set; }
         public bool Debates { get; set; }
+        /// <summary>Single player: the chosen surname and arms (CrestSpec.Encode); null in older saves.</summary>
+        public string? HouseName { get; set; }
+        public string? Crest { get; set; }
         [System.Text.Json.Serialization.JsonIgnore] public bool IsMultiplayer => Journal != null && Seats != null;
     }
 
@@ -52,7 +55,7 @@ public static class SaveGame
         var p = g.Player;
         var f = new File
         {
-            Build = IRGuild.Net.Wire.Build, House = p.Name, Year = g.Snap.Year, Month = g.Snap.Month, NetWorth = p.NetWorth,
+            Build = IRGuild.Net.Wire.Build, House = g.HouseTitle, HouseName = g.HouseName, Crest = g.Crest?.Encode(), Year = g.Snap.Year, Month = g.Snap.Month, NetWorth = p.NetWorth,
             Start = g.StartOption, Seed = g.Seed, AiHouses = g.Sim.AiHouses, AiDifficulty = g.Sim.AiDifficultyId, Tick = g.Sim.Tick, Hash = g.Sim.StateHash(),
             Commands = g.Sim.CommandLog.ToList(), SavedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
         };
@@ -63,7 +66,7 @@ public static class SaveGame
             f.Debates = h.InteractiveDebates;
             f.Commands = new(); // the journal carries the orders
         }
-        name ??= (f.IsMultiplayer ? "mp-" : "") + $"{Slug(p.Name)}-{g.Snap.Year}-{g.Snap.Month + 1:00}";
+        name ??= (f.IsMultiplayer ? "mp-" : "") + $"{Slug(g.HouseName ?? p.Name)}-{g.Snap.Year}-{g.Snap.Month + 1:00}";
         Directory.CreateDirectory(ProjectSettings.GlobalizePath(Dir));
         var path = PathFor(name);
         System.IO.File.WriteAllText(path, JsonSerializer.Serialize(f, Options));

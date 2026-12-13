@@ -36,8 +36,12 @@ public sealed class GameData
     public Tech.TechnologyData Technology { get; internal set; } = null!;
     /// <summary>Banks, loan contracts and panics (data/game/lenders.json, ADR-014). Null = the ADR-006 credit line.</summary>
     public Systems.CreditData? Credit { get; internal set; }
+    /// <summary>Canal and railway projects (ADR-021); null = every link era opens on its date.</summary>
+    public Lines.LinesData? Lines { get; internal set; }
     /// <summary>Town wage levels by year and the adaptive phase (data/game/wages.json, ADR-017). Null = base wages throughout.</summary>
     public Systems.WagesData? Wages { get; internal set; }
+    /// <summary>Entry booms and busts (data/game/booms.json, ADR-021). Null = background capacity follows trends only.</summary>
+    public Systems.BoomsData? Booms { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
 
     public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
@@ -80,6 +84,10 @@ public sealed class GameData
         if (File.Exists(lenders)) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(File.ReadAllText(lenders), gd);
         string wages = Path.Combine(dir, "wages.json");
         if (File.Exists(wages)) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(File.ReadAllText(wages), gd);
+        string booms = Path.Combine(dir, "booms.json");
+        if (File.Exists(booms)) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(File.ReadAllText(booms), gd);
+        string lines = Path.Combine(dir, "lines.json");
+        if (File.Exists(lines)) gd.Lines = IRGuild.Sim.Lines.LinesData.Parse(File.ReadAllText(lines), gd);
         return gd;
     }
 
@@ -106,6 +114,10 @@ public sealed class GameData
             if (lenders != null) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(new StreamReader(lenders).ReadToEnd(), gd);
         using (var wages = asm.GetManifestResourceStream("IRGuild.Data.wages.json"))
             if (wages != null) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(new StreamReader(wages).ReadToEnd(), gd);
+        using (var booms = asm.GetManifestResourceStream("IRGuild.Data.booms.json"))
+            if (booms != null) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(new StreamReader(booms).ReadToEnd(), gd);
+        using (var lines = asm.GetManifestResourceStream("IRGuild.Data.lines.json"))
+            if (lines != null) gd.Lines = IRGuild.Sim.Lines.LinesData.Parse(new StreamReader(lines).ReadToEnd(), gd);
         return gd;
     }
 
@@ -261,10 +273,10 @@ public sealed class GameData
                 }).ToArray();
                 if (eras.Select(e => e.FromYear).Distinct().Count() != eras.Length)
                     throw new GameDataException($"Link {l.From}->{l.To}: two eras start in the same year.");
-                return (a: Math2.MinInt(a, b), b: Math2.MaxInt(a, b), eras);
+                return (a: Math2.MinInt(a, b), b: Math2.MaxInt(a, b), eras, tel: l.TelegraphYear ?? 0);
             })
             .OrderBy(x => x.a).ThenBy(x => x.b)
-            .Select((x, i) => new Link(i, x.a, x.b, x.eras))
+            .Select((x, i) => new Link(i, x.a, x.b, x.eras) { TelegraphYear = x.tel })
             .ToList();
         for (int i = 1; i < links.Count; i++)
             if (links[i].CityA == links[i - 1].CityA && links[i].CityB == links[i - 1].CityB)
@@ -287,6 +299,7 @@ public sealed class GameData
             ManagerSalaryPerMonthFarthings = economy.ManagerSalaryPerMonthFarthings,
             AgencyLossPerSpan = Fixed.FromDecimal(economy.AgencyLossPerSpan),
             AgencyLossCap = Fixed.FromDecimal(economy.AgencyLossCap),
+            AgencyLossExponent = economy.AgencyLossExponent,
             CreditCollateralShare = Fixed.FromDecimal(economy.CreditCollateralShare),
             CreditInterestAnnual = Fixed.FromDecimal(economy.CreditInterestAnnual),
         };
@@ -530,7 +543,11 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
     }
     public static readonly Scenario Empty = new(Array.Empty<StartOption>(), Array.Empty<AiFirmSpec>(), 6, 3, Fixed.Zero, Fixed.Zero);
 }
-public sealed record Link(int Index, int CityA, int CityB, LinkEra[] Eras);
+public sealed record Link(int Index, int CityA, int CityB, LinkEra[] Eras)
+{
+    /// <summary>Year the telegraph (or a submarine cable) joins the two ends; 0 = never (ADR-023).</summary>
+    public int TelegraphYear { get; init; }
+}
 /// <summary>A link as worked from FromYear: freight per tonne for bulk and merchandise (miles × rate + terminal charges).</summary>
 public sealed record LinkEra(int FromYear, string Mode, long Miles, int LagDays, long CapacityTonnesPerMonth,
     long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, Fixed CongestionPremium, string? Notes)
@@ -554,6 +571,8 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     /// <summary>Output lost at hired-managed establishments per span's worth of them (shirking, pilferage, slow decisions).</summary>
     public Fixed AgencyLossPerSpan { get; init; } = Fixed.Zero;
     public Fixed AgencyLossCap { get; init; } = Fixed.Zero;
+    /// <summary>Convexity of the agency loss in managed load: loss = perSpan × (managed / span)^exponent, capped (1 = linear, ADR-005).</summary>
+    public int AgencyLossExponent { get; init; } = 1;
     /// <summary>Share of plant (half build cost per level) and stock (local value) that bankers lend against (ADR-006).</summary>
     public Fixed CreditCollateralShare { get; init; } = Fixed.Zero;
     /// <summary>Annual interest on overdrafts. Usury Laws capped it at 5% until 1833 (bills) and 1854 (all loans).</summary>

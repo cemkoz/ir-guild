@@ -21,7 +21,9 @@ public sealed record WorldSnapshot(
     IReadOnlyList<Dynasty.FamilySnapshot>? Families = null,
     IReadOnlyList<TechnologySnapshot>? Technologies = null,
     CreditSnapshot? Credit = null,
-    WagesSnapshot? Wages = null)
+    WagesSnapshot? Wages = null,
+    IReadOnlyList<SectorBoomSnapshot>? Booms = null,
+    IReadOnlyList<Lines.LineSnapshot>? Lines = null)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -107,11 +109,13 @@ public sealed record WorldSnapshot(
             var next = l.Eras.FirstOrDefault(x => x.FromYear > year);
             return new LinkSnapshot(data.Cities[l.CityA].Id, data.Cities[l.CityB].Id, e.Mode, e.Miles, e.LagDays, e.CapacityTonnesPerMonth,
                 s.LinkTonnesThisWeek[l.Index], Transport.WeeklyCapacity(data, s, l.Index), e.BulkFarthingsPerTonne, e.MerchandiseFarthingsPerTonne,
-                Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode, e.PrivateTrade, Permille(e.LossRate));
+                Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode, e.PrivateTrade, Permille(e.LossRate),
+                Transport.NewsLagWeeks(data, s, l.Index) * GameClock.DaysPerWeek, l.TelegraphYear == 0 ? null : l.TelegraphYear);
         }).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
-            TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s));
+            TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s), SectorBoomSnapshot.All(data, s),
+            IRGuild.Sim.Lines.LineSnapshot.All(data, s));
     }
 }
 
@@ -178,7 +182,8 @@ public sealed record EventSnapshot(long Tick, string? Firm, string Message);
 /// <summary>A transport link as currently worked (ADR-007). Freight is per tonne; congestion is a per-mille multiplier.</summary>
 public sealed record LinkSnapshot(string CityA, string CityB, string Mode, long Miles, int LagDays, long CapacityTonnesPerMonth,
     long TonnesThisWeek, long WeeklyCapacityTonnes, long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, long CongestionPermille,
-    string? Notes, int? NextEraYear, string? NextEraMode, bool PrivateTrade = true, long LossPermille = 0);
+    string? Notes, int? NextEraYear, string? NextEraMode, bool PrivateTrade = true, long LossPermille = 0,
+    int NewsLagDays = 0, int? TelegraphYear = null);
 
 /// <summary>Wage levels (ADR-017): per town, ×1000 of the 1770 base wage, with the historical path for comparison.
 /// AdaptiveFromYear is null while wages follow history.</summary>
@@ -195,3 +200,28 @@ public sealed record WagesSnapshot(IReadOnlyList<TownWageSnapshot> Towns, int? A
 }
 
 public sealed record TownWageSnapshot(string City, long LevelPermille, long HistoricalPermille);
+
+/// <summary>
+/// Entry pressure in a town's trade in one good (ADR-021). ExcessReturnPermille: trailing mean of firms' return on operating assets
+/// over the hurdle (bank rate + risk premium). RunMonths: how long it has stayed positive (negative = losses). HazardPermillePerYear:
+/// the chance a boom (positive) or slump (negative) fires within a year, zero until the run is long enough; a rising value is the
+/// rumour of coming competition. CapacityPermille: background capacity relative to trend (1000 = no boom yet).
+/// Listed for every town × good where firms' works make the good or a boom has fired.
+/// </summary>
+public sealed record SectorBoomSnapshot(string City, string Good, long ExcessReturnPermille, int RunMonths, long HazardPermillePerYear,
+    long CapacityPermille, int? LastEventYear, long EntrantOutputPerMonth = 0)
+{
+    internal static IReadOnlyList<SectorBoomSnapshot>? All(GameData data, WorldState s)
+    {
+        if (data.Booms is null || !s.Booms.Enabled) return null;
+        var b = s.Booms;
+        var list = new List<SectorBoomSnapshot>();
+        for (int ix = 0; ix < b.Factor.Length; ix++)
+        {
+            if (b.Run[ix] == 0 && b.Factor[ix] == Fixed.One && b.Excess[ix] == Fixed.Zero && b.Extra[ix] == 0) continue;
+            list.Add(new SectorBoomSnapshot(data.Cities[ix / s.GoodCount].Id, data.Goods[ix % s.GoodCount].Id, b.Excess[ix].MulRound(1000), b.Run[ix],
+                BoomSystem.Hazard(data, s, ix).MulRound(1000), b.Factor[ix].MulRound(1000), b.LastEventYear[ix] >= 0 ? b.LastEventYear[ix] : null, b.Extra[ix]));
+        }
+        return list;
+    }
+}

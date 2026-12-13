@@ -67,8 +67,8 @@
       },
       {
         "good": "motor_car",
-        "initialStock": 11,
-        "targetStock": 11
+        "initialStock": 16,
+        "targetStock": 16
       },
       {
         "good": "petroleum",

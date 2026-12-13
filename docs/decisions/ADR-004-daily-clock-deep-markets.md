@@ -36,3 +36,11 @@ the burn-in first makes 1770's annual draw (Step skips it on tick 0, so it is st
 (constructor ≈ 65 ms). Five seeds: month-1 mean |Δ ln p| 0.32% vs 0.33–0.37% in months 2–12; sign persistence 46–59%, i.e.
 noise and trend. January jumps from 1771 on are the year's harvest and trend news, by design. Test: BurnInTests.
 Saves from earlier builds replay to a slightly different position (the load screen says so).
+
+## Amendment (2026-12-13): no January jump
+Trend rates and harvest (supply) shocks are still drawn once a year on 1 January in the same canonical order (RNG streams
+unchanged), but nothing lands that day: `EconomySystems.Monthly` compounds each active trend and town population growth by a
+twelfth on the first day of every month, and moves the supply shock from last year's harvest to this year's over August,
+September and October (a third, a half, then the rest), when the harvest was known. The burn-in sets 1770's harvest at once.
+State: `SupplyShockNext` (hashed). Test: `January_brings_no_jump_the_harvest_lands_in_the_autumn`.
+

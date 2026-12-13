@@ -29,7 +29,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1847: Electric Telegraph Company trunk lines 1846-48 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1847
   },
   {
     "from": "birmingham",
@@ -57,10 +58,27 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 30000,
         "notes": "Grand Junction Railway"
+      },
+      {
+        "fromYear": 1870,
+        "mode": "rail",
+        "miles": 97,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 90000,
+        "notes": "Grand Junction widened; Trent Valley line. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1895,
+        "mode": "rail",
+        "miles": 97,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 180000,
+        "notes": "Quadrupled main lines. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1847: Electric Telegraph Company trunk lines 1846-48 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1847
   },
   {
     "from": "birmingham",
@@ -88,10 +106,27 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 30000,
         "notes": "Grand Junction Railway and connections"
+      },
+      {
+        "fromYear": 1870,
+        "mode": "rail",
+        "miles": 85,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 90000,
+        "notes": "Crewe-Manchester widened; Midland routes. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1895,
+        "mode": "rail",
+        "miles": 85,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 180000,
+        "notes": "Quadrupled main lines. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1847: Electric Telegraph Company trunk lines 1846-48 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1847
   },
   {
     "from": "birmingham",
@@ -127,10 +162,35 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 40000,
         "notes": "London and Birmingham Railway"
+      },
+      {
+        "fromYear": 1868,
+        "mode": "rail",
+        "miles": 112,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 120000,
+        "notes": "Midland main line to St Pancras; LNWR widening. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1890,
+        "mode": "rail",
+        "miles": 112,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 240000,
+        "notes": "LNWR quadrupled. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1900,
+        "mode": "rail",
+        "miles": 112,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 360000,
+        "notes": "Great Central London extension (1899). Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1847: Electric Telegraph Company trunk lines 1846-48 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1847
   },
   {
     "from": "birmingham",
@@ -150,10 +210,27 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 20000,
         "notes": "Birmingham and Derby Junction plus North Midland railways"
+      },
+      {
+        "fromYear": 1870,
+        "mode": "rail",
+        "miles": 90,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Midland widening. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1895,
+        "mode": "rail",
+        "miles": 90,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 150000,
+        "notes": "Midland goods lines. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1850: telegraph reaches the northern towns c.1850 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1850
   },
   {
     "from": "manchester",
@@ -173,10 +250,27 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 20000,
         "notes": "Woodhead line"
+      },
+      {
+        "fromYear": 1880,
+        "mode": "rail",
+        "miles": 41,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Woodhead doubled; Midland via Chinley. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1897,
+        "mode": "rail",
+        "miles": 41,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 120000,
+        "notes": "Dore and Chinley line (1894). Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1850: telegraph reaches the northern towns c.1850 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1850
   },
   {
     "from": "liverpool",
@@ -192,7 +286,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1847: Electric Telegraph Company trunk lines 1846-48 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1847
   },
   {
     "from": "manchester",
@@ -208,7 +303,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1847: Electric Telegraph Company trunk lines 1846-48 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1847
   },
   {
     "from": "sheffield",
@@ -224,7 +320,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1850: telegraph reaches the northern towns c.1850 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1850
   },
   {
     "from": "newcastle",
@@ -272,7 +369,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. | Capacity eras 1855-1905 (playtest calibration 2026-12-13): uk_london_coal_imports_and_port_clearances_1770_1913, seaborne+rail into London (3.5 Mt/yr 1850, 7.0 Mt 1870, 15.6 Mt 1905), since rail into London is not a separate link."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. | Capacity eras 1855-1905 (playtest calibration 2026-12-13): uk_london_coal_imports_and_port_clearances_1770_1913, seaborne+rail into London (3.5 Mt/yr 1850, 7.0 Mt 1870, 15.6 Mt 1905), since rail into London is not a separate link. telegraphYear 1850: telegraph reaches the northern towns c.1850 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1850
   },
   {
     "from": "newcastle",
@@ -292,10 +390,27 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 20000,
         "notes": "Railway from the Tyne to Sheffield via York"
+      },
+      {
+        "fromYear": 1871,
+        "mode": "rail",
+        "miles": 130,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 80000,
+        "notes": "East Coast main line widened. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1895,
+        "mode": "rail",
+        "miles": 130,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 160000,
+        "notes": "NER goods lines. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. telegraphYear 1850: telegraph reaches the northern towns c.1850 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1850
   },
   {
     "from": "liverpool",
@@ -402,7 +517,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1866: Atlantic cable, July 1866 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1866
   },
   {
     "from": "liverpool",
@@ -491,7 +607,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1866: Atlantic cable, July 1866 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1866
   },
   {
     "from": "london",
@@ -544,7 +661,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1853: North Sea cables to Holland and Germany, 1853 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1853
   },
   {
     "from": "london",
@@ -589,7 +707,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1870: cable to Bombay, 1870 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1870
   },
   {
     "from": "bombay",
@@ -625,7 +744,8 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1871: cable on to China, 1871 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1871
   },
   {
     "from": "london",
@@ -670,13 +790,14 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1871: cable on to China, 1871 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
+    "telegraphYear": 1871
   },
   {
     "from": "liverpool",
     "to": "para",
     "calibration": "placeholder-phase0",
-    "notes": "Liverpool-Para packet trade (Booth Line steamers from 1866).",
+    "notes": "Liverpool-Para packet trade (Booth Line steamers from 1866). telegraphYear 1874: Brazil-Europe cable, 1874 (placeholder-phase0, literature recall: Kieve, The Electric Telegraph; Garbade & Silber 1978).",
     "eras": [
       {
         "fromYear": 1770,
@@ -696,6 +817,7 @@
         "notes": "Booth Line steamers",
         "lossRate": 0.01
       }
-    ]
+    ],
+    "telegraphYear": 1874
   }
 ]

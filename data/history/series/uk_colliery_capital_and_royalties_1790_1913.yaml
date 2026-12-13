@@ -1,0 +1,271 @@
+id: uk_colliery_capital_and_royalties_1790_1913
+title: Colliery capital per annual ton, pithead prices, royalty and wayleave shares
+unit_source: mixed (see breakdown)
+unit_normalised: mixed (see breakdown)
+geography: Great Britain
+breakdown:
+- capital_per_annual_ton_gbp_britain
+- capital_per_annual_ton_gbp_inland
+- capital_per_annual_ton_gbp_northeast
+- pithead_price_s_per_ton_britain
+- pithead_price_s_per_ton_inland
+- pithead_price_s_per_ton_northeast
+- royalty_share_of_pithead_price
+- wayleave_share_of_pithead_price
+- wayleave_share_of_pithead_price_northeast
+observations:
+- year: 1790
+  breakdown: capital_per_annual_ton_gbp_northeast
+  value: 0.6
+  value_normalised: 0.6
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  low: 0.35
+  high: 1.0
+  band_basis: judgement
+  notes: "deep Tyne/Wear winning \xA310-50k for ~30-60kt/yr; incl. engines, shafts, waggonways, staiths | Claude Research\
+    \ (2026-12-13), Playtest ask; literature recall (L), verify."
+- year: 1790
+  breakdown: capital_per_annual_ton_gbp_inland
+  value: 0.3
+  value_normalised: 0.3
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  low: 0.15
+  high: 0.5
+  band_basis: judgement
+  notes: "shallow Midlands/Lancashire pits \xA31-5k for 5-15kt/yr | Claude Research (2026-12-13), Playtest ask; literature\
+    \ recall (L), verify."
+- year: 1830
+  breakdown: capital_per_annual_ton_gbp_northeast
+  value: 0.9
+  value_normalised: 0.9
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L); Church,
+    History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  low: 0.5
+  high: 1.4
+  band_basis: judgement
+  notes: "Hetton-type deep winnings \xA350-120k for ~80-120kt/yr | Claude Research (2026-12-13), Playtest ask; literature\
+    \ recall (L), verify."
+- year: 1830
+  breakdown: capital_per_annual_ton_gbp_inland
+  value: 0.3
+  value_normalised: 0.3
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  low: 0.2
+  high: 0.5
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1830
+  breakdown: capital_per_annual_ton_gbp_britain
+  value: 0.3
+  value_normalised: 0.3
+  type: estimate
+  confidence: low
+  source: "derived: ~\xA360/worker x ~110k workers / ~30mt (L)"
+  low: 0.2
+  high: 0.45
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1870
+  breakdown: capital_per_annual_ton_gbp_northeast
+  value: 0.6
+  value_normalised: 0.6
+  type: estimate
+  confidence: low
+  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  low: 0.4
+  high: 0.9
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1870
+  breakdown: capital_per_annual_ton_gbp_inland
+  value: 0.35
+  value_normalised: 0.35
+  type: estimate
+  confidence: low
+  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  low: 0.25
+  high: 0.5
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1870
+  breakdown: capital_per_annual_ton_gbp_britain
+  value: 0.35
+  value_normalised: 0.35
+  type: estimate
+  confidence: low
+  source: "derived: ~\xA390/worker x ~350k / ~110mt (L)"
+  low: 0.25
+  high: 0.5
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1913
+  breakdown: capital_per_annual_ton_gbp_britain
+  value: 0.5
+  value_normalised: 0.5
+  type: estimate
+  confidence: low
+  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  low: 0.35
+  high: 0.7
+  band_basis: judgement
+  notes: "~\xA3130-150m fixed capital / 287mt | Claude Research (2026-12-13), Playtest ask; literature recall (L), verify."
+- year: 1790
+  breakdown: pithead_price_s_per_ton_northeast
+  value: 5.5
+  value_normalised: 5.5
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  low: 4.5
+  high: 7
+  band_basis: judgement
+  notes: at staith, before sea freight and London duties | Claude Research (2026-12-13), Playtest ask; literature recall (L),
+    verify.
+- year: 1790
+  breakdown: pithead_price_s_per_ton_inland
+  value: 5
+  value_normalised: 5
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  low: 3.5
+  high: 7
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1830
+  breakdown: pithead_price_s_per_ton_northeast
+  value: 9
+  value_normalised: 9
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L); Vend regulation
+    inflates NE price
+  low: 7
+  high: 11
+  band_basis: judgement
+  notes: Limitation of the Vend | Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1830
+  breakdown: pithead_price_s_per_ton_inland
+  value: 6
+  value_normalised: 6
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  low: 4.5
+  high: 8
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1870
+  breakdown: pithead_price_s_per_ton_britain
+  value: 6.5
+  value_normalised: 6.5
+  type: estimate
+  confidence: low
+  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  low: 5.5
+  high: 8
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1913
+  breakdown: pithead_price_s_per_ton_britain
+  value: 10
+  value_normalised: 10
+  type: estimate
+  confidence: low
+  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  low: 9
+  high: 11.5
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1790
+  breakdown: royalty_share_of_pithead_price
+  value: 0.12
+  value_normalised: 0.12
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  low: 0.08
+  high: 0.17
+  band_basis: judgement
+  notes: leases often 'one-eighth' or fixed rent per ton/ten; certain rent (minimum) payable regardless of output | Claude
+    Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1790
+  breakdown: wayleave_share_of_pithead_price_northeast
+  value: 0.05
+  value_normalised: 0.05
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  low: 0.02
+  high: 0.1
+  band_basis: judgement
+  notes: wayleave rents for waggonway passage to the Tyne; inland ~0 | Claude Research (2026-12-13), Playtest ask; literature
+    recall (L), verify.
+- year: 1830
+  breakdown: royalty_share_of_pithead_price
+  value: 0.1
+  value_normalised: 0.1
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L); Church,
+    History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  low: 0.07
+  high: 0.14
+  band_basis: judgement
+  notes: ~6d-1s/ton | Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1830
+  breakdown: wayleave_share_of_pithead_price_northeast
+  value: 0.04
+  value_normalised: 0.04
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984), ch. on capital and royalties (L)
+  low: 0.02
+  high: 0.08
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1870
+  breakdown: royalty_share_of_pithead_price
+  value: 0.07
+  value_normalised: 0.07
+  type: estimate
+  confidence: low
+  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  low: 0.05
+  high: 0.1
+  band_basis: judgement
+  notes: ~5-6d/ton | Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+- year: 1913
+  breakdown: royalty_share_of_pithead_price
+  value: 0.05
+  value_normalised: 0.05
+  type: estimate
+  confidence: low
+  source: Coal Industry Commission (Sankey) 1919, evidence on royalties; Church (1986) (L)
+  low: 0.04
+  high: 0.06
+  band_basis: judgement
+  notes: "Sankey: royalties ~\xA36m/yr, ~5-6d per ton of 287mt | Claude Research (2026-12-13), Playtest ask; literature recall\
+    \ (L), verify."
+- year: 1913
+  breakdown: wayleave_share_of_pithead_price
+  value: 0.01
+  value_normalised: 0.01
+  type: estimate
+  confidence: low
+  source: Coal Industry Commission (Sankey) 1919, evidence on royalties; Church (1986) (L)
+  low: 0.005
+  high: 0.02
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), Playtest ask; literature recall (L), verify.
+notes: "Implied gross return check: at 1790 inland, capital \xA30.3/t and pithead 5s=\xA30.25/t, a 20-30% margin after costs\
+  \ gives ~15-25% on capital; NE deep pits lower and riskier. A \xA33k pit producing 30-50kt/yr (\xA30.06-0.10/t) is ~3-10x\
+  \ too cheap."

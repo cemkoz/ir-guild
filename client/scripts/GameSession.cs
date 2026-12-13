@@ -16,6 +16,11 @@ public sealed class GameSession
     public GameData Data => Sim.Data;
     public WorldSnapshot Snap { get; private set; }
     public string StartOption { get; }
+    /// <summary>The single-player house's chosen surname and arms (new-game page; client-only, kept in the save). Null in multiplayer and older saves.</summary>
+    public string? HouseName { get; set; }
+    public CrestSpec? Crest { get; set; }
+    /// <summary>Top-bar name: "House of Ashworth", else the firm's name.</summary>
+    public string HouseTitle => HouseName is { Length: > 0 } h ? "House of " + h : Player.Name;
     public ulong Seed { get; }
     public event Action? Changed;
 
