@@ -24,6 +24,8 @@ public sealed class NetMessage
     public long Seq { get; set; }
     public string? Hash { get; set; }
     public int Speed { get; set; }
+    /// <summary>start/resume: the match pauses for Great Debates (ADR-011); must be equal on every peer.</summary>
+    public bool Debates { get; set; }
     public string? Text { get; set; }
     /// <summary>hello: the guest's build label and game-data fingerprint (version check).</summary>
     public string? Build { get; set; }
