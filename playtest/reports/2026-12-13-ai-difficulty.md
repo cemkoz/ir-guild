@@ -15,6 +15,17 @@ By 1800 the bots have caught up or passed the leader at every level; by 1849 a b
 5–17× the median house. So under Normal a competent player is level with the strongest rival in the first decade and ahead after;
 a player still learning (the novice bot) trails the leader by 2–5× early. Easy halves that.
 
+**Rerun after merging the wage index (ADR-017), metal chains (ADR-018) and marginal agency cost** (8 seeds, 1770–1849):
+
+| Richest house / player | Normal 1780 | Normal 1800 | Normal 1849 | Hard 1780 | Hard 1800 | Hard 1849 |
+|---|---|---|---|---|---|---|
+| novice bot | 23 | 9.2 | 5.5 | 17 | 3.4 | 7.0 |
+| cautious bot | 2.3 | 1.3 | 0.70 | 2.3 | 1.0 | 0.57 |
+| balanced bot | 1.5 | 1.4 | 0.91 | 1.7 | 0.70 | 0.57 |
+
+Under Normal the balanced bot ends ahead of the median house in 7/8 seeds. The novice gap widened because the random bot does
+worse under the real-wage index, not because houses got stronger (house ratios against careful bots barely moved).
+
 ## Why the AIs looked "way better" before
 - Opening capital: houses had £3,000–5,000 against the merchant's £2,500. Now 0.5× (Easy), 0.8× (Normal), 1.0× (Hard).
 - Diligence: every house checked every town, works and trade route each quarter (trade monthly) and always took one of its three
