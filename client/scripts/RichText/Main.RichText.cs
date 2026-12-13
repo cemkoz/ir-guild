@@ -150,7 +150,7 @@ public partial class Main
             col.AddChild(TipText($"[b]{Ui.UnitPrice(m.PriceFarthings, gd)}[/b] in [town:{town}], ×{rel.ToString("0.00", CultureInfo.InvariantCulture)} of normal", 16));
             if (g.PriceHistory.TryGetValue(town + "/" + id, out var h) && h.Count > 2)
             {
-                var spark = new Sparkline { Values = h.Skip(Math.Max(0, h.Count - 24)).ToList(), CustomMinimumSize = new Vector2(Ui.Scale(340), Ui.Scale(28)), MouseFilter = MouseFilterEnum.Ignore };
+                var spark = new Sparkline { Ink = Palette.Prussian, Values = h.Skip(Math.Max(0, h.Count - 24)).ToList(), CustomMinimumSize = new Vector2(Ui.Scale(340), Ui.Scale(28)), MouseFilter = MouseFilterEnum.Ignore };
                 col.AddChild(spark);
                 col.AddChild(TipFoot("Price here, last " + Math.Min(24, h.Count) + " months"));
             }

@@ -198,7 +198,7 @@ public partial class ParliamentPanel : VBoxContainer
         var actions = Ui.Row(
             Ui.Button("For", () => Lobby(g, a.Id, "aye"), $"Spend {Ui.Money(Amount)} for this bill", mine == "Against"),
             Ui.Button("Against", () => Lobby(g, a.Id, "no"), $"Spend {Ui.Money(Amount)} against this bill", mine == "For"));
-        Folio.AddRow(body, "parliament-acts", a.Id, null, ShortName(a.Name), Gloss(a.Name, desc), figs, verdict, vt, () => ActFolio(g, pol, a, def), refresh, actions);
+        Folio.AddRow(body, "parliament-acts", a.Id, null, ShortName(a.Name), Gloss(a.Name, desc), figs, verdict, vt, () => ActFolio(g, pol, a, def), refresh, actions, link: "act:" + a.Id);
     }
 
     private static string MyStance(GameSession g, ActSnapshot a) =>
@@ -404,7 +404,7 @@ public partial class ParliamentPanel : VBoxContainer
                     c.AddChild(Ui.Label(Effects(g, a, def), 14, UiTheme.Ink, true));
                     c.AddChild(Ui.Button($"Bring it in now ({Ui.Money(fee)})", () => g.Do(new ProposeBillCommand(g.Tick, g.Me, "register", Act: a.Id)), null, !ready));
                     return c;
-                }, refresh);
+                }, refresh, link: "act:" + a.Id);
         }
     }
 
