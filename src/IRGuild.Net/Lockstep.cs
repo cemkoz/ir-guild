@@ -133,6 +133,7 @@ public sealed class LockstepHost : LockstepPeer
         Sim = CreateSimulation(Data, seed, start, Seats);
         _hashes[0] = Sim.StateHash();
         Broadcast(new NetMessage { T = "start", Seed = seed, Start = start, Seats = Seats.ToArray() });
+        foreach (var (conn, _) in _guests) conn.Flush();
         RaiseStarted();
     }
 
@@ -170,7 +171,7 @@ public sealed class LockstepHost : LockstepPeer
 
     public override int Poll(int maxSteps = 500)
     {
-        while (_incoming.TryDequeue(out var c)) _guests.Add((c, new LobbySeat(-1, "", "")));
+        while (_incoming.TryDequeue(out var c)) { c.Buffered = true; _guests.Add((c, new LobbySeat(-1, "", ""))); }
         if (_relay is { Closed: true } && !_relayLost)
         {
             _relayLost = true;
@@ -196,8 +197,17 @@ public sealed class LockstepHost : LockstepPeer
             RaiseNotice($"{seat.Name} left the game" + (Started ? "; their house stands idle." : "."));
             Broadcast(new NetMessage { T = "notice", Text = $"{seat.Name} left the game." });
         }
+        if (!Started || _flushClock.ElapsedMilliseconds >= FlushIntervalMs)
+        {
+            foreach (var (conn, _) in _guests) conn.Flush();
+            _flushClock.Restart();
+        }
         return 0;
     }
+
+    /// <summary>Guests get at most one bundled send per interval once the match runs (≤ 10 packets/s, any speed).</summary>
+    public const int FlushIntervalMs = 100;
+    private readonly System.Diagnostics.Stopwatch _flushClock = System.Diagnostics.Stopwatch.StartNew();
 
     private LobbySeat Handle(Connection conn, LobbySeat seat, NetMessage m)
     {
@@ -211,7 +221,7 @@ public sealed class LockstepHost : LockstepPeer
                       + "Everyone needs the same build: download the latest IRGuild-windows.zip from the releases page."
                     : Started ? "The game has already started."
                     : Seats.Count >= MaxSeats ? $"The game is full ({MaxSeats} players)." : null;
-                if (why != null) { conn.Send(new NetMessage { T = "reject", Text = why }); conn.Dispose(); break; }
+                if (why != null) { conn.Send(new NetMessage { T = "reject", Text = why }); conn.Flush(); conn.Dispose(); break; }
                 int next = Enumerable.Range(1, MaxSeats).First(n => Seats.All(s => s.Seat != n));
                 seat = new LobbySeat(next, string.IsNullOrWhiteSpace(m.Name) ? $"Player {next + 1}" : m.Name!.Trim(),
                     FirmIdFor(Data, m.Name ?? "", Seats.Select(s => s.FirmId)));
@@ -266,6 +276,7 @@ public sealed class LockstepHost : LockstepPeer
     public override void Dispose()
     {
         _stopping = true;
+        foreach (var (c, _) in _guests) c.Flush();
         try { _listener?.Stop(); } catch (SocketException) { }
         _relay?.Dispose();
         foreach (var (c, _) in _guests) c.Dispose();
