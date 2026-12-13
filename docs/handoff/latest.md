@@ -56,6 +56,13 @@
 - Knowledge state is date-based for now (known ≤ year, expected ≤ +15, rumoured ≤ +30, else unknown). Replace with per-firm tech state once the sim has it.
 - Screenshot harness: `godot --path client res://scripts/Compendium/CompendiumPreview.tscn -- --start merchant --demo --advance 3 --compendium arts:spinning --shot /tmp/c.png`.
 - Caslon italic: `liga` off (its "st" ligature renders as long-s).
+## Graphics — era editions (2026-12-13, PRs 128/130 + map)
+- Towns: `plan_<era>[_rail].svg` for 1815/1835/1848/1871/1895 in all six towns (`tools/art/city/run.py --eras <town>`; spec keys `rails`, `park`). `CityEditions.cs` picks the newest edition ≤ year (rail only with a working rail link) and cross-fades. Lossy import (~0.6 MB each).
+- UI kits I–IV: `Widgets/EraKit.cs` (boundaries 1815/1848/1880). Engine is wiring it into the frame.
+- Map: `britain_{1815,1848,1880}.svg` (`tools/art/map_editions.py`): cartouche, frame and sea tint; MapView swaps by year.
+- `CityView.PeriodEditions` off → 1770 look everywhere (Settings checkbox, PR 129).
+- Open: deposit badges (local branch `deposit-badges`, commit d3ba51f) waits on PR 116; redo weak drawings (raw_cotton, shipyard, motor_car).
+
 ## Politics, 2026-12-13 (ADR-011)
 - Shipped: `src/IRGuild.Sim/Politics/` + `data/game/politics.json`. 24 public Acts 1782–1911 (placeholder register until Gemini T7),
   hazard calibrated so hands-off medians match statute years (64 full runs: all medians within ±2 years; `irguild-sim politics-report`).
