@@ -231,6 +231,9 @@ public static class Marriage
                       + (portion > 0 ? $", with a portion of {Money.Format(portion)}." : ".");
         if (DynastySystem.IsPlayer(s, gf)) s.Log(gf.Firm, text);
         else if (DynastySystem.IsPlayer(s, bf)) s.Log(bf.Firm, text);
+        string couple = $"{DynastySystem.GivenName(dd, man)} {Desc(gf)} and {DynastySystem.GivenName(dd, woman)} {Desc(bf)}";
+        if (gf.Firm >= 0) Press.PressSystem.Post(s, Press.WireKind.Wedding, gf.Firm, -1, -1, portion, couple, man.Id);
+        if (bf.Firm >= 0 && bf.Firm != gf.Firm) Press.PressSystem.Post(s, Press.WireKind.Wedding, bf.Firm, -1, -1, portion, couple, woman.Id);
     }
 
     /// <summary>For the family council: the best-matched candidates for one person (pure; no state change, no draws).</summary>

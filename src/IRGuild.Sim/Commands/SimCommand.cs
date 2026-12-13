@@ -71,6 +71,13 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(SetPatronageCommand), "set_patronage")]
 [JsonDerivedType(typeof(RenameInstitutionCommand), "rename_institution")]
 [JsonDerivedType(typeof(RestyleInstitutionCommand), "restyle_institution")]
+[JsonDerivedType(typeof(Press.PlaceAdvertCommand), "place_advert")]
+[JsonDerivedType(typeof(Press.PrintAttackCommand), "print_attack")]
+[JsonDerivedType(typeof(Press.PrintCampaignCommand), "print_campaign")]
+[JsonDerivedType(typeof(Press.PlaceNoticeCommand), "place_notice")]
+[JsonDerivedType(typeof(Press.BuyNewspaperCommand), "buy_newspaper")]
+[JsonDerivedType(typeof(Press.SellNewspaperCommand), "sell_newspaper")]
+[JsonDerivedType(typeof(Press.SetEditorialLineCommand), "set_editorial_line")]
 public abstract record SimCommand(long Tick)
 {
     internal abstract void Apply(GameData data, WorldState state);

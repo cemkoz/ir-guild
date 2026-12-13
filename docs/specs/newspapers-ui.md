@@ -1,6 +1,6 @@
 # Newspapers (ADR-030): client spec for the GUI team
 
-The sim side is built by the newspapers thread. This file lists what the client needs to show and send. Layout and style are the
+The sim side is built by the newspapers thread. Two papers: The Manchester Guardian (Whig, 1821) and The Times (Tory, 1785). This file lists what the client needs to show and send. Layout and style are the
 GUI team's call. Cem approves screen mocks before implementation.
 
 ## Data (`WorldSnapshot.Press`, additive)
@@ -13,9 +13,9 @@ GUI team's call. Cem approves screen mocks before implementation.
 - `Quotes` (player only):
   - `Cost[paper][intensity]` in farthings, advert duty included;
   - `Accepts[paper]` per piece kind: true, or the reason it is refused;
-  - `ChargeTruth[targetFirm][charge]`: `true`, `unverifiable` or `false`, from the same check the sim uses;
   - `Notices[]`: family events still open for a notice (person, kind, deadline).
-- `PlayerWire[]` (owners only): items due in next month's issues, flagged early.
+- `Intelligence` (owners only): rival houses in arrears (months beyond their credit line, debt/assets) and this year's harvest
+  and supply shocks once drawn (from July).
 - `Pending[]`: the player's pieces queued for the next issue (cancel not supported in v1).
 
 ## Commands (JSON names; firm = me)
@@ -35,14 +35,14 @@ Rejections show in Events. The sim prints the player's text verbatim. Empty text
    ("Advertisement", "Communicated"). Flip back through the last 12 issues. A new-issue notice in Dispatches when your house is
    named.
 2. **Write a piece.** One composer for attack, campaign and notice:
-   - **Structured choices:** paper, target or Act, charge or side, and intensity, with cost and acceptance shown live. For attacks,
-     show the truth chip for the chosen charge, because a false charge at the top intensity costs the author standing.
+   - **Structured choices:** paper, target or Act, charge (a label only) or side, and intensity, with cost and acceptance shown
+     live. Effects depend only on these choices; the text has no effect (Cem: the writing is for fun).
    - **Text:** a headline field and a body box with character counters. A preview of the piece in the paper's type shows exactly
      what will print.
 3. **Adverts.** Pick a good and a paper, and see the brand premium now and after the purchase.
 4. **Owning.** For each paper, show the price and a buy button (greyed with the reason when you can't afford it). Once owned:
    - an editorial-line slider and two cause pickers;
-   - the early wire;
+   - the owner's intelligence;
    - circulation and profit history, with the readership penalty for owner copy explained.
 5. **Taxes on knowledge.** The stamp, advert and paper duties in force, as a line on the paper's page. The repeal Acts already appear
    in Parliament.
@@ -50,3 +50,9 @@ Rejections show in Events. The sim prints the player's text verbatim. Empty text
 ## Acceptance
 - What the player typed is what the issue shows, byte for byte, on every multiplayer peer.
 - The composer never offers a piece the sim will reject, without saying why.
+
+## Notes for the client team
+- The sim's rules changed (new Acts, levers, the press), so bump `SaveGame.RulesVersion`: older saves will not replay to the same state.
+- News items carry `Kind` (works_opened, bankrupt, price_rise, price_fall, act_passed, bill_passed, elected, birth, wedding, death,
+  baronetcy, peerage; paid: advert, attack, campaign_act, campaign_seat, notice_wedding, notice_birth, notice_obituary) for icons.
+- Quick probe of what the sim prints: `irguild-sim press-report --seeds 1` (sample issue at the end).

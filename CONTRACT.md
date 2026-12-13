@@ -249,3 +249,24 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
 ## ADR-029 (hand-set staffing, 2026-12-13)
 - Command `set_staffing {firm, buildingId, staffPercent}` (0–100; not for AI houses; 0 → more costs restartCostMonthsOfWages).
 - `BuildingSnapshot.StaffPercent` (default 100); new status `Unstaffed`. Non-AI works run at their staffing regardless of price.
+
+## ADR-030 (newspapers, 2026-12-13, additive)
+- Commands (text fields are printed verbatim, capped at 80/600 characters, control characters stripped, never read by the sim):
+  `place_advert {firm, paper, good, intensity 1–3, headline?, text?}` (consumer goods only),
+  `print_attack {firm, paper, target, charge, intensity, headline?, text?}` (`charge` ∈ `Press.Charges`, a label only),
+  `print_campaign {firm, paper, kind: act|seat, act?, side: pro|con, intensity, headline?, text?}` (`seat` needs `stand_for_seat` first),
+  `place_notice {firm, paper, notice, text?}` (`notice` = an id from `Press.OpenNotices`),
+  `buy_newspaper {firm, paper}`, `sell_newspaper {firm, paper}`, `set_editorial_line {firm, paper, leanPermille, causes?: ["act:pro"|"act:con"]}`.
+  Pieces are charged at once and printed in the next weekly issue (week start); effects apply when printed.
+- Snapshot: `WorldSnapshot.Press` (null without `newspapers.json`): `Papers[]` (id, name, city, founded, active, leanPermille, owner,
+  circulation, influencePermille, cover/price farthings, editionsPerWeekPermille, value, ownedSharePermille, causes, `Costs[]` per kind
+  by intensity, `Issues[]` (last 12: number, tick, items with section, kind, headline, body, author, paid, target, act), `Intelligence`
+  (owner only: rivals in arrears, this year's drawn supply shocks from July)); `StampFarthings`, `AdvertDutyFarthings`,
+  `PaperDutyFarthings`; `Charges`; `OpenNotices[]` (id, firm, kind, subject, deadline, usedIn); `Pending[]`; `Campaigns[]` (per Act and
+  paper: refusal reason per side, null = accepted).
+- Weekly pipeline: the press issue runs last in the week-start block. Month end: press last (price-move news, circulation, profit,
+  editorial causes, advert decay, AI press use). Annual: press heat halves.
+- Politics: four new levers (`high_stamp`, `newspaper_stamp`, `advert_duty`, `paper_duty`) and four Acts (`stamp_duty_reduction`,
+  `advertisement_duty_repeal`, `stamp_duty_repeal`, `paper_duty_repeal`); all α re-fitted. Seat chance gains the press campaign bonus.
+- Selling (fills and instant sales) adds the house's brand premium from its adverts.
+- Saves: rules changed; older command logs do not replay to the same state.
