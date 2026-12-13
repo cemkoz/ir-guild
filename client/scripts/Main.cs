@@ -182,7 +182,7 @@ public partial class Main : Control
         left.AddChild(logPanel);
         split.AddChild(left);
 
-        _tabs = new TabContainer { CustomMinimumSize = new Vector2(640, 0) };
+        _tabs = new TabContainer { CustomMinimumSize = new Vector2(700, 0), ClipContents = true };
         _tabs.TabChanged += _ => { if (_ready) Refresh(); };
         split.AddChild(_tabs);
         _cityBody = AddTab("City", BuildCityHeader());
@@ -217,14 +217,18 @@ public partial class Main : Control
         var bar = new PanelContainer();
         bar.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.ParchmentDark, UiTheme.Rule, 1, 0, 12, 6));
         var row = Ui.Row();
-        row.AddThemeConstantOverride("separation", 18);
-        row.AddChild(Ui.Label(GameTitle, 20));
+        row.AddThemeConstantOverride("separation", 12);
+        // The game title lives in the window title bar; the top bar keeps room for the figures.
         _date = Ui.Label("", 18);
-        _date.CustomMinimumSize = new Vector2(150, 0);
+        _date.CustomMinimumSize = new Vector2(175, 0);
         row.AddChild(_date);
+        // Fixed widths so the bar doesn't shuffle as figures change.
         _cash = Ui.Label("", 16);
+        _cash.CustomMinimumSize = new Vector2(150, 0);
         _worth = Ui.Label("", 16);
+        _worth.CustomMinimumSize = new Vector2(185, 0);
         _profit = Ui.Label("", 16);
+        _profit.CustomMinimumSize = new Vector2(195, 0);
         row.AddChild(_cash);
         row.AddChild(_worth);
         row.AddChild(_profit);
@@ -458,7 +462,7 @@ public partial class Main : Control
         // Market table.
         _cityBody.AddChild(Ui.Label("Market", 17));
         var grid = new GridContainer { Columns = 6 };
-        grid.AddThemeConstantOverride("h_separation", 12);
+        grid.AddThemeConstantOverride("h_separation", 8);
         foreach (var h in new[] { "Good", "Price", "vs normal", "Yours here", "", "" })
             grid.AddChild(Ui.Label(h, 13, UiTheme.InkSoft));
         foreach (var m in c.Markets.Where(m => m.HasMarket))
@@ -466,9 +470,10 @@ public partial class Main : Control
             var good = g.Good(m.Good);
             long mine = g.Holding(_city, m.Good);
             var name = Ui.Label(good.Name, 15, null, true);
-            name.CustomMinimumSize = new Vector2(190, 0);
+            name.CustomMinimumSize = new Vector2(140, 0);
             grid.AddChild(name);
             var price = Ui.Label($"{Ui.Money(m.PriceFarthings)} /{good.Unit}", 15);
+            price.CustomMinimumSize = new Vector2(125, 0);
             price.MouseFilter = MouseFilterEnum.Pass;
             price.TooltipText = $"{Ui.Qty(m.Stock)} {good.Unit} on the market here.\nNormal price {Ui.Money(good.BasePriceFarthings)}.";
             grid.AddChild(price);
