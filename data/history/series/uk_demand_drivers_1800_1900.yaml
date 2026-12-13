@@ -1,0 +1,115 @@
+id: uk_demand_drivers_1800_1900
+title: 'Demand drivers: expenditure shares and income elasticities (units in breakdown name)'
+unit_source: mixed (see breakdown)
+unit_normalised: mixed (see breakdown)
+geography: United Kingdom
+breakdown:
+- food_income_elasticity
+- manufactures_income_elasticity
+- working_class_clothing_expenditure_share
+- working_class_food_expenditure_share
+- working_class_fuel_light_expenditure_share
+- working_class_rent_expenditure_share
+observations:
+- year: 1800
+  breakdown: working_class_food_expenditure_share
+  value: 0.62
+  value_normalised: 0.62
+  type: estimate
+  confidence: medium
+  source: Horrell, "Home demand and British industrialization", JEH 1996; Feinstein (1998)
+  low: 0.558
+  high: 0.682
+  band_basis: judgement
+  notes: household budgets | Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before
+    hard calibration.
+- year: 1850
+  breakdown: working_class_food_expenditure_share
+  value: 0.58
+  value_normalised: 0.58
+  type: estimate
+  confidence: low
+  source: Horrell (1996); Gazeley
+  low: 0.522
+  high: 0.638
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1900
+  breakdown: working_class_food_expenditure_share
+  value: 0.52
+  value_normalised: 0.52
+  type: estimate
+  confidence: low
+  source: Board of Trade 1904 budgets; Gazeley & Newell
+  low: 0.468
+  high: 0.572
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1800
+  breakdown: working_class_clothing_expenditure_share
+  value: 0.1
+  value_normalised: 0.1
+  type: estimate
+  confidence: low
+  source: Horrell (1996)
+  low: 0.07
+  high: 0.13
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1800
+  breakdown: working_class_fuel_light_expenditure_share
+  value: 0.05
+  value_normalised: 0.05
+  type: estimate
+  confidence: low
+  source: Horrell (1996)
+  low: 0.035
+  high: 0.065
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1800
+  breakdown: working_class_rent_expenditure_share
+  value: 0.1
+  value_normalised: 0.1
+  type: estimate
+  confidence: low
+  source: Horrell (1996)
+  low: 0.07
+  high: 0.13
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1850
+  breakdown: food_income_elasticity
+  value: 0.65
+  value_normalised: 0.65
+  type: estimate
+  confidence: low
+  source: Horrell & Oxley; Clark, "Farm wages and living standards" (L)
+  low: 0.52
+  high: 0.78
+  band_basis: judgement
+  notes: Engel elasticity | Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before
+    hard calibration.
+- year: 1850
+  breakdown: manufactures_income_elasticity
+  value: 1.3
+  value_normalised: 1.3
+  type: estimate
+  confidence: low
+  source: Horrell (1996) (L)
+  low: 0.975
+  high: 1.625
+  band_basis: judgement
+  notes: clothing and household goods | Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out.
+    Literature recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables
+    before hard calibration.
+notes: T6 item 3. Calibrates Stone-Geary demand (comparable-games R4). Claude Research T6/T4 takeover (2026-12-13),
+  after Gemini usage ran out. Literature recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn);
+  verify against Mitchell tables before hard calibration.

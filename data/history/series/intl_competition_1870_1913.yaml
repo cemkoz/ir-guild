@@ -1,0 +1,192 @@
+id: intl_competition_1870_1913
+title: 'Second Industrial Revolution and foreign competition: UK vs Germany vs USA (units in breakdown name)'
+unit_source: mixed (see breakdown)
+unit_normalised: mixed (see breakdown)
+geography: UK, Germany, USA
+breakdown:
+- germany_avg_tariff_manufactures_pct
+- germany_hard_coal_output_million_tons
+- germany_share_world_manufactured_exports
+- germany_steel_output_million_tons
+- uk_avg_tariff_manufactures_pct
+- uk_share_world_manufactured_exports
+- uk_steel_output_million_tons
+- usa_avg_tariff_manufactures_pct
+- usa_coal_output_million_tons
+- usa_share_world_manufactured_exports
+- usa_steel_output_million_tons
+observations:
+- year: 1870
+  breakdown: germany_steel_output_million_tons
+  value: 0.17
+  value_normalised: 0.17
+  type: observed
+  confidence: low
+  source: 'Mitchell, British Historical Statistics (1988) (International Historical Statistics: Europe)'
+  low: 0.136
+  high: 0.204
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: germany_steel_output_million_tons
+  value: 17.6
+  value_normalised: 17.6
+  type: observed
+  confidence: medium
+  source: 'Mitchell, International Historical Statistics: Europe'
+  low: 16.72
+  high: 18.48
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1870
+  breakdown: usa_steel_output_million_tons
+  value: 0.07
+  value_normalised: 0.07
+  type: observed
+  confidence: low
+  source: Historical Statistics of the United States
+  low: 0.056
+  high: 0.084
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: usa_steel_output_million_tons
+  value: 31.3
+  value_normalised: 31.3
+  type: observed
+  confidence: medium
+  source: Historical Statistics of the United States
+  low: 29.735
+  high: 32.865
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: uk_steel_output_million_tons
+  value: 7.66
+  value_normalised: 7.66
+  type: observed
+  confidence: high
+  source: Mitchell, British Historical Statistics (1988)
+  low: 7.43
+  high: 7.89
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: germany_hard_coal_output_million_tons
+  value: 190.0
+  value_normalised: 190.0
+  type: observed
+  confidence: medium
+  source: Mitchell, IHS Europe
+  low: 180.5
+  high: 199.5
+  band_basis: judgement
+  notes: excl. lignite (~87m t) | Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before
+    hard calibration.
+- year: 1913
+  breakdown: usa_coal_output_million_tons
+  value: 517.0
+  value_normalised: 517.0
+  type: observed
+  confidence: medium
+  source: Historical Statistics of the United States
+  low: 491.15
+  high: 542.85
+  band_basis: judgement
+  notes: short tons ~570m; converted ~ metric | Claude Research T6/T4 takeover (2026-12-13), after Gemini usage
+    ran out. Literature recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell
+    tables before hard calibration.
+- year: 1913
+  breakdown: uk_share_world_manufactured_exports
+  value: 0.3
+  value_normalised: 0.3
+  type: estimate
+  confidence: low
+  source: Saul, Studies in British Overseas Trade (1960); Maizels, Industrial Growth and World Trade (1963)
+  low: 0.255
+  high: 0.345
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1880
+  breakdown: uk_share_world_manufactured_exports
+  value: 0.41
+  value_normalised: 0.41
+  type: estimate
+  confidence: low
+  source: Maizels (1963)
+  low: 0.361
+  high: 0.459
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: germany_share_world_manufactured_exports
+  value: 0.27
+  value_normalised: 0.27
+  type: estimate
+  confidence: low
+  source: Maizels (1963)
+  low: 0.23
+  high: 0.31
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: usa_share_world_manufactured_exports
+  value: 0.13
+  value_normalised: 0.13
+  type: estimate
+  confidence: low
+  source: Maizels (1963)
+  low: 0.104
+  high: 0.156
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: germany_avg_tariff_manufactures_pct
+  value: 13.0
+  value_normalised: 13.0
+  type: estimate
+  confidence: low
+  source: League of Nations (1927) tariff levels; Liepmann (1938)
+  low: 9.75
+  high: 16.25
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: usa_avg_tariff_manufactures_pct
+  value: 44.0
+  value_normalised: 44.0
+  type: estimate
+  confidence: low
+  source: League of Nations (1927)
+  low: 35.2
+  high: 52.8
+  band_basis: judgement
+  notes: Payne-Aldrich level; cut by Underwood 1913 | Claude Research T6/T4 takeover (2026-12-13), after Gemini
+    usage ran out. Literature recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against
+    Mitchell tables before hard calibration.
+- year: 1913
+  breakdown: uk_avg_tariff_manufactures_pct
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: free trade
+  low: 0
+  high: 0.5
+  band_basis: judgement
+  notes: Claude Research T6/T4 takeover (2026-12-13), after Gemini usage ran out. Literature recall of standard
+    benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify against Mitchell tables before hard calibration.
+notes: T4 item 1. Exogenous foreign-competition trend for Era 4. Claude Research T6/T4 takeover (2026-12-13), after
+  Gemini usage ran out. Literature recall of standard benchmarks (Mitchell, Deane & Cole, Church, Flinn); verify
+  against Mitchell tables before hard calibration.
