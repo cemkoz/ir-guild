@@ -63,7 +63,13 @@ public partial class Main : Control
         ParseArgs();
         LoadBuildLabel();
         if (_args.ContainsKey("host") || _args.ContainsKey("join")) { QuickNet(); return; }
-        if (_args.TryGetValue("start", out var start))
+        if (_args.TryGetValue("load", out var load))
+        {
+            LoadSaved(load);
+            if (_game != null) GD.Print($"loaded {load} tick={_game.Sim.Tick} hash={_game.Sim.StateHash()}");
+            if (_args.TryGetValue("ledger", out var lg0)) ShowLedger(lg0);
+        }
+        else if (_args.TryGetValue("start", out var start))
         {
             ulong seed = _args.TryGetValue("seed", out var s) ? ulong.Parse(s, CultureInfo.InvariantCulture) : 42;
             StartGame(start, seed);
@@ -85,6 +91,7 @@ public partial class Main : Control
             if (_args.ContainsKey("open")) Refresh();
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
             if (_args.TryGetValue("pricebook", out var pb)) ShowPriceBook(pb);
+            if (_args.TryGetValue("save", out var sv)) GD.Print($"saved {SaveGame.Save(_game!, sv)} tick={_game!.Sim.Tick} hash={_game.Sim.StateHash()}");
             if (_args.TryGetValue("ledger", out var lg)) ShowLedger(lg.Split(':')[0], lg.Contains(':') ? lg.Split(':')[1] : null);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
         }
@@ -626,6 +633,7 @@ public partial class Main : Control
             _tabs.CurrentTab = 5;
             fromTick = false;
         }
+        MaybeAutosave(g);
         SetSpeed(_speed);
         _debate?.Sync(g);
         _map.QueueRedraw();
