@@ -75,7 +75,6 @@ public abstract class LockstepPeer : IDisposable
 public sealed class LockstepHost : LockstepPeer
 {
     public const int MaxSeats = 4;
-    private readonly TcpListener _listener;
     private readonly ConcurrentQueue<Connection> _incoming = new();
     private readonly List<(Connection conn, LobbySeat seat)> _guests = new();
     private readonly Dictionary<long, string> _hashes = new();
@@ -83,20 +82,36 @@ public sealed class LockstepHost : LockstepPeer
     private volatile bool _stopping;
 
     public override bool IsHost => true;
-    public int Port { get; }
+    /// <summary>Direct-join TCP port, or -1 when not listening.</summary>
+    public int Port { get; } = -1;
 
-    public LockstepHost(GameData data, string name, int port = Wire.DefaultPort) : base(data, name)
+    /// <summary>Online room code from the relay (e.g. "MILL-4821"); null when hosting by IP only.</summary>
+    public string? RoomCode => _relay?.Code;
+    private readonly RelayHostLink? _relay;
+    private readonly TcpListener? _listener;
+    private bool _relayLost;
+
+    /// <param name="port">TCP port for direct (IP) joins; null = none. With a relay, a busy port is ignored.</param>
+    /// <param name="relayUrl">Hosted relay (ADR-010); null = direct only.</param>
+    public LockstepHost(GameData data, string name, int? port = Wire.DefaultPort, string? relayUrl = null) : base(data, name)
     {
-        _listener = new TcpListener(IPAddress.Any, port);
-        _listener.Start();
-        Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
         Seats = new[] { new LobbySeat(0, name, FirmIdFor(data, name, Array.Empty<string>())) };
         MySeat = 0;
+        if (!string.IsNullOrWhiteSpace(relayUrl)) _relay = new RelayHostLink(relayUrl, c => _incoming.Enqueue(c));
+        if (port is null) return;
+        try
+        {
+            _listener = new TcpListener(IPAddress.Any, port.Value);
+            _listener.Start();
+        }
+        catch (SocketException) when (_relay != null) { _listener = null; return; }
+        Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
+        var listener = _listener;
         var t = new Thread(() =>
         {
             while (!_stopping)
             {
-                try { _incoming.Enqueue(new Connection(_listener.AcceptTcpClient())); }
+                try { _incoming.Enqueue(new TcpConnection(listener.AcceptTcpClient())); }
                 catch (SocketException) { if (_stopping) break; }
                 catch (ObjectDisposedException) { break; }
                 catch (InvalidOperationException) { break; }
@@ -149,6 +164,11 @@ public sealed class LockstepHost : LockstepPeer
     public override int Poll(int maxSteps = 500)
     {
         while (_incoming.TryDequeue(out var c)) _guests.Add((c, new LobbySeat(-1, "", "")));
+        if (_relay is { Closed: true } && !_relayLost)
+        {
+            _relayLost = true;
+            RaiseNotice("Lost the connection to the online relay: players who joined by room code are cut off.");
+        }
         for (int i = 0; i < _guests.Count; i++)
         {
             var (conn, seat) = _guests[i];
@@ -236,7 +256,8 @@ public sealed class LockstepHost : LockstepPeer
     public override void Dispose()
     {
         _stopping = true;
-        try { _listener.Stop(); } catch (SocketException) { }
+        try { _listener?.Stop(); } catch (SocketException) { }
+        _relay?.Dispose();
         foreach (var (c, _) in _guests) c.Dispose();
     }
 }
@@ -256,6 +277,17 @@ public sealed class LockstepGuest : LockstepPeer
     }
 
     /// <summary>Connect to a host ("1.2.3.4", "1.2.3.4:7777" or a host name). Throws on failure.</summary>
+    /// <summary>A room code ("MILL-4821") goes through the relay; anything else is a direct TCP address.</summary>
+    public static LockstepGuest Connect(GameData data, string address, string name, string? relayUrl, int timeoutMs = 8000)
+    {
+        if (Relay.IsRoomCode(address))
+        {
+            if (string.IsNullOrWhiteSpace(relayUrl)) throw new IOException("This build has no online relay set; join by IP address.");
+            return new LockstepGuest(data, name, new RelayGuestConnection(relayUrl, address, timeoutMs));
+        }
+        return Connect(data, address, name, timeoutMs);
+    }
+
     public static LockstepGuest Connect(GameData data, string address, string name, int timeoutMs = 5000)
     {
         string host = address.Trim();
@@ -269,7 +301,7 @@ public sealed class LockstepGuest : LockstepPeer
             client.Dispose();
             throw new IOException($"Could not reach {host}:{port}.");
         }
-        return new LockstepGuest(data, name, new Connection(client));
+        return new LockstepGuest(data, name, new TcpConnection(client));
     }
 
     public override void Submit(SimCommand cmd) => _conn.Send(new NetMessage { T = "cmd", Cmd = cmd });

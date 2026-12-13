@@ -50,19 +50,26 @@ public static class Wire
     }
 }
 
-/// <summary>A TCP connection with a background reader that fills <see cref="Inbox"/>. Send is thread-safe.</summary>
-public sealed class Connection : IDisposable
+/// <summary>One peer's link: a queue of decoded inbound messages and a thread-safe Send.</summary>
+public abstract class Connection : IDisposable
+{
+    protected volatile bool IsClosed;
+    public ConcurrentQueue<NetMessage> Inbox { get; } = new();
+    public virtual bool Closed => IsClosed;
+    public string Remote { get; protected init; } = "?";
+    public abstract void Send(NetMessage m);
+    public abstract void Dispose();
+    internal void MarkClosed() => IsClosed = true;
+}
+
+/// <summary>A direct TCP connection with a background reader. Newline-delimited JSON.</summary>
+public sealed class TcpConnection : Connection
 {
     private readonly TcpClient _client;
     private readonly StreamWriter _writer;
     private readonly object _lock = new();
-    private volatile bool _closed;
 
-    public ConcurrentQueue<NetMessage> Inbox { get; } = new();
-    public bool Closed => _closed;
-    public string Remote { get; }
-
-    public Connection(TcpClient client)
+    public TcpConnection(TcpClient client)
     {
         _client = client;
         _client.NoDelay = true;
@@ -75,31 +82,31 @@ public sealed class Connection : IDisposable
             try
             {
                 string? line;
-                while (!_closed && (line = reader.ReadLine()) != null)
+                while (!IsClosed && (line = reader.ReadLine()) != null)
                     if (Wire.Decode(line) is { } m) Inbox.Enqueue(m);
             }
             catch (IOException) { }
             catch (ObjectDisposedException) { }
-            _closed = true;
+            IsClosed = true;
         }) { IsBackground = true, Name = "irguild-net-read" };
         t.Start();
     }
 
-    public void Send(NetMessage m)
+    public override void Send(NetMessage m)
     {
-        if (_closed) return;
+        if (IsClosed) return;
         string line = Wire.Encode(m);
         lock (_lock)
         {
             try { _writer.WriteLine(line); }
-            catch (IOException) { _closed = true; }
-            catch (ObjectDisposedException) { _closed = true; }
+            catch (IOException) { IsClosed = true; }
+            catch (ObjectDisposedException) { IsClosed = true; }
         }
     }
 
-    public void Dispose()
+    public override void Dispose()
     {
-        _closed = true;
+        IsClosed = true;
         try { _client.Close(); } catch (SocketException) { }
     }
 }

@@ -10,9 +10,10 @@ using IRGuild.Sim.Data;
 namespace IRGuild.Client;
 
 /// <summary>
-/// Multiplayer menu and lobby (ADR-009). The host's game is the relay: friends connect to its address on TCP 7777.
-/// Command-line shortcuts for testing two copies on one PC: "-- --host [--name A] [--start merchant] [--autostart 2]"
-/// and "-- --join 127.0.0.1 [--name B]".
+/// Multiplayer menu and lobby (ADR-009, ADR-010). Online: the host gets a room code from the Cloudflare relay and
+/// friends type it. Direct: friends connect to the host's address on TCP 7777.
+/// Command-line shortcuts for testing two copies on one PC: "-- --host [--online] [--name A] [--start merchant] [--autostart 2]"
+/// and "-- --join 127.0.0.1|MILL-4821 [--name B]". "--relay URL" (or a relay.txt next to the game) overrides the relay.
 /// </summary>
 public partial class Main
 {
@@ -35,38 +36,55 @@ public partial class Main
         foreach (var o in data.Scenario.StartOptions) start.AddItem(o.Name);
         var port = new LineEdit { Text = Wire.DefaultPort.ToString(CultureInfo.InvariantCulture), CustomMinimumSize = new Vector2(90, 0) };
         col.AddChild(Ui.Row(Ui.Label("Every family begins as", 15), start, Ui.Label("Port", 15), port));
-        col.AddChild(Ui.Row(Ui.Button("Host", () =>
-        {
-            int p = int.TryParse(port.Text, out var pp) ? pp : Wire.DefaultPort;
-            HostLobby(name.Text, data.Scenario.StartOptions[start.Selected].Id, p);
-        }, "Open a lobby on this computer")));
+        bool online = RelayUrl().Length > 0;
+        col.AddChild(Ui.Row(
+            Ui.Button("Host online (room code)", () => HostLobby(name.Text, data.Scenario.StartOptions[start.Selected].Id, Wire.DefaultPort, true),
+                online ? "Get a room code; friends anywhere type it to join. Nothing to set up." : "This build has no online relay", !online),
+            Ui.Button("Host by IP address", () =>
+            {
+                int p = int.TryParse(port.Text, out var pp) ? pp : Wire.DefaultPort;
+                HostLobby(name.Text, data.Scenario.StartOptions[start.Selected].Id, p, false);
+            }, "Friends connect to this computer directly: same PC, same network, Tailscale or a forwarded port")));
         col.AddChild(Ui.Rule());
 
         col.AddChild(Ui.Label("Join a game", 19));
-        var addr = new LineEdit { Text = "127.0.0.1", PlaceholderText = "host address, e.g. 100.101.102.103", CustomMinimumSize = new Vector2(300, 0) };
-        col.AddChild(Ui.Row(Ui.Label("Host address", 15), addr, Ui.Button("Join", () => JoinLobby(name.Text, addr.Text))));
-        col.AddChild(Ui.Label("Same PC: 127.0.0.1. Same network: the host's LAN address (shown in their lobby). "
-            + "Over the internet: the host's Tailscale address, or their public address if they forwarded TCP port 7777. See README.txt.",
-            13, UiTheme.InkSoft, true));
+        var addr = new LineEdit { Text = "", PlaceholderText = "room code (e.g. MILL-4821) or address (e.g. 127.0.0.1)", CustomMinimumSize = new Vector2(360, 0) };
+        col.AddChild(Ui.Row(Ui.Label("Room code or address", 15), addr, Ui.Button("Join", () => JoinLobby(name.Text, addr.Text))));
+        col.AddChild(Ui.Label("Online: type the host's room code. Same PC: 127.0.0.1. Same network: the host's LAN address (shown in their lobby). "
+            + "See README.txt.", 13, UiTheme.InkSoft, true));
         if (_lobbyError.Length > 0) col.AddChild(Ui.Label(_lobbyError, 14, UiTheme.Bad, true));
         col.AddChild(Ui.Row(Ui.Button("Back", () => { _lobbyError = ""; CloseOverlay(); ShowStartScreen(); }, "Esc")));
         ShowOverlay(col, 720);
     }
 
-    private void HostLobby(string name, string start, int port)
+    private void HostLobby(string name, string start, int port, bool online)
     {
         try
         {
-            var host = new LockstepHost(GameData.LoadEmbedded(), name, port);
+            var host = new LockstepHost(GameData.LoadEmbedded(), name, port, online ? RelayUrl() : null);
             _pendingStart = start;
             AttachLobby(host);
         }
         catch (SocketException e) { _lobbyError = $"Could not open port {port}: {e.Message}"; ShowMultiplayer(); }
+        catch (System.IO.IOException e) { _lobbyError = "Could not reach the online relay: " + e.Message; ShowMultiplayer(); }
+    }
+
+    /// <summary>The relay URL: --relay, else relay.txt next to the game, else the build's default.</summary>
+    private string RelayUrl()
+    {
+        if (_args.TryGetValue("relay", out var r)) return r;
+        try
+        {
+            var file = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(OS.GetExecutablePath()) ?? ".", "relay.txt");
+            if (System.IO.File.Exists(file)) return System.IO.File.ReadAllText(file).Trim();
+        }
+        catch (System.IO.IOException) { }
+        return Relay.DefaultUrl;
     }
 
     private void JoinLobby(string name, string address)
     {
-        try { AttachLobby(LockstepGuest.Connect(GameData.LoadEmbedded(), address, name)); }
+        try { AttachLobby(LockstepGuest.Connect(GameData.LoadEmbedded(), address, name, RelayUrl())); }
         catch (Exception e) when (e is System.IO.IOException or SocketException or AggregateException or ArgumentException)
         { _lobbyError = $"Could not join {address}: {e.GetBaseException().Message}"; ShowMultiplayer(); }
     }
@@ -88,7 +106,15 @@ public partial class Main
         var l = _lobby;
         var col = Ui.Column(10);
         col.AddChild(Ui.Label(l.IsHost ? "Your lobby" : "Waiting for the host", 28));
-        if (l is LockstepHost h)
+        if (l is LockstepHost { RoomCode: { } code })
+        {
+            GD.Print("Room code: " + code);
+            col.AddChild(Ui.Label("Room code", 15));
+            col.AddChild(Ui.Label(code, 40, UiTheme.Gold));
+            col.AddChild(Ui.Row(Ui.Button("Copy code", () => DisplayServer.ClipboardSet(code))));
+            col.AddChild(Ui.Label("Friends click Multiplayer, type this code and Join. Nothing else to set up.", 14, UiTheme.InkSoft, true));
+        }
+        else if (l is LockstepHost h)
         {
             var ips = LocalAddresses();
             col.AddChild(Ui.Label($"Friends join this address (port {h.Port}):", 15));
@@ -141,7 +167,7 @@ public partial class Main
     {
         string name = _args.TryGetValue("name", out var n) ? n : (_args.ContainsKey("host") ? "Host" : "Guest");
         if (_args.TryGetValue("start", out var s)) _pendingStart = s;
-        if (_args.ContainsKey("host")) HostLobby(name, _pendingStart, Wire.DefaultPort);
+        if (_args.ContainsKey("host")) HostLobby(name, _pendingStart, Wire.DefaultPort, _args.ContainsKey("online"));
         else JoinLobby(name, _args["join"]);
     }
 
