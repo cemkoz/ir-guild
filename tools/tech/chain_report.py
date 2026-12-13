@@ -3,7 +3,7 @@
 
 Output is British towns' production per year (background producers and works), averaged over seeds, against
 uk_output_benchmarks_1770_1913 at the game's iron scale (1/6 of the UK).
-Usage: python3 tools/tech/chain_report.py /tmp/m_*.csv
+Usage: python3 tools/tech/chain_report.py [good,good,...] /tmp/m_*.csv
 """
 import csv
 import sys
@@ -14,13 +14,13 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SCALE = 6  # UK tons per game ton in the iron chain
-GOODS = ["iron_ore", "pig_iron", "bar_iron", "steel", "machinery", "coal", "hardware", "cutlery"]
+GOODS = sys.argv[1].split(",") if len(sys.argv) > 1 and not sys.argv[1].endswith(".csv") else ["iron_ore", "pig_iron", "bar_iron", "steel", "machinery", "coal", "hardware", "cutlery"]
 YEARS = [1775, 1788, 1800, 1806, 1820, 1830, 1840, 1850, 1860, 1870, 1880, 1890, 1900, 1913]
 
-abroad = {"us_south", "new_york", "hamburg", "bombay", "canton"}
+abroad = {"us_south", "new_york", "hamburg", "bombay", "canton", "para"}
 cum = defaultdict(lambda: defaultdict(float))   # (good) -> year -> cumulative over British towns, summed over seeds
 price = defaultdict(lambda: defaultdict(list))  # good -> year -> British prices
-files = sys.argv[1:]
+files = [a for a in sys.argv[1:] if a.endswith(".csv")]
 for f in files:
     for r in csv.DictReader(open(f)):
         if r["city"] in abroad:

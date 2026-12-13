@@ -19,7 +19,9 @@ public sealed record GoodFile(
     [property: JsonPropertyName("notes")] string? Notes,
     [property: JsonPropertyName("trends")] IReadOnlyList<TrendFile>? Trends = null,
     [property: JsonPropertyName("freightClass")] string? FreightClass = null,
-    [property: JsonPropertyName("overhangLossPerMonth")] decimal? OverhangLossPerMonth = null);
+    [property: JsonPropertyName("overhangLossPerMonth")] decimal? OverhangLossPerMonth = null,
+    [property: JsonPropertyName("fromYear")] int FromYear = 0,
+    [property: JsonPropertyName("tradable")] bool Tradable = true);
 
 /// <summary>A secular trend in a good's base supply or household demand (ADR-004). Its yearly rate is random around the mean.</summary>
 public sealed record TrendFile(

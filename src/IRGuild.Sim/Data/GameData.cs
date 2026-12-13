@@ -143,6 +143,7 @@ public sealed class GameData
             {
                 Bulk = g.FreightClass is null ? g.Category is "raw_material" or "food" : g.FreightClass == "bulk", Category = g.Category ?? "",
                 OverhangLossPerMonth = Fixed.FromDecimal(g.OverhangLossPerMonth ?? DefaultOverhangLoss(g.Category)),
+                FromYear = g.FromYear, Tradable = g.Tradable,
             };
         }).ToList();
 
@@ -208,8 +209,8 @@ public sealed class GameData
                 foreach (var q in recipes[ind.Recipe].Inputs.Concat(recipes[ind.Recipe].Outputs))
                     if (!hasMarket[q.Good]) throw new GameDataException($"City '{c.Id}': recipe '{recipes[ind.Recipe].Id}' uses '{goods[q.Good].Id}' with no market.");
             for (int g = 0; g < goods.Count; g++)
-                if (goods[g].HouseholdDemandPer1000PerMonth > Fixed.Zero && !hasMarket[g])
-                    throw new GameDataException($"City '{c.Id}': consumer good '{goods[g].Id}' needs a market.");
+                if (goods[g].HouseholdDemandPer1000PerMonth > Fixed.Zero && !hasMarket[g] && !c.Abroad)
+                    throw new GameDataException($"City '{c.Id}': consumer good '{goods[g].Id}' needs a market (abroad ports may leave it out, ADR-019).");
             var resources = new bool[goods.Count];
             foreach (var e in endow) resources[e.Good] = true;
             // Plots: ids "<kind>-<n>", ordered by kind (ordinal) then n, so the order never depends on JSON key order.
@@ -384,6 +385,10 @@ public sealed record Good(int Index, string Id, string Name, string Unit, Fixed 
 {
     /// <summary>Bulk goods (coal, grain, raw materials) travel at the cheaper bulk freight rate (ADR-007).</summary>
     public bool Bulk { get; init; }
+    /// <summary>First year the good exists (ADR-019): before it its markets are closed, nobody makes, eats or carries it. 0 = always.</summary>
+    public int FromYear { get; init; }
+    /// <summary>False for goods that cannot be carried between towns (electricity): no carriers, no routes (ADR-019).</summary>
+    public bool Tradable { get; init; } = true;
     /// <summary>food, raw_material, intermediate or consumer (goods.json); clients group by it.</summary>
     public string Category { get; init; } = "";
     /// <summary>
@@ -426,7 +431,10 @@ public sealed record BuildingType(int Index, string Id, string Name, int Recipe,
     public bool FitsPlot(string kind) => PlotKinds.Length == 0 || Array.IndexOf(PlotKinds, kind) >= 0;
 }
 /// <summary>Cheapest path between two towns for one freight class, at uncongested rates (ADR-007).</summary>
-public sealed record PathInfo(bool Reachable, long CostFarthingsPerTonne, int LagDays, int[] Cities, int[] Links);
+public sealed record PathInfo(bool Reachable, long CostFarthingsPerTonne, int LagDays, int[] Cities, int[] Links)
+{
+    public static readonly PathInfo Unreachable = new(false, 0, 0, Array.Empty<int>(), Array.Empty<int>());
+}
 public sealed record StartOption(string Id, string Name, string Description, long Cash, int HomeCity, (int City, int Type)[] Buildings);
 public sealed record AiFirmSpec(string Id, string Name, long Cash, int HomeCity)
 {

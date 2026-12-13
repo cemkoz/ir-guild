@@ -252,6 +252,8 @@ public sealed class CandidateGenerator
         foreach (var up in d.BuildingTypes)
         foreach (var down in d.BuildingTypes)
         {
+            // Types whose first method is not invented yet (ADR-019: power stations, motor works) cannot be built.
+            if (!NewMethods(x, up).Any() || !NewMethods(x, down).Any()) continue;
             var mu = Default(x, up); var md = Default(x, down);
             var ru = mu.Recipe; var rd = md.Recipe;
             foreach (var link in ru.Outputs)

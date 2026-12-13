@@ -146,3 +146,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - `BuildingSnapshot.ProfitToDate`: sum of every closed month's `ProfitLastMonth` since the works was built (farthings).
 - `BuildingSnapshot.RecentProfits`: the last up-to-12 monthly profits, oldest first (`ProfitLastMonth` is the final entry).
   Kept in `WorldState` (hashed), so saves (command-log replay) restore it exactly.
+## ADR-019 (chemicals, electricity, rubber, motor, 2026-12-13)
+- Data: `goods.fromYear` (closed before it: no trade, production, demand or price change; markets open at target that January) and
+  `goods.tradable` (false: no path, no carriers, `create_route` refused). Abroad ports may omit consumer-good markets.
+- New goods `soda`, `electricity` (not tradable, from 1882), `raw_rubber` (from 1840), `motor_car` (from 1896). New works `alkali_works`,
+  `power_station`, `motor_works`, and a new abroad port `para`. Buying or selling a good before its year is refused.

@@ -49,6 +49,26 @@
         "good": "pig_iron",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 180,
+        "targetStock": 180
+      },
+      {
+        "good": "electricity",
+        "initialStock": 300,
+        "targetStock": 300
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 75,
+        "targetStock": 75
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -63,6 +83,10 @@
       {
         "recipe": "build_machinery",
         "batchesPerMonth": 4
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 30
       }
     ],
     "calibration": "placeholder-phase0",
@@ -137,6 +161,26 @@
         "good": "pig_iron",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "electricity",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -165,6 +209,14 @@
       {
         "recipe": "build_machinery",
         "batchesPerMonth": 3
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 1
+      },
+      {
+        "recipe": "build_motor_car",
+        "batchesPerMonth": 1
       }
     ],
     "calibration": "placeholder-phase0",
@@ -233,6 +285,26 @@
         "good": "machinery",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "electricity",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -274,6 +346,14 @@
       },
       {
         "recipe": "make_steel",
+        "batchesPerMonth": 1
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 1
+      },
+      {
+        "recipe": "build_motor_car",
         "batchesPerMonth": 1
       }
     ],
@@ -339,6 +419,26 @@
         "good": "machinery",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "electricity",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -355,7 +455,16 @@
         "annualShockSd": 0.05
       }
     ],
-    "industries": [],
+    "industries": [
+      {
+        "recipe": "make_soda_kelp",
+        "batchesPerMonth": 12
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 1
+      }
+    ],
     "calibration": "placeholder-phase0",
     "notes": "Raw cotton arrives by sea from the American South and India (ADR-008).",
     "mapX": 130,
@@ -418,6 +527,26 @@
         "good": "machinery",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "electricity",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -442,6 +571,10 @@
       {
         "recipe": "make_steel",
         "batchesPerMonth": 6
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 1
       }
     ],
     "calibration": "placeholder-phase0",
@@ -509,6 +642,26 @@
         "good": "iron_ore",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "electricity",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -538,6 +691,14 @@
       },
       {
         "recipe": "make_steel",
+        "batchesPerMonth": 1
+      },
+      {
+        "recipe": "make_soda_kelp",
+        "batchesPerMonth": 8
+      },
+      {
+        "recipe": "generate_electricity",
         "batchesPerMonth": 1
       }
     ],
@@ -1053,6 +1214,36 @@
     "plots": {},
     "abroad": true,
     "region": "China",
+    "marketDepthMultiplier": 20
+  },
+  {
+    "id": "para",
+    "name": "Pará (Amazon)",
+    "population1770": 20000,
+    "annualPopulationGrowth": 0.01,
+    "markets": [
+      {
+        "good": "raw_rubber",
+        "initialStock": 400,
+        "targetStock": 400
+      }
+    ],
+    "endowments": [
+      {
+        "good": "raw_rubber",
+        "baseOutputPerMonth": 50,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.15
+      }
+    ],
+    "industries": [],
+    "calibration": "placeholder-phase0",
+    "notes": "Belém do Pará: wild Hevea rubber tapped across the Amazon, shipped to Liverpool. Effective market size, not the region's population (ADR-008). Malayan plantations (after ~1910) are not modelled.",
+    "mapX": 0,
+    "mapY": 0,
+    "plots": {},
+    "abroad": true,
+    "region": "Brazil (Amazon rubber)",
     "marketDepthMultiplier": 20
   }
 ]

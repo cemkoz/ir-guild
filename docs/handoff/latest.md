@@ -78,6 +78,11 @@
 - Next: AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;
   Playtest moments: top-σ persistence, share of AI wealth in land, firm survival with and without the layer.
 
+## Engine — chemicals, electricity, rubber, motor (ADR-019, 2026-12-13)
+- `goods.fromYear` and `goods.tradable` (engine). Soda (kelp → Leblanc → Solvay), electricity (from 1882, local only), raw rubber
+  from the new port `para` (from 1840), motor cars (from 1896, steel + machinery + rubber). Data from `tools/tech/build_chains.py`.
+- Open: client `MapView.AbroadEdge["para"]`, greying of not-yet goods; petrol, magnetos and dyes not modelled; all trends placeholder.
+
 ## Engine — bar iron, steel and engineering (ADR-018, 2026-12-13)
 - Goods bar_iron, steel, machinery; works iron_forge, steelworks, engineering_works with 11 methods (finery → puddling → wet puddling;
   crucible → Bessemer → open hearth / basic; millwrights → machine tools → standard parts on steel). Generators: `tools/tech/build_chains.py`
