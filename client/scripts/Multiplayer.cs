@@ -31,43 +31,6 @@ public partial class Main
         catch (System.IO.IOException) { }
     }
 
-    private void ShowMultiplayer()
-    {
-        var data = GameData.LoadEmbedded();
-        var col = Ui.Column(10);
-        col.AddChild(Ui.Label("Multiplayer", 30));
-        col.AddChild(Ui.Label("Up to four families compete in the same Britain. One player hosts; the others join the host's address. "
-            + $"Everyone needs the same build of the game (this is build {Wire.Build}).", 14, UiTheme.InkSoft, true));
-        var name = new LineEdit { Text = System.Environment.UserName is { Length: > 0 } u ? u : "Player", CustomMinimumSize = new Vector2(240, 0) };
-        col.AddChild(Ui.Row(Ui.Label("Your name", 15), name));
-        col.AddChild(Ui.Rule());
-
-        col.AddChild(Ui.Label("Host a game", 19));
-        var start = new OptionButton();
-        foreach (var o in data.Scenario.StartOptions) start.AddItem(o.Name);
-        var port = new LineEdit { Text = Wire.DefaultPort.ToString(CultureInfo.InvariantCulture), CustomMinimumSize = new Vector2(90, 0) };
-        col.AddChild(Ui.Row(Ui.Label("Every family begins as", 15), start, Ui.Label("Port", 15), port));
-        bool online = RelayUrl().Length > 0;
-        col.AddChild(Ui.Row(
-            Ui.Button("Host online (room code)", () => HostLobby(name.Text, data.Scenario.StartOptions[start.Selected].Id, Wire.DefaultPort, true),
-                online ? "Get a room code; friends anywhere type it to join. Nothing to set up." : "This build has no online relay", !online),
-            Ui.Button("Host by IP address", () =>
-            {
-                int p = int.TryParse(port.Text, out var pp) ? pp : Wire.DefaultPort;
-                HostLobby(name.Text, data.Scenario.StartOptions[start.Selected].Id, p, false);
-            }, "Friends connect to this computer directly: same PC, same network, Tailscale or a forwarded port")));
-        col.AddChild(Ui.Rule());
-
-        col.AddChild(Ui.Label("Join a game", 19));
-        var addr = new LineEdit { Text = "", PlaceholderText = "room code (e.g. MILL-4821) or address (e.g. 127.0.0.1)", CustomMinimumSize = new Vector2(360, 0) };
-        col.AddChild(Ui.Row(Ui.Label("Room code or address", 15), addr, Ui.Button("Join", () => JoinLobby(name.Text, addr.Text))));
-        col.AddChild(Ui.Label("Online: type the host's room code. Same PC: 127.0.0.1. Same network: the host's LAN address (shown in their lobby). "
-            + "See README.txt.", 13, UiTheme.InkSoft, true));
-        if (_lobbyError.Length > 0) col.AddChild(Ui.Label(_lobbyError, 14, UiTheme.Bad, true));
-        col.AddChild(Ui.Row(Ui.Button("Back", () => { _lobbyError = ""; CloseOverlay(); ShowStartScreen(); }, "Esc")));
-        ShowOverlay(col, 720);
-    }
-
     private void HostLobby(string name, string start, int port, bool online)
     {
         try
@@ -78,6 +41,47 @@ public partial class Main
         }
         catch (SocketException e) { _lobbyError = $"Could not open port {port}: {e.Message}"; ShowMultiplayer(); }
         catch (System.IO.IOException e) { _lobbyError = "Could not reach the online relay: " + e.Message; ShowMultiplayer(); }
+    }
+
+    private void LockstepHostResume(SaveGame.File f, bool online)
+    {
+        _inMenu = false;
+        CloseOverlay();
+        try
+        {
+            var host = new LockstepHost(GameData.LoadEmbedded(), f.Seats![0].Name, Wire.DefaultPort, online ? RelayUrl() : null);
+            host.ResumeMatch(f.Seed, f.Start, f.Seats, f.Debates, f.AiHouses, f.Journal!);
+            _pendingStart = f.Start;
+            _lobby?.Dispose();
+            _lobby = host;
+            _lobbyError = "";
+            PumpLobby(); // starts the game frame at once
+            _councilYear = _game!.Snap.Year;
+            _autosaveYear = _game.Snap.Year;
+            ShowResumeNotice(host, f);
+        }
+        catch (System.Net.Sockets.SocketException e) { _lobbyError = "Could not open the port: " + e.Message; ShowMultiplayer(); }
+        catch (System.IO.IOException e) { _lobbyError = "Could not reach the online relay: " + e.Message; ShowMultiplayer(); }
+    }
+
+    private void ShowResumeNotice(LockstepHost host, SaveGame.File f)
+    {
+        var col = Ui.Column(10);
+        col.AddChild(Ui.Label("Match resumed, paused", 24));
+        if (host.Sim!.StateHash() != f.Hash)
+            col.AddChild(Ui.Label($"Saved by build {f.Build}; the rules have changed since, so the position differs slightly from the save.", 13, UiTheme.InkSoft, true));
+        if (host.RoomCode is { } code)
+        {
+            col.AddChild(Ui.Label("Room code", 15));
+            col.AddChild(Ui.Label(code, 40, UiTheme.Gold));
+            col.AddChild(Ui.Row(Ui.Button("Copy code", () => DisplayServer.ClipboardSet(code))));
+        }
+        else foreach (var ip in LocalAddresses()) col.AddChild(Ui.Label($"Friends join {ip} (port {host.Port})", 16, UiTheme.Gold));
+        var others = host.Seats.Where(s => s.Seat != 0).Select(s => s.Name).ToList();
+        col.AddChild(Ui.Label((others.Count > 0 ? "Each friend joins with the name they played under and gets their house back: " + string.Join(", ", others) + ". "
+            : "") + "Houses with nobody seated stand idle. Start the clock when everyone is in.", 14, null, true));
+        col.AddChild(Ui.Row(Ui.Button("To the game", CloseOverlay)));
+        ShowOverlay(col, 560);
     }
 
     /// <summary>The relay URL: --relay, else relay.txt next to the game, else the build's default.</summary>
@@ -165,10 +169,13 @@ public partial class Main
         foreach (var s in l.Seats)
             col.AddChild(Ui.Label($"{s.Seat + 1}. {s.Name}" + (s.Seat == 0 ? " (host)" : "") + (s.Seat == l.MySeat ? "  ← you" : ""), 16));
         if (l.Seats.Count == 0) col.AddChild(Ui.Label("Connecting…", 15, UiTheme.InkSoft));
+        // The host chooses the rival AI houses; guests learn the number when the match starts (ADR-015).
+        if (l.IsHost) { col.AddChild(Ui.Rule()); col.AddChild(AiHousesPicker(ShowLobby)); }
+        else col.AddChild(Ui.Label("The host chooses how many rival AI houses join, and how skilled they are.", 13, UiTheme.InkSoft, true));
         var row = Ui.Row();
         if (l is LockstepHost host)
             row.AddChild(Ui.Button($"Start the game ({l.Seats.Count} player{(l.Seats.Count == 1 ? "" : "s")})",
-                () => host.StartMatch((ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, _pendingStart, debates: true)));
+                () => host.StartMatch((ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, _pendingStart, debates: true, aiHouses: AiHousesChoice, aiDifficulty: AiDifficultyChoice)));
         row.AddChild(Ui.Button("Leave", () => { _lobby?.Dispose(); _lobby = null; CloseOverlay(); ShowMultiplayer(); }));
         col.AddChild(row);
         ShowOverlay(col, 640);
@@ -189,7 +196,7 @@ public partial class Main
         }
         if (_lobby is LockstepHost h && !h.Started && _args.TryGetValue("autostart", out var n)
             && int.TryParse(n, out var need) && h.Seats.Count >= need)
-            h.StartMatch(42, _pendingStart, debates: true);
+            h.StartMatch(42, _pendingStart, debates: true, aiHouses: AiHousesChoice, aiDifficulty: AiDifficultyChoice);
         if (_lobby.Started)
         {
             var peer = _lobby;
@@ -198,6 +205,12 @@ public partial class Main
             // Test hooks: --demo places a weaving shed for this seat; --speed N sets the host's speed.
             if (_args.ContainsKey("demo")) _game!.Do(new IRGuild.Sim.Commands.BuildCommand(_game.Tick, _game.Me, "manchester", "weaving_shed"));
             if (_args.TryGetValue("speed", out var sp)) SetSpeed(int.Parse(sp, CultureInfo.InvariantCulture));
+            // --mpsteps N --save NAME: the host steps N days and saves (headless check of multiplayer saves).
+            if (peer is LockstepHost hs && _args.TryGetValue("mpsteps", out var ms) && _args.TryGetValue("save", out var svn))
+            {
+                for (int i = 0; i < int.Parse(ms, CultureInfo.InvariantCulture); i++) hs.StepOnce();
+                GD.Print($"saved {SaveGame.Save(_game!, svn)} tick={hs.Sim!.Tick} hash={hs.Sim.StateHash()}");
+            }
         }
         return true;
     }

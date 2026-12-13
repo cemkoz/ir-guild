@@ -13,6 +13,57 @@ public enum StatusRank { None, Magistrate, MemberOfParliament, Baronet, Peer }
 /// </summary>
 public static class StatusQuery
 {
+    // ───────── Character traits of the head of a firm's family (ADR-013 addendum "Character traits") ─────────
+
+    private static Fixed HeadProduct(GameData data, WorldState s, int firm, Func<Trait, Fixed> f)
+    {
+        var fam = s.Dynasty.OfFirm(firm);
+        return data.Dynasty is null || fam is null ? Fixed.One : Traits.Head(data.Dynasty, s.Dynasty, fam, f);
+    }
+
+    private static Fixed HeadSum(GameData data, WorldState s, int firm, Func<Trait, Fixed> f)
+    {
+        var fam = s.Dynasty.OfFirm(firm);
+        return data.Dynasty is null || fam is null ? Fixed.Zero : Traits.Sum(data.Dynasty, Traits.HeadOf(s.Dynasty, fam), f);
+    }
+
+    /// <summary>Cost multiplier on re-equipping a works (Innovator below 1, Old-fashioned above). Applies to every house.</summary>
+    public static Fixed RetrofitCostFactor(GameData data, WorldState s, int firm) => HeadProduct(data, s, firm, t => t.RetrofitCost);
+
+    /// <summary>AI appetite for re-equipping: multiplies the return an AI house sees on a retrofit.</summary>
+    public static Fixed AiRetrofitAppetite(GameData data, WorldState s, int firm) => HeadProduct(data, s, firm, t => t.AiRetrofit);
+
+    /// <summary>AI leverage temperament: multiplies the house's leverage target (Gambler above 1).</summary>
+    public static Fixed AiLeverageFactor(GameData data, WorldState s, int firm) => HeadProduct(data, s, firm, t => t.AiLeverage);
+
+    /// <summary>Years an AI head waits after a method appears before re-equipping with it (Old-fashioned).</summary>
+    public static int MinMethodAge(GameData data, WorldState s, int firm)
+    {
+        var fam = s.Dynasty.OfFirm(firm);
+        var head = fam is null ? null : Traits.HeadOf(s.Dynasty, fam);
+        if (data.Dynasty is null || head is null) return 0;
+        int m = 0;
+        for (int i = 0; i < data.Dynasty.Traits.Length; i++) if (head.Has(i)) m = Math2.MaxInt(m, data.Dynasty.Traits[i].MinMethodAge);
+        return m;
+    }
+
+    /// <summary>Persuasion multiplier from the head's oratory (Orator 1.25). For the debate's persuasion score.</summary>
+    public static Fixed Oratory(GameData data, WorldState s, int firm) => HeadProduct(data, s, firm, t => t.Oratory);
+
+    /// <summary>Political leaning of the head: −1 radical … +1 ultra-Tory, 0 none. Hook for politics.</summary>
+    public static Fixed Leaning(GameData data, WorldState s, int firm) => HeadSum(data, s, firm, t => t.Leaning);
+
+    /// <summary>Trait ids of the head of a firm's family, in data order.</summary>
+    public static IReadOnlyList<string> HeadTraits(GameData data, WorldState s, int firm)
+    {
+        var fam = s.Dynasty.OfFirm(firm);
+        var head = fam is null ? null : Traits.HeadOf(s.Dynasty, fam);
+        var list = new List<string>();
+        if (data.Dynasty is null || head is null) return list;
+        for (int i = 0; i < data.Dynasty.Traits.Length; i++) if (head.Has(i)) list.Add(data.Dynasty.Traits[i].Def.Id);
+        return list;
+    }
+
     /// <summary>Positional status: percentile rank of the family's status stock among living families, in [0, 1].</summary>
     public static Fixed Sigma(GameData data, WorldState s, int firm) => s.Dynasty.OfFirm(firm)?.Sigma ?? Fixed.Half;
 
@@ -55,6 +106,52 @@ public static class StatusQuery
         if (DynastySystem.IsPlayer(s, f) && reason.Length > 0) s.Log(firm, $"Standing {(amount >= Fixed.Zero ? "rises" : "falls")}: {reason}");
     }
 
+    /// <summary>Market value of the family's land in farthings (mortgageable collateral). Zero with the dynasty layer off.</summary>
+    public static long LandValue(WorldState s, int firm) => s.Dynasty.OfFirm(firm)?.LandValue ?? 0;
+
+    /// <summary>
+    /// Families joined to this one by a living marriage (wives' birth families, daughters' husbands' families), in family-index
+    /// order: the pool for partner capital and family loans. Count of distinct living families and their combined wealth.
+    /// </summary>
+    public static (int Count, long Wealth) KinLenders(WorldState s, int firm)
+    {
+        var st = s.Dynasty;
+        var fam = st.OfFirm(firm);
+        if (fam is null) return (0, 0);
+        var seen = new bool[st.Families.Count];
+        foreach (var p in st.People)
+        {
+            if (!p.Alive || p.Spouse < 0) continue;
+            var sp = st.People[p.Spouse];
+            if (!sp.Alive) continue;
+            int other = -1;
+            if (p.Family == fam.Index && p.BirthFamily != fam.Index) other = p.BirthFamily;      // a wife who married in
+            else if (p.BirthFamily == fam.Index && p.Family != fam.Index) other = p.Family;      // a daughter who married out
+            if (other >= 0 && other != fam.Index && !st.Families[other].Extinct) seen[other] = true;
+        }
+        int n = 0; long w = 0;
+        for (int i = 0; i < seen.Length; i++) if (seen[i]) { n++; w += st.Families[i].Wealth; }
+        return (n, w);
+    }
+
+    /// <summary>
+    /// A mortgagee takes land: parcels go newest first, and the family loses standing in proportion (status-mechanic.md:
+    /// a forced sale is public). Returns the farthings of land actually taken (at most what the family holds).
+    /// </summary>
+    public static long ForecloseLand(GameData data, WorldState s, int firm, long farthings)
+    {
+        var dd = data.Dynasty;
+        var f = s.Dynasty.OfFirm(firm);
+        if (dd is null || f is null || farthings <= 0) return 0;
+        long taken = DynastySystem.RemoveLand(f, farthings);
+        if (taken <= 0) return 0;
+        Fixed loss = DynastyData.F(dd.File.Status.ForeclosureStatusPerThousandPounds) * Fixed.FromInt(taken / 960) / Fixed.FromInt(1000);
+        f.Status = Fixed.Max(Fixed.Zero, f.Status - loss);
+        DynastySystem.Recompute(data, s);
+        if (DynastySystem.IsPlayer(s, f)) s.Log(firm, $"The mortgagee has foreclosed on {Money.Format(taken)} of the family's land. The county talks of nothing else.");
+        return taken;
+    }
+
     /// <summary>Bankers lend on character: credit line multiplier 1 + slope·(σ − ½), bounded (status-mechanic.md §2).</summary>
     public static Fixed CreditMultiplier(GameData data, WorldState s, int firm)
     {
@@ -66,14 +163,6 @@ public static class StatusQuery
         return Fixed.Clamp(m, DynastyData.F(sd.CreditMin), DynastyData.F(sd.CreditMax));
     }
 
-    /// <summary>Land the family holds, as collateral (a share of its value) for the firm's credit line.</summary>
-    public static long LandCollateral(GameData data, WorldState s, int firm)
-    {
-        var dd = data.Dynasty;
-        var f = s.Dynasty.OfFirm(firm);
-        if (dd is null || f is null) return 0;
-        return DynastyData.F(dd.File.Status.LandCollateralShare).MulRound(f.LandValue);
-    }
 }
 
 /// <summary>Who runs a works: family members and sons-in-law appointed by the council (marriage-market-mechanic.md §6).</summary>

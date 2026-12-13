@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entry booms and busts in background capacity (ADR-021)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["calibration", "riskPremium", "windowMonths", "minRunMonths", "baseHazardPerYear", "hazardPerExcess", "closeShare", "maxStep"],
+  "properties": {
+    "calibration": { "type": "string", "minLength": 1 },
+    "riskPremium": { "type": "number", "minimum": 0, "maximum": 1, "description": "Required return over the bank rate, annual." },
+    "windowMonths": { "type": "integer", "minimum": 1, "description": "Months in the trailing mean of excess returns." },
+    "minRunMonths": { "type": "integer", "minimum": 1, "description": "Months the trailing mean must stay on one side of zero before a boom or bust can fire." },
+    "baseHazardPerYear": { "type": "number", "minimum": 0, "description": "Annual hazard once the run condition holds." },
+    "hazardPerExcess": { "type": "number", "minimum": 0, "description": "Extra annual hazard per unit of trailing excess return." },
+    "closeShare": { "type": "number", "minimum": 0, "maximum": 1, "description": "Share of the return gap a boom closes." },
+    "maxStep": { "type": "number", "exclusiveMinimum": 0, "description": "Largest single capacity step (busts: half)." },
+    "minFactor": { "type": "number", "exclusiveMinimum": 0 },
+    "maxFactor": { "type": "number", "minimum": 1 },
+    "bustHazardShare": { "type": "number", "minimum": 0, "description": "Bust hazard relative to boom hazard (0 = no busts)." },
+    "fallbackRate": { "type": "number", "minimum": 0, "description": "Bank rate used without lenders.json." },
+    "entrantCostMultiplier": { "type": "number", "minimum": 0.5, "maximum": 3, "description": "Boom entrants' running cost relative to the recipe (background uses economy.backgroundCostMultiplier)." }
+  }
+}

@@ -29,6 +29,66 @@
         "good": "cotton_cloth",
         "initialStock": 225000,
         "targetStock": 225000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 900,
+        "targetStock": 900
+      },
+      {
+        "good": "steel",
+        "initialStock": 60,
+        "targetStock": 60
+      },
+      {
+        "good": "machinery",
+        "initialStock": 75,
+        "targetStock": 75
+      },
+      {
+        "good": "pig_iron",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 180,
+        "targetStock": 180
+      },
+      {
+        "good": "electricity",
+        "initialStock": 914,
+        "targetStock": 914
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 151,
+        "targetStock": 151
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 16,
+        "targetStock": 16
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 375,
+        "targetStock": 375
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 71,
+        "targetStock": 71
+      },
+      {
+        "good": "telephony",
+        "initialStock": 2219,
+        "targetStock": 2219
+      },
+      {
+        "good": "magneto",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -39,7 +99,24 @@
         "annualShockSd": 0.12
       }
     ],
-    "industries": [],
+    "industries": [
+      {
+        "recipe": "build_machinery",
+        "batchesPerMonth": 4
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 91
+      },
+      {
+        "recipe": "make_dyestuff",
+        "batchesPerMonth": 2
+      },
+      {
+        "recipe": "run_telephone_exchange",
+        "batchesPerMonth": 6
+      }
+    ],
     "calibration": "placeholder-phase0",
     "notes": "London has no coal of its own: sea coal comes from the Tyne by collier (Newcastle node, ADR-007).",
     "mapX": 842,
@@ -92,6 +169,66 @@
         "good": "cotton_cloth",
         "initialStock": 329000,
         "targetStock": 329000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "pig_iron",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "electricity",
+        "initialStock": 191,
+        "targetStock": 191
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 17,
+        "targetStock": 17
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 58,
+        "targetStock": 58
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 10,
+        "targetStock": 10
+      },
+      {
+        "good": "telephony",
+        "initialStock": 443,
+        "targetStock": 443
+      },
+      {
+        "good": "magneto",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -116,6 +253,26 @@
       {
         "recipe": "weave_cloth",
         "batchesPerMonth": 4000
+      },
+      {
+        "recipe": "build_machinery",
+        "batchesPerMonth": 3
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 19
+      },
+      {
+        "recipe": "build_motor_car",
+        "batchesPerMonth": 1
+      },
+      {
+        "recipe": "make_dyestuff",
+        "batchesPerMonth": 2
+      },
+      {
+        "recipe": "run_telephone_exchange",
+        "batchesPerMonth": 1
       }
     ],
     "calibration": "placeholder-phase0",
@@ -169,6 +326,61 @@
         "good": "cotton_cloth",
         "initialStock": 10500,
         "targetStock": 10500
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 42,
+        "targetStock": 42
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "electricity",
+        "initialStock": 129,
+        "targetStock": 129
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 14,
+        "targetStock": 14
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 43,
+        "targetStock": 43
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 8,
+        "targetStock": 8
+      },
+      {
+        "good": "telephony",
+        "initialStock": 303,
+        "targetStock": 303
+      },
+      {
+        "good": "magneto",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -180,13 +392,13 @@
       },
       {
         "good": "coal",
-        "baseOutputPerMonth": 3400,
+        "baseOutputPerMonth": 4200,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
       },
       {
         "good": "iron_ore",
-        "baseOutputPerMonth": 1150,
+        "baseOutputPerMonth": 1650,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
       }
@@ -194,11 +406,35 @@
     "industries": [
       {
         "recipe": "smelt_pig_iron",
-        "batchesPerMonth": 450
+        "batchesPerMonth": 650
       },
       {
         "recipe": "forge_hardware",
         "batchesPerMonth": 220
+      },
+      {
+        "recipe": "refine_bar_iron",
+        "batchesPerMonth": 18
+      },
+      {
+        "recipe": "build_machinery",
+        "batchesPerMonth": 4
+      },
+      {
+        "recipe": "make_steel",
+        "batchesPerMonth": 1
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 13
+      },
+      {
+        "recipe": "build_motor_car",
+        "batchesPerMonth": 1
+      },
+      {
+        "recipe": "run_telephone_exchange",
+        "batchesPerMonth": 1
       }
     ],
     "calibration": "placeholder-phase0",
@@ -248,6 +484,56 @@
         "good": "raw_cotton",
         "initialStock": 80000,
         "targetStock": 80000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 41,
+        "targetStock": 41
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "electricity",
+        "initialStock": 174,
+        "targetStock": 174
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 17,
+        "targetStock": 17
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 55,
+        "targetStock": 55
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 10,
+        "targetStock": 10
+      },
+      {
+        "good": "telephony",
+        "initialStock": 405,
+        "targetStock": 405
       }
     ],
     "endowments": [
@@ -264,7 +550,20 @@
         "annualShockSd": 0.05
       }
     ],
-    "industries": [],
+    "industries": [
+      {
+        "recipe": "make_soda_kelp",
+        "batchesPerMonth": 12
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 17
+      },
+      {
+        "recipe": "run_telephone_exchange",
+        "batchesPerMonth": 1
+      }
+    ],
     "calibration": "placeholder-phase0",
     "notes": "Raw cotton arrives by sea from the American South and India (ADR-008).",
     "mapX": 130,
@@ -312,6 +611,56 @@
         "good": "cotton_cloth",
         "initialStock": 8100,
         "targetStock": 8100
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "electricity",
+        "initialStock": 99,
+        "targetStock": 99
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 11,
+        "targetStock": 11
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 33,
+        "targetStock": 33
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 6,
+        "targetStock": 6
+      },
+      {
+        "good": "telephony",
+        "initialStock": 234,
+        "targetStock": 234
       }
     ],
     "endowments": [
@@ -332,6 +681,18 @@
       {
         "recipe": "forge_cutlery",
         "batchesPerMonth": 220
+      },
+      {
+        "recipe": "make_steel",
+        "batchesPerMonth": 6
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 10
+      },
+      {
+        "recipe": "run_telephone_exchange",
+        "batchesPerMonth": 1
       }
     ],
     "calibration": "placeholder-phase0",
@@ -374,6 +735,66 @@
         "good": "cotton_cloth",
         "initialStock": 8700,
         "targetStock": 8700
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "pig_iron",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "iron_ore",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "soda",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "electricity",
+        "initialStock": 61,
+        "targetStock": 61
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 8,
+        "targetStock": 8
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 23,
+        "targetStock": 23
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "telephony",
+        "initialStock": 147,
+        "targetStock": 147
       }
     ],
     "endowments": [
@@ -388,9 +809,36 @@
         "baseOutputPerMonth": 20000,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
+      },
+      {
+        "good": "iron_ore",
+        "baseOutputPerMonth": 180,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.1
       }
     ],
-    "industries": [],
+    "industries": [
+      {
+        "recipe": "smelt_pig_iron",
+        "batchesPerMonth": 60
+      },
+      {
+        "recipe": "make_steel",
+        "batchesPerMonth": 1
+      },
+      {
+        "recipe": "make_soda_kelp",
+        "batchesPerMonth": 8
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 6
+      },
+      {
+        "recipe": "run_telephone_exchange",
+        "batchesPerMonth": 1
+      }
+    ],
     "calibration": "placeholder-phase0",
     "notes": "Great Northern Coalfield: coal output sized to supply London's sea coal plus local use (placeholder until Gemini T9 coal series). Map position from britain_layout.json.",
     "mapX": 471,
@@ -438,6 +886,21 @@
         "good": "cotton_cloth",
         "initialStock": 18000,
         "targetStock": 18000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 72,
+        "targetStock": 72
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -518,6 +981,26 @@
         "good": "cotton_cloth",
         "initialStock": 24000,
         "targetStock": 24000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 96,
+        "targetStock": 96
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 243,
+        "targetStock": 243
       }
     ],
     "endowments": [
@@ -550,6 +1033,12 @@
         "baseOutputPerMonth": 170,
         "supplyElasticity": 0.8,
         "annualShockSd": 0.05
+      },
+      {
+        "good": "petroleum",
+        "baseOutputPerMonth": 400,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.2
       }
     ],
     "industries": [],
@@ -597,6 +1086,36 @@
         "good": "cotton_cloth",
         "initialStock": 36000,
         "targetStock": 36000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 900,
+        "targetStock": 900
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 50,
+        "targetStock": 50
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 10,
+        "targetStock": 10
+      },
+      {
+        "good": "magneto",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -629,6 +1148,30 @@
         "baseOutputPerMonth": 250,
         "supplyElasticity": 0.8,
         "annualShockSd": 0.05
+      },
+      {
+        "good": "bar_iron",
+        "baseOutputPerMonth": 450,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "petroleum",
+        "baseOutputPerMonth": 20,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.2
+      },
+      {
+        "good": "dyestuff",
+        "baseOutputPerMonth": 20,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "magneto",
+        "baseOutputPerMonth": 30,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
       }
     ],
     "industries": [
@@ -681,6 +1224,21 @@
         "good": "cotton_cloth",
         "initialStock": 36000,
         "targetStock": 36000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 144,
+        "targetStock": 144
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -771,6 +1329,21 @@
         "good": "cotton_yarn",
         "initialStock": 20000,
         "targetStock": 20000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 120,
+        "targetStock": 120
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -822,6 +1395,36 @@
     "plots": {},
     "abroad": true,
     "region": "China",
+    "marketDepthMultiplier": 20
+  },
+  {
+    "id": "para",
+    "name": "Pará (Amazon)",
+    "population1770": 20000,
+    "annualPopulationGrowth": 0.01,
+    "markets": [
+      {
+        "good": "raw_rubber",
+        "initialStock": 400,
+        "targetStock": 400
+      }
+    ],
+    "endowments": [
+      {
+        "good": "raw_rubber",
+        "baseOutputPerMonth": 100,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.15
+      }
+    ],
+    "industries": [],
+    "calibration": "placeholder-phase0",
+    "notes": "Belém do Pará: wild Hevea rubber tapped across the Amazon, shipped to Liverpool. Effective market size, not the region's population (ADR-008). Malayan plantations (after ~1910) are not modelled.",
+    "mapX": 0,
+    "mapY": 0,
+    "plots": {},
+    "abroad": true,
+    "region": "Brazil (Amazon rubber)",
     "marketDepthMultiplier": 20
   }
 ]

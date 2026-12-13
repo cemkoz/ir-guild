@@ -10,6 +10,19 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## Loans thread, 2026-12-13 (ADR-014)
+- Debt is no longer free. `data/game/lenders.json` + `src/IRGuild.Sim/Systems/Credit*.cs`: banks per town (1 private bank in most towns in 1770,
+  4 in London, more by 1805, joint-stock from 1829–36), each with capacity, single-borrower cap, losses and a relationship with each firm.
+  Contracts with fixed fees: trade credit (automatic, 2 months of purchases, 10%/yr implicit), bills (2–3 months, real-bills limit, renewal),
+  overdraft (12 months' account + σ ≥ 0.3, secured on plant+stock × StatusQuery.CreditMultiplier), mortgage (land 66% / works 60% LTV, 5–20y,
+  foreclosure), partner (kin or sleeping, profit share). Usury cap 5% to 1854 (bills exempt 1833): panic excess over the cap becomes quantity
+  rationing. Panics from sourced shock windows + bank utilisation; bank failures; renewals refused; sleeping partners give notice.
+- Client: Ledger → Loans tab (`client/scripts/LedgerLoans.cs`). Accounts "Interest" is now "Finance costs" (fees, discounts, partners' shares).
+- Calibration (12 seeds × 60y): 1825 panic in 12/12 runs, ~15% of banks fail (target ~10–14%); 1793/1797/1810/1815–16 panics appear.
+  AI houses now borrow (ADR-015 addendum, 2026-12-13), but are cash-rich after 1800, so debt/assets stays ≈0.01–0.04 until surplus cash has an outlet.
+- Also fixed a dynasty bug: a widowed head who remarried out left the family headless until next January (second Succession pass).
+- Next: AI use of bills/mortgages; Bank of England as lender of last resort (1866 vs 1825); country bank note issue; tune with Playtest.
+
 ## Known issues / next
 - Balance: AI rivals compound fast (~20%/yr); late-century thin markets still spike (pig iron in Sheffield). Research proposes
   S* = κ·trailing throughput (docs/research/comparable-games-mechanics.md).
@@ -43,6 +56,13 @@
 - Knowledge state is date-based for now (known ≤ year, expected ≤ +15, rumoured ≤ +30, else unknown). Replace with per-firm tech state once the sim has it.
 - Screenshot harness: `godot --path client res://scripts/Compendium/CompendiumPreview.tscn -- --start merchant --demo --advance 3 --compendium arts:spinning --shot /tmp/c.png`.
 - Caslon italic: `liga` off (its "st" ligature renders as long-s).
+## Graphics — era editions (2026-12-13, PRs 128/130 + map)
+- Towns: `plan_<era>[_rail].svg` for 1815/1835/1848/1871/1895 in all six towns (`tools/art/city/run.py --eras <town>`; spec keys `rails`, `park`). `CityEditions.cs` picks the newest edition ≤ year (rail only with a working rail link) and cross-fades. Lossy import (~0.6 MB each).
+- UI kits I–IV: `Widgets/EraKit.cs` (boundaries 1815/1848/1880). Engine is wiring it into the frame.
+- Map: `britain_{1815,1848,1880}.svg` (`tools/art/map_editions.py`): cartouche, frame and sea tint; MapView swaps by year.
+- `CityView.PeriodEditions` off → 1770 look everywhere (Settings checkbox, PR 129).
+- Open: deposit badges (local branch `deposit-badges`, commit d3ba51f) waits on PR 116; redo weak drawings (raw_cotton, shipyard, motor_car).
+
 ## Politics, 2026-12-13 (ADR-011)
 - Shipped: `src/IRGuild.Sim/Politics/` + `data/game/politics.json`. 24 public Acts 1782–1911 (placeholder register until Gemini T7),
   hazard calibrated so hands-off medians match statute years (64 full runs: all medians within ±2 years; `irguild-sim politics-report`).
@@ -57,6 +77,96 @@
 - Hooks in core: WorldState/StateHasher/Simulation (Init + January), Management (appointees), FirmSystems (salary, loss, know-how
   factor), Credit.Limit (status multiplier + land), SimCommand registrations, WorldSnapshot.Families, GameData.Dynasty.
 - Politics: `StatusQuery` is the interface (Sigma, Rank, SeatsHeld/SetSeatsHeld, AddStatus). Parliament's StatusBridge swaps to it.
-- Next: calibrate to Gemini T8 (sorting tables, portions, life tables) and T11 (honours per decade, land purchases by new wealth);
-  strict settlement/entail; AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;
+- Calibration v1 (2026-12-13): `irguild-sim dynasty-report` against the T8/T11 series puts all 17 moments in band (v1.1).
+  See `docs/research/dynasty-calibration.md`. Values are edited in `tools/gen_dynasty.py`.
+  v1.1: all 17 moments are in band. Honours are a seeded lottery among qualifying families, there are 6 greater-gentry families, and widows marry to age 45.
+- Loans: `StatusQuery.LandValue/KinLenders/ForecloseLand` feed the engine's loan contracts (ADR-014). The engine removes
+  `CreditMultiplier`/`LandCollateral` from Credit.Limit.
+- Next: AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;
   Playtest moments: top-σ persistence, share of AI wealth in land, firm survival with and without the layer.
+
+## Engine — chemicals, electricity, rubber, motor (ADR-019, 2026-12-13)
+- `goods.fromYear` and `goods.tradable` (engine). Soda (kelp → Leblanc → Solvay), electricity (from 1882, local only), raw rubber
+  from the new port `para` (from 1840), motor cars (from 1896, steel + machinery + rubber). Data from `tools/tech/build_chains.py`.
+- Open: client `MapView.AbroadEdge["para"]`, greying of not-yet goods; petrol, magnetos and dyes not modelled; all trends placeholder.
+
+## Engine — bar iron, steel and engineering (ADR-018, 2026-12-13)
+- Goods bar_iron, steel, machinery; works iron_forge, steelworks, engineering_works with 11 methods (finery → puddling → wet puddling;
+  crucible → Bessemer → open hearth / basic; millwrights → machine tools → standard parts on steel). Generators: `tools/tech/build_chains.py`
+  then `tools/tech/build_methods.py`; check with `tools/tech/chain_report.py /tmp/m_*.csv` (needs `--metrics`).
+- Methods may now switch input goods (Bessemer takes pig iron, crucible took bar iron); background uses the union of input goods.
+- Hands-off pig iron and steel track uk_output_benchmarks/6 within ~25% from 1830 (pig overshoots after 1890). Steel falls to £9 by 1880.
+- Open: hardware and cutlery still take pig iron (should take bar iron and steel); machinery is final demand only; supply/demand trends are
+  placeholder residuals for Playtest to refit. Next PR: chemicals, electricity, rubber, motor (good introduction years, non-tradable electricity).
+
+## Engine — technology vintages (ADR-012, 2026-12-13)
+- `src/IRGuild.Sim/Technology/`, `data/game/technologies.json` (31 methods over the 7 works types with methods; written by
+  `tools/tech/build_methods.py`). Works carry a method; `build {method?}` and `retrofit_building`; patents with licence per batch.
+- Background economy diffuses methods by replicator dynamics on unit-cost advantage (Mansfield/Griliches logistic). Hands-off runs
+  match 8 register anchors, RMSE 0.045 share points (`tools/tech/diffusion_report.py` on `--tech-metrics` CSVs).
+- Technology trends cut to residuals of PR 81's totals (ADR-012 calibration section). Obsolete methods (<2%, a later one >50%) can't be built. Price change 1775→1913: cloth −53%, yarn +5% (too flat, open), pig iron −10%, coal +44%.
+- Open for other owners:
+  - AI houses: `AiSystem.Evaluate` still uses type base figures. Switch it to `Technology.BestNew(data, s, t)` figures, and re-equip with
+    `Technology.RetrofitOptions` / `RetrofitGain`, then call `FirmActions.Retrofit`. Hands-off AI builds few textile works by 1913.
+  - Client: works folio should show `BuildingSnapshot.Method` and a re-equip button (`Simulation.RetrofitOptions`). The build card
+    should show `DefaultMethod` with a method picker. Compendium Arts can light "in use / available" from `WorldSnapshot.Technologies`
+    (`HistoryId` = arts id, `OutputSharePermille` = national diffusion).
+  - Credit, politics and dynasty plant values still use the type's base build cost (`Technology.Of(data, b).BuildCostPerLevel` is the method's).
+  - Playtest: `CandidateGenerator` uses base figures. Diffusion series for logistic fits: `--tech-metrics`.
+- Next (parallel track): new works and goods for the Era II–IV chains (bar iron, steel, engineering, chemicals, electricity, rubber, motor)
+  using the same method shape; power-engine vintages as a coal-use modifier; know-how penalty on a new method.
+
+## Client team 2 — Intelligence book (2026-12-13)
+- New `client/scripts/Info/` (partial `Main`, owned by client team 2): **Intelligence**, a Ledger-style two-page book, key **I**.
+  Sections: Goods (commodity folio per ui-disclosure-spec §5: national book, 10-year price, announced secular trends in %/decade,
+  10-year outlook with ±1 sd band, supply chain and your capacity, where it trades), Houses (dossier: accounts, credit, family,
+  Parliament interest, works, routes), Towns (plots by kind, works by house, local output/demand, banks, carriage), Overseas
+  (voyage, losses, monopolies, prices vs home), Afloat (every cargo of yours on the way), Dispatches (all 200 held, filter by house),
+  The Nation (money market, grievance/levers, Commons, all known trends).
+- Main.cs call sites only: `RefreshInfo(fromTick)` in Refresh, `InfoLink(...)` in the Dispatches drawer, Markets/town-market folios,
+  Rivals folio, town Industry tab. Screenshot arg: `--info section[:row]`.
+- Not covered (no sim data yet): intelligence sources/lead times (spec §5), P10–P90 price band, AI-house specialisation.
+
+## AI houses (2026-12-13, ADR-015)
+- Eight specialised houses in `scenario.json` (focus, trader, maxRoutes/maxOverseas, insure, own hurdle, tradeGoods); count 0–8
+  via `Simulation(..., aiHouses)`, the new-game page, the host lobby (protocol 5) and saves. Default 4.
+- AI closes works on their own accounts, retrenches when overdrawn and losing, keeps a wage reserve; ventures price agency,
+  insurance and a 1/40-of-stock cap. Probe: `irguild-playtest houses SEEDS YEARS OUT N`; report `playtest/reports/2026-12-13-ai-houses.md`.
+- Next (same thread): difficulty setting (Easy/Normal/Hard) with Normal ≈ a competent new player; wire tech vintages
+  (Technology.BestNew, retrofits) into AiSystem.Evaluate once PR 85 is on main.
+
+## AI difficulty (2026-12-13, ADR-015 addendum)
+- Easy/Normal/Hard rival skill (`scenario.aiDifficulties`), picker beside the house count on the new-game page and host lobby,
+  saves, protocol 6. Houses build only in home towns; AI uses BestNew methods, re-equips, sources inputs from other towns.
+- Report: `playtest/reports/2026-12-13-ai-difficulty.md`. Open: Halden (cotton) survives 6–12/12 hands-off; playtest to rescore
+  firm size/exit moments (`irguild-playtest sectors 8 131 D` + scorecard).
+
+## AI borrowing (2026-12-13, ADR-015 addendum)
+- `AiSystem.Headroom/Raise/ManageDebt`: houses borrow within a per-house leverage target, through the lenders' offers, with
+  difficulty-scaled caution (stress = panic or bank utilisation past threshold). Probe: `irguild-playtest houses 8 100 OUT default normal`
+  now prints house debt/assets by period and whether house failures fall in panic years.
+- Open: houses hoard cash after ~1800, so leverage stays low and panics rarely bite. Needs a surplus-cash outlet (drawings into
+  land/funds), a Cem decision; `aiLandShareOfSurplus` can't simply be raised (tuned against the peerage moment).
+
+## Technology thread, 2026-12-13 (ADR-020)
+- Added petroleum (New York; Russian oil via Hamburg from 1884), synthetic dyes (dye_works; Germany via Hamburg), magnetos (Bosch via Hamburg; one per motor car; magneto_works has no British background) and telephony (non-tradable; telephone_exchange in every town; manual → central battery 1900 → Strowger 1912).
+- Engine fix: late goods grow from their introduction (`IntroPopulation`), and their markets deepen with their demand trend. Before this, background telephone exchanges and electricity were sized against 1770 population, and New York oil was oversupplied about 15×.
+- Hands-off: telephones 1.06M line-months/yr by 1913 (~14 per 1000); petroleum £8.4; motor 2.6k/yr at £304; electricity 268 GWh at £27.9. Diffusion RMSE 0.043.
+- Pig iron and steel on main are now below the PR 94 fit (1913 pig 1.53M vs 2.23M; steel 650k vs 1.14M, game units). This comes from main changes since PR 94 (baseline run without ADR-020 shows it), so the playtest thread should refit.
+- ROI probe (EstimateBuilding ×12 / build cost) for every works type: /mnt/project-files/tech/roi-probe-2026-12-13.txt. Rents are systemic (background cost multiplier 1.6). Sent to playtest.
+- Next: playtest diffusion issues (self-acting mule adopting early, handloom rebuilds in the 1860s), then endogenous transport (canal and railway projects through private Acts plus subscribed capital; the stock market is parked).
+
+## Technology thread, 2026-12-13 (cars, rail capacity, Bessemer capital)
+- Rail links never gained capacity after opening, so every main line was at 97–100% use from 1850 (London–Birmingham since 1850). This starved Birmingham of magnetos, so car output fell to 2.6k a year. Added widening eras to links.json, e.g. London–Birmingham rail capacity goes 40k → 120k (1868) → 240k (1890) → 360k (1900). These are placeholders following the UK railway goods-tonnage path.
+- Motor demand refit: 0.003 per 1000 at +21.5%/yr; supply and magnetos +23.5%. Hands-off: cars 5.0k in 1913 at £298 (UK 34k/6 ≈ 5.7k); steel 1.14M (benchmark 1.28M); pig iron 2.11M (benchmark 1.71M); diffusion RMSE 0.076.
+- Bessemer k 0.18 → 0.45. 1860 works were earning about 1,800% a year. Playtest's SectorProbe also counted capital at the type's base cost, not the method's (told them).
+
+## Technology thread, 2026-12-13 (ADR-022: canals and railways as projects)
+- Canals and railways are now projects (`data/game/lines.json`, `src/IRGuild.Sim/Lines/`). Each needs a private Act and capital, and players can promote, subscribe or lobby for and against. Outside investors promote on a time and traffic hazard. Hands-off openings are within about 2 years of history (table in the ADR). Railway returns are about 8%.
+- `irguild-sim run --lines f.csv` gives openings and returns per project per year.
+- AI houses subscribe spare cash to lines (ADR-022 addendum).
+- Next: UI (engine thread); a ledger row for dividends; turnpikes/telegraph; colliery depth/exhaustion rule (playtest suggestion) for realistic pit capital.
+
+## Technology thread, 2026-12-13 (ADR-023: telegraph)
+- Background carriers on sea links trade on news as old as the passage, until the link's `telegraphYear` (domestic 1847/1850, Hamburg 1853, Atlantic 1866, Bombay 1870, China 1871). Overland news is fresh. Effect: coastal coal gap dispersion and London coal volatility fall after 1850. `LinkSnapshot.NewsLagDays` and `TelegraphYear` are available for the client (e.g. "news from New York: 5 weeks old").
+- Next (needs Cem/contract): hide stale abroad prices from players without the telegraph or an agent (information as an asset).

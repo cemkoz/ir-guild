@@ -106,7 +106,7 @@ Player-owned things = family colour (default `madder`) as a small flag/pennant, 
 
 - Body text contrast ink/paper ≈ 12:1; `ink_soft`/paper ≈ 6.5:1; never put `ink_faint` text on
   content (it is for disabled only).
-- Washes are for fills and lines. **Profit/loss as text** use `profit_text` #3A6A5D (5.0:1) and
+- Washes are for fills and lines. **Profit/loss as text** use `profit_text` #346454 (5.5:1; darkened 2026-12-13 so profit reads as clearly as loss) and
   `loss_text` #9E3826 (5.6:1); raw `verdigris`/`vermilion` fail 4.5:1 on paper.
 - Category and link modes are coded by shape as well as colour.
 - UI scale setting 80–150 %. Minimum text 11 px at 100 %.

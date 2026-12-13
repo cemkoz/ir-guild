@@ -25,6 +25,8 @@ public sealed class ActState
     public Fixed[] Stakes = Array.Empty<Fixed>();
     public BillTemplate Template;
     public int Good = -1, TargetFirm = -1, BuildingType = -1, Permille, City = -1, PlotKind = -1;
+    /// <summary>Canal or railway project of a line Act (a private Act, ADR-021), or -1.</summary>
+    public int Line = -1;
     public Fixed[] EffortPro = Array.Empty<Fixed>(), EffortCon = Array.Empty<Fixed>();
     /// <summary>Per firm: +1 aye, -1 no, 0 none (whips the firm's seats this session).</summary>
     public int[] Stance = Array.Empty<int>();
@@ -200,7 +202,7 @@ public sealed class PoliticsState
         {
             w(a.Def); w((long)a.Kind); u(Fnv1a.Hash64(a.Id)); u(Fnv1a.Hash64(a.Name)); w(a.Major ? 1 : 0); w(a.Promoter); w((long)a.Stage);
             w(a.ProposedYear); w(a.PassedYear); w(a.Sessions); F(a.Alpha); F(a.OpinionInflow); F(a.Opinion); Fa(a.Stakes);
-            w((long)a.Template); w(a.Good); w(a.TargetFirm); w(a.BuildingType); w(a.Permille); w(a.City); w(a.PlotKind);
+            w((long)a.Template); w(a.Good); w(a.TargetFirm); w(a.BuildingType); w(a.Permille); w(a.City); w(a.PlotKind); w(a.Line);
             Fa(a.EffortPro); Fa(a.EffortCon); Ia(a.Stance); w(a.LastProbabilityPermille); w(a.LastContestPermille); F(a.PendingDraw);
             u(a.Rng.State); u(a.Rng.Increment);
         }

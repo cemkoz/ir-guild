@@ -13,18 +13,24 @@ public sealed record FamilySnapshot(string Id, string Surname, string? Firm, str
     long StatusMilli, long SigmaPermille, long WealthRankPermille, string Rank, bool Magistrate, int Title, int Seats,
     long LandFarthings, long LandMaturePermille, string House, long LandRentLastYear, long PatronageLastYear, long? HeadId,
     long[] KnowHowPermille, int FrontierIndustries, long CreditMultiplierPermille, long VisibleTradePermille, bool Extinct,
-    IReadOnlyList<PersonSnapshot> Members, IReadOnlyList<PersonSnapshot> SonsInLaw, IReadOnlyList<SuitorListSnapshot> Suitors);
+    IReadOnlyList<PersonSnapshot> Members, IReadOnlyList<PersonSnapshot> SonsInLaw, IReadOnlyList<SuitorListSnapshot> Suitors,
+    IReadOnlyList<StatusDriverSnapshot>? StatusDrivers = null, long StatusTrendMilli = 0, long DrawingsPerYear = 0,
+    long GamblingLastYear = 0, long RetrofitCostPermille = 1000);
+
+/// <summary>One source of the family's yearly status change, in thousandths of a status point a year (decay is negative).</summary>
+public sealed record StatusDriverSnapshot(string Source, long MilliPerYear);
 
 public sealed record PersonSnapshot(long Id, string Name, bool Male, int Age, string Role, long? SpouseId, string? SpouseName,
     string? SpouseFamily, long[] KnowHowPermille, string Education, string? ApprenticeIndustry, bool Schooled, long? Manages,
-    long LambdaPermille, bool Held, bool Eligible, long JointureFarthings, string BirthFamily);
+    long LambdaPermille, bool Held, bool Eligible, long JointureFarthings, string BirthFamily, string[]? Traits = null);
 
 public sealed record SuitorListSnapshot(long PersonId, IReadOnlyList<SuitorSnapshot> Suitors);
 
 /// <summary>A candidate for one of the family's children, with the surplus decomposed and the portion the market expects.</summary>
 public sealed record SuitorSnapshot(long Id, string Name, string Family, string FamilyId, int Age, string Class, string Denomination,
     long SigmaPermille, long StatusPermille, long MoneyPermille, long KnowHowPermille, long ReligionPermille, long AgePermille,
-    long PrestigePermille, long AffectionPermille, long CostPermille, long TotalPermille, long PortionFarthings, long[] FamilyKnowHowPermille);
+    long PrestigePermille, long AffectionPermille, long CostPermille, long TotalPermille, long PortionFarthings, long[] FamilyKnowHowPermille,
+    string[]? Traits = null);
 
 public static class DynastySnapshots
 {
@@ -60,7 +66,7 @@ public static class DynastySnapshots
                             return new SuitorSnapshot(x.Candidate.Id, DynastySystem.FullName(dd, s, x.Candidate), DynastySystem.Surname(dd, s, cf), cf.Id,
                                 x.Candidate.Age(year), cf.Class.ToString(), cf.Denomination.ToString(), Pm(cf.Sigma), Pm(u.Status), Pm(u.Money),
                                 Pm(u.KnowHow), Pm(u.Religion), Pm(u.Age), Pm(u.Prestige), Pm(u.Affection), Pm(u.Cost), Pm(u.Total), x.Portion,
-                                cf.KnowHow.Select(Pm).ToArray());
+                                cf.KnowHow.Select(Pm).ToArray(), TraitIds(dd, x.Candidate));
                         }).ToList();
                         suitors.Add(new SuitorListSnapshot(p.Id, sl));
                     }
@@ -68,6 +74,14 @@ public static class DynastySnapshots
             long mature = 0, land = fam.LandValue;
             foreach (var parcel in fam.Land)
                 mature += Fixed.Ratio(Math2.MinInt(year - parcel.YearBought, dd.File.Status.LandMaturityYears), Math2.MaxInt(1, dd.File.Status.LandMaturityYears)).MulRound(parcel.Farthings);
+            var fl = DynastySystem.FlowsOf(data, s, fam, year);
+            var drivers = new List<StatusDriverSnapshot>();
+            void Add(string what, Fixed v) { long m = v.MulRound(1000); if (m != 0) drivers.Add(new StatusDriverSnapshot(what, m)); }
+            Add("land", fl.Land); Add("house", fl.House); Add("schooling", fl.Schooling); Add("office", fl.Office); Add("titles", fl.Titles);
+            Add("fortune", fl.Wealth); Add("character", fl.Character);
+            Add("decay", -(fl.BaseDecayRate * fam.Status));
+            Add("trade", -(fl.TradeDecayRate * fam.Status));
+            long trend = drivers.Sum(d => d.MilliPerYear);
             string house = fam.HouseStarted < 0 ? "none" : year - fam.HouseStarted >= dd.File.Status.CountryHouseBuildYears ? "built" : "building";
             list.Add(new FamilySnapshot(fam.Id, surname, firm ? s.Firms[fam.Firm].Id : null, fam.Class.ToString(), fam.Denomination.ToString(),
                 fam.Status.MulRound(1000), Pm(fam.Sigma), Pm(fam.WealthRank),
@@ -76,7 +90,9 @@ public static class DynastySnapshots
                 fam.Head >= 0 ? fam.Head : null, fam.KnowHow.Select(Pm).ToArray(),
                 firm ? Productivity.FrontierIndustries(data, s, fam.Firm) : 0,
                 firm ? Pm(StatusQuery.CreditMultiplier(data, s, fam.Firm)) : 1000,
-                Pm(DynastySystem.VisibleTrade(data, s, fam)), fam.Extinct, members, sils, suitors));
+                Pm(DynastySystem.VisibleTrade(data, s, fam)), fam.Extinct, members, sils, suitors, drivers, trend,
+                DynastySystem.DrawingsPerYear(data, s, fam), fam.GamblingLastYear,
+                firm ? Pm(StatusQuery.RetrofitCostFactor(data, s, fam.Firm)) : 1000));
         }
         return list;
     }
@@ -99,6 +115,14 @@ public static class DynastySnapshots
             spouse != null && spouse.Alive ? DynastySystem.Surname(dd, s, st.Families[spouse.BirthFamily]) : null,
             p.KnowHow.Select(Pm).ToArray(), p.Education.ToString().ToLowerInvariant(), ind, p.Schooled, p.Manages >= 0 ? p.Manages : null,
             p.Family == fam.Index ? 1000 : Pm(p.Lambda), p.Held, Marriage.Eligible(dd, st, p, marketYear), p.Jointure,
-            DynastySystem.Surname(dd, s, st.Families[p.BirthFamily]));
+            DynastySystem.Surname(dd, s, st.Families[p.BirthFamily]), TraitIds(dd, p));
+    }
+
+    /// <summary>Trait ids in data order (names and descriptions are in dynasty.json, which the client reads).</summary>
+    private static string[] TraitIds(DynastyData dd, Person p)
+    {
+        var list = new List<string>();
+        for (int i = 0; i < dd.Traits.Length; i++) if (p.Has(i)) list.Add(dd.Traits[i].Def.Id);
+        return list.ToArray();
     }
 }

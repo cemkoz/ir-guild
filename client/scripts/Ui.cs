@@ -17,6 +17,33 @@ public static class Ui
         return l;
     }
 
+    private static Font? _italic, _sans, _display;
+
+    /// <summary>Libre Caslon Display for folio titles (mock "BUILD ON RIVERSIDE-2").</summary>
+    public static void UseDisplayFont(Label l)
+    {
+        if ((_display ??= LoadFont("LibreCaslonDisplay-Regular.ttf")) is { } f) l.AddThemeFontOverride("font", f);
+    }
+
+    private static Font? LoadFont(string file) =>
+        ResourceLoader.Exists("res://assets/fonts/" + file) ? new FontVariation { BaseFont = GD.Load<FontFile>("res://assets/fonts/" + file) } : null;
+
+    /// <summary>Libre Caslon italic (mock sublines and descriptors).</summary>
+    public static Label Italic(string text, int size = 14, Color? color = null, bool wrap = false)
+    {
+        var l = Label(text, size, color ?? UiTheme.InkSoft, wrap);
+        l.AddThemeFontOverride("font", IRGuild.Client.Widgets.Kit.Italic);   // Kit.Italic turns off the Caslon long-s ligatures
+        return l;
+    }
+
+    /// <summary>Libre Franklin small capitals for column labels and verdicts (mock "COST", "PROFITABLE").</summary>
+    public static Label Caps(string text, int size = 10, Color? color = null)
+    {
+        var l = Label(text.ToUpperInvariant(), size, color ?? UiTheme.InkSoft);
+        if ((_sans ??= LoadFont("LibreFranklin-Variable.ttf")) is { } f) l.AddThemeFontOverride("font", f);
+        return l;
+    }
+
     /// <summary>Text sizes in panel code are written at the original 15pt base; this enlarges them by 20% (Cem: larger text).</summary>
     public static int Scale(int size) => (size * 6 + 2) / 5;
 
@@ -56,18 +83,33 @@ public static class Ui
     public static string Money(long farthings) => IRGuild.Sim.Money.Format(farthings);
     public static string Days(int d) => d == 1 ? "1 day" : d < 14 ? $"{d} days" : $"{(d + 3) / 7} weeks";
 
+    /// <summary>
+    /// Display lot for a good's price: the smallest power of ten such that a lot is worth at least £0.10 at its
+    /// reference price, so cloth reads "£5.00 /100 yard" rather than "£0.050 /yard". Fixed per good, not per moment.
+    /// </summary>
+    public static long Lot(IRGuild.Sim.Data.Good g)
+    {
+        long lot = 1;
+        while (g.BasePriceFarthings * lot < 96 && lot < 1_000_000) lot *= 10;
+        return lot;
+    }
+
+    public static string PerUnit(IRGuild.Sim.Data.Good g) => Lot(g) == 1 ? g.Unit : $"{Lot(g):N0} {g.Unit}";
+
+    /// <summary>"£5.00 /100 yard".</summary>
+    public static string UnitPrice(long farthingsPerUnit, IRGuild.Sim.Data.Good g) => $"{Money(farthingsPerUnit * Lot(g))} /{PerUnit(g)}";
+
     public static string Qty(long q) => q.ToString("N0", CultureInfo.InvariantCulture);
 
     public static string MonthName(int m) => CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(m + 1);
 
     public static Color ProfitColor(long v) => v > 0 ? UiTheme.Good : v < 0 ? UiTheme.Bad : UiTheme.InkSoft;
 
-    /// <summary>Price relative to the reference price, as a coloured "×1.25".</summary>
+    /// <summary>Price relative to the reference price, as "×1.25".</summary>
     public static Label RelPrice(long price, long reference)
     {
         double r = (double)price / reference;
-        var col = r > 1.15 ? UiTheme.Bad : r < 0.87 ? UiTheme.Good : UiTheme.InkSoft;
-        return Label("×" + r.ToString("0.00", CultureInfo.InvariantCulture), 13, col);
+        return Label("×" + r.ToString("0.00", CultureInfo.InvariantCulture), 13, UiTheme.Ink); // neutral: green/red is for the house's own results
     }
 
     public static ScrollContainer Scroll(Control content)

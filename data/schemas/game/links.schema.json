@@ -29,6 +29,7 @@
                 "river_canal",
                 "canal",
                 "coastal_sea",
+                "coastal_steam",
                 "rail",
                 "ocean",
                 "ocean_steam"
@@ -59,6 +60,11 @@
               "minimum": 0,
               "maximum": 1,
               "description": "Chance a cargo is lost on the passage."
+            },
+            "freightMultiplier": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Scales the mode's freight rates in this era, e.g. war-time freight (default 1)."
             }
           },
           "required": [
@@ -78,6 +84,10 @@
       },
       "notes": {
         "type": "string"
+      },
+      "telegraphYear": {
+        "type": "integer",
+        "description": "Year the telegraph or a cable joins the two ends (ADR-023); news to carriers is then fresh."
       }
     },
     "required": [

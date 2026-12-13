@@ -18,6 +18,7 @@ public static class SectorProbe
         Directory.CreateDirectory(outDir);
         var rows = new ConcurrentBag<string>();
         var worksRows = new ConcurrentBag<string>();
+        var techRows = new ConcurrentBag<string>();
         var work = lineups.SelectMany(l => Enumerable.Range(1, seeds).Select(s => (l, (ulong)s))).ToList();
         Parallel.ForEach(work, new ParallelOptions { MaxDegreeOfParallelism = jobs }, w =>
         {
@@ -32,17 +33,20 @@ public static class SectorProbe
                 {
                     int t = data.BuildingTypeIndex(b.Type);
                     prof[t] += b.ProfitLastMonth / 960.0;
-                    cap[t] += data.BuildingTypes[t].BuildCostFarthings * (double)b.Level / 960.0 / 12.0;
+                    cap[t] += Capital.PerLevel(data, b) * (double)b.Level / 960.0 / 12.0;
                     if (month % 12 == 0) { works[t]++; lev[t] += b.Level; }
                 }
                 if (month % 12 != 0) return;
                 int year = 1770 + month / 12 - 1;
+                foreach (var t in s.Technologies ?? Array.Empty<TechnologySnapshot>())
+                    techRows.Add(string.Create(CultureInfo.InvariantCulture,
+                        $"{l.Name},{seed},{year},{t.BuildingType},{t.Id},{t.SharePermille},{t.OutputSharePermille},{t.UnitCostPerBatch}\n"));
                 foreach (var b in s.Buildings)
                 {
                     var r = data.Recipes[data.BuildingTypes[data.BuildingTypeIndex(b.Type)].Recipe];
                     long outQ = r.Outputs.Length == 0 ? 0 : b.BatchesLastMonth * r.Outputs[0].Quantity;
                     worksRows.Add(string.Create(CultureInfo.InvariantCulture,
-                        $"{l.Name},{seed},{year},{b.Id},{b.Firm},{b.Type},{b.Level},{b.BuiltTick},{b.BatchesLastMonth},{outQ}\n"));
+                        $"{l.Name},{seed},{year},{b.Id},{b.Firm},{b.Type},{b.Method},{b.Level},{b.BuiltTick},{b.BatchesLastMonth},{outQ}\n"));
                 }
                 for (int t = 0; t < nt; t++)
                 {
@@ -54,7 +58,9 @@ public static class SectorProbe
             });
         });
         File.WriteAllText(Path.Combine(outDir, "works.csv"),
-            "lineup,seed,year,id,firm,type,level,built_tick,batches_month,output_month\n" + string.Concat(worksRows.OrderBy(x => x, StringComparer.Ordinal)));
+            "lineup,seed,year,id,firm,type,method,level,built_tick,batches_month,output_month\n" + string.Concat(worksRows.OrderBy(x => x, StringComparer.Ordinal)));
+        File.WriteAllText(Path.Combine(outDir, "tech.csv"),
+            "lineup,seed,year,type,method,share_permille,output_share_permille,unit_cost_farthings\n" + string.Concat(techRows.OrderBy(x => x, StringComparer.Ordinal)));
         File.WriteAllText(Path.Combine(outDir, "sectors.csv"),
             "lineup,seed,year,type,works,levels,capital_gbp,profit_gbp,rate\n" + string.Concat(rows.OrderBy(x => x, StringComparer.Ordinal)));
     }

@@ -10,13 +10,17 @@ public class TransportTests
         s.Links!.Single(l => (l.CityA == a && l.CityB == b) || (l.CityA == b && l.CityB == a));
 
     [Fact]
-    public void Railway_ReplacesTheWaterway_In1830()
+    public void Railway_ReplacesTheWaterway_WhenItsLineOpens()
     {
-        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        var d = TestData.Load();
+        var sim = new Simulation(d, 42, "merchant");
         var before = Link(sim.Snapshot(), "liverpool", "manchester");
         Assert.Equal("river_canal", before.Mode);
         Assert.Equal(1830, before.NextEraYear);
-        sim.RunTicks((1830 - 1770) * (long)Simulation.TicksPerYear + 1);
+        // The era waits for the Liverpool and Manchester Railway (ADR-022); hands-off it opens within a few years of 1830.
+        int lm = d.Lines!.ProjectIndex("liverpool_manchester_railway");
+        while (sim.State.Lines.Stage[lm] != IRGuild.Sim.Lines.LineStage.Open && sim.State.Year(d) < 1840) sim.StepMonth();
+        Assert.InRange(sim.State.Lines.OpenedYear[lm], 1826, 1836);
         var after = Link(sim.Snapshot(), "liverpool", "manchester");
         Assert.Equal("rail", after.Mode);
         Assert.True(after.LagDays < before.LagDays);

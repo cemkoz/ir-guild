@@ -30,7 +30,9 @@ public static class Marriage
         if (p.Spouse >= 0 && st.People[p.Spouse].Alive) return false;
         var m = dd.File.Marriage;
         int age = p.Age(year);
-        return p.Male ? age >= m.MenFromAge && age <= m.MenToAge : age >= m.WomenFromAge && age <= m.WomenToAge;
+        // A widow stays in the market longer than a maid (jointure and children notwithstanding).
+        int womenTo = p.MarriedYear >= 0 && m.WidowToAge > m.WomenToAge ? m.WidowToAge : m.WomenToAge;
+        return p.Male ? age >= m.MenFromAge && age <= m.MenToAge : age >= m.WomenFromAge && age <= womenTo;
     }
 
     /// <summary>Seeded affection shock for a pair in a market year: N(0, sd), independent of every other draw.</summary>
@@ -59,6 +61,9 @@ public static class Marriage
                 if (dd.Complement[a, b] != Fixed.Zero) kdot += fi.KnowHow[a] * dd.Complement[a, b] * fj.KnowHow[b];
         }
         Fixed know = DynastyData.F(m.KnowHowComplementarity) * kdot / Fixed.FromInt(dd.IndustryCount);
+        // Occupational networks: merchants marry merchants, manufacturers manufacturers (Davidoff & Hall's within-group share).
+        if (fi.Class == fj.Class && fi.Class is SocialClass.Merchant or SocialClass.Manufacturer or SocialClass.Professions)
+            know += DynastyData.F(m.SameTradeNetwork);
         Fixed religion = Fixed.Zero;
         if (fi.Denomination == fj.Denomination) religion += DynastyData.F(m.SameDenomination);
         bool quakerEra = year < m.QuakerDisownmentEndYear;
@@ -216,7 +221,7 @@ public static class Marriage
         Fixed gap = hi.Sigma - lo.Sigma;
         if (gap > Fixed.Zero && hi.Index != lo.Index)
         {
-            Fixed titled = hi.Title > 0 ? Fixed.One + DynastyData.F(m.PrestigeTitledMultiplier) : Fixed.One;
+            Fixed titled = hi.Title > 0 ? Fixed.One + DynastyData.F(m.WeddingTitledMultiplier) : Fixed.One;
             Fixed loss = DynastyData.F(m.WeddingPrestigeLoss) * gap * titled * hi.Status;
             hi.Status = Fixed.Max(Fixed.Zero, hi.Status - loss);
             lo.Status += DynastyData.F(m.WeddingPrestigeGain) * gap * hi.Status;

@@ -59,9 +59,22 @@ def conversion(name, default):
 WEEKS_PER_MONTH = 4
 
 
+def labour_productivity():
+    """Relative labour productivity per method (ADR-012 technologies.json), {} without methods."""
+    p = os.path.join(ROOT, 'data', 'game', 'technologies.json')
+    if not os.path.exists(p): return {}
+    import json
+    with open(p) as f: d = json.load(f)
+    return {m['id']: float(m.get('labourProductivity', 1)) for t in d.get('types', []) for m in t['methods']}
+
+
 def firm_size_rows(w, unmatched):
-    """Employees inferred from output: spinning yarn lb/week ÷ lb per worker-week (research conversion)."""
-    lb_per_worker = conversion('spinning_yarn_lb_per_worker_week', 52)
+    """Employees inferred from output: spinning yarn lb/week ÷ lb per worker-week. Research's 52 lb is the self-acting
+    mule (c.1840); other methods scale by their relative labour productivity in technologies.json."""
+    lb_sa = conversion('spinning_yarn_lb_per_worker_week', 52)
+    lp = labour_productivity()
+    lp_sa = lp.get('self_acting_mule', 1.0)
+    def lb_per_worker(method): return lb_sa * lp.get(method, lp_sa) / lp_sa if lp else lb_sa
     out = []
     for o in load('moment_firm_size_distribution'):
         b, y = o['breakdown'], o['year']
@@ -69,7 +82,7 @@ def firm_size_rows(w, unmatched):
         spin = x[x.type == 'spinning_mill']
         if b.startswith('cotton_') or b == 'manchester_median_textile_firm_employees':
             if spin.empty: unmatched.add(b + ' (no mills in sim)'); continue
-            spin = spin.assign(emp=spin.output_month / WEEKS_PER_MONTH / lb_per_worker)
+            spin = spin.assign(emp=spin.output_month / WEEKS_PER_MONTH / spin.get('method', pd.Series('', index=spin.index)).map(lb_per_worker))
             firms = spin.groupby(['seed', 'year', 'firm']).emp.sum().reset_index()
             if b == 'cotton_mean_employees_per_factory': v = spin.groupby('seed').emp.mean().median()
             elif b == 'cotton_mean_employees_per_firm_lancashire': v = firms.groupby('seed').emp.mean().median()

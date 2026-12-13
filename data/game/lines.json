@@ -1,0 +1,209 @@
+{
+  "calibration": "placeholder-phase0",
+  "notes": "ADR-022. Capital and dates from literature recall; promoteYear fitted so hands-off openings centre on history; tollShareOfCarriage set so mature line returns are near the ~5-10% railway dividends of 1840-70 (literature recall: Mitchell, British Historical Statistics, railway capital and net receipts).",
+  "hazardSlopePerYear": 1.0,
+  "utilisationWeight": 1.0,
+  "tollShareOfCarriage": 0.5,
+  "actAlpha": 1.0,
+  "projects": [
+    {
+      "id": "trent_mersey_canal",
+      "name": "Trent and Mersey Canal",
+      "kind": "canal",
+      "links": [
+        {
+          "from": "birmingham",
+          "to": "liverpool",
+          "fromYear": 1777
+        },
+        {
+          "from": "birmingham",
+          "to": "manchester",
+          "fromYear": 1777
+        }
+      ],
+      "capitalFarthings": 48000000,
+      "buildMonths": 132,
+      "availableYear": 1770,
+      "promoteYear": 1766,
+      "underway": true,
+      "actFeeFarthings": 768000,
+      "otherRevenueFactor": 1.0,
+      "calibration": "placeholder-phase0",
+      "notes": "Act 1766, opened 1777; cost ~\u00a3300k (literature recall: Hadfield, Canals of the West Midlands). Capital at game scale (UK/6)."
+    },
+    {
+      "id": "oxford_canal",
+      "name": "Oxford Canal",
+      "kind": "canal",
+      "links": [
+        {
+          "from": "birmingham",
+          "to": "london",
+          "fromYear": 1790
+        }
+      ],
+      "capitalFarthings": 49120320,
+      "buildMonths": 252,
+      "availableYear": 1770,
+      "promoteYear": 1769,
+      "underway": true,
+      "actFeeFarthings": 768000,
+      "otherRevenueFactor": 1.0,
+      "calibration": "placeholder-phase0",
+      "notes": "Act 1769, through to Oxford 1790; cost ~\u00a3307k (literature recall: Compton, The Oxford Canal). Game scale UK/6."
+    },
+    {
+      "id": "grand_junction_canal",
+      "name": "Grand Junction Canal",
+      "kind": "canal",
+      "links": [
+        {
+          "from": "birmingham",
+          "to": "london",
+          "fromYear": 1805
+        }
+      ],
+      "capitalFarthings": 288000000,
+      "buildMonths": 144,
+      "availableYear": 1770,
+      "promoteYear": 1793,
+      "underway": false,
+      "actFeeFarthings": 768000,
+      "otherRevenueFactor": 1.0,
+      "calibration": "placeholder-phase0",
+      "notes": "Act 1793, through 1805; cost ~\u00a31.8M (literature recall: Faulkner, The Grand Junction Canal). Game scale UK/6."
+    },
+    {
+      "id": "liverpool_manchester_railway",
+      "name": "Liverpool and Manchester Railway",
+      "kind": "railway",
+      "links": [
+        {
+          "from": "liverpool",
+          "to": "manchester",
+          "fromYear": 1830
+        }
+      ],
+      "capitalFarthings": 131200320,
+      "buildMonths": 48,
+      "availableYear": 1825,
+      "promoteYear": 1826,
+      "underway": false,
+      "actFeeFarthings": 4800000,
+      "otherRevenueFactor": 1.0,
+      "calibration": "placeholder-phase0",
+      "notes": "Act 1826, opened 1830; cost ~\u00a3820k; passengers about half of early receipts (literature recall: Donaghy, Liverpool & Manchester Railway Operations). Game scale UK/6."
+    },
+    {
+      "id": "grand_junction_railway",
+      "name": "Grand Junction Railway",
+      "kind": "railway",
+      "links": [
+        {
+          "from": "birmingham",
+          "to": "liverpool",
+          "fromYear": 1837
+        },
+        {
+          "from": "birmingham",
+          "to": "manchester",
+          "fromYear": 1837
+        }
+      ],
+      "capitalFarthings": 256000320,
+      "buildMonths": 48,
+      "availableYear": 1825,
+      "promoteYear": 1833,
+      "underway": false,
+      "actFeeFarthings": 4800000,
+      "otherRevenueFactor": 1.0,
+      "calibration": "placeholder-phase0",
+      "notes": "Act 1833, opened 1837; cost ~\u00a31.6M (literature recall: Reed, The Grand Junction Railway). Game scale UK/6."
+    },
+    {
+      "id": "london_birmingham_railway",
+      "name": "London and Birmingham Railway",
+      "kind": "railway",
+      "links": [
+        {
+          "from": "birmingham",
+          "to": "london",
+          "fromYear": 1838
+        }
+      ],
+      "capitalFarthings": 880000320,
+      "buildMonths": 60,
+      "availableYear": 1825,
+      "promoteYear": 1833,
+      "underway": false,
+      "actFeeFarthings": 11520000,
+      "otherRevenueFactor": 1.0,
+      "calibration": "placeholder-phase0",
+      "notes": "Act 1833 after a failed 1832 bill, opened 1838; cost ~\u00a35.5M (literature recall: Thomas, The London and Birmingham Railway). Game scale UK/6."
+    },
+    {
+      "id": "birmingham_derby_sheffield",
+      "name": "Birmingham and Derby and North Midland railways",
+      "kind": "railway",
+      "links": [
+        {
+          "from": "birmingham",
+          "to": "sheffield",
+          "fromYear": 1840
+        }
+      ],
+      "capitalFarthings": 480000000,
+      "buildMonths": 48,
+      "availableYear": 1825,
+      "promoteYear": 1836,
+      "underway": false,
+      "actFeeFarthings": 4800000,
+      "otherRevenueFactor": 1.0,
+      "calibration": "placeholder-phase0",
+      "notes": "Acts 1836, opened 1839-40; combined cost ~\u00a33M (literature recall: Williams, The Midland Railway). Game scale UK/6."
+    },
+    {
+      "id": "woodhead_railway",
+      "name": "Sheffield, Ashton-under-Lyne and Manchester Railway",
+      "kind": "railway",
+      "links": [
+        {
+          "from": "manchester",
+          "to": "sheffield",
+          "fromYear": 1845
+        }
+      ],
+      "capitalFarthings": 288000000,
+      "buildMonths": 96,
+      "availableYear": 1825,
+      "promoteYear": 1837,
+      "underway": false,
+      "actFeeFarthings": 4800000,
+      "otherRevenueFactor": 1.0,
+      "calibration": "placeholder-phase0",
+      "notes": "Act 1837, Woodhead tunnel opened 1845; cost ~\u00a31.8M (literature recall: Dow, Great Central vol. 1). Game scale UK/6."
+    },
+    {
+      "id": "york_north_midland_newcastle",
+      "name": "York and North Midland and Newcastle and Darlington Junction railways",
+      "kind": "railway",
+      "links": [
+        {
+          "from": "newcastle",
+          "to": "sheffield",
+          "fromYear": 1844
+        }
+      ],
+      "capitalFarthings": 480000000,
+      "buildMonths": 96,
+      "availableYear": 1825,
+      "promoteYear": 1836,
+      "underway": false,
+      "actFeeFarthings": 4800000,
+      "otherRevenueFactor": 1.0,
+      "calibration": "placeholder-phase0",
+      "notes": "Acts 1836-42, through route Newcastle-Sheffield 1844; combined cost ~\u00a33M (literature recall: Tomlinson, The North Eastern Railway). Game scale UK/6."
+    }
+  ]
+}

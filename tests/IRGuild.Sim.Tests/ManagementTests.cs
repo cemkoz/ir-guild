@@ -54,4 +54,16 @@ public class ManagementTests
         var baseline = WithRoutes(span, qty: 4000);
         Assert.True(sim.Snapshot().Player!.Wages > baseline.Snapshot().Player!.Wages);
     }
+
+    [Fact]
+    public void AgencyLoss_IsConvexBeyondTheSpan()
+    {
+        // Each further managed establishment costs more than the last (Cem: harsh scaling beyond 4-5 works).
+        var data = TestData.Load();
+        Assert.True(data.Economy.AgencyLossExponent >= 2);
+        var l = Enumerable.Range(0, 6).Select(m => Systems.Management.AgencyLoss(data, m)).ToList();
+        Assert.Equal(IRGuild.Sim.Numerics.Fixed.Zero, l[0]);
+        for (int m = 2; m < 6; m++)
+            Assert.True(l[m] - l[m - 1] > l[m - 1] - l[m - 2] || l[m] == data.Economy.AgencyLossCap, $"m={m}");
+    }
 }

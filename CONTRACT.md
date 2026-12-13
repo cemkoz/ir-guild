@@ -46,6 +46,8 @@ Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) 
 - `Tick` is a day (`Simulation.TicksPerMonth` = 28, `TicksPerYear` = 336). `WorldSnapshot` adds `Day` (1–28) and `Trends[]`
   (`TrendSnapshot`: rates in per mille; show only `Announced` ones). `FirmSnapshot.MarketFees`: fees inside last month's purchases and sales.
 - Posted prices change only at month end. Quotes (`QuoteBuy`/`QuoteSell`) include impact, spread and the market fee.
+- Household buying and firms' automatic local sales run weekly (2026-12-13), so stocks, quotes and cash from sales move once a week.
+- ADR-016: market stock above target decays monthly (`goods.json` `overhangLossPerMonth`).
 
 ## ADR-005 additions (2026-12-12)
 - `FirmSnapshot`: `Establishments`, `SpanOfControl`, `AgencyLossPermille` (output share lost at hired-managed works and routes).
@@ -95,3 +97,91 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   Know-how vectors are per mille, indexed like `sim.Data.Dynasty.Industries`.
 - Tick pipeline: step 2 (January) now also runs the dynasty year after the economy's annual step.
 - Other modules read and write status through `IRGuild.Sim.Dynasty.StatusQuery`.
+  Credit contracts (engine) read `Sigma`, `Rank`, `LandValue` (farthings) and `KinLenders` (count and wealth of living
+  in-law families), and call `ForecloseLand` (removes newest parcels first, costs standing) when a mortgage is called in.
+
+- `FirmSnapshot.Family` (ADR-013): last month's net family drawings (portions, jointures, schooling, gifts out; land rent and
+  portions in). Not part of `LastMonthProfit`. Land and house purchases count under `Investment`.
+  Household drawings are on the same line. `FamilySnapshot.StatusDrivers` (source and milli-points a year), `StatusTrendMilli`,
+  `DrawingsPerYear`.
+- Character traits (ADR-013 addendum): `PersonSnapshot.Traits` and `SuitorSnapshot.Traits` (trait ids; names and descriptions in
+  `dynasty.json → traits.list`), `FamilySnapshot.GamblingLastYear` (farthings, won > 0), `RetrofitCostPermille` (the head's
+  re-equipping cost factor). StatusQuery: `RetrofitCostFactor`, `AiRetrofitAppetite`, `AiLeverageFactor`, `MinMethodAge`, `Oratory`,
+  `Leaning`, `HeadTraits`.
+## ADR-012 (technology vintages, 2026-12-13)
+- Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
+- `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,
+  empty without `data/game/technologies.json`): per method its type, kind (`retrofit`|`rebuild`), `FromYear`, `Available`,
+  `BackgroundOnly`, `Improves[]`, background `SharePermille`/`OutputSharePermille`, patent, `HistoryId` (→ Compendium/Arts), per-level figures.
+- Planning: `EstimateBuilding(city, type, method?)`, `DefaultMethod(type)`, `RetrofitOptions(buildingId)` → (method, cost, monthly gain).
+- Tick pipeline: step 2 (January) runs the technology diffusion step after the economy's annual step, before the dynasty year.
+## ADR-014 (loan contracts and local banks, 2026-12-13)
+- Commands: `open_account {firm, bank}`, `arrange_overdraft {firm, bank}`, `discount_bill {firm, bank, farthings, tenorMonths, renew}`,
+  `take_mortgage {firm, building|null (land), farthings, years}`, `take_partner {firm, farthings, kin}`, `repay_loan {firm, loan}`,
+  `set_bill_renewal {firm, loan, renew}`. Banks are referenced by string id (`"<city>-<n>"`), loans by numeric id.
+- `WorldSnapshot.Credit` (null when `data/game/lenders.json` is absent): `CreditConditionsSnapshot` (Bank Rate, shadow rate, usury cap,
+  contract rates, panic, availability), `BankSnapshot[]`, `LoanSnapshot[]` (all firms), `FirmCreditSnapshot[]` (trade credit, debts by kind,
+  debt to assets), `Offers` (`CreditOffersSnapshot` per human-run firm, `OffersFor(id)`: per bank: overdraft limit/fee/why-not and bill capacity; mortgage offers per works
+  and for land; kin and sleeping-partner capital and profit share). Rates are permille per year.
+- `FirmSnapshot.CreditLimit` keeps its meaning (what may be drawn below zero cash): now trade credit + overdraft limits, cut in a panic.
+  `FirmSnapshot.Interest` now includes all finance costs: interest, discounts, arrangement fees, commissions and partners' profit shares.
+- Tick pipeline: January runs the credit year (bank capacity, new banks, AI lines) after the dynasty year; month end runs the credit month
+  (relationships, panics, bank failures) before firms' accounts; each firm's accounts first settle its contracts.
+
+## ADR-017 (wage model, 2026-12-13)
+- `data/game/wages.json` (schema `wages.schema.json`): national and per-town wage index, regional factors, background labour share,
+  adaptive trigger Acts, per-Act wage shifts and the labour-market elasticity.
+- `WorldSnapshot.Wages` (null without wages.json): `TownWageSnapshot(City, LevelPermille, HistoricalPermille)` and `AdaptiveFromYear`.
+- Works' wages are `level × wagesPerMonthFarthings` per level; `Simulation.EstimateBuilding` uses the town's level.
+
+## ADR-018 (bar iron, steel and engineering, 2026-12-13)
+- New goods `bar_iron`, `steel`, `machinery` (category `capital`) and works types `iron_forge`, `steelworks`, `engineering_works` (with methods).
+- `MarketSnapshot.Produced`: cumulative units made in the town since 1770 (background and works). CLI `--metrics` adds `produced_cumulative`.
+- Data: `goods.householdDemandPer1000PerMonth` is a number (decimal). A method's recipe may use other input goods than its type's base recipe
+  (outputs must match).
+## Links (2026-12-13)
+- Link eras may set `freightMultiplier` (default 1; e.g. war-time freight). New mode name `coastal_steam` (rates come from `economy.json` `transportModes`).
+
+## ADR-015 (specialised AI houses, 2026-12-13)
+- `Simulation(data, seed, start, withPlayer, externalFirms, interactiveDebates, aiHouses = null)`: seats the first `aiHouses` of
+  `Scenario.AiFirms` (0..pool size; null = `Scenario.DefaultAiHouses`). `sim.AiHouses` reports it. Lockstep peers must agree.
+- `AiFirmSpec` gains `Description`, `Focus`, `Trader`, `MaxRoutes`, `MaxOverseas`, `Insure`, `MinAnnualReturn`, `TradeGoods`.
+- Net protocol 5: `NetMessage.AiHouses` on `start`/`resume`; `LockstepHost.StartMatch(seed, start, debates, aiHouses)`;
+  `LockstepPeer.CreateSimulation(..., aiHouses)`.
+- Difficulty (ADR-015 addendum): `Simulation(..., aiDifficulty = null)` takes an id from `Scenario.AiDifficulties`
+  ("easy"/"normal"/"hard"; null = `Scenario.DefaultAiDifficulty`); `sim.AiDifficultyId`. Protocol 6: `NetMessage.AiDifficulty`;
+  `StartMatch(..., aiHouses, aiDifficulty)`; `CreateSimulation(..., aiHouses, aiDifficulty)`. `AiFirmSpec.Towns`/`BuildsIn`.
+
+
+## Works profit history (2026-12-13, additive)
+- `BuildingSnapshot.ProfitToDate`: sum of every closed month's `ProfitLastMonth` since the works was built (farthings).
+- `BuildingSnapshot.RecentProfits`: the last up-to-12 monthly profits, oldest first (`ProfitLastMonth` is the final entry).
+  Kept in `WorldState` (hashed), so saves (command-log replay) restore it exactly.
+- `BuildingSnapshot.RecentAccounts`: the same months as `WorksMonth { Sales, Inputs, Wages, Running, InputUnitsUsed, InputUnitsBought,
+  Commission, Spread }` (Sales − Inputs − Wages − Running = that month's profit; units bought by its own auto-buy, the rest own supply).
+## ADR-019 (chemicals, electricity, rubber, motor, 2026-12-13)
+- Data: `goods.fromYear` (closed before it: no trade, production, demand or price change; markets open at target that January) and
+  `goods.tradable` (false: no path, no carriers, `create_route` refused). Abroad ports may omit consumer-good markets.
+- New goods `soda`, `electricity` (not tradable, from 1882), `raw_rubber` (from 1840), `motor_car` (from 1896). New works `alkali_works`,
+  `power_station`, `motor_works`, and a new abroad port `para`. Buying or selling a good before its year is refused.
+
+## Late goods (ADR-020)
+- New goods: `petroleum` (1862), `dyestuff` (1857), `magneto` (1896), `telephony` (1879, `tradable: false`). New works: `dye_works`, `magneto_works`, `telephone_exchange`. `build_motor_car` takes 5 magnetos per batch of 5 cars.
+- `WorldState.IntroPopulation` (per city and good, hashed): growth of a good's background capacity and market depth counts from its `fromYear`. `GrowthFactor(data, city, good)`. Late goods' target stocks also scale with their demand trend. No snapshot or command changes.
+## ADR-021 (profit-rate levers: convex agency loss, entry booms, 2026-12-13)
+- `economy.json` `agencyLossExponent` (int ≥ 1, default 1): agency loss per managed establishment = `agencyLossPerSpan × (managed/span)^exponent`,
+  capped. `Management.AgencyLoss(data, managed)` is the one formula; AI and bots call it.
+- `data/game/booms.json` (schema `booms.schema.json`, optional). `WorldSnapshot.Booms` (null without it): `SectorBoomSnapshot(City, Good,
+  ExcessReturnPermille, RunMonths, HazardPermillePerYear, CapacityPermille, LastEventYear, EntrantOutputPerMonth)`; a rising `HazardPermillePerYear` is the rumour of
+  coming competition (negative = slump). Booms and slumps log a public dispatch (firm = null).
+- Tick pipeline: weekly `EconomySystems.BoomEntrants` after background industries (entrants' output); month end runs `BoomSystem.MonthEnd`
+  after firms' accounts. One RNG stream `booms`, one draw per town × good per month.
+## ADR-022 (canals and railways as projects, 2026-12-13)
+- `data/game/lines.json` (schema `lines.schema.json`, optional). A link era that names a project opens when the project opens; later same-mode eras on that link also wait for it.
+- `WorldSnapshot.Lines` (null without it): `LineSnapshot(Id, Name, Kind, Links, Stage, Promoter, AvailableYear, HistoricalYear, CapitalFarthings, ActFeeFarthings,
+  BuildMonths, SubscribedFarthings, Subscriptions, ActId, OpensTick, OpenedYear, RevenueLastMonthFarthings, CapitalNowFarthings, Notes)`. Stage: unpromoted | bill | building | open.
+  While at `bill`, lobby on `ActId` with the existing `lobby` command (aye to hasten, no to block).
+- Commands: `promote_line {firm, project}` (pays `ActFeeFarthings`), `subscribe_line {firm, project, farthings}` (stage bill or building; capped at capital left).
+- Tick pipeline: January `LineSystem.Annual` (one draw per project, stream `lines:<id>`) before eras update; weekly `LineSystem.Weekly` after sales; month end `LineSystem.MonthEnd` before accounts.
+## ADR-023 (news lags and the telegraph, 2026-12-13)
+- `links.json` links take an optional `telegraphYear`. `LinkSnapshot` adds `NewsLagDays` (days, a multiple of 7: how stale background carriers' news of the far end is) and `TelegraphYear` (null = none). Background carriers price the far end off its stock `NewsLagDays` ago; firms' commands are unchanged.

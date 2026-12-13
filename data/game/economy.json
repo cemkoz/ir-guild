@@ -13,8 +13,9 @@
   "marketFeeShare": 0.03,
   "familySpanOfControl": 4,
   "managerSalaryPerMonthFarthings": 2880,
-  "agencyLossPerSpan": 0.03,
-  "agencyLossCap": 0.25,
+  "agencyLossPerSpan": 0.08,
+  "agencyLossExponent": 2,
+  "agencyLossCap": 0.6,
   "creditCollateralShare": 0.5,
   "creditInterestAnnual": 0.05,
   "transportModes": {
@@ -37,9 +38,9 @@
       "congestionPremium": 1.0
     },
     "coastal_sea": {
-      "bulkFarthingsPerTonMile": 3,
-      "merchandiseFarthingsPerTonMile": 6,
-      "terminalFarthingsPerTonne": 480,
+      "bulkFarthingsPerTonMile": 1,
+      "merchandiseFarthingsPerTonMile": 4,
+      "terminalFarthingsPerTonne": 120,
       "congestionPremium": 1.0
     },
     "rail": {

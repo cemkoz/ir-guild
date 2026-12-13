@@ -45,10 +45,16 @@ public static class FamilyCouncil
 
         var figs = new List<Folio.Figure>
         {
-            new("Status", (fam.StatusMilli / 1000.0).ToString("0.0", CultureInfo.InvariantCulture), null,
-                "The family's status stock. It decays a little each year, faster while the family is visibly in trade, and is fed by land held a generation, a country house, schooling, offices and titles."),
+            new("Status", (fam.StatusMilli / 1000.0).ToString("0.0", CultureInfo.InvariantCulture) + " " + Trend(fam.StatusTrendMilli),
+                fam.StatusTrendMilli < 0 ? UiTheme.Bad : fam.StatusTrendMilli > 0 ? UiTheme.Good : null, StatusTip(fam)),
+            new("Household", Ui.Money(fam.DrawingsPerYear) + " a year", null,
+                "What the family spends on living: a base, plus a share of its fortune, more the higher its standing, scaled by the head's " +
+                "and wife's tastes (Frugal, Spendthrift, Collector...). Drawn monthly from the firm's cash above a working reserve; it shows on " +
+                "the Family line of the accounts." +
+                (fam.GamblingLastYear > 0 ? $"\nLast year the head won {Ui.Money(fam.GamblingLastYear)} at the tables." :
+                 fam.GamblingLastYear < 0 ? $"\nLast year the head lost {Ui.Money(-fam.GamblingLastYear)} at the tables." : "")),
             new("Credit", $"×{fam.CreditMultiplierPermille / 1000.0:0.00}", fam.CreditMultiplierPermille >= 1000 ? UiTheme.Good : UiTheme.Bad,
-                "Bankers lend on character: your credit line is multiplied by this, from ×0.80 at the bottom of society to ×1.20 at the top."),
+                "Bankers lend on character: the overdraft a bank will grant you is multiplied by this, from ×0.80 at the bottom of society to ×1.20 at the top."),
             new("In trade", $"{fam.VisibleTradePermille / 10}%", fam.VisibleTradePermille > 500 ? UiTheme.Bad : null,
                 "The smell of the shop: how visibly the family runs its own works. Standing decays faster in trade, more so for gentry."),
             new("Frontier", $"{fam.FrontierIndustries} industr{(fam.FrontierIndustries == 1 ? "y" : "ies")}", null,
@@ -79,6 +85,7 @@ public static class FamilyCouncil
             {
                 new("Age", m.Age.ToString(CultureInfo.InvariantCulture)),
                 new("Best trade", BestTrade(dd, m.KnowHowPermille)),
+                new("Character", TraitNames(dd, m.Traits), null, TraitTip(dd, m.Traits)),
             };
             if (m.Manages is long b) mf.Add(new("Runs", WorksName(g, b)));
             var verdict = suit is { Suitors.Count: > 0 } && !m.Held ? Folio.Verdict.Marginal : Folio.Verdict.Neutral;
@@ -139,6 +146,11 @@ public static class FamilyCouncil
     private static Control MemberFolio(GameSession g, DynastyData dd, FamilySnapshot fam, PersonSnapshot m, SuitorListSnapshot? suit, Action refresh)
     {
         var col = Ui.Column(6);
+        if (m.Traits is { Length: > 0 })
+        {
+            col.AddChild(Ui.Label("CHARACTER", 12, UiTheme.InkSoft));
+            col.AddChild(Ui.Label(TraitTip(dd, m.Traits) + (m.Role == "head" ? "" : "\nAs head of the family, their character would shape its spending and choices."), 13, UiTheme.InkSoft, true));
+        }
         col.AddChild(Folio.Section(1, "Know-how"));
         col.AddChild(KnowHowGrid(dd, m.KnowHowPermille, (int)(dd.File.KnowHow.FrontierThreshold * 1000)));
         var sd = dd.File.Status;
@@ -180,7 +192,10 @@ public static class FamilyCouncil
         {
             var ss = s;
             var card = Ui.Column(2);
-            card.AddChild(Ui.Label($"{s.Name}, {s.Age}. {ClassName(s.Class)}, {s.Denomination}. Their family knows {BestTrade(dd, s.FamilyKnowHowPermille)}.", 14, UiTheme.Ink, true));
+            var who = Ui.Label($"{s.Name}, {s.Age}. {ClassName(s.Class)}, {s.Denomination}. Their family knows {BestTrade(dd, s.FamilyKnowHowPermille)}." +
+                               (s.Traits is { Length: > 0 } ? $" Character: {TraitNames(dd, s.Traits)}." : ""), 14, UiTheme.Ink, true);
+            if (s.Traits is { Length: > 0 }) { who.TooltipText = TraitTip(dd, s.Traits); who.MouseFilter = Control.MouseFilterEnum.Pass; }
+            card.AddChild(who);
             var line = new HFlowContainer();
             line.AddThemeConstantOverride("h_separation", 14);
             var total = Ui.Label("Match " + Signed(s.TotalPermille), 14, s.TotalPermille > 0 ? UiTheme.Good : UiTheme.Bad);
@@ -282,6 +297,14 @@ public static class FamilyCouncil
         return row;
     }
 
+    private static TraitDef? TraitOf(DynastyData dd, string id) => dd.File.Traits.List.FirstOrDefault(t => t.Id == id);
+
+    private static string TraitNames(DynastyData dd, string[]? ids) =>
+        ids is null || ids.Length == 0 ? "—" : string.Join(", ", ids.Select(i => TraitOf(dd, i)?.Name ?? i));
+
+    private static string TraitTip(DynastyData dd, string[]? ids) =>
+        ids is null || ids.Length == 0 ? "" : string.Join("\n", ids.Select(i => TraitOf(dd, i) is { } t ? $"{t.Name}: {t.Description}" : i));
+
     private static string Describe(GameSession g, DynastyData dd, PersonSnapshot m)
     {
         string role = m.Role switch
@@ -339,5 +362,25 @@ public static class FamilyCouncil
         c.TooltipText = tip;
         c.MouseFilter = Control.MouseFilterEnum.Pass;
         return c;
+    }
+
+    private static string Trend(long milli) => milli == 0 ? "" : (milli > 0 ? "▲" : "▼") + (Math.Abs(milli) / 1000.0).ToString("0.00", CultureInfo.InvariantCulture) + "/yr";
+
+    private static readonly Dictionary<string, string> DriverNames = new()
+    {
+        ["land"] = "Land (full weight after a generation)", ["house"] = "Country house", ["schooling"] = "A schooled head",
+        ["office"] = "Bench and seats", ["titles"] = "Honours", ["fortune"] = "Fortune in town (capped)",
+        ["decay"] = "Fading memory (each year)", ["trade"] = "The smell of the shop",
+    };
+
+    private static string StatusTip(FamilySnapshot fam)
+    {
+        var lines = new List<string> { "The family's status stock. This year it changes by:" };
+        foreach (var d in fam.StatusDrivers ?? Array.Empty<StatusDriverSnapshot>())
+            lines.Add($"  {(d.MilliPerYear >= 0 ? "+" : "−")}{Math.Abs(d.MilliPerYear) / 1000.0:0.00}  {DriverNames.GetValueOrDefault(d.Source, d.Source)}");
+        lines.Add($"  = {(fam.StatusTrendMilli >= 0 ? "+" : "−")}{Math.Abs(fam.StatusTrendMilli) / 1000.0:0.00} a year");
+        if (fam.StatusTrendMilli < 0)
+            lines.Add("Standing fades unless it is fed: buy land and hold it, build a house, school the heir, take office, give to good works.");
+        return string.Join("\n", lines);
     }
 }

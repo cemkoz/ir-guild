@@ -1,3 +1,4 @@
+using IRGuild.Sim;
 using IRGuild.Sim.Commands;
 using IRGuild.Sim.Data;
 
@@ -25,6 +26,7 @@ public sealed class CandidateGenerator
         var plans = new List<Plan> { Plan.Hold(x.Tick) };
         if (kinds.Contains(PlanKind.Build)) plans.AddRange(Builds(x));
         if (kinds.Contains(PlanKind.Upgrade)) plans.AddRange(Upgrades(x));
+        if (kinds.Contains(PlanKind.Retrofit)) plans.AddRange(Retrofits(x));
         if (kinds.Contains(PlanKind.Chain)) plans.AddRange(Chains(x));
         if (kinds.Contains(PlanKind.Route)) plans.AddRange(Routes(x));
         if (kinds.Contains(PlanKind.Close)) plans.AddRange(Closures(x));
@@ -117,8 +119,43 @@ public sealed class CandidateGenerator
 
     private static bool CanBuildAt(GameData d, int c, BuildingType bt) => bt.RequiresResource < 0 || d.Cities[c].HasResource[bt.RequiresResource];
 
-    private static long Running(BuildingType bt, Recipe r, long levels = 1) =>
-        levels * (bt.WagesPerMonthFarthings + bt.BatchesPerMonth * r.ConversionCostFarthings);
+    /// <summary>Per-level figures of a production method (ADR-012), or of the type's base when the data has no methods.</summary>
+    public sealed record MethodFig(string? Id, Recipe Recipe, long Batches, long Wages, long ConvPerBatch, long BuildCost);
+
+    private static MethodFig Base(GameData d, BuildingType bt) =>
+        new(null, d.Recipes[bt.Recipe], bt.BatchesPerMonth, bt.WagesPerMonthFarthings, d.Recipes[bt.Recipe].ConversionCostFarthings, bt.BuildCostFarthings);
+
+    private static MethodFig Fig(BotContext x, TechnologySnapshot t) =>
+        new(t.Id, x.Data.Recipes[x.Data.Technology.Methods[x.Data.Technology.MethodIndex(t.Id)].Recipe],
+            t.BatchesPerLevel, t.WagesPerLevel, t.ConversionPerBatch + t.LicencePerBatch, t.BuildCostPerLevel);
+
+    /// <summary>Methods a new works of this type could use now (firm methods only).</summary>
+    public static IEnumerable<MethodFig> NewMethods(BotContext x, BuildingType bt)
+    {
+        var techs = x.Snap.Technologies;
+        if (techs is null || techs.Count == 0) { yield return Base(x.Data, bt); yield break; }
+        foreach (var t in techs)
+            if (t.BuildingType == bt.Id && t.Available && !t.BackgroundOnly) yield return Fig(x, t);
+    }
+
+    /// <summary>The method an existing works runs.</summary>
+    public static MethodFig Of(BotContext x, BuildingSnapshot b)
+    {
+        var bt = x.Data.BuildingTypes[x.Data.BuildingTypeIndex(b.Type)];
+        var t = x.Snap.Technologies?.FirstOrDefault(m => m.Id == b.Method);
+        return t is null ? Base(x.Data, bt) : Fig(x, t);
+    }
+
+    /// <summary>The default method for a new works (the sim's cheapest-now choice).</summary>
+    private static MethodFig Default(BotContext x, BuildingType bt)
+    {
+        var all = NewMethods(x, bt).ToList();
+        if (all.Count == 0) return Base(x.Data, bt);
+        string id = x.Sim.DefaultMethod(bt.Id);
+        return all.FirstOrDefault(m => m.Id == id) ?? all[0];
+    }
+
+    private static long Running(MethodFig m, long levels = 1) => levels * (m.Wages + m.Batches * m.ConvPerBatch);
 
     // ---- generators ---------------------------------------------------------------------------------
 
@@ -129,24 +166,30 @@ public sealed class CandidateGenerator
             foreach (var bt in d.BuildingTypes)
             {
                 if (!CanBuildAt(d, c, bt) || x.FreePlots(c, bt) == 0) continue;
-                var r = d.Recipes[bt.Recipe];
-                var inCost = InputCost(x, c, r, bt.BatchesPerMonth);
-                if (inCost is null) continue;
-                var (outlet, rev) = BestOutlet(x, c, r, bt.BatchesPerMonth);
-                if (outlet < 0) continue;
-                long profit = rev - inCost.Value - Running(bt, r);
-                var cmds = new List<SimCommand> { new BuildCommand(x.Tick, x.FirmId, d.Cities[c].Id, bt.Id) };
-                var fu = new List<FollowUp>();
-                if (outlet != c)
+                Plan? best = null;
+                foreach (var m in NewMethods(x, bt)) // method choice (ADR-012): keep the best return per site and type
                 {
-                    fu.Add(new FollowUp(d.Cities[c].Id, bt.Id, true, false, x.Tick));
-                    foreach (var o in r.Outputs)
-                        cmds.Add(new CreateRouteCommand(x.Tick, x.FirmId, d.Cities[c].Id, d.Cities[outlet].Id, d.Goods[o.Good].Id,
-                            bt.BatchesPerMonth * o.Quantity, false, true));
+                    var r = m.Recipe;
+                    var inCost = InputCost(x, c, r, m.Batches);
+                    if (inCost is null) continue;
+                    var (outlet, rev) = BestOutlet(x, c, r, m.Batches);
+                    if (outlet < 0) continue;
+                    long profit = rev - inCost.Value - Running(m);
+                    var cmds = new List<SimCommand> { new BuildCommand(x.Tick, x.FirmId, d.Cities[c].Id, bt.Id, Method: m.Id) };
+                    var fu = new List<FollowUp>();
+                    if (outlet != c)
+                    {
+                        fu.Add(new FollowUp(d.Cities[c].Id, bt.Id, true, false, x.Tick));
+                        foreach (var o in r.Outputs)
+                            cmds.Add(new CreateRouteCommand(x.Tick, x.FirmId, d.Cities[c].Id, d.Cities[outlet].Id, d.Goods[o.Good].Id,
+                                m.Batches * o.Quantity, false, true));
+                    }
+                    long wc = WorkingCapitalMonths * (inCost.Value + Running(m));
+                    var p = new Plan($"build {bt.Id}" + (m.Id is null ? "" : $" ({m.Id})") + $" in {d.Cities[c].Id}" + (outlet != c ? $", sell in {d.Cities[outlet].Id}" : ""),
+                        PlanKind.Build, cmds, fu, m.BuildCost + wc, profit) { Plots = new[] { (c, bt.Index) }, EstMonthlyRevenue = rev };
+                    if (best is null || p.AnnualReturn > best.AnnualReturn) best = p;
                 }
-                long wc = WorkingCapitalMonths * (inCost.Value + Running(bt, r));
-                yield return new Plan($"build {bt.Id} in {d.Cities[c].Id}" + (outlet != c ? $", sell in {d.Cities[outlet].Id}" : ""),
-                    PlanKind.Build, cmds, fu, bt.BuildCostFarthings + wc, profit) { Plots = new[] { (c, bt.Index) }, EstMonthlyRevenue = rev };
+                if (best != null) yield return best;
             }
     }
 
@@ -155,18 +198,18 @@ public sealed class CandidateGenerator
         var d = x.Data;
         foreach (var b in x.MyBuildings)
         {
-            var bt = d.BuildingTypes[d.BuildingTypeIndex(b.Type)];
-            var r = d.Recipes[bt.Recipe];
+            var m = Of(x, b);
+            var r = m.Recipe;
             int c = d.CityIndex(b.City);
             // Marginal level: value the extra month of flow on top of the existing one.
-            long baseQ = b.CapacityPerMonth, extra = bt.BatchesPerMonth;
+            long baseQ = b.CapacityPerMonth, extra = m.Batches;
             var inAll = InputCost(x, c, r, baseQ + extra);
             var inBase = InputCost(x, c, r, baseQ);
             if (inAll is null || inBase is null) continue;
             var (oAll, revAll) = BestOutlet(x, c, r, baseQ + extra);
             var (_, revBase) = BestOutlet(x, c, r, baseQ);
             if (oAll < 0) continue;
-            long profit = (revAll - revBase) - (inAll.Value - inBase.Value) - Running(bt, r);
+            long profit = (revAll - revBase) - (inAll.Value - inBase.Value) - Running(m);
             var cmds = new List<SimCommand> { new UpgradeBuildingCommand(x.Tick, x.FirmId, b.Id) };
             // If the output is shipped by an in-house route, ship the extra level's output too.
             if (!b.AutoSellOutputs)
@@ -179,7 +222,23 @@ public sealed class CandidateGenerator
                 }
             yield return new Plan($"upgrade {b.Type} #{b.Id} in {b.City} to level {b.Level + 1}", PlanKind.Upgrade,
                 cmds, Array.Empty<FollowUp>(),
-                b.UpgradeCost + WorkingCapitalMonths * (inAll.Value - inBase.Value + Running(bt, r)), profit);
+                b.UpgradeCost + WorkingCapitalMonths * (inAll.Value - inBase.Value + Running(m)), profit);
+        }
+    }
+
+    /// <summary>Re-equip a works with a later method (ADR-012), valued by the sim's own estimate at national prices.</summary>
+    private IEnumerable<Plan> Retrofits(BotContext x)
+    {
+        foreach (var b in x.MyBuildings)
+        {
+            if (b.BuiltTick > x.Tick - 12 * Simulation.TicksPerMonth) continue; // let a new works settle first
+            (string Method, long Cost, long Gain)? best = null;
+            foreach (var o in x.Sim.RetrofitOptions(b.Id))
+                if (o.MonthlyGain > 0 && (best is null || 12.0 * o.MonthlyGain / Math.Max(1, o.Cost) > 12.0 * best.Value.Gain / Math.Max(1, best.Value.Cost)))
+                    best = (o.Method, o.Cost, o.MonthlyGain);
+            if (best is { } r)
+                yield return new Plan($"retrofit {b.Type} #{b.Id} in {b.City} to {r.Method}", PlanKind.Retrofit,
+                    new SimCommand[] { new RetrofitBuildingCommand(x.Tick, x.FirmId, b.Id, r.Method) }, Array.Empty<FollowUp>(), r.Cost, r.Gain);
         }
     }
 
@@ -193,7 +252,10 @@ public sealed class CandidateGenerator
         foreach (var up in d.BuildingTypes)
         foreach (var down in d.BuildingTypes)
         {
-            var ru = d.Recipes[up.Recipe]; var rd = d.Recipes[down.Recipe];
+            // Types whose first method is not invented yet (ADR-019: power stations, motor works) cannot be built.
+            if (!NewMethods(x, up).Any() || !NewMethods(x, down).Any()) continue;
+            var mu = Default(x, up); var md = Default(x, down);
+            var ru = mu.Recipe; var rd = md.Recipe;
             foreach (var link in ru.Outputs)
             {
                 var need = rd.Inputs.FirstOrDefault(i => i.Good == link.Good);
@@ -202,16 +264,16 @@ public sealed class CandidateGenerator
                 for (int c1 = 0; c1 < d.Cities.Count; c1++)
                 {
                     if (!CanBuildAt(d, c1, up) || x.FreePlots(c1, up) == 0) continue;
-                    var upIn = InputCost(x, c1, ru, up.BatchesPerMonth);
+                    var upIn = InputCost(x, c1, ru, mu.Batches);
                     if (upIn is null) continue;
                     for (int c2 = 0; c2 < d.Cities.Count; c2++)
                     {
                         if (!CanBuildAt(d, c2, down) || !x.Reachable(c1, c2, g)) continue;
                         if (x.FreePlots(c2, down) == 0 || (c1 == c2 && !TwoFit(x, c1, up, down))) continue;
                         // Downstream levels to absorb upstream output (at least 1).
-                        long supply = up.BatchesPerMonth * link.Quantity;
+                        long supply = mu.Batches * link.Quantity;
                         long downLevels = 1; // build one downstream works; the agent upgrades later if it pays
-                        long downBatches = Math.Min(down.BatchesPerMonth * downLevels, supply / need.Quantity);
+                        long downBatches = Math.Min(md.Batches * downLevels, supply / need.Quantity);
                         if (downBatches <= 0) continue;
                         long moved = downBatches * need.Quantity;
                         var otherIn = InputCost(x, c2, rd, downBatches, skipGood: g);
@@ -221,14 +283,14 @@ public sealed class CandidateGenerator
                         // Surplus intermediate sold upstream.
                         long surplus = supply - moved;
                         long surplusRev = d.Cities[c1].HasMarket[g] ? x.QuoteSell(c1, g, surplus) : 0;
-                        long profit = rev + surplusRev - upIn.Value - otherIn.Value - Running(up, ru) - Running(down, rd, downLevels)
+                        long profit = rev + surplusRev - upIn.Value - otherIn.Value - Running(mu) - Running(md, downLevels)
                                       - x.Carriage(c1, c2, g, moved);
-                        long wc = WorkingCapitalMonths * (upIn.Value + otherIn.Value + Running(up, ru) + Running(down, rd));
+                        long wc = WorkingCapitalMonths * (upIn.Value + otherIn.Value + Running(mu) + Running(md));
                         string C1 = d.Cities[c1].Id, C2 = d.Cities[c2].Id;
                         var cmds = new List<SimCommand>
                         {
-                            new BuildCommand(x.Tick, x.FirmId, C1, up.Id),
-                            new BuildCommand(x.Tick, x.FirmId, C2, down.Id),
+                            new BuildCommand(x.Tick, x.FirmId, C1, up.Id, Method: mu.Id),
+                            new BuildCommand(x.Tick, x.FirmId, C2, down.Id, Method: md.Id),
                         };
                         var fu = new List<FollowUp> { new(C1, up.Id, true, false, x.Tick) };
                         if (c1 != c2)
@@ -243,7 +305,7 @@ public sealed class CandidateGenerator
                         // Upgrades for extra downstream levels are issued as follow-up plans by the agent later.
                         yield return new Plan($"chain {up.Id}@{C1} -> {down.Id}@{C2} ({d.Goods[g].Id})" +
                             (outlet != c2 ? $", sell in {d.Cities[outlet].Id}" : ""),
-                            PlanKind.Chain, cmds, fu, up.BuildCostFarthings + down.BuildCostFarthings + wc, profit)
+                            PlanKind.Chain, cmds, fu, mu.BuildCost + md.BuildCost + wc, profit)
                             { Plots = new[] { (c1, up.Index), (c2, down.Index) } };
                     }
                 }
@@ -261,6 +323,43 @@ public sealed class CandidateGenerator
         if (lr <= 0) return (0, false, 0);
         double prem = lr * InsuranceLoading(x) * buy, self = lr * sell;
         return prem < self ? (lr, true, (long)prem) : (lr, false, (long)self);
+    }
+
+    /// <summary>Own trading-route volume (buy at origin) out of (a, g) and (sell at destination) into (b, g), excluding route `skip`.
+    /// Routes are quoted at the margin on top of these, so several routes on one market don't each assume the whole book.</summary>
+    public static (long Bought, long Sold) OwnFlow(BotContext x, int a, int b, int g, long skip = -1)
+    {
+        var d = x.Data;
+        long bought = 0, sold = 0;
+        foreach (var r in x.MyRoutes)
+        {
+            if (r.Id == skip || r.Good != d.Goods[g].Id) continue;
+            if (r.BuyAtOrigin && r.From == d.Cities[a].Id) bought += r.QuantityPerMonth;
+            if (r.SellAtDestination && r.To == d.Cities[b].Id) sold += r.QuantityPerMonth;
+        }
+        return (bought, sold);
+    }
+
+    /// <summary>Marginal buy cost and sale revenue of q more units on top of own flows.</summary>
+    public static (long Buy, long Sell) MarginalQuote(BotContext x, int a, int b, int g, long q, long skip = -1)
+    {
+        var (ob, os) = OwnFlow(x, a, b, g, skip);
+        long buy = x.QuoteBuy(a, g, ob + q) - x.QuoteBuy(a, g, ob);
+        long sell = x.QuoteSell(b, g, os + q) - x.QuoteSell(b, g, os);
+        return (buy, sell);
+    }
+
+    /// <summary>Monthly margin of an existing trading route at the margin of the firm's other routes; -1 when the path is closed.</summary>
+    public static long RouteMargin(BotContext x, RouteSnapshot r)
+    {
+        var d = x.Data;
+        int a = d.CityIndex(r.From), b = d.CityIndex(r.To), g = d.GoodIndex(r.Good);
+        if (x.Risk(a, b, g).Closed is not null) return -1;
+        long q = r.QuantityPerMonth;
+        var (buy, sell) = MarginalQuote(x, a, b, g, q, r.Id);
+        double lr = x.Risk(a, b, g).LossRate;
+        long riskCost = r.Insured ? (long)(lr * InsuranceLoading(x) * buy) : (long)(lr * sell);
+        return sell - buy - x.Carriage(a, b, g, q) - riskCost;
     }
 
     private IEnumerable<Plan> Routes(BotContext x)
@@ -282,8 +381,7 @@ public sealed class CandidateGenerator
                 {
                     long q = (long)(x.Stock(a, g) * share);
                     if (q <= 0) continue;
-                    long buy = x.QuoteBuy(a, g, q);
-                    long sell = x.QuoteSell(b, g, q);
+                    var (buy, sell) = MarginalQuote(x, a, b, g, q);
                     var (risk, insure, riskCost) = RiskCost(x, a, b, g, buy, sell);
                     long profit = (long)(sell * (1 - ShippingHaircut)) - buy - x.Carriage(a, b, g, q) - riskCost;
                     long workingCapital = (buy + x.Carriage(a, b, g, q)) * (x.LagMonths(a, b, g) + 1);
@@ -301,22 +399,19 @@ public sealed class CandidateGenerator
     private IEnumerable<Plan> Closures(BotContext x)
     {
         var d = x.Data;
+        var gone = x.Issued.OfType<DeleteRouteCommand>().Select(c => c.RouteId).ToHashSet();
         foreach (var r in x.MyRoutes)
         {
+            if (gone.Contains(r.Id)) continue; // already dropped by housekeeping this month
             if (!r.BuyAtOrigin || !r.SellAtDestination) continue; // in-house legs are judged with their works
-            int a = d.CityIndex(r.From), b = d.CityIndex(r.To), g = d.GoodIndex(r.Good);
-            long q = r.QuantityPerMonth;
-            long sell = x.QuoteSell(b, g, q), buy = x.QuoteBuy(a, g, q);
-            double lr = x.Risk(a, b, g).LossRate;
-            long riskCost = r.Insured ? (long)(lr * InsuranceLoading(x) * buy) : (long)(lr * sell);
-            long margin = x.Risk(a, b, g).Closed is not null ? -1 : sell - buy - x.Carriage(a, b, g, q) - riskCost;
+            long margin = RouteMargin(x, r);
             if (margin < 0)
                 yield return new Plan($"close route #{r.Id} {r.Good} {r.From}->{r.To}", PlanKind.Close,
                     new SimCommand[] { new DeleteRouteCommand(x.Tick, x.FirmId, r.Id) }, Array.Empty<FollowUp>(), 0, -margin);
         }
         var mine = x.MyBuildings.ToList();
         var losers = mine.Where(b => x.Tick - b.BuiltTick >= 24 * IRGuild.Sim.Simulation.TicksPerMonth
-            && b.ProfitTrend < -d.BuildingTypes[d.BuildingTypeIndex(b.Type)].WagesPerMonthFarthings).ToList();
+            && b.ProfitTrend < -Of(x, b).Wages * b.Level).ToList();
         var deletedRoutes = new HashSet<long>();
         foreach (var b in losers)
         {
@@ -326,7 +421,7 @@ public sealed class CandidateGenerator
             bool lastOfKind = mine.Where(o => o.City == b.City && o.Type == b.Type).All(o => losers.Contains(o));
             if (lastOfKind)
             {
-                var outs = d.Recipes[bt.Recipe].Outputs.Select(o => d.Goods[o.Good].Id).ToHashSet();
+                var outs = Of(x, b).Recipe.Outputs.Select(o => d.Goods[o.Good].Id).ToHashSet();
                 foreach (var r in x.MyRoutes.Where(r => r.From == b.City && outs.Contains(r.Good) && !r.BuyAtOrigin))
                     if (deletedRoutes.Add(r.Id)) cmds.Add(new DeleteRouteCommand(x.Tick, x.FirmId, r.Id));
             }

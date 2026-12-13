@@ -5,10 +5,9 @@ using IRGuild.Sim.World;
 namespace IRGuild.Sim.Systems;
 
 /// <summary>
-/// Bank credit (ADR-006). A firm's bankers allow an overdraft up to a share of its collateral: plant at half its
-/// build cost per level, and warehouse stock at local unit value (half the reference price where there is no market).
-/// Interest accrues monthly on the overdrawn balance. A firm is only in distress when it is beyond its line.
-/// Panics (1825, 1847, 1866) will later cut the collateral share and raise the rate.
+/// Credit lines. Collateral = plant at half its build cost per level plus warehouse stock at local unit value (half the
+/// reference price where there is no market), plus canal and railway subscriptions at par (ADR-022). Contracts, banks and panics: <see cref="CreditSystem"/> (ADR-014).
+/// A firm is only in distress when it is beyond its line.
 /// </summary>
 public static class Credit
 {
@@ -26,14 +25,14 @@ public static class Credit
                 if (q <= 0) continue;
                 stock += data.Cities[c].HasMarket[g] ? q * s.PriceFarthings[s.Ix(c, g)] : q * data.Goods[g].BasePriceFarthings / 2;
             }
-        return plant + stock;
+        return plant + stock + Lines.LineSystem.Holdings(s, f.Index);
     }
 
     /// <summary>
-    /// The line: a share of plant and stock, plus a share of the family's land, times a bounded status multiplier
-    /// (bankers lent on character; status-mechanic.md §2). Both dynasty terms are neutral when the layer is off.
+    /// Revolving credit open to the firm (what <see cref="Firm.Spendable"/> adds to cash). With lenders.json: trade credit plus
+    /// overdraft lines (ADR-014). Without it, the ADR-006 line: a share of plant and stock.
     /// </summary>
     public static long Limit(GameData data, WorldState s, Firm f) =>
-        f.Bankrupt ? 0 : Dynasty.StatusQuery.CreditMultiplier(data, s, f.Index).MulRound(
-            data.Economy.CreditCollateralShare.MulRound(Collateral(data, s, f)) + Dynasty.StatusQuery.LandCollateral(data, s, f.Index));
+        f.Bankrupt ? 0 : data.Credit != null && s.Credit.Enabled ? CreditSystem.Limit(data, s, f)
+            : data.Economy.CreditCollateralShare.MulRound(Collateral(data, s, f));
 }

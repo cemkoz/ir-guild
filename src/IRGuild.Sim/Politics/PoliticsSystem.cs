@@ -96,7 +96,7 @@ public static class PoliticsSystem
             var bt = data.BuildingTypes[b.Type];
             if (regulation[b.Type] > 0)
             {
-                long levy = bt.WagesPerMonthFarthings * b.Level * regulation[b.Type] / 1000;
+                long levy = Systems.WageSystem.Monthly(data, s, b.City, bt) * b.Level * regulation[b.Type] / 1000;
                 f.Cash -= levy; f.WagesThisMonth += levy;
             }
             if (b.BatchesLastMonth <= 0) continue;
@@ -207,6 +207,7 @@ public static class PoliticsSystem
         if (a.Kind == ActKind.Private && a.Sessions >= data.Politics.PrivateMaxSessions)
         {
             a.Stage = ActStage.Lapsed;
+            if (a.Line >= 0) Lines.LineSystem.Lapsed(data, s, a.Line);
             s.Log(a.Promoter, $"The private bill for {a.Name} has lapsed.");
         }
         else if (a.Kind != ActKind.Public && a.Promoter >= 0)
@@ -231,7 +232,7 @@ public static class PoliticsSystem
             var def = p.Acts[a.Def];
             hist += p.BreadWeight * def.BreadTrigger * ps.BreadExcess + p.ThreatWeight * def.ThreatTrigger * ps.Threat;
         }
-        else if (a.Kind == ActKind.Private)
+        else if (a.Kind == ActKind.Private && a.Line < 0)
         {
             long total = 0, taken = 0;
             int n = Systems.FirmActions.PlotCount(data, s, a.City);
@@ -316,6 +317,9 @@ public static class PoliticsSystem
                 }
                 else if (a.Template is BillTemplate.Bounty or BillTemplate.Duty) ps.Notoriety[a.Promoter] += Fixed.One;
                 s.Log(a.Promoter, $"Parliament has passed {s.Firms[a.Promoter].Name}'s bill, the {a.Name} ({year}).");
+                break;
+            case ActKind.Private when a.Line >= 0:
+                Lines.LineSystem.Authorise(data, s, a.Line);
                 break;
             case ActKind.Private:
                 ps.ExtraPlots.Add(new ExtraPlot(a.City, a.PlotKind, a.Promoter));
@@ -500,7 +504,12 @@ public static class PoliticsSystem
         var ps = s.Politics; var d = ps.Debate!;
         var p = data.Politics;
         var m = Enumerable.Repeat(Fixed.One, ps.FirmCount).ToArray();
-        for (int i = 0; i < d.Seats.Length; i++) m[d.Seats[i]] = Persuasion.Multiplier(data, s, d, i);
+        for (int i = 0; i < d.Seats.Length; i++)
+        {
+            m[d.Seats[i]] = Persuasion.Multiplier(data, s, d, i);
+            // A born orator carries a speech further (dynasty trait, via StatusQuery). Only when they spoke.
+            if (d.Bids[i].Speech != null && !d.Bids[i].Abstained) m[d.Seats[i]] *= Dynasty.StatusQuery.Oratory(data, s, d.Seats[i]);
+        }
         // Frame uses feed diminishing returns in later debates.
         for (int i = 0; i < d.Seats.Length; i++)
             if (d.Bids[i].Speech is { } sp && !d.Bids[i].Abstained)

@@ -1,0 +1,15 @@
+{
+  "calibration": "placeholder-judgement (ADR-021): tuned by playtest so hands-off sector returns on operating assets sit in the 11-22% band (moment_profit_rates); window and run length per Cem (booms only after 2-3 years of excess profit)",
+  "riskPremium": 0.08,
+  "windowMonths": 24,
+  "minRunMonths": 36,
+  "baseHazardPerYear": 0.25,
+  "hazardPerExcess": 1.0,
+  "closeShare": 0.6,
+  "maxStep": 0.35,
+  "minFactor": 0.5,
+  "maxFactor": 8,
+  "bustHazardShare": 0.5,
+  "fallbackRate": 0.05,
+  "entrantCostMultiplier": 1.6
+}

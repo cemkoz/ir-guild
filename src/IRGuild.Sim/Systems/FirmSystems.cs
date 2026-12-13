@@ -22,29 +22,41 @@ internal static class FirmSystems
         {
             var f = s.Firms[b.Firm];
             if (f.Bankrupt) continue;
-            var type = data.BuildingTypes[b.Type];
-            var r = data.Recipes[type.Recipe];
+            var method = Tech.Technology.Of(data, b);
+            var r = data.Recipes[method.Recipe];
+            long convPerBatch = Tech.Technology.ConversionPerBatch(data, s, method);
             bool managed = Management.IsManaged(data, s, b);
             long salary = Dynasty.DynastyManagement.PaysSalary(data, s, b, managed) ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
-            long wages = GameClock.Slice(type.WagesPerMonthFarthings * b.Level, week, GameClock.WeeksPerMonth) + salary;
+            long wages = GameClock.Slice(WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;
+            b.Book(Building.Acct.Wages, wages);
 
-            long cap = GameClock.Slice(type.BatchesPerMonth * b.Level, week, GameClock.WeeksPerMonth);
-            long margin = Markets.BatchMargin(data, s, b.City, r);
+            long cap = GameClock.Slice(method.BatchesPerLevel * b.Level, week, GameClock.WeeksPerMonth);
+            // The method's running cost (and any patent licence) replaces the recipe's (ADR-012).
+            long margin = Markets.BatchMargin(data, s, b.City, r) + r.ConversionCostFarthings - convPerBatch;
             bool runs = !b.AutoSellOutputs || margin > 0;
+            long inVal = 0, units = 0; // input value per batch at the prices the margin used
+            foreach (var i in r.Inputs) { inVal += i.Quantity * Markets.UnitValue(data, s, b.City, i.Good); units += i.Quantity; }
 
             if (b.AutoBuyInputs && runs)
                 foreach (var i in r.Inputs)
                 {
                     long need = cap * i.Quantity - f.Inventory[s.Ix(b.City, i.Good)];
-                    if (need > 0) Markets.Buy(data, s, f, b.City, i.Good,
-                        Markets.BuyableWithin(data, s, b.City, i.Good, need, Markets.AutoBuyCeiling));
+                    if (need <= 0) continue;
+                    long mid = Markets.UnitValue(data, s, b.City, i.Good);
+                    var (got, paid) = Markets.Buy(data, s, f, b.City, i.Good, Markets.BuyableWithin(data, s, b.City, i.Good, need, Markets.AutoBuyCeiling));
+                    if (got <= 0) continue;
+                    // What buying through the market cost over its middle price: the broker's commission, and the rest is the spread.
+                    long fee = Markets.FeeIn(data.Economy, paid, purchase: true);
+                    b.Book(Building.Acct.InputUnitsBought, got);
+                    b.Book(Building.Acct.Commission, fee);
+                    b.Book(Building.Acct.Spread, Math2.MaxLong(0, paid - fee - got * mid));
                 }
 
             long batches = runs ? cap : 0;
             foreach (var i in r.Inputs) batches = Math2.MinLong(batches, f.Inventory[s.Ix(b.City, i.Good)] / i.Quantity);
-            if (r.ConversionCostFarthings > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Spendable) / r.ConversionCostFarthings);
+            if (convPerBatch > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Spendable) / convPerBatch);
 
             b.Status = batches > 0 ? BuildingStatus.Working
                 : !runs ? BuildingStatus.Unprofitable
@@ -61,11 +73,17 @@ internal static class FirmSystems
                 {
                     long made = batches * o.Quantity;
                     f.Inventory[s.Ix(b.City, o.Good)] += made - loss.MulRound(made);
+                    s.Produced[s.Ix(b.City, o.Good)] = Math2.SatAdd(s.Produced[s.Ix(b.City, o.Good)], made - loss.MulRound(made));
                 }
                 if (loss > Fixed.Zero) margin -= (loss * UnitOutputValue(data, s, b.City, r)).Floor();
-                long conv = batches * r.ConversionCostFarthings;
+                long conv = batches * convPerBatch;
                 f.Cash -= conv;
                 f.ProductionCostsThisMonth += conv;
+                // Sales − inputs − running − wages = the works' profit (value added at local prices, as ProfitThisMonth).
+                b.Book(Building.Acct.Sales, batches * (margin + inVal + convPerBatch));
+                b.Book(Building.Acct.Inputs, batches * inVal);
+                b.Book(Building.Acct.Running, conv);
+                b.Book(Building.Acct.InputUnitsUsed, batches * units);
             }
             b.BatchesThisMonth += batches;
             b.ProfitThisMonth += batches * margin - wages;
@@ -80,12 +98,12 @@ internal static class FirmSystems
     }
 
     /// <summary>
-    /// Daily: works set to sell locally sell their output in even slices over the rest of the week
+    /// Weekly, after production and shipping: works set to sell locally sell the week's output in one sale
     /// (never pushing the price down more than AutoSellFloor). One sale per firm, town and good, in canonical order.
+    /// Weekly rather than daily so markets and treasuries move once a week, with production (Cem, 2026-12-13; ADR-004).
     /// </summary>
-    public static void DailySales(GameData data, WorldState s)
+    public static void WeeklySales(GameData data, WorldState s)
     {
-        int daysLeft = GameClock.DaysPerWeek - GameClock.DayOfWeek(s.Tick);
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
@@ -94,15 +112,14 @@ internal static class FirmSystems
             {
                 if (b.Firm != f.Index || !b.AutoSellOutputs) continue;
                 sells ??= new bool[f.Inventory.Length];
-                foreach (var o in data.Recipes[data.BuildingTypes[b.Type].Recipe].Outputs) sells[s.Ix(b.City, o.Good)] = true;
+                foreach (var o in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs) sells[s.Ix(b.City, o.Good)] = true;
             }
             if (sells is null) continue;
             for (int ix = 0; ix < sells.Length; ix++)
             {
                 if (!sells[ix] || f.Inventory[ix] <= 0) continue;
                 int city = ix / s.GoodCount, good = ix % s.GoodCount;
-                long slice = (f.Inventory[ix] + daysLeft - 1) / daysLeft;
-                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, slice, Markets.AutoSellFloor));
+                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, f.Inventory[ix], Markets.AutoSellFloor));
             }
         }
     }
@@ -176,26 +193,24 @@ internal static class FirmSystems
             b.BatchesLastMonth = b.BatchesThisMonth;
             b.ProfitLastMonth = b.ProfitThisMonth;
             b.ProfitTrend += (b.ProfitLastMonth - b.ProfitTrend) / 6;
+            b.CloseMonth(b.ProfitLastMonth);
             b.BatchesThisMonth = b.ProfitThisMonth = 0;
         }
         foreach (var r in s.Routes) { r.ShippedLastMonth = r.ShippedThisMonth; r.ShippedThisMonth = 0; }
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
-            // Interest on the overdraft, at the month's rate (ADR-006).
-            if (f.Cash < 0)
-            {
-                long interest = (data.Economy.CreditInterestAnnual / Fixed.FromInt(GameClock.MonthsPerYear)).MulRound(-f.Cash);
-                f.Cash -= interest;
-                f.InterestThisMonth += interest;
-            }
+            // Interest, fees, partners' shares and contracts falling due (ADR-014; the ADR-006 line without lenders.json).
+            CreditSystem.FirmMonthEnd(data, s, f);
             f.CloseMonth();
             f.CreditLimit = Credit.Limit(data, s, f);
             f.MonthsInDebt = f.Cash < -f.CreditLimit ? f.MonthsInDebt + 1 : 0;
             if (f.MonthsInDebt == 1 && f.IsPlayer)
                 s.Log(f.Index, $"Your firm is beyond its credit line. Get back within it in {data.Scenario.BankruptcyMonths} months or face bankruptcy.");
+            CreditSystem.AfterDistress(data, s, f);
             if (f.MonthsInDebt >= data.Scenario.BankruptcyMonths)
             {
+                CreditSystem.OnBankrupt(data, s, f);
                 f.Bankrupt = true;
                 s.Buildings.RemoveAll(b => b.Firm == f.Index);
                 s.Routes.RemoveAll(r => r.Firm == f.Index);

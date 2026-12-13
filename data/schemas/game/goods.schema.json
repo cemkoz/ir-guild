@@ -33,9 +33,18 @@
         "type": "integer",
         "minimum": 1
       },
-      "householdDemandPer1000PerMonth": {
+      "fromYear": {
         "type": "integer",
-        "minimum": 0
+        "description": "First year the good exists (ADR-019). Before it, its markets are closed: nobody makes, eats, buys, sells or carries it. At the start of that year every market opens at its target stock."
+      },
+      "tradable": {
+        "type": "boolean",
+        "description": "False for goods that cannot be carried between towns, such as electricity (ADR-019)."
+      },
+      "householdDemandPer1000PerMonth": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Final demand per 1000 people per month at the reference price (households, or for capital goods the builders, railways and export houses they stand for)."
       },
       "demandElasticity": {
         "type": "number",
@@ -121,6 +130,12 @@
           "merchandise"
         ],
         "description": "Freight rate class (ADR-007). Default: raw materials and food are bulk."
+      },
+      "overhangLossPerMonth": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.5,
+        "description": "Share of market stock above target lost each month (ADR-016). Default by category: food/consumer 0.02, intermediate 0.01, raw 0.005."
       }
     },
     "required": [

@@ -51,3 +51,56 @@ ranks → replace extinct background families with new money.
 - Younger sons with no works leave at 26, which keeps the people count roughly stable (≈200–280 over 100 years).
 - Known gaps: no strict settlement or entail yet; no partible inheritance or death duties; wives' know-how is held and taught but not
   used to run works (period law and the separate-spheres debate); the market is greedy, not exactly surplus-maximising.
+
+## Addendum: calibration v1 (2026-12-13)
+
+**Data shape**
+- `demography` gains `mortalityTrend`, `fertilityTrend` (year series, interpolated linearly) and `sterileShare`.
+- `marriage` gains `sameTradeNetwork` and `weddingTitledMultiplier`.
+- `status` gains `foreclosureStatusPerThousandPounds`, `landStatusFullUpToFarthings` and `landStatusAboveCapShare`.
+- Each title gains `perDecadeByYear`, `classFromYear` and `minLandFarthings`.
+
+**Behaviour**
+- Mortality is applied by completed age at the start of the year, which fixes infant mortality never being applied.
+- Sterility is drawn per woman from a seeded side stream (`dynasty-sterility`). The demography stream's three draws per person are unchanged.
+- An extinct landed or professional line passes its estate and title to an heir-at-law family of the same class.
+
+**Loan contracts**
+- `StatusQuery.LandValue`, `KinLenders` and `ForecloseLand` serve the engine's discrete loan contracts (ADR-014).
+- Eligibility rules live there, not here.
+
+Results and the remaining misses are in `docs/research/dynasty-calibration.md`.
+
+### v1.1
+- Honours go by seeded lottery among the qualifying families (`dynasty-honours` side stream keyed by year and honour), no longer to the highest σ.
+- `marriage.widowToAge`.
+- Succession runs again after the marriage market and departures.
+
+### Household drawings and status drivers (2026-12-13, Cem approved)
+
+**Drawings**
+- Each month every family draws `(drawingsBase + drawingsWealthRate × wealth) × (1 + drawingsStatusSlope × σ) / 12` (`DynastySystem.MonthEnd`, called from the month end before the accounts close).
+- A firm family draws only from cash above `drawingsReserve` plus two months of running costs, and at most a sixth of that excess in any month. It retrenches rather than borrows.
+- Jointures are paid only from cash on hand; arrears lapse.
+- All of this lands on `Firm.FamilyThisMonth`, shown as the Family line of the accounts, below operating profit.
+
+**Status flows**
+- `DynastySystem.FlowsOf` returns the status flows by source.
+- A new source, fortune outside land, is capped.
+- `FamilySnapshot.StatusDrivers`, `StatusTrendMilli` and `DrawingsPerYear` feed a status breakdown tooltip in the Family tab.
+
+### Character traits (2026-12-13, list approved by Cem)
+- `Person.Traits` (ulong bit mask over `dynasty.json → traits.list`, ≤ 64 traits), cloned and hashed. Drawn once at birth from a side
+  stream `dynasty-traits` keyed by seed and person id (fixed draws: two per trait plus one), so traits never shift the demography,
+  marriage or spawn streams. Each heritable trait of a parent passes with p = 0.3 (either parent: 1 − 0.7²); then each trait is drawn
+  fresh at prevalence × class boost. Groups exclude each other (novelty, party, purse, health); 1–3 traits per person (a flavour trait
+  if none drawn). Measured: P(trait | a parent has it) 0.37, P(trait | neither) 0.06.
+- Family conduct follows the head (drawings: head × wife, clamped to [0.4, 4]); learning, mortality and fertility follow the person.
+- Effects (data keys): drawings, learn (by industry), mortality, fertility, landRent, retrofitCost (every house), aiRetrofit,
+  aiLeverage, minMethodAge (AI build and re-equip choices), oratory (debate persuasion multiplier, only when the seat spoke),
+  patronage, officeStatus, tradeDecay, magistrateSigma, statusPerYear (new `character` status driver), gambling
+  (annual side stream `dynasty-gambling`: loss or win as a share of cash on hand; never overdraws), leaning (politics hook).
+- StatusQuery hooks: RetrofitCostFactor, AiRetrofitAppetite, AiLeverageFactor, MinMethodAge, Oratory, Leaning, HeadTraits.
+  `Technology.RetrofitCost` now takes WorldState; `Technology.BestNew` takes an optional minimum method age.
+- `traits.forceOnFirmHouses` / `irguild-sim dynasty-report --force-trait id` force traits on every member of a firm house (probe only).
+- Values are placeholder-phase0 design values, not historical frequencies.

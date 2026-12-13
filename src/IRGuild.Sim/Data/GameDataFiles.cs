@@ -13,12 +13,15 @@ public sealed record GoodFile(
     [property: JsonPropertyName("unit")] string Unit,
     [property: JsonPropertyName("weightKgPerUnit")] decimal WeightKgPerUnit,
     [property: JsonPropertyName("basePriceFarthings")] long BasePriceFarthings,
-    [property: JsonPropertyName("householdDemandPer1000PerMonth")] long HouseholdDemandPer1000PerMonth,
+    [property: JsonPropertyName("householdDemandPer1000PerMonth")] decimal HouseholdDemandPer1000PerMonth,
     [property: JsonPropertyName("demandElasticity")] decimal DemandElasticity,
     [property: JsonPropertyName("calibration")] string Calibration,
     [property: JsonPropertyName("notes")] string? Notes,
     [property: JsonPropertyName("trends")] IReadOnlyList<TrendFile>? Trends = null,
-    [property: JsonPropertyName("freightClass")] string? FreightClass = null);
+    [property: JsonPropertyName("freightClass")] string? FreightClass = null,
+    [property: JsonPropertyName("overhangLossPerMonth")] decimal? OverhangLossPerMonth = null,
+    [property: JsonPropertyName("fromYear")] int FromYear = 0,
+    [property: JsonPropertyName("tradable")] bool Tradable = true);
 
 /// <summary>A secular trend in a good's base supply or household demand (ADR-004). Its yearly rate is random around the mean.</summary>
 public sealed record TrendFile(
@@ -84,7 +87,8 @@ public sealed record LinkFile(
     [property: JsonPropertyName("to")] string To,
     [property: JsonPropertyName("eras")] IReadOnlyList<LinkEraFile> Eras,
     [property: JsonPropertyName("calibration")] string Calibration,
-    [property: JsonPropertyName("notes")] string? Notes = null);
+    [property: JsonPropertyName("notes")] string? Notes = null,
+    [property: JsonPropertyName("telegraphYear")] int? TelegraphYear = null);
 
 /// <summary>How a link is worked from a given year (ADR-007): a canal or railway opening changes mode, distance, time and capacity.</summary>
 public sealed record LinkEraFile(
@@ -95,7 +99,8 @@ public sealed record LinkEraFile(
     [property: JsonPropertyName("capacityTonnesPerMonth")] long CapacityTonnesPerMonth,
     [property: JsonPropertyName("notes")] string? Notes = null,
     [property: JsonPropertyName("privateTrade")] bool PrivateTrade = true,
-    [property: JsonPropertyName("lossRate")] decimal LossRate = 0m);
+    [property: JsonPropertyName("lossRate")] decimal LossRate = 0m,
+    [property: JsonPropertyName("freightMultiplier")] decimal FreightMultiplier = 1m);
 
 public sealed record TransportModeFile(
     [property: JsonPropertyName("bulkFarthingsPerTonMile")] long BulkFarthingsPerTonMile,
@@ -120,6 +125,7 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("managerSalaryPerMonthFarthings")] long ManagerSalaryPerMonthFarthings = 0,
     [property: JsonPropertyName("agencyLossPerSpan")] decimal AgencyLossPerSpan = 0m,
     [property: JsonPropertyName("agencyLossCap")] decimal AgencyLossCap = 0m,
+    [property: JsonPropertyName("agencyLossExponent")] int AgencyLossExponent = 1,
     [property: JsonPropertyName("creditCollateralShare")] decimal CreditCollateralShare = 0m,
     [property: JsonPropertyName("creditInterestAnnual")] decimal CreditInterestAnnual = 0m,
     [property: JsonPropertyName("transportModes")] IReadOnlyDictionary<string, TransportModeFile>? TransportModes = null,
@@ -153,7 +159,18 @@ public sealed record AiFirmFile(
     [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("name")] string Name,
     [property: JsonPropertyName("cash")] long Cash,
-    [property: JsonPropertyName("homeCity")] string HomeCity);
+    [property: JsonPropertyName("homeCity")] string HomeCity,
+    [property: JsonPropertyName("description")] string? Description = null,
+    [property: JsonPropertyName("focus")] IReadOnlyList<string>? Focus = null,
+    [property: JsonPropertyName("trader")] bool Trader = false,
+    [property: JsonPropertyName("maxRoutes")] int? MaxRoutes = null,
+    [property: JsonPropertyName("maxOverseas")] int MaxOverseas = 0,
+    [property: JsonPropertyName("insure")] bool Insure = false,
+    [property: JsonPropertyName("minAnnualReturn")] decimal? MinAnnualReturn = null,
+    [property: JsonPropertyName("tradeGoods")] string? TradeGoods = null,
+    [property: JsonPropertyName("towns")] IReadOnlyList<string>? Towns = null,
+    [property: JsonPropertyName("leverage")] decimal? Leverage = null,
+    [property: JsonPropertyName("funding")] IReadOnlyList<string>? Funding = null);
 
 public sealed record ScenarioFile(
     [property: JsonPropertyName("startOptions")] IReadOnlyList<StartOptionFile> StartOptions,
@@ -163,4 +180,23 @@ public sealed record ScenarioFile(
     [property: JsonPropertyName("aiMinAnnualReturn")] decimal AiMinAnnualReturn,
     [property: JsonPropertyName("demolishRefundShare")] decimal DemolishRefundShare,
     [property: JsonPropertyName("calibration")] string Calibration,
-    [property: JsonPropertyName("aiPlotReserveShare")] decimal AiPlotReserveShare = 0m);
+    [property: JsonPropertyName("aiPlotReserveShare")] decimal AiPlotReserveShare = 0m,
+    [property: JsonPropertyName("defaultAiHouses")] int? DefaultAiHouses = null,
+    [property: JsonPropertyName("aiDifficulties")] IReadOnlyList<AiDifficultyFile>? AiDifficulties = null,
+    [property: JsonPropertyName("defaultAiDifficulty")] string? DefaultAiDifficulty = null);
+
+public sealed record AiDifficultyFile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("description")] string? Description,
+    [property: JsonPropertyName("reviewEveryMonths")] int ReviewEveryMonths,
+    [property: JsonPropertyName("tradeReviewEveryMonths")] int TradeReviewEveryMonths,
+    [property: JsonPropertyName("hurdleAdd")] decimal HurdleAdd,
+    [property: JsonPropertyName("choiceSpread")] int ChoiceSpread,
+    [property: JsonPropertyName("lotStockDivisor")] int LotStockDivisor,
+    [property: JsonPropertyName("routeShare")] decimal RouteShare,
+    [property: JsonPropertyName("startCashShare")] decimal StartCashShare,
+    [property: JsonPropertyName("creditUse")] decimal CreditUse = 0m,
+    [property: JsonPropertyName("leverageScale")] decimal LeverageScale = 1m,
+    [property: JsonPropertyName("panicCaution")] decimal PanicCaution = 0m,
+    [property: JsonPropertyName("matchMaturity")] bool MatchMaturity = false);
