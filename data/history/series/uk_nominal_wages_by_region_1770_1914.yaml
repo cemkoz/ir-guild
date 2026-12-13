@@ -805,10 +805,13 @@ observations:
   type: estimate
   confidence: low
   source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 7.9
-  high: 10.1
+  low: 8
+  high: 10
   band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
+    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
+    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
+    (L).
 - year: 1800
   breakdown: gb_average_adult_male_full_time
   value: 13
@@ -816,10 +819,13 @@ observations:
   type: estimate
   confidence: low
   source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 11.4
-  high: 14.6
+  low: 11.5
+  high: 14.5
   band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
+    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
+    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
+    (L).
 - year: 1815
   breakdown: gb_average_adult_male_full_time
   value: 16
@@ -827,65 +833,83 @@ observations:
   type: estimate
   confidence: low
   source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 14.1
-  high: 17.9
+  low: 14
+  high: 18
   band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
+    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
+    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
+    (L).
 - year: 1830
   breakdown: gb_average_adult_male_full_time
-  value: 14.5
-  value_normalised: 14.5
+  value: 12.5
+  value_normalised: 12.5
   type: estimate
   confidence: low
   source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 12.8
-  high: 16.2
+  low: 11
+  high: 14.5
   band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
+    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
+    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
+    (L).
 - year: 1850
   breakdown: gb_average_adult_male_full_time
-  value: 16
-  value_normalised: 16
+  value: 13
+  value_normalised: 13
   type: estimate
   confidence: low
   source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 14.1
-  high: 17.9
+  low: 11.5
+  high: 16
   band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
+    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
+    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
+    (L).
 - year: 1870
   breakdown: gb_average_adult_male_full_time
-  value: 22
-  value_normalised: 22
+  value: 17.5
+  value_normalised: 17.5
   type: estimate
   confidence: low
   source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 19.4
-  high: 24.6
+  low: 15.5
+  high: 20
   band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
+    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
+    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
+    (L).
 - year: 1890
   breakdown: gb_average_adult_male_full_time
-  value: 26
-  value_normalised: 26
+  value: 20
+  value_normalised: 20
   type: estimate
   confidence: low
   source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 22.9
-  high: 29.1
+  low: 18
+  high: 23
   band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
+    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
+    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
+    (L).
 - year: 1913
   breakdown: gb_average_adult_male_full_time
-  value: 30
-  value_normalised: 30
+  value: 25
+  value_normalised: 25
   type: estimate
   confidence: low
   source: Feinstein, 'Pessimism perpetuated', JEH 58 (1998) (L); Bowley (1937) Wages and Income since 1860
-  low: 26.4
-  high: 33.6
+  low: 22
+  high: 30
   band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  notes: Fixed-composition average, made consistent with Feinstein real earnings (x1.3 1770-1850, ~x2.4 1770-1913) deflated
+    by uk_cost_of_living_1770_1913; high band admits Clark (2005), who finds larger real gains. Occupational series are levels
+    for specific jobs and are not averaged into this. | Claude Research (2026-12-13), revised after Playtest consistency check
+    (L).
 notes: 'Benchmark years only; interpolate between. Key pattern (Hunt 1986): in 1770 farm wages highest near London and lowest
   in the north; by 1850 the north is ~35% above the south (Caird: 11s6d vs 8s5d). Wartime peak c.1810-13 then fall to 1820s.
   Bands ±15% (±20% for coal and cutlers) by judgement.'
