@@ -17,6 +17,21 @@ public sealed class DepositsFile
     public List<DepositDef> Deposits { get; init; } = new();
     /// <summary>What a new pithead plot granted by private Act (ADR-011) opens: per town, the mineral and size. Absent = none.</summary>
     public List<ExtensionDef> Extensions { get; init; } = new();
+    /// <summary>
+    /// How strongly each mining method's running cost rises with depth (method id → multiplier on DepthCostMax; absent = 1).
+    /// Old shallow methods suffer most, so depletion, not only price, drives the shift to steam and deep shafts.
+    /// </summary>
+    public Dictionary<string, decimal> MethodDepthSensitivity { get; init; } = new();
+    /// <summary>National shallow reserves per mineral: depth of the field = cumulative British output / these (capped at 1).</summary>
+    public List<FieldDef> Fields { get; init; } = new();
+}
+
+public sealed class FieldDef
+{
+    public string Mineral { get; init; } = "";
+    /// <summary>Units of the mineral (all British towns, background and works) after which the shallow field is worked out.</summary>
+    public long ShallowReserves { get; init; }
+    public string? Calibration { get; init; }
 }
 
 public sealed class DepositDef
@@ -49,6 +64,10 @@ public sealed class DepositsData
     /// <summary>Per city: its extension, or null.</summary>
     public required Def?[] ExtensionOfCity { get; init; }
     public required Fixed DepthCostMax { get; init; }
+    /// <summary>Per technology method index: depth sensitivity (1 when not listed, or without technologies).</summary>
+    public required Fixed[] Sensitivity { get; init; }
+    /// <summary>Per good: national shallow reserves (0 = no field depth for that good).</summary>
+    public required long[] FieldReserves { get; init; }
 
     /// <param name="Plot">Data plot index (-1 for an extension template).</param>
     public sealed record Def(int City, int Plot, int Mineral, string Name, string Size, long Reserves, int DiscoveredYear);
@@ -94,8 +113,26 @@ public sealed class DepositsData
             int g = Mineral(e.Mineral, e.City, e.City + " extension");
             ext[c] = new Def(c, -1, g, e.Name, e.Size, Reserves(e.Size, g, e.City + " extension"), 0);
         }
+        var tech = data.Technology;
+        var sens = new Fixed[tech?.Methods.Count ?? 0];
+        for (int k = 0; k < sens.Length; k++) sens[k] = Fixed.One;
+        foreach (var (id, v) in file.MethodDepthSensitivity.OrderBy(x => x.Key, StringComparer.Ordinal))
+        {
+            if (tech is null) continue;
+            int k = tech.MethodIndex(id);
+            if (v < 0) throw new GameDataException($"deposits.json: depth sensitivity of '{id}' is negative.");
+            sens[k] = Fixed.FromDecimal(v);
+        }
+        var fields = new long[data.Goods.Count];
+        foreach (var f in file.Fields)
+        {
+            if (f.ShallowReserves <= 0) throw new GameDataException($"deposits.json: field '{f.Mineral}' needs positive shallowReserves.");
+            fields[data.GoodIndex(f.Mineral)] = f.ShallowReserves;
+        }
         return new DepositsData
         {
+            Sensitivity = sens,
+            FieldReserves = fields,
             File = file,
             Deposits = defs.OrderBy(d => d.City).ThenBy(d => d.Plot).ToArray(),
             ExtensionOfCity = ext,
@@ -217,11 +254,41 @@ public static class Deposits
         return false;
     }
 
-    /// <summary>Running-cost multiplier for a works on this plot: 1 + DepthCostMax × share extracted (1 off deposits).</summary>
-    public static Fixed CostFactor(GameData data, WorldState s, int city, int plot)
+    /// <summary>Depth sensitivity of a method (1 without deposits data or when the method is not listed).</summary>
+    public static Fixed Sensitivity(GameData data, int method) =>
+        data.Deposits is { } dd && method >= 0 && method < dd.Sensitivity.Length ? dd.Sensitivity[method] : Fixed.One;
+
+    /// <summary>
+    /// Running-cost multiplier for a firm's works on this plot: 1 + DepthCostMax × share of its deposit extracted × the method's
+    /// depth sensitivity (1 off deposits).
+    /// </summary>
+    public static Fixed CostFactor(GameData data, WorldState s, int city, int plot, int method = -1)
     {
         if (At(s, city, plot) is not { } d || d.Reserves <= 0) return Fixed.One;
-        return Fixed.One + data.Deposits!.DepthCostMax * Fixed.Ratio(d.Reserves - d.Remaining, d.Reserves);
+        return Fixed.One + data.Deposits!.DepthCostMax * Fixed.Ratio(d.Reserves - d.Remaining, d.Reserves) * Sensitivity(data, method);
+    }
+
+    /// <summary>Depth of the national shallow field in a mineral: cumulative British output / shallow reserves, in [0, 1].</summary>
+    public static Fixed FieldDepth(GameData data, WorldState s, int mineral)
+    {
+        if (data.Deposits is not { } dd || mineral < 0 || dd.FieldReserves[mineral] <= 0) return Fixed.Zero;
+        long made = 0;
+        for (int c = 0; c < s.CityCount; c++)
+            if (!data.Cities[c].Abroad) made = Math2.SatAdd(made, s.Produced[s.Ix(c, mineral)]);
+        return made >= dd.FieldReserves[mineral] ? Fixed.One : Fixed.Ratio(made, dd.FieldReserves[mineral]);
+    }
+
+    /// <summary>
+    /// National running-cost multiplier for a mining method as the shallow field is worked out: 1 + DepthCostMax × field depth ×
+    /// sensitivity. Used by the method's unit cost (diffusion, new works) and background industry's cost (ADR-022 addendum).
+    /// </summary>
+    public static Fixed MethodCostFactor(GameData data, WorldState s, int buildingType, int method)
+    {
+        if (data.Deposits is null || buildingType < 0) return Fixed.One;
+        int mineral = data.BuildingTypes[buildingType].RequiresResource;
+        if (mineral < 0) return Fixed.One;
+        Fixed depth = FieldDepth(data, s, mineral);
+        return depth <= Fixed.Zero ? Fixed.One : Fixed.One + data.Deposits.DepthCostMax * depth * Sensitivity(data, method);
     }
 
     /// <summary>Largest number of batches the deposit allows this week for a recipe yielding <paramref name="perBatch"/> of its mineral.</summary>

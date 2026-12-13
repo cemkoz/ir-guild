@@ -2,6 +2,17 @@
   "calibration": "Placement historical (literature recall, sources per deposit); size classes, depthCostMax and extensions placeholder-judgement (ADR-022), to be tuned against the playtest scorecard.",
   "sizeLevelYears": { "small": 350, "medium": 1750, "large": 5000 },
   "depthCostMax": 0.5,
+  "methodDepthSensitivity": {
+    "shallow_shaft_horse_gin": 3,
+    "steam_pumped_and_wound_colliery": 1,
+    "deep_shaft_cage_and_safety_lamp_colliery": 0.5,
+    "guibal_fan_ventilation": 0.4,
+    "coal_cutting_machine": 0.4
+  },
+  "fields": [
+    { "mineral": "coal", "shallowReserves": 400000000,
+      "calibration": "placeholder-judgement (ADR-022 addendum): about the cumulative hands-off British coal output to 1880, so the shallow field is about a third worked by 1850 and gone by 1880. Steam pits spread because shallow coal ran out (Flinn 1984, ch. 3; playtest). Playtest fits it and the sensitivities to the diffusion anchors." }
+  ],
   "deposits": [
     { "city": "birmingham", "plot": "pithead-1", "mineral": "coal", "name": "Thick Coal (Ten-Yard seam)", "size": "medium",
       "source": "South Staffordshire Thick Coal, the Black Country's main seam, largely worked out by the 1880s: Flinn, History of the British Coal Industry II (1984); Church, III (1986)." },

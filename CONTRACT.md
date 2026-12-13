@@ -142,6 +142,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   a mine only on a proven, unexhausted deposit of its mineral; any other works only on ground without a deposit.
 - `build` rejects a mine on the wrong deposit, any works on deposit ground, and anything on unproven ground. A worked-out mine stops.
 - CLI `run --deposits FILE.csv`: year-end rows per deposit (reserves, remaining, proven, occupant).
+- Mining methods' unit cost (diffusion, `DefaultMethod`, `EstimateBuilding`) and background cost rise with the national field depth ×
+  the method's depth sensitivity (`deposits.json methodDepthSensitivity`, `fields`).
 
 ## ADR-014 amendment (distress sale, 2026-12-13)
 - At the bankruptcy deadline a firm sells works, lowest profit trend first, at the demolish value less `lenders.json distress.saleDiscount`

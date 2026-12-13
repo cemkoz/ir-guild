@@ -24,7 +24,7 @@ internal static class FirmSystems
             if (f.Bankrupt) continue;
             var method = Tech.Technology.Of(data, b);
             var r = data.Recipes[method.Recipe];
-            long convPerBatch = Deposits.CostFactor(data, s, b.City, b.Plot).MulRound(Tech.Technology.ConversionPerBatch(data, s, method));
+            long convPerBatch = Deposits.CostFactor(data, s, b.City, b.Plot, method.Index).MulRound(Tech.Technology.ConversionPerBatch(data, s, method));
             bool managed = Management.IsManaged(data, s, b);
             long salary = Dynasty.DynastyManagement.PaysSalary(data, s, b, managed) ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
             long wages = GameClock.Slice(WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level, week, GameClock.WeeksPerMonth) + salary;

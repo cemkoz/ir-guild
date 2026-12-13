@@ -115,4 +115,23 @@ public class DepositTests
               "deposits": [ { "city": "birmingham", "plot": "town-1", "mineral": "coal", "name": "x", "size": "s", "source": "t" } ] }
             """, gd));
     }
+
+    [Fact]
+    public void FieldDepth_FavoursLessSensitiveMethods()
+    {
+        var gd = WithDeposits("""
+            { "calibration": "t", "sizeLevelYears": { "s": 1 }, "depthCostMax": 0.5,
+              "methodDepthSensitivity": { "shallow_shaft_horse_gin": 3, "steam_pumped_and_wound_colliery": 1 },
+              "fields": [ { "mineral": "coal", "shallowReserves": 1000, "calibration": "t" } ],
+              "deposits": [] }
+            """);
+        var sim = new Simulation(gd, 42, "merchant");
+        int pit = gd.BuildingTypeIndex("coal_pit");
+        int gin = gd.Technology.MethodIndex("shallow_shaft_horse_gin"), steam = gd.Technology.MethodIndex("steam_pumped_and_wound_colliery");
+        sim.StepMonth(); // a month of British output is far more than 1,000 t: the shallow field is worked out
+        Assert.Equal(IRGuild.Sim.Numerics.Fixed.One, Deposits.FieldDepth(gd, sim.State, gd.GoodIndex("coal")));
+        Assert.Equal(IRGuild.Sim.Numerics.Fixed.FromDecimal(2.5m), Deposits.MethodCostFactor(gd, sim.State, pit, gin));
+        Assert.Equal(IRGuild.Sim.Numerics.Fixed.FromDecimal(1.5m), Deposits.MethodCostFactor(gd, sim.State, pit, steam));
+        Assert.Equal(IRGuild.Sim.Numerics.Fixed.One, Deposits.MethodCostFactor(gd, sim.State, gd.BuildingTypeIndex("spinning_mill"), 0));
+    }
 }

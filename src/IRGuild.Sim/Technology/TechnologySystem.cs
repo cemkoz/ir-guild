@@ -71,7 +71,9 @@ public static class Technology
     /// <summary>Full unit cost per batch at national prices: non-input cost + inputs (licence included while patented).</summary>
     public static Fixed UnitCost(GameData data, WorldState s, Method m)
     {
-        Fixed c = m.NonInputCostPerBatch + Fixed.FromInt(Patented(data, s, m) ? m.LicencePerBatch : 0);
+        // Mining methods cost more as the national shallow field is worked out, by their depth sensitivity (ADR-022).
+        Fixed c = Systems.Deposits.MethodCostFactor(data, s, m.BuildingType, m.Index) * m.NonInputCostPerBatch
+            + Fixed.FromInt(Patented(data, s, m) ? m.LicencePerBatch : 0);
         foreach (var i in data.Recipes[m.Recipe].Inputs) c += Fixed.FromInt(i.Quantity * NationalPrice(data, s, i.Good));
         return c;
     }
@@ -168,7 +170,8 @@ public static class Technology
         var tech = data.Technology;
         if (type < 0 || data.Cities[city].Abroad || tech.MethodsOf[type].Length <= 1) return Fixed.One;
         Fixed sum = Fixed.Zero;
-        foreach (int k in tech.MethodsOf[type]) sum += s.Technology.Share[k] * tech.Methods[k].NonInputCostPerBatch;
+        foreach (int k in tech.MethodsOf[type])
+            sum += s.Technology.Share[k] * Systems.Deposits.MethodCostFactor(data, s, type, k) * tech.Methods[k].NonInputCostPerBatch;
         return sum / tech.InitialCostIndex[type];
     }
 

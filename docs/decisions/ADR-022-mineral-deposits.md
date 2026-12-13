@@ -23,6 +23,20 @@ Mineral wealth was a town-wide flag, so the map could not show what lay where, n
   one (London) cannot promote pithead Acts.
 - **Background supply is unchanged.** Town endowments still stand for the rest of each coalfield; only works draw down deposits.
 
+## Addendum: method-specific depth (requested by playtest, for the colliery capital refit)
+- Each mining method has a **depth sensitivity** (`methodDepthSensitivity`, method id → multiplier on `depthCostMax`; default 1).
+  Placeholders: horse gin 3, steam 1, deep shaft 0.5, Guibal fan and coal-cutting 0.4.
+- **Firm works:** cost × (1 + depthCostMax × share of its plot's deposit extracted × sensitivity).
+- **National field depth** per mineral (`fields`): D = cumulative British output (background and works, `WorldState.Produced`) /
+  `shallowReserves`, capped at 1.
+  - A method's unit cost gets × (1 + depthCostMax × D × sensitivity). That cost drives diffusion, the method chosen for new works
+    and the background cost factor.
+  - So the hinterland deepens too, and steam spreads because shallow coal runs out, not only because it is cheaper (Flinn 1984).
+- Coal `shallowReserves` is a placeholder at 400 Mt game units, about the hands-off cumulative output to 1880 (D ≈ 0.34 in 1850).
+- Seed 1, 131 years, current capital: horse gin share is 136‰ in 1830 without depth and 1‰ with it.
+  Deep shaft is 217‰ in 1850 without depth and 450‰ with it.
+- Playtest fits the sensitivities and the reserves to the diffusion anchors after refitting pit capital (PR 125).
+
 ## Placement (literature recall; sources per record)
 | Town | Deposits |
 |---|---|
