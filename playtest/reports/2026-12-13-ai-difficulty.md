@@ -23,8 +23,8 @@ a player still learning (the novice bot) trails the leader by 2–5× early. Eas
 | cautious bot | 2.3 | 1.3 | 0.70 | 2.3 | 1.0 | 0.57 |
 | balanced bot | 1.5 | 1.4 | 0.91 | 1.7 | 0.70 | 0.57 |
 
-Under Normal the balanced bot ends ahead of the median house in 7/8 seeds. The novice gap widened because the random bot does
-worse under the real-wage index, not because houses got stronger (house ratios against careful bots barely moved).
+Under Normal the balanced bot ends ahead of the median house in 7/8 seeds. The novice gap widened, probably because the random bot does
+worse under the real-wage index (not verified; house ratios against careful bots moved much less).
 
 ## Why the AIs looked "way better" before
 - Opening capital: houses had £3,000–5,000 against the merchant's £2,500. Now 0.5× (Easy), 0.8× (Normal), 1.0× (Hard).
