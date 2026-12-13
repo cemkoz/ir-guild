@@ -155,3 +155,34 @@ Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 4. **Travel and delivery times** by mode and decade for the game's city pairs, extending T2 to 1914.
 5. **Trade credit:** typical terms (bills of exchange tenors, e.g. 2–6 months; book credit), discount rates and Bank Rate; country bank note issue; and the **usury laws** (the 5% cap until 1854), which bound interest on loans and shaped credit through bills. Credit crises (1793, 1797, 1825, 1847, 1857, 1866) with failure counts.
 6. **Debates:** social savings from railways (Hawke vs Fogel-style counterfactuals); how much canals vs roads integrated markets (Bogart; Turnbull); and whether pre-railway transport was a binding constraint (Gerhold's revisionism).
+7. **International trade, light layer (added 2026-12-12 at Engine's request).** The game models foreign markets as abstract ports (America, Europe, India, China) with exogenous trend prices, so it needs only these:
+   - **Voyage times, sail vs steam, by decade:** Liverpool–New Orleans, Liverpool–Charleston, Liverpool–New York; London–Hamburg; London–Bombay and London–Canton, via the Cape and then via Suez (from 1869). Give mean and spread (days), with seasonality where known.
+   - **Ocean freight and risk:** freight per ton (or cotton freight in d/lb) on the same routes; Lloyd's hull and cargo insurance premia in peace vs war years (e.g. 1790s, 1803–15, 1812–15 Atlantic); loss rates (ships lost as a share of sailings or tonnage).
+   - **Price gaps for validation:** New Orleans vs Liverpool middling upland cotton; Surat vs upland in Liverpool (especially 1861–65); British cotton piece goods in Calcutta (or Bombay) vs Manchester.
+   - **Export volumes for scaling:** UK cotton piece-goods exports by destination (US, Europe, India, China, other) at decade points, in yards and £.
+   - **Exact dates (day where known):** end of the EIC India trade monopoly (Charter Act 1813) and China monopoly (Charter Act 1833, effective 1834); Berlin and Milan Decrees (Continental System, 1806–14); US Embargo Act (1807–09) and Non-Intercourse Act; War of 1812 (dates of war and peace); Union blockade (proclaimed 19 April 1861) to its end; Navigation Acts repeal (1849).
+   Put these in `data/history/series/` and `events.yaml` like the rest of T9, with route ids like `liverpool-new_orleans`.
+
+## T10. Calibration moments: profit rates, firm sizes, survival and failures, 1770–1914 (priority 2: after T9; added 2026-12-12)
+
+**Why:** Playtest calibrates the game by simulated method of moments. Bots play, simulated moments are compared to these targets, and a parameter search closes the gap. Every series needs a citation **and an uncertainty band** (`low`/`high` or a stated SE). Flag thin or contested series and give each side's estimate.
+
+**Deliverables**
+1. **Profit rates by sector and decade:** cotton spinning, weaving (hand vs power), iron, coal, merchant trade, and banking where available; frontier vs mature sectors. Sources: Allen (2009, "Engels' pause"; the profit share series); Feinstein; Chapman; Honeyman; Brown (1990s firm accounts); Crouzet (*Capital Formation*). Note any gross/net and before/after-interest differences.
+2. **Firm-size distribution:** cotton by employment (1833 Factory Commission, 1838 and 1841 factory returns; Gatrell 1977; Lloyd-Jones & Le Roux); iron by furnaces and output per works (Riden; Hyde); coal by colliery output. Give shares by size bin, not just means.
+3. **Firm survival and exit:** entry and exit rates where known (Honeyman on Lancashire spinners; Hudson on West Riding wool). Bankruptcy counts by year from the *London Gazette* (Hoppit 1987, *Risk and Failure*, 1700–1800; Duffy; Marriner), especially around 1793, 1797, 1810, 1825–26, 1837–42, 1847, 1857 and 1866.
+4. **Regional price gaps by link, good and decade (1770s, 1800s, 1840s):** cross-reference T9 item 3. Same deliverable; give it the uncertainty band here.
+
+Write series under `data/history/series/` with ids prefixed `moment_`. Each observation gives `low` and `high` (in `unit_normalised`), `band_basis` (`range_of_estimates`, `ci90`, `ci95`, `plus_minus_1se`, `author_range` or `judgement`), and optionally `central` (schemas.md §1). Where estimates disagree, use `range_of_estimates` and name each side in `notes`.
+
+## T11. Status, peerage and Old Corruption, 1770–1914 (priority 3: after T7; added 2026-12-12)
+
+**Why:** feeds `docs/research/status-mechanic.md` (status stock, capture actions, Reform levers).
+
+**Deliverables**
+1. **Peerage and baronetcy creations per decade**, by the recipient family's origin (land, law, army/navy, commerce, industry). Sources: Cannon (*Aristocratic Century*); Beckett (*The Aristocracy in England*); Thompson; Pumphrey (1959).
+2. **Land purchases by new wealth:** the share of estates bought by merchants and manufacturers; examples with dates and acreage. Stone & Stone (*An Open Elite?*) vs F.M.L. Thompson; Rubinstein on wealth-holders.
+3. **MPs by interest, 1790–1900:** land, commerce, industry, law, military (Thorne, *History of Parliament*; Judd; Aydelotte for 1841–47).
+4. **Old Corruption:** cost of sinecures and pensions over time; the number of pocket/nomination boroughs pre-1832; the electorate before and after 1832, 1867 and 1884 (Rubinstein 1983; Harling 1996; O'Gorman).
+5. **Unrest series:** incidents per year for food riots, Luddism, Swing (Hobsbawm & Rudé; Aidt & Franck 2015 data), Chartist petitions and signatures, to calibrate grievance.
+6. **Debates:** threat vs voluntary franchise extension (Acemoglu–Robinson vs Lizzeri–Persico); the open vs closed elite (Stone vs Thompson vs Rubinstein); the gentrification thesis (Wiener vs critics).

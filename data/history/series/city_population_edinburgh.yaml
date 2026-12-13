@@ -1,0 +1,244 @@
+id: city_population_edinburgh
+title: Population of Edinburgh (1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Edinburgh, Midlothian, Scotland
+notes: Edinburgh population 1770-1911. Use consistent_edinburgh_excl_leith for continuous 1801-1911 growth without
+  the 1851 Leith separation break (Leith was not merged into Edinburgh until 1920). as_enumerated retains original
+  series (incl. Leith 1801-1841, excl. Leith 1851-1911).
+observations:
+- year: 1801
+  breakdown: consistent_edinburgh_excl_leith
+  value: 67288
+  value_normalised: 67288
+  type: observed
+  confidence: high
+  source: Census of Scotland, 1911, Report Vol. I-II (HMSO, 1912-13); Census of Great Britain, 1851, Population
+    Tables I (Scotland)
+  notes: Edinburgh City/Burgh excluding North & South Leith (matches post-1851 Parliamentary/Municipal Burgh boundary;
+    removes fake 1841->1851 drop caused by separating Leith Burgh).
+- year: 1811
+  breakdown: consistent_edinburgh_excl_leith
+  value: 82624
+  value_normalised: 82624
+  type: observed
+  confidence: high
+  source: Census of Scotland, 1911, Report Vol. I-II (HMSO, 1912-13); Census of Great Britain, 1851, Population
+    Tables I (Scotland)
+  notes: Edinburgh City/Burgh excluding North & South Leith (matches post-1851 Parliamentary/Municipal Burgh boundary;
+    removes fake 1841->1851 drop caused by separating Leith Burgh).
+- year: 1821
+  breakdown: consistent_edinburgh_excl_leith
+  value: 112285
+  value_normalised: 112285
+  type: observed
+  confidence: high
+  source: Census of Scotland, 1911, Report Vol. I-II (HMSO, 1912-13); Census of Great Britain, 1851, Population
+    Tables I (Scotland)
+  notes: Edinburgh City/Burgh excluding North & South Leith (matches post-1851 Parliamentary/Municipal Burgh boundary;
+    removes fake 1841->1851 drop caused by separating Leith Burgh).
+- year: 1831
+  breakdown: consistent_edinburgh_excl_leith
+  value: 136054
+  value_normalised: 136054
+  type: observed
+  confidence: high
+  source: Census of Scotland, 1911, Report Vol. I-II (HMSO, 1912-13); Census of Great Britain, 1851, Population
+    Tables I (Scotland)
+  notes: Edinburgh City/Burgh excluding North & South Leith (matches post-1851 Parliamentary/Municipal Burgh boundary;
+    removes fake 1841->1851 drop caused by separating Leith Burgh).
+- year: 1841
+  breakdown: consistent_edinburgh_excl_leith
+  value: 138182
+  value_normalised: 138182
+  type: observed
+  confidence: high
+  source: Census of Scotland, 1911, Report Vol. I-II (HMSO, 1912-13); Census of Great Britain, 1851, Population
+    Tables I (Scotland)
+  notes: Edinburgh City/Burgh excluding North & South Leith (matches post-1851 Parliamentary/Municipal Burgh boundary;
+    removes fake 1841->1851 drop caused by separating Leith Burgh).
+- year: 1851
+  value: 160302
+  value_normalised: 160302
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Parliamentary Burgh (excludes Leith Burgh; City incl. Leith = 193,929).
+  breakdown: consistent_edinburgh_excl_leith
+- year: 1861
+  value: 168121
+  value_normalised: 168121
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Parliamentary Burgh (excludes Leith Burgh).
+  breakdown: consistent_edinburgh_excl_leith
+- year: 1871
+  value: 196979
+  value_normalised: 196979
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Parliamentary Burgh.
+  breakdown: consistent_edinburgh_excl_leith
+- year: 1881
+  value: 228357
+  value_normalised: 228357
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Municipal & Parliamentary Burgh.
+  breakdown: consistent_edinburgh_excl_leith
+- year: 1891
+  value: 261225
+  value_normalised: 261225
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Municipal & Parliamentary Burgh.
+  breakdown: consistent_edinburgh_excl_leith
+- year: 1901
+  value: 316837
+  value_normalised: 316837
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Municipal Burgh (after 1896 Portobello & 1900 extensions; Leith remained separate until 1920).
+  breakdown: consistent_edinburgh_excl_leith
+- year: 1911
+  value: 320318
+  value_normalised: 320318
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Municipal Burgh (excludes Leith Burgh 80,488).
+  breakdown: consistent_edinburgh_excl_leith
+- year: 1770
+  value: 58000
+  value_normalised: 58000
+  type: estimate
+  confidence: medium
+  source: C.W. Chalklin (1974); Michael Flinn et al., Scottish Population History (1977)
+  notes: 'Method: Interpolation between Rev. Alexander Webster''s 1755 parish-minister enumeration of Scotland (57,195
+    for Edinburgh + Leith) and 1775/1791 local counts (Flinn et al. 1977; Chalklin 1974). Range ~57k-65k c. 1770.'
+  breakdown: as_enumerated
+- year: 1801
+  value: 82560
+  value_normalised: 82560
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI (Burghs of Edinburgh & Portobello)'
+  notes: Edinburgh City incl. North & South Leith (excl. Leith = 67,288).
+  breakdown: as_enumerated
+- year: 1811
+  value: 102987
+  value_normalised: 102987
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh City incl. Leith (excl. Leith = 82,624).
+  breakdown: as_enumerated
+- year: 1821
+  value: 138235
+  value_normalised: 138235
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh City incl. Leith (excl. Leith = 112,285).
+  breakdown: as_enumerated
+- year: 1831
+  value: 161909
+  value_normalised: 161909
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh City incl. Leith (excl. Leith = 136,054).
+  breakdown: as_enumerated
+- year: 1841
+  value: 166450
+  value_normalised: 166450
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh City incl. Leith (excl. Leith = 138,182; Parliamentary Burgh = 132,977).
+  breakdown: as_enumerated
+- year: 1851
+  value: 160302
+  value_normalised: 160302
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: 'BOUNDARY CHANGE (1841->1851): drops Leith Burgh (30,919 in 1851), causing an artificial drop from 166,450
+    (incl. Leith) to 160,302 (excl. Leith); use consistent_edinburgh_excl_leith for growth rates. Edinburgh Parliamentary
+    Burgh (excludes Leith Burgh; City incl. Leith = 193,929).'
+  breakdown: as_enumerated
+- year: 1861
+  value: 168121
+  value_normalised: 168121
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Parliamentary Burgh (excludes Leith Burgh).
+  breakdown: as_enumerated
+- year: 1871
+  value: 196979
+  value_normalised: 196979
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Parliamentary Burgh.
+  breakdown: as_enumerated
+- year: 1881
+  value: 228357
+  value_normalised: 228357
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Municipal & Parliamentary Burgh.
+  breakdown: as_enumerated
+- year: 1891
+  value: 261225
+  value_normalised: 261225
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Municipal & Parliamentary Burgh.
+  breakdown: as_enumerated
+- year: 1901
+  value: 316837
+  value_normalised: 316837
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Municipal Burgh (after 1896 Portobello & 1900 extensions; Leith remained separate until 1920).
+  breakdown: as_enumerated
+- year: 1911
+  value: 320318
+  value_normalised: 320318
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI'
+  notes: Edinburgh Municipal Burgh (excludes Leith Burgh 80,488).
+  breakdown: as_enumerated
+breakdown:
+- consistent_edinburgh_excl_leith
+- as_enumerated

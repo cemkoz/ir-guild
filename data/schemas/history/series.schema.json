@@ -82,6 +82,38 @@
           },
           "notes": {
             "type": "string"
+          },
+          "low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Optional lower bound of the uncertainty band, in unit_normalised."
+          },
+          "high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Optional upper bound of the uncertainty band, in unit_normalised."
+          },
+          "central": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Optional central estimate in unit_normalised if it differs from value_normalised (e.g. midpoint of competing estimates)."
+          },
+          "band_basis": {
+            "enum": [
+              "range_of_estimates",
+              "ci90",
+              "ci95",
+              "plus_minus_1se",
+              "author_range",
+              "judgement"
+            ],
+            "description": "How low/high were derived. Required when low or high is given."
           }
         },
         "required": [
@@ -91,7 +123,17 @@
           "confidence",
           "source"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "dependentRequired": {
+          "low": [
+            "high",
+            "band_basis"
+          ],
+          "high": [
+            "low",
+            "band_basis"
+          ]
+        }
       }
     },
     "notes": {

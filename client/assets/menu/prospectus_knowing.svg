@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" stroke-linejoin="round" stroke-linecap="round">
+<defs><clipPath id="k1"><polygon points="42,66 86,66 86,102 42,102"/></clipPath><clipPath id="k2"><polygon points="92,66 136,66 136,102 92,102"/></clipPath><clipPath id="k3"><polygon points="142,66 186,66 186,102 142,102"/></clipPath></defs>
+<rect x="0" y="0" width="360" height="220" fill="#F7F1E3" stroke="none" stroke-width="1.2" />
+<rect x="0" y="0" width="360" height="220" fill="#E2D5B8" stroke="none" stroke-width="1.2" />
+<g transform="rotate(-5 120 110)">
+<rect x="30" y="22" width="170" height="176" fill="#F7F1E3" stroke="#2B2420" stroke-width="1.4" />
+<rect x="40" y="32" width="150" height="22" fill="#2B2420" stroke="none" stroke-width="1.2" />
+<path d="M60,43L170,43" stroke="#F7F1E3" stroke-width="3" fill="none" />
+<path d="M40,60L190,60" stroke="#2B2420" stroke-width="1" fill="none" />
+<rect x="42" y="66" width="44" height="36" fill="#C9B892" stroke="none" stroke-width="1.2" />
+<g clip-path="url(#k1)"><path d="M64,41L107,84M62.3,42.7L105.3,85.7M60.6,44.4L103.6,87.4M58.9,46.1L101.9,89.1M57.2,47.8L100.2,90.8M55.5,49.5L98.5,92.5M53.8,51.2L96.8,94.2M52.1,52.9L95.1,95.9M50.4,54.5L93.5,97.6M48.7,56.2L91.8,99.3M47,57.9L90.1,101M45.3,59.6L88.4,102.7M43.6,61.3L86.7,104.4M41.9,63L85,106.1M40.2,64.7L83.3,107.8M38.5,66.4L81.6,109.5M36.8,68.1L79.9,111.2M35.2,69.8L78.2,112.8M33.5,71.5L76.5,114.5M31.8,73.2L74.8,116.2M30.1,74.9L73.1,117.9M28.4,76.6L71.4,119.6M26.7,78.3L69.7,121.3M25,80L68,123M23.3,81.7L66.3,124.7M21.6,83.4L64.6,126.4" stroke="#5A4E44" stroke-width="0.5" fill="none"/></g>
+<path d="M42,110L82.8,110" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M42,120L72.5,120" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M42,130L84.2,130" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M42,140L76.1,140" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M42,150L84.8,150" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M42,160L82.5,160" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M42,170L72,170" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M42,180L83.1,180" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<rect x="92" y="66" width="44" height="36" fill="#C9B892" stroke="none" stroke-width="1.2" />
+<g clip-path="url(#k2)"><path d="M114,41L157,84M112.3,42.7L155.3,85.7M110.6,44.4L153.6,87.4M108.9,46.1L151.9,89.1M107.2,47.8L150.2,90.8M105.5,49.5L148.5,92.5M103.8,51.2L146.8,94.2M102.1,52.9L145.1,95.9M100.4,54.5L143.5,97.6M98.7,56.2L141.8,99.3M97,57.9L140.1,101M95.3,59.6L138.4,102.7M93.6,61.3L136.7,104.4M91.9,63L135,106.1M90.2,64.7L133.3,107.8M88.5,66.4L131.6,109.5M86.8,68.1L129.9,111.2M85.2,69.8L128.2,112.8M83.5,71.5L126.5,114.5M81.8,73.2L124.8,116.2M80.1,74.9L123.1,117.9M78.4,76.6L121.4,119.6M76.7,78.3L119.7,121.3M75,80L118,123M73.3,81.7L116.3,124.7M71.6,83.4L114.6,126.4" stroke="#5A4E44" stroke-width="0.5" fill="none"/></g>
+<path d="M92,110L127,110" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M92,120L129.6,120" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M92,130L129.7,130" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M92,140L129.1,140" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M92,150L133.3,150" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M92,160L124.4,160" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M92,170L134.7,170" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M92,180L132.7,180" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<rect x="142" y="66" width="44" height="36" fill="#C9B892" stroke="none" stroke-width="1.2" />
+<g clip-path="url(#k3)"><path d="M164,41L207,84M162.3,42.7L205.3,85.7M160.6,44.4L203.6,87.4M158.9,46.1L201.9,89.1M157.2,47.8L200.2,90.8M155.5,49.5L198.5,92.5M153.8,51.2L196.8,94.2M152.1,52.9L195.1,95.9M150.4,54.5L193.5,97.6M148.7,56.2L191.8,99.3M147,57.9L190.1,101M145.3,59.6L188.4,102.7M143.6,61.3L186.7,104.4M141.9,63L185,106.1M140.2,64.7L183.3,107.8M138.5,66.4L181.6,109.5M136.8,68.1L179.9,111.2M135.2,69.8L178.2,112.8M133.5,71.5L176.5,114.5M131.8,73.2L174.8,116.2M130.1,74.9L173.1,117.9M128.4,76.6L171.4,119.6M126.7,78.3L169.7,121.3M125,80L168,123M123.3,81.7L166.3,124.7M121.6,83.4L164.6,126.4" stroke="#5A4E44" stroke-width="0.5" fill="none"/></g>
+<path d="M142,110L185.7,110" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M142,120L182.3,120" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M142,130L180.3,130" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M142,140L173.4,140" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M142,150L180.7,150" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M142,160L184.4,160" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M142,170L182.4,170" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+<path d="M142,180L172.1,180" stroke="#5A4E44" stroke-width="1.1" fill="none" />
+</g>
+<g transform="rotate(7 270 120)">
+<polygon points="206,70 336,70 336,190 206,190" fill="#F7F1E3" stroke="#2B2420" stroke-width="1.4" />
+<polygon points="206,70 271,128 336,70" fill="#E2D5B8" stroke="#2B2420" stroke-width="1.2" />
+<path d="M206,190L262,136M336,190L280,136" stroke="#8C7E6E" stroke-width="0.8" fill="none" />
+<circle cx="271" cy="124" r="12" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.3"/>
+<circle cx="271" cy="124" r="7" fill="none" stroke="#F7F1E3" stroke-width="0.8"/>
+</g>
+<path d="M300,38 C320,20 346,12 352,16 C348,30 330,48 300,62 Z" fill="#F7F1E3" stroke="#2B2420" stroke-width="1.2" />
+<path d="M304,58L346,20M296,66L290,74" stroke="#2B2420" stroke-width="1" fill="none" />
+<rect x="1" y="1" width="358" height="218" fill="none" stroke="#2B2420" stroke-width="2" />
+<rect x="5" y="5" width="350" height="210" fill="none" stroke="#2B2420" stroke-width="0.6" />
+</svg>

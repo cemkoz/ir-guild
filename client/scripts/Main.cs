@@ -31,6 +31,7 @@ public partial class Main : Control
     private TabContainer _tabs = null!;
     private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!;
     private RichTextLabel _log = null!;
+    private Label _netStatus = null!;
     private Label _date = null!, _cash = null!, _worth = null!, _profit = null!;
     private readonly List<Button> _speedButtons = new();
     private Control? _overlay;
@@ -47,6 +48,7 @@ public partial class Main : Control
         bg.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(bg);
         ParseArgs();
+        if (_args.ContainsKey("host") || _args.ContainsKey("join")) { QuickNet(); return; }
         if (_args.TryGetValue("start", out var start))
         {
             ulong seed = _args.TryGetValue("seed", out var s) ? ulong.Parse(s, CultureInfo.InvariantCulture) : 42;
@@ -78,10 +80,16 @@ public partial class Main : Control
 
     public override void _Process(double delta)
     {
-        if (_args.TryGetValue("screenshot", out var shot) && ++_frames == 8)
+        if (_args.TryGetValue("screenshot", out var shot) && ++_frames == (_args.TryGetValue("frames", out var fr) ? int.Parse(fr, CultureInfo.InvariantCulture) : 8))
         {
             GetViewport().GetTexture().GetImage().SavePng(shot);
             GetTree().Quit();
+        }
+        if (PumpLobby()) return;
+        if (_game?.Net != null)
+        {
+            _game.PumpNet();
+            if (_game.IsGuest) { if (_speed != _game.Net.Speed) SetSpeed(_game.Net.Speed); return; }
         }
         if (_game is null || _game.GameOver || _speed == 0) return;
         _acc += delta * Speeds[_speed];
@@ -131,6 +139,7 @@ public partial class Main : Control
             cards.AddChild(card);
         }
         col.AddChild(cards);
+        col.AddChild(Ui.Row(Ui.Button("Multiplayer…", ShowMultiplayer, "Host a game for up to four players, or join a friend's")));
         col.AddChild(Ui.Spacer(0, 6));
         col.AddChild(Ui.Label("Prototype (Phase 1). All numbers are placeholders, not yet calibrated to history.", 12, UiTheme.InkSoft));
         ShowOverlay(col, 860);
@@ -159,10 +168,14 @@ public partial class Main : Control
 
     // ───────────────────────── Game layout ─────────────────────────
 
-    private void StartGame(string start, ulong seed)
+    private void StartGame(string start, ulong seed) => StartGame(new GameSession(start, seed));
+
+    private void StartGame(GameSession session)
     {
         foreach (var child in GetChildren().Skip(1)) child.QueueFree(); // keep background
-        _game = new GameSession(start, seed);
+        _overlay = null;
+        _speedButtons.Clear();
+        _game = session;
         _game.Changed += () => Refresh(fromTick: true);
         _city = _game.Data.Cities[_game.Data.CityIndex(_game.Player.HomeCity)].Id;
         _speed = 0;
@@ -254,6 +267,8 @@ public partial class Main : Control
             _speedButtons.Add(b);
             row.AddChild(b);
         }
+        _netStatus = Ui.Label("", 14);
+        row.AddChild(_netStatus);
         row.AddChild(Ui.Button("Next week ›", () => { _game!.AdvanceDays(7); if (_game.GameOver) ShowGameOver(); }, "Advance one week"));
         row.AddChild(Ui.Button("Next month »", () => { _game!.AdvanceMonth(); if (_game.GameOver) ShowGameOver(); }, "Advance to the start of next month, when prices are posted and accounts close"));
         bar.AddChild(row);
@@ -268,6 +283,11 @@ public partial class Main : Control
 
     private void SetSpeed(int s)
     {
+        if (_game?.Net is { } net)
+        {
+            if (!net.IsHost) s = net.Speed; // only the host runs the clock
+            else if (net.Speed != s) ((IRGuild.Net.LockstepHost)net).SetSpeed(s);
+        }
         _speed = s;
         for (int i = 0; i < _speedButtons.Count; i++) _speedButtons[i].SetPressedNoSignal(i == s);
     }
@@ -320,30 +340,70 @@ public partial class Main : Control
         else
         {
             content.AddChild(Ui.Heading($"Build on a {CityView.KindName(plot.Kind)} plot in {g.City(_city).Name}"));
-            content.AddChild(Ui.Label("Profit estimates are per month at today's local prices, after wages and your own price impact. Shipping output to a dearer town can pay better.", 13, UiTheme.InkSoft, true));
-            foreach (var bt in g.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)))
+            content.AddChild(Ui.Label("Click a row for details. Profit is per month at today's local prices, after wages and your own price impact.", 13, UiTheme.InkSoft, true));
+            var list = Ui.Column(0);
+            var types = g.Data.BuildingTypes.OrderBy(t => t.FitsPlot(plot.Kind) ? 0 : 1).ThenBy(t => t.BuildCostFarthings).ToList();
+            void Fill()
             {
-                var (allowed, est) = g.Sim.EstimateBuilding(_city, bt.Id);
-                bool resourceOk = bt.RequiresResource < 0 || g.City(_city).HasResource[bt.RequiresResource];
-                var row = new HBoxContainer();
-                row.AddThemeConstantOverride("separation", 14);
-                var info = Ui.Column(0);
-                info.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-                info.AddChild(Ui.Label(bt.Name, 16));
-                info.AddChild(Ui.Label(RecipeText(bt), 12, UiTheme.InkSoft, true));
-                row.AddChild(info);
-                row.AddChild(resourceOk
-                    ? Ui.Label((est >= 0 ? "+" : "") + Ui.Money(est) + "/mo", 15, Ui.ProfitColor(est))
-                    : Ui.Label("needs local " + g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant(), 13, UiTheme.InkSoft));
-                string id = bt.Id;
-                row.AddChild(Ui.Button("Build " + Ui.Money(bt.BuildCostFarthings), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId)); CloseOverlay(); },
-                    $"Wages {Ui.Money(bt.WagesPerMonthFarthings)}/month. Up to {bt.BatchesPerMonth} batches a month.",
-                    !resourceOk || g.Player.Cash + g.Player.CreditLimit < bt.BuildCostFarthings));
-                content.AddChild(row);
+                Ui.Clear(list);
+                foreach (var bt in types) AddBuildRow(list, bt, plot, plotId, Fill);
             }
+            Fill();
+            var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(0, 520), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+            list.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            scroll.AddChild(list);
+            content.AddChild(scroll);
         }
         content.AddChild(Ui.Row(Ui.Button("Close", CloseOverlay, "Esc")));
         ShowOverlay(content, 720);
+    }
+
+    private void AddBuildRow(VBoxContainer list, IRGuild.Sim.Data.BuildingType bt, PlotSnapshot plot, string plotId, Action refill)
+    {
+        var g = _game!;
+        bool fits = bt.FitsPlot(plot.Kind);
+        bool resourceOk = bt.RequiresResource < 0 || g.City(_city).HasResource[bt.RequiresResource];
+        var (_, est) = g.Sim.EstimateBuilding(_city, bt.Id);
+        bool affordable = g.Player.Cash + g.Player.CreditLimit >= bt.BuildCostFarthings;
+        double payback = est > 0 ? bt.BuildCostFarthings / (double)est / 12.0 : double.PositiveInfinity;
+        var verdict = !fits || !resourceOk ? Folio.Verdict.Unavailable
+            : est <= 0 ? Folio.Verdict.LossMaking : payback <= 5 ? Folio.Verdict.Profitable : Folio.Verdict.Marginal;
+        string? chip = !fits ? "OTHER PLOT" : !resourceOk ? "NO " + g.Data.Goods[bt.RequiresResource].Name.ToUpperInvariant() : null;
+        var figs = new List<Folio.Figure>
+        {
+            new("Cost", Ui.Money(bt.BuildCostFarthings), affordable ? null : UiTheme.Bad, affordable ? null : "More than your cash plus credit line"),
+            new("Profit / month", fits && resourceOk ? (est >= 0 ? "+" : "") + Ui.Money(est) : "–", fits && resourceOk ? Ui.ProfitColor(est) : UiTheme.InkSoft),
+            new("Payback", fits && resourceOk && est > 0 ? $"{payback:0.#} years" : "–"),
+        };
+        string descriptor = fits ? RecipeText(bt) : $"Needs a {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot";
+        Folio.AddRow(list, "build", bt.Id, CityView.Icon(bt.Id), bt.Name, descriptor, figs, verdict, chip, () =>
+        {
+            var f = Ui.Column(8);
+            f.AddChild(Folio.Section(1, "What it does"));
+            var r = g.Data.Recipes[bt.Recipe];
+            string Part(IRGuild.Sim.Data.GoodQty q) => $"{q.Quantity} {g.Data.Goods[q.Good].Unit} {g.Data.Goods[q.Good].Name.ToLowerInvariant()}";
+            f.AddChild(Ui.Label($"Each batch: {(r.Inputs.Length == 0 ? "(no inputs)" : string.Join(" + ", r.Inputs.Select(Part)))} → {string.Join(" + ", r.Outputs.Select(Part))}. Up to {bt.BatchesPerMonth} batches a month.", 14, null, true));
+            f.AddChild(Folio.Section(2, "Numbers"));
+            f.AddChild(Folio.Numbers(
+                ("Build cost", Ui.Money(bt.BuildCostFarthings), null),
+                ("Wages", Ui.Money(bt.WagesPerMonthFarthings) + " / month", "Paid whether or not the works runs"),
+                ("Profit", fits && resourceOk ? Ui.Money(est) + " / month" : "–", "At today's local prices, after wages, inputs and your own price impact"),
+                ("Payback", fits && resourceOk && est > 0 ? $"{payback:0.#} years" : "–", null)));
+            f.AddChild(Folio.Section(3, "Needs"));
+            var needs = new List<string> { fits ? $"A {CityView.KindName(plot.Kind)} plot (this one fits)." : $"A {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot: not this one." };
+            if (bt.RequiresResource >= 0) needs.Add(resourceOk ? $"Local {g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}: present here." : $"Local {g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}: not found in {g.City(_city).Name}.");
+            foreach (var q in r.Inputs)
+            {
+                var gd = g.Data.Goods[q.Good];
+                bool market = g.City(_city).HasMarket[q.Good];
+                needs.Add($"{gd.Name}: " + (market ? "bought in the market here" : "no market here, so ship it in with a route") + ".");
+            }
+            f.AddChild(Ui.Label(string.Join("\n", needs), 14, null, true));
+            string id = bt.Id;
+            f.AddChild(Ui.Row(Ui.Button("Build " + Ui.Money(bt.BuildCostFarthings), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId)); CloseOverlay(); },
+                affordable ? "Starts work next week" : "Not enough cash and credit", !fits || !resourceOk || !affordable)));
+            return f;
+        }, refill);
     }
 
     // ───────────────────────── Refresh ─────────────────────────
@@ -389,6 +449,17 @@ public partial class Main : Control
         });
         string warn = g.Player.MonthsInDebt > 0
             ? $"[color=#9b2c2c][b]Overdrawn for {g.Player.MonthsInDebt} month(s): bankruptcy after {g.Data.Scenario.BankruptcyMonths}.[/b][/color]\n" : "";
+        if (g.Net != null)
+        {
+            var net = g.Net;
+            _netStatus.Text = net.Desync != null ? "OUT OF SYNC" : net.Disconnected ? "Disconnected"
+                : $"Online · {net.Seats.Count} players" + (net.IsHost ? " · you host" : " · host sets speed");
+            _netStatus.AddThemeColorOverride("font_color", net.Desync != null || net.Disconnected ? UiTheme.Bad : UiTheme.InkSoft);
+            if (net.Desync != null) warn = $"[color=#9b2c2c][b]{net.Desync} Save nothing from this match; start a new one.[/b][/color]\n" + warn;
+            var netLines = g.NetLog.AsEnumerable().Reverse().Take(4).Select(t => $"[color=#2b5c8a]{t}[/color]");
+            _log.Text = warn + string.Join("\n", netLines.Concat(lines));
+            return;
+        }
         _log.Text = warn + string.Join("\n", lines);
     }
 
@@ -452,9 +523,9 @@ public partial class Main : Control
         foreach (var grp in here.GroupBy(b => b.Firm))
         {
             var firm = g.Snap.Firms.First(f => f.Id == grp.Key);
-            string who = firm.IsPlayer ? "You" : firm.Name;
+            string who = g.IsMe(firm) ? "You" : firm.Name;
             _cityBody.AddChild(Ui.Label($"{who}: " + string.Join(", ", grp.GroupBy(b => b.Type).Select(t =>
-                $"{BuildingName(t.Key)}{(t.Count() > 1 ? " ×" + t.Count() : "")}")), 14, firm.IsPlayer ? UiTheme.Gold : UiTheme.Ink, true));
+                $"{BuildingName(t.Key)}{(t.Count() > 1 ? " ×" + t.Count() : "")}")), 14, g.IsMe(firm) ? UiTheme.Gold : UiTheme.Ink, true));
         }
 
         _cityBody.AddChild(Ui.Rule());
@@ -524,7 +595,6 @@ public partial class Main : Control
         var g = _game!;
         var p = g.Player;
         Ui.Clear(_firmBody);
-        _firmBody.AddChild(Ui.Heading("Accounts, last month"));
         var acc = new GridContainer { Columns = 4 };
         acc.AddThemeConstantOverride("h_separation", 24);
         void Line(string k, long v, bool cost = false)
@@ -536,10 +606,20 @@ public partial class Main : Control
         Line("Wages", p.Wages, true); Line("Running costs", p.ProductionCosts, true);
         Line("Carriage", p.Carriage, true); Line("Building", p.Investment, true);
         Line("Interest", p.Interest, true);
+        if (p.Insurance != 0) Line(p.Insurance > 0 ? "Insurance (premiums less claims)" : "Insurance (claims less premiums)", p.Insurance, true);
         Line("Market fees (in the above)", p.MarketFees, true);
         acc.AddChild(Ui.Label("Operating profit", 14));
         acc.AddChild(Ui.Label((p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit), 14, Ui.ProfitColor(p.LastMonthProfit)));
-        _firmBody.AddChild(acc);
+        long costs = p.Sales - p.LastMonthProfit;
+        Folio.AddRow(_firmBody, "firm", "accounts", null, "Accounts, last month", "Click for the full ledger: wages, carriage, interest, insurance.",
+            new List<Folio.Figure>
+            {
+                new("Sales", Ui.Money(p.Sales)),
+                new("Costs", Ui.Money(costs), costs > 0 ? UiTheme.Bad : null),
+                new("Operating profit", (p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit), Ui.ProfitColor(p.LastMonthProfit)),
+            },
+            p.LastMonthProfit > 0 ? Folio.Verdict.Profitable : p.LastMonthProfit == 0 ? Folio.Verdict.Neutral : Folio.Verdict.LossMaking, null,
+            () => acc, RefreshFirm);
         if (p.CreditLimit > 0 || p.Cash < 0)
         {
             long drawn = Math.Max(0, -p.Cash);
@@ -567,7 +647,21 @@ public partial class Main : Control
         _firmBody.AddChild(Ui.Heading("Your works"));
         var mine = g.Snap.Buildings.Where(b => b.Firm == g.Me).ToList();
         if (mine.Count == 0) _firmBody.AddChild(Ui.Label("None yet. Open a town (click it on the map) and build.", 13, UiTheme.InkSoft, true));
-        foreach (var b in mine) _firmBody.AddChild(BuildingCard(b));
+        foreach (var b in mine)
+        {
+            var bb = b;
+            int util = b.CapacityPerMonth > 0 ? (int)(100 * b.BatchesLastMonth / b.CapacityPerMonth) : 0;
+            var verdict = b.Status != "Working" ? Folio.Verdict.LossMaking : b.ProfitLastMonth > 0 ? Folio.Verdict.Profitable : b.ProfitLastMonth == 0 ? Folio.Verdict.Marginal : Folio.Verdict.LossMaking;
+            Folio.AddRow(_firmBody, "works", b.Id.ToString(CultureInfo.InvariantCulture), CityView.Icon(b.Type),
+                $"{BuildingName(b.Type)}, {g.City(b.City).Name}" + (b.Level > 1 ? $" (size {b.Level})" : ""),
+                b.Status == "Working" ? "" : StatusText(b.Status),
+                new List<Folio.Figure>
+                {
+                    new("Profit / month", (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth), Ui.ProfitColor(b.ProfitLastMonth), "Valued at local prices: output you ship elsewhere may earn more."),
+                    new("Running", $"{util}%", util < 50 ? UiTheme.Bad : null, $"{b.BatchesLastMonth} of {b.CapacityPerMonth} batches last month"),
+                },
+                verdict, b.Status == "Working" ? null : StatusText(b.Status).ToUpperInvariant(), () => BuildingCard(bb), RefreshFirm);
+        }
 
         _firmBody.AddChild(Ui.Rule());
         _firmBody.AddChild(Ui.Heading("Trade routes"));
@@ -576,13 +670,27 @@ public partial class Main : Control
         foreach (var r in routes)
         {
             var good = g.Good(r.Good);
-            string flags = (r.BuyAtOrigin ? "buys at origin · " : "") + (r.SellAtDestination ? "sells on arrival · " : "");
+            string flags = (r.BuyAtOrigin ? "Buys at the origin. " : "") + (r.SellAtDestination ? "Sells on arrival. " : "")
+                + (r.LossPermille > 0 ? $"About {r.LossPermille / 10.0:0.#}% of cargoes are lost at sea. " : "") + (r.Insured ? "Insured. " : "");
             long id = r.Id;
-            _firmBody.AddChild(Ui.Row(
-                Ui.Label($"{g.City(r.From).Name} → {g.City(r.To).Name}: {Ui.Qty(r.QuantityPerMonth)} {good.Unit} {good.Name.ToLowerInvariant()}/mo", 14),
-                Ui.Button("✕", () => g.Do(new DeleteRouteCommand(g.Tick, g.Me, id)), "Cancel this route")));
-            _firmBody.AddChild(Ui.Label($"   {flags}shipped {Ui.Qty(r.ShippedLastMonth)} last month · carriage {Ui.Money(r.CarriagePerUnitFarthings)}/{good.Unit} · {Ui.Days(r.LagDays)} on the way", 12,
-                r.ShippedLastMonth == 0 ? UiTheme.Bad : UiTheme.InkSoft, true));
+            var rr = r;
+            var verdict = r.ClosedBecause != null || r.ShippedLastMonth == 0 ? Folio.Verdict.LossMaking : Folio.Verdict.Neutral;
+            Folio.AddRow(_firmBody, "routes", r.Id.ToString(CultureInfo.InvariantCulture), null,
+                $"{g.City(r.From).Name} → {g.City(r.To).Name}: {good.Name.ToLowerInvariant()}",
+                r.ClosedBecause != null ? $"Suspended: {r.ClosedBecause}" : "",
+                new List<Folio.Figure>
+                {
+                    new("Planned / month", $"{Ui.Qty(r.QuantityPerMonth)} {good.Unit}"),
+                    new("Shipped last month", Ui.Qty(r.ShippedLastMonth), r.ShippedLastMonth == 0 ? UiTheme.Bad : null),
+                    new("On the way", Ui.Days(r.LagDays)),
+                },
+                verdict, r.ClosedBecause != null ? "SUSPENDED" : r.ShippedLastMonth == 0 ? "IDLE" : null, () =>
+                {
+                    var f = Ui.Column(8);
+                    f.AddChild(Ui.Label($"{flags}Carriage {Ui.Money(rr.CarriagePerUnitFarthings)} per {good.Unit}. Path: {string.Join(" → ", rr.Path.Select(c => g.City(c).Name))}.", 14, null, true));
+                    f.AddChild(Ui.Row(Ui.Button("Cancel this route", () => g.Do(new DeleteRouteCommand(g.Tick, g.Me, id)), "Stops new shipments; cargo already afloat still arrives")));
+                    return f;
+                }, RefreshFirm);
         }
 
         _firmBody.AddChild(Ui.Rule());
@@ -660,15 +768,15 @@ public partial class Main : Control
         var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 240), Title = "Net worth", Format = Ui.Money, Window = 240 };
         int i = 0;
         foreach (var f in g.Snap.Firms)
-            chart.Series.Add((f.IsPlayer ? "You" : f.Name, f.IsPlayer ? UiTheme.Gold : UiTheme.CityPalette[i++ % UiTheme.CityPalette.Length], g.NetWorthHistory[f.Id]));
+            chart.Series.Add((g.IsMe(f) ? "You" : f.Name, g.IsMe(f) ? UiTheme.Gold : UiTheme.CityPalette[i++ % UiTheme.CityPalette.Length], g.NetWorthHistory[f.Id]));
         _rivalsBody.AddChild(chart);
         var grid = new GridContainer { Columns = 5 };
         grid.AddThemeConstantOverride("h_separation", 18);
         foreach (var h in new[] { "House", "Net worth", "Cash", "Works", "Last month" }) grid.AddChild(Ui.Label(h, 13, UiTheme.InkSoft));
         foreach (var f in g.Snap.Firms.OrderByDescending(f => f.NetWorth))
         {
-            var col = f.IsPlayer ? UiTheme.Gold : UiTheme.Ink;
-            grid.AddChild(Ui.Label((f.IsPlayer ? "You" : f.Name) + (f.Bankrupt ? " (bankrupt)" : ""), 14, col));
+            var col = g.IsMe(f) ? UiTheme.Gold : UiTheme.Ink;
+            grid.AddChild(Ui.Label((g.IsMe(f) ? "You" : f.Name) + (f.Bankrupt ? " (bankrupt)" : ""), 14, col));
             grid.AddChild(Ui.Label(Ui.Money(f.NetWorth), 14, col));
             grid.AddChild(Ui.Label(Ui.Money(f.Cash), 14));
             grid.AddChild(Ui.Label(g.Snap.Buildings.Count(b => b.Firm == f.Id).ToString(CultureInfo.InvariantCulture), 14));
@@ -693,6 +801,7 @@ public partial class Main : Control
         P("Under 'Build here', put up farms, coal pits, mines, mills and workshops. Mines and farms need local deposits. Each works pays wages every month, buys its inputs in the town (if ticked) and sells its output there (if ticked). The estimate shows the monthly profit at today's prices.");
         H("Supply chains and shipping");
         P("The money is in moving goods from where they're cheap to where they're dear, and in turning cheap inputs into dear outputs. Use 'Your firm' → 'New trade route' to ship goods every month between your warehouses, optionally buying at the start and selling on arrival. Roads are dear and slow, rivers, canals and the coast are cheap. Example chain: import raw cotton at Liverpool → ship to a spinning mill in Manchester → weave cloth → sell in London.");
+        P("Overseas: five foreign ports sit on the map's edges (the American South and New York, Hamburg, Bombay, Canton). Ship there from Liverpool or London with a trade route. Voyages take weeks, some cargoes are lost at sea (far more in wartime), and you can insure each cargo for a premium. The East India Company keeps India closed to private traders until 1814 and China until 1834; a route over a closed sea waits until it opens.");
         H("Tips");
         P("Untick 'Sell output here' on a works whose town is glutted, and route the output somewhere dearer instead. Watch the Markets tab for red (dear) prices. Don't spend your last pound on a building: wages are due every month.");
         H("About this build");
@@ -708,7 +817,7 @@ public partial class Main : Control
         col.AddChild(Ui.Label(bust ? "Bankrupt" : "The end of an era", 30));
         col.AddChild(Ui.Label(bust ? $"Your creditors closed the firm in {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}."
             : $"You reached {g.Snap.Year}. Your house is worth {Ui.Money(g.Player.NetWorth)}.", 16, null, true));
-        int rank = g.Snap.Firms.OrderByDescending(f => f.NetWorth).ToList().FindIndex(f => f.IsPlayer) + 1;
+        int rank = g.Snap.Firms.OrderByDescending(f => f.NetWorth).ToList().FindIndex(f => g.IsMe(f)) + 1;
         col.AddChild(Ui.Label($"You ranked {rank} of {g.Snap.Firms.Count} houses by net worth.", 15));
         col.AddChild(Ui.Button("New game", () => { CloseOverlay(); foreach (var c in GetChildren().Skip(1)) c.QueueFree(); _game = null; ShowStartScreen(); }));
         ShowOverlay(col, 520);

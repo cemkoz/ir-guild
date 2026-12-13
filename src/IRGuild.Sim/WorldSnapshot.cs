@@ -36,7 +36,7 @@ public sealed record WorldSnapshot(
                 foreach (var b in s.Buildings) if (b.City == c && b.Plot == p) { occupant = b.Id; break; }
                 plots.Add(new PlotSnapshot(cd.PlotIds[p], cd.PlotKinds[p], occupant));
             }
-            cities.Add(new CitySnapshot(cd.Id, cd.Name, s.Population[c], markets, plots));
+            cities.Add(new CitySnapshot(cd.Id, cd.Name, s.Population[c], markets, plots, cd.Abroad, cd.Region));
         }
 
         string FirmId(int i) => s.Firms[i].Id;
@@ -61,7 +61,7 @@ public sealed record WorldSnapshot(
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
-                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest);
+                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance);
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -78,7 +78,8 @@ public sealed record WorldSnapshot(
             long carriagePerUnit = data.Goods[r.Good].WeightTonnes.MulRound(Transport.PathCostNow(data, s, p, data.Goods[r.Good].Bulk));
             return new RouteSnapshot(r.Id, FirmId(r.Firm), data.Cities[r.From].Id, data.Cities[r.To].Id, data.Goods[r.Good].Id,
                 r.QuantityPerMonth, r.BuyAtOrigin, r.SellAtDestination, r.ShippedLastMonth, carriagePerUnit, p.LagDays,
-                p.Cities.Select(c => data.Cities[c].Id).ToArray(), Management.IsManaged(data, s, r));
+                p.Cities.Select(c => data.Cities[c].Id).ToArray(), Management.IsManaged(data, s, r), r.Insured,
+                Transport.PathLossRate(data, s, p).MulRound(1000), Transport.ClosedLink(data, s, p) is int cl && cl >= 0 ? Transport.Era(data, s, cl).Notes ?? "closed to private trade" : null);
         }).ToList();
 
         var shipments = s.InTransit.Select(sh => new ShipmentSnapshot(data.Cities[sh.FromCity].Id, data.Cities[sh.ToCity].Id,
@@ -90,7 +91,7 @@ public sealed record WorldSnapshot(
         long Permille(Fixed x) => x.MulRound(1000);
         var trends = data.Trends.Select(t => new TrendSnapshot(t.Id, t.Name, data.Goods[t.Good].Id, t.IsSupply ? "supply" : "demand",
             t.StartYear, t.EndYear, Permille(t.MeanAnnualGrowth), Permille(t.AnnualSd), t.AnnouncedYear, year >= t.AnnouncedYear,
-            year >= t.StartYear && year <= t.EndYear, Permille(t.IsSupply ? s.SupplyTrend[t.Good] : s.DemandTrend[t.Good]),
+            year >= t.StartYear && year <= t.EndYear, Permille(s.TrendLevel[t.Index]),
             Permille(s.TrendRate[t.Index]), t.Notes)).ToList();
         var links = data.Links.Select(l =>
         {
@@ -98,7 +99,7 @@ public sealed record WorldSnapshot(
             var next = l.Eras.FirstOrDefault(x => x.FromYear > year);
             return new LinkSnapshot(data.Cities[l.CityA].Id, data.Cities[l.CityB].Id, e.Mode, e.Miles, e.LagDays, e.CapacityTonnesPerMonth,
                 s.LinkTonnesThisWeek[l.Index], Transport.WeeklyCapacity(data, s, l.Index), e.BulkFarthingsPerTonne, e.MerchandiseFarthingsPerTonne,
-                Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode);
+                Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode, e.PrivateTrade, Permille(e.LossRate));
         }).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events, trends, links);
@@ -113,7 +114,7 @@ public sealed record TrendSnapshot(string Id, string Name, string Good, string K
     long MeanPermille, long SdPermille, int AnnouncedYear, bool Announced, bool Active, long LevelPermille, long ThisYearPermille, string Notes);
 
 public sealed record CitySnapshot(string Id, string Name, long Population, IReadOnlyList<MarketSnapshot> Markets,
-    IReadOnlyList<PlotSnapshot> Plots);
+    IReadOnlyList<PlotSnapshot> Plots, bool Abroad = false, string? Region = null);
 
 /// <summary>A building plot in a city. Building is the id of the works standing on it, if any.</summary>
 public sealed record PlotSnapshot(string Id, string Kind, long? Building);
@@ -122,16 +123,17 @@ public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
     IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0, int Establishments = 0, int SpanOfControl = 0, int AgencyLossPermille = 0,
-    long CreditLimit = 0, long Interest = 0);
+    long CreditLimit = 0, long Interest = 0, long Insurance = 0);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
     string Plot, bool Managed = false);
 public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
-    bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagDays, string[] Path, bool Managed = false);
+    bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagDays, string[] Path, bool Managed = false, bool Insured = false,
+    long LossPermille = 0, string? ClosedBecause = null);
 public sealed record ShipmentSnapshot(string From, string To, string Good, long Quantity, string? Firm, long DepartTick, long ArrivalTick);
 public sealed record EventSnapshot(long Tick, string? Firm, string Message);
 
 /// <summary>A transport link as currently worked (ADR-007). Freight is per tonne; congestion is a per-mille multiplier.</summary>
 public sealed record LinkSnapshot(string CityA, string CityB, string Mode, long Miles, int LagDays, long CapacityTonnesPerMonth,
     long TonnesThisWeek, long WeeklyCapacityTonnes, long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, long CongestionPermille,
-    string? Notes, int? NextEraYear, string? NextEraMode);
+    string? Notes, int? NextEraYear, string? NextEraMode, bool PrivateTrade = true, long LossPermille = 0);

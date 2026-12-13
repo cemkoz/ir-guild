@@ -1,0 +1,323 @@
+id: city_population_nottingham
+title: Population of Nottingham (c. 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Nottingham, Nottinghamshire, England
+notes: Nottingham population 1770-1911. Use consistent_1911_cb (recomputed from Old Borough + 5 annexed 1877 suburban
+  parishes for 1801-1841, and 1911 Census C.B. for 1851-1911) for break-free growth paths. old_borough_1861 tracks
+  the enclosed core (1801-1861); as_enumerated retains original series.
+observations:
+- year: 1801
+  breakdown: consistent_1911_cb
+  value: 36290
+  value_normalised: 36290
+  type: observed
+  confidence: high
+  source: Recomputed from Nottinghamshire Parish Census returns (1801-1851); Census of England and Wales, 1861,
+    Vol. III, General Report (HMSO, 1863), Appendix Table of Principal Cities and Boroughs 1801-1861
+  notes: 'Consistent 1877/1911 C.B. area sum: Old Borough (28,861) + Radford (2,269) + Basford (2,124) + Sneinton
+    (558) + Lenton (893) + Bulwell (1,585) = 36,290 (excludes tiny extra-parochial Standard Hill & Brewhouse Yard,
+    ~1-2% in 1851).'
+- year: 1811
+  breakdown: consistent_1911_cb
+  value: 44736
+  value_normalised: 44736
+  type: observed
+  confidence: high
+  source: Recomputed from Nottinghamshire Parish Census returns (1801-1851); Census of England and Wales, 1861,
+    Vol. III, General Report (HMSO, 1863), Appendix Table of Principal Cities and Boroughs 1801-1861
+  notes: 'Consistent 1877/1911 C.B. area sum: Old Borough (34,255) + Radford (3,447) + Basford (2,940) + Sneinton
+    (953) + Lenton (1,197) + Bulwell (1,944) = 44,736 (excludes tiny extra-parochial Standard Hill & Brewhouse Yard,
+    ~1-2% in 1851).'
+- year: 1821
+  breakdown: consistent_1911_cb
+  value: 53377
+  value_normalised: 53377
+  type: observed
+  confidence: high
+  source: Recomputed from Nottinghamshire Parish Census returns (1801-1851); Census of England and Wales, 1861,
+    Vol. III, General Report (HMSO, 1863), Appendix Table of Principal Cities and Boroughs 1801-1861
+  notes: 'Consistent 1877/1911 C.B. area sum: Old Borough (40,415) + Radford (4,806) + Basford (3,599) + Sneinton
+    (1,212) + Lenton (1,240) + Bulwell (2,105) = 53,377 (excludes tiny extra-parochial Standard Hill & Brewhouse
+    Yard, ~1-2% in 1851).'
+- year: 1831
+  breakdown: consistent_1911_cb
+  value: 76104
+  value_normalised: 76104
+  type: observed
+  confidence: high
+  source: Recomputed from Nottinghamshire Parish Census returns (1801-1851); Census of England and Wales, 1861,
+    Vol. III, General Report (HMSO, 1863), Appendix Table of Principal Cities and Boroughs 1801-1861
+  notes: 'Consistent 1877/1911 C.B. area sum: Old Borough (50,680) + Radford (9,806) + Basford (6,325) + Sneinton
+    (3,605) + Lenton (3,077) + Bulwell (2,611) = 76,104 (excludes tiny extra-parochial Standard Hill & Brewhouse
+    Yard, ~1-2% in 1851).'
+- year: 1841
+  breakdown: consistent_1911_cb
+  value: 86268
+  value_normalised: 86268
+  type: observed
+  confidence: high
+  source: Recomputed from Nottinghamshire Parish Census returns (1801-1851); Census of England and Wales, 1861,
+    Vol. III, General Report (HMSO, 1863), Appendix Table of Principal Cities and Boroughs 1801-1861
+  notes: 'Consistent 1877/1911 C.B. area sum: Old Borough (53,091) + Radford (10,817) + Basford (8,688) + Sneinton
+    (7,079) + Lenton (3,436) + Bulwell (3,157) = 86,268 (excludes tiny extra-parochial Standard Hill & Brewhouse
+    Yard, ~1-2% in 1851).'
+- year: 1851
+  value: 98911
+  value_normalised: 98911
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: Nottingham C.B. (consistent 1901/1911 boundary incl. 1877 suburban extension; pre-1877 core alone was 57,407
+    in 1851).
+  breakdown: consistent_1911_cb
+- year: 1861
+  value: 122095
+  value_normalised: 122095
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1871
+  value: 138876
+  value_normalised: 138876
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1881
+  value: 186575
+  value_normalised: 186575
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1891
+  value: 213877
+  value_normalised: 213877
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1901
+  value: 239743
+  value_normalised: 239743
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1911
+  value: 259904
+  value_normalised: 259904
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1770
+  value: 17000
+  value_normalised: 17000
+  type: estimate
+  confidence: medium
+  source: J.D. Chambers, Nottinghamshire in the Eighteenth Century (1932); C.W. Chalklin (1974)
+  notes: 'Method: J.D. Chambers (1932/1966) / Chalklin (1974) interpolation between the 1739 Deering local count
+    (~10,720) and the 1779 local house-to-house enumeration (17,711 inhabitants; ~3,550 houses x ~5.0 persons/house).
+    Range ~15k-18k c. 1770.'
+  breakdown: old_borough_1861
+- year: 1801
+  breakdown: old_borough_1861
+  value: 28861
+  value_normalised: 28861
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Old enclosed Borough of Nottingham (St Mary, St Peter, St Nicholas) on uniform 1801-1861 limits prior to
+    1877 suburban annexation.
+- year: 1811
+  breakdown: old_borough_1861
+  value: 34030
+  value_normalised: 34030
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Old enclosed Borough of Nottingham (St Mary, St Peter, St Nicholas) on uniform 1801-1861 limits prior to
+    1877 suburban annexation.
+- year: 1821
+  breakdown: old_borough_1861
+  value: 40190
+  value_normalised: 40190
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Old enclosed Borough of Nottingham (St Mary, St Peter, St Nicholas) on uniform 1801-1861 limits prior to
+    1877 suburban annexation.
+- year: 1831
+  breakdown: old_borough_1861
+  value: 50220
+  value_normalised: 50220
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Old enclosed Borough of Nottingham (St Mary, St Peter, St Nicholas) on uniform 1801-1861 limits prior to
+    1877 suburban annexation.
+- year: 1841
+  breakdown: old_borough_1861
+  value: 52104
+  value_normalised: 52104
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Old enclosed Borough of Nottingham (St Mary, St Peter, St Nicholas) on uniform 1801-1861 limits prior to
+    1877 suburban annexation.
+- year: 1851
+  breakdown: old_borough_1861
+  value: 57407
+  value_normalised: 57407
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Old enclosed Borough of Nottingham (St Mary, St Peter, St Nicholas) on uniform 1801-1861 limits prior to
+    1877 suburban annexation.
+- year: 1861
+  breakdown: old_borough_1861
+  value: 74693
+  value_normalised: 74693
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Old enclosed Borough of Nottingham (St Mary, St Peter, St Nicholas) on uniform 1801-1861 limits prior to
+    1877 suburban annexation.
+- year: 1801
+  value: 28861
+  value_normalised: 28861
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
+  notes: Nottingham Town (pre-1877 historic borough boundary).
+  breakdown: as_enumerated
+- year: 1811
+  value: 34253
+  value_normalised: 34253
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
+  notes: Nottingham Town.
+  breakdown: as_enumerated
+- year: 1821
+  value: 40415
+  value_normalised: 40415
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
+  notes: Nottingham Town.
+  breakdown: as_enumerated
+- year: 1831
+  value: 50680
+  value_normalised: 50680
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
+  notes: Nottingham Town.
+  breakdown: as_enumerated
+- year: 1841
+  value: 53091
+  value_normalised: 53091
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
+  notes: Nottingham Municipal Borough (constrained pre-1845 enclosure; expanded boundary was ~98,911 by 1851).
+  breakdown: as_enumerated
+- year: 1851
+  value: 98911
+  value_normalised: 98911
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: 'BOUNDARY CHANGE (1841->1851): series shifts from Old enclosed Borough (53,091 in 1841; 57,407 in 1851)
+    to 1877/1911 extended County Borough incl. Radford, Basford, Sneinton, Lenton, Bulwell (98,911 in 1851); use
+    consistent_1911_cb for growth rates. Nottingham C.B. (consistent 1901/1911 boundary incl. 1877 suburban extension;
+    pre-1877 core alone was 57,407 in 1851).'
+  breakdown: as_enumerated
+- year: 1861
+  value: 122095
+  value_normalised: 122095
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1871
+  value: 138876
+  value_normalised: 138876
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1881
+  value: 186575
+  value_normalised: 186575
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1891
+  value: 213877
+  value_normalised: 213877
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1901
+  value: 239743
+  value_normalised: 239743
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1911
+  value: 259904
+  value_normalised: 259904
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Nottingham C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+breakdown:
+- consistent_1911_cb
+- old_borough_1861
+- as_enumerated

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Lockstep multiplayer: host-embedded relay over TCP. Exchanges SimCommands only, never state (ADR-009).
+       Not part of the deterministic core: may use threads, sockets and the wall clock. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>IRGuild.Net</RootNamespace>
+    <AssemblyName>IRGuild.Net</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IRGuild.Sim\IRGuild.Sim.csproj" />
+  </ItemGroup>
+</Project>

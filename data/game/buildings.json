@@ -39,19 +39,6 @@
     ]
   },
   {
-    "id": "import_house",
-    "name": "Cotton import house",
-    "recipe": "import_raw_cotton",
-    "buildCostFarthings": 768000,
-    "wagesPerMonthFarthings": 7680,
-    "batchesPerMonth": 8,
-    "calibration": "placeholder-phase0",
-    "requiresResource": "raw_cotton",
-    "plotKinds": [
-      "wharf"
-    ]
-  },
-  {
     "id": "blast_furnace",
     "name": "Coke blast furnace",
     "recipe": "smelt_pig_iron",

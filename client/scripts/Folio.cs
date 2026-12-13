@@ -92,6 +92,7 @@ public static class Folio
 
     private static Control Chip(Verdict v, string? text)
     {
+        if (v == Verdict.Neutral && text == null) return new Control();
         var (label, color, mark) = v switch
         {
             Verdict.Profitable => ("PROFITABLE", Palette.Verdigris, "●"),

@@ -1,0 +1,370 @@
+id: city_population_newcastle
+title: Population of Newcastle upon Tyne (c. 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Newcastle upon Tyne, Northumberland, England
+notes: Newcastle upon Tyne population 1770-1911 (excl. Gateshead in consistent breakdowns). Use consistent_1911_cb
+  (1801-1911) or consistent_1901_cb (exact observed 1801-1901) for break-free growth paths. as_enumerated retains
+  original series with explicit 1841/1851/1861 boundary-change notes.
+observations:
+- year: 1801
+  breakdown: consistent_1911_cb
+  value: 35704
+  value_normalised: 35704
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction (excl. Gateshead; incl. 1904 annexations Benwell, Fenham, Walker):
+    uniform 1835-1901 Borough (33,048) scaled by 1861 overlap ratio (117,876 / 109,108 = 1.08036).'
+- year: 1811
+  breakdown: consistent_1911_cb
+  value: 35191
+  value_normalised: 35191
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction (excl. Gateshead; incl. 1904 annexations Benwell, Fenham, Walker):
+    uniform 1835-1901 Borough (32,573) scaled by 1861 overlap ratio (117,876 / 109,108 = 1.08036).'
+- year: 1821
+  breakdown: consistent_1911_cb
+  value: 45149
+  value_normalised: 45149
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction (excl. Gateshead; incl. 1904 annexations Benwell, Fenham, Walker):
+    uniform 1835-1901 Borough (41,791) scaled by 1861 overlap ratio (117,876 / 109,108 = 1.08036).'
+- year: 1831
+  breakdown: consistent_1911_cb
+  value: 57921
+  value_normalised: 57921
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction (excl. Gateshead; incl. 1904 annexations Benwell, Fenham, Walker):
+    uniform 1835-1901 Borough (53,613) scaled by 1861 overlap ratio (117,876 / 109,108 = 1.08036).'
+- year: 1841
+  breakdown: consistent_1911_cb
+  value: 75989
+  value_normalised: 75989
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction (excl. Gateshead; incl. 1904 annexations Benwell, Fenham, Walker):
+    uniform 1835-1901 Borough (70,337) scaled by 1861 overlap ratio (117,876 / 109,108 = 1.08036).'
+- year: 1851
+  breakdown: consistent_1911_cb
+  value: 94838
+  value_normalised: 94838
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction (excl. Gateshead; incl. 1904 annexations Benwell, Fenham, Walker):
+    uniform 1835-1901 Borough (87,784) scaled by 1861 overlap ratio (117,876 / 109,108 = 1.08036).'
+- year: 1861
+  value: 117876
+  value_normalised: 117876
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1871
+  value: 140109
+  value_normalised: 140109
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1881
+  value: 159808
+  value_normalised: 159808
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1891
+  value: 208194
+  value_normalised: 208194
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1901
+  value: 247023
+  value_normalised: 247023
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1911
+  value: 266603
+  value_normalised: 266603
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1801
+  breakdown: consistent_1901_cb
+  value: 33048
+  value_normalised: 33048
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1811
+  breakdown: consistent_1901_cb
+  value: 32573
+  value_normalised: 32573
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1821
+  breakdown: consistent_1901_cb
+  value: 41791
+  value_normalised: 41791
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1831
+  breakdown: consistent_1901_cb
+  value: 53613
+  value_normalised: 53613
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1841
+  breakdown: consistent_1901_cb
+  value: 70337
+  value_normalised: 70337
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1851
+  breakdown: consistent_1901_cb
+  value: 87784
+  value_normalised: 87784
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1861
+  breakdown: consistent_1901_cb
+  value: 109108
+  value_normalised: 109108
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1871
+  breakdown: consistent_1901_cb
+  value: 128443
+  value_normalised: 128443
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1881
+  breakdown: consistent_1901_cb
+  value: 145359
+  value_normalised: 145359
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1891
+  breakdown: consistent_1901_cb
+  value: 186300
+  value_normalised: 186300
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1901
+  breakdown: consistent_1901_cb
+  value: 215328
+  value_normalised: 215328
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: Uniform 1835-1901 Municipal/County Borough limits (St Nicholas, All Saints, St John, St Andrew, Elswick,
+    Westgate, Byker, Heaton, Jesmond; excl. Gateshead) throughout 1801-1901.
+- year: 1770
+  value: 29000
+  value_normalised: 29000
+  type: estimate
+  confidence: medium
+  source: C.W. Chalklin (1974); E.A. Wrigley (1985)
+  notes: 'Method: Chalklin (1974) / Wrigley (1985) reconstruction for Newcastle + Gateshead from 1770s hearth/window-tax
+    house returns and parish-register baptisms (~5,500-6,000 houses x ~5.0 persons/house -> ~28k-30k c. 1770).'
+  breakdown: as_enumerated
+- year: 1801
+  value: 36963
+  value_normalised: 36963
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
+  notes: Newcastle upon Tyne with Gateshead (Newcastle alone ~28,366).
+  breakdown: as_enumerated
+- year: 1811
+  value: 36369
+  value_normalised: 36369
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
+  notes: Newcastle upon Tyne with Gateshead (wartime seamen/garrison exclusion).
+  breakdown: as_enumerated
+- year: 1821
+  value: 46948
+  value_normalised: 46948
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
+  notes: Newcastle upon Tyne with Gateshead.
+  breakdown: as_enumerated
+- year: 1831
+  value: 57937
+  value_normalised: 57937
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
+  notes: Newcastle upon Tyne with Gateshead (Newcastle alone ~42,760).
+  breakdown: as_enumerated
+- year: 1841
+  value: 49860
+  value_normalised: 49860
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
+  notes: 'BOUNDARY CHANGE (1831->1841): drops Gateshead (19,505 in 1841) and counts old core only (49,860 vs 70,337
+    for full 1835 Municipal Borough); use consistent_1911_cb or consistent_1901_cb for growth rates. Newcastle upon
+    Tyne Municipal Borough (excludes Gateshead, 19,505 in 1841).'
+  breakdown: as_enumerated
+- year: 1851
+  value: 87784
+  value_normalised: 87784
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: 'BOUNDARY CHANGE (1841->1851): jumps to full 1835-1901 Borough (87,784); use consistent_1911_cb or consistent_1901_cb.
+    Newcastle upon Tyne C.B. (consistent 1901 boundary; excludes Gateshead).'
+  breakdown: as_enumerated
+- year: 1861
+  value: 117876
+  value_normalised: 117876
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: 'BOUNDARY CHANGE (1851->1861): shifts from 1901 C.B. boundary (109,108 in 1861) to 1911 C.B. boundary incl.
+    1904 Benwell/Fenham/Walker annexations (117,876 in 1861). Newcastle upon Tyne C.B. (consistent 1911 Census boundary).'
+  breakdown: as_enumerated
+- year: 1871
+  value: 140109
+  value_normalised: 140109
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1881
+  value: 159808
+  value_normalised: 159808
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1891
+  value: 208194
+  value_normalised: 208194
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1901
+  value: 247023
+  value_normalised: 247023
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1911
+  value: 266603
+  value_normalised: 266603
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Newcastle upon Tyne C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+breakdown:
+- consistent_1911_cb
+- consistent_1901_cb
+- as_enumerated

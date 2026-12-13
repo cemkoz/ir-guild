@@ -30,7 +30,8 @@
                 "canal",
                 "coastal_sea",
                 "rail",
-                "ocean"
+                "ocean",
+                "ocean_steam"
               ]
             },
             "miles": {
@@ -48,6 +49,16 @@
             },
             "notes": {
               "type": "string"
+            },
+            "privateTrade": {
+              "type": "boolean",
+              "description": "False while a chartered monopoly shuts private firms out."
+            },
+            "lossRate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Chance a cargo is lost on the passage."
             }
           },
           "required": [

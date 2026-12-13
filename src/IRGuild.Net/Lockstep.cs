@@ -1,0 +1,336 @@
+using System.Collections.Concurrent;
+using System.Net;
+using System.Net.Sockets;
+using IRGuild.Sim;
+using IRGuild.Sim.Commands;
+using IRGuild.Sim.Data;
+
+namespace IRGuild.Net;
+
+/// <summary>
+/// One player's end of a lockstep match (ADR-009). The host serialises a single ordered stream of operations,
+/// "exec command" and "step one tick", and every peer (host included) applies that stream to its own Simulation.
+/// Because the sim is a pure function of (data, seed, commands), all copies stay bit-identical; guests send
+/// their state hash at each month start and the host compares. Call <see cref="Poll"/> from one thread (the game loop).
+/// </summary>
+public abstract class LockstepPeer : IDisposable
+{
+    protected readonly GameData Data;
+    public Simulation? Sim { get; protected set; }
+    public string MyName { get; }
+    public int MySeat { get; protected set; }
+    public string? MyFirm => Seats.FirstOrDefault(s => s.Seat == MySeat)?.FirmId;
+    public IReadOnlyList<LobbySeat> Seats { get; protected set; } = Array.Empty<LobbySeat>();
+    public abstract bool IsHost { get; }
+    public bool Started => Sim != null;
+    /// <summary>The host's chosen speed index (0 = paused). Guests display it; only the host acts on it.</summary>
+    public int Speed { get; protected set; }
+    /// <summary>Set once a copy disagrees with the host. The game should stop trusting the match.</summary>
+    public string? Desync { get; protected set; }
+    public bool Disconnected { get; protected set; }
+    public string? StartOption { get; protected set; }
+    public ulong Seed { get; protected set; }
+
+    /// <summary>Raised after every sim tick this peer applies (for month-start bookkeeping in the client).</summary>
+    public event Action? Stepped;
+    /// <summary>Human-readable notices: joins, leaves, desyncs, chat.</summary>
+    public event Action<string>? Notice;
+    public event Action? LobbyChanged;
+    public event Action? MatchStarted;
+
+    protected LockstepPeer(GameData data, string name) { Data = data; MyName = name; }
+
+    /// <summary>Send this player's order. It takes effect when the host stamps it (a round trip for guests).</summary>
+    public abstract void Submit(SimCommand cmd);
+
+    /// <summary>Process network input. Returns the number of sim ticks applied. maxSteps bounds catch-up per frame.</summary>
+    public abstract int Poll(int maxSteps = 500);
+
+    protected void RaiseStepped() => Stepped?.Invoke();
+    protected void RaiseNotice(string s) => Notice?.Invoke(s);
+    protected void RaiseLobby() => LobbyChanged?.Invoke();
+    protected void RaiseStarted() => MatchStarted?.Invoke();
+
+    /// <summary>Every seat is an external firm named after its player; no seat is the single-player "player" firm.</summary>
+    public static Simulation CreateSimulation(GameData data, ulong seed, string start, IReadOnlyList<LobbySeat> seats) =>
+        new(data, seed, start, withPlayer: false, externalFirms: seats.OrderBy(s => s.Seat).Select(s => s.FirmId).ToList());
+
+    /// <summary>A firm id from a player name: printable, unique among seats, not a reserved or AI firm id.</summary>
+    public static string FirmIdFor(GameData data, string name, IEnumerable<string> taken)
+    {
+        var clean = new string((name ?? "").Trim().Where(ch => char.IsLetterOrDigit(ch) || ch == ' ' || ch == '-' || ch == '_').ToArray());
+        if (clean.Length > 24) clean = clean[..24];
+        if (clean.Length == 0) clean = "Player";
+        var used = new HashSet<string>(taken, StringComparer.OrdinalIgnoreCase) { Simulation.PlayerFirmId };
+        foreach (var ai in data.Scenario.AiFirms) { used.Add(ai.Id); used.Add(ai.Name); }
+        string id = clean;
+        for (int n = 2; used.Contains(id); n++) id = clean + " " + n;
+        return id;
+    }
+
+    public abstract void Dispose();
+}
+
+/// <summary>The hosting player: runs the relay (a TCP listener), owns the clock and stamps every command.</summary>
+public sealed class LockstepHost : LockstepPeer
+{
+    public const int MaxSeats = 4;
+    private readonly TcpListener _listener;
+    private readonly ConcurrentQueue<Connection> _incoming = new();
+    private readonly List<(Connection conn, LobbySeat seat)> _guests = new();
+    private readonly Dictionary<long, string> _hashes = new();
+    private readonly List<SimCommand> _local = new();
+    private volatile bool _stopping;
+
+    public override bool IsHost => true;
+    public int Port { get; }
+
+    public LockstepHost(GameData data, string name, int port = Wire.DefaultPort) : base(data, name)
+    {
+        _listener = new TcpListener(IPAddress.Any, port);
+        _listener.Start();
+        Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
+        Seats = new[] { new LobbySeat(0, name, FirmIdFor(data, name, Array.Empty<string>())) };
+        MySeat = 0;
+        var t = new Thread(() =>
+        {
+            while (!_stopping)
+            {
+                try { _incoming.Enqueue(new Connection(_listener.AcceptTcpClient())); }
+                catch (SocketException) { if (_stopping) break; }
+                catch (ObjectDisposedException) { break; }
+                catch (InvalidOperationException) { break; }
+            }
+        }) { IsBackground = true, Name = "irguild-net-accept" };
+        t.Start();
+    }
+
+    /// <summary>Close the lobby and start the match for everyone seated.</summary>
+    public void StartMatch(ulong seed, string start)
+    {
+        if (Started) return;
+        Seed = seed;
+        StartOption = start;
+        Sim = CreateSimulation(Data, seed, start, Seats);
+        _hashes[Sim.Tick] = Sim.StateHash();
+        Broadcast(new NetMessage { T = "start", Seed = seed, Start = start, Seats = Seats.ToArray() });
+        RaiseStarted();
+    }
+
+    public override void Submit(SimCommand cmd)
+    {
+        if (Sim is null) return;
+        _local.Add(cmd);
+    }
+
+    public void SetSpeed(int speed)
+    {
+        Speed = speed;
+        Broadcast(new NetMessage { T = "speed", Speed = speed });
+    }
+
+    public void Chat(string text) { Broadcast(new NetMessage { T = "chat", Name = MyName, Text = text }); RaiseNotice($"{MyName}: {text}"); }
+
+    /// <summary>Advance the shared world one tick: tell everyone, then step locally.</summary>
+    public void StepOnce()
+    {
+        if (Sim is null) return;
+        Poll(0); // stamp any queued orders first, so they apply on this tick everywhere
+        Broadcast(new NetMessage { T = "step", Tick = Sim.Tick });
+        Sim.Step();
+        if (Sim.Tick % Simulation.TicksPerMonth == 0)
+        {
+            _hashes[Sim.Tick] = Sim.StateHash();
+            _hashes.Remove(Sim.Tick - 24 * Simulation.TicksPerMonth);
+        }
+        RaiseStepped();
+    }
+
+    public override int Poll(int maxSteps = 500)
+    {
+        while (_incoming.TryDequeue(out var c)) _guests.Add((c, new LobbySeat(-1, "", "")));
+        for (int i = 0; i < _guests.Count; i++)
+        {
+            var (conn, seat) = _guests[i];
+            while (conn.Inbox.TryDequeue(out var m)) seat = Handle(conn, seat, m);
+            _guests[i] = (conn, seat);
+        }
+        foreach (var cmd in _local) Exec(cmd);
+        _local.Clear();
+        // Drop the departed.
+        for (int i = _guests.Count - 1; i >= 0; i--)
+        {
+            var (conn, seat) = _guests[i];
+            if (!conn.Closed) continue;
+            _guests.RemoveAt(i);
+            conn.Dispose();
+            if (seat.Seat < 0) continue;
+            if (!Started) { Seats = Seats.Where(s => s.Seat != seat.Seat).ToArray(); BroadcastLobby(); }
+            RaiseNotice($"{seat.Name} left the game" + (Started ? "; their house stands idle." : "."));
+            Broadcast(new NetMessage { T = "notice", Text = $"{seat.Name} left the game." });
+        }
+        return 0;
+    }
+
+    private LobbySeat Handle(Connection conn, LobbySeat seat, NetMessage m)
+    {
+        switch (m.T)
+        {
+            case "hello":
+                if (seat.Seat >= 0) break;
+                string? why = m.Protocol != Wire.ProtocolVersion ? "Different game version: everyone needs the same build."
+                    : Started ? "The game has already started."
+                    : Seats.Count >= MaxSeats ? $"The game is full ({MaxSeats} players)." : null;
+                if (why != null) { conn.Send(new NetMessage { T = "reject", Text = why }); conn.Dispose(); break; }
+                int next = Enumerable.Range(1, MaxSeats).First(n => Seats.All(s => s.Seat != n));
+                seat = new LobbySeat(next, string.IsNullOrWhiteSpace(m.Name) ? $"Player {next + 1}" : m.Name!.Trim(),
+                    FirmIdFor(Data, m.Name ?? "", Seats.Select(s => s.FirmId)));
+                Seats = Seats.Append(seat).OrderBy(s => s.Seat).ToArray();
+                conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat });
+                BroadcastLobby();
+                RaiseNotice($"{seat.Name} joined from {conn.Remote}.");
+                break;
+            case "cmd":
+                if (seat.Seat < 0 || m.Cmd is null || Sim is null) break;
+                if (Wire.FirmOf(m.Cmd) != seat.FirmId) break; // a seat may only order its own firm
+                Exec(m.Cmd);
+                break;
+            case "hash":
+                if (seat.Seat < 0 || m.Hash is null) break;
+                if (_hashes.TryGetValue(m.Tick, out var mine) && mine != m.Hash && Desync is null)
+                {
+                    Desync = $"{seat.Name}'s game disagrees with the host's at day {m.Tick}. The match is out of sync.";
+                    Broadcast(new NetMessage { T = "desync", Tick = m.Tick, Text = Desync });
+                    RaiseNotice(Desync);
+                }
+                break;
+            case "chat":
+                if (seat.Seat < 0 || string.IsNullOrWhiteSpace(m.Text)) break;
+                Broadcast(new NetMessage { T = "chat", Name = seat.Name, Text = m.Text });
+                RaiseNotice($"{seat.Name}: {m.Text}");
+                break;
+        }
+        return seat;
+    }
+
+    private void Exec(SimCommand cmd)
+    {
+        var stamped = cmd with { Tick = Sim!.Tick };
+        try { Sim.Execute(stamped); }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or GameDataException)
+        { RaiseNotice("Order refused: " + e.Message); return; }
+        Broadcast(new NetMessage { T = "exec", Cmd = stamped });
+    }
+
+    private void BroadcastLobby()
+    {
+        Broadcast(new NetMessage { T = "lobby", Seats = Seats.ToArray() });
+        RaiseLobby();
+    }
+
+    private void Broadcast(NetMessage m)
+    {
+        foreach (var (conn, seat) in _guests) if (seat.Seat >= 0) conn.Send(m);
+    }
+
+    public override void Dispose()
+    {
+        _stopping = true;
+        try { _listener.Stop(); } catch (SocketException) { }
+        foreach (var (c, _) in _guests) c.Dispose();
+    }
+}
+
+/// <summary>A joining player: follows the host's stream and reports its state hash monthly.</summary>
+public sealed class LockstepGuest : LockstepPeer
+{
+    private readonly Connection _conn;
+    public override bool IsHost => false;
+    public string? RejectReason { get; private set; }
+
+    private LockstepGuest(GameData data, string name, Connection conn) : base(data, name)
+    {
+        _conn = conn;
+        MySeat = -1;
+        _conn.Send(new NetMessage { T = "hello", Protocol = Wire.ProtocolVersion, Name = name });
+    }
+
+    /// <summary>Connect to a host ("1.2.3.4", "1.2.3.4:7777" or a host name). Throws on failure.</summary>
+    public static LockstepGuest Connect(GameData data, string address, string name, int timeoutMs = 5000)
+    {
+        string host = address.Trim();
+        int port = Wire.DefaultPort;
+        int colon = host.LastIndexOf(':');
+        if (colon > 0 && host.IndexOf(':') == colon && int.TryParse(host[(colon + 1)..], out var p)) { port = p; host = host[..colon]; }
+        var client = new TcpClient();
+        var task = client.ConnectAsync(host, port);
+        if (!task.Wait(timeoutMs) || !client.Connected)
+        {
+            client.Dispose();
+            throw new IOException($"Could not reach {host}:{port}.");
+        }
+        return new LockstepGuest(data, name, new Connection(client));
+    }
+
+    public override void Submit(SimCommand cmd) => _conn.Send(new NetMessage { T = "cmd", Cmd = cmd });
+
+    public void Chat(string text) => _conn.Send(new NetMessage { T = "chat", Text = text });
+
+    public override int Poll(int maxSteps = 500)
+    {
+        int steps = 0;
+        while (steps < maxSteps && _conn.Inbox.TryPeek(out var m))
+        {
+            _conn.Inbox.TryDequeue(out _);
+            switch (m.T)
+            {
+                case "welcome": MySeat = m.Seat; break;
+                case "reject": RejectReason = m.Text; Disconnected = true; RaiseNotice("Refused: " + m.Text); break;
+                case "lobby": Seats = m.Seats ?? Array.Empty<LobbySeat>(); RaiseLobby(); break;
+                case "start":
+                    Seats = m.Seats ?? Seats;
+                    Seed = m.Seed;
+                    StartOption = m.Start;
+                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats);
+                    SendHash();
+                    RaiseStarted();
+                    break;
+                case "exec":
+                    if (Sim != null && m.Cmd != null) Sim.Execute(m.Cmd);
+                    break;
+                case "step":
+                    if (Sim is null) break;
+                    if (m.Tick != Sim.Tick) { FlagDesync($"Lost step: host at day {m.Tick}, this game at day {Sim.Tick}."); break; }
+                    Sim.Step();
+                    steps++;
+                    if (Sim.Tick % Simulation.TicksPerMonth == 0) SendHash();
+                    RaiseStepped();
+                    break;
+                case "speed": Speed = m.Speed; break;
+                case "desync": FlagDesync(m.Text ?? "Out of sync."); break;
+                case "notice": RaiseNotice(m.Text ?? ""); break;
+                case "chat": RaiseNotice($"{m.Name}: {m.Text}"); break;
+            }
+        }
+        if (_conn.Closed && _conn.Inbox.IsEmpty && !Disconnected)
+        {
+            Disconnected = true;
+            RaiseNotice("Lost the connection to the host.");
+        }
+        return steps;
+    }
+
+    /// <summary>Ticks received from the host but not yet applied (lag indicator).</summary>
+    public int Backlog => _conn.Inbox.Count;
+
+    private void SendHash() => _conn.Send(new NetMessage { T = "hash", Tick = Sim!.Tick, Hash = Sim.StateHash() });
+
+    private void FlagDesync(string why)
+    {
+        if (Desync != null) return;
+        Desync = why;
+        RaiseNotice(why);
+    }
+
+    public override void Dispose() => _conn.Dispose();
+}

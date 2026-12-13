@@ -58,20 +58,6 @@
     "calibration": "placeholder-phase0"
   },
   {
-    "id": "import_raw_cotton",
-    "name": "Atlantic cotton import",
-    "inputs": [],
-    "outputs": [
-      {
-        "good": "raw_cotton",
-        "quantity": 500
-      }
-    ],
-    "conversionCostFarthings": 16000,
-    "calibration": "placeholder-phase0",
-    "notes": "Conversion cost stands in for the overseas purchase price plus freight. Phase 5 replaces this with origin markets (US South, West Indies, Brazil, India, Egypt)."
-  },
-  {
     "id": "mine_coal",
     "name": "Coal getting",
     "inputs": [],

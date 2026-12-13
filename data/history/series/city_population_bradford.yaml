@@ -1,0 +1,322 @@
+id: city_population_bradford
+title: Population of Bradford (c. 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Bradford, West Riding of Yorkshire, England
+notes: Bradford population 1770-1911. Use consistent_1911_cb for continuous 1801-1911 growth paths without boundary
+  breaks (1851-1911 observed 1911 C.B.; 1801-1841 reconstructed from Bradford Ancient Parish scaled at 1851 overlap).
+  borough_1847_1861 gives exact uniform 4-township borough (1801-1861). as_enumerated retains original township-to-C.B.
+  figures.
+observations:
+- year: 1801
+  breakdown: consistent_1911_cb
+  value: 27794
+  value_normalised: 27794
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Bradford Ancient Parish Census returns (1801-1851) anchored to Census of England and
+    Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries);
+    1901 Census Summary Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction: Bradford Ancient Parish (29,704) scaled by 1851 overlap ratio (139,929
+    / 149,543 = 0.93571) to align pre-1851 boundary with 1911 C.B. (incl. 1882 & 1899 outer townships).'
+- year: 1811
+  breakdown: consistent_1911_cb
+  value: 34189
+  value_normalised: 34189
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Bradford Ancient Parish Census returns (1801-1851) anchored to Census of England and
+    Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries);
+    1901 Census Summary Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction: Bradford Ancient Parish (36,538) scaled by 1851 overlap ratio (139,929
+    / 149,543 = 0.93571) to align pre-1851 boundary with 1911 C.B. (incl. 1882 & 1899 outer townships).'
+- year: 1821
+  breakdown: consistent_1911_cb
+  value: 49550
+  value_normalised: 49550
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Bradford Ancient Parish Census returns (1801-1851) anchored to Census of England and
+    Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries);
+    1901 Census Summary Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction: Bradford Ancient Parish (52,954) scaled by 1851 overlap ratio (139,929
+    / 149,543 = 0.93571) to align pre-1851 boundary with 1911 C.B. (incl. 1882 & 1899 outer townships).'
+- year: 1831
+  breakdown: consistent_1911_cb
+  value: 72027
+  value_normalised: 72027
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Bradford Ancient Parish Census returns (1801-1851) anchored to Census of England and
+    Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries);
+    1901 Census Summary Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction: Bradford Ancient Parish (76,976) scaled by 1851 overlap ratio (139,929
+    / 149,543 = 0.93571) to align pre-1851 boundary with 1911 C.B. (incl. 1882 & 1899 outer townships).'
+- year: 1841
+  breakdown: consistent_1911_cb
+  value: 98490
+  value_normalised: 98490
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Bradford Ancient Parish Census returns (1801-1851) anchored to Census of England and
+    Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries);
+    1901 Census Summary Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction: Bradford Ancient Parish (105,257) scaled by 1851 overlap ratio (139,929
+    / 149,543 = 0.93571) to align pre-1851 boundary with 1911 C.B. (incl. 1882 & 1899 outer townships).'
+- year: 1851
+  value: 139929
+  value_normalised: 139929
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: Bradford C.B. (consistent 1901/1911 boundary including 1882 & 1899 annexations).
+  breakdown: consistent_1911_cb
+- year: 1861
+  value: 145325
+  value_normalised: 145325
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1871
+  value: 194503
+  value_normalised: 194503
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1881
+  value: 240373
+  value_normalised: 240373
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1891
+  value: 265728
+  value_normalised: 265728
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1901
+  value: 279767
+  value_normalised: 279767
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1911
+  value: 288458
+  value_normalised: 288458
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1801
+  breakdown: borough_1847_1861
+  value: 13264
+  value_normalised: 13264
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1847 Municipal / 1832 Parliamentary Borough limits (4 core townships: Bradford, Bowling, Horton,
+    Manningham) throughout 1801-1861.'
+- year: 1811
+  breakdown: borough_1847_1861
+  value: 16012
+  value_normalised: 16012
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1847 Municipal / 1832 Parliamentary Borough limits (4 core townships: Bradford, Bowling, Horton,
+    Manningham) throughout 1801-1861.'
+- year: 1821
+  breakdown: borough_1847_1861
+  value: 26307
+  value_normalised: 26307
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1847 Municipal / 1832 Parliamentary Borough limits (4 core townships: Bradford, Bowling, Horton,
+    Manningham) throughout 1801-1861.'
+- year: 1831
+  breakdown: borough_1847_1861
+  value: 43527
+  value_normalised: 43527
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1847 Municipal / 1832 Parliamentary Borough limits (4 core townships: Bradford, Bowling, Horton,
+    Manningham) throughout 1801-1861.'
+- year: 1841
+  breakdown: borough_1847_1861
+  value: 66718
+  value_normalised: 66718
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1847 Municipal / 1832 Parliamentary Borough limits (4 core townships: Bradford, Bowling, Horton,
+    Manningham) throughout 1801-1861.'
+- year: 1851
+  breakdown: borough_1847_1861
+  value: 103778
+  value_normalised: 103778
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1847 Municipal / 1832 Parliamentary Borough limits (4 core townships: Bradford, Bowling, Horton,
+    Manningham) throughout 1801-1861.'
+- year: 1861
+  breakdown: borough_1847_1861
+  value: 106218
+  value_normalised: 106218
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1847 Municipal / 1832 Parliamentary Borough limits (4 core townships: Bradford, Bowling, Horton,
+    Manningham) throughout 1801-1861.'
+- year: 1770
+  value: 4500
+  value_normalised: 4500
+  type: estimate
+  confidence: low
+  source: John James, History of Bradford (1841); C.W. Chalklin (1974)
+  notes: 'Method: Back-projection from 1801 Census Bradford Township (6,393) using local parish-baptism trends and
+    John James (1841) / Chalklin (1974) house-count estimates (~850-1,000 houses x ~4.8-5.0 persons/house -> ~4,000-5,000
+    c. 1770 before worsted steam-mill boom).'
+  breakdown: as_enumerated
+- year: 1801
+  value: 6393
+  value_normalised: 6393
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Bradford Township)
+  notes: Bradford Township alone (wider Bradford parish ~29,704).
+  breakdown: as_enumerated
+- year: 1811
+  value: 7767
+  value_normalised: 7767
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Bradford Township)
+  notes: Bradford Township alone.
+  breakdown: as_enumerated
+- year: 1821
+  value: 13064
+  value_normalised: 13064
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Bradford Township)
+  notes: Bradford Township alone.
+  breakdown: as_enumerated
+- year: 1831
+  value: 23223
+  value_normalised: 23223
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Bradford Township)
+  notes: Bradford Township alone (parish ~76,976).
+  breakdown: as_enumerated
+- year: 1841
+  value: 34560
+  value_normalised: 34560
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
+  notes: Bradford Township alone (1847 Municipal Borough area was ~66,718 in 1841).
+  breakdown: as_enumerated
+- year: 1851
+  value: 139929
+  value_normalised: 139929
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: 'BOUNDARY CHANGE (1841->1851): series shifts from Bradford Township alone (34,560 in 1841) to 1911 County
+    Borough footprint (139,929 in 1851, incl. Bowling, Horton, Manningham, and 1882/1899 annexed townships); use
+    consistent_1911_cb for growth rates. Bradford C.B. (consistent 1901/1911 boundary including 1882 & 1899 annexations).'
+  breakdown: as_enumerated
+- year: 1861
+  value: 145325
+  value_normalised: 145325
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1871
+  value: 194503
+  value_normalised: 194503
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1881
+  value: 240373
+  value_normalised: 240373
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1891
+  value: 265728
+  value_normalised: 265728
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1901
+  value: 279767
+  value_normalised: 279767
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1911
+  value: 288458
+  value_normalised: 288458
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Bradford C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+breakdown:
+- consistent_1911_cb
+- borough_1847_1861
+- as_enumerated

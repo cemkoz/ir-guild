@@ -285,11 +285,11 @@ public partial class CityView : Control
         }
         var firm = _game.Snap.Firms.First(f => f.Id == b.Firm);
         string name = _game.Data.BuildingTypes[_game.Data.BuildingTypeIndex(b.Type)].Name;
-        string owner = firm.IsPlayer ? "Yours" : $"Owned by {firm.Name}";
+        string owner = _game.IsMe(firm) ? "Yours" : $"Owned by {firm.Name}";
         string size = b.Level > 1 ? $" (size {b.Level})" : "";
         string profit = (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + " last month";
         return $"{name}{size}\n{owner}\nRan {b.BatchesLastMonth} of {b.CapacityPerMonth} batches · {profit}" +
-               (firm.IsPlayer ? "\nClick to manage." : "");
+               (_game.IsMe(firm) ? "\nClick to manage." : "");
     }
 
     public static string KindName(string kind) => kind switch
@@ -303,6 +303,17 @@ public partial class CityView : Control
     };
 
     // ───────────── drawing ─────────────
+
+    private static readonly Dictionary<string, Texture2D?> Icons = new();
+
+    /// <summary>The building's elevation, for list icons.</summary>
+    public static Texture2D? Icon(string type)
+    {
+        if (Icons.TryGetValue(type, out var t)) return t;
+        string path = $"res://assets/buildings/{type}.svg";
+        if (!ResourceLoader.Exists(path) && SpriteFile.TryGetValue(type, out var f)) path = $"res://assets/buildings/{f}.svg";
+        return Icons[type] = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
+    }
 
     private Texture2D? Sprite(string type)
     {

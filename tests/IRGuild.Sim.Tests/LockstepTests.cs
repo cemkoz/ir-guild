@@ -1,0 +1,110 @@
+using IRGuild.Net;
+using IRGuild.Sim.Commands;
+
+namespace IRGuild.Sim.Tests;
+
+/// <summary>Lockstep over real loopback TCP: a host and guests (bots) stay bit-identical; desyncs are caught.</summary>
+public class LockstepTests
+{
+    private static void Until(Func<bool> cond, Action pump, int ms = 10000)
+    {
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        while (!cond())
+        {
+            pump();
+            if (sw.ElapsedMilliseconds > ms) throw new TimeoutException("condition not reached");
+            Thread.Sleep(2);
+        }
+    }
+
+    private static (LockstepHost host, List<LockstepGuest> guests) Match(int guests, ulong seed = 7)
+    {
+        var data = TestData.Load();
+        var host = new LockstepHost(data, "Cem", port: 0);
+        var gs = new List<LockstepGuest>();
+        for (int i = 0; i < guests; i++)
+        {
+            var g = LockstepGuest.Connect(data, "127.0.0.1:" + host.Port, "Bot" + i);
+            gs.Add(g);
+            Until(() => g.MySeat > 0 && host.Seats.Count == i + 2, () => { host.Poll(); g.Poll(); });
+        }
+        host.StartMatch(seed, data.Scenario.StartOptions[0].Id);
+        Until(() => gs.All(g => g.Started), () => { foreach (var g in gs) g.Poll(); });
+        return (host, gs);
+    }
+
+    [Fact]
+    public void Guests_follow_host_bit_identically_with_orders_from_every_seat()
+    {
+        var (host, guests) = Match(2);
+        using var _h = host;
+        Assert.Equal(new[] { "Cem", "Bot0", "Bot1" }, host.Seats.Select(s => s.FirmId).ToArray());
+        Assert.Equal("Bot1", guests[1].MyFirm);
+        var city = host.Sim!.Data.Cities[0].Id;
+        var good = host.Sim.Data.Goods[0].Id;
+
+        for (int day = 0; day < 3 * Simulation.TicksPerMonth; day++)
+        {
+            if (day % 9 == 0)
+            {
+                host.Submit(new BuyCommand(0, "Cem", city, good, 5));
+                guests[0].Submit(new BuyCommand(0, "Bot0", city, good, 3));
+                guests[1].Submit(new BuyCommand(0, "Bot1", city, good, 1));
+                guests[1].Submit(new BuyCommand(0, "Cem", city, good, 1000)); // not their firm: dropped
+                Thread.Sleep(5);
+            }
+            host.StepOnce();
+        }
+        Until(() => guests.All(g => g.Sim!.Tick == host.Sim.Tick), () => { host.Poll(); foreach (var g in guests) g.Poll(); });
+        Until(() => true, () => { }); // drain
+        host.Poll();
+        string h = host.Sim.StateHash();
+        foreach (var g in guests) Assert.Equal(h, g.Sim!.StateHash());
+        Assert.Null(host.Desync);
+        Assert.True(host.Sim.CommandLog.Count > 0);
+        Assert.DoesNotContain(host.Sim.CommandLog, c => c is BuyCommand b && b.Quantity == 1000);
+        foreach (var g in guests) g.Dispose();
+    }
+
+    [Fact]
+    public void Lockstep_matches_an_offline_replay_of_the_command_log()
+    {
+        var (host, guests) = Match(1, seed: 99);
+        using var _h = host;
+        var city = host.Sim!.Data.Cities[1].Id;
+        var good = host.Sim.Data.Goods[1].Id;
+        guests[0].Submit(new BuyCommand(0, "Bot0", city, good, 4));
+        Until(() => host.Sim.CommandLog.Count == 1, () => host.Poll());
+        for (int i = 0; i < 40; i++) host.StepOnce();
+
+        var replay = LockstepPeer.CreateSimulation(host.Sim.Data, 99, host.StartOption!, host.Seats);
+        foreach (var c in host.Sim.CommandLog) replay.Enqueue(c);
+        replay.RunTicks(40);
+        Assert.Equal(host.Sim.StateHash(), replay.StateHash());
+        guests[0].Dispose();
+    }
+
+    [Fact]
+    public void Host_flags_a_guest_whose_world_diverges()
+    {
+        var (host, guests) = Match(1);
+        using var _h = host;
+        var g = guests[0];
+        // Corrupt the guest's copy behind the protocol's back: a local-only order.
+        var city = g.Sim!.Data.Cities[0].Id;
+        g.Sim.Execute(new AdjustStockCommand(g.Sim.Tick, city, g.Sim.Data.Goods[0].Id, 12345));
+        for (int i = 0; i < Simulation.TicksPerMonth; i++) host.StepOnce();
+        Until(() => host.Desync != null && g.Desync != null, () => { g.Poll(); host.Poll(); });
+        Assert.Contains("Bot0", host.Desync);
+        g.Dispose();
+    }
+
+    [Fact]
+    public void Commands_round_trip_on_the_wire()
+    {
+        var m = new NetMessage { T = "exec", Cmd = new BuildCommand(12, "Cem", "manchester", "weaving_shed", "riverside-2") };
+        var back = Wire.Decode(Wire.Encode(m))!;
+        Assert.Equal(m.Cmd, back.Cmd);
+        Assert.Equal("Cem", Wire.FirmOf(back.Cmd!));
+    }
+}
