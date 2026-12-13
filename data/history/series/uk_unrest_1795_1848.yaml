@@ -1,0 +1,111 @@
+id: uk_unrest_1795_1848
+title: 'Popular unrest: food riots, machine breaking, Swing, Chartist petitions (units in breakdown name)'
+unit_source: mixed (see breakdown)
+unit_normalised: mixed (see breakdown)
+geography: Great Britain / United Kingdom
+breakdown:
+- chartist_petition_signatures
+- food_riots_per_year
+- luddite_machine_breaking_incidents
+- plug_plot_strikers
+- swing_riot_incidents
+observations:
+- year: 1796
+  breakdown: food_riots_per_year
+  value: 150
+  value_normalised: 150
+  type: estimate
+  confidence: low
+  source: Bohstedt, Riots and Community Politics in England and Wales (1983); Charlesworth (ed.), An Atlas of Rural
+    Protest (1983)
+  low: 100
+  high: 200
+  band_basis: judgement
+  notes: dearth 1795-96 | Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall;
+    bands are judgement.
+- year: 1801
+  breakdown: food_riots_per_year
+  value: 130
+  value_normalised: 130
+  type: estimate
+  confidence: low
+  source: Bohstedt (1983)
+  low: 80
+  high: 180
+  band_basis: judgement
+  notes: dearth 1800-01 | Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall;
+    bands are judgement.
+- year: 1812
+  breakdown: luddite_machine_breaking_incidents
+  value: 300
+  value_normalised: 300
+  type: estimate
+  confidence: low
+  source: Thomis, The Luddites (1970); Charlesworth (1983)
+  low: 200
+  high: 400
+  band_basis: judgement
+  notes: Nottinghamshire, Yorkshire, Lancashire 1811-12 | Claude Research T11 takeover (2026-12-13), after Gemini
+    usage ran out. Literature recall; bands are judgement.
+- year: 1830
+  breakdown: swing_riot_incidents
+  value: 3000
+  value_normalised: 3000
+  type: estimate
+  confidence: medium
+  source: Hobsbawm & Rudé, Captain Swing (1969) counted ~1,475; Holland's extended dataset (used by Aidt & Franck
+    2015) ~3,000
+  low: 1500
+  high: 3300
+  band_basis: range_of_estimates
+  notes: range_of_estimates | Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall; bands are judgement.
+- year: 1839
+  breakdown: chartist_petition_signatures
+  value: 1280000
+  value_normalised: 1280000
+  type: observed
+  confidence: high
+  source: Chase, Chartism (2007)
+  low: 1200000
+  high: 1300000
+  band_basis: author_range
+  notes: first National Petition | Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall; bands are judgement.
+- year: 1842
+  breakdown: chartist_petition_signatures
+  value: 3300000
+  value_normalised: 3300000
+  type: observed
+  confidence: high
+  source: Chase (2007)
+  low: 3200000
+  high: 3320000
+  band_basis: author_range
+  notes: second petition | Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall;
+    bands are judgement.
+- year: 1848
+  breakdown: chartist_petition_signatures
+  value: 1975000
+  value_normalised: 1975000
+  type: observed
+  confidence: medium
+  source: Chase (2007)
+  low: 1900000
+  high: 2000000
+  band_basis: author_range
+  notes: claimed 5.7m; Commons clerks counted ~1.98m | Claude Research T11 takeover (2026-12-13), after Gemini usage
+    ran out. Literature recall; bands are judgement.
+- year: 1842
+  breakdown: plug_plot_strikers
+  value: 500000
+  value_normalised: 500000
+  type: estimate
+  confidence: low
+  source: Jenkins, The General Strike of 1842 (1980)
+  low: 300000
+  high: 500000
+  band_basis: judgement
+  notes: Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall; bands are judgement.
+notes: T11 item 5. Calibrates grievance Γ and threat Θ (status-mechanic.md §5). Claude Research T11 takeover (2026-12-13),
+  after Gemini usage ran out. Literature recall; bands are judgement.

@@ -11,6 +11,9 @@ breakdown:
 - cotton_share_of_workers_in_firms_500_plus
 - iron_furnaces_per_works
 - manchester_median_textile_firm_employees
+- spinning_employees_per_1000_mule_spindles
+- spinning_yarn_lb_per_worker_week
+- weaving_cloth_yards_per_worker_week
 observations:
 - year: 1850
   breakdown: cotton_mean_employees_per_factory
@@ -105,5 +108,41 @@ observations:
   high: 110000
   band_basis: judgement
   notes: ' | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
+- year: 1840
+  breakdown: spinning_employees_per_1000_mule_spindles
+  value: 7.0
+  value_normalised: 7.0
+  type: estimate
+  confidence: low
+  source: 1850 factory returns (~21m spindles; spinning share of 330,924 cotton workers) via Mitchell; Ellison (1886)
+  low: 5.0
+  high: 10.0
+  band_basis: judgement
+  notes: 'incl. preparation and piecers | Claude Research T10 follow-up (2026-12-13): derived from Gemini T3a self_acting_mule
+    coefficients and 1850 factory returns; for mapping sim capacity to employees.'
+- year: 1840
+  breakdown: spinning_yarn_lb_per_worker_week
+  value: 52.0
+  value_normalised: 52.0
+  type: estimate
+  confidence: medium
+  source: data/history/technologies.yaml#self_acting_mule (1.15 labour h/lb) x 60-h week
+  low: 35.0
+  high: 70.0
+  band_basis: judgement
+  notes: 'medium counts (~30s-40s) | Claude Research T10 follow-up (2026-12-13): derived from Gemini T3a self_acting_mule
+    coefficients and 1850 factory returns; for mapping sim capacity to employees.'
+- year: 1850
+  breakdown: weaving_cloth_yards_per_worker_week
+  value: 280.0
+  value_normalised: 280.0
+  type: estimate
+  confidence: medium
+  source: data/history/technologies.yaml#lancashire_power_loom (6 h per 28-yd piece) x 60-h week
+  low: 200.0
+  high: 380.0
+  band_basis: judgement
+  notes: 'weaver tending ~4 looms | Claude Research T10 follow-up (2026-12-13): derived from Gemini T3a self_acting_mule
+    coefficients and 1850 factory returns; for mapping sim capacity to employees.'
 notes: 'T10 item 2. Units per breakdown: employees, shares, long tons, furnaces. Claude Research T10 takeover (2026-12-13),
   after Gemini usage ran out.'
