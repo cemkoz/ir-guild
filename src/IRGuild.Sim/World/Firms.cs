@@ -39,6 +39,8 @@ public sealed class Firm
     public long FamilyThisMonth { get; internal set; }
     /// <summary>Cash the firm can spend now: its balance plus the undrawn credit line.</summary>
     public long Spendable => Cash + CreditLimit;
+    /// <summary>Overseas agencies, by city (ADR-024): a firm trades at an abroad port only through its own agent there.</summary>
+    public bool[] Agencies { get; init; } = Array.Empty<bool>();
 
     internal Firm Clone() => new()
     {
@@ -47,7 +49,7 @@ public sealed class Firm
         PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
         CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
         CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth, InsuranceThisMonth = InsuranceThisMonth, FamilyThisMonth = FamilyThisMonth,
-        LastMonth = LastMonth,
+        LastMonth = LastMonth, Agencies = (bool[])Agencies.Clone(),
     };
 
     internal void CloseMonth()

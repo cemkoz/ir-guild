@@ -123,6 +123,8 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("marketFeeShare")] decimal MarketFeeShare = 0m,
     [property: JsonPropertyName("familySpanOfControl")] int FamilySpanOfControl = 0,
     [property: JsonPropertyName("managerSalaryPerMonthFarthings")] long ManagerSalaryPerMonthFarthings = 0,
+    [property: JsonPropertyName("agencyFeeFarthings")] long AgencyFeeFarthings = 0,
+    [property: JsonPropertyName("agencyUpkeepPerMonthFarthings")] long AgencyUpkeepPerMonthFarthings = 0,
     [property: JsonPropertyName("agencyLossPerSpan")] decimal AgencyLossPerSpan = 0m,
     [property: JsonPropertyName("agencyLossCap")] decimal AgencyLossCap = 0m,
     [property: JsonPropertyName("agencyLossExponent")] int AgencyLossExponent = 1,

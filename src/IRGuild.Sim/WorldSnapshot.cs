@@ -69,7 +69,8 @@ public sealed record WorldSnapshot(
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
-                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family);
+                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family,
+                Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList());
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -137,7 +138,7 @@ public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
     IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0, int Establishments = 0, int SpanOfControl = 0, int AgencyLossPermille = 0,
-    long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0);
+    long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0, IReadOnlyList<string>? Agencies = null);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
     string Plot, bool Managed = false, string Method = "", long ProfitToDate = 0, IReadOnlyList<long>? RecentProfits = null,

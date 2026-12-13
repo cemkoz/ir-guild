@@ -160,7 +160,7 @@ public sealed class Simulation
         var f = new Firm
         {
             Index = State.Firms.Count, Id = id, Name = name, IsPlayer = isPlayer, IsAi = isAi, HomeCity = home,
-            Inventory = new long[State.CityCount * State.GoodCount],
+            Inventory = new long[State.CityCount * State.GoodCount], Agencies = new bool[State.CityCount],
         };
         f.Cash = cash;
         State.Firms.Add(f);
