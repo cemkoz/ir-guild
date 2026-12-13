@@ -73,6 +73,7 @@ public partial class CityView : Control
         b.AddThemeFontSizeOverride("font_size", Ui.Scale(16));
         b.AddThemeColorOverride("font_color", UiTheme.Ink);
         b.AddThemeColorOverride("font_hover_color", Palette.Prussian);
+        b.Pressed += onPress;   // was never connected: "Zoom out" and "Britain" did nothing (Cem, build 71)
         return b;
     }
 
