@@ -86,7 +86,7 @@ public sealed class Simulation
     }
 
     /// <summary>Months of background economy run before 1 January 1770, so the opening prices are settled ones.</summary>
-    public const int BurnInMonths = 12;
+    public const int BurnInMonths = 36;
 
     /// <summary>
     /// Burn-in (Cem, 2026-12-13): run the background economy (hinterland output, background industry, carriers, households,
@@ -96,6 +96,9 @@ public sealed class Simulation
     /// </summary>
     private void BurnIn(int months)
     {
+        // Draw 1770's trend step, harvest shocks and population first, so the burn-in settles prices under the conditions
+        // of the opening year; Step skips this draw on day 0 (one draw per year, as before).
+        EconomySystems.Annual(Data, State);
         for (long t = 0; t < (long)months * TicksPerMonth; t++)
         {
             EconomySystems.Arrivals(Data, State);
@@ -200,7 +203,8 @@ public sealed class Simulation
         if (Politics.PoliticsSystem.Paused(State)) return; // Great Debate open: the game is paused (ADR-011)
         if (GameClock.IsMonthStart(t) && State.Month == 0)
         {
-            EconomySystems.Annual(Data, State);
+            if (t > 0) EconomySystems.Annual(Data, State); // 1770's trends and harvest shocks were drawn before the burn-in
+
             Tech.TechnologySystem.Annual(Data, State);
             Dynasty.DynastySystem.Annual(Data, State);
             CreditSystem.Annual(Data, State);
