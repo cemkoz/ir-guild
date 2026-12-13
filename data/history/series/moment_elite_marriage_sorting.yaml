@@ -1,0 +1,143 @@
+id: moment_elite_marriage_sorting
+title: 'Calibration moments: marriage sorting by rank and origin (shares unless noted)'
+unit_source: share (count where noted in breakdown)
+unit_normalised: share (count where noted in breakdown)
+geography: Great Britain
+breakdown:
+- american_women_married_british_peers_or_peers_sons_1870_1914
+- american_women_married_european_titled_1870_1914
+- gentry_marriages_within_landed_class_share
+- middle_class_marriages_within_same_occupational_group_share
+- peers_sons_brides_from_business_families_share
+- peers_sons_brides_from_peerage_or_baronetage_share
+observations:
+- year: 1750
+  breakdown: peers_sons_brides_from_peerage_or_baronetage_share
+  value: 0.45
+  value_normalised: 0.45
+  type: estimate
+  confidence: low
+  source: Thomas, "The social origins of marriage partners of the British peerage in the eighteenth and nineteenth
+    centuries", Population Studies 26 (1972)
+  low: 0.35
+  high: 0.55
+  band_basis: judgement
+  notes: cohort married 1700-1799 | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall unless marked VERIFIED.
+- year: 1825
+  breakdown: peers_sons_brides_from_peerage_or_baronetage_share
+  value: 0.4
+  value_normalised: 0.4
+  type: estimate
+  confidence: low
+  source: Thomas, "The social origins of marriage partners of the British peerage in the eighteenth and nineteenth
+    centuries", Population Studies 26 (1972)
+  low: 0.3
+  high: 0.5
+  band_basis: judgement
+  notes: cohort 1800-1849 | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall
+    unless marked VERIFIED.
+- year: 1895
+  breakdown: peers_sons_brides_from_peerage_or_baronetage_share
+  value: 0.33
+  value_normalised: 0.33
+  type: estimate
+  confidence: low
+  source: Thomas, "The social origins of marriage partners of the British peerage in the eighteenth and nineteenth
+    centuries", Population Studies 26 (1972)
+  low: 0.25
+  high: 0.42
+  band_basis: judgement
+  notes: cohort 1880-1914 | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall
+    unless marked VERIFIED.
+- year: 1750
+  breakdown: peers_sons_brides_from_business_families_share
+  value: 0.08
+  value_normalised: 0.08
+  type: estimate
+  confidence: low
+  source: Thomas, "The social origins of marriage partners of the British peerage in the eighteenth and nineteenth
+    centuries", Population Studies 26 (1972); Stone & Stone, An Open Elite? (1984)
+  low: 0.04
+  high: 0.12
+  band_basis: judgement
+  notes: merchant, banker or manufacturer fathers | Claude Research T8 takeover (2026-12-13), after Gemini usage
+    ran out. Literature recall unless marked VERIFIED.
+- year: 1825
+  breakdown: peers_sons_brides_from_business_families_share
+  value: 0.1
+  value_normalised: 0.1
+  type: estimate
+  confidence: low
+  source: Thomas, "The social origins of marriage partners of the British peerage in the eighteenth and nineteenth
+    centuries", Population Studies 26 (1972)
+  low: 0.05
+  high: 0.15
+  band_basis: judgement
+  notes: ' | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked
+    VERIFIED.'
+- year: 1895
+  breakdown: peers_sons_brides_from_business_families_share
+  value: 0.2
+  value_normalised: 0.2
+  type: estimate
+  confidence: low
+  source: Thomas, "The social origins of marriage partners of the British peerage in the eighteenth and nineteenth
+    centuries", Population Studies 26 (1972); Thompson, English Landed Society (1963) pp. 335-40
+  low: 0.12
+  high: 0.28
+  band_basis: judgement
+  notes: includes American heiresses | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall unless marked VERIFIED.
+- year: 1914
+  breakdown: american_women_married_british_peers_or_peers_sons_1870_1914
+  value: 102
+  value_normalised: 102
+  type: observed
+  confidence: medium
+  source: Secondary summaries of de Courcy, The Husband Hunters (2017) and MacColl & Wallace (1989) (VERIFIED as
+    reported)
+  low: 95
+  high: 110
+  band_basis: author_range
+  notes: count, not share; 6 were dukes | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out.
+    Literature recall unless marked VERIFIED.
+- year: 1914
+  breakdown: american_women_married_european_titled_1870_1914
+  value: 454
+  value_normalised: 454
+  type: observed
+  confidence: medium
+  source: Titled Americans (1915); Fowler, In a Gilded Cage (1993) (VERIFIED as reported)
+  low: 430
+  high: 480
+  band_basis: author_range
+  notes: count; most British | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall unless marked VERIFIED.
+- year: 1800
+  breakdown: gentry_marriages_within_landed_class_share
+  value: 0.7
+  value_normalised: 0.7
+  type: estimate
+  confidence: low
+  source: Stone & Stone (1984) for Hertfordshire, Northamptonshire, Northumberland
+  low: 0.6
+  high: 0.8
+  band_basis: judgement
+  notes: county elite sample | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall unless marked VERIFIED.
+- year: 1850
+  breakdown: middle_class_marriages_within_same_occupational_group_share
+  value: 0.55
+  value_normalised: 0.55
+  type: estimate
+  confidence: low
+  source: Davidoff & Hall, Family Fortunes (1987) for Birmingham and Essex
+  low: 0.45
+  high: 0.65
+  band_basis: judgement
+  notes: merchants/manufacturers/professions marrying within the group | Claude Research T8 takeover (2026-12-13),
+    after Gemini usage ran out. Literature recall unless marked VERIFIED.
+notes: 'T8 item 1 and 4. Targets for Choo-Siow estimation in docs/research/marriage-market-mechanic.md: the sorting
+  (diagonal) share and the business-to-peerage off-diagonal share by period. Claude Research T8 takeover (2026-12-13),
+  after Gemini usage ran out. Literature recall unless marked VERIFIED.'

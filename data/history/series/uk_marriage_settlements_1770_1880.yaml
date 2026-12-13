@@ -1,0 +1,128 @@
+id: uk_marriage_settlements_1770_1880
+title: 'Marriage settlements: portions, jointures, pin money, settlement and divorce (units in breakdown name)'
+unit_source: mixed (see breakdown)
+unit_normalised: mixed (see breakdown)
+geography: England
+breakdown:
+- divorce_decrees_per_year
+- divorces_by_private_act_1670_1857_total
+- estates_under_strict_settlement_share
+- gentry_daughter_portion_gbp
+- jointure_per_year_over_portion
+- merchant_manufacturer_daughter_portion_gbp
+- peer_daughter_portion_gbp
+- pin_money_per_year_gbp_peerage
+observations:
+- year: 1770
+  breakdown: peer_daughter_portion_gbp
+  value: 20000
+  value_normalised: 20000
+  type: estimate
+  confidence: low
+  source: 'Habakkuk, Marriage, Debt, and the Estates System: English Landownership 1650-1950 (1994)'
+  low: 10000
+  high: 30000
+  band_basis: judgement
+  notes: typical portion, wide spread | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature
+    recall unless marked VERIFIED.
+- year: 1770
+  breakdown: gentry_daughter_portion_gbp
+  value: 5000
+  value_normalised: 5000
+  type: estimate
+  confidence: low
+  source: 'Habakkuk, Marriage, Debt, and the Estates System: English Landownership 1650-1950 (1994); Stone & Stone
+    (1984)'
+  low: 2000
+  high: 10000
+  band_basis: judgement
+  notes: ' | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked
+    VERIFIED.'
+- year: 1800
+  breakdown: merchant_manufacturer_daughter_portion_gbp
+  value: 3000
+  value_normalised: 3000
+  type: estimate
+  confidence: low
+  source: Davidoff & Hall (1987); Hunt, The Middling Sort (1996)
+  low: 1000
+  high: 6000
+  band_basis: judgement
+  notes: ' | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked
+    VERIFIED.'
+- year: 1880
+  breakdown: peer_daughter_portion_gbp
+  value: 25000
+  value_normalised: 25000
+  type: estimate
+  confidence: low
+  source: 'Habakkuk, Marriage, Debt, and the Estates System: English Landownership 1650-1950 (1994)'
+  low: 10000
+  high: 50000
+  band_basis: judgement
+  notes: falling in real terms in agricultural depression | Claude Research T8 takeover (2026-12-13), after Gemini
+    usage ran out. Literature recall unless marked VERIFIED.
+- year: 1770
+  breakdown: jointure_per_year_over_portion
+  value: 0.1
+  value_normalised: 0.1
+  type: estimate
+  confidence: medium
+  source: 'Habakkuk, Marriage, Debt, and the Estates System: English Landownership 1650-1950 (1994); Bonfield, Marriage
+    Settlements 1601-1740 (1983)'
+  low: 0.08
+  high: 0.125
+  band_basis: judgement
+  notes: annual jointure ~10% of portion (from ~1/7 in 17th c) | Claude Research T8 takeover (2026-12-13), after
+    Gemini usage ran out. Literature recall unless marked VERIFIED.
+- year: 1800
+  breakdown: pin_money_per_year_gbp_peerage
+  value: 400
+  value_normalised: 400
+  type: estimate
+  confidence: low
+  source: 'Habakkuk, Marriage, Debt, and the Estates System: English Landownership 1650-1950 (1994)'
+  low: 200
+  high: 800
+  band_basis: judgement
+  notes: ' | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked
+    VERIFIED.'
+- year: 1800
+  breakdown: estates_under_strict_settlement_share
+  value: 0.5
+  value_normalised: 0.5
+  type: estimate
+  confidence: low
+  source: 'Habakkuk, Marriage, Debt, and the Estates System: English Landownership 1650-1950 (1994); English & Saville,
+    Strict Settlement (1983)'
+  low: 0.4
+  high: 0.6
+  band_basis: judgement
+  notes: share of great estates; resettled each generation at heir's marriage (~ every 25-30 years) | Claude Research
+    T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED.
+- year: 1857
+  breakdown: divorces_by_private_act_1670_1857_total
+  value: 325
+  value_normalised: 325
+  type: observed
+  confidence: medium
+  source: Stone, Road to Divorce (1990)
+  low: 300
+  high: 350
+  band_basis: author_range
+  notes: count before the Matrimonial Causes Act | Claude Research T8 takeover (2026-12-13), after Gemini usage
+    ran out. Literature recall unless marked VERIFIED.
+- year: 1870
+  breakdown: divorce_decrees_per_year
+  value: 150
+  value_normalised: 150
+  type: estimate
+  confidence: low
+  source: Judicial statistics via Stone (1990)
+  low: 120
+  high: 200
+  band_basis: judgement
+  notes: after 1857 Act | Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall
+    unless marked VERIFIED.
+notes: T8 items 3 and 7. Portion grid for the Kelso-Crawford clearing in marriage-market-mechanic.md. Claude Research
+  T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED.

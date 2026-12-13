@@ -28,6 +28,15 @@ public sealed class NetMessage
     /// <summary>hello: the guest's build label and game-data fingerprint (version check).</summary>
     public string? Build { get; set; }
     public string? DataHash { get; set; }
+    /// <summary>resume: the host's whole operation stream so far, for a player joining a running game.</summary>
+    public JournalOp[]? Ops { get; set; }
+}
+
+/// <summary>One entry of the host's operation stream: an order (Cmd) or a run of Steps.</summary>
+public sealed class JournalOp
+{
+    public SimCommand? Cmd { get; set; }
+    public int Steps { get; set; }
 }
 
 /// <summary>A player's place in the match. Seat 0 is the host. FirmId is the sim firm that seat controls.</summary>
@@ -35,7 +44,7 @@ public sealed record LobbySeat(int Seat, string Name, string FirmId);
 
 public static class Wire
 {
-    public const int ProtocolVersion = 2; // 2: hashes keyed by step sequence (Seq)
+    public const int ProtocolVersion = 3; // 2: hashes keyed by step sequence; 3: bundled multi-line frames
     public const int DefaultPort = 7777;
 
     /// <summary>This copy's build label (the release number, from build.txt beside the game; "dev" locally).</summary>
@@ -69,8 +78,48 @@ public abstract class Connection : IDisposable
     public ConcurrentQueue<NetMessage> Inbox { get; } = new();
     public virtual bool Closed => IsClosed;
     public string Remote { get; protected init; } = "?";
-    public abstract void Send(NetMessage m);
     public abstract void Dispose();
+
+    private readonly StringBuilder _buf = new();
+    private readonly object _bufLock = new();
+
+    /// <summary>When true, Send only queues; <see cref="Flush"/> sends everything queued as one packet/frame.
+    /// The host buffers so that guests get a few bundled sends a second, not one per game day.</summary>
+    public bool Buffered { get; set; }
+
+    public void Send(NetMessage m)
+    {
+        if (Closed) return;
+        string line = Wire.Encode(m);
+        if (!Buffered) { SendLines(line); return; }
+        lock (_bufLock)
+        {
+            if (_buf.Length > 0) _buf.Append('\n');
+            _buf.Append(line);
+        }
+    }
+
+    public void Flush()
+    {
+        string s;
+        lock (_bufLock)
+        {
+            if (_buf.Length == 0) return;
+            s = _buf.ToString();
+            _buf.Clear();
+        }
+        if (!Closed) SendLines(s);
+    }
+
+    /// <summary>Send one or more newline-separated protocol lines as a single write.</summary>
+    protected abstract void SendLines(string lines);
+
+    /// <summary>Decode a frame that may carry several newline-separated lines.</summary>
+    protected void Receive(string frame)
+    {
+        foreach (var line in frame.Split('\n'))
+            if (line.Length > 0 && Wire.Decode(line) is { } m) Inbox.Enqueue(m);
+    }
     internal void MarkClosed() => IsClosed = true;
 }
 
@@ -104,13 +153,12 @@ public sealed class TcpConnection : Connection
         t.Start();
     }
 
-    public override void Send(NetMessage m)
+    protected override void SendLines(string lines)
     {
         if (IsClosed) return;
-        string line = Wire.Encode(m);
         lock (_lock)
         {
-            try { _writer.WriteLine(line); }
+            try { _writer.Write(lines + "\n"); }
             catch (IOException) { IsClosed = true; }
             catch (ObjectDisposedException) { IsClosed = true; }
         }

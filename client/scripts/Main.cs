@@ -52,6 +52,7 @@ public partial class Main : Control
         var bg = new ColorRect { Color = UiTheme.Background };
         bg.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(bg);
+        Engine.MaxFps = 60; // no need to redraw faster; leaves CPU/GPU for voice chat and the like
         ParseArgs();
         LoadBuildLabel();
         if (_args.ContainsKey("host") || _args.ContainsKey("join")) { QuickNet(); return; }
@@ -75,6 +76,7 @@ public partial class Main : Control
             if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3
             if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "family", "guide" }.ToList().IndexOf(tab);
             if (_args.ContainsKey("open")) Refresh();
+            if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
         }
         else
         {
@@ -107,6 +109,7 @@ public partial class Main : Control
         if (_game?.Net != null)
         {
             _game.PumpNet();
+            CheckDropped();
             if (_game.IsGuest) { if (_speed != _game.Net.Speed) SetSpeed(_game.Net.Speed); return; }
         }
         if (_game is null || _game.GameOver || _speed == 0) return;
@@ -283,6 +286,7 @@ public partial class Main : Control
             if (_game.GameOver) ShowGameOver();
         };
         row.AddChild(step);
+        row.AddChild(Ui.Button("Compendium", () => Compendium.Open(this), "The reference book: arts and methods, goods, towns, glossary (F1)"));
         row.AddChild(Ui.Button("☰", ShowPauseSheet, "Menu (Esc)"));
         bar.AddChild(row);
         return bar;
@@ -308,7 +312,12 @@ public partial class Main : Control
     public override void _Input(InputEvent e)
     {
         if (e is not InputEventKey { Pressed: true, Echo: false } k) return;
-        if (k.Keycode == Key.F11)
+        if (k.Keycode == Key.F1 && !Compendium.IsOpen(this))
+        {
+            Compendium.Open(this);
+            GetViewport().SetInputAsHandled();
+        }
+        else if (k.Keycode == Key.F11)
         {
             var win = GetWindow();
             win.Mode = win.Mode == Window.ModeEnum.Fullscreen ? Window.ModeEnum.Windowed : Window.ModeEnum.Fullscreen;
@@ -331,6 +340,14 @@ public partial class Main : Control
             if (_overlay != null && !_inMenu) { CloseOverlay(); GetViewport().SetInputAsHandled(); }
             else if (_overlay == null && _game != null && !_game.GameOver) { ShowPauseSheet(); GetViewport().SetInputAsHandled(); }
         }
+    }
+
+    private Control CompendiumLink(string target, string text)
+    {
+        var b = Ui.Button(text + " ›", () => Compendium.Open(this, target), "Opens the reference book (F1)");
+        b.Flat = true;
+        b.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
+        return b;
     }
 
     private void ToggleLedger()
@@ -437,6 +454,7 @@ public partial class Main : Control
         Folio.AddRow(list, "build", bt.Id, CityView.Icon(bt.Id), bt.Name, descriptor, figs, verdict, chip, () =>
         {
             var f = Ui.Column(8);
+            f.AddChild(CompendiumLink("arts:" + bt.Id, "Its history and methods in the Compendium"));
             f.AddChild(Folio.Section(1, "What it does"));
             var r = g.Data.Recipes[bt.Recipe];
             string Part(IRGuild.Sim.Data.GoodQty q) => $"{q.Quantity} {g.Data.Goods[q.Good].Unit} {g.Data.Goods[q.Good].Name.ToLowerInvariant()}";
@@ -586,6 +604,7 @@ public partial class Main : Control
                 verdict, chip, () =>
                 {
                     var f = Ui.Column(6);
+                    f.AddChild(CompendiumLink("goods:" + goodId, "About this good in the Compendium"));
                     var dearest = g.Snap.Cities.Where(x => x.Id != _city && g.Market(x.Id, goodId).HasMarket)
                         .OrderByDescending(x => g.Market(x.Id, goodId).PriceFarthings).FirstOrDefault();
                     f.AddChild(Folio.Numbers(

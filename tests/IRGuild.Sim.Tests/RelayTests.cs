@@ -31,12 +31,17 @@ public class RelayTests
     public void Room_codes_are_told_apart_from_addresses(string s, bool code) => Assert.Equal(code, Relay.IsRoomCode(s));
 
     [Fact]
-    public void Two_guests_by_room_code_and_one_by_ip_stay_in_sync()
+    public async Task Two_guests_by_room_code_and_one_by_ip_stay_in_sync()
     {
         if (string.IsNullOrEmpty(Url)) return; // offline run: covered by the CI relay job
         var data = TestData.Load();
         using var host = new LockstepHost(data, "Cem", port: 0, relayUrl: Url);
         Assert.True(Relay.IsRoomCode(host.RoomCode!));
+        using (var http = new HttpClient())
+        {
+            var status = await http.GetStringAsync(Url!.TrimEnd('/') + "/status");
+            Assert.Matches("\"rooms\":[1-9]", status); // this room counts as active
+        }
         var a = LockstepGuest.Connect(data, host.RoomCode!.ToLowerInvariant(), "Ada", Url);
         var b = LockstepGuest.Connect(data, host.RoomCode!, "Brunel", Url);
         var c = LockstepGuest.Connect(data, "127.0.0.1:" + host.Port, "Coke", Url);

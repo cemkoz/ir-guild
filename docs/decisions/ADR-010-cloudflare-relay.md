@@ -25,3 +25,13 @@ Cloudflare account. We want "click Host, read out a code, friends type it" with 
 - − Extra latency: one hop via the nearest Cloudflare edge (tens of ms; fine at our tick rates).
 - − Room state is in memory: if Cloudflare evicts the object the room closes and players see "Lost the connection".
   Reconnect (ADR-009 later list) will cover it.
+
+## Amendments (2026-12-13, after the first evening of play)
+- **Deploys drop rooms.** A Worker deploy restarts every Durable Object, which closed a live game. The deploy job now runs
+  only on `relay/src/**` or `relay/wrangler.toml` changes, and first waits (up to ~5 h) while `GET /status` reports active
+  rooms. `/status` returns counts only (`{"rooms","players"}`), from a `Registry` Durable Object the rooms report to.
+- **Bundled sends.** The host flushes each guest at most every 100 ms in one frame (protocol v3); 15 s heartbeats keep
+  paused games' sockets open. Client frame rate capped at 60.
+- **Hot-join.** The host keeps a journal of its operation stream (orders and runs of steps). A player joining a running
+  game takes back the seat with their name, or an idle one, and replays the journal to the present (`resume`).
+  New seats can't be added mid-game (sim firms are fixed at start).

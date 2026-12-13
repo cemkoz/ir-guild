@@ -93,8 +93,36 @@ public partial class Main
         return Relay.DefaultUrl;
     }
 
+    private (string name, string address)? _lastJoin;
+    private bool _dropShown;
+
+    /// <summary>A guest who lost the host gets a Rejoin button (hot-join puts them back in their seat).</summary>
+    private void CheckDropped()
+    {
+        if (_game?.Net is not LockstepGuest { Disconnected: true } || _dropShown) return;
+        _dropShown = true;
+        var col = Ui.Column(10);
+        col.AddChild(Ui.Label("Connection lost", 26));
+        col.AddChild(Ui.Label("The link to the host dropped. If the host's game is still open you can rejoin: you get your seat back "
+            + "and catch up to the present.", 15, null, true));
+        var row = Ui.Row();
+        if (_lastJoin is { } j) row.AddChild(Ui.Button("Rejoin", () => { _dropShown = false; _game?.Net?.Dispose(); JoinLobby(j.name, j.address); }));
+        row.AddChild(Ui.Button("Main menu", () =>
+        {
+            _dropShown = false;
+            _game?.Net?.Dispose();
+            CloseOverlay();
+            foreach (var c in GetChildren().Skip(1)) c.QueueFree();
+            _game = null;
+            ShowStartScreen();
+        }));
+        col.AddChild(row);
+        ShowOverlay(col, 560);
+    }
+
     private void JoinLobby(string name, string address)
     {
+        _lastJoin = (name, address);
         try { AttachLobby(LockstepGuest.Connect(GameData.LoadEmbedded(), address, name, RelayUrl())); }
         catch (Exception e) when (e is System.IO.IOException or SocketException or AggregateException or ArgumentException)
         { _lobbyError = $"Could not join {address}: {e.GetBaseException().Message}"; ShowMultiplayer(); }
