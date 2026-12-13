@@ -128,3 +128,11 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 
 ## Links (2026-12-13)
 - Link eras may set `freightMultiplier` (default 1; e.g. war-time freight). New mode name `coastal_steam` (rates come from `economy.json` `transportModes`).
+
+## ADR-015 (specialised AI houses, 2026-12-13)
+- `Simulation(data, seed, start, withPlayer, externalFirms, interactiveDebates, aiHouses = null)`: seats the first `aiHouses` of
+  `Scenario.AiFirms` (0..pool size; null = `Scenario.DefaultAiHouses`). `sim.AiHouses` reports it. Lockstep peers must agree.
+- `AiFirmSpec` gains `Description`, `Focus`, `Trader`, `MaxRoutes`, `MaxOverseas`, `Insure`, `MinAnnualReturn`, `TradeGoods`.
+- Net protocol 5: `NetMessage.AiHouses` on `start`/`resume`; `LockstepHost.StartMatch(seed, start, debates, aiHouses)`;
+  `LockstepPeer.CreateSimulation(..., aiHouses)`.
+

@@ -105,3 +105,11 @@
 - Main.cs call sites only: `RefreshInfo(fromTick)` in Refresh, `InfoLink(...)` in the Dispatches drawer, Markets/town-market folios,
   Rivals folio, town Industry tab. Screenshot arg: `--info section[:row]`.
 - Not covered (no sim data yet): intelligence sources/lead times (spec §5), P10–P90 price band, AI-house specialisation.
+
+## AI houses (2026-12-13, ADR-015)
+- Eight specialised houses in `scenario.json` (focus, trader, maxRoutes/maxOverseas, insure, own hurdle, tradeGoods); count 0–8
+  via `Simulation(..., aiHouses)`, the new-game page, the host lobby (protocol 5) and saves. Default 4.
+- AI closes works on their own accounts, retrenches when overdrawn and losing, keeps a wage reserve; ventures price agency,
+  insurance and a 1/40-of-stock cap. Probe: `irguild-playtest houses SEEDS YEARS OUT N`; report `playtest/reports/2026-12-13-ai-houses.md`.
+- Next (same thread): difficulty setting (Easy/Normal/Hard) with Normal ≈ a competent new player; wire tech vintages
+  (Technology.BestNew, retrofits) into AiSystem.Evaluate once PR 85 is on main.

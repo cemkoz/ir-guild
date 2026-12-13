@@ -80,6 +80,47 @@
           "homeCity": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "description": "Building types this house specialises in; it builds only these."
+          },
+          "trader": {
+            "type": "boolean",
+            "description": "A trading house: runs buy-and-sell routes between towns instead of building works."
+          },
+          "description": {
+            "type": "string"
+          },
+          "maxRoutes": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Most buy-and-sell ventures at once (default 8 for traders, else 0)."
+          },
+          "maxOverseas": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Of those, most touching an overseas port."
+          },
+          "insure": {
+            "type": "boolean",
+            "description": "Insures overseas cargoes."
+          },
+          "minAnnualReturn": {
+            "type": "number",
+            "minimum": 0,
+            "description": "House hurdle rate; default aiMinAnnualReturn."
+          },
+          "tradeGoods": {
+            "enum": [
+              "any",
+              "focus"
+            ],
+            "description": "Goods it deals in: any, or the inputs and outputs of its focus works. Default any."
           }
         },
         "required": [
@@ -89,7 +130,8 @@
           "homeCity"
         ],
         "additionalProperties": false
-      }
+      },
+      "maxItems": 8
     },
     "bankruptcyMonths": {
       "type": "integer",
@@ -117,6 +159,11 @@
     "calibration": {
       "type": "string",
       "pattern": "^(placeholder-phase0|tuned|historical:.+)$"
+    },
+    "defaultAiHouses": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Rival houses in a new game unless the setup says otherwise: the first N of aiFirms."
     }
   },
   "required": [

@@ -63,6 +63,7 @@
         "denomination": {"$ref": "#/$defs/denomination"}, "status": {"type": "number", "minimum": 0},
         "landFarthings": {"type": "integer", "minimum": 0}, "landHeldYears": {"type": "integer", "minimum": 0},
         "countryHouse": {"type": "boolean"}, "title": {"enum": ["baronet", "peer"]},
+        "landShareOfSurplus": {"type": "number", "minimum": 0, "maximum": 1, "description": "AI families: share of cash above the reserve put into land yearly (default status.aiLandShareOfSurplus)."},
         "members": {
           "type": "array",
           "items": {

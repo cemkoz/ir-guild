@@ -239,6 +239,8 @@ public sealed class FamilySpec
     public int LandHeldYears { get; init; }
     public bool CountryHouse { get; init; }
     public string? Title { get; init; }
+    /// <summary>AI families only: share of cash above the reserve put into land each year; null = status.aiLandShareOfSurplus.</summary>
+    public decimal? LandShareOfSurplus { get; init; }
     public List<MemberSpec> Members { get; init; } = new();
 }
 

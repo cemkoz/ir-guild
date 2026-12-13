@@ -167,6 +167,7 @@ public partial class Main
         cards.AddChild(Card("Read the overview", "Recommended for a first game: six short pages on making, moving, prices and time. Then the game starts, paused.", "Read the overview  ›", () => ShowProspectus(0, true)));
         cards.AddChild(Card("Straight in", "Start paused on 1 January 1770. The 'How to play' tab is always there.", "Begin  ›", BeginNewGame));
         cards.AddChild(Card("Guided first year", "Letters from a senior clerk, one task at a time.", "In preparation", () => { }, true));
+        col.AddChild(AiHousesPicker(ShowNewGameBegin));
         col.AddChild(cards);
         col.AddChild(Ui.Row(Ui.Button("‹ Back", ShowNewGameHouse)));
         ShowMenuPage(col, 980);
@@ -176,7 +177,41 @@ public partial class Main
     {
         _inMenu = false;
         CloseOverlay();
-        StartGame(_startChoice, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000);
+        StartGame(new GameSession(_startChoice, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, AiHousesChoice));
+    }
+
+    /// <summary>Rival AI houses for the next game (single player or the host's lobby); -1 until chosen = the scenario default.</summary>
+    private int _aiHouses = -1;
+
+    private int AiHousesChoice
+    {
+        get
+        {
+            var scen = IRGuild.Sim.Data.GameData.LoadEmbedded().Scenario;
+            return _aiHouses < 0 ? scen.DefaultAiHouses : Math.Clamp(_aiHouses, 0, scen.AiFirms.Length);
+        }
+    }
+
+    /// <summary>"Rival houses  − 4 +" and the names of the houses that will be seated (the first N of the scenario's list).</summary>
+    private Control AiHousesPicker(Action redraw, bool editable = true)
+    {
+        var scen = IRGuild.Sim.Data.GameData.LoadEmbedded().Scenario;
+        int n = AiHousesChoice, max = scen.AiFirms.Length;
+        var col = Ui.Column(4);
+        var row = Ui.Row(Ui.Label("Rival houses", 17));
+        row.AddThemeConstantOverride("separation", 12);
+        if (editable)
+        {
+            row.AddChild(Ui.Button("−", () => { _aiHouses = Math.Max(0, n - 1); redraw(); }, "Fewer AI rivals", n <= 0));
+            row.AddChild(Ui.Label(n.ToString(System.Globalization.CultureInfo.InvariantCulture), 20));
+            row.AddChild(Ui.Button("+", () => { _aiHouses = Math.Min(max, n + 1); redraw(); }, "More AI rivals", n >= max));
+        }
+        else row.AddChild(Ui.Label(n.ToString(System.Globalization.CultureInfo.InvariantCulture), 20));
+        col.AddChild(row);
+        string names = n == 0 ? "None: the towns' own trade and industry only."
+            : string.Join(" · ", scen.AiFirms.Take(n).Select(a => a.Name));
+        col.AddChild(Ui.Label(names, 13, UiTheme.InkSoft, true));
+        return col;
     }
 
     private static readonly (string art, string title, string text)[] Prospectus =
@@ -299,7 +334,7 @@ public partial class Main
     {
         var f = SaveGame.Read(name);
         if (f == null) { ShowLoadScreen(); return; }
-        var session = new GameSession(f.Start, f.Seed);
+        var session = new GameSession(f.Start, f.Seed, f.AiHouses);
         bool same = session.Replay(f.Commands, f.Tick, f.Hash);
         StartGame(session);
         _councilYear = session.Snap.Year;

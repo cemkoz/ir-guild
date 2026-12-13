@@ -313,6 +313,33 @@ public sealed class GameData
             return i;
         }
 
+        AiFirmSpec AiSpec(AiFirmFile a)
+        {
+            var focus = (a.Focus ?? Array.Empty<string>()).Select(B).OrderBy(x => x).ToArray();
+            bool[]? goodsDealt = null;
+            if (a.TradeGoods is { } tg)
+            {
+                goodsDealt = new bool[goods.Count];
+                if (tg == "focus")
+                    foreach (int t in focus)
+                    {
+                        var r = recipes[buildingTypes[t].Recipe];
+                        foreach (var x in r.Inputs) goodsDealt[x.Good] = true;
+                        foreach (var x in r.Outputs) goodsDealt[x.Good] = true;
+                    }
+                else if (tg != "any") throw new GameDataException($"AI house '{a.Id}': tradeGoods must be \"any\" or \"focus\".");
+                else goodsDealt = null;
+            }
+            if (a.MaxOverseas > a.MaxRoutes) throw new GameDataException($"AI house '{a.Id}': maxOverseas exceeds maxRoutes.");
+            return new AiFirmSpec(a.Id, a.Name, a.Cash, C(a.HomeCity))
+            {
+                Description = a.Description ?? "", Trader = a.Trader, Focus = focus,
+                MaxRoutes = a.MaxRoutes ?? (a.Trader ? 8 : 0), MaxOverseas = a.MaxOverseas, Insure = a.Insure,
+                MinAnnualReturn = a.MinAnnualReturn is { } m ? Fixed.FromDecimal(m) : null,
+                TradeGoods = goodsDealt,
+            };
+        }
+
         var scenario = Scenario.Empty;
         if (scenarioFile != null)
         {
@@ -321,10 +348,15 @@ public sealed class GameData
             scenario = new Scenario(
                 scenarioFile.StartOptions.Select(o => new StartOption(o.Id, o.Name, o.Description, o.Cash, C(o.HomeCity),
                     o.Buildings.Select(b => (C(b.City), B(b.Type))).ToArray())).ToArray(),
-                scenarioFile.AiFirms.Select(a => new AiFirmSpec(a.Id, a.Name, a.Cash, C(a.HomeCity))).ToArray(),
+                scenarioFile.AiFirms.Select(a => AiSpec(a)).ToArray(),
                 scenarioFile.BankruptcyMonths, scenarioFile.AiReviewEveryMonths,
                 Fixed.FromDecimal(scenarioFile.AiMinAnnualReturn), Fixed.FromDecimal(scenarioFile.DemolishRefundShare))
-            { AiPlotReserveShare = Fixed.FromDecimal(scenarioFile.AiPlotReserveShare) };
+            {
+                AiPlotReserveShare = Fixed.FromDecimal(scenarioFile.AiPlotReserveShare),
+                DefaultAiHouses = scenarioFile.DefaultAiHouses ?? scenarioFile.AiFirms.Count,
+            };
+            if (scenario.DefaultAiHouses < 0 || scenario.DefaultAiHouses > scenario.AiFirms.Length)
+                throw new GameDataException($"scenario.json: defaultAiHouses must be 0..{scenario.AiFirms.Length}.");
         }
 
         var gd = new GameData
@@ -396,13 +428,36 @@ public sealed record BuildingType(int Index, string Id, string Name, int Recipe,
 /// <summary>Cheapest path between two towns for one freight class, at uncongested rates (ADR-007).</summary>
 public sealed record PathInfo(bool Reachable, long CostFarthingsPerTonne, int LagDays, int[] Cities, int[] Links);
 public sealed record StartOption(string Id, string Name, string Description, long Cash, int HomeCity, (int City, int Type)[] Buildings);
-public sealed record AiFirmSpec(string Id, string Name, long Cash, int HomeCity);
+public sealed record AiFirmSpec(string Id, string Name, long Cash, int HomeCity)
+{
+    public string Description { get; init; } = "";
+    /// <summary>Building types this house specialises in (sorted). Empty: generalist.</summary>
+    public int[] Focus { get; init; } = Array.Empty<int>();
+    /// <summary>A trading house: runs buy-and-sell routes instead of building works.</summary>
+    public bool Trader { get; init; }
+    /// <summary>Most buy-and-sell ventures the house runs at once (0: none, beyond shipping its own output).</summary>
+    public int MaxRoutes { get; init; }
+    /// <summary>Of those, most that touch an overseas port (ADR-008).</summary>
+    public int MaxOverseas { get; init; }
+    /// <summary>Insures its overseas cargoes with the underwriters.</summary>
+    public bool Insure { get; init; }
+    /// <summary>Hurdle rate on new works and ventures; null = <see cref="Scenario.AiMinAnnualReturn"/>.</summary>
+    public Fixed? MinAnnualReturn { get; init; }
+    /// <summary>Goods the house deals in, by good index; null = any good.</summary>
+    public bool[]? TradeGoods { get; init; }
+    public bool DealsIn(int good) => TradeGoods is null || TradeGoods[good];
+
+    /// <summary>A house with no scenario entry: builds anything, no ventures.</summary>
+    public static readonly AiFirmSpec Generalist = new("", "", 0, 0);
+}
 public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, int BankruptcyMonths,
     int AiReviewEveryMonths, Fixed AiMinAnnualReturn, Fixed DemolishRefundShare)
 {
     public const string PlayerFirmId = "player";
     /// <summary>AI firms won't take a plot if that would leave less than this share of a town's suitable plots free (room for the player).</summary>
     public Fixed AiPlotReserveShare { get; init; } = Fixed.Zero;
+    /// <summary>Rival houses in a new game unless the setup says otherwise (the first N of <see cref="AiFirms"/>).</summary>
+    public int DefaultAiHouses { get; init; }
     public static readonly Scenario Empty = new(Array.Empty<StartOption>(), Array.Empty<AiFirmSpec>(), 6, 3, Fixed.Zero, Fixed.Zero);
 }
 public sealed record Link(int Index, int CityA, int CityB, LinkEra[] Eras);

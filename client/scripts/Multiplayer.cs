@@ -165,10 +165,13 @@ public partial class Main
         foreach (var s in l.Seats)
             col.AddChild(Ui.Label($"{s.Seat + 1}. {s.Name}" + (s.Seat == 0 ? " (host)" : "") + (s.Seat == l.MySeat ? "  ← you" : ""), 16));
         if (l.Seats.Count == 0) col.AddChild(Ui.Label("Connecting…", 15, UiTheme.InkSoft));
+        // The host chooses the rival AI houses; guests learn the number when the match starts (ADR-015).
+        if (l.IsHost) { col.AddChild(Ui.Rule()); col.AddChild(AiHousesPicker(ShowLobby)); }
+        else col.AddChild(Ui.Label("The host chooses how many rival AI houses join.", 13, UiTheme.InkSoft, true));
         var row = Ui.Row();
         if (l is LockstepHost host)
             row.AddChild(Ui.Button($"Start the game ({l.Seats.Count} player{(l.Seats.Count == 1 ? "" : "s")})",
-                () => host.StartMatch((ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, _pendingStart, debates: true)));
+                () => host.StartMatch((ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, _pendingStart, debates: true, aiHouses: AiHousesChoice)));
         row.AddChild(Ui.Button("Leave", () => { _lobby?.Dispose(); _lobby = null; CloseOverlay(); ShowMultiplayer(); }));
         col.AddChild(row);
         ShowOverlay(col, 640);
@@ -189,7 +192,7 @@ public partial class Main
         }
         if (_lobby is LockstepHost h && !h.Started && _args.TryGetValue("autostart", out var n)
             && int.TryParse(n, out var need) && h.Seats.Count >= need)
-            h.StartMatch(42, _pendingStart, debates: true);
+            h.StartMatch(42, _pendingStart, debates: true, aiHouses: AiHousesChoice);
         if (_lobby.Started)
         {
             var peer = _lobby;
