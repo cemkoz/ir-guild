@@ -48,7 +48,7 @@ public static class FamilyCouncil
             new("Status", (fam.StatusMilli / 1000.0).ToString("0.0", CultureInfo.InvariantCulture), null,
                 "The family's status stock. It decays a little each year, faster while the family is visibly in trade, and is fed by land held a generation, a country house, schooling, offices and titles."),
             new("Credit", $"×{fam.CreditMultiplierPermille / 1000.0:0.00}", fam.CreditMultiplierPermille >= 1000 ? UiTheme.Good : UiTheme.Bad,
-                "Bankers lend on character: your credit line is multiplied by this, from ×0.80 at the bottom of society to ×1.20 at the top."),
+                "Bankers lend on character: the overdraft a bank will grant you is multiplied by this, from ×0.80 at the bottom of society to ×1.20 at the top."),
             new("In trade", $"{fam.VisibleTradePermille / 10}%", fam.VisibleTradePermille > 500 ? UiTheme.Bad : null,
                 "The smell of the shop: how visibly the family runs its own works. Standing decays faster in trade, more so for gentry."),
             new("Frontier", $"{fam.FrontierIndustries} industr{(fam.FrontierIndustries == 1 ? "y" : "ies")}", null,

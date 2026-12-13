@@ -80,12 +80,12 @@ internal static class FirmSystems
     }
 
     /// <summary>
-    /// Daily: works set to sell locally sell their output in even slices over the rest of the week
+    /// Weekly, after production and shipping: works set to sell locally sell the week's output in one sale
     /// (never pushing the price down more than AutoSellFloor). One sale per firm, town and good, in canonical order.
+    /// Weekly rather than daily so markets and treasuries move once a week, with production (Cem, 2026-12-13; ADR-004).
     /// </summary>
-    public static void DailySales(GameData data, WorldState s)
+    public static void WeeklySales(GameData data, WorldState s)
     {
-        int daysLeft = GameClock.DaysPerWeek - GameClock.DayOfWeek(s.Tick);
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
@@ -101,8 +101,7 @@ internal static class FirmSystems
             {
                 if (!sells[ix] || f.Inventory[ix] <= 0) continue;
                 int city = ix / s.GoodCount, good = ix % s.GoodCount;
-                long slice = (f.Inventory[ix] + daysLeft - 1) / daysLeft;
-                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, slice, Markets.AutoSellFloor));
+                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, f.Inventory[ix], Markets.AutoSellFloor));
             }
         }
     }
@@ -182,20 +181,17 @@ internal static class FirmSystems
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
-            // Interest on the overdraft, at the month's rate (ADR-006).
-            if (f.Cash < 0)
-            {
-                long interest = (data.Economy.CreditInterestAnnual / Fixed.FromInt(GameClock.MonthsPerYear)).MulRound(-f.Cash);
-                f.Cash -= interest;
-                f.InterestThisMonth += interest;
-            }
+            // Interest, fees, partners' shares and contracts falling due (ADR-014; the ADR-006 line without lenders.json).
+            CreditSystem.FirmMonthEnd(data, s, f);
             f.CloseMonth();
             f.CreditLimit = Credit.Limit(data, s, f);
             f.MonthsInDebt = f.Cash < -f.CreditLimit ? f.MonthsInDebt + 1 : 0;
             if (f.MonthsInDebt == 1 && f.IsPlayer)
                 s.Log(f.Index, $"Your firm is beyond its credit line. Get back within it in {data.Scenario.BankruptcyMonths} months or face bankruptcy.");
+            CreditSystem.AfterDistress(data, s, f);
             if (f.MonthsInDebt >= data.Scenario.BankruptcyMonths)
             {
+                CreditSystem.OnBankrupt(data, s, f);
                 f.Bankrupt = true;
                 s.Buildings.RemoveAll(b => b.Firm == f.Index);
                 s.Routes.RemoveAll(r => r.Firm == f.Index);

@@ -144,7 +144,7 @@ internal static class Markets
         qty = Math2.MinLong(qty, f.Inventory[ix]);
         if (qty <= 0) return (0, 0);
         long revenue = SaleRevenue(data, s, city, good, qty);
-        s.Stock[ix] += qty;
+        s.Stock[ix] = Math2.SatAdd(s.Stock[ix], qty);
         f.Inventory[ix] -= qty;
         f.Cash += revenue;
         f.SalesThisMonth += revenue;

@@ -32,6 +32,8 @@ public sealed class GameData
     }
     /// <summary>Families, marriage and status (data/game/dynasty.json). Null = the dynasty layer is off.</summary>
     public Dynasty.DynastyData? Dynasty { get; internal set; }
+    /// <summary>Banks, loan contracts and panics (data/game/lenders.json, ADR-014). Null = the ADR-006 credit line.</summary>
+    public Systems.CreditData? Credit { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
 
     public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
@@ -68,6 +70,8 @@ public sealed class GameData
             .WithPolitics(File.Exists(politicsPath) ? IRGuild.Sim.Politics.PoliticsData.Parse(File.ReadAllText(politicsPath)) : null);
         string dyn = Path.Combine(dir, "dynasty.json");
         if (File.Exists(dyn)) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(File.ReadAllText(dyn), gd);
+        string lenders = Path.Combine(dir, "lenders.json");
+        if (File.Exists(lenders)) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(File.ReadAllText(lenders), gd);
         return gd;
     }
 
@@ -88,8 +92,18 @@ public sealed class GameData
             .WithPolitics(asm.GetManifestResourceStream("IRGuild.Data.politics.json") is { } ps ? IRGuild.Sim.Politics.PoliticsData.Parse(ps) : null);
         using (var dyn = asm.GetManifestResourceStream("IRGuild.Data.dynasty.json"))
             if (dyn != null) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(new StreamReader(dyn).ReadToEnd(), gd);
+        using (var lenders = asm.GetManifestResourceStream("IRGuild.Data.lenders.json"))
+            if (lenders != null) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(new StreamReader(lenders).ReadToEnd(), gd);
         return gd;
     }
+
+    /// <summary>Placeholder overhang loss by category (ADR-016): food and finished goods 2%/month, intermediates 1%, raw materials 0.5%.</summary>
+    private static decimal DefaultOverhangLoss(string? category) => category switch
+    {
+        "food" or "consumer" => 0.02m,
+        "intermediate" => 0.01m,
+        _ => 0.005m,
+    };
 
     public static GameData Build(
         IEnumerable<GoodFile> goodFiles, IEnumerable<CityFile> cityFiles, IEnumerable<RecipeFile> recipeFiles,
@@ -114,7 +128,10 @@ public sealed class GameData
                 throw new GameDataException($"Good '{g.Id}': freightClass must be bulk or merchandise.");
             return new Good(i, g.Id, g.Name, g.Unit, Fixed.FromDecimal(g.WeightKgPerUnit / 1000m), g.BasePriceFarthings, g.HouseholdDemandPer1000PerMonth,
                 Fixed.FromDecimal(g.DemandElasticity))
-            { Bulk = g.FreightClass is null ? g.Category is "raw_material" or "food" : g.FreightClass == "bulk", Category = g.Category ?? "" };
+            {
+                Bulk = g.FreightClass is null ? g.Category is "raw_material" or "food" : g.FreightClass == "bulk", Category = g.Category ?? "",
+                OverhangLossPerMonth = Fixed.FromDecimal(g.OverhangLossPerMonth ?? DefaultOverhangLoss(g.Category)),
+            };
         }).ToList();
 
         var trends = goodsSorted.SelectMany((g, gi) => (g.Trends ?? Array.Empty<TrendFile>()).Select(t => (t, gi)))
@@ -352,6 +369,11 @@ public sealed record Good(int Index, string Id, string Name, string Unit, Fixed 
     public bool Bulk { get; init; }
     /// <summary>food, raw_material, intermediate or consumer (goods.json); clients group by it.</summary>
     public string Category { get; init; } = "";
+    /// <summary>
+    /// Share of a market's stock above its target that is lost each month (spoilage, storage, goods carried off to
+    /// markets the model does not represent). Bounds overhangs at roughly surplus ÷ rate. ADR-016.
+    /// </summary>
+    public Fixed OverhangLossPerMonth { get; init; }
 }
 public readonly record struct GoodQty(int Good, long Quantity);
 /// <summary>
@@ -459,6 +481,8 @@ public sealed class GameDataException(string message) : Exception(message);
 
 internal static class Math2
 {
+    /// <summary>a + b for non-negative quantities, saturating at long.MaxValue instead of overflowing.</summary>
+    public static long SatAdd(long a, long b) => b > 0 && a > long.MaxValue - b ? long.MaxValue : a + b;
     public static int MinInt(int a, int b) => a < b ? a : b;
     public static int MaxInt(int a, int b) => a > b ? a : b;
     public static long MinLong(long a, long b) => a < b ? a : b;

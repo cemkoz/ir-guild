@@ -71,6 +71,7 @@ public sealed class Simulation
         Transport.UpdateEras(data, State, log: false);
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
+        CreditSystem.Init(data, State);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
 
@@ -133,8 +134,8 @@ public sealed class Simulation
     public List<SimCommand> CommandLog { get; } = new();
 
     /// <summary>
-    /// Advance one day. Daily: commands, arrivals, household buying, firms' sales. Weekly (first day of each week):
-    /// hinterland output, background industry, firms' production, routes, carriers. Monthly (last day): AI reviews,
+    /// Advance one day. Daily: commands and arrivals. Weekly (first day of each week):
+    /// hinterland output, background industry, firms' production, routes, carriers, household buying, firms' local sales. Monthly (last day): AI reviews,
     /// posted prices, accounts. Monthly quantities in data are split into exact weekly or daily slices.
     /// </summary>
     public void Step()
@@ -146,6 +147,7 @@ public sealed class Simulation
         {
             EconomySystems.Annual(Data, State);
             Dynasty.DynastySystem.Annual(Data, State);
+            CreditSystem.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
         }
         EconomySystems.Arrivals(Data, State);
@@ -158,14 +160,16 @@ public sealed class Simulation
             FirmSystems.Buildings(Data, State, week);
             FirmSystems.Routes(Data, State, week);
             EconomySystems.Trade(Data, State, week);
+            EconomySystems.Households(Data, State, week);
+            FirmSystems.WeeklySales(Data, State);
         }
-        EconomySystems.Households(Data, State, GameClock.DayOfMonth(t));
-        FirmSystems.DailySales(Data, State);
         if (GameClock.IsMonthEnd(t))
         {
             AiSystem.Run(Data, State);
+            EconomySystems.Overhang(Data, State);
             EconomySystems.Prices(Data, State);
             Politics.PoliticsSystem.MonthEnd(Data, State);
+            CreditSystem.MonthEnd(Data, State);
             FirmSystems.Accounts(Data, State);
         }
         State.Tick++;
