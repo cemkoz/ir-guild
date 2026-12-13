@@ -48,10 +48,96 @@ public partial class CityView : Control
     {
         ClipContents = true;
         MouseFilter = MouseFilterEnum.Stop;
-        TooltipText = " "; // enables _GetTooltip
-        var back = Ui.Button("‹ Britain", () => BackRequested?.Invoke(), "Back to the map of Britain (Esc, or scroll out)");
-        back.Position = new Vector2(12, 12);
-        AddChild(back);
+        // Hover details are drawn as a card on the plan (DrawHoverCard), not as a system tooltip.
+        CompendiumBook.LoadFonts();
+        BuildChrome();
+    }
+
+    // ───────────── chrome: breadcrumb and zoom/layer control (ui-style-guide §0, _mock_city_view) ─────────────
+
+    private Label _crumbCity = null!, _crumbSub = null!, _layer = null!;
+
+    private static StyleBoxFlat Plate()
+    {
+        var sb = UiTheme.Box(Palette.Paper, Palette.Ink, 1, 0, 14, 8);
+        sb.ShadowColor = new Color(0, 0, 0, 0.25f);
+        sb.ShadowSize = 3;
+        return sb;
+    }
+
+    private static Button Flat(string text, Action onPress, string tip)
+    {
+        var b = new Button { Text = text, Flat = true, FocusMode = FocusModeEnum.None, TooltipText = tip, MouseDefaultCursorShape = CursorShape.PointingHand };
+        b.AddThemeFontSizeOverride("font_size", Ui.Scale(16));
+        b.AddThemeColorOverride("font_color", UiTheme.Ink);
+        b.AddThemeColorOverride("font_hover_color", Palette.Prussian);
+        return b;
+    }
+
+    private void BuildChrome()
+    {
+        var crumb = new PanelContainer { Position = new Vector2(16, 14) };
+        crumb.AddThemeStyleboxOverride("panel", Plate());
+        var col = new VBoxContainer();
+        col.AddThemeConstantOverride("separation", 0);
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 8);
+        row.AddChild(Flat("←  Zoom out", () => BackRequested?.Invoke(), "Back to the map of Britain (Esc, or scroll out)"));
+        row.AddChild(new VSeparator());
+        var britain = Flat("Britain", () => BackRequested?.Invoke(), "The map of Britain");
+        britain.AddThemeColorOverride("font_color", UiTheme.InkSoft);
+        row.AddChild(britain);
+        var chev = Ui.Label("›", 16, UiTheme.InkSoft);
+        chev.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        row.AddChild(chev);
+        _crumbCity = Ui.Label("", 20);
+        _crumbCity.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        row.AddChild(_crumbCity);
+        col.AddChild(row);
+        _crumbSub = Ui.Label("", 12, UiTheme.InkSoft);
+        col.AddChild(_crumbSub);
+        crumb.AddChild(col);
+        AddChild(crumb);
+
+        var zoom = new PanelContainer();
+        zoom.AddThemeStyleboxOverride("panel", Plate());
+        zoom.SetAnchorsPreset(LayoutPreset.BottomLeft);
+        zoom.GrowVertical = GrowDirection.Begin;
+        zoom.OffsetLeft = 16; zoom.OffsetBottom = -16; zoom.OffsetTop = -16; zoom.OffsetRight = 16;
+        var zr = new HBoxContainer();
+        zr.AddThemeConstantOverride("separation", 14);
+        var btns = new VBoxContainer();
+        btns.AddThemeConstantOverride("separation", 6);
+        Button Step(string t, float f, string tip)
+        {
+            var b = new Button { Text = t, FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(44, 44), TooltipText = tip };
+            b.AddThemeFontSizeOverride("font_size", Ui.Scale(20));
+            b.Pressed += () =>
+            {
+                if (f < 1 && _zoom <= 1.0001f) { BackRequested?.Invoke(); return; }
+                ZoomAbout(Size / 2, f);
+                UpdateLayer();
+            };
+            return b;
+        }
+        btns.AddChild(Step("+", 1.35f, "Zoom in (scroll up)"));
+        btns.AddChild(Step("−", 1 / 1.35f, "Zoom out; at the widest, back to Britain (scroll down)"));
+        zr.AddChild(btns);
+        var lc = new VBoxContainer { SizeFlagsVertical = SizeFlags.ShrinkBegin };
+        lc.AddThemeConstantOverride("separation", 0);
+        lc.AddChild(Ui.Label("LAYER", 11, UiTheme.InkSoft));
+        _layer = Ui.Label("Town", 18);
+        lc.AddChild(_layer);
+        var hint = Ui.Label("right-drag to pan", 11, UiTheme.InkSoft);
+        lc.AddChild(hint);
+        zr.AddChild(lc);
+        zoom.AddChild(zr);
+        AddChild(zoom);
+    }
+
+    private void UpdateLayer()
+    {
+        if (_layer != null) _layer.Text = _zoom <= 1.0001f ? "Town" : _zoom < 2 ? "Streets" : "Plots";
     }
 
     public void Bind(GameSession game) => _game = game;
@@ -76,6 +162,24 @@ public partial class CityView : Control
             for (int i = 0; i < ids.Count; i++)
                 if (!_plots.ContainsKey(ids[i])) _plots[ids[i]] = ProceduralPlot(kind, i, ids.Count);
         }
+        if (_crumbCity != null)
+        {
+            _crumbCity.Text = snap.Name;
+            _crumbSub.Text = $"{snap.Population / 1000:N0}k people · {snap.Plots.Count(p => p.Building is null)} of {snap.Plots.Count} plots free";
+        }
+        UpdateLayer();
+        // Headless screenshot check: --hover <plot id> shows that plot's hover card.
+        var args = OS.GetCmdlineUserArgs();
+        int hi = Array.IndexOf(args, "--hover");
+        if (hi >= 0 && hi + 1 < args.Length) CallDeferred(nameof(DebugHover), args[hi + 1]);
+        QueueRedraw();
+    }
+
+    private void DebugHover(string plot)
+    {
+        _hover = plot;
+        _mouse = _poly.TryGetValue(plot, out var poly) ? ToScreen(poly.Aggregate(Vector2.Zero, (a, b) => a + b) / poly.Length)
+            : _plots.TryGetValue(plot, out var r) ? ToScreen(r).GetCenter() : Size / 2;
         QueueRedraw();
     }
 
@@ -163,6 +267,7 @@ public partial class CityView : Control
     private float _zoom = 1;
     private Vector2 _pan;
     private bool _dragging;
+    private Vector2 _mouse;
     private const float MaxZoom = 3;
 
     private (float s, Vector2 o) Xf()
@@ -234,7 +339,8 @@ public partial class CityView : Control
         {
             if (_dragging) { _pan += mm.Relative; ClampPan(); QueueRedraw(); return; }
             var h = PlotAt(mm.Position);
-            if (h != _hover) { _hover = h; QueueRedraw(); }
+            _mouse = mm.Position;
+            if (h != _hover || h != null) { _hover = h; QueueRedraw(); }
             MouseDefaultCursorShape = h != null ? CursorShape.PointingHand : CursorShape.Arrow;
         }
         else if (e is InputEventMouseButton { ButtonIndex: MouseButton.Right or MouseButton.Middle } drag)
@@ -244,10 +350,11 @@ public partial class CityView : Control
         }
         else if (e is InputEventMouseButton { Pressed: true } mb)
         {
-            if (mb.ButtonIndex == MouseButton.WheelUp) { ZoomAbout(mb.Position, 1.15f); AcceptEvent(); return; }
+            if (mb.ButtonIndex == MouseButton.WheelUp) { ZoomAbout(mb.Position, 1.15f); UpdateLayer(); AcceptEvent(); return; }
             if (mb.ButtonIndex == MouseButton.WheelDown)
             {
                 if (_zoom <= 1.0001f) BackRequested?.Invoke(); else ZoomAbout(mb.Position, 1 / 1.15f);
+                UpdateLayer();
                 AcceptEvent();
                 return;
             }
@@ -372,28 +479,75 @@ public partial class CityView : Control
                 DrawCircle(r.Position + new Vector2(10, r.Size.Y - 10), 6, UiTheme.Bad);
         }
 
-        DrawTitle(font, snap);
+        DrawHoverCard(font, snap);
     }
 
-    private void DrawTitle(Font font, CitySnapshot snap)
+    /// <summary>The plot hover card (mock: "Vacant plot · Irwell bank / £… / Suits …"), drawn beside the cursor.</summary>
+    private void DrawHoverCard(Font font, CitySnapshot snap)
     {
-        // Title cartouche.
-        string title = snap.Name;
-        string sub = $"{snap.Population / 1000:N0}k people · {snap.Plots.Count(p => p.Building is null)} of {snap.Plots.Count} plots free";
-        var tsz = font.GetStringSize(title, HorizontalAlignment.Left, -1, Ui.Scale(26));
-        var ssz = font.GetStringSize(sub, HorizontalAlignment.Left, -1, Ui.Scale(13));
-        float w = Mathf.Max(tsz.X, ssz.X) + 32;
-        var box = new Rect2(new Vector2((Size.X - w) / 2, 10), new Vector2(w, tsz.Y + ssz.Y + 14));
-        DrawRect(box, new Color(UiTheme.Parchment, 0.92f));
-        DrawRect(box, UiTheme.Ink, false, 1.2f);
-        DrawString(font, new Vector2((Size.X - tsz.X) / 2, box.Position.Y + tsz.Y), title, HorizontalAlignment.Left, -1, Ui.Scale(26), UiTheme.Ink);
-        DrawString(font, new Vector2((Size.X - ssz.X) / 2, box.Position.Y + tsz.Y + ssz.Y + 4), sub, HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.InkSoft);
-
-        // Key.
-        var key = new Vector2(14, Size.Y - 14);
-        DrawString(font, key, "Hover a plot for details · click an empty plot to build · scroll to zoom, right-drag to pan · Esc for Britain",
-            HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.InkSoft);
+        if (_hover == null || _dragging) return;
+        var plot = snap.Plots.FirstOrDefault(p => p.Id == _hover);
+        if (plot == null) return;
+        var b = Occupant(plot.Id);
+        string title, figure, note;
+        Color figColor = UiTheme.Ink;
+        if (b == null)
+        {
+            var fits = _game!.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)).ToList();
+            title = $"Vacant plot · {Cap(KindName(plot.Kind))}";
+            figure = fits.Count == 0 ? "Nothing fits here" : "from " + Ui.Money(fits.Min(t => t.BuildCostFarthings));
+            note = fits.Count == 0 ? "" : "Suits " + string.Join(", ", fits.Select(t => t.Name.ToLowerInvariant())) + ". Click to build.";
+        }
+        else
+        {
+            var firm = _game!.Snap.Firms.First(f => f.Id == b.Firm);
+            string name = _game.Data.BuildingTypes[_game.Data.BuildingTypeIndex(b.Type)].Name;
+            bool mine = _game.IsMe(firm);
+            title = name + (b.Level > 1 ? $" ×{b.Level}" : "") + " · " + (mine ? "yours" : firm.Name);
+            figure = (b.ProfitLastMonth >= 0 ? "+" : "−") + Ui.Money(Math.Abs(b.ProfitLastMonth)) + " last month";
+            figColor = b.ProfitLastMonth >= 0 ? UiTheme.Good : UiTheme.Bad;
+            note = $"Ran {b.BatchesLastMonth} of {b.CapacityPerMonth} batches." + (mine ? " Click to manage." : "");
+        }
+        int ts = Ui.Scale(16), fs = Ui.Scale(22), ns = Ui.Scale(14);
+        float wrap = 340;
+        var italic = CompendiumBook.ItalicFont ?? font;
+        var noteLines = WrapText(italic, note, ns, wrap);
+        float w = Mathf.Max(font.GetStringSize(title, HorizontalAlignment.Left, -1, ts).X, wrap * (noteLines.Count > 1 ? 1 : 0)) + 36;
+        w = Mathf.Max(w, font.GetStringSize(figure, HorizontalAlignment.Left, -1, fs).X + 36);
+        foreach (var l in noteLines) w = Mathf.Max(w, italic.GetStringSize(l, HorizontalAlignment.Left, -1, ns).X + 36);
+        float h = 16 + ts + 8 + fs + 6 + noteLines.Count * (ns + 6) + 10;
+        var pos = _mouse + new Vector2(22, 18);
+        if (pos.X + w > Size.X - 8) pos.X = _mouse.X - w - 18;
+        if (pos.Y + h > Size.Y - 8) pos.Y = Size.Y - 8 - h;
+        var r = new Rect2(pos, new Vector2(w, h));
+        DrawRect(new Rect2(pos + new Vector2(3, 4), r.Size), new Color(0, 0, 0, 0.18f));
+        DrawRect(r, Palette.PaperLight);
+        DrawRect(r, UiTheme.Ink, false, 1.2f);
+        DrawRect(r.Grow(-4), Palette.PaperEdge, false, 1f);
+        float y = pos.Y + 14 + ts;
+        DrawString(font, new Vector2(pos.X + 18, y), title, HorizontalAlignment.Left, -1, ts, UiTheme.Ink);
+        y += 8 + fs;
+        DrawString(font, new Vector2(pos.X + 18, y), figure, HorizontalAlignment.Left, -1, fs, figColor);
+        y += 6;
+        foreach (var l in noteLines) { y += ns + 6; DrawString(italic, new Vector2(pos.X + 18, y), l, HorizontalAlignment.Left, -1, ns, UiTheme.InkSoft); }
     }
+
+    private static List<string> WrapText(Font f, string text, int size, float width)
+    {
+        var lines = new List<string>();
+        if (text == "") return lines;
+        var cur = "";
+        foreach (var word in text.Split(' '))
+        {
+            var t = cur == "" ? word : cur + " " + word;
+            if (f.GetStringSize(t, HorizontalAlignment.Left, -1, size).X > width && cur != "") { lines.Add(cur); cur = word; }
+            else cur = t;
+        }
+        if (cur != "") lines.Add(cur);
+        return lines;
+    }
+
+    private static string Cap(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
 
     /// <summary>Plan mode: plot overlays (plot_styles.md), then every elevation and prop in painter's order (by anchor y).</summary>
     private void DrawPlanPlots(float s, Font font, CitySnapshot snap)
@@ -416,7 +570,7 @@ public partial class CityView : Control
             {
                 DrawColoredPolygon(pts, new Color(UiTheme.Parchment, hover ? 0.85f : 0.45f));
                 for (int i = 0; i < pts.Length; i++)
-                    DrawDashedLine(pts[i], pts[(i + 1) % pts.Length], hover ? UiTheme.Gold : new Color(UiTheme.Ink, 0.6f), hover ? 3f : 1.5f, 6);
+                    DrawDashedLine(pts[i], pts[(i + 1) % pts.Length], hover ? Palette.Prussian : new Color(UiTheme.Ink, 0.6f), hover ? 3f : 1.5f, 6);
             }
             else
             {
