@@ -136,7 +136,7 @@ public partial class Main
                 foreach (var inp in r.Inputs) if (inp.Good == gi) industryDemand += inp.Quantity * ind.BatchesPerMonth;
             }
         }
-        long households = g.Snap.Cities.Where(c => !c.Abroad).Sum(c => c.Population) / 1000 * gd.HouseholdDemandPer1000PerMonth;
+        long households = gd.HouseholdDemandPer1000PerMonth.MulRound(g.Snap.Cities.Where(c => !c.Abroad).Sum(c => c.Population)) / 1000;
         col.AddChild(InfoNumbers(
             ("Held by merchants", $"{Ui.Qty(stock)} {gd.Unit}", "Stock on every town's market"),
             ("In your warehouses", $"{Ui.Qty(mine)} {gd.Unit}" + (stock + mine > 0 ? $" ({Permille(mine * 1000 / Math.Max(1, stock + mine))} of all held)" : ""), null),
