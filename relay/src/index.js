@@ -5,6 +5,7 @@
 //          host → relay: {"to":N,"data":"<line>"}   (to 0 = every guest)
 //   Guest: GET /join/MILL-4821  (WebSocket) → text frames are protocol lines both ways
 //   GET /health → "ok"
+//   GET /status → {"rooms":N,"players":M}  (counts only; rooms seen in the last 3 minutes)
 
 const WORDS = ["MILL", "LOOM", "KILN", "COKE", "SPINDLE", "FORGE", "CANAL", "WHARF", "MINE", "SHED", "MULE", "JENNY",
   "ANVIL", "BOBBIN", "SHUTTLE", "PIT", "LOCK", "QUAY", "DOCK", "FOUNDRY"];
@@ -26,6 +27,10 @@ export default {
     const url = new URL(request.url);
     const parts = url.pathname.split("/").filter(Boolean);
     if (parts[0] === "health") return new Response("ok");
+    if (parts[0] === "status") {
+      const reg = env.REGISTRY.get(env.REGISTRY.idFromName("registry"));
+      return reg.fetch("https://registry/status");
+    }
     if (request.headers.get("Upgrade") !== "websocket")
       return new Response("IR Guild relay. Connect with the game.", { status: 426 });
 
@@ -47,9 +52,35 @@ export default {
   },
 };
 
+const ROOM_TTL_MS = 3 * 60 * 1000;
+
+// Counts live rooms for /status and for the deploy job (which waits while anyone is playing).
+export class Registry {
+  constructor(state) { this.storage = state.storage; }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === "/set") {
+      const { code, players } = await request.json();
+      if (players > 0) await this.storage.put(code, { players, at: Date.now() });
+      else await this.storage.delete(code);
+      return new Response("ok");
+    }
+    const now = Date.now();
+    let rooms = 0, players = 0;
+    for (const [code, v] of await this.storage.list()) {
+      if (now - v.at > ROOM_TTL_MS) { await this.storage.delete(code); continue; }
+      rooms++; players += v.players;
+    }
+    return Response.json({ rooms, players });
+  }
+}
+
 export class Room {
-  constructor(state) {
+  constructor(state, env) {
     this.state = state;
+    this.env = env;
+    this.reported = 0;
     this.host = null;
     this.guests = new Map(); // id -> WebSocket
     this.nextId = 1;
@@ -66,6 +97,7 @@ export class Room {
       server.accept();
       this.host = server;
       server.send(JSON.stringify({ ev: "room", code: this.code }));
+      this.report(true);
       server.addEventListener("message", (e) => this.fromHost(e.data));
       const bye = () => this.closeRoom();
       server.addEventListener("close", bye);
@@ -80,6 +112,7 @@ export class Room {
       const id = this.nextId++;
       this.guests.set(id, server);
       this.toHost({ ev: "open", id });
+      this.report(true);
       server.addEventListener("message", (e) => {
         if (typeof e.data !== "string" || e.data.length > MAX_FRAME) return;
         this.toHost({ ev: "msg", id, data: e.data });
@@ -87,6 +120,7 @@ export class Room {
       const bye = () => {
         if (!this.guests.delete(id)) return;
         this.toHost({ ev: "close", id });
+        this.report(true);
       };
       server.addEventListener("close", bye);
       server.addEventListener("error", bye);
@@ -99,8 +133,21 @@ export class Room {
     try { this.host?.send(JSON.stringify(obj)); } catch { this.closeRoom(); }
   }
 
+  // Tell the registry how many are playing: on every change, and at most once a minute otherwise (host heartbeats).
+  report(force) {
+    const now = Date.now();
+    if (!force && now - this.reported < 60 * 1000) return;
+    this.reported = now;
+    const players = this.host ? 1 + this.guests.size : 0;
+    const reg = this.env.REGISTRY.get(this.env.REGISTRY.idFromName("registry"));
+    this.state.waitUntil(reg.fetch("https://registry/set", {
+      method: "POST", body: JSON.stringify({ code: this.code, players }),
+    }).catch(() => { }));
+  }
+
   fromHost(raw) {
     if (typeof raw !== "string" || raw.length > MAX_FRAME) return;
+    this.report(false);
     let m;
     try { m = JSON.parse(raw); } catch { return; }
     if (typeof m.data !== "string") {
@@ -120,6 +167,7 @@ export class Room {
   closeRoom() {
     const host = this.host;
     this.host = null;
+    if (host) this.report(true);
     for (const ws of this.guests.values()) { try { ws.close(1001, "Host left"); } catch { } }
     this.guests.clear();
     try { host?.close(1001, "Room closed"); } catch { }

@@ -28,6 +28,15 @@ public sealed class NetMessage
     /// <summary>hello: the guest's build label and game-data fingerprint (version check).</summary>
     public string? Build { get; set; }
     public string? DataHash { get; set; }
+    /// <summary>resume: the host's whole operation stream so far, for a player joining a running game.</summary>
+    public JournalOp[]? Ops { get; set; }
+}
+
+/// <summary>One entry of the host's operation stream: an order (Cmd) or a run of Steps.</summary>
+public sealed class JournalOp
+{
+    public SimCommand? Cmd { get; set; }
+    public int Steps { get; set; }
 }
 
 /// <summary>A player's place in the match. Seat 0 is the host. FirmId is the sim firm that seat controls.</summary>

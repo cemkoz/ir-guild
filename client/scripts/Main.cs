@@ -101,6 +101,7 @@ public partial class Main : Control
         if (_game?.Net != null)
         {
             _game.PumpNet();
+            CheckDropped();
             if (_game.IsGuest) { if (_speed != _game.Net.Speed) SetSpeed(_game.Net.Speed); return; }
         }
         if (_game is null || _game.GameOver || _speed == 0) return;

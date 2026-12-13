@@ -122,4 +122,38 @@ public class LockstepTests
         Assert.Contains("build 21", m.Text);
         Assert.Single(host.Seats);
     }
+
+    [Fact]
+    public void A_dropped_player_rejoins_a_running_game_and_stays_in_sync()
+    {
+        var (host, guests) = Match(2, seed: 11);
+        using var _h = host;
+        var data = host.Sim!.Data;
+        var city = data.Cities[0].Id; var good = data.Goods[0].Id;
+        guests[0].Submit(new BuyCommand(0, "Bot0", city, good, 2));
+        for (int i = 0; i < 40; i++) host.StepOnce();
+        guests[1].Dispose(); // Bot1 drops
+        Until(() => host.ConnectedSeats == 2, () => { host.Poll(); guests[0].Poll(); });
+        for (int i = 0; i < 30; i++) host.StepOnce();
+
+        var back = LockstepGuest.Connect(data, "127.0.0.1:" + host.Port, "bot1", timeoutMs: 5000); // name match is case-insensitive
+        Until(() => back.Started, () => { host.Poll(); back.Poll(); });
+        Assert.Equal("Bot1", back.MyFirm);
+        back.Submit(new BuyCommand(0, "Bot1", city, good, 1));
+        Thread.Sleep(20);
+        for (int i = 0; i < 2 * Simulation.TicksPerMonth; i++) host.StepOnce();
+        Until(() => back.Sim!.Tick == host.Sim.Tick && guests[0].Sim!.Tick == host.Sim.Tick,
+            () => { host.Poll(); back.Poll(); guests[0].Poll(); });
+        Thread.Sleep(200); host.Poll();
+        Assert.Equal(host.Sim.StateHash(), back.Sim!.StateHash());
+        Assert.Equal(host.Sim.StateHash(), guests[0].Sim!.StateHash());
+        Assert.Null(host.Desync);
+        Assert.Contains(host.Sim.CommandLog, c => c is BuyCommand { Firm: "Bot1" });
+
+        // A stranger can't join when every seat is connected.
+        var extra = LockstepGuest.Connect(data, "127.0.0.1:" + host.Port, "Zed", timeoutMs: 5000);
+        Until(() => extra.Disconnected, () => { host.Poll(); extra.Poll(); });
+        Assert.Contains("every seat", extra.RejectReason);
+        back.Dispose(); guests[0].Dispose(); extra.Dispose();
+    }
 }

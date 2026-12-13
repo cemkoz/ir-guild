@@ -173,6 +173,9 @@ public sealed class RelayHostLink : IDisposable
     private void SendTo(int id, string line) =>
         _pipe.Send(new JsonObject { ["to"] = id, ["data"] = line }.ToJsonString());
 
+    /// <summary>A frame the relay ignores, to keep the socket warm while the game is paused.</summary>
+    public void Heartbeat() => _pipe.Send("{\"hb\":1}");
+
     private void Kick(int id) => _pipe.Send(new JsonObject { ["kick"] = id }.ToJsonString());
 
     public void Dispose()

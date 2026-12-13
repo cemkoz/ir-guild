@@ -83,6 +83,7 @@ public sealed class LockstepHost : LockstepPeer
     private string? _dataHashCache;
     private string _dataHash => _dataHashCache ??= Wire.DataHash(Data);
     private readonly List<SimCommand> _local = new();
+    private readonly List<JournalOp> _journal = new(); // everything every peer has applied, for hot-joins
     private volatile bool _stopping;
 
     public override bool IsHost => true;
@@ -160,6 +161,8 @@ public sealed class LockstepHost : LockstepPeer
         long before = Sim.Tick;
         Sim.Step();
         _seq++;
+        if (_journal.Count > 0 && _journal[^1].Cmd is null) _journal[^1].Steps++;
+        else _journal.Add(new JournalOp { Steps = 1 });
         if (Sim.Tick != before && Sim.Tick % Simulation.TicksPerMonth == 0)
         {
             _hashes[_seq] = Sim.StateHash();
@@ -197,6 +200,13 @@ public sealed class LockstepHost : LockstepPeer
             RaiseNotice($"{seat.Name} left the game" + (Started ? "; their house stands idle." : "."));
             Broadcast(new NetMessage { T = "notice", Text = $"{seat.Name} left the game." });
         }
+        if (_heartbeat.ElapsedMilliseconds >= HeartbeatMs)
+        {
+            // Keep idle sockets (paused game) from being closed by routers or the relay's edge.
+            Broadcast(new NetMessage { T = "hb" });
+            _relay?.Heartbeat();
+            _heartbeat.Restart();
+        }
         if (!Started || _flushClock.ElapsedMilliseconds >= FlushIntervalMs)
         {
             foreach (var (conn, _) in _guests) conn.Flush();
@@ -208,6 +218,8 @@ public sealed class LockstepHost : LockstepPeer
     /// <summary>Guests get at most one bundled send per interval once the match runs (≤ 10 packets/s, any speed).</summary>
     public const int FlushIntervalMs = 100;
     private readonly System.Diagnostics.Stopwatch _flushClock = System.Diagnostics.Stopwatch.StartNew();
+    public const int HeartbeatMs = 15000;
+    private readonly System.Diagnostics.Stopwatch _heartbeat = System.Diagnostics.Stopwatch.StartNew();
 
     private LobbySeat Handle(Connection conn, LobbySeat seat, NetMessage m)
     {
@@ -219,9 +231,20 @@ public sealed class LockstepHost : LockstepPeer
                 string? why = !sameBuild
                     ? $"The host is on build {Wire.Build}; you have {(m.Build is null ? "an older build" : "build " + m.Build)}. "
                       + "Everyone needs the same build: download the latest IRGuild-windows.zip from the releases page."
-                    : Started ? "The game has already started."
+                    : Started ? (FreeSeatFor(m.Name) is null ? "The game is running and every seat is taken." : null)
                     : Seats.Count >= MaxSeats ? $"The game is full ({MaxSeats} players)." : null;
                 if (why != null) { conn.Send(new NetMessage { T = "reject", Text = why }); conn.Flush(); conn.Dispose(); break; }
+                if (Started)
+                {
+                    // Hot-join: take back your own seat (same name), or an idle one, and replay the match so far.
+                    seat = FreeSeatFor(m.Name)!;
+                    conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat });
+                    conn.Send(new NetMessage { T = "resume", Seed = Seed, Start = StartOption, Seats = Seats.ToArray(), Ops = _journal.ToArray(), Speed = Speed });
+                    conn.Flush();
+                    RaiseNotice($"{m.Name} joined the running game as {seat.Name}'s house.");
+                    Broadcast(new NetMessage { T = "notice", Text = $"{m.Name} joined the running game as {seat.Name}'s house." });
+                    break;
+                }
                 int next = Enumerable.Range(1, MaxSeats).First(n => Seats.All(s => s.Seat != n));
                 seat = new LobbySeat(next, string.IsNullOrWhiteSpace(m.Name) ? $"Player {next + 1}" : m.Name!.Trim(),
                     FirmIdFor(Data, m.Name ?? "", Seats.Select(s => s.FirmId)));
@@ -253,12 +276,23 @@ public sealed class LockstepHost : LockstepPeer
         return seat;
     }
 
+    /// <summary>A started match's seat with nobody connected: the one with this player's name first, else the first idle one.</summary>
+    private LobbySeat? FreeSeatFor(string? name)
+    {
+        var idle = Seats.Where(s => s.Seat != 0 && _guests.All(g => g.seat.Seat != s.Seat || g.conn.Closed)).ToList();
+        return idle.FirstOrDefault(s => string.Equals(s.Name, name?.Trim(), StringComparison.OrdinalIgnoreCase)) ?? idle.FirstOrDefault();
+    }
+
+    /// <summary>Seats with a player connected right now (the host's always).</summary>
+    public int ConnectedSeats => 1 + _guests.Count(g => g.seat.Seat > 0 && !g.conn.Closed);
+
     private void Exec(SimCommand cmd)
     {
         var stamped = cmd with { Tick = Sim!.Tick };
         try { Sim.Execute(stamped); }
         catch (Exception e) when (e is InvalidOperationException or ArgumentException or GameDataException)
         { RaiseNotice("Order refused: " + e.Message); return; }
+        _journal.Add(new JournalOp { Cmd = stamped });
         Broadcast(new NetMessage { T = "exec", Cmd = stamped });
     }
 
@@ -340,6 +374,20 @@ public sealed class LockstepGuest : LockstepPeer
                 case "welcome": MySeat = m.Seat; break;
                 case "reject": RejectReason = m.Text; Disconnected = true; RaiseNotice("Refused: " + m.Text); break;
                 case "lobby": Seats = m.Seats ?? Array.Empty<LobbySeat>(); RaiseLobby(); break;
+                case "resume":
+                    Seats = m.Seats ?? Seats;
+                    Seed = m.Seed;
+                    StartOption = m.Start;
+                    Speed = m.Speed;
+                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats);
+                    foreach (var op in m.Ops ?? Array.Empty<JournalOp>())
+                    {
+                        if (op.Cmd != null) { Sim.Execute(op.Cmd); continue; }
+                        for (int i = 0; i < op.Steps; i++) { Sim.Step(); _seq++; }
+                    }
+                    SendHash();
+                    RaiseStarted();
+                    break;
                 case "start":
                     Seats = m.Seats ?? Seats;
                     Seed = m.Seed;
@@ -367,6 +415,7 @@ public sealed class LockstepGuest : LockstepPeer
                 case "chat": RaiseNotice($"{m.Name}: {m.Text}"); break;
             }
         }
+        if (_hb.ElapsedMilliseconds >= LockstepHost.HeartbeatMs) { _conn.Send(new NetMessage { T = "hb" }); _hb.Restart(); }
         if (_conn.Closed && _conn.Inbox.IsEmpty && !Disconnected)
         {
             Disconnected = true;
@@ -379,6 +428,7 @@ public sealed class LockstepGuest : LockstepPeer
     public int Backlog => _conn.Inbox.Count;
 
     private long _seq;
+    private readonly System.Diagnostics.Stopwatch _hb = System.Diagnostics.Stopwatch.StartNew();
     private void SendHash() => _conn.Send(new NetMessage { T = "hash", Tick = Sim!.Tick, Seq = _seq, Hash = Sim.StateHash() });
 
     private void FlagDesync(string why)
