@@ -418,3 +418,52 @@
       Review 49(3), 1996, pp. 491-515
     - F.C. Mather, After the Canal Duke (OUP, 1970), pp. 340-349
     - G.R. Porter, The Progress of the Nation (1851), p. 622
+- id: corn_law_repeal_interests_vs_ideas
+  question: Was Corn Law repeal (1846) driven by constituency economic interests or by ideas and statecraft?
+  positions:
+  - view: 'Interests: MPs'' votes track the economic composition of their constituencies and the export orientation
+      of local industry; the Anti-Corn Law League succeeded by organising those interests.'
+    proponents:
+    - Cheryl Schonhardt-Bailey, From the Corn Laws to Free Trade (2006)
+    - McKeown, "The politics of Corn Law repeal", BJPS 1989
+    sources:
+    - Roll-call analysis of the 1842-46 divisions
+  - view: 'Ideas and statecraft: Peel''s conversion, liberal Tory economic doctrine and fear of Irish famine and
+      social order mattered more than constituency interests.'
+    proponents:
+    - Boyd Hilton, Corn, Cash, Commerce (1977); The Age of Atonement (1988)
+    - Anthony Howe, Free Trade and Liberal England (1997)
+    - Douglas Irwin, "Political economy and Peel's repeal of the Corn Laws", Economics & Politics 1989
+    sources:
+    - Peel's papers and speeches
+    - Irwin's finding that ideas shifted Peelite votes
+- id: old_corruption
+  question: How corrupt was the unreformed state, and was it reformed before or because of 1832?
+  positions:
+  - view: Old Corruption was a real system of sinecures, pensions and patronage that captured rents for an aristocratic
+      elite; radical pressure forced its dismantling.
+    proponents:
+    - W.D. Rubinstein, "The end of Old Corruption in Britain 1780-1860", Past & Present 1983
+    sources:
+    - Sinecure and pension costs; radical Black Books
+  - view: Much of Old Corruption was dismantled internally by economical reform from 1780 to 1830, before the Reform
+      Act, driven by fiscal pressure and administrative reform.
+    proponents:
+    - Philip Harling, The Waning of "Old Corruption" (1996)
+    sources:
+    - Decline of sinecure costs from the 1780s
+- id: parliament_responsiveness
+  question: Was Parliament responsive to economic demand for legislation after 1688?
+  positions:
+  - view: 'Yes: the volume of private Acts (enclosure, canals, turnpikes) tracked economic returns, making Parliament
+      a flexible market for property-rights reorganisation.'
+    proponents:
+    - Dan Bogart & Gary Richardson, "Property rights and Parliament in industrializing Britain", JLE 2011
+    sources:
+    - Estate and infrastructure Acts move with interest rates and returns
+  - view: 'Partly: about a third of legislative attempts failed, and patterns reflect elite interests and parliamentary
+      capacity, not just demand.'
+    proponents:
+    - Julian Hoppit, Failed Legislation 1660-1800 (1997); "Patterns of parliamentary legislation", HJ 1996
+    sources:
+    - 7,025 failed attempts against 14,216 Acts 1660-1800

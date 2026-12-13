@@ -2,7 +2,7 @@
 """Validate data/game/*.json and data/history/**/*.y?ml against data/schemas/.
 
 History files are matched to a schema by name: series/<id>.yaml -> series, and
-goods|recipes|technologies|events|debates(.yaml|.json) -> that schema. Exit 1 on any error.
+goods|recipes|technologies|events|debates|acts(.yaml|.json) -> that schema. Exit 1 on any error.
 Usage: python3 tools/validate_data.py   (requires: pip install jsonschema pyyaml)
 """
 import json, pathlib, sys
@@ -32,7 +32,7 @@ for name in ["goods", "recipes", "cities", "links", "economy", "buildings", "sce
     check(game / f"{name}.json", load_schema("game", name))
 
 hist = ROOT / "data" / "history"
-named = {"goods", "recipes", "technologies", "events", "debates"}
+named = {"goods", "recipes", "technologies", "events", "debates", "acts"}
 checked = 0
 for path in sorted(hist.rglob("*")):
     if path.suffix not in (".yaml", ".yml", ".json"):
