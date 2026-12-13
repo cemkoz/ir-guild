@@ -1,0 +1,1809 @@
+# Register of economically relevant public Acts 1770-1914 (Gemini task T7, done by Claude Research after Gemini usage ran out).
+# Schema: data/schemas/history/acts.schema.json. Mechanic: docs/research/parliament-acts-mechanic.md
+- id: corn_law_1773
+  name: Corn Law 1773 (Pownall's Act)
+  citation: 13 Geo. III c. 43
+  category: trade
+  first_proposed:
+    year: 1772
+    form: bill
+  passed:
+    year: 1773
+  interests_for:
+  - urban consumers
+  - manufacturers
+  interests_against:
+  - landed interest
+  triggers:
+  - dearth 1766-1772, food riots
+  amended_or_repealed_by:
+  - corn_law_1791
+  game_levers:
+  - grain import wedge
+  effects:
+  - text: Wheat imports at nominal 6d duty once home price reached 48s/qr; export bounty only below 44s. The most
+      liberal corn regime of the century.
+  sources:
+  - Barnes, A History of the English Corn Laws (1930)
+  - Gras (1915)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: corn_law_1791
+  name: Corn Law 1791
+  citation: 31 Geo. III c. 30
+  category: trade
+  passed:
+    year: 1791
+  interests_for:
+  - landed interest
+  amended_or_repealed_by:
+  - corn_law_1804
+  game_levers:
+  - grain import wedge
+  effects:
+  - text: Prohibitive import duty below 50s/qr, middle duty 50-54s, nominal 6d above 54s.
+  sources:
+  - Barnes (1930)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: corn_law_1804
+  name: Corn Law 1804 (Western's Act)
+  citation: 44 Geo. III c. 109
+  category: trade
+  passed:
+    year: 1804
+  interests_for:
+  - landed interest
+  triggers:
+  - price fall after 1802 peace
+  amended_or_repealed_by:
+  - corn_law_1815
+  game_levers:
+  - grain import wedge
+  effects:
+  - text: High duty below 63s/qr; 2s 6d at 63-66s; 6d above 66s. Little effect in the war-inflated price years.
+  sources:
+  - Barnes (1930)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: corn_law_1815
+  name: Importation Act 1815 (Corn Law)
+  citation: 55 Geo. III c. 26
+  category: trade
+  first_proposed:
+    year: 1813
+    form: select committee report
+    note: Parnell committee 1813; 1814 resolutions dropped
+  failed_attempts:
+  - year: 1814
+    stage: withdrawn
+    note: Parnell resolutions shelved after petitions
+  passed:
+    year: 1815
+    royal_assent: '1815-03-23'
+  interests_for:
+  - landed interest
+  - farmers
+  interests_against:
+  - manufacturers
+  - urban workers
+  - Whig political economists (Ricardo, Malthus split)
+  triggers:
+  - post-war price collapse 1813-14
+  - fear of Baltic grain after peace
+  amended_or_repealed_by:
+  - corn_law_1828_sliding_scale
+  game_levers:
+  - grain import wedge
+  - 'grievance: bread price'
+  effects:
+  - text: Foreign wheat prohibited below 80s/qr (colonial below 67s). London riots March 1815.
+  - text: Home prices volatile; protection weaker in practice than in law after 1820.
+  sources:
+  - Barnes (1930)
+  - Hilton, Corn, Cash, Commerce (1977)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: corn_law_1828_sliding_scale
+  name: Corn Law 1828 (sliding scale)
+  citation: 9 Geo. IV c. 60
+  category: trade
+  failed_attempts:
+  - year: 1827
+    stage: lords
+    note: Canning's sliding-scale bill wrecked by Wellington's warehousing amendment in the Lords
+  passed:
+    year: 1828
+  sponsors:
+  - William Huskisson
+  - Duke of Wellington (ministry)
+  amended_or_repealed_by:
+  - corn_law_1842
+  game_levers:
+  - grain import wedge
+  effects:
+  - text: Duty 20s 8d at 66s/qr falling to 1s at 73s and above.
+  sources:
+  - Hilton (1977)
+  - Barnes (1930)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: corn_law_1842
+  name: Corn Importation Act 1842
+  citation: 5 & 6 Vict. c. 14
+  category: trade
+  passed:
+    year: 1842
+  sponsors:
+  - Robert Peel
+  opponents:
+  - Anti-Corn Law League (wanted repeal)
+  triggers:
+  - depression 1839-42
+  - ACLL agitation
+  amended_or_repealed_by:
+  - corn_law_repeal_1846
+  game_levers:
+  - grain import wedge
+  effects:
+  - text: 'Revised sliding scale: maximum 20s at 51s/qr, 1s at 73s+. Roughly halved protection.'
+  sources:
+  - Schonhardt-Bailey, From the Corn Laws to Free Trade (2006)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: corn_law_repeal_1846
+  name: Importation Act 1846 (repeal of the Corn Laws)
+  citation: 9 & 10 Vict. c. 22
+  category: trade
+  first_proposed:
+    year: 1838
+    form: motion
+    note: C.P. Villiers' annual motions for total repeal began 1838
+  failed_attempts:
+  - year: 1838
+    stage: commons_vote
+    note: Villiers motion defeated
+  - year: 1839
+    stage: commons_vote
+    note: Villiers motion defeated
+  - year: 1840
+    stage: commons_vote
+    note: Villiers motion defeated
+  - year: 1842
+    stage: commons_vote
+    note: Villiers motion defeated by a large majority
+  - year: 1843
+    stage: commons_vote
+    note: Villiers motion defeated
+  - year: 1844
+    stage: commons_vote
+    note: Villiers motion defeated
+  - year: 1845
+    stage: commons_vote
+    note: Villiers motion defeated
+  passed:
+    year: 1846
+    royal_assent: '1846-06-26'
+  votes:
+  - house: commons
+    stage: third reading
+    date: '1846-05-15'
+    ayes: 327
+    noes: 229
+    source: Hansard (api.parliament.uk/historic-hansard)
+  - house: lords
+    stage: second reading
+    date: '1846-05-28'
+    ayes: 211
+    noes: 164
+    source: Hansard (api.parliament.uk/historic-hansard)
+  sponsors:
+  - Robert Peel
+  - Richard Cobden
+  - John Bright
+  - C.P. Villiers
+  opponents:
+  - Lord George Bentinck
+  - Benjamin Disraeli
+  - Protectionist Conservatives
+  interests_for:
+  - Anti-Corn Law League (Manchester manufacturers)
+  - free-trade Whigs
+  - Peelites
+  interests_against:
+  - landed interest
+  - Central Agricultural Protection Society (1844)
+  triggers:
+  - Irish potato blight and failed 1845 harvest
+  - ACLL agitation and registration campaign
+  - Peel's conversion
+  game_levers:
+  - grain import wedge removed
+  - League mechanic (status-mechanic.md §6)
+  effects:
+  - text: Duties cut at once and reduced to a nominal 1s/qr from 1 Feb 1849.
+  - text: Conservative party split; Peel's ministry fell on 29 June 1846 (Irish coercion bill).
+  - text: 'Interests vs ideas debated: Schonhardt-Bailey (2006) finds constituency economic interests predict votes;
+      Hilton and Howe stress ideology and Peel''s statecraft.'
+    source: Schonhardt-Bailey (2006); Howe, Free Trade and Liberal England (1997)
+  sources:
+  - Schonhardt-Bailey (2006)
+  - McCord, The Anti-Corn Law League (1958)
+  - Hansard (api.parliament.uk/historic-hansard)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+  notes: Flagship Great Debate. Villiers division numbers by year to be added from Hansard.
+- id: reciprocity_of_duties_act_1823
+  name: Reciprocity of Duties Act 1823
+  citation: 4 Geo. IV c. 77
+  category: trade
+  passed:
+    year: 1823
+  sponsors:
+  - William Huskisson
+  game_levers:
+  - shipping protection (partial)
+  effects:
+  - text: Allowed treaties equalising shipping duties with foreign states; first breach of the Navigation system.
+  sources:
+  - Palmer, Politics, Shipping and the Repeal of the Navigation Laws (1990)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: huskisson_tariff_reforms_1825
+  name: Huskisson's customs consolidation and tariff reductions 1824-25
+  category: trade
+  passed:
+    year: 1825
+  sponsors:
+  - William Huskisson
+  - F.J. Robinson
+  game_levers:
+  - tariff on manufactures and raw materials
+  effects:
+  - text: Duties cut on raw silk, wool, iron, manufactured cottons and woollens; customs law consolidated into a
+      handful of Acts.
+  sources:
+  - Hilton (1977)
+  - Brady, William Huskisson and Liberal Reform (1928)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+  notes: Several Acts (6 Geo. IV cc. 104-114); treated as one package for the game.
+- id: peel_budget_1842
+  name: 'Peel''s 1842 budget: income tax and tariff reform'
+  citation: 5 & 6 Vict. c. 35 (income tax)
+  category: fiscal
+  passed:
+    year: 1842
+  sponsors:
+  - Robert Peel
+  triggers:
+  - deficits 1837-41
+  - depression
+  game_levers:
+  - tariff on raw materials
+  - income tax
+  effects:
+  - text: Income tax reintroduced at 7d in the £ on incomes over £150.
+  - text: Duties lowered on about 750 of 1,200 articles; raw materials near free.
+  sources:
+  - Gash, Sir Robert Peel (1972)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: peel_budget_1845
+  name: Peel's 1845 budget
+  category: trade
+  passed:
+    year: 1845
+  sponsors:
+  - Robert Peel
+  game_levers:
+  - raw cotton import duty removed
+  effects:
+  - text: Duties abolished on some 430 articles, including raw cotton; export duties abolished.
+  sources:
+  - Gash (1972)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: sugar_duties_act_1846
+  name: Sugar Duties Act 1846
+  citation: 9 & 10 Vict. c. 63
+  category: trade
+  passed:
+    year: 1846
+  sponsors:
+  - Lord John Russell (ministry)
+  interests_against:
+  - West India interest
+  game_levers:
+  - colonial preference
+  effects:
+  - text: Phased equalisation of duties on colonial and foreign (including slave-grown) sugar, complete 1854.
+  sources:
+  - Howe (1997)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: navigation_acts_repeal_1849
+  name: Navigation Act 1849 (repeal of the Navigation Laws)
+  citation: 12 & 13 Vict. c. 29
+  category: trade
+  passed:
+    year: 1849
+    royal_assent: '1849-06-26'
+  interests_for:
+  - merchants
+  - manufacturers
+  - colonies
+  interests_against:
+  - shipowners
+  game_levers:
+  - shipping protection removed
+  effects:
+  - text: Foreign and colonial carrying trades opened from 1 Jan 1850; coasting trade opened 1854 (17 & 18 Vict.
+      c. 5).
+  sources:
+  - Palmer (1990)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: cobden_chevalier_treaty_1860
+  name: Cobden-Chevalier Treaty and 1860 budget
+  category: trade
+  passed:
+    year: 1860
+  sponsors:
+  - Richard Cobden
+  - W.E. Gladstone
+  game_levers:
+  - 'foreign market access: Europe'
+  effects:
+  - text: Anglo-French commercial treaty (23 Jan 1860); Gladstone's budget removed duties on most manufactured imports;
+      start of the European treaty network with most-favoured-nation clauses.
+  sources:
+  - Dunham, The Anglo-French Treaty of Commerce of 1860 (1930)
+  - Lampe & Sharp (2013)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+  notes: A treaty implemented through customs legislation, not a single Act.
+- id: eic_charter_act_1813
+  name: East India Company Act 1813 (Charter Act)
+  citation: 53 Geo. III c. 155
+  category: trade
+  passed:
+    year: 1813
+    royal_assent: '1813-07-21'
+  interests_for:
+  - outport merchants (Liverpool, Glasgow, Bristol)
+  - manufacturers
+  interests_against:
+  - East India Company
+  game_levers:
+  - 'foreign market access: India'
+  effects:
+  - text: Company's India trade monopoly ended (private trade from 10 April 1814); China tea monopoly kept.
+  sources:
+  - Philips, The East India Company 1784-1834 (1940)
+  - Webster, The Twilight of the East India Company (2009)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: eic_charter_act_1833
+  name: Saint Helena / Government of India Act 1833 (Charter Act)
+  citation: 3 & 4 Will. IV c. 85
+  category: trade
+  passed:
+    year: 1833
+    royal_assent: '1833-08-28'
+  interests_for:
+  - free-trade merchants (Jardine Matheson)
+  interests_against:
+  - East India Company
+  game_levers:
+  - 'foreign market access: China'
+  effects:
+  - text: China trade monopoly ended 22 April 1834; Company became a purely governing body.
+  sources:
+  - Webster (2009)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: slave_trade_act_1807
+  name: Slave Trade Act 1807
+  citation: 47 Geo. III Sess. 1 c. 36
+  category: trade
+  first_proposed:
+    year: 1789
+    form: motion
+    note: Wilberforce's first abolition speech
+  failed_attempts:
+  - year: 1791
+    stage: commons_vote
+    note: Wilberforce motion defeated 163-88
+  - year: 1792
+    stage: lords
+    note: Commons voted gradual abolition by 1796; Lords stalled
+  - year: 1796
+    stage: commons_vote
+    note: abolition bill lost narrowly at third reading
+  passed:
+    year: 1807
+    royal_assent: '1807-03-25'
+  votes:
+  - house: commons
+    stage: second reading
+    date: '1807-02-23'
+    ayes: 283
+    noes: 16
+    source: Hansard (api.parliament.uk/historic-hansard)
+  sponsors:
+  - William Wilberforce
+  - Lord Grenville
+  - Charles James Fox
+  interests_against:
+  - West India interest
+  - Liverpool slave traders
+  game_levers:
+  - 'slave-grown supply: Atlantic'
+  effects:
+  - text: British slave trade illegal from 1 May 1807.
+  sources:
+  - Anstey, The Atlantic Slave Trade and British Abolition (1975)
+  - Drescher, Econocide (1977)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+  notes: 1791 division figures from Anstey (L).
+- id: slavery_abolition_act_1833
+  name: Slavery Abolition Act 1833
+  citation: 3 & 4 Will. IV c. 73
+  category: trade
+  passed:
+    year: 1833
+    royal_assent: '1833-08-28'
+  interests_against:
+  - West India interest
+  game_levers:
+  - colonial sugar cost
+  - 'status: compensated wealth'
+  effects:
+  - text: Slavery abolished in most colonies from 1 Aug 1834, with apprenticeship to 1838; £20m compensation to
+      slave-owners.
+  - text: Compensation records map British slave-ownership wealth into domestic investment.
+    source: UCL Legacies of British Slavery database
+  sources:
+  - Draper, The Price of Emancipation (2010)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: income_tax_act_1799
+  name: Income tax (Pitt) 1799
+  citation: 39 Geo. III c. 13
+  category: fiscal
+  passed:
+    year: 1799
+  sponsors:
+  - William Pitt
+  triggers:
+  - war finance
+  amended_or_repealed_by:
+  - income_tax_abolition_1816
+  game_levers:
+  - income tax
+  effects:
+  - text: First general income tax, 10% on incomes over £200; replaced by Addington's schedules 1803.
+  sources:
+  - O'Brien, "The political economy of British taxation 1660-1815", EHR 1988
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: income_tax_abolition_1816
+  name: Defeat of the income tax 1816
+  category: fiscal
+  passed:
+    year: 1816
+  votes:
+  - house: commons
+    stage: property tax renewal motion
+    date: '1816-03-18'
+    ayes: 201
+    noes: 238
+    source: Hansard (api.parliament.uk/historic-hansard)
+  opponents:
+  - country gentlemen
+  - City petitions
+  game_levers:
+  - income tax removed
+  effects:
+  - text: Government defeated; income tax lapsed; revenue shifted to indirect taxes (customs and excise) until 1842.
+  sources:
+  - Hilton (1977)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+  notes: A defeated government motion, recorded as passed=1816 for its effect. Division 238 against, 201 for (L).
+- id: salt_duty_repeal_1825
+  name: Repeal of the salt duty
+  category: fiscal
+  passed:
+    year: 1825
+  game_levers:
+  - 'input cost: salt (chemicals)'
+  effects:
+  - text: Salt duty, reduced in 1823, abolished from 1825; cheap salt underpinned the Leblanc alkali industry in
+      Lancashire and Tyneside.
+  sources:
+  - Hardie, A History of the Chemical Industry in Widnes (1950)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: combination_act_1799
+  name: Combination Act 1799
+  citation: 39 Geo. III c. 81
+  category: labour
+  passed:
+    year: 1799
+  sponsors:
+  - William Pitt
+  triggers:
+  - war-time radicalism
+  - millwrights' petition
+  amended_or_repealed_by:
+  - combination_act_1800
+  game_levers:
+  - selective enforcement (JP)
+  - labour bargaining
+  effects:
+  - text: Workers' combinations to raise wages criminal; summary trial before one JP.
+  sources:
+  - Orth, Combination and Conspiracy (1991)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: combination_act_1800
+  name: Combination Act 1800
+  citation: 39 & 40 Geo. III c. 106
+  category: labour
+  passed:
+    year: 1800
+  amended_or_repealed_by:
+  - combination_laws_repeal_1824
+  game_levers:
+  - selective enforcement (JP)
+  effects:
+  - text: 'Amended 1799 Act: two JPs, nominal ban on employers'' combinations too, arbitration clause.'
+  sources:
+  - Orth (1991)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: combination_laws_repeal_1824
+  name: Combination Laws Repeal Act 1824
+  citation: 5 Geo. IV c. 95
+  category: labour
+  passed:
+    year: 1824
+  sponsors:
+  - Joseph Hume
+  - Francis Place
+  amended_or_repealed_by:
+  - combinations_of_workmen_act_1825
+  game_levers:
+  - selective enforcement removed (partial)
+  effects:
+  - text: Repealed the Combination Acts; strike wave followed.
+  sources:
+  - Orth (1991)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: combinations_of_workmen_act_1825
+  name: Combinations of Workmen Act 1825
+  citation: 6 Geo. IV c. 129
+  category: labour
+  passed:
+    year: 1825
+  sponsors:
+  - William Huskisson
+  triggers:
+  - 1824-25 strike wave
+  amended_or_repealed_by:
+  - trade_union_act_1871
+  game_levers:
+  - labour bargaining
+  effects:
+  - text: Unions legal for wage bargaining but "molestation" and "obstruction" criminal.
+  sources:
+  - Orth (1991)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: health_and_morals_of_apprentices_act_1802
+  name: Health and Morals of Apprentices Act 1802
+  citation: 42 Geo. III c. 73
+  category: labour
+  passed:
+    year: 1802
+  sponsors:
+  - Sir Robert Peel (1st Bt), cotton master
+  game_levers:
+  - child labour supply
+  effects:
+  - text: Parish apprentices in cotton mills limited to 12 hours; little enforcement.
+  sources:
+  - Hutchins & Harrison, A History of Factory Legislation (1903)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: cotton_mills_act_1819
+  name: Cotton Mills and Factories Act 1819
+  citation: 59 Geo. III c. 66
+  category: labour
+  first_proposed:
+    year: 1815
+    form: bill
+    note: Peel senior's bill, campaign by Robert Owen
+  failed_attempts:
+  - year: 1816
+    stage: committee
+    note: referred to select committee; delayed by mill-owner opposition
+  passed:
+    year: 1819
+  game_levers:
+  - child labour supply
+  effects:
+  - text: No children under 9 in cotton mills; 12 hours for under-16s.
+  sources:
+  - Hutchins & Harrison (1903)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: factory_act_1833
+  name: Factory Act 1833 (Althorp's Act)
+  citation: 3 & 4 Will. IV c. 103
+  category: labour
+  failed_attempts:
+  - year: 1832
+    stage: committee
+    note: Sadler's ten-hours bill sent to select committee
+  - year: 1833
+    stage: commons_vote
+    note: Ashley's ten-hours bill displaced by the government bill
+  passed:
+    year: 1833
+    royal_assent: '1833-08-29'
+  sponsors:
+  - Lord Althorp
+  interests_for:
+  - Ten Hours movement (Oastler, Sadler, Ashley)
+  interests_against:
+  - textile masters
+  triggers:
+  - Sadler committee report 1832
+  amended_or_repealed_by:
+  - factory_act_1844
+  game_levers:
+  - child labour supply
+  - compliance cost
+  effects:
+  - text: 'Textile mills: no children under 9; 9-13 limited to 9 hours/day; four salaried inspectors.'
+  sources:
+  - Hutchins & Harrison (1903)
+  - Nardinelli, Child Labor and the Industrial Revolution (1990)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: factory_act_1844
+  name: Factory Act 1844
+  citation: 7 & 8 Vict. c. 15
+  category: labour
+  passed:
+    year: 1844
+  sponsors:
+  - Sir James Graham
+  game_levers:
+  - labour supply
+  - compliance cost
+  effects:
+  - text: Women limited to 12 hours; children 8-13 to 6.5 hours; dangerous machinery fenced.
+  sources:
+  - Hutchins & Harrison (1903)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: ten_hours_act_1847
+  name: Factories Act 1847 (Ten Hours Act)
+  citation: 10 & 11 Vict. c. 29
+  category: labour
+  failed_attempts:
+  - year: 1844
+    stage: commons_vote
+    note: Ashley's ten-hours amendment carried then reversed after Peel threatened resignation
+  - year: 1846
+    stage: commons_vote
+    note: Ashley bill defeated
+  passed:
+    year: 1847
+  sponsors:
+  - John Fielden
+  triggers:
+  - 1847 trade depression made short time acceptable to masters
+  amended_or_repealed_by:
+  - factory_act_1850
+  game_levers:
+  - labour supply
+  - compliance cost
+  effects:
+  - text: Women and young persons limited to 10 hours/day, 58/week.
+  sources:
+  - Hutchins & Harrison (1903)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: factory_act_1850
+  name: Factory Act 1850
+  citation: 13 & 14 Vict. c. 54
+  category: labour
+  passed:
+    year: 1850
+  game_levers:
+  - labour supply
+  effects:
+  - text: 'Closed the relay loophole: fixed working day 6am-6pm, 10.5 hours; Saturday half-day.'
+  sources:
+  - Hutchins & Harrison (1903)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: factory_and_workshop_act_1878
+  name: Factory and Workshop Act 1878
+  citation: 41 & 42 Vict. c. 16
+  category: labour
+  passed:
+    year: 1878
+  game_levers:
+  - compliance cost (all trades)
+  effects:
+  - text: Consolidated factory law and extended it to all trades and workshops.
+  sources:
+  - Hutchins & Harrison (1903)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: mines_act_1842
+  name: Mines and Collieries Act 1842
+  citation: 5 & 6 Vict. c. 99
+  category: labour
+  passed:
+    year: 1842
+    royal_assent: '1842-08-10'
+  sponsors:
+  - Lord Ashley
+  interests_against:
+  - coal owners (Lord Londonderry)
+  triggers:
+  - Children's Employment Commission report 1842
+  game_levers:
+  - labour supply (mining)
+  effects:
+  - text: Women, girls and boys under 10 banned underground; one inspector.
+  sources:
+  - Hutchins & Harrison (1903)
+  - Humphries, "Protective legislation, the capitalist state and working class men", Feminist Review 1981
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: coal_mines_inspection_act_1850
+  name: Coal Mines Inspection Act 1850
+  citation: 13 & 14 Vict. c. 100
+  category: labour
+  passed:
+    year: 1850
+  game_levers:
+  - safety regulation (mining)
+  effects:
+  - text: Government inspectors of mines; reporting of fatal accidents.
+  sources:
+  - Church, History of the British Coal Industry vol. 3 (1986)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: master_and_servant_act_1867
+  name: Master and Servant Act 1867
+  citation: 30 & 31 Vict. c. 141
+  category: labour
+  passed:
+    year: 1867
+  amended_or_repealed_by:
+  - employers_and_workmen_act_1875
+  game_levers:
+  - labour discipline
+  effects:
+  - text: Breach of contract by workers remained criminal in aggravated cases; fines replace imprisonment in most.
+  sources:
+  - Steinfeld, Coercion, Contract and Free Labor (2001)
+  - Naidu & Yuchtman, AER 2013
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: trade_union_act_1871
+  name: Trade Union Act 1871
+  citation: 34 & 35 Vict. c. 31
+  category: labour
+  passed:
+    year: 1871
+  triggers:
+  - Royal Commission on Trade Unions 1867-69
+  - Hornby v Close 1867
+  game_levers:
+  - labour bargaining
+  effects:
+  - text: Unions lawful and their funds protected; Criminal Law Amendment Act 1871 kept picketing criminal.
+  sources:
+  - Orth (1991)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: employers_and_workmen_act_1875
+  name: Employers and Workmen Act 1875
+  citation: 38 & 39 Vict. c. 90
+  category: labour
+  passed:
+    year: 1875
+  sponsors:
+  - R.A. Cross (Disraeli ministry)
+  game_levers:
+  - labour discipline removed
+  effects:
+  - text: Breach of employment contract made a purely civil matter.
+  sources:
+  - Steinfeld (2001)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: conspiracy_and_protection_of_property_act_1875
+  name: Conspiracy and Protection of Property Act 1875
+  citation: 38 & 39 Vict. c. 86
+  category: labour
+  passed:
+    year: 1875
+  game_levers:
+  - labour bargaining
+  effects:
+  - text: Peaceful picketing legal; acts in furtherance of a trade dispute not criminal conspiracy.
+  sources:
+  - Orth (1991)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: workmens_compensation_act_1897
+  name: Workmen's Compensation Act 1897
+  citation: 60 & 61 Vict. c. 37
+  category: labour
+  passed:
+    year: 1897
+  sponsors:
+  - Joseph Chamberlain
+  game_levers:
+  - accident cost to employer
+  effects:
+  - text: No-fault employer liability for workplace injury in dangerous trades.
+  sources:
+  - Bartrip & Burman, The Wounded Soldiers of Industry (1983)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: trade_disputes_act_1906
+  name: Trade Disputes Act 1906
+  citation: 6 Edw. VII c. 47
+  category: labour
+  passed:
+    year: 1906
+  triggers:
+  - Taff Vale judgment 1901
+  - 1906 Liberal landslide with Labour MPs
+  game_levers:
+  - labour bargaining
+  effects:
+  - text: Union funds immune from tort actions arising from strikes.
+  sources:
+  - Clegg, Fox & Thompson, A History of British Trade Unions vol. 1 (1964)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: bank_restriction_act_1797
+  name: Bank Restriction Act 1797
+  citation: 37 Geo. III c. 45
+  category: money_banking
+  passed:
+    year: 1797
+  triggers:
+  - invasion scare, Fishguard landing Feb 1797
+  - run on the Bank
+  amended_or_repealed_by:
+  - resumption_of_cash_payments_act_1819
+  game_levers:
+  - 'monetary regime: inconvertible paper'
+  effects:
+  - text: Convertibility of Bank of England notes suspended (Order in Council 26 Feb 1797, confirmed by Act); paper
+      pound until 1821.
+  sources:
+  - Fetter, Development of British Monetary Orthodoxy (1965)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: coinage_act_1816
+  name: Coinage Act 1816 (gold standard)
+  citation: 56 Geo. III c. 68
+  category: money_banking
+  passed:
+    year: 1816
+  sponsors:
+  - Lord Liverpool
+  game_levers:
+  - 'monetary regime: gold'
+  effects:
+  - text: Gold sovereign as sole standard; silver token coinage.
+  sources:
+  - Fetter (1965)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: resumption_of_cash_payments_act_1819
+  name: Resumption of Cash Payments Act 1819 (Peel's Act)
+  citation: 59 Geo. III c. 49
+  category: money_banking
+  passed:
+    year: 1819
+  sponsors:
+  - Robert Peel (committee chair)
+  - David Ricardo (support)
+  game_levers:
+  - 'monetary regime: gold'
+  effects:
+  - text: Phased return to gold convertibility, complete May 1821; deflationary.
+  sources:
+  - Fetter (1965)
+  - Hilton (1977)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: country_bankers_act_1826
+  name: Country Bankers Act 1826
+  citation: 7 Geo. IV c. 46
+  category: money_banking
+  passed:
+    year: 1826
+  triggers:
+  - banking crisis of 1825 (~70+ country bank failures)
+  game_levers:
+  - 'credit supply: joint-stock banks'
+  effects:
+  - text: Joint-stock note-issuing banks allowed beyond 65 miles of London; Bank of England branches; small notes
+      (<£5) withdrawn in England.
+  sources:
+  - Pressnell, Country Banking in the Industrial Revolution (1956)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: bank_charter_act_1844
+  name: Bank Charter Act 1844
+  citation: 7 & 8 Vict. c. 32
+  category: money_banking
+  passed:
+    year: 1844
+    royal_assent: '1844-07-19'
+  sponsors:
+  - Robert Peel
+  - Currency School (Overstone)
+  opponents:
+  - Banking School (Tooke, Fullarton)
+  game_levers:
+  - credit supply ceiling in panics
+  effects:
+  - text: Note issue tied to gold beyond a £14m fiduciary limit; new note issuers barred.
+  - text: Suspended in the crises of 1847, 1857 and 1866.
+  sources:
+  - Fetter (1965)
+  - Gemini T9 uk_credit_crises_bank_failures_1791_1890
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: usury_laws_repeal_act_1854
+  name: Usury Laws Repeal Act 1854
+  citation: 17 & 18 Vict. c. 90
+  category: money_banking
+  first_proposed:
+    year: 1818
+    form: select committee
+    note: 1818 committee recommended repeal
+  passed:
+    year: 1854
+    royal_assent: '1854-08-10'
+  game_levers:
+  - credit priced by interest, not rationed by quantity
+  effects:
+  - text: 5% interest ceiling abolished (bills under 12 months already exempt from 1833/1837).
+  sources:
+  - Gemini T9 uk_bank_rate_and_usury_cap_1770_1914
+  - Temin & Voth, "Financial repression in a natural experiment", EREH 2008
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: bubble_act_repeal_1825
+  name: Bubble Act repeal 1825
+  citation: 6 Geo. IV c. 91
+  category: company
+  passed:
+    year: 1825
+  triggers:
+  - 1824-25 company promotion boom
+  game_levers:
+  - company formation
+  effects:
+  - text: Repealed the 1720 Bubble Act; unincorporated joint-stock companies no longer per se illegal.
+  sources:
+  - Harris, Industrializing English Law (2000)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: joint_stock_companies_act_1844
+  name: Joint Stock Companies Act 1844
+  citation: 7 & 8 Vict. c. 110
+  category: company
+  passed:
+    year: 1844
+  sponsors:
+  - W.E. Gladstone (Board of Trade)
+  game_levers:
+  - company formation without private Act
+  effects:
+  - text: Incorporation by registration without a private Act; unlimited liability.
+  sources:
+  - Harris (2000)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: limited_liability_act_1855
+  name: Limited Liability Act 1855
+  citation: 18 & 19 Vict. c. 133
+  category: company
+  passed:
+    year: 1855
+  amended_or_repealed_by:
+  - joint_stock_companies_act_1856
+  game_levers:
+  - limited liability
+  effects:
+  - text: Limited liability for registered companies meeting capital conditions.
+  sources:
+  - Harris (2000)
+  - Acheson, Turner & Ye on Victorian company law
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: joint_stock_companies_act_1856
+  name: Joint Stock Companies Act 1856
+  citation: 19 & 20 Vict. c. 47
+  category: company
+  passed:
+    year: 1856
+  sponsors:
+  - Robert Lowe
+  game_levers:
+  - limited liability
+  - takeovers possible (comparable-games R7)
+  effects:
+  - text: General limited liability by simple registration (7 members, memorandum of association).
+  sources:
+  - Harris (2000)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: companies_act_1862
+  name: Companies Act 1862
+  citation: 25 & 26 Vict. c. 89
+  category: company
+  passed:
+    year: 1862
+  game_levers:
+  - limited liability (banks)
+  effects:
+  - text: Consolidated company law; extended limited liability to banks and insurers.
+  sources:
+  - Harris (2000)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: patent_law_amendment_act_1852
+  name: Patent Law Amendment Act 1852
+  citation: 15 & 16 Vict. c. 83
+  category: company
+  passed:
+    year: 1852
+  game_levers:
+  - cost of patenting
+  - know-how appropriation
+  effects:
+  - text: Single UK patent office; cost of a patent cut from several hundred pounds to about £25 initial fee (renewals
+      extra); patenting rose sharply.
+  sources:
+  - Khan, The Democratization of Invention (2005)
+  - Bottomley, The British Patent System during the Industrial Revolution (2014)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: patents_designs_and_trade_marks_act_1883
+  name: Patents, Designs and Trade Marks Act 1883
+  citation: 46 & 47 Vict. c. 57
+  category: company
+  passed:
+    year: 1883
+  game_levers:
+  - cost of patenting
+  effects:
+  - text: Initial patent fee cut to £4; applications roughly tripled.
+  sources:
+  - Nicholas, "Are prices for patents and innovation the same?", JEH 2011
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: reform_act_1832
+  name: Representation of the People Act 1832 (Great Reform Act)
+  citation: 2 & 3 Will. IV c. 45
+  category: franchise
+  first_proposed:
+    year: 1785
+    form: motion
+    note: Pitt's reform motion
+  failed_attempts:
+  - year: 1785
+    stage: commons_vote
+    note: Pitt's motion defeated 248-174
+  - year: 1793
+    stage: commons_vote
+    note: Grey's motion defeated 282-41
+  - year: 1831
+    stage: committee
+    note: 'first Reform Bill: second reading carried 302-301 (22 Mar 1831), then defeated on Gascoyne''s amendment
+      (19 Apr); dissolution and election'
+  - year: 1831
+    stage: lords
+    note: second Reform Bill rejected by the Lords 199-158 (8 Oct 1831)
+  passed:
+    year: 1832
+    royal_assent: '1832-06-07'
+  votes:
+  - house: commons
+    stage: second reading (first bill)
+    date: '1831-03-22'
+    ayes: 302
+    noes: 301
+    source: Hansard (api.parliament.uk/historic-hansard)
+  - house: lords
+    stage: second reading (second bill)
+    date: '1831-10-08'
+    ayes: 158
+    noes: 199
+    source: Hansard (api.parliament.uk/historic-hansard)
+  sponsors:
+  - Earl Grey
+  - Lord John Russell
+  opponents:
+  - Duke of Wellington
+  - Tory ultras
+  - borough patrons
+  interests_for:
+  - manufacturing towns
+  - political unions (Birmingham Political Union)
+  interests_against:
+  - borough patrons
+  - landed Tories
+  triggers:
+  - Swing riots 1830
+  - Bristol, Nottingham, Derby riots Oct 1831
+  - Days of May 1832 (run on gold threatened)
+  game_levers:
+  - pocket boroughs removed (status-mechanic.md §5)
+  - faction weight w_f of manufacturing interest
+  effects:
+  - text: 56 boroughs disfranchised, 30 lost one seat; new seats for Manchester, Birmingham, Leeds etc.; £10 householder
+      franchise; electorate up from ~0.44m to ~0.65m in England and Wales (L).
+  - text: Swing-riot intensity raised MPs' pro-reform vote
+    source: Aidt & Franck, Econometrica 2015
+  sources:
+  - Brock, The Great Reform Act (1973)
+  - Aidt & Franck (2015)
+  - Hansard (api.parliament.uk/historic-hansard)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: municipal_corporations_act_1835
+  name: Municipal Corporations Act 1835
+  citation: 5 & 6 Will. IV c. 76
+  category: franchise
+  passed:
+    year: 1835
+  game_levers:
+  - closed corporations removed
+  - town incorporation
+  effects:
+  - text: Closed borough corporations replaced by councils elected by ratepayers; new towns could incorporate (Manchester
+      1838, Birmingham 1838).
+  sources:
+  - Fraser, Power and Authority in the Victorian City (1979)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: reform_act_1867
+  name: Representation of the People Act 1867 (Second Reform Act)
+  citation: 30 & 31 Vict. c. 102
+  category: franchise
+  failed_attempts:
+  - year: 1866
+    stage: ministry_fell
+    note: Russell-Gladstone bill defeated by Adullamite Liberals; ministry resigned
+  - year: 1860
+    stage: withdrawn
+    note: Russell bill withdrawn
+  - year: 1859
+    stage: commons_vote
+    note: Derby-Disraeli bill defeated
+  passed:
+    year: 1867
+    royal_assent: '1867-08-15'
+  sponsors:
+  - Benjamin Disraeli
+  - Earl of Derby
+  triggers:
+  - Hyde Park riots July 1866
+  - Reform League agitation
+  game_levers:
+  - 'faction weight: urban workers'
+  effects:
+  - text: Borough householder franchise; electorate roughly doubled to ~2m (L).
+  sources:
+  - Smith, The Making of the Second Reform Bill (1966)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: ballot_act_1872
+  name: Ballot Act 1872
+  citation: 35 & 36 Vict. c. 33
+  category: franchise
+  failed_attempts:
+  - year: 1871
+    stage: lords
+    note: rejected by the Lords
+  passed:
+    year: 1872
+  game_levers:
+  - vote buying and coercion (status capture) reduced
+  effects:
+  - text: Secret ballot; ended open voting and much landlord and employer coercion.
+  sources:
+  - Kam, "Four lessons about corruption from Victorian Britain" (2017)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: corrupt_and_illegal_practices_act_1883
+  name: Corrupt and Illegal Practices Prevention Act 1883
+  citation: 46 & 47 Vict. c. 51
+  category: franchise
+  passed:
+    year: 1883
+  game_levers:
+  - electoral spending cap
+  effects:
+  - text: Election spending capped by constituency size; treating and bribery penalised heavily.
+  sources:
+  - O'Leary, The Elimination of Corrupt Practices in British Elections (1962)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: reform_act_1884
+  name: Representation of the People Act 1884 (Third Reform Act)
+  citation: 48 & 49 Vict. c. 3
+  category: franchise
+  failed_attempts:
+  - year: 1884
+    stage: lords
+    note: Lords refused until redistribution agreed (Arlington Street compact)
+  passed:
+    year: 1884
+  game_levers:
+  - 'faction weight: rural workers'
+  effects:
+  - text: Household franchise extended to the counties; electorate ~5.5m.
+  sources:
+  - Jones, The Politics of Reform 1884 (1972)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: redistribution_of_seats_act_1885
+  name: Redistribution of Seats Act 1885
+  citation: 48 & 49 Vict. c. 23
+  category: franchise
+  passed:
+    year: 1885
+  game_levers:
+  - seat weights
+  effects:
+  - text: Mostly single-member constituencies of roughly equal size.
+  sources:
+  - Jones (1972)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: parliament_act_1911
+  name: Parliament Act 1911
+  citation: 1 & 2 Geo. V c. 13
+  category: franchise
+  passed:
+    year: 1911
+  triggers:
+  - Lords' rejection of the People's Budget 1909
+  - two elections in 1910
+  game_levers:
+  - Lords veto (peer threshold power) reduced
+  effects:
+  - text: Lords' absolute veto replaced by a two-year suspensive veto; no veto on money bills.
+  sources:
+  - Jenkins, Mr Balfour's Poodle (1954)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: poor_law_amendment_act_1834
+  name: Poor Law Amendment Act 1834 (New Poor Law)
+  citation: 4 & 5 Will. IV c. 76
+  category: social
+  passed:
+    year: 1834
+    royal_assent: '1834-08-14'
+  triggers:
+  - Royal Commission 1832-34 (Chadwick, Senior)
+  - Swing riots
+  - rising rates under Speenhamland-style allowances
+  game_levers:
+  - labour supply elasticity
+  - rates burden on land
+  effects:
+  - text: Unions of parishes, workhouse test, central Poor Law Commission; outdoor relief for able-bodied curtailed
+      (unevenly in the North).
+  sources:
+  - Boyer, An Economic History of the English Poor Law (1990)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: public_health_act_1848
+  name: Public Health Act 1848
+  citation: 11 & 12 Vict. c. 63
+  category: social
+  passed:
+    year: 1848
+  triggers:
+  - cholera 1848-49
+  - Chadwick Sanitary Report 1842
+  game_levers:
+  - urban mortality penalty
+  effects:
+  - text: General Board of Health; local boards on petition or where mortality >23 per 1,000.
+  sources:
+  - Hamlin, Public Health and Social Justice in the Age of Chadwick (1998)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: public_health_act_1875
+  name: Public Health Act 1875
+  citation: 38 & 39 Vict. c. 55
+  category: social
+  passed:
+    year: 1875
+  game_levers:
+  - urban mortality penalty
+  effects:
+  - text: Consolidated sanitary law; compulsory local sanitary authorities.
+  sources:
+  - Wohl, Endangered Lives (1983)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: elementary_education_act_1870
+  name: Elementary Education Act 1870 (Forster's Act)
+  citation: 33 & 34 Vict. c. 75
+  category: social
+  passed:
+    year: 1870
+  game_levers:
+  - labour skill supply
+  effects:
+  - text: School boards to fill gaps in voluntary provision; compulsion followed in 1880.
+  sources:
+  - Mitch, The Rise of Popular Literacy in Victorian England (1992)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: old_age_pensions_act_1908
+  name: Old Age Pensions Act 1908
+  citation: 8 Edw. VII c. 40
+  category: social
+  passed:
+    year: 1908
+  game_levers:
+  - taxation
+  effects:
+  - text: Non-contributory pension of 5s/week at 70, means-tested.
+  sources:
+  - Thane, Old Age in English History (2000)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: national_insurance_act_1911
+  name: National Insurance Act 1911
+  citation: 1 & 2 Geo. V c. 55
+  category: social
+  passed:
+    year: 1911
+  sponsors:
+  - David Lloyd George
+  game_levers:
+  - labour cost
+  effects:
+  - text: Contributory health insurance; unemployment insurance in cyclical trades.
+  sources:
+  - Gilbert, The Evolution of National Insurance (1966)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: general_turnpike_act_1773
+  name: General Turnpike Act 1773
+  citation: 13 Geo. III c. 84
+  category: transport_land
+  passed:
+    year: 1773
+  game_levers:
+  - road freight rate
+  effects:
+  - text: Consolidated turnpike law (wheel widths, tolls, weighing engines).
+  sources:
+  - Albert, The Turnpike Road System in England 1663-1840 (1972)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: inclosure_consolidation_act_1801
+  name: Inclosure (Consolidation) Act 1801
+  citation: 41 Geo. III c. 109
+  category: transport_land
+  passed:
+    year: 1801
+  game_levers:
+  - 'private Act cost: enclosure'
+  effects:
+  - text: Standard clauses for private enclosure Acts; cheaper drafting.
+  sources:
+  - Turner, English Parliamentary Enclosure (1980)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: inclosure_act_1836
+  name: Inclosure Act 1836
+  citation: 6 & 7 Will. IV c. 115
+  category: transport_land
+  passed:
+    year: 1836
+  game_levers:
+  - enclosure without private Act
+  effects:
+  - text: Open fields could be enclosed without a private Act with consent of two-thirds of owners by number and
+      value.
+  sources:
+  - Turner (1980)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: inclosure_act_1845
+  name: Inclosure Act 1845
+  citation: 8 & 9 Vict. c. 118
+  category: transport_land
+  passed:
+    year: 1845
+  game_levers:
+  - enclosure without private Act
+  effects:
+  - text: Enclosure Commissioners; private Acts largely superseded by provisional orders.
+  sources:
+  - Turner (1980)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: railway_regulation_act_1840
+  name: Railway Regulation Act 1840
+  citation: 3 & 4 Vict. c. 97
+  category: transport_land
+  passed:
+    year: 1840
+  game_levers:
+  - railway compliance cost
+  effects:
+  - text: Board of Trade inspection of new lines and accident returns.
+  sources:
+  - Bagwell, The Transport Revolution (1974)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: railway_regulation_act_1844
+  name: Railway Regulation Act 1844 (Gladstone's Act)
+  citation: 7 & 8 Vict. c. 85
+  category: transport_land
+  passed:
+    year: 1844
+  sponsors:
+  - W.E. Gladstone
+  interests_against:
+  - railway interest
+  game_levers:
+  - railway fares regulation
+  effects:
+  - text: '"Parliamentary trains" at 1d per mile; option of state purchase of lines after 21 years (never used).'
+  sources:
+  - Foreman-Peck, "Natural monopoly and railway policy in the nineteenth century", OEP 1987
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: railways_clauses_consolidation_act_1845
+  name: Railways Clauses Consolidation Act 1845 (with Lands Clauses Act)
+  citation: 8 & 9 Vict. c. 20 (and c. 18)
+  category: transport_land
+  passed:
+    year: 1845
+  game_levers:
+  - 'private Act cost: railway'
+  - land compensation
+  effects:
+  - text: Standard clauses for railway private Acts, including compulsory land purchase and compensation rules;
+      cut the cost of each Act.
+  sources:
+  - Kostal, Law and English Railway Capitalism 1825-1875 (1994)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: railway_and_canal_traffic_act_1854
+  name: Railway and Canal Traffic Act 1854
+  citation: 17 & 18 Vict. c. 31
+  category: transport_land
+  passed:
+    year: 1854
+  game_levers:
+  - railway rate discrimination
+  effects:
+  - text: Duty to give reasonable facilities and no undue preference; weak enforcement until 1873/1888 Acts.
+  sources:
+  - Bagwell (1974)
+  type: observed
+  confidence: medium
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: locomotive_act_1865
+  name: Locomotive Act 1865 (Red Flag Act)
+  citation: 28 & 29 Vict. c. 83
+  category: transport_land
+  passed:
+    year: 1865
+  amended_or_repealed_by:
+  - locomotives_on_highways_act_1896
+  game_levers:
+  - road motor vehicles blocked
+  effects:
+  - text: Road locomotives limited to 4 mph (2 mph in towns) with a man walking ahead.
+  sources:
+  - Saul, "The motor industry in Britain to 1914", Business History 1962
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: locomotives_on_highways_act_1896
+  name: Locomotives on Highways Act 1896
+  citation: 59 & 60 Vict. c. 36
+  category: transport_land
+  passed:
+    year: 1896
+  interests_for:
+  - Motor Car Club
+  - early motor makers (Lawson)
+  game_levers:
+  - motor cars allowed (tech gate for internal_combustion_engine)
+  effects:
+  - text: Light motor cars freed from the red flag; speed limit 14 mph (cut to 12 by Board of Trade); "Emancipation
+      Run" 14 Nov 1896.
+  sources:
+  - Saul (1962)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: electric_lighting_act_1882
+  name: Electric Lighting Act 1882
+  citation: 45 & 46 Vict. c. 56
+  category: transport_land
+  passed:
+    year: 1882
+  game_levers:
+  - electricity investment risk
+  effects:
+  - text: Local authorities could buy private supply undertakings after 21 years; widely blamed for slowing private
+      investment until the 1888 amendment (42 years).
+  sources:
+  - Hannah, Electricity before Nationalisation (1979)
+  - Hughes, Networks of Power (1983)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: alkali_act_1863
+  name: Alkali Act 1863
+  citation: 26 & 27 Vict. c. 124
+  category: transport_land
+  passed:
+    year: 1863
+  sponsors:
+  - Lord Derby (landowners' complaints)
+  interests_against:
+  - Leblanc alkali makers
+  game_levers:
+  - 'pollution compliance cost: chemicals'
+  effects:
+  - text: Leblanc works must condense 95% of hydrochloric acid gas; first pollution inspectorate (Angus Smith).
+  sources:
+  - Dingle, "The monster nuisance of all", EcHR 1982
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: sacramental_test_act_1828
+  name: Sacramental Test Act 1828 (repeal of the Test and Corporation Acts)
+  citation: 9 Geo. IV c. 17
+  category: religion_office
+  passed:
+    year: 1828
+  sponsors:
+  - Lord John Russell
+  interests_for:
+  - Protestant Dissenters (many manufacturers and merchants)
+  game_levers:
+  - office threshold for Dissenting families (status-mechanic.md §3)
+  effects:
+  - text: Dissenters eligible for municipal and state office without taking Anglican communion.
+  sources:
+  - Machin, The Catholic Question in English Politics (1964)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: roman_catholic_relief_act_1829
+  name: Roman Catholic Relief Act 1829
+  citation: 10 Geo. IV c. 7
+  category: religion_office
+  passed:
+    year: 1829
+    royal_assent: '1829-04-13'
+  sponsors:
+  - Duke of Wellington
+  - Robert Peel
+  triggers:
+  - O'Connell's Clare election 1828
+  - fear of Irish revolt
+  game_levers:
+  - office threshold for Catholic families
+  effects:
+  - text: Catholics could sit in Parliament and hold most offices; Irish forty-shilling freeholders disfranchised.
+  sources:
+  - Machin (1964)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: jews_relief_act_1858
+  name: Jews Relief Act 1858
+  citation: 21 & 22 Vict. c. 49
+  category: religion_office
+  failed_attempts:
+  - year: 1848
+    stage: lords
+    note: Jewish disabilities bills repeatedly rejected by the Lords 1848-57
+  passed:
+    year: 1858
+  game_levers:
+  - office threshold for Jewish families
+  effects:
+  - text: Lionel de Rothschild took his Commons seat (elected from 1847).
+  sources:
+  - Feldman, Englishmen and Jews (1994)
+  type: observed
+  confidence: high
+  provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.

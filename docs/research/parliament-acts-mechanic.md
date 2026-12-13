@@ -255,3 +255,6 @@ railway counts, the cost of railway Acts). Gemini T7 is asked to replace each wi
 numbers. Perspectives: the cited literature is mainly economic history and political economy (rational
 choice); a social-history view of Parliament (E. P. Thompson on popular politics and petitioning) is not
 yet represented and should be added.
+
+## Data (2026-12-13)
+The historical register is `data/history/acts.yaml` (82 public Acts, 1773–1911, schema `data/schemas/history/acts.schema.json`). Each entry has first proposal, failed attempts with the stage they died at, recorded divisions, interests for and against, triggers, effects and `game_levers`. Private Act volumes and costs: `data/history/series/uk_private_acts_counts_1760_1847.yaml` and `uk_private_act_costs_1790_1845.yaml`. Calibrate α_a so hands-off passage dates centre on `passed.year`, with lags since `first_proposed`.

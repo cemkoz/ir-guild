@@ -1,0 +1,157 @@
+id: moment_profit_rates_by_sector
+title: 'Calibration moments: profit rates by sector and decade (percent)'
+unit_source: percent
+unit_normalised: percent
+geography: Great Britain
+breakdown:
+- coal_mining
+- cotton_spinning_established_firm
+- cotton_spinning_frontier_firm
+- economy_wide_net_profit_rate
+- home_investment_vs_foreign_portfolio
+- iron_works_frontier
+- iron_works_mature
+- overseas_merchant
+observations:
+- year: 1800
+  breakdown: economy_wide_net_profit_rate
+  value: 11
+  value_normalised: 11
+  type: estimate
+  confidence: medium
+  source: Allen, "Engels' pause", Explorations in Economic History 46(4) 2009
+  low: 8
+  high: 14
+  band_basis: judgement
+  notes: 'Allen: profit rate roughly doubled 1800-1840s then stabilised (VERIFIED qualitatively from abstract);
+    levels L | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
+- year: 1840
+  breakdown: economy_wide_net_profit_rate
+  value: 22
+  value_normalised: 22
+  type: estimate
+  confidence: medium
+  source: Allen, "Engels' pause", Explorations in Economic History 46(4) 2009
+  low: 17
+  high: 26
+  band_basis: judgement
+  notes: peak of Engels' pause | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1870
+  breakdown: economy_wide_net_profit_rate
+  value: 22
+  value_normalised: 22
+  type: estimate
+  confidence: low
+  source: Allen, "Engels' pause", Explorations in Economic History 46(4) 2009
+  low: 18
+  high: 26
+  band_basis: judgement
+  notes: stable after mid-century | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1900
+  breakdown: economy_wide_net_profit_rate
+  value: 20
+  value_normalised: 20
+  type: estimate
+  confidence: low
+  source: Allen, "Engels' pause", Explorations in Economic History 46(4) 2009; Matthews, Feinstein & Odling-Smee,
+    British Economic Growth 1856-1973 (1982)
+  low: 15
+  high: 24
+  band_basis: judgement
+  notes: ' | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
+- year: 1795
+  breakdown: cotton_spinning_frontier_firm
+  value: 25
+  value_normalised: 25
+  type: estimate
+  confidence: low
+  source: Chapman, The Early Factory Masters (1967); Lee, The Cotton Enterprise 1795-1840 (1972) (McConnel & Kennedy)
+  low: 15
+  high: 40
+  band_basis: range_of_estimates
+  notes: 'frontier decade: water frame and early mule mills; contested level vs Chapman lower | Claude Research
+    T10 takeover (2026-12-13), after Gemini usage ran out.'
+- year: 1830
+  breakdown: cotton_spinning_established_firm
+  value: 12
+  value_normalised: 12
+  type: estimate
+  confidence: low
+  source: Lee (1972); Gatrell; Honeyman, Origins of Enterprise (1982)
+  low: 7
+  high: 18
+  band_basis: judgement
+  notes: McConnel & Kennedy return on capital fell from 1790s highs | Claude Research T10 takeover (2026-12-13),
+    after Gemini usage ran out.
+- year: 1855
+  breakdown: cotton_spinning_established_firm
+  value: 10
+  value_normalised: 10
+  type: estimate
+  confidence: low
+  source: Farnie, The English Cotton Industry and the World Market (1979)
+  low: 6
+  high: 15
+  band_basis: judgement
+  notes: mature sector | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1800
+  breakdown: iron_works_frontier
+  value: 18
+  value_normalised: 18
+  type: estimate
+  confidence: low
+  source: Hyde (1977); Evans, The Labyrinth of Flames (1993)
+  low: 10
+  high: 25
+  band_basis: judgement
+  notes: coke smelting and puddling boom; Cyfarthfa, Dowlais | Claude Research T10 takeover (2026-12-13), after
+    Gemini usage ran out.
+- year: 1845
+  breakdown: iron_works_mature
+  value: 10
+  value_normalised: 10
+  type: estimate
+  confidence: low
+  source: Birch (1967)
+  low: 5
+  high: 15
+  band_basis: judgement
+  notes: ' | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
+- year: 1850
+  breakdown: coal_mining
+  value: 10
+  value_normalised: 10
+  type: estimate
+  confidence: low
+  source: Church, History of the British Coal Industry vol. 3 (1986)
+  low: 6
+  high: 15
+  band_basis: judgement
+  notes: return on capital, wide regional variance | Claude Research T10 takeover (2026-12-13), after Gemini usage
+    ran out.
+- year: 1800
+  breakdown: overseas_merchant
+  value: 10
+  value_normalised: 10
+  type: estimate
+  confidence: low
+  source: Chapman, Merchant Enterprise in Britain (1992)
+  low: 5
+  high: 15
+  band_basis: judgement
+  notes: highly variable; war risk | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1890
+  breakdown: home_investment_vs_foreign_portfolio
+  value: 4.5
+  value_normalised: 4.5
+  type: estimate
+  confidence: medium
+  source: Edelstein, Overseas Investment in the Age of High Imperialism (1982)
+  low: 3.5
+  high: 6
+  band_basis: range_of_estimates
+  notes: 'realised returns: domestic ~4.5%, overseas ~6% (1870-1913); overseas premium contested vs Davis & Huttenback
+    | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
+notes: T10 item 1. Frontier vs mature sectors. Levels are literature recall with wide judgement bands; the robust
+  moment is the ratio frontier/mature (~2x) and Allen's doubling of the aggregate rate 1800-1840. Claude Research
+  T10 takeover (2026-12-13), after Gemini usage ran out.

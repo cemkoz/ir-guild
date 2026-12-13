@@ -36,6 +36,13 @@
 - Next: Hamburg yarn supply; Cotton Famine magnitude (×2.8 vs ×3–4); pithead coal drift; trader-only CAGR check with
   ports (playtest); credit panics; family know-how and marriage; UI v3.1 Row→Folio.
 
+## Graphics — Compendium v1 (2026-12-13)
+- `client/scripts/Compendium/`: `Compendium.Open(Main host, string? page)` opens the reference book (overlay; Esc/F1 close). Pages: arts, goods, towns, glossary built; routes, houses, institutions, politics show "in preparation". Targets: `"arts:spinning"`, `"arts:<method id>"`, `"arts:<sim building type>"`, `"goods:<good>"`, `"towns:<city>"`.
+- `Main.Compendium.cs` adds a read-only `Main.Session` (partial class), so Main.cs is untouched. **Engine: wire F1, a top-bar button and the menu item.**
+- Arts data: `client/assets/compendium/arts.json`, generated from `data/history/technologies.yaml` by `python3 tools/art/compendium_data.py` (re-run when the register changes; it asserts every family has a display entry and warns on methods lacking a short name). Display-only; sim does not read it.
+- Knowledge state is date-based for now (known ≤ year, expected ≤ +15, rumoured ≤ +30, else unknown). Replace with per-firm tech state once the sim has it.
+- Screenshot harness: `godot --path client res://scripts/Compendium/CompendiumPreview.tscn -- --start merchant --demo --advance 3 --compendium arts:spinning --shot /tmp/c.png`.
+- Caslon italic: `liga` off (its "st" ligature renders as long-s).
 ## Dynasty, 2026-12-13 (ADR-013)
 - Shipped: `src/IRGuild.Sim/Dynasty/` (families, people, know-how, marriage market, sons-in-law as managers, positional status,
   offices and honours, patronage), `data/game/dynasty.json` (+ schema), Family tab (`client/scripts/FamilyCouncil.cs`), opens each January.
