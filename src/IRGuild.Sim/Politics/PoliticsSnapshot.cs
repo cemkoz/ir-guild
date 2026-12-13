@@ -40,7 +40,9 @@ public sealed record PoliticsSnapshot(
                 pro.MulRound(Money.FarthingsPerPound), con.MulRound(Money.FarthingsPerPound), a.Template.ToString(),
                 a.Good >= 0 ? data.Goods[a.Good].Id : null, a.City >= 0 ? data.Cities[a.City].Id : null,
                 a.PlotKind >= 0 ? GameData.PlotKindNames[a.PlotKind] : null, FirmId(a.TargetFirm), a.Permille, def?.Calibration,
-                p.Factions.Select(f => new StakeSnapshot(f.Id, a.Stakes[f.Index].MulRound(1000))).ToArray());
+                p.Factions.Select(f => new StakeSnapshot(f.Id, a.Stakes[f.Index].MulRound(1000))).ToArray(),
+                Enumerable.Range(0, ps.FirmCount).Where(f => a.Stance[f] > 0).Select(f => s.Firms[f].Id).ToArray(),
+                Enumerable.Range(0, ps.FirmCount).Where(f => a.Stance[f] < 0).Select(f => s.Firms[f].Id).ToArray());
         }).ToArray();
         var families = s.Firms.Select(f => new FamilyPoliticsSnapshot(f.Id, ps.Boroughs[f.Index], ps.Places[f.Index], ps.Seats[f.Index],
             ps.StandingForSeat[f.Index], StatusBridge.Sigma(data, s, f.Index).MulRound(1000), ps.SpendLastMonth[f.Index], ps.IncomeLastMonth[f.Index],
@@ -51,7 +53,9 @@ public sealed record PoliticsSnapshot(
         if (ps.Debate is { } d)
         {
             bool reveal = d.Phase > DebatePhase.Pledge;
+            var (dh, dc) = PoliticsSystem.Logit(data, s, ps.Acts[d.Act], year, null);
             debate = new DebateSnapshot(ps.Acts[d.Act].Id, d.Phase.ToString(), d.OpenedTick,
+                PoliticsSystem.Logistic(dh + dc + p.DivisionOffset).MulRound(1000),
                 d.Seats.Select((f, i) =>
                 {
                     var b = d.Bids[i];
@@ -84,7 +88,7 @@ public sealed record StakeSnapshot(string Faction, long Permille);
 public sealed record ActSnapshot(string Id, string Name, string Kind, string Stage, bool Major, int HistoricalYear, int ProposedYear, int PassedYear,
     string? Promoter, long OpinionPermille, long ProbabilityNowPermille, long LastProbabilityPermille, long LastContestPermille,
     long ProEffortFarthings, long ConEffortFarthings, string Template, string? Good, string? City, string? PlotKind, string? TargetFirm,
-    int Permille, string? Calibration, IReadOnlyList<StakeSnapshot> Stakes);
+    int Permille, string? Calibration, IReadOnlyList<StakeSnapshot> Stakes, IReadOnlyList<string> For, IReadOnlyList<string> Against);
 public sealed record FactionSnapshot(string Id, string Name, long SeatsPermille);
 public sealed record GroupSnapshot(string Id, string Name, long GrievancePermille);
 public sealed record LeverSnapshot(string Id, string Name, bool On);
@@ -95,7 +99,7 @@ public sealed record LeagueSnapshot(int Id, string Act, string Side, string Foun
 public sealed record DebateSeatSnapshot(string Firm, bool Pledged, bool Spoke, bool Rebutted, bool Abstained, int Side, long PledgeFarthings,
     SpeechLabels? Speech, SpeechLabels? Rebuttal);
 /// <summary>An open Great Debate. Pledges are sealed (Side/Pledge 0) until the pledge phase closes; speeches show once rebuttals open.</summary>
-public sealed record DebateSnapshot(string Act, string Phase, long OpenedTick, IReadOnlyList<DebateSeatSnapshot> Seats);
+public sealed record DebateSnapshot(string Act, string Phase, long OpenedTick, long DivisionPermilleNow, IReadOnlyList<DebateSeatSnapshot> Seats);
 public sealed record SeatMultiplierSnapshot(string Firm, long MultiplierPermille);
 /// <summary>Division result with its decomposition (logits ×1000): historical forces, money and influence, persuasion.</summary>
 public sealed record DivisionSnapshot(string Act, string Name, int Year, bool Passed, long ProbabilityPermille,

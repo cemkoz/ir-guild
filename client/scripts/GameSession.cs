@@ -27,7 +27,7 @@ public sealed class GameSession
     {
         StartOption = startOption;
         Seed = seed;
-        Sim = new Simulation(GameData.LoadEmbedded(), seed, startOption);
+        Sim = new Simulation(GameData.LoadEmbedded(), seed, startOption, interactiveDebates: true); // Great Debates pause the game (ADR-011)
         Me = Simulation.PlayerFirmId;
         Snap = Sim.Snapshot();
         Record();
@@ -82,6 +82,7 @@ public sealed class GameSession
         if (IsGuest) return; // the host owns the clock
         for (int i = 0; i < days; i++)
         {
+            if (Sim.DebateOpen) break;
             if (Net is LockstepHost host) { host.StepOnce(); continue; }
             Sim.Step();
             if (GameClock.IsMonthStart(Sim.Tick)) { Snap = Sim.Snapshot(); Record(); }
