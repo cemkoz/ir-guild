@@ -20,7 +20,7 @@ public partial class Main
     private const string BuildList = "build";
 
     private sealed record BuildOption(IRGuild.Sim.Data.BuildingType Type, bool Fits, bool ResourceOk, bool NotYet, string? Method,
-        TechnologySnapshot? Tech, long Cost, long Wages, long Estimate, long Low, long High, bool Affordable)
+        TechnologySnapshot? Tech, long Cost, long Wages, long Estimate, long Low, long High, bool Affordable, string Missing = "")
     {
         public bool Buildable => Fits && ResourceOk && !NotYet;
     }
@@ -38,12 +38,61 @@ public partial class Main
         long cost = tech?.BuildCostPerLevel ?? bt.BuildCostFarthings;
         long wages = tech?.WagesPerLevel ?? bt.WagesPerMonthFarthings;
         long est = 0, lo = 0, hi = 0;
+        string missing = "";
         if (!notYet)
         {
             (_, est) = g.Sim.EstimateBuilding(_city, bt.Id, method);
             (lo, hi) = ProfitRange(bt, method, est);
+            // Inputs with no market in this town: the sim's estimate prices them at the national normal price as if they
+            // could be had here. Cem: flag them and price them delivered from the cheapest home town instead.
+            long extra;
+            (missing, extra) = MissingInputs(bt, method);
+            est -= extra; lo -= extra; hi -= extra;
         }
-        return new BuildOption(bt, fits, resourceOk, notYet, method, tech, cost, wages, est, lo, hi, g.Player.Cash + g.Player.CreditLimit >= cost);
+        return new BuildOption(bt, fits, resourceOk, notYet, method, tech, cost, wages, est, lo, hi, g.Player.Cash + g.Player.CreditLimit >= cost, missing);
+    }
+
+    /// <summary>
+    /// Inputs this works needs that no market in this town sells, each with where it would come from, and the extra a month
+    /// that bringing them in costs over the estimate's national-normal price (cheapest home town's price plus carriage).
+    /// A good no home town sells is "not to be had": the extra is then the whole input bill again, so the row reads loss-making.
+    /// </summary>
+    private (string text, long extra) MissingInputs(IRGuild.Sim.Data.BuildingType bt, string? method)
+    {
+        var g = _game!;
+        var d = g.Data;
+        var r = d.Recipes[bt.Recipe];
+        long batches = bt.BatchesPerMonth;
+        if (method != null && d.Technology?.Methods.FirstOrDefault(m => m.Id == method) is { } me) { r = d.Recipes[me.Recipe]; batches = me.BatchesPerLevel; }
+        int here = d.CityIndex(_city);
+        var parts = new List<string>();
+        long extra = 0;
+        foreach (var i in r.Inputs)
+        {
+            var gd = d.Goods[i.Good];
+            if (g.Market(_city, gd.Id).HasMarket) continue;
+            long qty = batches * i.Quantity;
+            long normal = qty * gd.BasePriceFarthings;
+            (string town, long unit)? best = null;
+            foreach (var c in g.Snap.Cities.Where(c => !c.Abroad && c.Id != _city && g.Market(c.Id, gd.Id).HasMarket))
+            {
+                var (path, perTonne) = g.Sim.Path(d.CityIndex(c.Id), here, i.Good);
+                if (!path.Reachable) continue;
+                long unit = g.Market(c.Id, gd.Id).PriceFarthings + gd.WeightTonnes.MulRound(perTonne);
+                if (best is null || unit < best.Value.unit) best = (c.Id, unit);
+            }
+            if (best is { } b)
+            {
+                extra += Math.Max(0, qty * b.unit - normal);
+                parts.Add($"[good:{gd.Id}] from [town:{b.town}]");
+            }
+            else
+            {
+                extra += normal;
+                parts.Add($"no [good:{gd.Id}] to be had");
+            }
+        }
+        return (string.Join(", ", parts), extra);
     }
 
     /// <summary>
@@ -92,15 +141,14 @@ public partial class Main
         var g = _game!;
         var content = Ui.Column(8);
         content.SizeFlagsVertical = SizeFlags.ExpandFill;
-        var options = g.Data.BuildingTypes.Select(t => Option(t, plot)).ToList();
+        var options = g.Data.BuildingTypes.Where(g.WorksAvailable).Select(t => Option(t, plot)).ToList();   // not-yet-invented works stay off the list
         int toBuild = options.Count(o => o.Buildable), notYet = options.Count(o => o.NotYet && o.Fits);
         options = options.OrderBy(o => o.Buildable ? 0 : o.NotYet && o.Fits ? 1 : 2).ThenBy(o => o.Buildable ? -o.Estimate : o.Cost).ToList();
 
         var title = Ui.Label($"BUILD ON {plotId.ToUpperInvariant()}", 22, UiTheme.Ink);
         Ui.UseDisplayFont(title);
         content.AddChild(title);
-        content.AddChild(Ui.Italic($"Vacant plot · {CityView.KindName(plot.Kind)} · {g.City(_city).Name} · {toBuild} to build"
-            + (notYet > 0 ? $", {notYet} not yet available" : ""), 14, UiTheme.InkSoft, true));
+        content.AddChild(Rich.Label($"[town:{_city}] · {CityView.KindName(plot.Kind).ToLowerInvariant()} plot · {toBuild} to build", 15, UiTheme.InkSoft));
 
         var list = Ui.Column(0);
         list.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -174,14 +222,20 @@ public partial class Main
         var names = Ui.Column(0);
         names.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         names.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        names.AddChild(Ui.Label(o.Type.Name, 17, o.Buildable ? UiTheme.Ink : UiTheme.InkSoft, true));
+        names.AddChild(Ui.Label(o.Type.Name, 18, o.Buildable ? UiTheme.Ink : UiTheme.InkSoft, true));
         var (vt, vc) = !o.Fits ? ("▨ other plot", Palette.InkFaint)
             : !o.ResourceOk ? ("▨ no " + g.Data.Goods[o.Type.RequiresResource].Name.ToLowerInvariant() + " here", Palette.InkFaint)
             : o.NotYet ? ("◌ not yet available", Palette.InkFaint)
             : o.Estimate <= 0 ? ("▼ loss-making", Palette.Vermilion)
             : PaybackYears(o.Cost, o.Estimate) <= 5 ? ("● profitable", Palette.Verdigris) : ("◆ marginal", Palette.Gamboge);
         if (o.Buildable) names.AddChild(new VerdictPill(o.Estimate <= 0 ? Verdict.LossMaking : PaybackYears(o.Cost, o.Estimate) <= 5 ? Verdict.Profitable : Verdict.Marginal));
-        else names.AddChild(Ui.Caps(vt, 10, vc));
+        else names.AddChild(Ui.Caps(vt, 12, vc));
+        if (o.Buildable && o.Missing != "")
+        {
+            var miss = Rich.Label("▲ " + o.Missing, 14, o.Missing.Contains("to be had") ? UiTheme.Bad : Palette.Umber);
+            Tips.Attach(miss, "No market here for these inputs. The estimate prices them delivered with [term:carriage]; set up a route or your own supply.");
+            names.AddChild(miss);
+        }
         head.AddChild(names);
 
         Control Fig(string label, Control value, float w)
@@ -190,17 +244,17 @@ public partial class Main
             c.CustomMinimumSize = new Vector2(w, 0);
             c.SizeFlagsHorizontal = SizeFlags.Fill;
             c.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-            c.AddChild(Ui.Caps(label, 10));
+            c.AddChild(Ui.Caps(label, 12));
             c.AddChild(value);
             return c;
         }
-        var costL = Ui.Label(Ui.Money(o.Cost), 16, o.Affordable || !o.Buildable ? UiTheme.Ink : UiTheme.Bad);
+        var costL = Ui.Label(Ui.Money(o.Cost), 18, o.Affordable || !o.Buildable ? UiTheme.Ink : UiTheme.Bad);
         if (!o.Affordable && o.Buildable) { costL.TooltipText = "More than your cash plus credit line"; costL.MouseFilter = MouseFilterEnum.Pass; }
-        head.AddChild(Fig("Cost", costL, 62));
+        head.AddChild(Fig("Cost", costL, 70));
         var prof = Ui.Column(2);
         if (o.Buildable)
         {
-            var pl = Ui.Label(Range(o.Low, o.High), 16, o.High <= 0 ? UiTheme.Bad : UiTheme.Ink);
+            var pl = Ui.Label(Range(o.Low, o.High), 17, o.High <= 0 ? UiTheme.Bad : UiTheme.Ink);
             pl.TooltipText = $"Today {(o.Estimate < 0 ? "−" : "+")}{Ui.Money(Math.Abs(o.Estimate))} a month. The range re-prices inputs and output at each of the last 12 months' prices here.";
             pl.MouseFilter = MouseFilterEnum.Pass;
             prof.AddChild(pl);
@@ -208,19 +262,15 @@ public partial class Main
             prof.AddChild(new RangeBar(Math.Min(0, o.Low * 1.25), top, o.Low, o.High, o.Estimate, 96));
         }
         else prof.AddChild(Ui.Label("–", 16, UiTheme.InkSoft));
-        head.AddChild(Fig("Profit / mo", prof, 100));
+        head.AddChild(Fig("Profit / mo", prof, 112));
         double pb = PaybackYears(o.Cost, o.Estimate);
-        head.AddChild(Fig("Payback", Ui.Label(o.Buildable && o.Estimate > 0 ? Years(pb) + " yr" : "–", 16, o.Buildable ? UiTheme.Ink : UiTheme.InkSoft), 50));
+        head.AddChild(Fig("Payback", Ui.Label(o.Buildable && o.Estimate > 0 ? Years(pb) + " yr" : "–", 18, o.Buildable ? UiTheme.Ink : UiTheme.InkSoft), 50));
         head.AddChild(Ui.Label(open ? "⌄" : "›", 20, UiTheme.InkSoft));
         head.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) toggle(); };
         col.AddChild(head);
 
         if (open)
         {
-            var desc = Ui.Italic(Turns(o.Type, o.Method), 14, UiTheme.InkSoft, true);
-            var dp = Ui.Pad(desc, 0);
-            dp.AddThemeConstantOverride("margin_left", 52);
-            col.AddChild(dp);
             var inner = new PanelContainer();
             var box = new StyleBoxFlat { BgColor = Palette.PaperLight, BorderColor = Palette.PaperEdge };
             box.SetBorderWidthAll(1);
@@ -232,13 +282,13 @@ public partial class Main
         return card;
     }
 
-    /// <summary>"Turns raw cotton into cotton yarn" (mock italic descriptor).</summary>
+    /// <summary>"Turns raw cotton into cotton yarn", with each good linked (rich-text markup).</summary>
     private string Turns(IRGuild.Sim.Data.BuildingType bt, string? method)
     {
         var d = _game!.Data;
         var r = d.Recipes[bt.Recipe];
         if (method != null && d.Technology?.Methods.FirstOrDefault(m => m.Id == method) is { } me) r = d.Recipes[me.Recipe];
-        string Names(IEnumerable<IRGuild.Sim.Data.GoodQty> q) => string.Join(" and ", q.Select(x => d.Goods[x.Good].Name.ToLowerInvariant()));
+        string Names(IEnumerable<IRGuild.Sim.Data.GoodQty> q) => string.Join(" and ", q.Select(x => $"[good:{d.Goods[x.Good].Id}]"));
         return r.Inputs.Length == 0 ? $"Produces {Names(r.Outputs)}" : $"Turns {Names(r.Inputs)} into {Names(r.Outputs)}";
     }
 
@@ -261,11 +311,10 @@ public partial class Main
 
         // 1 What it does: inputs → works → outputs, a week at full staff.
         f.AddChild(SectionRule(1, "What it does"));
-        f.AddChild(Ui.Label(Turns(bt, o.Method) + (o.Tech != null ? $", using {o.Tech.Name.ToLowerInvariant()}." : "."), 15, UiTheme.Ink, true));
+        f.AddChild(Rich.Label(Turns(bt, o.Method) + (o.Tech != null ? $", using [method:{o.Tech.Id}]." : ".")));
         string Q(IRGuild.Sim.Data.GoodQty q) => $"{Ui.Qty(q.Quantity * batches / weeks)} {d.Goods[q.Good].Unit}";
-        f.AddChild(new FlowDiagram(r.Inputs.Select(q => new FlowToken(d.Goods[q.Good].Id, Q(q))).ToList(), bt.Id, bt.Name,
+        f.AddChild(new LinkedFlow(r.Inputs.Select(q => new FlowToken(d.Goods[q.Good].Id, Q(q))).ToList(), bt.Id, bt.Name,
             r.Outputs.Select(q => new FlowToken(d.Goods[q.Good].Id, Q(q))).ToList()));
-        f.AddChild(Ui.Italic("A week at full staff.", 13));
 
         // 2 Numbers: two columns, value and an italic subline, a rule under each.
         f.AddChild(SectionRule(2, "Numbers"));
@@ -276,28 +325,29 @@ public partial class Main
         IRGuild.Sim.Data.GoodQty? outQ = r.Outputs.Length > 0 ? r.Outputs[0] : null;
         double pb = PaybackYears(o.Cost, o.Estimate);
         double pbLo = PaybackYears(o.Cost, o.High), pbHi = PaybackYears(o.Cost, o.Low);
-        grid.AddChild(NumberCell("Cost", Ui.Money(o.Cost), $"cash after: {(after < 0 ? "−" : "")}{Ui.Money(Math.Abs(after))}" + (after < 0 ? " (on credit)" : ""),
-            after < o.Wages ? UiTheme.Bad : null));
-        grid.AddChild(NumberCell("Wages", Ui.Money(o.Wages / weeks) + " a week", "paid whether or not it runs"));
-        grid.AddChild(NumberCell("Capacity", outQ is not { } oq ? "–" : $"{Ui.Qty(oq.Quantity * batches / weeks)} {d.Goods[oq.Good].Unit} {d.Goods[oq.Good].Name.ToLowerInvariant()} a week", "at full staff"));
+        string afterText = $"{(after < 0 ? "−" : "")}{Ui.Money(Math.Abs(after))}";
+        grid.AddChild(NumberCell("Cost", $"{Ui.Money(o.Cost)}  [color=#{UiTheme.InkSoft.ToHtml(false)}]· {afterText} left[/color]",
+            $"Cash after building: {afterText}" + (after < 0 ? ", on [term:credit limit|credit]." : "."), after < o.Wages ? UiTheme.Bad : null));
+        grid.AddChild(NumberCell("Wages", Ui.Money(o.Wages / weeks) + " a week", "Paid whether or not the works runs."));
+        grid.AddChild(NumberCell("Capacity", outQ is not { } oq ? "–" : $"{Ui.Qty(oq.Quantity * batches / weeks)} {d.Goods[oq.Good].Unit} [good:{d.Goods[oq.Good].Id}] a week", "At full staff."));
         grid.AddChild(NumberCell("Running cost", conversion > 0 ? Ui.Money(conversion / weeks) + " a week" : "–",
-            o.Tech?.LicencePerBatch > 0 ? "fuel, wear and patent licence" : "fuel and wear"));
-        grid.AddChild(NumberCell("Profit a month", o.Buildable ? Range(o.Low, o.High) : "–", "last 12 months of prices",
+            o.Tech?.LicencePerBatch > 0 ? "Fuel, wear and the patent licence." : "Fuel and wear."));
+        grid.AddChild(NumberCell("Profit a month", o.Buildable ? Range(o.Low, o.High) : "–", $"Today {(o.Estimate < 0 ? "−" : "+")}{Ui.Money(Math.Abs(o.Estimate))}. The range re-prices inputs and output at each of the last 12 months' prices here.",
             o.Buildable ? (o.High <= 0 ? UiTheme.Bad : null) : null));
         grid.AddChild(NumberCell("Payback", o.Buildable && o.Estimate > 0 ? Years(pb) + " years" : "–",
-            o.Buildable && o.Low > 0 && o.High != o.Low ? $"range {Years(pbLo)}–{Years(pbHi)}" : o.Buildable && o.Estimate > 0 && o.Low <= 0 ? "never, at the worst month" : "at today's prices"));
+            o.Buildable && o.Low > 0 && o.High != o.Low ? $"{Years(pbLo)}–{Years(pbHi)} years over the last 12 months' prices." : o.Buildable && o.Estimate > 0 && o.Low <= 0 ? "Never, at the worst month's prices." : "At today's prices."));
         f.AddChild(grid);
 
         // 3 Needs: ticks and crosses.
         f.AddChild(SectionRule(3, "Needs"));
-        void Need(bool ok, string text) => f.AddChild(Ui.Label((ok ? "✓  " : "✗  ") + text, 15, ok ? UiTheme.Ink : UiTheme.Bad, true));
+        void Need(bool ok, string text) => f.AddChild(Rich.Label((ok ? "✓  " : "✗  ") + text, Rich.Body, ok ? UiTheme.Ink : UiTheme.Bad));
         Need(o.Fits, o.Fits ? CityView.KindName(plot.Kind) + " plot" : $"A {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot, not this one");
         if (bt.RequiresResource >= 0)
-            Need(o.ResourceOk, $"Local {d.Goods[bt.RequiresResource].Name.ToLowerInvariant()}" + (o.ResourceOk ? "" : $": not found in {g.City(_city).Name}"));
+            Need(o.ResourceOk, $"Local [good:{d.Goods[bt.RequiresResource].Id}]" + (o.ResourceOk ? "" : $": not found in [town:{_city}]"));
         foreach (var q in r.Inputs)
         {
             bool market = g.City(_city).HasMarket[q.Good];
-            Need(true, $"{d.Goods[q.Good].Name}: " + (market ? "bought in the market here" : "no market here, ship it in with a route"));
+            Need(true, $"[good:{d.Goods[q.Good].Id}|{d.Goods[q.Good].Name}]: " + (market ? "bought here" : "no market here, ship it in"));
         }
         Need(o.Affordable, o.Affordable ? "Cash or credit to build" : "More than your cash plus credit line");
 
@@ -320,34 +370,39 @@ public partial class Main
                 pick.TooltipText = "How the works is equipped. Newer methods usually cost more to build and save labour, fuel or materials.";
                 f.AddChild(pick);
             }
-            else f.AddChild(Ui.Label($"{o.Tech.Name} (since {o.Tech.FromYear}). The only method available now.", 14, null, true));
+            else f.AddChild(Rich.Label($"[method:{o.Tech.Id}|{o.Tech.Name}], since {o.Tech.FromYear}: the only method yet."));
             if (o.Tech.PatentUntilYear > g.Snap.Year && o.Tech.LicencePerBatch > 0)
-                f.AddChild(Ui.Italic($"Under patent until {o.Tech.PatentUntilYear}: a licence is paid to the patentee on every run.", 13, UiTheme.InkSoft, true));
-            if (o.Tech.HistoryId != null) f.AddChild(CompendiumLink("arts:" + o.Tech.HistoryId, "This method in the Compendium"));
+            {
+                var pat = Rich.Label($"Under patent until {o.Tech.PatentUntilYear}", 15, UiTheme.InkSoft);
+                Tips.Attach(pat, "A licence is paid to the patentee on every run until the patent expires.");
+                f.AddChild(pat);
+            }
         }
-        f.AddChild(CompendiumLink("arts:" + bt.Id, "Its history and methods in the Compendium"));
+        f.AddChild(Rich.Label($"[arts:{bt.Id}|History and methods] in the Compendium", 15, UiTheme.InkSoft));
         return f;
     }
 
     /// <summary>"1  WHAT IT DOES ———" (mock section heading with a hairline to the right).</summary>
     private static Control SectionRule(int n, string title)
     {
-        var row = Ui.Row(Ui.Caps($"{n}   {title}", 10));
+        var row = Ui.Row(Ui.Caps(title, 12));
         row.AddThemeConstantOverride("separation", 10);
         var line = new HSeparator { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter };
         row.AddChild(line);
         return row;
     }
 
-    private static Control NumberCell(string label, string value, string? sub, Color? color = null)
+    /// <summary>A labelled figure (value in rich markup); what used to be its italic subline is now its tooltip.</summary>
+    private static Control NumberCell(string label, string value, string? tip, Color? color = null)
     {
         var c = Ui.Column(1);
         c.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         c.CustomMinimumSize = new Vector2(220, 0);
-        c.AddChild(Ui.Caps(label, 10));
-        c.AddChild(Ui.Label(value, 16, color ?? UiTheme.Ink, true));
-        if (sub != null) c.AddChild(Ui.Italic(sub, 13, color ?? UiTheme.InkSoft, true));
+        c.AddChild(Ui.Caps(label, 12));
+        var v = Rich.Label(value, 19, color ?? UiTheme.Ink);
+        c.AddChild(v);
         c.AddChild(new HSeparator());
+        if (tip != null) Tips.Attach(c, tip);
         return c;
     }
 }

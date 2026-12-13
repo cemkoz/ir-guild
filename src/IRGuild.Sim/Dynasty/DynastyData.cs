@@ -56,7 +56,7 @@ public sealed class TraitDef
     /// Effects (missing = neutral). Multipliers: drawings, learn (in `industries`, all if empty), mortality, fertility, landRent,
     /// retrofitCost, aiRetrofit, aiLeverage, oratory, patronage, officeStatus, tradeDecay. Additive: magistrateSigma (bar shift),
     /// statusPerYear, minMethodAge (years an AI head waits before re-equipping with a method), gambleLossChance, gambleLossShare,
-    /// gambleWinChance, gambleWinShare, leaning (−1 radical … +1 ultra-Tory).
+    /// gambleWinChance, gambleWinShare, leaning (−1 radical … +1 ultra-Tory), earlyAccessYears.
     /// </summary>
     public Dictionary<string, decimal> Effects { get; init; } = new();
     public List<string> Industries { get; init; } = new();
@@ -329,6 +329,8 @@ public sealed class Trait
     public Fixed MagistrateSigma { get; init; }
     public Fixed StatusPerYear { get; init; }
     public int MinMethodAge { get; init; }
+    /// <summary>Years before the trade a head with this trait may build or re-equip with a new method.</summary>
+    public int EarlyAccessYears { get; init; }
     public Fixed GambleLossChance { get; init; }
     public Fixed GambleLossShare { get; init; }
     public Fixed GambleWinChance { get; init; }
@@ -459,7 +461,7 @@ public sealed class DynastyData
     {
         "drawings", "learn", "mortality", "fertility", "landRent", "retrofitCost", "aiRetrofit", "aiLeverage", "oratory", "patronage",
         "officeStatus", "tradeDecay", "magistrateSigma", "statusPerYear", "minMethodAge", "gambleLossChance", "gambleLossShare",
-        "gambleWinChance", "gambleWinShare", "leaning",
+        "gambleWinChance", "gambleWinShare", "leaning", "earlyAccessYears",
     };
 
     private static Trait[] ResolveTraits(DynastyFile file, DynastyData res)
@@ -495,6 +497,7 @@ public sealed class DynastyData
                 Oratory = Eff("oratory", 1), Patronage = Eff("patronage", 1), OfficeStatus = Eff("officeStatus", 1), TradeDecay = Eff("tradeDecay", 1),
                 MagistrateSigma = Eff("magistrateSigma", 0), StatusPerYear = Eff("statusPerYear", 0),
                 MinMethodAge = (int)(d.Effects.TryGetValue("minMethodAge", out var mma) ? mma : 0),
+                EarlyAccessYears = (int)(d.Effects.TryGetValue("earlyAccessYears", out var eay) ? eay : 0),
                 GambleLossChance = Eff("gambleLossChance", 0), GambleLossShare = Eff("gambleLossShare", 0),
                 GambleWinChance = Eff("gambleWinChance", 0), GambleWinShare = Eff("gambleWinShare", 0), Leaning = Eff("leaning", 0),
                 Flavour = d.Category == "flavour",

@@ -34,10 +34,11 @@ public partial class Main
         return sb;
     }
 
+    // tooltip is kept for callers but not shown: Cem wants no hover text on menu buttons.
     /// <summary>The mock's buttons: parchment with a rule, or dark (primary) with paper text.</summary>
     private static Button MockButton(string text, Action onPress, bool primary = false, string? tooltip = null, bool disabled = false)
     {
-        var b = new Button { Text = text, Disabled = disabled, TooltipText = tooltip ?? "", FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(0, Kit.Px(56)) };
+        var b = new Button { Text = text, Disabled = disabled, FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(0, Kit.Px(56)) };
         b.Pressed += onPress;
         b.AddThemeFontOverride("font", Kit.Serif);
         b.AddThemeFontSizeOverride("font_size", Kit.Px(22));
@@ -217,27 +218,20 @@ public partial class Main
         var col = new VBoxContainer();
         col.AddThemeConstantOverride("separation", 0);
         panel.AddChild(col);
-        var hint = Kit.Label("", Kit.Italic, 18, Palette.InkSoft, true);
 
         var saves = SaveGame.List();
         var sp = saves.Where(x => !x.meta.IsMultiplayer).ToList(); // Continue = the latest single-player game
         if (sp.Count > 0)
         {
             var (latest, meta, _) = sp[0];
-            col.AddChild(TitleItem("menu_continue", "Continue", $"{meta.House}, {Ui.MonthName(meta.Month)} {meta.Year}.", () => LoadSaved(latest), hint));
+            col.AddChild(TitleItem("menu_continue", "Continue", () => LoadSaved(latest)));
         }
-        col.AddChild(TitleItem("menu_new_game", "New game", "Begin a new house in 1770.", ShowNewGameHouse, hint));
-        col.AddChild(TitleItem("menu_load", "Load game", saves.Count == 0 ? "No saved games yet." : $"{saves.Count} saved game{(saves.Count == 1 ? "" : "s")}.", ShowLoadScreen, hint, saves.Count == 0));
-        col.AddChild(TitleItem("menu_multiplayer", "Multiplayer", "Up to four houses in the same Britain, online or by address.", ShowMultiplayer, hint));
-        col.AddChild(TitleItem("menu_compendium", "Compendium", "The reference book: arts and methods, goods, towns, glossary.", () => Compendium.Open(this), hint));
-        col.AddChild(TitleItem("menu_settings", "Settings", "Interface size, full screen, autosave, period towns.", () => ShowSettings(false), hint));
-        col.AddChild(TitleItem("menu_quit", "Quit", "Close the game.", () => GetTree().Quit(), hint));
-        var rule = new ColorRect { Color = Palette.PaperEdge, CustomMinimumSize = new Vector2(0, 1) };
-        col.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(10)) });
-        col.AddChild(rule);
-        col.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(10)) });
-        hint.Text = sp.Count > 0 ? "Carry on where you left off." : "Begin a new house in 1770.";
-        col.AddChild(Ui.Pad(hint, 4));
+        col.AddChild(TitleItem("menu_new_game", "New game", ShowNewGameHouse));
+        col.AddChild(TitleItem("menu_load", "Load game", ShowLoadScreen, saves.Count == 0));
+        col.AddChild(TitleItem("menu_multiplayer", "Multiplayer", ShowMultiplayer));
+        col.AddChild(TitleItem("menu_compendium", "Compendium", () => Compendium.Open(this)));
+        col.AddChild(TitleItem("menu_settings", "Settings", () => ShowSettings(false)));
+        col.AddChild(TitleItem("menu_quit", "Quit", () => GetTree().Quit()));
         root.AddChild(panel);
 
         var build = Kit.Label($"BUILD {Wire.Build.ToUpperInvariant()}", Kit.Caps, 13, Palette.InkSoft);
@@ -253,8 +247,8 @@ public partial class Main
         _overlay = root;
     }
 
-    /// <summary>A title-menu row: icon, Caslon 28, a rule below; hover lights it (inset Prussian bar) and shows its hint.</summary>
-    private static Control TitleItem(string icon, string text, string hint, Action go, Label hintLabel, bool disabled = false)
+    /// <summary>A title-menu row: icon, Caslon 28, a rule below; hover lights it (inset Prussian bar) (no hint text: Cem).</summary>
+    private static Control TitleItem(string icon, string text, Action go, bool disabled = false)
     {
         var b = new Button { FocusMode = FocusModeEnum.None, Disabled = disabled, CustomMinimumSize = new Vector2(0, Kit.Px(64)), MouseDefaultCursorShape = CursorShape.PointingHand };
         var normal = new StyleBoxFlat { BgColor = new Color(0, 0, 0, 0), BorderColor = Palette.PaperEdge, BorderWidthBottom = 1 };
@@ -283,7 +277,7 @@ public partial class Main
         accent.SetAnchorsPreset(LayoutPreset.LeftWide);
         accent.OffsetRight = 4;
         b.AddChild(accent);
-        b.MouseEntered += () => { accent.Visible = !disabled; l.AddThemeColorOverride("font_color", disabled ? Palette.InkFaint : Palette.Ink); hintLabel.Text = hint; };
+        b.MouseEntered += () => { accent.Visible = !disabled; l.AddThemeColorOverride("font_color", disabled ? Palette.InkFaint : Palette.Ink); };
         b.MouseExited += () => accent.Visible = false;
         return b;
     }

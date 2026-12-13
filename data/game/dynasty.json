@@ -393,14 +393,15 @@
         "id": "innovator",
         "name": "Innovator",
         "category": "specialisation",
-        "description": "Always first to the new machine. Re-equipping costs 15% less; learns a little faster; as head of an AI house, re-equips eagerly.",
+        "description": "Always first to the new machine. Can build or re-equip with a new method a year before the rest of the trade; re-equipping costs 15% less; learns a little faster; as head of an AI house, re-equips eagerly.",
         "prevalence": 0.05,
         "heritable": true,
         "group": "novelty",
         "effects": {
           "retrofitCost": 0.85,
           "learn": 1.1,
-          "aiRetrofit": 1.6
+          "aiRetrofit": 1.6,
+          "earlyAccessYears": 1
         }
       },
       {

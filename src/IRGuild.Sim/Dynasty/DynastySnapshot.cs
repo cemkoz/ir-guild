@@ -15,14 +15,16 @@ public sealed record FamilySnapshot(string Id, string Surname, string? Firm, str
     long[] KnowHowPermille, int FrontierIndustries, long CreditMultiplierPermille, long VisibleTradePermille, bool Extinct,
     IReadOnlyList<PersonSnapshot> Members, IReadOnlyList<PersonSnapshot> SonsInLaw, IReadOnlyList<SuitorListSnapshot> Suitors,
     IReadOnlyList<StatusDriverSnapshot>? StatusDrivers = null, long StatusTrendMilli = 0, long DrawingsPerYear = 0,
-    long GamblingLastYear = 0, long RetrofitCostPermille = 1000);
+    long GamblingLastYear = 0, long RetrofitCostPermille = 1000, int EarlyAccessYears = 0,
+    IReadOnlyList<PersonSnapshot>? Kin = null);
 
 /// <summary>One source of the family's yearly status change, in thousandths of a status point a year (decay is negative).</summary>
 public sealed record StatusDriverSnapshot(string Source, long MilliPerYear);
 
 public sealed record PersonSnapshot(long Id, string Name, bool Male, int Age, string Role, long? SpouseId, string? SpouseName,
     string? SpouseFamily, long[] KnowHowPermille, string Education, string? ApprenticeIndustry, bool Schooled, long? Manages,
-    long LambdaPermille, bool Held, bool Eligible, long JointureFarthings, string BirthFamily, string[]? Traits = null);
+    long LambdaPermille, bool Held, bool Eligible, long JointureFarthings, string BirthFamily, string[]? Traits = null,
+    long? FatherId = null, long? MotherId = null, int? DeathYear = null);
 
 public sealed record SuitorListSnapshot(long PersonId, IReadOnlyList<SuitorSnapshot> Suitors);
 
@@ -51,6 +53,24 @@ public static class DynastySnapshots
             var members = new List<PersonSnapshot>();
             var sils = new List<PersonSnapshot>();
             var suitors = new List<SuitorListSnapshot>();
+            List<PersonSnapshot>? kin = null;
+            if (firm && !fam.Extinct && !s.Firms[fam.Firm].IsAi)
+            {
+                // For the family tree: the dead of the last two generations (role "deceased", with DeathYear) and the
+                // family's living daughters who married out (role "daughter-out").
+                kin = new List<PersonSnapshot>();
+                var living = st.Members(fam.Index).ToList();
+                bool Ancestor(Person d) => living.Any(l => l.Father == d.Id || l.Mother == d.Id
+                    || (l.Father >= 0 && (st.People[l.Father].Father == d.Id || st.People[l.Father].Mother == d.Id))
+                    || (l.Mother >= 0 && (st.People[l.Mother].Father == d.Id || st.People[l.Mother].Mother == d.Id)));
+                foreach (var p in st.People)
+                {
+                    if (p.DeathYear >= 0 && p.Family == fam.Index && (year - p.DeathYear <= 30 || Ancestor(p)))
+                        kin.Add(Person(data, s, fam, p, year, marketYear, "deceased"));
+                    else if (p.Alive && p.BirthFamily == fam.Index && p.Family != fam.Index && !p.Male)
+                        kin.Add(Person(data, s, fam, p, year, marketYear, "daughter-out"));
+                }
+            }
             if (firm && !fam.Extinct)
             {
                 foreach (var p in st.Members(fam.Index)) members.Add(Person(data, s, fam, p, year, marketYear));
@@ -92,12 +112,13 @@ public static class DynastySnapshots
                 firm ? Pm(StatusQuery.CreditMultiplier(data, s, fam.Firm)) : 1000,
                 Pm(DynastySystem.VisibleTrade(data, s, fam)), fam.Extinct, members, sils, suitors, drivers, trend,
                 DynastySystem.DrawingsPerYear(data, s, fam), fam.GamblingLastYear,
-                firm ? Pm(StatusQuery.RetrofitCostFactor(data, s, fam.Firm)) : 1000));
+                firm ? Pm(StatusQuery.RetrofitCostFactor(data, s, fam.Firm)) : 1000,
+                firm ? StatusQuery.EarlyAccessYears(data, s, fam.Firm) : 0, kin));
         }
         return list;
     }
 
-    private static PersonSnapshot Person(GameData data, WorldState s, FamilyState fam, Person p, int year, int marketYear)
+    private static PersonSnapshot Person(GameData data, WorldState s, FamilyState fam, Person p, int year, int marketYear, string? roleOverride = null)
     {
         var dd = data.Dynasty!;
         var st = s.Dynasty;
@@ -109,13 +130,15 @@ public static class DynastySnapshots
         else if (spouse != null && !spouse.Alive && p.BirthFamily != fam.Index) role = "widow";
         else if (p.BirthFamily != fam.Index) role = p.Male ? "member" : "daughter-in-law";
         else role = p.Male ? "son" : "daughter";
+        if (roleOverride != null) role = roleOverride;
         string? ind = p.ApprenticeIndustry >= 0 ? dd.Industries[p.ApprenticeIndustry].Id : null;
-        return new PersonSnapshot(p.Id, DynastySystem.FullName(dd, s, p), p.Male, p.Age(year), role,
+        return new PersonSnapshot(p.Id, DynastySystem.FullName(dd, s, p), p.Male, p.DeathYear >= 0 ? p.DeathYear - p.BirthYear : p.Age(year), role,
             spouse != null && spouse.Alive ? spouse.Id : null, spouse != null && spouse.Alive ? DynastySystem.FullName(dd, s, spouse) : null,
             spouse != null && spouse.Alive ? DynastySystem.Surname(dd, s, st.Families[spouse.BirthFamily]) : null,
             p.KnowHow.Select(Pm).ToArray(), p.Education.ToString().ToLowerInvariant(), ind, p.Schooled, p.Manages >= 0 ? p.Manages : null,
             p.Family == fam.Index ? 1000 : Pm(p.Lambda), p.Held, Marriage.Eligible(dd, st, p, marketYear), p.Jointure,
-            DynastySystem.Surname(dd, s, st.Families[p.BirthFamily]), TraitIds(dd, p));
+            DynastySystem.Surname(dd, s, st.Families[p.BirthFamily]), TraitIds(dd, p),
+            p.Father >= 0 ? p.Father : null, p.Mother >= 0 ? p.Mother : null, p.DeathYear >= 0 ? p.DeathYear : null);
     }
 
     /// <summary>Trait ids in data order (names and descriptions are in dynasty.json, which the client reads).</summary>

@@ -35,6 +35,17 @@ public partial class ParliamentPanel : VBoxContainer
     private static int _amountIx = 1;
     // Bill composer state survives refreshes.
     private static int _template, _good, _building, _rival, _rate = 1, _city, _plotKind;
+    private static string _billTitle = "", _privateTitle = "";
+
+    /// <summary>"Short title" box: the member names the bill; blank leaves the clerk's default (shown as the placeholder).</summary>
+    private static Control TitleBox(string current, string clerkDefault, Action<string> set)
+    {
+        var box = new LineEdit { Text = current, PlaceholderText = clerkDefault, MaxLength = BillTitle.MaxLength, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            TooltipText = "Name your bill. Leave blank for the clerk's title." };
+        box.TextChanged += t => set(t);
+        var row = Ui.Row(Ui.Label("Short title", 13, UiTheme.InkSoft), box);
+        return row;
+    }
     private static readonly int[] Rates = { 20, 50, 100, 200 };
 
     /// <summary>House colours per graphics mock (PR 65): landed sap green, commerce Prussian, Crown &amp; Church madder, radicals gamboge.</summary>
@@ -67,14 +78,14 @@ public partial class ParliamentPanel : VBoxContainer
         body.AddChild(SectionHead("Your influence", "Seats whip your family's votes onto every bill you take a side on."));
         InfluenceRow(body, g, pol, refresh);
 
+        // ---- Private Acts
+        body.AddChild(SectionHead("Private Acts", "More land needs an Act: enclosure, improvement and dock Acts. Each one that passes adds one plot to a town, which only your family may build on."));
+        PrivateRow(body, g, pol, refresh);
+
         // ---- Introduce a bill
         body.AddChild(SectionHead("Introduce a bill", "Factions react to what a bill does. A family without a seat pays an MP to bring it in."));
         BillRow(body, g, pol, refresh);
         DormantRows(body, g, pol, refresh);
-
-        // ---- Private Acts
-        body.AddChild(SectionHead("Private Acts", "More land needs an Act: enclosure, improvement and dock Acts. Fees are sunk; rivals may oppose."));
-        PrivateRow(body, g, pol, refresh);
 
         // ---- Statute book
         var passed = pol.Acts.Where(a => a.Stage == "Passed").OrderBy(a => a.PassedYear).ToList();
@@ -335,12 +346,21 @@ public partial class ParliamentPanel : VBoxContainer
                 else foreach (var r in rivals) target.AddItem(r.Name);
                 int sel = _template <= 1 ? _good : _template == 2 ? _building : _rival;
                 if (target.ItemCount > 0) target.Selected = Math.Min(sel, target.ItemCount - 1);
-                target.ItemSelected += i => { if (_template <= 1) _good = (int)i; else if (_template == 2) _building = (int)i; else _rival = (int)i; };
+                target.ItemSelected += i => { if (_template <= 1) _good = (int)i; else if (_template == 2) _building = (int)i; else _rival = (int)i; refresh(); };
                 var rate = new OptionButton();
                 foreach (var r in Rates) rate.AddItem($"{r / 10.0:0.#}%");
                 rate.Selected = _rate;
                 rate.ItemSelected += i => _rate = (int)i;
                 c.AddChild(Ui.Row(Ui.Label(_template <= 1 ? "Good" : _template == 2 ? "Works" : "Rival", 13, UiTheme.InkSoft), target, Ui.Label("Rate", 13, UiTheme.InkSoft), rate));
+                int tsel = Math.Max(0, target.Selected);
+                string clerk = _template switch
+                {
+                    0 => $"Bounty on {(g.Data.Goods.Count > tsel ? g.Data.Goods[tsel].Name : "")} Bill",
+                    1 => $"Duties on {(g.Data.Goods.Count > tsel ? g.Data.Goods[tsel].Name : "")} Bill",
+                    2 => $"{(g.Data.BuildingTypes.Count > tsel ? g.Data.BuildingTypes[tsel].Name : "")} Regulation Bill",
+                    _ => $"{(rivals.Count > tsel ? rivals[tsel].Name : "")} Nuisance and Rating Bill",
+                };
+                c.AddChild(TitleBox(_billTitle, clerk, t => _billTitle = t));
                 c.AddChild(Ui.Label(_template switch
                 {
                     0 => "Producers of the good gain; everyone else pays. A bounty on bread grain angers the poor.",
@@ -352,12 +372,14 @@ public partial class ParliamentPanel : VBoxContainer
                 {
                     int t = Math.Max(0, target.Selected);
                     string tpl = Templates[_template];
+                    string? title = BillTitle.Clean(_billTitle);
                     g.Do(_template switch
                     {
-                        <= 1 => new ProposeBillCommand(g.Tick, g.Me, tpl, Good: g.Data.Goods[t].Id, Permille: Rates[_rate]),
-                        2 => new ProposeBillCommand(g.Tick, g.Me, tpl, BuildingType: g.Data.BuildingTypes[t].Id, Permille: Rates[_rate]),
-                        _ => new ProposeBillCommand(g.Tick, g.Me, tpl, TargetFirm: rivals.Count > t ? rivals[t].Id : "", Permille: Rates[_rate]),
+                        <= 1 => new ProposeBillCommand(g.Tick, g.Me, tpl, Good: g.Data.Goods[t].Id, Permille: Rates[_rate], Title: title),
+                        2 => new ProposeBillCommand(g.Tick, g.Me, tpl, BuildingType: g.Data.BuildingTypes[t].Id, Permille: Rates[_rate], Title: title),
+                        _ => new ProposeBillCommand(g.Tick, g.Me, tpl, TargetFirm: rivals.Count > t ? rivals[t].Id : "", Permille: Rates[_rate], Title: title),
                     });
+                    _billTitle = "";
                 }));
                 return c;
             }, refresh);
@@ -392,8 +414,8 @@ public partial class ParliamentPanel : VBoxContainer
     {
         var p = g.Data.Politics;
         var cities = g.Data.Cities.Where(c => !c.Abroad).ToList();
-        var mine = pol.Acts.Where(a => a.Kind == "Private" && a.Promoter == g.Me).ToList();
-        Folio.AddRow(body, "parliament-private", "new", null, "Promote a private Act", mine.Count > 0 ? $"{mine.Count(a => a.Stage == "Proposed")} of your bills before the House, {mine.Count(a => a.Stage == "Passed")} granted" : "Ask Parliament for new land in a town",
+        var mine = pol.Acts.Where(a => a.Kind == "Private" && a.Promoter == g.Me && a.PlotKind != null).ToList();
+        Folio.AddRow(body, "parliament-private", "new", null, "Promote a private Act", "One new plot of land in a town, for your family alone",
             new List<Folio.Figure>(), Folio.Verdict.Neutral, null, () =>
             {
                 var c = Ui.Column(8);
@@ -412,12 +434,46 @@ public partial class ParliamentPanel : VBoxContainer
                 {
                     string k = kinds[Math.Min(_plotKind, kinds.Count - 1)];
                     long fee = p.PrivateFeeByKind[Array.IndexOf(GameData.PlotKindNames, k)];
-                    c.AddChild(Ui.Label($"Counsel, surveys and fees: {Ui.Money(fee)}. Passes more easily where that land is scarce. Fails after {p.PrivateMaxSessions} sessions.", 13, UiTheme.InkSoft, true));
-                    c.AddChild(Ui.Button($"Petition Parliament ({Ui.Money(fee)})", () => g.Do(new PromotePrivateActCommand(g.Tick, g.Me, ct0.Id, k))));
+                    var plots = g.CitySnap(ct0.Id).Plots.Where(x => x.Kind == k).ToList();
+                    c.AddChild(Ui.Label($"What it grants: {Grant(g, k, ct0.Id)}", 14, UiTheme.Ink, true));
+                    c.AddChild(Ui.Label($"{ct0.Name} has {plots.Count} {k} plots now, {plots.Count(x => x.Building is null && (x.ReservedFor is null || x.ReservedFor == g.Me))} free to you. " +
+                        $"Counsel, surveys and fees: {Ui.Money(fee)}, sunk whether it passes or not. Passes more easily where that land is scarce; fails after {p.PrivateMaxSessions} sessions. Rivals can lobby against it.", 13, UiTheme.InkSoft, true));
+                    c.AddChild(TitleBox(_privateTitle, $"{ct0.Name} {char.ToUpperInvariant(k[0])}{k[1..]} Act", t => _privateTitle = t));
+                    c.AddChild(Ui.Button($"Petition Parliament ({Ui.Money(fee)})", () =>
+                    {
+                        g.Do(new PromotePrivateActCommand(g.Tick, g.Me, ct0.Id, k, BillTitle.Clean(_privateTitle)));
+                        _privateTitle = "";
+                    }));
                 }
                 return c;
             }, refresh);
+
+        // Your petitions and grants, each saying what it gives.
+        foreach (var a in mine.OrderByDescending(a => a.ProposedYear))
+        {
+            string town = CityName(g, a.City);
+            if (a.Stage == "Passed")
+            {
+                var plot = GrantedPlots(g, a.City!, a.PlotKind!).FirstOrDefault(x => x.Building is null);
+                string where = plot is null ? $"built on" : $"vacant: plot {plot.Id}, outlined in gold in {town}'s town view";
+                body.AddChild(Ui.Label($"✓ {a.Name} ({a.PassedYear}): granted {Grant(g, a.PlotKind!, a.City!)} Now {where}.", 13, Palette.SapGreen, true));
+            }
+            else if (a.Stage == "Proposed")
+                body.AddChild(Ui.Label($"● {a.Name}: before the House, {Pct(a.ProbabilityNowPermille)} to pass this session. Would grant {Grant(g, a.PlotKind!, a.City!)}", 13, UiTheme.Ink, true));
+            else
+                body.AddChild(Ui.Label($"✗ {a.Name}: lost. The fees are gone.", 13, UiTheme.InkSoft, true));
+        }
     }
+
+    /// <summary>Plain words for what a private Act's plot is good for.</summary>
+    private static string Grant(GameSession g, string kind, string city)
+    {
+        var fits = g.Data.BuildingTypes.Where(t => t.FitsPlot(kind)).Select(t => t.Name.ToLowerInvariant()).ToList();
+        return $"one new {kind} plot in {CityName(g, city)}, reserved for your family" + (fits.Count > 0 ? $" (suits {string.Join(", ", fits)})." : ".");
+    }
+
+    private static IEnumerable<PlotSnapshot> GrantedPlots(GameSession g, string city, string kind) =>
+        g.CitySnap(city).Plots.Where(x => x.Kind == kind && x.ReservedFor == g.Me);
 
     // ------------------------------------------------------------------ helpers
 

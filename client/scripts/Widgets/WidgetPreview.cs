@@ -8,7 +8,7 @@ namespace IRGuild.Client.Widgets;
 /// <summary>
 /// Headless harness: lays the widgets out like the v3.1 mocks with the mocks' placeholder numbers, so a
 /// screenshot can be compared side by side with client/assets/ui/_mock_v3_*.png. Not part of the game.
-/// godot --path client res://scripts/Widgets/WidgetPreview.tscn -- --page commodity|works|era --shot /tmp/w.png
+/// godot --path client res://scripts/Widgets/WidgetPreview.tscn -- --page commodity|works|era|portraits|tree --shot /tmp/w.png
 /// </summary>
 public partial class WidgetPreview : Control
 {
@@ -34,7 +34,7 @@ public partial class WidgetPreview : Control
         sheet.Position = new Vector2(36, 76) * Kit.U;
         sheet.Size = new Vector2(1848, 990) * Kit.U;
         AddChild(sheet);
-        sheet.AddChild(page == "works" ? Works() : page == "era" ? Eras() : Commodity());
+        sheet.AddChild(page == "works" ? Works() : page == "era" ? Eras() : page == "portraits" ? Portraits() : page == "tree" ? Tree() : Commodity());
     }
 
     public override void _Process(double delta)
@@ -44,6 +44,50 @@ public partial class WidgetPreview : Control
             GetViewport().GetTexture().GetImage().SavePng(_shot);
             GetTree().Quit();
         }
+    }
+
+    private static Control Tree()
+    {
+        int y = 1852;
+        PortraitSpec P(long id, bool m, int age, string[]? tr = null, bool dead = false) => new(id, m, age, y, "Manufacturer", tr, dead);
+        var t = new FamilyTree { PortraitWidth = 96 };
+        t.Nodes = new[]
+        {
+            new TreeNode(10, "Josiah Halden", "d. 1849 · founder", -1, P(10, true, 74, new[] { "old_fashioned" }, true)),
+            new TreeNode(11, "Martha Halden", "widow, 70", -1, P(11, false, 70), PartnerOf: 10),
+            new TreeNode(1, "Samuel Halden", "head, 48 · Ancoats mill", 0, P(1, true, 48), Head: true),
+            new TreeNode(2, "Ann Halden", "wife, 44 · née Corvell", 0, P(2, false, 44), PartnerOf: 1),
+            new TreeNode(3, "Edward", "heir, 23 · manages the foundry", 1, P(3, true, 23, new[] { "dandy" })),
+            new TreeNode(4, "Mary", "19 · married", 1, P(4, false, 19)),
+            new TreeNode(5, "Thomas Marrick", "son-in-law, 31 · engineer", 1, P(5, true, 31), PartnerOf: 4),
+            new TreeNode(6, "Harriet", "12 · at school", 1, P(6, false, 12)),
+            new TreeNode(7, "William", "7", 1, P(7, true, 7)),
+        };
+        return t;
+    }
+
+    private static Control Portraits()
+    {
+        var grid = new GridContainer { Columns = 9 };
+        grid.AddThemeConstantOverride("h_separation", Kit.Px(14));
+        grid.AddThemeConstantOverride("v_separation", Kit.Px(4));
+        var people = new (long id, bool male, int age, string cls, string[] tr, string who)[]
+        {
+            (1, true, 46, "Manufacturer", new string[0], "Father, 46"), (2, false, 41, "Manufacturer", new string[0], "Mother, 41"),
+            (3, true, 21, "Manufacturer", new[] { "dandy" }, "Son, 21, dandy"), (4, false, 17, "Manufacturer", new string[0], "Daughter, 17"),
+            (5, true, 8, "Manufacturer", new string[0], "Son, 8"), (6, false, 6, "Manufacturer", new string[0], "Daughter, 6"),
+            (7, true, 72, "Manufacturer", new[] { "old_fashioned" }, "Grandfather, 72"), (8, true, 52, "Gentry", new[] { "robust" }, "Squire, 52"),
+            (9, false, 64, "Gentry", new[] { "sickly" }, "Dowager, 64"),
+        };
+        foreach (var y in new[] { 1775, 1820, 1852, 1876, 1900 })
+            foreach (var p in people)
+            {
+                var col = new VBoxContainer();
+                col.AddChild(new Portrait(new PortraitSpec(p.id, p.male, p.age, y, p.cls, p.tr), 150 * Kit.U));
+                col.AddChild(Kit.Label(p.id == 1 ? $"{y} · {p.who}" : p.who, Kit.Sans, 11, Palette.InkSoft));
+                grid.AddChild(col);
+            }
+        return grid;
     }
 
     private static Control Eras()

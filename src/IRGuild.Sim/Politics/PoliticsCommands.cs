@@ -123,8 +123,10 @@ public sealed record StandForSeatCommand(long Tick, string Firm) : PoliticsComma
 /// and "duty" (Good, Permille of price), "regulation" (BuildingType, Permille of wages), "burden" (TargetFirm, Permille of its sales).
 /// A family without a seat pays an MP to introduce it (patronage fee).
 /// </summary>
+/// <param name="Title">The member's own short title for the bill (trimmed, at most <see cref="BillTitle.MaxLength"/> characters);
+/// null or blank = the clerk's default. Ignored for register Acts.</param>
 public sealed record ProposeBillCommand(long Tick, string Firm, string Template, string? Act = null, string? Good = null,
-    string? BuildingType = null, string? TargetFirm = null, int Permille = 0) : PoliticsCommand(Tick, Firm)
+    string? BuildingType = null, string? TargetFirm = null, int Permille = 0, string? Title = null) : PoliticsCommand(Tick, Firm)
 {
     internal override string? Run(GameData data, WorldState s, Firm f)
     {
@@ -190,6 +192,7 @@ public sealed record ProposeBillCommand(long Tick, string Firm, string Template,
                 break;
             }
         }
+        if (BillTitle.Clean(Title) is { } own) bill.Name = own;
         if (Pay(s, f, fee) is { } e) return e;
         bill.Id = $"bill-{ps.NextId++}";
         bill.Rng = Random.Rng.ForSubsystem(s.Seed, "politics:bill:" + bill.Id);
@@ -200,7 +203,8 @@ public sealed record ProposeBillCommand(long Tick, string Firm, string Template,
 }
 
 /// <summary>Promote a private Act for a new plot of a kind in a city (enclosure, improvement, dock Acts). Fees are sunk; rivals may oppose.</summary>
-public sealed record PromotePrivateActCommand(long Tick, string Firm, string City, string PlotKind) : PoliticsCommand(Tick, Firm)
+/// <param name="Title">Optional short title of the member's choosing (see <see cref="ProposeBillCommand"/>).</param>
+public sealed record PromotePrivateActCommand(long Tick, string Firm, string City, string PlotKind, string? Title = null) : PoliticsCommand(Tick, Firm)
 {
     internal override string? Run(GameData data, WorldState s, Firm f)
     {
@@ -220,6 +224,7 @@ public sealed record PromotePrivateActCommand(long Tick, string Firm, string Cit
             Alpha = p.PrivateAlpha, Stakes = new Fixed[p.Factions.Length], Name = $"{data.Cities[c].Name} {Cap(PlotKind)} Act ({f.Name})",
             EffortPro = new Fixed[ps.FirmCount], EffortCon = new Fixed[ps.FirmCount], Stance = new int[ps.FirmCount],
         };
+        if (BillTitle.Clean(Title) is { } own) a.Name = own;
         // The fees are the promoter's first effort: counsel, surveys and agents.
         a.EffortPro[f.Index] = PoliticsSystem.EffortFor(data, s, f.Index, p.PrivateFeeByKind[k]);
         a.Stance[f.Index] = 1;
@@ -362,5 +367,26 @@ public sealed record DebateAdvanceCommand(long Tick, string Act) : SimCommand(Ti
         if (d is null || s.Politics.Acts[d.Act].Id != Act) { s.Log(-1, "Cannot do that: there is no debate on that bill."); return; }
         PoliticsSystem.Advance(data, s);
         PoliticsSystem.AutoAdvance(data, s);
+    }
+}
+
+/// <summary>Player-chosen bill titles: whitespace collapsed, control characters dropped, length capped. Pure string work, so deterministic.</summary>
+public static class BillTitle
+{
+    public const int MaxLength = 80;
+
+    public static string? Clean(string? title)
+    {
+        if (title is null) return null;
+        var sb = new System.Text.StringBuilder(title.Length);
+        bool space = false;
+        foreach (char ch in title)
+        {
+            if (ch < ' ' || ch == '\u007f' || char.IsWhiteSpace(ch)) { space = sb.Length > 0; continue; }
+            if (space) { sb.Append(' '); space = false; }
+            sb.Append(ch);
+            if (sb.Length >= MaxLength) break;
+        }
+        return sb.Length == 0 ? null : sb.ToString();
     }
 }
