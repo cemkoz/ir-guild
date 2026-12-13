@@ -261,7 +261,7 @@ public partial class Main : Control
         _map.SetAnchorsPreset(LayoutPreset.FullRect);
         _map.Bind(_game);
         _map.Select(_city);
-        _map.CityClicked += EnterCity;
+        _map.CityClicked += id => { if (id == _city && _mapClickArmed) EnterCity(id); else SelectCity(id); _mapClickArmed = true; }; // one click: the town card; a second: the plan
         stage.AddChild(_map);
         _cityView = new CityView { Visible = false, InsetRight = CardWidth + 2 * CardMargin };
         _cityView.SetAnchorsPreset(LayoutPreset.FullRect);
@@ -331,6 +331,7 @@ public partial class Main : Control
     }
 
     private bool _ready;
+    private bool _mapClickArmed;
 
     private VBoxContainer AddTab(string title, Control? header)
     {
@@ -579,6 +580,7 @@ public partial class Main : Control
     {
         if (_overlay != null) return;
         _cityView.Visible = false;
+        _mapClickArmed = false;
         _map.Visible = true;
         ShowCardTabs();
         Refresh();
@@ -596,23 +598,7 @@ public partial class Main : Control
         }
         else
         {
-            content.AddChild(Ui.Label("BUILD", 22, UiTheme.Ink));
-            content.AddChild(Ui.Label($"Vacant {CityView.KindName(plot.Kind)} plot · {g.City(_city).Name}", 15, UiTheme.InkSoft));
-            content.AddChild(Ui.Label("Click a row for details. Profit is per month at today's local prices, after wages and your own price impact.", 13, UiTheme.InkSoft, true));
-            var list = Ui.Column(0);
-            content.AddChild(BuildHeader());
-            var types = g.Data.BuildingTypes.OrderBy(t => t.FitsPlot(plot.Kind) ? 0 : 1).ThenBy(t => t.BuildCostFarthings).ToList();
-            void Fill()
-            {
-                Ui.Clear(list);
-                _cityView.SetPreview(null, null); // the open row's folio sets it again
-                foreach (var bt in types) AddBuildRow(list, bt, plot, plotId, Fill);
-            }
-            Fill();
-            var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
-            list.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-            scroll.AddChild(list);
-            content.AddChild(scroll);
+            content.AddChild(BuildListContent(plot, plotId));
         }
         content.SizeFlagsVertical = SizeFlags.ExpandFill;
         var back = Ui.Button("‹ Back", ShowCardTabs, "Back to the town card (Esc)");
@@ -622,13 +608,6 @@ public partial class Main : Control
         var padded = Ui.Pad(content, 6);
         padded.SizeFlagsVertical = SizeFlags.ExpandFill;
         ShowBuildCard(padded);
-    }
-
-    private static Control BuildHeader()
-    {
-        var host = Ui.Column(0);
-        Folio.Header(host, "build", "Works", "Cost", "Profit / month", "Payback");
-        return host;
     }
 
     private readonly Dictionary<string, string> _buildMethod = new();
@@ -641,91 +620,6 @@ public partial class Main : Control
 
     private IRGuild.Sim.TechnologySnapshot? TechOf(string? id) =>
         id is null ? null : _game!.Snap.Technologies?.FirstOrDefault(t => t.Id == id);
-
-    private void AddBuildRow(VBoxContainer list, IRGuild.Sim.Data.BuildingType bt, PlotSnapshot plot, string plotId, Action refill)
-    {
-        var g = _game!;
-        bool fits = bt.FitsPlot(plot.Kind);
-        bool resourceOk = bt.RequiresResource < 0 || g.City(_city).HasResource[bt.RequiresResource];
-        // Production methods (ADR-012): the player's pick, else the cheapest available now.
-        var methods = MethodsFor(bt.Id);
-        string? method = _buildMethod.TryGetValue(bt.Id, out var picked) && methods.Any(m => m.Id == picked) ? picked
-            : methods.Count > 0 ? g.Sim.DefaultMethod(bt.Id) : null;
-        var tech = method is null ? null : TechOf(method);
-        long buildCost = tech?.BuildCostPerLevel ?? bt.BuildCostFarthings;
-        long wages = tech?.WagesPerLevel ?? bt.WagesPerMonthFarthings;
-        var (_, est) = g.Sim.EstimateBuilding(_city, bt.Id, method);
-        bool affordable = g.Player.Cash + g.Player.CreditLimit >= buildCost;
-        double payback = est > 0 ? buildCost / (double)est / 12.0 : double.PositiveInfinity;
-        var verdict = !fits || !resourceOk ? Folio.Verdict.Unavailable
-            : est <= 0 ? Folio.Verdict.LossMaking : payback <= 5 ? Folio.Verdict.Profitable : Folio.Verdict.Marginal;
-        string? chip = !fits ? "OTHER PLOT" : !resourceOk ? "NO " + g.Data.Goods[bt.RequiresResource].Name.ToUpperInvariant() : null;
-        var figs = new List<Folio.Figure>
-        {
-            new("Cost", Ui.Money(buildCost), affordable ? null : UiTheme.Bad, affordable ? null : "More than your cash plus credit line"),
-            new("Profit / month", fits && resourceOk ? (est >= 0 ? "+" : "") + Ui.Money(est) : "–", fits && resourceOk ? Ui.ProfitColor(est) : UiTheme.InkSoft),
-            new("Payback", fits && resourceOk && est > 0 ? $"{payback:0.#} years" : "–"),
-        };
-        string descriptor = fits ? RecipeText(bt, method) + " a month" : $"Needs a {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot";
-        Folio.AddRow(list, "build", bt.Id, CityView.Icon(bt.Id), bt.Name, descriptor, figs, verdict, chip, () =>
-        {
-            var f = Ui.Column(8);
-            if (fits) _cityView.SetPreview(plotId, bt.Id);
-            f.AddChild(CompendiumLink("arts:" + bt.Id, "Its history and methods in the Compendium"));
-            f.AddChild(Folio.Section(1, "What it does"));
-            var r = g.Data.Recipes[bt.Recipe];
-            f.AddChild(Ui.Label($"At full working, each month: {RecipeText(bt, method)}.", 14, null, true));
-            if (tech != null)
-            {
-                f.AddChild(Folio.Section(2, "Method"));
-                if (methods.Count > 1)
-                {
-                    var pick = new OptionButton();
-                    for (int i = 0; i < methods.Count; i++)
-                    {
-                        var (_, mest) = g.Sim.EstimateBuilding(_city, bt.Id, methods[i].Id);
-                        pick.AddItem($"{methods[i].Name} (since {methods[i].FromYear}): {Ui.Money(methods[i].BuildCostPerLevel)}, {(mest >= 0 ? "+" : "−")}{Ui.Money(Math.Abs(mest))}/month");
-                        if (methods[i].Id == method) pick.Selected = i;
-                    }
-                    string typeId = bt.Id;
-                    pick.ItemSelected += i => { _buildMethod[typeId] = methods[(int)i].Id; refill(); };
-                    pick.TooltipText = "How the works is equipped. Newer methods usually cost more to build and save labour, fuel or materials.";
-                    f.AddChild(pick);
-                }
-                else f.AddChild(Ui.Label($"{tech.Name} (since {tech.FromYear}). The only method available now.", 14, null, true));
-                if (tech.PatentUntilYear > g.Snap.Year && tech.LicencePerBatch > 0)
-                    f.AddChild(Ui.Label($"Under patent until {tech.PatentUntilYear}: a licence of {Ui.Money(tech.LicencePerBatch)} per batch is paid to the patentee.", 13, UiTheme.InkSoft, true));
-                if (tech.HistoryId != null) f.AddChild(CompendiumLink("arts:" + tech.HistoryId, "This method in the Compendium"));
-            }
-            f.AddChild(Folio.Section(tech != null ? 3 : 2, "Numbers"));
-            f.AddChild(Folio.Numbers(
-                ("Build cost", Ui.Money(buildCost), null),
-                ("Wages", Ui.Money(wages) + " / month", "Paid whether or not the works runs"),
-                ("Profit", fits && resourceOk ? Ui.Money(est) + " / month" : "–", "At today's local prices, after wages, inputs and your own price impact"),
-                ("Payback", fits && resourceOk && est > 0 ? $"{payback:0.#} years" : "–", null)));
-            long after = g.Player.Cash - buildCost;
-            long monthCosts = wages;
-            var cashAfter = Ui.Label($"Cash after building: {(after < 0 ? "−" : "")}{Ui.Money(Math.Abs(after))}"
-                + (after < 0 ? " (drawn on your credit line)" : after < monthCosts ? " (less than a month's wages)" : ""), 15, after < monthCosts ? UiTheme.Bad : UiTheme.Ink, true);
-            cashAfter.TooltipText = "Your treasury less the build cost. Keep a month or two of wages and materials in hand.";
-            cashAfter.MouseFilter = MouseFilterEnum.Pass;
-            f.AddChild(cashAfter);
-            f.AddChild(Folio.Section(tech != null ? 4 : 3, "Needs"));
-            var needs = new List<string> { fits ? $"A {CityView.KindName(plot.Kind)} plot (this one fits)." : $"A {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot: not this one." };
-            if (bt.RequiresResource >= 0) needs.Add(resourceOk ? $"Local {g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}: present here." : $"Local {g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}: not found in {g.City(_city).Name}.");
-            foreach (var q in r.Inputs)
-            {
-                var gd = g.Data.Goods[q.Good];
-                bool market = g.City(_city).HasMarket[q.Good];
-                needs.Add($"{gd.Name}: " + (market ? "bought in the market here" : "no market here, so ship it in with a route") + ".");
-            }
-            f.AddChild(Ui.Label(string.Join("\n", needs), 14, null, true));
-            string id = bt.Id;
-            f.AddChild(Ui.Row(Ui.Button("Build " + Ui.Money(buildCost), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId, method)); ShowCardTabs(); },
-                affordable ? "Starts work next week" : "Not enough cash and credit", !fits || !resourceOk || !affordable)));
-            return f;
-        }, refill);
-    }
 
     // ───────────────────────── Refresh ─────────────────────────
 
