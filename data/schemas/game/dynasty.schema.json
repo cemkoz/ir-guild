@@ -23,6 +23,35 @@
     "managers": {"$ref": "#/$defs/block"},
     "marriage": {"$ref": "#/$defs/block"},
     "status": {"$ref": "#/$defs/block"},
+    "traits": {
+      "type": "object", "required": ["calibration", "list"], "additionalProperties": false,
+      "description": "Character traits (ADR-013 addendum 'Character traits').",
+      "properties": {
+        "calibration": {"type": "string", "minLength": 1},
+        "inheritChance": {"type": "number", "minimum": 0, "maximum": 1},
+        "maxPerPerson": {"type": "integer", "minimum": 1, "maximum": 8},
+        "minPerPerson": {"type": "integer", "minimum": 0, "maximum": 8},
+        "forceOnFirmHouses": {"type": "array", "items": {"type": "string"}, "description": "Probe knob; empty in play."},
+        "list": {
+          "type": "array", "maxItems": 64,
+          "items": {
+            "type": "object", "required": ["id", "name", "category", "description", "prevalence"], "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-z_]+$"}, "name": {"type": "string"},
+              "category": {"enum": ["specialisation", "politics", "consumption", "health", "flavour"]},
+              "description": {"type": "string"}, "prevalence": {"type": "number", "minimum": 0, "maximum": 1},
+              "heritable": {"type": "boolean"}, "group": {"type": "string"},
+              "classBoost": {"type": "object", "propertyNames": {"enum": ["peer", "gentry", "professions", "merchant", "manufacturer", "artisan"]}, "additionalProperties": {"type": "number", "minimum": 0}},
+              "effects": {"type": "object", "additionalProperties": {"type": "number"}, "propertyNames": {"enum": [
+                "drawings", "learn", "mortality", "fertility", "landRent", "retrofitCost", "aiRetrofit", "aiLeverage", "oratory", "patronage",
+                "officeStatus", "tradeDecay", "magistrateSigma", "statusPerYear", "minMethodAge", "gambleLossChance", "gambleLossShare",
+                "gambleWinChance", "gambleWinShare", "leaning"]}},
+              "industries": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
     "names": {
       "type": "object", "required": ["male", "female", "surnames"],
       "properties": {

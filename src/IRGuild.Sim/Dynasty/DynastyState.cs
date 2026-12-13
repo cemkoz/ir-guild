@@ -39,6 +39,10 @@ public sealed class Person
     /// <summary>Year a younger son (with wife and children) left to make his own way: Church, Army, law, colonies (-1 = never).</summary>
     public int LeftYear { get; internal set; } = -1;
 
+    /// <summary>Character traits: bit i = DynastyData.Traits[i]. Drawn at birth (ADR-013 addendum "Character traits").</summary>
+    public ulong Traits { get; internal set; }
+    public bool Has(int trait) => trait >= 0 && (Traits & (1UL << trait)) != 0;
+
     /// <summary>Present in the model: neither dead nor gone.</summary>
     public bool Alive => DeathYear < 0 && LeftYear < 0;
     public int Age(int year) => year - BirthYear;
@@ -48,7 +52,7 @@ public sealed class Person
         Id = Id, Family = Family, BirthFamily = BirthFamily, Male = Male, BirthYear = BirthYear, NameIndex = NameIndex, DeathYear = DeathYear,
         Spouse = Spouse, Father = Father, Mother = Mother, KnowHow = (Fixed[])KnowHow.Clone(), Education = Education,
         ApprenticeIndustry = ApprenticeIndustry, Schooled = Schooled, Manages = Manages, Lambda = Lambda, LambdaPenalty = LambdaPenalty,
-        MatchSurplus = MatchSurplus, Jointure = Jointure, Held = Held, MarriedYear = MarriedYear, LeftYear = LeftYear,
+        MatchSurplus = MatchSurplus, Jointure = Jointure, Held = Held, MarriedYear = MarriedYear, LeftYear = LeftYear, Traits = Traits,
     };
 }
 
@@ -85,6 +89,8 @@ public sealed class FamilyState
     public required Fixed[] KnowHow { get; init; }
     public long LastPatronage { get; internal set; }
     public long LastLandRent { get; internal set; }
+    /// <summary>Last year's gambling result (won &gt; 0, lost &lt; 0), farthings.</summary>
+    public long GamblingLastYear { get; internal set; }
 
     public long LandValue { get { long v = 0; foreach (var p in Land) v += p.Farthings; return v; } }
 
@@ -93,7 +99,7 @@ public sealed class FamilyState
         Index = Index, Id = Id, SurnameIndex = SurnameIndex, Firm = Firm, Class = Class, Denomination = Denomination, Status = Status,
         Sigma = Sigma, WealthRank = WealthRank, Wealth = Wealth, Land = new List<LandParcel>(Land), HouseStarted = HouseStarted, Head = Head,
         Extinct = Extinct, Magistrate = Magistrate, Title = Title, Seats = Seats, KnowHow = (Fixed[])KnowHow.Clone(),
-        LastPatronage = LastPatronage, LastLandRent = LastLandRent,
+        LastPatronage = LastPatronage, LastLandRent = LastLandRent, GamblingLastYear = GamblingLastYear,
     };
 }
 
@@ -137,14 +143,18 @@ public sealed class DynastyState
 
     internal static DynastyState Create(ulong seed, int titles) => new()
     {
-        Enabled = true, TitleBacklog = new Fixed[titles],
+        Enabled = true, TitleBacklog = new Fixed[titles], Seed = seed,
         Demography = Rng.ForSubsystem(seed, "dynasty-demography"),
         Market = Rng.ForSubsystem(seed, "dynasty-marriage"),
         Spawn = Rng.ForSubsystem(seed, "dynasty-spawn"),
     };
 
+    /// <summary>The game seed (constant; keys side streams such as traits). Hashed via WorldState.Seed.</summary>
+    internal ulong Seed { get; init; }
+
     internal DynastyState Clone() => new()
     {
+        Seed = Seed,
         Enabled = Enabled, LastAnnualYear = LastAnnualYear,
         Families = Families.Select(f => f.Clone()).ToList(),
         People = People.Select(p => p.Clone()).ToList(),
@@ -186,7 +196,7 @@ public sealed class DynastyState
             foreach (var l in f.Land) { w(l.Farthings); w(l.YearBought); }
             w(f.HouseStarted); w(f.Head); w(f.Extinct ? 1 : 0); w(f.Magistrate ? 1 : 0); w(f.Title); w(f.Seats);
             foreach (var k in f.KnowHow) w(k.Raw);
-            w(f.LastPatronage); w(f.LastLandRent);
+            w(f.LastPatronage); w(f.LastLandRent); w(f.GamblingLastYear);
         }
         w(People.Count);
         foreach (var p in People)
@@ -194,7 +204,7 @@ public sealed class DynastyState
             w(p.Id); w(p.Family); w(p.BirthFamily); w(p.Male ? 1 : 0); w(p.BirthYear); w(p.NameIndex); w(p.DeathYear); w(p.Spouse);
             w(p.Father); w(p.Mother); foreach (var k in p.KnowHow) w(k.Raw);
             w((long)p.Education); w(p.ApprenticeIndustry); w(p.Schooled ? 1 : 0); w(p.Manages); w(p.Lambda.Raw); w(p.LambdaPenalty.Raw);
-            w(p.MatchSurplus.Raw); w(p.Jointure); w(p.Held ? 1 : 0); w(p.MarriedYear); w(p.LeftYear);
+            w(p.MatchSurplus.Raw); w(p.Jointure); w(p.Held ? 1 : 0); w(p.MarriedYear); w(p.LeftYear); u(p.Traits);
         }
         w(Proposals.Count);
         foreach (var x in Proposals) { w(x.Person); w(x.Candidate); w(x.Portion); }

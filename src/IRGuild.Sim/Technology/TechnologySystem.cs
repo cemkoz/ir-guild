@@ -76,8 +76,11 @@ public static class Technology
         return c;
     }
 
-    /// <summary>The cheapest method a firm can build now for this type (lowest unit cost at national prices; later wins ties).</summary>
-    public static Method BestNew(GameData data, WorldState s, int type)
+    /// <summary>
+    /// The cheapest method a firm can build now for this type (lowest unit cost at national prices; later wins ties). With
+    /// <paramref name="minAgeYears"/> &gt; 0, only methods at least that old are considered (an Old-fashioned head of family).
+    /// </summary>
+    public static Method BestNew(GameData data, WorldState s, int type, int minAgeYears = 0)
     {
         var tech = data.Technology;
         // Fall back to the base (a type whose base is not yet available is refused by Build); otherwise the cheapest buildable.
@@ -87,6 +90,7 @@ public static class Technology
         {
             var m = tech.Methods[k];
             if (!Buildable(data, s, m) || k == best.Index) continue;
+            if (minAgeYears > 0 && s.Year(data) - m.FromYear < minAgeYears) continue;
             Fixed c = UnitCost(data, s, m);
             if (c <= bestCost) { best = m; bestCost = c; }
         }
@@ -117,7 +121,9 @@ public static class Technology
         return null;
     }
 
-    public static long RetrofitCost(GameData data, Building b, Method m) => m.RetrofitShare.MulRound(m.BuildCostPerLevel * b.Level);
+    /// <summary>Cost of re-equipping b with m; the owner's head's character scales it (Innovator cheaper, Old-fashioned dearer).</summary>
+    public static long RetrofitCost(GameData data, WorldState s, Building b, Method m) =>
+        Dynasty.StatusQuery.RetrofitCostFactor(data, s, b.Firm).MulRound(m.RetrofitShare.MulRound(m.BuildCostPerLevel * b.Level));
 
     /// <summary>Methods this works could be re-equipped with now, cheapest unit cost first.</summary>
     public static IReadOnlyList<Method> RetrofitOptions(GameData data, WorldState s, Building b) =>
@@ -141,7 +147,7 @@ public static class Technology
             foreach (var i in data.Recipes[x.Recipe].Inputs) inputs += i.Quantity * NationalPrice(data, s, i.Good);
             return batches * (value - inputs - ConversionPerBatch(data, s, x)) - Systems.WageSystem.Monthly(data, s, b.City, x.WagesPerLevel) * b.Level;
         }
-        return (Monthly(m) - Monthly(cur), RetrofitCost(data, b, m));
+        return (Monthly(m) - Monthly(cur), RetrofitCost(data, s, b, m));
     }
 
     // ───────── background economy ─────────

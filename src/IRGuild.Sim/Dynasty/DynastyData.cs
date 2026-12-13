@@ -22,6 +22,44 @@ public sealed class DynastyFile
     public List<FamilySpec> AiFamilies { get; init; } = new();
     public FamilySpec? DefaultAiFamily { get; init; }
     public List<BackgroundTemplate> BackgroundFamilies { get; init; } = new();
+    public TraitsDef Traits { get; init; } = new();
+}
+
+/// <summary>Character traits (ADR-013 addendum "Character traits"): drawn at birth, partly inherited, small effects.</summary>
+public sealed class TraitsDef
+{
+    public string Calibration { get; init; } = "";
+    /// <summary>Chance that a child takes each heritable trait a parent has (each parent separately).</summary>
+    public decimal InheritChance { get; init; } = 0.3m;
+    public int MaxPerPerson { get; init; } = 3;
+    /// <summary>A person with no trait drawn gets one flavour trait (so everyone has at least one).</summary>
+    public int MinPerPerson { get; init; } = 1;
+    public List<TraitDef> List { get; init; } = new();
+    /// <summary>Probe knob (empty in play): every member of a firm house carries these traits. Used by dynasty-report --force-trait.</summary>
+    public List<string> ForceOnFirmHouses { get; init; } = new();
+}
+
+public sealed class TraitDef
+{
+    public string Id { get; init; } = "";
+    public string Name { get; init; } = "";
+    /// <summary>specialisation | politics | consumption | health | flavour.</summary>
+    public string Category { get; init; } = "flavour";
+    public string Description { get; init; } = "";
+    /// <summary>Chance a newborn draws it fresh (before inheritance), times classBoost for its birth class.</summary>
+    public decimal Prevalence { get; init; }
+    public bool Heritable { get; init; }
+    /// <summary>Traits sharing a group exclude each other (e.g. innovator / old_fashioned).</summary>
+    public string? Group { get; init; }
+    public Dictionary<string, decimal> ClassBoost { get; init; } = new();
+    /// <summary>
+    /// Effects (missing = neutral). Multipliers: drawings, learn (in `industries`, all if empty), mortality, fertility, landRent,
+    /// retrofitCost, aiRetrofit, aiLeverage, oratory, patronage, officeStatus, tradeDecay. Additive: magistrateSigma (bar shift),
+    /// statusPerYear, minMethodAge (years an AI head waits before re-equipping with a method), gambleLossChance, gambleLossShare,
+    /// gambleWinChance, gambleWinShare, leaning (−1 radical … +1 ultra-Tory).
+    /// </summary>
+    public Dictionary<string, decimal> Effects { get; init; } = new();
+    public List<string> Industries { get; init; } = new();
 }
 
 public sealed class IndustryDef
@@ -267,6 +305,39 @@ public sealed class BackgroundTemplate
 }
 
 public enum SocialClass { Peer, Gentry, Professions, Merchant, Manufacturer, Artisan }
+/// <summary>A resolved trait: Fixed effects (multipliers neutral at 1, additive terms at 0).</summary>
+public sealed class Trait
+{
+    public required TraitDef Def { get; init; }
+    public int Group { get; init; } = -1;
+    public Fixed Prevalence { get; init; }
+    /// <summary>Prevalence multiplier by birth class (SocialClass index).</summary>
+    public required Fixed[] ClassBoost { get; init; }
+    public required bool[] LearnIn { get; init; }
+    public Fixed Drawings { get; init; } = Fixed.One;
+    public Fixed Learn { get; init; } = Fixed.One;
+    public Fixed Mortality { get; init; } = Fixed.One;
+    public Fixed Fertility { get; init; } = Fixed.One;
+    public Fixed LandRent { get; init; } = Fixed.One;
+    public Fixed RetrofitCost { get; init; } = Fixed.One;
+    public Fixed AiRetrofit { get; init; } = Fixed.One;
+    public Fixed AiLeverage { get; init; } = Fixed.One;
+    public Fixed Oratory { get; init; } = Fixed.One;
+    public Fixed Patronage { get; init; } = Fixed.One;
+    public Fixed OfficeStatus { get; init; } = Fixed.One;
+    public Fixed TradeDecay { get; init; } = Fixed.One;
+    public Fixed MagistrateSigma { get; init; }
+    public Fixed StatusPerYear { get; init; }
+    public int MinMethodAge { get; init; }
+    public Fixed GambleLossChance { get; init; }
+    public Fixed GambleLossShare { get; init; }
+    public Fixed GambleWinChance { get; init; }
+    public Fixed GambleWinShare { get; init; }
+    /// <summary>Political leaning: −1 radical … +1 ultra-Tory (0 = none). Read by politics via StatusQuery.Leaning.</summary>
+    public Fixed Leaning { get; init; }
+    public bool Flavour { get; init; }
+}
+
 public enum Denomination { Anglican, Quaker, Unitarian, Methodist, Catholic, Jewish }
 
 /// <summary>Resolved, index-based dynasty data. Industries are in file order (the index used by know-how vectors).</summary>
@@ -282,6 +353,28 @@ public sealed class DynastyData
     public required int[] MortalityToAge { get; init; }
 
     public int IndustryCount => Industries.Count;
+
+    /// <summary>Traits in file order (bit i of Person.Traits = trait i).</summary>
+    public Trait[] Traits { get; private set; } = Array.Empty<Trait>();
+    /// <summary>Bit mask of the probe's forced traits (0 in play).</summary>
+    public ulong ForcedTraits { get; private set; }
+
+    /// <summary>Probe use only (dynasty-report --force-trait): force traits on every member of a firm house.</summary>
+    internal void ForceTraits(IEnumerable<string> ids)
+    {
+        foreach (var id in ids)
+        {
+            int i = TraitIndex(id);
+            if (i < 0) throw new GameDataException($"Unknown trait '{id}'.");
+            ForcedTraits |= 1UL << i;
+        }
+    }
+
+    public int TraitIndex(string id)
+    {
+        for (int i = 0; i < Traits.Length; i++) if (Traits[i].Def.Id == id) return i;
+        return -1;
+    }
 
     public int IndustryIndex(string id)
     {
@@ -350,9 +443,64 @@ public sealed class DynastyData
         foreach (var spec in file.StartOptions.Concat(file.AiFamilies).Concat(file.DefaultAiFamily is null ? [] : [file.DefaultAiFamily]))
             foreach (var m in spec.Members) foreach (var k in m.KnowHow.Keys) res.IndustryIndex(k);
         foreach (var b in file.BackgroundFamilies) foreach (var k in b.KnowHow.Keys) res.IndustryIndex(k);
+        res.Traits = ResolveTraits(file, res);
+        foreach (var id in file.Traits.ForceOnFirmHouses)
+        {
+            int i = res.TraitIndex(id);
+            if (i < 0) throw new GameDataException($"dynasty.json: forced trait '{id}' is not defined.");
+            res.ForcedTraits |= 1UL << i;
+        }
         if (file.Names.Male.Count == 0 || file.Names.Female.Count == 0 || file.Names.Surnames.Count == 0)
             throw new GameDataException("dynasty.json: names lists must not be empty.");
         return res;
+    }
+
+    private static readonly string[] EffectKeys =
+    {
+        "drawings", "learn", "mortality", "fertility", "landRent", "retrofitCost", "aiRetrofit", "aiLeverage", "oratory", "patronage",
+        "officeStatus", "tradeDecay", "magistrateSigma", "statusPerYear", "minMethodAge", "gambleLossChance", "gambleLossShare",
+        "gambleWinChance", "gambleWinShare", "leaning",
+    };
+
+    private static Trait[] ResolveTraits(DynastyFile file, DynastyData res)
+    {
+        var list = file.Traits.List;
+        if (list.Count > 64) throw new GameDataException("dynasty.json: at most 64 traits.");
+        var groups = new List<string>();
+        var outp = new Trait[list.Count];
+        for (int i = 0; i < list.Count; i++)
+        {
+            var d = list[i];
+            for (int j = 0; j < i; j++) if (list[j].Id == d.Id) throw new GameDataException($"dynasty.json: trait '{d.Id}' defined twice.");
+            foreach (var k in d.Effects.Keys)
+                if (Array.IndexOf(EffectKeys, k) < 0) throw new GameDataException($"dynasty.json: trait '{d.Id}' has unknown effect '{k}'.");
+            Fixed Eff(string k, decimal neutral) => F(d.Effects.TryGetValue(k, out var v) ? v : neutral);
+            var boost = new Fixed[6];
+            for (int c = 0; c < 6; c++) boost[c] = Fixed.One;
+            foreach (var kv in d.ClassBoost.OrderBy(kv => kv.Key, StringComparer.Ordinal)) boost[(int)ParseClass(kv.Key)] = F(kv.Value);
+            var learnIn = new bool[res.IndustryCount];
+            if (d.Industries.Count == 0) Array.Fill(learnIn, true);
+            foreach (var ind in d.Industries) learnIn[res.IndustryIndex(ind)] = true;
+            int group = -1;
+            if (d.Group is { Length: > 0 } g)
+            {
+                group = groups.IndexOf(g);
+                if (group < 0) { groups.Add(g); group = groups.Count - 1; }
+            }
+            outp[i] = new Trait
+            {
+                Def = d, Group = group, Prevalence = F(d.Prevalence), ClassBoost = boost, LearnIn = learnIn,
+                Drawings = Eff("drawings", 1), Learn = Eff("learn", 1), Mortality = Eff("mortality", 1), Fertility = Eff("fertility", 1),
+                LandRent = Eff("landRent", 1), RetrofitCost = Eff("retrofitCost", 1), AiRetrofit = Eff("aiRetrofit", 1), AiLeverage = Eff("aiLeverage", 1),
+                Oratory = Eff("oratory", 1), Patronage = Eff("patronage", 1), OfficeStatus = Eff("officeStatus", 1), TradeDecay = Eff("tradeDecay", 1),
+                MagistrateSigma = Eff("magistrateSigma", 0), StatusPerYear = Eff("statusPerYear", 0),
+                MinMethodAge = (int)(d.Effects.TryGetValue("minMethodAge", out var mma) ? mma : 0),
+                GambleLossChance = Eff("gambleLossChance", 0), GambleLossShare = Eff("gambleLossShare", 0),
+                GambleWinChance = Eff("gambleWinChance", 0), GambleWinShare = Eff("gambleWinShare", 0), Leaning = Eff("leaning", 0),
+                Flavour = d.Category == "flavour",
+            };
+        }
+        return outp;
     }
 
     public static SocialClass ParseClass(string s) => s switch
