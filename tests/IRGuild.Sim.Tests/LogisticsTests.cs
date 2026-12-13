@@ -45,6 +45,20 @@ public class LogisticsTests
     }
 
     [Fact]
+    public void Absorption_rides_out_a_week_when_nobody_draws_on_the_market()
+    {
+        var sim = NewSim();
+        var s = sim.State;
+        sim.StepMonth();
+        int ix = s.Ix(sim.Data.CityIndex("manchester"), sim.Data.GoodIndex("cotton_yarn"));
+        long avg = s.OfftakeAvg[ix];
+        Assert.True(avg > 0, "a month of weaving draws on yarn");
+        // A week in which background weavers pause: the fill is still sized on the moving average, not on nothing.
+        Assert.Equal(avg, Logistics.AbsorptionBase(s, ix, 0));
+        Assert.Equal(avg * 2, Logistics.AbsorptionBase(s, ix, avg * 2));
+    }
+
+    [Fact]
     public void A_floor_above_the_bid_sells_nothing()
     {
         var sim = NewSim();

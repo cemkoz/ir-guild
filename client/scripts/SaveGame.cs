@@ -19,7 +19,7 @@ public static class SaveGame
     /// Sim rules the command log replays under. Bump when the rules change so an old log no longer reaches the same state
     /// (2 = ADR-027 paced selling and standing orders). Saves with a lower Version predate the change.
     /// </summary>
-    public const int RulesVersion = 2;
+    public const int RulesVersion = 3;
 
     public sealed class File
     {

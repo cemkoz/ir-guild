@@ -35,7 +35,7 @@ public sealed record WorldSnapshot(
             var markets = new List<MarketSnapshot>(s.GoodCount);
             for (int g = 0; g < s.GoodCount; g++)
                 markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g], s.Produced[s.Ix(c, g)],
-                    s.OnOfferTotal(s.Ix(c, g)), data.Economy.AbsorptionShare.MulRound(s.Offtake[s.Ix(c, g)])));
+                    s.OnOfferTotal(s.Ix(c, g)), data.Economy.AbsorptionShare.MulRound(Trade.Logistics.AbsorptionBase(s, s.Ix(c, g), s.Offtake[s.Ix(c, g)]))));
             var cd = data.Cities[c];
             int nPlots = FirmActions.PlotCount(data, s, c);
             var plots = new List<PlotSnapshot>(nPlots);
@@ -115,7 +115,7 @@ public sealed record WorldSnapshot(
                 r.QuantityPerMonth, r.BuyAtOrigin, r.SellAtDestination, r.ShippedLastMonth, carriagePerUnit, p.LagDays,
                 p.Cities.Select(c => data.Cities[c].Id).ToArray(), Management.IsManaged(data, s, r), r.Insured,
                 Transport.PathLossRate(data, s, p).MulRound(1000), Transport.ClosedLink(data, s, p) is int cl && cl >= 0 ? Transport.Era(data, s, cl).Notes ?? "closed to private trade" : null,
-                r.Threshold, r.OfferFloor, r.MaxBuyPrice, r.Priority, r.Enabled, r.SentLastWeek);
+                r.Threshold, r.OfferFloor, r.MaxBuyPrice, r.Priority, r.Enabled, r.SentLastWeek, r.ShippedThisMonth);
         }).ToList();
 
         var shipments = s.InTransit.Select(sh => new ShipmentSnapshot(data.Cities[sh.FromCity].Id, data.Cities[sh.ToCity].Id,
@@ -267,7 +267,7 @@ public sealed record TechnologySnapshot(string Id, string Name, string BuildingT
 public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
     bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagDays, string[] Path, bool Managed = false, bool Insured = false,
     long LossPermille = 0, string? ClosedBecause = null, long Threshold = -1, long OfferFloor = 0, long MaxBuyPrice = 0, long Priority = 0,
-    bool Enabled = true, long SentLastWeek = 0);
+    bool Enabled = true, long SentLastWeek = 0, long ShippedThisMonth = 0);
 public sealed record ShipmentSnapshot(string From, string To, string Good, long Quantity, string? Firm, long DepartTick, long ArrivalTick);
 public sealed record EventSnapshot(long Tick, string? Firm, string Message);
 

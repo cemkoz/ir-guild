@@ -75,6 +75,9 @@ public sealed class WorldState
     public long[] Offtake { get; }
     /// <summary>Last week's <see cref="Offtake"/>: what paced selling's absorption is sized on.</summary>
     public long[] OfftakeLastWeek { get; }
+    /// <summary>Weekly moving average of <see cref="Offtake"/> (a quarter of each week's change): absorption never collapses to
+    /// nothing in a week when background works happen to pause (ADR-027 calibration).</summary>
+    public long[] OfftakeAvg { get; }
     public List<GameEvent> Events { get; } = new();
     public long NextEntityId { get; internal set; } = 1;
     /// <summary>Families, people, marriages and status (src/IRGuild.Sim/Dynasty). Disabled when the data has no dynasty.json.</summary>
@@ -139,6 +142,7 @@ public sealed class WorldState
         PriceFarthings = new long[CityCount * GoodCount];
         Offtake = new long[CityCount * GoodCount];
         OfftakeLastWeek = new long[CityCount * GoodCount];
+        OfftakeAvg = new long[CityCount * GoodCount];
         SupplyShock = new Fixed[CityCount * GoodCount];
         SupplyShockNext = new Fixed[CityCount * GoodCount];
         SupplyTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
@@ -194,6 +198,7 @@ public sealed class WorldState
         Orders = o.Orders.Select(r => r.Clone()).ToList();
         Offtake = (long[])o.Offtake.Clone();
         OfftakeLastWeek = (long[])o.OfftakeLastWeek.Clone();
+        OfftakeAvg = (long[])o.OfftakeAvg.Clone();
         Events = new List<GameEvent>(o.Events);
         NextEntityId = o.NextEntityId;
         Dynasty = o.Dynasty.Clone();

@@ -146,6 +146,24 @@ public partial class MapView : Control
         QueueRedraw();
     }
 
+    /// <summary>Zoom to these towns (logistics map); null or empty = all Britain.</summary>
+    public void FocusOn(IReadOnlyCollection<string>? towns)
+    {
+        var keep = (_planPath, _planFrom, _planTo);
+        _planPath = towns?.Where(t => !IsAbroad(t)).ToArray() ?? Array.Empty<string>();
+        _planFrom = _planTo = null;
+        _focus = _planPath.Length > 0 ? PlanFocus() : null;
+        (_planPath, _planFrom, _planTo) = keep;
+        _pan = Vector2.Zero;
+        QueueRedraw();
+    }
+
+    /// <summary>Draw the player's standing routes as gold bands (off where an overlay draws them itself).</summary>
+    public bool ShowMyRoutes { get; set; } = true;
+
+    /// <summary>Where a town sits on screen now (for overlays drawn over the map).</summary>
+    public Vector2 ScreenPos(string id) => CityPos(id);
+
     /// <summary>Width on the right covered by the floating card: Britain is fitted into the rest.</summary>
     public float InsetRight { get; set; }
 
@@ -293,7 +311,7 @@ public partial class MapView : Control
         }
 
         // The player's standing routes, along their actual paths.
-        foreach (var r in snap.Routes.Where(r => r.Firm == _game.Me))
+        foreach (var r in snap.Routes.Where(r => ShowMyRoutes && r.Firm == _game.Me))
             for (int i = 0; i + 1 < r.Path.Length; i++)
                 DrawLine(CityPos(r.Path[i]), CityPos(r.Path[i + 1]), new Color(UiTheme.Gold, 0.55f), 7f, true);
 

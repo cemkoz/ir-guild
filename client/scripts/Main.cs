@@ -126,6 +126,13 @@ public partial class Main : Control
             if (_args.TryGetValue("ledger", out var lg)) ShowLedger(lg.Split(':')[0], lg.Contains(':') ? lg.Split(':')[1] : null);
             if (_args.TryGetValue("route", out var rt) && rt.Split(':') is var rp && rp.Length >= 1)   // headless check: --route from[:to[:good]]
                 OpenRoutePlanner(rp[0], rp.Length > 1 && rp[1] != "" ? rp[1] : null, rp.Length > 2 ? rp[2] : null);
+            if (_args.TryGetValue("demo-orders", out var dOrd)) { DemoOrders(dOrd); _game!.AdvanceDays(16); }
+            if (_args.TryGetValue("demo-offer", out var dOff)) DemoOffer(dOff);
+            if (_args.TryGetValue("warehouse", out var wh)) OpenWarehouse(wh);
+            if (_args.TryGetValue("selling", out var sd)) OpenSellingDesk(sd == "" || sd == "all" ? null : sd);   // --selling good|all   // headless check: --warehouse city
+            if (_args.TryGetValue("logistics", out var lgm)) { _logisticsLast = lgm == "last"; OpenLogisticsMap(); }   // --logistics [last]
+            if (_args.TryGetValue("order", out var ord) && ord.Split(':') is var op)   // --order city[:keep|send|offer|buy|<id>]
+                OpenOrderBuilder(op[0], op.Length > 1 && long.TryParse(op[1], out var oid) ? oid : null, op.Length > 1 && !long.TryParse(op[1], out _) ? op[1] : null);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
             // --estate mine|<familyId>: the house screen; --seats: Family tab on the country seats list
             if (_args.TryGetValue("estate", out var es)) ShowEstate(es == "mine" ? _game!.Snap.Families?.FirstOrDefault(f => f.Firm == _game.Me)?.Id ?? "" : es);
