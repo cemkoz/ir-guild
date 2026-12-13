@@ -1,0 +1,854 @@
+id: uk_leading_family_wealth_by_era
+title: Leading British business and landed family fortunes by decade, 1770-1910 (GBP current)
+unit_source: GBP (current prices, probate and capitalised total-fortune benchmark estimates)
+unit_normalised: GBP
+geography: United Kingdom (Great Britain and Ireland)
+breakdown:
+- rank_1_business_wealth_gbp
+- rank_5_business_wealth_gbp
+- rank_10_business_wealth_gbp
+- top_landed_fortune_gbp
+observations:
+- year: 1770
+  breakdown: rank_1_business_wealth_gbp
+  value: 500000
+  value_normalised: 500000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 350000
+  high: 750000
+  band_basis: judgement
+  notes: Leading London merchant-bankers/contractors & brewers (e.g., Sampson Gideon heirs, Sir Lawrence Dundas
+    £500k+, early Hope/Drummond/Child banking fortunes).
+- year: 1770
+  breakdown: rank_5_business_wealth_gbp
+  value: 250000
+  value_normalised: 250000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 175000
+  high: 375000
+  band_basis: judgement
+  notes: Top-5 commercial/brewing/iron fortunes (e.g., Henry Thrale, Samuel Whitbread I building Chiswell St brewery,
+    Thomas Coutts early bank, London East India/West India merchants).
+- year: 1770
+  breakdown: rank_10_business_wealth_gbp
+  value: 150000
+  value_normalised: 150000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 100000
+  high: 225000
+  band_basis: judgement
+  notes: Top-10 industrial/commercial fortunes (e.g., early Darby/Coalbrookdale, John Wilkinson, Matthew Boulton
+    Soho, provincial merchant-bankers).
+- year: 1770
+  breakdown: top_landed_fortune_gbp
+  value: 1500000
+  value_normalised: 1500000
+  type: estimate
+  confidence: low
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 1200000
+  high: 2000000
+  band_basis: range_of_estimates
+  notes: Top landed magnates (Dukes of Bedford, Devonshire, Marlborough, Newcastle; ~£50k-£65k gross rental capitalised
+    at ~25-30 YP).
+- year: 1780
+  breakdown: rank_1_business_wealth_gbp
+  value: 650000
+  value_normalised: 650000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 450000
+  high: 900000
+  band_basis: judgement
+  notes: Top commercial/financial/brewing fortunes (e.g., Peter Thellusson ~£600k-£700k, Samuel Whitbread I rising
+    toward £700k+, Francis Baring, Henry Hope).
+- year: 1780
+  breakdown: rank_5_business_wealth_gbp
+  value: 325000
+  value_normalised: 325000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 225000
+  high: 475000
+  band_basis: judgement
+  notes: Top-5 business fortunes (e.g., Richard Arkwright rising rapidly at Cromford, John Julius Angerstein, Thomas
+    Coutts, leading West India sugar merchants).
+- year: 1780
+  breakdown: rank_10_business_wealth_gbp
+  value: 200000
+  value_normalised: 200000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 140000
+  high: 300000
+  band_basis: judgement
+  notes: Top-10 business fortunes (e.g., Jedediah Strutt, John Wilkinson, Josiah Wedgwood rising, Sir Robert Peel
+    I expanding printworks).
+- year: 1780
+  breakdown: top_landed_fortune_gbp
+  value: 1750000
+  value_normalised: 1750000
+  type: estimate
+  confidence: low
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 1400000
+  high: 2300000
+  band_basis: range_of_estimates
+  notes: Top landed magnates (Dukes of Bedford, Devonshire, Bridgewater canal+coal+land wealth rising rapidly toward
+    £1.8m).
+- year: 1790
+  breakdown: rank_1_business_wealth_gbp
+  value: 900000
+  value_normalised: 900000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 650000
+  high: 1200000
+  band_basis: judgement
+  notes: 'Top business fortunes: Samuel Whitbread I (~£1.0m at death 1796 incl. land), Peter Thellusson (~£700k-£800k
+    d. 1797), Richard Arkwright (~£500k d. 1792).'
+- year: 1790
+  breakdown: rank_5_business_wealth_gbp
+  value: 450000
+  value_normalised: 450000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 325000
+  high: 650000
+  band_basis: judgement
+  notes: Top-5 business fortunes (e.g., Richard Arkwright £500k d. 1792, Sir Francis Baring, Thomas Coutts, Robert
+    Peel I, Richard Crawshay at Cyfarthfa).
+- year: 1790
+  breakdown: rank_10_business_wealth_gbp
+  value: 275000
+  value_normalised: 275000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 200000
+  high: 400000
+  band_basis: judgement
+  notes: Top-10 business fortunes (e.g., Josiah Wedgwood £240k+ d. 1795, Jedediah Strutt, Matthew Boulton, John
+    Wilkinson, London West India houses).
+- year: 1790
+  breakdown: top_landed_fortune_gbp
+  value: 2000000
+  value_normalised: 2000000
+  type: estimate
+  confidence: low
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 1600000
+  high: 2600000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 3rd Duke of Bridgewater (land + Bridgewater Canal + Worsley collieries, ~£2.0m by
+    death 1803; Dukes of Bedford & Devonshire ~£1.8m-£2.0m).'
+- year: 1800
+  breakdown: rank_1_business_wealth_gbp
+  value: 1300000
+  value_normalised: 1300000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 1000000
+  high: 1750000
+  band_basis: judgement
+  notes: 'First industrial/financial sterling millionaires: Sir Robert Peel 1st Bt (~£1.0m-£1.5m), Richard Crawshay
+    (Cyfarthfa, £1.5m at death 1810), Sir Francis Baring (d. 1810), Richard Arkwright Jr.'
+- year: 1800
+  breakdown: rank_5_business_wealth_gbp
+  value: 650000
+  value_normalised: 650000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 475000
+  high: 900000
+  band_basis: judgement
+  notes: Top-5 business fortunes (e.g., Thomas Coutts, John Julius Angerstein, Benjamin Goldsmid, Robert Peel /
+    Crawshay / Baring tier, Samuel Whitbread II).
+- year: 1800
+  breakdown: rank_10_business_wealth_gbp
+  value: 400000
+  value_normalised: 400000
+  type: estimate
+  confidence: low
+  source: 'W. D. Rubinstein, Men of Property: The Very Wealthy in Britain Since the Industrial Revolution (1981),
+    ch. 2-3 & Appendix; F. Crouzet, The First Industrialists (1985), ch. 3-4; ODNB individual entries.'
+  low: 275000
+  high: 575000
+  band_basis: judgement
+  notes: Top-10 business fortunes (e.g., John Horrocks, Samuel Greg, Matthew Boulton £150k+ estate + land, John
+    Wilkinson ~£200k+, William Strutt, leading East/West India nabobs).
+- year: 1800
+  breakdown: top_landed_fortune_gbp
+  value: 2500000
+  value_normalised: 2500000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 2000000
+  high: 3200000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 3rd Duke of Bridgewater (d. 1803 ~£2.0m-£2.5m; passed to Marquess of Stafford / future
+    1st Duke of Sutherland, creating £2.5m-£3.0m Leveson-Gower fortune).'
+- year: 1810
+  breakdown: rank_1_business_wealth_gbp
+  value: 1750000
+  value_normalised: 1750000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 1400000
+  high: 2200000
+  band_basis: range_of_estimates
+  notes: 'Napoleonic War peak fortunes: Richard Crawshay (£1.5m probate 1810), Sir Robert Peel 1st Bt (£1.5m-£2.0m),
+    Richard Arkwright Jr. (~£1.5m-£2.0m), Sir Francis Baring (d. 1810; ~£600k-£1.1m personalty + land), Nathan Mayer
+    Rothschild surging.'
+- year: 1810
+  breakdown: rank_5_business_wealth_gbp
+  value: 900000
+  value_normalised: 900000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 650000
+  high: 1250000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., Thomas Coutts £900k by 1822, Alexander Baring, John Dent / Child's Bank,
+    Sir Charles Cockerell, London loan contractors).
+- year: 1810
+  breakdown: rank_10_business_wealth_gbp
+  value: 550000
+  value_normalised: 550000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 400000
+  high: 750000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., Josiah John Guest rising at Dowlais, William Crawshay I, Samuel Greg, Strutt
+    family, Arthur Guinness II, leading City/Liverpool houses).
+- year: 1810
+  breakdown: top_landed_fortune_gbp
+  value: 3000000
+  value_normalised: 3000000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 2400000
+  high: 3800000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 2nd Marquess of Stafford (1st Duke of Sutherland, combining Trentham, Sutherland &
+    Bridgewater canal/estates; war-inflated agricultural rents peak 1810-1814).'
+- year: 1820
+  breakdown: rank_1_business_wealth_gbp
+  value: 2500000
+  value_normalised: 2500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 2000000
+  high: 3200000
+  band_basis: range_of_estimates
+  notes: 'Post-Waterloo financial & industrial apex: Nathan Mayer Rothschild (~£2.5m-£3.5m in 1820s after sovereign
+    loans), Richard Arkwright Jr. (~£2.0m-£2.5m), Sir Robert Peel 1st Bt (£1.5m-£2.0m d. 1830).'
+- year: 1820
+  breakdown: rank_5_business_wealth_gbp
+  value: 1100000
+  value_normalised: 1100000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 850000
+  high: 1500000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., Thomas Coutts £900k d. 1822, Alexander Baring / Lord Ashburton, William
+    Crawshay I £1.0m+ d. 1834, Rundell & Bridge, John Farquhar £1.5m d. 1826).
+- year: 1820
+  breakdown: rank_10_business_wealth_gbp
+  value: 650000
+  value_normalised: 650000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 475000
+  high: 900000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., Samuel Jones Loyd / Overstone early banking, Josiah John Guest, William
+    Strutt, James Morrison rising, Gurney banking clan).
+- year: 1820
+  breakdown: top_landed_fortune_gbp
+  value: 3500000
+  value_normalised: 3500000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 2800000
+  high: 4500000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 1st Duke of Sutherland (~£3.0m-£4.0m) and 1st Marquess of Westminster (Belgravia development
+    begun 1826 by Thomas Cubitt, rapidly appreciating urban ground rents).'
+- year: 1830
+  breakdown: rank_1_business_wealth_gbp
+  value: 3500000
+  value_normalised: 3500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 2800000
+  high: 4800000
+  band_basis: range_of_estimates
+  notes: Nathan Mayer Rothschild (d. 1836; Rubinstein estimates £3.5m-£5.0m total fortune across London/continental
+    assets; probate personalty upper band 'over £1m'); Richard Arkwright Jr. (~£3.0m).
+- year: 1830
+  breakdown: rank_5_business_wealth_gbp
+  value: 1500000
+  value_normalised: 1500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 1100000
+  high: 2000000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., Sir Robert Peel 1st Bt d. 1830 ~£1.5m-£2.0m, William Crawshay I d. 1834
+    £1.0m+ personalty + Cyfarthfa, Alexander Baring 1st Baron Ashburton, James Morrison).
+- year: 1830
+  breakdown: rank_10_business_wealth_gbp
+  value: 850000
+  value_normalised: 850000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 650000
+  high: 1200000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., Sir Josiah John Guest, Samuel Jones Loyd, John Gladstone, William Jardine
+    & James Matheson Canton opium/tea fortunes rising, Hudson Gurney).
+- year: 1830
+  breakdown: top_landed_fortune_gbp
+  value: 4000000
+  value_normalised: 4000000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 3200000
+  high: 5200000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnates: 1st Marquess of Westminster (Belgravia & Mayfair urban ground rents surging) and
+    2nd Duke of Sutherland (~£3.5m-£4.5m).'
+- year: 1840
+  breakdown: rank_1_business_wealth_gbp
+  value: 4000000
+  value_normalised: 4000000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 3200000
+  high: 5500000
+  band_basis: range_of_estimates
+  notes: Richard Arkwright Jr. (d. 1843; £3.0m+ total wealth, probate personalty >£1m + £1m+ estates), Baron Lionel
+    de Rothschild, James Morrison (~£3.5m-£4.5m, Fore Street textile & US rail magnate).
+- year: 1840
+  breakdown: rank_5_business_wealth_gbp
+  value: 1750000
+  value_normalised: 1750000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 1300000
+  high: 2300000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., Samuel Jones Loyd / Lord Overstone, William Crawshay II, Alexander Baring
+    Lord Ashburton d. 1848 ~£2m+, Sir Josiah John Guest at Dowlais).
+- year: 1840
+  breakdown: rank_10_business_wealth_gbp
+  value: 1000000
+  value_normalised: 1000000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 750000
+  high: 1400000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., James Matheson £1.0m+ buying Isle of Lewis 1844, John Fielden £1.0m+, Thomas
+    Brassey railway contracting surging, Hudson Gurney, George Hudson at Mania peak).
+- year: 1840
+  breakdown: top_landed_fortune_gbp
+  value: 5000000
+  value_normalised: 5000000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 4000000
+  high: 6500000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 2nd Marquess of Westminster (Grosvenor urban estate in Mayfair/Belgravia/Pimlico);
+    2nd Duke of Sutherland & 6th Duke of Devonshire (~£3.5m-£4.5m).'
+- year: 1850
+  breakdown: rank_1_business_wealth_gbp
+  value: 5000000
+  value_normalised: 5000000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 4000000
+  high: 6500000
+  band_basis: range_of_estimates
+  notes: James Morrison (d. 1857; £4.0m-£6.0m total wealth incl. £1m+ personalty + land + US rail securities — widely
+    cited by Rubinstein as richest mid-Victorian commoner); Baron Lionel de Rothschild (~£3m-£4m).
+- year: 1850
+  breakdown: rank_5_business_wealth_gbp
+  value: 2000000
+  value_normalised: 2000000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 1500000
+  high: 2700000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., Lord Overstone / Samuel Jones Loyd £2.1m+ personalty + £1m+ land, William
+    Crawshay II £2.0m d. 1867, Sir Josiah John Guest d. 1852 ~£1.5m-£2.0m, Thomas Brassey).
+- year: 1850
+  breakdown: rank_10_business_wealth_gbp
+  value: 1200000
+  value_normalised: 1200000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 900000
+  high: 1600000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., Sir Benjamin Lee Guinness d. 1868 £1.1m personalty, William Baird ironmaster
+    clan, Titus Salt, Samuel Cunard, Hudson Gurney d. 1864 £1.0m+, Thomas Baring).
+- year: 1850
+  breakdown: top_landed_fortune_gbp
+  value: 6000000
+  value_normalised: 6000000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 4800000
+  high: 7800000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 2nd Marquess of Westminster (London urban rents appreciating rapidly; rural peers
+    like Dukes of Buccleuch, Sutherland, Bedford, Devonshire at ~£3.5m-£5.0m).'
+- year: 1860
+  breakdown: rank_1_business_wealth_gbp
+  value: 4500000
+  value_normalised: 4500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 3500000
+  high: 6000000
+  band_basis: range_of_estimates
+  notes: Baron Lionel de Rothschild (~£3.5m-£4.5m), Lord Overstone (£3m-£4m total), Thomas Brassey (d. 1870 £3.2m
+    personalty — largest 1870 probate), Charles Morrison (inheriting & compounding Fore Street/rail fortune).
+- year: 1860
+  breakdown: rank_5_business_wealth_gbp
+  value: 2250000
+  value_normalised: 2250000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 1750000
+  high: 3000000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., Giles Loder £2.9m d. 1871, William Crawshay II £2.0m d. 1867, William Baird
+    £1.2m d. 1864, Sir William Armstrong Elswick rising, Edward Guinness / Guinness clan).
+- year: 1860
+  breakdown: rank_10_business_wealth_gbp
+  value: 1400000
+  value_normalised: 1400000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 1050000
+  high: 1850000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., Sir Benjamin Lee Guinness £1.1m d. 1868, Sir Titus Salt, Samuel Cunliffe
+    Lister, Michael Thomas Bass, James Baird, Baron Mayer de Rothschild £2.1m d. 1874).
+- year: 1860
+  breakdown: top_landed_fortune_gbp
+  value: 7500000
+  value_normalised: 7500000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 6000000
+  high: 9500000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 2nd Marquess / 1st Duke of Westminster (Grosvenor Estate Mayfair/Belgravia); peak
+    High Farming era also lifting rural ducal estates (Buccleuch, Sutherland, Northumberland, Bedford ~£4m-£6m).'
+- year: 1870
+  breakdown: rank_1_business_wealth_gbp
+  value: 5000000
+  value_normalised: 5000000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 3800000
+  high: 6500000
+  band_basis: range_of_estimates
+  notes: Charles Morrison (~£4.5m-£6.0m compounding), Thomas Brassey (d. 1870 £3.2m probate), Baron Lionel de Rothschild
+    (d. 1879 £2.7m personalty + land + N.M. Rothschild partnership share), Lord Overstone (d. 1883 £2.1m personalty
+    + £3m+ land).
+- year: 1870
+  breakdown: rank_5_business_wealth_gbp
+  value: 2750000
+  value_normalised: 2750000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 2100000
+  high: 3500000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., Giles Loder d. 1871 £2.9m, Baron Mayer de Rothschild d. 1874 £2.1m, James
+    Baird d. 1876 £1.19m personalty + estates, John Rylands cotton warehouseman £2.6m by 1888, Herman Stern).
+- year: 1870
+  breakdown: rank_10_business_wealth_gbp
+  value: 1750000
+  value_normalised: 1750000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 1300000
+  high: 2300000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., Sir William Armstrong, Michael Thomas Bass £1.83m d. 1884, Edward Guinness,
+    Samuel Cunliffe Lister, Sir Thomas Coats, Hugh McCalmont, Henry Bolckow).
+- year: 1870
+  breakdown: top_landed_fortune_gbp
+  value: 9500000
+  value_normalised: 9500000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 7500000
+  high: 12000000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 1st Duke of Westminster (created Duke 1874; Bateman 1883 shows rural rentals peaking
+    before 1879 agricultural depression while Grosvenor London ground rents boom toward £10m capital value).'
+- year: 1880
+  breakdown: rank_1_business_wealth_gbp
+  value: 6500000
+  value_normalised: 6500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 5000000
+  high: 8500000
+  band_basis: range_of_estimates
+  notes: Charles Morrison (~£6m-£8m), Edward Cecil Guinness / Lord Iveagh (Guinness 1886 £6m IPO windfall!), Nathan
+    Rothschild 1st Baron Rothschild (~£4m-£5m), Herman Stern (d. 1887 £3.54m probate), Hugh McCalmont (d. 1887 £3.12m).
+- year: 1880
+  breakdown: rank_5_business_wealth_gbp
+  value: 3250000
+  value_normalised: 3250000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 2500000
+  high: 4200000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., John Rylands d. 1888 £2.57m probate, Sir William Armstrong Lord Armstrong,
+    Sir Edward Bates, Peter Coats / Sir James Coats thread fortune, Michael Arthur Bass Lord Burton).
+- year: 1880
+  breakdown: rank_10_business_wealth_gbp
+  value: 2000000
+  value_normalised: 2000000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 1500000
+  high: 2700000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., Sir Charles Tennant, Samuel Cunliffe Lister / Lord Masham, H.O. Wills III
+    & W.H. Wills / Imperial Tobacco precursor, Michael Thomas Bass d. 1884 £1.83m, Sir Andrew Barclay Walker).
+- year: 1880
+  breakdown: top_landed_fortune_gbp
+  value: 11500000
+  value_normalised: 11500000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 9000000
+  high: 14500000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 1st Duke of Westminster (~£11m-£12m urban London + Eaton/Halkyn estates); rural-only
+    peers (Devonshire, Sutherland, Buccleuch) fall 20-35% in real value during Agricultural Depression (1879-96).'
+- year: 1890
+  breakdown: rank_1_business_wealth_gbp
+  value: 8500000
+  value_normalised: 8500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 6500000
+  high: 11000000
+  band_basis: range_of_estimates
+  notes: Charles Morrison (~£8m-£10m), Edward Cecil Guinness / 1st Baron Iveagh (~£6m-£8m), Baron Maurice de Hirsch
+    (d. 1896 £7m+ European/UK fortune), Sir Julius Wernher & Alfred Beit (Randlords rising rapidly).
+- year: 1890
+  breakdown: rank_5_business_wealth_gbp
+  value: 4250000
+  value_normalised: 4250000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 3200000
+  high: 5500000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., Sir Frederick Wills / H.O. Wills III / Wills family ~£4m-£5m pre-1901 Imperial
+    Tobacco merger, Coats family thread monopoly, Nathan Rothschild 1st Baron, Harry McCalmont d. 1902 £4.0m).
+- year: 1890
+  breakdown: rank_10_business_wealth_gbp
+  value: 2500000
+  value_normalised: 2500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 1900000
+  high: 3300000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., Lord Armstrong d. 1900 £1.4m personalty + Cragside/Bamburgh, Sir Charles
+    Tennant £3.15m d. 1906, Lord Masham £2.5m+, Sir Ernest Cassel, Sir Thomas Lipton, William Lever rising).
+- year: 1890
+  breakdown: top_landed_fortune_gbp
+  value: 13500000
+  value_normalised: 13500000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 11000000
+  high: 16500000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 1st Duke of Westminster (d. 1899; Rubinstein & Thompson estimate ~£14m gross capital
+    value — richest British individual of the Victorian era; purely agricultural dukes fell to £2m-£5m).'
+- year: 1900
+  breakdown: rank_1_business_wealth_gbp
+  value: 10936666
+  value_normalised: 10936666
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 9500000
+  high: 12500000
+  band_basis: range_of_estimates
+  notes: Charles Morrison (d. 1909; exact probate £10,936,666 — Rubinstein's first £10m+ commoner probate in British
+    history); Edward Guinness / Viscount Iveagh (~£8m-£10m); Alfred Beit (d. 1906 £8.05m probate).
+- year: 1900
+  breakdown: rank_5_business_wealth_gbp
+  value: 5500000
+  value_normalised: 5500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 4200000
+  high: 7000000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., Sir Julius Wernher ~£8m-£10m, H.O. Wills III £5.21m d. 1911 & Sir E.P. Wills
+    £2.64m d. 1910 [Wills clan combined >£13m], Sir Ernest Cassel, Sir John Ellerman shipping, J. & P. Coats clan).
+- year: 1900
+  breakdown: rank_10_business_wealth_gbp
+  value: 3500000
+  value_normalised: 3500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 2600000
+  high: 4500000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., Harry McCalmont d. 1902 £4.0m, Sir Charles Tennant d. 1906 £3.15m, Lord
+    Winterstoke / W.H. Wills d. 1911 £2.55m, Alfred Rothschild, Sir Thomas Coats / Sir James Coats ~£2m-£3m each,
+    William Lever).
+- year: 1900
+  breakdown: top_landed_fortune_gbp
+  value: 14000000
+  value_normalised: 14000000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 11500000
+  high: 17000000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 2nd Duke of Westminster (Grosvenor urban estate ~£13m-£15m, rivaled for the first
+    time by top City/Randlord/consumer-goods business fortunes like Morrison, Wernher & Iveagh).'
+- year: 1910
+  breakdown: rank_1_business_wealth_gbp
+  value: 11500000
+  value_normalised: 11500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 10000000
+  high: 14000000
+  band_basis: range_of_estimates
+  notes: Sir Julius Wernher (d. 1912; exact probate £11,500,000 — largest Edwardian probate), Sir John Ellerman
+    (shipping & finance magnate, ~£10m-£15m by 1914; d. 1933 £36.7m), Viscount Iveagh / Edward Guinness (~£10m-£12m;
+    d. 1927 £13.49m).
+- year: 1910
+  breakdown: rank_5_business_wealth_gbp
+  value: 6500000
+  value_normalised: 6500000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 5000000
+  high: 8500000
+  band_basis: range_of_estimates
+  notes: Top-5 business fortunes (e.g., Sir Ernest Cassel £7.5m by 1921, H.O. Wills III d. 1911 £5.21m [Wills clan
+    combined £13.5m across 1909-1911 probates], Lord Strathcona d. 1914 £4.6m, Sir James Coats d. 1913 £1.77m &
+    Peter Coats d. 1913 £2.53m [Coats clan £8m+]).
+- year: 1910
+  breakdown: rank_10_business_wealth_gbp
+  value: 4000000
+  value_normalised: 4000000
+  type: estimate
+  confidence: medium
+  source: W. D. Rubinstein, 'British Millionaires, 1809-1949', Bulletin of the Institute of Historical Research
+    47(116) (1974), pp. 202-223; Rubinstein, Men of Property (1981), ch. 2-4; Rubinstein, Who Were the Rich? (2009),
+    vols. 1-2.
+  low: 3000000
+  high: 5500000
+  band_basis: range_of_estimates
+  notes: Top-10 business fortunes (e.g., Sir William Lever / Lever Brothers £4m+, Nathan Rothschild 1st Baron d.
+    1915 £2.5m personalty + bank share, Lord Cowdray / Weetman Pearson, Sir Marcus Samuel / Shell, Ludwig Mond d.
+    1909 £1.07m + Brunner Mond shares).
+- year: 1910
+  breakdown: top_landed_fortune_gbp
+  value: 14000000
+  value_normalised: 14000000
+  type: estimate
+  confidence: medium
+  source: F. M. L. Thompson, English Landed Society in the Nineteenth Century (1963), ch. 2 & 11; J. V. Beckett,
+    The Aristocracy in England, 1660-1914 (1986), ch. 2-3 & Table 9.1; J. Bateman, The Great Landowners of Great
+    Britain and Ireland (1883); D. Cannadine, The Decline and Fall of the British Aristocracy (1990), ch. 1-3.
+  low: 11000000
+  high: 17500000
+  band_basis: range_of_estimates
+  notes: 'Top landed magnate: 2nd Duke of Westminster (~£12m-£15m urban London ground rents + estates, under new
+    1909 People''s Budget / Finance Act death-duty pressure; top business fortunes finally match and overtake the
+    landed apex).'
+notes: 'Decadal benchmark table for in-game ''rival houses of history'' comparison (T17 Deliverable 2). Values represent
+  estimated total wealth (GBP current) of the 1st, 5th, and 10th richest active business/commercial/industrial families
+  alongside the single richest landed aristocratic fortune (primarily Bridgewater/Sutherland 1790-1830 and Grosvenor/Duke
+  of Westminster 1840-1910). CRITICAL METHODOLOGICAL NOTE: Prior to the Finance Act 1894 (Harcourt Estate Duty),
+  English/Welsh probate calendars recorded personalty only and omitted settled freehold land; pre-1881 probates
+  also used upper-bound stamp bands (e.g. ''under £1,000,000''). Accordingly, all decadal cross-sectional rankings
+  are marked type: estimate with uncertainty bands reflecting probate-vs-total-fortune spreads, individual vs clan
+  aggregation (e.g. Wills & Coats brothers), and land-rental capitalisation multipliers.'
