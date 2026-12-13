@@ -22,3 +22,12 @@ Status: accepted (2026-12-12). Source: Cem's playtest notes. The game was too fa
 Cem found treasuries and market stocks moving every day too busy. Household buying and firms' automatic local sales now run
 once a week, after production, routes and carriers; each works sells its week's output in one sale (the price-impact floor
 `AutoSellFloor` still applies). Monthly totals are unchanged (`GameClock.Slice` by week); the state hash changes.
+
+## Amendment (2026-12-13): burn-in before 1 January 1770
+Cem: opening prices should be equilibrium prices, not jump in the first month. `Simulation` now runs `BurnInMonths` (12) months
+of the background economy only (Arrivals, Endowments, Industries, carriers' Trade, Households, Overhang, Prices; no firm systems,
+no AI, no annual step, no politics/credit) inside the constructor, then sets the clock back to tick 0 (in-flight shipments keep
+their remaining journey; events, Produced and diagnostics are cleared). It is part of the start state: deterministic, identical
+on lockstep peers, before any command, so save files and the command log start after it. Mean absolute monthly price move in
+month 1 (seed 42, all towns × goods): 0.88% → 0.64%; steady state ≈ 0.4–0.6%.
+Saves from earlier builds replay to a slightly different position (the load screen says so).
