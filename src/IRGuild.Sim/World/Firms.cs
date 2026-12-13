@@ -32,6 +32,9 @@ public sealed class Firm
     public long InterestThisMonth { get; internal set; }
     /// <summary>Marine insurance premiums paid less claims received this month (ADR-008).</summary>
     public long InsuranceThisMonth { get; internal set; }
+    /// <summary>Net paid out to and for the family this month (portions, jointures, schooling, gifts) less land rent and portions
+    /// received (ADR-013). Below operating profit: drawings, not a cost of the business.</summary>
+    public long FamilyThisMonth { get; internal set; }
     /// <summary>Cash the firm can spend now: its balance plus the undrawn credit line.</summary>
     public long Spendable => Cash + CreditLimit;
 
@@ -41,17 +44,17 @@ public sealed class Firm
         Cash = Cash, Bankrupt = Bankrupt, MonthsInDebt = MonthsInDebt, SalesThisMonth = SalesThisMonth,
         PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
         CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
-        CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth, InsuranceThisMonth = InsuranceThisMonth,
+        CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth, InsuranceThisMonth = InsuranceThisMonth, FamilyThisMonth = FamilyThisMonth,
         LastMonth = LastMonth,
     };
 
     internal void CloseMonth()
     {
         LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth,
-            MarketFeesThisMonth, InterestThisMonth, InsuranceThisMonth);
+            MarketFeesThisMonth, InterestThisMonth, InsuranceThisMonth, FamilyThisMonth);
         LastMonthProfit = OperatingProfitThisMonth;
         SalesThisMonth = PurchasesThisMonth = WagesThisMonth = ProductionCostsThisMonth = CarriageThisMonth = InvestmentThisMonth = 0;
-        MarketFeesThisMonth = InterestThisMonth = InsuranceThisMonth = 0;
+        MarketFeesThisMonth = InterestThisMonth = InsuranceThisMonth = FamilyThisMonth = 0;
     }
 
     internal long OperatingProfitThisMonth =>
@@ -59,7 +62,7 @@ public sealed class Firm
 }
 
 public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
-    long MarketFees = 0, long Interest = 0, long Insurance = 0);
+    long MarketFees = 0, long Interest = 0, long Insurance = 0, long Family = 0);
 
 /// <summary>A building owned by a firm. Capacity, wages and cost scale with Level.</summary>
 public sealed class Building

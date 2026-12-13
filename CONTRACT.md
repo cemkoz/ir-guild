@@ -100,6 +100,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   Credit contracts (engine) read `Sigma`, `Rank`, `LandValue` (farthings) and `KinLenders` (count and wealth of living
   in-law families), and call `ForecloseLand` (removes newest parcels first, costs standing) when a mortgage is called in.
 
+- `FirmSnapshot.Family` (ADR-013): last month's net family drawings (portions, jointures, schooling, gifts out; land rent and
+  portions in). Not part of `LastMonthProfit`. Land and house purchases count under `Investment`.
 ## ADR-012 (technology vintages, 2026-12-13)
 - Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
 - `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,

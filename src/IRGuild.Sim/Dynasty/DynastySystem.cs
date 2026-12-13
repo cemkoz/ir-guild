@@ -220,6 +220,7 @@ public static class DynastySystem
             var f = s.Firms[fam.Firm];
             if (f.Bankrupt) return;
             f.Cash -= amount;
+            f.FamilyThisMonth += amount;
         }
         else fam.Wealth -= amount;
     }

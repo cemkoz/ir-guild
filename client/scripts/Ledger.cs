@@ -153,6 +153,7 @@ public partial class Main
         new("interest", "Finance costs", "Interest, bill discounts, arrangement fees, commissions and partners' shares of profit.", f => f.Interest, true),
         new("insurance", "Insurance", "Marine premiums, less claims paid out on lost cargoes.", f => f.Insurance, true),
         new("profit", "Operating profit", "Sales less the costs above. Building is capital spending and sits below this line.", f => f.LastMonthProfit, false),
+        new("family", "Family", "Below the line, like a partner's drawings: daughters' portions, widows' jointures, schooling and gifts paid out, less land rent and sons' brides' portions received. See the Family tab.", f => f.Family, true),
         new("building", "Building", "New works, expansions and plots: capital, not a running cost.", f => f.Investment, true),
         new("networth", "Net worth", "Cash, stock at market prices and works at their written-down value, less debt.", f => f.NetWorth, false),
     };
@@ -169,6 +170,7 @@ public partial class Main
         {
             if (line.Id == "insurance" && months.All(m => m.Accounts.Insurance == 0)) continue;
             if (line.Id == "interest" && months.All(m => m.Accounts.Interest == 0)) continue;
+            if (line.Id == "family" && months.All(m => m.Accounts.Family == 0)) continue;
             if (line.Id == "profit") list.AddChild(Ui.Rule());
             list.AddChild(LedgerRow(line.Id, null, line.Name, "",
                 months.Select(m => AccountCell(line, m.Accounts)), widths));
