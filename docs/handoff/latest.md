@@ -170,3 +170,6 @@
 ## Technology thread, 2026-12-13 (ADR-023: telegraph)
 - Background carriers on sea links trade on news as old as the passage, until the link's `telegraphYear` (domestic 1847/1850, Hamburg 1853, Atlantic 1866, Bombay 1870, China 1871). Overland news is fresh. Effect: coastal coal gap dispersion and London coal volatility fall after 1850. `LinkSnapshot.NewsLagDays` and `TelegraphYear` are available for the client (e.g. "news from New York: 5 weeks old").
 - Next (needs Cem/contract): hide stale abroad prices from players without the telegraph or an agent (information as an asset).
+
+## Technology thread, 2026-12-13 (ADR-024: overseas agencies)
+- Ports abroad are opt-in: you need an agency there (£300 to open, £5 a month) to buy, sell or run routes. AI trading houses open agencies as they enter a port and let them go when they leave. The client hides abroad prices and routes without one (engine thread).

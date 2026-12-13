@@ -132,7 +132,7 @@ internal static class FirmActions
     public static Building? Build(GameData data, WorldState s, Firm f, int city, int type, out string? error, bool free = false, int plot = -1, int method = -1)
     {
         var bt = data.BuildingTypes[type];
-        var m = method >= 0 ? data.Technology.Methods[method] : Tech.Technology.BestNew(data, s, type);
+        var m = method >= 0 ? data.Technology.Methods[method] : Tech.Technology.BestNew(data, s, type, firm: f.Index);
         long cost = m.BuildCostPerLevel;
         var c = data.Cities[city];
         error = null;
@@ -148,7 +148,7 @@ internal static class FirmActions
         else if (!UsableBy(data, s, city, plot, f.Index)) error = $"That plot in {c.Name} was granted by private Act to another family.";
         else if (m.BuildingType != type) error = $"{m.Name} is not a method for {Article(bt.Name)} {bt.Name}.";
         else if (m.BackgroundOnly) error = $"{m.Name} is not worked in a manufactory.";
-        else if (!free && !Tech.Technology.Available(data, s, m)) error = $"{m.Name} is not available until {m.FromYear}.";
+        else if (!free && !Tech.Technology.Available(data, s, m, f.Index)) error = $"{m.Name} is not available until {m.FromYear}.";
         else if (!free && Tech.Technology.Obsolete(data, s, m)) error = $"Nobody builds {m.Name} any more; the trade has moved on.";
         else if (!free && f.Spendable < cost) error = $"Not enough cash or credit to build {Article(bt.Name)} {bt.Name}.";
         if (error != null) return null;

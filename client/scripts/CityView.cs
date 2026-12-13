@@ -75,6 +75,7 @@ public partial class CityView : Control
         b.AddThemeFontSizeOverride("font_size", Ui.Scale(16));
         b.AddThemeColorOverride("font_color", UiTheme.Ink);
         b.AddThemeColorOverride("font_hover_color", Palette.Prussian);
+        b.Pressed += onPress;   // was never connected: "Zoom out" and "Britain" did nothing (Cem, build 71)
         return b;
     }
 
@@ -459,28 +460,7 @@ public partial class CityView : Control
         return p?.Building is long b ? _game.Snap.Buildings.FirstOrDefault(x => x.Id == b) : null;
     }
 
-    public override string _GetTooltip(Vector2 atPosition)
-    {
-        if (_game is null) return "";
-        var id = PlotAt(atPosition);
-        if (id == null) return "";
-        var plot = _game.CitySnap(City).Plots.First(p => p.Id == id);
-        string kind = KindName(plot.Kind);
-        var b = Occupant(id);
-        if (b == null)
-        {
-            var fits = _game.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)).Select(t => t.Name).ToList();
-            string grant = plot.ReservedFor == null ? "" : plot.ReservedFor == _game.Me ? "\nYours by private Act" : "\nReserved for another family by private Act";
-            return $"Empty {kind} plot{grant}\nSuits: {string.Join(", ", fits)}\nClick to build.";
-        }
-        var firm = _game.Snap.Firms.First(f => f.Id == b.Firm);
-        string name = _game.Data.BuildingTypes[_game.Data.BuildingTypeIndex(b.Type)].Name;
-        string owner = _game.IsMe(firm) ? "Yours" : $"Owned by {firm.Name}";
-        string size = b.Level > 1 ? $" (size {b.Level})" : "";
-        string profit = (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + " last month";
-        return $"{name}{size}\n{owner}\n{Main.OutputText(_game.Data, b)} · {profit}" +
-               (_game.IsMe(firm) ? "\nClick to manage." : "");
-    }
+    // No _GetTooltip: the styled hover card (DrawHoverCard) is the only hover (Cem saw both at once, 2026-12-13).
 
     public static string KindName(string kind) => kind switch
     {
@@ -588,7 +568,7 @@ public partial class CityView : Control
         Color figColor = UiTheme.Ink;
         if (b == null)
         {
-            var fits = _game!.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)).ToList();
+            var fits = _game!.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind) && _game.WorksAvailable(t)).ToList();
             bool mineByAct = plot.ReservedFor == _game.Me;
             title = (plot.ReservedFor == null ? "Vacant plot" : mineByAct ? "Your land by private Act" : "Reserved by private Act") + $" · {Cap(KindName(plot.Kind))}";
             figure = fits.Count == 0 ? "Nothing fits here" : "from " + Ui.Money(fits.Min(t => t.BuildCostFarthings));

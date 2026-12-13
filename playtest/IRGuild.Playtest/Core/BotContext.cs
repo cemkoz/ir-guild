@@ -35,7 +35,8 @@ public sealed class BotContext
     public IEnumerable<RouteSnapshot> MyRoutes => Snap.Routes.Where(r => r.Firm == FirmId);
 
     public MarketSnapshot Market(int c, int g) => Snap.Cities[c].Markets[g];
-    public bool HasMarket(int c, int g) => Data.Cities[c].HasMarket[g];
+    /// <summary>A market this firm can trade in: ports abroad only where it holds an agency (ADR-024).</summary>
+    public bool HasMarket(int c, int g) => Data.Cities[c].HasMarket[g] && (!Data.Cities[c].Abroad || (Firm.Agencies?.Contains(Data.Cities[c].Id) ?? false));
     public long Stock(int c, int g) => Market(c, g).Stock;
     public long Price(int c, int g) => Market(c, g).PriceFarthings;
 

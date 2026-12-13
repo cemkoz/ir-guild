@@ -202,6 +202,7 @@ internal static class FirmSystems
             if (f.Bankrupt) continue;
             // Interest, fees, partners' shares and contracts falling due (ADR-014; the ADR-006 line without lenders.json).
             CreditSystem.FirmMonthEnd(data, s, f);
+            Trade.Agencies.Upkeep(data, f);
             f.CloseMonth();
             f.CreditLimit = Credit.Limit(data, s, f);
             f.MonthsInDebt = f.Cash < -f.CreditLimit ? f.MonthsInDebt + 1 : 0;

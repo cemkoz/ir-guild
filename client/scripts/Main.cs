@@ -627,8 +627,11 @@ public partial class Main : Control
     /// <summary>Methods a firm could build this works type with now (ADR-012), oldest first; empty without technology data.</summary>
     private List<IRGuild.Sim.TechnologySnapshot> MethodsFor(string type) =>
         (_game!.Snap.Technologies ?? Array.Empty<IRGuild.Sim.TechnologySnapshot>())
-            .Where(t => t.BuildingType == type && t.Available && !t.BackgroundOnly && !t.Obsolete)
+            .Where(t => t.BuildingType == type && (t.Available || t.FromYear <= _game.Snap.Year + EarlyYears()) && !t.BackgroundOnly && !t.Obsolete)
             .OrderBy(t => t.FromYear).ToList();
+
+    /// <summary>An Innovator head of family may use new methods ahead of the trade (ADR-013 "Character traits").</summary>
+    private int EarlyYears() => _game!.Snap.Families?.FirstOrDefault(f => f.Firm == _game.Me)?.EarlyAccessYears ?? 0;
 
     private IRGuild.Sim.TechnologySnapshot? TechOf(string? id) =>
         id is null ? null : _game!.Snap.Technologies?.FirstOrDefault(t => t.Id == id);
@@ -658,14 +661,8 @@ public partial class Main : Control
         _profit.Text = (p.LastMonthProfit >= 0 ? "▲ +" : "▼ ") + Ui.Money(p.LastMonthProfit) + " /mo";
         _profit.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
         _profit.TooltipText = treasuryTip;
-        // The family council meets each January, after the marriage market: pause and open the Family tab.
-        if (g.Snap.Families != null && g.Snap.Month == 0 && g.Snap.Tick > 0 && g.Snap.Year > _councilYear && !g.IsGuest)
-        {
-            _councilYear = g.Snap.Year;
-            if (g.Net is null) _speed = 0;
-            _tabs.CurrentTab = 5;
-            fromTick = false;
-        }
+        // News popups and, each January, the year in review (which leads to the family council) (Notices.cs).
+        CheckNotices(g);
         MaybeAutosave(g);
         MaybeNewSurvey(g);
         ApplyEra();
@@ -764,6 +761,8 @@ public partial class Main : Control
         _cityBody.AddChild(Ui.Label(c.Name.ToUpperInvariant(), 24, UiTheme.Ink));
         string tier = c.Population >= 200_000 ? "Metropolis" : c.Population >= 50_000 ? "Great town" : c.Population >= 20_000 ? "Borough" : "Market town";
         _cityBody.AddChild(Ui.Label($"{tier} · {Ui.Qty(c.Population)} souls", 15, UiTheme.InkSoft));
+        if (c.Abroad && !g.HasAgency(c.Id))   // ADR-024: no trading here without an agency
+            _cityBody.AddChild(InfoLink("overseas", c.Id, "No agency here: open one to buy, sell or run routes"));
         var tabs = Ui.Row();
         tabs.AddThemeConstantOverride("separation", 4);
         foreach (var (id, label) in new[] { ("market", "Market"), ("industry", "Industry"), ("routes", "Routes") })
@@ -1170,16 +1169,16 @@ public partial class Main : Control
         bool abroad = g.OverseasOpen;
         foreach (var c in g.Snap.Cities)
         {
-            if (!g.Market(c.Id, _chartGood).HasMarket || (c.Abroad && !abroad)) { ci++; continue; }
+            if (!g.Market(c.Id, _chartGood).HasMarket || !g.HasAgency(c.Id)) { ci++; continue; }
             chart.Series.Add((c.Name, UiTheme.CityPalette[ci++ % UiTheme.CityPalette.Length], g.PriceHistory[c.Id + "/" + _chartGood]));
         }
         _marketsBody.AddChild(chart);
         _marketsBody.AddChild(Ui.Button("Open the Price-Current (every good, every town)", () => ShowPriceBook(_chartGood)));
         _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town."
-            + (abroad ? "" : " Ports abroad are left out until you trade overseas (Intelligence › Overseas lists them)."), 13, UiTheme.InkSoft, true));
+            + (abroad ? "" : " Ports abroad show only where you keep an agency (open one in Intelligence › Overseas)."), 13, UiTheme.InkSoft, true));
         foreach (var gd in g.Data.Goods.Where(g.Known))
         {
-            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket && (abroad || !c.Abroad))
+            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket && g.HasAgency(c.Id))
                 .Select(c => (c, p: g.Market(c.Id, gd.Id).PriceFarthings)).OrderBy(x => x.p).ToList();
             if (quotes.Count == 0) continue;
             var lo = quotes[0];
