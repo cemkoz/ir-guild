@@ -118,7 +118,7 @@ public static partial class EstateHouse
         if (p.Traits is { Length: > 0 })
         {
             var chips = new HFlowContainer();
-            foreach (var t in p.Traits) chips.AddChild(Chip(t));
+            foreach (var t in p.Traits) chips.AddChild(Chip(TraitName(t)));
             names.AddChild(chips);
         }
         top.AddChild(names);
@@ -155,6 +155,13 @@ public static partial class EstateHouse
             }
             f.AddChild(flow);
         }
+    }
+
+    /// <summary>Trait id → words ("improving_landlord" → "Improving landlord"); a name passes through unchanged.</summary>
+    public static string TraitName(string id)
+    {
+        var s = id.Replace('_', ' ').Trim();
+        return s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
     }
 
     private static Control Chip(string text)
@@ -329,12 +336,12 @@ public partial class EstateCutaway : Control
     // portrait slots (x, y, width) per room; more people than slots shows "+N"
     private static readonly Dictionary<EstateRoom, (float X, float Y, float W)[]> Slots = new()
     {
-        [EstateRoom.Drawing] = new[] { (176f, 268f, 76f), (266f, 300f, 64f), (346f, 300f, 64f) },
-        [EstateRoom.Library] = new[] { (598f, 276f, 76f), (680f, 290f, 64f) },
+        [EstateRoom.Drawing] = new[] { (166f, 268f, 76f), (270f, 300f, 64f), (376f, 300f, 64f) },
+        [EstateRoom.Library] = new[] { (572f, 276f, 72f), (690f, 290f, 64f) },
         [EstateRoom.Dowager] = new[] { (920f, 268f, 80f), (1000f, 290f, 64f) },
         [EstateRoom.Study] = new[] { (196f, 506f, 84f) },
         [EstateRoom.Gallery] = new[] { (474f, 500f, 62f), (580f, 500f, 62f) },
-        [EstateRoom.Dining] = new[] { (880f, 520f, 64f), (960f, 520f, 64f) },
+        [EstateRoom.Dining] = new[] { (870f, 520f, 64f), (986f, 520f, 64f) },
         [EstateRoom.Nursery] = new[] { (612f, 152f, 36f), (650f, 152f, 36f), (574f, 168f, 32f), (690f, 168f, 32f) },
     };
 
@@ -367,15 +374,17 @@ public partial class EstateCutaway : Control
             _hits.Add((p.Id, px));
         }
         Design();
+        var crowd = placed.GroupBy(t => t.P.Room).ToDictionary(g => g.Key, g => g.Count());
         foreach (var (p, r, small) in placed)
         {
+            float room = crowd[p.Room] > 1 ? 112 : 200;
             if (p.Id == _sel) Line(new[] { r.Position + new Vector2(-8, -8), r.Position + new Vector2(r.Size.X + 8, -8), r.Position + new Vector2(r.Size.X + 8, r.Size.Y + 44), r.Position + new Vector2(-8, r.Size.Y + 44) }, EstateHouse.Prussian, 3, true);
             else if (p.Id == _hover) Line(new[] { r.Position + new Vector2(-6, -6), r.Position + new Vector2(r.Size.X + 6, -6), r.Position + new Vector2(r.Size.X + 6, r.Size.Y + 42), r.Position + new Vector2(-6, r.Size.Y + 42) }, EstateHouse.Faint, 2, true);
             if (p.Room == EstateRoom.Gallery) Poly(new[] { new Vector2(r.End.X - 18, r.Position.Y + 2), new Vector2(r.End.X, r.Position.Y + 2), new Vector2(r.End.X - 9, r.Position.Y + 16) }, Ink, Ink, 0);
             if (small) continue;
             float cx = r.Position.X + r.Size.X / 2, y = r.End.Y + 18;
-            Txt(Kit.Bold, r.Size.X >= 70 ? 16 : 14, new Vector2(cx, y), p.Name, Ink, HorizontalAlignment.Center);
-            if (p.Line != "") Txt(Kit.Italic, 13, new Vector2(cx, y + 17), p.Line, EstateHouse.Soft, HorizontalAlignment.Center);
+            Txt(Kit.Bold, r.Size.X >= 70 ? 16 : 14, new Vector2(cx, y), Fit(Kit.Bold, r.Size.X >= 70 ? 16 : 14, p.Name, room - 4), Ink, HorizontalAlignment.Center);
+            if (p.Line != "") Txt(Kit.Italic, 13, new Vector2(cx, y + 17), Fit(Kit.Italic, 13, p.Line, room), EstateHouse.Soft, HorizontalAlignment.Center);
             if (p.Badge != null) Txt(Kit.Caps, 11, new Vector2(cx, y + 34), p.Badge, EstateHouse.Green, HorizontalAlignment.Center);
             if (p.Tag != null)
             {
@@ -402,6 +411,13 @@ public partial class EstateCutaway : Control
             Kit.Text(this, Kit.Caps, 13, new Vector2(648, 744), _m.StateNote, Ink, HorizontalAlignment.Center);
         }
         DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+    }
+
+    private static string Fit(Font f, int size, string s, float max)
+    {
+        if (Kit.Width(f, s, size) <= max) return s;
+        while (s.Length > 1 && Kit.Width(f, s + "…", size) > max) s = s[..^1];
+        return s.TrimEnd() + "…";
     }
 
     private void Design() => DrawSetTransform(_o, 0, new Vector2(_s, _s));
@@ -450,9 +466,8 @@ public partial class EstateCutaway : Control
 
         // furniture
         bool fewDrawing = _m.People.Count(p => p.Room == EstateRoom.Drawing) <= 2;
-        Window(420, 262);
-        if (fewDrawing) Piano(346, 428);
-        Books(492, 280, 64, 140); Books(752, 280, 56, 140);
+        if (fewDrawing) { Window(420, 262); Piano(346, 428); }
+        Books(492, 280, 64, 140); Books(764, 280, 44, 140);
         Window(866, 270); Fireplace(1064, 428);
         Desk(330, 678); Window(386, 500);
         R(304, 512, 62, 46, EstateHouse.PaperL, 2);
