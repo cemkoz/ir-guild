@@ -253,6 +253,18 @@ def _():
     s+=T(R(14,20,3.5,32,Wc['umber'],hatch=False,w=0.001) if False else '','')
     return s
 
+@dev('bar_iron','intermediate')
+def _():
+    # A stacked pile of flat merchant bars, two courses crosswise, with the ironmaster's stamp.
+    s=''
+    for y in (40,33.5):
+        s+=R(12,y,40,5.5,FAINT,r=1.5,k=.4,w=1.5,step=2)
+    for x in (18,29,40):
+        s+=R(x,20,6,13,FAINT,r=1.5,k=.4,w=1.5,step=2)
+    s+=PA('M28 44.2h8',1.1,Wc['prussian'])
+    s+=L([(12,47),(52,47)],0.0001,INK)
+    return s
+
 @dev('steel','intermediate')
 def _():
     s=''
