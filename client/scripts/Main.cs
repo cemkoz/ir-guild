@@ -46,6 +46,8 @@ public partial class Main : Control
     public override void _Ready()
     {
         Theme = UiTheme.Build();
+        GetWindow().SizeChanged += ApplyUiScale;
+        ApplyUiScale();
         var bg = new ColorRect { Color = UiTheme.Background };
         bg.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(bg);
@@ -280,6 +282,41 @@ public partial class Main : Control
         row.AddChild(Ui.Button("☰", ShowPauseSheet, "Menu (Esc)"));
         bar.AddChild(row);
         return bar;
+    }
+
+    // ── Resolution: a bigger window shows more (native pixels, crisp text), not the same layout blown up.
+    // UI scale = the screen's DPI scale × the player's zoom (Ctrl +/−/0), shrunk only if the window is
+    // too small for the 1280×720 minimum layout. F11 toggles full screen.
+    private float _uiZoom = 1f;
+
+    private void ApplyUiScale()
+    {
+        var win = GetWindow();
+        var size = win.Size;
+        if (size.X <= 0 || size.Y <= 0) return;
+        float dpi = Mathf.Clamp(DisplayServer.ScreenGetDpi(win.CurrentScreen) / 96f, 1f, 3f);
+        float f = dpi * _uiZoom;
+        f = Mathf.Min(f, Mathf.Min(size.X / 1280f, size.Y / 720f));
+        f = Mathf.Max(f, 0.5f);
+        win.ContentScaleSize = new Vector2I(Mathf.RoundToInt(size.X / f), Mathf.RoundToInt(size.Y / f));
+    }
+
+    public override void _Input(InputEvent e)
+    {
+        if (e is not InputEventKey { Pressed: true, Echo: false } k) return;
+        if (k.Keycode == Key.F11)
+        {
+            var win = GetWindow();
+            win.Mode = win.Mode == Window.ModeEnum.Fullscreen ? Window.ModeEnum.Windowed : Window.ModeEnum.Fullscreen;
+            GetViewport().SetInputAsHandled();
+        }
+        else if (k.CtrlPressed && k.Keycode is Key.Equal or Key.Plus or Key.KpAdd or Key.Minus or Key.KpSubtract or Key.Key0 or Key.Kp0)
+        {
+            _uiZoom = k.Keycode is Key.Key0 or Key.Kp0 ? 1f
+                : Mathf.Clamp(_uiZoom + (k.Keycode is Key.Minus or Key.KpSubtract ? -0.1f : 0.1f), 0.7f, 1.6f);
+            ApplyUiScale();
+            GetViewport().SetInputAsHandled();
+        }
     }
 
     public override void _UnhandledInput(InputEvent e)
