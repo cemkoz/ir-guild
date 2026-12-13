@@ -20,6 +20,10 @@
   "adjustAnnual": 0.3,
   "adjustDownAnnual": 0.1,
   "maxPayPremiumPercent": 50,
+  "minOfCensus": 0.8,
+  "maxGrowthMultiple": 3,
+  "maxGrowthAnnual": 0.12,
+  "maxDeclineAnnual": 0.04,
   "towns": [
     {
       "city": "london",
@@ -85,51 +89,51 @@
         },
         {
           "year": 1801,
-          "population": 893005
+          "population": 883116
         },
         {
           "year": 1811,
-          "population": 1136992
+          "population": 1127072
         },
         {
           "year": 1821,
-          "population": 1363437
+          "population": 1369869
         },
         {
           "year": 1831,
-          "population": 1595625
+          "population": 1586937
         },
         {
           "year": 1841,
-          "population": 2251164
+          "population": 2249806
         },
         {
           "year": 1851,
-          "population": 2554907
+          "population": 2554991
         },
         {
           "year": 1861,
-          "population": 3115032
+          "population": 3085699
         },
         {
           "year": 1871,
-          "population": 3574347
+          "population": 3560581
         },
         {
           "year": 1881,
-          "population": 4188633
+          "population": 4214717
         },
         {
           "year": 1891,
-          "population": 4662895
+          "population": 4674502
         },
         {
           "year": 1901,
-          "population": 4882776
+          "population": 4913975
         },
         {
           "year": 1911,
-          "population": 4991520
+          "population": 4980338
         }
       ],
       "growthPlots": [
@@ -269,51 +273,51 @@
         },
         {
           "year": 1801,
-          "population": 99022
+          "population": 102695
         },
         {
           "year": 1811,
-          "population": 126874
+          "population": 122728
         },
         {
           "year": 1821,
-          "population": 183755
+          "population": 185587
         },
         {
           "year": 1831,
-          "population": 280556
+          "population": 278747
         },
         {
           "year": 1841,
-          "population": 317568
+          "population": 313378
         },
         {
           "year": 1851,
-          "population": 495794
+          "population": 499094
         },
         {
           "year": 1861,
-          "population": 532105
+          "population": 531586
         },
         {
           "year": 1871,
-          "population": 625743
+          "population": 625566
         },
         {
           "year": 1881,
-          "population": 753910
+          "population": 747084
         },
         {
           "year": 1891,
-          "population": 811971
+          "population": 814967
         },
         {
           "year": 1901,
-          "population": 944280
+          "population": 932528
         },
         {
           "year": 1911,
-          "population": 988872
+          "population": 992958
         }
       ],
       "growthPlots": [
@@ -453,51 +457,51 @@
         },
         {
           "year": 1801,
-          "population": 53514
+          "population": 63439
         },
         {
           "year": 1811,
-          "population": 64626
+          "population": 65064
         },
         {
           "year": 1821,
-          "population": 79495
+          "population": 79006
         },
         {
           "year": 1831,
-          "population": 114272
+          "population": 113062
         },
         {
           "year": 1841,
-          "population": 146229
+          "population": 162552
         },
         {
           "year": 1851,
-          "population": 196410
+          "population": 208405
         },
         {
           "year": 1861,
-          "population": 262512
+          "population": 280888
         },
         {
           "year": 1871,
-          "population": 305510
+          "population": 314566
         },
         {
           "year": 1881,
-          "population": 371767
+          "population": 389362
         },
         {
           "year": 1891,
-          "population": 348189
+          "population": 369479
         },
         {
           "year": 1901,
-          "population": 377043
+          "population": 411621
         },
         {
           "year": 1911,
-          "population": 319834
+          "population": 364191
         }
       ],
       "growthPlots": [
@@ -637,51 +641,51 @@
         },
         {
           "year": 1801,
-          "population": 85402
+          "population": 84569
         },
         {
           "year": 1811,
-          "population": 105408
+          "population": 104478
         },
         {
           "year": 1821,
-          "population": 142574
+          "population": 142731
         },
         {
           "year": 1831,
-          "population": 212491
+          "population": 212100
         },
         {
           "year": 1841,
-          "population": 324840
+          "population": 321609
         },
         {
           "year": 1851,
-          "population": 443916
+          "population": 443013
         },
         {
           "year": 1861,
-          "population": 508595
+          "population": 506664
         },
         {
           "year": 1871,
-          "population": 576525
+          "population": 573419
         },
         {
           "year": 1881,
-          "population": 692879
+          "population": 686796
         },
         {
           "year": 1891,
-          "population": 613062
+          "population": 609111
         },
         {
           "year": 1901,
-          "population": 799540
+          "population": 795195
         },
         {
           "year": 1911,
-          "population": 770875
+          "population": 773384
         }
       ],
       "growthPlots": [
@@ -821,51 +825,51 @@
         },
         {
           "year": 1801,
-          "population": 19906
+          "population": 26144
         },
         {
           "year": 1811,
-          "population": 24669
+          "population": 22608
         },
         {
           "year": 1821,
-          "population": 32308
+          "population": 27029
         },
         {
           "year": 1831,
-          "population": 59601
+          "population": 53901
         },
         {
           "year": 1841,
-          "population": 67517
+          "population": 56008
         },
         {
           "year": 1851,
-          "population": 82399
+          "population": 76224
         },
         {
           "year": 1861,
-          "population": 155643
+          "population": 132018
         },
         {
           "year": 1871,
-          "population": 176060
+          "population": 168148
         },
         {
           "year": 1881,
-          "population": 171937
+          "population": 222469
         },
         {
           "year": 1891,
-          "population": 129140
+          "population": 254453
         },
         {
           "year": 1901,
-          "population": 166143
+          "population": 345318
         },
         {
           "year": 1911,
-          "population": 173933
+          "population": 309950
         }
       ],
       "growthPlots": [
@@ -1005,51 +1009,51 @@
         },
         {
           "year": 1801,
-          "population": 37223
+          "population": 36879
         },
         {
           "year": 1811,
-          "population": 34950
+          "population": 34856
         },
         {
           "year": 1821,
-          "population": 54540
+          "population": 54261
         },
         {
           "year": 1831,
-          "population": 65036
+          "population": 65195
         },
         {
           "year": 1841,
-          "population": 85976
+          "population": 85590
         },
         {
           "year": 1851,
-          "population": 107841
+          "population": 108252
         },
         {
           "year": 1861,
-          "population": 134454
+          "population": 134170
         },
         {
           "year": 1871,
-          "population": 150820
+          "population": 150285
         },
         {
           "year": 1881,
-          "population": 174410
+          "population": 174436
         },
         {
           "year": 1891,
-          "population": 245089
+          "population": 243683
         },
         {
           "year": 1901,
-          "population": 249946
+          "population": 249701
         },
         {
           "year": 1911,
-          "population": 261296
+          "population": 257903
         }
       ],
       "growthPlots": [

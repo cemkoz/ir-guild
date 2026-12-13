@@ -6,21 +6,29 @@ using Godot;
 namespace IRGuild.Client;
 
 /// <summary>
-/// The soundtrack: every .ogg/.mp3/.wav under res://assets/music/ (sorted by file name), played in order or shuffled,
-/// one after another. Settings live in user://settings.cfg [music] (on, volume 0–1, shuffle, track).
+/// The soundtrack: every .ogg/.mp3/.wav under res://assets/music/ (sorted by file name), played in order or shuffled.
+/// The cues are seamless loops (cue sheet): each plays its loop <see cref="Repeats"/> times, then crossfades
+/// (<see cref="CrossfadeSec"/>) into the next; the first entry fades in. Two players make the crossfade.
+/// Settings live in user://settings.cfg [music] (on, volume 0–1, shuffle, track).
 /// </summary>
 public partial class MusicPlayer : Node
 {
     private const string Dir = "res://assets/music";
     private const string Cfg = "user://settings.cfg";
-    private readonly AudioStreamPlayer _player = new() { Bus = "Master" };
+    private const float FadeInSec = 2f, CrossfadeSec = 2.5f;
+    private const int Repeats = 2;
+    private readonly AudioStreamPlayer[] _p = { new() { Bus = "Master" }, new() { Bus = "Master" } };
+    private readonly float[] _fade = { 0f, 0f };
+    private readonly Tween?[] _tween = new Tween?[2];
+    private int _active;          // index into _p of the player now carrying the cue
+    private double _heard, _due;  // seconds of the current cue heard, and when to move on
     private readonly Random _rng = new();
     public IReadOnlyList<string> Tracks { get; private set; } = Array.Empty<string>();
     public int Current { get; private set; } = -1;
     public bool On { get; private set; } = true;
     public bool Shuffle { get; private set; }
     public float Volume { get; private set; } = 0.6f;
-    public bool Paused => _player.StreamPaused;
+    public bool Paused => _p[_active].StreamPaused;
     public event Action? Changed;
 
     /// <summary>"03 - The Mill at Dawn.ogg" → "The Mill at Dawn".</summary>
@@ -35,8 +43,7 @@ public partial class MusicPlayer : Node
 
     public override void _Ready()
     {
-        AddChild(_player);
-        _player.Finished += Next;
+        foreach (var p in _p) AddChild(p);
         Tracks = Scan();
         var cfg = new ConfigFile();
         if (cfg.Load(Cfg) == Error.Ok)
@@ -48,6 +55,14 @@ public partial class MusicPlayer : Node
         }
         ApplyVolume();
         if (On && Tracks.Count > 0) Play(Current >= 0 ? Current : Shuffle ? _rng.Next(Tracks.Count) : 0);
+    }
+
+    public override void _Process(double delta)
+    {
+        var a = _p[_active];
+        if (!On || !a.Playing || a.StreamPaused || _due <= 0) return;
+        _heard += delta;
+        if (_heard >= _due) Next();
     }
 
     private static List<string> Scan()
@@ -71,13 +86,38 @@ public partial class MusicPlayer : Node
         if (Tracks.Count == 0) return;
         Current = ((i % Tracks.Count) + Tracks.Count) % Tracks.Count;
         if (GD.Load<AudioStream>(Tracks[Current]) is not { } s) return;
-        if (s is AudioStreamOggVorbis ogg) ogg.Loop = false;
-        else if (s is AudioStreamMP3 mp3) mp3.Loop = false;
-        _player.Stream = s;
-        _player.StreamPaused = false;
-        if (On) _player.Play();
+        if (s is AudioStreamOggVorbis ogg) ogg.Loop = true;
+        else if (s is AudioStreamMP3 mp3) mp3.Loop = true;
+        else if (s is AudioStreamWav wav) wav.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
+        double len = s.GetLength();
+        _heard = 0;
+        _due = len > CrossfadeSec * 2 ? len * Repeats - CrossfadeSec : 0;
+        if (On)
+        {
+            var old = _p[_active];
+            bool crossfade = old.Playing && !old.StreamPaused;
+            if (crossfade) { FadeTo(_active, 0f, CrossfadeSec, stop: true); _active = 1 - _active; }
+            else old.Stop();
+            var p = _p[_active];
+            p.Stream = s;
+            p.StreamPaused = false;
+            _fade[_active] = 0f;
+            ApplyVolume();
+            p.Play();
+            FadeTo(_active, 1f, crossfade ? CrossfadeSec : FadeInSec, stop: false);
+        }
+        else _p[_active].Stream = s;
         Save();
         Changed?.Invoke();
+    }
+
+    private void FadeTo(int ix, float to, float sec, bool stop)
+    {
+        _tween[ix]?.Kill();
+        var t = CreateTween();
+        t.TweenMethod(Callable.From<float>(v => { _fade[ix] = v; ApplyVolume(); }), _fade[ix], to, sec);
+        if (stop) t.TweenCallback(Callable.From(() => _p[ix].Stop()));
+        _tween[ix] = t;
     }
 
     public void Next()
@@ -97,15 +137,17 @@ public partial class MusicPlayer : Node
     public void TogglePause()
     {
         if (!On) { SetOn(true); return; }
-        if (!_player.Playing && !_player.StreamPaused) { Play(Math.Max(0, Current)); return; }
-        _player.StreamPaused = !_player.StreamPaused;
+        var a = _p[_active];
+        if (!a.Playing && !a.StreamPaused) { Play(Math.Max(0, Current)); return; }
+        bool pause = !a.StreamPaused;
+        foreach (var p in _p) if (p.Playing || p.StreamPaused) p.StreamPaused = pause;
         Changed?.Invoke();
     }
 
     public void SetOn(bool on)
     {
         On = on;
-        if (!on) _player.Stop();
+        if (!on) foreach (var p in _p) p.Stop();
         else if (Tracks.Count > 0) Play(Math.Max(0, Current));
         Save();
         Changed?.Invoke();
@@ -114,8 +156,15 @@ public partial class MusicPlayer : Node
     public void SetVolume(float v) { Volume = Mathf.Clamp(v, 0f, 1f); ApplyVolume(); Save(); }
     public void SetShuffle(bool on) { Shuffle = on; Save(); Changed?.Invoke(); }
 
-    // Perceptual curve: linear slider → dB; 0 = silent.
-    private void ApplyVolume() => _player.VolumeDb = Volume <= 0.001f ? -80f : Mathf.LinearToDb(Volume * Volume);
+    // Perceptual curve: linear slider → dB, times each player's fade; 0 = silent.
+    private void ApplyVolume()
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            float g = Volume * Volume * _fade[i];
+            _p[i].VolumeDb = g <= 0.00001f ? -80f : Mathf.LinearToDb(g);
+        }
+    }
 
     private void Save()
     {

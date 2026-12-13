@@ -73,8 +73,9 @@
           "capitalPerOutput": 0.9,
           "otherCostFactor": 1.0,
           "scale": 1.0,
+          "relativeWage": 2.5,
           "calibration": "derived:history:spinning_mule_hand; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
-          "notes": "p = 8/6. Fitted into a water-frame mill (retrofit)."
+          "notes": "p = 8/6. Fitted into a water-frame mill (retrofit). relativeWage 2.5: Crew wage relative to the water-frame base (children at ~4-5s a week): a mule spinner (~25s) with two piecers (~5s) averages ~12s (literature recall: Wood 1910, cotton wages; placeholder-judgement)."
         },
         {
           "id": "power_assisted_mule",
@@ -89,9 +90,10 @@
           "capitalPerOutput": 0.6,
           "otherCostFactor": 1.1,
           "scale": 3.0,
+          "relativeWage": 2.5,
           "recipe": "spin_yarn_fine",
           "calibration": "derived:history:power_assisted_mule; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
-          "notes": "p = 8/2.5. Multi-storey steam mill, a new works. Waste 1.12 lb raw per lb yarn (register) -> 11 raw per 10 yarn."
+          "notes": "p = 8/2.5. relativeWage 2.5 as for the hand mule (skilled spinner and piecers). Multi-storey steam mill, a new works. Waste 1.12 lb raw per lb yarn (register) -> 11 raw per 10 yarn."
         },
         {
           "id": "throstle_frame",
@@ -106,9 +108,10 @@
           "capitalPerOutput": 0.8,
           "otherCostFactor": 1.1,
           "scale": 3.0,
+          "relativeWage": 1.5,
           "recipe": "spin_yarn_fine",
           "calibration": "derived:history:throstle_frame; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
-          "notes": "p = 8/2.2. Steam-driven successor of the water frame for warp."
+          "notes": "p = 8/2.2. relativeWage 1.5: women and girls at ~7s against the water frame's children (placeholder-judgement). Steam-driven successor of the water frame for warp."
         },
         {
           "id": "self_acting_mule",
@@ -123,9 +126,10 @@
           "capitalPerOutput": 0.45,
           "otherCostFactor": 1.0,
           "scale": 6.0,
+          "relativeWage": 2.0,
           "recipe": "spin_yarn_fine",
           "calibration": "derived:history:self_acting_mule; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
-          "notes": "p = 8/1.15 (Roberts)."
+          "notes": "p = 8/1.15 (Roberts). relativeWage 2.0: the self-actor's minder needed less skill than the mule spinner, still with piecers (placeholder-judgement)."
         },
         {
           "id": "ring_spinning_frame",
@@ -141,9 +145,10 @@
           "capitalPerOutput": 0.45,
           "otherCostFactor": 0.95,
           "scale": 12.0,
+          "relativeWage": 1.5,
           "recipe": "spin_yarn_fine",
           "calibration": "derived:history:ring_spinning_frame; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
-          "notes": "p = 8/0.55; waste 1.08 (register). otherCostFactor is unsourced and fitted so ring reaches ~19% of spindles by 1913 (register). The mule-vs-ring debate (Sandberg 1969, Lazonick 1981, Leunig 2001) turns on yarn counts and skilled mule spinners, which the game does not model."
+          "notes": "p = 8/0.55; relativeWage 1.5 as for throstles (women and girls); waste 1.08 (register). otherCostFactor is unsourced and fitted so ring reaches ~19% of spindles by 1913 (register). The mule-vs-ring debate (Sandberg 1969, Lazonick 1981, Leunig 2001) turns on yarn counts and skilled mule spinners, which the game does not model."
         }
       ]
     },

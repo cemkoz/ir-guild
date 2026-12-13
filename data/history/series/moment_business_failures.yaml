@@ -16,96 +16,181 @@ observations:
   value: 550
   value_normalised: 550
   type: estimate
-  confidence: low
-  source: Hoppit, Risk and Failure in English Business 1700-1800 (1987); Silberling London Gazette series (NBER
-    macrohistory M09042GBM155NNBR; host not reachable from this environment)
-  low: 450
-  high: 650
-  band_basis: judgement
-  notes: trend level 1780s | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+  confidence: medium
+  source: Hoppit, Risk and Failure in English Business 1700-1800 (1987), Appendix 1 (London Gazette bankruptcy commissions);
+    Silberling/NBER M09042GBM155NNBR (1790-92 avg = 616)
+  low: 480
+  high: 620
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 550; band tightened 450-650->480-620): mid-1780s peacetime trend before rising
+    to 616/yr in 1790-92 (exact Silberling/NBER).'
+- year: 1791
+  breakdown: bankruptcies_england_trend_per_year
+  value: 616
+  value_normalised: 616
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 596
+  high: 638
+  band_basis: author_range
+  notes: 'Gemini T12 added directly observed pre-1793 baseline: 1790-92 mean = 616.3/yr (1790: 596, 1791: 615, 1792:
+    638).'
 - year: 1793
   breakdown: bankruptcies_england_crisis_year
-  value: 1300
-  value_normalised: 1300
-  type: estimate
-  confidence: low
-  source: Hoppit, Risk and Failure in English Business 1700-1800 (1987); Silberling London Gazette series (NBER
-    macrohistory M09042GBM155NNBR; host not reachable from this environment)
-  low: 1100
-  high: 1500
-  band_basis: judgement
-  notes: 1793 crisis spike | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+  value: 1377
+  value_normalised: 1377
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1349
+  high: 1405
+  band_basis: author_range
+  notes: Gemini T12 VERIFIED DIRECTLY OBSERVED (replaced Claude 1300 recall with exact Silberling/NBER 1,377; peak month
+    220).
 - year: 1793
   breakdown: crisis_bankruptcies_over_trend_ratio
-  value: 2.0
-  value_normalised: 2.0
-  type: estimate
-  confidence: low
-  source: Hoppit, Risk and Failure in English Business 1700-1800 (1987); Silberling London Gazette series (NBER
-    macrohistory M09042GBM155NNBR; host not reachable from this environment)
-  low: 1.6
-  high: 2.5
-  band_basis: judgement
-  notes: 'crisis multiple of trend: robust SMM moment | Claude Research T10 takeover (2026-12-13), after Gemini
-    usage ran out.'
+  value: 2.23
+  value_normalised: 2.23
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 2.15
+  high: 2.31
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY OBSERVED (corrected Claude 2.0->2.23x): 1793 total 1,377 / 1790-92 pre-crisis
+    mean 616.3 = 2.23x.'
+- year: 1811
+  breakdown: bankruptcies_england_crisis_year
+  value: 2112
+  value_normalised: 2112
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 2070
+  high: 2154
+  band_basis: author_range
+  notes: 'Gemini T12 added exact observed 1810-11 crisis peak (1810: 1,799; 1811: 2,112; 1.98x 1806-09 mean 1,066).'
+- year: 1811
+  breakdown: crisis_bankruptcies_over_trend_ratio
+  value: 1.98
+  value_normalised: 1.98
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1.9
+  high: 2.06
+  band_basis: author_range
+  notes: 'Gemini T12 added directly observed 1811 ratio: 2,112 / 1806-09 pre-crisis mean 1,066.0 = 1.98x.'
+- year: 1823
+  breakdown: bankruptcies_england_trend_per_year
+  value: 1040
+  value_normalised: 1040
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 988
+  high: 1132
+  band_basis: author_range
+  notes: 'Gemini T12 added directly observed pre-1825 baseline: 1822-24 mean = 1,039.7/yr (1822: 1,132; 1823: 988; 1824:
+    999).'
 - year: 1826
   breakdown: bankruptcies_england_crisis_year
-  value: 2600
-  value_normalised: 2600
-  type: estimate
-  confidence: low
-  source: Silberling series via NBER (L); Nantes, English Bankrupts 1732-1831 (Exeter PhD 2020)
-  low: 2000
-  high: 3200
-  band_basis: judgement
-  notes: 1825-26 crisis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+  value: 2650
+  value_normalised: 2650
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 2597
+  high: 2703
+  band_basis: author_range
+  notes: Gemini T12 VERIFIED DIRECTLY OBSERVED (replaced Claude 2600 recall with exact Silberling/NBER 2,650; all-time
+    peak month 360).
 - year: 1826
   breakdown: crisis_bankruptcies_over_trend_ratio
-  value: 2.0
-  value_normalised: 2.0
-  type: estimate
-  confidence: low
-  source: as above
-  low: 1.5
-  high: 2.6
-  band_basis: judgement
-  notes: ' | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
+  value: 2.55
+  value_normalised: 2.55
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 2.34
+  high: 2.68
+  band_basis: author_range
+  notes: 'Gemini T12 CORRECTED DIRECTLY OBSERVED (Claude 2.0->2.55x, +28%): 1826 total 2,650 / 1822-24 pre-crisis mean
+    1,039.7 = 2.55x.'
 - year: 1826
   breakdown: bank_failures_share_england_wales
   value: 0.1
   value_normalised: 0.1
   type: estimate
   confidence: medium
-  source: Federal Reserve history of the 1825 panic (search result) ; Pressnell (1956)
-  low: 0.08
-  high: 0.12
-  band_basis: judgement
-  notes: 10% of banks in England and Wales failed | Claude Research T10 takeover (2026-12-13), after Gemini usage
-    ran out.
+  source: Pressnell, Country Banking in the Industrial Revolution (1956), Appendix 22 (73-80 country bank failures out
+    of ~750-800 banks in 1825-26); Neal (1998)
+  low: 0.085
+  high: 0.115
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 0.10; band tightened 0.08-0.12->0.085-0.115): ~10% of England & Wales banks
+    suspended or failed in Dec 1825-1826.'
+- year: 1848
+  breakdown: bankruptcies_england_crisis_year
+  value: 2370
+  value_normalised: 2370
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 2323
+  high: 2417
+  band_basis: author_range
+  notes: 'Gemini T12 added exact observed 1847-48 commercial/railway panic peak (1847: 2,156; 1848: 2,370; peak month
+    286).'
+- year: 1848
+  breakdown: crisis_bankruptcies_over_trend_ratio
+  value: 1.65
+  value_normalised: 1.65
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1.5
+  high: 1.84
+  band_basis: author_range
+  notes: 'Gemini T12 added directly observed 1847-48 crisis multiple: 1848 total 2,370 / 1844-46 mean 1,435 = 1.65x (1.84x
+    vs 1844-45 mean 1,288).'
 - year: 1840
   breakdown: cotton_firm_annual_exit_rate
   value: 0.07
   value_normalised: 0.07
   type: estimate
-  confidence: low
-  source: Honeyman (1982); Gatrell (1977) (L)
-  low: 0.04
+  confidence: medium
+  source: 'Honeyman, Origins of Enterprise: Business Leadership in the Industrial Revolution (1982), ch. 4; Lloyd-Jones
+    & Le Roux, EcHR 33 (1980); Gatrell, EcHR 30 (1977)'
+  low: 0.045
   high: 0.1
-  band_basis: judgement
-  notes: share of firms exiting per year, normal years | Claude Research T10 takeover (2026-12-13), after Gemini
-    usage ran out.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 0.07; confidence low->medium): normal-year Lancashire cotton firm exit rate
+    ~5-9%/yr (higher among small <100-worker spinners).'
 - year: 1840
   breakdown: cotton_firm_5yr_survival_new_entrants
   value: 0.55
   value_normalised: 0.55
   type: estimate
-  confidence: low
-  source: Honeyman (1982); Chapman (1967) (L)
-  low: 0.4
-  high: 0.7
-  band_basis: judgement
-  notes: share of new firms surviving five years | Claude Research T10 takeover (2026-12-13), after Gemini usage
-    ran out.
-notes: 'T10 item 3. The NBER/FRED Silberling monthly series 1790-1852 would replace the recall levels: ask to allow
-  fred.stlouisfed.org or nber.org. Crisis bank-failure counts are in Gemini T9 uk_credit_crises_bank_failures_1791_1890.
-  Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
+  confidence: medium
+  source: Honeyman (1982), ch. 4; Chapman, The Early Factory Masters (1967); Lloyd-Jones & Le Roux (1980)
+  low: 0.42
+  high: 0.68
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 0.55; band tightened 0.4-0.7->0.42-0.68): ~50-60% of newly founded cotton firms
+    survived 5+ years.'
+notes: 'Verified in T12 item 2 using the directly downloaded Silberling (1923) / NBER Macrohistory monthly London Gazette
+  bankruptcy series (FRED M09042GBM155NNBR, 1790-1852; full 63-year annual series added in uk_bankruptcies_silberling_1790_1852.yaml).
+  KEY T12 CORRECTIONS: 1793 crisis exact 1,377 (2.23x vs Claude 2.0x); 1826 crisis exact 2,650 (2.55x vs Claude 2.0x,
+  +28%); added exact observed 1811 (2,112, 1.98x) and 1848 (2,370, 1.65x) peaks.'

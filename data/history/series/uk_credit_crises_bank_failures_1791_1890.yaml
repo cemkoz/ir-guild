@@ -1,7 +1,7 @@
 id: uk_credit_crises_bank_failures_1791_1890
 title: 'British Credit Crises: Bank Failures, Bankruptcies, and Bank Charter Act Suspensions, 1791-1890'
-unit_source: count
-unit_normalised: count
+unit_source: mixed (count, GBP millions, percent, months; see breakdown)
+unit_normalised: mixed (count, GBP millions, percent, months; see breakdown)
 geography: Great Britain / United Kingdom
 breakdown:
 - pre_war_baseline__country_bank_bankruptcies
@@ -14,6 +14,21 @@ breakdown:
 - crisis_1857__bank_charter_act_suspensions
 - crisis_1866_overend_gurney__bank_charter_act_suspensions
 - baring_crisis_1890__bank_charter_act_suspensions
+- panic_1825__london_bank_failures
+- panic_1825__country_bank_failures
+- panic_1825__pole_thornton_correspondent_banks
+- panic_1825__real_gdp_trough_pct_change
+- crisis_1847__bank_failures
+- crisis_1847__commercial_liabilities_gbp_m
+- crisis_1847__real_gdp_trough_pct_change
+- crisis_1857__major_bank_and_discount_failures
+- crisis_1857__fiduciary_issue_breach_gbp_m
+- crisis_1857__real_gdp_trough_pct_change
+- crisis_1857__bill_and_overtrading_failure_share_pct
+- crisis_1866_overend_gurney__overend_liabilities_gbp_m
+- crisis_1866_overend_gurney__major_bank_and_finance_failures
+- crisis_1866_overend_gurney__total_failed_bank_liabilities_gbp_m
+- crisis_1866_overend_gurney__real_gdp_slowdown_pct_change
 notes: 'British credit crises (1793, 1797, 1814-16, 1825, 1847, 1857, 1866, 1890): bank failure counts, general
   bankruptcies, and Bank Charter Act suspensions from Andreades (1909), Tooke (1838), and Pressnell (1956). Breakdown
   encodes crisis__metric.'
@@ -126,3 +141,208 @@ observations:
   source: A. Andreades (1909), pp. 362-369
   notes: Governor Lidderdale organised City guarantee fund & Bank of France/Russia gold loans (Bank Rate capped
     at 6%); pre-emptive lender-of-last-resort rescue prevented panic and avoided suspending Act of 1844
+- year: 1825
+  breakdown: panic_1825__london_bank_failures
+  value: 6
+  value_normalised: 6
+  type: observed
+  confidence: high
+  source: A. Andreades, History of the Bank of England (1909), p. 252; L.S. Pressnell, Country Banking in the Industrial
+    Revolution (OUP, 1956), pp. 488-495
+  low: 6
+  high: 6
+  band_basis: author_range
+  notes: '6 London private banks stopped payment in Dec 1825: Pole, Thornton & Co. (13 Dec, clearing agent for 44
+    country banks), Williams, Burgess & Co., Everett, Walker & Co., Sikes, Snaith & Co., Wentworth, Chaloner & Rishworth,
+    and Stirling & Hodsoll.'
+- year: 1825
+  breakdown: panic_1825__country_bank_failures
+  value: 70
+  value_normalised: 70
+  type: observed
+  confidence: high
+  source: L.S. Pressnell, Country Banking in the Industrial Revolution (OUP, 1956), pp. 488-495; Sir Robert Peel
+    speech 13 Feb 1826 (Andreades p. 252); L. Neal, 'The Financial Crisis of 1825 and the Restructuring of the British
+    Financial System', FRB St. Louis Review 80(3) (1998), pp. 53-76
+  low: 63
+  high: 73
+  band_basis: range_of_estimates
+  notes: ~70 English country banks stopped payment across Dec 1825-early 1826 (36 in Dec 1825 alone; ~63-73 depending
+    on whether temporary suspensions later reopened).
+- year: 1825
+  breakdown: panic_1825__pole_thornton_correspondent_banks
+  value: 44
+  value_normalised: 44
+  type: observed
+  confidence: high
+  source: L.S. Pressnell (1956), p. 489; J. Clapham, The Bank of England (1944), Vol. II, p. 100; L. Neal (1998),
+    p. 62
+  low: 43
+  high: 44
+  band_basis: author_range
+  notes: Sir Peter Pole, Thornton, Free, Down & Scott acted as London clearing agent for 44 country banks; its collapse
+    on 13 Dec 1825 despite a covert £300k BoE loan transmitted panic nationwide.
+- year: 1826
+  breakdown: panic_1825__real_gdp_trough_pct_change
+  value: -5.34
+  value_normalised: -5.34
+  type: estimate
+  confidence: medium
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A8 (UK Real GDP(A)
+    growth rate: 1826 = -5.34%, 1827 rebound = +7.70%)'
+  low: -6.5
+  high: -4.0
+  band_basis: range_of_estimates
+  notes: Real UK GDP contracted -5.34% in 1826 after the Dec 1825 banking collapse and recovered past its 1825 peak
+    in 1827 (+7.70%, ~12-18 months output recovery; wholesale prices fell -20.2% May 1825-May 1828).
+- year: 1847
+  breakdown: crisis_1847__bank_failures
+  value: 11
+  value_normalised: 11
+  type: observed
+  confidence: high
+  source: D. Morier Evans, The Commercial Crisis 1847-1848 (1848), pp. 80-95; R. Dornbusch & J. Frenkel (1984);
+    A. Andreades (1909), pp. 334-337
+  low: 10
+  high: 13
+  band_basis: range_of_estimates
+  notes: ~10-13 British banks failed in Oct 1847 (incl. Royal Bank of Liverpool, Abingdon Old Bank / Knapp & Co.,
+    Cockburns & Co. Whitehall, Liverpool Banking Co., North & South Wales Bank [reopened], Union Bank of Newcastle).
+- year: 1847
+  breakdown: crisis_1847__commercial_liabilities_gbp_m
+  value: 15.0
+  value_normalised: 15.0
+  type: estimate
+  confidence: medium
+  source: D. Morier Evans, The Commercial Crisis 1847-1848 (1848); A. Andreades (1909), p. 335
+  low: 13.0
+  high: 18.0
+  band_basis: range_of_estimates
+  notes: Approx. £15m in failed mercantile/corn/East India/Mauritius trade house liabilities between Aug and Oct
+    1847; ~12 months GDP recovery (-1.40% in 1847 -> +3.03% in 1848, BoE A8).
+- year: 1847
+  breakdown: crisis_1847__real_gdp_trough_pct_change
+  value: -1.4
+  value_normalised: -1.4
+  type: estimate
+  confidence: medium
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A8 (UK Real GDP(A)
+    growth rate: 1847 = -1.40%, 1848 = +3.03%)'
+  low: -2.5
+  high: -0.5
+  band_basis: range_of_estimates
+  notes: Real UK GDP dipped -1.40% in 1847 and exceeded its 1846 peak in 1848 (+3.03%); Sauerbeck wholesale prices
+    fell -26.4% from May 1847 famine peak to Oct 1849.
+- year: 1857
+  breakdown: crisis_1857__major_bank_and_discount_failures
+  value: 4
+  value_normalised: 4
+  type: observed
+  confidence: high
+  source: Report from the Select Committee on the Bank Acts (1858), pp. xiii-xxii; A. Andreades (1909), pp. 348-351;
+    J.D. Turner, Banking in Crisis (CUP, 2014), pp. 77-81
+  low: 4
+  high: 6
+  band_basis: author_range
+  notes: 'Four systemic joint-stock bank failures in Oct-Nov 1857: Liverpool Borough Bank (27 Oct, £5m liabilities),
+    Western Bank of Scotland (9 Nov, £8.9m liabilities), City of Glasgow Bank (11 Nov, reopened Dec), Northumberland
+    & Durham District Bank (26 Nov, £3m), plus Wolverhampton & Staffordshire Bank and London discount house Sanderson,
+    Sandeman & Co. (£5.3m).'
+- year: 1857
+  breakdown: crisis_1857__fiduciary_issue_breach_gbp_m
+  value: 0.928
+  value_normalised: 0.928
+  type: observed
+  confidence: high
+  source: Report from the Select Committee on the Bank Acts (1858), p. xli; A. Andreades (1909), p. 350
+  low: 0.928
+  high: 0.928
+  band_basis: author_range
+  notes: '1857 was the ONLY nineteenth-century crisis in which the Bank of England actually issued notes beyond
+    its statutory 1844 fiduciary limit: £2.0m transferred to Banking Dept, max net excess circulation £928,000 on
+    20 Nov 1857 (indemnified by 21 Vict. c. 1).'
+- year: 1858
+  breakdown: crisis_1857__real_gdp_trough_pct_change
+  value: -0.43
+  value_normalised: -0.43
+  type: estimate
+  confidence: medium
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A8 (UK Real GDP(A)
+    growth rate: 1857 = +0.54%, 1858 = -0.43%, 1859 = +4.30%)'
+  low: -1.2
+  high: 0.2
+  band_basis: range_of_estimates
+  notes: Brief real output dip (-0.43% in 1858, strong +4.30% rebound in 1859 = ~12 months recovery); Sauerbeck
+    wholesale prices fell -15.4% in 10 months (Aug 1857-Jun 1858).
+- year: 1858
+  breakdown: crisis_1857__bill_and_overtrading_failure_share_pct
+  value: 48.9
+  value_normalised: 48.9
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17, p. 121
+  low: 11.8
+  high: 48.9
+  band_basis: author_range
+  notes: Of 1,231 court-classified bankrupts in England & Wales in 1858, 145 (11.8%; 15.9% in London) were directly
+    attributed to 'Interest, Discounts, Accommodation Bills, Suretyship' and 457 (37.1%) to 'Reckless Speculations
+    / excessive Trading' (combined 48.9%). Bill-exposed manufacturers surged +96% and merchants +45% vs +18% for
+    retail shopkeepers.
+- year: 1866
+  breakdown: crisis_1866_overend_gurney__overend_liabilities_gbp_m
+  value: 11.0
+  value_normalised: 11.0
+  type: observed
+  confidence: high
+  source: W.T.C. King, History of the London Discount Market (1936), pp. 242-255; J.D. Turner, Banking in Crisis
+    (CUP, 2014), pp. 81-86; A. Andreades (1909), p. 354; R.A. Batchelor (1986)
+  low: 10.5
+  high: 18.7
+  band_basis: range_of_estimates
+  notes: 'Overend, Gurney & Co. Ltd suspended payments on 10 May 1866 (triggering Black Friday, 11 May): net direct
+    creditor liabilities ~£11.0m (gross liabilities incl. re-discounted bills & endorsements £18.7m); bad/doubtful
+    debt write-offs ~£4.2m.'
+- year: 1866
+  breakdown: crisis_1866_overend_gurney__major_bank_and_finance_failures
+  value: 12
+  value_normalised: 12
+  type: observed
+  confidence: high
+  source: W.T.C. King (1936), pp. 245-256; J.D. Turner (2014), Table 4.1, pp. 82-85; M. Flandreau & S. Ugolini (2013);
+    The Bankers' Magazine (1866)
+  low: 10
+  high: 15
+  band_basis: range_of_estimates
+  notes: 'Major 1866 contagion casualties: Overend, Gurney & Co. (10 May, £11m), English Joint Stock Bank (11 May),
+    Peto & Betts railway contractors (11 May, £4m), Imperial Mercantile Credit Assoc. (11 May), Consolidated Discount
+    Co., Bank of London (22 May), Consolidated Bank (28 May, reopened Jun), Agra & Masterman''s Bank (6 Jun, £15m
+    deposits/acceptances), European Bank, Commercial Bank Corp. of India & the East, New Zealand Banking Corp.,
+    Barned''s Banking Co. Liverpool (precursor 18 Apr, £3.5m), Hallett Ommanney & Co., and Puget Bainbridge & Co.'
+- year: 1866
+  breakdown: crisis_1866_overend_gurney__total_failed_bank_liabilities_gbp_m
+  value: 36.0
+  value_normalised: 36.0
+  type: estimate
+  confidence: medium
+  source: J.D. Turner, Banking in Crisis (CUP, 2014), pp. 82-86; W.T.C. King (1936), p. 253; Bank of England Quarterly
+    Bulletin (2016 Q2)
+  low: 30.0
+  high: 50.0
+  band_basis: range_of_estimates
+  notes: Combined liabilities of failed UK banks, discount houses, and finance companies in the 1866 panic (~£36m
+    banking/discount liabilities; ~£50m+ including railway contractors and finance companies). BoE discounts & advances
+    surged from £11.53m (9 May) to £24.07m (30 May) while Bank Rate stayed at 10% for 96 days.
+- year: 1867
+  breakdown: crisis_1866_overend_gurney__real_gdp_slowdown_pct_change
+  value: 0.57
+  value_normalised: 0.57
+  type: estimate
+  confidence: medium
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A8 (UK Real GDP(A)
+    growth: 1865 +4.81% -> 1866 +1.15% -> 1867 +0.57% -> 1868 +3.93%)'
+  low: 0.0
+  high: 1.2
+  band_basis: range_of_estimates
+  notes: Two-year growth recession (1866-1867) without outright annual GDP contraction; strong recovery resumed
+    in 1868 (+3.93%, ~24 months). Hayek unweighted share index fell -27.9% (Nov 1865-Sep 1868) and Sauerbeck wholesale
+    prices fell -8.0%.

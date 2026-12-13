@@ -1,0 +1,145 @@
+id: uk_infrastructure_subscribers_composition_1770_1860
+title: Social and Geographic Composition of British Canal and Railway Subscribers (% of Subscribed Capital), 1760-1847
+unit_source: percent
+unit_normalised: percent
+geography: Great Britain
+breakdown:
+- canals_1760_1800__commercial_industrial_share_pct
+- canals_1760_1800__landed_gentry_share_pct
+- canals_1760_1800__local_subscribers_share_pct
+- canals_1760_1800__professionals_women_rentiers_share_pct
+- railways_1825_1837__commercial_industrial_share_pct
+- railways_1825_1837__landed_gentry_share_pct
+- railways_1825_1837__local_and_lancashire_share_pct
+- railways_1844_1847_mania__commercial_industrial_share_pct
+- railways_1844_1847_mania__landed_gentry_gentlemen_share_pct
+- railways_1844_1847_mania__local_subscribers_share_pct
+notes: T14 item 4. Synthesises subscriber shares (landed gentry vs commercial/industrial vs local) across 18th-century
+  canals (Ward 1974), early trunk railways 1825-37 (Reed 1975; Broadbridge 1955), and the 1844-47 Railway Mania (Broadbridge
+  1970; Campbell & Turner 2012). Shows the transition from ~75% local mercantile/gentry canal subscriptions to national
+  stock-exchange financing (~48% local) by 1845.
+observations:
+- year: 1793
+  breakdown: canals_1760_1800__landed_gentry_share_pct
+  value: 22.0
+  value_normalised: 22.0
+  type: estimate
+  confidence: medium
+  source: J.R. Ward, The Finance of Canal Building in Eighteenth-Century England (OUP, 1974), Ch. 3-4, pp. 60-98
+  low: 15.0
+  high: 30.0
+  band_basis: range_of_estimates
+  notes: Peers, landowners & country gentry contributed ~20-25% of 18th-century English canal capital (higher on rural
+    agricultural canals like Kennet & Avon or Thames & Severn; lower on urban coal canals).
+- year: 1793
+  breakdown: canals_1760_1800__commercial_industrial_share_pct
+  value: 50.0
+  value_normalised: 50.0
+  type: estimate
+  confidence: medium
+  source: J.R. Ward (1974), Ch. 3-4, pp. 60-98
+  low: 42.0
+  high: 58.0
+  band_basis: range_of_estimates
+  notes: Merchants, manufacturers, colliery owners & local tradesmen supplied roughly half (~45-55%) of 18th-century
+    canal capital (seeking lower coal & freight costs as much as direct dividends).
+- year: 1793
+  breakdown: canals_1760_1800__professionals_women_rentiers_share_pct
+  value: 28.0
+  value_normalised: 28.0
+  type: estimate
+  confidence: medium
+  source: J.R. Ward (1974), Ch. 3-4, pp. 60-98
+  low: 20.0
+  high: 35.0
+  band_basis: range_of_estimates
+  notes: Clergy, lawyers, doctors, bankers, widows/spinsters & miscellaneous urban savers supplied ~25-30% of canal
+    capital (rising during 1791-94 Canal Mania).
+- year: 1793
+  breakdown: canals_1760_1800__local_subscribers_share_pct
+  value: 75.0
+  value_normalised: 75.0
+  type: estimate
+  confidence: medium
+  source: J.R. Ward (1974), Ch. 3-4, pp. 65-80
+  low: 65.0
+  high: 85.0
+  band_basis: range_of_estimates
+  notes: 'Overwhelmingly local finance: ~70-80% of canal shares were initially subscribed within ~20 miles of the
+    canal line (London contributed <15% outside southern canals like Grand Junction).'
+- year: 1836
+  breakdown: railways_1825_1837__landed_gentry_share_pct
+  value: 15.0
+  value_normalised: 15.0
+  type: estimate
+  confidence: medium
+  source: M.C. Reed, Investment in Railways in Britain, 1820-1844 (OUP, 1975), Ch. 3-5; S.A. Broadbridge, Studies
+    in Railway Expansion (1970), Ch. 4
+  low: 10.0
+  high: 22.0
+  band_basis: range_of_estimates
+  notes: Landed gentry & aristocracy initially supplied only ~10-20% of early railway equity (higher on rural/southern
+    lines; many took land-compensation cash before subscribing in the 1840s).
+- year: 1836
+  breakdown: railways_1825_1837__commercial_industrial_share_pct
+  value: 58.0
+  value_normalised: 58.0
+  type: estimate
+  confidence: medium
+  source: 'M.C. Reed (1975), Ch. 3-5; S.A. Broadbridge, ''The Early Capital Market: The Lancashire and Yorkshire Railway'',
+    EcHR 8(2) (1955), pp. 200-212'
+  low: 48.0
+  high: 68.0
+  band_basis: range_of_estimates
+  notes: Merchants, cotton/wool manufacturers, tradesmen & Lancashire mercantile houses dominated early railway promotion
+    (~50-65% of capital; Liverpool merchants alone financed >40% of early northern trunks).
+- year: 1836
+  breakdown: railways_1825_1837__local_and_lancashire_share_pct
+  value: 65.0
+  value_normalised: 65.0
+  type: estimate
+  confidence: medium
+  source: M.C. Reed (1975), Ch. 4; S.A. Broadbridge (1955), EcHR 8(2), pp. 200-212
+  low: 50.0
+  high: 80.0
+  band_basis: range_of_estimates
+  notes: Regional concentration remained strong (~60-75% local/Lancashire on northern trunks like L&M, Grand Junction,
+    Manchester & Leeds; London provided ~35-50% on southern trunks like L&B and GWR).
+- year: 1845
+  breakdown: railways_1844_1847_mania__landed_gentry_gentlemen_share_pct
+  value: 24.0
+  value_normalised: 24.0
+  type: estimate
+  confidence: medium
+  source: S.A. Broadbridge (1970), Ch. 4; G. Campbell & J.D. Turner, 'Dispelling the myth of the naive investor during
+    the British Railway Mania, 1845-1846', Business History Review 86(1) (2012), pp. 3-41 (1845 Parliamentary Subscription
+    Contracts)
+  low: 18.0
+  high: 30.0
+  band_basis: range_of_estimates
+  notes: Peers, landed gentry & 'gentlemen'/rentiers rose to ~20-28% of 1845 mania subscription value (broadening
+    beyond northern trade into national rentier portfolios).
+- year: 1845
+  breakdown: railways_1844_1847_mania__commercial_industrial_share_pct
+  value: 42.0
+  value_normalised: 42.0
+  type: estimate
+  confidence: medium
+  source: S.A. Broadbridge (1970), Ch. 4; G. Campbell & J.D. Turner (2012), BHR 86(1), pp. 18-32
+  low: 35.0
+  high: 50.0
+  band_basis: range_of_estimates
+  notes: Merchants, manufacturers & tradesmen still formed the largest single bloc (~38-46% of capital), supplemented
+    by ~12-16% bankers/stockbrokers and ~15-20% professionals/clergy/widows.
+- year: 1845
+  breakdown: railways_1844_1847_mania__local_subscribers_share_pct
+  value: 48.0
+  value_normalised: 48.0
+  type: estimate
+  confidence: medium
+  source: S.A. Broadbridge (1970), Ch. 4; M.C. Reed (1975); G. Campbell & J.D. Turner (2012), BHR 86(1)
+  low: 38.0
+  high: 58.0
+  band_basis: range_of_estimates
+  notes: Local-corridor share declined from ~75% (canals) to ~45-55% during the 1845-46 Mania as London and provincial
+    stock exchanges (Liverpool, Manchester, Leeds, Edinburgh) nationalised railway equity.

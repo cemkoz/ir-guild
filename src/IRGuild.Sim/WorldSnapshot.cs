@@ -142,10 +142,11 @@ public sealed record CitySnapshot(string Id, string Name, long Population, IRead
 /// moves part of the way there each month. Pull = Wage × Provisions × Amenity (per mille each, 1000 = neutral).
 /// Edition = the era edition of the town plan reached (0 = the 1770 plan; else 1815, 1835, 1848, 1871 or 1895); it never goes back.
 /// Fund = improvement fund not yet spent; Amenity = civic works stock; AmenityFull = the stock at which the amenity term is full.
+/// Census = the historical path this month; the target is held between MinTarget and MaxTarget (a band around it).
 /// </summary>
 public sealed record TownGrowthSnapshot(long Target, long BasePeople, long WorksPeople, long PullPermille, long WagePermille,
     long ProvisionsPermille, long AmenityPermille, long Fund, long Amenity, long AmenityFull, int Edition, long NextEditionAt,
-    long Peak, IReadOnlyList<GrowthPlotSnapshot> UpcomingPlots, IReadOnlyList<TownGiftSnapshot> Gifts)
+    long Peak, IReadOnlyList<GrowthPlotSnapshot> UpcomingPlots, IReadOnlyList<TownGiftSnapshot> Gifts, long Census = 0, long MinTarget = 0, long MaxTarget = 0)
 {
     internal static TownGrowthSnapshot? Of(GameData data, WorldState s, int c)
     {
@@ -165,9 +166,11 @@ public sealed record TownGrowthSnapshot(long Target, long BasePeople, long Works
         for (int f = 0; f < s.Firms.Count; f++)
             if (TownSystem.GivenBy(s, c, f) is long g && g > 0) gifts.Add(new TownGiftSnapshot(s.Firms[f].Id, g));
         Fixed pull = ts.WagePull[c] * ts.ProvisionsPull[c] * ts.AmenityPull[c];
+        var (lo, hi) = t.Band(c, s.Year(data), s.Month);
         return new TownGrowthSnapshot(ts.Target[c], ts.BasePeople[c], ts.WorksPeople[c], pull.MulRound(1000), ts.WagePull[c].MulRound(1000),
             ts.ProvisionsPull[c].MulRound(1000), ts.AmenityPull[c].MulRound(1000), ts.Fund[c], ts.Amenity[c],
-            t.AmenityFarthingsPerHead * s.Population[c], ed, next, ts.Peak[c], plots, gifts);
+            t.AmenityFarthingsPerHead * s.Population[c], ed, next, ts.Peak[c], plots, gifts, ts.Census[c],
+            lo, hi);
     }
 }
 

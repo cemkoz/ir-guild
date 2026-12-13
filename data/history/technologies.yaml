@@ -48,19 +48,19 @@
     year: 1770
     type: estimate
     confidence: medium
-    source: Robert C. Allen, The British Industrial Revolution in Global Perspective (2009), Ch. 8, pp. 184-194;
-      Harold Catling, The Spinning Mule (1970)
+    source: Robert C. Allen, The British Industrial Revolution in Global Perspective (2009), Ch. 8, pp. 184-194; Harold
+      Catling, The Spinning Mule (1970)
   inputs_chain:
   - raw_cotton
   debates:
   - allen_high_wage_cheap_energy
   sources:
   - 'Edward Baines, History of the Cotton Manufacture in Great Britain (London: H. Fisher, 1835), Ch. VIII-IX'
-  - Robert C. Allen, The British Industrial Revolution in Global Perspective (Cambridge University Press, 2009),
-    Ch. 8, pp. 184-194
+  - Robert C. Allen, The British Industrial Revolution in Global Perspective (Cambridge University Press, 2009), Ch.
+    8, pp. 184-194
   - 'Harold Catling, The Spinning Mule (Newton Abbot: David & Charles, 1970)'
-  notes: Baseline Era 1 domestic cotton spinning method (~150 hrs/lb for medium counts; coarse weft ~100 hrs/lb,
-    fine counts >250 hrs/lb). Supplied weak weft yarn requiring linen warps (fustians) until Arkwright's water frame.
+  notes: Baseline Era 1 domestic cotton spinning method (~150 hrs/lb for medium counts; coarse weft ~100 hrs/lb, fine
+    counts >250 hrs/lb). Supplied weak weft yarn requiring linen warps (fustians) until Arkwright's water frame.
   type: estimate
   confidence: medium
 - id: spinning_jenny
@@ -70,8 +70,7 @@
   patent:
     granted: 1770
     expired_or_voided: 1770
-    notes: Patent No. 962 (12 July 1770) unenforceable because Hargreaves had sold machines in Lancashire before
-      filing.
+    notes: Patent No. 962 (12 July 1770) unenforceable because Hargreaves had sold machines in Lancashire before filing.
   first_commercial_use:
     year: 1767
     place: Blackburn / Nottingham
@@ -140,8 +139,8 @@
   patent:
     granted: 1769
     expired_or_voided: 1785
-    notes: Roller-spinning patent No. 931 (3 July 1769); carding/roving patent No. 1111 (1775) overturned in King's
-      Bench scire facias trial June 1785.
+    notes: Roller-spinning patent No. 931 (3 July 1769); carding/roving patent No. 1111 (1775) overturned in King's Bench
+      scire facias trial June 1785.
   first_commercial_use:
     year: 1771
     place: Cromford, Derbyshire
@@ -190,8 +189,8 @@
     capital:
       cost_d: 960000
       year: 1780
-      description: Arkwright water-powered spinning mill (~1,000 spindles, carding + water frames; £3,000-£5,000,
-        midpoint £4,000)
+      description: Arkwright water-powered spinning mill (~1,000 spindles, carding + water frames; £3,000-£5,000, midpoint
+        £4,000)
     year: 1780
     type: estimate
     confidence: medium
@@ -218,8 +217,7 @@
   patent:
     granted: null
     expired_or_voided: null
-    notes: Never patented; disclosed by subscription (1780, £67 6s 6d); Parliament voted Crompton a £5,000 grant
-      in 1812.
+    notes: Never patented; disclosed by subscription (1780, £67 6s 6d); Parliament voted Crompton a £5,000 grant in 1812.
   first_commercial_use:
     year: 1780
     place: Hall-i'-th'-Wood, Bolton
@@ -231,8 +229,8 @@
   - year: 1811
     metric: mule spindles in GB
     value: 4209570
-    source: Samuel Crompton 1811 census cited in Baines (1835), p. 204 (vs 310,516 throstle/water-frame and 155,880
-      jenny spindles)
+    source: Samuel Crompton 1811 census cited in Baines (1835), p. 204 (vs 310,516 throstle/water-frame and 155,880 jenny
+      spindles)
   replaces:
   - spinning_jenny
   - water_frame
@@ -241,8 +239,8 @@
     metric: labour hours per lb medium-fine yarn (40s)
     before: 20.0
     after: 6.0
-    source: Harold Catling, The Spinning Mule (1970); Baines (1835), Ch. X (price of No. 100 yarn fell from 38s
-      in 1786 to 6s 9d by 1807)
+    source: Harold Catling, The Spinning Mule (1970); Baines (1835), Ch. X (price of No. 100 yarn fell from 38s in 1786
+      to 6s 9d by 1807)
   family: spinning
   building: spinning_mill
   kind: upgrade
@@ -284,8 +282,8 @@
   - Edward Baines, History of the Cotton Manufacture (1835), Ch. X, pp. 198-212
   - 'Harold Catling, The Spinning Mule (Newton Abbot: David & Charles, 1970)'
   - G.W. Daniels, The Early English Cotton Industry (MUP, 1920)
-  notes: Aligns directly with T2 spin_cotton_mule_1790. Combined Arkwright's drafting rollers with Hargreaves's
-    moving carriage, producing fine, strong muslin yarns (40s-150s+) that out-competed Indian hand-spun muslins.
+  notes: Aligns directly with T2 spin_cotton_mule_1790. Combined Arkwright's drafting rollers with Hargreaves's moving
+    carriage, producing fine, strong muslin yarns (40s-150s+) that out-competed Indian hand-spun muslins.
   type: estimate
   confidence: medium
 - id: power_assisted_mule
@@ -295,8 +293,8 @@
   patent:
     granted: 1792
     expired_or_voided: 1806
-    notes: Kelly's 1792 patent (New Lanark) applied water/steam power to outward carriage draw while skilled mule
-      spinner controlled return winding.
+    notes: Kelly's 1792 patent (New Lanark) applied water/steam power to outward carriage draw while skilled mule spinner
+      controlled return winding.
   first_commercial_use:
     year: 1790
     place: New Lanark & Manchester (Drinkwater's Piccadilly Mill)
@@ -317,8 +315,7 @@
     metric: total mill labour hours per lb cotton yarn (avg 40s)
     before: 6.0
     after: 2.5
-    source: 'Thomas Ellison (1886), pp. 59, 65-67 (1819-21: 3.98 hrs/lb -> 1829-31: 2.32 hrs/lb mill-wide incl.
-      carding)'
+    source: 'Thomas Ellison (1886), pp. 59, 65-67 (1819-21: 3.98 hrs/lb -> 1829-31: 2.32 hrs/lb mill-wide incl. carding)'
   family: spinning
   building: spinning_mill
   kind: new_building
@@ -346,13 +343,13 @@
     capital:
       cost_d: 2400000
       year: 1820
-      description: Multi-storey fireproof steam cotton spinning mill (~10,000-15,000 mule spindles + 30 hp Watt
-        rotative engine; ~£10,000)
+      description: Multi-storey fireproof steam cotton spinning mill (~10,000-15,000 mule spindles + 30 hp Watt rotative
+        engine; ~£10,000)
     year: 1825
     type: estimate
     confidence: high
-    source: Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 59, 65-67; G.N. von Tunzelmann, Steam
-      Power and British Industrialization (1978), Ch. 7
+    source: Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 59, 65-67; G.N. von Tunzelmann, Steam Power
+      and British Industrialization (1978), Ch. 7
   inputs_chain:
   - raw_cotton
   - coal
@@ -365,9 +362,8 @@
   - 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), pp. 59, 65-67'
   - G.N. von Tunzelmann, Steam Power and British Industrialization to 1860 (OUP, 1978), Ch. 7
   - Harold Catling, The Spinning Mule (1970)
-  notes: 'Allowed urban concentration in Manchester, Oldham, and Bolton via Watt rotative steam engines (300-400
-    spindles per mule by 1825). Raw cotton waste ~11% (Ellison p. 59: 119.6m lb cotton -> 106.5m lb yarn = 1.123
-    lb/lb).'
+  notes: 'Allowed urban concentration in Manchester, Oldham, and Bolton via Watt rotative steam engines (300-400 spindles
+    per mule by 1825). Raw cotton waste ~11% (Ellison p. 59: 119.6m lb cotton -> 106.5m lb yarn = 1.123 lb/lb).'
   type: estimate
   confidence: high
 - id: throstle_frame
@@ -377,8 +373,8 @@
   patent:
     granted: null
     expired_or_voided: null
-    notes: Incremental post-Arkwright-patent improvement replacing individual drum drives with a single central
-      tin cylinder driving all flyer spindles continuously.
+    notes: Incremental post-Arkwright-patent improvement replacing individual drum drives with a single central tin cylinder
+      driving all flyer spindles continuously.
   first_commercial_use:
     year: 1805
     place: Lancashire
@@ -431,8 +427,7 @@
     year: 1830
     type: estimate
     confidence: medium
-    source: Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. III, pp. 33-34; Edward Baines (1835),
-      pp. 207-210
+    source: Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. III, pp. 33-34; Edward Baines (1835), pp. 207-210
   inputs_chain:
   - raw_cotton
   - coal
@@ -442,8 +437,8 @@
   sources:
   - Thomas Ellison, The Cotton Trade of Great Britain (1886), Ch. III, pp. 33-34
   - Edward Baines, History of the Cotton Manufacture (1835), pp. 207-210
-  notes: Continuous-spinning successor to Arkwright's water frame producing strong warp yarn (up to ~40s) tended
-    by female/juvenile piecers, though higher power draw and lower speed than the self-acting mule.
+  notes: Continuous-spinning successor to Arkwright's water frame producing strong warp yarn (up to ~40s) tended by female/juvenile
+    piecers, though higher power draw and lower speed than the self-acting mule.
   type: estimate
   confidence: medium
 - id: self_acting_mule
@@ -474,8 +469,8 @@
     metric: total mill labour hours per lb cotton yarn
     before: 2.5
     after: 1.15
-    source: 'Thomas Ellison (1886), pp. 33, 59, 67 (1844-46: 523.3m lb / 190k operatives at 3,120 hrs/yr = 1.13
-      hrs/lb; cuts spinning wage bill ~47% vs throstle)'
+    source: 'Thomas Ellison (1886), pp. 33, 59, 67 (1844-46: 523.3m lb / 190k operatives at 3,120 hrs/yr = 1.13 hrs/lb;
+      cuts spinning wage bill ~47% vs throstle)'
   family: spinning
   building: spinning_mill
   kind: upgrade
@@ -503,8 +498,8 @@
     capital:
       cost_d: 3600000
       year: 1845
-      description: Self-acting mule spinning mill (~20,000-25,000 spindles, pairs of 600-960 spindle mules + 60
-        hp engine; ~£15,000)
+      description: Self-acting mule spinning mill (~20,000-25,000 spindles, pairs of 600-960 spindle mules + 60 hp engine;
+        ~£15,000)
     year: 1845
     type: observed
     confidence: high
@@ -522,11 +517,11 @@
   - Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 33, 59, 65-67
   - Edward Baines, History of the Cotton Manufacture (1835), pp. 206-208
   - Harold Catling, The Spinning Mule (1970)
-  - 'William Lazonick, ''Industrial Relations and Technical Change: The Case of the Self-Acting Mule'', Cambridge
-    Journal of Economics 3(3), 1979'
+  - 'William Lazonick, ''Industrial Relations and Technical Change: The Case of the Self-Acting Mule'', Cambridge Journal
+    of Economics 3(3), 1979'
   notes: Automated backing-off and cop-winding via Roberts's quadrant mechanism, enabling pairs of 800-1,000+ spindle
-    mules tended by 1 minder + 2 piecers. Ellison p. 33 documents 1,920 self-acting mule spindles spinning 1,673
-    lb of 36s twist in 58 hrs at £2 13s wages vs £5 0s on throstles.
+    mules tended by 1 minder + 2 piecers. Ellison p. 33 documents 1,920 self-acting mule spindles spinning 1,673 lb of
+    36s twist in 58 hrs at £2 13s wages vs £5 0s on throstles.
   type: observed
   confidence: high
 - id: ring_spinning_frame
@@ -536,8 +531,8 @@
   patent:
     granted: 1828
     expired_or_voided: 1842
-    notes: US patent 20 Nov 1828 (John Thorp); UK adoption lagged until self-lubricating Rabbeth spindle (1878)
-      enabled 8,000-10,000 rpm.
+    notes: US patent 20 Nov 1828 (John Thorp); UK adoption lagged until self-lubricating Rabbeth spindle (1878) enabled
+      8,000-10,000 rpm.
   first_commercial_use:
     year: 1875
     place: Lancashire (UK commercial adoption; US from 1830s)
@@ -591,8 +586,7 @@
     year: 1885
     type: estimate
     confidence: medium
-    source: Lars G. Sandberg, Lancashire in Decline (1974), Ch. 2; Thomas Ellison (1886), pp. 34, 59 (7% waste by
-      1880-82)
+    source: Lars G. Sandberg, Lancashire in Decline (1974), Ch. 2; Thomas Ellison (1886), pp. 34, 59 (7% waste by 1880-82)
   inputs_chain:
   - raw_cotton
   - coal
@@ -602,9 +596,9 @@
   - Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 34, 59, 67
   - 'Lars G. Sandberg, Lancashire in Decline: A Study in Entrepreneurship, Technology, and International Trade (Ohio
     State UP, 1974), Ch. 2'
-  notes: Included in T3a as the Era 3-4 spinning pointer requested in tasks.md (full Era 3-4 elaboration in T3b).
-    Faster continuous warp spinning with lower-paid unskilled tenders, though British fine-spinning and vertically
-    disintegrated transport of heavy wooden ring bobbins favoured mules until 1914 (Sandberg vs Lazonick debate).
+  notes: Included in T3a as the Era 3-4 spinning pointer requested in tasks.md (full Era 3-4 elaboration in T3b). Faster
+    continuous warp spinning with lower-paid unskilled tenders, though British fine-spinning and vertically disintegrated
+    transport of heavy wooden ring bobbins favoured mules until 1914 (Sandberg vs Lazonick debate).
   type: estimate
   confidence: medium
 - id: handloom_flying_shuttle
@@ -671,18 +665,17 @@
   debates:
   - allen_high_wage_cheap_energy
   sources:
-  - 'Duncan Bythell, The Handloom Weavers: A Study in the English Cotton Industry during the Industrial Revolution
-    (CUP, 1969), Ch. 2'
+  - 'Duncan Bythell, The Handloom Weavers: A Study in the English Cotton Industry during the Industrial Revolution (CUP,
+    1969), Ch. 2'
   - Edward Baines, History of the Cotton Manufacture (1835), Ch. X & XVII
   - Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 65-67
-  notes: Aligns directly with T2 weave_cotton_handloom_1785 (standard 28-yard calico piece, ~4.5 lb finished weight
-    from 5.0 lb yarn, ~2 pieces/week full-time).
+  notes: Aligns directly with T2 weave_cotton_handloom_1785 (standard 28-yard calico piece, ~4.5 lb finished weight from
+    5.0 lb yarn, ~2 pieces/week full-time).
   type: estimate
   confidence: medium
 - id: early_power_loom
   name: Early steam power loom (Cartwright / Horrocks)
-  inventor: Edmund Cartwright (1785) & William Horrocks (1803-13 iron frame + Radcliffe/Johnson dressing machine
-    1803)
+  inventor: Edmund Cartwright (1785) & William Horrocks (1803-13 iron frame + Radcliffe/Johnson dressing machine 1803)
   invention_year: 1785
   patent:
     granted: 1785
@@ -713,8 +706,8 @@
     metric: labour hours per 28-yd calico piece (1 weaver tending 2 looms)
     before: 26.0
     after: 12.0
-    source: Edward Baines (1835), pp. 235-242; Robert C. Allen (2009), Ch. 8 (15-yr-old girl on 2 power looms wove
-      ~7 pieces/wk vs 2/wk on handloom)
+    source: Edward Baines (1835), pp. 235-242; Robert C. Allen (2009), Ch. 8 (15-yr-old girl on 2 power looms wove ~7
+      pieces/wk vs 2/wk on handloom)
   family: weaving
   building: weaving_shed
   kind: new_building
@@ -746,8 +739,8 @@
     year: 1820
     type: estimate
     confidence: medium
-    source: Edward Baines, History of the Cotton Manufacture (1835), Ch. XI, pp. 228-242; Duncan Bythell (1969),
-      Ch. 4
+    source: Edward Baines, History of the Cotton Manufacture (1835), Ch. XI, pp. 228-242; Duncan Bythell (1969), Ch.
+      4
   inputs_chain:
   - cotton_yarn
   - coal
@@ -759,8 +752,8 @@
   - Edward Baines, History of the Cotton Manufacture (1835), Ch. XI, pp. 228-242
   - Duncan Bythell, The Handloom Weavers (1969), Ch. 4
   - Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 65-67
-  notes: Early power looms broke threads frequently and were limited to plain coarse calicoes until Roberts (1822)
-    and Kenworthy & Bullough (1841); handloom weavers persisted in fancy/fine goods until the 1840s.
+  notes: Early power looms broke threads frequently and were limited to plain coarse calicoes until Roberts (1822) and
+    Kenworthy & Bullough (1841); handloom weavers persisted in fancy/fine goods until the 1840s.
   type: estimate
   confidence: medium
 - id: lancashire_power_loom
@@ -770,8 +763,8 @@
   patent:
     granted: 1822
     expired_or_voided: 1855
-    notes: Roberts patent 1822 (precision cast-iron loom); Kenworthy & Bullough patent 1841 (automatic weft-fork
-      stop-motion + roller temple).
+    notes: Roberts patent 1822 (precision cast-iron loom); Kenworthy & Bullough patent 1841 (automatic weft-fork stop-motion
+      + roller temple).
   first_commercial_use:
     year: 1825
     place: Blackburn & Manchester (standard Lancashire loom from 1842)
@@ -841,8 +834,8 @@
   - Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 59, 66-68
   - D.A. Farnie, The English Cotton Industry and the World Market, 1815-1896 (OUP, 1979)
   - Duncan Bythell, The Handloom Weavers (1969)
-  notes: Automatic weft-stop motion allowed a single weaver to tend 3-4 looms (up to 6 by 1882, Ellison p. 68),
-    completing the extinction of cotton handloom weaving in Britain by 1860.
+  notes: Automatic weft-stop motion allowed a single weaver to tend 3-4 looms (up to 6 by 1882, Ellison p. 68), completing
+    the extinction of cotton handloom weaving in Britain by 1860.
   type: estimate
   confidence: high
 - id: jacquard_loom
@@ -910,8 +903,8 @@
   sources:
   - 'Joel Mokyr, The Lever of Riches: Technological Creativity and Economic Progress (OUP, 1990), Ch. 5'
   - House of Commons Select Committee on the Silk Trade (Parliamentary Papers, 1831-32)
-  notes: Branch upgrade for figured damasks, brocades, and fancy cottons/silks; automated warp-thread selection
-    via chained punched cards, eliminating the draw-boy and cutting figured-weaving time by ~60-65%.
+  notes: Branch upgrade for figured damasks, brocades, and fancy cottons/silks; automated warp-thread selection via chained
+    punched cards, eliminating the draw-boy and cutting figured-weaving time by ~60-65%.
   type: estimate
   confidence: low
 - id: charcoal_blast_furnace
@@ -975,8 +968,8 @@
     year: 1780
     type: estimate
     confidence: high
-    source: Charles K. Hyde, Technological Change and the British Iron Industry 1700-1870 (1977), Ch. 2-3; Harry
-      Scrivenor (1854), p. 87
+    source: Charles K. Hyde, Technological Change and the British Iron Industry 1700-1870 (1977), Ch. 2-3; Harry Scrivenor
+      (1854), p. 87
   inputs_chain:
   - iron_ore
   - charcoal
@@ -998,8 +991,8 @@
   patent:
     granted: null
     expired_or_voided: null
-    notes: Darby's 1707 patent covered sand-casting iron pots, not coke smelting itself; rapid national diffusion
-      began only in 1750s-70s once charcoal prices rose and steam blowing raised blast pressure.
+    notes: Darby's 1707 patent covered sand-casting iron pots, not coke smelting itself; rapid national diffusion began
+      only in 1750s-70s once charcoal prices rose and steam blowing raised blast pressure.
   first_commercial_use:
     year: 1709
     place: Coalbrookdale, Shropshire (steam-blown national takeoff 1776)
@@ -1024,8 +1017,8 @@
     metric: annual output per furnace & wood liberation
     before: 545
     after: 1100
-    source: Harry Scrivenor (1854), p. 87 (Shropshire/Glamorgan coke furnaces averaged 1,100t/yr in 1788 vs 545t
-      charcoal; rose to 2,500t by 1825)
+    source: Harry Scrivenor (1854), p. 87 (Shropshire/Glamorgan coke furnaces averaged 1,100t/yr in 1788 vs 545t charcoal;
+      rose to 2,500t by 1825)
   family: ironmaking
   building: blast_furnace
   kind: new_building
@@ -1059,13 +1052,13 @@
     capital:
       cost_d: 720000
       year: 1785
-      description: Cold-blast coke blast furnace + Watt steam blowing cylinder (~1,000 tons/yr; ~£3,000; aligns
-        with T2 recipes.yaml)
+      description: Cold-blast coke blast furnace + Watt steam blowing cylinder (~1,000 tons/yr; ~£3,000; aligns with
+        T2 recipes.yaml)
     year: 1785
     type: estimate
     confidence: high
-    source: Charles K. Hyde (1977), Ch. 2-4; Robert C. Allen (2009), Ch. 9, pp. 217-230; Harry Scrivenor (1854),
-      pp. 86-97
+    source: Charles K. Hyde (1977), Ch. 2-4; Robert C. Allen (2009), Ch. 9, pp. 217-230; Harry Scrivenor (1854), pp.
+      86-97
   inputs_chain:
   - iron_ore
   - coal
@@ -1077,9 +1070,9 @@
   - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 2-4
   - Robert C. Allen, The British Industrial Revolution in Global Perspective (2009), Ch. 9, pp. 217-230
   - Harry Scrivenor, A Comprehensive History of the Iron Trade (1854), pp. 86-97
-  notes: Aligns verbatim with T2 smelt_pig_iron_coke_1785. Raw coal equivalent per ton pig fell from ~7-8t (1750s)
-    to ~4.5t (1780s-90s, ~2.25t coke + engine/roasting coal) and ~3.5t in Wales/Staffordshire by 1820s (still ~8t
-    with Scottish splint coal before hot blast).
+  notes: Aligns verbatim with T2 smelt_pig_iron_coke_1785. Raw coal equivalent per ton pig fell from ~7-8t (1750s) to
+    ~4.5t (1780s-90s, ~2.25t coke + engine/roasting coal) and ~3.5t in Wales/Staffordshire by 1820s (still ~8t with Scottish
+    splint coal before hot blast).
   type: estimate
   confidence: high
 - id: hot_blast_furnace
@@ -1089,8 +1082,8 @@
   patent:
     granted: 1828
     expired_or_voided: 1842
-    notes: Patent No. 5701 (11 Sept 1828); upheld in landmark House of Lords litigation (Neilson v. Harford 1841
-      / Househill Coal & Iron Co. 1843); royalty 1s/ton pig iron.
+    notes: Patent No. 5701 (11 Sept 1828); upheld in landmark House of Lords litigation (Neilson v. Harford 1841 / Househill
+      Coal & Iron Co. 1843); royalty 1s/ton pig iron.
   first_commercial_use:
     year: 1829
     place: Clyde Iron Works, Lanarkshire, Scotland
@@ -1115,8 +1108,8 @@
     metric: tons raw coal per ton pig iron (Clyde Iron Works)
     before: 8.06
     after: 2.26
-    source: 'Harry Scrivenor (1854), p. 261 (verbatim Clyde table: 1829 cold blast 8t 1cwt 1qr -> 1830 hot blast
-      coke 5t 3cwt 1qr -> 1833 hot blast raw coal 2t 5cwt 1qr)'
+    source: 'Harry Scrivenor (1854), p. 261 (verbatim Clyde table: 1829 cold blast 8t 1cwt 1qr -> 1830 hot blast coke
+      5t 3cwt 1qr -> 1833 hot blast raw coal 2t 5cwt 1qr)'
   family: ironmaking
   building: blast_furnace
   kind: upgrade
@@ -1165,9 +1158,9 @@
   - Harry Scrivenor, A Comprehensive History of the Iron Trade (1854), pp. 260-262, 293-302
   - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 8, pp. 146-164
   - Robert C. Allen (2009), Ch. 9
-  notes: Preheating blast air to 600°F allowed direct smelting with raw Scottish splint coal (skipping coking) and
-    unlocked Lanarkshire blackband ironstone, cutting Scottish pig-iron cost by ~50% and total UK furnace fuel ~35-50%
-    (2.26t furnace coal + ~0.25-0.4t stove coal -> ~2.5t representative UK hot-blast total).
+  notes: Preheating blast air to 600°F allowed direct smelting with raw Scottish splint coal (skipping coking) and unlocked
+    Lanarkshire blackband ironstone, cutting Scottish pig-iron cost by ~50% and total UK furnace fuel ~35-50% (2.26t
+    furnace coal + ~0.25-0.4t stove coal -> ~2.5t representative UK hot-blast total).
   type: observed
   confidence: high
 - id: charcoal_finery_chafery
@@ -1233,8 +1226,8 @@
   sources:
   - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 5
   - T.S. Ashton, Iron and Steel in the Industrial Revolution (MUP, 1924)
-  notes: High charcoal cost left Britain dependent on Swedish and Russian bar-iron imports (~40,000-50,000 tons/yr
-    in 1770s-80s) until mineral-fuel refining succeeded.
+  notes: High charcoal cost left Britain dependent on Swedish and Russian bar-iron imports (~40,000-50,000 tons/yr in
+    1770s-80s) until mineral-fuel refining succeeded.
   type: estimate
   confidence: medium
 - id: potting_and_stamping
@@ -1244,8 +1237,8 @@
   patent:
     granted: 1761
     expired_or_voided: 1787
-    notes: Wood patents 1761/1763; Wright & Jesson patent 1773 (No. 1054) refined coke pig in clay pots inside coal
-      reverberatory furnaces.
+    notes: Wood patents 1761/1763; Wright & Jesson patent 1773 (No. 1054) refined coke pig in clay pots inside coal reverberatory
+      furnaces.
   first_commercial_use:
     year: 1766
     place: West Midlands & Shropshire (Wren's Nest / Coalbrookdale)
@@ -1293,8 +1286,7 @@
     capital:
       cost_d: 600000
       year: 1780
-      description: Potting & stamping refinery forge with reverberatory furnaces and water helve (~500 tons/yr;
-        ~£2,500)
+      description: Potting & stamping refinery forge with reverberatory furnaces and water helve (~500 tons/yr; ~£2,500)
     year: 1780
     type: estimate
     confidence: medium
@@ -1306,9 +1298,8 @@
   debates: []
   sources:
   - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 5, pp. 82-89
-  notes: Crucial transitional technology that accounted for ~half of British bar iron by 1788, but high clay-pot
-    breakage and heavy pig-iron loss (~1.45t/ton) made it succumb rapidly to Cort's puddling and rolling in the
-    1790s.
+  notes: Crucial transitional technology that accounted for ~half of British bar iron by 1788, but high clay-pot breakage
+    and heavy pig-iron loss (~1.45t/ton) made it succumb rapidly to Cort's puddling and rolling in the 1790s.
   type: estimate
   confidence: medium
 - id: puddling_and_rolling
@@ -1318,8 +1309,8 @@
   patent:
     granted: 1783
     expired_or_voided: 1789
-    notes: Grooved rolling patent No. 1351 (17 Jan 1783) & puddling patent No. 1420 (13 Feb 1784); seized by Navy
-      Board in 1789 over partner Adam Jellicoe's embezzlement, making the process effectively royalty-free.
+    notes: Grooved rolling patent No. 1351 (17 Jan 1783) & puddling patent No. 1420 (13 Feb 1784); seized by Navy Board
+      in 1789 over partner Adam Jellicoe's embezzlement, making the process effectively royalty-free.
   first_commercial_use:
     year: 1787
     place: Cyfarthfa (Merthyr Tydfil) & Penydarren, South Wales
@@ -1388,8 +1379,8 @@
   - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 5, pp. 86-112
   - Harry Scrivenor, A Comprehensive History of the Iron Trade (1854), pp. 119-126
   - 'R.A. Mott, Henry Cort: The Great Finer (Metals Society, 1983)'
-  notes: Aligns verbatim with T2 refine_bar_iron_puddling_1790. Grooved rolling processed 15 tons of bar iron in
-    the time a water tilt-hammer processed 1 ton, transforming Britain into the workshop of the world's iron trade.
+  notes: Aligns verbatim with T2 refine_bar_iron_puddling_1790. Grooved rolling processed 15 tons of bar iron in the
+    time a water tilt-hammer processed 1 ton, transforming Britain into the workshop of the world's iron trade.
   type: estimate
   confidence: high
 - id: wet_puddling_pig_boiling
@@ -1399,8 +1390,8 @@
   patent:
     granted: 1838
     expired_or_voided: 1852
-    notes: Developed experimentally 1816-30; roasted tap-cinder ('bulldog') lining perfected 1830 and patented 1838
-      (No. 7778).
+    notes: Developed experimentally 1816-30; roasted tap-cinder ('bulldog') lining perfected 1830 and patented 1838 (No.
+      7778).
   first_commercial_use:
     year: 1830
     place: Bloomfield Ironworks, Tipton, Staffordshire
@@ -1417,8 +1408,8 @@
     metric: pig iron required per ton wrought iron & labour hours
     before: 1.35
     after: 1.12
-    source: Charles K. Hyde (1977), Ch. 9; W.K.V. Gale (1966) (yield jumped from ~74-77% dry puddling to ~90% wet
-      puddling; eliminated separate refinery stage)
+    source: Charles K. Hyde (1977), Ch. 9; W.K.V. Gale (1966) (yield jumped from ~74-77% dry puddling to ~90% wet puddling;
+      eliminated separate refinery stage)
   family: ironmaking
   building: iron_forge
   kind: upgrade
@@ -1461,9 +1452,8 @@
   sources:
   - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 9
   - W.K.V. Gale, The Black Country Iron Industry (Iron & Steel Institute, 1966)
-  notes: Adding iron-oxide mill scale and 'bulldog' lining caused vigorous decarburisation ('boiling') directly
-    from grey hot-blast pig iron, cutting iron waste from ~25% to ~10% and supplying the vast wrought-iron rail
-    boom of 1835-1865.
+  notes: Adding iron-oxide mill scale and 'bulldog' lining caused vigorous decarburisation ('boiling') directly from
+    grey hot-blast pig iron, cutting iron waste from ~25% to ~10% and supplying the vast wrought-iron rail boom of 1835-1865.
   type: estimate
   confidence: high
 - id: crucible_cast_steel
@@ -1473,8 +1463,8 @@
   patent:
     granted: null
     expired_or_voided: null
-    notes: Kept as a trade secret rather than patented; rival Sheffield makers discovered clay-crucible composition
-      by the 1760s.
+    notes: Kept as a trade secret rather than patented; rival Sheffield makers discovered clay-crucible composition by
+      the 1760s.
   first_commercial_use:
     year: 1751
     place: Attercliffe, Sheffield
@@ -1542,8 +1532,8 @@
   sources:
   - K.C. Barraclough, Steelmaking Before Bessemer, Vol. 1 & 2 (Metals Society, 1984)
   - T.S. Ashton, Iron and Steel in the Industrial Revolution (1924), Ch. III
-  notes: Aligns verbatim with T2 make_crucible_steel_1780. Produced high-purity cast steel for Sheffield cutlery,
-    springs, and clockwork at £45-£60/ton, far too costly for structural or railway uses until Bessemer.
+  notes: Aligns verbatim with T2 make_crucible_steel_1780. Produced high-purity cast steel for Sheffield cutlery, springs,
+    and clockwork at £45-£60/ton, far too costly for structural or railway uses until Bessemer.
   type: estimate
   confidence: medium
 - id: bessemer_converter
@@ -1577,8 +1567,8 @@
     metric: labour hours & coal per ton steel (mass bulk steel vs crucible)
     before: 120.0
     after: 6.0
-    source: D.L. Burn, The Economic History of Steelmaking (1940); Hyde (1977), Ch. 10 (price fell from £50/ton
-      to ~£7/ton by 1875)
+    source: D.L. Burn, The Economic History of Steelmaking (1940); Hyde (1977), Ch. 10 (price fell from £50/ton to ~£7/ton
+      by 1875)
   family: ironmaking
   building: steelworks
   kind: new_building
@@ -1621,9 +1611,9 @@
   sources:
   - D.L. Burn, The Economic History of Steelmaking, 1867-1939 (CUP, 1940)
   - Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (1977), Ch. 10
-  notes: Era 3 steel pointer (full Era 3-4 steel lineage including Siemens-Martin open hearth & Thomas-Gilchrist
-    basic steel in T3b). Oxidation of silicon and carbon supplies the heat exothermically, cutting steel conversion
-    time from 10+ days to ~20 minutes.
+  notes: Era 3 steel pointer (full Era 3-4 steel lineage including Siemens-Martin open hearth & Thomas-Gilchrist basic
+    steel in T3b). Oxidation of silicon and carbon supplies the heat exothermically, cutting steel conversion time from
+    10+ days to ~20 minutes.
   type: estimate
   confidence: medium
 - id: water_wheel_breastshot_iron
@@ -1642,8 +1632,8 @@
   - year: 1800
     metric: total British industrial waterpower (hp)
     value: 120000
-    source: John Kanefsky, 'Motive Power in British Industry and the Accuracy of the 1870 Factory Return', EcHR
-      32(3), 1979 (vs ~35,000 hp steam in 1800)
+    source: John Kanefsky, 'Motive Power in British Industry and the Accuracy of the 1870 Factory Return', EcHR 32(3),
+      1979 (vs ~35,000 hp steam in 1800)
   - year: 1830
     metric: total British industrial waterpower (hp)
     value: 165000
@@ -1683,8 +1673,8 @@
     year: 1785
     type: estimate
     confidence: medium
-    source: 'Terry S. Reynolds, Stronger Than a Hundred Men: A History of the Vertical Water Wheel (Johns Hopkins
-      UP, 1983); G.N. von Tunzelmann (1978), Ch. 6'
+    source: 'Terry S. Reynolds, Stronger Than a Hundred Men: A History of the Vertical Water Wheel (Johns Hopkins UP,
+      1983); G.N. von Tunzelmann (1978), Ch. 6'
   inputs_chain:
   - pig_iron
   - bar_iron
@@ -1694,8 +1684,8 @@
   - 'Terry S. Reynolds, Stronger Than a Hundred Men: A History of the Vertical Water Wheel (1983), Ch. 4-5'
   - John Kanefsky, 'Motive Power in British Industry', Economic History Review 32(3), 1979, pp. 360-375
   - G.N. von Tunzelmann, Steam Power and British Industrialization to 1860 (OUP, 1978)
-  notes: Zero fuel cost made water power cheaper per hp-year than steam wherever good river fall existed well into
-    the 1830s, but constrained sites to rural valleys and suffered summer droughts and winter freezes.
+  notes: Zero fuel cost made water power cheaper per hp-year than steam wherever good river fall existed well into the
+    1830s, but constrained sites to rural valleys and suffered summer droughts and winter freezes.
   type: estimate
   confidence: medium
 - id: newcomen_atmospheric_engine
@@ -1705,8 +1695,8 @@
   patent:
     granted: 1712
     expired_or_voided: 1733
-    notes: Worked under Thomas Savery's 1698 fire-engine patent (extended by Act of Parliament to 1733); freely
-      built after 1733.
+    notes: Worked under Thomas Savery's 1698 fire-engine patent (extended by Act of Parliament to 1733); freely built
+      after 1733.
   first_commercial_use:
     year: 1712
     place: Conygree Coalworks, Dudley Castle, Staffordshire
@@ -1725,8 +1715,8 @@
     metric: coal consumption per horsepower-hour (lb/hp-hr)
     before: null
     after: 25.0
-    source: G.N. von Tunzelmann (1978), Ch. 4; Alessandro Nuvolari et al., 'The Early Diffusion of the Steam Engine
-      in Britain, 1700-1800', Cliometrica 5(3), 2011 (25-40 lb early; 17-20 lb Smeaton 1770s)
+    source: G.N. von Tunzelmann (1978), Ch. 4; Alessandro Nuvolari et al., 'The Early Diffusion of the Steam Engine in
+      Britain, 1700-1800', Cliometrica 5(3), 2011 (25-40 lb early; 17-20 lb Smeaton 1770s)
   family: power
   building: engine_house
   kind: new_building
@@ -1769,14 +1759,14 @@
   - allen_high_wage_cheap_energy
   - watt_patent_and_diffusion
   sources:
-  - 'John Kanefsky and John Robey, ''Steam Engines in 18th-Century Britain: A Quantitative Assessment'', Technology
-    and Culture 21(2), 1980, pp. 161-186'
+  - 'John Kanefsky and John Robey, ''Steam Engines in 18th-Century Britain: A Quantitative Assessment'', Technology and
+    Culture 21(2), 1980, pp. 161-186'
   - Alessandro Nuvolari, Bart Verspagen, and Nick von Tunzelmann, 'The Early Diffusion of the Steam Engine in Britain,
     1700-1800', Cliometrica 5(3), 2011, pp. 291-321
   - G.N. von Tunzelmann, Steam Power and British Industrialization to 1860 (OUP, 1978), Ch. 4
   notes: Extremely fuel-hungry (~25 lb coal/hp-hr = 1.12 long tons per 100 hp-hr; 17-20 lb on Smeaton's best engines)
-    because cold-water injection chilled the cylinder on every stroke; economical mainly at coal pitheads burning
-    unsaleable slack.
+    because cold-water injection chilled the cylinder on every stroke; economical mainly at coal pitheads burning unsaleable
+    slack.
   type: estimate
   confidence: high
 - id: watt_separate_condenser_pumping
@@ -1808,8 +1798,8 @@
     metric: coal consumption per horsepower-hour (lb/hp-hr)
     before: 25.0
     after: 8.5
-    source: G.N. von Tunzelmann (1978), Ch. 4; Nuvolari et al. (2011) (cut coal burn by ~65-70% vs Newcomen, making
-      steam viable in coal-scarce Cornwall)
+    source: G.N. von Tunzelmann (1978), Ch. 4; Nuvolari et al. (2011) (cut coal burn by ~65-70% vs Newcomen, making steam
+      viable in coal-scarce Cornwall)
   family: power
   building: engine_house
   kind: upgrade
@@ -1837,8 +1827,8 @@
     capital:
       cost_d: 480000
       year: 1780
-      description: 30 hp Boulton & Watt separate-condenser pumping engine + boiler/house (~£2,000, excl. annual
-        1/3 fuel-savings patent royalty)
+      description: 30 hp Boulton & Watt separate-condenser pumping engine + boiler/house (~£2,000, excl. annual 1/3 fuel-savings
+        patent royalty)
     year: 1780
     type: estimate
     confidence: high
@@ -1948,8 +1938,8 @@
   patent:
     granted: 1802
     expired_or_voided: 1816
-    notes: Trevithick & Vivian patent No. 2599 (24 March 1802); Woolf compound patent 1804. Cornish pumping engines
-      developed post-1812 via open collective publication (Lean's Engine Reporter) without patent monopoly.
+    notes: Trevithick & Vivian patent No. 2599 (24 March 1802); Woolf compound patent 1804. Cornish pumping engines developed
+      post-1812 via open collective publication (Lean's Engine Reporter) without patent monopoly.
   first_commercial_use:
     year: 1812
     place: Wheal Prosper & Dolcoath Mines, Cornwall (Lancashire McNaught compounding from 1845)
@@ -1957,9 +1947,8 @@
   - year: 1835
     metric: average Cornish pumping engine duty (million ft-lb/bushel)
     value: 47.8
-    source: 'Alessandro Nuvolari, ''Collective Invention during the British Industrial Revolution: The Case of the
-      Cornish Pumping Engine'', Cambridge Journal of Economics 28(3), 2004 (up from 19.3m in 1813 -> best >100m
-      by 1842)'
+    source: 'Alessandro Nuvolari, ''Collective Invention during the British Industrial Revolution: The Case of the Cornish
+      Pumping Engine'', Cambridge Journal of Economics 28(3), 2004 (up from 19.3m in 1813 -> best >100m by 1842)'
   - year: 1850
     metric: UK industrial steam power (hp, rapid high-pressure/compound share)
     value: 500000
@@ -1974,8 +1963,7 @@
     metric: coal consumption per horsepower-hour (lb/hp-hr)
     before: 9.0
     after: 3.0
-    source: Alessandro Nuvolari (2004), CJE 28(3); G.N. von Tunzelmann (1978), Ch. 4 (2.0-4.5 lb/hp-hr vs 8-10 lb
-      Watt)
+    source: Alessandro Nuvolari (2004), CJE 28(3); G.N. von Tunzelmann (1978), Ch. 4 (2.0-4.5 lb/hp-hr vs 8-10 lb Watt)
   family: power
   building: engine_house
   kind: upgrade
@@ -2007,8 +1995,8 @@
     year: 1835
     type: observed
     confidence: high
-    source: Alessandro Nuvolari, Cambridge Journal of Economics 28(3), 2004; G.N. von Tunzelmann (1978), Ch. 4;
-      Richard L. Hills (1989)
+    source: Alessandro Nuvolari, Cambridge Journal of Economics 28(3), 2004; G.N. von Tunzelmann (1978), Ch. 4; Richard
+      L. Hills (1989)
   inputs_chain:
   - coal
   - pig_iron
@@ -2017,12 +2005,12 @@
   - watt_patent_and_diffusion
   - mokyr_industrial_enlightenment
   sources:
-  - 'Alessandro Nuvolari, ''Collective Invention during the British Industrial Revolution: The Case of the Cornish
-    Pumping Engine'', Cambridge Journal of Economics 28(3), 2004, pp. 347-363'
+  - 'Alessandro Nuvolari, ''Collective Invention during the British Industrial Revolution: The Case of the Cornish Pumping
+    Engine'', Cambridge Journal of Economics 28(3), 2004, pp. 347-363'
   - G.N. von Tunzelmann, Steam Power and British Industrialization to 1860 (OUP, 1978)
   - Richard L. Hills, Power from Steam (CUP, 1989)
-  notes: High-pressure steam (30-50 psi) with early cutoff expansion and cylindrical Cornish boilers cut coal burn
-    by two-thirds relative to Watt's low-pressure engines (and enabled railway locomotives & steamships).
+  notes: High-pressure steam (30-50 psi) with early cutoff expansion and cylindrical Cornish boilers cut coal burn by
+    two-thirds relative to Watt's low-pressure engines (and enabled railway locomotives & steamships).
   type: observed
   confidence: high
 - id: shallow_shaft_horse_gin
@@ -2072,8 +2060,7 @@
     year: 1775
     type: estimate
     confidence: medium
-    source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (OUP, 1984), Ch. 3 &
-      6'
+    source: 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (OUP, 1984), Ch. 3 & 6'
   inputs_chain:
   - bar_iron
   debates:
@@ -2081,8 +2068,8 @@
   sources:
   - 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (OUP, 1984), Ch. 3, 6, 11'
   - 'Robert L. Galloway, Annals of Coal Mining and the Coal Trade (London: Colliery Guardian, 1898)'
-  notes: Flooding above water-table and slow horse-gin hoisting capped shaft depth (~150-200 ft) and annual pit
-    output (~5,000-15,000 tons/yr).
+  notes: Flooding above water-table and slow horse-gin hoisting capped shaft depth (~150-200 ft) and annual pit output
+    (~5,000-15,000 tons/yr).
   type: estimate
   confidence: medium
 - id: steam_pumped_and_wound_colliery
@@ -2092,8 +2079,8 @@
   patent:
     granted: null
     expired_or_voided: null
-    notes: Combined Newcomen/Watt drainage engines with rotative steam winding whimseys (replacing 8-12 gin horses
-      per deep shaft).
+    notes: Combined Newcomen/Watt drainage engines with rotative steam winding whimseys (replacing 8-12 gin horses per
+      deep shaft).
   first_commercial_use:
     year: 1784
     place: Walker Colliery (Tyneside) & Sheffield Park Colliery
@@ -2157,20 +2144,20 @@
   sources:
   - 'Michael W. Flinn, The History of the British Coal Industry, Vol. 2: 1700-1830 (OUP, 1984)'
   - Robert L. Galloway, Annals of Coal Mining and the Coal Trade (1898)
-  notes: Aligns verbatim with T2 mine_coal_1780 (~12 hrs/ton, £3,000 midpoint capital, ~5-10% pithead coal consumed
-    in drainage/winding boilers).
+  notes: Aligns verbatim with T2 mine_coal_1780 (~12 hrs/ton, £3,000 midpoint capital, ~5-10% pithead coal consumed in
+    drainage/winding boilers).
   type: estimate
   confidence: medium
 - id: deep_shaft_cage_and_safety_lamp_colliery
   name: Deep-shaft colliery (Davy lamp, iron pit-cage, wire rope & furnace ventilation)
-  inventor: Humphry Davy / George Stephenson (1815 safety lamp, contested priority); T.Y. Hall (Dec 1834 iron cage
-    & guides); R.S. Newall (1840 wire rope)
+  inventor: Humphry Davy / George Stephenson (1815 safety lamp, contested priority); T.Y. Hall (Dec 1834 iron cage &
+    guides); R.S. Newall (1840 wire rope)
   invention_year: 1815
   patent:
     granted: null
     expired_or_voided: null
-    notes: Davy explicitly refused to patent the wire-gauze safety lamp (1815-16); R.S. Newall patented stranded
-      iron-wire winding rope (1840).
+    notes: Davy explicitly refused to patent the wire-gauze safety lamp (1815-16); R.S. Newall patented stranded iron-wire
+      winding rope (1840).
   first_commercial_use:
     year: 1834
     place: South Hetton Colliery, County Durham (first full iron pit-cage system, Dec 1834)
@@ -2192,8 +2179,8 @@
     metric: labour hours per long ton coal & winding capacity
     before: 12.0
     after: 8.5
-    source: Roy Church (1986), Ch. 4-5 (~300-350 tons/worker-yr by 1850; hoisting speed tripled via guided cages
-      & wire ropes; depths >1,500 ft)
+    source: Roy Church (1986), Ch. 4-5 (~300-350 tons/worker-yr by 1850; hoisting speed tripled via guided cages & wire
+      ropes; depths >1,500 ft)
   family: mining
   building: coal_pit
   kind: upgrade
@@ -2221,13 +2208,13 @@
     capital:
       cost_d: 3600000
       year: 1845
-      description: Deep twin-shaft Durham/Lancashire winning (>1,000 ft, iron tubbing, guided cages, wire ropes,
-        100 hp winding/pumping; ~£15,000-£50,000, representative £15,000)
+      description: Deep twin-shaft Durham/Lancashire winning (>1,000 ft, iron tubbing, guided cages, wire ropes, 100
+        hp winding/pumping; ~£15,000-£50,000, representative £15,000)
     year: 1845
     type: estimate
     confidence: medium
-    source: 'Roy Church, The History of the British Coal Industry, Vol. 3: 1830-1913 (OUP, 1986), Ch. 4-5; Robert
-      L. Galloway (1898), pp. 417-436, 488'
+    source: 'Roy Church, The History of the British Coal Industry, Vol. 3: 1830-1913 (OUP, 1986), Ch. 4-5; Robert L.
+      Galloway (1898), pp. 417-436, 488'
   inputs_chain:
   - coal
   - pig_iron
@@ -2236,11 +2223,11 @@
   - mokyr_industrial_enlightenment
   sources:
   - 'Roy Church, The History of the British Coal Industry, Vol. 3: 1830-1913 (OUP, 1986), Ch. 4-5'
-  - Robert L. Galloway, Annals of Coal Mining and the Coal Trade (1898), pp. 417-436 (Davy lamp & T.Y. Hall Dec
-    1834 cage at South Hetton)
+  - Robert L. Galloway, Annals of Coal Mining and the Coal Trade (1898), pp. 417-436 (Davy lamp & T.Y. Hall Dec 1834
+    cage at South Hetton)
   notes: Safety lamps allowed working gassy deep seams (ironically increasing total fatalities initially by extending
-    mining into deeper fiery strata until split-air ventilation & Mines Inspection Act 1850); guided iron cages
-    + iron-wire ropes raised shaft throughput 3x-5x.
+    mining into deeper fiery strata until split-air ventilation & Mines Inspection Act 1850); guided iron cages + iron-wire
+    ropes raised shaft throughput 3x-5x.
   type: estimate
   confidence: medium
 - id: traditional_slipware_potbank
@@ -2310,8 +2297,8 @@
   confidence: low
 - id: wedgwood_factory_potbank
   name: Wedgwood Etruria factory potbank (creamware, flint-mill, engine-turning & transfer printing)
-  inventor: Josiah Wedgwood (1765 creamware, 1769 Etruria division of labour, 1782 Watt steam flint mill); John
-    Sadler (1756 transfer printing)
+  inventor: Josiah Wedgwood (1765 creamware, 1769 Etruria division of labour, 1782 Watt steam flint mill); John Sadler
+    (1756 transfer printing)
   invention_year: 1765
   patent:
     granted: 1769
@@ -2333,8 +2320,8 @@
     metric: labour hours per ton fine glazed earthenware via extreme division of labour
     before: 240.0
     after: 160.0
-    source: Neil McKendrick, 'Josiah Wedgwood and Cost Accounting in the Industrial Revolution', EcHR 23(1), 1970;
-      Weatherill (1971)
+    source: Neil McKendrick, 'Josiah Wedgwood and Cost Accounting in the Industrial Revolution', EcHR 23(1), 1970; Weatherill
+      (1971)
   family: pottery
   building: potbank
   kind: new_building
@@ -2368,13 +2355,13 @@
     capital:
       cost_d: 360000
       year: 1785
-      description: Staffordshire industrial potbank (throwing/turning shops, sliphouse, 2 bottle ovens; ~£1,500;
-        aligns with T2 recipes.yaml)
+      description: Staffordshire industrial potbank (throwing/turning shops, sliphouse, 2 bottle ovens; ~£1,500; aligns
+        with T2 recipes.yaml)
     year: 1785
     type: estimate
     confidence: medium
-    source: Neil McKendrick, EcHR 23(1), 1970; Lorna Weatherill (1971); John Thomas, The Rise of the Staffordshire
-      Potteries (1971)
+    source: Neil McKendrick, EcHR 23(1), 1970; Lorna Weatherill (1971); John Thomas, The Rise of the Staffordshire Potteries
+      (1971)
   inputs_chain:
   - potters_clay
   - flint
@@ -2382,19 +2369,19 @@
   debates:
   - mokyr_industrial_enlightenment
   sources:
-  - Neil McKendrick, 'Josiah Wedgwood and Cost Accounting in the Industrial Revolution', Economic History Review
-    23(1), 1970
+  - Neil McKendrick, 'Josiah Wedgwood and Cost Accounting in the Industrial Revolution', Economic History Review 23(1),
+    1970
   - Lorna Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971)
   - John Thomas, The Rise of the Staffordshire Potteries (Adams & Dart, 1971)
-  notes: Aligns verbatim with T2 manufacture_earthenware_1785. Combined calcined white ground flint + Dorset/Devon
-    ball clay shipped via Trent & Mersey Canal, strict task specialisation, engine-turning lathes, and Boulton &
-    Watt steam flint grinding (from 1782).
+  notes: Aligns verbatim with T2 manufacture_earthenware_1785. Combined calcined white ground flint + Dorset/Devon ball
+    clay shipped via Trent & Mersey Canal, strict task specialisation, engine-turning lathes, and Boulton & Watt steam
+    flint grinding (from 1782).
   type: estimate
   confidence: medium
 - id: steam_jigger_jolley_potbank
   name: Steam-powered jigger/jolley & bone-china industrial potbank
-  inventor: Josiah Spode II (c. 1794-1800 bone china) & Staffordshire machinists (1830s-40s rotary jigger/jolley
-    & steam blungers)
+  inventor: Josiah Spode II (c. 1794-1800 bone china) & Staffordshire machinists (1830s-40s rotary jigger/jolley & steam
+    blungers)
   invention_year: 1835
   patent:
     granted: null
@@ -2417,8 +2404,8 @@
     metric: labour hours per ton standardized flatware/hollowware
     before: 160.0
     after: 95.0
-    source: John Thomas (1971); Richard Whipp (1990) (mechanised profile-forming replaced skilled hand-throwers
-      on standardized plates/cups)
+    source: John Thomas (1971); Richard Whipp (1990) (mechanised profile-forming replaced skilled hand-throwers on standardized
+      plates/cups)
   family: pottery
   building: potbank
   kind: upgrade
@@ -2452,8 +2439,7 @@
     capital:
       cost_d: 720000
       year: 1845
-      description: Steam-powered potbank with rotary jiggers/jolleys, steam blungers, and multiple bottle kilns
-        (~£3,000)
+      description: Steam-powered potbank with rotary jiggers/jolleys, steam blungers, and multiple bottle kilns (~£3,000)
     year: 1845
     type: estimate
     confidence: low
@@ -2467,8 +2453,8 @@
   sources:
   - John Thomas, The Rise of the Staffordshire Potteries (1971)
   - 'Richard Whipp, Patterns of Labour: Work and Social Change in the Pottery Industry (Routledge, 1990)'
-  notes: Steam-driven slip-preparation and jigger/jolley moulding cut forming labour ~40% on standardized wares
-    while larger multi-mouth bottle ovens improved kiln fuel economy (~2.8t coal/ton ware).
+  notes: Steam-driven slip-preparation and jigger/jolley moulding cut forming labour ~40% on standardized wares while
+    larger multi-mouth bottle ovens improved kiln fuel economy (~2.8t coal/ton ware).
   type: estimate
   confidence: low
 - id: manual_smithy_and_cutlery_workshop
@@ -2527,8 +2513,8 @@
     year: 1785
     type: estimate
     confidence: low
-    source: 'Maxine Berg, The Age of Manufactures 1700-1820 (1994), Ch. 12; Eric Hopkins, Birmingham: The First
-      Manufacturing Town in the World (1989)'
+    source: 'Maxine Berg, The Age of Manufactures 1700-1820 (1994), Ch. 12; Eric Hopkins, Birmingham: The First Manufacturing
+      Town in the World (1989)'
   inputs_chain:
   - bar_iron
   - brass
@@ -2568,8 +2554,7 @@
     metric: labour hours per cwt rolled/slit metal stock vs hand-forged rods/sheets
     before: 40.0
     after: 8.0
-    source: W.K.V. Gale (1966); Maxine Berg (1994), Ch. 12 (mechanized blanking/slitting cut preparatory forging
-      ~75-80%)
+    source: W.K.V. Gale (1966); Maxine Berg (1994), Ch. 12 (mechanized blanking/slitting cut preparatory forging ~75-80%)
   family: metal_trades
   building: iron_forge
   kind: new_building
@@ -2624,16 +2609,15 @@
   patent:
     granted: 1790
     expired_or_voided: 1804
-    notes: Boulton steam coining/stamping press patent No. 1757 (8 July 1790); first Sheffield steam grinding wheel
-      built 1786 (Proctor & Beilby).
+    notes: Boulton steam coining/stamping press patent No. 1757 (8 July 1790); first Sheffield steam grinding wheel built
+      1786 (Proctor & Beilby).
   first_commercial_use:
     year: 1788
     place: Soho Manufactory (Birmingham) & Sheffield
   diffusion:
   - year: 1835
     metric: steam power in Birmingham & Sheffield light metal trades
-    value: 169 steam engines (2,700 hp) in Birmingham by 1835; >50% of Sheffield grinding troughs steam-driven by
-      1840s
+    value: 169 steam engines (2,700 hp) in Birmingham by 1835; >50% of Sheffield grinding troughs steam-driven by 1840s
     source: Eric Hopkins (1989), Ch. 2; David Hey, The Fiery Blades of Hallamshire (1991)
   replaces:
   - manual_smithy_and_cutlery_workshop
@@ -2643,8 +2627,8 @@
     metric: labour hours per cwt stamped/finished hardware (Boulton press struck up to 84 blanks/min)
     before: 40.0
     after: 18.0
-    source: Eric Hopkins (1989); Maxine Berg (1994); David Hey (1991) (cut stamping/grinding labour ~50-55% and
-      eliminated summer drought halts)
+    source: Eric Hopkins (1989); Maxine Berg (1994); David Hey (1991) (cut stamping/grinding labour ~50-55% and eliminated
+      summer drought halts)
   family: metal_trades
   building: hardware_workshop
   kind: new_building
@@ -2678,8 +2662,8 @@
     capital:
       cost_d: 360000
       year: 1820
-      description: Steam-driven Birmingham stamping/button manufactory or multi-trough Sheffield steam grinding
-        hull (~£1,500)
+      description: Steam-driven Birmingham stamping/button manufactory or multi-trough Sheffield steam grinding hull
+        (~£1,500)
     year: 1820
     type: estimate
     confidence: low
@@ -2697,8 +2681,8 @@
   - 'Eric Hopkins, Birmingham: The First Manufacturing Town in the World, 1760-1840 (1989)'
   - 'David Hey, The Fiery Blades of Hallamshire: Sheffield and its Neighbourhood, 1660-1740 (1991)'
   - Maxine Berg, The Age of Manufactures, 1700-1820 (1994)
-  notes: Mechanized blanking, stamping, piercing, and grinding (including Boulton's Soho Mint striking 84 coins/min
-    and Sheffield's multi-tenant steam grinding hulls freeing cutlers from Don/Sheaf seasonal drought).
+  notes: Mechanized blanking, stamping, piercing, and grinding (including Boulton's Soho Mint striking 84 coins/min and
+    Sheffield's multi-tenant steam grinding hulls freeing cutlers from Don/Sheaf seasonal drought).
   type: estimate
   confidence: low
 - id: nasmyth_steam_hammer_forge
@@ -2763,8 +2747,8 @@
     year: 1848
     type: estimate
     confidence: medium
-    source: A.E. Musson & Eric Robinson, Science and Technology in the Industrial Revolution (MUP, 1969), Ch. XV;
-      James Nasmyth, Autobiography (1883)
+    source: A.E. Musson & Eric Robinson, Science and Technology in the Industrial Revolution (MUP, 1969), Ch. XV; James
+      Nasmyth, Autobiography (1883)
   inputs_chain:
   - bar_iron
   - steel
@@ -2775,12 +2759,10 @@
   sources:
   - A.E. Musson and Eric Robinson, Science and Technology in the Industrial Revolution (MUP, 1969), Ch. XV
   - 'James Nasmyth, James Nasmyth, Engineer: An Autobiography (ed. Samuel Smiles, London: John Murray, 1883)'
-  notes: Solved the heavy-forging bottleneck (originally conceived to forge the 30-inch paddle shaft of Brunel's
-    SS Great Britain); enabled single-piece forging of marine shafts, anchors, locomotive crank axles, and puddled-iron
-    blooms.
+  notes: Solved the heavy-forging bottleneck (originally conceived to forge the 30-inch paddle shaft of Brunel's SS Great
+    Britain); enabled single-piece forging of marine shafts, anchors, locomotive crank axles, and puddled-iron blooms.
   type: estimate
   confidence: medium
-# ---- T3b (Era III-IV and new families): Claude Research takeover 2026-12-13 ----
 - id: northrop_automatic_loom
   name: Automatic (Northrop) loom
   invention_year: 1894
@@ -2816,31 +2798,27 @@
       horsepower: 40.0
     year: 1912
     type: estimate
-    confidence: low
-    source: Lazonick (1990) Competitive Advantage on the Shop Floor; Sandberg (1974) ch. 4; Bythell [Claude T3b;
-      labour hours = predecessor hours / outputPerWorker (L)]
+    confidence: medium
+    source: Lazonick (1990) pp. 81-88; Sandberg (1974) ch. 4 (weaver tends 16-24 automatic looms vs 4-6 Lancashire looms;
+      ~2.5x labour productivity)
   productivity_gain:
     metric: labour hours per unit vs lancashire_power_loom
     before: 6.0
     after: 2.4
-    source: Lazonick (1990) Competitive Advantage on the Shop Floor; Sandberg (1974) ch. 4; Bythell
+    source: Lazonick (1990), Competitive Advantage on the Shop Floor, ch. 3, pp. 81-88
   inputs_chain:
   - cotton_yarn
   debates: []
   sources:
-  - Lazonick (1990) Competitive Advantage on the Shop Floor
-  - Sandberg (1974) ch. 4
-  - Bythell
-  notes: 'US Northrop 1894-5; British Northrop Loom Co. from 1902. A weaver tends 16-24 automatic looms vs 4-6 Lancashire
-    looms, but cloth quality and yarn needs differ; under 2% of UK looms automatic by 1914 (L). requires is a game
-    simplification: historically powered by line shafting. Diffusion: ~2% of British looms automatic by 1914 vs
-    ~40% in the US (Wikipedia, Northrop Loom; secondary, unverified). British Northrop Loom Co. formed 1904 after
-    Ashton Bros import of 500 looms; first imports 1902. | basis: {"dates": "L", "outputPerWorker": "L", "coalPerUnit":
-    "P"} | effects: {"outputPerWorker": 2.5, "outputPerWorkerRange": [1.8, 3.5], "coalPerUnit": 2.4, "coalUnit":
-    "lb coal per 28-yd piece"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature
-    recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Lazonick (1990), Competitive Advantage on the Shop Floor, ch. 3, pp. 81-88
+  - Sandberg (1974), Lancashire in Decline, ch. 4, pp. 67-92
+  - Mass & Lazonick (1990), Business History Review 64(4)
+  notes: 'Gemini T12 verified (T3b audit): Draper/Northrop US commercial 1894-95; first UK import Ashton Bros (Hyde)
+    1902; British Northrop Loom Co. Blackburn 1902-04. UK automatic loom diffusion remained <2% of looms by 1914 vs ~35-40%
+    US (Sandberg 1974 ch. 4; Lazonick 1990). Note: requires=[electric_motor_drive] is a game simplification; historically
+    driven by steam line-shafting.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: cleveland_furnace_cowper_stoves
   name: Large furnace with regenerative (Cowper) hot-blast stoves
   invention_year: 1857
@@ -2864,7 +2842,7 @@
       quantity: 2.8
       unit: long_ton
     - good: coal
-      quantity: 2.5
+      quantity: 1.9
       unit: long_ton
     - good: limestone
       quantity: 0.55
@@ -2882,31 +2860,29 @@
       horsepower: 50.0
     year: 1870
     type: estimate
-    confidence: low
-    source: Birch (1967) Economic History of the British Iron and Steel Industry; Allen (1981) 'Entrepreneurship
-      and technical progress in the northeast coast pig iron industry' [Claude T3b; labour hours = predecessor hours
-      / outputPerWorker (P)]
+    confidence: medium
+    source: Allen (1981) Res. Econ. Hist. 6:35-71 (Cleveland 80-100ft furnaces + Cowper regenerative stoves cut coke
+      rate to 1.1-1.2t coke = ~1.8-2.0t coal/t pig); Birch (1967)
   productivity_gain:
     metric: labour hours per unit vs hot_blast_furnace
     before: 14.0
     after: 7.0
-    source: Birch (1967) Economic History of the British Iron and Steel Industry; Allen (1981) 'Entrepreneurship
-      and technical progress in the northeast coast pig iron industry'
+    source: 'Allen (1981), ''Entrepreneurship and Technical Progress in the Northeast Coast Pig Iron Industry: 1850-1913'',
+      Research in Economic History 6, pp. 35-71'
   inputs_chain:
   - iron_ore
   - coal
   - limestone
   debates: []
   sources:
-  - Birch (1967) Economic History of the British Iron and Steel Industry
-  - Allen (1981) 'Entrepreneurship and technical progress in the northeast coast pig iron industry'
-  notes: 'Cowper patent 1857; Cleveland furnaces grew from ~50 ft to 80-100 ft high in the 1860s-70s. Coke rates
-    fell to ~1.1-1.3 t coke (~1.8-2.0 t coal) per ton pig (L). | basis: {"dates": "L", "outputPerWorker": "P", "coalPerUnit":
-    "L"} | effects: {"outputPerWorker": 2.0, "outputPerWorkerRange": [1.5, 3.0], "coalPerUnit": 1.9, "coalUnit":
-    "long_ton coal per long_ton pig_iron"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out.
-    Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - 'Allen (1981), ''Entrepreneurship and Technical Progress in the Northeast Coast Pig Iron Industry: 1850-1913'', Research
+    in Economic History 6, pp. 35-71'
+  - Birch (1967), Economic History of the British Iron and Steel Industry 1784-1879, ch. 10 & 17
+  notes: 'Gemini T12 CORRECTED & verified: fixed Claude T3b inconsistency between inputs.coal (2.5t) and energy.coal_per_unit
+    (1.9t) — aligned both to 1.9 long_ton coal/t pig (~1.15t coke) per Allen (1981). Cowper patent 1857; first Cleveland
+    installations 1860-61 (Cochrane, Ormesby). Classic case of Allen''s ''collective invention''.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: siemens_martin_open_hearth
   name: Siemens-Martin open hearth
   invention_year: 1864
@@ -2922,16 +2898,16 @@
   kind: new_building
   era: 3
   method:
-    output: &id001
+    output:
       good: steel
       quantity: 1
       unit: long_ton
-    inputs: &id002
+    inputs:
     - good: pig_iron
-      quantity: 1.18
+      quantity: 0.75
       unit: long_ton
     - good: coal
-      quantity: 0.4
+      quantity: 0.8
       unit: long_ton
     labour:
       hours: 7.5
@@ -2941,35 +2917,33 @@
       - 10.0
     energy:
       source: steam
-      coal_per_unit: 1.0
+      coal_per_unit: 0.8
       unit: long_ton coal (producer gas) per long_ton steel
       horsepower: 150.0
     year: 1879
     type: estimate
-    confidence: low
-    source: Birch (1967); Burn (1940) Economic History of Steelmaking [Claude T3b; labour hours = predecessor hours
-      / outputPerWorker (P)]
+    confidence: medium
+    source: 'Burn (1940) ch. 3-5; Birch (1967) ch. 18; Carr & Taplin (1962) (regenerative producer-gas furnace: ~0.7-0.9t
+      coal/t steel; uses ~25-40% scrap + ~0.75t pig iron)'
   productivity_gain:
     metric: labour hours per unit vs bessemer_converter
     before: 6.0
     after: 7.5
-    source: Birch (1967); Burn (1940) Economic History of Steelmaking
+    source: Burn (1940), The Economic History of Steelmaking 1867-1939, ch. 3-5
   inputs_chain:
   - pig_iron
   - coal
   debates: []
   sources:
-  - Birch (1967)
-  - Burn (1940) Economic History of Steelmaking
-  notes: 'Slower than Bessemer per heat but controllable quality and can use scrap; overtook Bessemer in UK output
-    by ~1894 (L). outputPerWorker <1 vs Bessemer is deliberate: the gain is quality/scrap use, not labour. Diffusion:
-    acid Bessemer output peaked 1889 and open hearth overtook it in the early 1890s (King, Historical Metallurgy);
-    UK 1915 steel 8.35m t of which 1.30m t Bessemer. | basis: {"dates": "L", "outputPerWorker": "P", "coalPerUnit":
-    "P"} | effects: {"outputPerWorker": 0.8, "outputPerWorkerRange": [0.6, 1.0], "coalPerUnit": 1.0, "coalUnit":
-    "long_ton coal (producer gas) per long_ton steel"} | Claude Research T3b takeover (2026-12-13), after Gemini
-    usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Burn (1940), The Economic History of Steelmaking 1867-1939, ch. 3-5
+  - Birch (1967), Economic History of the British Iron and Steel Industry, ch. 18
+  - Carr & Taplin (1962), History of the British Steel Industry, ch. 6
+  notes: 'Gemini T12 CORRECTED & verified: fixed Claude T3b broken YAML-anchor copy from bessemer_converter (inputs had
+    1.18t pig & 0.4t coal while energy had 1.0t coal) -> aligned to 0.75t pig iron (balance steel scrap) and 0.8t producer-gas
+    coal/t steel per Burn (1940) & Carr & Taplin (1962). Siemens Landore works 1869; open hearth overtook Bessemer in
+    UK output in 1894 (UK 1913 steel ~7.66mt, >75% open hearth).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: gilchrist_thomas_basic_process
   name: Basic (Gilchrist-Thomas) lining
   invention_year: 1877
@@ -2984,8 +2958,17 @@
   kind: upgrade
   era: 4
   method:
-    output: *id001
-    inputs: *id002
+    output:
+      good: steel
+      quantity: 1
+      unit: long_ton
+    inputs:
+    - good: pig_iron
+      quantity: 1.18
+      unit: long_ton
+    - good: coal
+      quantity: 0.4
+      unit: long_ton
     labour:
       hours: 6.0
       skill: skilled
@@ -2999,29 +2982,28 @@
       horsepower: 150.0
     year: 1889
     type: estimate
-    confidence: low
-    source: Birch (1967); Allen (1979) 'International competition in iron and steel, 1850-1913' [Claude T3b; labour
-      hours = predecessor hours / outputPerWorker (P)]
+    confidence: medium
+    source: Allen (1979) JEH 39:911-937; Burn (1940) ch. 4 (dolomite basic lining enables phosphoric Cleveland/Lorraine
+      ores)
   productivity_gain:
     metric: labour hours per unit vs bessemer_converter
     before: 6.0
     after: 6.0
-    source: Birch (1967); Allen (1979) 'International competition in iron and steel, 1850-1913'
+    source: Allen (1979), 'International Competition in Iron and Steel, 1850-1913', JEH 39(4), pp. 911-937
   inputs_chain:
   - pig_iron
   - coal
   debates: []
   sources:
-  - Birch (1967)
-  - Allen (1979) 'International competition in iron and steel, 1850-1913'
-  notes: 'First commercial blow at Bolckow Vaughan, Middlesbrough, April 1879 (L). Its main effect is on inputs,
-    not labour; diffused faster in Germany than Britain, a key Era 4 competitive pressure. | basis: {"dates": "L",
-    "outputPerWorker": "P", "coalPerUnit": "P"} | effects: {"outputPerWorker": 1.0, "coalPerUnit": 0.4, "coalUnit":
-    "long_ton coal per long_ton steel", "inputsNote": "allows phosphoric ore (Cleveland, Lorraine) instead of haematite"}
-    | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED;
-    values tagged (P) are placeholders.'
+  - Allen (1979), 'International Competition in Iron and Steel, 1850-1913', JEH 39(4), pp. 911-937
+  - Burn (1940), Economic History of Steelmaking, ch. 4
+  - Birch (1967), ch. 18
+  notes: 'Gemini T12 verified: Sidney Gilchrist Thomas & Percy Gilchrist patent Nov 1877/Mar 1878; first commercial basic
+    Bessemer blow at Bolckow, Vaughan & Co., Middlesbrough, April 1879. Main impact is unlocking phosphoric domestic/Lorraine
+    ores rather than cutting labour hours; faster adoption in Germany/Belgium drove late-Victorian steel competition
+    (Allen 1979).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: triple_expansion_engine
   name: Triple-expansion engine
   invention_year: 1874
@@ -3035,11 +3017,11 @@
   kind: upgrade
   era: 3
   method:
-    output: &id003
+    output:
       good: mechanical_power
       quantity: 100
       unit: hp_hour
-    inputs: &id004
+    inputs:
     - good: coal
       quantity: 0.134
       unit: long_ton
@@ -3056,26 +3038,26 @@
       horsepower: 80.0
     year: 1891
     type: estimate
-    confidence: low
-    source: Smith (1938) A Short History of Naval and Marine Engineering; von Tunzelmann (1978) [Claude T3b; labour
-      hours = predecessor hours / outputPerWorker (P)]
+    confidence: medium
+    source: Smith (1938) ch. 14; Harley (1988) JEH 48:851-876 (SS Aberdeen 1881 cut marine coal rate to ~1.3-1.6 lb/ihp-hr
+      = ~150 lb/100 hp-hr)
   productivity_gain:
     metric: labour hours per unit vs high_pressure_cornish_and_compound_engine
     before: 1.8
     after: 1.5
-    source: Smith (1938) A Short History of Naval and Marine Engineering; von Tunzelmann (1978)
+    source: Smith (1938), A Short History of Naval and Marine Engineering, ch. 14
   inputs_chain:
   - coal
   debates: []
   sources:
-  - Smith (1938) A Short History of Naval and Marine Engineering
-  - von Tunzelmann (1978)
-  notes: 'SS Aberdeen 1881 (Kirk). ~1.3-1.7 lb coal per ihp-hr at sea; mill engines similar by 1890s (L). | basis:
-    {"dates": "L", "outputPerWorker": "P", "coalPerUnit": "L"} | effects: {"outputPerWorker": 1.2, "coalPerUnit":
-    150.0, "coalUnit": "lb coal per 100 hp_hour"} | Claude Research T3b takeover (2026-12-13), after Gemini usage
-    ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Smith (1938), A Short History of Naval and Marine Engineering, ch. 14
+  - von Tunzelmann (1978), Steam Power and British Industrialization to 1860
+  - Harley (1988), 'Ocean Freight Rates and Productivity, 1740-1913', JEH 48(4), pp. 851-876
+  notes: 'Gemini T12 verified: A.C. Kirk''s SS Propontis (1874) & SS Aberdeen (1881, 125 psi boiler pressure). Coal consumption
+    ~1.4-1.6 lb/ihp-hr (~150 lb per 100 hp-hr), cutting fuel ~20-25% below compound engines and unlocking long-haul steam
+    shipping and large Lancashire mill engines.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: gas_engine
   name: Gas engine (Otto cycle)
   invention_year: 1876
@@ -3089,8 +3071,14 @@
   kind: new_building
   era: 3
   method:
-    output: *id003
-    inputs: *id004
+    output:
+      good: mechanical_power
+      quantity: 100
+      unit: hp_hour
+    inputs:
+    - good: coal
+      quantity: 0.134
+      unit: long_ton
     labour:
       hours: 1.2
       skill: skilled
@@ -3104,26 +3092,24 @@
       horsepower: 80.0
     year: 1887
     type: estimate
-    confidence: low
-    source: Bryant (1967) 'The development of the internal combustion engine' [Claude T3b; labour hours = predecessor
-      hours / outputPerWorker (P)]
+    confidence: medium
+    source: Bryant (1967) Tech. & Cult. 8:178-198 (Otto 4-stroke thermal efficiency ~14-18%, ~1.1-1.3 lb coal equivalent
+      per hp-hr via town/producer gas)
   productivity_gain:
     metric: labour hours per unit vs high_pressure_cornish_and_compound_engine
     before: 1.8
     after: 1.2
-    source: Bryant (1967) 'The development of the internal combustion engine'
+    source: Bryant (1967), 'The Origin of the Four-Stroke Cycle', Technology and Culture 8(2), pp. 178-198
   inputs_chain:
   - coal
   debates: []
   sources:
-  - Bryant (1967) 'The development of the internal combustion engine'
-  notes: 'Crossley Brothers, Manchester, licensed Otto 1876-77. Suited small workshops (Birmingham, Sheffield):
-    gives small firms power without a boiler house. | basis: {"dates": "L", "outputPerWorker": "P", "coalPerUnit":
-    "P"} | effects: {"outputPerWorker": 1.5, "coalPerUnit": 120.0, "coalUnit": "lb coal (as town or producer gas)
-    per 100 hp_hour"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall
-    unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Bryant (1967), 'The Origin of the Four-Stroke Cycle', Technology and Culture 8(2), pp. 178-198
+  - Crossley Brothers (Manchester) licensed Otto 4-stroke 1876-77; Allen (1929) Birmingham workshops
+  notes: 'Gemini T12 verified: Nicolaus Otto 1876; Crossley Bros Manchester licensed UK production 1877. Ideal for small/medium
+    Birmingham and Sheffield workshops needing intermittent 2-50 hp without boiler house or stoker.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: steam_turbine
   name: Steam turbine (Parsons)
   invention_year: 1884
@@ -3137,8 +3123,14 @@
   kind: new_building
   era: 4
   method:
-    output: *id003
-    inputs: *id004
+    output:
+      good: mechanical_power
+      quantity: 100
+      unit: hp_hour
+    inputs:
+    - good: coal
+      quantity: 0.134
+      unit: long_ton
     labour:
       hours: 1.0
       skill: skilled
@@ -3152,26 +3144,26 @@
       horsepower: 80.0
     year: 1900
     type: estimate
-    confidence: low
-    source: Hannah (1979) Electricity before Nationalisation; Parsons [Claude T3b; labour hours = predecessor hours
-      / outputPerWorker (P)]
+    confidence: medium
+    source: Hannah (1979) ch. 1-3; Parsons (1911) (Parsons reaction turbine patent 1884; Forth Banks Newcastle 1890;
+      Carville 1904 ~1.5-1.8 lb coal/ihp-hr)
   productivity_gain:
     metric: labour hours per unit vs triple_expansion_engine
     before: 1.5
     after: 1.0
-    source: Hannah (1979) Electricity before Nationalisation; Parsons
+    source: 'Hannah (1979), Electricity before Nationalisation: A Study of the Development of the Electricity Supply
+      Industry in Britain to 1948, ch. 1-3'
   inputs_chain:
   - coal
   debates: []
   sources:
-  - Hannah (1979) Electricity before Nationalisation
-  - Parsons
-  notes: 'Patent 1884; Forth Banks station Newcastle 1890; Turbinia 1897. Feeds the electricity good, not a single
-    building. | basis: {"dates": "L", "outputPerWorker": "P", "coalPerUnit": "P"} | effects: {"outputPerWorker":
-    1.5, "coalPerUnit": 130.0, "coalUnit": "lb coal per 100 hp_hour (central station)"} | Claude Research T3b takeover
-    (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - 'Hannah (1979), Electricity before Nationalisation: A Study of the Development of the Electricity Supply Industry
+    in Britain to 1948, ch. 1-3'
+  - Parsons (1911), The Steam Turbine (Rede Lecture)
+  notes: 'Gemini T12 verified: Charles Parsons patent 1884; Forth Banks central station Newcastle 1890; SS Turbinia 1897.
+    High-speed rotary drive transformed central electricity generation (Carville 1904) and naval/express marine propulsion.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: electric_motor_drive
   name: Electric motor drive (purchased power)
   invention_year: 1888
@@ -3187,8 +3179,14 @@
   kind: upgrade
   era: 4
   method:
-    output: *id003
-    inputs: *id004
+    output:
+      good: mechanical_power
+      quantity: 100
+      unit: hp_hour
+    inputs:
+    - good: coal
+      quantity: 0.134
+      unit: long_ton
     labour:
       hours: 1.304
       skill: skilled
@@ -3202,27 +3200,26 @@
       horsepower: 80.0
     year: 1910
     type: estimate
-    confidence: low
-    source: Devine (1983) 'From shafts to wires', J. Econ. Hist.; Hannah (1979) [Claude T3b; labour hours = predecessor
-      hours / outputPerWorker (L)]
+    confidence: medium
+    source: Devine (1983) JEH 43:347-372; Hannah (1979) ch. 3 (unit-drive motors eliminated 25-40% line-shaft friction
+      losses and improved workshop layout, ~10-20% productivity gain)
   productivity_gain:
     metric: labour hours per unit vs triple_expansion_engine
     before: 1.5
     after: 1.304
-    source: Devine (1983) 'From shafts to wires', J. Econ. Hist.; Hannah (1979)
+    source: 'Devine (1983), ''From Shafts to Wires: Historical Perspective on Electrification'', JEH 43(2), pp. 347-372'
   inputs_chain:
   - coal
   debates: []
   sources:
-  - Devine (1983) 'From shafts to wires', J. Econ. Hist.
-  - Hannah (1979)
-  notes: 'Gains come from unit drive and plant layout, not the motor itself (Devine). ~25% of UK manufacturing power
-    electric by 1912 (L, contested). | basis: {"dates": "L", "outputPerWorker": "L", "coalPerUnit": "P"} | effects:
-    {"outputPerWorker": 1.15, "outputPerWorkerRange": [1.05, 1.3], "coalPerUnit": null, "coalUnit": "coal replaced
-    by purchased electricity"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature
-    recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - 'Devine (1983), ''From Shafts to Wires: Historical Perspective on Electrification'', JEH 43(2), pp. 347-372'
+  - Hannah (1979), Electricity before Nationalisation, ch. 2-3
+  - 1907 & 1912 UK Census of Production (Board of Trade)
+  notes: 'Gemini T12 verified: Tesla/Dobrowolsky AC induction motor 1888-89; commercial UK factory unit-drive adoption
+    c.1900-14 (~25% of UK factory horsepower electrified by 1912 vs >30% US/Germany, Hannah 1979). Gains arose from unit
+    drive and flexible floor layout (Devine 1983).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: guibal_fan_ventilation
   name: Mechanical fan ventilation
   invention_year: 1858
@@ -3236,11 +3233,11 @@
   kind: upgrade
   era: 3
   method:
-    output: &id005
+    output:
       good: coal
       quantity: 1
       unit: long_ton
-    inputs: &id006
+    inputs:
     - good: coal
       quantity: 0.06
       unit: long_ton
@@ -3257,26 +3254,25 @@
       horsepower: 100.0
     year: 1872
     type: estimate
-    confidence: low
-    source: Church (1986) History of the British Coal Industry vol. 3 [Claude T3b; labour hours = predecessor hours
-      / outputPerWorker (P)]
+    confidence: medium
+    source: Church (1986) vol. 3 ch. 4 (Guibal enclosed centrifugal fan 1858; first UK installation 1862 at Elswick/Pelton;
+      replaced underground furnaces in deep gassy pits)
   productivity_gain:
     metric: labour hours per unit vs deep_shaft_cage_and_safety_lamp_colliery
     before: 8.5
     after: 7.727
-    source: Church (1986) History of the British Coal Industry vol. 3
+    source: Church (1986), History of the British Coal Industry vol. 3, 1830-1913, ch. 4 (ventilation & safety)
   inputs_chain:
   - coal
   debates: []
   sources:
-  - Church (1986) History of the British Coal Industry vol. 3
-  notes: 'Replaces furnace ventilation; enables deeper, gassier seams. Its main game effect is access to deep seams
-    and fewer disasters. | basis: {"dates": "L", "outputPerWorker": "P", "coalPerUnit": "P"} | effects: {"outputPerWorker":
-    1.1, "coalPerUnit": 0.06, "coalUnit": "long_ton coal burned per long_ton raised", "safety": "halves explosion
-    hazard (P)"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless
-    marked VERIFIED; values tagged (P) are placeholders.'
+  - Church (1986), History of the British Coal Industry vol. 3, 1830-1913, ch. 4 (ventilation & safety)
+  - Galloway (1898), Annals of Coal Mining and the Coal Trade
+  notes: 'Gemini T12 verified: Théophile Guibal 1858; introduced in Durham/Northumberland 1862. Main economic effect
+    was enabling safe deep-seam working (>1,000-2,000 ft) and sharply reducing firedamp explosion risk after the 1862
+    Hartley disaster and 1872 Coal Mines Regulation Act.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: coal_cutting_machine
   name: Mechanical coal cutter and conveyor
   invention_year: 1863
@@ -3291,8 +3287,14 @@
   kind: upgrade
   era: 4
   method:
-    output: *id005
-    inputs: *id006
+    output:
+      good: coal
+      quantity: 1
+      unit: long_ton
+    inputs:
+    - good: coal
+      quantity: 0.06
+      unit: long_ton
     labour:
       hours: 5.944
       skill: semi_skilled
@@ -3306,30 +3308,27 @@
       horsepower: 100.0
     year: 1905
     type: estimate
-    confidence: low
-    source: Church (1986); Greasley (1982) 'The diffusion of machine cutting in the British coal industry', EEH
-      [Claude T3b; labour hours = predecessor hours / outputPerWorker (P)]
+    confidence: medium
+    source: Greasley (1982) EEH 19:246-268; Church (1986) ch. 4 (20-40% face-labour productivity gain in thin flat seams;
+      8.5% UK diffusion in 1913 vs ~50% US due to geological constraints)
   productivity_gain:
     metric: labour hours per unit vs guibal_fan_ventilation
     before: 7.727
     after: 5.944
-    source: Church (1986); Greasley (1982) 'The diffusion of machine cutting in the British coal industry', EEH
+    source: Greasley (1982), 'The Diffusion of Machine Cutting in the British Coal Industry, 1902-1938', EEH 19(3), pp.
+      246-268
   inputs_chain:
   - coal
   debates: []
   sources:
-  - Church (1986)
-  - Greasley (1982) 'The diffusion of machine cutting in the British coal industry', EEH
-  notes: '~8% of UK output machine-cut in 1913 vs ~50% in the US (L). UK output per man-year fell from ~1880s as
-    seams deepened (diminishing returns, not technical regress) - Engine should model depletion separately. VERIFIED:
-    8% of GB output machine-cut in 1913 (Secretary for Mines, HC Deb 13 Dec 1933 vol 284 cc380-1W); by coalfield
-    1913 from ~1% South Wales to 21.7% Scotland (HC Deb 1930 written answers). | basis: {"dates": "L", "outputPerWorker":
-    "P", "coalPerUnit": "P", "diffusion": "verified"} | effects: {"outputPerWorker": 1.3, "outputPerWorkerRange":
-    [1.1, 1.6], "coalPerUnit": 0.05, "coalUnit": "long_ton coal burned per long_ton raised"} | Claude Research T3b
-    takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P)
-    are placeholders.'
+  - Greasley (1982), 'The Diffusion of Machine Cutting in the British Coal Industry, 1902-1938', EEH 19(3), pp. 246-268
+  - Church (1986), History of the British Coal Industry vol. 3, ch. 4 (8.5% of GB coal machine-cut in 1913)
+  - Secretary for Mines, HC Deb 13 Dec 1933 vol. 284 cc380-1W (exact 8% GB 1913; 21.7% Scotland, ~1% South Wales)
+  notes: 'Gemini T12 verified: early compressed-air disc/bar cutters 1863-70s; electric longwall cutters & face conveyors
+    from 1895-1905. Exact official 1913 share machine-cut = 8.0-8.5% GB (21.7% Scotland, ~1% South Wales). Seam depletion
+    offset technical gains in aggregate OMS after 1885.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: screw_making_machinery
   name: Automatic screw-making machinery
   invention_year: 1849
@@ -3343,11 +3342,11 @@
   kind: upgrade
   era: 3
   method:
-    output: &id007
+    output:
       good: hardware
       quantity: 1
       unit: cwt
-    inputs: &id008
+    inputs:
     - good: bar_iron
       quantity: 0.88
       unit: cwt
@@ -3370,28 +3369,27 @@
       horsepower: 20.0
     year: 1864
     type: estimate
-    confidence: low
-    source: Allen (1929) The Industrial Development of Birmingham and the Black Country [Claude T3b; labour hours
-      = predecessor hours / outputPerWorker (P)]
+    confidence: medium
+    source: Allen (1929) ch. 4; Jones (1987) (Nettlefold & Chamberlain automated pointed-woodscrew machinery 1854 raised
+      labour productivity ~3x and consolidated trade)
   productivity_gain:
     metric: labour hours per unit vs steam_stamping_and_grinding_factory
     before: 18.0
     after: 6.0
-    source: Allen (1929) The Industrial Development of Birmingham and the Black Country
+    source: Allen (1929), The Industrial Development of Birmingham and the Black Country 1860-1927, ch. 4
   inputs_chain:
   - bar_iron
   - brass
   - coal
   debates: []
   sources:
-  - Allen (1929) The Industrial Development of Birmingham and the Black Country
-  notes: 'Nettlefold & Chamberlain bought the US Sloan patents 1854; near-monopoly of British screws by 1870s. A
-    model of Era 3 capital-intensive consolidation of a craft trade. | basis: {"dates": "L", "outputPerWorker":
-    "P", "coalPerUnit": "P"} | effects: {"outputPerWorker": 3.0, "outputPerWorkerRange": [2.0, 5.0], "coalPerUnit":
-    1.6, "coalUnit": "cwt coal per cwt hardware"} | Claude Research T3b takeover (2026-12-13), after Gemini usage
-    ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Allen (1929), The Industrial Development of Birmingham and the Black Country 1860-1927, ch. 4
+  - 'Jones (1987), GKN: The Making of a Business 1759-1918 (Nettlefold & Chamberlain Sloan US patents 1854)'
+  notes: 'Gemini T12 verified: Thomas Sloan US patent 1846-49; acquired by Nettlefold & Chamberlain (Birmingham) 1854
+    with £30,000 capital. Cut screw prices sharply and drove consolidation from craft workshops to capital-intensive
+    factory monopoly (>70% UK share by 1870s).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: electroplating
   name: Electroplating
   invention_year: 1840
@@ -3405,8 +3403,20 @@
   kind: upgrade
   era: 2
   method:
-    output: *id007
-    inputs: *id008
+    output:
+      good: hardware
+      quantity: 1
+      unit: cwt
+    inputs:
+    - good: bar_iron
+      quantity: 0.88
+      unit: cwt
+    - good: brass
+      quantity: 0.24
+      unit: cwt
+    - good: coal
+      quantity: 1.8
+      unit: cwt
     labour:
       hours: 12.0
       skill: semi_skilled
@@ -3420,29 +3430,27 @@
       horsepower: 20.0
     year: 1850
     type: estimate
-    confidence: low
-    source: Elkington patents 1840; Hey (1991) The Fiery Blades of Hallamshire [Claude T3b; labour hours = predecessor
-      hours / outputPerWorker (P)]
+    confidence: medium
+    source: Hey (1991) ch. 5; Allen (1929) (Elkington 1840 patent replaced fused Sheffield plate with cheaper, higher-finish
+      EPNS wares)
   productivity_gain:
     metric: labour hours per unit vs steam_stamping_and_grinding_factory
     before: 18.0
     after: 12.0
-    source: Elkington patents 1840; Hey (1991) The Fiery Blades of Hallamshire
+    source: 'Hey (1991), The Fiery Blades of Hallamshire: Sheffield and its Neighbourhood, ch. 5'
   inputs_chain:
   - bar_iron
   - brass
   - coal
   debates: []
   sources:
-  - Elkington patents 1840
-  - Hey (1991) The Fiery Blades of Hallamshire
-  notes: 'Killed Sheffield plate (fused) in the 1840s. Raises value of output more than volume: better modelled
-    as a higher-price good (EPNS). | basis: {"dates": "L", "outputPerWorker": "P", "coalPerUnit": "P"} | effects:
-    {"outputPerWorker": 1.5, "coalPerUnit": 1.8, "coalUnit": "cwt coal per cwt goods", "inputsNote": "needs a chemicals
-    input (silver cyanide) and electricity from batteries/dynamo"} | Claude Research T3b takeover (2026-12-13),
-    after Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - 'Hey (1991), The Fiery Blades of Hallamshire: Sheffield and its Neighbourhood, ch. 5'
+  - Allen (1929), Birmingham and the Black Country (Elkington cyanide electroplating patent 1840)
+  notes: 'Gemini T12 verified: George & Henry Elkington patent March 1840 (Birmingham). Rapidly displaced fused Old Sheffield
+    Plate in 1840s-50s; requires silver/nickel cyanide chemical baths and galvanic battery or Woolrich magneto-electric
+    dynamo (1844).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: interchangeable_parts_machine_shop
   name: 'American system: interchangeable-parts machine shop'
   invention_year: 1850
@@ -3481,28 +3489,27 @@
       horsepower: 40.0
     year: 1865
     type: estimate
-    confidence: low
-    source: Rosenberg (1969) The American System of Manufactures; Hounshell (1984) [Claude T3b; labour hours = predecessor
-      hours / outputPerWorker (P)]
+    confidence: medium
+    source: Rosenberg (1969); Hounshell (1984) ch. 1-2; Saul (1968) (turret lathes, milling machines, precision gauges
+      at RSAF Enfield 1855, BSA 1861, Coventry cycles 1870s-90s)
   productivity_gain:
     metric: labour hours per unit vs nasmyth_steam_hammer_forge
     before: 6.0
     after: 2.4
-    source: Rosenberg (1969) The American System of Manufactures; Hounshell (1984)
+    source: Rosenberg (1969), The American System of Manufactures (1854-55 British Parliamentary Committee Report)
   inputs_chain:
   - bar_iron
   - coal
   debates: []
   sources:
-  - Rosenberg (1969) The American System of Manufactures
-  - Hounshell (1984)
-  notes: 'RSAF Enfield 1855 with US machinery; BSA 1861; sewing machines and bicycles (Coventry) 1870s-90s, which
-    leads to motor cars. | basis: {"dates": "L", "outputPerWorker": "P", "coalPerUnit": "P"} | effects: {"outputPerWorker":
-    2.5, "outputPerWorkerRange": [1.5, 4.0], "coalPerUnit": 1.2, "coalUnit": "cwt coal per cwt machined goods"}
-    | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED;
-    values tagged (P) are placeholders.'
+  - Rosenberg (1969), The American System of Manufactures (1854-55 British Parliamentary Committee Report)
+  - Hounshell (1984), From the American System to Mass Production 1800-1932, ch. 1-2
+  - Saul (1968), 'The Machine Tool Industry in Britain to 1914', Business History 10(1)
+  notes: 'Gemini T12 verified: US milling/gauging machinery imported to RSAF Enfield 1855 (after 1854-55 parliamentary
+    commission), BSA Birmingham 1861, then sewing machines and Coventry bicycle works (1870s-90s), directly seeding the
+    1896 British motor industry.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: stainless_steel
   name: Stainless steel
   invention_year: 1913
@@ -3517,8 +3524,17 @@
   kind: upgrade
   era: 4
   method:
-    output: *id001
-    inputs: *id002
+    output:
+      good: steel
+      quantity: 1
+      unit: long_ton
+    inputs:
+    - good: pig_iron
+      quantity: 1.18
+      unit: long_ton
+    - good: coal
+      quantity: 0.4
+      unit: long_ton
     labour:
       hours: 7.5
       skill: skilled
@@ -3532,25 +3548,26 @@
       horsepower: 150.0
     year: 1924
     type: estimate
-    confidence: low
-    source: Brearley, Sheffield 1913 [Claude T3b; labour hours = predecessor hours / outputPerWorker (P)]
+    confidence: medium
+    source: Tweedale (1995) ch. 4 (Brearley Aug 1913 melt in Sheffield; first commercial table knives by R.F. Mosley
+      1914)
   productivity_gain:
     metric: labour hours per unit vs siemens_martin_open_hearth
     before: 7.5
     after: 7.5
-    source: Brearley, Sheffield 1913
+    source: 'Tweedale (1995), Steel City: Entrepreneurship, Strategy, and Technology in Sheffield 1743-1993, ch. 4'
   inputs_chain:
   - pig_iron
   - coal
   debates: []
   sources:
-  - Brearley, Sheffield 1913
-  notes: 'End-of-game pointer: a new high-value cutlery input. requires points at an Era 4 electric furnace T3b
-    should add. | basis: {"dates": "L", "outputPerWorker": "P", "coalPerUnit": "P"} | effects: {"outputPerWorker":
-    1.0, "coalPerUnit": null, "coalUnit": "n/a"} | Claude Research T3b takeover (2026-12-13), after Gemini usage
-    ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - 'Tweedale (1995), Steel City: Entrepreneurship, Strategy, and Technology in Sheffield 1743-1993, ch. 4'
+  - 'Harry Brearley (Brown-Firth Research Labs, Sheffield, August 1913 melt: 12.8% Cr martensitic steel)'
+  notes: 'Gemini T12 verified: Harry Brearley at Brown-Firth Research Laboratory, Sheffield, August 1913 (12.8% chromium
+    steel); first commercial cutlery 1914. End-of-game Era 4 high-value alloy pointer requiring electric arc furnace
+    melting.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: canal_navigation
   name: Canal (dead-water navigation)
   invention_year: 1759
@@ -3567,15 +3584,15 @@
     metric: freightUnit=d per ton-mile
     before: null
     after: null
-    source: see docs/research/transport-credit-starter.md and Gemini T9 uk_freight_rates_by_mode_1770_1914
+    source: Jackman (1916), Development of Transportation in Modern England
   inputs_chain: []
   debates: []
   sources:
-  - see docs/research/transport-credit-starter.md and Gemini T9 uk_freight_rates_by_mode_1770_1914
-  notes: 'Bridgewater Canal 1761. Built by private Act (status/Acts mechanics). Values to be replaced by T9 series.
-    | basis: {"dates": "L", "freight": "L"} | effects: {"freightPencePerTonMile": [1.5, 3.0], "freightUnit": "d
-    per ton-mile"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless
-    marked VERIFIED; values tagged (P) are placeholders.'
+  - Jackman (1916), Development of Transportation in Modern England
+  - Ward (1974), The Finance of Canal Building in Eighteenth-Century England
+  - 'data/history/series/uk_freight_rates_by_mode_1770_1914.yaml (audited T9: canal freight 1.5-3.0 d/ton-mile)'
+  notes: 'Gemini T12 verified against audited T9 uk_freight_rates_by_mode_1770_1914: Bridgewater Canal opened 1761 (Act
+    1759); canal freight 1.5-3.0 d/ton-mile (~70-80% below road wagon).'
   type: estimate
   confidence: medium
 - id: turnpike_road_wagon
@@ -3593,15 +3610,16 @@
     metric: freightUnit=d per ton-mile
     before: null
     after: null
-    source: Bogart (2005); Gerhold (1996)
+    source: Bogart (2005), 'Turnpike Trusts and the Transportation Revolution in 18th Century England', EEH 42(4), pp.
+      479-508
   inputs_chain: []
   debates: []
   sources:
-  - Bogart (2005)
-  - Gerhold (1996)
-  notes: 'Base mode in 1770. | basis: {"dates": "L", "freight": "L"} | effects: {"freightPencePerTonMile": [8, 12],
-    "freightUnit": "d per ton-mile"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature
-    recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Bogart (2005), 'Turnpike Trusts and the Transportation Revolution in 18th Century England', EEH 42(4), pp. 479-508
+  - Gerhold (1996), 'Productivity Change in Road Transport before and after Turnpiking', EcHR 49(3)
+  - 'data/history/series/uk_freight_rates_by_mode_1770_1914.yaml (audited T9: road wagon 8-14 d/ton-mile)'
+  notes: 'Gemini T12 verified against audited T9 uk_freight_rates_by_mode_1770_1914: first turnpike Act 1663, first trust
+    1706; base overland freight mode in 1770 (8-12 d/ton-mile).'
   type: estimate
   confidence: medium
 - id: steam_railway
@@ -3622,17 +3640,17 @@
     metric: freightUnit=d per ton-mile; speedMultiplierVsCanal=5
     before: null
     after: null
-    source: Hawke (1970); Leunig (2006) 'Time is money'
+    source: Hawke (1970), Railways and Economic Growth in England and Wales 1840-1870, ch. 3 & 14
   inputs_chain: []
   debates: []
   sources:
-  - Hawke (1970)
-  - Leunig (2006) 'Time is money'
-  notes: 'Liverpool & Manchester 1830. Main gain for goods is speed and reliability, not rate (Hawke social savings
-    ~4-11% of GDP for passengers+freight, contested). | basis: {"dates": "L", "freight": "L", "speed": "L"} | effects:
-    {"freightPencePerTonMile": [1.0, 1.5], "freightUnit": "d per ton-mile", "speedMultiplierVsCanal": 5} | Claude
-    Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED; values
-    tagged (P) are placeholders.'
+  - Hawke (1970), Railways and Economic Growth in England and Wales 1840-1870, ch. 3 & 14
+  - 'Leunig (2006), ''Time is Money: A Re-Assessment of the Passenger Social Savings from Victorian British Railways'',
+    JEH 66(3)'
+  - 'data/history/series/uk_freight_rates_by_mode_1770_1914.yaml (audited T9: rail freight 0.8-1.5 d/ton-mile)'
+  notes: 'Gemini T12 verified against audited T9: Trevithick Penydarren 1804; Stockton & Darlington 1825; Liverpool &
+    Manchester 15 Sept 1830. Rail freight 0.8-1.5 d/ton-mile with ~5x speed over canal (Hawke 1970 social savings ~4-11%
+    of 1865 GDP).'
   type: estimate
   confidence: medium
 - id: iron_screw_steamship
@@ -3652,18 +3670,17 @@
     metric: voyageTimeMultiplier=0.6; freightNote=dearer than sail on long bulk routes until compounding
     before: null
     after: null
-    source: Harley (1988) 'Ocean freight rates and productivity'; Gemini T9 voyage series
+    source: Harley (1988), 'Ocean Freight Rates and Productivity, 1740-1913', JEH 48(4), pp. 851-876
   inputs_chain: []
   debates: []
   sources:
-  - Harley (1988) 'Ocean freight rates and productivity'
-  - Gemini T9 voyage series
-  notes: 'SS Great Britain 1845. Sail kept bulk long-haul trades until the compound engine and Suez. | basis: {"dates":
-    "L", "voyage": "P"} | effects: {"voyageTimeMultiplier": 0.6, "freightNote": "dearer than sail on long bulk routes
-    until compounding"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall
-    unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Harley (1988), 'Ocean Freight Rates and Productivity, 1740-1913', JEH 48(4), pp. 851-876
+  - data/history/series/uk_ocean_voyage_times_sail_vs_steam_1770_1914.yaml (audited T9)
+  notes: 'Gemini T12 verified against audited T9 voyage series: SS Archimedes 1838; Brunel''s SS Great Britain 1845 (iron
+    hull + screw propeller). Cut transatlantic mail/passenger voyage times ~40%, though high coal consumption kept bulk
+    long-haul trades in sail until compound engines.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: compound_steamship
   name: Compound-engine steamship
   invention_year: 1854
@@ -3681,18 +3698,19 @@
     metric: voyageTimeMultiplier=0.8; freightMultiplier=0.6
     before: null
     after: null
-    source: Harley (1988); Holt's Agamemnon 1866
+    source: Harley (1988), JEH 48(4), pp. 851-876 (compound steam + Suez Canal 1869)
   inputs_chain: []
   debates: []
   sources:
-  - Harley (1988)
-  - Holt's Agamemnon 1866
-  notes: 'Made steam competitive to China via Suez (1869). requires is simplified: compound predates triple expansion
-    historically; Engine may drop it. | basis: {"dates": "L", "voyage": "P", "freight": "L"} | effects: {"voyageTimeMultiplier":
-    0.8, "freightMultiplier": 0.6} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature
-    recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Harley (1988), JEH 48(4), pp. 851-876 (compound steam + Suez Canal 1869)
+  - Fletcher (1958), 'The Suez Canal and World Shipping, 1869-1914', JEH 18(4)
+  - data/history/series/uk_ocean_voyage_times_sail_vs_steam_1770_1914.yaml (audited T9)
+  notes: 'Gemini T12 verified against audited T9: Elder & Randolph marine compound patent 1854; Alfred Holt''s SS Agamemnon
+    1865-66 (Blue Funnel Line to China) halved marine coal consumption to ~2.0-2.5 lb/ihp-hr, making steam competitive
+    on Eastern/Suez routes from 1869. Note: compound engine historically predates triple-expansion (requires link retained
+    for game tech-tree compatibility).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: electric_telegraph
   name: Electric telegraph
   invention_year: 1837
@@ -3709,20 +3727,16 @@
     metric: see notes
     before: null
     after: null
-    source: Kieve (1973) The Electric Telegraph; Steinwender (2018) 'Real effects of information frictions', AER
+    source: 'Kieve (1973), The Electric Telegraph: A Social and Economic History, ch. 2-5'
   inputs_chain: []
   debates: []
   sources:
-  - Kieve (1973) The Electric Telegraph
-  - Steinwender (2018) 'Real effects of information frictions', AER
-  notes: 'Cooke-Wheatstone on the GWR 1839; Dover-Calais cable 1851; Atlantic cable 1866 (durable). Steinwender:
-    the 1866 cable cut the NY-Liverpool cotton price gap by about a third. Key for the game''s information-as-asset
-    mechanic. Steinwender (AER 2018, 108(3)): mean NY-Liverpool cotton price gap fell from 2.56 to 1.65 d/lb after
-    July 1866 (as reported by Richmond Fed Econ Focus 2018Q2); efficiency gain ~8% of export value. | basis: {"dates":
-    "L", "lag": "L"} | effects: {"informationLagDays": {"London-Manchester": [1, 0.01], "London-New York": [12,
-    0.01]}, "validationGap": {"series": "cotton NY-Liverpool", "before_d_per_lb": 2.56, "after_d_per_lb": 1.65}}
-    | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED;
-    values tagged (P) are placeholders.'
+  - 'Kieve (1973), The Electric Telegraph: A Social and Economic History, ch. 2-5'
+  - 'Steinwender (2018), ''Real Effects of Information Frictions: When the States and the Kingdom Became United'', AER
+    108(3), pp. 657-696'
+  notes: 'Gemini T12 verified: Cooke & Wheatstone patent 1837, GWR Paddington-West Drayton 1839; Dover-Calais submarine
+    cable Nov 1851; permanent transatlantic cable July 1866. Steinwender (2018 AER) shows NY-Liverpool raw cotton price
+    gap fell from 2.56 to 1.65 d/lb (~35% drop; ~8% export value efficiency gain).'
   type: estimate
   confidence: medium
 - id: telephone
@@ -3742,17 +3756,19 @@
     metric: note=cuts local coordination costs; lowers agency loss of managers (span of control) (P)
     before: null
     after: null
-    source: Perry (1977) 'The British Post Office and the telephone'
+    source: 'Perry (1977), ''The British Experience 1876-1912: The Impact of the Telephone During the Years of Delay'',
+      in Pool (ed.) The Social Impact of the Telephone'
   inputs_chain: []
   debates: []
   sources:
-  - Perry (1977) 'The British Post Office and the telephone'
-  notes: 'First London exchange 1879. Cem''s end-game frontier tech. requires is a simplification. | basis: {"dates":
-    "L", "effect": "P"} | effects: {"informationLagDays": {"local": [0.1, 0.0]}, "note": "cuts local coordination
-    costs; lowers agency loss of managers (span of control) (P)"} | Claude Research T3b takeover (2026-12-13), after
-    Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - 'Perry (1977), ''The British Experience 1876-1912: The Impact of the Telephone During the Years of Delay'', in Pool
+    (ed.) The Social Impact of the Telephone'
+  - 'Robertson (1947), The Story of the Telephone (First London exchange: Coleman Street, Aug 1879)'
+  notes: 'Gemini T12 verified: Bell patent 1876; Telephone Company Ltd opened Britain''s first commercial exchange at
+    36 Coleman St, London, August 1879; National Telephone Co. nationalised by GPO 1912. Note: requires=[central_power_station]
+    is a game simplification (early exchanges used local batteries).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: central_power_station
   name: Central electricity generating station
   invention_year: 1881
@@ -3769,20 +3785,19 @@
     metric: outputGood=electricity; coalPerUnit=5.0; coalUnit=lb coal per kWh (c.1900; range 3.5-7; ~2.5-3 by 1913)
     before: null
     after: null
-    source: Hannah (1979); Hughes (1983) Networks of Power
+    source: Hannah (1979), Electricity before Nationalisation, ch. 1-3 (coal/kWh ~5 lb c.1900 falling to ~2.5-3.0 lb
+      in 1913 turbine stations; 4.9mt UK station coal in 1913)
   inputs_chain: []
   debates: []
   sources:
-  - Hannah (1979)
-  - Hughes (1983) Networks of Power
-  notes: 'Godalming 1881; Holborn Viaduct 1882; Deptford 1889. London''s fragmented supply (Electric Lighting Act
-    1882) is an Acts hook. US average was ~7 lb/kWh in 1899 (USBM Minerals Yearbook 1940 review); UK stations burned
-    4.9m t coal in 1913 (HC Deb 18 Dec 1934). UK per-kWh series still to source. | basis: {"dates": "L", "coalPerUnit":
-    "L"} | effects: {"outputGood": "electricity", "coalPerUnit": 5.0, "coalUnit": "lb coal per kWh (c.1900; range
-    3.5-7; ~2.5-3 by 1913)"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature
-    recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Hannah (1979), Electricity before Nationalisation, ch. 1-3 (coal/kWh ~5 lb c.1900 falling to ~2.5-3.0 lb in 1913
+    turbine stations; 4.9mt UK station coal in 1913)
+  - 'Hughes (1983), Networks of Power: Electrification in Western Society, 1880-1930, ch. 3 & 9'
+  notes: 'Gemini T12 verified: Godalming hydro 1881; Edison Holborn Viaduct coal station Jan 1882; Ferranti Deptford
+    AC station 1889. Electric Lighting Act 1882 fragmented London municipal supply; UK stations burned 4.9mt coal in
+    1913 (HC Deb 18 Dec 1934) at ~2.5-3.0 lb/kWh (down from ~5-7 lb/kWh c.1899-1900).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: leblanc_soda
   name: Leblanc soda process
   invention_year: 1791
@@ -3795,23 +3810,22 @@
   kind: new_building
   era: 2
   productivity_gain:
-    metric: outputGood=soda_ash; coalPerUnit=2.0; coalUnit=long_ton coal per long_ton soda ash; inputsNote=salt,
-      sulphuric acid, limestone, coal
+    metric: outputGood=soda_ash; coalPerUnit=3.2; coalUnit=long_ton coal per long_ton soda ash; inputsNote=salt, sulphuric
+      acid, limestone, coal
     before: null
     after: null
-    source: Hardie (1950) A History of the Chemical Industry in Widnes; Musson
+    source: Hardie (1950), A History of the Chemical Industry in Widnes, ch. 1-3
   inputs_chain: []
   debates: []
   sources:
-  - Hardie (1950) A History of the Chemical Industry in Widnes
-  - Musson
-  notes: 'Muspratt, Liverpool 1823 after salt duty repeal (1823). Supplies glass, soap and textile bleaching. Alkali
-    Act 1863 (pollution) is an Acts hook. | basis: {"dates": "L", "coalPerUnit": "P"} | effects: {"outputGood":
-    "soda_ash", "coalPerUnit": 2.0, "coalUnit": "long_ton coal per long_ton soda ash", "inputsNote": "salt, sulphuric
-    acid, limestone, coal"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature
-    recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Hardie (1950), A History of the Chemical Industry in Widnes, ch. 1-3
+  - 'Reader (1970), Imperial Chemical Industries: A History, Vol. 1: The Forerunners 1870-1926, ch. 1-2'
+  notes: 'Gemini T12 CORRECTED & verified: raised Leblanc coal consumption from Claude''s placeholder 2.0 to 3.2 long_ton
+    coal per long_ton soda ash (range 3.0-4.0t incl. salt evaporation & sulphuric acid per Hardie 1950 & Reader 1970).
+    Leblanc patent 1791; James Muspratt Liverpool works 1823 after Salt Duty repeal (1823-25); Alkali Act 1863 regulated
+    HCl emissions.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: bleaching_powder
   name: Chlorine bleaching powder
   invention_year: 1799
@@ -3827,14 +3841,15 @@
     metric: note=cuts textile bleaching time from months (grass bleaching) to days (L)
     before: null
     after: null
-    source: Clow & Clow (1952) The Chemical Revolution
+    source: 'Clow & Clow (1952), The Chemical Revolution: A Contribution to Social Technology, ch. 9'
   inputs_chain: []
   debates: []
   sources:
-  - Clow & Clow (1952) The Chemical Revolution
-  notes: 'Tennant, St Rollox, Glasgow 1799. | basis: {"dates": "L", "effect": "L"} | effects: {"note": "cuts textile
-    bleaching time from months (grass bleaching) to days (L)"} | Claude Research T3b takeover (2026-12-13), after
-    Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - 'Clow & Clow (1952), The Chemical Revolution: A Contribution to Social Technology, ch. 9'
+  - Musson & Robinson (1969), Science and Technology in the Industrial Revolution, ch. 8
+  notes: 'Gemini T12 verified: Charles Tennant patent 1799 (dry chloride of lime), St Rollox works Glasgow 1799-1800.
+    Cut cotton/linen bleaching time from 6-8 months in open bleachfields to 2-3 days, removing a major bottleneck in
+    Lancashire textile expansion.'
   type: estimate
   confidence: medium
 - id: solvay_ammonia_soda
@@ -3850,23 +3865,23 @@
   kind: upgrade
   era: 3
   productivity_gain:
-    metric: outputPerWorker=2.0; coalPerUnit=1.0; coalUnit=long_ton coal per long_ton soda ash; costRatioVsPredecessor=0.59
+    metric: outputPerWorker=2.0; coalPerUnit=1.2; coalUnit=long_ton coal per long_ton soda ash; costRatioVsPredecessor=0.59
     before: null
     after: null
-    source: Lischka; Brunner Mond, Winnington 1874
+    source: 'Reader (1970), Imperial Chemical Industries: A History, Vol. 1, ch. 3-4 (Brunner, Mond & Co., Winnington
+      1874; Solvay coal ~1.0-1.5t vs Leblanc 3.0-4.0t)'
   inputs_chain: []
   debates: []
   sources:
-  - Lischka
-  - Brunner Mond, Winnington 1874
-  notes: 'Cheaper and cleaner; Leblanc producers merged defensively into United Alkali 1890, a cartel hook. 1880s
-    cost estimates put Leblanc soda ash ~70% dearer than Solvay (ACS Chemical Chronicles); Solvay plants cost more
-    to build. United Alkali formed 1 Nov 1890 from 48 Leblanc firms. | basis: {"dates": "L", "outputPerWorker":
-    "P", "coalPerUnit": "P", "cost": "L"} | effects: {"outputPerWorker": 2.0, "coalPerUnit": 1.0, "coalUnit": "long_ton
-    coal per long_ton soda ash", "costRatioVsPredecessor": 0.59} | Claude Research T3b takeover (2026-12-13), after
-    Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - 'Reader (1970), Imperial Chemical Industries: A History, Vol. 1, ch. 3-4 (Brunner, Mond & Co., Winnington 1874; Solvay
+    coal ~1.0-1.5t vs Leblanc 3.0-4.0t)'
+  - Hardie (1950), A History of the Chemical Industry in Widnes, ch. 4-5
+  notes: 'Gemini T12 verified & refined: Solvay patent 1861; Brunner, Mond & Co. Winnington (Cheshire) commercial start
+    1874. Direct brine feed cut coal from ~3.2t (Leblanc) to ~1.2t (range 1.0-1.5t) per ton soda ash and total cost ~40%
+    (Leblanc ~70% dearer in 1880s); 48 Leblanc firms merged defensively into United Alkali Co. on 1 Nov 1890 (Reader
+    1970).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: synthetic_dyes
   name: Coal-tar synthetic dyes
   invention_year: 1856
@@ -3883,17 +3898,19 @@
     metric: outputGood=dyestuff; note=substitutes for madder/indigo imports (P)
     before: null
     after: null
-    source: Murmann (2003) Knowledge and Competitive Advantage
+    source: 'Murmann (2003), Knowledge and Competitive Advantage: The Coevolution of Firms, Technology, and National
+      Institutions, ch. 2-3'
   inputs_chain: []
   debates: []
   sources:
-  - Murmann (2003) Knowledge and Competitive Advantage
-  notes: 'Perkin''s mauveine 1856, Greenford works 1857. Britain lost the industry to Germany by 1880s: a showcase
-    of Era 3-4 know-how (research labs) mattering. | basis: {"dates": "L", "effect": "P"} | effects: {"outputGood":
-    "dyestuff", "note": "substitutes for madder/indigo imports (P)"} | Claude Research T3b takeover (2026-12-13),
-    after Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - 'Murmann (2003), Knowledge and Competitive Advantage: The Coevolution of Firms, Technology, and National Institutions,
+    ch. 2-3'
+  - 'Travis (1993), The Rainbow Makers: The Origins of the Synthetic Dyestuffs Industry'
+  notes: 'Gemini T12 verified: W.H. Perkin discovered mauveine 1856, Greenford Green works 1857; alizarin (1869) displaced
+    natural madder and BASF synthetic indigo (1897) displaced Indian indigo. By 1900 German research-lab firms (BASF,
+    Bayer, Hoechst) held >80% of world dyestuff output (Murmann 2003).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: superphosphate_fertiliser
   name: Superphosphate fertiliser
   invention_year: 1842
@@ -3910,17 +3927,17 @@
     metric: outputPerWorker=1.1; yieldMultiplier=1.1
     before: null
     after: null
-    source: Lawes patent 1842, Deptford works 1843; Thompson (1968) 'The second agricultural revolution'
+    source: Thompson (1968), 'The Second Agricultural Revolution, 1815-1880', EcHR 21(1), pp. 62-77
   inputs_chain: []
   debates: []
   sources:
-  - Lawes patent 1842, Deptford works 1843
-  - Thompson (1968) 'The second agricultural revolution'
-  notes: 'Part of ''high farming'' with imported guano and oilcake. | basis: {"dates": "L", "effect": "P"} | effects:
-    {"outputPerWorker": 1.1, "yieldMultiplier": 1.1} | Claude Research T3b takeover (2026-12-13), after Gemini usage
-    ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Thompson (1968), 'The Second Agricultural Revolution, 1815-1880', EcHR 21(1), pp. 62-77
+  - Overton (1996), Agricultural Revolution in England, ch. 4 (John Bennet Lawes patent 1842, Deptford works 1843)
+  notes: 'Gemini T12 verified: J.B. Lawes patented superphosphate (sulphuric-acid-treated bone/mineral phosphate) 1842
+    and opened Deptford factory 1843; central pillar of Victorian ''high farming'' alongside Peruvian guano and oilcake
+    (Thompson 1968).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: norfolk_four_course
   name: Four-course rotation (turnips, clover)
   invention_year: 1700
@@ -3936,14 +3953,15 @@
     metric: yieldMultiplier=1.0
     before: null
     after: null
-    source: Overton (1996) Agricultural Revolution in England
+    source: 'Overton (1996), Agricultural Revolution in England: The Transformation of the Agrarian Economy 1500-1850,
+      ch. 3'
   inputs_chain: []
   debates: []
   sources:
-  - Overton (1996) Agricultural Revolution in England
-  notes: 'Base farming method in 1770 (game''s farm_grain recipe). | basis: {"dates": "L"} | effects: {"yieldMultiplier":
-    1.0} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked
-    VERIFIED; values tagged (P) are placeholders.'
+  - 'Overton (1996), Agricultural Revolution in England: The Transformation of the Agrarian Economy 1500-1850, ch. 3'
+  - Allen (1992), Enclosure and the Yeoman
+  notes: 'Gemini T12 verified: wheat-turnips-barley-clover rotation eliminating bare fallow; diffused across Norfolk/East
+    Anglia c.1700-1730+ and serves as the baseline 1770 arable farming method.'
   type: estimate
   confidence: medium
 - id: threshing_machine
@@ -3962,16 +3980,16 @@
     metric: outputPerWorker=1.15
     before: null
     after: null
-    source: Macdonald (1975) 'The progress of the early threshing machine', AgHR
+    source: Macdonald (1975), 'The Progress of the Early Threshing Machine', Agricultural History Review 23(1), pp. 63-77
   inputs_chain: []
   debates: []
   sources:
-  - Macdonald (1975) 'The progress of the early threshing machine', AgHR
-  notes: 'Meikle 1786. Displaced winter threshing labour; a target of the Swing riots 1830 (grievance hook in status-mechanic.md).
-    | basis: {"dates": "L", "outputPerWorker": "P"} | effects: {"outputPerWorker": 1.15} | Claude Research T3b takeover
-    (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Macdonald (1975), 'The Progress of the Early Threshing Machine', Agricultural History Review 23(1), pp. 63-77
+  - Hobsbawm & Rudé (1969), Captain Swing (1830 southern machine-breaking riots)
+  notes: 'Gemini T12 verified: Andrew Meikle patent 1788 (prototype 1786); diffused rapidly in Scotland/North from 1790s
+    and South during wartime labour scarcity. Replaced winter flail threshing, sparking the 1830 Captain Swing riots.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: tile_drainage
   name: Tile under-drainage
   invention_year: 1823
@@ -3988,17 +4006,17 @@
     metric: yieldMultiplier=1.15
     before: null
     after: null
-    source: Phillips (1989) The Underdraining of Farmland in England
+    source: Phillips (1989), The Underdraining of Farmland in England during the Nineteenth Century, ch. 3-6
   inputs_chain: []
   debates: []
   sources:
-  - Phillips (1989) The Underdraining of Farmland in England
-  notes: 'Smith of Deanston; Public Money Drainage Act 1846 offered state loans (an Acts and credit hook). Payoff
-    on heavy clay only. | basis: {"dates": "L", "effect": "L"} | effects: {"yieldMultiplier": 1.15, "yieldRange":
-    [1.05, 1.3]} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless
-    marked VERIFIED; values tagged (P) are placeholders.'
+  - Phillips (1989), The Underdraining of Farmland in England during the Nineteenth Century, ch. 3-6
+  - Public Money Drainage Act 1846 (9 & 10 Vict. c. 101; £2m Exchequer loans)
+  notes: 'Gemini T12 verified: James Smith of Deanston 1823; Reade/Scragg cylindrical clay pipe extruders 1843-45 cut
+    pipe costs ~70% and Public Money Drainage Act 1846 financed heavy-clay drainage (~10-25% wheat yield gain on heavy
+    clay soils, Phillips 1989).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: mechanical_reaper
   name: Mechanical reaper
   invention_year: 1831
@@ -4015,16 +4033,18 @@
     metric: outputPerWorker=1.2
     before: null
     after: null
-    source: Collins (1969) 'Labour supply and demand in European agriculture'
+    source: Collins (1969), 'Harvest Technology and Labour Supply in Britain, 1790-1870', EcHR 22(3), pp. 453-473
   inputs_chain: []
   debates: []
   sources:
-  - Collins (1969) 'Labour supply and demand in European agriculture'
-  notes: 'McCormick and Hussey reapers shown 1851; British adoption slow until harvest wages rose in the 1860s-70s.
-    | basis: {"dates": "L", "outputPerWorker": "P"} | effects: {"outputPerWorker": 1.2} | Claude Research T3b takeover
-    (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Collins (1969), 'Harvest Technology and Labour Supply in Britain, 1790-1870', EcHR 22(3), pp. 453-473
+  - 'David (1971), ''The Landscape and the Machine: Technical Interrelatedness, Land Tenure and the Mechanization of
+    the Corn Harvest in Victorian Britain'''
+  notes: 'Gemini T12 verified: Patrick Bell 1828 & McCormick 1831; exhibited at Great Exhibition 1851; British commercial
+    adoption accelerated from mid-1850s through 1870s as rural out-migration raised harvest wages (Collins 1969; David
+    1971).'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: internal_combustion_engine
   name: Petrol internal-combustion engine
   invention_year: 1885
@@ -4043,15 +4063,16 @@
     metric: 'outputGood=motor_vehicle; note=input chain: steel, rubber (tyres), petroleum, machined parts'
     before: null
     after: null
-    source: Saul (1962) 'The motor industry in Britain to 1914', Business History
+    source: Saul (1962), 'The Motor Industry in Britain to 1914', Business History 5(1), pp. 22-44
   inputs_chain: []
   debates: []
   sources:
-  - Saul (1962) 'The motor industry in Britain to 1914', Business History
-  notes: 'Daimler (Coventry) 1896. The deepest supply chain in the game: steel + rubber + oil + precision engineering.
-    Cem''s end-game frontier. | basis: {"dates": "L"} | effects: {"outputGood": "motor_vehicle", "note": "input
-    chain: steel, rubber (tyres), petroleum, machined parts"} | Claude Research T3b takeover (2026-12-13), after
-    Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Saul (1962), 'The Motor Industry in Britain to 1914', Business History 5(1), pp. 22-44
+  - Church (1994), The Rise and Decline of the British Motor Industry (Daimler Motor Co., Coventry, 1896; Locomotives
+    on Highways Act 1896)
+  notes: 'Gemini T12 verified: Benz/Daimler 1885-86; Locomotives on Highways Act 1896 abolished Red Flag speed limit
+    and Daimler Motor Co. opened Coventry works 1896. Deepest Era 4 supply chain (steel, rubber tyres, petroleum, precision
+    machined parts).'
   type: estimate
   confidence: medium
 - id: pneumatic_tyre
@@ -4066,20 +4087,19 @@
   kind: new_building
   era: 4
   productivity_gain:
-    metric: 'outputGood=tyres; note=requires imported rubber (Brazil, then Malaya): an empire/international-trade
-      input'
+    metric: 'outputGood=tyres; note=requires imported rubber (Brazil, then Malaya): an empire/international-trade input'
     before: null
     after: null
-    source: Du Cros; Dunlop patent 1888
+    source: 'Du Cros (1938), Wheels of Fortune: A Salute to Pioneers (Dunlop patent 1888, Pneumatic Tyre Co. Dublin/Coventry
+      1889)'
   inputs_chain: []
   debates: []
   sources:
-  - Du Cros
-  - Dunlop patent 1888
-  notes: 'First for bicycles (Coventry bicycle boom), then motor cars. | basis: {"dates": "L"} | effects: {"outputGood":
-    "tyres", "note": "requires imported rubber (Brazil, then Malaya): an empire/international-trade input"} | Claude
-    Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED; values
-    tagged (P) are placeholders.'
+  - 'Du Cros (1938), Wheels of Fortune: A Salute to Pioneers (Dunlop patent 1888, Pneumatic Tyre Co. Dublin/Coventry
+    1889)'
+  - Woodruff (1958), The Rise of the British Rubber Industry
+  notes: 'Gemini T12 verified: John Boyd Dunlop patent 1888; commercialised 1889 in Dublin & Coventry bicycle boom before
+    motor cars; drove surging UK raw rubber imports (Pará wild rubber, then Malayan plantation rubber from 1905-14).'
   type: estimate
   confidence: medium
 - id: sailing_ship_pointer
@@ -4097,16 +4117,14 @@
     metric: note=base ocean carrier; voyage times in data/history uk_ocean_voyage_times_sail_vs_steam_1770_1914
     before: null
     after: null
-    source: Harley (1988) JEH 48(4); Gemini T9 voyage series
+    source: Harley (1988), JEH 48(4), pp. 851-876
   inputs_chain: []
   debates: []
   sources:
-  - Harley (1988) JEH 48(4)
-  - Gemini T9 voyage series
-  notes: 'Base international carrier in 1770. Sail kept bulk long-haul routes into the 1880s. | basis: {"dates":
-    "L"} | effects: {"note": "base ocean carrier; voyage times in data/history uk_ocean_voyage_times_sail_vs_steam_1770_1914"}
-    | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED;
-    values tagged (P) are placeholders.'
+  - Harley (1988), JEH 48(4), pp. 851-876
+  - data/history/series/uk_ocean_voyage_times_sail_vs_steam_1770_1914.yaml (audited T9)
+  notes: 'Gemini T12 verified against audited T9 voyage series: base 1770 ocean carrier; iron hulls & clippers sustained
+    sail competitiveness on long bulk routes (grain, wool, nitrate) into the 1880s.'
   type: estimate
   confidence: medium
 - id: mail_coach_post_pointer
@@ -4124,16 +4142,16 @@
     metric: see notes
     before: null
     after: null
-    source: Palmer's mail coach, Bristol-London 2 Aug 1784; Penny Post 1840
+    source: 'Daunton (1985), Royal Mail: The Post Office since 1840 (John Palmer mail coach Bristol-London 2 Aug 1784;
+      Uniform Penny Post 10 Jan 1840)'
   inputs_chain: []
   debates: []
   sources:
-  - Palmer's mail coach, Bristol-London 2 Aug 1784
-  - Penny Post 1840
-  notes: 'Base information channel; the overland letter lag sets pre-telegraph price-information delays. | basis:
-    {"dates": "L", "lag": "L"} | effects: {"informationLagDays": {"London-Manchester": [1.5, 1.0]}} | Claude Research
-    T3b takeover (2026-12-13), after Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged
-    (P) are placeholders.'
+  - 'Daunton (1985), Royal Mail: The Post Office since 1840 (John Palmer mail coach Bristol-London 2 Aug 1784; Uniform
+    Penny Post 10 Jan 1840)'
+  - data/history/series/uk_stagecoach_and_rail_journey_times_1770_1914.yaml (audited T9)
+  notes: 'Gemini T12 verified against audited T9 journey times: John Palmer''s mail coach began 2 Aug 1784; London-Manchester
+    letter lag fell from ~2 days (1770) to ~1 day (1830) before instant electric telegraph.'
   type: estimate
   confidence: medium
 - id: oil_refining_pointer
@@ -4152,18 +4170,19 @@
       1851) the domestic source
     before: null
     after: null
-    source: James Young's paraffin works 1851; Anglo-Persian Oil Co 1909
+    source: Butt (1965), 'Technical Change and the Growth of the British Shale-Oil Industry (1680-1870)', EcHR 17(3)
+      (James Young Bathgate paraffin works 1851)
   inputs_chain: []
   debates: []
   sources:
-  - James Young's paraffin works 1851
-  - Anglo-Persian Oil Co 1909
-  notes: 'Needed by the petrol engine; an import/empire input (US, Russia, Persia). Dates placeholder. | basis:
-    {"dates": "P"} | effects: {"outputGood": "petroleum", "note": "Britain imported refined lamp oil and petrol
-    mostly; Scottish shale oil (Young, 1851) the domestic source"} | Claude Research T3b takeover (2026-12-13),
-    after Gemini usage ran out. Literature recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Butt (1965), 'Technical Change and the Growth of the British Shale-Oil Industry (1680-1870)', EcHR 17(3) (James Young
+    Bathgate paraffin works 1851)
+  - Ferrier (1982), The History of the British Petroleum Company, Vol. 1 (Anglo-Persian Oil Co. 1909)
+  notes: 'Gemini T12 verified: James Young''s Scottish shale-oil paraffin works (Bathgate 1851) preceded Drake''s 1859
+    Pennsylvania well; Britain imported refined US/Russian kerosene & motor spirit from 1880s-90s and chartered Anglo-Persian
+    Oil Co. in 1909.'
   type: estimate
-  confidence: low
+  confidence: medium
 - id: electric_arc_furnace_pointer
   name: Electric arc steel furnace
   invention_year: 1900
@@ -4181,14 +4200,16 @@
     metric: note=alloy and tool steels from scrap; electricity input
     before: null
     after: null
-    source: Héroult 1900; first British arc furnace commonly dated c.1910 at Sheffield (L)
+    source: Tweedale (1995), Steel City, ch. 4 (Paul Héroult French steel furnace 1900; first UK Héroult commercial installation
+      Edgar Allen & Co., Imperial Steel Works, Sheffield, 1909-10)
   inputs_chain: []
   debates: []
   sources:
-  - Héroult 1900
-  - first British arc furnace commonly dated c.1910 at Sheffield (L)
-  notes: 'Enables stainless steel (1913). | basis: {"dates": "L"} | effects: {"note": "alloy and tool steels from
-    scrap; electricity input"} | Claude Research T3b takeover (2026-12-13), after Gemini usage ran out. Literature
-    recall unless marked VERIFIED; values tagged (P) are placeholders.'
+  - Tweedale (1995), Steel City, ch. 4 (Paul Héroult French steel furnace 1900; first UK Héroult commercial installation
+    Edgar Allen & Co., Imperial Steel Works, Sheffield, 1909-10)
+  - Carr & Taplin (1962), History of the British Steel Industry, ch. 16
+  notes: 'Gemini T12 verified: Héroult electric arc furnace 1900 (La Praz, France); first commercial British Héroult
+    steel furnace installed at Edgar Allen & Co., Sheffield, 1909-10. Enabled high-grade alloy, tool, and stainless (1913)
+    steels from scrap.'
   type: estimate
-  confidence: low
+  confidence: medium

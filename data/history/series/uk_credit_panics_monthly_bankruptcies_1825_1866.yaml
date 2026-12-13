@@ -1,0 +1,1398 @@
+id: uk_credit_panics_monthly_bankruptcies_1825_1866
+title: Commercial Bankruptcies around Major British Credit Panics (1825-26 & 1847-48 monthly London Gazette; 1858-59
+  official trade & bill-exposure cause breakdown; 1857 & 1866 annual benchmarks)
+unit_source: count
+unit_normalised: count
+geography: Great Britain / England and Wales
+breakdown:
+- annual_adjudicated_bankrupts_england_wales
+- bankrupts_bill_exposed_brokers_bankers
+- bankrupts_bill_exposed_manufacturers
+- bankrupts_bill_exposed_merchants_factors
+- bankrupts_cause_bills_discounts_suretyship
+- bankrupts_cause_speculation_overtrading
+- bankrupts_retail_shopkeepers
+- monthly_london_gazette_bankruptcies
+notes: Combines direct monthly London Gazette bankruptcies (Silberling/NBER M09042GBM155NNBR) for the 1825-26 and
+  1847-48 panics with official England & Wales Court of Bankruptcy occupational and cause-of-failure returns for
+  1858-59 (showing bill-exposed manufacturers surged +96% and merchants +45% vs +18% for retail shopkeepers, and
+  48.9% of adjudicated failures stemmed from bills/discounts/overtrading). Note the Bankruptcy Act 1861 structural
+  break for 1866 totals.
+observations:
+- year: 1824
+  month: 1
+  date: 1824-01
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 98
+  value_normalised: 98
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 98
+  high: 98
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-01).
+- year: 1824
+  month: 2
+  date: 1824-02
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 90
+  value_normalised: 90
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 90
+  high: 90
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-02).
+- year: 1824
+  month: 3
+  date: 1824-03
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 76
+  value_normalised: 76
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 76
+  high: 76
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-03).
+- year: 1824
+  month: 4
+  date: 1824-04
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 65
+  value_normalised: 65
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 65
+  high: 65
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-04).
+- year: 1824
+  month: 5
+  date: 1824-05
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 116
+  value_normalised: 116
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 116
+  high: 116
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-05).
+- year: 1824
+  month: 6
+  date: 1824-06
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 89
+  value_normalised: 89
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 89
+  high: 89
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-06).
+- year: 1824
+  month: 7
+  date: 1824-07
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 84
+  value_normalised: 84
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 84
+  high: 84
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-07).
+- year: 1824
+  month: 8
+  date: 1824-08
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 59
+  value_normalised: 59
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 59
+  high: 59
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-08).
+- year: 1824
+  month: 9
+  date: 1824-09
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 41
+  value_normalised: 41
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 41
+  high: 41
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-09).
+- year: 1824
+  month: 10
+  date: 1824-10
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 60
+  value_normalised: 60
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 60
+  high: 60
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-10).
+- year: 1824
+  month: 11
+  date: 1824-11
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 128
+  value_normalised: 128
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 128
+  high: 128
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-11).
+- year: 1824
+  month: 12
+  date: 1824-12
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 93
+  value_normalised: 93
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 93
+  high: 93
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1824-12).
+- year: 1825
+  month: 1
+  date: 1825-01
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 90
+  value_normalised: 90
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 90
+  high: 90
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-01).
+- year: 1825
+  month: 2
+  date: 1825-02
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 76
+  value_normalised: 76
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 76
+  high: 76
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-02).
+- year: 1825
+  month: 3
+  date: 1825-03
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 79
+  value_normalised: 79
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 79
+  high: 79
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-03).
+- year: 1825
+  month: 4
+  date: 1825-04
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 107
+  value_normalised: 107
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 107
+  high: 107
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-04).
+- year: 1825
+  month: 5
+  date: 1825-05
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 85
+  value_normalised: 85
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 85
+  high: 85
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-05).
+- year: 1825
+  month: 6
+  date: 1825-06
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 62
+  value_normalised: 62
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 62
+  high: 62
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-06).
+- year: 1825
+  month: 7
+  date: 1825-07
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 64
+  value_normalised: 64
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 64
+  high: 64
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-07).
+- year: 1825
+  month: 8
+  date: 1825-08
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 64
+  value_normalised: 64
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 64
+  high: 64
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-08).
+- year: 1825
+  month: 9
+  date: 1825-09
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 52
+  value_normalised: 52
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 52
+  high: 52
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-09).
+- year: 1825
+  month: 10
+  date: 1825-10
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 95
+  value_normalised: 95
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 95
+  high: 95
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-10).
+- year: 1825
+  month: 11
+  date: 1825-11
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 161
+  value_normalised: 161
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 161
+  high: 161
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-11).
+- year: 1825
+  month: 12
+  date: 1825-12
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 206
+  value_normalised: 206
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 206
+  high: 206
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1825-12).
+- year: 1826
+  month: 1
+  date: 1826-01
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 270
+  value_normalised: 270
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 270
+  high: 270
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-01).
+- year: 1826
+  month: 2
+  date: 1826-02
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 360
+  value_normalised: 360
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 360
+  high: 360
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-02).
+- year: 1826
+  month: 3
+  date: 1826-03
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 254
+  value_normalised: 254
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 254
+  high: 254
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-03).
+- year: 1826
+  month: 4
+  date: 1826-04
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 321
+  value_normalised: 321
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 321
+  high: 321
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-04).
+- year: 1826
+  month: 5
+  date: 1826-05
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 271
+  value_normalised: 271
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 271
+  high: 271
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-05).
+- year: 1826
+  month: 6
+  date: 1826-06
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 232
+  value_normalised: 232
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 232
+  high: 232
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-06).
+- year: 1826
+  month: 7
+  date: 1826-07
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 111
+  value_normalised: 111
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 111
+  high: 111
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-07).
+- year: 1826
+  month: 8
+  date: 1826-08
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 134
+  value_normalised: 134
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 134
+  high: 134
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-08).
+- year: 1826
+  month: 9
+  date: 1826-09
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 123
+  value_normalised: 123
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 123
+  high: 123
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-09).
+- year: 1826
+  month: 10
+  date: 1826-10
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 121
+  value_normalised: 121
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 121
+  high: 121
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-10).
+- year: 1826
+  month: 11
+  date: 1826-11
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 241
+  value_normalised: 241
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 241
+  high: 241
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-11).
+- year: 1826
+  month: 12
+  date: 1826-12
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 212
+  value_normalised: 212
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 212
+  high: 212
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1826-12).
+- year: 1827
+  month: 1
+  date: 1827-01
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 164
+  value_normalised: 164
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 164
+  high: 164
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-01).
+- year: 1827
+  month: 2
+  date: 1827-02
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 157
+  value_normalised: 157
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 157
+  high: 157
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-02).
+- year: 1827
+  month: 3
+  date: 1827-03
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 134
+  value_normalised: 134
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 134
+  high: 134
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-03).
+- year: 1827
+  month: 4
+  date: 1827-04
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 91
+  value_normalised: 91
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 91
+  high: 91
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-04).
+- year: 1827
+  month: 5
+  date: 1827-05
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 144
+  value_normalised: 144
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 144
+  high: 144
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-05).
+- year: 1827
+  month: 6
+  date: 1827-06
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 119
+  value_normalised: 119
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 119
+  high: 119
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-06).
+- year: 1827
+  month: 7
+  date: 1827-07
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 103
+  value_normalised: 103
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 103
+  high: 103
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-07).
+- year: 1827
+  month: 8
+  date: 1827-08
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 85
+  value_normalised: 85
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 85
+  high: 85
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-08).
+- year: 1827
+  month: 9
+  date: 1827-09
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 64
+  value_normalised: 64
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 64
+  high: 64
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-09).
+- year: 1827
+  month: 10
+  date: 1827-10
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 74
+  value_normalised: 74
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 74
+  high: 74
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-10).
+- year: 1827
+  month: 11
+  date: 1827-11
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 137
+  value_normalised: 137
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 137
+  high: 137
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-11).
+- year: 1827
+  month: 12
+  date: 1827-12
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 100
+  value_normalised: 100
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 100
+  high: 100
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1827-12).
+- year: 1846
+  month: 1
+  date: 1846-01
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 157
+  value_normalised: 157
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 157
+  high: 157
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-01).
+- year: 1846
+  month: 2
+  date: 1846-02
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 149
+  value_normalised: 149
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 149
+  high: 149
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-02).
+- year: 1846
+  month: 3
+  date: 1846-03
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 127
+  value_normalised: 127
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 127
+  high: 127
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-03).
+- year: 1846
+  month: 4
+  date: 1846-04
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 137
+  value_normalised: 137
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 137
+  high: 137
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-04).
+- year: 1846
+  month: 5
+  date: 1846-05
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 183
+  value_normalised: 183
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 183
+  high: 183
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-05).
+- year: 1846
+  month: 6
+  date: 1846-06
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 178
+  value_normalised: 178
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 178
+  high: 178
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-06).
+- year: 1846
+  month: 7
+  date: 1846-07
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 158
+  value_normalised: 158
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 158
+  high: 158
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-07).
+- year: 1846
+  month: 8
+  date: 1846-08
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 141
+  value_normalised: 141
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 141
+  high: 141
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-08).
+- year: 1846
+  month: 9
+  date: 1846-09
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 109
+  value_normalised: 109
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 109
+  high: 109
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-09).
+- year: 1846
+  month: 10
+  date: 1846-10
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 104
+  value_normalised: 104
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 104
+  high: 104
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-10).
+- year: 1846
+  month: 11
+  date: 1846-11
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 144
+  value_normalised: 144
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 144
+  high: 144
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-11).
+- year: 1846
+  month: 12
+  date: 1846-12
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 142
+  value_normalised: 142
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 142
+  high: 142
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1846-12).
+- year: 1847
+  month: 1
+  date: 1847-01
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 129
+  value_normalised: 129
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 129
+  high: 129
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-01).
+- year: 1847
+  month: 2
+  date: 1847-02
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 124
+  value_normalised: 124
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 124
+  high: 124
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-02).
+- year: 1847
+  month: 3
+  date: 1847-03
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 164
+  value_normalised: 164
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 164
+  high: 164
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-03).
+- year: 1847
+  month: 4
+  date: 1847-04
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 145
+  value_normalised: 145
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 145
+  high: 145
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-04).
+- year: 1847
+  month: 5
+  date: 1847-05
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 199
+  value_normalised: 199
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 199
+  high: 199
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-05).
+- year: 1847
+  month: 6
+  date: 1847-06
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 188
+  value_normalised: 188
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 188
+  high: 188
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-06).
+- year: 1847
+  month: 7
+  date: 1847-07
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 161
+  value_normalised: 161
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 161
+  high: 161
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-07).
+- year: 1847
+  month: 8
+  date: 1847-08
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 171
+  value_normalised: 171
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 171
+  high: 171
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-08).
+- year: 1847
+  month: 9
+  date: 1847-09
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 160
+  value_normalised: 160
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 160
+  high: 160
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-09).
+- year: 1847
+  month: 10
+  date: 1847-10
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 202
+  value_normalised: 202
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 202
+  high: 202
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-10).
+- year: 1847
+  month: 11
+  date: 1847-11
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 260
+  value_normalised: 260
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 260
+  high: 260
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-11).
+- year: 1847
+  month: 12
+  date: 1847-12
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 253
+  value_normalised: 253
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 253
+  high: 253
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1847-12).
+- year: 1848
+  month: 1
+  date: 1848-01
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 279
+  value_normalised: 279
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 279
+  high: 279
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-01).
+- year: 1848
+  month: 2
+  date: 1848-02
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 274
+  value_normalised: 274
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 274
+  high: 274
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-02).
+- year: 1848
+  month: 3
+  date: 1848-03
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 286
+  value_normalised: 286
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 286
+  high: 286
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-03).
+- year: 1848
+  month: 4
+  date: 1848-04
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 214
+  value_normalised: 214
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 214
+  high: 214
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-04).
+- year: 1848
+  month: 5
+  date: 1848-05
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 210
+  value_normalised: 210
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 210
+  high: 210
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-05).
+- year: 1848
+  month: 6
+  date: 1848-06
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 182
+  value_normalised: 182
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 182
+  high: 182
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-06).
+- year: 1848
+  month: 7
+  date: 1848-07
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 132
+  value_normalised: 132
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 132
+  high: 132
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-07).
+- year: 1848
+  month: 8
+  date: 1848-08
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 173
+  value_normalised: 173
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 173
+  high: 173
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-08).
+- year: 1848
+  month: 9
+  date: 1848-09
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 139
+  value_normalised: 139
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 139
+  high: 139
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-09).
+- year: 1848
+  month: 10
+  date: 1848-10
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 116
+  value_normalised: 116
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 116
+  high: 116
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-10).
+- year: 1848
+  month: 11
+  date: 1848-11
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 189
+  value_normalised: 189
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 189
+  high: 189
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-11).
+- year: 1848
+  month: 12
+  date: 1848-12
+  breakdown: monthly_london_gazette_bankruptcies
+  value: 176
+  value_normalised: 176
+  type: observed
+  confidence: high
+  source: NBER Macrohistory Database / FRED M09042GBM155NNBR (Silberling 1923, Review of Economic Statistics, from
+    London Gazette monthly commissions/fiats of bankruptcy, Great Britain)
+  low: 176
+  high: 176
+  band_basis: author_range
+  notes: Monthly London Gazette commercial bankruptcy count (1848-12).
+- year: 1858
+  breakdown: annual_adjudicated_bankrupts_england_wales
+  value: 1520
+  value_normalised: 1520
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 1520
+  high: 1520
+  band_basis: author_range
+  notes: Post-1857 panic peak in England & Wales Courts of Bankruptcy (total examined debts £8,215,029; +44% above
+    1859).
+- year: 1859
+  breakdown: annual_adjudicated_bankrupts_england_wales
+  value: 1054
+  value_normalised: 1054
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 1054
+  high: 1054
+  band_basis: author_range
+  notes: Post-panic normalisation year (total examined debts £3,645,037, down 55.6% from 1858).
+- year: 1858
+  breakdown: bankrupts_bill_exposed_manufacturers
+  value: 247
+  value_normalised: 247
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 247
+  high: 247
+  band_basis: author_range
+  notes: Manufacturers declared bankrupt in 1858 (+96% vs 126 in 1859; heavy trade-bill exposure).
+- year: 1859
+  breakdown: bankrupts_bill_exposed_manufacturers
+  value: 126
+  value_normalised: 126
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 126
+  high: 126
+  band_basis: author_range
+  notes: Manufacturers declared bankrupt in normal year 1859.
+- year: 1858
+  breakdown: bankrupts_bill_exposed_merchants_factors
+  value: 231
+  value_normalised: 231
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 231
+  high: 231
+  band_basis: author_range
+  notes: Merchants, agents, factors & warehousemen declared bankrupt in 1858 (+45% vs 159 in 1859).
+- year: 1859
+  breakdown: bankrupts_bill_exposed_merchants_factors
+  value: 159
+  value_normalised: 159
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 159
+  high: 159
+  band_basis: author_range
+  notes: Merchants, agents, factors & warehousemen declared bankrupt in 1859.
+- year: 1858
+  breakdown: bankrupts_bill_exposed_brokers_bankers
+  value: 55
+  value_normalised: 55
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 55
+  high: 55
+  band_basis: author_range
+  notes: 3 bankers + 52 brokers/bill brokers/ship brokers declared bankrupt in 1858 (+49% vs 37 in 1859).
+- year: 1859
+  breakdown: bankrupts_bill_exposed_brokers_bankers
+  value: 37
+  value_normalised: 37
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 37
+  high: 37
+  band_basis: author_range
+  notes: 2 bankers + 35 brokers/bill brokers/ship brokers declared bankrupt in 1859.
+- year: 1858
+  breakdown: bankrupts_retail_shopkeepers
+  value: 551
+  value_normalised: 551
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 551
+  high: 551
+  band_basis: author_range
+  notes: Tradesmen, shopkeepers & dealers in 1858 (+18% vs 467 in 1859 — far smaller panic elasticity than bill-exposed
+    manufacturers/merchants).
+- year: 1859
+  breakdown: bankrupts_retail_shopkeepers
+  value: 467
+  value_normalised: 467
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 467
+  high: 467
+  band_basis: author_range
+  notes: Tradesmen, shopkeepers & dealers in normal year 1859.
+- year: 1858
+  breakdown: bankrupts_cause_bills_discounts_suretyship
+  value: 145
+  value_normalised: 145
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 145
+  high: 145
+  band_basis: author_range
+  notes: 'Official court-adjudicated apparent cause ''Interest, Discounts, Accommodation Bills, Suretyship'': 145
+    of 1,231 classified bankrupts (11.8%; 15.9% in London).'
+- year: 1859
+  breakdown: bankrupts_cause_bills_discounts_suretyship
+  value: 124
+  value_normalised: 124
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 124
+  high: 124
+  band_basis: author_range
+  notes: 'Official court-adjudicated apparent cause ''Interest, Discounts, Accommodation Bills, Suretyship'': 124
+    of 887 classified bankrupts (14.0%).'
+- year: 1858
+  breakdown: bankrupts_cause_speculation_overtrading
+  value: 457
+  value_normalised: 457
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 457
+  high: 457
+  band_basis: author_range
+  notes: 'Official court-adjudicated apparent cause ''Reckless and unsound Speculations, excessive Trading'': 457
+    of 1,231 classified bankrupts (37.1%; combined with bills/discounts = 48.9%).'
+- year: 1859
+  breakdown: bankrupts_cause_speculation_overtrading
+  value: 295
+  value_normalised: 295
+  type: observed
+  confidence: high
+  source: Board of Trade, Miscellaneous Statistics of the United Kingdom, Part III (1861), Table No. 17 ('Civil
+    Justice - Courts of Bankruptcy, England and Wales, 1858-1860'), p. 121
+  low: 295
+  high: 295
+  band_basis: author_range
+  notes: 'Official court-adjudicated apparent cause ''Reckless and unsound Speculations, excessive Trading'': 295
+    of 887 classified bankrupts (33.3%; combined with bills/discounts = 47.2%).'
+- year: 1857
+  breakdown: annual_adjudicated_bankrupts_england_wales
+  value: 1488
+  value_normalised: 1488
+  type: estimate
+  confidence: medium
+  source: V. Markham Lester, Victorian Insolvency (OUP, 1995), Appendix Table A.1; Report of Select Committee on
+    the Bank Acts (1858)
+  low: 1400
+  high: 1600
+  band_basis: range_of_estimates
+  notes: Annual bankruptcy adjudications in England & Wales during 1857 crisis year (pre-1861 Act trader-only regime;
+    peak wave carried into early 1858 = 1,520).
+- year: 1866
+  breakdown: annual_adjudicated_bankrupts_england_wales
+  value: 8126
+  value_normalised: 8126
+  type: estimate
+  confidence: medium
+  source: V. Markham Lester, Victorian Insolvency (OUP, 1995), Table 3.1 & Appendix Table A.1 (Judicial Statistics,
+    England & Wales, post-Bankruptcy Act 1861 regime)
+  low: 7800
+  high: 8500
+  band_basis: range_of_estimates
+  notes: Annual adjudications in England & Wales in 1866 Overend Gurney panic year (~8,126 bankruptcies plus ~5,458
+    private deeds of arrangement/composition; level jump vs 1858 reflects Bankruptcy Act 1861 admitting non-traders
+    and debtor petitions).

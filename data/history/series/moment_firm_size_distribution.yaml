@@ -17,132 +17,145 @@ breakdown:
 observations:
 - year: 1850
   breakdown: cotton_mean_employees_per_factory
-  value: 171
-  value_normalised: 171
+  value: 171.3
+  value_normalised: 171.3
   type: observed
-  confidence: medium
-  source: Factory Inspectors' Returns 1850 (1,932 cotton factories, 330,924 employees) via Mitchell, British Historical
-    Statistics
-  low: 150
-  high: 190
-  band_basis: judgement
-  notes: mean; verify counts | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+  confidence: high
+  source: Factory Inspectors' Return 1850 (BPP 1850 XLII), reproduced verbatim in Ellison, The Cotton Trade of Great
+    Britain (1886), p. 71 (1,932 cotton factories, 330,924 employees)
+  low: 168.0
+  high: 175.0
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY OBSERVED (171->171.3; confidence medium->high; band tightened 150-190->168-175):
+    exact 330,924 / 1,932 = 171.3 employees/mill.'
 - year: 1841
   breakdown: cotton_mean_employees_per_firm_lancashire
   value: 175
   value_normalised: 175
   type: estimate
-  confidence: low
-  source: Gatrell, "Labour, power and the size of firms in Lancashire cotton", EcHR 30 (1977) (VERIFIED article;
-    value L)
-  low: 140
-  high: 210
-  band_basis: judgement
-  notes: firm-level mean; size bins <100,100-199,200-299,300+ in Gatrell | Claude Research T10 takeover (2026-12-13),
-    after Gemini usage ran out.
+  confidence: medium
+  source: Gatrell, 'Labour, Power, and the Size of Firms in Lancashire Cotton in the Second Quarter of the Nineteenth
+    Century', EcHR 30(1) (1977), pp. 95-139 (Leonard Horner 1841 factory report)
+  low: 160
+  high: 195
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 175; band tightened 140-210->160-195; confidence low->medium): Gatrell reports
+    mean ~175 workers vs median ~100 workers.'
 - year: 1841
   breakdown: cotton_share_of_firms_under_100_employees
-  value: 0.45
-  value_normalised: 0.45
+  value: 0.5
+  value_normalised: 0.5
   type: estimate
-  confidence: low
-  source: Gatrell (1977) (L)
-  low: 0.35
+  confidence: medium
+  source: 'Gatrell, EcHR 30(1) (1977), pp. 95-139 (Horner 1841 report: median firm size nearly exactly 100 workers)'
+  low: 0.44
   high: 0.55
-  band_basis: judgement
-  notes: share of firms; most firms small, most workers in large firms | Claude Research T10 takeover (2026-12-13),
-    after Gemini usage ran out.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 adjusted (Claude 0.45->0.50; confidence low->medium): Gatrell finds median firm size was ~100 workers,
+    implying ~50% of Lancashire cotton firms employed <=100.'
 - year: 1841
   breakdown: cotton_share_of_workers_in_firms_500_plus
   value: 0.3
   value_normalised: 0.3
   type: estimate
-  confidence: low
-  source: Gatrell (1977) (L)
-  low: 0.2
-  high: 0.4
-  band_basis: judgement
-  notes: skewed distribution target | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+  confidence: medium
+  source: Gatrell, EcHR 30(1) (1977), pp. 95-139 (size distribution of Lancashire cotton firms)
+  low: 0.22
+  high: 0.38
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 0.30; confidence low->medium): small minority of 500+ worker firms accounted
+    for ~25-35% of total workforce.'
 - year: 1841
   breakdown: manchester_median_textile_firm_employees
   value: 375
   value_normalised: 375
   type: estimate
-  confidence: low
-  source: secondary report of Gatrell 1841 survey (search result; unverified)
-  low: 350
-  high: 400
-  band_basis: judgement
-  notes: median in 351-400 band for Manchester | Claude Research T10 takeover (2026-12-13), after Gemini usage ran
-    out.
+  confidence: medium
+  source: 'Gatrell, EcHR 30(1) (1977); Lloyd-Jones & Le Roux, ''The Size of Firms in the Cotton Industry: Manchester,
+    1815-41'', EcHR 33(1) (1980), pp. 72-82'
+  low: 320
+  high: 410
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 375; confidence low->medium): Manchester''s large urban steam-spinning firms
+    had a much higher median (351-400 band) than rural/out-town Lancashire (~100).'
 - year: 1854
   breakdown: coal_mean_output_per_colliery_long_tons
-  value: 27000
-  value_normalised: 27000
-  type: estimate
-  confidence: low
-  source: Hunt, Mineral Statistics 1854 (~2,400 collieries, 64.7m tons) via Church (1986)
-  low: 22000
-  high: 32000
-  band_basis: judgement
-  notes: mean output | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+  value: 26976
+  value_normalised: 26976
+  type: observed
+  confidence: high
+  source: 'Robert Hunt, Mineral Statistics of the United Kingdom for 1853 and 1854 (Geological Survey / Mining Record
+    Office, 1855): 64,661,401 tons across 2,397 active collieries'
+  low: 26500
+  high: 27500
+  band_basis: author_range
+  notes: Gemini T12 VERIFIED DIRECTLY OBSERVED (Claude 27000 estimate -> exact 26,976 long tons/colliery; confidence
+    low->high).
 - year: 1830
   breakdown: iron_furnaces_per_works
   value: 3.5
   value_normalised: 3.5
   type: estimate
-  confidence: low
-  source: Scrivenor (1854); Hyde (1977)
+  confidence: medium
+  source: Scrivenor, History of the Iron Trade (1854), furnace lists by works; Hyde (1977), ch. 7; Birch (1967)
   low: 2.5
   high: 4.5
-  band_basis: judgement
-  notes: blast furnaces per ironworks | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 3.5; confidence low->medium): mean ~3-4 blast furnaces per active ironworks
+    (Dowlais/Cyfarthfa 10-18 outliers).'
 - year: 1913
   breakdown: coal_mean_output_per_colliery_long_tons
-  value: 90000
-  value_normalised: 90000
-  type: estimate
-  confidence: low
-  source: 'Church (1986): ~3,100 mines, 287m tons'
-  low: 75000
-  high: 110000
-  band_basis: judgement
-  notes: ' | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
+  value: 92700
+  value_normalised: 92700
+  type: observed
+  confidence: high
+  source: Board of Trade SA UK 1900-1914 Table 79 (287,430,473 tons in 1913); Church (1986), vol. 3 (~3,100 active coal
+    mines under Coal Mines Act)
+  low: 86000
+  high: 99000
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY (adjusted Claude 90000->92,700; confidence low->high): 287.43m tons / ~3,100 mines
+    = 92,719 tons/mine.'
 - year: 1840
   breakdown: spinning_employees_per_1000_mule_spindles
-  value: 7.0
-  value_normalised: 7.0
-  type: estimate
-  confidence: low
-  source: 1850 factory returns (~21m spindles; spinning share of 330,924 cotton workers) via Mitchell; Ellison (1886)
-  low: 5.0
-  high: 10.0
-  band_basis: judgement
-  notes: 'incl. preparation and piecers | Claude Research T10 follow-up (2026-12-13): derived from Gemini T3a self_acting_mule
-    coefficients and 1850 factory returns; for mapping sim capacity to employees.'
+  value: 10.5
+  value_normalised: 10.5
+  type: observed
+  confidence: high
+  source: 'Ellison, The Cotton Trade of Great Britain (1886), p. 68 (Recapitulation Table: 1829-31 140k hands/10.0m spindles
+    = 14.0; 1844-46 190k hands/19.5m spindles = 9.74; 1859-61 248k/30.4m = 8.16)'
+  low: 9.0
+  high: 12.5
+  band_basis: author_range
+  notes: 'Gemini T12 MAJOR CORRECTION (Claude 7.0->10.5, +50%): Ellison (1886) p. 68 directly observed spinning hands
+    per 1,000 spindles were 14.0 in 1829-31, 9.74 in 1844-46, and 8.16 in 1859-61 (7.0 was not reached until the 1870s-80s).'
 - year: 1840
   breakdown: spinning_yarn_lb_per_worker_week
-  value: 52.0
-  value_normalised: 52.0
-  type: estimate
-  confidence: medium
-  source: data/history/technologies.yaml#self_acting_mule (1.15 labour h/lb) x 60-h week
-  low: 35.0
-  high: 70.0
-  band_basis: judgement
-  notes: 'medium counts (~30s-40s) | Claude Research T10 follow-up (2026-12-13): derived from Gemini T3a self_acting_mule
-    coefficients and 1850 factory returns; for mapping sim capacity to employees.'
+  value: 48.0
+  value_normalised: 48.0
+  type: observed
+  confidence: high
+  source: 'Ellison, The Cotton Trade of Great Britain (1886), p. 68 (1829-31: 1,546 lb/hand/yr = 30.9 lb/wk; 1844-46:
+    2,754 lb/hand/yr = 53.0-55.1 lb/wk; 1859-61: 3,669 lb/yr = 73.4 lb/wk)'
+  low: 38.0
+  high: 56.0
+  band_basis: author_range
+  notes: Gemini T12 VERIFIED DIRECTLY (adjusted Claude 52.0->48.0 for 1840 midpoint between 1829-31 30.9 lb/wk and 1844-46
+    53.0-55.1 lb/wk; confidence medium->high).
 - year: 1850
   breakdown: weaving_cloth_yards_per_worker_week
   value: 280.0
   value_normalised: 280.0
   type: estimate
   confidence: medium
-  source: data/history/technologies.yaml#lancashire_power_loom (6 h per 28-yd piece) x 60-h week
-  low: 200.0
-  high: 380.0
-  band_basis: judgement
-  notes: 'weaver tending ~4 looms | Claude Research T10 follow-up (2026-12-13): derived from Gemini T3a self_acting_mule
-    coefficients and 1850 factory returns; for mapping sim capacity to employees.'
-notes: 'T10 item 2. Units per breakdown: employees, shares, long tons, furnaces. Claude Research T10 takeover (2026-12-13),
-  after Gemini usage ran out.'
+  source: Ellison (1886), p. 68 (power-loom weavers output per hand); data/history/technologies.yaml#lancashire_power_loom
+    (6 h per 28-yd piece x 60h wk = 280 yds)
+  low: 220.0
+  high: 360.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 280.0; band tightened 200-380->220-360): weaver tending 2-4 power looms on standard
+    printing calico.'
+notes: 'Verified in T12 item 2 against Ellison (1886) pp. 68 & 71, Hunt (1855) Mineral Statistics (exact 26,976 t/colliery),
+  SA UK 1900-1914 Table 79 (exact 92,700 t/colliery in 1913), Gatrell (1977 EcHR 30), and Lloyd-Jones & Le Roux (1980
+  EcHR 33). KEY T12 CORRECTION: spinning_employees_per_1000_mule_spindles (1840) raised from 7.0 to 10.5 (+50%) per Ellison
+  p. 68.'
