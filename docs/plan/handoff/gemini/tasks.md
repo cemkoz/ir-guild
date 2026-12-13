@@ -1,6 +1,6 @@
 # Task Packages
 
-**Status 2026-12-13:** Gemini's usage ran out. Claude Research has taken over the queue in this order: T3b (done in first pass: 37 Era III–IV and new-family methods in `data/history/technologies.yaml`, provenance in `notes`) → T7 → T10 → T8 → T11 → T6 → T4. If Gemini resumes, start from the first task not marked done here.
+**Status 2026-12-13:** Gemini's usage ran out. Claude Research has taken over the queue in this order: T3b (done in first pass: 37 Era III–IV and new-family methods in `data/history/technologies.yaml`, provenance in `notes`) → T7 (done in first pass: `data/history/acts.yaml`, 82 public Acts; private Act counts and costs series; 3 debates. TODO: annual turnpike, improvement and estate Act counts 1770–1914; Villiers division numbers) → T10 → T8 → T11 → T6 → T4. If Gemini resumes, start from the first task not marked done here.
 
 Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 

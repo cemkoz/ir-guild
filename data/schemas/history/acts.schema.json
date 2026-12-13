@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/history/acts.schema.json",
+  "title": "IR Guild historical atlas: register of economically relevant public Acts (T7; see docs/research/parliament-acts-mechanic.md)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "name",
+      "category",
+      "passed",
+      "sources",
+      "type",
+      "confidence"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "name": {
+        "type": "string"
+      },
+      "citation": {
+        "type": "string",
+        "description": "Regnal citation, e.g. 55 Geo. III c. 26"
+      },
+      "category": {
+        "enum": [
+          "trade",
+          "labour",
+          "money_banking",
+          "company",
+          "franchise",
+          "social",
+          "transport_land",
+          "religion_office",
+          "fiscal",
+          "other"
+        ]
+      },
+      "first_proposed": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "form": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "year"
+        ],
+        "additionalProperties": false
+      },
+      "failed_attempts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "year": {
+              "type": "integer"
+            },
+            "stage": {
+              "enum": [
+                "petition",
+                "motion",
+                "first_reading",
+                "second_reading",
+                "committee",
+                "commons_vote",
+                "lords",
+                "withdrawn",
+                "ministry_fell",
+                "other"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "year",
+            "stage"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "passed": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "royal_assent": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+          }
+        },
+        "required": [
+          "year"
+        ],
+        "additionalProperties": false
+      },
+      "votes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "house": {
+              "enum": [
+                "commons",
+                "lords"
+              ]
+            },
+            "stage": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "ayes": {
+              "type": "integer"
+            },
+            "noes": {
+              "type": "integer"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "house",
+            "stage",
+            "ayes",
+            "noes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "sponsors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "opponents": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "interests_for": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "interests_against": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "triggers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "effects": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "amended_or_repealed_by": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "game_levers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Which game mechanics the Act switches (see status-mechanic.md §5, parliament-acts-mechanic.md)"
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "type": {
+        "enum": [
+          "observed",
+          "estimate"
+        ]
+      },
+      "confidence": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      "provenance": {
+        "type": "string"
+      },
+      "notes": {
+        "type": "string"
+      }
+    }
+  }
+}

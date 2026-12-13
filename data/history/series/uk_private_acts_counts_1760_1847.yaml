@@ -1,0 +1,209 @@
+id: uk_private_acts_counts_1760_1847
+title: Private and local Acts by type (enclosure, railway, canal) and Hoppit totals
+unit_source: count
+unit_normalised: count
+geography: Great Britain
+breakdown:
+- all_acts_1660_1800_total
+- canal_navigation_acts_1791_1794_total
+- enclosure_acts_per_decade
+- failed_bills_1660_1800_total
+- railway_acts
+observations:
+- year: 1760
+  breakdown: enclosure_acts_per_decade
+  value: 385
+  value_normalised: 385
+  type: observed
+  confidence: medium
+  source: Turner, English Parliamentary Enclosure (1980), decadal counts of enclosure Acts
+  low: 327
+  high: 443
+  band_basis: judgement
+  notes: 'decade 1760s; ±15% band for recall error | Claude Research T7 takeover (2026-12-13): literature recall;
+    verify against the cited tables before hard calibration.'
+- year: 1770
+  breakdown: enclosure_acts_per_decade
+  value: 660
+  value_normalised: 660
+  type: observed
+  confidence: medium
+  source: Turner, English Parliamentary Enclosure (1980), decadal counts of enclosure Acts
+  low: 561
+  high: 759
+  band_basis: judgement
+  notes: 'decade 1770s; ±15% band for recall error | Claude Research T7 takeover (2026-12-13): literature recall;
+    verify against the cited tables before hard calibration.'
+- year: 1780
+  breakdown: enclosure_acts_per_decade
+  value: 246
+  value_normalised: 246
+  type: observed
+  confidence: medium
+  source: Turner, English Parliamentary Enclosure (1980), decadal counts of enclosure Acts
+  low: 209
+  high: 283
+  band_basis: judgement
+  notes: 'decade 1780s; ±15% band for recall error | Claude Research T7 takeover (2026-12-13): literature recall;
+    verify against the cited tables before hard calibration.'
+- year: 1790
+  breakdown: enclosure_acts_per_decade
+  value: 469
+  value_normalised: 469
+  type: observed
+  confidence: medium
+  source: Turner, English Parliamentary Enclosure (1980), decadal counts of enclosure Acts
+  low: 399
+  high: 539
+  band_basis: judgement
+  notes: 'decade 1790s; ±15% band for recall error | Claude Research T7 takeover (2026-12-13): literature recall;
+    verify against the cited tables before hard calibration.'
+- year: 1800
+  breakdown: enclosure_acts_per_decade
+  value: 906
+  value_normalised: 906
+  type: observed
+  confidence: medium
+  source: Turner, English Parliamentary Enclosure (1980), decadal counts of enclosure Acts
+  low: 770
+  high: 1042
+  band_basis: judgement
+  notes: 'decade 1800s; ±15% band for recall error | Claude Research T7 takeover (2026-12-13): literature recall;
+    verify against the cited tables before hard calibration.'
+- year: 1810
+  breakdown: enclosure_acts_per_decade
+  value: 853
+  value_normalised: 853
+  type: observed
+  confidence: medium
+  source: Turner, English Parliamentary Enclosure (1980), decadal counts of enclosure Acts
+  low: 725
+  high: 981
+  band_basis: judgement
+  notes: 'decade 1810s; ±15% band for recall error | Claude Research T7 takeover (2026-12-13): literature recall;
+    verify against the cited tables before hard calibration.'
+- year: 1820
+  breakdown: enclosure_acts_per_decade
+  value: 205
+  value_normalised: 205
+  type: observed
+  confidence: medium
+  source: Turner, English Parliamentary Enclosure (1980), decadal counts of enclosure Acts
+  low: 174
+  high: 236
+  band_basis: judgement
+  notes: 'decade 1820s; ±15% band for recall error | Claude Research T7 takeover (2026-12-13): literature recall;
+    verify against the cited tables before hard calibration.'
+- year: 1830
+  breakdown: enclosure_acts_per_decade
+  value: 136
+  value_normalised: 136
+  type: observed
+  confidence: medium
+  source: Turner, English Parliamentary Enclosure (1980), decadal counts of enclosure Acts
+  low: 116
+  high: 156
+  band_basis: judgement
+  notes: 'decade 1830s; ±15% band for recall error | Claude Research T7 takeover (2026-12-13): literature recall;
+    verify against the cited tables before hard calibration.'
+- year: 1840
+  breakdown: enclosure_acts_per_decade
+  value: 66
+  value_normalised: 66
+  type: observed
+  confidence: medium
+  source: Turner, English Parliamentary Enclosure (1980), decadal counts of enclosure Acts
+  low: 56
+  high: 76
+  band_basis: judgement
+  notes: 'decade 1840s; ±15% band for recall error | Claude Research T7 takeover (2026-12-13): literature recall;
+    verify against the cited tables before hard calibration.'
+- year: 1844
+  breakdown: railway_acts
+  value: 48
+  value_normalised: 48
+  type: observed
+  confidence: medium
+  source: Lewin, The Railway Mania and its Aftermath (1936); Bagwell, The Transport Revolution (1974)
+  low: 43
+  high: 53
+  band_basis: judgement
+  notes: '~805 miles authorised | Claude Research T7 takeover (2026-12-13): literature recall; verify against the
+    cited tables before hard calibration.'
+- year: 1845
+  breakdown: railway_acts
+  value: 120
+  value_normalised: 120
+  type: observed
+  confidence: medium
+  source: Lewin, The Railway Mania and its Aftermath (1936); Bagwell, The Transport Revolution (1974)
+  low: 108
+  high: 132
+  band_basis: judgement
+  notes: '~2700 miles authorised | Claude Research T7 takeover (2026-12-13): literature recall; verify against the
+    cited tables before hard calibration.'
+- year: 1846
+  breakdown: railway_acts
+  value: 272
+  value_normalised: 272
+  type: observed
+  confidence: medium
+  source: Lewin, The Railway Mania and its Aftermath (1936); Bagwell, The Transport Revolution (1974)
+  low: 245
+  high: 299
+  band_basis: judgement
+  notes: '~4540 miles authorised | Claude Research T7 takeover (2026-12-13): literature recall; verify against the
+    cited tables before hard calibration.'
+- year: 1847
+  breakdown: railway_acts
+  value: 190
+  value_normalised: 190
+  type: observed
+  confidence: medium
+  source: Lewin, The Railway Mania and its Aftermath (1936); Bagwell, The Transport Revolution (1974)
+  low: 171
+  high: 209
+  band_basis: judgement
+  notes: '~1295 miles authorised | Claude Research T7 takeover (2026-12-13): literature recall; verify against the
+    cited tables before hard calibration.'
+- year: 1794
+  breakdown: canal_navigation_acts_1791_1794_total
+  value: 81
+  value_normalised: 81
+  type: estimate
+  confidence: low
+  source: Hadfield, British Canals; Ward, The Finance of Canal Building (1974)
+  low: 65
+  high: 95
+  band_basis: judgement
+  notes: 'canal mania | Claude Research T7 takeover (2026-12-13): literature recall; verify against the cited tables
+    before hard calibration.'
+- year: 1800
+  breakdown: all_acts_1660_1800_total
+  value: 14216
+  value_normalised: 14216
+  type: observed
+  confidence: medium
+  source: Hoppit, "Patterns of parliamentary legislation, 1660-1800", Historical Journal 1996; Hoppit (ed.), Failed
+    Legislation 1660-1800 (1997)
+  low: 13500
+  high: 15000
+  band_basis: judgement
+  notes: 'public and private Acts combined | Claude Research T7 takeover (2026-12-13): literature recall; verify
+    against the cited tables before hard calibration.'
+- year: 1800
+  breakdown: failed_bills_1660_1800_total
+  value: 7025
+  value_normalised: 7025
+  type: observed
+  confidence: medium
+  source: Hoppit (ed.), Failed Legislation 1660-1800 (1997)
+  low: 6500
+  high: 7500
+  band_basis: judgement
+  notes: 'failed attempts at legislation | Claude Research T7 takeover (2026-12-13): literature recall; verify against
+    the cited tables before hard calibration.'
+notes: 'T7 item 3. Enclosure decadal counts, railway mania annual Acts, canal mania total, and Hoppit''s 1660-1800
+  totals (implied failure share of attempts ≈ 7,025/(14,216+7,025) ≈ 33%). Annual turnpike, improvement and estate
+  Act counts 1770-1914 remain TODO (source: Chronological Table of Local and Private Acts). Claude Research T7 takeover
+  (2026-12-13): literature recall; verify against the cited tables before hard calibration.'
