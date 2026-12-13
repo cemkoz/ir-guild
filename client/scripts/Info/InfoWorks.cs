@@ -138,27 +138,26 @@ public partial class Main
             long unitsFull = Math.Max(1, main.Quantity * capacity);
             long unitsLast = main.Quantity * b.BatchesLastMonth;
             InfoSection(col, "Cost and price", $"per {Ui.PerUnit(mg)} of {mg.Name.ToLowerInvariant()}, at today's local prices, running full");
-            long inputsPerBatch = recipe.Inputs.Sum(i => i.Quantity * Local(i.Good));
-            long byproducts = recipe.Outputs.Skip(1).Sum(o => o.Quantity * Local(o.Good));
-            long PerLot(long perMonthOrBatchTotal, long units) => perMonthOrBatchTotal * lot / Math.Max(1, units);
-            long cInputs = PerLot(inputsPerBatch, main.Quantity);
-            long cWages = PerLot(wages, unitsFull);
-            long cMgr = PerLot(salary, unitsFull);
-            long cRun = PerLot(running, main.Quantity);
-            long cLic = PerLot(licence, main.Quantity);
-            long cBy = PerLot(byproducts, main.Quantity);
-            long price = Local(main.Good) * lot;
-            long cAgency = price * agency / 1000;
-            long unit = cInputs + cWages + cMgr + cRun + cLic + cAgency - cBy;
+            var eco = WorksEconomics.Unit(g, b)!;
+            long PerLot(long total, long units) => total * lot / Math.Max(1, units);
+            long unit = eco.UnitCost, price = eco.PriceHere;
             var rows = new List<(string, string, string?)>();
-            foreach (var i in recipe.Inputs)
-                rows.Add(($"{d.Goods[i.Good].Name}", $"{Ui.Money(PerLot(i.Quantity * Local(i.Good), main.Quantity))}   ({Ui.Qty(i.Quantity)} {d.Goods[i.Good].Unit} a batch at {Ui.UnitPrice(Local(i.Good), d.Goods[i.Good])})", null));
-            rows.Add(("Wages", Ui.Money(cWages), $"{Ui.Money(wages)} a month over {Ui.Qty(unitsFull)} {mg.Unit} at full capacity"));
-            if (cMgr > 0) rows.Add(("Manager's salary", Ui.Money(cMgr), null));
-            rows.Add(("Running cost", Ui.Money(cRun), null));
-            if (cLic > 0) rows.Add(("Patent licence", Ui.Money(cLic), null));
-            if (cAgency > 0) rows.Add(("Lost to agency", Ui.Money(cAgency), $"{Permille(agency)} of output goes astray at hired-managed works"));
-            if (cBy > 0) rows.Add(("Less by-products", "−" + Ui.Money(cBy), string.Join(", ", recipe.Outputs.Skip(1).Select(o => d.Goods[o.Good].Name.ToLowerInvariant()))));
+            foreach (var l in eco.Lines)
+            {
+                if (l.Kind == "input")
+                {
+                    var ig = g.Good(l.Good!);
+                    var iq = recipe.Inputs.First(x => d.Goods[x.Good].Id == l.Good);
+                    rows.Add((l.Label, $"{Ui.Money(l.PerLot)}   ({Ui.Qty(iq.Quantity)} {ig.Unit} a batch at {Ui.UnitPrice(Local(iq.Good), ig)})", null));
+                }
+                else rows.Add((l.Label, l.PerLot < 0 ? "−" + Ui.Money(-l.PerLot) : Ui.Money(l.PerLot), l.Kind switch
+                {
+                    "wages" => $"{Ui.Money(eco.WagesPerMonth)} a month over {Ui.Qty(unitsFull)} {mg.Unit} at full capacity",
+                    "agency" => $"{Permille(eco.AgencyPermille)} of output goes astray at hired-managed works",
+                    "byproduct" => string.Join(", ", recipe.Outputs.Skip(1).Select(o => d.Goods[o.Good].Name.ToLowerInvariant())),
+                    _ => null,
+                }));
+            }
             col.AddChild(InfoNumbers(rows.ToArray()));
             col.AddChild(InfoFigures(
                 ("Unit cost", Ui.Money(unit), null),
