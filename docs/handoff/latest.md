@@ -94,3 +94,14 @@
   - Playtest: `CandidateGenerator` uses base figures. Diffusion series for logistic fits: `--tech-metrics`.
 - Next (parallel track): new works and goods for the Era II–IV chains (bar iron, steel, engineering, chemicals, electricity, rubber, motor)
   using the same method shape; power-engine vintages as a coal-use modifier; know-how penalty on a new method.
+
+## Client team 2 — Intelligence book (2026-12-13)
+- New `client/scripts/Info/` (partial `Main`, owned by client team 2): **Intelligence**, a Ledger-style two-page book, key **I**.
+  Sections: Goods (commodity folio per ui-disclosure-spec §5: national book, 10-year price, announced secular trends in %/decade,
+  10-year outlook with ±1 sd band, supply chain and your capacity, where it trades), Houses (dossier: accounts, credit, family,
+  Parliament interest, works, routes), Towns (plots by kind, works by house, local output/demand, banks, carriage), Overseas
+  (voyage, losses, monopolies, prices vs home), Afloat (every cargo of yours on the way), Dispatches (all 200 held, filter by house),
+  The Nation (money market, grievance/levers, Commons, all known trends).
+- Main.cs call sites only: `RefreshInfo(fromTick)` in Refresh, `InfoLink(...)` in the Dispatches drawer, Markets/town-market folios,
+  Rivals folio, town Industry tab. Screenshot arg: `--info section[:row]`.
+- Not covered (no sim data yet): intelligence sources/lead times (spec §5), P10–P90 price band, AI-house specialisation.
