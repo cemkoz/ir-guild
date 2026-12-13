@@ -1,0 +1,220 @@
+id: uk_establishment_size_1790_1851
+title: Workers per typical establishment by sector, c.1790 and c.1840
+unit_source: workers (or acres, see breakdown)
+unit_normalised: workers (or acres, see breakdown)
+geography: Great Britain
+breakdown:
+- birmingham_hardware_workshop_workers
+- blast_furnace_workers_per_furnace_excl_mining
+- colliery_workers_mean_britain
+- colliery_workers_northeast
+- colliery_workers_other_coalfields
+- cotton_factory_workers
+- cotton_spinning_mill_workers
+- farm_hired_labourers_per_farm_south_east
+- farm_hired_labourers_per_farmer_england_wales
+- farm_mean_acres_per_farm
+- handloom_weaving_household_workers
+- ironworks_integrated_workers_large
+- power_loom_shed_workers
+- sheffield_cutlery_workshop_workers
+observations:
+- year: 1795
+  breakdown: cotton_spinning_mill_workers
+  value: 100
+  value_normalised: 100
+  type: estimate
+  confidence: low
+  source: Chapman, 'Fixed capital formation in the British cotton industry, 1770-1815', EcHR 23 (1970); Chapman & Butt in
+    Feinstein & Pollard (eds), Studies in Capital Formation in the UK 1750-1920 (1988) (L)
+  low: 50
+  high: 200
+  band_basis: judgement
+  notes: Arkwright-type mills 150-300; many small mule shops 10-30 | Claude Research (2026-12-13), calibration ask from Engine;
+    literature recall (L), verify before treating as observed.
+- year: 1838
+  breakdown: cotton_factory_workers
+  value: 140
+  value_normalised: 140
+  type: estimate
+  confidence: medium
+  source: Factory Inspectors' returns 1838/1850 via Mitchell, British Historical Statistics (L)
+  low: 110
+  high: 180
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1850
+  breakdown: cotton_factory_workers
+  value: 171
+  value_normalised: 171
+  type: estimate
+  confidence: medium
+  source: Factory Inspectors' returns 1838/1850 via Mitchell, British Historical Statistics (L)
+  low: 150
+  high: 190
+  band_basis: judgement
+  notes: same as moment_firm_size_distribution | Claude Research (2026-12-13), calibration ask from Engine; literature recall
+    (L), verify before treating as observed.
+- year: 1800
+  breakdown: handloom_weaving_household_workers
+  value: 2
+  value_normalised: 2
+  type: estimate
+  confidence: low
+  source: Bythell (1969) (L)
+  low: 1
+  high: 4
+  band_basis: judgement
+  notes: loom per household, family labour | Claude Research (2026-12-13), calibration ask from Engine; literature recall
+    (L), verify before treating as observed.
+- year: 1840
+  breakdown: power_loom_shed_workers
+  value: 150
+  value_normalised: 150
+  type: estimate
+  confidence: low
+  source: 'Gatrell (1977); Lloyd-Jones & Le Roux, ''The size of firms in the cotton industry: Manchester 1815-41'', EcHR 33
+    (1980) (L)'
+  low: 80
+  high: 300
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1790
+  breakdown: colliery_workers_northeast
+  value: 300
+  value_normalised: 300
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L)
+  low: 150
+  high: 500
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1790
+  breakdown: colliery_workers_other_coalfields
+  value: 40
+  value_normalised: 40
+  type: estimate
+  confidence: low
+  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L)
+  low: 15
+  high: 100
+  band_basis: judgement
+  notes: Midlands/Scotland/Lancashire typical | Claude Research (2026-12-13), calibration ask from Engine; literature recall
+    (L), verify before treating as observed.
+- year: 1840
+  breakdown: colliery_workers_mean_britain
+  value: 120
+  value_normalised: 120
+  type: estimate
+  confidence: low
+  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
+  low: 70
+  high: 200
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1790
+  breakdown: blast_furnace_workers_per_furnace_excl_mining
+  value: 25
+  value_normalised: 25
+  type: estimate
+  confidence: low
+  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden, 'The output of the British iron
+    industry before 1870' (L)
+  low: 15
+  high: 40
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1840
+  breakdown: blast_furnace_workers_per_furnace_excl_mining
+  value: 40
+  value_normalised: 40
+  type: estimate
+  confidence: low
+  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden, 'The output of the British iron
+    industry before 1870' (L)
+  low: 25
+  high: 60
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1810
+  breakdown: ironworks_integrated_workers_large
+  value: 1500
+  value_normalised: 1500
+  type: estimate
+  confidence: low
+  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden, 'The output of the British iron
+    industry before 1870' (L)
+  low: 800
+  high: 5000
+  band_basis: judgement
+  notes: Cyfarthfa, Dowlais at upper end; incl. mines | Claude Research (2026-12-13), calibration ask from Engine; literature
+    recall (L), verify before treating as observed.
+- year: 1790
+  breakdown: sheffield_cutlery_workshop_workers
+  value: 4
+  value_normalised: 4
+  type: estimate
+  confidence: low
+  source: Pollard (1959) (L)
+  low: 2
+  high: 8
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1840
+  breakdown: sheffield_cutlery_workshop_workers
+  value: 6
+  value_normalised: 6
+  type: estimate
+  confidence: low
+  source: Pollard (1959) (L)
+  low: 2
+  high: 15
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1840
+  breakdown: birmingham_hardware_workshop_workers
+  value: 10
+  value_normalised: 10
+  type: estimate
+  confidence: low
+  source: Allen (1929); Berg, The Age of Manufactures (1985) (L)
+  low: 3
+  high: 30
+  band_basis: judgement
+  notes: median small; Soho 600-1000 is outlier | Claude Research (2026-12-13), calibration ask from Engine; literature recall
+    (L), verify before treating as observed.
+- year: 1790
+  breakdown: farm_hired_labourers_per_farm_south_east
+  value: 4
+  value_normalised: 4
+  type: estimate
+  confidence: low
+  source: Snell, Annals of the Labouring Poor (1985) (L)
+  low: 2
+  high: 7
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1851
+  breakdown: farm_hired_labourers_per_farmer_england_wales
+  value: 4.5
+  value_normalised: 4.5
+  type: estimate
+  confidence: medium
+  source: 1851 Census occupational tables (c.225k farmers, ~1.0m labourers/servants) (L)
+  low: 3.5
+  high: 5.5
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1851
+  breakdown: farm_mean_acres_per_farm
+  value: 110
+  value_normalised: 110
+  type: estimate
+  confidence: medium
+  source: 1851 Census (L)
+  low: 90
+  high: 130
+  band_basis: judgement
+  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+notes: Mean workers per establishment unless noted. Complements moment_firm_size_distribution (T10).
