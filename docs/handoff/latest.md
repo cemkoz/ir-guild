@@ -10,6 +10,19 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## Loans thread, 2026-12-13 (ADR-014)
+- Debt is no longer free. `data/game/lenders.json` + `src/IRGuild.Sim/Systems/Credit*.cs`: banks per town (1 private bank in most towns in 1770,
+  4 in London, more by 1805, joint-stock from 1829–36), each with capacity, single-borrower cap, losses and a relationship with each firm.
+  Contracts with fixed fees: trade credit (automatic, 2 months of purchases, 10%/yr implicit), bills (2–3 months, real-bills limit, renewal),
+  overdraft (12 months' account + σ ≥ 0.3, secured on plant+stock × StatusQuery.CreditMultiplier), mortgage (land 66% / works 60% LTV, 5–20y,
+  foreclosure), partner (kin or sleeping, profit share). Usury cap 5% to 1854 (bills exempt 1833): panic excess over the cap becomes quantity
+  rationing. Panics from sourced shock windows + bank utilisation; bank failures; renewals refused; sleeping partners give notice.
+- Client: Ledger → Loans tab (`client/scripts/LedgerLoans.cs`). Accounts "Interest" is now "Finance costs" (fees, discounts, partners' shares).
+- Calibration (12 seeds × 60y): 1825 panic in 12/12 runs, ~15% of banks fail (target ~10–14%); 1793/1797/1810/1815–16 panics appear.
+  Open: AI houses never draw credit (AiSystem plans on Cash), so debt/assets ≈ 0 and panics bankrupt no one. AI-houses thread told.
+- Also fixed a dynasty bug: a widowed head who remarried out left the family headless until next January (second Succession pass).
+- Next: AI use of bills/mortgages; Bank of England as lender of last resort (1866 vs 1825); country bank note issue; tune with Playtest.
+
 ## Known issues / next
 - Balance: AI rivals compound fast (~20%/yr); late-century thin markets still spike (pig iron in Sheffield). Research proposes
   S* = κ·trailing throughput (docs/research/comparable-games-mechanics.md).

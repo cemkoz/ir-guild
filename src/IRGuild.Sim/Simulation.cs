@@ -64,6 +64,7 @@ public sealed class Simulation
         Transport.UpdateEras(data, State, log: false);
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
+        CreditSystem.Init(data, State);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
 
@@ -138,6 +139,7 @@ public sealed class Simulation
         {
             EconomySystems.Annual(Data, State);
             Dynasty.DynastySystem.Annual(Data, State);
+            CreditSystem.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
         }
         EconomySystems.Arrivals(Data, State);
@@ -159,6 +161,7 @@ public sealed class Simulation
             EconomySystems.Overhang(Data, State);
             EconomySystems.Prices(Data, State);
             Politics.PoliticsSystem.MonthEnd(Data, State);
+            CreditSystem.MonthEnd(Data, State);
             FirmSystems.Accounts(Data, State);
         }
         State.Tick++;
