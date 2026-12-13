@@ -488,7 +488,7 @@
       "major": true,
       "proposedFrom": 1805,
       "agitationFrom": 1823,
-      "alpha": -2.615,
+      "alpha": -2.593,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.3,
@@ -518,7 +518,7 @@
       "major": true,
       "proposedFrom": 1785,
       "agitationFrom": 1815,
-      "alpha": -6.073,
+      "alpha": -6.066,
       "opinionInflow": 0.6,
       "stakes": {
         "manufacturers": 0.8,
@@ -646,7 +646,7 @@
       "major": false,
       "proposedFrom": 1834,
       "agitationFrom": 1833,
-      "alpha": -0.319,
+      "alpha": -0.260,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.6,
@@ -737,7 +737,7 @@
       "major": false,
       "proposedFrom": 1841,
       "agitationFrom": 1840,
-      "alpha": -4.953,
+      "alpha": -4.955,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.5,
@@ -764,7 +764,7 @@
       "major": true,
       "proposedFrom": 1838,
       "agitationFrom": 1838,
-      "alpha": -1.560,
+      "alpha": -1.554,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 1.0,
@@ -1074,7 +1074,7 @@
       "major": false,
       "proposedFrom": 1833,
       "agitationFrom": 1867,
-      "alpha": -3.108,
+      "alpha": -3.113,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.8,
