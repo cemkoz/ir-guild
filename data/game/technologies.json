@@ -536,6 +536,203 @@
           "notes": "p x1.5 (register); f = silver salts and battery or dynamo current. Elkington's 1840 patents are not modelled."
         }
       ]
+    },
+    {
+      "buildingType": "iron_forge",
+      "diffusionRate": 1.8,
+      "labourShareOfRunningCost": 0.6,
+      "calibration": "diffusionRate placeholder, to fit the register's puddling anchor (>80% of British bar iron by 1805); labour share placeholder-judgement",
+      "methods": [
+        {
+          "id": "charcoal_finery_chafery",
+          "name": "Charcoal finery and chafery",
+          "historyId": "charcoal_finery_chafery",
+          "kind": "retrofit",
+          "backgroundOnly": true,
+          "fromYear": 1500,
+          "labourProductivity": 0.25,
+          "capitalPerOutput": 1.2,
+          "otherCostFactor": 3.0,
+          "scale": 0.5,
+          "recipe": "refine_bar_iron_charcoal",
+          "initialShare": 0.75,
+          "calibration": "derived:history:charcoal_finery_chafery; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Forge labour 65 h per t bar (register) plus the woodland labour in 2.4 t of charcoal (cutting, coaling, carting): p = 48/190 is placeholder-judgement. Charcoal is not a good, so its cost sits in labour (p) and f. Capital 1,500 GBP for ~250 t/yr (register). Initial share: fineries still made most British bar in 1770 (15-20 kt of ~32 kt in 1788, register)."
+        },
+        {
+          "id": "potting_and_stamping",
+          "name": "Potting and stamping forge",
+          "historyId": "potting_and_stamping",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1770,
+          "improves": [
+            "charcoal_finery_chafery"
+          ],
+          "initialShare": 0.25,
+          "calibration": "derived:history:potting_and_stamping (base: the type's own figures)",
+          "notes": "Wood and Wright-Jesson patents (1761-73) were not enforced against Black Country forges; no licence modelled."
+        },
+        {
+          "id": "puddling_and_rolling",
+          "name": "Puddling furnaces and rolling mill",
+          "historyId": "puddling_and_rolling",
+          "kind": "rebuild",
+          "fromYear": 1784,
+          "improves": [
+            "potting_and_stamping"
+          ],
+          "labourProductivity": 1.37,
+          "capitalPerOutput": 0.57,
+          "otherCostFactor": 0.9,
+          "scale": 3.5,
+          "recipe": "refine_bar_iron_puddled",
+          "patentUntilYear": 1789,
+          "licenceFarthingsPerBatch": 4800,
+          "calibration": "derived:history:puddling_and_rolling; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 48/35 (register). Capital 5,000 GBP for 1,500-2,000 t/yr (register) -> k = 2.9/5.0 per t-yr. Licence: Cort's royalty of 10s a ton (literature recall, Mott 1983), until the Navy Board seized the patents in 1789 (register)."
+        },
+        {
+          "id": "wet_puddling_pig_boiling",
+          "name": "Wet puddling (pig boiling)",
+          "historyId": "wet_puddling_pig_boiling",
+          "kind": "retrofit",
+          "fromYear": 1830,
+          "improves": [
+            "puddling_and_rolling"
+          ],
+          "labourProductivity": 2.0,
+          "capitalPerOutput": 0.6,
+          "otherCostFactor": 0.9,
+          "scale": 4.0,
+          "recipe": "refine_bar_iron_wet",
+          "patentUntilYear": 1852,
+          "calibration": "derived:history:wet_puddling_pig_boiling; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 48/24; pig 1.12 t per t bar (register). Retrofit of a puddling works. Hall's patent 1838-52 (register): no licence fee recorded, so the patent only slows diffusion."
+        }
+      ]
+    },
+    {
+      "buildingType": "steelworks",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.6,
+      "calibration": "diffusionRate placeholder, to fit the register's Bessemer anchor (1.04 of 1.30 Mt UK steel in 1880); labour share placeholder-judgement",
+      "methods": [
+        {
+          "id": "crucible_cast_steel",
+          "name": "Cementation and crucible shop",
+          "historyId": "crucible_cast_steel",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1770,
+          "initialShare": 1,
+          "calibration": "derived:history:crucible_cast_steel (base: the type's own figures)",
+          "notes": "Huntsman's process was a trade secret, never patented (register)."
+        },
+        {
+          "id": "bessemer_converter",
+          "name": "Bessemer converters",
+          "historyId": "bessemer_converter",
+          "kind": "rebuild",
+          "fromYear": 1858,
+          "improves": [
+            "crucible_cast_steel"
+          ],
+          "labourProductivity": 20.0,
+          "capitalPerOutput": 0.18,
+          "otherCostFactor": 0.8,
+          "scale": 30.0,
+          "recipe": "make_steel_bessemer",
+          "patentUntilYear": 1870,
+          "licenceFarthingsPerBatch": 4800,
+          "calibration": "derived:history:bessemer_converter; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 120/6 labour hours (register). Capital 20,000 GBP (register) for ~20 kt/yr (placeholder-judgement) -> k = 1.0/5.6 per t-yr. Licence 1 GBP a ton is placeholder-judgement (Bessemer licensed at a royalty per ton; rate not in the register)."
+        },
+        {
+          "id": "siemens_martin_open_hearth",
+          "name": "Open-hearth furnaces",
+          "historyId": "siemens_martin_open_hearth",
+          "kind": "rebuild",
+          "fromYear": 1869,
+          "improves": [
+            "bessemer_converter"
+          ],
+          "labourProductivity": 16.0,
+          "capitalPerOutput": 0.25,
+          "otherCostFactor": 0.65,
+          "scale": 20.0,
+          "recipe": "make_steel_open_hearth",
+          "calibration": "derived:history:siemens_martin_open_hearth; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 120/7.5 (register). Less pig per ton (scrap) and more coal than Bessemer: see recipe. Its quality edge for ship plate is not modelled."
+        },
+        {
+          "id": "gilchrist_thomas_basic_process",
+          "name": "Basic lining (Gilchrist-Thomas)",
+          "historyId": "gilchrist_thomas_basic_process",
+          "kind": "retrofit",
+          "fromYear": 1879,
+          "improves": [
+            "bessemer_converter"
+          ],
+          "labourProductivity": 20.0,
+          "capitalPerOutput": 0.18,
+          "otherCostFactor": 0.65,
+          "scale": 30.0,
+          "recipe": "make_steel_bessemer",
+          "calibration": "derived:history:gilchrist_thomas_basic_process; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Retrofit of a Bessemer shop. Lets cheap phosphoric ores be used: f carries the cheaper ore (placeholder-judgement)."
+        }
+      ]
+    },
+    {
+      "buildingType": "engineering_works",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.75,
+      "calibration": "placeholder-judgement throughout: the register has no engineering-works anchors",
+      "methods": [
+        {
+          "id": "millwrights_shop",
+          "name": "Millwrights' and founders' shop",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1770,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0",
+          "notes": "Hand-fitted engines and millwork (Boulton and Watt bought in castings until Soho Foundry, 1796)."
+        },
+        {
+          "id": "machine_tool_shop",
+          "name": "Machine-tool shop (lathes, planers)",
+          "kind": "retrofit",
+          "fromYear": 1800,
+          "improves": [
+            "millwrights_shop"
+          ],
+          "labourProductivity": 2.0,
+          "capitalPerOutput": 1.3,
+          "otherCostFactor": 1.0,
+          "scale": 1.5,
+          "calibration": "placeholder-phase0",
+          "notes": "Maudslay's screw-cutting lathe (c.1800), Roberts' planer, Nasmyth and Whitworth. p is placeholder-judgement."
+        },
+        {
+          "id": "interchangeable_parts_machine_shop",
+          "name": "Machine shop (standard parts, steel)",
+          "historyId": "interchangeable_parts_machine_shop",
+          "kind": "retrofit",
+          "fromYear": 1855,
+          "improves": [
+            "machine_tool_shop"
+          ],
+          "labourProductivity": 5.0,
+          "capitalPerOutput": 1.0,
+          "otherCostFactor": 0.9,
+          "scale": 2.0,
+          "recipe": "build_machinery_steel",
+          "calibration": "derived:history:interchangeable_parts_machine_shop; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Register p = 6/2.4 against Nasmyth-era work, applied on the machine-tool shop. Takes steel in place of bar iron, so it spreads as steel gets cheap."
+        }
+      ]
     }
   ]
 }

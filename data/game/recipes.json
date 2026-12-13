@@ -184,5 +184,216 @@
     "conversionCostFarthings": 1500,
     "calibration": "historical:technologies.yaml#hot_blast_furnace (coal 4.5 -> 2.5 t per t scaled to the base recipe's 4)",
     "notes": "Recipe override for hot blast and later furnaces (technologies.json)."
+  },
+  {
+    "id": "refine_bar_iron",
+    "name": "Bar iron (potting and stamping)",
+    "inputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 15
+      },
+      {
+        "good": "coal",
+        "quantity": 35
+      }
+    ],
+    "outputs": [
+      {
+        "good": "bar_iron",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 29000,
+    "calibration": "historical:technologies.yaml#potting_and_stamping (1.45 t pig, 3.5 t coal per t bar)",
+    "notes": "Batch of 10 t. Conversion set so a works earns ~25%/yr where background forges just break even (placeholder-judgement)."
+  },
+  {
+    "id": "refine_bar_iron_charcoal",
+    "name": "Bar iron (charcoal finery)",
+    "inputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 14
+      }
+    ],
+    "outputs": [
+      {
+        "good": "bar_iron",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 29000,
+    "calibration": "historical:technologies.yaml#charcoal_finery_chafery (1.35 t pig, 2.4 t charcoal per t bar)",
+    "notes": "Charcoal is not a good in the game: its cost is in the method's otherCostFactor."
+  },
+  {
+    "id": "refine_bar_iron_puddled",
+    "name": "Bar iron (puddling and rolling)",
+    "inputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 14
+      },
+      {
+        "good": "coal",
+        "quantity": 25
+      }
+    ],
+    "outputs": [
+      {
+        "good": "bar_iron",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 29000,
+    "calibration": "historical:technologies.yaml#puddling_and_rolling (1.35 t pig, 2.5 t coal per t bar)",
+    "notes": "13.5 t pig rounds to 14."
+  },
+  {
+    "id": "refine_bar_iron_wet",
+    "name": "Bar iron (wet puddling)",
+    "inputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 11
+      },
+      {
+        "good": "coal",
+        "quantity": 20
+      }
+    ],
+    "outputs": [
+      {
+        "good": "bar_iron",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 29000,
+    "calibration": "historical:technologies.yaml#wet_puddling_pig_boiling (1.12 t pig, 2.0 t coal per t bar)",
+    "notes": ""
+  },
+  {
+    "id": "make_steel",
+    "name": "Steel (cementation and crucible)",
+    "inputs": [
+      {
+        "good": "bar_iron",
+        "quantity": 5
+      },
+      {
+        "good": "coal",
+        "quantity": 15
+      }
+    ],
+    "outputs": [
+      {
+        "good": "steel",
+        "quantity": 5
+      }
+    ],
+    "conversionCostFarthings": 29000,
+    "calibration": "historical:technologies.yaml#crucible_cast_steel (1.05 t bar iron, 3 t coke per t)",
+    "notes": "Batch of 5 t. Coke is counted as coal."
+  },
+  {
+    "id": "make_steel_bessemer",
+    "name": "Steel (Bessemer converter)",
+    "inputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 6
+      },
+      {
+        "good": "coal",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "good": "steel",
+        "quantity": 5
+      }
+    ],
+    "conversionCostFarthings": 29000,
+    "calibration": "historical:technologies.yaml#bessemer_converter (1.18 t pig, 0.4 t coal per t)",
+    "notes": ""
+  },
+  {
+    "id": "make_steel_open_hearth",
+    "name": "Steel (open hearth)",
+    "inputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 5
+      },
+      {
+        "good": "coal",
+        "quantity": 4
+      }
+    ],
+    "outputs": [
+      {
+        "good": "steel",
+        "quantity": 5
+      }
+    ],
+    "conversionCostFarthings": 29000,
+    "calibration": "historical:technologies.yaml#siemens_martin_open_hearth (register: 1.18 t pig, 0.4 t coal)",
+    "notes": "Placeholder-judgement: the open hearth melted scrap with pig, so less pig per ton, and fired regenerative gas producers, so more coal than the register's Bessemer-like figures. Scrap is not a good."
+  },
+  {
+    "id": "build_machinery",
+    "name": "Machinery (millwrights)",
+    "inputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 3
+      },
+      {
+        "good": "bar_iron",
+        "quantity": 2
+      },
+      {
+        "good": "coal",
+        "quantity": 8
+      }
+    ],
+    "outputs": [
+      {
+        "good": "machinery",
+        "quantity": 4
+      }
+    ],
+    "conversionCostFarthings": 48000,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 4 t: castings from pig iron, forgings from bar iron. Placeholder-judgement."
+  },
+  {
+    "id": "build_machinery_steel",
+    "name": "Machinery (steel, machine-made parts)",
+    "inputs": [
+      {
+        "good": "pig_iron",
+        "quantity": 3
+      },
+      {
+        "good": "steel",
+        "quantity": 2
+      },
+      {
+        "good": "coal",
+        "quantity": 6
+      }
+    ],
+    "outputs": [
+      {
+        "good": "machinery",
+        "quantity": 4
+      }
+    ],
+    "conversionCostFarthings": 48000,
+    "calibration": "placeholder-phase0",
+    "notes": "Steel forgings replace wrought iron. Placeholder-judgement."
   }
 ]

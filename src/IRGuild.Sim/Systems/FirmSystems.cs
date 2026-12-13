@@ -63,6 +63,7 @@ internal static class FirmSystems
                 {
                     long made = batches * o.Quantity;
                     f.Inventory[s.Ix(b.City, o.Good)] += made - loss.MulRound(made);
+                    s.Produced[s.Ix(b.City, o.Good)] = Math2.SatAdd(s.Produced[s.Ix(b.City, o.Good)], made - loss.MulRound(made));
                 }
                 if (loss > Fixed.Zero) margin -= (loss * UnitOutputValue(data, s, b.City, r)).Floor();
                 long conv = batches * convPerBatch;

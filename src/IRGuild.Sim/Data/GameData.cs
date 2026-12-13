@@ -138,7 +138,7 @@ public sealed class GameData
             if (g.WeightKgPerUnit <= 0) throw new GameDataException($"Good '{g.Id}': weightKgPerUnit must be > 0.");
             if (g.FreightClass is not null and not "bulk" and not "merchandise")
                 throw new GameDataException($"Good '{g.Id}': freightClass must be bulk or merchandise.");
-            return new Good(i, g.Id, g.Name, g.Unit, Fixed.FromDecimal(g.WeightKgPerUnit / 1000m), g.BasePriceFarthings, g.HouseholdDemandPer1000PerMonth,
+            return new Good(i, g.Id, g.Name, g.Unit, Fixed.FromDecimal(g.WeightKgPerUnit / 1000m), g.BasePriceFarthings, Fixed.FromDecimal(g.HouseholdDemandPer1000PerMonth),
                 Fixed.FromDecimal(g.DemandElasticity))
             {
                 Bulk = g.FreightClass is null ? g.Category is "raw_material" or "food" : g.FreightClass == "bulk", Category = g.Category ?? "",
@@ -208,7 +208,7 @@ public sealed class GameData
                 foreach (var q in recipes[ind.Recipe].Inputs.Concat(recipes[ind.Recipe].Outputs))
                     if (!hasMarket[q.Good]) throw new GameDataException($"City '{c.Id}': recipe '{recipes[ind.Recipe].Id}' uses '{goods[q.Good].Id}' with no market.");
             for (int g = 0; g < goods.Count; g++)
-                if (goods[g].HouseholdDemandPer1000PerMonth > 0 && !hasMarket[g])
+                if (goods[g].HouseholdDemandPer1000PerMonth > Fixed.Zero && !hasMarket[g])
                     throw new GameDataException($"City '{c.Id}': consumer good '{goods[g].Id}' needs a market.");
             var resources = new bool[goods.Count];
             foreach (var e in endow) resources[e.Good] = true;
@@ -380,7 +380,7 @@ public sealed class GameData
 }
 
 public sealed record Good(int Index, string Id, string Name, string Unit, Fixed WeightTonnes, long BasePriceFarthings,
-    long HouseholdDemandPer1000PerMonth, Fixed DemandElasticity)
+    Fixed HouseholdDemandPer1000PerMonth, Fixed DemandElasticity)
 {
     /// <summary>Bulk goods (coal, grain, raw materials) travel at the cheaper bulk freight rate (ADR-007).</summary>
     public bool Bulk { get; init; }

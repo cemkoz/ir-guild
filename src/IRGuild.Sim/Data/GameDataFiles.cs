@@ -13,7 +13,7 @@ public sealed record GoodFile(
     [property: JsonPropertyName("unit")] string Unit,
     [property: JsonPropertyName("weightKgPerUnit")] decimal WeightKgPerUnit,
     [property: JsonPropertyName("basePriceFarthings")] long BasePriceFarthings,
-    [property: JsonPropertyName("householdDemandPer1000PerMonth")] long HouseholdDemandPer1000PerMonth,
+    [property: JsonPropertyName("householdDemandPer1000PerMonth")] decimal HouseholdDemandPer1000PerMonth,
     [property: JsonPropertyName("demandElasticity")] decimal DemandElasticity,
     [property: JsonPropertyName("calibration")] string Calibration,
     [property: JsonPropertyName("notes")] string? Notes,

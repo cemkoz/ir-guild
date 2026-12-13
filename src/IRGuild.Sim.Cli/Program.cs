@@ -65,7 +65,7 @@ catch (GameDataException e) { Console.Error.WriteLine($"data error: {e.Message}"
 
 // The headless player is passive (no commands); "none" runs AI firms only.
 var sim = start == "none" ? new Simulation(data, seed, withPlayer: false) : new Simulation(data, seed, start);
-var csv = metricsPath is null ? null : new StringBuilder("year,city,good,price_farthings,stock\n");
+var csv = metricsPath is null ? null : new StringBuilder("year,city,good,price_farthings,stock,produced_cumulative\n");
 var monthly = monthlyPath is null ? null : new StringBuilder("month,city,good,price_farthings,stock\n");
 var wagesCsv = wagesPath is null ? null : new StringBuilder("year,city,level_permille,historical_permille,adaptive_from\n");
 var creditCsv = creditPath is null ? null : new StringBuilder("year,firm,bankrupt,debt_to_assets_permille,overdrawn,bills,mortgages,partner_capital,trade_credit_limit,banks_alive,banks_failed,panic_count,last_panic_year,bank_rate_permille\n");
@@ -107,7 +107,7 @@ for (int y = 0; y < years; y++)
     if (csv != null)
         foreach (var c in snap.Cities)
             foreach (var m in c.Markets)
-                csv.Append(CultureInfo.InvariantCulture, $"{snap.Year - 1},{c.Id},{m.Good},{m.PriceFarthings},{m.Stock}\n");
+                csv.Append(CultureInfo.InvariantCulture, $"{snap.Year - 1},{c.Id},{m.Good},{m.PriceFarthings},{m.Stock},{m.Produced}\n");
     if (tech != null) TechRows(snap, snap.Year - 1);
 }
 

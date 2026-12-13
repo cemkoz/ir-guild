@@ -33,6 +33,8 @@ public sealed class WorldState
 
     public long[] Population { get; }
     public long[] Stock { get; }
+    /// <summary>Cumulative units made per [city·goods + good] by background producers and firms' works (output metrics; ADR-018).</summary>
+    public long[] Produced { get; }
     public long[] PriceFarthings { get; }
     /// <summary>Annual supply shock multiplier per [city * goodCount + good].</summary>
     public Fixed[] SupplyShock { get; }
@@ -107,6 +109,7 @@ public sealed class WorldState
         CityCount = data.Cities.Count;
         Population = data.Cities.Select(c => c.Population1770).ToArray();
         Stock = new long[CityCount * GoodCount];
+        Produced = new long[CityCount * GoodCount];
         PriceFarthings = new long[CityCount * GoodCount];
         SupplyShock = new Fixed[CityCount * GoodCount];
         SupplyTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
@@ -138,6 +141,7 @@ public sealed class WorldState
         Seed = o.Seed; Tick = o.Tick; GoodCount = o.GoodCount; CityCount = o.CityCount;
         Population = (long[])o.Population.Clone();
         Stock = (long[])o.Stock.Clone();
+        Produced = (long[])o.Produced.Clone();
         PriceFarthings = (long[])o.PriceFarthings.Clone();
         SupplyShock = (Numerics.Fixed[])o.SupplyShock.Clone();
         SupplyTrend = (Fixed[])o.SupplyTrend.Clone();
