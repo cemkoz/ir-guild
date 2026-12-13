@@ -101,6 +101,8 @@ public partial class Main : Control
             if (_args.ContainsKey("open")) Refresh();
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
             if (_args.TryGetValue("pricebook", out var pb)) ShowPriceBook(pb);
+            if (_args.TryGetValue("pin", out var pinGood)) _pinnedGood = pinGood;
+            if (_args.ContainsKey("dock")) ToggleDock();
             if (_args.TryGetValue("save", out var sv)) GD.Print($"saved {SaveGame.Save(_game!, sv)} tick={_game!.Sim.Tick} hash={_game.Sim.StateHash()}");
             if (_args.TryGetValue("ledger", out var lg)) ShowLedger(lg.Split(':')[0], lg.Contains(':') ? lg.Split(':')[1] : null);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
@@ -276,6 +278,7 @@ public partial class Main : Control
         root.AddChild(top);
 
         root.AddChild(BuildPriceCurrent());
+        root.AddChild(BuildDock());
 
         // Dispatches: the event log, opened from the top bar or the strip, above the strip on the left.
         _dispatches = new PanelContainer { Visible = false };
@@ -505,6 +508,9 @@ public partial class Main : Control
         var title = Ui.Button("PRICE-CURRENT", () => ShowPriceBook(), "Open the Price-Current: every good in every town");
         title.Flat = true;
         row.AddChild(title);
+        _dockToggle = Ui.Button("↑", ToggleDock, "Open the dock: this town's prices, your consignments on the way, your pinned good");
+        _dockToggle.Flat = true;
+        row.AddChild(_dockToggle);
         row.AddChild(new VSeparator());
         row.AddChild(Ui.Label("NET WORTH, 2 YEARS", 11, UiTheme.InkSoft));
         _spark = new Sparkline { CustomMinimumSize = new Vector2(130, 26) };
@@ -662,6 +668,7 @@ public partial class Main : Control
         if (_ledgerOpen && _overlay != null && (!fromTick || g.MyMonths.Count != _ledgerMonths)) ShowLedger(); // the Ledger follows each month and each command
         RefreshInfo(fromTick); // Intelligence (Info/), likewise
         if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
+        RefreshDock();
         switch (_tabs.CurrentTab)
         {
             case 0: RefreshCity(); break;

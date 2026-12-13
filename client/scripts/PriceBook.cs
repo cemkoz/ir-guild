@@ -137,19 +137,17 @@ public partial class Main
             figs.AddChild(Fig("VS MEAN", d.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "%", d > 0 ? UiTheme.Bad : UiTheme.Good));
         }
         right.body.AddChild(figs);
-        var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 300),
-            Title = sel.Name + " by town, last ten years, per " + Ui.PerUnit(sel), Format = v => Ui.Money(v * Ui.Lot(sel)), Window = 120, FromZero = false };
-        int ci = 0;
-        foreach (var c in g.Snap.Cities)
-        {
-            if (!g.Market(c.Id, sel.Id).HasMarket || g.City(c.Id).Abroad) { ci++; continue; }
-            if (g.PriceHistory.TryGetValue(c.Id + "/" + sel.Id, out var hist))
-                chart.Series.Add((c.Name, UiTheme.CityPalette[ci % UiTheme.CityPalette.Length], hist));
-            ci++;
-        }
-        right.body.AddChild(chart);
+        var bchart = PriceCurrentChart(g, sel, towns.Select(t => t.Id).ToList());
+        bchart.SizeFlagsVertical = SizeFlags.ExpandFill;
+        bchart.MinMock = new Vector2(320, 420);
+        right.body.AddChild(bchart);
+        var pin = Ui.Button(_pinnedGood == sel.Id ? "Pinned ✓" : "Pin this good", () => { _pinnedGood = _pinnedGood == sel.Id ? null : sel.Id; ShowPriceBook(); RefreshDock(); },
+            "Keep this good's chart in the dock at the foot of the map");
+        pin.ToggleMode = true;
+        pin.SetPressedNoSignal(_pinnedGood == sel.Id);
         var acts = Ui.Row(
             Ui.Button("Plan a shipment", () => { CloseOverlay(); ShowCardTabs(); _tabs.CurrentTab = 1; OpenRouteDialog(); }, "Open the route planner"),
+            pin,
             Ui.Button("In the Compendium", () => Compendium.Open(this, "goods:" + sel.Id), "The good's history and uses"));
         right.body.AddChild(acts);
 
@@ -172,6 +170,42 @@ public partial class Main
             c.AddChild(Ui.Label(value, 28, color));
             return c;
         }
+    }
+
+    /// <summary>Ledger line styles for towns on a multi-town chart: your town first in madder, then ink, Prussian dashes, umber dots…</summary>
+    private static readonly (Color c, Widgets.Kit.Dash d)[] TownStyles =
+    {
+        (Palette.Ink, Widgets.Kit.Dash.Solid), (Palette.Prussian, Widgets.Kit.Dash.Dashed), (Palette.Umber, Widgets.Kit.Dash.Dotted),
+        (Palette.SapGreen, Widgets.Kit.Dash.DashDot), (Palette.Ochre, Widgets.Kit.Dash.Solid), (Palette.Verdigris, Widgets.Kit.Dash.Dashed),
+        (Palette.Soot, Widgets.Kit.Dash.Dotted), (Palette.Gamboge, Widgets.Kit.Dash.DashDot),
+    };
+
+    /// <summary>
+    /// A good's price by town on the engraved BandChart (_mock_ledger_screen): the last <paramref name="months"/> months,
+    /// one line style per town (yours in bold madder, first), dated ticks each January, legend underneath.
+    /// </summary>
+    private Widgets.BandChart PriceCurrentChart(GameSession g, IRGuild.Sim.Data.Good sel, IReadOnlyList<string> townIds, int months = 121, bool legend = true)
+    {
+        long lot = Ui.Lot(sel);
+        var chart = new Widgets.BandChart { Format = v => Ui.Money((long)Math.Round(v * lot)), Legend = legend, ShowToday = true, TodaySuffix = "" };
+        var ids = townIds.Where(id => g.Market(id, sel.Id).HasMarket && g.PriceHistory.ContainsKey(id + "/" + sel.Id)).ToList();
+        if (ids.Count == 0) return chart;
+        ids = ids.OrderBy(id => id == _city ? 0 : 1).ToList();
+        int total = ids.Min(id => g.PriceHistory[id + "/" + sel.Id].Count);
+        int n = Math.Min(total, months);
+        int nowMonth = g.Snap.Year * 12 + g.Snap.Month, first = nowMonth - (n - 1);
+        int yearsShown = (n + 11) / 12, every = yearsShown > 6 ? 2 : 1;
+        chart.XLabels = Enumerable.Range(0, n).Select(i => (first + i) % 12 == 0 && ((first + i) / 12) % every == 0
+            ? ((first + i) / 12).ToString(CultureInfo.InvariantCulture) : null).ToList();
+        int k = 0;
+        foreach (var id in ids)
+        {
+            var h = g.PriceHistory[id + "/" + sel.Id];
+            var vals = Enumerable.Range(h.Count - n, n).Select(i => (double?)h[i]).ToList();
+            var (col, dash) = id == _city ? (Palette.Madder, Widgets.Kit.Dash.Solid) : TownStyles[k++ % TownStyles.Length];
+            chart.Series.Add(new Widgets.ChartSeries(Short(g.City(id).Name), vals, col, dash, id == _city ? 3f : 2f));
+        }
+        return chart;
     }
 
     private static string Short(string town) => town.Replace(" upon Tyne", "");
