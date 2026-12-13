@@ -9,7 +9,26 @@ import city_lib
 from city_lib import SIZE
 ROOT = os.path.join(HERE, '..', '..', '..', 'client', 'assets', 'city')
 MAP = {'waterside': 'riverside', 'canal': 'wharf', 'street': 'town', 'edge': 'field'}
-for name in (sys.argv[1:] or ['liverpool', 'sheffield', 'london']):
+def editions(name):
+    """Era editions beside plan.svg (the 1770 edition): plan_<era>.svg, plus plan_<era>_rail.svg when the spec has a
+    railway open by that era. The client picks the newest edition <= the game year (rail only with a sim rail link)."""
+    spec = importlib.import_module(name).SPEC
+    d = os.path.join(ROOT, name)
+    for era in city_lib.EDITIONS[1:]:
+        for rail in (False, True):
+            if rail and not any(r['from'] <= era for r in spec.get('rails', [])): continue
+            svg, geo, nb, nf = city_lib.build(spec, era, rail)
+            bad = [p['id'] for p in spec['plots'] if p['kind'] != 'fixture' and (p['_rect'].intersects(geo['rail']) or p['_rect'].intersects(geo['water']))]
+            assert not bad, f'{name} {era} rail={rail}: plots hit by growth/rail {bad}'
+            fn = f'plan_{era}{"_rail" if rail else ""}.svg'
+            open(os.path.join(d, fn), 'w').write(svg)
+            print(name, fn, 'blocks', nb, 'fields', nf, 'kB', len(svg) // 1024)
+
+args = sys.argv[1:]
+if args and args[0] == '--eras':
+    for name in args[1:]: editions(name)
+    sys.exit(0)
+for name in (args or ['liverpool', 'sheffield', 'london']):
     m = importlib.import_module(name); spec = m.SPEC
     svg, geo, nb, nf = city_lib.build(spec)
     d = os.path.join(ROOT, name); os.makedirs(d, exist_ok=True)
