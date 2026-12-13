@@ -49,6 +49,7 @@ public partial class DebateOverlay : Control
                 Rebuild();
             }
             Visible = true;
+            Raise();
             return;
         }
         _key = "";
@@ -64,6 +65,12 @@ public partial class DebateOverlay : Control
     }
 
     public bool Blocking => Visible;
+
+    /// <summary>Stay above full-screen sheets (the Parliament screen, the Ledger) opened after this overlay.</summary>
+    private void Raise()
+    {
+        if (Visible && GetParent() is { } p && GetIndex() != p.GetChildCount() - 1) p.MoveChild(this, -1);
+    }
 
     private void Rebuild()
     {

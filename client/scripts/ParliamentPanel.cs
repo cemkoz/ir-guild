@@ -139,7 +139,7 @@ public partial class ParliamentPanel : VBoxContainer
         return c;
     }
 
-    private static Control SectionHead(string title, string sub)
+    internal static Control SectionHead(string title, string sub)
     {
         var c = Ui.Column(0);
         c.AddChild(Ui.Spacer(0, 8));
@@ -148,7 +148,7 @@ public partial class ParliamentPanel : VBoxContainer
         return c;
     }
 
-    private static Control AmountPicker(Action refresh)
+    internal static Control AmountPicker(Action refresh)
     {
         var row = Ui.Row(Ui.Label("Spend per order", 13, UiTheme.InkSoft));
         var pick = new OptionButton();
@@ -165,7 +165,7 @@ public partial class ParliamentPanel : VBoxContainer
 
     // ------------------------------------------------------------------ bills
 
-    private static void ActRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, ActSnapshot a, Action refresh)
+    internal static void ActRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, ActSnapshot a, Action refresh)
     {
         long p = a.ProbabilityNowPermille;
         var verdict = p >= 500 ? Folio.Verdict.Profitable : p >= 150 ? Folio.Verdict.Marginal : Folio.Verdict.LossMaking;
@@ -276,7 +276,7 @@ public partial class ParliamentPanel : VBoxContainer
 
     // ------------------------------------------------------------------ influence
 
-    private static void InfluenceRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
+    internal static void InfluenceRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
     {
         var fam = pol.Families.First(f => f.Firm == g.Me);
         var figs = new List<Folio.Figure>
@@ -313,7 +313,7 @@ public partial class ParliamentPanel : VBoxContainer
     private static readonly string[] Templates = { "bounty", "duty", "regulation", "burden" };
     private static readonly string[] TemplateNames = { "Bounty on a good", "Duties on imports", "Regulate an industry", "Burden a rival" };
 
-    private static void BillRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
+    internal static void BillRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
     {
         var p = g.Data.Politics;
         bool seat = pol.Families.First(f => f.Firm == g.Me) is { } fam && fam.Boroughs + fam.Seats > 0;
@@ -363,7 +363,7 @@ public partial class ParliamentPanel : VBoxContainer
             }, refresh);
     }
 
-    private static void DormantRows(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
+    internal static void DormantRows(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
     {
         var p = g.Data.Politics;
         int year = g.Snap.Year;
@@ -388,7 +388,7 @@ public partial class ParliamentPanel : VBoxContainer
 
     // ------------------------------------------------------------------ private Acts
 
-    private static void PrivateRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
+    internal static void PrivateRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
     {
         var p = g.Data.Politics;
         var cities = g.Data.Cities.Where(c => !c.Abroad).ToList();
