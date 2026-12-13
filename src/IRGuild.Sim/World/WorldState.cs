@@ -79,6 +79,8 @@ public sealed class WorldState
     public Lines.LinesState Lines { get; internal set; } = IRGuild.Sim.Lines.LinesState.Disabled();
     /// <summary>Town wage levels (ADR-017). Disabled when the data has no wages.json.</summary>
     public Systems.WageState Wages { get; internal set; } = Systems.WageState.Disabled();
+    /// <summary>Endogenous town growth (ADR-026).</summary>
+    public Systems.TownState Towns { get; internal set; } = Systems.TownState.Disabled();
     public Systems.BoomState Booms { get; internal set; } = Systems.BoomState.Disabled();
     public const int MaxEvents = 200;
 
@@ -185,6 +187,7 @@ public sealed class WorldState
         Credit = o.Credit.Clone();
         Lines = o.Lines.Clone();
         Wages = o.Wages.Clone();
+        Towns = o.Towns.Clone();
         Booms = o.Booms.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();

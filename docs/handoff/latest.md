@@ -10,6 +10,17 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## Town growth thread, 2026-12-13 (ADR-026)
+- British towns grow from what is built in them: `data/game/towns.json`, `src/IRGuild.Sim/Systems/Towns.cs`. Monthly partial adjustment to
+  P* = Pull × (B(t) + 30 people per £ of works' monthly labour bill × (1 + pay premium)^1.5); Pull = labour-market wage premium (ADR-017)
+  × provisions (relative cost of a consumer basket) × amenity (civic works from `fund_town`). Overseas cities keep fixed rates.
+- 8 growth plots per town open at census-year populations (no pitheads: deposits own those); plan edition (`CitySnapshot.Growth.Edition`)
+  follows the highest population. Commands `fund_town`, `set_pay`.
+- B(t) fitted by `irguild-sim towns-calibrate --seeds 16 --passes 5 --write`; `towns-report` checks: 16-seed hands-off median within ±7% of
+  every census 1801–1911. Re-run after anything that moves AI building (labour bills count AI works).
+- Open: client (town card Growth section, Fund button, pay setting, `CityEditions` by `Growth.Edition`, growth-plot polygons in plots.json);
+  spinning mills have a tiny labour bill in technologies.json (£8–10/level vs £65–105 for weaving), so cotton spinning barely grows a town.
+
 ## Loans thread, 2026-12-13 (ADR-014)
 - Debt is no longer free. `data/game/lenders.json` + `src/IRGuild.Sim/Systems/Credit*.cs`: banks per town (1 private bank in most towns in 1770,
   4 in London, more by 1805, joint-stock from 1829–36), each with capacity, single-borrower cap, losses and a relationship with each firm.

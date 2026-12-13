@@ -40,6 +40,8 @@ public sealed class GameData
     public Lines.LinesData? Lines { get; internal set; }
     /// <summary>Town wage levels by year and the adaptive phase (data/game/wages.json, ADR-017). Null = base wages throughout.</summary>
     public Systems.WagesData? Wages { get; internal set; }
+    /// <summary>Endogenous town growth (data/game/towns.json, ADR-026). Null = fixed growth rates from cities.json.</summary>
+    public Systems.TownsData? Towns { get; internal set; }
     /// <summary>Entry booms and busts (data/game/booms.json, ADR-021). Null = background capacity follows trends only.</summary>
     public Systems.BoomsData? Booms { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
@@ -76,6 +78,8 @@ public sealed class GameData
             File.Exists(Path.Combine(dir, "buildings.json")) ? Read<List<BuildingTypeFile>>("buildings.json") : null,
             File.Exists(Path.Combine(dir, "scenario.json")) ? Read<ScenarioFile>("scenario.json") : null)
             .WithPolitics(File.Exists(politicsPath) ? IRGuild.Sim.Politics.PoliticsData.Parse(File.ReadAllText(politicsPath)) : null);
+        string towns = Path.Combine(dir, "towns.json");
+        if (File.Exists(towns)) gd.Towns = IRGuild.Sim.Systems.TownsData.Parse(File.ReadAllText(towns), gd);
         string tech = Path.Combine(dir, "technologies.json");
         if (File.Exists(tech)) gd.Technology = IRGuild.Sim.Tech.TechnologyData.Parse(File.ReadAllText(tech), gd);
         string dyn = Path.Combine(dir, "dynasty.json");
@@ -106,6 +110,8 @@ public sealed class GameData
             Read<List<RecipeFile>>("recipes.json"), Read<List<LinkFile>>("links.json"), Read<EconomyFile>("economy.json"),
             Read<List<BuildingTypeFile>>("buildings.json"), Read<ScenarioFile>("scenario.json"))
             .WithPolitics(asm.GetManifestResourceStream("IRGuild.Data.politics.json") is { } ps ? IRGuild.Sim.Politics.PoliticsData.Parse(ps) : null);
+        using (var towns = asm.GetManifestResourceStream("IRGuild.Data.towns.json"))
+            if (towns != null) gd.Towns = IRGuild.Sim.Systems.TownsData.Parse(new StreamReader(towns).ReadToEnd(), gd);
         using (var tech = asm.GetManifestResourceStream("IRGuild.Data.technologies.json"))
             if (tech != null) gd.Technology = IRGuild.Sim.Tech.TechnologyData.Parse(new StreamReader(tech).ReadToEnd(), gd);
         using (var dyn = asm.GetManifestResourceStream("IRGuild.Data.dynasty.json"))
