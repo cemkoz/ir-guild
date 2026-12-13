@@ -11,7 +11,6 @@ public static class GlossaryPage
     {
         ("Agency loss", "What a hired manager costs you beyond his salary: output and care lost because the works is not watched by the family. It grows with the size of the firm and is capped."),
         ("Arts", "The methods of making things. Each family of works passes through several methods; newer ones save labour or fuel but cost more capital."),
-        ("Batch", "One run of a works' method: a fixed bundle of inputs turned into outputs. Capacity is counted in batches per month."),
         ("Bid–ask spread", "The gap between the price at which a market will sell to you and the price at which it will buy from you. Every round trip pays it."),
         ("Bulk good", "Heavy, cheap goods such as coal, grain and ore. They travel at the lower bulk freight rate but still pay by the ton."),
         ("Carriage", "The cost of moving goods between towns, per ton, set by the mode (road, river, canal, sea, rail) and by congestion on the link."),
