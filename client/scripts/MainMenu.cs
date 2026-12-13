@@ -59,7 +59,7 @@ public partial class Main
 
     private Button MenuItem(string text, Action onPress, string hint, bool disabled = false)
     {
-        var b = Ui.Button(text, onPress, hint, disabled);
+        var b = Ui.Button(text, onPress, null, disabled); // no hover tooltips on menu buttons (Cem)
         b.AddThemeFontSizeOverride("font_size", Ui.Scale(20));
         b.Alignment = HorizontalAlignment.Left;
         b.Flat = true;
