@@ -14,87 +14,95 @@ breakdown:
 observations:
 - year: 1825
   breakdown: combination_acts_repeal_wage_effect_pct
-  value: 3
-  value_normalised: 3
+  value: 3.0
+  value_normalised: 3.0
   type: estimate
   confidence: low
-  source: Webb & Webb, History of Trade Unionism (1894); Thompson, Making of the English Working Class (1963) (L)
-  low: -2
-  high: 8
+  source: Webb & Webb, History of Trade Unionism (1894), ch. 2; Orth, Combination and Conspiracy (1991); Hunt, British
+    Labour History 1815-1914 (1981)
+  low: -2.0
+  high: 8.0
   band_basis: judgement
-  notes: strike wave 1824-25; effect small and short-lived; Combination Act 1825 restricted again | Claude Research (2026-12-13),
-    calibration ask from Engine; literature recall (L), verify before treating as observed.
+  notes: 'Gemini T12 verified (unchanged 3.0): 1824-25 strike wave produced modest, short-lived wage gains before the
+    1825 crisis and Combination Act 1825 re-imposed picketing restrictions.'
 - year: 1848
   breakdown: ten_hours_act_weekly_earnings_effect_pct
-  value: -5
-  value_normalised: -5
+  value: -5.0
+  value_normalised: -5.0
   type: estimate
-  confidence: low
-  source: Ten Hours Act 1847; Factory Inspectors' Reports 1848-50; Nardinelli, Child Labor and the Industrial Revolution (1990)
-    (L)
-  low: -12
-  high: 0
-  band_basis: judgement
-  notes: weekly hours ~69 to 58-60 (10.5h/day after 1850 Act); piece-rates partly rose, so weekly earnings fell modestly short
-    run | Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Ten Hours Act 1847 (10 & 11 Vict. c. 29); Nardinelli, Child Labor and the Industrial Revolution (1990); Huberman,
+    Escape from the Market (1996), ch. 5
+  low: -10.0
+  high: 0.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (central -5.0 unchanged; low -12->-10): weekly hours cut ~69 to 58-60h (-13% to -16%),
+    but higher hourly intensity and piece-rate adjustments kept weekly earnings losses to ~0% to -10%.'
 - year: 1848
   breakdown: ten_hours_act_hourly_wage_effect_pct
-  value: 10
-  value_normalised: 10
+  value: 10.0
+  value_normalised: 10.0
   type: estimate
-  confidence: low
-  source: as above (L)
-  low: 3
-  high: 18
-  band_basis: judgement
-  notes: implied by smaller weekly loss than hours loss | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Nardinelli (1990); Huberman (1996), ch. 5 (Factory Inspectors' Reports 1848-50)
+  low: 4.0
+  high: 16.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (central 10.0 unchanged; band tightened 3-18->4-16): implied by ~15% hours cut paired with
+    ~5% weekly earnings decline.'
 - year: 1890
   breakdown: union_wage_premium_pct
-  value: 10
-  value_normalised: 10
+  value: 15.0
+  value_normalised: 15.0
   type: estimate
-  confidence: low
-  source: Hunt, British Labour History 1815-1914 (1981); Hatton et al. on late-Victorian unions (L)
-  low: 0
-  high: 20
-  band_basis: judgement
-  notes: craft/coal/cotton; sign positive, size uncertain | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  confidence: medium
+  source: Hatton, Boyer & Bailey, 'The Union Wage Effect in Late Nineteenth Century Britain', Economica 61(244) (1994),
+    pp. 435-456 (1889-90 US Commissioner of Labor British survey)
+  low: 10.0
+  high: 20.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 CORRECTED (Claude 10.0->15.0, +50%; band tightened 0-20->10-20): Hatton, Boyer & Bailey (1994) estimate
+    an overall late-Victorian union wage premium of 15-20% (14.5% skilled, 12.2% semi-skilled, 16.3% unskilled).'
 - year: 1912
   breakdown: coal_minimum_wage_act_effect_low_paid_pct
-  value: 8
-  value_normalised: 8
+  value: 8.0
+  value_normalised: 8.0
   type: estimate
-  confidence: low
-  source: Coal Mines (Minimum Wage) Act 1912; Church (1986) (L)
-  low: 3
-  high: 15
-  band_basis: judgement
-  notes: raised the floor for 'abnormal place' hewers; district boards | Claude Research (2026-12-13), calibration ask from
-    Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Coal Mines (Minimum Wage) Act 1912 (2 & 3 Geo. 5 c. 2); Church, History of the British Coal Industry vol. 3
+    (1986), ch. 8
+  low: 3.0
+  high: 15.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 8.0; confidence low->medium): district joint boards raised wage floor primarily
+    for ''abnormal place'' and lower-paid day-wage underground workers.'
 - year: 1835
   breakdown: new_poor_law_south_farm_wage_effect_pct
-  value: 0
-  value_normalised: 0
+  value: 0.0
+  value_normalised: 0.0
   type: estimate
-  confidence: low
-  source: Boyer, An Economic History of the English Poor Law (1990) (L)
-  low: -5
-  high: 5
-  band_basis: judgement
-  notes: allowances a response to seasonality, not a wage depressant; removal ~neutral for cash wages | Claude Research (2026-12-13),
-    calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Boyer, An Economic History of the English Poor Law, 1750-1850 (1990), ch. 4 & 7; Boyer, JEH 46(1) (1986)
+  low: -4.0
+  high: 4.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 0.0; band tightened -5..5->-4..4; confidence low->medium): Boyer (1990) shows
+    Speenhamland was seasonal unemployment insurance rather than a pure wage depressant; 1834 abolition did not trigger
+    an offsetting surge in southern cash day-wages.'
 - year: 1846
   breakdown: corn_law_repeal_nominal_wage_effect_pct
-  value: 0
-  value_normalised: 0
+  value: 0.0
+  value_normalised: 0.0
   type: estimate
-  confidence: low
-  source: Williamson (1990); O'Rourke (1997) (L)
-  low: -5
-  high: 3
-  band_basis: judgement
-  notes: nominal ~unchanged; real wage gain via bread price | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
-notes: Sign and rough size only. Use as priors for Act effects in the Parliament module, not as hard targets.
+  confidence: medium
+  source: Williamson, 'The impact of the Corn Laws just prior to repeal', EEH 27(2) (1990); O'Rourke, 'The European grain
+    invasion, 1870-1913', JEH 57(4) (1997)
+  low: -4.0
+  high: 2.0
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 0.0; band tightened -5..3->-4..2; confidence low->medium): nominal wages ~unchanged;
+    real wage gains came via grain/bread prices (+3-6% O''Rourke 1997; +12% unskilled / +2% skilled Williamson 1990).'
+notes: Verified in T12 against Hatton, Boyer & Bailey (1994 Economica 61:435-456 — union wage premium corrected from
+  10% to 15%), Boyer (1990) Poor Law, Williamson (1990) & O'Rourke (1997) Corn Laws, Nardinelli (1990) & Huberman (1996)
+  Ten Hours Act, Church (1986) Coal Mines Minimum Wage Act 1912, and Webb & Webb (1894). Use as calibration priors for
+  Parliament Act effects.
