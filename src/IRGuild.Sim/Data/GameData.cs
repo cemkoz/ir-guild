@@ -32,6 +32,8 @@ public sealed class GameData
     }
     /// <summary>Families, marriage and status (data/game/dynasty.json). Null = the dynasty layer is off.</summary>
     public Dynasty.DynastyData? Dynasty { get; internal set; }
+    /// <summary>Banks, loan contracts and panics (data/game/lenders.json, ADR-014). Null = the ADR-006 credit line.</summary>
+    public Systems.CreditData? Credit { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
 
     public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
@@ -68,6 +70,8 @@ public sealed class GameData
             .WithPolitics(File.Exists(politicsPath) ? IRGuild.Sim.Politics.PoliticsData.Parse(File.ReadAllText(politicsPath)) : null);
         string dyn = Path.Combine(dir, "dynasty.json");
         if (File.Exists(dyn)) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(File.ReadAllText(dyn), gd);
+        string lenders = Path.Combine(dir, "lenders.json");
+        if (File.Exists(lenders)) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(File.ReadAllText(lenders), gd);
         return gd;
     }
 
@@ -88,6 +92,8 @@ public sealed class GameData
             .WithPolitics(asm.GetManifestResourceStream("IRGuild.Data.politics.json") is { } ps ? IRGuild.Sim.Politics.PoliticsData.Parse(ps) : null);
         using (var dyn = asm.GetManifestResourceStream("IRGuild.Data.dynasty.json"))
             if (dyn != null) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(new StreamReader(dyn).ReadToEnd(), gd);
+        using (var lenders = asm.GetManifestResourceStream("IRGuild.Data.lenders.json"))
+            if (lenders != null) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(new StreamReader(lenders).ReadToEnd(), gd);
         return gd;
     }
 

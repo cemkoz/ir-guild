@@ -181,20 +181,17 @@ internal static class FirmSystems
         foreach (var f in s.Firms)
         {
             if (f.Bankrupt) continue;
-            // Interest on the overdraft, at the month's rate (ADR-006).
-            if (f.Cash < 0)
-            {
-                long interest = (data.Economy.CreditInterestAnnual / Fixed.FromInt(GameClock.MonthsPerYear)).MulRound(-f.Cash);
-                f.Cash -= interest;
-                f.InterestThisMonth += interest;
-            }
+            // Interest, fees, partners' shares and contracts falling due (ADR-014; the ADR-006 line without lenders.json).
+            CreditSystem.FirmMonthEnd(data, s, f);
             f.CloseMonth();
             f.CreditLimit = Credit.Limit(data, s, f);
             f.MonthsInDebt = f.Cash < -f.CreditLimit ? f.MonthsInDebt + 1 : 0;
             if (f.MonthsInDebt == 1 && f.IsPlayer)
                 s.Log(f.Index, $"Your firm is beyond its credit line. Get back within it in {data.Scenario.BankruptcyMonths} months or face bankruptcy.");
+            CreditSystem.AfterDistress(data, s, f);
             if (f.MonthsInDebt >= data.Scenario.BankruptcyMonths)
             {
+                CreditSystem.OnBankrupt(data, s, f);
                 f.Bankrupt = true;
                 s.Buildings.RemoveAll(b => b.Firm == f.Index);
                 s.Routes.RemoveAll(r => r.Firm == f.Index);
