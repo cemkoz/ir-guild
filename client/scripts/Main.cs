@@ -790,7 +790,7 @@ public partial class Main : Control
             var good = g.Good(m.Good);
             long mine = g.Holding(_city, m.Good);
             long qBuy = g.Sim.QuoteBuy(_city, m.Good, _tradeSize);
-            long qSell = g.Sim.QuoteSell(_city, m.Good, Math.Min(_tradeSize, mine));
+            long qSell = g.Sim.QuoteSellNow(_city, m.Good, Math.Min(_tradeSize, mine));
             string goodId = m.Good;
             double rel = m.PriceFarthings / (double)Math.Max(1, good.BasePriceFarthings);
             var verdict = rel <= 0.9 ? Folio.Verdict.Profitable : rel >= 1.1 ? Folio.Verdict.LossMaking : Folio.Verdict.Neutral;
@@ -1159,7 +1159,7 @@ public partial class Main : Control
             long q = inv.Quantity;
             _firmBody.AddChild(Ui.Row(
                 Ui.Label($"{g.City(inv.City).Name}: {Ui.Qty(inv.Quantity)} {good.Unit} {good.Name.ToLowerInvariant()}", 14),
-                market ? Ui.Button("Sell all here (" + Ui.Money(g.Sim.QuoteSell(city, gid, q)) + ")", () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)))
+                market ? Ui.Button("Sell all here (" + Ui.Money(g.Sim.QuoteSellNow(city, gid, q)) + ")", () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)))
                        : Ui.Label("no market here: ship it", 12, UiTheme.InkSoft)));
         }
     }

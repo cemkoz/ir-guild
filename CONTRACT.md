@@ -190,3 +190,24 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 ## ADR-024 (overseas agencies, 2026-12-13)
 - Commands `open_agency {firm, port}` (pays `Economy.AgencyFeeFarthings`) and `close_agency {firm, port}` (ends the firm's routes there). `buy`, `sell` and `create_route` touching a port abroad are rejected without an agency there.
 - `FirmSnapshot.Agencies` (port ids). Upkeep `Economy.AgencyUpkeepPerMonthFarthings` per agency per month, in the firm's Carriage line.
+
+## ADR-026 (standing orders, paced selling, warehouses, 2026-12-13)
+- Paced selling (`economy.absorptionShare` θ > 0): goods a firm sells at a market go **on offer** and stay its own until the weekly
+  fill, which takes at most θ × the week's offtake per market, pro rata among offers whose floor the bid meets. The price reads
+  `Stock + offerPriceWeight × OnOfferTotal`. θ = 0 restores instant sales.
+- Works' `autoSellOutputs` now offers their free output at the auto-sell floor (70% of posted price); cargo with `sellAtDestination` goes on offer on arrival at the route's `offerFloor`.
+- `sell` is an instant sale to the dealers at `economy.dealerDiscount` under the quote (`Simulation.QuoteSellNow`; `QuoteSell` stays the market quote).
+- New commands: `set_order {firm, city, good, kind: keep|offer|buy, amount, weeks=0, priceLimit=0, enabled=true, orderId=0}` (0 = new),
+  `delete_order {firm, orderId}`, `move_order {firm, id, delta}` (orders and routes share one priority sequence),
+  `set_route_order {firm, routeId, quantityPerMonth, threshold=-1, offerFloor=0, maxBuyPrice=0, enabled=true}`,
+  `offer {firm, city, good, quantity, floor=0}`, `withdraw_offer {firm, city, good, quantity}`, `expand_warehouse {firm, city}`.
+- `create_route` gains optional `threshold = -1` (≥ 0: ship the free surplus over it; `quantityPerMonth` then caps it, 0 = no cap),
+  `offerFloor = 0`, `maxBuyPrice = 0`. New routes run after the firm's existing orders.
+- Weekly pipeline: offtake counter rolls at week start → … → buy-up-to orders (before works) → works → warehouse pass (keep /
+  send / offer orders in priority order, then works' auto-sell offers; replaces the old routes slot) → carriers → households →
+  fills. Month end: warehouse upkeep (towns with goods but none of the firm's works) and storage over capacity, booked as Carriage.
+- Snapshot (additive): `FirmSnapshot.OnOffer` (city, good, quantity, floorFarthings), `.Warehouses` (city, capacityTonnes,
+  tonnesHeld), `.Orders` (id, city, good, kind, amount, weeks, priceLimit, priority, enabled, lastWeek, holding);
+  `RouteSnapshot.Threshold/OfferFloor/MaxBuyPrice/Priority/Enabled/SentLastWeek`; `MarketSnapshot.OnOfferTotal/AbsorptionPerWeek`.
+  Net worth and credit collateral count goods on offer.
+- Saves: the rules changed, so a command log from an older build does not replay to the same state (client `SaveGame` rules version 2).

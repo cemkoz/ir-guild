@@ -65,5 +65,13 @@
   "congestionThreshold": 0.8,
   "insuranceLoading": 1.3,
   "agencyFeeFarthings": 288000,
-  "agencyUpkeepPerMonthFarthings": 4800
+  "agencyUpkeepPerMonthFarthings": 4800,
+  "absorptionShare": 0.75,
+  "offerPriceWeight": 1.0,
+  "dealerDiscount": 0.15,
+  "warehouseBaseTonnes": 120,
+  "warehouseUpkeepPerMonthFarthings": 1920,
+  "storagePerTonneMonthFarthings": 12,
+  "warehouseExpandTonnes": 100,
+  "warehouseExpandFarthings": 144000
 }

@@ -35,8 +35,14 @@ public partial class RouteDialog : VBoxContainer
     private readonly VBoxContainer _rows = new();
     private readonly HBoxContainer _footer = new();
     private readonly SpinBox _qty = new() { MinValue = 0, MaxValue = 100_000_000, Step = 1, Value = 0, SelectAllOnFocus = true };
-    private readonly Label _qtyNote, _risk, _riskNote, _news, _newsNote, _profit, _profitNote;
-    private readonly CheckBox _buyBox, _sellBox, _insureBox;
+    private readonly Label _qtyNote, _risk, _riskNote, _profit, _profitNote;
+    private readonly CheckBox _buyBox, _insureBox;
+    private readonly Button _toWarehouse, _toOffer;
+    private readonly SpinBox _floor = MoneyBox(), _cap = MoneyBox();
+    private readonly Label _atTo, _atFrom, _floorUnit, _capUnit, _sub;
+    private readonly HBoxContainer _floorRow;
+    private readonly Control _riskBlock;
+    private string? _pricedFor; // good + towns the floor and cap defaults were set for
     private readonly Button _create;
 
     private static Color Faint => Palette.InkFaint;
@@ -52,10 +58,10 @@ public partial class RouteDialog : VBoxContainer
         var head = new HBoxContainer();
         head.AddThemeConstantOverride("separation", Kit.Px(20));
         head.AddChild(Kit.Label("Route planner", Kit.Display, 44, Palette.Ink));
-        var sub = Kit.Label("A standing order to carry goods between two towns, every month, until you stop it", Kit.Italic, 20, Palette.InkSoft);
-        sub.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        sub.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        head.AddChild(sub);
+        _sub = Kit.Label("A standing order to carry goods between two towns, every month, until you stop it", Kit.Italic, 20, Palette.InkSoft);
+        _sub.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        _sub.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        head.AddChild(_sub);
         var back = PlanButton("‹ Back to the map", () => Cancelled?.Invoke());
         back.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         head.AddChild(back);
@@ -102,7 +108,7 @@ public partial class RouteDialog : VBoxContainer
 
         // ── Footer.
         AddChild(new ColorRect { Color = Palette.Ink, CustomMinimumSize = new Vector2(0, 2) });
-        _footer.AddThemeConstantOverride("separation", Kit.Px(44));
+        _footer.AddThemeConstantOverride("separation", Kit.Px(32));
         AddChild(_footer);
 
         _qty.CustomMinimumSize = new Vector2(Kit.Px(190), Kit.Px(52));
@@ -120,25 +126,50 @@ public partial class RouteDialog : VBoxContainer
         _qtyNote = Kit.Label("", Kit.Caps, 13, new Color("8A6A22"));
         _footer.AddChild(Block("Load each month", stepper, _qtyNote));
 
-        _buyBox = Check("Buy there", v => { _buy = v; UpdateFooter(); }, "Buy at the origin market, after using what your warehouse there holds");
-        _sellBox = Check("Sell here", v => { _sell = v; UpdateFooter(); }, "Sell on arrival; otherwise the goods wait in your warehouse (e.g. for your works there)");
+        // At the destination: into the warehouse, or on offer at the market with a floor (ADR-026: sales clear at the market's pace).
+        var seg = new HBoxContainer();
+        seg.AddThemeConstantOverride("separation", 0);
+        _toWarehouse = Segment("To my warehouse", () => { _sell = false; UpdateFooter(); }, "The goods wait in your warehouse there: for your works, or for an order to send or offer them");
+        _toOffer = Segment("Put on offer", () => { _sell = true; UpdateFooter(); }, "On arrival the goods go on offer at the market and sell over the following weeks, as fast as the town takes them");
+        seg.AddChild(_toWarehouse); seg.AddChild(_toOffer);
+        _floorUnit = Kit.Label("", Kit.Serif, 20, Palette.InkSoft);
+        _floorRow = new HBoxContainer();
+        _floorRow.AddThemeConstantOverride("separation", Kit.Px(8));
+        _floorRow.AddChild(Kit.Label("no lower than", Kit.Serif, 20, Palette.Ink));
+        _floorRow.AddChild(_floor); _floorRow.AddChild(_floorUnit);
+        _floorRow.TooltipText = "The least you take: goods wait on offer while the bid is lower";
+        var toCol = new VBoxContainer();
+        toCol.AddThemeConstantOverride("separation", Kit.Px(6));
+        toCol.AddChild(seg); toCol.AddChild(_floorRow);
+        var toBlock = Block("At", toCol, null);
+        _atTo = (Label)toBlock.GetChild(0);
+        _footer.AddChild(toBlock);
+
+        // At the origin: buy what the warehouse lacks, within a cap; insure the cargo where the way is risky.
+        _buyBox = Check("Buy if short, no dearer than", v => { _buy = v; UpdateFooter(); }, "Buy at the origin market what your warehouse there cannot supply, but never above this price");
+        _capUnit = Kit.Label("", Kit.Serif, 20, Palette.InkSoft);
+        var buyRow = new HBoxContainer();
+        buyRow.AddThemeConstantOverride("separation", Kit.Px(8));
+        buyRow.AddChild(_buyBox); buyRow.AddChild(_cap); buyRow.AddChild(_capUnit);
         _insureBox = Check("Insure", v => { _insure = v; Recompute(); }, "@term:insurance");
         _insureBox.AddThemeColorOverride("font_color", Palette.Prussian);
-        var orders = new HBoxContainer();
-        orders.AddThemeConstantOverride("separation", Kit.Px(16));
-        orders.AddChild(_buyBox); orders.AddChild(_sellBox); orders.AddChild(_insureBox);
-        _footer.AddChild(Block("Orders", orders, null));
+        var fromCol = new VBoxContainer();
+        fromCol.AddThemeConstantOverride("separation", Kit.Px(6));
+        fromCol.AddChild(buyRow); fromCol.AddChild(_insureBox);
+        var fromBlock = Block("At", fromCol, null);
+        _atFrom = (Label)fromBlock.GetChild(0);
+        _footer.AddChild(fromBlock);
 
         _risk = Kit.Label("", Kit.Bold, 30, Palette.Ink);
         _riskNote = Kit.Label("loss a trip", Kit.Italic, 17, Palette.InkSoft);
         _riskNote.SizeFlagsVertical = SizeFlags.ShrinkEnd;
         var riskRow = new HBoxContainer();
         riskRow.AddChild(_risk); riskRow.AddChild(_riskNote);
-        _footer.AddChild(Block("Risk", riskRow, null, "Share of cargoes lost to wreck, capture or blockade on this way"));
+        // Risk shows only on risky ways (sea), next to Insure: inland the footer stays short.
+        _riskBlock = Block("Risk", riskRow, null, "Share of cargoes lost to wreck, capture or blockade on this way");
+        _footer.AddChild(_riskBlock);
 
-        _news = Kit.Label("", Kit.Bold, 26, Palette.Umber);
-        _newsNote = Kit.Label("", Kit.Italic, 16, Palette.InkSoft);
-        _footer.AddChild(Block("News", _news, _newsNote, "How old the far market's prices are when the news arrives: by post and packet until the telegraph"));
+        // News age sits on the way line under the map (the footer must fit 1280 px).
 
         _footer.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         _profit = Kit.Label("", Kit.Display, 52, Palette.ProfitText);
@@ -149,7 +180,7 @@ public partial class RouteDialog : VBoxContainer
         pcol.AddThemeConstantOverride("separation", 0);
         pcol.AddChild(_profit); pcol.AddChild(_profitNote);
         _footer.AddChild(pcol);
-        _create = PlanButton("Create route ›", Submit, primary: true);
+        _create = PlanButton("Save as order ›", Submit, primary: true, tip: "Save it among your standing orders: it runs every month until you stop it");
         _create.CustomMinimumSize = new Vector2(Kit.Px(250), Kit.Px(66));
         _create.AddThemeFontOverride("font", Kit.Bold);
         _create.AddThemeFontSizeOverride("font_size", Kit.Px(26));
@@ -226,7 +257,7 @@ public partial class RouteDialog : VBoxContainer
         AddStep(1, _from == null ? "From" : $"From {Name(_from)}", at, () => { _pickingTo = false; Sync(); });
         AddStep(2, _to == null ? "To" : $"To {Name(_to)}", at, () => { _pickingTo = true; Sync(); });
         AddStep(3, line == null ? "Pick a good" : line.Good.Name, at, null);
-        AddStep(4, "Load and go", at, null);
+        AddStep(4, "Load and where it goes", at, null);
 
         _map.Select(null);
         _map.SetPlan(_from, _to, line?.Leg.Path ?? Array.Empty<string>(),
@@ -246,6 +277,10 @@ public partial class RouteDialog : VBoxContainer
             _way.AddChild(chip);
             if (leg.SpareTonnesPerMonth != long.MaxValue)
                 _way.AddChild(Kit.Label($"room for {Ui.Qty(leg.SpareTonnesPerMonth)} t a month", Kit.Italic, 16, Palette.InkSoft));
+            var news = Kit.Label(leg.NewsDays > 0 ? $"· {Name(_to)} prices {Ui.Days(leg.NewsDays)} old" : "· same-day prices", Kit.Italic, 16, leg.NewsDays > 0 ? Palette.Umber : Palette.InkSoft);
+            news.TooltipText = "How old the far market's prices are when the news arrives: by post and packet until the telegraph";
+            news.MouseFilter = MouseFilterEnum.Stop;
+            _way.AddChild(news);
         }
         string closed = line?.Leg.ClosedBecause is { } why ? $" Closed to private traders now ({why}); the route waits until it opens." : "";
         string guide = !_pickingTo || _from == null ? "Click the town to ship from." : _to == null ? $"Now click where to ship to from {Name(_from)}." : "Click a town to change the destination, or step 1 to change the origin.";
@@ -301,17 +336,35 @@ public partial class RouteDialog : VBoxContainer
 
         _buyBox.SetPressedNoSignal(_buy && line.MarketFrom);
         _buyBox.Disabled = !line.MarketFrom;
-        _sellBox.SetPressedNoSignal(_sell && line.MarketTo);
-        _sellBox.Disabled = !line.MarketTo;
+        _cap.Editable = _buy && line.MarketFrom;
         _insureBox.Visible = line.Leg.LossPermille > 0;
+        _riskBlock.Visible = line.Leg.LossPermille > 0;
         _insureBox.SetPressedNoSignal(_insure);
+        _atTo.Text = "AT " + Name(_to).ToUpperInvariant();
+        _atFrom.Text = "AT " + Name(_from).ToUpperInvariant();
+        bool offer = _sell && line.MarketTo;
+        _toOffer.Disabled = !line.MarketTo;
+        SegStyle(_toWarehouse, !offer);
+        SegStyle(_toOffer, offer);
+        _floorRow.Modulate = offer ? Colors.White : new Color(1, 1, 1, 0.35f);
+        _floor.Editable = offer;
+        _floorUnit.Text = "/ " + Ui.PerUnit(gd);
+        _capUnit.Text = "/ " + Ui.PerUnit(gd);
+        string key = gd.Id + _from + _to;
+        if (_pricedFor != key)
+        {
+            // Defaults: take no less than 97% of today's bid there; pay no more than 107% of today's asking price here.
+            _pricedFor = key;
+            _floor.Value = line.MarketTo ? Math.Round(line.SellLot * 0.97 / 960.0, 3) : 0;
+            _cap.Value = line.MarketFrom ? Math.Round(line.BuyLot * 1.07 / 960.0, 3) : 0;
+        }
+        _sub.Text = q > 0 ? $"Makes a standing order: send {Ui.Qty(q)} {gd.Unit} {gd.Name.ToLowerInvariant()} a month, {Name(_from)} → {Name(_to)}"
+            : "A standing order to carry goods between two towns, every month, until you stop it";
 
         var leg = line.Leg;
         _risk.Text = leg.LossPermille > 0 ? $"{leg.LossPermille / 10.0:0.#}% " : "None";
         _risk.AddThemeColorOverride("font_color", leg.LossPermille >= 30 ? Palette.LossText : Palette.Ink);
         _riskNote.Visible = leg.LossPermille > 0;
-        _news.Text = leg.NewsDays > 0 ? $"prices {Ui.Days(leg.NewsDays)} old" : "same-day prices";
-        _newsNote.Text = leg.NewsDays > 0 ? $"{Name(_to)} price by the packet" : $"{Name(_to)} price by post or telegraph";
 
         var run = RoutePlan.Run(_game, _from!, _to!, gd, leg, q, _buy && line.MarketFrom, _sell && line.MarketTo, _insure && leg.LossPermille > 0);
         _create.Disabled = !leg.Reachable || q <= 0;
@@ -391,11 +444,15 @@ public partial class RouteDialog : VBoxContainer
         name.AddThemeConstantOverride("separation", Kit.Px(10));
         if (Kit.GoodIcon(gd.Id) is { } icon)
             name.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(Kit.Px(36), Kit.Px(36)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Modulate = pays || l.Own ? Colors.White : new Color(1, 1, 1, 0.55f), SizeFlagsVertical = SizeFlags.ShrinkCenter, TooltipText = "@good:" + gd.Id, MouseFilter = MouseFilterEnum.Stop });
-        var titles = new VBoxContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter };
+        var titles = new VBoxContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter, SizeFlagsHorizontal = SizeFlags.ExpandFill };
         titles.AddThemeConstantOverride("separation", 0);
         var line1 = new HBoxContainer();
         line1.AddThemeConstantOverride("separation", Kit.Px(8));
         var nl = Kit.Label(gd.Name, Kit.Bold, 23, pays || l.Own ? Rich.Ink(Rich.Kind.Good) : Faint);
+        nl.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; // long names shrink on narrow screens
+        nl.CustomMinimumSize = new Vector2(Kit.Px(130), 0);
+        nl.TooltipText = "@good:" + gd.Id;
+        nl.MouseFilter = MouseFilterEnum.Stop;
         line1.AddChild(nl);
         string why = !l.Leg.Reachable ? "no way through" : !l.MarketFrom ? "no market there" : !l.MarketTo ? "no market here" : "/" + Ui.PerUnit(gd);
         var ul = Kit.Label(why, Kit.Italic, 17, Faint);
@@ -485,6 +542,36 @@ public partial class RouteDialog : VBoxContainer
         return col;
     }
 
+    /// <summary>Price box in pounds a display lot, like the table.</summary>
+    private static SpinBox MoneyBox()
+    {
+        var b = new SpinBox { MinValue = 0, MaxValue = 100_000, Step = 0.001, Prefix = "£", SelectAllOnFocus = true, CustomMinimumSize = new Vector2(Kit.Px(130), Kit.Px(40)) };
+        b.GetLineEdit().AddThemeFontOverride("font", Kit.Bold);
+        b.GetLineEdit().AddThemeFontSizeOverride("font_size", Kit.Px(20));
+        b.GetLineEdit().AddThemeColorOverride("font_color", Palette.Prussian);
+        return b;
+    }
+
+    /// <summary>One half of the mock's two-way switch: Prussian when chosen, parchment when not.</summary>
+    private static Button Segment(string text, Action onPress, string tip)
+    {
+        var b = new Button { Text = text, TooltipText = tip, FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(0, Kit.Px(44)) };
+        b.Pressed += onPress;
+        b.AddThemeFontOverride("font", Kit.Serif);
+        b.AddThemeFontSizeOverride("font_size", Kit.Px(21));
+        return b;
+    }
+
+    private static void SegStyle(Button b, bool on)
+    {
+        var fill = on ? Palette.Prussian : Palette.PaperLight;
+        var ink = on ? Palette.PaperLight : Palette.Ink;
+        foreach (var s in new[] { "normal", "hover", "pressed", "disabled" })
+            b.AddThemeStyleboxOverride(s, UiTheme.Box(fill, Palette.Ink, 1, 0, Kit.Px(16), Kit.Px(6)));
+        foreach (var c in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_focus_color" }) b.AddThemeColorOverride(c, ink);
+        b.AddThemeColorOverride("font_disabled_color", Palette.InkFaint);
+    }
+
     private static CheckBox Check(string text, Action<bool> onToggle, string tip)
     {
         var b = new CheckBox { Text = text, TooltipText = tip, FocusMode = FocusModeEnum.None };
@@ -527,8 +614,11 @@ public partial class RouteDialog : VBoxContainer
     {
         var line = Line();
         if (line == null || _from == null || _to == null || _from == _to) return;
-        _submit(new CreateRouteCommand(_game.Tick, _game.Me, _from, _to, line.Good.Id, (long)_qty.Value,
-            _buy && line.MarketFrom, _sell && line.MarketTo, _insure && line.Leg.LossPermille > 0));
+        long lot = Math.Max(1, Ui.Lot(line.Good));
+        bool buy = _buy && line.MarketFrom, sell = _sell && line.MarketTo;
+        long PerUnit(SpinBox b) => (long)Math.Round(b.Value * 960.0 / lot);
+        _submit(new CreateRouteCommand(_game.Tick, _game.Me, _from, _to, line.Good.Id, (long)_qty.Value, buy, sell,
+            _insure && line.Leg.LossPermille > 0, OfferFloor: sell ? PerUnit(_floor) : 0, MaxBuyPrice: buy ? PerUnit(_cap) : 0));
     }
 
     /// <summary>Numbered step disc: filled when done, a ring otherwise.</summary>

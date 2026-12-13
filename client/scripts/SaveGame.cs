@@ -15,9 +15,15 @@ namespace IRGuild.Client;
 /// </summary>
 public static class SaveGame
 {
+    /// <summary>
+    /// Sim rules the command log replays under. Bump when the rules change so an old log no longer reaches the same state
+    /// (2 = ADR-026 paced selling and standing orders). Saves with a lower Version predate the change.
+    /// </summary>
+    public const int RulesVersion = 2;
+
     public sealed class File
     {
-        public int Version { get; set; } = 1;
+        public int Version { get; set; } = RulesVersion;
         public string Build { get; set; } = "";
         public string House { get; set; } = "";
         public int Year { get; set; }

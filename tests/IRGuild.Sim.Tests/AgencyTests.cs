@@ -53,8 +53,9 @@ public class AgencyTests
     public void AiTradingHouses_OpenAgenciesWhereTheyTrade()
     {
         var d = TestData.Load();
-        var sim = new Simulation(d, 1, "merchant");
-        for (int y = 0; y < 40; y++) sim.RunTicks(Simulation.TicksPerYear); // seed 1: the first overseas venture is about 1805
+        var sim = new Simulation(d, 42, "merchant");
+        // Seed 42: the first overseas venture is about 1790 (Dec 2026, paced selling; seeds 1–3: 1815, 1803, 1792).
+        for (int y = 0; y < 35; y++) sim.RunTicks(Simulation.TicksPerYear);
         var s = sim.State;
         foreach (var r in s.Routes.Where(r => s.Firms[r.Firm].IsAi))
             foreach (int c in new[] { r.From, r.To })

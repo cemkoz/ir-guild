@@ -328,8 +328,8 @@ public partial class Main
         var acts = Ui.Row();
         if (here.HasMarket)
         {
-            long quote = g.Sim.QuoteSell(city, gid, q);
-            acts.AddChild(Ui.Button("Sell all here for " + Ui.Money(quote), () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)), "Selling a large lot pushes the price down: the quote allows for that"));
+            long quote = g.Sim.QuoteSellNow(city, gid, q);
+            acts.AddChild(Ui.Button("Sell all here for " + Ui.Money(quote), () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)), "Sold at once to the dealers, who take a discount; the quote allows for that and for the price falling as you sell"));
         }
         else col.AddChild(Ui.Label("There is no market for it here: ship it to a town that buys it.", 15, UiTheme.InkSoft, true));
         acts.AddChild(Ui.Button("Plan a shipment", () => { CloseLedger(); OpenRoutePlanner(city, null, gid); }, "Open the route planner with this good"));
