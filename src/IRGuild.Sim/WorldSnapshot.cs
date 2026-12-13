@@ -18,7 +18,10 @@ public sealed record WorldSnapshot(
     IReadOnlyList<TrendSnapshot> Trends,
     IReadOnlyList<LinkSnapshot>? Links = null,
     Politics.PoliticsSnapshot? Politics = null,
-    IReadOnlyList<Dynasty.FamilySnapshot>? Families = null)
+    IReadOnlyList<Dynasty.FamilySnapshot>? Families = null,
+    IReadOnlyList<TechnologySnapshot>? Technologies = null,
+    CreditSnapshot? Credit = null,
+    WagesSnapshot? Wages = null)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -29,7 +32,7 @@ public sealed record WorldSnapshot(
         {
             var markets = new List<MarketSnapshot>(s.GoodCount);
             for (int g = 0; g < s.GoodCount; g++)
-                markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g]));
+                markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g], s.Produced[s.Ix(c, g)]));
             var cd = data.Cities[c];
             int nPlots = FirmActions.PlotCount(data, s, c);
             var plots = new List<PlotSnapshot>(nPlots);
@@ -59,7 +62,7 @@ public sealed record WorldSnapshot(
                 }
             long plant = 0;
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index))
-                for (int l = 1; l <= b.Level; l++) plant += data.BuildingTypes[b.Type].BuildCostFarthings * l / 2;
+                for (int l = 1; l <= b.Level; l++) plant += Tech.Technology.Of(data, b).BuildCostPerLevel * l / 2;
             return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, f.IsAi, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
@@ -71,8 +74,9 @@ public sealed record WorldSnapshot(
         {
             var bt = data.BuildingTypes[b.Type];
             return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
-                b.BatchesLastMonth, bt.BatchesPerMonth * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
-                FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b));
+                b.BatchesLastMonth, Tech.Technology.Of(data, b).BatchesPerLevel * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
+                FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b),
+                Tech.Technology.Of(data, b).Id);
         }).ToList();
 
         var routes = s.Routes.Select(r =>
@@ -105,7 +109,8 @@ public sealed record WorldSnapshot(
                 Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode, e.PrivateTrade, Permille(e.LossRate));
         }).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
-            firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s));
+            firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
+            TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s));
     }
 }
 
@@ -121,7 +126,8 @@ public sealed record CitySnapshot(string Id, string Name, long Population, IRead
 
 /// <summary>A building plot in a city. Building is the id of the works standing on it, if any.</summary>
 public sealed record PlotSnapshot(string Id, string Kind, long? Building);
-public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true);
+/// <param name="Produced">Cumulative units made in this town since 1770, by background producers and works (ADR-018).</param>
+public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true, long Produced = 0);
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
@@ -129,7 +135,29 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
     long CreditLimit = 0, long Interest = 0, long Insurance = 0);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
-    string Plot, bool Managed = false);
+    string Plot, bool Managed = false, string Method = "");
+
+/// <summary>
+/// A production method (ADR-012). Share = its share of background capacity in Britain, OutputShare = of background output,
+/// per mille. Kind is "retrofit" or "rebuild". Cost figures are per size level; UnitCost is per batch at national prices.
+/// </summary>
+public sealed record TechnologySnapshot(string Id, string Name, string BuildingType, string Kind, int FromYear, bool Available,
+    bool BackgroundOnly, string[] Improves, long SharePermille, long OutputSharePermille, int PatentUntilYear, string? HistoryId,
+    long BatchesPerLevel, long WagesPerLevel, long ConversionPerBatch, long BuildCostPerLevel, long RetrofitCostPerLevel,
+    long LicencePerBatch, long UnitCostPerBatch, bool Obsolete = false)
+{
+    internal static IReadOnlyList<TechnologySnapshot> All(GameData data, WorldState s)
+    {
+        var tech = data.Technology;
+        if (!tech.Enabled) return Array.Empty<TechnologySnapshot>();
+        return tech.Methods.Select(m => new TechnologySnapshot(m.Id, m.Name, data.BuildingTypes[m.BuildingType].Id,
+            m.Kind == Tech.MethodKind.Retrofit ? "retrofit" : "rebuild", m.FromYear, Tech.Technology.Available(data, s, m), m.BackgroundOnly,
+            m.Improves.Select(k => tech.Methods[k].Id).ToArray(), s.Technology.Share[m.Index].MulRound(1000),
+            Tech.Technology.OutputShare(data, s, m).MulRound(1000), m.PatentUntilYear, m.HistoryId,
+            m.BatchesPerLevel, m.WagesPerLevel, m.ConversionPerBatch, m.BuildCostPerLevel, m.RetrofitShare.MulRound(m.BuildCostPerLevel),
+            m.LicencePerBatch, Tech.Technology.UnitCost(data, s, m).Round(), Tech.Technology.Obsolete(data, s, m))).ToList();
+    }
+}
 public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
     bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagDays, string[] Path, bool Managed = false, bool Insured = false,
     long LossPermille = 0, string? ClosedBecause = null);
@@ -140,3 +168,19 @@ public sealed record EventSnapshot(long Tick, string? Firm, string Message);
 public sealed record LinkSnapshot(string CityA, string CityB, string Mode, long Miles, int LagDays, long CapacityTonnesPerMonth,
     long TonnesThisWeek, long WeeklyCapacityTonnes, long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, long CongestionPermille,
     string? Notes, int? NextEraYear, string? NextEraMode, bool PrivateTrade = true, long LossPermille = 0);
+
+/// <summary>Wage levels (ADR-017): per town, ×1000 of the 1770 base wage, with the historical path for comparison.
+/// AdaptiveFromYear is null while wages follow history.</summary>
+public sealed record WagesSnapshot(IReadOnlyList<TownWageSnapshot> Towns, int? AdaptiveFromYear)
+{
+    internal static WagesSnapshot? From(GameData data, WorldState s)
+    {
+        if (data.Wages is null || !s.Wages.Enabled) return null;
+        int year = s.Year(data);
+        return new WagesSnapshot(Enumerable.Range(0, s.CityCount).Select(c => new TownWageSnapshot(data.Cities[c].Id,
+            s.Wages.Level[c].MulRound(1000), data.Wages.Historical(c, year).MulRound(1000))).ToList(),
+            s.Wages.AdaptiveFromYear >= 0 ? s.Wages.AdaptiveFromYear : null);
+    }
+}
+
+public sealed record TownWageSnapshot(string City, long LevelPermille, long HistoricalPermille);

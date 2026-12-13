@@ -712,6 +712,161 @@
           "age": 8
         }
       ]
+    },
+    {
+      "id": "ai_ashworth",
+      "surname": "Ashworth",
+      "class": "gentry",
+      "denomination": "anglican",
+      "status": 20,
+      "landFarthings": 3840000,
+      "landHeldYears": 60,
+      "countryHouse": true,
+      "landShareOfSurplus": 0.5,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 46,
+          "knowHow": {
+            "agriculture": 0.7,
+            "mining": 0.4
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    },
+    {
+      "id": "ai_pemberton",
+      "surname": "Pemberton",
+      "class": "merchant",
+      "denomination": "anglican",
+      "status": 8,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 42,
+          "knowHow": {
+            "trade": 0.8
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    },
+    {
+      "id": "ai_garside",
+      "surname": "Garside",
+      "class": "manufacturer",
+      "denomination": "methodist",
+      "status": 2,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 36,
+          "knowHow": {
+            "textiles": 0.6
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    },
+    {
+      "id": "ai_ellerby",
+      "surname": "Ellerby",
+      "class": "merchant",
+      "denomination": "quaker",
+      "status": 5,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 44,
+          "knowHow": {
+            "trade": 0.4,
+            "metalwares": 0.2,
+            "textiles": 0.2
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
     }
   ],
   "defaultAiFamily": {

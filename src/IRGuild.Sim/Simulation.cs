@@ -23,6 +23,10 @@ public sealed class Simulation
     public GameData Data { get; }
     internal WorldState State { get; }
     public string? StartOptionId { get; }
+    /// <summary>Rival AI houses seated at the start (the first N of <see cref="Scenario.AiFirms"/>).</summary>
+    public int AiHouses { get; }
+    /// <summary>Rival skill chosen at setup (an id from <see cref="Scenario.AiDifficulties"/>).</summary>
+    public string AiDifficultyId { get; } = "normal";
 
     /// <param name="startOption">Player start (e.g. "merchant", "gentry"). Null = the scenario's first option.
     /// Ignored when the data has no scenario (no firms at all).</param>
@@ -31,8 +35,12 @@ public sealed class Simulation
     /// rebutted (or the host sends debate_advance). Must be equal on all lockstep peers. False resolves debates at once (CLI, bots).</param>
     /// <param name="externalFirms">Extra externally controlled (non-AI) firms, e.g. bots in a league. Each gets the
     /// start option's cash and buildings. Ids must be unique and not "player". Created after the player, before AI firms.</param>
+    /// <param name="aiHouses">How many rival AI houses to seat, 0..<see cref="Scenario.AiFirms"/>.Length: the first N of the scenario's
+    /// house list, in list order. Null = <see cref="Scenario.DefaultAiHouses"/>. Must be equal on all lockstep peers.</param>
+    /// <param name="aiDifficulty">Rival skill, an id from <see cref="Scenario.AiDifficulties"/> (e.g. "easy", "normal", "hard").
+    /// Null = <see cref="Scenario.DefaultAiDifficulty"/>. Must be equal on all lockstep peers.</param>
     public Simulation(GameData data, ulong seed, string? startOption = null, bool withPlayer = true,
-        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false)
+        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false, int? aiHouses = null, string? aiDifficulty = null)
     {
         Data = data;
         State = new WorldState(data, seed);
@@ -58,12 +66,21 @@ public sealed class Simulation
                 foreach (var (city, type) in opt.Buildings) FirmActions.Build(data, State, f, city, type, out _, free: true);
             }
         }
-        foreach (var ai in scen.AiFirms.OrderBy(a => a.Id, StringComparer.Ordinal))
-            AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, ai.Cash);
+        AiHouses = aiHouses ?? scen.DefaultAiHouses;
+        if (AiHouses < 0 || AiHouses > scen.AiFirms.Length)
+            throw new ArgumentOutOfRangeException(nameof(aiHouses), $"AI houses must be 0..{scen.AiFirms.Length}, got {AiHouses}.");
+        int diff = scen.AiDifficultyIndex(aiDifficulty ?? scen.DefaultAiDifficulty);
+        if (diff < 0) throw new ArgumentException($"Unknown AI difficulty '{aiDifficulty}'.", nameof(aiDifficulty));
+        State.AiDifficulty = diff;
+        AiDifficultyId = scen.AiDifficulties[diff].Id;
+        foreach (var ai in scen.AiFirms.Take(AiHouses).OrderBy(a => a.Id, StringComparer.Ordinal))
+            AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, scen.AiDifficulties[diff].StartCashShare.MulRound(ai.Cash));
         State.Politics = Politics.PoliticsState.Create(data, seed, State.Firms.Count, interactiveDebates);
         Transport.UpdateEras(data, State, log: false);
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
+        CreditSystem.Init(data, State);
+        WageSystem.Init(data, State);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
 
@@ -72,6 +89,8 @@ public sealed class Simulation
         Data = o.Data;
         State = o.State.Clone();
         StartOptionId = o.StartOptionId;
+        AiHouses = o.AiHouses;
+        AiDifficultyId = o.AiDifficultyId;
         _pending.AddRange(o._pending);
         CommandLog.AddRange(o.CommandLog);
         _seq = o._seq;
@@ -125,8 +144,8 @@ public sealed class Simulation
     public List<SimCommand> CommandLog { get; } = new();
 
     /// <summary>
-    /// Advance one day. Daily: commands, arrivals, household buying, firms' sales. Weekly (first day of each week):
-    /// hinterland output, background industry, firms' production, routes, carriers. Monthly (last day): AI reviews,
+    /// Advance one day. Daily: commands and arrivals. Weekly (first day of each week):
+    /// hinterland output, background industry, firms' production, routes, carriers, household buying, firms' local sales. Monthly (last day): AI reviews,
     /// posted prices, accounts. Monthly quantities in data are split into exact weekly or daily slices.
     /// </summary>
     public void Step()
@@ -137,7 +156,10 @@ public sealed class Simulation
         if (GameClock.IsMonthStart(t) && State.Month == 0)
         {
             EconomySystems.Annual(Data, State);
+            Tech.TechnologySystem.Annual(Data, State);
             Dynasty.DynastySystem.Annual(Data, State);
+            CreditSystem.Annual(Data, State);
+            WageSystem.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
         }
         EconomySystems.Arrivals(Data, State);
@@ -150,14 +172,16 @@ public sealed class Simulation
             FirmSystems.Buildings(Data, State, week);
             FirmSystems.Routes(Data, State, week);
             EconomySystems.Trade(Data, State, week);
+            EconomySystems.Households(Data, State, week);
+            FirmSystems.WeeklySales(Data, State);
         }
-        EconomySystems.Households(Data, State, GameClock.DayOfMonth(t));
-        FirmSystems.DailySales(Data, State);
         if (GameClock.IsMonthEnd(t))
         {
             AiSystem.Run(Data, State);
+            EconomySystems.Overhang(Data, State);
             EconomySystems.Prices(Data, State);
             Politics.PoliticsSystem.MonthEnd(Data, State);
+            CreditSystem.MonthEnd(Data, State);
             FirmSystems.Accounts(Data, State);
         }
         State.Tick++;
@@ -213,20 +237,38 @@ public sealed class Simulation
     /// the bid-ask spread. Goods with no local market are valued at their reference price (as if shipped).
     /// Also returns whether it can be built there now (resources and a free suitable plot).
     /// </summary>
-    public (bool allowed, long monthlyProfit) EstimateBuilding(string city, string buildingType)
+    public (bool allowed, long monthlyProfit) EstimateBuilding(string city, string buildingType, string? method = null)
     {
         int c = Data.CityIndex(city);
-        var bt = Data.BuildingTypes[Data.BuildingTypeIndex(buildingType)];
-        var r = Data.Recipes[bt.Recipe];
-        long cap = bt.BatchesPerMonth;
-        long m = -bt.WagesPerMonthFarthings - cap * r.ConversionCostFarthings;
+        int t = Data.BuildingTypeIndex(buildingType);
+        var bt = Data.BuildingTypes[t];
+        var me = method is null ? Tech.Technology.BestNew(Data, State, t) : Data.Technology.Methods[Data.Technology.MethodIndex(method)];
+        var r = Data.Recipes[me.Recipe];
+        long cap = me.BatchesPerLevel;
+        long m = -WageSystem.Monthly(Data, State, c, me.WagesPerLevel) - cap * Tech.Technology.ConversionPerBatch(Data, State, me);
         foreach (var i in r.Inputs)
             m -= Data.Cities[c].HasMarket[i.Good] ? Markets.BuyCost(Data, State, c, i.Good, cap * i.Quantity)
                 : cap * i.Quantity * Data.Goods[i.Good].BasePriceFarthings;
         foreach (var o in r.Outputs)
             m += Data.Cities[c].HasMarket[o.Good] ? Markets.SaleRevenue(Data, State, c, o.Good, cap * o.Quantity)
                 : cap * o.Quantity * Data.Goods[o.Good].BasePriceFarthings;
-        return (FirmActions.CanBuildNow(Data, State, c, bt), m);
+        bool allowed = FirmActions.CanBuildNow(Data, State, c, bt) && me.BuildingType == t && Tech.Technology.Buildable(Data, State, me);
+        return (allowed, m);
+    }
+
+    /// <summary>The method a new works of this type would use by default now (cheapest at national prices), ADR-012.</summary>
+    public string DefaultMethod(string buildingType) => Tech.Technology.BestNew(Data, State, Data.BuildingTypeIndex(buildingType)).Id;
+
+    /// <summary>
+    /// Methods a works could be re-equipped with now, with the cost and the monthly profit gain at national prices
+    /// (full capacity), cheapest unit cost first. Empty for unknown ids.
+    /// </summary>
+    public IReadOnlyList<(string Method, long Cost, long MonthlyGain)> RetrofitOptions(long buildingId)
+    {
+        var b = State.Buildings.FirstOrDefault(x => x.Id == buildingId);
+        if (b is null) return Array.Empty<(string, long, long)>();
+        return Tech.Technology.RetrofitOptions(Data, State, b)
+            .Select(m => { var (gain, cost) = Tech.Technology.RetrofitGain(Data, State, b, m); return (m.Id, cost, gain); }).ToList();
     }
 
     private void ApplyDueCommands()

@@ -116,7 +116,7 @@ internal static class Markets
     /// <summary>Firm buys up to qty (limited by market stock and the firm's cash). Returns (bought, cost).</summary>
     public static (long qty, long cost) Buy(GameData data, WorldState s, Firm f, int city, int good, long qty)
     {
-        if (qty <= 0 || !data.Cities[city].HasMarket[good]) return (0, 0);
+        if (qty <= 0 || !data.Cities[city].HasMarket[good] || !s.Introduced(data, good)) return (0, 0);
         int ix = s.Ix(city, good);
         qty = Math2.MinLong(qty, s.Stock[ix]);
         if (qty <= 0) return (0, 0);
@@ -139,12 +139,12 @@ internal static class Markets
     /// <summary>Firm sells up to qty from its warehouse in this city. Returns (sold, revenue).</summary>
     public static (long qty, long revenue) Sell(GameData data, WorldState s, Firm f, int city, int good, long qty)
     {
-        if (qty <= 0 || !data.Cities[city].HasMarket[good]) return (0, 0);
+        if (qty <= 0 || !data.Cities[city].HasMarket[good] || !s.Introduced(data, good)) return (0, 0);
         int ix = s.Ix(city, good);
         qty = Math2.MinLong(qty, f.Inventory[ix]);
         if (qty <= 0) return (0, 0);
         long revenue = SaleRevenue(data, s, city, good, qty);
-        s.Stock[ix] += qty;
+        s.Stock[ix] = Math2.SatAdd(s.Stock[ix], qty);
         f.Inventory[ix] -= qty;
         f.Cash += revenue;
         f.SalesThisMonth += revenue;

@@ -26,6 +26,10 @@ public sealed class NetMessage
     public int Speed { get; set; }
     /// <summary>start/resume: the match pauses for Great Debates (ADR-011); must be equal on every peer.</summary>
     public bool Debates { get; set; }
+    /// <summary>start/resume: rival AI houses seated (ADR-014); null = the scenario default. Must be equal on every peer.</summary>
+    public int? AiHouses { get; set; }
+    /// <summary>start/resume: rival skill ("easy", "normal", "hard"); null = the scenario default. Must be equal on every peer.</summary>
+    public string? AiDifficulty { get; set; }
     public string? Text { get; set; }
     /// <summary>welcome/resume: the host can label free-text debate speeches.</summary>
     public bool Classify { get; set; }
@@ -48,7 +52,7 @@ public sealed record LobbySeat(int Seat, string Name, string FirmId);
 
 public static class Wire
 {
-    public const int ProtocolVersion = 4; // 2: hashes keyed by step sequence; 3: bundled multi-line frames; 4: free-text speeches
+    public const int ProtocolVersion = 6; // 2: hashes keyed by step sequence; 3: bundled multi-line frames; 4: free-text speeches; 5: AI-house count; 6: AI difficulty
     public const int DefaultPort = 7777;
 
     /// <summary>This copy's build label (the release number, from build.txt beside the game; "dev" locally).</summary>

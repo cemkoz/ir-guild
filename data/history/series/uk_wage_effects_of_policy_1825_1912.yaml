@@ -1,0 +1,100 @@
+id: uk_wage_effects_of_policy_1825_1912
+title: Estimated wage effects of labour-market policy (percent change)
+unit_source: percent
+unit_normalised: percent
+geography: Great Britain
+breakdown:
+- coal_minimum_wage_act_effect_low_paid_pct
+- combination_acts_repeal_wage_effect_pct
+- corn_law_repeal_nominal_wage_effect_pct
+- new_poor_law_south_farm_wage_effect_pct
+- ten_hours_act_hourly_wage_effect_pct
+- ten_hours_act_weekly_earnings_effect_pct
+- union_wage_premium_pct
+observations:
+- year: 1825
+  breakdown: combination_acts_repeal_wage_effect_pct
+  value: 3
+  value_normalised: 3
+  type: estimate
+  confidence: low
+  source: Webb & Webb, History of Trade Unionism (1894); Thompson, Making of the English Working Class (1963) (L)
+  low: -2
+  high: 8
+  band_basis: judgement
+  notes: strike wave 1824-25; effect small and short-lived; Combination Act 1825 restricted again | Claude Research (2026-12-13),
+    calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1848
+  breakdown: ten_hours_act_weekly_earnings_effect_pct
+  value: -5
+  value_normalised: -5
+  type: estimate
+  confidence: low
+  source: Ten Hours Act 1847; Factory Inspectors' Reports 1848-50; Nardinelli, Child Labor and the Industrial Revolution (1990)
+    (L)
+  low: -12
+  high: 0
+  band_basis: judgement
+  notes: weekly hours ~69 to 58-60 (10.5h/day after 1850 Act); piece-rates partly rose, so weekly earnings fell modestly short
+    run | Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1848
+  breakdown: ten_hours_act_hourly_wage_effect_pct
+  value: 10
+  value_normalised: 10
+  type: estimate
+  confidence: low
+  source: as above (L)
+  low: 3
+  high: 18
+  band_basis: judgement
+  notes: implied by smaller weekly loss than hours loss | Claude Research (2026-12-13), calibration ask from Engine; literature
+    recall (L), verify before treating as observed.
+- year: 1890
+  breakdown: union_wage_premium_pct
+  value: 10
+  value_normalised: 10
+  type: estimate
+  confidence: low
+  source: Hunt, British Labour History 1815-1914 (1981); Hatton et al. on late-Victorian unions (L)
+  low: 0
+  high: 20
+  band_basis: judgement
+  notes: craft/coal/cotton; sign positive, size uncertain | Claude Research (2026-12-13), calibration ask from Engine; literature
+    recall (L), verify before treating as observed.
+- year: 1912
+  breakdown: coal_minimum_wage_act_effect_low_paid_pct
+  value: 8
+  value_normalised: 8
+  type: estimate
+  confidence: low
+  source: Coal Mines (Minimum Wage) Act 1912; Church (1986) (L)
+  low: 3
+  high: 15
+  band_basis: judgement
+  notes: raised the floor for 'abnormal place' hewers; district boards | Claude Research (2026-12-13), calibration ask from
+    Engine; literature recall (L), verify before treating as observed.
+- year: 1835
+  breakdown: new_poor_law_south_farm_wage_effect_pct
+  value: 0
+  value_normalised: 0
+  type: estimate
+  confidence: low
+  source: Boyer, An Economic History of the English Poor Law (1990) (L)
+  low: -5
+  high: 5
+  band_basis: judgement
+  notes: allowances a response to seasonality, not a wage depressant; removal ~neutral for cash wages | Claude Research (2026-12-13),
+    calibration ask from Engine; literature recall (L), verify before treating as observed.
+- year: 1846
+  breakdown: corn_law_repeal_nominal_wage_effect_pct
+  value: 0
+  value_normalised: 0
+  type: estimate
+  confidence: low
+  source: Williamson (1990); O'Rourke (1997) (L)
+  low: -5
+  high: 3
+  band_basis: judgement
+  notes: nominal ~unchanged; real wage gain via bread price | Claude Research (2026-12-13), calibration ask from Engine; literature
+    recall (L), verify before treating as observed.
+notes: Sign and rough size only. Use as priors for Act effects in the Parliament module, not as hard targets.

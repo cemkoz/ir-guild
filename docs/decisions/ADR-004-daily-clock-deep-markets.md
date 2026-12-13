@@ -4,8 +4,8 @@ Status: accepted (2026-12-12). Source: Cem's playtest notes. The game was too fa
 
 ## Decision
 1. **Clock.** One tick is one day. A month is exactly 4 weeks (28 days) and a year is 336 days, so weekly production and monthly posting line up (`GameClock`).
-   - Daily: commands, arrivals, household buying, and firms' local sales (spread evenly over the rest of the week).
-   - Weekly (first day of the week): hinterland output, background industry, firms' works, standing routes and carriers. Monthly data quantities are split into exact weekly or daily slices (`GameClock.Slice`), so monthly totals are unchanged.
+   - Daily: commands and arrivals. (Household buying and firms' local sales were daily until 2026-12-13; see the amendment below.)
+   - Weekly (first day of the week): hinterland output, background industry, firms' works, standing routes, carriers, then household buying and firms' local sales. Monthly data quantities are split into exact weekly or daily slices (`GameClock.Slice`), so monthly totals are unchanged.
    - Monthly (last day of the month): AI reviews, posted prices, accounts, bankruptcy.
    - Lags in months become months × 28 days. `Simulation.StepMonth()` advances to the next month.
 2. **Deep markets.** `economy.marketDepthMultiplier` (8) scales every market's initial and target stock. Posted prices close only `priceAdjustmentPerMonth` (0.35) of the gap to the stock-implied price each month. Trades are still charged on the stock curve (the integral), so impact and the split-order guarantee are unchanged. In a 30-year seed-42 run, months with a move above 10% fell from 14.7% to 0–0.3%, and the 90th-percentile monthly move fell from 14.6% to about 2% (`playtest/tools/monthly_volatility.py`).
@@ -16,3 +16,9 @@ Status: accepted (2026-12-12). Source: Cem's playtest notes. The game was too fa
 - Snapshots gain `Day`, `Trends[]` and `FirmSnapshot.MarketFees`. Command ticks are days.
 - AI firms mostly trade on the market and pay the fee. Making the AI value integration is a follow-up.
 - Cities' population growth is still a constant placeholder rate until the Gemini population series lands.
+
+
+## Amendment (2026-12-13): weekly selling
+Cem found treasuries and market stocks moving every day too busy. Household buying and firms' automatic local sales now run
+once a week, after production, routes and carriers; each works sells its week's output in one sale (the price-impact floor
+`AutoSellFloor` still applies). Monthly totals are unchanged (`GameClock.Slice` by week); the state hash changes.

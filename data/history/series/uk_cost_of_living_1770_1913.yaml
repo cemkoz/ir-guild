@@ -1,0 +1,414 @@
+id: uk_cost_of_living_1770_1913
+title: Cost-of-living index, Great Britain (1770=100)
+unit_source: index (1778-82=100 pre-1850; 1850-based after)
+unit_normalised: index 1770=100
+geography: Great Britain
+breakdown:
+- gb_cost_of_living
+observations:
+- year: 1770
+  breakdown: gb_cost_of_living
+  value: 100
+  value_normalised: 100
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 94
+  high: 106
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1775
+  breakdown: gb_cost_of_living
+  value: 101
+  value_normalised: 101
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 95
+  high: 107
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1780
+  breakdown: gb_cost_of_living
+  value: 106
+  value_normalised: 106
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 100
+  high: 112
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1785
+  breakdown: gb_cost_of_living
+  value: 106
+  value_normalised: 106
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 100
+  high: 112
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1790
+  breakdown: gb_cost_of_living
+  value: 113
+  value_normalised: 113
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 106
+  high: 120
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1795
+  breakdown: gb_cost_of_living
+  value: 136
+  value_normalised: 136
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 125
+  high: 147
+  band_basis: judgement
+  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
+    1770=100; verify against the tables.
+- year: 1800
+  breakdown: gb_cost_of_living
+  value: 168
+  value_normalised: 168
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 155
+  high: 181
+  band_basis: judgement
+  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
+    1770=100; verify against the tables.
+- year: 1805
+  breakdown: gb_cost_of_living
+  value: 165
+  value_normalised: 165
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 152
+  high: 178
+  band_basis: judgement
+  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
+    1770=100; verify against the tables.
+- year: 1810
+  breakdown: gb_cost_of_living
+  value: 189
+  value_normalised: 189
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 174
+  high: 204
+  band_basis: judgement
+  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
+    1770=100; verify against the tables.
+- year: 1813
+  breakdown: gb_cost_of_living
+  value: 197
+  value_normalised: 197
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 181
+  high: 213
+  band_basis: judgement
+  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
+    1770=100; verify against the tables.
+- year: 1815
+  breakdown: gb_cost_of_living
+  value: 176
+  value_normalised: 176
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 162
+  high: 190
+  band_basis: judgement
+  notes: war inflation; bread-heavy basket | Claude Research (2026-12-13), literature recall (L) of the published index, rebased
+    1770=100; verify against the tables.
+- year: 1820
+  breakdown: gb_cost_of_living
+  value: 151
+  value_normalised: 151
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 142
+  high: 160
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1825
+  breakdown: gb_cost_of_living
+  value: 136
+  value_normalised: 136
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 128
+  high: 144
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1830
+  breakdown: gb_cost_of_living
+  value: 126
+  value_normalised: 126
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 118
+  high: 134
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1835
+  breakdown: gb_cost_of_living
+  value: 117
+  value_normalised: 117
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 110
+  high: 124
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1840
+  breakdown: gb_cost_of_living
+  value: 131
+  value_normalised: 131
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 123
+  high: 139
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1845
+  breakdown: gb_cost_of_living
+  value: 115
+  value_normalised: 115
+  type: estimate
+  confidence: low
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 108
+  high: 122
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1850
+  breakdown: gb_cost_of_living
+  value: 106
+  value_normalised: 106
+  type: estimate
+  confidence: medium
+  source: 'Feinstein, ''Pessimism perpetuated: real wages and the standard of living in Britain during and after the industrial
+    revolution'', JEH 58 (1998), cost-of-living index (1778-82=100) rebased (L)'
+  low: 101
+  high: 111
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1855
+  breakdown: gb_cost_of_living
+  value: 128
+  value_normalised: 128
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 122
+  high: 134
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1860
+  breakdown: gb_cost_of_living
+  value: 122
+  value_normalised: 122
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 116
+  high: 128
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1865
+  breakdown: gb_cost_of_living
+  value: 122
+  value_normalised: 122
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 116
+  high: 128
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1870
+  breakdown: gb_cost_of_living
+  value: 124
+  value_normalised: 124
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 118
+  high: 130
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1875
+  breakdown: gb_cost_of_living
+  value: 124
+  value_normalised: 124
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 118
+  high: 130
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1880
+  breakdown: gb_cost_of_living
+  value: 120
+  value_normalised: 120
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 114
+  high: 126
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1885
+  breakdown: gb_cost_of_living
+  value: 108
+  value_normalised: 108
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 103
+  high: 113
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1890
+  breakdown: gb_cost_of_living
+  value: 103
+  value_normalised: 103
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 98
+  high: 108
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1895
+  breakdown: gb_cost_of_living
+  value: 96
+  value_normalised: 96
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 91
+  high: 101
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1900
+  breakdown: gb_cost_of_living
+  value: 103
+  value_normalised: 103
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 98
+  high: 108
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1905
+  breakdown: gb_cost_of_living
+  value: 103
+  value_normalised: 103
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 98
+  high: 108
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1910
+  breakdown: gb_cost_of_living
+  value: 108
+  value_normalised: 108
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 103
+  high: 113
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+- year: 1913
+  breakdown: gb_cost_of_living
+  value: 113
+  value_normalised: 113
+  type: estimate
+  confidence: medium
+  source: Feinstein, 'A new look at the cost of living 1870-1914' in Foreman-Peck (ed.), New Perspectives on the Late Victorian
+    Economy (1991); Bowley, Wages and Income since 1860 (1937) (L)
+  low: 107
+  high: 119
+  band_basis: judgement
+  notes: ' | Claude Research (2026-12-13), literature recall (L) of the published index, rebased 1770=100; verify against
+    the tables.'
+notes: "Deflator for uk_nominal_wages_by_region_1770_1914. Pre-1850 Feinstein (1998); 1850-1913 Feinstein (1991)/Bowley spliced\
+  \ at 1850. Clark (2005) and Allen (2009) give similar shape; Clark's index rises somewhat less in 1795-1815, implying larger\
+  \ real gains. Bands \xB16% (\xB18% war years, \xB15% after 1850) by judgement."

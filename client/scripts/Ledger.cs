@@ -21,7 +21,7 @@ public partial class Main
     private int _ledgerMonths;
 
     private static readonly (string id, string label)[] LedgerSections =
-        { ("accounts", "Accounts"), ("works", "Works"), ("routes", "Routes"), ("stock", "Warehouses") };
+        { ("accounts", "Accounts"), ("works", "Works"), ("routes", "Routes"), ("stock", "Warehouses"), ("loans", "Loans") };
 
     private void ShowLedger(string? section = null, string? row = null)
     {
@@ -76,6 +76,7 @@ public partial class Main
             "works" => LedgerWorks(list),
             "routes" => LedgerRoutes(list),
             "stock" => LedgerStock(list),
+            "loans" => LedgerLoans(list),
             _ => LedgerAccounts(list),
         };
         left.body.AddChild(Ui.Scroll(list));
@@ -149,7 +150,7 @@ public partial class Main
         new("wages", "Wages", "Hands at your works, plus the salaries of hired managers.", f => f.Wages, true),
         new("running", "Running costs", "Fuel, repairs and the other costs of keeping works going.", f => f.ProductionCosts, true),
         new("carriage", "Carriage", "Freight paid on your routes, by road, canal, coast or sea.", f => f.Carriage, true),
-        new("interest", "Interest", "Interest on money owed to your bankers.", f => f.Interest, true),
+        new("interest", "Finance costs", "Interest, bill discounts, arrangement fees, commissions and partners' shares of profit.", f => f.Interest, true),
         new("insurance", "Insurance", "Marine premiums, less claims paid out on lost cargoes.", f => f.Insurance, true),
         new("profit", "Operating profit", "Sales less the costs above. Building is capital spending and sits below this line.", f => f.LastMonthProfit, false),
         new("building", "Building", "New works, expansions and plots: capital, not a running cost.", f => f.Investment, true),
@@ -172,10 +173,10 @@ public partial class Main
             list.AddChild(LedgerRow(line.Id, null, line.Name, "",
                 months.Select(m => AccountCell(line, m.Accounts)), widths));
         }
-        if (g.Player.CreditLimit > 0 || g.Player.Cash < 0) list.AddChild(LedgerRow("credit", null, "Bankers' credit", "Overdraft against works and stock",
+        if (g.Player.CreditLimit > 0 || g.Player.Cash < 0) list.AddChild(LedgerRow("credit", null, "Credit lines", "Trade credit and overdrafts: details under Loans",
             new (string, Color?)[] { (g.Player.Cash < 0 ? "−" + Ui.Money(-g.Player.Cash) : "undrawn", g.Player.Cash < 0 ? UiTheme.Bad : null) }, new float[] { 140 }));
 
-        if (_ledgerRow == "credit") return CreditFolio();
+        if (_ledgerRow == "credit") { _ledgerSection = "loans"; _ledgerRow = "tc"; return LedgerLoans(new VBoxContainer()); }
         var sel = AccountLines.FirstOrDefault(l => l.Id == _ledgerRow) ?? AccountLines.First(l => l.Id == "networth");
         if (_ledgerRow == null) _ledgerRow = sel.Id;
         return AccountFolio(sel);
@@ -221,25 +222,6 @@ public partial class Main
         if (line.Id == "profit")
             chart.Series.Add(("Sales", UiTheme.CityPalette[2], g.MyMonths.Select(m => m.Accounts.Sales).ToList()));
         col.AddChild(chart);
-        return col;
-    }
-
-    private Control CreditFolio()
-    {
-        var p = _game!.Player;
-        long drawn = Math.Max(0, -p.Cash);
-        var col = Ui.Column(14);
-        col.AddChild(Ui.Label("ACCOUNT", 12, UiTheme.InkSoft));
-        col.AddChild(Ui.Label("Bankers' credit", 32, UiTheme.Ink));
-        var figs = Ui.Row();
-        figs.AddThemeConstantOverride("separation", 36);
-        figs.AddChild(LedgerFig("LINE", Ui.Money(p.CreditLimit), UiTheme.Ink));
-        figs.AddChild(LedgerFig("DRAWN", Ui.Money(drawn), drawn > 0 ? UiTheme.Bad : UiTheme.Ink));
-        figs.AddChild(LedgerFig("LEFT", Ui.Money(Math.Max(0, p.CreditLimit - drawn)), UiTheme.Ink));
-        col.AddChild(figs);
-        col.AddChild(Ui.Label("Your bankers let you overdraw against half the value of your works and stock, at 5% a year, the legal ceiling under the Usury Laws. "
-            + "Going beyond the line for six months means bankruptcy." + (p.MonthsInDebt > 0 ? $" You have been over the line for {p.MonthsInDebt} month(s)." : ""), 15, UiTheme.InkSoft, true));
-        col.AddChild(Ui.Label("Coming: loans become separate contracts with local banks (bills, overdrafts, mortgages, partners), each with its own fee, limit and renewal risk.", 13, UiTheme.InkSoft, true));
         return col;
     }
 
@@ -324,8 +306,8 @@ public partial class Main
         if (from.HasMarket && to.HasMarket)
         {
             long margin = to.PriceFarthings - from.PriceFarthings - sel.CarriagePerUnitFarthings;
-            col.AddChild(Ui.Label($"At today's prices: buy {Ui.Money(from.PriceFarthings)} in {g.City(sel.From).Name}, sell {Ui.Money(to.PriceFarthings)} in {g.City(sel.To).Name}, "
-                + $"carriage {Ui.Money(sel.CarriagePerUnitFarthings)}: {(margin >= 0 ? "a margin of " : "a loss of ")}{Ui.Money(Math.Abs(margin))} per {sg.Unit}.", 15, margin >= 0 ? UiTheme.Ink : UiTheme.Bad, true));
+            col.AddChild(Ui.Label($"At today's prices: buy {Ui.UnitPrice(from.PriceFarthings, sg)} in {g.City(sel.From).Name}, sell {Ui.UnitPrice(to.PriceFarthings, sg)} in {g.City(sel.To).Name}, "
+                + $"carriage {Ui.UnitPrice(sel.CarriagePerUnitFarthings, sg)}: {(margin >= 0 ? "a margin of " : "a loss of ")}{Ui.UnitPrice(Math.Abs(margin), sg)}.", 15, margin >= 0 ? UiTheme.Ink : UiTheme.Bad, true));
         }
         string flags = (sel.BuyAtOrigin ? "Buys at the origin. " : "Ships from your warehouse. ") + (sel.SellAtDestination ? "Sells on arrival. " : "Stores on arrival. ")
             + (sel.LossPermille > 0 ? $"About {sel.LossPermille / 10.0:0.#}% of cargoes are lost at sea. " : "") + (sel.Insured ? "Insured." : "");
@@ -370,11 +352,11 @@ public partial class Main
         var figs = Ui.Row();
         figs.AddThemeConstantOverride("separation", 36);
         figs.AddChild(LedgerFig("QUANTITY", $"{Ui.Qty(sel.Quantity)} {sg.Unit}", UiTheme.Ink));
-        figs.AddChild(LedgerFig("PRICE HERE", here.HasMarket ? Ui.Money(here.PriceFarthings) : "–", UiTheme.Ink));
+        figs.AddChild(LedgerFig("PRICE HERE", here.HasMarket ? Ui.UnitPrice(here.PriceFarthings, sg) : "–", UiTheme.Ink));
         // Best home market for it, before carriage.
         var best = g.Snap.Cities.Where(c => !g.City(c.Id).Abroad).Select(c => (c, m: g.Market(c.Id, sel.Good))).Where(x => x.m.HasMarket)
             .OrderByDescending(x => x.m.PriceFarthings).FirstOrDefault();
-        if (best.c != null) figs.AddChild(LedgerFig("DEAREST: " + Short(best.c.Name).ToUpperInvariant(), Ui.Money(best.m.PriceFarthings), UiTheme.Ink));
+        if (best.c != null) figs.AddChild(LedgerFig("DEAREST: " + Short(best.c.Name).ToUpperInvariant(), Ui.UnitPrice(best.m.PriceFarthings, sg), UiTheme.Ink));
         col.AddChild(figs);
         string city = sel.City, gid = sel.Good;
         long q = sel.Quantity;

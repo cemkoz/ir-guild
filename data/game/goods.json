@@ -9,7 +9,7 @@
     "householdDemandPer1000PerMonth": 83,
     "demandElasticity": 0.3,
     "calibration": "placeholder-phase0",
-    "notes": "1 quarter = 8 bushels \u2248 480 lb. Order-of-magnitude 1770s price; Gemini T2 will supply the series.",
+    "notes": "1 quarter = 8 bushels ≈ 480 lb. Order-of-magnitude 1770s price; Gemini T2 will supply the series.",
     "freightClass": "bulk"
   },
   {
@@ -26,15 +26,15 @@
     "trends": [
       {
         "id": "coal_deep_mining",
-        "name": "Deep mining and steam pumping",
+        "name": "New coalfields and deeper winnings",
         "kind": "supply",
         "startYear": 1775,
-        "endYear": 1914,
-        "meanAnnualGrowth": 0.02,
+        "endYear": 1850,
+        "meanAnnualGrowth": 0.0042,
         "annualSd": 0.01,
         "announcedYear": 1770,
-        "calibration": "placeholder-phase1",
-        "notes": "Newcomen and Watt engines drain deeper seams. Rate is a placeholder; Research to calibrate from coal output series.",
+        "calibration": "residual-ADR-012 of uk_output_benchmarks_1770_1913 coal_output_million_long_tons (8.8 Mt 1775, 50 Mt 1850, 287 Mt 1913: 2.3%/yr then 2.8%/yr) net of endowment growth with city population; demand side set so real coal prices stay roughly flat (uk_coal_regional_prices_and_london_duties_1770_1913: Newcastle f.o.b. 10-13s 1801-1840, 8-9.5s 1845-48). Playtest calibration 2026-12-13.",
+        "notes": "Residual after technique (ADR-012): the total growth PR 81 calibrated minus the technique index's growth over the same years (tools/tech/diffusion_report.py), so hands-off totals are unchanged. Steam winding gives 0.4%/yr of the 0.8%. Before ADR-012: Newcomen and Watt engines drain deeper seams. Rate is a placeholder; Research to calibrate from coal output series.",
         "cities": [
           "birmingham",
           "liverpool",
@@ -43,6 +43,111 @@
           "newcastle",
           "sheffield"
         ]
+      },
+      {
+        "id": "coal_deep_mining_2",
+        "name": "Deeper shafts and the steam coalfields",
+        "kind": "supply",
+        "startYear": 1851,
+        "endYear": 1914,
+        "meanAnnualGrowth": 0.0077,
+        "annualSd": 0.01,
+        "announcedYear": 1845,
+        "calibration": "residual-ADR-012 of uk_output_benchmarks_1770_1913 coal_output_million_long_tons (8.8 Mt 1775, 50 Mt 1850, 287 Mt 1913: 2.3%/yr then 2.8%/yr) net of endowment growth with city population; demand side set so real coal prices stay roughly flat (uk_coal_regional_prices_and_london_duties_1770_1913: Newcastle f.o.b. 10-13s 1801-1840, 8-9.5s 1845-48). Playtest calibration 2026-12-13.",
+        "notes": "Residual after technique (ADR-012): the total growth PR 81 calibrated minus the technique index's growth over the same years (tools/tech/diffusion_report.py), so hands-off totals are unchanged. Deep shafts, fans and coal cutters give 0.5%/yr of the 1.3%. Before ADR-012: Second phase of coal supply growth (South Wales steam coal, deeper Durham seams).",
+        "cities": [
+          "birmingham",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "sheffield"
+        ]
+      },
+      {
+        "id": "coal_steam_demand",
+        "name": "Steam power and furnaces burn coal",
+        "kind": "demand",
+        "startYear": 1775,
+        "endYear": 1850,
+        "meanAnnualGrowth": 0.013,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "calibration": "uk_output_benchmarks_1770_1913 coal_output_million_long_tons (8.8 Mt 1775, 50 Mt 1850, 287 Mt 1913: 2.3%/yr then 2.8%/yr) net of endowment growth with city population; demand side set so real coal prices stay roughly flat (uk_coal_regional_prices_and_london_duties_1770_1913: Newcastle f.o.b. 10-13s 1801-1840, 8-9.5s 1845-48). Playtest calibration 2026-12-13.",
+        "notes": "Industrial coal demand (engines, iron, gas, salt, brick) beyond household heating.",
+        "cities": [
+          "birmingham",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "sheffield"
+        ]
+      },
+      {
+        "id": "coal_steam_demand_2",
+        "name": "Railways, steamships and gasworks",
+        "kind": "demand",
+        "startYear": 1851,
+        "endYear": 1914,
+        "meanAnnualGrowth": 0.018,
+        "annualSd": 0.01,
+        "announcedYear": 1845,
+        "calibration": "uk_output_benchmarks_1770_1913 coal_output_million_long_tons (8.8 Mt 1775, 50 Mt 1850, 287 Mt 1913: 2.3%/yr then 2.8%/yr) net of endowment growth with city population; demand side set so real coal prices stay roughly flat (uk_coal_regional_prices_and_london_duties_1770_1913: Newcastle f.o.b. 10-13s 1801-1840, 8-9.5s 1845-48). Playtest calibration 2026-12-13.",
+        "notes": "Second phase of industrial coal demand.",
+        "cities": [
+          "birmingham",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "sheffield"
+        ]
+      },
+      {
+        "id": "furnace_coal_1",
+        "name": "Coal for the iron districts",
+        "kind": "supply",
+        "startYear": 1775,
+        "endYear": 1830,
+        "meanAnnualGrowth": 0.03,
+        "annualSd": 0.02,
+        "announcedYear": 1774,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Coal for smelting and puddling, so the iron trade does not starve the town's other coal users."
+      },
+      {
+        "id": "furnace_coal_2",
+        "name": "Coal for the iron districts",
+        "kind": "supply",
+        "startYear": 1831,
+        "endYear": 1870,
+        "meanAnnualGrowth": 0.015,
+        "annualSd": 0.02,
+        "announcedYear": 1830,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Coal for smelting and puddling, so the iron trade does not starve the town's other coal users."
+      },
+      {
+        "id": "furnace_coal_3",
+        "name": "Coal for the iron districts",
+        "kind": "supply",
+        "startYear": 1871,
+        "endYear": 1913,
+        "meanAnnualGrowth": -0.015,
+        "annualSd": 0.02,
+        "announcedYear": 1870,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Coal for smelting and puddling, so the iron trade does not starve the town's other coal users."
       }
     ],
     "freightClass": "bulk"
@@ -77,6 +182,66 @@
           "newcastle",
           "sheffield"
         ]
+      },
+      {
+        "id": "ironstone_districts_1",
+        "name": "Ironstone and blackband seams opened",
+        "kind": "supply",
+        "startYear": 1775,
+        "endYear": 1830,
+        "meanAnnualGrowth": 0.03,
+        "annualSd": 0.02,
+        "announcedYear": 1774,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Ore for the furnaces above: 3 t per t of pig."
+      },
+      {
+        "id": "ironstone_districts_2",
+        "name": "Ironstone and blackband seams opened",
+        "kind": "supply",
+        "startYear": 1831,
+        "endYear": 1870,
+        "meanAnnualGrowth": 0.015,
+        "annualSd": 0.02,
+        "announcedYear": 1830,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Ore for the furnaces above: 3 t per t of pig."
+      },
+      {
+        "id": "ironstone_districts_3",
+        "name": "Ironstone and blackband seams opened",
+        "kind": "supply",
+        "startYear": 1871,
+        "endYear": 1913,
+        "meanAnnualGrowth": -0.015,
+        "annualSd": 0.02,
+        "announcedYear": 1870,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Ore for the furnaces above: 3 t per t of pig."
+      },
+      {
+        "id": "cleveland_iron_ore_1",
+        "name": "Cleveland ironstone",
+        "kind": "supply",
+        "startYear": 1851,
+        "endYear": 1875,
+        "meanAnnualGrowth": 0.11,
+        "annualSd": 0.02,
+        "announcedYear": 1850,
+        "cities": [
+          "newcastle"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: Cleveland made about a third of British pig iron by the early 1870s from nothing in 1850 (literature recall). Newcastle stands for Teesside."
       }
     ],
     "freightClass": "bulk"
@@ -91,7 +256,69 @@
     "householdDemandPer1000PerMonth": 0,
     "demandElasticity": 0.0,
     "calibration": "placeholder-phase0",
-    "freightClass": "bulk"
+    "freightClass": "bulk",
+    "trends": [
+      {
+        "id": "ironmasters_1",
+        "name": "New furnaces in the iron districts",
+        "kind": "supply",
+        "startYear": 1775,
+        "endYear": 1830,
+        "meanAnnualGrowth": 0.03,
+        "annualSd": 0.02,
+        "announcedYear": 1774,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Blast-furnace capacity beyond town growth and technique (ADR-018)."
+      },
+      {
+        "id": "ironmasters_2",
+        "name": "New furnaces in the iron districts",
+        "kind": "supply",
+        "startYear": 1831,
+        "endYear": 1870,
+        "meanAnnualGrowth": 0.015,
+        "annualSd": 0.02,
+        "announcedYear": 1830,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Blast-furnace capacity beyond town growth and technique (ADR-018)."
+      },
+      {
+        "id": "ironmasters_3",
+        "name": "New furnaces in the iron districts",
+        "kind": "supply",
+        "startYear": 1871,
+        "endYear": 1913,
+        "meanAnnualGrowth": -0.015,
+        "annualSd": 0.02,
+        "announcedYear": 1870,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Blast-furnace capacity beyond town growth and technique (ADR-018)."
+      },
+      {
+        "id": "cleveland_pig_iron_1",
+        "name": "Cleveland furnaces (Middlesbrough)",
+        "kind": "supply",
+        "startYear": 1851,
+        "endYear": 1875,
+        "meanAnnualGrowth": 0.11,
+        "annualSd": 0.02,
+        "announcedYear": 1850,
+        "cities": [
+          "newcastle"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: Cleveland made about a third of British pig iron by the early 1870s from nothing in 1850 (literature recall). Newcastle stands for Teesside."
+      }
+    ]
   },
   {
     "id": "hardware",
@@ -177,15 +404,35 @@
     "trends": [
       {
         "id": "mechanised_spinning",
-        "name": "Mechanised spinning spreads (jenny, water frame, mule)",
+        "name": "Spinning districts grow (hands, mills, capital)",
         "kind": "supply",
         "startYear": 1775,
-        "endYear": 1870,
-        "meanAnnualGrowth": 0.06,
+        "endYear": 1860,
+        "meanAnnualGrowth": 0.0,
         "annualSd": 0.02,
         "announcedYear": 1771,
-        "calibration": "placeholder-phase1",
-        "notes": "Scales background spinning in Britain; ADR-008 needs it so raw cotton demand grows with imports.",
+        "calibration": "residual-ADR-012 of uk_output_benchmarks_1770_1913 raw_cotton_consumption_million_lb (4M lb 1770, 1,084M 1860, 2,178M 1913): background capacity = batches x Manchester growth factor (2.5%/yr) x trend; trend set so capacity grows ~x270 to 1860 and ~x540 to 1913. Playtest calibration 2026-12-13.",
+        "notes": "Residual after technique (ADR-012): the total growth PR 81 calibrated minus the technique index's growth over the same years (tools/tech/diffusion_report.py), so hands-off totals are unchanged. Spinning technique alone gives 4.1%/yr 1775-1860. Before ADR-012: Scales background spinning in Britain; ADR-008 needs it so raw cotton demand grows with imports.",
+        "cities": [
+          "birmingham",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "sheffield"
+        ]
+      },
+      {
+        "id": "lancashire_maturity_spin",
+        "name": "A mature industry meets foreign mills",
+        "kind": "supply",
+        "startYear": 1861,
+        "endYear": 1913,
+        "meanAnnualGrowth": -0.0227,
+        "annualSd": 0.01,
+        "announcedYear": 1861,
+        "calibration": "residual-ADR-012 of uk_output_benchmarks_1770_1913 raw_cotton_consumption_million_lb (4M lb 1770, 1,084M 1860, 2,178M 1913): background capacity = batches x Manchester growth factor (2.5%/yr) x trend; trend set so capacity grows ~x270 to 1860 and ~x540 to 1913. Playtest calibration 2026-12-13.",
+        "notes": "Residual after technique (ADR-012): the total growth PR 81 calibrated minus the technique index's growth over the same years (tools/tech/diffusion_report.py), so hands-off totals are unchanged. Technique (self-actor, ring) adds 1.3%/yr after 1860. Before ADR-012: Offsets continued Manchester population growth so output tracks ~1.4%/yr after 1860.",
         "cities": [
           "birmingham",
           "liverpool",
@@ -222,15 +469,35 @@
       },
       {
         "id": "power_weaving",
-        "name": "Power looms replace handlooms",
+        "name": "Weaving districts grow (hands, sheds, capital)",
         "kind": "supply",
-        "startYear": 1795,
+        "startYear": 1775,
         "endYear": 1860,
-        "meanAnnualGrowth": 0.055,
+        "meanAnnualGrowth": 0.0234,
         "annualSd": 0.02,
         "announcedYear": 1790,
-        "calibration": "placeholder-phase1",
-        "notes": "Scales background weaving in Britain.",
+        "calibration": "residual-ADR-012 of uk_output_benchmarks_1770_1913 raw_cotton_consumption_million_lb (4M lb 1770, 1,084M 1860, 2,178M 1913): background capacity = batches x Manchester growth factor (2.5%/yr) x trend; trend set so capacity grows ~x270 to 1860 and ~x540 to 1913. Playtest calibration 2026-12-13.",
+        "notes": "Residual after technique (ADR-012): the total growth PR 81 calibrated minus the technique index's growth over the same years (tools/tech/diffusion_report.py), so hands-off totals are unchanged. Power looms give 1.7%/yr of the 4.1%. Before ADR-012: Scales background weaving in Britain.",
+        "cities": [
+          "birmingham",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "sheffield"
+        ]
+      },
+      {
+        "id": "lancashire_maturity_weave",
+        "name": "A mature industry meets foreign mills",
+        "kind": "supply",
+        "startYear": 1861,
+        "endYear": 1913,
+        "meanAnnualGrowth": -0.0105,
+        "annualSd": 0.01,
+        "announcedYear": 1861,
+        "calibration": "residual-ADR-012 of uk_output_benchmarks_1770_1913 raw_cotton_consumption_million_lb (4M lb 1770, 1,084M 1860, 2,178M 1913): background capacity = batches x Manchester growth factor (2.5%/yr) x trend; trend set so capacity grows ~x270 to 1860 and ~x540 to 1913. Playtest calibration 2026-12-13.",
+        "notes": "Residual after technique (ADR-012): the total growth PR 81 calibrated minus the technique index's growth over the same years (tools/tech/diffusion_report.py), so hands-off totals are unchanged. Before ADR-012: Offsets continued Manchester population growth so output tracks ~1.4%/yr after 1860.",
         "cities": [
           "birmingham",
           "liverpool",
@@ -242,5 +509,460 @@
       }
     ],
     "freightClass": "merchandise"
+  },
+  {
+    "id": "bar_iron",
+    "name": "Bar iron",
+    "category": "intermediate",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 17280,
+    "householdDemandPer1000PerMonth": 0.6,
+    "demandElasticity": 0.6,
+    "freightClass": "bulk",
+    "calibration": "historical:uk_iron_and_metal_prices_1770_1800 bar_iron_russian_in_bond (13-20 GBP/t 1782-1800; English puddled bar 14-18 GBP, Hyde 1977)",
+    "notes": "Wrought iron in bars, rods and plates. Final demand stands for smiths, nailers, builders, millwrights, later railways and shipyards (placeholder-phase0: 0.6 t per 1,000 people a month, with export demand abroad; about two-thirds of British use in 1770 was Baltic iron, Hyde 1977).",
+    "trends": [
+      {
+        "id": "iron_age",
+        "name": "Iron rails, bridges, ships and exports",
+        "kind": "demand",
+        "startYear": 1785,
+        "endYear": 1872,
+        "meanAnnualGrowth": 0.025,
+        "annualSd": 0.02,
+        "announcedYear": 1784,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder: lets British wrought-iron use grow faster than the towns (UK puddled iron ~3 Mt by the early 1870s, literature recall, Mitchell). Playtest to fit."
+      },
+      {
+        "id": "steel_for_iron",
+        "name": "Steel takes over rails, plates and girders",
+        "kind": "demand",
+        "startYear": 1876,
+        "endYear": 1913,
+        "meanAnnualGrowth": -0.04,
+        "annualSd": 0.02,
+        "announcedYear": 1875,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder: wrought iron's absolute decline after the mid-1870s (literature recall)."
+      },
+      {
+        "id": "forge_districts_1",
+        "name": "Forges and rolling mills multiply",
+        "kind": "supply",
+        "startYear": 1785,
+        "endYear": 1870,
+        "meanAnnualGrowth": 0.03,
+        "annualSd": 0.02,
+        "announcedYear": 1784,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder-judgement: South Wales and Staffordshire forges (Hyde 1977)."
+      },
+      {
+        "id": "forge_districts_2",
+        "name": "Forges and rolling mills multiply",
+        "kind": "supply",
+        "startYear": 1871,
+        "endYear": 1913,
+        "meanAnnualGrowth": -0.02,
+        "annualSd": 0.02,
+        "announcedYear": 1870,
+        "cities": [
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder-judgement: South Wales and Staffordshire forges (Hyde 1977)."
+      }
+    ]
+  },
+  {
+    "id": "steel",
+    "name": "Steel",
+    "category": "intermediate",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 38400,
+    "householdDemandPer1000PerMonth": 0.04,
+    "demandElasticity": 1.2,
+    "freightClass": "bulk",
+    "calibration": "historical:technologies.yaml#bessemer_converter (Burn 1940; Hyde 1977: steel fell from ~50 GBP/t to ~7 GBP/t by 1875); 40 GBP is the blister/crucible mix, placeholder-phase0",
+    "notes": "Blister and crucible steel for edge tools, files, springs and cutlery; after 1856 bulk steel for rails, ships and plate. Final demand at 1770 is placeholder-phase0: ~2 kt/yr UK (Sheffield made 3-5 kt in 1800, register crucible_cast_steel).",
+    "trends": [
+      {
+        "id": "edge_tools",
+        "name": "Sheffield steel for tools and export",
+        "kind": "demand",
+        "startYear": 1775,
+        "endYear": 1855,
+        "meanAnnualGrowth": 0.025,
+        "annualSd": 0.02,
+        "announcedYear": 1771,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder: UK crucible and blister steel ~40-50 kt by 1850 (register crucible_cast_steel diffusion)."
+      },
+      {
+        "id": "rails_ships_plate",
+        "name": "Steel rails, ships and plate",
+        "kind": "demand",
+        "startYear": 1858,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.04,
+        "annualSd": 0.03,
+        "announcedYear": 1857,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder on top of the price response: UK steel 0.24 Mt 1870, 1.3 Mt 1880, 4.9 Mt 1900, 7.66 Mt 1913 (uk_output_benchmarks_1770_1913)."
+      },
+      {
+        "id": "steel_towns_1",
+        "name": "Sheffield and the new steel towns",
+        "kind": "supply",
+        "startYear": 1775,
+        "endYear": 1855,
+        "meanAnnualGrowth": 0.018,
+        "annualSd": 0.02,
+        "announcedYear": 1774,
+        "cities": [
+          "sheffield",
+          "birmingham",
+          "newcastle"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: UK steel ~45 kt 1850 (register), 1.3 Mt 1880, 7.66 Mt 1913 (benchmarks)."
+      },
+      {
+        "id": "steel_towns_2",
+        "name": "Sheffield and the new steel towns",
+        "kind": "supply",
+        "startYear": 1856,
+        "endYear": 1880,
+        "meanAnnualGrowth": 0.0,
+        "annualSd": 0.02,
+        "announcedYear": 1855,
+        "cities": [
+          "sheffield",
+          "birmingham",
+          "newcastle"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: UK steel ~45 kt 1850 (register), 1.3 Mt 1880, 7.66 Mt 1913 (benchmarks)."
+      },
+      {
+        "id": "steel_towns_3",
+        "name": "Sheffield and the new steel towns",
+        "kind": "supply",
+        "startYear": 1881,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.095,
+        "annualSd": 0.02,
+        "announcedYear": 1880,
+        "cities": [
+          "sheffield",
+          "birmingham",
+          "newcastle"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: UK steel ~45 kt 1850 (register), 1.3 Mt 1880, 7.66 Mt 1913 (benchmarks)."
+      }
+    ]
+  },
+  {
+    "id": "machinery",
+    "name": "Machinery",
+    "category": "capital",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 38400,
+    "householdDemandPer1000PerMonth": 0.05,
+    "demandElasticity": 1.0,
+    "freightClass": "merchandise",
+    "calibration": "placeholder-phase0",
+    "notes": "Engines, millwork, machine tools and locomotives, by weight. Final demand stands for mill-builders, collieries, railways and export houses. Price and 1770 volume are placeholder-phase0 (no series yet).",
+    "trends": [
+      {
+        "id": "mechanisation",
+        "name": "Steam power and machine-making spread",
+        "kind": "demand",
+        "startYear": 1780,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.03,
+        "annualSd": 0.02,
+        "announcedYear": 1776,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder until a mechanical-engineering output series exists."
+      },
+      {
+        "id": "engineering_districts_1",
+        "name": "Engine-builders and machine-makers multiply",
+        "kind": "supply",
+        "startYear": 1780,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.025,
+        "annualSd": 0.02,
+        "announcedYear": 1779,
+        "cities": [
+          "birmingham",
+          "manchester",
+          "london"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder-judgement."
+      }
+    ]
+  },
+  {
+    "id": "soda",
+    "name": "Soda ash",
+    "category": "intermediate",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 14400,
+    "householdDemandPer1000PerMonth": 0.12,
+    "demandElasticity": 0.8,
+    "freightClass": "bulk",
+    "calibration": "placeholder-phase0",
+    "notes": "Alkali for soap, glass and bleaching. Kelp and barilla ash before Leblanc soda. Price and 1770 volume placeholder-phase0 (literature recall: UK Leblanc soda ~140 kt in the early 1850s).",
+    "trends": [
+      {
+        "id": "soap_glass_bleach",
+        "name": "Soap, glass and bleachworks",
+        "kind": "demand",
+        "startYear": 1780,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.02,
+        "annualSd": 0.02,
+        "announcedYear": 1779,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder."
+      },
+      {
+        "id": "alkali_districts_1",
+        "name": "Widnes, St Helens and Tyneside alkali",
+        "kind": "supply",
+        "startYear": 1823,
+        "endYear": 1880,
+        "meanAnnualGrowth": 0.02,
+        "annualSd": 0.02,
+        "announcedYear": 1822,
+        "cities": [
+          "liverpool",
+          "newcastle"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: Leblanc works multiply after the salt duty goes (1823)."
+      }
+    ]
+  },
+  {
+    "id": "electricity",
+    "name": "Electricity",
+    "category": "consumer",
+    "unit": "MWh",
+    "weightKgPerUnit": 0.001,
+    "basePriceFarthings": 24000,
+    "householdDemandPer1000PerMonth": 0.2,
+    "demandElasticity": 1.2,
+    "freightClass": "merchandise",
+    "fromYear": 1882,
+    "tradable": false,
+    "overhangLossPerMonth": 0.5,
+    "calibration": "placeholder-phase0",
+    "notes": "Public supply for light, traction and motors; sold where it is made (cannot be carried). 6d per Board of Trade unit in the 1880s-90s is literature recall (Hannah 1979). Current is not stored: half of any surplus over the target is lost each month (the schema's maximum).",
+    "trends": [
+      {
+        "id": "electric_light_and_power",
+        "name": "Electric light, trams and motors",
+        "kind": "demand",
+        "startYear": 1883,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.1,
+        "annualSd": 0.02,
+        "announcedYear": 1882,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder: public supply grew by an order of magnitude a decade after 1890 (literature recall, Hannah 1979)."
+      },
+      {
+        "id": "supply_undertakings_1",
+        "name": "Supply companies and municipal stations",
+        "kind": "supply",
+        "startYear": 1883,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.1,
+        "annualSd": 0.02,
+        "announcedYear": 1882,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: matches the demand trend so towns stay supplied."
+      }
+    ]
+  },
+  {
+    "id": "raw_rubber",
+    "name": "Raw rubber",
+    "category": "raw_material",
+    "unit": "cwt",
+    "weightKgPerUnit": 50.8,
+    "basePriceFarthings": 14400,
+    "householdDemandPer1000PerMonth": 0.05,
+    "demandElasticity": 0.8,
+    "freightClass": "merchandise",
+    "fromYear": 1840,
+    "calibration": "placeholder-phase0",
+    "notes": "Wild Para rubber from the Amazon. Final demand stands for waterproofs, hose, belting and tyres (Hancock's vulcanising patent 1843). Price ~15 GBP per cwt (about 2s 8d a lb) is literature recall; the 1910 spike is not modelled.",
+    "trends": [
+      {
+        "id": "rubber_goods",
+        "name": "Vulcanised goods, then tyres",
+        "kind": "demand",
+        "startYear": 1845,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.04,
+        "annualSd": 0.02,
+        "announcedYear": 1844,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder."
+      },
+      {
+        "id": "amazon_boom_1",
+        "name": "The Amazon rubber boom",
+        "kind": "supply",
+        "startYear": 1851,
+        "endYear": 1910,
+        "meanAnnualGrowth": 0.055,
+        "annualSd": 0.02,
+        "announcedYear": 1850,
+        "cities": [
+          "para"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: about 17 kt of UK rubber use by 1913 at the 1/6 scale (order of magnitude, literature recall)."
+      }
+    ]
+  },
+  {
+    "id": "motor_car",
+    "name": "Motor cars",
+    "category": "consumer",
+    "unit": "car",
+    "weightKgPerUnit": 1000,
+    "basePriceFarthings": 240000,
+    "householdDemandPer1000PerMonth": 0.002,
+    "demandElasticity": 1.5,
+    "freightClass": "merchandise",
+    "fromYear": 1896,
+    "calibration": "placeholder-phase0",
+    "notes": "Cars and light vans. 250 GBP is placeholder (Saul 1962: most British cars 200-600 GBP before 1914); UK output ~34,000 in 1913 is literature recall (Saul 1962).",
+    "trends": [
+      {
+        "id": "motoring",
+        "name": "Motoring catches on",
+        "kind": "demand",
+        "startYear": 1897,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.2,
+        "annualSd": 0.04,
+        "announcedYear": 1896,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder."
+      },
+      {
+        "id": "motor_towns_1",
+        "name": "Coventry, Birmingham and Trafford Park",
+        "kind": "supply",
+        "startYear": 1897,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.03,
+        "annualSd": 0.02,
+        "announcedYear": 1896,
+        "cities": [
+          "manchester",
+          "birmingham"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder."
+      }
+    ]
   }
 ]

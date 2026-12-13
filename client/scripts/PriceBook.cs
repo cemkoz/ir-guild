@@ -20,6 +20,7 @@ public partial class Main
     private void ShowPriceBook(string? good = null)
     {
         if (_game is null) return;
+        _tutSawPriceBook = true;
         if (good != null) _bookGood = good;
         if (!_game.Data.Goods.Any(x => x.Id == _bookGood)) _bookGood = _game.Data.Goods[0].Id;
         CloseOverlay();
@@ -86,7 +87,7 @@ public partial class Main
             var nml = Ui.Label(gd.Name, 16, UiTheme.Ink, true);
             nml.CustomMinimumSize = new Vector2(130, 0);
             nm.AddChild(nml);
-            nm.AddChild(Ui.Label("per " + gd.Unit, 12, UiTheme.InkSoft));
+            nm.AddChild(Ui.Label("per " + Ui.PerUnit(gd), 12, UiTheme.InkSoft));
             nm.SizeFlagsHorizontal = SizeFlags.ExpandFill;
             name.AddChild(nm);
             grid.AddChild(Cell(name, gid == _bookGood ? new Color("fbf6e8") : new Color("f3ead5"), () => { _bookGood = gid; ShowPriceBook(); }, 180));
@@ -97,10 +98,10 @@ public partial class Main
                 double rel = q.PriceFarthings / mean;
                 var (bg, ink) = rel <= 0.85 ? (CheapDeep, new Color("fbf6e8")) : rel <= 0.95 ? (CheapLight, UiTheme.Ink)
                     : rel < 1.05 ? (new Color("f3ead5"), UiTheme.Ink) : rel < 1.15 ? (DearLight, UiTheme.Ink) : (DearDeep, new Color("fbf6e8"));
-                var v = Ui.Label(Ui.Money(q.PriceFarthings), 16, ink);
+                var v = Ui.Label(Ui.Money(q.PriceFarthings * Ui.Lot(gd)), 16, ink);
                 v.HorizontalAlignment = HorizontalAlignment.Right;
                 var c = Cell(v, bg, () => { _bookGood = gid; ShowPriceBook(); }, 80, right: true);
-                c.TooltipText = $"{gd.Name} in {towns[i].Name}: {Ui.Money(q.PriceFarthings)} per {gd.Unit}, {(rel - 1) * 100:+0;-0}% vs the national mean";
+                c.TooltipText = $"{gd.Name} in {towns[i].Name}: {Ui.UnitPrice(q.PriceFarthings, gd)}, {(rel - 1) * 100:+0;-0}% vs the national mean";
                 grid.AddChild(c);
             }
         }
@@ -120,15 +121,16 @@ public partial class Main
         spread.AddChild(right.page);
         var sel = g.Good(_bookGood);
         right.body.AddChild(Ui.Label("SELECTED", 12, UiTheme.InkSoft));
-        var st = Ui.Row(GoodIconRect(sel.Id, 40), Ui.Label(sel.Name, 32, UiTheme.Ink), Ui.Label("per " + sel.Unit, 17, UiTheme.InkSoft));
+        var st = Ui.Row(GoodIconRect(sel.Id, 40), Ui.Label(sel.Name, 32, UiTheme.Ink), Ui.Label("per " + Ui.PerUnit(sel), 17, UiTheme.InkSoft));
         right.body.AddChild(st);
         var here = g.Market(_city, sel.Id);
         var homeLive = towns.Select(t => g.Market(t.Id, sel.Id)).Where(m => m.HasMarket).Select(m => (double)m.PriceFarthings).ToList();
         double nmean = homeLive.Count == 0 ? 0 : homeLive.Average();
         var figs = Ui.Row();
         figs.AddThemeConstantOverride("separation", 36);
-        figs.AddChild(Fig(g.City(_city).Name.ToUpperInvariant(), here.HasMarket ? Ui.Money(here.PriceFarthings) : "–", UiTheme.Ink));
-        figs.AddChild(Fig("NATIONAL MEAN", nmean > 0 ? Ui.Money((long)Math.Round(nmean)) : "–", UiTheme.Ink));
+        long lot = Ui.Lot(sel);
+        figs.AddChild(Fig(g.City(_city).Name.ToUpperInvariant(), here.HasMarket ? Ui.Money(here.PriceFarthings * lot) : "–", UiTheme.Ink));
+        figs.AddChild(Fig("NATIONAL MEAN", nmean > 0 ? Ui.Money((long)Math.Round(nmean * lot)) : "–", UiTheme.Ink));
         if (here.HasMarket && nmean > 0)
         {
             double d = (here.PriceFarthings / nmean - 1) * 100;
@@ -136,7 +138,7 @@ public partial class Main
         }
         right.body.AddChild(figs);
         var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 300),
-            Title = sel.Name + " by town, last ten years", Format = Ui.Money, Window = 120, FromZero = false };
+            Title = sel.Name + " by town, last ten years, per " + Ui.PerUnit(sel), Format = v => Ui.Money(v * Ui.Lot(sel)), Window = 120, FromZero = false };
         int ci = 0;
         foreach (var c in g.Snap.Cities)
         {

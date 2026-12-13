@@ -33,6 +33,8 @@ public sealed class WorldState
 
     public long[] Population { get; }
     public long[] Stock { get; }
+    /// <summary>Cumulative units made per [city·goods + good] by background producers and firms' works (output metrics; ADR-018).</summary>
+    public long[] Produced { get; }
     public long[] PriceFarthings { get; }
     /// <summary>Annual supply shock multiplier per [city * goodCount + good].</summary>
     public Fixed[] SupplyShock { get; }
@@ -55,6 +57,8 @@ public sealed class WorldState
 
     internal Rng ShockRng { get; }
     internal Rng AiRng { get; }
+    /// <summary>Index into Scenario.AiDifficulties: how capable the rival houses are (ADR-015). Fixed at setup.</summary>
+    public int AiDifficulty { get; internal set; }
 
     public List<Firm> Firms { get; } = new();
     public List<Building> Buildings { get; } = new();
@@ -63,6 +67,12 @@ public sealed class WorldState
     public long NextEntityId { get; internal set; } = 1;
     /// <summary>Families, people, marriages and status (src/IRGuild.Sim/Dynasty). Disabled when the data has no dynasty.json.</summary>
     public Dynasty.DynastyState Dynasty { get; internal set; } = IRGuild.Sim.Dynasty.DynastyState.Disabled();
+    /// <summary>Background mix of production methods (ADR-012).</summary>
+    public Tech.TechnologyState Technology { get; internal set; }
+    /// <summary>Banks, loan contracts and panics (ADR-014). Disabled when the data has no lenders.json.</summary>
+    public Systems.CreditState Credit { get; internal set; } = Systems.CreditState.Disabled();
+    /// <summary>Town wage levels (ADR-017). Disabled when the data has no wages.json.</summary>
+    public Systems.WageState Wages { get; internal set; } = Systems.WageState.Disabled();
     public const int MaxEvents = 200;
 
     /// <summary>Derived price-curve constants (pure function of data + target stock). Not state: not hashed, rebuilt on clone.</summary>
@@ -101,6 +111,7 @@ public sealed class WorldState
         CityCount = data.Cities.Count;
         Population = data.Cities.Select(c => c.Population1770).ToArray();
         Stock = new long[CityCount * GoodCount];
+        Produced = new long[CityCount * GoodCount];
         PriceFarthings = new long[CityCount * GoodCount];
         SupplyShock = new Fixed[CityCount * GoodCount];
         SupplyTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
@@ -123,6 +134,7 @@ public sealed class WorldState
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
         AiRng = Rng.ForSubsystem(seed, "ai-firms");
         Politics = global::IRGuild.Sim.Politics.PoliticsState.Create(data, seed, 0, false);
+        Technology = Tech.TechnologyState.Create(data);
     }
 
     /// <summary>Deep copy. Everything reachable from state is copied; GameData is immutable and shared.</summary>
@@ -131,6 +143,7 @@ public sealed class WorldState
         Seed = o.Seed; Tick = o.Tick; GoodCount = o.GoodCount; CityCount = o.CityCount;
         Population = (long[])o.Population.Clone();
         Stock = (long[])o.Stock.Clone();
+        Produced = (long[])o.Produced.Clone();
         PriceFarthings = (long[])o.PriceFarthings.Clone();
         SupplyShock = (Numerics.Fixed[])o.SupplyShock.Clone();
         SupplyTrend = (Fixed[])o.SupplyTrend.Clone();
@@ -143,17 +156,21 @@ public sealed class WorldState
         UnmetDemandUnits = o.UnmetDemandUnits;
         ShockRng = o.ShockRng.Clone();
         AiRng = o.AiRng.Clone();
+        AiDifficulty = o.AiDifficulty;
         Firms = o.Firms.Select(f => f.Clone()).ToList();
         Buildings = o.Buildings.Select(b => b.Clone()).ToList();
         Routes = o.Routes.Select(r => r.Clone()).ToList();
         Events = new List<GameEvent>(o.Events);
         NextEntityId = o.NextEntityId;
         Dynasty = o.Dynasty.Clone();
+        Credit = o.Credit.Clone();
+        Wages = o.Wages.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();
         CarrierFlow = (long[])o.CarrierFlow.Clone();
         Politics = o.Politics.Clone();
+        Technology = o.Technology.Clone();
     }
 
     internal WorldState Clone() => new(this);
@@ -165,6 +182,9 @@ public sealed class WorldState
     public int DayOfMonth => GameClock.DayOfMonth(Tick);
 
     /// <summary>Population relative to 1770, used to scale capacities in Phase 0.</summary>
+    /// <summary>Whether a good exists yet (ADR-019).</summary>
+    public bool Introduced(GameData data, int good) => Year(data) >= data.Goods[good].FromYear;
+
     public Fixed GrowthFactor(GameData data, int city) =>
         Fixed.Ratio(Population[city], data.Cities[city].Population1770);
 }

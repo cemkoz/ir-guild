@@ -253,10 +253,26 @@
         "lagDays": 10,
         "capacityTonnesPerMonth": 300000,
         "notes": "Collier fleet grows with London's demand"
+      },
+      {
+        "fromYear": 1855,
+        "mode": "coastal_sea",
+        "miles": 300,
+        "lagDays": 6,
+        "capacityTonnesPerMonth": 450000,
+        "notes": "Iron screw colliers; also stands in for the first railway coal into London"
+      },
+      {
+        "fromYear": 1870,
+        "mode": "coastal_sea",
+        "miles": 300,
+        "lagDays": 5,
+        "capacityTonnesPerMonth": 650000,
+        "notes": "Steam colliers plus railway coal (stands in for rail, which is not a separate link)"
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series. | Capacity eras 1855-1905 (playtest calibration 2026-12-13): uk_london_coal_imports_and_port_clearances_1770_1913, seaborne+rail into London (3.5 Mt/yr 1850, 7.0 Mt 1870, 15.6 Mt 1905), since rail into London is not a separate link."
   },
   {
     "from": "newcastle",
@@ -655,5 +671,31 @@
     ],
     "calibration": "placeholder-phase0",
     "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+  },
+  {
+    "from": "liverpool",
+    "to": "para",
+    "calibration": "placeholder-phase0",
+    "notes": "Liverpool-Para packet trade (Booth Line steamers from 1866).",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "ocean",
+        "miles": 4400,
+        "lagDays": 45,
+        "capacityTonnesPerMonth": 2000,
+        "notes": "Sailing ships",
+        "lossRate": 0.03
+      },
+      {
+        "fromYear": 1866,
+        "mode": "ocean_steam",
+        "miles": 4400,
+        "lagDays": 18,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Booth Line steamers",
+        "lossRate": 0.01
+      }
+    ]
   }
 ]

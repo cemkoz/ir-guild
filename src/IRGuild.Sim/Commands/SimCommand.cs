@@ -15,6 +15,7 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(AdjustStockCommand), "adjust_stock")]
 [JsonDerivedType(typeof(BuildCommand), "build")]
 [JsonDerivedType(typeof(UpgradeBuildingCommand), "upgrade_building")]
+[JsonDerivedType(typeof(RetrofitBuildingCommand), "retrofit_building")]
 [JsonDerivedType(typeof(DemolishBuildingCommand), "demolish_building")]
 [JsonDerivedType(typeof(SetBuildingAutomationCommand), "set_building_automation")]
 [JsonDerivedType(typeof(BuyCommand), "buy")]
@@ -43,6 +44,13 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(DismissManagerCommand), "dismiss_manager")]
 [JsonDerivedType(typeof(ProposeMatchCommand), "propose_match")]
 [JsonDerivedType(typeof(SetMarriageHoldCommand), "set_marriage_hold")]
+[JsonDerivedType(typeof(OpenAccountCommand), "open_account")]
+[JsonDerivedType(typeof(ArrangeOverdraftCommand), "arrange_overdraft")]
+[JsonDerivedType(typeof(DiscountBillCommand), "discount_bill")]
+[JsonDerivedType(typeof(TakeMortgageCommand), "take_mortgage")]
+[JsonDerivedType(typeof(TakePartnerCommand), "take_partner")]
+[JsonDerivedType(typeof(RepayLoanCommand), "repay_loan")]
+[JsonDerivedType(typeof(SetBillRenewalCommand), "set_bill_renewal")]
 public abstract record SimCommand(long Tick)
 {
     internal abstract void Apply(GameData data, WorldState state);
@@ -69,8 +77,11 @@ public sealed record AdjustStockCommand(long Tick, string City, string Good, lon
     }
 }
 
-/// <summary>Build on a named plot of the city (e.g. "riverside-2"), or on the first free suitable plot when Plot is null.</summary>
-public sealed record BuildCommand(long Tick, string Firm, string City, string BuildingType, string? Plot = null) : SimCommand(Tick)
+/// <summary>
+/// Build on a named plot of the city (e.g. "riverside-2"), or on the first free suitable plot when Plot is null.
+/// Method names the production method (ADR-012); null = the cheapest available now.
+/// </summary>
+public sealed record BuildCommand(long Tick, string Firm, string City, string BuildingType, string? Plot = null, string? Method = null) : SimCommand(Tick)
 {
     internal override void Apply(GameData data, WorldState s)
     {
@@ -80,7 +91,22 @@ public sealed record BuildCommand(long Tick, string Firm, string City, string Bu
         int plot = -1;
         if (Plot != null && (plot = FirmActions.PlotIndex(data, s, c, Plot)) < 0)
         { Reject(s, f, $"{data.Cities[c].Name} has no plot '{Plot}'."); return; }
-        if (FirmActions.Build(data, s, f, c, t, out var err, plot: plot) is null) Reject(s, f, err!);
+        int m = -1;
+        if (Method != null && !TryIndex(() => data.Technology.MethodIndex(Method), out m)) { Reject(s, f, $"unknown method '{Method}'."); return; }
+        if (FirmActions.Build(data, s, f, c, t, out var err, plot: plot, method: m) is null) Reject(s, f, err!);
+    }
+}
+
+/// <summary>Re-equip a works with a later method of its lineage (ADR-012): costs the method's retrofit share of its build cost per level.</summary>
+public sealed record RetrofitBuildingCommand(long Tick, string Firm, long BuildingId, string Method) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        var b = s.Buildings.FirstOrDefault(x => x.Id == BuildingId);
+        if (f is null || b is null || b.Firm != f.Index) { Reject(s, f, "no such building."); return; }
+        if (!TryIndex(() => data.Technology.MethodIndex(Method), out int m)) { Reject(s, f, $"unknown method '{Method}'."); return; }
+        if (!FirmActions.Retrofit(data, s, f, b, m, out var err)) Reject(s, f, err!);
     }
 }
 
@@ -126,6 +152,7 @@ public sealed record BuyCommand(long Tick, string Firm, string City, string Good
         if (f is null || f.Bankrupt || !TryIndex(() => data.CityIndex(City), out int c) || !TryIndex(() => data.GoodIndex(Good), out int g))
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
+        if (!s.Introduced(data, g)) { Reject(s, f, $"{data.Goods[g].Name} is not made or sold before {data.Goods[g].FromYear}."); return; }
         var (q, cost) = Markets.Buy(data, s, f, c, g, Quantity);
         if (q == 0) Reject(s, f, "nothing bought (no stock or no cash).");
         else if (f.IsPlayer) s.Log(f.Index, $"Bought {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(cost)}.");
@@ -140,6 +167,7 @@ public sealed record SellCommand(long Tick, string Firm, string City, string Goo
         if (f is null || f.Bankrupt || !TryIndex(() => data.CityIndex(City), out int c) || !TryIndex(() => data.GoodIndex(Good), out int g))
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
+        if (!s.Introduced(data, g)) { Reject(s, f, $"{data.Goods[g].Name} is not made or sold before {data.Goods[g].FromYear}."); return; }
         var (q, rev) = Markets.Sell(data, s, f, c, g, Quantity);
         if (q == 0) Reject(s, f, "nothing to sell in that warehouse.");
         else if (f.IsPlayer) s.Log(f.Index, $"Sold {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(rev)}.");
@@ -155,6 +183,7 @@ public sealed record CreateRouteCommand(long Tick, string Firm, string From, str
         if (f is null || f.Bankrupt || !TryIndex(() => data.CityIndex(From), out int a) || !TryIndex(() => data.CityIndex(To), out int b)
             || !TryIndex(() => data.GoodIndex(Good), out int g))
         { Reject(s, f, "unknown firm, city or good."); return; }
+        if (!data.Goods[g].Tradable) { Reject(s, f, $"{data.Goods[g].Name} cannot be carried between towns."); return; }
         if (a == b || QuantityPerMonth <= 0 || !Systems.Transport.Path(data, s, a, b, g).Reachable) { Reject(s, f, "a route needs two connected cities and a positive quantity."); return; }
         s.Routes.Add(new TradeRoute
         {

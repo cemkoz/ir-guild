@@ -10,6 +10,19 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## Loans thread, 2026-12-13 (ADR-014)
+- Debt is no longer free. `data/game/lenders.json` + `src/IRGuild.Sim/Systems/Credit*.cs`: banks per town (1 private bank in most towns in 1770,
+  4 in London, more by 1805, joint-stock from 1829–36), each with capacity, single-borrower cap, losses and a relationship with each firm.
+  Contracts with fixed fees: trade credit (automatic, 2 months of purchases, 10%/yr implicit), bills (2–3 months, real-bills limit, renewal),
+  overdraft (12 months' account + σ ≥ 0.3, secured on plant+stock × StatusQuery.CreditMultiplier), mortgage (land 66% / works 60% LTV, 5–20y,
+  foreclosure), partner (kin or sleeping, profit share). Usury cap 5% to 1854 (bills exempt 1833): panic excess over the cap becomes quantity
+  rationing. Panics from sourced shock windows + bank utilisation; bank failures; renewals refused; sleeping partners give notice.
+- Client: Ledger → Loans tab (`client/scripts/LedgerLoans.cs`). Accounts "Interest" is now "Finance costs" (fees, discounts, partners' shares).
+- Calibration (12 seeds × 60y): 1825 panic in 12/12 runs, ~15% of banks fail (target ~10–14%); 1793/1797/1810/1815–16 panics appear.
+  Open: AI houses never draw credit (AiSystem plans on Cash), so debt/assets ≈ 0 and panics bankrupt no one. AI-houses thread told.
+- Also fixed a dynasty bug: a widowed head who remarried out left the family headless until next January (second Succession pass).
+- Next: AI use of bills/mortgages; Bank of England as lender of last resort (1866 vs 1825); country bank note issue; tune with Playtest.
+
 ## Known issues / next
 - Balance: AI rivals compound fast (~20%/yr); late-century thin markets still spike (pig iron in Sheffield). Research proposes
   S* = κ·trailing throughput (docs/research/comparable-games-mechanics.md).
@@ -64,3 +77,59 @@
   `CreditMultiplier`/`LandCollateral` from Credit.Limit.
 - Next: AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;
   Playtest moments: top-σ persistence, share of AI wealth in land, firm survival with and without the layer.
+
+## Engine — chemicals, electricity, rubber, motor (ADR-019, 2026-12-13)
+- `goods.fromYear` and `goods.tradable` (engine). Soda (kelp → Leblanc → Solvay), electricity (from 1882, local only), raw rubber
+  from the new port `para` (from 1840), motor cars (from 1896, steel + machinery + rubber). Data from `tools/tech/build_chains.py`.
+- Open: client `MapView.AbroadEdge["para"]`, greying of not-yet goods; petrol, magnetos and dyes not modelled; all trends placeholder.
+
+## Engine — bar iron, steel and engineering (ADR-018, 2026-12-13)
+- Goods bar_iron, steel, machinery; works iron_forge, steelworks, engineering_works with 11 methods (finery → puddling → wet puddling;
+  crucible → Bessemer → open hearth / basic; millwrights → machine tools → standard parts on steel). Generators: `tools/tech/build_chains.py`
+  then `tools/tech/build_methods.py`; check with `tools/tech/chain_report.py /tmp/m_*.csv` (needs `--metrics`).
+- Methods may now switch input goods (Bessemer takes pig iron, crucible took bar iron); background uses the union of input goods.
+- Hands-off pig iron and steel track uk_output_benchmarks/6 within ~25% from 1830 (pig overshoots after 1890). Steel falls to £9 by 1880.
+- Open: hardware and cutlery still take pig iron (should take bar iron and steel); machinery is final demand only; supply/demand trends are
+  placeholder residuals for Playtest to refit. Next PR: chemicals, electricity, rubber, motor (good introduction years, non-tradable electricity).
+
+## Engine — technology vintages (ADR-012, 2026-12-13)
+- `src/IRGuild.Sim/Technology/`, `data/game/technologies.json` (31 methods over the 7 works types with methods; written by
+  `tools/tech/build_methods.py`). Works carry a method; `build {method?}` and `retrofit_building`; patents with licence per batch.
+- Background economy diffuses methods by replicator dynamics on unit-cost advantage (Mansfield/Griliches logistic). Hands-off runs
+  match 8 register anchors, RMSE 0.045 share points (`tools/tech/diffusion_report.py` on `--tech-metrics` CSVs).
+- Technology trends cut to residuals of PR 81's totals (ADR-012 calibration section). Obsolete methods (<2%, a later one >50%) can't be built. Price change 1775→1913: cloth −53%, yarn +5% (too flat, open), pig iron −10%, coal +44%.
+- Open for other owners:
+  - AI houses: `AiSystem.Evaluate` still uses type base figures. Switch it to `Technology.BestNew(data, s, t)` figures, and re-equip with
+    `Technology.RetrofitOptions` / `RetrofitGain`, then call `FirmActions.Retrofit`. Hands-off AI builds few textile works by 1913.
+  - Client: works folio should show `BuildingSnapshot.Method` and a re-equip button (`Simulation.RetrofitOptions`). The build card
+    should show `DefaultMethod` with a method picker. Compendium Arts can light "in use / available" from `WorldSnapshot.Technologies`
+    (`HistoryId` = arts id, `OutputSharePermille` = national diffusion).
+  - Credit, politics and dynasty plant values still use the type's base build cost (`Technology.Of(data, b).BuildCostPerLevel` is the method's).
+  - Playtest: `CandidateGenerator` uses base figures. Diffusion series for logistic fits: `--tech-metrics`.
+- Next (parallel track): new works and goods for the Era II–IV chains (bar iron, steel, engineering, chemicals, electricity, rubber, motor)
+  using the same method shape; power-engine vintages as a coal-use modifier; know-how penalty on a new method.
+
+## Client team 2 — Intelligence book (2026-12-13)
+- New `client/scripts/Info/` (partial `Main`, owned by client team 2): **Intelligence**, a Ledger-style two-page book, key **I**.
+  Sections: Goods (commodity folio per ui-disclosure-spec §5: national book, 10-year price, announced secular trends in %/decade,
+  10-year outlook with ±1 sd band, supply chain and your capacity, where it trades), Houses (dossier: accounts, credit, family,
+  Parliament interest, works, routes), Towns (plots by kind, works by house, local output/demand, banks, carriage), Overseas
+  (voyage, losses, monopolies, prices vs home), Afloat (every cargo of yours on the way), Dispatches (all 200 held, filter by house),
+  The Nation (money market, grievance/levers, Commons, all known trends).
+- Main.cs call sites only: `RefreshInfo(fromTick)` in Refresh, `InfoLink(...)` in the Dispatches drawer, Markets/town-market folios,
+  Rivals folio, town Industry tab. Screenshot arg: `--info section[:row]`.
+- Not covered (no sim data yet): intelligence sources/lead times (spec §5), P10–P90 price band, AI-house specialisation.
+
+## AI houses (2026-12-13, ADR-015)
+- Eight specialised houses in `scenario.json` (focus, trader, maxRoutes/maxOverseas, insure, own hurdle, tradeGoods); count 0–8
+  via `Simulation(..., aiHouses)`, the new-game page, the host lobby (protocol 5) and saves. Default 4.
+- AI closes works on their own accounts, retrenches when overdrawn and losing, keeps a wage reserve; ventures price agency,
+  insurance and a 1/40-of-stock cap. Probe: `irguild-playtest houses SEEDS YEARS OUT N`; report `playtest/reports/2026-12-13-ai-houses.md`.
+- Next (same thread): difficulty setting (Easy/Normal/Hard) with Normal ≈ a competent new player; wire tech vintages
+  (Technology.BestNew, retrofits) into AiSystem.Evaluate once PR 85 is on main.
+
+## AI difficulty (2026-12-13, ADR-015 addendum)
+- Easy/Normal/Hard rival skill (`scenario.aiDifficulties`), picker beside the house count on the new-game page and host lobby,
+  saves, protocol 6. Houses build only in home towns; AI uses BestNew methods, re-equips, sources inputs from other towns.
+- Report: `playtest/reports/2026-12-13-ai-difficulty.md`. Open: Halden (cotton) survives 6–12/12 hands-off; playtest to rescore
+  firm size/exit moments (`irguild-playtest sectors 8 131 D` + scorecard).

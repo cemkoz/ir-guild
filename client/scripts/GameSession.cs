@@ -25,11 +25,12 @@ public sealed class GameSession
     /// <summary>Your house's accounts at each month start (the month just closed), oldest first: feeds the Ledger.</summary>
     public readonly List<(int Year, int Month, FirmSnapshot Accounts)> MyMonths = new();
 
-    public GameSession(string startOption, ulong seed)
+    /// <param name="aiHouses">Rival AI houses (ADR-015); null = the scenario default.</param>
+    public GameSession(string startOption, ulong seed, int? aiHouses = null, string? aiDifficulty = null)
     {
         StartOption = startOption;
         Seed = seed;
-        Sim = new Simulation(GameData.LoadEmbedded(), seed, startOption, interactiveDebates: true); // Great Debates pause the game (ADR-011)
+        Sim = new Simulation(GameData.LoadEmbedded(), seed, startOption, interactiveDebates: true, aiHouses: aiHouses, aiDifficulty: aiDifficulty); // Great Debates pause the game (ADR-011)
         Me = Simulation.PlayerFirmId;
         Snap = Sim.Snapshot();
         Record();

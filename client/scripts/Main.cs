@@ -38,7 +38,7 @@ public partial class Main : Control
     private Label _strip = null!, _stripCash = null!;
     private Sparkline _spark = null!;
     private Button _dispatchBtn = null!;
-    private const int TopBarHeight = 60, StripHeight = 46, CardWidth = 640, CardMargin = 12;
+    private const int TopBarHeight = 60, StripHeight = 46, CardWidth = 680, CardMargin = 12;
     private string _latestEvent = "";
     private Label _netStatus = null!;
     private Control _treasuryBox = null!;
@@ -54,6 +54,7 @@ public partial class Main : Control
     public override void _Ready()
     {
         Theme = UiTheme.Build();
+        LoadSettings();
         GetWindow().SizeChanged += ApplyUiScale;
         ApplyUiScale();
         var bg = new ColorRect { Color = UiTheme.Background };
@@ -72,6 +73,8 @@ public partial class Main : Control
         else if (_args.TryGetValue("start", out var start))
         {
             ulong seed = _args.TryGetValue("seed", out var s) ? ulong.Parse(s, CultureInfo.InvariantCulture) : 42;
+            _startChoice = start;
+            _tutorialPending = _args.ContainsKey("guided");
             StartGame(start, seed);
             if (_args.ContainsKey("demo"))
             {
@@ -82,11 +85,18 @@ public partial class Main : Control
                 g.Do(new CreateRouteCommand(g.Tick, g.Me, "manchester", "london", "cotton_cloth", 7000, false, true));
                 g.Do(new CreateRouteCommand(g.Tick, g.Me, "sheffield", "liverpool", "cutlery", 100, true, true));
             }
-            if (_args.TryGetValue("advance", out var adv)) for (int i = 0; i < int.Parse(adv, CultureInfo.InvariantCulture); i++) _game!.AdvanceMonth();
+            if (_args.TryGetValue("advance", out var adv))
+            {
+                // No UI refresh per month: hundreds of rebuilds with no frame between them exhaust Godot's message queue.
+                _batch = true;
+                for (int i = 0; i < int.Parse(adv, CultureInfo.InvariantCulture); i++) _game!.AdvanceMonth();
+                _batch = false;
+                Refresh();
+            }
             if (_args.TryGetValue("city", out var city)) SelectCity(city);
             if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
+            if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3, build:spinning_mill
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
-            if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3
             if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "family", "guide" }.ToList().IndexOf(tab);
             if (_args.ContainsKey("open")) Refresh();
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
@@ -94,6 +104,7 @@ public partial class Main : Control
             if (_args.TryGetValue("save", out var sv)) GD.Print($"saved {SaveGame.Save(_game!, sv)} tick={_game!.Sim.Tick} hash={_game.Sim.StateHash()}");
             if (_args.TryGetValue("ledger", out var lg)) ShowLedger(lg.Split(':')[0], lg.Contains(':') ? lg.Split(':')[1] : null);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
+            if (_args.TryGetValue("letter", out var lt)) { while (_tutStep >= 0 && _tutStep < int.Parse(lt, CultureInfo.InvariantCulture) - 1) NextLetter(); }
         }
         else
         {
@@ -105,6 +116,59 @@ public partial class Main : Control
                 else if (page == "prospectus") ShowProspectus(1, true);
                 else if (page == "begin-game") { ShowNewGameBegin(); BeginNewGame(); }
             }
+        }
+    }
+
+    private int _ovStep, _ovWait;
+
+    /// <summary>Headless check (--overflow): visit every card tab and town tab, report any that scroll sideways.</summary>
+    private void OverflowCheck()
+    {
+        var views = new List<(int tab, string town)>();
+        foreach (var t in new[] { "market", "industry", "routes" }) views.Add((0, t));
+        for (int i = 1; i < _tabs.GetTabCount(); i++) views.Add((i, ""));
+        if (_ovWait++ < 4) return;
+        _ovWait = 0;
+        if (_ovStep > 0)
+        {
+            var (pt, ptown) = views[_ovStep - 1];
+            foreach (var sc in FindAll<ScrollContainer>(_card))
+                if (sc.IsVisibleInTree() && sc.GetHScrollBar().Visible)
+                    GD.Print($"OVERFLOW tab={_tabs.GetTabTitle(pt)} {ptown} width={sc.Size.X:0} content={sc.GetChild<Control>(0).GetCombinedMinimumSize().X:0}"
+                        + " widest=" + Widest(sc.GetChild<Control>(0)));
+        }
+        if (_ovStep >= views.Count) { GD.Print("OVERFLOW-CHECK done"); GetTree().Quit(); return; }
+        var (tab, town) = views[_ovStep++];
+        _tabs.CurrentTab = tab;
+        if (town != "") _townTab = town;
+        Refresh();
+    }
+
+    private static string Widest(Control c)
+    {
+        var path = new List<string>();
+        var cur = c;
+        while (true)
+        {
+            var kids = cur.GetChildren().OfType<Control>().Where(k => k.Visible).ToList();
+            if (kids.Count == 0) break;
+            var w = kids.OrderByDescending(k => k.GetCombinedMinimumSize().X).First();
+            if (cur is HBoxContainer || cur is HFlowContainer || cur is GridContainer)
+            {
+                path.Add($"{cur.GetType().Name}[{string.Join(",", kids.Select(k => $"{k.GetType().Name}:{k.GetCombinedMinimumSize().X:0}" + (k is Label l ? $"'{l.Text}'" : k is Button b ? $"'{b.Text}'" : "")))}]");
+                break;
+            }
+            cur = w;
+        }
+        return string.Join(" > ", path);
+    }
+
+    private static IEnumerable<T> FindAll<T>(Node n) where T : Node
+    {
+        foreach (var c in n.GetChildren())
+        {
+            if (c is T t) yield return t;
+            foreach (var d in FindAll<T>(c)) yield return d;
         }
     }
 
@@ -122,6 +186,7 @@ public partial class Main : Control
             GetViewport().GetTexture().GetImage().SavePng(shot);
             GetTree().Quit();
         }
+        if (_args.ContainsKey("overflow") && _game != null) { OverflowCheck(); return; }
         if (PumpLobby()) return;
         if (_game?.Net != null)
         {
@@ -221,7 +286,7 @@ public partial class Main : Control
         _dispatches.OffsetBottom = -StripHeight - CardMargin;
         _dispatches.OffsetTop = -StripHeight - CardMargin - 300;
         var dcol = Ui.Column(6);
-        dcol.AddChild(Ui.Row(Ui.Heading("Dispatches"), new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }, Ui.Button("Close", ToggleLedger)));
+        dcol.AddChild(Ui.Row(Ui.Heading("Dispatches"), new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }, InfoLink("dispatches", null, "All dispatches"), Ui.Button("Close", ToggleLedger)));
         _log = new RichTextLabel { BbcodeEnabled = true, ScrollFollowing = false, SizeFlagsVertical = SizeFlags.ExpandFill };
         dcol.AddChild(_log);
         _dispatches.AddChild(dcol);
@@ -245,14 +310,14 @@ public partial class Main : Control
         root.AddChild(_card);
 
         _cityBody = AddTab("Town", BuildCityHeader());
-        _firmBody = AddTab("Your firm", BuildFirmHeader());
+        _firmBody = AddTab("Firm", BuildFirmHeader());
         _marketsBody = AddTab("Markets", BuildMarketsHeader());
         _rivalsBody = AddTab("Rivals", null);
         _parliament = new ParliamentPanel();
         AddTab("Parliament", null).AddChild(_parliament);
         _parliament.Bind(_game, Refresh);
         _familyBody = AddTab("Family", null);
-        var guide = AddTab("How to play", null);
+        var guide = AddTab("Guide", null);
         BuildGuide(guide);
 
         _routeDialog = new RouteDialog(_game, cmd => { _game.Do(cmd); CloseRouteDialog(); });
@@ -261,6 +326,7 @@ public partial class Main : Control
         _debate.Closed += () => Refresh();
         AddChild(_debate);
         _ready = true;
+        MaybeStartTutorial();
         Refresh();
     }
 
@@ -380,7 +446,7 @@ public partial class Main : Control
         else if (k.Keycode == Key.F11)
         {
             var win = GetWindow();
-            win.Mode = win.Mode == Window.ModeEnum.Fullscreen ? Window.ModeEnum.Windowed : Window.ModeEnum.Fullscreen;
+            win.Mode = win.Mode == Window.ModeEnum.Fullscreen ? Window.ModeEnum.Windowed : Window.ModeEnum.Fullscreen; SaveSettings();
             GetViewport().SetInputAsHandled();
         }
         else if (k.CtrlPressed && k.Keycode is Key.Equal or Key.Plus or Key.KpAdd or Key.Minus or Key.KpSubtract or Key.Key0 or Key.Kp0)
@@ -388,6 +454,7 @@ public partial class Main : Control
             _uiZoom = k.Keycode is Key.Key0 or Key.Kp0 ? 1f
                 : Mathf.Clamp(_uiZoom + (k.Keycode is Key.Minus or Key.KpSubtract ? -0.1f : 0.1f), 0.7f, 1.6f);
             ApplyUiScale();
+            SaveSettings();
             GetViewport().SetInputAsHandled();
         }
     }
@@ -564,24 +631,42 @@ public partial class Main : Control
         return host;
     }
 
+    private readonly Dictionary<string, string> _buildMethod = new();
+
+    /// <summary>Methods a firm could build this works type with now (ADR-012), oldest first; empty without technology data.</summary>
+    private List<IRGuild.Sim.TechnologySnapshot> MethodsFor(string type) =>
+        (_game!.Snap.Technologies ?? Array.Empty<IRGuild.Sim.TechnologySnapshot>())
+            .Where(t => t.BuildingType == type && t.Available && !t.BackgroundOnly && !t.Obsolete)
+            .OrderBy(t => t.FromYear).ToList();
+
+    private IRGuild.Sim.TechnologySnapshot? TechOf(string? id) =>
+        id is null ? null : _game!.Snap.Technologies?.FirstOrDefault(t => t.Id == id);
+
     private void AddBuildRow(VBoxContainer list, IRGuild.Sim.Data.BuildingType bt, PlotSnapshot plot, string plotId, Action refill)
     {
         var g = _game!;
         bool fits = bt.FitsPlot(plot.Kind);
         bool resourceOk = bt.RequiresResource < 0 || g.City(_city).HasResource[bt.RequiresResource];
-        var (_, est) = g.Sim.EstimateBuilding(_city, bt.Id);
-        bool affordable = g.Player.Cash + g.Player.CreditLimit >= bt.BuildCostFarthings;
-        double payback = est > 0 ? bt.BuildCostFarthings / (double)est / 12.0 : double.PositiveInfinity;
+        // Production methods (ADR-012): the player's pick, else the cheapest available now.
+        var methods = MethodsFor(bt.Id);
+        string? method = _buildMethod.TryGetValue(bt.Id, out var picked) && methods.Any(m => m.Id == picked) ? picked
+            : methods.Count > 0 ? g.Sim.DefaultMethod(bt.Id) : null;
+        var tech = method is null ? null : TechOf(method);
+        long buildCost = tech?.BuildCostPerLevel ?? bt.BuildCostFarthings;
+        long wages = tech?.WagesPerLevel ?? bt.WagesPerMonthFarthings;
+        var (_, est) = g.Sim.EstimateBuilding(_city, bt.Id, method);
+        bool affordable = g.Player.Cash + g.Player.CreditLimit >= buildCost;
+        double payback = est > 0 ? buildCost / (double)est / 12.0 : double.PositiveInfinity;
         var verdict = !fits || !resourceOk ? Folio.Verdict.Unavailable
             : est <= 0 ? Folio.Verdict.LossMaking : payback <= 5 ? Folio.Verdict.Profitable : Folio.Verdict.Marginal;
         string? chip = !fits ? "OTHER PLOT" : !resourceOk ? "NO " + g.Data.Goods[bt.RequiresResource].Name.ToUpperInvariant() : null;
         var figs = new List<Folio.Figure>
         {
-            new("Cost", Ui.Money(bt.BuildCostFarthings), affordable ? null : UiTheme.Bad, affordable ? null : "More than your cash plus credit line"),
+            new("Cost", Ui.Money(buildCost), affordable ? null : UiTheme.Bad, affordable ? null : "More than your cash plus credit line"),
             new("Profit / month", fits && resourceOk ? (est >= 0 ? "+" : "") + Ui.Money(est) : "–", fits && resourceOk ? Ui.ProfitColor(est) : UiTheme.InkSoft),
             new("Payback", fits && resourceOk && est > 0 ? $"{payback:0.#} years" : "–"),
         };
-        string descriptor = fits ? RecipeText(bt) + " a month" : $"Needs a {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot";
+        string descriptor = fits ? RecipeText(bt, method) + " a month" : $"Needs a {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot";
         Folio.AddRow(list, "build", bt.Id, CityView.Icon(bt.Id), bt.Name, descriptor, figs, verdict, chip, () =>
         {
             var f = Ui.Column(8);
@@ -589,21 +674,43 @@ public partial class Main : Control
             f.AddChild(CompendiumLink("arts:" + bt.Id, "Its history and methods in the Compendium"));
             f.AddChild(Folio.Section(1, "What it does"));
             var r = g.Data.Recipes[bt.Recipe];
-            f.AddChild(Ui.Label($"At full working, each month: {RecipeText(bt)}.", 14, null, true));
-            f.AddChild(Folio.Section(2, "Numbers"));
+            f.AddChild(Ui.Label($"At full working, each month: {RecipeText(bt, method)}.", 14, null, true));
+            if (tech != null)
+            {
+                f.AddChild(Folio.Section(2, "Method"));
+                if (methods.Count > 1)
+                {
+                    var pick = new OptionButton();
+                    for (int i = 0; i < methods.Count; i++)
+                    {
+                        var (_, mest) = g.Sim.EstimateBuilding(_city, bt.Id, methods[i].Id);
+                        pick.AddItem($"{methods[i].Name} (since {methods[i].FromYear}): {Ui.Money(methods[i].BuildCostPerLevel)}, {(mest >= 0 ? "+" : "−")}{Ui.Money(Math.Abs(mest))}/month");
+                        if (methods[i].Id == method) pick.Selected = i;
+                    }
+                    string typeId = bt.Id;
+                    pick.ItemSelected += i => { _buildMethod[typeId] = methods[(int)i].Id; refill(); };
+                    pick.TooltipText = "How the works is equipped. Newer methods usually cost more to build and save labour, fuel or materials.";
+                    f.AddChild(pick);
+                }
+                else f.AddChild(Ui.Label($"{tech.Name} (since {tech.FromYear}). The only method available now.", 14, null, true));
+                if (tech.PatentUntilYear > g.Snap.Year && tech.LicencePerBatch > 0)
+                    f.AddChild(Ui.Label($"Under patent until {tech.PatentUntilYear}: a licence of {Ui.Money(tech.LicencePerBatch)} per batch is paid to the patentee.", 13, UiTheme.InkSoft, true));
+                if (tech.HistoryId != null) f.AddChild(CompendiumLink("arts:" + tech.HistoryId, "This method in the Compendium"));
+            }
+            f.AddChild(Folio.Section(tech != null ? 3 : 2, "Numbers"));
             f.AddChild(Folio.Numbers(
-                ("Build cost", Ui.Money(bt.BuildCostFarthings), null),
-                ("Wages", Ui.Money(bt.WagesPerMonthFarthings) + " / month", "Paid whether or not the works runs"),
+                ("Build cost", Ui.Money(buildCost), null),
+                ("Wages", Ui.Money(wages) + " / month", "Paid whether or not the works runs"),
                 ("Profit", fits && resourceOk ? Ui.Money(est) + " / month" : "–", "At today's local prices, after wages, inputs and your own price impact"),
                 ("Payback", fits && resourceOk && est > 0 ? $"{payback:0.#} years" : "–", null)));
-            long after = g.Player.Cash - bt.BuildCostFarthings;
-            long monthCosts = bt.WagesPerMonthFarthings;
+            long after = g.Player.Cash - buildCost;
+            long monthCosts = wages;
             var cashAfter = Ui.Label($"Cash after building: {(after < 0 ? "−" : "")}{Ui.Money(Math.Abs(after))}"
                 + (after < 0 ? " (drawn on your credit line)" : after < monthCosts ? " (less than a month's wages)" : ""), 15, after < monthCosts ? UiTheme.Bad : UiTheme.Ink, true);
             cashAfter.TooltipText = "Your treasury less the build cost. Keep a month or two of wages and materials in hand.";
             cashAfter.MouseFilter = MouseFilterEnum.Pass;
             f.AddChild(cashAfter);
-            f.AddChild(Folio.Section(3, "Needs"));
+            f.AddChild(Folio.Section(tech != null ? 4 : 3, "Needs"));
             var needs = new List<string> { fits ? $"A {CityView.KindName(plot.Kind)} plot (this one fits)." : $"A {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot: not this one." };
             if (bt.RequiresResource >= 0) needs.Add(resourceOk ? $"Local {g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}: present here." : $"Local {g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}: not found in {g.City(_city).Name}.");
             foreach (var q in r.Inputs)
@@ -614,7 +721,7 @@ public partial class Main : Control
             }
             f.AddChild(Ui.Label(string.Join("\n", needs), 14, null, true));
             string id = bt.Id;
-            f.AddChild(Ui.Row(Ui.Button("Build " + Ui.Money(bt.BuildCostFarthings), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId)); ShowCardTabs(); },
+            f.AddChild(Ui.Row(Ui.Button("Build " + Ui.Money(buildCost), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId, method)); ShowCardTabs(); },
                 affordable ? "Starts work next week" : "Not enough cash and credit", !fits || !resourceOk || !affordable)));
             return f;
         }, refill);
@@ -624,16 +731,18 @@ public partial class Main : Control
 
     private void Refresh() => Refresh(false);
 
+    private bool _batch;
+
     private void Refresh(bool fromTick)
     {
-        if (_game is null) return;
+        if (_game is null || _batch) return;
         var g = _game;
         var p = g.Player;
         _date.Text = $"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
         _house.Text = p.Name.ToUpperInvariant();
         _cash.Text = Ui.Money(p.Cash);
         _cash.AddThemeColorOverride("font_color", p.Cash < 0 ? UiTheme.Bad : UiTheme.Ink);
-        string treasuryTip = $"Cash in hand {Ui.Money(p.Cash)}\nCredit available {Ui.Money(p.CreditLimit)}\nNet worth {Ui.Money(p.NetWorth)} (cash, stock and works)\nLast month {(p.LastMonthProfit >= 0 ? "+" : "")}{Ui.Money(p.LastMonthProfit)}";
+        string treasuryTip = $"Cash in hand {Ui.Money(p.Cash)}\nCredit lines {Ui.Money(p.CreditLimit)}\nNet worth {Ui.Money(p.NetWorth)} (cash, stock and works)\nLast month {(p.LastMonthProfit >= 0 ? "+" : "")}{Ui.Money(p.LastMonthProfit)}";
         _cash.TooltipText = treasuryTip;
         _treasuryBox.TooltipText = treasuryTip;
         if (g.NetWorthHistory.TryGetValue(p.Id, out var nw)) _spark.Values = nw.Skip(Math.Max(0, nw.Count - 24)).ToList();
@@ -657,6 +766,7 @@ public partial class Main : Control
         _map.QueueRedraw();
         _cityView.QueueRedraw();
         if (_ledgerOpen && _overlay != null && (!fromTick || g.MyMonths.Count != _ledgerMonths)) ShowLedger(); // the Ledger follows each month and each command
+        RefreshInfo(fromTick); // Intelligence (Info/), likewise
         if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
         switch (_tabs.CurrentTab)
         {
@@ -762,21 +872,21 @@ public partial class Main : Control
             Folio.AddRow(_cityBody, "market", m.Good, GoodIcon(m.Good), good.Name, "",
                 new List<Folio.Figure>
                 {
-                    new("Price", $"{Ui.Money(m.PriceFarthings)} /{good.Unit}"),
+                    new("Price", Ui.UnitPrice(m.PriceFarthings, good)),
                     new("Vs normal", "×" + rel.ToString("0.00", CultureInfo.InvariantCulture)),
                     new("Yours here", mine > 0 ? Ui.Qty(mine) : "–"),
                 },
                 verdict, chip, () =>
                 {
                     var f = Ui.Column(6);
-                    f.AddChild(CompendiumLink("goods:" + goodId, "About this good in the Compendium"));
+                    f.AddChild(Ui.Row(InfoLink("goods", goodId, "Trends and outlook"), CompendiumLink("goods:" + goodId, "About this good in the Compendium")));
                     var dearest = g.Snap.Cities.Where(x => x.Id != _city && g.Market(x.Id, goodId).HasMarket)
                         .OrderByDescending(x => g.Market(x.Id, goodId).PriceFarthings).FirstOrDefault();
                     f.AddChild(Folio.Numbers(
                         ("On the market", $"{Ui.Qty(mm.Stock)} {good.Unit}", "Stock held by the town's merchants"),
-                        ("Normal price", Ui.Money(good.BasePriceFarthings), null),
+                        ("Normal price", Ui.UnitPrice(good.BasePriceFarthings, good), null),
                         ("Buying " + Ui.Qty(_tradeSize), Ui.Money(qBuy), "Including your own price impact and the merchant's margin"),
-                        ("Dearest elsewhere", dearest is null ? "–" : $"{dearest.Name} {Ui.Money(g.Market(dearest.Id, goodId).PriceFarthings)}", "Before carriage")));
+                        ("Dearest elsewhere", dearest is null ? "–" : $"{dearest.Name} {Ui.UnitPrice(g.Market(dearest.Id, goodId).PriceFarthings, good)}", "Before carriage")));
                     return f;
                 }, RefreshCity, actions);
         }
@@ -795,7 +905,7 @@ public partial class Main : Control
         foreach (var l in links.OrderBy(l => l.LagDays))
         {
             string other = l.CityA == _city ? l.CityB : l.CityA;
-            string mode = l.Mode switch { "road" => "Turnpike road", "canal" or "river_canal" => "River / canal", "rail" => "Railway", "coastal_sea" => "Coastal shipping", "ocean" => "Ocean shipping", _ => l.Mode.Replace("_", " ") };
+            string mode = l.Mode switch { "road" => "Turnpike road", "canal" or "river_canal" => "River / canal", "rail" => "Railway", "coastal_sea" => "Coastal shipping", "coastal_steam" => "Coastal steamers", "ocean" => "Ocean shipping", "ocean_steam" => "Ocean steamers", _ => l.Mode.Replace("_", " ") };
             Folio.AddRow(_cityBody, "townlinks", other, null, $"{g.City(other).Name}", mode + (l.PrivateTrade ? "" : " · closed to private trade"),
                 new List<Folio.Figure>
                 {
@@ -833,6 +943,7 @@ public partial class Main : Control
 
         _cityBody.AddChild(Ui.Rule());
         _cityBody.AddChild(Ui.Label(_cityView.Visible ? "To build, click an empty plot on the town plan." : "To build, open the town: click it on the map.", 14, UiTheme.InkSoft, true));
+        _cityBody.AddChild(InfoLink(c.Abroad ? "overseas" : "towns", _city, "Plots, local trade, banks and carriage"));
     }
 
     private static readonly Dictionary<string, Texture2D?> GoodIcons = new();
@@ -845,11 +956,13 @@ public partial class Main : Control
 
     private string BuildingName(string typeId) => _game!.Data.BuildingTypes[_game.Data.BuildingTypeIndex(typeId)].Name;
 
-    private string RecipeText(IRGuild.Sim.Data.BuildingType bt)
+    private string RecipeText(IRGuild.Sim.Data.BuildingType bt, string? method = null)
     {
         var d = _game!.Data;
         var r = d.Recipes[bt.Recipe];
-        string Part(IRGuild.Sim.Data.GoodQty q) => $"{q.Quantity * bt.BatchesPerMonth:N0} {d.Goods[q.Good].Unit} {d.Goods[q.Good].Name.ToLowerInvariant()}";
+        long batches = bt.BatchesPerMonth;
+        if (method != null && d.Technology?.Methods.FirstOrDefault(m => m.Id == method) is { } me) { r = d.Recipes[me.Recipe]; batches = me.BatchesPerLevel; }
+        string Part(IRGuild.Sim.Data.GoodQty q) => $"{q.Quantity * batches:N0} {d.Goods[q.Good].Unit} {d.Goods[q.Good].Name.ToLowerInvariant()}";
         string ins = r.Inputs.Length == 0 ? "(no inputs)" : string.Join(" + ", r.Inputs.Select(Part));
         return $"{ins} → {string.Join(" + ", r.Outputs.Select(Part))}";
     }
@@ -873,6 +986,23 @@ public partial class Main : Control
         status.TooltipText = "Profit is valued at local prices: output you ship elsewhere may earn more.";
         col.AddChild(status);
         long id = b.Id;
+        if (TechOf(b.Method) is { } tech)
+        {
+            var ml = Ui.Label($"Method: {tech.Name} (since {tech.FromYear})" + (tech.Obsolete ? ", now obsolete" : ""), 13, tech.Obsolete ? UiTheme.Bad : UiTheme.InkSoft, true);
+            ml.TooltipText = "How this works is equipped (ADR-012). Re-equip to a newer method below when it pays.";
+            ml.MouseFilter = MouseFilterEnum.Pass;
+            col.AddChild(ml);
+            foreach (var (m, cost, gain) in g.Sim.RetrofitOptions(b.Id).Take(3))
+            {
+                var mt = TechOf(m);
+                string mid = m;
+                string verb = mt?.Kind == "rebuild" ? "Rebuild with" : "Re-equip with";
+                col.AddChild(Ui.Row(
+                    Ui.Button($"{verb} {mt?.Name ?? m}: {Ui.Money(cost)}", () => Then(new RetrofitBuildingCommand(g.Tick, g.Me, id, mid)),
+                        (mt?.Kind == "rebuild" ? "The works stops while it is rebuilt. " : "") + "Gain at national prices and full working.", p.Cash + p.CreditLimit < cost),
+                    Ui.Label((gain >= 0 ? "+" : "−") + Ui.Money(Math.Abs(gain)) + "/month" + (gain > 0 ? $", pays back in {cost / (double)gain / 12.0:0.#} years" : ""), 13, Ui.ProfitColor(gain))));
+            }
+        }
         var buy = new CheckBox { Text = "Buy inputs here", ButtonPressed = b.AutoBuyInputs, TooltipText = "Buy a month's inputs in this town's market, when it pays" };
         var sell = new CheckBox { Text = "Sell output here", ButtonPressed = b.AutoSellOutputs, TooltipText = "Sell output in this town (stops when the price falls 30%). Untick to ship it with a route." };
         buy.Toggled += on => g.Do(new SetBuildingAutomationCommand(g.Tick, g.Me, id, on, sell.ButtonPressed));
@@ -882,6 +1012,7 @@ public partial class Main : Control
                 "Adds capacity (and wages) equal to the original works", p.Cash + p.CreditLimit < b.UpgradeCost),
             Ui.Button("Sell works", () => Then(new DemolishBuildingCommand(g.Tick, g.Me, id)),
                 $"Recovers {g.Data.Scenario.DemolishRefundShare.ToDecimal():P0} of what you put in")));
+        col.AddChild(InfoLink("works", "w" + id.ToString(CultureInfo.InvariantCulture), "Full accounts: method, costs, inputs and outputs"));
         box.AddChild(col);
         return box;
     }
@@ -916,7 +1047,7 @@ public partial class Main : Control
         Line("Sales", p.Sales); Line("Purchases", p.Purchases, true);
         Line("Wages", p.Wages, true); Line("Running costs", p.ProductionCosts, true);
         Line("Carriage", p.Carriage, true); Line("Building", p.Investment, true);
-        Line("Interest", p.Interest, true);
+        Line("Finance costs", p.Interest, true);
         if (p.Insurance != 0) Line(p.Insurance > 0 ? "Insurance (premiums less claims)" : "Insurance (claims less premiums)", p.Insurance, true);
         Line("Market fees (in the above)", p.MarketFees, true);
         acc.AddChild(Ui.Label("Operating profit", 14));
@@ -938,7 +1069,7 @@ public partial class Main : Control
                 ? $"Credit line {Ui.Money(p.CreditLimit)}, undrawn."
                 : $"Credit line {Ui.Money(p.CreditLimit)}: {Ui.Money(drawn)} drawn, {Ui.Money(Math.Max(0, p.CreditLimit - drawn))} left.",
                 13, drawn > p.CreditLimit ? UiTheme.Bad : UiTheme.InkSoft, true);
-            cl.TooltipText = "Your bankers let you overdraw against half the value of your works and stock, at 5% a year (the legal ceiling under the Usury Laws). Purchases and building can use it. Going beyond the line for six months means bankruptcy.";
+            cl.TooltipText = "Trade credit from your suppliers plus any overdraft you have arranged with a bank. Purchases and building can use it. A panic can cut it overnight. Going beyond the line for six months means bankruptcy. Banks, bills, mortgages and partners: Ledger, Loans.";
             cl.MouseFilter = Control.MouseFilterEnum.Pass;
             _firmBody.AddChild(cl);
         }
@@ -1045,7 +1176,7 @@ public partial class Main : Control
     {
         var g = _game!;
         Ui.Clear(_marketsBody);
-        var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 260), Title = g.Good(_chartGood).Name + " price, per " + g.Good(_chartGood).Unit, Format = Ui.Money };
+        var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 260), Title = g.Good(_chartGood).Name + " price, per " + Ui.PerUnit(g.Good(_chartGood)), Format = v => Ui.Money(v * Ui.Lot(g.Good(_chartGood))) };
         int ci = 0;
         foreach (var c in g.Snap.Cities)
         {
@@ -1080,10 +1211,11 @@ public partial class Main : Control
                     foreach (var (c, p) in quotes)
                     {
                         grid.AddChild(Ui.Label(c.Name + (c.Abroad ? $" ({c.Region})" : ""), 14));
-                        grid.AddChild(Ui.Label($"{Ui.Money(p)} /{gd.Unit}", 14));
+                        grid.AddChild(Ui.Label(Ui.UnitPrice(p, gd), 14));
                         grid.AddChild(Ui.RelPrice(p, gd.BasePriceFarthings));
                     }
                     var f = Ui.Column(6);
+                    f.AddChild(InfoLink("goods", gid, "Trends and outlook"));
                     f.AddChild(grid);
                     f.AddChild(Ui.Label("Carriage and, overseas, the risk of loss eat into any gap: check a route's net before you commit.", 12, UiTheme.InkSoft, true));
                     return f;
@@ -1118,6 +1250,7 @@ public partial class Main : Control
                 f.Bankrupt ? Folio.Verdict.LossMaking : Folio.Verdict.Neutral, f.Bankrupt ? "BANKRUPT" : null, () =>
                 {
                     var c = Ui.Column(4);
+                    c.AddChild(InfoLink("houses", ff.Id, "Full dossier"));
                     c.AddChild(Ui.Label($"Cash {Ui.Money(ff.Cash)}.", 14));
                     foreach (var town in works.GroupBy(b => b.City).OrderBy(x => x.Key))
                         c.AddChild(Ui.Label($"{g.City(town.Key).Name}: " + string.Join(", ", town.GroupBy(b => b.Type).Select(t =>

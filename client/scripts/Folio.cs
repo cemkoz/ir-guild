@@ -72,8 +72,12 @@ public static class Folio
         head.AddChild(Ui.Label(open ? "▾" : "▸", 18, UiTheme.InkSoft));
         col.AddChild(head);
 
-        var figs = new HBoxContainer();
+        // Headed lists keep one line so the figures stay under their column labels; other rows wrap their
+        // actions onto a second line rather than widen the card (no sideways scrolling).
+        Container figs = Headed.Contains(list) ? new HBoxContainer() : new HFlowContainer();
         figs.AddThemeConstantOverride("separation", 20);
+        figs.AddThemeConstantOverride("h_separation", 20);
+        figs.AddThemeConstantOverride("v_separation", 4);
         if (icon != null) figs.AddChild(Ui.Spacer(44));
         if (Headed.Contains(list))
         {

@@ -23,6 +23,7 @@ public static class StateHasher
         W(s.GoodCount);
         foreach (var p in s.Population) W(p);
         foreach (var x in s.Stock) W(x);
+        foreach (var x in s.Produced) W(x);
         foreach (var x in s.PriceFarthings) W(x);
         foreach (var x in s.SupplyShock) W(x.Raw);
         foreach (var x in s.SupplyTrend) W(x.Raw);
@@ -52,7 +53,7 @@ public static class StateHasher
         W(s.Buildings.Count);
         foreach (var b in s.Buildings)
         {
-            W(b.Id); W(b.Firm); W(b.City); W(b.Type); W(b.Plot); W(b.Level); W(b.BuiltTick);
+            W(b.Id); W(b.Firm); W(b.City); W(b.Type); W(b.Plot); W(b.Level); W(b.Method); W(b.BuiltTick);
             W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0);
             W(b.BatchesLastMonth); W(b.BatchesThisMonth); W(b.ProfitThisMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
         }
@@ -66,12 +67,16 @@ public static class StateHasher
         foreach (var e in s.Events) { W(e.Tick); W(e.Firm); U(Fnv1a.Hash64(e.Message)); }
         W(s.NextEntityId);
         U(s.AiRng.State);
+        W(s.AiDifficulty);
         W(s.PriceClampHits);
         W(s.UnmetDemandUnits);
         U(s.ShockRng.State);
         U(s.ShockRng.Increment);
         s.Politics.Write(W, U);
         s.Dynasty.Hash(W, U);
+        s.Technology.Hash(W);
+        s.Credit.Hash(W, U);
+        s.Wages.Hash(W);
 
         return Convert.ToHexString(SHA256.HashData(ms.ToArray())).ToLowerInvariant();
     }

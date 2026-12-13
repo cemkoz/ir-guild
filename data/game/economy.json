@@ -37,9 +37,9 @@
       "congestionPremium": 1.0
     },
     "coastal_sea": {
-      "bulkFarthingsPerTonMile": 3,
-      "merchandiseFarthingsPerTonMile": 6,
-      "terminalFarthingsPerTonne": 480,
+      "bulkFarthingsPerTonMile": 1,
+      "merchandiseFarthingsPerTonMile": 4,
+      "terminalFarthingsPerTonne": 120,
       "congestionPremium": 1.0
     },
     "rail": {

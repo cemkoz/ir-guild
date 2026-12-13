@@ -2,7 +2,7 @@ using IRGuild.Sim.Commands;
 
 namespace IRGuild.Playtest.Core;
 
-public enum PlanKind { Hold, Build, Upgrade, Chain, Route, Close, Exploit }
+public enum PlanKind { Hold, Build, Upgrade, Chain, Route, Close, Exploit, Retrofit }
 
 /// <summary>
 /// A candidate macro-action: a bundle of contract commands plus the features a policy scores it by.

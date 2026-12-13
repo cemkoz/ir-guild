@@ -89,6 +89,7 @@ public partial class Main
         col.AddChild(MenuItem("Overview of the game", () => ShowProspectus(0, false), "Six short pages on how the game works"));
         col.AddChild(MenuItem("Compendium", () => Compendium.Open(this), "The reference book: arts and methods, goods, towns, glossary (F1)"));
         col.AddChild(MenuItem("Load game", ShowLoadScreen, saves.Count == 0 ? "No saved games yet" : $"{saves.Count} saved game(s)", saves.Count == 0));
+        col.AddChild(MenuItem("Settings", () => ShowSettings(false), "Interface size, full screen, autosave"));
         col.AddChild(MenuItem("Quit", () => GetTree().Quit(), "Close the game"));
         col.AddChild(Ui.Spacer(0, 8));
         col.AddChild(Ui.Label("Prototype. Numbers are placeholders, not yet calibrated to history.", 11, UiTheme.InkSoft, true));
@@ -165,7 +166,8 @@ public partial class Main
         }
         cards.AddChild(Card("Read the overview", "Recommended for a first game: six short pages on making, moving, prices and time. Then the game starts, paused.", "Read the overview  ›", () => ShowProspectus(0, true)));
         cards.AddChild(Card("Straight in", "Start paused on 1 January 1770. The 'How to play' tab is always there.", "Begin  ›", BeginNewGame));
-        cards.AddChild(Card("Guided first year", "Letters from a senior clerk, one task at a time.", "In preparation", () => { }, true));
+        cards.AddChild(Card("Guided first year", "Letters from a senior clerk, one task at a time: open your town, build a works, ship goods, read the books. Dismiss them whenever you like.", "Begin guided  ›", () => { _tutorialPending = true; BeginNewGame(); }));
+        col.AddChild(AiHousesPicker(ShowNewGameBegin));
         col.AddChild(cards);
         col.AddChild(Ui.Row(Ui.Button("‹ Back", ShowNewGameHouse)));
         ShowMenuPage(col, 980);
@@ -175,7 +177,66 @@ public partial class Main
     {
         _inMenu = false;
         CloseOverlay();
-        StartGame(_startChoice, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000);
+        StartGame(new GameSession(_startChoice, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, AiHousesChoice, AiDifficultyChoice));
+    }
+
+    /// <summary>Rival AI houses for the next game (single player or the host's lobby); -1 until chosen = the scenario default.</summary>
+    private int _aiHouses = -1;
+
+    private int AiHousesChoice
+    {
+        get
+        {
+            var scen = IRGuild.Sim.Data.GameData.LoadEmbedded().Scenario;
+            return _aiHouses < 0 ? scen.DefaultAiHouses : Math.Clamp(_aiHouses, 0, scen.AiFirms.Length);
+        }
+    }
+
+    /// <summary>Rival skill for the next game; null until chosen = the scenario default.</summary>
+    private string? _aiDifficulty;
+
+    private string AiDifficultyChoice
+    {
+        get
+        {
+            var scen = IRGuild.Sim.Data.GameData.LoadEmbedded().Scenario;
+            return _aiDifficulty is { } d && scen.AiDifficultyIndex(d) >= 0 ? d : scen.DefaultAiDifficulty;
+        }
+    }
+
+    /// <summary>"Rival houses  − 4 +" and the names of the houses that will be seated (the first N of the scenario's list).</summary>
+    private Control AiHousesPicker(Action redraw, bool editable = true)
+    {
+        var scen = IRGuild.Sim.Data.GameData.LoadEmbedded().Scenario;
+        int n = AiHousesChoice, max = scen.AiFirms.Length;
+        var col = Ui.Column(4);
+        var row = Ui.Row(Ui.Label("Rival houses", 17));
+        row.AddThemeConstantOverride("separation", 12);
+        if (editable)
+        {
+            row.AddChild(Ui.Button("−", () => { _aiHouses = Math.Max(0, n - 1); redraw(); }, "Fewer AI rivals", n <= 0));
+            row.AddChild(Ui.Label(n.ToString(System.Globalization.CultureInfo.InvariantCulture), 20));
+            row.AddChild(Ui.Button("+", () => { _aiHouses = Math.Min(max, n + 1); redraw(); }, "More AI rivals", n >= max));
+        }
+        else row.AddChild(Ui.Label(n.ToString(System.Globalization.CultureInfo.InvariantCulture), 20));
+        col.AddChild(row);
+        string names = n == 0 ? "None: the towns' own trade and industry only."
+            : string.Join(" · ", scen.AiFirms.Take(n).Select(a => a.Name));
+        col.AddChild(Ui.Label(names, 13, UiTheme.InkSoft, true));
+        // Rival skill: how often they review, how well they choose, how boldly they trade. Never cheaper costs or more information.
+        var skill = Ui.Row(Ui.Label("Rival skill", 17));
+        skill.AddThemeConstantOverride("separation", 12);
+        string cur = AiDifficultyChoice;
+        foreach (var d in scen.AiDifficulties)
+        {
+            string id = d.Id;
+            if (editable) skill.AddChild(Ui.Button(d.Name, () => { _aiDifficulty = id; redraw(); }, d.Description, id == cur));
+            else if (id == cur) skill.AddChild(Ui.Label(d.Name, 17));
+        }
+        col.AddChild(skill);
+        var curDesc = scen.AiDifficulties[Math.Max(0, scen.AiDifficultyIndex(cur))].Description;
+        if (curDesc.Length > 0) col.AddChild(Ui.Label(curDesc, 13, UiTheme.InkSoft, true));
+        return col;
     }
 
     private static readonly (string art, string title, string text)[] Prospectus =
@@ -221,6 +282,7 @@ public partial class Main
         col.AddChild(MenuItem("Compendium", () => { CloseOverlay(); Compendium.Open(this); }, "The reference book (F1)"));
         bool canSave = _game is { Net: null };
         col.AddChild(MenuItem("Save game", SaveNow, canSave ? "Save to a new file; the game also saves itself each January" : "Multiplayer games can't be saved yet", !canSave));
+        col.AddChild(MenuItem("Settings", () => ShowSettings(true), "Interface size, full screen, autosave"));
         if (_saveNotice != null) col.AddChild(Ui.Label(_saveNotice, 13, UiTheme.Good, true));
         _saveNotice = null;
         col.AddChild(MenuItem("Main menu", () => { CloseOverlay(); foreach (var c in GetChildren().Skip(1)) c.QueueFree(); _game = null; ShowStartScreen(); }, "Leave this game (unsaved progress since January's autosave is lost)"));
@@ -260,7 +322,7 @@ public partial class Main
     /// <summary>Called from Refresh: one autosave each January in single-player.</summary>
     private void MaybeAutosave(GameSession g)
     {
-        if (g.Net != null || g.GameOver || g.Snap.Month != 0 || g.Snap.Tick == 0 || g.Snap.Year <= _autosaveYear) return;
+        if (!_autosaveOn || g.Net != null || g.GameOver || g.Snap.Month != 0 || g.Snap.Tick == 0 || g.Snap.Year <= _autosaveYear) return;
         _autosaveYear = g.Snap.Year;
         try { SaveGame.Save(g, SaveGame.AutosaveName); }
         catch (Exception e) when (e is System.IO.IOException or UnauthorizedAccessException) { GD.PushWarning("Autosave failed: " + e.Message); }
@@ -297,7 +359,7 @@ public partial class Main
     {
         var f = SaveGame.Read(name);
         if (f == null) { ShowLoadScreen(); return; }
-        var session = new GameSession(f.Start, f.Seed);
+        var session = new GameSession(f.Start, f.Seed, f.AiHouses, f.AiDifficulty);
         bool same = session.Replay(f.Commands, f.Tick, f.Hash);
         StartGame(session);
         _councilYear = session.Snap.Year;

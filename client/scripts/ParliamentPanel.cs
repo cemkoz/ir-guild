@@ -94,8 +94,8 @@ public partial class ParliamentPanel : VBoxContainer
         box.AddThemeStyleboxOverride("panel", UiTheme.Box(Palette.PaperLight, UiTheme.Rule, 1, 2, 14, 10));
         var col = Ui.Column(6);
         box.AddChild(col);
-        var figs = new HBoxContainer();
-        figs.AddThemeConstantOverride("separation", 32);
+        var figs = new HFlowContainer(); // wraps in the narrow card instead of widening it
+        figs.AddThemeConstantOverride("h_separation", 32);
         string temper = pol.ThreatPermille switch { < 150 => "Quiet", < 350 => "Restless", < 600 => "Agitated", _ => "Revolutionary" };
         var tc = pol.ThreatPermille < 350 ? UiTheme.InkSoft : pol.ThreatPermille < 600 ? Palette.Gamboge : Palette.Vermilion;
         figs.AddChild(Fig("Temper of the country", $"{temper}  {Pct(pol.ThreatPermille)}", tc,

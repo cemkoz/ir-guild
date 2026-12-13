@@ -32,6 +32,12 @@ public sealed class GameData
     }
     /// <summary>Families, marriage and status (data/game/dynasty.json). Null = the dynasty layer is off.</summary>
     public Dynasty.DynastyData? Dynasty { get; internal set; }
+    /// <summary>Production methods and diffusion (data/game/technologies.json, ADR-012). Without the file: one base method per type.</summary>
+    public Tech.TechnologyData Technology { get; internal set; } = null!;
+    /// <summary>Banks, loan contracts and panics (data/game/lenders.json, ADR-014). Null = the ADR-006 credit line.</summary>
+    public Systems.CreditData? Credit { get; internal set; }
+    /// <summary>Town wage levels by year and the adaptive phase (data/game/wages.json, ADR-017). Null = base wages throughout.</summary>
+    public Systems.WagesData? Wages { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
 
     public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
@@ -66,8 +72,14 @@ public sealed class GameData
             File.Exists(Path.Combine(dir, "buildings.json")) ? Read<List<BuildingTypeFile>>("buildings.json") : null,
             File.Exists(Path.Combine(dir, "scenario.json")) ? Read<ScenarioFile>("scenario.json") : null)
             .WithPolitics(File.Exists(politicsPath) ? IRGuild.Sim.Politics.PoliticsData.Parse(File.ReadAllText(politicsPath)) : null);
+        string tech = Path.Combine(dir, "technologies.json");
+        if (File.Exists(tech)) gd.Technology = IRGuild.Sim.Tech.TechnologyData.Parse(File.ReadAllText(tech), gd);
         string dyn = Path.Combine(dir, "dynasty.json");
         if (File.Exists(dyn)) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(File.ReadAllText(dyn), gd);
+        string lenders = Path.Combine(dir, "lenders.json");
+        if (File.Exists(lenders)) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(File.ReadAllText(lenders), gd);
+        string wages = Path.Combine(dir, "wages.json");
+        if (File.Exists(wages)) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(File.ReadAllText(wages), gd);
         return gd;
     }
 
@@ -86,10 +98,24 @@ public sealed class GameData
             Read<List<RecipeFile>>("recipes.json"), Read<List<LinkFile>>("links.json"), Read<EconomyFile>("economy.json"),
             Read<List<BuildingTypeFile>>("buildings.json"), Read<ScenarioFile>("scenario.json"))
             .WithPolitics(asm.GetManifestResourceStream("IRGuild.Data.politics.json") is { } ps ? IRGuild.Sim.Politics.PoliticsData.Parse(ps) : null);
+        using (var tech = asm.GetManifestResourceStream("IRGuild.Data.technologies.json"))
+            if (tech != null) gd.Technology = IRGuild.Sim.Tech.TechnologyData.Parse(new StreamReader(tech).ReadToEnd(), gd);
         using (var dyn = asm.GetManifestResourceStream("IRGuild.Data.dynasty.json"))
             if (dyn != null) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(new StreamReader(dyn).ReadToEnd(), gd);
+        using (var lenders = asm.GetManifestResourceStream("IRGuild.Data.lenders.json"))
+            if (lenders != null) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(new StreamReader(lenders).ReadToEnd(), gd);
+        using (var wages = asm.GetManifestResourceStream("IRGuild.Data.wages.json"))
+            if (wages != null) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(new StreamReader(wages).ReadToEnd(), gd);
         return gd;
     }
+
+    /// <summary>Placeholder overhang loss by category (ADR-016): food and finished goods 2%/month, intermediates 1%, raw materials 0.5%.</summary>
+    private static decimal DefaultOverhangLoss(string? category) => category switch
+    {
+        "food" or "consumer" => 0.02m,
+        "intermediate" => 0.01m,
+        _ => 0.005m,
+    };
 
     public static GameData Build(
         IEnumerable<GoodFile> goodFiles, IEnumerable<CityFile> cityFiles, IEnumerable<RecipeFile> recipeFiles,
@@ -112,9 +138,13 @@ public sealed class GameData
             if (g.WeightKgPerUnit <= 0) throw new GameDataException($"Good '{g.Id}': weightKgPerUnit must be > 0.");
             if (g.FreightClass is not null and not "bulk" and not "merchandise")
                 throw new GameDataException($"Good '{g.Id}': freightClass must be bulk or merchandise.");
-            return new Good(i, g.Id, g.Name, g.Unit, Fixed.FromDecimal(g.WeightKgPerUnit / 1000m), g.BasePriceFarthings, g.HouseholdDemandPer1000PerMonth,
+            return new Good(i, g.Id, g.Name, g.Unit, Fixed.FromDecimal(g.WeightKgPerUnit / 1000m), g.BasePriceFarthings, Fixed.FromDecimal(g.HouseholdDemandPer1000PerMonth),
                 Fixed.FromDecimal(g.DemandElasticity))
-            { Bulk = g.FreightClass is null ? g.Category is "raw_material" or "food" : g.FreightClass == "bulk", Category = g.Category ?? "" };
+            {
+                Bulk = g.FreightClass is null ? g.Category is "raw_material" or "food" : g.FreightClass == "bulk", Category = g.Category ?? "",
+                OverhangLossPerMonth = Fixed.FromDecimal(g.OverhangLossPerMonth ?? DefaultOverhangLoss(g.Category)),
+                FromYear = g.FromYear, Tradable = g.Tradable,
+            };
         }).ToList();
 
         var trends = goodsSorted.SelectMany((g, gi) => (g.Trends ?? Array.Empty<TrendFile>()).Select(t => (t, gi)))
@@ -179,8 +209,8 @@ public sealed class GameData
                 foreach (var q in recipes[ind.Recipe].Inputs.Concat(recipes[ind.Recipe].Outputs))
                     if (!hasMarket[q.Good]) throw new GameDataException($"City '{c.Id}': recipe '{recipes[ind.Recipe].Id}' uses '{goods[q.Good].Id}' with no market.");
             for (int g = 0; g < goods.Count; g++)
-                if (goods[g].HouseholdDemandPer1000PerMonth > 0 && !hasMarket[g])
-                    throw new GameDataException($"City '{c.Id}': consumer good '{goods[g].Id}' needs a market.");
+                if (goods[g].HouseholdDemandPer1000PerMonth > Fixed.Zero && !hasMarket[g] && !c.Abroad)
+                    throw new GameDataException($"City '{c.Id}': consumer good '{goods[g].Id}' needs a market (abroad ports may leave it out, ADR-019).");
             var resources = new bool[goods.Count];
             foreach (var e in endow) resources[e.Good] = true;
             // Plots: ids "<kind>-<n>", ordered by kind (ordinal) then n, so the order never depends on JSON key order.
@@ -220,9 +250,12 @@ public sealed class GameData
                     if (!modes.TryGetValue(e.Mode, out var m)) throw new GameDataException($"Link {l.From}->{l.To}: unknown transport mode '{e.Mode}'.");
                     if (e.LagDays < 1 || e.Miles <= 0 || e.CapacityTonnesPerMonth <= 0)
                         throw new GameDataException($"Link {l.From}->{l.To} ({e.FromYear}): bad miles, lag or capacity.");
+                    if (e.FreightMultiplier <= 0) throw new GameDataException($"Link {l.From}->{l.To} ({e.FromYear}): freightMultiplier must be > 0.");
+                    // An era's freightMultiplier scales the mode's rates, e.g. war-time freight and insurance (1814 colliers).
+                    var fm = Fixed.FromDecimal(e.FreightMultiplier);
                     return new LinkEra(e.FromYear, e.Mode, e.Miles, e.LagDays, e.CapacityTonnesPerMonth,
-                        e.Miles * m.BulkFarthingsPerTonMile + m.TerminalFarthingsPerTonne,
-                        e.Miles * m.MerchandiseFarthingsPerTonMile + m.TerminalFarthingsPerTonne,
+                        fm.MulRound(e.Miles * m.BulkFarthingsPerTonMile + m.TerminalFarthingsPerTonne),
+                        fm.MulRound(e.Miles * m.MerchandiseFarthingsPerTonMile + m.TerminalFarthingsPerTonne),
                         Fixed.FromDecimal(m.CongestionPremium), e.Notes)
                     { PrivateTrade = e.PrivateTrade, LossRate = Fixed.FromDecimal(e.LossRate) };
                 }).ToArray();
@@ -281,6 +314,35 @@ public sealed class GameData
             return i;
         }
 
+        AiFirmSpec AiSpec(AiFirmFile a)
+        {
+            var focus = (a.Focus ?? Array.Empty<string>()).Select(B).OrderBy(x => x).ToArray();
+            bool[]? goodsDealt = null;
+            if (a.TradeGoods is { } tg)
+            {
+                goodsDealt = new bool[goods.Count];
+                if (tg == "focus")
+                    foreach (int t in focus)
+                    {
+                        var r = recipes[buildingTypes[t].Recipe];
+                        foreach (var x in r.Inputs) goodsDealt[x.Good] = true;
+                        foreach (var x in r.Outputs) goodsDealt[x.Good] = true;
+                    }
+                else if (tg != "any") throw new GameDataException($"AI house '{a.Id}': tradeGoods must be \"any\" or \"focus\".");
+                else goodsDealt = null;
+            }
+            if (a.MaxOverseas > a.MaxRoutes) throw new GameDataException($"AI house '{a.Id}': maxOverseas exceeds maxRoutes.");
+            foreach (var t in a.Towns ?? Array.Empty<string>()) C(t); // unknown town ids fail loudly
+            return new AiFirmSpec(a.Id, a.Name, a.Cash, C(a.HomeCity))
+            {
+                Description = a.Description ?? "", Trader = a.Trader, Focus = focus,
+                MaxRoutes = a.MaxRoutes ?? (a.Trader ? 8 : 0), MaxOverseas = a.MaxOverseas, Insure = a.Insure,
+                MinAnnualReturn = a.MinAnnualReturn is { } m ? Fixed.FromDecimal(m) : null,
+                TradeGoods = goodsDealt,
+                Towns = a.Towns is { Count: > 0 } ts ? Enumerable.Range(0, cities.Count).Select(i => ts.Contains(cities[i].Id)).ToArray() : null,
+            };
+        }
+
         var scenario = Scenario.Empty;
         if (scenarioFile != null)
         {
@@ -289,17 +351,36 @@ public sealed class GameData
             scenario = new Scenario(
                 scenarioFile.StartOptions.Select(o => new StartOption(o.Id, o.Name, o.Description, o.Cash, C(o.HomeCity),
                     o.Buildings.Select(b => (C(b.City), B(b.Type))).ToArray())).ToArray(),
-                scenarioFile.AiFirms.Select(a => new AiFirmSpec(a.Id, a.Name, a.Cash, C(a.HomeCity))).ToArray(),
+                scenarioFile.AiFirms.Select(a => AiSpec(a)).ToArray(),
                 scenarioFile.BankruptcyMonths, scenarioFile.AiReviewEveryMonths,
                 Fixed.FromDecimal(scenarioFile.AiMinAnnualReturn), Fixed.FromDecimal(scenarioFile.DemolishRefundShare))
-            { AiPlotReserveShare = Fixed.FromDecimal(scenarioFile.AiPlotReserveShare) };
+            {
+                AiPlotReserveShare = Fixed.FromDecimal(scenarioFile.AiPlotReserveShare),
+                DefaultAiHouses = scenarioFile.DefaultAiHouses ?? scenarioFile.AiFirms.Count,
+                AiDifficulties = scenarioFile.AiDifficulties is { Count: > 0 } ds
+                    ? ds.Select(d => new AiDifficulty(d.Id, d.Name, d.Description ?? "", d.ReviewEveryMonths, d.TradeReviewEveryMonths,
+                        Fixed.FromDecimal(d.HurdleAdd), d.ChoiceSpread, d.LotStockDivisor, Fixed.FromDecimal(d.RouteShare),
+                        Fixed.FromDecimal(d.StartCashShare)) { CreditUse = Fixed.FromDecimal(d.CreditUse) }).ToArray()
+                    : new[] { AiDifficulty.Standard(scenarioFile.AiReviewEveryMonths) },
+                DefaultAiDifficulty = scenarioFile.DefaultAiDifficulty ?? "normal",
+            };
+            RequireUnique(scenario.AiDifficulties.Select(d => d.Id), "AI difficulty");
+            foreach (var d in scenario.AiDifficulties)
+                if (d.ReviewEveryMonths < 1 || d.TradeReviewEveryMonths < 1 || d.ChoiceSpread < 1 || d.LotStockDivisor < 1)
+                    throw new GameDataException($"scenario.json: AI difficulty '{d.Id}' needs review periods, choice spread and lot divisor ≥ 1.");
+            if (scenario.AiDifficultyIndex(scenario.DefaultAiDifficulty) < 0)
+                throw new GameDataException($"scenario.json: defaultAiDifficulty '{scenario.DefaultAiDifficulty}' is not a difficulty.");
+            if (scenario.DefaultAiHouses < 0 || scenario.DefaultAiHouses > scenario.AiFirms.Length)
+                throw new GameDataException($"scenario.json: defaultAiHouses must be 0..{scenario.AiFirms.Length}.");
         }
 
-        return new GameData
+        var gd = new GameData
         {
             Goods = goods, Cities = cities, Recipes = recipes, Links = links, Economy = eco,
             BuildingTypes = buildingTypes, Scenario = scenario, Trends = trendList,
         };
+        gd.Technology = IRGuild.Sim.Tech.TechnologyData.Implicit(gd);
+        return gd;
     }
 
     private static long Positive(long q, string ctx) =>
@@ -314,12 +395,21 @@ public sealed class GameData
 }
 
 public sealed record Good(int Index, string Id, string Name, string Unit, Fixed WeightTonnes, long BasePriceFarthings,
-    long HouseholdDemandPer1000PerMonth, Fixed DemandElasticity)
+    Fixed HouseholdDemandPer1000PerMonth, Fixed DemandElasticity)
 {
     /// <summary>Bulk goods (coal, grain, raw materials) travel at the cheaper bulk freight rate (ADR-007).</summary>
     public bool Bulk { get; init; }
+    /// <summary>First year the good exists (ADR-019): before it its markets are closed, nobody makes, eats or carries it. 0 = always.</summary>
+    public int FromYear { get; init; }
+    /// <summary>False for goods that cannot be carried between towns (electricity): no carriers, no routes (ADR-019).</summary>
+    public bool Tradable { get; init; } = true;
     /// <summary>food, raw_material, intermediate or consumer (goods.json); clients group by it.</summary>
     public string Category { get; init; } = "";
+    /// <summary>
+    /// Share of a market's stock above its target that is lost each month (spoilage, storage, goods carried off to
+    /// markets the model does not represent). Bounds overhangs at roughly surplus ÷ rate. ADR-016.
+    /// </summary>
+    public Fixed OverhangLossPerMonth { get; init; }
 }
 public readonly record struct GoodQty(int Good, long Quantity);
 /// <summary>
@@ -355,15 +445,66 @@ public sealed record BuildingType(int Index, string Id, string Name, int Recipe,
     public bool FitsPlot(string kind) => PlotKinds.Length == 0 || Array.IndexOf(PlotKinds, kind) >= 0;
 }
 /// <summary>Cheapest path between two towns for one freight class, at uncongested rates (ADR-007).</summary>
-public sealed record PathInfo(bool Reachable, long CostFarthingsPerTonne, int LagDays, int[] Cities, int[] Links);
+public sealed record PathInfo(bool Reachable, long CostFarthingsPerTonne, int LagDays, int[] Cities, int[] Links)
+{
+    public static readonly PathInfo Unreachable = new(false, 0, 0, Array.Empty<int>(), Array.Empty<int>());
+}
 public sealed record StartOption(string Id, string Name, string Description, long Cash, int HomeCity, (int City, int Type)[] Buildings);
-public sealed record AiFirmSpec(string Id, string Name, long Cash, int HomeCity);
+public sealed record AiFirmSpec(string Id, string Name, long Cash, int HomeCity)
+{
+    public string Description { get; init; } = "";
+    /// <summary>Building types this house specialises in (sorted). Empty: generalist.</summary>
+    public int[] Focus { get; init; } = Array.Empty<int>();
+    /// <summary>A trading house: runs buy-and-sell routes instead of building works.</summary>
+    public bool Trader { get; init; }
+    /// <summary>Most buy-and-sell ventures the house runs at once (0: none, beyond shipping its own output).</summary>
+    public int MaxRoutes { get; init; }
+    /// <summary>Of those, most that touch an overseas port (ADR-008).</summary>
+    public int MaxOverseas { get; init; }
+    /// <summary>Insures its overseas cargoes with the underwriters.</summary>
+    public bool Insure { get; init; }
+    /// <summary>Hurdle rate on new works and ventures; null = <see cref="Scenario.AiMinAnnualReturn"/>.</summary>
+    public Fixed? MinAnnualReturn { get; init; }
+    /// <summary>Goods the house deals in, by good index; null = any good.</summary>
+    public bool[]? TradeGoods { get; init; }
+    /// <summary>Towns where the house may build, by city index; null = anywhere. A family firm works where it lives.</summary>
+    public bool[]? Towns { get; init; }
+    public bool BuildsIn(int city) => Towns is null || Towns[city];
+    public bool DealsIn(int good) => TradeGoods is null || TradeGoods[good];
+
+    /// <summary>A house with no scenario entry: builds anything, no ventures.</summary>
+    public static readonly AiFirmSpec Generalist = new("", "", 0, 0);
+}
+/// <summary>
+/// How capable the rival houses are (ADR-015): how often they review, how far down their list of good projects they
+/// may pick, their hurdle, how many ventures they run and how large, and their opening capital. Skill and caution only:
+/// no difficulty changes what anything costs or what the houses can see.
+/// </summary>
+public sealed record AiDifficulty(string Id, string Name, string Description, int ReviewEveryMonths, int TradeReviewEveryMonths,
+    Fixed HurdleAdd, int ChoiceSpread, int LotStockDivisor, Fixed RouteShare, Fixed StartCashShare)
+{
+    /// <summary>Share of the bankers' line the house will spend on new works (0 = cash only).</summary>
+    public Fixed CreditUse { get; init; } = Fixed.Zero;
+    /// <summary>The Phase 1 behaviour, for data without difficulties.</summary>
+    public static AiDifficulty Standard(int reviewEvery) =>
+        new("normal", "Normal", "", reviewEvery, 1, Fixed.Zero, 3, 40, Fixed.One, Fixed.One);
+}
 public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, int BankruptcyMonths,
     int AiReviewEveryMonths, Fixed AiMinAnnualReturn, Fixed DemolishRefundShare)
 {
     public const string PlayerFirmId = "player";
     /// <summary>AI firms won't take a plot if that would leave less than this share of a town's suitable plots free (room for the player).</summary>
     public Fixed AiPlotReserveShare { get; init; } = Fixed.Zero;
+    /// <summary>Rival houses in a new game unless the setup says otherwise (the first N of <see cref="AiFirms"/>).</summary>
+    public int DefaultAiHouses { get; init; }
+    /// <summary>Rival skill levels, easiest first (ADR-015).</summary>
+    public AiDifficulty[] AiDifficulties { get; init; } = { AiDifficulty.Standard(3) };
+    public string DefaultAiDifficulty { get; init; } = "normal";
+    public int AiDifficultyIndex(string id)
+    {
+        for (int i = 0; i < AiDifficulties.Length; i++) if (AiDifficulties[i].Id == id) return i;
+        return -1;
+    }
     public static readonly Scenario Empty = new(Array.Empty<StartOption>(), Array.Empty<AiFirmSpec>(), 6, 3, Fixed.Zero, Fixed.Zero);
 }
 public sealed record Link(int Index, int CityA, int CityB, LinkEra[] Eras);
@@ -404,6 +545,8 @@ public sealed class GameDataException(string message) : Exception(message);
 
 internal static class Math2
 {
+    /// <summary>a + b for non-negative quantities, saturating at long.MaxValue instead of overflowing.</summary>
+    public static long SatAdd(long a, long b) => b > 0 && a > long.MaxValue - b ? long.MaxValue : a + b;
     public static int MinInt(int a, int b) => a < b ? a : b;
     public static int MaxInt(int a, int b) => a > b ? a : b;
     public static long MinLong(long a, long b) => a < b ? a : b;
