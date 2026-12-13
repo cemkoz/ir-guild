@@ -20,20 +20,16 @@ command as a string, is stored in the issue, and is hashed (FNV-1a), so every pe
 characters for the body and 80 for the headline, with control characters stripped; that is all the processing it gets. If the copy is empty, a
 template fills in.
 
-## Mastheads (decision: lightly fictionalised)
-"Realistic names" read as period-plausible names that echo the real papers without being them. The reasons:
-- The player writes free text, including slander, that is printed under the masthead, and the Guardian and The Times are living
-  titles.
-- Counterfactual runs will have these papers printing things the real ones never did.
+## Mastheads (Cem, 2026-12-13: real names)
+Cem chose the real titles over lightly fictionalised ones, knowing that player-written copy, slander included, is printed under them.
 
-| Id | Masthead | Town | Founded | Lean | Echoes |
-|---|---|---|---|---|---|
-| `manchester_sentinel` | *The Manchester Sentinel* | Manchester | 1821 | −0.6 (Whig/Liberal, free trade) | Manchester Guardian (J. E. Taylor, 1821) |
-| `manchester_courant` | *The Manchester Courant* | Manchester | 1825 | +0.6 (Tory) | Manchester Courier (1825) |
-| `morning_intelligencer` | *The Morning Intelligencer* | London | 1785 | +0.1 (establishment, drifts with the Ministry) | The Times (Daily Universal Register, 1785) |
+| Id | Masthead | Town | Founded | Lean |
+|---|---|---|---|---|
+| `manchester_guardian` | *The Manchester Guardian* | Manchester | 1821 (J. E. Taylor) | −0.6 (Whig/Liberal, free trade) |
+| `manchester_courier` | *The Manchester Courier* | Manchester | 1825 | +0.6 (Tory) |
+| `the_times` | *The Times* | London | 1785 as *The Daily Universal Register*, renamed 1788 | +0.1 (establishment, drifts with the Ministry) |
 
-Using the real names is a one-line data change (`name` in `newspapers.json`) if Cem prefers. Two Manchester papers of opposite
-lean give a real choice of venue; the London paper reaches the whole country.
+Two Manchester papers of opposite lean give a real choice of venue. The Times reaches the whole country.
 
 ## Model
 Notation: paper j, year t, town c, firm (house) f. Money is in farthings (£1 = 960).
@@ -79,7 +75,7 @@ items whose town is in the paper's reach, by a fixed priority, up to 8 per secti
 - politics: an Act passed or lapsed, a division, an election, a riot, unrest;
 - family: a birth, a marriage, a death, a title or peerage.
 
-Text comes from templates in `newspapers.json` with a **lean variant**, so the Sentinel and the Courant spin the same division
+Text comes from templates in `newspapers.json` with a **lean variant**, so the Guardian and the Courier spin the same division
 differently. There is no RNG in the choice of items or the text.
 
 **2. Adverts** `place_advert {firm, paper, good, intensity}`. They build an advert stock `A_fg` (decaying 25% a quarter). The house
@@ -162,8 +158,8 @@ whether or not it acts:
 
 ## Calibration (playtest targets)
 - **Circulation, hands-off median:**
-  - the London paper about 5k in 1815, about 10k in 1835, 40–60k in 1854, then a post-repeal rise;
-  - the Sentinel about 3k in the 1820s, about 30–40k by the 1860s.
+  - The Times about 5k in 1815, about 10k in 1835, 40–60k in 1854, then a post-repeal rise;
+  - the Guardian about 3k in the 1820s, about 30–40k by the 1860s.
   - These are literature-recall placeholders; the Research thread verifies them against Lee (1976) and Brown (1985).
 - **Repeal:** the post-1855 circulation jump in the hands-off run is at least 2×.
 - **Attacks:** four column-length attacks in a year in the 1860s London paper, against a median-σ house, cost it about 8–12
