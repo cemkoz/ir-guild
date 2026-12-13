@@ -77,7 +77,9 @@ public sealed class LockstepHost : LockstepPeer
     public const int MaxSeats = 4;
     private readonly ConcurrentQueue<Connection> _incoming = new();
     private readonly List<(Connection conn, LobbySeat seat)> _guests = new();
-    private readonly Dictionary<long, string> _hashes = new();
+    private readonly Dictionary<long, string> _hashes = new(); // by step sequence
+    private readonly Queue<long> _hashOrder = new();
+    private long _seq;
     private readonly List<SimCommand> _local = new();
     private volatile bool _stopping;
 
@@ -127,7 +129,7 @@ public sealed class LockstepHost : LockstepPeer
         Seed = seed;
         StartOption = start;
         Sim = CreateSimulation(Data, seed, start, Seats);
-        _hashes[Sim.Tick] = Sim.StateHash();
+        _hashes[0] = Sim.StateHash();
         Broadcast(new NetMessage { T = "start", Seed = seed, Start = start, Seats = Seats.ToArray() });
         RaiseStarted();
     }
@@ -152,11 +154,14 @@ public sealed class LockstepHost : LockstepPeer
         if (Sim is null) return;
         Poll(0); // stamp any queued orders first, so they apply on this tick everywhere
         Broadcast(new NetMessage { T = "step", Tick = Sim.Tick });
+        long before = Sim.Tick;
         Sim.Step();
-        if (Sim.Tick % Simulation.TicksPerMonth == 0)
+        _seq++;
+        if (Sim.Tick != before && Sim.Tick % Simulation.TicksPerMonth == 0)
         {
-            _hashes[Sim.Tick] = Sim.StateHash();
-            _hashes.Remove(Sim.Tick - 24 * Simulation.TicksPerMonth);
+            _hashes[_seq] = Sim.StateHash();
+            _hashOrder.Enqueue(_seq);
+            if (_hashOrder.Count > 24) _hashes.Remove(_hashOrder.Dequeue());
         }
         RaiseStepped();
     }
@@ -217,7 +222,7 @@ public sealed class LockstepHost : LockstepPeer
                 break;
             case "hash":
                 if (seat.Seat < 0 || m.Hash is null) break;
-                if (_hashes.TryGetValue(m.Tick, out var mine) && mine != m.Hash && Desync is null)
+                if (_hashes.TryGetValue(m.Seq, out var mine) && mine != m.Hash && Desync is null)
                 {
                     Desync = $"{seat.Name}'s game disagrees with the host's at day {m.Tick}. The match is out of sync.";
                     Broadcast(new NetMessage { T = "desync", Tick = m.Tick, Text = Desync });
@@ -333,9 +338,11 @@ public sealed class LockstepGuest : LockstepPeer
                 case "step":
                     if (Sim is null) break;
                     if (m.Tick != Sim.Tick) { FlagDesync($"Lost step: host at day {m.Tick}, this game at day {Sim.Tick}."); break; }
+                    long before = Sim.Tick;
                     Sim.Step();
                     steps++;
-                    if (Sim.Tick % Simulation.TicksPerMonth == 0) SendHash();
+                    _seq++;
+                    if (Sim.Tick != before && Sim.Tick % Simulation.TicksPerMonth == 0) SendHash();
                     RaiseStepped();
                     break;
                 case "speed": Speed = m.Speed; break;
@@ -355,7 +362,8 @@ public sealed class LockstepGuest : LockstepPeer
     /// <summary>Ticks received from the host but not yet applied (lag indicator).</summary>
     public int Backlog => _conn.Inbox.Count;
 
-    private void SendHash() => _conn.Send(new NetMessage { T = "hash", Tick = Sim!.Tick, Hash = Sim.StateHash() });
+    private long _seq;
+    private void SendHash() => _conn.Send(new NetMessage { T = "hash", Tick = Sim!.Tick, Seq = _seq, Hash = Sim.StateHash() });
 
     private void FlagDesync(string why)
     {

@@ -20,6 +20,8 @@ public sealed class NetMessage
     public string? Start { get; set; }
     public SimCommand? Cmd { get; set; }
     public long Tick { get; set; }
+    /// <summary>Steps applied since the match started; keys hash checks (a tick can repeat while a debate pauses time).</summary>
+    public long Seq { get; set; }
     public string? Hash { get; set; }
     public int Speed { get; set; }
     public string? Text { get; set; }
@@ -30,7 +32,7 @@ public sealed record LobbySeat(int Seat, string Name, string FirmId);
 
 public static class Wire
 {
-    public const int ProtocolVersion = 1;
+    public const int ProtocolVersion = 2; // 2: hashes keyed by step sequence (Seq)
     public const int DefaultPort = 7777;
 
     private static readonly JsonSerializerOptions Options = new() { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault };

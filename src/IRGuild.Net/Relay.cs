@@ -13,7 +13,7 @@ namespace IRGuild.Net;
 public static class Relay
 {
     /// <summary>Built-in relay. Overridable per run (client --relay URL, or relay.txt next to the game).</summary>
-    public const string DefaultUrl = "";
+    public const string DefaultUrl = "https://irguild-relay.cemkozanoglu03.workers.dev";
 
     /// <summary>True for a room code such as "MILL-4821" (as opposed to an IP or host name).</summary>
     public static bool IsRoomCode(string s)

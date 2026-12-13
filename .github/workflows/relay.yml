@@ -60,7 +60,17 @@ jobs:
           workingDirectory: relay
           command: deploy
       - name: Health check
+        id: health
         run: |
           url="${{ steps.deploy.outputs.deployment-url }}"
           echo "Relay URL: $url" | tee -a "$GITHUB_STEP_SUMMARY"
           [ -z "$url" ] || curl -sf "$url/health"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - name: Play host + guests through the live relay
+        if: steps.health.outputs.url != ''
+        env: { IRGUILD_RELAY_URL: "${{ steps.health.outputs.url }}" }
+        run: |
+          dotnet build IRGuild.sln -c Release
+          dotnet test IRGuild.sln -c Release --no-build --filter "FullyQualifiedName~RelayTests"
