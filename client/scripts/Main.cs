@@ -73,6 +73,8 @@ public partial class Main : Control
         else if (_args.TryGetValue("start", out var start))
         {
             ulong seed = _args.TryGetValue("seed", out var s) ? ulong.Parse(s, CultureInfo.InvariantCulture) : 42;
+            _startChoice = start;
+            _tutorialPending = _args.ContainsKey("guided");
             StartGame(start, seed);
             if (_args.ContainsKey("demo"))
             {
@@ -95,6 +97,7 @@ public partial class Main : Control
             if (_args.TryGetValue("save", out var sv)) GD.Print($"saved {SaveGame.Save(_game!, sv)} tick={_game!.Sim.Tick} hash={_game.Sim.StateHash()}");
             if (_args.TryGetValue("ledger", out var lg)) ShowLedger(lg.Split(':')[0], lg.Contains(':') ? lg.Split(':')[1] : null);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
+            if (_args.TryGetValue("letter", out var lt)) { while (_tutStep >= 0 && _tutStep < int.Parse(lt, CultureInfo.InvariantCulture) - 1) NextLetter(); }
         }
         else
         {
@@ -262,6 +265,7 @@ public partial class Main : Control
         _debate.Closed += () => Refresh();
         AddChild(_debate);
         _ready = true;
+        MaybeStartTutorial();
         Refresh();
     }
 

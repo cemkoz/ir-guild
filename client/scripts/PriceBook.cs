@@ -20,6 +20,7 @@ public partial class Main
     private void ShowPriceBook(string? good = null)
     {
         if (_game is null) return;
+        _tutSawPriceBook = true;
         if (good != null) _bookGood = good;
         if (!_game.Data.Goods.Any(x => x.Id == _bookGood)) _bookGood = _game.Data.Goods[0].Id;
         CloseOverlay();
