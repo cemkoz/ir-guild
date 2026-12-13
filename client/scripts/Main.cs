@@ -81,6 +81,7 @@ public partial class Main : Control
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
             if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "guide" }.ToList().IndexOf(tab);
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
+            if (_args.TryGetValue("pricebook", out var pb)) ShowPriceBook(pb);
         }
         else
         {
@@ -411,8 +412,8 @@ public partial class Main : Control
         bar.OffsetTop = -StripHeight;
         var row = Ui.Row();
         row.AddThemeConstantOverride("separation", 16);
-        var title = Ui.Label("PRICE-CURRENT", 15, UiTheme.Ink);
-        title.TooltipText = "The house's running account";
+        var title = Ui.Button("PRICE-CURRENT", () => ShowPriceBook(), "Open the Price-Current: every good in every town");
+        title.Flat = true;
         row.AddChild(title);
         row.AddChild(new VSeparator());
         row.AddChild(Ui.Label("NET WORTH, 2 YEARS", 11, UiTheme.InkSoft));
@@ -951,6 +952,7 @@ public partial class Main : Control
             chart.Series.Add((c.Name, UiTheme.CityPalette[ci++ % UiTheme.CityPalette.Length], g.PriceHistory[c.Id + "/" + _chartGood]));
         }
         _marketsBody.AddChild(chart);
+        _marketsBody.AddChild(Ui.Button("Open the Price-Current (every good, every town)", () => ShowPriceBook(_chartGood)));
         _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town.", 13, UiTheme.InkSoft, true));
         foreach (var gd in g.Data.Goods)
         {
