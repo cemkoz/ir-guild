@@ -91,6 +91,10 @@ public sealed class TechnologyData
     public required int[] TypeOfRecipe { get; init; }
     /// <summary>Per good: the works type with methods whose base recipe makes it (hinterland endowments), or -1.</summary>
     public required int[] TypeOfGood { get; init; }
+    /// <summary>Per type: every input good any of its methods uses (ADR-018), in a fixed order.</summary>
+    public required int[][] InputGoods { get; init; }
+    /// <summary>Per method: units of each of its type's <see cref="InputGoods"/> per batch (0 = not used).</summary>
+    public required long[][] MethodInputs { get; init; }
     public Fixed SeedShare { get; init; }
     public Fixed ExtinctionShare { get; init; }
     public Fixed PatentDrag { get; init; }
@@ -168,10 +172,10 @@ public sealed class TechnologyData
                 if (mf.Base) { if (baseIx >= 0) throw new GameDataException($"technologies.json: '{bt.Id}' has two base methods."); baseIx = raw.Count; }
                 int recipe = mf.Recipe is null ? bt.Recipe : RecipeIndex(data, mf.Recipe);
                 var r = data.Recipes[recipe];
-                if (r.Outputs.Length != baseRecipe.Outputs.Length || r.Inputs.Length != baseRecipe.Inputs.Length
-                    || r.Outputs.Where((o, i) => o.Good != baseRecipe.Outputs[i].Good || o.Quantity != baseRecipe.Outputs[i].Quantity).Any()
-                    || r.Inputs.Where((x, i) => x.Good != baseRecipe.Inputs[i].Good).Any())
-                    throw new GameDataException($"Method '{mf.Id}': recipe '{r.Id}' must make the same outputs from the same input goods (in the same order) as '{baseRecipe.Id}'.");
+                // Inputs may differ (a Bessemer converter takes pig iron where a crucible shop took bar iron, ADR-018); outputs may not.
+                if (r.Outputs.Length != baseRecipe.Outputs.Length
+                    || r.Outputs.Where((o, i) => o.Good != baseRecipe.Outputs[i].Good || o.Quantity != baseRecipe.Outputs[i].Quantity).Any())
+                    throw new GameDataException($"Method '{mf.Id}': recipe '{r.Id}' must make the same outputs as '{baseRecipe.Id}'.");
                 int first = methods.Count;
                 var improves = mf.Improves.Select(id =>
                 {
@@ -244,8 +248,36 @@ public sealed class TechnologyData
                 foreach (var o in data.Recipes[r].Outputs.Take(1))
                     if (typeOfGood[o.Good] < 0) typeOfGood[o.Good] = t;
         }
+        // Per type: the union of its methods' input goods (first appearance, methods oldest first), and each method's
+        // quantity per batch in that order (0 where its recipe doesn't use the good). Background industries use the mix.
+        var inputGoods = new int[data.BuildingTypes.Count][];
+        var methodInputs = new long[methods.Count][];
+        for (int t = 0; t < data.BuildingTypes.Count; t++)
+        {
+            var goods = new List<int>();
+            foreach (int k in methodsOf[t])
+                foreach (var q in data.Recipes[methods[k].Recipe].Inputs)
+                    if (!goods.Contains(q.Good)) goods.Add(q.Good);
+            inputGoods[t] = goods.ToArray();
+            foreach (int k in methodsOf[t])
+            {
+                var qty = new long[goods.Count];
+                foreach (var q in data.Recipes[methods[k].Recipe].Inputs) qty[goods.IndexOf(q.Good)] += q.Quantity;
+                methodInputs[k] = qty;
+            }
+        }
+        for (int c = 0; c < data.Cities.Count; c++)
+            foreach (var ind in data.Cities[c].Industries)
+            {
+                int t = typeOfRecipe[ind.Recipe];
+                if (t < 0) continue;
+                foreach (int g in inputGoods[t])
+                    if (!data.Cities[c].HasMarket[g])
+                        throw new GameDataException($"City '{data.Cities[c].Id}': its {data.BuildingTypes[t].Id} industry can switch to methods using '{data.Goods[g].Id}', which has no market there.");
+            }
         return new TechnologyData
         {
+            InputGoods = inputGoods, MethodInputs = methodInputs,
             Methods = methods, MethodsOf = methodsOf, BaseOf = baseOf, DiffusionRate = rate,
             InitialOutputIndex = outIx, InitialCostIndex = costIx, LabourCostScale = labourScale, TypeOfRecipe = typeOfRecipe, TypeOfGood = typeOfGood,
             SeedShare = F(file.SeedShare), ExtinctionShare = F(file.ExtinctionShare), PatentDrag = F(file.PatentDrag),

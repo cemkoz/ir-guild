@@ -95,7 +95,9 @@ internal static class EconomySystems
                 // Hinterland technique (ADR-012): e.g. steam winding raises a coalfield's output, drainage a county's yields.
                 Fixed tech = Tech.Technology.OutputFactor(data, s, data.Technology.TypeOfGood[e.Good], c);
                 Fixed factor = growth * s.SupplyShock[ix] * response * s.SupplyTrend[ix] * tech;
-                s.Stock[ix] = Math2.SatAdd(s.Stock[ix], GameClock.Slice(factor.MulRound(e.BaseOutputPerMonth), week, GameClock.WeeksPerMonth));
+                long made = GameClock.Slice(factor.MulRound(e.BaseOutputPerMonth), week, GameClock.WeeksPerMonth);
+                s.Stock[ix] = Math2.SatAdd(s.Stock[ix], made);
+                s.Produced[ix] = Math2.SatAdd(s.Produced[ix], made);
             }
         }
     }
@@ -113,24 +115,30 @@ internal static class EconomySystems
                 int type = data.Technology.TypeOfRecipe[ind.Recipe];
                 Fixed costFactor = type >= 0 ? Tech.Technology.CostFactor(data, s, type, c) : Fixed.One;
                 Fixed outFactor = type >= 0 ? Tech.Technology.OutputFactor(data, s, type, c) : Fixed.One;
-                var perBatch = new Fixed[r.Inputs.Length];
-                for (int k = 0; k < r.Inputs.Length; k++)
+                // Input goods: the union over the type's methods (ADR-018); a recipe with no works type uses its own.
+                int[] inGoods = type >= 0 ? data.Technology.InputGoods[type] : r.Inputs.Select(q => q.Good).ToArray();
+                var perBatch = new Fixed[inGoods.Length];
+                for (int k = 0; k < inGoods.Length; k++)
                     perBatch[k] = type >= 0 ? Tech.Technology.InputPerBatch(data, s, type, c, k) : Fixed.FromInt(r.Inputs[k].Quantity);
                 // Background producers (putting-out system) are less efficient than a firm's manufactory.
                 long margin = -(data.Economy.BackgroundCostMultiplier * costFactor * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
                 foreach (var o in r.Outputs) margin += o.Quantity * s.PriceFarthings[s.Ix(c, o.Good)];
-                for (int k = 0; k < r.Inputs.Length; k++) margin -= perBatch[k].MulRound(s.PriceFarthings[s.Ix(c, r.Inputs[k].Good)]);
+                for (int k = 0; k < inGoods.Length; k++) margin -= perBatch[k].MulRound(s.PriceFarthings[s.Ix(c, inGoods[k])]);
                 if (margin <= 0) continue;
 
                 // Secular supply trends of the main output scale background industry too (workforce and capital; technique is above).
                 Fixed trend = s.SupplyTrend[s.Ix(c, r.Outputs[0].Good)];
                 long batches = GameClock.Slice((growth * trend * outFactor).MulRound(ind.BatchesPerMonth), week, GameClock.WeeksPerMonth);
-                for (int k = 0; k < r.Inputs.Length; k++)
+                for (int k = 0; k < inGoods.Length; k++)
                     if (perBatch[k] > Fixed.Zero)
-                        batches = Math2.MinLong(batches, (long)(((Int128)s.Stock[s.Ix(c, r.Inputs[k].Good)] << 32) / perBatch[k].Raw));
+                        batches = Math2.MinLong(batches, (long)(((Int128)s.Stock[s.Ix(c, inGoods[k])] << 32) / perBatch[k].Raw));
                 if (batches <= 0) continue;
-                for (int k = 0; k < r.Inputs.Length; k++) s.Stock[s.Ix(c, r.Inputs[k].Good)] -= perBatch[k].MulRound(batches);
-                foreach (var o in r.Outputs) s.Stock[s.Ix(c, o.Good)] = Math2.SatAdd(s.Stock[s.Ix(c, o.Good)], batches * o.Quantity);
+                for (int k = 0; k < inGoods.Length; k++) s.Stock[s.Ix(c, inGoods[k])] -= perBatch[k].MulRound(batches);
+                foreach (var o in r.Outputs)
+                {
+                    s.Stock[s.Ix(c, o.Good)] = Math2.SatAdd(s.Stock[s.Ix(c, o.Good)], batches * o.Quantity);
+                    s.Produced[s.Ix(c, o.Good)] = Math2.SatAdd(s.Produced[s.Ix(c, o.Good)], batches * o.Quantity);
+                }
             }
         }
     }
@@ -143,11 +151,11 @@ internal static class EconomySystems
             for (int g = 0; g < s.GoodCount; g++)
             {
                 var good = data.Goods[g];
-                if (good.HouseholdDemandPer1000PerMonth == 0) continue;
+                if (good.HouseholdDemandPer1000PerMonth == Fixed.Zero) continue;
                 int ix = s.Ix(c, g);
                 Fixed relPrice = Fixed.Ratio(good.BasePriceFarthings, s.PriceFarthings[ix]);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, good.DemandElasticity), ResponseFloor, ResponseCeiling);
-                long demand = GameClock.Slice((response * s.DemandTrend[ix]).MulRound(s.Population[c] * good.HouseholdDemandPer1000PerMonth / 1000), week, GameClock.WeeksPerMonth);
+                long demand = GameClock.Slice((response * s.DemandTrend[ix]).MulRound(good.HouseholdDemandPer1000PerMonth.MulRound(s.Population[c]) / 1000), week, GameClock.WeeksPerMonth);
                 long consumed = Math2.MinLong(demand, s.Stock[ix]);
                 s.Stock[ix] -= consumed;
                 s.UnmetDemandUnits += demand - consumed;

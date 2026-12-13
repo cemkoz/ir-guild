@@ -170,10 +170,10 @@ public static class Technology
     public static Fixed InputPerBatch(GameData data, WorldState s, int type, int city, int input)
     {
         var tech = data.Technology;
-        if (type < 0 || data.Cities[city].Abroad || tech.MethodsOf[type].Length <= 1)
-            return Fixed.FromInt(data.Recipes[type < 0 ? 0 : data.BuildingTypes[type].Recipe].Inputs[input].Quantity);
+        if (data.Cities[city].Abroad || tech.MethodsOf[type].Length <= 1)
+            return Fixed.FromInt(tech.MethodInputs[tech.BaseOf[type]][input]);
         Fixed q = Fixed.Zero;
-        foreach (int k in tech.MethodsOf[type]) q += s.Technology.Share[k] * data.Recipes[tech.Methods[k].Recipe].Inputs[input].Quantity;
+        foreach (int k in tech.MethodsOf[type]) q += s.Technology.Share[k] * tech.MethodInputs[k][input];
         return q;
     }
 

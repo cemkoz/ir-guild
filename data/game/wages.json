@@ -1,15 +1,1007 @@
 {
-  "calibration": "placeholder-phase0: flat index until Playtest fills sourced series (Research is sourcing them; uk_wages_by_occupation_and_city_1770_1800 covers 1770-1800)",
+  "calibration": "Real wage index = nominal GB average (uk_nominal_wages_by_region_1770_1914) / cost of living (uk_cost_of_living_1770_1913); towns x occupational premium path; built by playtest/calibration/build_wages.py. Real terms because the sim has no general price level. Town index points: london: building_labourer_london (uk_nominal_wages_by_region_1770_1914); labourer, metropolitan premium; birmingham: labourer_birmingham (uk_nominal_wages_by_region_1770_1914); labourer; manchester: cotton_factory_adult_male_unskilled_lancashire (uk_nominal_wages_by_region_1770_1914); unskilled factory male from 1795; flat before; liverpool: cotton_factory_adult_male_unskilled_lancashire (uk_nominal_wages_by_region_1770_1914); no own series: Lancashire factory proxy; sheffield: cutler_skilled_sheffield (uk_nominal_wages_by_region_1770_1914); cutler premium path; level 1 in 1770 (skill premium is in base wages); newcastle: coal_hewer_northeast (uk_nominal_wages_by_region_1770_1914); hewer premium path (1873 coal boom); level 1 in 1770 (skill premium is in base wages)",
   "nationalIndex": [
     {
       "year": 1770,
-      "value": 1.0
+      "value": 1.0,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1775,
+      "value": 1.063,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1780,
+      "value": 1.083,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1785,
+      "value": 1.153,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1790,
+      "value": 1.147,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1795,
+      "value": 1.008,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1800,
+      "value": 0.86,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1805,
+      "value": 0.943,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1810,
+      "value": 0.882,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1813,
+      "value": 0.88,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1815,
+      "value": 1.01,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1820,
+      "value": 1.091,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1825,
+      "value": 1.117,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1830,
+      "value": 1.102,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1835,
+      "value": 1.199,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1840,
+      "value": 1.081,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1845,
+      "value": 1.244,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1850,
+      "value": 1.363,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1855,
+      "value": 1.226,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1860,
+      "value": 1.389,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1865,
+      "value": 1.491,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1870,
+      "value": 1.568,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1875,
+      "value": 1.624,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1880,
+      "value": 1.736,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1885,
+      "value": 1.993,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1890,
+      "value": 2.157,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1895,
+      "value": 2.441,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1900,
+      "value": 2.392,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1905,
+      "value": 2.509,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1910,
+      "value": 2.505,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
+    },
+    {
+      "year": 1913,
+      "value": 2.458,
+      "source": "uk_nominal_wages_by_region_1770_1914 gb_average_adult_male_full_time / CoL"
     }
   ],
-  "towns": [],
+  "towns": [
+    {
+      "city": "london",
+      "regionalFactor": 1.333,
+      "index": [
+        {
+          "year": 1770,
+          "value": 1.0
+        },
+        {
+          "year": 1775,
+          "value": 1.023
+        },
+        {
+          "year": 1780,
+          "value": 1.006
+        },
+        {
+          "year": 1785,
+          "value": 1.038
+        },
+        {
+          "year": 1790,
+          "value": 1.003
+        },
+        {
+          "year": 1795,
+          "value": 0.858
+        },
+        {
+          "year": 1800,
+          "value": 0.794
+        },
+        {
+          "year": 1805,
+          "value": 0.909
+        },
+        {
+          "year": 1810,
+          "value": 0.882
+        },
+        {
+          "year": 1813,
+          "value": 0.846
+        },
+        {
+          "year": 1815,
+          "value": 0.947
+        },
+        {
+          "year": 1820,
+          "value": 1.103
+        },
+        {
+          "year": 1825,
+          "value": 1.226
+        },
+        {
+          "year": 1830,
+          "value": 1.322
+        },
+        {
+          "year": 1835,
+          "value": 1.425
+        },
+        {
+          "year": 1840,
+          "value": 1.272
+        },
+        {
+          "year": 1845,
+          "value": 1.449
+        },
+        {
+          "year": 1850,
+          "value": 1.573
+        },
+        {
+          "year": 1855,
+          "value": 1.383
+        },
+        {
+          "year": 1860,
+          "value": 1.537
+        },
+        {
+          "year": 1865,
+          "value": 1.622
+        },
+        {
+          "year": 1870,
+          "value": 1.68
+        },
+        {
+          "year": 1875,
+          "value": 1.73
+        },
+        {
+          "year": 1880,
+          "value": 1.84
+        },
+        {
+          "year": 1885,
+          "value": 2.102
+        },
+        {
+          "year": 1890,
+          "value": 2.265
+        },
+        {
+          "year": 1895,
+          "value": 2.503
+        },
+        {
+          "year": 1900,
+          "value": 2.4
+        },
+        {
+          "year": 1905,
+          "value": 2.467
+        },
+        {
+          "year": 1910,
+          "value": 2.418
+        },
+        {
+          "year": 1913,
+          "value": 2.347
+        },
+        {
+          "year": 1914,
+          "value": 2.36
+        }
+      ]
+    },
+    {
+      "city": "birmingham",
+      "regionalFactor": 0.956,
+      "index": [
+        {
+          "year": 1770,
+          "value": 1.0
+        },
+        {
+          "year": 1775,
+          "value": 1.045
+        },
+        {
+          "year": 1780,
+          "value": 1.049
+        },
+        {
+          "year": 1785,
+          "value": 1.101
+        },
+        {
+          "year": 1790,
+          "value": 1.082
+        },
+        {
+          "year": 1795,
+          "value": 0.941
+        },
+        {
+          "year": 1800,
+          "value": 0.854
+        },
+        {
+          "year": 1805,
+          "value": 0.963
+        },
+        {
+          "year": 1810,
+          "value": 0.923
+        },
+        {
+          "year": 1813,
+          "value": 0.886
+        },
+        {
+          "year": 1815,
+          "value": 0.991
+        },
+        {
+          "year": 1820,
+          "value": 1.155
+        },
+        {
+          "year": 1825,
+          "value": 1.283
+        },
+        {
+          "year": 1830,
+          "value": 1.384
+        },
+        {
+          "year": 1835,
+          "value": 1.516
+        },
+        {
+          "year": 1840,
+          "value": 1.375
+        },
+        {
+          "year": 1845,
+          "value": 1.593
+        },
+        {
+          "year": 1850,
+          "value": 1.756
+        },
+        {
+          "year": 1855,
+          "value": 1.544
+        },
+        {
+          "year": 1860,
+          "value": 1.716
+        },
+        {
+          "year": 1865,
+          "value": 1.81
+        },
+        {
+          "year": 1870,
+          "value": 1.875
+        },
+        {
+          "year": 1875,
+          "value": 1.922
+        },
+        {
+          "year": 1880,
+          "value": 2.035
+        },
+        {
+          "year": 1885,
+          "value": 2.314
+        },
+        {
+          "year": 1890,
+          "value": 2.483
+        },
+        {
+          "year": 1895,
+          "value": 2.766
+        },
+        {
+          "year": 1900,
+          "value": 2.672
+        },
+        {
+          "year": 1905,
+          "value": 2.766
+        },
+        {
+          "year": 1910,
+          "value": 2.728
+        },
+        {
+          "year": 1913,
+          "value": 2.658
+        },
+        {
+          "year": 1914,
+          "value": 2.675
+        }
+      ]
+    },
+    {
+      "city": "manchester",
+      "regionalFactor": 0.973,
+      "index": [
+        {
+          "year": 1770,
+          "value": 1.0
+        },
+        {
+          "year": 1775,
+          "value": 1.063
+        },
+        {
+          "year": 1780,
+          "value": 1.083
+        },
+        {
+          "year": 1785,
+          "value": 1.153
+        },
+        {
+          "year": 1790,
+          "value": 1.147
+        },
+        {
+          "year": 1795,
+          "value": 1.008
+        },
+        {
+          "year": 1800,
+          "value": 0.834
+        },
+        {
+          "year": 1805,
+          "value": 0.867
+        },
+        {
+          "year": 1810,
+          "value": 0.773
+        },
+        {
+          "year": 1813,
+          "value": 0.751
+        },
+        {
+          "year": 1815,
+          "value": 0.847
+        },
+        {
+          "year": 1820,
+          "value": 1.007
+        },
+        {
+          "year": 1825,
+          "value": 1.141
+        },
+        {
+          "year": 1830,
+          "value": 1.254
+        },
+        {
+          "year": 1833,
+          "value": 1.328
+        },
+        {
+          "year": 1835,
+          "value": 1.389
+        },
+        {
+          "year": 1840,
+          "value": 1.292
+        },
+        {
+          "year": 1845,
+          "value": 1.53
+        },
+        {
+          "year": 1850,
+          "value": 1.724
+        },
+        {
+          "year": 1855,
+          "value": 1.477
+        },
+        {
+          "year": 1860,
+          "value": 1.602
+        },
+        {
+          "year": 1865,
+          "value": 1.653
+        },
+        {
+          "year": 1870,
+          "value": 1.678
+        },
+        {
+          "year": 1875,
+          "value": 1.729
+        },
+        {
+          "year": 1880,
+          "value": 1.84
+        },
+        {
+          "year": 1885,
+          "value": 2.103
+        },
+        {
+          "year": 1886,
+          "value": 2.135
+        },
+        {
+          "year": 1890,
+          "value": 2.306
+        },
+        {
+          "year": 1895,
+          "value": 2.594
+        },
+        {
+          "year": 1900,
+          "value": 2.528
+        },
+        {
+          "year": 1905,
+          "value": 2.638
+        },
+        {
+          "year": 1906,
+          "value": 2.635
+        },
+        {
+          "year": 1910,
+          "value": 2.644
+        },
+        {
+          "year": 1913,
+          "value": 2.602
+        },
+        {
+          "year": 1914,
+          "value": 2.627
+        }
+      ]
+    },
+    {
+      "city": "liverpool",
+      "regionalFactor": 0.973,
+      "index": [
+        {
+          "year": 1770,
+          "value": 1.0
+        },
+        {
+          "year": 1775,
+          "value": 1.063
+        },
+        {
+          "year": 1780,
+          "value": 1.083
+        },
+        {
+          "year": 1785,
+          "value": 1.153
+        },
+        {
+          "year": 1790,
+          "value": 1.147
+        },
+        {
+          "year": 1795,
+          "value": 1.008
+        },
+        {
+          "year": 1800,
+          "value": 0.834
+        },
+        {
+          "year": 1805,
+          "value": 0.867
+        },
+        {
+          "year": 1810,
+          "value": 0.773
+        },
+        {
+          "year": 1813,
+          "value": 0.751
+        },
+        {
+          "year": 1815,
+          "value": 0.847
+        },
+        {
+          "year": 1820,
+          "value": 1.007
+        },
+        {
+          "year": 1825,
+          "value": 1.141
+        },
+        {
+          "year": 1830,
+          "value": 1.254
+        },
+        {
+          "year": 1833,
+          "value": 1.328
+        },
+        {
+          "year": 1835,
+          "value": 1.389
+        },
+        {
+          "year": 1840,
+          "value": 1.292
+        },
+        {
+          "year": 1845,
+          "value": 1.53
+        },
+        {
+          "year": 1850,
+          "value": 1.724
+        },
+        {
+          "year": 1855,
+          "value": 1.477
+        },
+        {
+          "year": 1860,
+          "value": 1.602
+        },
+        {
+          "year": 1865,
+          "value": 1.653
+        },
+        {
+          "year": 1870,
+          "value": 1.678
+        },
+        {
+          "year": 1875,
+          "value": 1.729
+        },
+        {
+          "year": 1880,
+          "value": 1.84
+        },
+        {
+          "year": 1885,
+          "value": 2.103
+        },
+        {
+          "year": 1886,
+          "value": 2.135
+        },
+        {
+          "year": 1890,
+          "value": 2.306
+        },
+        {
+          "year": 1895,
+          "value": 2.594
+        },
+        {
+          "year": 1900,
+          "value": 2.528
+        },
+        {
+          "year": 1905,
+          "value": 2.638
+        },
+        {
+          "year": 1906,
+          "value": 2.635
+        },
+        {
+          "year": 1910,
+          "value": 2.644
+        },
+        {
+          "year": 1913,
+          "value": 2.602
+        },
+        {
+          "year": 1914,
+          "value": 2.627
+        }
+      ]
+    },
+    {
+      "city": "sheffield",
+      "regionalFactor": 1.0,
+      "index": [
+        {
+          "year": 1770,
+          "value": 1.0
+        },
+        {
+          "year": 1775,
+          "value": 1.026
+        },
+        {
+          "year": 1780,
+          "value": 1.013
+        },
+        {
+          "year": 1785,
+          "value": 1.048
+        },
+        {
+          "year": 1790,
+          "value": 1.016
+        },
+        {
+          "year": 1795,
+          "value": 0.872
+        },
+        {
+          "year": 1800,
+          "value": 0.743
+        },
+        {
+          "year": 1805,
+          "value": 0.795
+        },
+        {
+          "year": 1810,
+          "value": 0.728
+        },
+        {
+          "year": 1813,
+          "value": 0.718
+        },
+        {
+          "year": 1815,
+          "value": 0.818
+        },
+        {
+          "year": 1820,
+          "value": 0.995
+        },
+        {
+          "year": 1825,
+          "value": 1.152
+        },
+        {
+          "year": 1830,
+          "value": 1.293
+        },
+        {
+          "year": 1835,
+          "value": 1.44
+        },
+        {
+          "year": 1840,
+          "value": 1.328
+        },
+        {
+          "year": 1845,
+          "value": 1.562
+        },
+        {
+          "year": 1850,
+          "value": 1.747
+        },
+        {
+          "year": 1855,
+          "value": 1.519
+        },
+        {
+          "year": 1860,
+          "value": 1.67
+        },
+        {
+          "year": 1865,
+          "value": 1.745
+        },
+        {
+          "year": 1870,
+          "value": 1.792
+        },
+        {
+          "year": 1875,
+          "value": 1.792
+        },
+        {
+          "year": 1880,
+          "value": 1.852
+        },
+        {
+          "year": 1885,
+          "value": 2.057
+        },
+        {
+          "year": 1890,
+          "value": 2.157
+        },
+        {
+          "year": 1895,
+          "value": 2.396
+        },
+        {
+          "year": 1900,
+          "value": 2.307
+        },
+        {
+          "year": 1905,
+          "value": 2.382
+        },
+        {
+          "year": 1910,
+          "value": 2.343
+        },
+        {
+          "year": 1913,
+          "value": 2.28
+        },
+        {
+          "year": 1914,
+          "value": 2.294
+        }
+      ]
+    },
+    {
+      "city": "newcastle",
+      "regionalFactor": 1.0,
+      "index": [
+        {
+          "year": 1770,
+          "value": 1.0
+        },
+        {
+          "year": 1775,
+          "value": 1.016
+        },
+        {
+          "year": 1780,
+          "value": 0.994
+        },
+        {
+          "year": 1785,
+          "value": 1.019
+        },
+        {
+          "year": 1790,
+          "value": 0.979
+        },
+        {
+          "year": 1795,
+          "value": 0.834
+        },
+        {
+          "year": 1800,
+          "value": 0.741
+        },
+        {
+          "year": 1805,
+          "value": 0.822
+        },
+        {
+          "year": 1810,
+          "value": 0.776
+        },
+        {
+          "year": 1813,
+          "value": 0.745
+        },
+        {
+          "year": 1815,
+          "value": 0.833
+        },
+        {
+          "year": 1820,
+          "value": 0.971
+        },
+        {
+          "year": 1825,
+          "value": 1.079
+        },
+        {
+          "year": 1830,
+          "value": 1.164
+        },
+        {
+          "year": 1835,
+          "value": 1.254
+        },
+        {
+          "year": 1840,
+          "value": 1.119
+        },
+        {
+          "year": 1842,
+          "value": 1.182
+        },
+        {
+          "year": 1845,
+          "value": 1.376
+        },
+        {
+          "year": 1850,
+          "value": 1.676
+        },
+        {
+          "year": 1855,
+          "value": 1.539
+        },
+        {
+          "year": 1860,
+          "value": 1.773
+        },
+        {
+          "year": 1865,
+          "value": 1.932
+        },
+        {
+          "year": 1870,
+          "value": 2.057
+        },
+        {
+          "year": 1873,
+          "value": 2.15
+        },
+        {
+          "year": 1875,
+          "value": 2.057
+        },
+        {
+          "year": 1880,
+          "value": 1.885
+        },
+        {
+          "year": 1885,
+          "value": 1.827
+        },
+        {
+          "year": 1888,
+          "value": 1.715
+        },
+        {
+          "year": 1890,
+          "value": 1.844
+        },
+        {
+          "year": 1895,
+          "value": 2.24
+        },
+        {
+          "year": 1900,
+          "value": 2.33
+        },
+        {
+          "year": 1905,
+          "value": 2.422
+        },
+        {
+          "year": 1910,
+          "value": 2.399
+        },
+        {
+          "year": 1913,
+          "value": 2.343
+        },
+        {
+          "year": 1914,
+          "value": 2.36
+        }
+      ]
+    }
+  ],
   "backgroundLabourShare": 0.5,
   "adaptive": {
-    "calibration": "placeholder-phase0: triggers are the labour Acts in politics.json; policy shifts to be sized by Research",
+    "calibration": "Policy shifts from uk_wage_effects_of_policy_1825_1912 (Research, PR 86; literature recall, low confidence). Ten Hours uses the hourly effect (+10%): the sim does not cut output per level for shorter hours, so the unit labour cost is what moves. Combination repeal: research gives +3% short-lived; entered as +1% lasting. Union premium +10% on organised trades, about half the game's works labour: +5% over 10 years.",
     "triggerActs": [
       "repeal_combination_acts",
       "factory_act_1833",
@@ -17,11 +1009,25 @@
       "trade_union_act"
     ],
     "triggerStage": "proposed",
-    "policyShifts": [],
-    "labourMarket": {
-      "calibration": "placeholder-phase0: elasticity and bound to be tuned by Playtest so hands-off runs stay in the band",
-      "elasticity": 0.1,
-      "maxDeviation": 0.2
-    }
+    "policyShifts": [
+      {
+        "act": "repeal_combination_acts",
+        "shift": 0.01,
+        "years": 1,
+        "source": "uk_wage_effects_of_policy_1825_1912 combination_acts_repeal_wage_effect_pct (3, short-lived)"
+      },
+      {
+        "act": "ten_hours_act",
+        "shift": 0.1,
+        "years": 3,
+        "source": "uk_wage_effects_of_policy_1825_1912 ten_hours_act_hourly_wage_effect_pct"
+      },
+      {
+        "act": "trade_union_act",
+        "shift": 0.05,
+        "years": 10,
+        "source": "uk_wage_effects_of_policy_1825_1912 union_wage_premium_pct x coverage ~0.5"
+      }
+    ]
   }
 }

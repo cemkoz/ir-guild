@@ -29,6 +29,26 @@
         "good": "cotton_cloth",
         "initialStock": 225000,
         "targetStock": 225000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 900,
+        "targetStock": 900
+      },
+      {
+        "good": "steel",
+        "initialStock": 60,
+        "targetStock": 60
+      },
+      {
+        "good": "machinery",
+        "initialStock": 75,
+        "targetStock": 75
+      },
+      {
+        "good": "pig_iron",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -39,7 +59,12 @@
         "annualShockSd": 0.12
       }
     ],
-    "industries": [],
+    "industries": [
+      {
+        "recipe": "build_machinery",
+        "batchesPerMonth": 4
+      }
+    ],
     "calibration": "placeholder-phase0",
     "notes": "London has no coal of its own: sea coal comes from the Tyne by collier (Newcastle node, ADR-007).",
     "mapX": 842,
@@ -92,6 +117,26 @@
         "good": "cotton_cloth",
         "initialStock": 329000,
         "targetStock": 329000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "pig_iron",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -116,6 +161,10 @@
       {
         "recipe": "weave_cloth",
         "batchesPerMonth": 4000
+      },
+      {
+        "recipe": "build_machinery",
+        "batchesPerMonth": 3
       }
     ],
     "calibration": "placeholder-phase0",
@@ -169,6 +218,21 @@
         "good": "cotton_cloth",
         "initialStock": 10500,
         "targetStock": 10500
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 42,
+        "targetStock": 42
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -180,13 +244,13 @@
       },
       {
         "good": "coal",
-        "baseOutputPerMonth": 3400,
+        "baseOutputPerMonth": 4200,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
       },
       {
         "good": "iron_ore",
-        "baseOutputPerMonth": 1150,
+        "baseOutputPerMonth": 1650,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
       }
@@ -194,11 +258,23 @@
     "industries": [
       {
         "recipe": "smelt_pig_iron",
-        "batchesPerMonth": 450
+        "batchesPerMonth": 650
       },
       {
         "recipe": "forge_hardware",
         "batchesPerMonth": 220
+      },
+      {
+        "recipe": "refine_bar_iron",
+        "batchesPerMonth": 18
+      },
+      {
+        "recipe": "build_machinery",
+        "batchesPerMonth": 4
+      },
+      {
+        "recipe": "make_steel",
+        "batchesPerMonth": 1
       }
     ],
     "calibration": "placeholder-phase0",
@@ -248,6 +324,21 @@
         "good": "raw_cotton",
         "initialStock": 80000,
         "targetStock": 80000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 41,
+        "targetStock": 41
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -312,6 +403,21 @@
         "good": "cotton_cloth",
         "initialStock": 8100,
         "targetStock": 8100
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -332,6 +438,10 @@
       {
         "recipe": "forge_cutlery",
         "batchesPerMonth": 220
+      },
+      {
+        "recipe": "make_steel",
+        "batchesPerMonth": 6
       }
     ],
     "calibration": "placeholder-phase0",
@@ -374,6 +484,31 @@
         "good": "cotton_cloth",
         "initialStock": 8700,
         "targetStock": 8700
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "pig_iron",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "iron_ore",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -388,9 +523,24 @@
         "baseOutputPerMonth": 20000,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
+      },
+      {
+        "good": "iron_ore",
+        "baseOutputPerMonth": 180,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.1
       }
     ],
-    "industries": [],
+    "industries": [
+      {
+        "recipe": "smelt_pig_iron",
+        "batchesPerMonth": 60
+      },
+      {
+        "recipe": "make_steel",
+        "batchesPerMonth": 1
+      }
+    ],
     "calibration": "placeholder-phase0",
     "notes": "Great Northern Coalfield: coal output sized to supply London's sea coal plus local use (placeholder until Gemini T9 coal series). Map position from britain_layout.json.",
     "mapX": 471,
@@ -438,6 +588,21 @@
         "good": "cotton_cloth",
         "initialStock": 18000,
         "targetStock": 18000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 72,
+        "targetStock": 72
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -518,6 +683,21 @@
         "good": "cotton_cloth",
         "initialStock": 24000,
         "targetStock": 24000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 96,
+        "targetStock": 96
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -597,6 +777,21 @@
         "good": "cotton_cloth",
         "initialStock": 36000,
         "targetStock": 36000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 900,
+        "targetStock": 900
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -629,6 +824,12 @@
         "baseOutputPerMonth": 250,
         "supplyElasticity": 0.8,
         "annualShockSd": 0.05
+      },
+      {
+        "good": "bar_iron",
+        "baseOutputPerMonth": 450,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.1
       }
     ],
     "industries": [
@@ -681,6 +882,21 @@
         "good": "cotton_cloth",
         "initialStock": 36000,
         "targetStock": 36000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 144,
+        "targetStock": 144
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -771,6 +987,21 @@
         "good": "cotton_yarn",
         "initialStock": 20000,
         "targetStock": 20000
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 120,
+        "targetStock": 120
+      },
+      {
+        "good": "steel",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "machinery",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
