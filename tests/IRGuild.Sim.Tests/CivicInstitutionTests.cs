@@ -198,6 +198,7 @@ public class CivicInstitutionTests
         sim.State.Towns.Institutions.Add(new Institution { Id = 999, City = c, Type = sim.Data.Civic!.MechanicsType, Patron = 0, Founded = year, Capital = 1 });
         Months(sim, 1);
         Assert.InRange(InstitutionSystem.WageFactor(sim.Data, sim.State, c).MulRound(1000), 969, 972);
+        Assert.InRange(Civic(sim, "sheffield").WageFactorPermille, 969, 972);
         Assert.InRange(InstitutionSystem.RetrofitFactor(sim.Data, sim.State, c).MulRound(1000), 1000, 1000); // no university
         sim.State.Towns.Institutions.Add(new Institution { Id = 1000, City = c, Type = sim.Data.Civic.UniversityType, Patron = 0, Founded = year, Capital = 1 });
         Assert.True(InstitutionSystem.RetrofitFactor(sim.Data, sim.State, c).MulRound(1000) <= 760);

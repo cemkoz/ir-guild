@@ -208,6 +208,16 @@ public sealed record TownGrowthSnapshot(long Target, long BasePeople, long Works
 public sealed record CivicSnapshot(long HealthFactorPermille, IReadOnlyList<ServiceSnapshot> Services, IReadOnlyList<InstitutionSnapshot> Institutions,
     int Sites, int SitesUsed, IReadOnlyList<InstitutionOptionSnapshot> Found)
 {
+    /// <summary>
+    /// Learning effects in this town (ADR-028 phase 2), per mille, 1000 = none: works' wage bill (mechanics' institute), cost of
+    /// re-equipping works (university college), and know-how learning of families whose home town this is (university college).
+    /// EarlyMethodsYears = years early a house adopts new methods while it patronises a funded Literary and Philosophical Society.
+    /// </summary>
+    public long WageFactorPermille { get; init; } = 1000;
+    public long RetrofitFactorPermille { get; init; } = 1000;
+    public long LearnFactorPermille { get; init; } = 1000;
+    public int EarlyMethodsYears { get; init; }
+
     internal static CivicSnapshot? Of(GameData data, WorldState s, int c)
     {
         var civic = data.Civic;
@@ -248,7 +258,13 @@ public sealed record CivicSnapshot(long HealthFactorPermille, IReadOnlyList<Serv
                 civic.TypeUpkeep[k], def.Capacity, InstitutionSystem.Locked(data, s, c, k)));
         }
         return new CivicSnapshot(ts.HealthFactor[c].MulRound(1000), services, list, InstitutionSystem.Sites(data, s, c),
-            InstitutionSystem.SitesUsed(s, c), found);
+            InstitutionSystem.SitesUsed(s, c), found)
+        {
+            WageFactorPermille = InstitutionSystem.WageFactor(data, s, c).MulRound(1000),
+            RetrofitFactorPermille = InstitutionSystem.RetrofitFactor(data, s, c).MulRound(1000),
+            LearnFactorPermille = InstitutionSystem.TownLearnFactor(data, s, c).MulRound(1000),
+            EarlyMethodsYears = civic.File.LitAndPhilEarlyYears,
+        };
     }
 }
 
