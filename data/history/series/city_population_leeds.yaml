@@ -3,8 +3,8 @@ title: Population of Leeds (c. 1770-1911)
 unit_source: persons
 unit_normalised: count
 geography: Leeds, West Riding of Yorkshire, England
-notes: 'Boundary guide: Leeds Town & Liberty (ancient parish/municipal borough of 11 townships) had remarkably stable boundaries
-  throughout 1801-1911, making Leeds one of the most boundary-consistent large cities in Britain.'
+notes: 'Boundary guide: Leeds Town & Liberty (ancient parish/municipal borough of 11 townships) had remarkably stable
+  boundaries throughout 1801-1911, making Leeds one of the most boundary-consistent large cities in Britain.'
 observations:
 - year: 1775
   value: 17117
@@ -12,101 +12,102 @@ observations:
   type: estimate
   confidence: medium
   source: Sir F.M. Eden, The State of the Poor, Vol. III (1797), p. 847 (citing 1775 local count)
-  notes: Leeds Township alone (excluding out-townships of the wider Parish/Borough, which together were ~30,000-35,000 in
-    1775; township rose to ~31,500 by 1796 per Eden p. 847).
+  notes: 'Method: Direct 1775 local house-to-house enumeration of Leeds Township reported verbatim in Sir F.M. Eden,
+    State of the Poor, Vol. III (1797), p. 847 (17,117 inhabitants; ~4,096 families / 3,400+ houses; wider Leeds
+    Parish/Borough incl. out-townships was ~30,000-35,000 in 1775).'
 - year: 1801
   value: 53162
   value_normalised: 53162
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Leeds Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Leeds Borough)
   notes: Leeds Town & Liberty / Borough (Leeds township alone 30,669).
 - year: 1811
   value: 62534
   value_normalised: 62534
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Leeds Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Leeds Borough)
   notes: Leeds Town & Liberty / Borough.
 - year: 1821
   value: 83796
   value_normalised: 83796
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Leeds Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Leeds Borough)
   notes: Leeds Town & Liberty / Borough.
 - year: 1831
   value: 123393
   value_normalised: 123393
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), West Riding summary
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), West Riding summary
   notes: Leeds Town & Liberty / Borough.
 - year: 1841
   value: 152054
   value_normalised: 152054
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988)'
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
   notes: Leeds Municipal Borough.
 - year: 1851
   value: 172270
   value_normalised: 172270
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
   notes: Leeds C.B. (consistent 1901/1911 boundary).
 - year: 1861
   value: 207165
   value_normalised: 207165
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leeds C.B. (consistent 1911 Census boundary).
 - year: 1871
   value: 259212
   value_normalised: 259212
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leeds C.B. (consistent 1911 Census boundary).
 - year: 1881
   value: 309119
   value_normalised: 309119
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leeds C.B. (consistent 1911 Census boundary).
 - year: 1891
   value: 367505
   value_normalised: 367505
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leeds C.B. (consistent 1911 Census boundary).
 - year: 1901
   value: 428968
   value_normalised: 428968
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leeds C.B. (consistent 1911 Census boundary).
 - year: 1911
   value: 445550
   value_normalised: 445550
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leeds C.B. (consistent 1911 Census boundary).

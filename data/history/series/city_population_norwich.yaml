@@ -3,8 +3,9 @@ title: Population of Norwich (c. 1770-1911)
 unit_source: persons
 unit_normalised: count
 geography: Norwich, Norfolk, England
-notes: 'Boundary guide: Norwich City & County of the City retained ancient municipal boundaries almost unchanged across 1801-1911
-  (minor 1907 adjustment), illustrating slow growth as East Anglian worsted manufacturing migrated to West Riding.'
+notes: 'Boundary guide: Norwich City & County of the City retained ancient municipal boundaries almost unchanged
+  across 1801-1911 (minor 1907 adjustment), illustrating slow growth as East Anglian worsted manufacturing migrated
+  to West Riding.'
 observations:
 - year: 1770
   value: 38000
@@ -12,101 +13,101 @@ observations:
   type: estimate
   confidence: medium
   source: Penelope Corfield, The Impact of English Towns, 1700-1800 (1982); C.W. Chalklin (1974)
-  notes: Pre-census estimate (~36k-40k c. 1770; 1752 local count 36,169; second/third largest provincial city in 1750, overtaken
-    by industrial North/Midlands by 1801).
+  notes: 'Method: Penelope Corfield (1982) / Chalklin (1974) interpolation between the 1752 local house-to-house
+    enumeration (36,169 inhabitants) and the 1786 local count (~40,051; 1801 Census 36,854). Range ~36k-40k c. 1770.'
 - year: 1801
   value: 36832
   value_normalised: 36832
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Norwich City.
 - year: 1811
   value: 37256
   value_normalised: 37256
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Norwich City.
 - year: 1821
   value: 50288
   value_normalised: 50288
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Norwich City.
 - year: 1831
   value: 61116
   value_normalised: 61116
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Norwich City.
 - year: 1841
   value: 62344
   value_normalised: 62344
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988)'
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
   notes: Norwich City.
 - year: 1851
   value: 68713
   value_normalised: 68713
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
   notes: Norwich C.B. (1901 boundary; 1911 boundary 1861=76,194 vs 1901 boundary 1861=74,891).
 - year: 1861
   value: 76194
   value_normalised: 76194
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Norwich C.B. (consistent 1911 Census boundary).
 - year: 1871
   value: 81865
   value_normalised: 81865
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Norwich C.B. (consistent 1911 Census boundary).
 - year: 1881
   value: 89525
   value_normalised: 89525
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Norwich C.B. (consistent 1911 Census boundary).
 - year: 1891
   value: 102890
   value_normalised: 102890
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Norwich C.B. (consistent 1911 Census boundary).
 - year: 1901
   value: 113922
   value_normalised: 113922
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Norwich C.B. (consistent 1911 Census boundary).
 - year: 1911
   value: 121478
   value_normalised: 121478
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Norwich C.B. (consistent 1911 Census boundary).

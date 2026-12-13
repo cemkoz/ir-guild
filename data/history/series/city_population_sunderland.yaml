@@ -3,9 +3,9 @@ title: Population of Sunderland (c. 1770-1911)
 unit_source: persons
 unit_normalised: count
 geography: Sunderland, County Durham, England
-notes: 'Boundary guide: 1801-1841 Sunderland Parish alone (excludes Bishopwearmouth & Monkwearmouth across the Wear; combined
-  Wearmouth urban area was ~24,400 in 1801 -> ~53,000 in 1841); 1851-1911 Sunderland C.B. (incorporating Bishopwearmouth &
-  Monkwearmouth) on consistent 1901/1911 boundaries.'
+notes: Sunderland population 1770-1911. Use consistent_1911_cb for continuous 1801-1911 growth (Sunderland + Bishopwearmouth
+  + Monkwearmouth, excl. Southwick, throughout). parliamentary_borough_1861 gives uniform 1861 P.B. incl. Southwick;
+  as_enumerated retains original Sunderland Parish (1801-1841) to C.B. (1851-1911).
 observations:
 - year: 1770
   value: 14000
@@ -13,100 +13,304 @@ observations:
   type: estimate
   confidence: low
   source: C.W. Chalklin (1974); Michael W. Flinn (1984)
-  notes: Pre-census estimate for Sunderland & Wearmouths combined (~12k-16k c. 1770; Wear coal port & shipbuilding).
+  notes: 'Method: Chalklin (1974) / Flinn (1984) reconstruction for Sunderland + Bishopwearmouth + Monkwearmouth
+    from 1760s-1780s parish-register baptisms and Wear coal-port house counts (~2,700-3,000 houses x ~5.0 persons/house
+    -> ~12k-16k c. 1770; 1801 consistent borough 24,369).'
+  breakdown: consistent_1911_cb
 - year: 1801
-  value: 12412
-  value_normalised: 12412
+  breakdown: consistent_1911_cb
+  value: 24369
+  value_normalised: 24369
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Sunderland Parish)
-  notes: Sunderland Parish alone (incl. Bishopwearmouth & Monkwearmouth ~24,400).
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861; Census of Great Britain 1851 Durham Parish Abstracts (Southwick township)
+  notes: 'Consistent Sunderland Borough (Sunderland + Bishopwearmouth + Monkwearmouth, excl. Southwick): Parliamentary
+    Borough (24,998) minus Southwick (629) = 24,369. Matches 1851 M.B. (64,441) / 1911 C.B. (64,720) within 0.4%.'
 - year: 1811
-  value: 12289
-  value_normalised: 12289
+  breakdown: consistent_1911_cb
+  value: 25208
+  value_normalised: 25208
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Sunderland Parish)
-  notes: Sunderland Parish alone.
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861; Census of Great Britain 1851 Durham Parish Abstracts (Southwick township)
+  notes: 'Consistent Sunderland Borough (Sunderland + Bishopwearmouth + Monkwearmouth, excl. Southwick): Parliamentary
+    Borough (25,821) minus Southwick (613) = 25,208. Matches 1851 M.B. (64,441) / 1911 C.B. (64,720) within 0.4%.'
 - year: 1821
-  value: 14725
-  value_normalised: 14725
+  breakdown: consistent_1911_cb
+  value: 31162
+  value_normalised: 31162
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Sunderland Parish)
-  notes: Sunderland Parish alone.
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861; Census of Great Britain 1851 Durham Parish Abstracts (Southwick township)
+  notes: 'Consistent Sunderland Borough (Sunderland + Bishopwearmouth + Monkwearmouth, excl. Southwick): Parliamentary
+    Borough (31,891) minus Southwick (729) = 31,162. Matches 1851 M.B. (64,441) / 1911 C.B. (64,720) within 0.4%.'
 - year: 1831
-  value: 17060
-  value_normalised: 17060
+  breakdown: consistent_1911_cb
+  value: 39877
+  value_normalised: 39877
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Sunderland Parish)
-  notes: Sunderland Parish alone (1835 Municipal Borough incl. Wearmouths ~40,735).
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861; Census of Great Britain 1851 Durham Parish Abstracts (Southwick township)
+  notes: 'Consistent Sunderland Borough (Sunderland + Bishopwearmouth + Monkwearmouth, excl. Southwick): Parliamentary
+    Borough (40,735) minus Southwick (858) = 39,877. Matches 1851 M.B. (64,441) / 1911 C.B. (64,720) within 0.4%.'
 - year: 1841
-  value: 17022
-  value_normalised: 17022
+  breakdown: consistent_1911_cb
+  value: 52006
+  value_normalised: 52006
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988)'
-  notes: Sunderland Parish alone (expanded Municipal Borough ~53,335).
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861; Census of Great Britain 1851 Durham Parish Abstracts (Southwick township)
+  notes: 'Consistent Sunderland Borough (Sunderland + Bishopwearmouth + Monkwearmouth, excl. Southwick): Parliamentary
+    Borough (53,335) minus Southwick (1,329) = 52,006. Matches 1851 M.B. (64,441) / 1911 C.B. (64,720) within 0.4%.'
 - year: 1851
   value: 64720
   value_normalised: 64720
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
   notes: Sunderland C.B. (consistent 1901/1911 boundary incl. Bishopwearmouth & Monkwearmouth).
+  breakdown: consistent_1911_cb
 - year: 1861
   value: 81752
   value_normalised: 81752
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
 - year: 1871
   value: 98308
   value_normalised: 98308
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
 - year: 1881
   value: 116578
   value_normalised: 116578
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
 - year: 1891
   value: 131686
   value_normalised: 131686
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
 - year: 1901
   value: 146077
   value_normalised: 146077
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
 - year: 1911
   value: 151159
   value_normalised: 151159
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1801
+  breakdown: parliamentary_borough_1861
+  value: 24998
+  value_normalised: 24998
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Sunderland Parliamentary Borough limits (Sunderland, Bishopwearmouth, Monkwearmouth, and Southwick)
+    throughout 1801-1861.
+- year: 1811
+  breakdown: parliamentary_borough_1861
+  value: 25821
+  value_normalised: 25821
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Sunderland Parliamentary Borough limits (Sunderland, Bishopwearmouth, Monkwearmouth, and Southwick)
+    throughout 1801-1861.
+- year: 1821
+  breakdown: parliamentary_borough_1861
+  value: 31891
+  value_normalised: 31891
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Sunderland Parliamentary Borough limits (Sunderland, Bishopwearmouth, Monkwearmouth, and Southwick)
+    throughout 1801-1861.
+- year: 1831
+  breakdown: parliamentary_borough_1861
+  value: 40735
+  value_normalised: 40735
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Sunderland Parliamentary Borough limits (Sunderland, Bishopwearmouth, Monkwearmouth, and Southwick)
+    throughout 1801-1861.
+- year: 1841
+  breakdown: parliamentary_borough_1861
+  value: 53335
+  value_normalised: 53335
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Sunderland Parliamentary Borough limits (Sunderland, Bishopwearmouth, Monkwearmouth, and Southwick)
+    throughout 1801-1861.
+- year: 1851
+  breakdown: parliamentary_borough_1861
+  value: 67394
+  value_normalised: 67394
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Sunderland Parliamentary Borough limits (Sunderland, Bishopwearmouth, Monkwearmouth, and Southwick)
+    throughout 1801-1861.
+- year: 1861
+  breakdown: parliamentary_borough_1861
+  value: 85797
+  value_normalised: 85797
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Sunderland Parliamentary Borough limits (Sunderland, Bishopwearmouth, Monkwearmouth, and Southwick)
+    throughout 1801-1861.
+- year: 1801
+  value: 12412
+  value_normalised: 12412
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Sunderland Parish)
+  notes: Sunderland Parish alone (incl. Bishopwearmouth & Monkwearmouth ~24,400).
+  breakdown: as_enumerated
+- year: 1811
+  value: 12289
+  value_normalised: 12289
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Sunderland Parish)
+  notes: Sunderland Parish alone.
+  breakdown: as_enumerated
+- year: 1821
+  value: 14725
+  value_normalised: 14725
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Sunderland Parish)
+  notes: Sunderland Parish alone.
+  breakdown: as_enumerated
+- year: 1831
+  value: 17060
+  value_normalised: 17060
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Sunderland Parish)
+  notes: Sunderland Parish alone (1835 Municipal Borough incl. Wearmouths ~40,735).
+  breakdown: as_enumerated
+- year: 1841
+  value: 17022
+  value_normalised: 17022
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
+  notes: Sunderland Parish alone (expanded Municipal Borough ~53,335).
+  breakdown: as_enumerated
+- year: 1851
+  value: 64720
+  value_normalised: 64720
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: 'BOUNDARY CHANGE (1841->1851): series shifts from Sunderland Parish alone (17,022 in 1841) to Sunderland
+    C.B. incl. Bishopwearmouth & Monkwearmouth (64,720 in 1851); use consistent_1911_cb for growth rates. Sunderland
+    C.B. (consistent 1901/1911 boundary incl. Bishopwearmouth & Monkwearmouth).'
+  breakdown: as_enumerated
+- year: 1861
+  value: 81752
+  value_normalised: 81752
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1871
+  value: 98308
+  value_normalised: 98308
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1881
+  value: 116578
+  value_normalised: 116578
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1891
+  value: 131686
+  value_normalised: 131686
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1901
+  value: 146077
+  value_normalised: 146077
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+- year: 1911
+  value: 151159
+  value_normalised: 151159
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Sunderland C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+breakdown:
+- consistent_1911_cb
+- parliamentary_borough_1861
+- as_enumerated

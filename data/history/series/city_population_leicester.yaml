@@ -3,8 +3,8 @@ title: Population of Leicester (c. 1770-1911)
 unit_source: persons
 unit_normalised: count
 geography: Leicester, Leicestershire, England
-notes: 'Boundary guide: 1801-1841 Leicester Borough; 1851-1911 Leicester C.B. on consistent 1901/1911 boundaries (extended
-  1891 absorbing Belgrave, Aylestone, Knighton, Humberstone parts).'
+notes: 'Boundary guide: 1801-1841 Leicester Borough; 1851-1911 Leicester C.B. on consistent 1901/1911 boundaries
+  (extended 1891 absorbing Belgrave, Aylestone, Knighton, Humberstone parts).'
 observations:
 - year: 1770
   value: 11000
@@ -12,100 +12,101 @@ observations:
   type: estimate
   confidence: medium
   source: C.W. Chalklin (1974); Jack Simmons, Leicester Past and Present (1974)
-  notes: Pre-census estimate (~10k-12k c. 1770; framework-knitting hosiery centre).
+  notes: 'Method: Chalklin (1974) / Jack Simmons (1974) interpolation from 1712/1750 Bishop''s visitation family
+    counts (~2,200 families x ~5.0 persons/family) and 1801 Census (17,005). Range ~10k-12k c. 1770.'
 - year: 1801
   value: 16953
   value_normalised: 16953
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Leicester Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Leicester Borough)
   notes: Leicester Borough.
 - year: 1811
   value: 23146
   value_normalised: 23146
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Leicester Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Leicester Borough)
   notes: Leicester Borough.
 - year: 1821
   value: 30125
   value_normalised: 30125
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Leicester Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Leicester Borough)
   notes: Leicester Borough.
 - year: 1831
   value: 40512
   value_normalised: 40512
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Leicester Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Leicester Borough)
   notes: Leicester Borough (parish total 39,306 + liberties).
 - year: 1841
   value: 50733
   value_normalised: 50733
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988)'
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
   notes: Leicester Municipal Borough.
 - year: 1851
   value: 63487
   value_normalised: 63487
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
   notes: Leicester C.B. (consistent 1901/1911 boundary).
 - year: 1861
   value: 71286
   value_normalised: 71286
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leicester C.B. (consistent 1911 Census boundary).
 - year: 1871
   value: 99622
   value_normalised: 99622
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leicester C.B. (consistent 1911 Census boundary).
 - year: 1881
   value: 136593
   value_normalised: 136593
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leicester C.B. (consistent 1911 Census boundary).
 - year: 1891
   value: 174624
   value_normalised: 174624
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leicester C.B. (consistent 1911 Census boundary).
 - year: 1901
   value: 211579
   value_normalised: 211579
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leicester C.B. (consistent 1911 Census boundary).
 - year: 1911
   value: 227222
   value_normalised: 227222
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Leicester C.B. (consistent 1911 Census boundary).

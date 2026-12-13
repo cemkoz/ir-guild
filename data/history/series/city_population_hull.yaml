@@ -3,109 +3,323 @@ title: Population of Kingston upon Hull (c. 1770-1911)
 unit_source: persons
 unit_normalised: count
 geography: Kingston upon Hull, East Riding of Yorkshire, England
-notes: 'Boundary guide: 1801-1831 Hull with Sculcoates (HC 348 p. 10); 1841 Municipal Borough (1835 boundary); 1851-1911 Kingston
-  upon Hull C.B. on consistent 1901/1911 boundaries (extended 1882 & 1897).'
+notes: Kingston upon Hull population 1770-1911. Use consistent_1911_cb (1801-1911) or borough_1861 (exact observed
+  1801-1861) for break-free growth paths. as_enumerated retains original series.
 observations:
+- year: 1801
+  breakdown: consistent_1911_cb
+  value: 30712
+  value_normalised: 30712
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction: uniform 1861 Borough (29,580) scaled by 1851 overlap ratio (87,931
+    / 84,690 = 1.03827); removes the 1801/1811 enumeration-boundary anomaly in as_enumerated.'
+- year: 1811
+  breakdown: consistent_1911_cb
+  value: 38421
+  value_normalised: 38421
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction: uniform 1861 Borough (37,005) scaled by 1851 overlap ratio (87,931
+    / 84,690 = 1.03827); removes the 1801/1811 enumeration-boundary anomaly in as_enumerated.'
+- year: 1821
+  breakdown: consistent_1911_cb
+  value: 46224
+  value_normalised: 46224
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction: uniform 1861 Borough (44,520) scaled by 1851 overlap ratio (87,931
+    / 84,690 = 1.03827); removes the 1801/1811 enumeration-boundary anomaly in as_enumerated.'
+- year: 1831
+  breakdown: consistent_1911_cb
+  value: 53898
+  value_normalised: 53898
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction: uniform 1861 Borough (51,911) scaled by 1851 overlap ratio (87,931
+    / 84,690 = 1.03827); removes the 1801/1811 enumeration-boundary anomaly in as_enumerated.'
+- year: 1841
+  breakdown: consistent_1911_cb
+  value: 69884
+  value_normalised: 69884
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 C.B. reconstruction: uniform 1861 Borough (67,308) scaled by 1851 overlap ratio (87,931
+    / 84,690 = 1.03827); removes the 1801/1811 enumeration-boundary anomaly in as_enumerated.'
+- year: 1851
+  value: 87931
+  value_normalised: 87931
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: Kingston upon Hull C.B. (consistent 1901/1911 boundary).
+  breakdown: consistent_1911_cb
+- year: 1861
+  value: 101185
+  value_normalised: 101185
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1871
+  value: 125943
+  value_normalised: 125943
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1881
+  value: 165974
+  value_normalised: 165974
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1891
+  value: 200472
+  value_normalised: 200472
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1901
+  value: 240259
+  value_normalised: 240259
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1911
+  value: 277991
+  value_normalised: 277991
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1801
+  breakdown: borough_1861
+  value: 29580
+  value_normalised: 29580
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Kingston-upon-Hull Borough limits (1801-1861) from 1861 Census General Report (eliminates 1801/1811
+    Sculcoates/seamen break).
+- year: 1811
+  breakdown: borough_1861
+  value: 37005
+  value_normalised: 37005
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Kingston-upon-Hull Borough limits (1801-1861) from 1861 Census General Report (eliminates 1801/1811
+    Sculcoates/seamen break).
+- year: 1821
+  breakdown: borough_1861
+  value: 44520
+  value_normalised: 44520
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Kingston-upon-Hull Borough limits (1801-1861) from 1861 Census General Report (eliminates 1801/1811
+    Sculcoates/seamen break).
+- year: 1831
+  breakdown: borough_1861
+  value: 51911
+  value_normalised: 51911
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Kingston-upon-Hull Borough limits (1801-1861) from 1861 Census General Report (eliminates 1801/1811
+    Sculcoates/seamen break).
+- year: 1841
+  breakdown: borough_1861
+  value: 67308
+  value_normalised: 67308
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Kingston-upon-Hull Borough limits (1801-1861) from 1861 Census General Report (eliminates 1801/1811
+    Sculcoates/seamen break).
+- year: 1851
+  breakdown: borough_1861
+  value: 84690
+  value_normalised: 84690
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Kingston-upon-Hull Borough limits (1801-1861) from 1861 Census General Report (eliminates 1801/1811
+    Sculcoates/seamen break).
+- year: 1861
+  breakdown: borough_1861
+  value: 97661
+  value_normalised: 97661
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Uniform Kingston-upon-Hull Borough limits (1801-1861) from 1861 Census General Report (eliminates 1801/1811
+    Sculcoates/seamen break).
 - year: 1770
   value: 15000
   value_normalised: 15000
   type: estimate
   confidence: medium
   source: Gordon Jackson, Hull in the Eighteenth Century (1972); C.W. Chalklin (1974)
-  notes: Pre-census estimate (~13.5k-16k c. 1770; Humber/Baltic/whaling port serving Yorkshire & Sheffield).
+  notes: 'Method: Gordon Jackson (1972) / Chalklin (1974) reconstruction from 1760s-1770s Trinity House / parish-register
+    baptisms and 1777 local house survey (~3,000 houses x ~5.0 persons/house -> ~13.5k-16k c. 1770).'
+  breakdown: as_enumerated
 - year: 1801
   value: 34964
   value_normalised: 34964
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Hull with Sculcoates (excludes absent merchant seamen).
+  breakdown: as_enumerated
 - year: 1811
   value: 32437
   value_normalised: 32437
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
-  notes: Hull with Sculcoates (Napoleonic wartime seamen/Continental System dip).
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
+  notes: 'BOUNDARY/ENUMERATION NOTE: 1801-1811 dip reflects 1801 inclusion of wider liberty/seamen vs 1811; use
+    consistent_1911_cb or borough_1861 for growth rates. Hull with Sculcoates (Napoleonic wartime seamen/Continental
+    System dip).'
+  breakdown: as_enumerated
 - year: 1821
   value: 41874
   value_normalised: 41874
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Hull with Sculcoates.
+  breakdown: as_enumerated
 - year: 1831
   value: 49461
   value_normalised: 49461
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Hull with Sculcoates.
+  breakdown: as_enumerated
 - year: 1841
   value: 65670
   value_normalised: 65670
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988)'
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
   notes: Kingston upon Hull Municipal Borough.
+  breakdown: as_enumerated
 - year: 1851
   value: 87931
   value_normalised: 87931
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
-  notes: Kingston upon Hull C.B. (consistent 1901/1911 boundary).
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: 'BOUNDARY CHANGE (1841->1851): shifts from 1841 M.B. to 1911 C.B. boundary (adds ~3.8% peripheral parishes).
+    Kingston upon Hull C.B. (consistent 1901/1911 boundary).'
+  breakdown: as_enumerated
 - year: 1861
   value: 101185
   value_normalised: 101185
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1871
   value: 125943
   value_normalised: 125943
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1881
   value: 165974
   value_normalised: 165974
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1891
   value: 200472
   value_normalised: 200472
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1901
   value: 240259
   value_normalised: 240259
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1911
   value: 277991
   value_normalised: 277991
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Kingston upon Hull C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
+breakdown:
+- consistent_1911_cb
+- borough_1861
+- as_enumerated

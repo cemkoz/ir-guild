@@ -7,9 +7,10 @@ breakdown:
 - administrative_county_metropolis
 - greater_london
 - city_of_london
-notes: 'Boundary guide: (1) city_of_london = historic Square Mile (1.1 sq mi), which hollowed out after 1851; (2) administrative_county_metropolis
-  = Metropolis (1801-31) / Administrative County of London (117 sq mi, created 1889, 1851-1911 consistent boundary); (3) greater_london
-  = City + Metropolitan Police District (~693 sq mi), capturing late-Victorian suburbanisation. Pre-1801 marked type: estimate.'
+notes: 'Boundary guide: (1) city_of_london = historic Square Mile (1.1 sq mi), which hollowed out after 1851; (2)
+  administrative_county_metropolis = Metropolis (1801-31) / Administrative County of London (117 sq mi, created
+  1889, 1851-1911 consistent boundary); (3) greater_london = City + Metropolitan Police District (~693 sq mi), capturing
+  late-Victorian suburbanisation. Pre-1801 marked type: estimate.'
 observations:
 - year: 1770
   breakdown: administrative_county_metropolis
@@ -18,26 +19,27 @@ observations:
   type: estimate
   confidence: medium
   source: 'E.A. Wrigley, "Urban Growth and Agricultural Change" (1985), JIH 15(4): 683-728; C.W. Chalklin (1974)'
-  notes: Pre-census Bills of Mortality and parish-burial reconstruction for London Metropolis (~725k-775k c. 1770; ~675k in
-    1750).
+  notes: 'Method: E.A. Wrigley (1985) & Finlay/Shearer demographic reconstruction from London Bills of Mortality
+    burial/baptism totals and parish-register back-projection between ~675,000 (1750) and 959,310 (1801 Census).
+    Range ~725k-775k c. 1770.'
 - year: 1801
   breakdown: administrative_county_metropolis
   value: 864845
   value_normalised: 864845
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), Summary Table, p. 10
-  notes: Enumerated Metropolis (City, Westminster, Southwark, Bills of Mortality, adjacent parishes); Registration/Admin County
-    boundary equivalent ~958,863.
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), Summary Table, p. 10
+  notes: Enumerated Metropolis (City, Westminster, Southwark, Bills of Mortality, adjacent parishes); Registration/Admin
+    County boundary equivalent ~958,863.
 - year: 1811
   breakdown: administrative_county_metropolis
   value: 1009546
   value_normalised: 1009546
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), Summary Table, p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), Summary Table, p. 10
   notes: Enumerated Metropolis (HC 348, p. 10; County of London consistent boundary ~1,138,815).
 - year: 1821
   breakdown: administrative_county_metropolis
@@ -45,8 +47,8 @@ observations:
   value_normalised: 1225694
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), Summary Table, p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), Summary Table, p. 10
   notes: Enumerated Metropolis (HC 348, p. 10; County of London consistent boundary ~1,378,947).
 - year: 1831
   breakdown: administrative_county_metropolis
@@ -54,8 +56,8 @@ observations:
   value_normalised: 1474069
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), Summary Table, p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), Summary Table, p. 10
   notes: Enumerated Metropolis (HC 348, p. 10; County of London consistent boundary ~1,654,994).
 - year: 1841
   breakdown: administrative_county_metropolis
@@ -63,9 +65,9 @@ observations:
   value_normalised: 1948417
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988); B.R. Mitchell, British Historical Statistics (1988), Population
-    Table 8'
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988); B.R. Mitchell, British Historical Statistics
+    (1988), Population Table 8'
   notes: Registration London / Administrative County of London equivalent boundary.
 - year: 1851
   breakdown: administrative_county_metropolis
@@ -73,8 +75,8 @@ observations:
   value_normalised: 2363341
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
   notes: Administrative County of London (1901 consistent boundary, 117 sq mi / 74,816 acres).
 - year: 1861
   breakdown: administrative_county_metropolis
@@ -82,8 +84,8 @@ observations:
   value_normalised: 2808494
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Administrative County of London (consistent 1911 boundary; identical in 1901 Table XIV and 1911 Table 14).
 - year: 1871
   breakdown: administrative_county_metropolis
@@ -91,8 +93,8 @@ observations:
   value_normalised: 3261396
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Administrative County of London (consistent 1911 boundary).
 - year: 1881
   breakdown: administrative_county_metropolis
@@ -100,8 +102,8 @@ observations:
   value_normalised: 3830297
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Administrative County of London (consistent 1911 boundary).
 - year: 1891
   breakdown: administrative_county_metropolis
@@ -109,8 +111,8 @@ observations:
   value_normalised: 4227954
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Administrative County of London (consistent 1911 boundary; London County Council created 1889).
 - year: 1901
   breakdown: administrative_county_metropolis
@@ -118,8 +120,8 @@ observations:
   value_normalised: 4536267
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Peak population of the Administrative County of London (inner 28 Metropolitan Boroughs + City of London).
 - year: 1911
   breakdown: administrative_county_metropolis
@@ -127,16 +129,18 @@ observations:
   value_normalised: 4521685
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
-  notes: First decennial decline of Administrative County (-0.3%) as population suburbanised into Outer Ring of Greater London.
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: First decennial decline of Administrative County (-0.3%) as population suburbanised into Outer Ring of
+    Greater London.
 - year: 1801
   breakdown: greater_london
   value: 1096784
   value_normalised: 1096784
   type: estimate
   confidence: medium
-  source: B.R. Mitchell, British Historical Statistics (1988); Census of England and Wales, 1911, General Report (Cd. 8491)
+  source: B.R. Mitchell, British Historical Statistics (1988); Census of England and Wales, 1911, General Report
+    (Cd. 8491)
   notes: Back-cast Greater London (City + Metropolitan Police District, ~15-mile radius from Charing Cross).
 - year: 1841
   breakdown: greater_london
@@ -201,15 +205,16 @@ observations:
   type: observed
   confidence: high
   source: Census of England and Wales, 1911, General Report (Cd. 8491); B.R. Mitchell (1988)
-  notes: Greater London (4,521,685 Inner County + 2,729,673 Outer Ring suburbs such as West Ham, Croydon, Tottenham, Willesden).
+  notes: Greater London (4,521,685 Inner County + 2,729,673 Outer Ring suburbs such as West Ham, Croydon, Tottenham,
+    Willesden).
 - year: 1801
   breakdown: city_of_london
   value: 156859
   value_normalised: 156859
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10 (within walls 75,171 + without walls 81,688)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10 (within walls 75,171 + without walls 81,688)
   notes: City of London within and without the walls (1801).
 - year: 1851
   breakdown: city_of_london
@@ -217,8 +222,8 @@ observations:
   value_normalised: 127869
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
   notes: City of London (night-time resident population).
 - year: 1861
   breakdown: city_of_london
@@ -226,8 +231,8 @@ observations:
   value_normalised: 112063
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: City of London (commercialisation displacing residents).
 - year: 1871
   breakdown: city_of_london
@@ -235,8 +240,8 @@ observations:
   value_normalised: 74897
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: City of London.
 - year: 1881
   breakdown: city_of_london
@@ -244,8 +249,8 @@ observations:
   value_normalised: 50652
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: City of London.
 - year: 1891
   breakdown: city_of_london
@@ -253,8 +258,8 @@ observations:
   value_normalised: 37702
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: City of London.
 - year: 1901
   breakdown: city_of_london
@@ -262,8 +267,8 @@ observations:
   value_normalised: 26923
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: City of London.
 - year: 1911
   breakdown: city_of_london
@@ -271,6 +276,6 @@ observations:
   value_normalised: 19657
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: City of London (night-time residents fell -87% since 1801 while daytime workforce exceeded 360,000).

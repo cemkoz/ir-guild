@@ -3,9 +3,9 @@ title: Population of Portsmouth (c. 1770-1911)
 unit_source: persons
 unit_normalised: count
 geography: Portsmouth, Hampshire, England
-notes: 'Boundary guide: Portsmouth Borough including Portsea & Southsea (excludes Gosport across the harbour; HC 348 p. 10
-  combined Portsmouth+Portsea+Gosport = 43,461 in 1801 -> 63,026 in 1831). 1851-1911 Portsmouth C.B. on consistent 1901/1911
-  boundaries. Royal Navy dockyard city; Top 20 in 1801, 1851, 1911.'
+notes: 'Boundary guide: Portsmouth Borough including Portsea & Southsea (excludes Gosport across the harbour; HC
+  348 p. 10 combined Portsmouth+Portsea+Gosport = 43,461 in 1801 -> 63,026 in 1831). 1851-1911 Portsmouth C.B. on
+  consistent 1901/1911 boundaries. Royal Navy dockyard city; Top 20 in 1801, 1851, 1911.'
 observations:
 - year: 1770
   value: 20000
@@ -13,100 +13,102 @@ observations:
   type: estimate
   confidence: low
   source: C.W. Chalklin (1974)
-  notes: Pre-census estimate for Portsmouth & Portsea (~18k-22k c. 1770; highly sensitive to wartime naval/garrison deployments).
+  notes: 'Method: Chalklin (1974) reconstruction for Portsmouth + Portsea from naval dockyard records, parish-register
+    baptisms, and 1770s rate-book house counts (~3,800-4,200 houses x ~5.0 persons/house -> ~18k-22k c. 1770; highly
+    sensitive to wartime garrison/fleet).'
 - year: 1801
   value: 33226
   value_normalised: 33226
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Portsmouth Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Portsmouth Borough)
   notes: Portsmouth & Portsea Borough (excl. Gosport).
 - year: 1811
   value: 40567
   value_normalised: 40567
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Portsmouth Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Portsmouth Borough)
   notes: Portsmouth & Portsea Borough.
 - year: 1821
   value: 45648
   value_normalised: 45648
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Portsmouth Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Portsmouth Borough)
   notes: Portsmouth & Portsea Borough.
 - year: 1831
   value: 50389
   value_normalised: 50389
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Portsmouth Borough)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Portsmouth Borough)
   notes: Portsmouth & Portsea Borough.
 - year: 1841
   value: 53032
   value_normalised: 53032
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988)'
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
   notes: Portsmouth Municipal Borough.
 - year: 1851
   value: 72126
   value_normalised: 72126
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
   notes: Portsmouth C.B. (consistent 1901 boundary).
 - year: 1861
   value: 95303
   value_normalised: 95303
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Portsmouth C.B. (consistent 1911 Census boundary).
 - year: 1871
   value: 114383
   value_normalised: 114383
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Portsmouth C.B. (consistent 1911 Census boundary).
 - year: 1881
   value: 128579
   value_normalised: 128579
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Portsmouth C.B. (consistent 1911 Census boundary).
 - year: 1891
   value: 159981
   value_normalised: 159981
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Portsmouth C.B. (consistent 1911 Census boundary).
 - year: 1901
   value: 188928
   value_normalised: 188928
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Portsmouth C.B. (consistent 1911 Census boundary).
 - year: 1911
   value: 231141
   value_normalised: 231141
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Portsmouth C.B. (consistent 1911 Census boundary).

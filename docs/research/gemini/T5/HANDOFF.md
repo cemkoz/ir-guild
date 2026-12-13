@@ -54,9 +54,26 @@ All files reside strictly within `data/history/` and `docs/research/gemini/T5/` 
 
 ---
 
-## 4. Open Questions for the Claude Research & Engine Teams
+## 5. Round 2 Audit Response (`docs/research/audits/gemini-T5-2026-12-12.md`)
 
-1. **Handling Boundary Jumps in Simulation Calibration:**
-   For cities where 1801–1841 parish/township boundaries differ from 1851–1911 County Borough boundaries (e.g. Bradford, Sunderland, Potteries, Nottingham), should the sim consume the raw official series with boundary-change metadata, or would you like an additional `type: estimate` consistent-boundary 1801–1841 column (e.g. reconstructed from Law 1967 / Robson 1973) in a follow-up?
-2. **Next Task Order (`T9` -> `T7`):**
-   We saw Issue #16 and PR #20 updating the priority order to **`T2 → T9 → T5 → T7 → T3 → T8 → T6 → T4`**. With T1 merged, T2 pushed on `gemini/T2`, and T5 now pushed on `gemini/T5`, we will proceed immediately to **T9 (Transport & trade capacity, regional price gaps, and trade credit, 1770–1914)** on branch `gemini/T9`, followed by T7, unless you flag any T2/T5 audit items first.
+All blocking and non-blocking items from Claude's Round 1 audit of PR #28 have been resolved:
+
+### Blocking Item Resolved — Consistent-Boundary Breakdowns (1801–1911)
+Every flagged city (plus Hull and Edinburgh, which also showed pre-1851 boundary breaks) now provides a **break-free consistent-boundary breakdown across 1801–1911** alongside an `as_enumerated` breakdown with explicit `BOUNDARY CHANGE` notes, following the `london` / `manchester` multi-breakdown model and sourced directly from *Census of England and Wales, 1861, Vol. III, General Report* (uniform 1801–1861 Principal Boroughs table), parish abstracts, and *Census of England and Wales, 1911, Summary Tables* (consistent 1911 C.B. boundaries):
+- **`bradford`:** `consistent_1911_cb` (1851–1911 observed 1911 C.B.; 1801–1841 anchored to Bradford Ancient Parish scaled by 1851 overlap `139,929 / 149,543`, `type: estimate`) + `borough_1847_1861` (exact observed 4-township borough `13,264 → 106,218`) + `as_enumerated`.
+- **`sunderland`:** `consistent_1911_cb` (1801–1841 exact observed Parliamentary Borough minus Southwick township `24,369 → 52,006`, joining 1851–1911 Sunderland C.B. `64,720 → 151,159`) + `parliamentary_borough_1861` + `as_enumerated`.
+- **`plymouth`:** `consistent_three_towns_1914` (exact observed sum of Plymouth + Devonport/Stoke Damerel + East Stonehouse `43,194 → 208,819`, amalgamated 1914) + `consistent_plymouth_cb` (Plymouth Borough alone `16,040 → 112,030`) + `as_enumerated`.
+- **`newcastle`:** `consistent_1911_cb` (1861–1911 observed 1911 C.B. incl. 1904 annexations; 1801–1851 scaled from uniform 1835–1901 Borough at 1861 overlap `117,876 / 109,108`) + `consistent_1901_cb` (exact observed `33,048 → 215,328`, excl. Gateshead) + `as_enumerated`.
+- **`potteries`:** `consistent_1911_cb` (1861–1911 observed Federated Stoke-on-Trent C.B. `110,886 → 234,534`; 1801–1851 scaled from Six-Towns Parliamentary Borough at 1861 overlap `110,886 / 101,207`) + `parliamentary_borough_1861` (exact observed `23,278 → 101,207`) + `as_enumerated`.
+- **`bolton`:** `consistent_1911_cb` (1851–1911 observed 1911 C.B. `77,806 → 180,851`; 1801–1841 anchored to Bolton-le-Moors Parish scaled at 1851 overlap `77,806 / 86,660`) + `borough_1838_1861` (exact observed `17,966 → 70,395`) + `as_enumerated`.
+- **`nottingham`:** `consistent_1911_cb` (1801–1841 exact parish-recomputed sum of Old Borough + Radford + Basford + Sneinton + Lenton + Bulwell `36,290 → 86,268`, joining 1851–1911 extended C.B. `98,911 → 259,904`) + `old_borough_1861` + `as_enumerated`.
+- **`hull`:** `consistent_1911_cb` + `borough_1861` (removing the spurious 1801→1811 dip) + `as_enumerated`.
+- **`edinburgh`:** `consistent_edinburgh_excl_leith` (exact observed `67,288 → 320,318`, removing the fake 1841→1851 drop when Leith was separated) + `as_enumerated`.
+
+### Non-Blocking Items Resolved
+- **Pre-1801 estimates:** Every pre-1801 observation across all 25 city files now states the explicit estimation method, local count / house-count multiplier / parish-register basis, and source in `notes`.
+- **Coalbrookdale proxy caveat:** `city_population_coalbrookdale.yaml` explicitly notes in both top-level `notes` and 1801/1851/1861 observations that Madeley parish understates the wider Ironbridge Gorge / East Shropshire industrial district (Madeley Registration District = 27,627 in 1851, 30,395 in 1861).
+
+### Verification
+- `python tools/validate_data.py` against current `origin/main` (`484a639`): **0 error(s)**, **0 duplicates** across all 25 city series.
+- Growth-rate scan across every `consistent_*` breakdown confirms **zero spurious boundary jumps or drops** between 1801 and 1911.

@@ -7,9 +7,9 @@ breakdown:
 - manchester_and_salford
 - manchester_cb
 - salford_cb
-notes: 'Boundary guide: Manchester and Salford formed a single contiguous urban core across the River Irwell yet remained
-  separate County Boroughs. Series provides manchester_and_salford (continuous 1773-1911) plus separate manchester_cb and
-  salford_cb (1851-1911). Manchester incorporated as M.B. 1838, extended 1885, 1890, 1904, 1909.'
+notes: 'Boundary guide: Manchester and Salford formed a single contiguous urban core across the River Irwell yet
+  remained separate County Boroughs. Series provides manchester_and_salford (continuous 1773-1911) plus separate
+  manchester_cb and salford_cb (1851-1911). Manchester incorporated as M.B. 1838, extended 1885, 1890, 1904, 1909.'
 observations:
 - year: 1773
   breakdown: manchester_and_salford
@@ -18,16 +18,17 @@ observations:
   type: estimate
   confidence: high
   source: John Aikin, Description of the Country round Manchester (1795), Manchester enumeration table
-  notes: 'Pre-1801 local house-to-house survey (1773-74): Manchester town 22,481 + Salford 4,765 = 27,246 (entire Manchester
-    parish 42,937). Marked type: estimate per T5 convention for pre-1801 counts.'
+  notes: 'Method: Direct 1773-74 local house-to-house enumeration (Dr Thomas Percival, reported in John Aikin 1795,
+    p. 157): Manchester town 22,481 (3,402 houses, 6.61/house) + Salford 4,765 = 27,246 (entire Manchester parish
+    42,937). Marked type: estimate per T5 pre-1801 rule.'
 - year: 1801
   breakdown: manchester_and_salford
   value: 94876
   value_normalised: 94876
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Manchester, Salford, and Reform Bill suburbs (Manchester township alone 70,409; Salford 13,611).
 - year: 1811
   breakdown: manchester_and_salford
@@ -35,8 +36,8 @@ observations:
   value_normalised: 115874
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Manchester, Salford, and suburbs.
 - year: 1821
   breakdown: manchester_and_salford
@@ -44,8 +45,8 @@ observations:
   value_normalised: 161635
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Manchester, Salford, and suburbs.
 - year: 1831
   breakdown: manchester_and_salford
@@ -53,8 +54,8 @@ observations:
   value_normalised: 237832
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Manchester, Salford, and suburbs (Manchester township alone 142,026; entire Parish 271,000).
 - year: 1841
   breakdown: manchester_and_salford
@@ -62,8 +63,8 @@ observations:
   value_normalised: 296183
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988)'
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
   notes: Manchester, Salford, and suburbs (Manchester municipal borough ~235,507 + Salford ~53,200).
 - year: 1851
   breakdown: manchester_and_salford
@@ -71,8 +72,8 @@ observations:
   value_normalised: 420718
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
   notes: Sum of Manchester C.B. (335,610) + Salford C.B. (85,108) on consistent 1901 boundaries.
 - year: 1861
   breakdown: manchester_and_salford
@@ -80,8 +81,8 @@ observations:
   value_normalised: 506610
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sum of Manchester C.B. (404,161) + Salford C.B. (102,449) on consistent 1911 boundaries.
 - year: 1871
   breakdown: manchester_and_salford
@@ -89,8 +90,8 @@ observations:
   value_normalised: 576964
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sum of Manchester C.B. (452,163) + Salford C.B. (124,801) on consistent 1911 boundaries.
 - year: 1881
   breakdown: manchester_and_salford
@@ -98,8 +99,8 @@ observations:
   value_normalised: 689466
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sum of Manchester C.B. (513,231) + Salford C.B. (176,235) on consistent 1911 boundaries.
 - year: 1891
   breakdown: manchester_and_salford
@@ -107,8 +108,8 @@ observations:
   value_normalised: 773880
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sum of Manchester C.B. (575,741) + Salford C.B. (198,139) on consistent 1911 boundaries.
 - year: 1901
   breakdown: manchester_and_salford
@@ -116,8 +117,8 @@ observations:
   value_normalised: 865830
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sum of Manchester C.B. (644,873) + Salford C.B. (220,957) on consistent 1911 boundaries.
 - year: 1911
   breakdown: manchester_and_salford
@@ -125,8 +126,8 @@ observations:
   value_normalised: 945690
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Sum of Manchester C.B. (714,333) + Salford C.B. (231,357) on consistent 1911 boundaries.
 - year: 1851
   breakdown: manchester_cb
@@ -134,17 +135,18 @@ observations:
   value_normalised: 335610
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
-  notes: Manchester C.B. (1901 consistent boundary, prior to 1904/1909 annexations of Moss Side, Withington, Gorton, Levenshulme).
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: Manchester C.B. (1901 consistent boundary, prior to 1904/1909 annexations of Moss Side, Withington, Gorton,
+    Levenshulme).
 - year: 1861
   breakdown: manchester_cb
   value: 404161
   value_normalised: 404161
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Manchester C.B. (1911 consistent boundary; 1901 boundary was 390,271).
 - year: 1871
   breakdown: manchester_cb
@@ -152,8 +154,8 @@ observations:
   value_normalised: 452163
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Manchester C.B. (1911 consistent boundary).
 - year: 1881
   breakdown: manchester_cb
@@ -161,8 +163,8 @@ observations:
   value_normalised: 513231
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Manchester C.B. (1911 consistent boundary).
 - year: 1891
   breakdown: manchester_cb
@@ -170,8 +172,8 @@ observations:
   value_normalised: 575741
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Manchester C.B. (1911 consistent boundary; major 1885/1890 extensions).
 - year: 1901
   breakdown: manchester_cb
@@ -179,8 +181,8 @@ observations:
   value_normalised: 644873
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Manchester C.B. (1911 consistent boundary; 1901 boundary was 543,872 before 1904/1909 extensions).
 - year: 1911
   breakdown: manchester_cb
@@ -188,8 +190,8 @@ observations:
   value_normalised: 714333
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Manchester C.B. (1911 boundary).
 - year: 1851
   breakdown: salford_cb
@@ -197,8 +199,8 @@ observations:
   value_normalised: 85108
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
   notes: Salford C.B. (consistent boundary 1851-1911).
 - year: 1861
   breakdown: salford_cb
@@ -206,8 +208,8 @@ observations:
   value_normalised: 102449
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Salford C.B.
 - year: 1871
   breakdown: salford_cb
@@ -215,8 +217,8 @@ observations:
   value_normalised: 124801
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Salford C.B.
 - year: 1881
   breakdown: salford_cb
@@ -224,8 +226,8 @@ observations:
   value_normalised: 176235
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Salford C.B.
 - year: 1891
   breakdown: salford_cb
@@ -233,8 +235,8 @@ observations:
   value_normalised: 198139
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Salford C.B.
 - year: 1901
   breakdown: salford_cb
@@ -242,8 +244,8 @@ observations:
   value_normalised: 220957
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Salford C.B.
 - year: 1911
   breakdown: salford_cb
@@ -251,6 +253,6 @@ observations:
   value_normalised: 231357
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Salford C.B.

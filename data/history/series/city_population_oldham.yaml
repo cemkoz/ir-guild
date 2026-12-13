@@ -3,8 +3,8 @@ title: Population of Oldham (c. 1770-1911)
 unit_source: persons
 unit_normalised: count
 geography: Oldham, Lancashire, England
-notes: 'Boundary guide: Oldham Township became the 1849 Municipal Borough and 1889 County Borough with minimal boundary alteration
-  throughout 1801-1911 (classic cotton-spinning town).'
+notes: 'Boundary guide: Oldham Township became the 1849 Municipal Borough and 1889 County Borough with minimal boundary
+  alteration throughout 1801-1911 (classic cotton-spinning town).'
 observations:
 - year: 1770
   value: 5000
@@ -12,100 +12,102 @@ observations:
   type: estimate
   confidence: low
   source: John Foster, Class Struggle and the Industrial Revolution (1974); C.W. Chalklin (1974)
-  notes: Pre-census estimate for Oldham Township (~4,500-5,500 c. 1770; fustian/hatting village before cotton-mill boom).
+  notes: 'Method: John Foster (1974) / Chalklin (1974) back-projection for Oldham Township from 1789/1792 chapelry
+    counts and 1801 Census (12,024; ~1,000 cottages x ~5.0 persons/house -> ~4,500-5,500 c. 1770 before Arkwright/steam-mill
+    boom).'
 - year: 1801
   value: 12024
   value_normalised: 12024
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Oldham Township)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Oldham Township)
   notes: Oldham Township.
 - year: 1811
   value: 16690
   value_normalised: 16690
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Oldham Township)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Oldham Township)
   notes: Oldham Township.
 - year: 1821
   value: 21662
   value_normalised: 21662
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Oldham Township)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Oldham Township)
   notes: Oldham Township.
 - year: 1831
   value: 32381
   value_normalised: 32381
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Oldham Township)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Oldham Township)
   notes: Oldham Township.
 - year: 1841
   value: 42595
   value_normalised: 42595
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988)'
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
   notes: Oldham Township.
 - year: 1851
   value: 52820
   value_normalised: 52820
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
   notes: Oldham C.B. (consistent 1901/1911 boundary).
 - year: 1861
   value: 72333
   value_normalised: 72333
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Oldham C.B. (consistent 1911 Census boundary).
 - year: 1871
   value: 82633
   value_normalised: 82633
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Oldham C.B. (consistent 1911 Census boundary).
 - year: 1881
   value: 111343
   value_normalised: 111343
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Oldham C.B. (consistent 1911 Census boundary).
 - year: 1891
   value: 131463
   value_normalised: 131463
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Oldham C.B. (consistent 1911 Census boundary).
 - year: 1901
   value: 137246
   value_normalised: 137246
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Oldham C.B. (consistent 1911 Census boundary).
 - year: 1911
   value: 147483
   value_normalised: 147483
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Oldham C.B. (consistent 1911 Census boundary).

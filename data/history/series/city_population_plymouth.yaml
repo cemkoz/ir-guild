@@ -3,9 +3,9 @@ title: Population of Plymouth (Three Towns / Plymouth C.B.) (c. 1770-1911)
 unit_source: persons
 unit_normalised: count
 geography: Plymouth, Devon, England
-notes: 'Boundary guide: 1801-1841 Three Towns combined (Plymouth, Devonport, and East Stonehouse, HC 348 p. 10); 1851-1911
-  Plymouth C.B. alone (Devonport was a separate C.B.: 38,692 in 1851 -> 51,058 in 1861 -> 81,678 in 1911; merged into Plymouth
-  in 1914). Notes give combined Plymouth+Devonport totals for 1851-1911.'
+notes: Plymouth population 1770-1911. Use consistent_three_towns_1914 (Plymouth + Devonport + East Stonehouse, formally
+  amalgamated 1914) or consistent_plymouth_cb (Plymouth Borough alone) for break-free 1801-1911 growth paths. as_enumerated
+  retains the original series with 1851 boundary-drop note.
 observations:
 - year: 1770
   value: 25000
@@ -13,100 +13,349 @@ observations:
   type: estimate
   confidence: low
   source: C.W. Chalklin (1974)
-  notes: Pre-census estimate for Plymouth & Plymouth Dock/Devonport combined (~22k-28k c. 1770).
+  notes: 'Method: Chalklin (1974) reconstruction for Plymouth + Plymouth Dock (Devonport) from Admiralty dockyard
+    muster rolls, parish baptisms, and window-tax house counts (~4,500-5,000 houses x ~5.2 persons/house -> ~22k-28k
+    c. 1770; 1801 Census 43,194).'
+  breakdown: consistent_three_towns_1914
+- year: 1801
+  breakdown: consistent_three_towns_1914
+  value: 43194
+  value_normalised: 43194
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Three Towns combined (amalgamated into unified Plymouth C.B. in 1914): Plymouth Borough (16,040) + Devonport
+    Parliamentary Borough [Stoke Damerel + East Stonehouse] (27,154) = 43,194.'
+- year: 1811
+  breakdown: consistent_three_towns_1914
+  value: 56060
+  value_normalised: 56060
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Three Towns combined (amalgamated into unified Plymouth C.B. in 1914): Plymouth Borough (20,803) + Devonport
+    Parliamentary Borough [Stoke Damerel + East Stonehouse] (35,257) = 56,060.'
+- year: 1821
+  breakdown: consistent_three_towns_1914
+  value: 61212
+  value_normalised: 61212
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Three Towns combined (amalgamated into unified Plymouth C.B. in 1914): Plymouth Borough (21,591) + Devonport
+    Parliamentary Borough [Stoke Damerel + East Stonehouse] (39,621) = 61,212.'
+- year: 1831
+  breakdown: consistent_three_towns_1914
+  value: 75534
+  value_normalised: 75534
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Three Towns combined (amalgamated into unified Plymouth C.B. in 1914): Plymouth Borough (31,080) + Devonport
+    Parliamentary Borough [Stoke Damerel + East Stonehouse] (44,454) = 75,534.'
+- year: 1841
+  breakdown: consistent_three_towns_1914
+  value: 80052
+  value_normalised: 80052
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Three Towns combined (amalgamated into unified Plymouth C.B. in 1914): Plymouth Borough (36,520) + Devonport
+    Parliamentary Borough [Stoke Damerel + East Stonehouse] (43,532) = 80,052.'
+- year: 1851
+  breakdown: consistent_three_towns_1914
+  value: 102380
+  value_normalised: 102380
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Three Towns combined (amalgamated into unified Plymouth C.B. in 1914): Plymouth Borough (52,221) + Devonport
+    Parliamentary Borough [Stoke Damerel + East Stonehouse] (50,159) = 102,380.'
+- year: 1861
+  breakdown: consistent_three_towns_1914
+  value: 129183
+  value_normalised: 129183
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: 'Three Towns combined (amalgamated 1914): Plymouth C.B. (63,782) + Devonport C.B. (51,058) + East Stonehouse
+    U.D. (14,343) = 129,183.'
+- year: 1871
+  breakdown: consistent_three_towns_1914
+  value: 135266
+  value_normalised: 135266
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: 'Three Towns combined (amalgamated 1914): Plymouth C.B. (70,524) + Devonport C.B. (50,157) + East Stonehouse
+    U.D. (14,585) = 135,266.'
+- year: 1881
+  breakdown: consistent_three_towns_1914
+  value: 141389
+  value_normalised: 141389
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: 'Three Towns combined (amalgamated 1914): Plymouth C.B. (76,502) + Devonport C.B. (49,846) + East Stonehouse
+    U.D. (15,041) = 141,389.'
+- year: 1891
+  breakdown: consistent_three_towns_1914
+  value: 160365
+  value_normalised: 160365
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: 'Three Towns combined (amalgamated 1914): Plymouth C.B. (88,931) + Devonport C.B. (55,986) + East Stonehouse
+    U.D. (15,448) = 160,365.'
+- year: 1901
+  breakdown: consistent_three_towns_1914
+  value: 193181
+  value_normalised: 193181
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: 'Three Towns combined (amalgamated 1914): Plymouth C.B. (107,636) + Devonport C.B. (70,437) + East Stonehouse
+    U.D. (15,108) = 193,181.'
+- year: 1911
+  breakdown: consistent_three_towns_1914
+  value: 208819
+  value_normalised: 208819
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: 'Three Towns combined (amalgamated 1914): Plymouth C.B. (112,030) + Devonport C.B. (81,678) + East Stonehouse
+    U.D. (15,111) = 208,819.'
+- year: 1801
+  breakdown: consistent_plymouth_cb
+  value: 16040
+  value_normalised: 16040
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Plymouth Borough alone on uniform 1861 limits (differs from 1911 C.B. boundary by only 1.3% in 1851-1861).
+- year: 1811
+  breakdown: consistent_plymouth_cb
+  value: 20803
+  value_normalised: 20803
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Plymouth Borough alone on uniform 1861 limits (differs from 1911 C.B. boundary by only 1.3% in 1851-1861).
+- year: 1821
+  breakdown: consistent_plymouth_cb
+  value: 21591
+  value_normalised: 21591
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Plymouth Borough alone on uniform 1861 limits (differs from 1911 C.B. boundary by only 1.3% in 1851-1861).
+- year: 1831
+  breakdown: consistent_plymouth_cb
+  value: 31080
+  value_normalised: 31080
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Plymouth Borough alone on uniform 1861 limits (differs from 1911 C.B. boundary by only 1.3% in 1851-1861).
+- year: 1841
+  breakdown: consistent_plymouth_cb
+  value: 36520
+  value_normalised: 36520
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Plymouth Borough alone on uniform 1861 limits (differs from 1911 C.B. boundary by only 1.3% in 1851-1861).
+- year: 1851
+  breakdown: consistent_plymouth_cb
+  value: 52221
+  value_normalised: 52221
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: Plymouth Borough alone on uniform 1861 limits (differs from 1911 C.B. boundary by only 1.3% in 1851-1861).
+- year: 1861
+  breakdown: consistent_plymouth_cb
+  value: 63782
+  value_normalised: 63782
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: Plymouth C.B. alone on uniform 1911 limits (excl. Devonport C.B. and East Stonehouse U.D.).
+- year: 1871
+  breakdown: consistent_plymouth_cb
+  value: 70524
+  value_normalised: 70524
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: Plymouth C.B. alone on uniform 1911 limits (excl. Devonport C.B. and East Stonehouse U.D.).
+- year: 1881
+  breakdown: consistent_plymouth_cb
+  value: 76502
+  value_normalised: 76502
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: Plymouth C.B. alone on uniform 1911 limits (excl. Devonport C.B. and East Stonehouse U.D.).
+- year: 1891
+  breakdown: consistent_plymouth_cb
+  value: 88931
+  value_normalised: 88931
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: Plymouth C.B. alone on uniform 1911 limits (excl. Devonport C.B. and East Stonehouse U.D.).
+- year: 1901
+  breakdown: consistent_plymouth_cb
+  value: 107636
+  value_normalised: 107636
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: Plymouth C.B. alone on uniform 1911 limits (excl. Devonport C.B. and East Stonehouse U.D.).
+- year: 1911
+  breakdown: consistent_plymouth_cb
+  value: 112030
+  value_normalised: 112030
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1911, Summary Tables (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911
+    on consistent 1911 boundaries); 1901 Census Summary Tables (Cd. 1523)
+  notes: Plymouth C.B. alone on uniform 1911 limits (excl. Devonport C.B. and East Stonehouse U.D.).
 - year: 1801
   value: 43194
   value_normalised: 43194
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Plymouth, Devonport, and East Stonehouse combined (Plymouth alone ~16,040).
+  breakdown: as_enumerated
 - year: 1811
   value: 56060
   value_normalised: 56060
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Plymouth, Devonport, and Stonehouse combined.
+  breakdown: as_enumerated
 - year: 1821
   value: 61212
   value_normalised: 61212
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Plymouth, Devonport, and Stonehouse combined.
+  breakdown: as_enumerated
 - year: 1831
   value: 75534
   value_normalised: 75534
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831), p. 10
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831), p. 10
   notes: Plymouth, Devonport, and Stonehouse combined.
+  breakdown: as_enumerated
 - year: 1841
   value: 80059
   value_normalised: 80059
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988)'
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
   notes: Plymouth, Devonport, and Stonehouse combined (Plymouth M.B. alone ~36,527).
+  breakdown: as_enumerated
 - year: 1851
   value: 52922
   value_normalised: 52922
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901 on consistent
-    1901 boundaries), pp. 102-103'
-  notes: Plymouth C.B. alone (Devonport C.B. additional 38,692; combined 91,614).
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: 'BOUNDARY CHANGE (1841->1851): series drops Devonport (Stoke Damerel) and East Stonehouse, shifting from
+    Three Towns (80,059 in 1841) to Plymouth C.B. alone (52,922 in 1851); use consistent_three_towns_1914 or consistent_plymouth_cb
+    for growth rates. Plymouth C.B. alone (Devonport C.B. additional 38,692; combined 91,614).'
+  breakdown: as_enumerated
 - year: 1861
   value: 63782
   value_normalised: 63782
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Plymouth (Three Towns / Plymouth C.B.) C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1871
   value: 70524
   value_normalised: 70524
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Plymouth (Three Towns / Plymouth C.B.) C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1881
   value: 76502
   value_normalised: 76502
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Plymouth (Three Towns / Plymouth C.B.) C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1891
   value: 88931
   value_normalised: 88931
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Plymouth (Three Towns / Plymouth C.B.) C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1901
   value: 107636
   value_normalised: 107636
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Plymouth (Three Towns / Plymouth C.B.) C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1911
   value: 112030
   value_normalised: 112030
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: Plymouth C.B. alone (Devonport C.B. 81,678 additional; combined 193,708; amalgamated 1914).
+  breakdown: as_enumerated
+breakdown:
+- consistent_three_towns_1914
+- consistent_plymouth_cb
+- as_enumerated

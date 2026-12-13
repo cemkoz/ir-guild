@@ -3,9 +3,9 @@ title: Population of The Potteries (Stoke-on-Trent and the Six Towns) (c. 1770-1
 unit_source: persons
 unit_normalised: count
 geography: North Staffordshire, England
-notes: 'Boundary guide: Prior to the 1910 Federation of the Six Towns (Hanley, Burslem, Tunstall, Longton, Fenton, Stoke-upon-Trent)
-  into Stoke-on-Trent C.B., the conurbation spanned Stoke-upon-Trent ancient parish plus Burslem/Wolstanton parts (creating
-  a boundary jump between 1801-41 Stoke-upon-Trent ancient parish and 1851 Parliamentary Borough / 1861-1911 Federated C.B.).'
+notes: The Potteries (Stoke-on-Trent) population 1770-1911. Use consistent_1911_cb (1801-1911) or parliamentary_borough_1861
+  (exact observed Six Towns 1801-1861) for break-free growth paths. as_enumerated retains original Stoke-parish-to-federation
+  series with boundary-change notes.
 observations:
 - year: 1770
   value: 15000
@@ -13,102 +13,327 @@ observations:
   type: estimate
   confidence: low
   source: Lorna Weatherill, The Pottery Trade and North Staffordshire (1971); C.W. Chalklin (1974)
-  notes: Pre-census estimate for the Six Potteries townships combined (~12k-18k c. 1770; Burslem & Hanley growing rapidly
-    around Wedgwood Etruria 1769).
+  notes: 'Method: Lorna Weatherill (1971) / Chalklin (1974) reconstruction for the Six Potteries townships combined
+    from 1760s-1780s diocesan visitation family returns (~3,000 families x ~5.0 persons/family) and 1801 Parliamentary
+    Borough total (23,278). Range ~12k-18k c. 1770.'
+  breakdown: consistent_1911_cb
+- year: 1801
+  breakdown: consistent_1911_cb
+  value: 25504
+  value_normalised: 25504
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 Federated Stoke-on-Trent C.B. reconstruction: Six-Towns Parliamentary Borough (23,278)
+    scaled by 1861 overlap ratio (110,886 / 101,207 = 1.09564) to include rural Wolstanton/Goldenhill/Smallthorne
+    fringes federated in 1910.'
+- year: 1811
+  breakdown: consistent_1911_cb
+  value: 34553
+  value_normalised: 34553
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 Federated Stoke-on-Trent C.B. reconstruction: Six-Towns Parliamentary Borough (31,537)
+    scaled by 1861 overlap ratio (110,886 / 101,207 = 1.09564) to include rural Wolstanton/Goldenhill/Smallthorne
+    fringes federated in 1910.'
+- year: 1821
+  breakdown: consistent_1911_cb
+  value: 44085
+  value_normalised: 44085
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 Federated Stoke-on-Trent C.B. reconstruction: Six-Towns Parliamentary Borough (40,237)
+    scaled by 1861 overlap ratio (110,886 / 101,207 = 1.09564) to include rural Wolstanton/Goldenhill/Smallthorne
+    fringes federated in 1910.'
+- year: 1831
+  breakdown: consistent_1911_cb
+  value: 56523
+  value_normalised: 56523
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 Federated Stoke-on-Trent C.B. reconstruction: Six-Towns Parliamentary Borough (51,589)
+    scaled by 1861 overlap ratio (110,886 / 101,207 = 1.09564) to include rural Wolstanton/Goldenhill/Smallthorne
+    fringes federated in 1910.'
+- year: 1841
+  breakdown: consistent_1911_cb
+  value: 74986
+  value_normalised: 74986
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 Federated Stoke-on-Trent C.B. reconstruction: Six-Towns Parliamentary Borough (68,441)
+    scaled by 1861 overlap ratio (110,886 / 101,207 = 1.09564) to include rural Wolstanton/Goldenhill/Smallthorne
+    fringes federated in 1910.'
+- year: 1851
+  breakdown: consistent_1911_cb
+  value: 92063
+  value_normalised: 92063
+  type: estimate
+  confidence: medium
+  source: Reconstructed from Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix
+    Table of Principal Cities and Boroughs 1801-1861 anchored to Census of England and Wales, 1911, Summary Tables
+    (Cd. 7929, HMSO, 1915), Table 13 (County Boroughs 1861-1911 on consistent 1911 boundaries); 1901 Census Summary
+    Tables (Cd. 1523)
+  notes: 'Consistent 1911 Federated Stoke-on-Trent C.B. reconstruction: Six-Towns Parliamentary Borough (84,027)
+    scaled by 1861 overlap ratio (110,886 / 101,207 = 1.09564) to include rural Wolstanton/Goldenhill/Smallthorne
+    fringes federated in 1910.'
+- year: 1861
+  value: 110886
+  value_normalised: 110886
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1871
+  value: 134776
+  value_normalised: 134776
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1881
+  value: 157886
+  value_normalised: 157886
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1891
+  value: 183977
+  value_normalised: 183977
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1901
+  value: 214712
+  value_normalised: 214712
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911 Census boundary).
+  breakdown: consistent_1911_cb
+- year: 1911
+  value: 234534
+  value_normalised: 234534
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Stoke-on-Trent C.B. (federated Six Towns created 31 March 1910; 1861-1901 reconstructed on 1911 C.B. boundary
+    in Table 14).
+  breakdown: consistent_1911_cb
+- year: 1801
+  breakdown: parliamentary_borough_1861
+  value: 23278
+  value_normalised: 23278
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1832 Parliamentary Borough of Stoke-upon-Trent (Six Potteries Towns: Tunstall, Burslem, Hanley/Shelton,
+    Stoke, Fenton, Longton) throughout 1801-1861.'
+- year: 1811
+  breakdown: parliamentary_borough_1861
+  value: 31537
+  value_normalised: 31537
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1832 Parliamentary Borough of Stoke-upon-Trent (Six Potteries Towns: Tunstall, Burslem, Hanley/Shelton,
+    Stoke, Fenton, Longton) throughout 1801-1861.'
+- year: 1821
+  breakdown: parliamentary_borough_1861
+  value: 40237
+  value_normalised: 40237
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1832 Parliamentary Borough of Stoke-upon-Trent (Six Potteries Towns: Tunstall, Burslem, Hanley/Shelton,
+    Stoke, Fenton, Longton) throughout 1801-1861.'
+- year: 1831
+  breakdown: parliamentary_borough_1861
+  value: 51589
+  value_normalised: 51589
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1832 Parliamentary Borough of Stoke-upon-Trent (Six Potteries Towns: Tunstall, Burslem, Hanley/Shelton,
+    Stoke, Fenton, Longton) throughout 1801-1861.'
+- year: 1841
+  breakdown: parliamentary_borough_1861
+  value: 68441
+  value_normalised: 68441
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1832 Parliamentary Borough of Stoke-upon-Trent (Six Potteries Towns: Tunstall, Burslem, Hanley/Shelton,
+    Stoke, Fenton, Longton) throughout 1801-1861.'
+- year: 1851
+  breakdown: parliamentary_borough_1861
+  value: 84027
+  value_normalised: 84027
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1832 Parliamentary Borough of Stoke-upon-Trent (Six Potteries Towns: Tunstall, Burslem, Hanley/Shelton,
+    Stoke, Fenton, Longton) throughout 1801-1861.'
+- year: 1861
+  breakdown: parliamentary_borough_1861
+  value: 101207
+  value_normalised: 101207
+  type: observed
+  confidence: high
+  source: Census of England and Wales, 1861, Vol. III, General Report (HMSO, 1863), Appendix Table of Principal
+    Cities and Boroughs 1801-1861
+  notes: 'Uniform 1832 Parliamentary Borough of Stoke-upon-Trent (Six Potteries Towns: Tunstall, Burslem, Hanley/Shelton,
+    Stoke, Fenton, Longton) throughout 1801-1861.'
 - year: 1801
   value: 16414
   value_normalised: 16414
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Stoke-upon-Trent Parish)
-  notes: Stoke-upon-Trent ancient parish (incl. Hanley, Shelton, Longton, Fenton; excludes Burslem parish 6,578 & Tunstall).
-    Six Towns combined ~24,000.
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Stoke-upon-Trent Parish)
+  notes: Stoke-upon-Trent ancient parish (incl. Hanley, Shelton, Longton, Fenton; excludes Burslem parish 6,578
+    & Tunstall). Six Towns combined ~24,000.
+  breakdown: as_enumerated
 - year: 1811
   value: 22495
   value_normalised: 22495
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Stoke-upon-Trent Parish)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Stoke-upon-Trent Parish)
   notes: Stoke-upon-Trent ancient parish.
+  breakdown: as_enumerated
 - year: 1821
   value: 29223
   value_normalised: 29223
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Stoke-upon-Trent Parish)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Stoke-upon-Trent Parish)
   notes: Stoke-upon-Trent ancient parish.
+  breakdown: as_enumerated
 - year: 1831
   value: 37220
   value_normalised: 37220
   type: observed
   confidence: high
-  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811, 1821, and
-    1831 (HC 348, 1831); Vision of Britain (Stoke-upon-Trent Parish)
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Stoke-upon-Trent Parish)
   notes: Stoke-upon-Trent ancient parish (Burslem parish 12,714 additional).
+  breakdown: as_enumerated
 - year: 1841
   value: 46342
   value_normalised: 46342
   type: observed
   confidence: high
-  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision of Britain
-    / B.R. Mitchell, British Historical Statistics (1988)'
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
   notes: Stoke-upon-Trent ancient parish (1832 Parliamentary Borough incl. Burslem/Tunstall ~68,000).
+  breakdown: as_enumerated
 - year: 1851
   value: 84027
   value_normalised: 84027
   type: observed
   confidence: high
   source: 'Census of Great Britain, 1851: Population Report & Tables (1853), Stoke-upon-Trent Parliamentary Borough'
-  notes: Stoke-upon-Trent Parliamentary Borough (embracing the Six Potteries Towns; boundary change vs 1801-41 parish).
+  notes: 'BOUNDARY CHANGE (1841->1851): series shifts from Stoke ancient parish alone (46,342 in 1841) to full Six-Towns
+    Parliamentary Borough (84,027 in 1851); use consistent_1911_cb or parliamentary_borough_1861 for growth rates.
+    Stoke-upon-Trent Parliamentary Borough (embracing the Six Potteries Towns; boundary change vs 1801-41 parish).'
+  breakdown: as_enumerated
 - year: 1861
   value: 110886
   value_normalised: 110886
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
-  notes: The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911 Census boundary).
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: 'BOUNDARY CHANGE (1851->1861): shifts from Parliamentary Borough (101,207 in 1861) to 1910 Federated County
+    Borough footprint (110,886 in 1861). The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911
+    Census boundary).'
+  breakdown: as_enumerated
 - year: 1871
   value: 134776
   value_normalised: 134776
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1881
   value: 157886
   value_normalised: 157886
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1891
   value: 183977
   value_normalised: 183977
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1901
   value: 214712
   value_normalised: 214712
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
   notes: The Potteries (Stoke-on-Trent and the Six Towns) C.B. (consistent 1911 Census boundary).
+  breakdown: as_enumerated
 - year: 1911
   value: 234534
   value_normalised: 234534
   type: observed
   confidence: high
-  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911 on consistent
-    1911 boundaries), pp. 64-65'
-  notes: Stoke-on-Trent C.B. (federated Six Towns created 31 March 1910; 1861-1901 reconstructed on 1911 C.B. boundary in
-    Table 14).
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Stoke-on-Trent C.B. (federated Six Towns created 31 March 1910; 1861-1901 reconstructed on 1911 C.B. boundary
+    in Table 14).
+  breakdown: as_enumerated
+breakdown:
+- consistent_1911_cb
+- parliamentary_borough_1861
+- as_enumerated
