@@ -54,6 +54,7 @@ public partial class Main : Control
     public override void _Ready()
     {
         Theme = UiTheme.Build();
+        LoadSettings();
         GetWindow().SizeChanged += ApplyUiScale;
         ApplyUiScale();
         var bg = new ColorRect { Color = UiTheme.Background };
@@ -380,7 +381,7 @@ public partial class Main : Control
         else if (k.Keycode == Key.F11)
         {
             var win = GetWindow();
-            win.Mode = win.Mode == Window.ModeEnum.Fullscreen ? Window.ModeEnum.Windowed : Window.ModeEnum.Fullscreen;
+            win.Mode = win.Mode == Window.ModeEnum.Fullscreen ? Window.ModeEnum.Windowed : Window.ModeEnum.Fullscreen; SaveSettings();
             GetViewport().SetInputAsHandled();
         }
         else if (k.CtrlPressed && k.Keycode is Key.Equal or Key.Plus or Key.KpAdd or Key.Minus or Key.KpSubtract or Key.Key0 or Key.Kp0)
@@ -388,6 +389,7 @@ public partial class Main : Control
             _uiZoom = k.Keycode is Key.Key0 or Key.Kp0 ? 1f
                 : Mathf.Clamp(_uiZoom + (k.Keycode is Key.Minus or Key.KpSubtract ? -0.1f : 0.1f), 0.7f, 1.6f);
             ApplyUiScale();
+            SaveSettings();
             GetViewport().SetInputAsHandled();
         }
     }
@@ -803,7 +805,7 @@ public partial class Main : Control
             Folio.AddRow(_cityBody, "market", m.Good, GoodIcon(m.Good), good.Name, "",
                 new List<Folio.Figure>
                 {
-                    new("Price", $"{Ui.Money(m.PriceFarthings)} /{good.Unit}"),
+                    new("Price", Ui.UnitPrice(m.PriceFarthings, good)),
                     new("Vs normal", "×" + rel.ToString("0.00", CultureInfo.InvariantCulture)),
                     new("Yours here", mine > 0 ? Ui.Qty(mine) : "–"),
                 },
@@ -815,9 +817,9 @@ public partial class Main : Control
                         .OrderByDescending(x => g.Market(x.Id, goodId).PriceFarthings).FirstOrDefault();
                     f.AddChild(Folio.Numbers(
                         ("On the market", $"{Ui.Qty(mm.Stock)} {good.Unit}", "Stock held by the town's merchants"),
-                        ("Normal price", Ui.Money(good.BasePriceFarthings), null),
+                        ("Normal price", Ui.UnitPrice(good.BasePriceFarthings, good), null),
                         ("Buying " + Ui.Qty(_tradeSize), Ui.Money(qBuy), "Including your own price impact and the merchant's margin"),
-                        ("Dearest elsewhere", dearest is null ? "–" : $"{dearest.Name} {Ui.Money(g.Market(dearest.Id, goodId).PriceFarthings)}", "Before carriage")));
+                        ("Dearest elsewhere", dearest is null ? "–" : $"{dearest.Name} {Ui.UnitPrice(g.Market(dearest.Id, goodId).PriceFarthings, good)}", "Before carriage")));
                     return f;
                 }, RefreshCity, actions);
         }
@@ -1106,7 +1108,7 @@ public partial class Main : Control
     {
         var g = _game!;
         Ui.Clear(_marketsBody);
-        var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 260), Title = g.Good(_chartGood).Name + " price, per " + g.Good(_chartGood).Unit, Format = Ui.Money };
+        var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 260), Title = g.Good(_chartGood).Name + " price, per " + Ui.PerUnit(g.Good(_chartGood)), Format = v => Ui.Money(v * Ui.Lot(g.Good(_chartGood))) };
         int ci = 0;
         foreach (var c in g.Snap.Cities)
         {
@@ -1141,7 +1143,7 @@ public partial class Main : Control
                     foreach (var (c, p) in quotes)
                     {
                         grid.AddChild(Ui.Label(c.Name + (c.Abroad ? $" ({c.Region})" : ""), 14));
-                        grid.AddChild(Ui.Label($"{Ui.Money(p)} /{gd.Unit}", 14));
+                        grid.AddChild(Ui.Label(Ui.UnitPrice(p, gd), 14));
                         grid.AddChild(Ui.RelPrice(p, gd.BasePriceFarthings));
                     }
                     var f = Ui.Column(6);

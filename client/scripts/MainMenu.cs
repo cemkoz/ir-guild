@@ -89,6 +89,7 @@ public partial class Main
         col.AddChild(MenuItem("Overview of the game", () => ShowProspectus(0, false), "Six short pages on how the game works"));
         col.AddChild(MenuItem("Compendium", () => Compendium.Open(this), "The reference book: arts and methods, goods, towns, glossary (F1)"));
         col.AddChild(MenuItem("Load game", ShowLoadScreen, saves.Count == 0 ? "No saved games yet" : $"{saves.Count} saved game(s)", saves.Count == 0));
+        col.AddChild(MenuItem("Settings", () => ShowSettings(false), "Interface size, full screen, autosave"));
         col.AddChild(MenuItem("Quit", () => GetTree().Quit(), "Close the game"));
         col.AddChild(Ui.Spacer(0, 8));
         col.AddChild(Ui.Label("Prototype. Numbers are placeholders, not yet calibrated to history.", 11, UiTheme.InkSoft, true));
@@ -221,6 +222,7 @@ public partial class Main
         col.AddChild(MenuItem("Compendium", () => { CloseOverlay(); Compendium.Open(this); }, "The reference book (F1)"));
         bool canSave = _game is { Net: null };
         col.AddChild(MenuItem("Save game", SaveNow, canSave ? "Save to a new file; the game also saves itself each January" : "Multiplayer games can't be saved yet", !canSave));
+        col.AddChild(MenuItem("Settings", () => ShowSettings(true), "Interface size, full screen, autosave"));
         if (_saveNotice != null) col.AddChild(Ui.Label(_saveNotice, 13, UiTheme.Good, true));
         _saveNotice = null;
         col.AddChild(MenuItem("Main menu", () => { CloseOverlay(); foreach (var c in GetChildren().Skip(1)) c.QueueFree(); _game = null; ShowStartScreen(); }, "Leave this game (unsaved progress since January's autosave is lost)"));
@@ -260,7 +262,7 @@ public partial class Main
     /// <summary>Called from Refresh: one autosave each January in single-player.</summary>
     private void MaybeAutosave(GameSession g)
     {
-        if (g.Net != null || g.GameOver || g.Snap.Month != 0 || g.Snap.Tick == 0 || g.Snap.Year <= _autosaveYear) return;
+        if (!_autosaveOn || g.Net != null || g.GameOver || g.Snap.Month != 0 || g.Snap.Tick == 0 || g.Snap.Year <= _autosaveYear) return;
         _autosaveYear = g.Snap.Year;
         try { SaveGame.Save(g, SaveGame.AutosaveName); }
         catch (Exception e) when (e is System.IO.IOException or UnauthorizedAccessException) { GD.PushWarning("Autosave failed: " + e.Message); }

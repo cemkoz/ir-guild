@@ -56,6 +56,22 @@ public static class Ui
     public static string Money(long farthings) => IRGuild.Sim.Money.Format(farthings);
     public static string Days(int d) => d == 1 ? "1 day" : d < 14 ? $"{d} days" : $"{(d + 3) / 7} weeks";
 
+    /// <summary>
+    /// Display lot for a good's price: the smallest power of ten such that a lot is worth at least £0.10 at its
+    /// reference price, so cloth reads "£5.00 /100 yard" rather than "£0.050 /yard". Fixed per good, not per moment.
+    /// </summary>
+    public static long Lot(IRGuild.Sim.Data.Good g)
+    {
+        long lot = 1;
+        while (g.BasePriceFarthings * lot < 96 && lot < 1_000_000) lot *= 10;
+        return lot;
+    }
+
+    public static string PerUnit(IRGuild.Sim.Data.Good g) => Lot(g) == 1 ? g.Unit : $"{Lot(g):N0} {g.Unit}";
+
+    /// <summary>"£5.00 /100 yard".</summary>
+    public static string UnitPrice(long farthingsPerUnit, IRGuild.Sim.Data.Good g) => $"{Money(farthingsPerUnit * Lot(g))} /{PerUnit(g)}";
+
     public static string Qty(long q) => q.ToString("N0", CultureInfo.InvariantCulture);
 
     public static string MonthName(int m) => CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(m + 1);
