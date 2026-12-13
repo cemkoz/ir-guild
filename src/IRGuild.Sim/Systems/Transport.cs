@@ -41,7 +41,7 @@ public static class Transport
         Math2.MaxLong(0, WeeklyCapacity(data, s, link) - s.LinkTonnesThisWeek[link]);
 
     public static PathInfo Path(GameData data, WorldState s, int from, int to, int good) =>
-        Paths(data, s)[data.Goods[good].Bulk ? 0 : 1][from, to];
+        data.Goods[good].Tradable ? Paths(data, s)[data.Goods[good].Bulk ? 0 : 1][from, to] : PathInfo.Unreachable;
 
     /// <summary>Freight per tonne along a path at this week's congestion.</summary>
     public static long PathCostNow(GameData data, WorldState s, PathInfo p, bool bulk)

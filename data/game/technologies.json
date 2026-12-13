@@ -733,6 +733,128 @@
           "notes": "Register p = 6/2.4 against Nasmyth-era work, applied on the machine-tool shop. Takes steel in place of bar iron, so it spreads as steel gets cheap."
         }
       ]
+    },
+    {
+      "buildingType": "alkali_works",
+      "diffusionRate": 0.4,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: no share anchors in the register (Leblanc dominant by the 1850s, Solvay ~half of UK alkali by c.1900, literature recall)",
+      "methods": [
+        {
+          "id": "kelp_and_barilla",
+          "name": "Kelp and barilla alkali works",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1770,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0",
+          "notes": "Burnt seaweed (Scottish kelp) and Spanish barilla, leached and boiled."
+        },
+        {
+          "id": "leblanc_soda",
+          "name": "Leblanc soda works",
+          "historyId": "leblanc_soda",
+          "kind": "rebuild",
+          "fromYear": 1823,
+          "improves": [
+            "kelp_and_barilla"
+          ],
+          "labourProductivity": 3.0,
+          "capitalPerOutput": 0.8,
+          "otherCostFactor": 0.5,
+          "scale": 5.0,
+          "recipe": "make_soda_leblanc",
+          "calibration": "derived:history:leblanc_soda; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Muspratt at Liverpool after the salt duty was repealed (1823). Salt, pyrites and limestone in f; p is placeholder-judgement."
+        },
+        {
+          "id": "solvay_ammonia_soda",
+          "name": "Ammonia-soda works",
+          "historyId": "solvay_ammonia_soda",
+          "kind": "rebuild",
+          "fromYear": 1874,
+          "improves": [
+            "leblanc_soda"
+          ],
+          "labourProductivity": 6.0,
+          "capitalPerOutput": 0.8,
+          "otherCostFactor": 0.3,
+          "scale": 8.0,
+          "recipe": "make_soda_solvay",
+          "calibration": "derived:history:solvay_ammonia_soda; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Brunner Mond, Winnington 1874. Register: output per worker x2 and cost x0.59 against Leblanc; 1 t coal per t."
+        }
+      ]
+    },
+    {
+      "buildingType": "power_station",
+      "diffusionRate": 0.5,
+      "labourShareOfRunningCost": 0.4,
+      "calibration": "placeholder-judgement",
+      "methods": [
+        {
+          "id": "central_power_station",
+          "name": "Engine-driven central station",
+          "historyId": "central_power_station",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1882,
+          "initialShare": 1,
+          "calibration": "derived:history:central_power_station (base)",
+          "notes": "Holborn Viaduct and Godalming, 1882."
+        },
+        {
+          "id": "steam_turbine_station",
+          "name": "Turbo-alternator station",
+          "historyId": "steam_turbine",
+          "kind": "retrofit",
+          "fromYear": 1894,
+          "improves": [
+            "central_power_station"
+          ],
+          "labourProductivity": 1.6,
+          "capitalPerOutput": 0.7,
+          "otherCostFactor": 0.9,
+          "scale": 3.0,
+          "recipe": "generate_electricity_turbine",
+          "calibration": "derived:history:steam_turbine; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Parsons' turbo-generators (Forth Banks 1890; general after 1900). Coal per kWh from the register's c.1900 and 1913 figures; p, k placeholder."
+        }
+      ]
+    },
+    {
+      "buildingType": "motor_works",
+      "diffusionRate": 0.5,
+      "labourShareOfRunningCost": 0.7,
+      "calibration": "placeholder-judgement",
+      "methods": [
+        {
+          "id": "coachbuilt_motor_works",
+          "name": "Motor works (craft assembly)",
+          "historyId": "internal_combustion_engine",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1896,
+          "initialShare": 1,
+          "calibration": "derived:history:internal_combustion_engine (base)",
+          "notes": "Daimler at Coventry, 1896."
+        },
+        {
+          "id": "flow_assembly",
+          "name": "Flow assembly of standard models",
+          "kind": "rebuild",
+          "fromYear": 1911,
+          "improves": [
+            "coachbuilt_motor_works"
+          ],
+          "labourProductivity": 3.0,
+          "capitalPerOutput": 0.6,
+          "otherCostFactor": 0.8,
+          "scale": 5.0,
+          "calibration": "placeholder-phase0",
+          "notes": "Ford's Model T assembly at Trafford Park (1911); the moving line came in 1914. p is placeholder-judgement."
+        }
+      ]
     }
   ]
 }

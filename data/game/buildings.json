@@ -142,5 +142,46 @@
       "riverside"
     ],
     "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "alkali_works",
+    "name": "Alkali works",
+    "recipe": "make_soda_kelp",
+    "buildCostFarthings": 2400000,
+    "wagesPerMonthFarthings": 14400,
+    "batchesPerMonth": 4,
+    "plotKinds": [
+      "wharf",
+      "riverside",
+      "field"
+    ],
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "power_station",
+    "name": "Power station",
+    "recipe": "generate_electricity",
+    "buildCostFarthings": 19200000,
+    "wagesPerMonthFarthings": 20000,
+    "batchesPerMonth": 20,
+    "plotKinds": [
+      "town",
+      "wharf",
+      "riverside"
+    ],
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "motor_works",
+    "name": "Motor works",
+    "recipe": "build_motor_car",
+    "buildCostFarthings": 19200000,
+    "wagesPerMonthFarthings": 60000,
+    "batchesPerMonth": 2,
+    "plotKinds": [
+      "town",
+      "riverside"
+    ],
+    "calibration": "placeholder-phase0"
   }
 ]

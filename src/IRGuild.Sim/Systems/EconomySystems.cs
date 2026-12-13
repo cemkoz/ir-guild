@@ -38,6 +38,9 @@ internal static class EconomySystems
         {
             var city = data.Cities[c];
             s.Population[c] += city.AnnualPopulationGrowth.MulRound(s.Population[c]);
+            // A new good (ADR-019) opens with its markets at their reference stock, as the 1770 goods did.
+            for (int g = 0; g < s.GoodCount; g++)
+                if (data.Goods[g].FromYear == year && city.HasMarket[g]) s.Stock[s.Ix(c, g)] = Markets.TargetStock(data, s, c, g);
             // Draw a shock for every good in canonical order (even with no endowment) so that adding
             // an endowment in data never shifts the random stream for other cities or goods.
             for (int g = 0; g < s.GoodCount; g++)
@@ -89,6 +92,7 @@ internal static class EconomySystems
             Fixed growth = s.GrowthFactor(data, c);
             foreach (var e in data.Cities[c].Endowments)
             {
+                if (!s.Introduced(data, e.Good)) continue;
                 int ix = s.Ix(c, e.Good);
                 Fixed relPrice = Fixed.Ratio(s.PriceFarthings[ix], data.Goods[e.Good].BasePriceFarthings);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, e.SupplyElasticity), ResponseFloor, ResponseCeiling);
@@ -111,6 +115,7 @@ internal static class EconomySystems
             foreach (var ind in data.Cities[c].Industries)
             {
                 var r = data.Recipes[ind.Recipe];
+                if (!s.Introduced(data, r.Outputs[0].Good)) continue;
                 // Technique (ADR-012): the national mix of methods sets capacity, running cost and input use (1 abroad).
                 int type = data.Technology.TypeOfRecipe[ind.Recipe];
                 Fixed costFactor = type >= 0 ? Tech.Technology.CostFactor(data, s, type, c) : Fixed.One;
@@ -151,7 +156,7 @@ internal static class EconomySystems
             for (int g = 0; g < s.GoodCount; g++)
             {
                 var good = data.Goods[g];
-                if (good.HouseholdDemandPer1000PerMonth == Fixed.Zero) continue;
+                if (good.HouseholdDemandPer1000PerMonth == Fixed.Zero || !data.Cities[c].HasMarket[g] || !s.Introduced(data, g)) continue;
                 int ix = s.Ix(c, g);
                 Fixed relPrice = Fixed.Ratio(good.BasePriceFarthings, s.PriceFarthings[ix]);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, good.DemandElasticity), ResponseFloor, ResponseCeiling);
@@ -183,6 +188,7 @@ internal static class EconomySystems
                 for (int g = 0; g < s.GoodCount; g++)
                 {
                     if (!data.Cities[from].HasMarket[g] || !data.Cities[to].HasMarket[g]) continue;
+                    if (!data.Goods[g].Tradable || !s.Introduced(data, g)) continue;
                     // Carriers price off stocks (what a trade would actually pay), counting goods already afloat
                     // to the destination as if landed, so weekly shipments don't overshoot slow posted prices.
                     long pFrom = Markets.PriceAt(data, s, from, g, s.Stock[s.Ix(from, g)]);
@@ -256,7 +262,7 @@ internal static class EconomySystems
         for (int c = 0; c < s.CityCount; c++)
             for (int g = 0; g < s.GoodCount; g++)
             {
-                if (!data.Cities[c].HasMarket[g]) continue; // no market: price stays at reference
+                if (!data.Cities[c].HasMarket[g] || !s.Introduced(data, g)) continue; // no market (yet): price stays at reference
                 int ix = s.Ix(c, g);
                 long target = Markets.PriceAt(data, s, c, g, s.Stock[ix], out bool clamped);
                 if (clamped) s.PriceClampHits++;

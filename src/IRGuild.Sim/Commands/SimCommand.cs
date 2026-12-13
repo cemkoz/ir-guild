@@ -152,6 +152,7 @@ public sealed record BuyCommand(long Tick, string Firm, string City, string Good
         if (f is null || f.Bankrupt || !TryIndex(() => data.CityIndex(City), out int c) || !TryIndex(() => data.GoodIndex(Good), out int g))
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
+        if (!s.Introduced(data, g)) { Reject(s, f, $"{data.Goods[g].Name} is not made or sold before {data.Goods[g].FromYear}."); return; }
         var (q, cost) = Markets.Buy(data, s, f, c, g, Quantity);
         if (q == 0) Reject(s, f, "nothing bought (no stock or no cash).");
         else if (f.IsPlayer) s.Log(f.Index, $"Bought {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(cost)}.");
@@ -166,6 +167,7 @@ public sealed record SellCommand(long Tick, string Firm, string City, string Goo
         if (f is null || f.Bankrupt || !TryIndex(() => data.CityIndex(City), out int c) || !TryIndex(() => data.GoodIndex(Good), out int g))
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
+        if (!s.Introduced(data, g)) { Reject(s, f, $"{data.Goods[g].Name} is not made or sold before {data.Goods[g].FromYear}."); return; }
         var (q, rev) = Markets.Sell(data, s, f, c, g, Quantity);
         if (q == 0) Reject(s, f, "nothing to sell in that warehouse.");
         else if (f.IsPlayer) s.Log(f.Index, $"Sold {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(rev)}.");
@@ -181,6 +183,7 @@ public sealed record CreateRouteCommand(long Tick, string Firm, string From, str
         if (f is null || f.Bankrupt || !TryIndex(() => data.CityIndex(From), out int a) || !TryIndex(() => data.CityIndex(To), out int b)
             || !TryIndex(() => data.GoodIndex(Good), out int g))
         { Reject(s, f, "unknown firm, city or good."); return; }
+        if (!data.Goods[g].Tradable) { Reject(s, f, $"{data.Goods[g].Name} cannot be carried between towns."); return; }
         if (a == b || QuantityPerMonth <= 0 || !Systems.Transport.Path(data, s, a, b, g).Reachable) { Reject(s, f, "a route needs two connected cities and a positive quantity."); return; }
         s.Routes.Add(new TradeRoute
         {
