@@ -32,6 +32,7 @@ internal static class FirmSystems
             int staff = handStaffed ? b.StaffPercent : 100;
             long payroll = WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level * staff / 100;
             if (b.PayPremiumPercent > 0) payroll += payroll * b.PayPremiumPercent / 100; // ADR-026 set_pay
+            payroll = InstitutionSystem.WageFactor(data, s, b.City).MulRound(payroll); // ADR-028 mechanics' institute
             long wages = GameClock.Slice(payroll, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;
