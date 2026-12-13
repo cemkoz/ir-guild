@@ -78,6 +78,15 @@
 - Next: AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;
   Playtest moments: top-σ persistence, share of AI wealth in land, firm survival with and without the layer.
 
+## Engine — bar iron, steel and engineering (ADR-018, 2026-12-13)
+- Goods bar_iron, steel, machinery; works iron_forge, steelworks, engineering_works with 11 methods (finery → puddling → wet puddling;
+  crucible → Bessemer → open hearth / basic; millwrights → machine tools → standard parts on steel). Generators: `tools/tech/build_chains.py`
+  then `tools/tech/build_methods.py`; check with `tools/tech/chain_report.py /tmp/m_*.csv` (needs `--metrics`).
+- Methods may now switch input goods (Bessemer takes pig iron, crucible took bar iron); background uses the union of input goods.
+- Hands-off pig iron and steel track uk_output_benchmarks/6 within ~25% from 1830 (pig overshoots after 1890). Steel falls to £9 by 1880.
+- Open: hardware and cutlery still take pig iron (should take bar iron and steel); machinery is final demand only; supply/demand trends are
+  placeholder residuals for Playtest to refit. Next PR: chemicals, electricity, rubber, motor (good introduction years, non-tradable electricity).
+
 ## Engine — technology vintages (ADR-012, 2026-12-13)
 - `src/IRGuild.Sim/Technology/`, `data/game/technologies.json` (31 methods over the 7 works types with methods; written by
   `tools/tech/build_methods.py`). Works carry a method; `build {method?}` and `retrofit_building`; patents with licence per batch.

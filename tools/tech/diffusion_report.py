@@ -25,6 +25,10 @@ ANCHORS = [
     (1913, ["ring_spinning_frame"], 0.19, "output", "UK ring 10.4m of 55.6m spindles 1913 (register)"),
     (1845, ["steam_grinding_hull", "electroplating"], 0.5, "output", ">50% of Sheffield grinding troughs steam-driven by the 1840s (register)"),
     (1913, ["coal_cutting_machine"], 0.08, "output", "8% of coal machine-cut 1913 (register, VERIFIED)"),
+    # ADR-018 metal chains
+    (1788, ["charcoal_finery_chafery"], 0.50, "output", "fineries 15-20 kt of ~32 kt British bar 1788, potting ~50% (register)"),
+    (1805, ["puddling_and_rolling", "wet_puddling_pig_boiling"], 0.80, "lower", ">80% of British bar iron puddled by 1805 (register)"),
+    (1880, ["bessemer_converter", "gilchrist_thomas_basic_process"], 0.80, "output", "Bessemer 1.044 of 1.30 Mt UK steel 1880 (register; benchmarks)"),
 ]
 
 def load(paths):
@@ -57,10 +61,11 @@ def main(paths):
         if y not in years: continue
         sim = sum(share.get((y, m), 0) for m in ms)
         if kind == "upper": sq.append(max(0.0, sim - target) ** 2)
+        elif kind == "lower": sq.append(max(0.0, target - sim) ** 2)
         else: sq.append((sim - target) ** 2)
-        rel = "<=" if kind == "upper" else "  "
+        rel = {"upper": "<=", "lower": ">="}.get(kind, "  ")
         print(f"  {y} {'+'.join(ms)[:48]:<48} sim {sim:5.2f}  hist{rel}{target:4.2f}  | {note}")
-    if sq: print(f"  RMSE {math.sqrt(sum(sq) / len(sq)):.3f} (upper bounds count only when exceeded)\n")
+    if sq: print(f"  RMSE {math.sqrt(sum(sq) / len(sq)):.3f} (bounds count only when violated)\n")
     print("logistic fits of each method's output share (t50 = year it reaches 50% if the logistic continued)")
     for m in sorted({m for _, m in share}, key=lambda m: (types[m], m)):
         series = [(y, share.get((y, m), 0)) for y in years]
