@@ -46,6 +46,19 @@ public static class Housekeeping
             mem.Configured.Add(b.Id);
             mem.FollowUps.RemoveAt(i);
         }
+        // 1b. Staffing (ADR-029): a player's works runs at the staffing set by hand, so the bot does what a careful player would:
+        //     stand a works selling locally down when a month at full staff loses more than 5% of its sales, and take the hands
+        //     back on when it would earn more than 5% (the band keeps it from see-sawing around break-even).
+        foreach (var b in x.MyBuildings.Where(b => b.AutoSellOutputs).OrderBy(b => b.Id))
+        {
+            var month = CandidateGenerator.LocalMonth(x, b);
+            if (month is null) continue;
+            long band = month.Value.Revenue / 20;
+            if (b.StaffPercent > 0 && month.Value.Margin < -band)
+                x.Issue(new SetStaffingCommand(x.Tick, x.FirmId, b.Id, 0));
+            else if (b.StaffPercent == 0 && month.Value.Margin > band)
+                x.Issue(new SetStaffingCommand(x.Tick, x.FirmId, b.Id, 100));
+        }
         // 2. Liquidity: an overdrawn firm (no credit exists) sells its stock, stops buying routes, and after
         //    three months in debt sells its weakest works, as the built-in AI does.
         if (x.Firm.Cash + x.Firm.CreditLimit < 0) // beyond the credit line (PR 22): the bankruptcy clock runs

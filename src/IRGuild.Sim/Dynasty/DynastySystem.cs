@@ -467,6 +467,9 @@ public static class DynastySystem
             taught[p.Id] = gain;
         }
 
+        // ADR-028: a university college in the family's home town speeds its learning.
+        var civicLearn = new Fixed[st.Families.Count];
+        for (int i = 0; i < civicLearn.Length; i++) civicLearn[i] = Systems.InstitutionSystem.LearnFactor(data, s, st.Families[i].Firm);
         foreach (var p in st.People)
         {
             if (!p.Alive) continue;
@@ -487,7 +490,7 @@ public static class DynastySystem
             for (int n = 0; n < dd.IndustryCount; n++)
             {
                 Fixed k = p.KnowHow[n];
-                if (practise[n]) k += learn * Traits.LearnFactor(dd, p, n) * (Fixed.One - k);
+                if (practise[n]) k += learn * Traits.LearnFactor(dd, p, n) * civicLearn[fam.Index] * (Fixed.One - k);
                 else if (age >= adult) k -= decay * k;
                 if (taught[p.Id] is { } g) k += g[n];
                 p.KnowHow[n] = Fixed.Clamp(k, Fixed.Zero, Fixed.One);

@@ -1,0 +1,57 @@
+<!doctype html><html><head><link rel=stylesheet href="file:///mnt/project-files/gui-audit/kit/mockkit.css"><link rel=stylesheet href="common.css">
+<style>.pz{position:absolute;overflow:hidden;background:#d9d0b0}
+.pz img{position:absolute;width:1254px}
+.fchip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid var(--ink-soft);background:var(--paper-light);font-size:18px;white-space:nowrap}
+.fchip b{font:600 16px Franklin}
+.fchip.on{background:var(--ink);color:var(--paper-light);border-color:var(--ink)}
+.sw{width:16px;height:16px;border:1.5px solid}
+</style></head><body>
+<img class=bg src="file:///mnt/project-files/gui-audit/teams/t1-map/baseline/town-manchester-buildlist-vacant.png">
+<script>
+function pz(x,y,w,h){document.write(`<div class=pz style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="file:///home/user/ir-guild/client/assets/city/manchester/plan.svg" style="left:${1-x}px;top:${129-y}px"></div>`)}
+pz(976,64,268,224); pz(10,64,430,80); pz(10,910,206,120);
+</script>
+<div class=patch style="left:0;top:952px;width:1258px;height:84px;background:#d7cfb0"></div>
+<!-- breadcrumb with zoom built in -->
+<div style="position:absolute;left:14px;top:76px;display:flex;align-items:center;gap:14px;background:var(--paper-light);border:1px solid var(--ink);padding:6px 14px;box-shadow:2px 3px 0 rgba(43,36,32,.18)">
+ <span style="font-size:20px;color:var(--prussian)">‹ Britain</span><span style="color:var(--ink-soft)">›</span><b style="font-size:24px">Manchester</b>
+ <span class=num style="font-size:16px;color:var(--ink-soft)">31k · 20 of 23 plots free</span>
+ <span style="width:1px;height:28px;background:var(--edge)"></span>
+ <span class=btn style="padding:0 10px;font-size:20px">−</span><span class=btn style="padding:0 10px;font-size:20px">+</span>
+</div>
+<svg class=bg viewBox="0 0 1920 1080">
+ <!-- dim the rest of the town when a plot is selected: selection ring + leader to card -->
+ <rect x=505 y=630 width=86 height=42 fill=none stroke="#2F4F6F" stroke-width=5 />
+ <path d="M591,651 C900,651 1000,150 1270,140" stroke="#2F4F6F" stroke-width=2 stroke-dasharray="6 5" fill=none />
+ <!-- your works: madder ring -->
+ <rect x=690 y=690 width=76 height=48 fill=none stroke="#8E2F3A" stroke-width=4 />
+</svg>
+<div class=chip style="position:absolute;left:510px;top:600px;background:#2F4F6F;color:#F7F1E3;border-color:#2F4F6F">Town plot 2 · Deansgate</div>
+<div style="position:absolute;left:688px;top:742px;display:flex;gap:4px"><span class=chip><span class=pen></span>Weaving shed <span class=profit>+£21</span></span></div>
+<!-- rival marks: house initials in soot -->
+<div class=chip style="position:absolute;left:206px;top:575px;color:var(--soot)">◆ H</div>
+<div class=chip style="position:absolute;left:330px;top:620px;color:var(--soot)">◆ H</div>
+<div class=chip style="position:absolute;left:210px;top:385px;color:var(--soot)">◆ B</div>
+<!-- filter chips: plot kind key becomes a filter -->
+<div style="position:absolute;left:14px;top:962px;display:flex;gap:8px;align-items:center">
+ <span class=caps style="font-size:13px;margin-right:4px">Show</span>
+ <span class="fchip on">All</span>
+ <span class=fchip><span class=sw style="background:#d7aab0;border-color:#8E2F3A"></span>Town <b>4</b></span>
+ <span class=fchip><span class=sw style="background:#a9b8c8;border-color:#2F4F6F;border-radius:50%"></span>Riverside <b>8</b></span>
+ <span class=fchip><span class=sw style="background:#e2c68c;border-color:#7A5434"></span>Wharf <b>2</b></span>
+ <span class=fchip><span class=sw style="background:#b9c29a;border-color:#6F7F3F;transform:rotate(45deg) scale(.8)"></span>Field <b>3</b></span>
+ <span class=fchip><span class=sw style="background:#8d8780;border-color:#2B2420"></span>Pit-head <b>2</b></span>
+ <span style="width:1px;height:30px;background:var(--edge)"></span>
+ <span class=fchip><span class=pen></span>Yours <b>1</b></span>
+ <span class=fchip><span style="color:var(--soot)">◆</span>Rivals <b>5</b></span>
+</div>
+<!-- right card header fix and fitting-only list -->
+<div class=patch style="left:1276px;top:118px;width:620px;height:80px;background:var(--paper)"></div>
+<div style="position:absolute;left:1280px;top:122px"><div style="font-size:28px">Town plot 2 <span style="color:var(--ink-soft);font-size:22px">· Deansgate</span></div><div style="font-size:18px;color:var(--ink-soft)">5 works fit here · <span class=link>6 need other ground</span></div></div>
+<div class=patch style="left:1276px;top:570px;width:620px;height:450px;background:var(--paper)"></div>
+<div style="position:absolute;left:1290px;top:585px;font-size:19px;color:var(--ink-soft);font-style:italic">6 more need riverside, field or pit-head ground ›</div>
+
+<div class=annot style="left:620px;top:82px;width:330px">Key becomes a filter bar in the free band under the plan (Anno build-menu highlight). Clicking a kind dims the others.</div>
+<div class=annot style="left:820px;top:780px;width:330px">Selected plot ringed in prussian and tied to its card; card names it "Town plot 2 · Deansgate", not "TOWN-2".</div>
+<div class=annot style="left:20px;top:440px;width:170px">Rivals: house initial, no profit colour.</div>
+</body></html>

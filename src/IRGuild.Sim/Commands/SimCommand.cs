@@ -21,6 +21,7 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(SetBuildingAutomationCommand), "set_building_automation")]
 [JsonDerivedType(typeof(FundTownCommand), "fund_town")]
 [JsonDerivedType(typeof(SetPayCommand), "set_pay")]
+[JsonDerivedType(typeof(SetStaffingCommand), "set_staffing")]
 [JsonDerivedType(typeof(BuyCommand), "buy")]
 [JsonDerivedType(typeof(SellCommand), "sell")]
 [JsonDerivedType(typeof(CreateRouteCommand), "create_route")]
@@ -200,6 +201,31 @@ public sealed record SetPayCommand(long Tick, string Firm, long BuildingId, int 
         int max = data.Towns?.File.MaxPayPremiumPercent ?? 50;
         if (PremiumPercent < 0 || PremiumPercent > max) { Reject(s, f, $"pay over the town rate must be 0 to {max}%."); return; }
         b.PayPremiumPercent = PremiumPercent;
+    }
+}
+
+/// <summary>
+/// Staff a works at 0–100% of a full complement (ADR-029). Wages and output scale with it; the works runs at that level whatever
+/// the price. Taking on hands again after standing a works down (0 → more) costs economy.restartCostMonthsOfWages of the new bill.
+/// </summary>
+public sealed record SetStaffingCommand(long Tick, string Firm, long BuildingId, int StaffPercent) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        var b = s.Buildings.FirstOrDefault(x => x.Id == BuildingId);
+        if (f is null || b is null || b.Firm != f.Index) { Reject(s, f, "no such building."); return; }
+        if (f.IsAi) { Reject(s, f, "AI houses staff their own works."); return; }
+        if (StaffPercent < 0 || StaffPercent > 100) { Reject(s, f, "staffing must be 0 to 100%."); return; }
+        if (b.StaffPercent == 0 && StaffPercent > 0 && data.Economy.RestartCostMonthsOfWages > Fixed.Zero)
+        {
+            var m = Tech.Technology.Of(data, b);
+            long restart = data.Economy.RestartCostMonthsOfWages.MulRound(WageSystem.Monthly(data, s, b.City, m.WagesPerLevel) * b.Level * StaffPercent / 100);
+            f.Cash -= restart;
+            f.WagesThisMonth += restart;
+            b.Book(Building.Acct.Wages, restart);
+        }
+        b.StaffPercent = StaffPercent;
     }
 }
 

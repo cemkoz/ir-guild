@@ -245,3 +245,7 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
 - `Institutions[]` with id, type, name, patron, founded, quality, capacity, served, endowment, upkeep, funded, style/material/ornament ids, restyleFrom and capital;
 - `Sites`, `SitesUsed`;
 - `Found[]`, the options for each type, with base capital, upkeep, capacity and Locked reason.
+
+## ADR-029 (hand-set staffing, 2026-12-13)
+- Command `set_staffing {firm, buildingId, staffPercent}` (0–100; not for AI houses; 0 → more costs restartCostMonthsOfWages).
+- `BuildingSnapshot.StaffPercent` (default 100); new status `Unstaffed`. Non-AI works run at their staffing regardless of price.

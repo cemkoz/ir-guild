@@ -27,28 +27,33 @@ internal static class FirmSystems
             long convPerBatch = Tech.Technology.ConversionPerBatch(data, s, method);
             bool managed = Management.IsManaged(data, s, b);
             long salary = Dynasty.DynastyManagement.PaysSalary(data, s, b, managed) ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
-            long payroll = WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level;
+            // ADR-029: a player's works runs at the staffing the player sets; the AI decides for itself below.
+            bool handStaffed = !f.IsAi;
+            int staff = handStaffed ? b.StaffPercent : 100;
+            long payroll = WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level * staff / 100;
             if (b.PayPremiumPercent > 0) payroll += payroll * b.PayPremiumPercent / 100; // ADR-026 set_pay
+            payroll = InstitutionSystem.WageFactor(data, s, b.City).MulRound(payroll); // ADR-028 mechanics' institute
             long wages = GameClock.Slice(payroll, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;
             b.Book(Building.Acct.Wages, wages);
 
-            long cap = GameClock.Slice(method.BatchesPerLevel * b.Level, week, GameClock.WeeksPerMonth);
+            long cap = GameClock.Slice(method.BatchesPerLevel * b.Level * staff / 100, week, GameClock.WeeksPerMonth);
             // The method's running cost (and any patent licence) replaces the recipe's (ADR-012).
             long margin = Markets.BatchMargin(data, s, b.City, r) + r.ConversionCostFarthings - convPerBatch;
             // Hysteresis: a running works stops below −band and an idle one restarts above +band (relighting a furnace or
             // re-manning a pit is not free), so works don't chatter on and off around break-even.
             long band = data.Economy.RunHysteresis == Fixed.Zero ? 0 : (data.Economy.RunHysteresis * UnitOutputValue(data, s, b.City, r)).Floor();
-            bool runs = !b.AutoSellOutputs || (b.Status == BuildingStatus.Unprofitable ? margin > band : margin > -band);
+            bool runs = handStaffed ? staff > 0
+                : !b.AutoSellOutputs || (b.Status == BuildingStatus.Unprofitable ? margin > band : margin > -band);
             // A works selling here stops while more than two months of its output still waits on offer unsold (ADR-027 pacing):
             // the local price says a batch pays, but the market is not taking what it already has.
-            if (runs && b.AutoSellOutputs && Trade.Logistics.Paced(data) && r.Outputs.Length > 0)
+            if (!handStaffed && runs && b.AutoSellOutputs && Trade.Logistics.Paced(data) && r.Outputs.Length > 0)
             {
                 var o = r.Outputs[0];
                 if (f.OnOffer[s.Ix(b.City, o.Good)] > 2 * o.Quantity * method.BatchesPerLevel * b.Level) runs = false;
             }
-            if (runs && b.Status == BuildingStatus.Unprofitable && data.Economy.RestartCostMonthsOfWages > Fixed.Zero)
+            if (!handStaffed && runs && b.Status == BuildingStatus.Unprofitable && data.Economy.RestartCostMonthsOfWages > Fixed.Zero)
             {
                 // ADR-025: starting an idle works again costs months of its wage bill (relighting, re-manning, re-finding custom).
                 long restart = data.Economy.RestartCostMonthsOfWages.MulRound(WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level);
@@ -79,6 +84,7 @@ internal static class FirmSystems
             if (convPerBatch > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Spendable) / convPerBatch);
 
             b.Status = batches > 0 ? BuildingStatus.Working
+                : handStaffed && staff == 0 ? BuildingStatus.Unstaffed
                 : !runs ? BuildingStatus.Unprofitable
                 : f.Spendable <= 0 ? BuildingStatus.NoCash
                 : BuildingStatus.NoInputs;

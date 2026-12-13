@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel=stylesheet href="file:///mnt/project-files/gui-audit/kit/mockkit.css"><link rel=stylesheet href="book.css">
+<style>
+.left{flex:0 0 1010px}.right{flex:1}
+.spark{width:150px;height:28px}
+.bars{display:flex;align-items:flex-end;height:300px;gap:10px;border-bottom:1px solid var(--ink);border-left:1px solid var(--edge);padding:0 10px;position:relative}
+.bar{flex:1;position:relative}
+.zero{position:absolute;left:0;right:0;top:150px;border-top:1px dashed var(--ink-faint)}
+.mk{position:absolute;font:500 13px Franklin;color:var(--ink-soft);white-space:nowrap}
+.wf .r{display:flex;align-items:center;height:36px;font-size:19px;border-bottom:1px dotted var(--edge)}
+.wf .r span:first-child{width:230px}.wf .r .num{width:120px;text-align:right}
+.wf .seg{height:14px;margin-left:16px}
+</style></head><body>
+<div class="topbar"><span>top bar (t2)</span><span style="flex:1"></span><span class="tb on">Ledger</span><span class="tb">Intelligence</span><span class="tb">Parliament</span><span class="tb">Compendium</span></div>
+<div class="frame">
+ <div class="page left">
+  <div style="display:flex;align-items:baseline;gap:16px"><h1>Ledger</h1><span class="sub">1 March 1771</span><span style="flex:1"></span>
+   <span class="navbtn">←</span><span class="navbtn">→</span><span class="navbtn">Esc ✕</span></div>
+  <div class="tabs"><span class="tab on">Accounts</span><span class="tab">Works <span class="b">1</span></span><span class="tab">Routes <span class="b">2</span></span><span class="tab">Warehouses</span><span class="tab">Credit</span><span class="tab">Stakes</span></div>
+  <div class="kpis">
+   <div class="kpi"><div class="cap">Cash</div><div class="v loss">−£269.93</div><div class="d">overdrawn on trade credit</div></div>
+   <div class="kpi"><div class="cap">Net worth</div><div class="v">£1,403</div><div class="d loss">▼ 27% on the year</div></div>
+   <div class="kpi"><div class="cap">Profit / month</div><div class="v loss">−£115.03</div><div class="d">4 months in loss</div></div>
+   <div class="kpi"><div class="cap">Credit left</div><div class="v">£543</div><div class="d">of £813 trade credit</div></div>
+  </div>
+  <table>
+   <tr><th>Account</th><th style="text-align:center">15 months</th><th>Feb 71</th><th>vs 3-mo avg</th><th></th></tr>
+   <tr><td>Sales</td><td style="text-align:center"><svg class=spark><polyline fill=none stroke="#2B2420" stroke-width=2 points="0,22 20,8 40,7 60,8 80,8 100,7 120,6 150,5"/></svg></td><td class=n>£421.16</td><td class=n>+2%</td><td class=chev>▸</td></tr>
+   <tr><td>Purchases</td><td style="text-align:center"><svg class=spark><polyline fill=none stroke="#2B2420" stroke-width=2 points="0,24 20,8 40,6 60,6 80,7 100,7 120,7 150,7"/></svg></td><td class="n loss">−£439.49</td><td class=n>−1%</td><td class=chev>▸</td></tr>
+   <tr><td>Wages</td><td></td><td class="n loss">−£14.78</td><td class=n>0%</td><td class=chev>▸</td></tr>
+   <tr><td>Running costs</td><td></td><td class="n loss">−£62.50</td><td class=n>0%</td><td class=chev>▸</td></tr>
+   <tr><td>Carriage</td><td></td><td class="n loss">−£10.42</td><td class=n>0%</td><td class=chev>▸</td></tr>
+   <tr><td>Finance costs</td><td style="text-align:center"><svg class=spark><polyline fill=none stroke="#2B2420" stroke-width=2 points="0,26 40,24 80,20 110,14 150,6"/></svg></td><td class="n loss">−£9.00</td><td class="n loss">+30%</td><td class=chev>▸</td></tr>
+   <tr class="tot sel"><td>Operating profit</td><td style="text-align:center"><svg class=spark><polyline fill=none stroke="#9E3826" stroke-width=2 points="0,4 20,20 40,22 60,21 80,22 100,22 120,21 150,21"/></svg></td><td class="n loss">−£115.03</td><td class=n>+10%</td><td class=chev>▾</td></tr>
+  </table>
+  <div class="fold">
+   <div class="cap" style="margin-bottom:4px">Where it came from, Feb 71</div>
+   <div class="r"><span><span class="icon u"></span>Weaving shed, Manchester</span><span class="num profit">+£20.64</span></div>
+   <div class="r"><span><span class="icon"></span>Route: cotton cloth, Manchester → London</span><span class="num loss">−£58.40</span></div>
+   <div class="r"><span><span class="icon"></span>Route: cutlery, Sheffield → Liverpool</span><span class="num loss">−£68.10</span></div>
+   <div class="r"><span>Interest and fees</span><span class="num loss">−£9.17</span></div>
+  </div>
+  <table style="margin-top:6px"><tr><td>Net worth</td><td></td><td class=n>£1,403</td><td class="n loss">−3%</td><td class=chev>▸</td></tr></table>
+ </div>
+ <div class="page right light">
+  <div class="cap">Account</div>
+  <h2>Operating profit</h2>
+  <div style="height:40px"></div>
+  <div class="bars">
+   <div class="zero"></div>
+   <div class="bar" style="height:96px;background:var(--profit);margin-bottom:150px"></div>
+   <div class="bar" style="height:20px;background:var(--profit);margin-bottom:150px"></div>
+   <div class="bar" style="height:60px;background:var(--loss);margin-bottom:90px"></div>
+   <div class="bar" style="height:70px;background:var(--loss);margin-bottom:80px"></div>
+   <div class="bar" style="height:72px;background:var(--loss);margin-bottom:78px"></div>
+   <div class="bar" style="height:76px;background:var(--loss);margin-bottom:74px"></div>
+   <div class="bar" style="height:80px;background:var(--loss);margin-bottom:70px"></div>
+   <div class="bar" style="height:78px;background:var(--loss);margin-bottom:72px"></div>
+   <div class="bar" style="height:82px;background:var(--loss);margin-bottom:68px"></div>
+   <div class="bar" style="height:84px;background:var(--loss);margin-bottom:66px"></div>
+   <div class="bar" style="height:86px;background:var(--loss);margin-bottom:64px"></div>
+   <div class="bar" style="height:86px;background:var(--loss);margin-bottom:64px"></div>
+   <div class="bar" style="height:85px;background:var(--loss);margin-bottom:65px"></div>
+   <div class="bar" style="height:85px;background:var(--loss);margin-bottom:65px"></div>
+   <div class="bar" style="height:77px;background:var(--loss);margin-bottom:73px"></div>
+   <span class="mk" style="left:12px;top:-22px">◆ weaving shed built</span>
+   <span class="mk" style="left:150px;top:4px">◆ cutlery route opened</span>
+   <span class="mk" style="right:6px;top:120px">−£115</span>
+  </div>
+  <div class="sub" style="display:flex;justify-content:space-between;font-size:15px;margin-top:4px"><span>Jan 1770</span><span>Feb 1771</span></div>
+  <div class="cap" style="margin:22px 0 6px">Last month, from sales to profit</div>
+  <div class="wf">
+   <div class="r"><span>Sales</span><span class="num">£421</span><span class="seg" style="width:330px;background:var(--ink-soft)"></span></div>
+   <div class="r"><span>Purchases</span><span class="num loss">−£439</span><span class="seg" style="width:344px;background:var(--loss)"></span></div>
+   <div class="r"><span>Wages, running, carriage</span><span class="num loss">−£88</span><span class="seg" style="width:69px;background:var(--loss)"></span></div>
+   <div class="r"><span>Finance</span><span class="num loss">−£9</span><span class="seg" style="width:8px;background:var(--loss)"></span></div>
+   <div class="r" style="font-weight:600"><span>Operating profit</span><span class="num loss">−£115</span></div>
+  </div>
+  <div style="margin-top:20px;display:flex;gap:10px"><span class="btn">Routes ›</span><span class="btn">Works ›</span><span class="btn">Credit ›</span></div>
+ </div>
+</div>
+<div class="annot" style="left:70px;top:960px;width:420px">↑ KPI strip (cash, net worth, profit, credit) stays on every Ledger section</div>
+<div class="annot" style="left:620px;top:860px;width:420px">▾ dropdown reconciles works vs routes vs accounts (today: +£20.64 works vs −£115 profit, unexplained)</div>
+<div class="annot" style="left:700px;top:12px;width:420px">← → history + Esc replace "Back to map"</div>
+<div class="annot" style="left:1090px;top:960px;width:520px">Spine fixed at 45/55 in every section and every book (today it jumps: 1.25, 2.0, ~0.75)</div>
+</body></html>

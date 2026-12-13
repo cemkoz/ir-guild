@@ -183,4 +183,56 @@ public class CivicInstitutionTests
         Assert.Contains("found_institution", json);
         Assert.Equal(cmd, System.Text.Json.JsonSerializer.Deserialize<SimCommand>(json));
     }
+
+    [Fact]
+    public void MechanicsInstitute_CutsLocalWages_ByLearningCoverage()
+    {
+        var sim = NewSim();
+        int c = sim.Data.CityIndex("sheffield");
+        Assert.Equal(Numerics.Fixed.One, InstitutionSystem.WageFactor(sim.Data, sim.State, c));
+        sim.State.Firms[0].Cash += 40_000 * Pound;
+        sim.State.Population[c] = 10_000; // one institute covers the town
+        Months(sim, 1);
+        var year = sim.State.Year(sim.Data);
+        // Not before 1823: found it by hand on a later state.
+        sim.State.Towns.Institutions.Add(new Institution { Id = 999, City = c, Type = sim.Data.Civic!.MechanicsType, Patron = 0, Founded = year, Capital = 1 });
+        Months(sim, 1);
+        Assert.InRange(InstitutionSystem.WageFactor(sim.Data, sim.State, c).MulRound(1000), 969, 972);
+        Assert.InRange(InstitutionSystem.RetrofitFactor(sim.Data, sim.State, c).MulRound(1000), 1000, 1000); // no university
+        sim.State.Towns.Institutions.Add(new Institution { Id = 1000, City = c, Type = sim.Data.Civic.UniversityType, Patron = 0, Founded = year, Capital = 1 });
+        Assert.True(InstitutionSystem.RetrofitFactor(sim.Data, sim.State, c).MulRound(1000) <= 760);
+        sim.State.Towns.Institutions.Last().Quality = Numerics.Fixed.FromDecimal(0.4m); // run down: no effect
+        Assert.Equal(1000, InstitutionSystem.RetrofitFactor(sim.Data, sim.State, c).MulRound(1000));
+    }
+
+    [Fact]
+    public void LitAndPhil_Patron_AdoptsNewMethodsAYearEarly()
+    {
+        var sim = NewSim();
+        int year = sim.State.Year(sim.Data);
+        sim.State.Towns.Institutions.Add(new Institution { Id = 999, City = sim.Data.CityIndex("london"), Type = sim.Data.Civic!.LitAndPhilType, Patron = 0, Founded = year, Capital = 1 });
+        Assert.Equal(1, InstitutionSystem.EarlyAccessYears(sim.Data, sim.State, 0));
+        Assert.Equal(0, InstitutionSystem.EarlyAccessYears(sim.Data, sim.State, 1));
+        if (!sim.Data.Technology.Enabled) return;
+        var next = sim.Data.Technology.Methods.FirstOrDefault(m => m.FromYear == year + 1 + Dynasty.StatusQuery.EarlyAccessYears(sim.Data, sim.State, 0));
+        if (next is null) return;
+        Assert.True(Tech.Technology.Available(sim.Data, sim.State, next, 0));
+        sim.State.Towns.Institutions.RemoveAt(sim.State.Towns.Institutions.Count - 1);
+        Assert.False(Tech.Technology.Available(sim.Data, sim.State, next, 0));
+    }
+
+    [Fact]
+    public void RichAiHouses_FoundWhatTheirHomeTownLacksMost_AtMostOnceInFifteenYears()
+    {
+        var sim = new Simulation(TestData.Load(), 42, withPlayer: false);
+        var ai = sim.State.Firms.First(f => f.IsAi && sim.Data.Towns!.OfCity[f.HomeCity] != null);
+        ai.Cash = 5_000_000 * Pound;
+        Months(sim, 13);
+        var founded = sim.State.Towns.Institutions.Where(i => i.Patron == ai.Index).ToList();
+        var one = Assert.Single(founded);
+        Assert.Equal(ai.HomeCity, one.City);
+        ai.Cash = 5_000_000 * Pound;
+        Months(sim, 12);
+        Assert.Single(sim.State.Towns.Institutions.Where(i => i.Patron == ai.Index));
+    }
 }

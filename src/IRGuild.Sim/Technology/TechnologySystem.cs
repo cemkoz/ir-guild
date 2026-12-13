@@ -35,7 +35,7 @@ public static class Technology
 
     /// <summary>Whether the method can be used now; for a firm, its head's character may bring it forward (Innovator, ADR-013).</summary>
     public static bool Available(GameData data, WorldState s, Method m, int firm = -1) =>
-        s.Year(data) + (firm >= 0 ? Dynasty.StatusQuery.EarlyAccessYears(data, s, firm) : 0) >= m.FromYear;
+        s.Year(data) + (firm >= 0 ? Dynasty.StatusQuery.EarlyAccessYears(data, s, firm) + Systems.InstitutionSystem.EarlyAccessYears(data, s, firm) : 0) >= m.FromYear;
 
     public static bool Patented(GameData data, WorldState s, Method m) => s.Year(data) < m.PatentUntilYear;
 
@@ -125,7 +125,8 @@ public static class Technology
 
     /// <summary>Cost of re-equipping b with m; the owner's head's character scales it (Innovator cheaper, Old-fashioned dearer).</summary>
     public static long RetrofitCost(GameData data, WorldState s, Building b, Method m) =>
-        Dynasty.StatusQuery.RetrofitCostFactor(data, s, b.Firm).MulRound(m.RetrofitShare.MulRound(m.BuildCostPerLevel * b.Level));
+        (Dynasty.StatusQuery.RetrofitCostFactor(data, s, b.Firm) * Systems.InstitutionSystem.RetrofitFactor(data, s, b.City))
+            .MulRound(m.RetrofitShare.MulRound(m.BuildCostPerLevel * b.Level));
 
     /// <summary>Methods this works could be re-equipped with now, cheapest unit cost first.</summary>
     public static IReadOnlyList<Method> RetrofitOptions(GameData data, WorldState s, Building b) =>

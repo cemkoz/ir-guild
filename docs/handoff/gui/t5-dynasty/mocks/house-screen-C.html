@@ -1,0 +1,87 @@
+<!doctype html><html><head><link rel=stylesheet href="file:///mnt/project-files/gui-audit/kit/mockkit.css"><link rel=stylesheet href="t5.css">
+<style>
+.n{position:absolute;width:150px;text-align:center}
+.n .por{margin:0 auto;width:84px;height:100px}
+.n .nm{font-size:19px;margin-top:4px}
+.n .sb{font-size:15px;color:var(--ink-soft);font-style:italic}
+.ln{position:absolute;background:var(--ink-soft)}
+.lad{display:flex;align-items:center;gap:8px;font-size:18px;padding:3px 6px;border-bottom:1px dotted var(--edge)}
+.lad.me{background:#f6e7bf;border:1px solid var(--ochre)}
+.step{flex:1;text-align:center;padding:6px 2px;border:1px solid var(--edge);font-size:16px;background:var(--paper-light)}
+.step.done{background:var(--paper-deep)}
+</style></head><body>
+<img class=bg src="../baseline/family-tab.png">
+<div class=full style="left:0;top:60px;width:1920px;height:1020px;border:none;background:var(--paper)">
+ <div class=hrow style="padding:14px 28px;border-bottom:1px solid var(--edge);background:var(--paper-light)">
+  <div class=crest style="width:52px;height:60px"></div>
+  <div style="font-size:34px;font-family:CaslonDisplay">The House of Ashworth</div>
+  <div class=hrow style="gap:6px;margin-left:30px">
+   <span class=btn style="background:var(--paper);font-weight:600;border-bottom:3px solid var(--prussian)">Family</span><span class=btn>Society &amp; seats</span><span class=btn>Offices &amp; Parliament</span><span class=btn>The house</span>
+  </div>
+  <div style="flex:1"></div><span class=btn>‹ Back to the map (Esc)</span>
+ </div>
+ <!-- left column -->
+ <div style="position:absolute;left:28px;top:96px;width:380px">
+  <div class=sec><span>Standing</span><span>rank among 60</span></div>
+  <div class=lad><span class=num style="width:30px">38</span><span style="flex:1">Garside <span class=ico>♜</span></span><span class=num>6.1</span></div>
+  <div class=lad><span class=num style="width:30px">39</span><span style="flex:1">Marrick <span class=ico>⚒</span></span><span class=num>5.9</span></div>
+  <div class=lad><span class=num style="width:30px">40</span><span style="flex:1">Tavener <span class=ico>⚖</span></span><span class=num>5.7</span></div>
+  <div class="lad me"><span class=num style="width:30px">41</span><span style="flex:1">You, Ashworth <span class=ico>⚖</span></span><span class="num loss">5.5 ▼</span></div>
+  <div class=lad><span class=num style="width:30px">42</span><span style="flex:1">Corvell <span class=ico>⚒</span></span><span class=num>5.2</span></div>
+  <div style="font-size:16px;color:var(--ink-soft);margin-top:4px">Next rank needs +0.2 · <span class=link>why am I slipping?</span></div>
+  <div class=sec style="margin-top:20px"><span>Ladder of honours</span></div>
+  <div class=hrow style="gap:4px"><span class="step done">Trade</span><span class=step>Land</span><span class=step>J.P.</span><span class=step>M.P.</span><span class=step>Baronet</span></div>
+  <div style="font-size:16px;color:var(--ink-soft);margin-top:4px">J.P. needs £3,333 land + upper half · Dissenters from 1828</div>
+  <div class=sec style="margin-top:20px"><span>The purse</span></div>
+  <div class=lad><span style="flex:1">Household</span><span class=num>£214 /yr</span></div>
+  <div class=lad><span style="flex:1">Credit with banks</span><span class=num>×0.93</span></div>
+  <div class=lad><span style="flex:1">Land · rents</span><span class=num>£0 · £0</span></div>
+  <div class=lad><span style="flex:1">Seats · places</span><span class=num>0 · 0</span></div>
+  <div class=hrow style="gap:6px;margin-top:10px;flex-wrap:wrap"><span class=btn style="font-size:17px">Buy land</span><span class=btn style="font-size:17px">Good works</span><span class=btn style="font-size:17px">Country house</span></div>
+  <div class=sec style="margin-top:20px"><span>Family know-how</span></div>
+  <div class=lad><span class=ico>⚙</span><span style="flex:1">Spinning &amp; weaving</span><span style="width:110px"><div class=bar><i style="width:83%;background:var(--verdigris)"></i></div></span></div>
+  <div class=lad><span class=ico>⚖</span><span style="flex:1">Wholesale trade</span><span style="width:110px"><div class=bar><i style="width:81%;background:var(--verdigris)"></i></div></span></div>
+  <div style="font-size:16px;color:var(--ink-soft);margin-top:4px">5 trades unknown · <span class=link>all</span></div>
+ </div>
+ <!-- tree -->
+ <div style="position:absolute;left:440px;top:96px;width:960px;height:900px;border-left:1px solid var(--edge);border-right:1px solid var(--edge)">
+  <div class=sec style="padding:0 16px"><span>Three generations</span><span style="text-transform:none;font-weight:400;letter-spacing:0">click a portrait · double-click opens their room in the house</span></div>
+  <div class=ln style="left:405px;top:155px;width:150px;height:2px"></div><div class=ln style="left:480px;top:156px;width:2px;height:125px"></div>
+  <div class=n style="left:255px;top:60px"><div class="por dead"></div><div class=nm>William †1768</div><div class=sb>founder</div></div>
+  <div class=n style="left:555px;top:60px"><div class=por></div><div class=nm>Sarah, 63</div><div class=sb>dowager</div></div>
+  <div class=ln style="left:405px;top:375px;width:150px;height:2px"></div><div class=ln style="left:480px;top:376px;width:2px;height:96px"></div><div class=ln style="left:80px;top:470px;width:820px;height:2px"></div>
+  <div class=n style="left:255px;top:280px;outline:3px solid var(--prussian);outline-offset:4px;background:var(--paper-light)"><div class=por></div><div class=nm><b>John, 37</b></div><div class=sb>head · Weaving shed</div></div>
+  <div class=n style="left:555px;top:280px"><div class=por></div><div class=nm>Mary, 32</div><div class=sb>née Pemberton</div></div>
+  <div class=ln style="left:80px;top:470px;width:2px;height:20px"></div><div class=ln style="left:285px;top:470px;width:2px;height:20px"></div><div class=ln style="left:490px;top:470px;width:2px;height:20px"></div><div class=ln style="left:690px;top:470px;width:2px;height:20px"></div><div class=ln style="left:900px;top:470px;width:2px;height:20px"></div>
+  <div class=n style="left:5px;top:490px"><div class=por></div><div class=nm>Anne, 18</div><div class=sb><span class=tag>3 SUITORS</span></div></div>
+  <div class=n style="left:210px;top:490px"><div class=por></div><div class=nm>Thomas, 15</div><div class=sb><span class=tag style="border-color:var(--prussian);color:var(--prussian);background:#e6ecef">HEIR</span> apprentice</div></div>
+  <div class=n style="left:415px;top:490px"><div class=por></div><div class=nm>Elizabeth, 6</div><div class=sb>at home</div></div>
+  <div class=n style="left:615px;top:490px"><div class=por></div><div class=nm>Benjamin, 1</div><div class=sb>nursery</div></div>
+  <div class=n style="left:825px;top:490px"><div class=por></div><div class=nm>Frances, 0</div><div class=sb>born this year</div></div>
+  <div style="position:absolute;left:16px;top:740px;right:16px" class=sec><span>Suitors at the January market</span><span>for Anne</span></div>
+  <div class=hrow style="position:absolute;left:16px;top:775px;right:16px;gap:12px">
+   <div class=row style="flex:1;border:1px solid var(--edge)"><div class=por style="width:40px;height:48px"></div><div class=grow><div class=t style="font-size:18px">Edmund Corvell, 24</div><div class=s>iron · they pay £600</div></div><span class="num profit">+.42</span></div>
+   <div class=row style="flex:1;border:1px solid var(--edge)"><div class=por style="width:40px;height:48px"></div><div class=grow><div class=t style="font-size:18px">Hugh Brearley, 31</div><div class=s>gentry · they pay £1,400</div></div><span class="num profit">+.21</span></div>
+   <div class=row style="flex:1;border:1px solid var(--edge)"><div class=por style="width:40px;height:48px"></div><div class=grow><div class=t style="font-size:18px">Samuel Oddie, 22</div><div class=s>trade · they pay £250</div></div><span class="num loss">−.05</span></div>
+  </div>
+ </div>
+ <!-- character card -->
+ <div style="position:absolute;left:1430px;top:96px;width:460px">
+  <div class=hrow style="align-items:flex-start;gap:16px"><div class="por big"></div>
+   <div><div style="font-size:30px">John Ashworth</div><div style="font-size:18px;color:var(--ink-soft);font-style:italic">37 · head of the house</div>
+   <div class=hrow style="gap:6px;margin-top:8px;flex-wrap:wrap"><span class=chip>⌂ Counting-house mind</span><span class=chip>✿ Improving landlord</span><span class=chip>✝ Serious</span></div></div></div>
+  <div class=sec style="margin-top:16px"><span>Know-how</span><span>full at 80</span></div>
+  <div class=lad><span style="flex:1">Spinning &amp; weaving</span><span style="width:150px"><div class=bar><i style="width:83%;background:var(--verdigris)"></i></div></span><span class=num style="width:34px;text-align:right">83</span></div>
+  <div class=lad><span style="flex:1">Wholesale trade</span><span style="width:150px"><div class=bar><i style="width:81%;background:var(--verdigris)"></i></div></span><span class=num style="width:34px;text-align:right">81</span></div>
+  <div class=sec style="margin-top:16px"><span>1 · Works</span></div>
+  <div class=row style="border:1px solid var(--edge)"><div class=grow><div class=t style="font-size:19px">Runs Weaving shed, Manchester</div><div class=s>uses 1 of 2 of the head's span</div></div><span class=btn style="font-size:17px">Change ▾</span></div>
+  <div class=sec style="margin-top:16px"><span>2 · Succession</span></div>
+  <div class=row style="border:1px solid var(--edge)"><div class=grow><div class=t style="font-size:19px">Heir: Thomas, 15</div><div class=s>knows 35 of spinning; inherits works and seat</div></div><span class=chev>▸</span></div>
+  <div class=sec style="margin-top:16px"><span>3 · Ambitions</span></div>
+  <div style="font-size:18px;color:var(--ink-soft)">Stand for Manchester at the next election · £3,000 · 41% chance</div>
+  <div class=hrow style="gap:8px;margin-top:10px"><span class=btn>Stand for a seat</span><span class=btn>Ledger: Family ›</span></div>
+ </div>
+</div>
+<div class=annot style="left:860px;top:818px;width:530px">CK3 pattern: tree centre, character card right, realm stats left. One "House" screen replaces Family tab + tree window + seats list</div>
+<div class=annot style="left:60px;top:990px;width:360px">Standing shown as a neighbourhood ladder (who to overtake), not "41st of 60" text</div>
+</body></html>

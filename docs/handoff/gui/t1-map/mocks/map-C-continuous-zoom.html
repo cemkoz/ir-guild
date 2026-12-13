@@ -1,0 +1,41 @@
+<!doctype html><html><head><link rel=stylesheet href="file:///mnt/project-files/gui-audit/kit/mockkit.css"><link rel=stylesheet href="common.css">
+<style>.clip{position:absolute;left:0;top:64px;width:1255px;height:972px;overflow:hidden}
+.rail{position:absolute;left:16px;top:300px;width:150px;background:var(--paper-light);border:1px solid var(--ink);padding:10px 12px;box-shadow:2px 3px 0 rgba(43,36,32,.18)}
+.rail div{display:flex;align-items:center;gap:10px;font-size:18px;height:40px;color:var(--ink-soft)}
+.rail .dot{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper)}
+.rail .on{color:var(--ink);font-weight:700}.rail .on .dot{background:var(--prussian)}
+.lbl{position:absolute;font-size:24px;text-shadow:0 0 4px #F7F1E3,0 0 4px #F7F1E3,0 0 4px #F7F1E3}
+</style></head><body>
+<img class=bg src="file:///mnt/project-files/gui-audit/teams/t1-map/baseline/map-merchant-1771.png">
+<div class=clip>
+ <img src="file:///mnt/project-files/gui-audit/teams/t1-map/baseline/map-merchant-1771.png" style="position:absolute;transform-origin:0 0;transform:scale(2.6);left:-854px;top:-772px">
+ <div style="position:absolute;inset:0;background:rgba(239,230,210,.6)"></div>
+ <!-- town plan blooming in place, feathered -->
+ <div style="position:absolute;left:300px;top:266px;width:640px;height:420px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 52% 52% at 50% 50%,#000 78%,transparent 100%)">
+  <img src="file:///mnt/project-files/gui-audit/teams/t1-map/baseline/town-manchester.png" style="position:absolute;left:-10px;top:-79px;width:1012px">
+ </div>
+</div>
+<!-- crisp labels for neighbours at county zoom -->
+<div class=lbl style="left:206px;top:520px">Liverpool <span class=num style="font-size:16px;color:var(--ink-soft)">34k</span></div>
+<div class=lbl style="left:925px;top:560px">Sheffield <span class=num style="font-size:16px;color:var(--ink-soft)">27k</span></div>
+<div class=lbl style="left:540px;top:290px;font-size:30px;font-weight:700">Manchester</div>
+<!-- cargo leaving the plan along the road -->
+<svg class=bg viewBox="0 0 1920 1080"><circle cx=905 cy=640 r=8 fill="#8E2F3A" stroke="#F7F1E3" stroke-width=2 /><circle cx=1010 cy=830 r=8 fill="#8E2F3A" stroke="#F7F1E3" stroke-width=2 /></svg>
+<!-- breadcrumb -->
+<div style="position:absolute;left:16px;top:76px;background:var(--paper-light);border:1px solid var(--ink);padding:8px 16px;font-size:22px;box-shadow:2px 3px 0 rgba(43,36,32,.18)"><span style="color:var(--ink-soft)">Britain</span> › <span style="color:var(--ink-soft)">Lancashire</span> › <b>Manchester</b> <span class=num style="font-size:16px;color:var(--ink-soft)">· 31k · 20 plots free</span></div>
+<!-- zoom rail -->
+<div class=rail>
+ <div class=caps style="height:auto;font-size:12px;margin-bottom:4px">Zoom · scroll</div>
+ <div><span class=dot></span>Britain</div>
+ <div><span class=dot></span>County</div>
+ <div class=on><span class=dot></span>Town</div>
+ <div><span class=dot></span>Plot</div>
+</div>
+<div class=lensbar style="left:330px;top:958px;width:auto;display:flex;padding:0 6px;align-items:center">
+ <div class="lens on"><span>⚜</span><small>House</small></div><div class=lens><span>⇄</span></div><div class=lens><span style="font-family:Caslon">£</span></div><div class=lens><span>⛏</span></div><div class=lens><span>⚓</span></div><div style="width:1px;height:50px;background:var(--edge);margin:0 6px"></div><div class=lens><span>⌂</span></div><div class=lens><span>⚖</span></div>
+</div>
+<div class=annot style="left:960px;top:150px;width:280px">One camera, no screen swap: scroll in and the town plan blooms where the marker was (Guild 2 / Anno 1800 continuous zoom).</div>
+<div class=annot style="left:960px;top:700px;width:280px">Neighbours and your cargo stay in view while you build; lenses work at every zoom.</div>
+<div class=annot style="left:180px;top:300px;width:200px;display:none"></div>
+<div class=annot style="left:16px;top:500px;width:150px">Rail names the layer and is clickable (snap).</div>
+</body></html>

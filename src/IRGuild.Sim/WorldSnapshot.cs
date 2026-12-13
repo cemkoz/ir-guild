@@ -104,7 +104,7 @@ public sealed record WorldSnapshot(
                 FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b),
                 Tech.Technology.Of(data, b).Id, b.ProfitToDate, b.RecentProfits(),
                 b.RecentAccounts().Select(a => new WorksMonth(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7])).ToList())
-            { PayPremiumPercent = b.PayPremiumPercent };
+            { PayPremiumPercent = b.PayPremiumPercent, StaffPercent = b.StaffPercent };
         }).ToList();
 
         var routes = s.Routes.Select(r =>
@@ -170,7 +170,7 @@ public sealed record TownGrowthSnapshot(long Target, long BasePeople, long Works
     long ProvisionsPermille, long AmenityPermille, long Fund, long Amenity, long AmenityFull, int Edition, long NextEditionAt,
     long Peak, IReadOnlyList<GrowthPlotSnapshot> UpcomingPlots, IReadOnlyList<TownGiftSnapshot> Gifts, long Census = 0, long MinTarget = 0, long MaxTarget = 0)
 {
-    /// <summary>Civic institutions and service coverage (ADR-028); null without institutions.json.</summary>
+    /// <summary>Civic institutions and service coverage (ADR-029); null without institutions.json.</summary>
     public CivicSnapshot? Civic { get; init; }
 
     internal static TownGrowthSnapshot? Of(GameData data, WorldState s, int c)
@@ -200,7 +200,7 @@ public sealed record TownGrowthSnapshot(long Target, long BasePeople, long Works
 }
 
 /// <summary>
-/// A town's civic institutions (ADR-028). Each service's coverage = min(1, Σ capacity × quality / population) (streets also counts the
+/// A town's civic institutions (ADR-029). Each service's coverage = min(1, Σ capacity × quality / population) (streets also counts the
 /// improvement fund's civic stock). Health scales the works term (HealthFactorPermille, 600 with none … 1150 with full coverage);
 /// streets, culture and learning add pull. Sites = civic sites for houses' institutions; SitesUsed = taken.
 /// Found lists every type with its base cost (before ornament) and, if it cannot be founded now, why (Locked).
@@ -310,6 +310,8 @@ public sealed record BuildingSnapshot(long Id, string Firm, string City, string 
 {
     /// <summary>Pay over the town rate, percent (ADR-026 set_pay).</summary>
     public int PayPremiumPercent { get; init; }
+    /// <summary>Staffing, percent of a full complement (ADR-029 set_staffing; 100 for AI houses).</summary>
+    public int StaffPercent { get; init; } = 100;
 }
 /// <summary>
 /// One closed month of a works' accounts (farthings at local prices): Sales − Inputs − Wages − Running = profit. Input units used and
