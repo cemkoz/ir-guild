@@ -146,13 +146,43 @@ public class TownGrowthTests
     [Fact]
     public void HandsOff_OneSeed_TracksTheCensus()
     {
-        // The calibration (towns-calibrate) fits the 16-seed median; any one seed should still be near the census.
+        // The calibration (towns-calibrate) fits the 16-seed median; one seed varies with where the AI houses build
+        // (towns-stress: hands-off seeds span 0.77–1.35 of the census, Sheffield and Birmingham widest).
         var sim = new Simulation(TestData.Load(), 7, withPlayer: false);
         Months(sim, (1831 - 1770) * 12);
         foreach (var t in sim.Data.Towns!.File.Towns)
         {
             long census = t.Census.Single(p => p.Year == 1831).Population;
-            Assert.InRange(Town(sim, t.City).Population, census * 80 / 100, census * 120 / 100);
+            Assert.InRange(Town(sim, t.City).Population, census * 75 / 100, census * 135 / 100);
         }
+    }
+
+    [Fact]
+    public void AHugeEmployer_GrowsTheTownAtMost12PercentAYear_UpToTheCeiling()
+    {
+        var sim = NewSim();
+        int c = sim.Data.CityIndex("newcastle");
+        var f = sim.State.Firms[0];
+        var shed = Systems.FirmActions.Build(sim.Data, sim.State, f, c, sim.Data.BuildingTypeIndex("weaving_shed"), out _, free: true)!;
+        shed.Level = 200; // a million people's worth of work
+        f.Cash += 960_000_000;
+        long p0 = sim.State.Population[c];
+        Months(sim, 12);
+        var g = Town(sim, "newcastle").Growth!;
+        Assert.InRange(g.Target, g.MaxTarget * 99 / 100, g.MaxTarget); // held at the ceiling (3× the census path this early)
+        Assert.InRange(sim.State.Population[c], p0 * 110 / 100, p0 * 113 / 100);
+    }
+
+    [Fact]
+    public void ATownLosingItsWorks_ShrinksAtMost4PercentAYear_AndNotBelowTheFloor()
+    {
+        var sim = NewSim();
+        int c = sim.Data.CityIndex("manchester");
+        sim.State.Population[c] = 90_000; // three times its path, with nothing to hold the people
+        Months(sim, 12);
+        Assert.InRange(sim.State.Population[c], 86_000, 87_000);
+        var g = Town(sim, "manchester").Growth!;
+        Assert.True(g.MinTarget >= g.Census * 79 / 100 && g.MinTarget <= g.Census * 81 / 100);
+        Assert.True(g.Target >= g.MinTarget);
     }
 }

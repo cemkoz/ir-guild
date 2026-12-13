@@ -32,6 +32,18 @@ public sealed class TownsFile
     public decimal AdjustAnnual { get; init; }
     public decimal AdjustDownAnnual { get; init; }
     public int MaxPayPremiumPercent { get; init; } = 50;
+    /// <summary>
+    /// Bounds on the target population (Cem, 2026-12-13: no accidental blowups or collapses, but a house that spends everything on
+    /// a town can make it a great city). Floor: this share of the census path. Ceiling: the larger of this multiple of the census
+    /// path and growth since 1770 at this multiple of the historical rate, P1770 · (census / census1770)^multiple, the latter no
+    /// larger than the greatest town's census (London): Newcastle can become London, London can triple.
+    /// </summary>
+    public decimal MinOfCensus { get; init; } = 0.8m;
+    public decimal MaxGrowthMultiple { get; init; } = 3m;
+    /// <summary>Fastest a town can grow in a year (housing, sanitation and migration take time): 12%, about Middlesbrough's pace.</summary>
+    public decimal MaxGrowthAnnual { get; init; } = 0.12m;
+    /// <summary>Fastest a town can shrink in a year (people leave slowly; the cotton famine took Lancashire towns down a few per cent).</summary>
+    public decimal MaxDeclineAnnual { get; init; } = 0.04m;
     public List<TownGrowthDef> Towns { get; init; } = new();
 }
 
@@ -69,6 +81,7 @@ public sealed class TownsData
     /// <summary>Per city, per plot index: population at which the plot opens (0 = open from the start).</summary>
     public required long[][] PlotOpensAt { get; init; }
     public required int[] Basket { get; init; }
+    public required Fixed MinOfCensus, MaxGrowthMultiple, MaxGrowthMonthly, MaxDeclineMonthly;
     public required Fixed Mu, EtaW, EtaP, ProvMin, ProvMax, AmenityMax, AmenityDecayMonthly, FundSpend, AdjustUp, AdjustDown;
     public required long AmenityFarthingsPerHead;
 
@@ -90,6 +103,9 @@ public sealed class TownsData
             if (of[c] != null) throw new GameDataException($"towns.json: town '{t.City}' listed twice.");
             if (data.Cities[c].Abroad) throw new GameDataException($"towns.json: '{t.City}' is abroad.");
             if (t.Base.Count == 0) throw new GameDataException($"towns.json: town '{t.City}' has no base path.");
+            if (t.Census.Count == 0) throw new GameDataException($"towns.json: town '{t.City}' has no census path.");
+            for (int i = 1; i < t.Census.Count; i++)
+                if (t.Census[i].Year <= t.Census[i - 1].Year) throw new GameDataException($"towns.json: '{t.City}' census years must increase.");
             for (int i = 1; i < t.Base.Count; i++)
                 if (t.Base[i].Year <= t.Base[i - 1].Year) throw new GameDataException($"towns.json: '{t.City}' base years must increase.");
             of[c] = t;
@@ -126,6 +142,8 @@ public sealed class TownsData
         return new TownsData
         {
             File = file, OfCity = of, PlotOpensAt = opens, Basket = basket,
+            MinOfCensus = F(file.MinOfCensus), MaxGrowthMultiple = F(file.MaxGrowthMultiple),
+            MaxGrowthMonthly = F(file.MaxGrowthAnnual) / Fixed.FromInt(12), MaxDeclineMonthly = F(file.MaxDeclineAnnual) / Fixed.FromInt(12),
             Mu = F(file.PeoplePerPoundWages), EtaW = F(file.WageElasticity), EtaP = F(file.ProvisionsElasticity),
             ProvMin = F(file.ProvisionsMin), ProvMax = F(file.ProvisionsMax), AmenityMax = F(file.AmenityMax),
             AmenityDecayMonthly = F(file.AmenityDecayAnnual) / Fixed.FromInt(12), FundSpend = F(file.FundSpendShareMonthly),
@@ -135,9 +153,25 @@ public sealed class TownsData
     }
 
     /// <summary>B(t) for a town in a month (month 0 = January): linear between the listed years, flat beyond the ends.</summary>
-    public long Base(int city, int year, int month)
+    public long Base(int city, int year, int month) => Path(OfCity[city]!.Base, year, month);
+
+    /// <summary>The census path for a town in a month, interpolated the same way.</summary>
+    public long Census(int city, int year, int month) => Path(OfCity[city]!.Census, year, month);
+
+    /// <summary>Lowest and highest target population allowed now (see <see cref="TownsFile.MinOfCensus"/>).</summary>
+    public (long Min, long Max) Band(int city, int year, int month)
     {
-        var pts = OfCity[city]!.Base;
+        long census = Census(city, year, month);
+        long start = OfCity[city]!.Census[0].Population;
+        Fixed growth = Fixed.Max(Fixed.One, Fixed.Ratio(census, start));
+        long rate = FixedMath.Pow(growth, MaxGrowthMultiple).MulRound(start);
+        long largest = 0; // no town outgrows the greatest city of the day, unless by MaxGrowthMultiple × its own path
+        for (int c = 0; c < OfCity.Length; c++) if (OfCity[c] != null) largest = Math2.MaxLong(largest, Census(c, year, month));
+        return (MinOfCensus.MulRound(census), Math2.MaxLong(MaxGrowthMultiple.MulRound(census), Math2.MinLong(rate, largest)));
+    }
+
+    private static long Path(List<TownPoint> pts, int year, int month)
+    {
         long at = (long)year * 12 + month;
         if (at <= (long)pts[0].Year * 12) return pts[0].Population;
         for (int i = 1; i < pts.Count; i++)
@@ -165,6 +199,8 @@ public sealed class TownState
     public Fixed[] ProvisionsRef { get; private init; } = Array.Empty<Fixed>();
     // Last month's terms, for the snapshot (and the town card's "why").
     public long[] Target { get; private init; } = Array.Empty<long>();
+    /// <summary>Census path this month (the band's centre).</summary>
+    public long[] Census { get; private init; } = Array.Empty<long>();
     public long[] BasePeople { get; private init; } = Array.Empty<long>();
     public long[] WorksPeople { get; private init; } = Array.Empty<long>();
     public Fixed[] WagePull { get; private init; } = Array.Empty<Fixed>();
@@ -178,7 +214,7 @@ public sealed class TownState
     internal static TownState Create(int cities, long[] population) => new()
     {
         Enabled = true, Fund = new long[cities], Amenity = new long[cities], Peak = (long[])population.Clone(),
-        ProvisionsRef = new Fixed[cities], Target = (long[])population.Clone(), BasePeople = (long[])population.Clone(),
+        ProvisionsRef = new Fixed[cities], Target = (long[])population.Clone(), Census = (long[])population.Clone(), BasePeople = (long[])population.Clone(),
         WorksPeople = new long[cities], WagePull = Ones(cities), ProvisionsPull = Ones(cities), AmenityPull = Ones(cities),
     };
 
@@ -187,7 +223,7 @@ public sealed class TownState
     internal TownState Clone() => new()
     {
         Enabled = Enabled, Fund = (long[])Fund.Clone(), Amenity = (long[])Amenity.Clone(), Peak = (long[])Peak.Clone(),
-        ProvisionsRef = (Fixed[])ProvisionsRef.Clone(), Target = (long[])Target.Clone(), BasePeople = (long[])BasePeople.Clone(),
+        ProvisionsRef = (Fixed[])ProvisionsRef.Clone(), Target = (long[])Target.Clone(), Census = (long[])Census.Clone(), BasePeople = (long[])BasePeople.Clone(),
         WorksPeople = (long[])WorksPeople.Clone(), WagePull = (Fixed[])WagePull.Clone(), ProvisionsPull = (Fixed[])ProvisionsPull.Clone(),
         AmenityPull = (Fixed[])AmenityPull.Clone(), Given = new List<long>(Given),
     };
@@ -196,7 +232,7 @@ public sealed class TownState
     {
         w(Enabled ? 1 : 0);
         if (!Enabled) return;
-        foreach (var a in new[] { Fund, Amenity, Peak, Target, BasePeople, WorksPeople }) foreach (var v in a) w(v);
+        foreach (var a in new[] { Fund, Amenity, Peak, Target, Census, BasePeople, WorksPeople }) foreach (var v in a) w(v);
         foreach (var a in new[] { ProvisionsRef, WagePull, ProvisionsPull, AmenityPull }) foreach (var v in a) w(v.Raw);
         w(Given.Count);
         foreach (var v in Given) w(v);
@@ -309,11 +345,16 @@ public static class TownSystem
 
             long basePeople = t.Base(c, year, month);
             long worksPeople = (t.Mu * works[c]).Round();
+            long census = t.Census(c, year, month);
             long target = (wage * prov * amen).MulRound(basePeople + worksPeople);
+            var (lo, hi) = t.Band(c, year, month);
+            target = Math2.MaxLong(lo, Math2.MinLong(hi, target));
             Fixed rate = target >= p ? t.AdjustUp : t.AdjustDown;
-            s.Population[c] = Math2.MaxLong(1000, p + rate.MulRound(target - p));
+            long step = rate.MulRound(target - p);
+            step = Math2.MaxLong(-t.MaxDeclineMonthly.MulRound(p), Math2.MinLong(step, Math2.MaxLong(1, t.MaxGrowthMonthly.MulRound(p))));
+            s.Population[c] = Math2.MaxLong(1000, p + step);
 
-            ts.Target[c] = target; ts.BasePeople[c] = basePeople; ts.WorksPeople[c] = worksPeople;
+            ts.Target[c] = target; ts.Census[c] = census; ts.BasePeople[c] = basePeople; ts.WorksPeople[c] = worksPeople;
             ts.WagePull[c] = wage; ts.ProvisionsPull[c] = prov; ts.AmenityPull[c] = amen;
             if (s.Population[c] > ts.Peak[c]) Grow(data, s, c, s.Population[c]);
         }
