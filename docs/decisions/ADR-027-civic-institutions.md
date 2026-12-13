@@ -1,0 +1,95 @@
+# ADR-027: Civic institutions
+
+**Status:** proposed (2026-12-13). **Owner:** Engine (town-growth thread). Builds on ADR-026 (town growth), ADR-011 (Acts), ADR-012
+(technology), ADR-013 (status, know-how). New screens go to a mock for Cem's approval before the client is built.
+
+## Problem
+Cem (2026-12-13): "we'll also be building more detailed town-interaction mechanisms where you can fund hospitals, universities, museums,
+scientific societies and so on, which should require some rebalancing of the weight on the industrial buildout." He also said to keep the
+AI-driven variety in hands-off towns.
+
+Today civic investment is a single undifferentiated fund (`fund_town`, up to +30% pull). Works dominate growth: one level of a steel shop
+draws about 5,000 people. A town is only as big as its industry, and philanthropy buys status at a flat rate.
+
+## Idea in one line
+Industry brings people, and institutions decide whether they stay, stay healthy and become productive. The model makes the two
+**complements**: the Victorian "urban penalty" (Szreter & Mooney 1998; Williamson 1990) turns a works boom without sanitation and
+hospitals into a death rate that eats the growth.
+
+## Model
+Institutions fall into four **services**: Health, Streets, Learning and Culture. Each institution has a **capacity** (people served)
+and a **quality** in [0, 1]. Quality falls 5% a year when the institution goes unfunded, and recovers when it is funded. A town's
+coverage of service k is
+
+```
+cov_k = min(1, Σ_institutions of k (capacity × quality) / P)
+```
+
+It dilutes as the town grows, so a growing town has to keep building.
+
+The ADR-026 target becomes
+
+```
+P* = U · (B(t) + μ · h · Σ works' labour bill · (1 + premium)^ηw)
+h  = h0 + (h1 − h0) · cov_health                      urban penalty on the works term (h0 = 0.6, h1 = 1.15)
+U  = wage^ηw · provisions^ηπ · (1 + αs·cov_streets) · (1 + αc·cov_culture) · (1 + αl·cov_learning)
+```
+
+- **h (health)** multiplies only the **works** term. Industrial immigrants die or leave where there is no infirmary or clean water.
+  Base population B(t) already embodies the historical health level, so hands-off is unaffected by construction (see Calibration).
+- **Streets** replaces the old fund: paving, lighting and improvement commissioners, αs = 0.15.
+- **Culture** (museum, library, park, assembly rooms, αc = 0.10) and **Learning** (mechanics' institute, university, αl = 0.10) add pull.
+- **Rebalance:** μ goes from 30 to 20 people per £ of labour bill. A works boom with full health coverage then gives 20 × 1.15 = 23
+  (about today's weight). Without it, it gives 12. Civic and industrial investment have about equal marginal weight in a mid-sized town.
+
+## Institutions (data, `data/game/institutions.json`)
+Each type has a service, capital cost, annual upkeep, capacity, a `fromYear`, and optionally an Act that must have passed (municipal
+powers, ADR-011). Sources go in the data file. The figures below are game-design placeholders sized to the ADR-026 scale.
+
+| Type | Service | From | Needs Act | Capital / upkeep | Capacity | Extra effect |
+|---|---|---|---|---|---|---|
+| Voluntary infirmary | Health | 1770 | none | £4k / £400 | 40k | |
+| Fever hospital | Health | 1796 | none | £3k / £300 | 30k | halves the death-rate hit of epidemic years (later) |
+| Waterworks | Health | 1810 | Public Health 1848 for municipal ones; private companies earlier | £30k / £1.5k | 150k | |
+| Improvement commission | Streets | 1770 | a local improvement Act (private Act, ADR-011) | £5k / £500 | 50k | |
+| Park | Culture | 1840 | none | £8k / £300 | 60k | |
+| Public library | Culture | 1850 | Public Libraries Act | £6k / £600 | 50k | |
+| Museum and art gallery | Culture | 1845 | Museums Act | £15k / £800 | 80k | large status |
+| Literary and philosophical society | Learning | 1781 | none | £2k / £200 | 30k | members' houses get new methods 1 year early, like Innovator (PR 142) |
+| Mechanics' institute | Learning | 1823 | none | £3k / £300 | 30k | local works −3% labour per batch at full Learning coverage |
+| University college | Learning | 1851 | none | £60k / £4k | 200k | doubles family know-how learning in town; local tech diffusion +25% |
+
+**Hands-off:** historical institutions appear as background ("public subscription"), each when its town first reaches the
+population at which the historical one was founded, not on a date. Examples: Manchester Lit and Phil 1781, Royal Institution
+Liverpool 1814, Owens College 1851, Mason College 1875. The background path of coverage is therefore endogenous to town size, and a
+player who founds early gets ahead of it.
+
+## Commands and state
+- `found_institution {firm, city, type}` pays capital, adds an institution (patron = firm, named "The <House> <Type>"), and takes a
+  **civic site**.
+- `endow_institution {firm, institutionId, farthings}` adds to its endowment. Upkeep is paid from the endowment first, then by the
+  patron each January if `patronPays`. With neither, quality decays.
+- `set_patronage {firm, institutionId, pays}` sets `patronPays`.
+- `fund_town` stays as a gift to the town's improvement commission, an existing Streets institution or the commission created by the
+  first gift.
+- **Civic sites:** each town has its own pool (4 at the start, plus 1 per growth-plot threshold). They are separate from industrial
+  plots, so civic investment does not crowd out works. The client draws them on the town plan's fixture spots (church, market hall).
+- **Status:** founding earns `philanthropy rate × prestige(type)` once, plus a small yearly amount while the institution is funded and
+  bears the house's name. Museums and universities carry the most prestige, streets the least.
+- State lives in `WorldState.Towns.Institutions` (hashed). `CitySnapshot.Growth` gains `Coverage{Health, Streets, Culture, Learning}`
+  and `HealthFactor`, and `Institutions[]` lists id, type, patron, quality, capacity and endowment.
+
+## Calibration
+Refit B(t) by `towns-calibrate` with background institutions on, then re-run `towns-stress`. The stress players add an
+"industry only" variant (no civic spending) and a "civic only" variant. Targets:
+- hands-off median within ±10% of the census;
+- an industry-only boom reaches about 60% of the town an industry-plus-health boom reaches.
+
+## Mock for Cem (before the client is built)
+The town card's Growth tab gets an **Institutions** section with four service bars (coverage), the list of institutions (patron, quality
+and upkeep) and a "Found…" folio for each available type (cost, upkeep and effects in one sentence). The graphics thread draws the mock.
+
+## Open
+- Epidemics (cholera 1832, 1849, 1866) as events whose death toll falls with health coverage.
+- AI houses founding institutions (status-seeking AI).
+- Whether Learning should feed the Parliament module (an educated electorate and reform pressure).
