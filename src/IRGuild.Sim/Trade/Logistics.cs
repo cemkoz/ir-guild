@@ -338,7 +338,7 @@ public static class Logistics
         s.Stock[ix] = Math2.SatAdd(s.Stock[ix], qty);
         f.Cash += revenue;
         f.SalesThisMonth += revenue;
-        f.MarketFeesThisMonth += Markets.WedgeFee(data.Economy, revenue);
+        f.MarketFeesThisMonth += Markets.WedgeFee(data, s, city, good, revenue);
     }
 
     /// <summary>

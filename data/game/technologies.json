@@ -588,14 +588,14 @@
             "potting_and_stamping"
           ],
           "labourProductivity": 1.37,
-          "capitalPerOutput": 0.57,
+          "capitalPerOutput": 0.8,
           "otherCostFactor": 0.9,
           "scale": 3.5,
           "recipe": "refine_bar_iron_puddled",
           "patentUntilYear": 1789,
           "licenceFarthingsPerBatch": 4800,
           "calibration": "derived:history:puddling_and_rolling; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
-          "notes": "p = 48/35 (register). Capital 5,000 GBP for 1,500-2,000 t/yr (register) -> k = 2.9/5.0 per t-yr. Licence: Cort's royalty of 10s a ton (literature recall, Mott 1983), until the Navy Board seized the patents in 1789 (register)."
+          "notes": "p = 48/35 (register). Capital: uk_fixed_capital_by_sector puddling forge + rolling mill £8,000 for ~1,750 t/yr (1790) = £4.6/t-yr, plus stock in process -> ~£6/t-yr: level = 3.5 x 0.8 x £5,000 = £14,000 for ~2,300 t/yr. Licence: Cort's royalty of 10s a ton (literature recall, Mott 1983), until the Navy Board seized the patents in 1789 (register)."
         },
         {
           "id": "wet_puddling_pig_boiling",

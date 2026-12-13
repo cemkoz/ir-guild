@@ -235,3 +235,40 @@ town2 = f"""<!doctype html><html><head><meta charset="utf-8"><title>Institutions
 <div class="mock" style="left:36px;bottom:2px">MOCK v2 — placeholder numbers · Town card › Growth: gauges, icon rows, type tiles; explanations on hover (shown on Health)</div></body></html>"""
 (UI / "_mock_institutions_town_v2.html").write_text(town2)
 print("wrote v2")
+
+# ---- v3: a service gauge opens in place (Cem 2026-12-13: "build dropdowns into the different services ... inputs/effects") ----
+def scale_bar(lo, hi, val, lo_l, hi_l):
+    pos = (val - lo) / (hi - lo) * 100
+    return (f'<div style="position:relative;height:34px;margin:26px 8px 6px"><div style="position:absolute;left:0;right:0;top:12px;height:8px;background:linear-gradient(90deg,#E8C9BE,#CFE0D6);border:1px solid #8C7E6E"></div>'
+            f'<div style="position:absolute;left:{pos}%;top:2px;width:3px;height:28px;background:#2B2420;margin-left:-1px"></div>'
+            f'<div style="position:absolute;left:{pos}%;top:-16px;transform:translateX(-50%);font:700 16px Caslon">×{val:.2f}</div>'
+            f'<div style="position:absolute;left:0;top:24px;font:italic 13px Caslon;color:#5A4E44">{lo_l}</div><div style="position:absolute;right:0;top:24px;font:italic 13px Caslon;color:#5A4E44">{hi_l}</div></div>')
+def inrow(icon, name, calc, served, you=False):
+    return (f'<div style="display:grid;grid-template-columns:30px 1fr 150px 86px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dotted #C9B892;font-size:16px">'
+            f'{icon}<span>{name}{" <span style=\"color:#8E2F3A\">⚑</span>" if you else ""}</span><span class="ital" style="font-size:14px;text-align:right">{calc}</span><b style="text-align:right">{served}</b></div>')
+health_open = f"""<div class="gg" style="grid-column:1/3;border:2px solid #2F4F6F">
+<div style="display:flex;align-items:center;gap:10px">{ico("Health")}<div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:baseline">
+<span style="font:400 19px Caslon">Health <span style="color:#2F4F6F;font-weight:700">▾</span></span><span style="font:700 26px Caslon">38%</span></div>
+<div class="gbar"><b style="width:38%;background:#9E3826"></b></div></div></div>
+<div class="sub" style="margin-top:10px"><span>What serves it</span><span>people served</span></div>
+{inrow('<span class="el" style="width:30px">' + el("Palladian", "stone", "columned").replace('<svg viewBox', '<svg width="30" height="31" viewBox') + '</span>', "The Ashworth Infirmary", "40,000 × quality 92%", "36,800", True)}
+{inrow(ico("Health", 24), "Background provision", "dispensaries, charities", "32,500")}
+<div style="display:grid;grid-template-columns:1fr 160px;font-size:16px;padding:4px 0"><span class="ital">served of 182,400 people</span><b style="text-align:right">69,300 · 38%</b></div>
+<div class="sub" style="margin-top:6px"><span>What it does</span></div>
+<div style="font-size:16px">Works here keep this share of the people they draw:</div>
+{scale_bar(0.60, 1.15, 0.81, "×0.60 none", "×1.15 all")}
+<div style="display:flex;gap:10px;align-items:center;margin-top:10px;background:#F6EBCB;border-left:3px solid #B08D3C;padding:6px 10px;font-size:16px">
+<span style="flex:1">A <b>fever hospital</b> would serve 30,000 more: Health <b>54%</b>, works keep <b>×0.90</b>.</span><div class="btn" style="height:34px;font-size:15px">Found… £15,000</div></div>
+</div>"""
+side_v3 = side_v2.replace(gauge("Health", 38, '<span class="bdg">Works keep ×0.81</span>'), health_open)
+side_v3 = side_v3.replace('<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">', '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">', 1)
+side_v3 = side_v3.replace('grid-column:1/3', 'grid-column:1/4')
+side_v3 = side_v3.split('<div class="hov"')[0]
+# a narrower gauge for the three closed ones: name and % stacked
+for svc_, pct in (("Streets", 64), ("Culture", 0), ("Learning", 45)):
+    side_v3 = side_v3.replace(gauge(svc_, pct), f'<div class="gg" style="padding:8px 10px"><div style="display:flex;align-items:center;gap:8px">{ico(svc_, 34)}<span style="font:400 17px Caslon;flex:1">{svc_} <span style="color:#2F4F6F">›</span></span><b style="font:700 20px Caslon">{pct}%</b></div><div class="gbar"><b style="width:{pct}%;background:{SVC_COL[svc_]}"></b></div></div>')
+# keep the panel within the page: drop the Found tiles' second row (locked types stay on the Found… folio)
+town3 = town2.replace(side_v2, side_v3).replace("MOCK v2", "MOCK v3").replace("explanations on hover (shown on Health)", "a gauge opens in place: inputs and effects (Health shown)")
+town3 = town3.split('<div class="hov"')[0] + '<div class="mock"' + town3.split('<div class="mock"')[1] if '<div class="hov"' in town3 else town3
+(UI / "_mock_institutions_town_v3.html").write_text(town3)
+print("wrote v3")
