@@ -510,6 +510,10 @@
       {
         "good": "coal",
         "quantity": 3
+      },
+      {
+        "good": "magneto",
+        "quantity": 5
       }
     ],
     "outputs": [
@@ -520,6 +524,75 @@
     ],
     "conversionCostFarthings": 400000,
     "calibration": "placeholder-phase0",
-    "notes": "Batch of 5 cars: chassis and body steel, engines and gears (machinery), tyres (~25 kg of rubber a car). Petrol and magnetos are not goods."
+    "notes": "Batch of 5 cars: chassis and body steel, engines and gears (machinery), tyres (~25 kg of rubber a car), one magneto a car (ADR-020). Petrol is bought by motorists, not the works."
+  },
+  {
+    "id": "make_dyestuff",
+    "name": "Coal-tar dyes (aniline)",
+    "inputs": [
+      {
+        "good": "coal",
+        "quantity": 4
+      },
+      {
+        "good": "soda",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "good": "dyestuff",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 60000,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 10 cwt. Coal stands for gasworks tar and benzene; soda for the acids and alkalis."
+  },
+  {
+    "id": "make_magnetos",
+    "name": "Magnetos",
+    "inputs": [
+      {
+        "good": "steel",
+        "quantity": 1
+      },
+      {
+        "good": "coal",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "good": "magneto",
+        "quantity": 20
+      }
+    ],
+    "conversionCostFarthings": 150000,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 20. Copper windings and magnet steel; precision fitting is the conversion."
+  },
+  {
+    "id": "run_telephone_exchange",
+    "name": "Telephone exchange (manual)",
+    "inputs": [
+      {
+        "good": "machinery",
+        "quantity": 1
+      },
+      {
+        "good": "coal",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "good": "telephony",
+        "quantity": 200
+      }
+    ],
+    "conversionCostFarthings": 48000,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 200 line-months. Machinery stands for instruments, switchboards and cable renewals (about 2 GBP a line a year); conversion for operators (about one per 50 lines) and wayleaves."
   }
 ]

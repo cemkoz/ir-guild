@@ -846,7 +846,7 @@
         "kind": "supply",
         "startYear": 1883,
         "endYear": 1913,
-        "meanAnnualGrowth": 0.1,
+        "meanAnnualGrowth": 0.115,
         "annualSd": 0.02,
         "announcedYear": 1882,
         "cities": [
@@ -953,7 +953,7 @@
         "kind": "supply",
         "startYear": 1897,
         "endYear": 1913,
-        "meanAnnualGrowth": 0.03,
+        "meanAnnualGrowth": 0.21,
         "annualSd": 0.02,
         "announcedYear": 1896,
         "cities": [
@@ -962,6 +962,245 @@
         ],
         "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
         "notes": "Placeholder."
+      }
+    ]
+  },
+  {
+    "id": "petroleum",
+    "name": "Petroleum (lamp oil, petrol)",
+    "category": "consumer",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 7680,
+    "householdDemandPer1000PerMonth": 0.1,
+    "demandElasticity": 0.8,
+    "freightClass": "bulk",
+    "fromYear": 1862,
+    "calibration": "placeholder-phase0",
+    "notes": "American refined oil from 1861-62 (Pennsylvania), then petrol for motors. 8 GBP a ton is placeholder (literature recall: lamp oil about 6d a gallon in the 1890s). Scottish shale oil (Young, 1851) and Russian oil are not modelled; New York stands for all supply.",
+    "trends": [
+      {
+        "id": "lamp_oil_then_petrol",
+        "name": "Paraffin lamps, then motor spirit",
+        "kind": "demand",
+        "startYear": 1863,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.06,
+        "annualSd": 0.02,
+        "announcedYear": 1862,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder: aims at ~2 t per 1000 people a month by 1913 (UK imports of petroleum products of order 1-1.5 Mt, literature recall)."
+      },
+      {
+        "id": "american_oil_1",
+        "name": "Pennsylvania, then Texas and Russian oil",
+        "kind": "supply",
+        "startYear": 1863,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.065,
+        "annualSd": 0.02,
+        "announcedYear": 1862,
+        "cities": [
+          "new_york"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: with Russian oil below, matches British demand growth."
+      },
+      {
+        "id": "russian_oil_1",
+        "name": "Baku oil by Batum (Nobel, Rothschild)",
+        "kind": "supply",
+        "startYear": 1884,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.14,
+        "annualSd": 0.02,
+        "announcedYear": 1883,
+        "cities": [
+          "hamburg"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: Russian oil took about a third of the British lamp-oil market by the 1890s (literature recall). Hamburg stands for Batum and the Black Sea ports; it reaches London directly."
+      }
+    ]
+  },
+  {
+    "id": "dyestuff",
+    "name": "Synthetic dyes",
+    "category": "intermediate",
+    "unit": "cwt",
+    "weightKgPerUnit": 50.8,
+    "basePriceFarthings": 9600,
+    "householdDemandPer1000PerMonth": 0.02,
+    "demandElasticity": 1.0,
+    "freightClass": "merchandise",
+    "fromYear": 1857,
+    "calibration": "placeholder-phase0",
+    "notes": "Coal-tar dyes (mauveine 1856, alizarin 1869, azo dyes). Final demand stands for the dyers and calico printers. UK dye use ~20 kt in 1913, about four-fifths imported, mostly German (literature recall, Murmann 2003). Natural dyes are inside cloth costs.",
+    "trends": [
+      {
+        "id": "coal_tar_colours",
+        "name": "Dyers turn to coal-tar colours",
+        "kind": "demand",
+        "startYear": 1858,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.065,
+        "annualSd": 0.02,
+        "announcedYear": 1857,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder."
+      },
+      {
+        "id": "german_dyes_1",
+        "name": "BASF, Bayer and Hoechst",
+        "kind": "supply",
+        "startYear": 1870,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.12,
+        "annualSd": 0.02,
+        "announcedYear": 1869,
+        "cities": [
+          "hamburg"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: German firms made ~85% of world dyes by 1913 (literature recall, Murmann 2003). Hamburg stands for Germany and Switzerland."
+      },
+      {
+        "id": "british_dyes_1",
+        "name": "Perkin, Read Holliday and Levinstein",
+        "kind": "supply",
+        "startYear": 1858,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.07,
+        "annualSd": 0.02,
+        "announcedYear": 1857,
+        "cities": [
+          "manchester",
+          "london"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: British dye-making grew slowly and lost the lead after 1873 (Perkin sold out 1874)."
+      }
+    ]
+  },
+  {
+    "id": "magneto",
+    "name": "Magnetos",
+    "category": "intermediate",
+    "unit": "magneto",
+    "weightKgPerUnit": 5,
+    "basePriceFarthings": 9600,
+    "householdDemandPer1000PerMonth": 0,
+    "demandElasticity": 0.8,
+    "freightClass": "merchandise",
+    "fromYear": 1896,
+    "calibration": "placeholder-phase0",
+    "trends": [
+      {
+        "id": "motor_ignition",
+        "name": "Motor works buy more magnetos",
+        "kind": "demand",
+        "startYear": 1897,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.19,
+        "annualSd": 0.02,
+        "announcedYear": 1896,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "No household demand, so this only deepens the magneto markets as the motor trade grows (ADR-020 market depth); matches motor_towns."
+      },
+      {
+        "id": "bosch_magnetos_1",
+        "name": "Bosch magnetos",
+        "kind": "supply",
+        "startYear": 1897,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.19,
+        "annualSd": 0.02,
+        "announcedYear": 1896,
+        "cities": [
+          "hamburg"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: matches motor output."
+      }
+    ],
+    "notes": "Ignition magnetos for motor engines. Bosch (Stuttgart) supplied most of the world before 1914; Britain made few (literature recall), the gap exposed in 1914. 10 GBP placeholder."
+  },
+  {
+    "id": "telephony",
+    "name": "Telephone service",
+    "category": "consumer",
+    "unit": "line-month",
+    "weightKgPerUnit": 0.001,
+    "basePriceFarthings": 640,
+    "householdDemandPer1000PerMonth": 0.5,
+    "demandElasticity": 1.0,
+    "freightClass": "merchandise",
+    "fromYear": 1879,
+    "tradable": false,
+    "overhangLossPerMonth": 0.5,
+    "calibration": "placeholder-phase0",
+    "notes": "Exchange lines rented by the month, sold only in the town of the exchange. 8 GBP a year is placeholder (literature recall: London subscriptions 20 GBP in the 1880s, 5-10 GBP by 1900s). Demand at 1879 is overstated (~0.5 lines per 1000 people, history ~0.05) so every town's first exchange can run; by 1913 ~17 per 1000 as in the UK (literature recall, Perry 1977). An unused line is lost (half the surplus a month, the schema's maximum).",
+    "trends": [
+      {
+        "id": "telephone_subscribers",
+        "name": "Offices and households take the telephone",
+        "kind": "demand",
+        "startYear": 1880,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.11,
+        "annualSd": 0.03,
+        "announcedYear": 1879,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Placeholder: ~0.5 to ~17 lines per 1000 people 1879-1913."
+      },
+      {
+        "id": "telephone_companies_1",
+        "name": "National Telephone Company and the Post Office",
+        "kind": "supply",
+        "startYear": 1880,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.12,
+        "annualSd": 0.02,
+        "announcedYear": 1879,
+        "cities": [
+          "london",
+          "manchester",
+          "birmingham",
+          "liverpool",
+          "sheffield",
+          "newcastle"
+        ],
+        "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
+        "notes": "Placeholder: matches the demand trend so towns stay supplied."
       }
     ]
   }
