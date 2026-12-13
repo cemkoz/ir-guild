@@ -92,6 +92,11 @@ public sealed class Building
     public bool AutoSellOutputs { get; internal set; } = true;
     /// <summary>Pay over the town rate, in percent (ADR-026 set_pay): raises the wage bill and the works' pull on the town.</summary>
     public int PayPremiumPercent { get; internal set; }
+    /// <summary>
+    /// Staffing, percent of a full complement (ADR-029 set_staffing): a player's works runs at this level whatever the price,
+    /// paying wages and making output in proportion. AI houses keep their own run rule and leave this at 100.
+    /// </summary>
+    public int StaffPercent { get; internal set; } = 100;
     public long BatchesLastMonth { get; internal set; }
     public long BatchesThisMonth { get; internal set; }
     public long ProfitThisMonth { get; internal set; }
@@ -149,12 +154,12 @@ public sealed class Building
     {
         Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Plot = Plot, Level = Level, Method = Method, AutoBuyInputs = AutoBuyInputs,
         AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, BatchesThisMonth = BatchesThisMonth, ProfitThisMonth = ProfitThisMonth, ProfitLastMonth = ProfitLastMonth,
-        ProfitTrend = ProfitTrend, Status = Status, PayPremiumPercent = PayPremiumPercent, ProfitToDate = ProfitToDate, MonthsClosed = MonthsClosed, ProfitRing = (long[])ProfitRing.Clone(),
+        ProfitTrend = ProfitTrend, Status = Status, PayPremiumPercent = PayPremiumPercent, StaffPercent = StaffPercent, ProfitToDate = ProfitToDate, MonthsClosed = MonthsClosed, ProfitRing = (long[])ProfitRing.Clone(),
         AcctThisMonth = (long[])AcctThisMonth.Clone(), AcctRing = (long[])AcctRing.Clone(),
     };
 }
 
-public enum BuildingStatus { Working = 0, NoInputs = 1, Unprofitable = 2, NoCash = 3 }
+public enum BuildingStatus { Working = 0, NoInputs = 1, Unprofitable = 2, NoCash = 3, Unstaffed = 4 }
 
 /// <summary>A standing monthly shipment between a firm's warehouses (optionally buying at origin and selling at destination).</summary>
 public sealed class TradeRoute
