@@ -12,6 +12,9 @@ TOP = TOP.replace("Tue 12 March 1771", "Mon 6 March 1815").replace("£1,204.38",
 INK, SOFT, FAINT, PL, PD, EDGE = "#2B2420", "#5A4E44", "#8C7E6E", "#F7F1E3", "#E2D5B8", "#C9B892"
 LAND, MAN, CROWN, RAD, GILT, VERM, VERD = "#6F7F3F", "#2F4F6F", "#8E2F3A", "#D9A936", "#B08D3C", "#B5432F", "#4F8A7B"
 BENCH = "#7F9A6A"   # Commons green, as a wash
+# Tory interests in warm inks, Whig interests in cool ones
+T_COURT, T_LAND, T_MERC = "#8E2F3A", "#7A5434", "#C3913A"
+W_GRAND, W_MAN, W_RAD = "#4F8A7B", "#2F4F6F", "#D9A936"
 
 EXTRA = """
 *{font-variant-ligatures:no-common-ligatures}
@@ -58,12 +61,10 @@ def chamber(w=1080, h=430, seats=658, debate=False):
     cols = math.ceil(per_side / rows)
     dx = (x1 - x0) / cols
     random.seed(4)
-    factions = [(LAND, .52), (MAN, .23), (CROWN, .18), (RAD, .07)]
-    # government benches (top): landed + crown; opposition (bottom): manufacturers + radicals + the rest of landed
-    total = [c for c, s in factions for _ in range(round(s * seats))][:seats]
-    top = sorted([c for c in total if c in (LAND, CROWN)][:per_side], key=lambda c: [CROWN, LAND].index(c))
-    rest = [c for c in total if c not in (LAND, CROWN)] + [c for c in total if c in (LAND, CROWN)][per_side:]
-    bottom = sorted(rest, key=lambda c: [MAN, RAD, LAND, CROWN].index(c))[:seats - per_side]
+    # Tory government (top) and Whig opposition (bottom), each split into interests that vote differently bill by bill
+    top = [CROWN] * 113 + [LAND] * 222 + [MAN] * 45            # Tory: 380
+    bottom = [MAN] * 106 + [RAD] * 46 + [LAND] * 120 + [CROWN] * 6   # Whig and the Radical wing: 278
+    cols = math.ceil(len(top) / rows); dx = (x1 - x0) / cols
     yours = {(1, 3, 11), (1, 4, 11)}
     rivals = {(0, 2, 30), (0, 3, 30), (1, 2, 40)}
     for side, people in ((0, top), (1, bottom)):
@@ -93,8 +94,8 @@ def chamber(w=1080, h=430, seats=658, debate=False):
     # bar of the House
     o.append(f'<line x1="{x1+40}" y1="{cy-70}" x2="{x1+40}" y2="{cy+70}" stroke="{INK}" stroke-width="3"/>')
     o.append(f'<text x="{x1+60}" y="{cy+4}" font-size="15" fill="{SOFT}" font-style="italic" transform="rotate(90 {x1+60} {cy})" text-anchor="middle">Bar of the House</text>')
-    o.append(f'<text x="{(x0+x1)/2}" y="26" font-size="17" text-anchor="middle" fill="{INK}">Government benches</text>')
-    o.append(f'<text x="{(x0+x1)/2}" y="{h-14}" font-size="17" text-anchor="middle" fill="{INK}">Opposition benches</text>')
+    o.append(f'<text x="{(x0+x1)/2}" y="28" font-size="20" text-anchor="middle" fill="{T_COURT}" font-weight="700" letter-spacing="3">TORY <tspan font-weight="400" letter-spacing="0" fill="{INK}" font-style="italic">· Government benches · 380</tspan></text>')
+    o.append(f'<text x="{(x0+x1)/2}" y="{h-12}" font-size="20" text-anchor="middle" fill="{W_MAN}" font-weight="700" letter-spacing="3">WHIG <tspan font-weight="400" letter-spacing="0" fill="{INK}" font-style="italic">· Opposition benches · 278</tspan></text>')
     if debate:
         def figure(x, y, col, flip=1, label="", lab_up=True):
             s = [f'<g transform="translate({x},{y})">',
@@ -104,22 +105,30 @@ def chamber(w=1080, h=430, seats=658, debate=False):
                  f'<path d="M{6*flip},-16 L{20*flip},{-34} " stroke="{INK}" stroke-width="3" stroke-linecap="round"/>', '</g>']
             if label:
                 ty = y - 72 if lab_up else y + 50
-                s.append(f'<g><rect x="{x-110}" y="{ty-22}" width="220" height="34" fill="{PL}" stroke="{INK}" stroke-width="1.4"/>'
+                s.append(f'<g><rect x="{x-140}" y="{ty-22}" width="280" height="34" fill="{PL}" stroke="{INK}" stroke-width="1.4"/>'
                          f'<text x="{x}" y="{ty}" font-size="16" text-anchor="middle" fill="{INK}">{label}</text></g>')
             return "".join(s)
-        o.append(figure(x0 + 300, cy - 34, LAND, 1, "Mr Lowther (Landed) · for", True))
-        o.append(figure(x0 + 300, cy + 40, MAN, 1, "Edward Ashworth MP · you", False))
+        o.append(figure(x0 + 300, cy - 34, LAND, 1, "Mr Lowther (Tory, landed) · for", True))
+        o.append(figure(x0 + 300, cy + 40, MAN, 1, "Ashworth (Whig, commerce) · you", False))
         o.append(f'<circle cx="{x0+300}" cy="{cy+10}" r="40" fill="none" stroke="{GILT}" stroke-width="2.5" stroke-dasharray="5 4"/>')
     o.append('</svg>')
     return "".join(o)
 
-LEG = f"""<div style="display:flex;gap:22px;align-items:center;font:500 14px Franklin;letter-spacing:.06em;text-transform:uppercase;color:#5A4E44;margin-top:8px">
-<span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{LAND};border:1px solid #2B2420"></i>Landed 342</span>
-<span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{MAN};border:1px solid #2B2420"></i>Manufacturers 151</span>
-<span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{CROWN};border:1px solid #2B2420"></i>Crown &amp; Church 119</span>
-<span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{RAD};border:1px solid #2B2420"></i>Radicals 46</span>
-<span style="display:flex;gap:6px;align-items:center;margin-left:auto"><i style="width:14px;height:14px;border-radius:50%;border:3px solid {GILT}"></i>Your 2 seats</span>
-<span style="display:flex;gap:6px;align-items:center"><i style="width:14px;height:14px;border-radius:50%;border:2px dashed {VERM}"></i>Rival houses 3</span></div>"""
+LEG = f"""<div style="display:flex;gap:16px;align-items:center;font:500 14px Franklin;letter-spacing:.05em;text-transform:uppercase;color:#5A4E44;margin-top:8px;flex-wrap:wrap">
+<b style="color:{T_COURT};font:700 16px Caslon;letter-spacing:.12em">TORY 380</b><span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{LAND};border:1px solid #2B2420"></i>Landed 222</span><span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{CROWN};border:1px solid #2B2420"></i>Crown &amp; Church 113</span><span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{MAN};border:1px solid #2B2420"></i>Commerce 45</span>
+<div style="flex-basis:100%;height:0"></div><b style="color:{W_MAN};font:700 16px Caslon;letter-spacing:.12em">WHIG 278</b><span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{LAND};border:1px solid #2B2420"></i>Landed 120</span><span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{MAN};border:1px solid #2B2420"></i>Commerce 106</span><span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{RAD};border:1px solid #2B2420"></i>Radicals 46</span><span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:{CROWN};border:1px solid #2B2420"></i>Crown 6</span>
+<span style="display:flex;gap:6px;align-items:center;margin-left:auto"><i style="width:14px;height:14px;border-radius:50%;border:3px solid {GILT}"></i>You 2</span>
+<span style="display:flex;gap:6px;align-items:center"><i style="width:14px;height:14px;border-radius:50%;border:2px dashed {VERM}"></i>Rivals 3</span></div>
+<div class="ital" style="font-size:15px;margin-top:2px">Colour = interest; bench = party. The same interest sits on both sides.</div>"""
+
+def split_card():
+    groups = [("Tory", "Landed", LAND, 97), ("Whig", "Landed", LAND, 95), ("Tory", "Crown &amp; Church", CROWN, 86),
+              ("Tory", "Commerce", MAN, 22), ("Whig", "Commerce", MAN, 9), ("Whig", "Radicals", RAD, 3)]
+    rows = "".join(f'<div class="gr" style="grid-template-columns:44px 190px 1fr 56px"><span class="caps" style="color:{T_COURT if p == "Tory" else W_MAN}">{p}</span>'
+                   f'<span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:{c};border:1px solid #2B2420;margin-right:6px"></i>{n}</span>'
+                   f'<div class="m" style="background:#E8C9BF"><b style="width:{v}%;background:#4F8A7B"></b></div><span class="n">{v}%</span></div>' for p, n, c, v in groups)
+    return f'''<div class="card" style="margin-top:12px"><div class="fh"><em>How they split · Corn Bill</em>expected ayes · <span style="color:#9E3826">not a party question</span></div>{rows}
+<div class="ital" style="font-size:16px;margin-top:6px">No whip on corn: landed men vote their rents whichever bench they sit on. On a party question such as Reform, the whip splits Tory landed from Whig landed.</div></div>'''
 
 def bill(name, sub, odds, mfor, magainst, cls=""):
     return f"""<div class="bill {cls}"><div class="t">{name}<small>{sub}</small></div>
@@ -133,8 +142,7 @@ ladder = f"""<div class="fh"><em>Order paper</em>session of 1815 · bills by sta
  <div class="lane">{bill("Repeal of the Property Tax", "wartime income tax · motion", 48, 2600, 2400)}{bill("Manchester Improvement", "your petition · private Act · +3 plots", 55, 1800, 700, "yours")}</div>
  <div class="lane">{bill("Importation (Corn) Bill", "major Act · Great Debate due in 2 weeks", 78, 9400, 3100, "major")}</div>
 </div>
-<div class="fh" style="margin-top:12px"><em>Lately decided</em></div>
-<div style="font-size:18px">Liverpool Dock Act <span class="chip pf"><i></i>Passed</span> <span class="ital">· 1814 · 214 to 131 · granted +2 wharf plots</span></div>"""
+{split_card()}"""
 
 temper = f"""<div class="card" style="flex:1.25"><div class="fh"><em>Temper of the country</em></div>
  <div style="display:flex;gap:26px">
