@@ -1,0 +1,79 @@
+id: uk_commons_mps_by_interest_1832_1900
+title: House of Commons members by interest (share of MPs)
+unit_source: share
+unit_normalised: share
+geography: Great Britain / United Kingdom
+breakdown:
+- commons_mps_business_interest_share
+- commons_mps_landed_interest_share
+observations:
+- year: 1832
+  breakdown: commons_mps_business_interest_share
+  value: 0.2
+  value_normalised: 0.2
+  type: estimate
+  confidence: low
+  source: Thomas, The House of Commons 1832-1901 (1939); Aydelotte, "The House of Commons in the 1840s", History
+    1954
+  low: 0.15
+  high: 0.25
+  band_basis: judgement
+  notes: merchants, bankers, manufacturers, railway directors | Claude Research T11 takeover (2026-12-13), after
+    Gemini usage ran out. Literature recall; bands are judgement.
+- year: 1845
+  breakdown: commons_mps_business_interest_share
+  value: 0.24
+  value_normalised: 0.24
+  type: estimate
+  confidence: low
+  source: Aydelotte (1954) 1841-47 Parliament
+  low: 0.18
+  high: 0.3
+  band_basis: judgement
+  notes: Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall; bands are judgement.
+- year: 1868
+  breakdown: commons_mps_business_interest_share
+  value: 0.3
+  value_normalised: 0.3
+  type: estimate
+  confidence: low
+  source: Thomas (1939)
+  low: 0.24
+  high: 0.36
+  band_basis: judgement
+  notes: Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall; bands are judgement.
+- year: 1900
+  breakdown: commons_mps_business_interest_share
+  value: 0.4
+  value_normalised: 0.4
+  type: estimate
+  confidence: low
+  source: Thomas (1939); Rush, The Role of the MP since 1868 (2001)
+  low: 0.33
+  high: 0.47
+  band_basis: judgement
+  notes: Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall; bands are judgement.
+- year: 1832
+  breakdown: commons_mps_landed_interest_share
+  value: 0.65
+  value_normalised: 0.65
+  type: estimate
+  confidence: low
+  source: Thomas (1939)
+  low: 0.55
+  high: 0.75
+  band_basis: judgement
+  notes: Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall; bands are judgement.
+- year: 1900
+  breakdown: commons_mps_landed_interest_share
+  value: 0.3
+  value_normalised: 0.3
+  type: estimate
+  confidence: low
+  source: Thomas (1939)
+  low: 0.22
+  high: 0.38
+  band_basis: judgement
+  notes: Claude Research T11 takeover (2026-12-13), after Gemini usage ran out. Literature recall; bands are judgement.
+notes: T11 item 3. Faction weights w_f in parliament-acts-mechanic.md. Claude Research T11 takeover (2026-12-13),
+  after Gemini usage ran out. Literature recall; bands are judgement.

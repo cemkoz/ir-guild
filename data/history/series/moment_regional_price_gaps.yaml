@@ -248,11 +248,11 @@ observations:
   type: estimate
   confidence: medium
   source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
-  low: 0.0051
-  high: 0.0095
+  low: 0
+  high: 0.0173
   band_basis: judgement
-  notes: Manchester spread / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran
-    out.
+  notes: 'Manchester spread / Liverpool price | band widened to ±0.01 absolute (2026-12-13, Playtest feedback: precision
+    not real) | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
 - year: 1824
   breakdown: raw_cotton_manchester_over_liverpool
   value: 0.0153
@@ -260,11 +260,11 @@ observations:
   type: estimate
   confidence: medium
   source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
-  low: 0.0107
-  high: 0.0199
+  low: 0.0053
+  high: 0.0253
   band_basis: judgement
-  notes: Manchester spread / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran
-    out.
+  notes: 'Manchester spread / Liverpool price | band widened to ±0.01 absolute (2026-12-13, Playtest feedback: precision
+    not real) | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
 - year: 1831
   breakdown: raw_cotton_manchester_over_liverpool
   value: 0.0106
@@ -272,11 +272,11 @@ observations:
   type: estimate
   confidence: medium
   source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
-  low: 0.0074
-  high: 0.0138
+  low: 0.0006
+  high: 0.0206
   band_basis: judgement
-  notes: Manchester spread / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran
-    out.
+  notes: 'Manchester spread / Liverpool price | band widened to ±0.01 absolute (2026-12-13, Playtest feedback: precision
+    not real) | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
 - year: 1860
   breakdown: raw_cotton_manchester_over_liverpool
   value: 0.0128
@@ -284,11 +284,11 @@ observations:
   type: estimate
   confidence: medium
   source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
-  low: 0.009
-  high: 0.0166
+  low: 0.0028
+  high: 0.0228
   band_basis: judgement
-  notes: Manchester spread / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran
-    out.
+  notes: 'Manchester spread / Liverpool price | band widened to ±0.01 absolute (2026-12-13, Playtest feedback: precision
+    not real) | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
 - year: 1815
   breakdown: grey_cloth_london_over_manchester
   value: 0.0521
@@ -296,10 +296,11 @@ observations:
   type: estimate
   confidence: medium
   source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
-  low: 0.0365
-  high: 0.0677
+  low: 0.0321
+  high: 0.0721
   band_basis: judgement
-  notes: London spread / Manchester price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+  notes: 'London spread / Manchester price | band widened to ±0.02 absolute (2026-12-13, Playtest feedback: precision
+    not real) | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
 - year: 1850
   breakdown: grey_cloth_london_over_manchester
   value: 0.0391
@@ -307,10 +308,11 @@ observations:
   type: estimate
   confidence: medium
   source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
-  low: 0.0274
-  high: 0.0509
+  low: 0.0191
+  high: 0.0591
   band_basis: judgement
-  notes: London spread / Manchester price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+  notes: 'London spread / Manchester price | band widened to ±0.02 absolute (2026-12-13, Playtest feedback: precision
+    not real) | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
 - year: 1900
   breakdown: grey_cloth_london_over_manchester
   value: 0.0255
@@ -318,10 +320,11 @@ observations:
   type: estimate
   confidence: medium
   source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
-  low: 0.0179
-  high: 0.0332
+  low: 0.0055
+  high: 0.0455
   band_basis: judgement
-  notes: London spread / Manchester price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+  notes: 'London spread / Manchester price | band widened to ±0.02 absolute (2026-12-13, Playtest feedback: precision
+    not real) | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
 - year: 1771
   breakdown: wheat_inter_county_iqr_over_mean
   value: 0.175
@@ -377,11 +380,11 @@ observations:
   type: estimate
   confidence: low
   source: derived from uk_wheat_regional_prices_and_dispersion_1770_1913 (Granger & Elliott 1967; Jacks)
-  low: 0.0298
-  high: 0.0695
+  low: 0.0296
+  high: 0.0696
   band_basis: judgement
-  notes: IQR of county prices / national mean; convergence target | Claude Research T10 takeover (2026-12-13), after
-    Gemini usage ran out.
+  notes: 'IQR of county prices / national mean; convergence target | band widened to ±0.02 absolute (2026-12-13,
+    Playtest feedback: precision not real) | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
 - year: 1900
   breakdown: wheat_inter_county_iqr_over_mean
   value: 0.0483
@@ -389,11 +392,11 @@ observations:
   type: estimate
   confidence: low
   source: derived from uk_wheat_regional_prices_and_dispersion_1770_1913 (Granger & Elliott 1967; Jacks)
-  low: 0.029
-  high: 0.0676
+  low: 0.0283
+  high: 0.0683
   band_basis: judgement
-  notes: IQR of county prices / national mean; convergence target | Claude Research T10 takeover (2026-12-13), after
-    Gemini usage ran out.
+  notes: 'IQR of county prices / national mean; convergence target | band widened to ±0.02 absolute (2026-12-13,
+    Playtest feedback: precision not real) | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
 - year: 1795
   breakdown: pig_iron_london_over_midlands_works
   value: 0.2727

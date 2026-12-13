@@ -533,3 +533,37 @@
     - Holcombe, Wives and Property (1983)
     sources:
     - Combs (2006)
+- id: franchise_extension_threat_vs_voluntary
+  question: Why did British elites extend the franchise (1832, 1867, 1884)?
+  positions:
+  - view: 'Threat of revolution: elites conceded representation as a credible commitment to redistribution when
+      unrest made repression too costly.'
+    proponents:
+    - Acemoglu & Robinson, "Why did the West extend the franchise?", QJE 2000
+    - Aidt & Franck, Econometrica 2015
+    sources:
+    - 'Aidt & Franck (2015): Swing riot proximity raised pro-reform votes in 1831'
+  - view: 'Voluntary: elites extended the franchise to shift politics from targeted patronage to public goods (sanitation,
+      education) that elites also valued.'
+    proponents:
+    - Lizzeri & Persico, "Why did the elites extend the suffrage?", QJE 2004
+    sources:
+    - 'Lizzeri & Persico (2004): public-goods spending rose after reform'
+- id: gentrification_thesis
+  question: Did the gentrification of industrial families weaken British enterprise after 1850?
+  positions:
+  - view: 'Yes: manufacturers'' sons were absorbed into gentry culture (public schools, land, the professions),
+      draining entrepreneurial energy.'
+    proponents:
+    - Martin Wiener, English Culture and the Decline of the Industrial Spirit (1981)
+    - Correlli Barnett
+    sources:
+    - Wiener (1981)
+  - view: 'No or overstated: few industrialists bought large estates; British wealth was concentrated in commerce
+      and finance, which stayed dynamic.'
+    proponents:
+    - W.D. Rubinstein, Capitalism, Culture and Decline in Britain (1993)
+    - F.M.L. Thompson, Gentrification and the Enterprise Culture (2001)
+    sources:
+    - Rubinstein (1993)
+    - Thompson (2001)
