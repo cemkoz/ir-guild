@@ -257,15 +257,16 @@ public partial class Tips : CanvasLayer
             if (string.IsNullOrEmpty(text)) text = null;
         }
         if (h == _nativeSource && text == _nativeText) return;
-        if (_nativeSource != null && IsInstanceValid(_nativeSource)) Release(_nativeText is { } nt && nt.StartsWith('@') ? nt[1..] : "native", _nativeSource);
+        if (_nativeSource != null && IsInstanceValid(_nativeSource)) Release(_nativeText is { } nt && (nt.StartsWith('@') || nt.StartsWith('~')) ? nt[1..] : "native", _nativeSource);
         _nativeSource = text == null ? null : h;
         _nativeText = text;
         if (h != null && text != null)
         {
             var src = h;
             int depth = DepthOf(src);
-            // "@good:cotton_yarn" as a control's tooltip shows that link's card (and a click follows it).
-            if (text.StartsWith('@')) { string key = text[1..]; Request(key, src, depth, () => Build(key)); }
+            // "@good:cotton_yarn" as a control's tooltip shows that link's card and a click follows it;
+            // "~good:cotton_yarn" shows the card only (the control's own click stays, e.g. a folio row).
+            if (text.StartsWith('@') || text.StartsWith('~')) { string key = text[1..]; Request(key, src, depth, () => Build(key)); }
             else Request("native", src, depth, () => ("", Body(Rich.Auto(text), depth + 1)));
         }
     }

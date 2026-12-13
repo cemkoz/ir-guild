@@ -29,7 +29,7 @@ public partial class Main
                 (Ui.Qty(c.Population), null),
                 ($"{free} of {c.Plots.Count}", free == 0 ? UiTheme.InkSoft : null),
                 (mine > 0 ? mine.ToString(CultureInfo.InvariantCulture) : "–", null),
-            }, widths));
+            }, widths, link: "town:" + c.Id));
         }
         var sel = g.Snap.Cities.FirstOrDefault(c => c.Id == _infoRow && !c.Abroad) ?? g.CitySnap(_city);
         if (sel.Abroad) sel = g.Snap.Cities.First(c => !c.Abroad);
@@ -163,7 +163,7 @@ public partial class Main
                 (link is null ? "–" : Ui.Days(link.LagDays), null),
                 (link is null ? "–" : Permille(link.LossPermille), null),
                 (routes > 0 ? routes.ToString(CultureInfo.InvariantCulture) : "–", null),
-            }, widths));
+            }, widths, link: "town:" + c.Id));
         }
         var sel = abroad.FirstOrDefault(c => c.Id == _infoRow) ?? abroad.OrderBy(c => c.Region).ThenBy(c => c.Name).First();
         _infoRow = sel.Id;
@@ -269,7 +269,7 @@ public partial class Main
             {
                 ($"{Ui.Qty(s.Quantity)} {gd.Unit}", null),
                 (days == 0 ? "today" : $"in {Ui.Days((int)days)}", null),
-            }, widths));
+            }, widths, link: "good:" + s.Good));
         }
         var col = Ui.Column(12);
         InfoTitle(col, "ON THE WAY", "Afloat and on the road", $"{g.Snap.ShipmentsInTransit} consignments are moving across the country, {mine.Count} of them yours.");
