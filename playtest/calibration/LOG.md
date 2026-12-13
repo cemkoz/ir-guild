@@ -98,3 +98,9 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
 - AI houses stranded stock (closed works/routes) and hoarded it; the carry charge made that fatal (survival 50 → 37/64). Fixed with
   AiSystem.ClearSurplusStock: survival 54/64, top-house share 52% (8 seeds × 60 yrs). towns.json refitted (towns-calibrate, gap 9.7%).
 - Open: early iron, engineering and hardware rents; first-five-year ×4 (before booms can fire); diffusion RMSE 0.048 → 0.062.
+
+## 2026-12-13 — depth spread softened (main red: AgencyTests)
+- economy.json spreadDepthExponent 0.5 → 0.35, bidAskSpreadMax 0.20 → 0.12. With the 20% cap the trading house (Tavener)
+  went bankrupt by 1786–1805 in every default-lineup seed and never opened an agency. Traders pay the spread on both sides,
+  so the thinnest markets cost them up to 40% a round trip. At 0.35/0.12 the house survives and opens agencies in 1787–1791
+  (seeds 1–4), which matches ADR-025 off. Halden (cotton) dies in all variants, including with ADR-025 fully off, so it is not this.
