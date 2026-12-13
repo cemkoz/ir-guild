@@ -4,12 +4,12 @@ using IRGuild.Sim;
 using IRGuild.Sim.Data;
 
 // Headless runner for the IR Guild simulation.
-//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--tech-metrics FILE.csv] [--lines FILE.csv] [--start merchant|gentry|none] [--quiet]
+//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--deposits FILE.csv] [--tech-metrics FILE.csv] [--lines FILE.csv] [--start merchant|gentry|none] [--quiet]
 // Prints the final state hash on the last line as `hash=<sha256>` (CI compares these across OSes).
 
 static int Usage()
 {
-    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--tech-metrics FILE.csv] [--lines FILE.csv] [--start merchant|gentry|none] [--quiet]");
+    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--deposits FILE.csv] [--tech-metrics FILE.csv] [--lines FILE.csv] [--start merchant|gentry|none] [--quiet]");
     return 2;
 }
 
@@ -37,6 +37,7 @@ string? metricsPath = null;
 string? monthlyPath = null;
 string? wagesPath = null;
 string? creditPath = null;
+string? depositsPath = null;
 string? techPath = null;
 string? linesPath = null;
 bool quiet = false;
@@ -53,6 +54,7 @@ for (int i = 1; i < args.Length; i++)
         case "--monthly-metrics": monthlyPath = Next(); break;
         case "--wages": wagesPath = Next(); break;
         case "--credit": creditPath = Next(); break;
+        case "--deposits": depositsPath = Next(); break;
         case "--tech-metrics": techPath = Next(); break;
         case "--lines": linesPath = Next(); break;
         case "--quiet": quiet = true; break;
@@ -69,6 +71,7 @@ catch (GameDataException e) { Console.Error.WriteLine($"data error: {e.Message}"
 var sim = start == "none" ? new Simulation(data, seed, withPlayer: false) : new Simulation(data, seed, start);
 var csv = metricsPath is null ? null : new StringBuilder("year,city,good,price_farthings,stock,produced_cumulative\n");
 var monthly = monthlyPath is null ? null : new StringBuilder("month,city,good,price_farthings,stock\n");
+var depositsCsv = depositsPath is null ? null : new StringBuilder("year,city,plot,mineral,name,size,reserves,remaining,proven,building\n");
 var wagesCsv = wagesPath is null ? null : new StringBuilder("year,city,level_permille,historical_permille,adaptive_from\n");
 var creditCsv = creditPath is null ? null : new StringBuilder("year,firm,bankrupt,debt_to_assets_permille,overdrawn,bills,mortgages,partner_capital,trade_credit_limit,banks_alive,banks_failed,panic_count,last_panic_year,bank_rate_permille\n");
 var tech = techPath is null ? null : new StringBuilder("year,type,method,share_permille,output_share_permille,unit_cost_farthings,firm_levels\n");
@@ -95,6 +98,11 @@ for (int y = 0; y < years; y++)
     }
     var snap = sim.Snapshot();
     // Year-end rows are labelled with the year just completed (the snapshot is taken on 1 January).
+    if (depositsCsv != null)
+        foreach (var c in snap.Cities)
+            foreach (var p in c.Plots)
+                if (p.Deposit is { } d)
+                    depositsCsv.Append(CultureInfo.InvariantCulture, $"{snap.Year - 1},{c.Id},{p.Id},{d.Mineral},\"{d.Name}\",{d.Size},{d.Reserves},{d.Remaining},{(d.Proven ? 1 : 0)},{p.Building?.ToString(CultureInfo.InvariantCulture) ?? ""}\n");
     if (wagesCsv != null && snap.Wages is { } w)
         foreach (var t in w.Towns)
             wagesCsv.Append(CultureInfo.InvariantCulture, $"{snap.Year - 1},{t.City},{t.LevelPermille},{t.HistoricalPermille},{w.AdaptiveFromYear?.ToString(CultureInfo.InvariantCulture) ?? ""}\n");
@@ -118,6 +126,7 @@ for (int y = 0; y < years; y++)
 }
 
 if (csv != null) File.WriteAllText(metricsPath!, csv.ToString());
+if (depositsCsv != null) File.WriteAllText(depositsPath!, depositsCsv.ToString());
 if (wagesCsv != null) File.WriteAllText(wagesPath!, wagesCsv.ToString());
 if (creditCsv != null) File.WriteAllText(creditPath!, creditCsv.ToString());
 if (monthly != null) File.WriteAllText(monthlyPath!, monthly.ToString());

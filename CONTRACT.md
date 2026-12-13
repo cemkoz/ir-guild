@@ -134,6 +134,21 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - `WorldSnapshot.Wages` (null without wages.json): `TownWageSnapshot(City, LevelPermille, HistoricalPermille)` and `AdaptiveFromYear`.
 - Works' wages are `level × wagesPerMonthFarthings` per level; `Simulation.EstimateBuilding` uses the town's level.
 
+## ADR-025 (mineral deposits, 2026-12-13)
+- `data/game/deposits.json` (schema `deposits.schema.json`): one deposit per pithead plot (city, plot id, mineral good, name, size class,
+  optional `discoveredYear`), size classes in level-years, depth cost, and per-town extensions for pithead plots granted by private Act.
+- `PlotSnapshot.Deposit` (`DepositSnapshot(Mineral, MineralName, Name, Size, Reserves, Remaining, Proven)`, null on ordinary ground).
+  An unproven deposit shows as `Proven = false` with empty mineral, name and size. `PlotSnapshot.Suits(data, type)` is the build rule:
+  a mine only on a proven, unexhausted deposit of its mineral; any other works only on ground without a deposit.
+- `build` rejects a mine on the wrong deposit, any works on deposit ground, and anything on unproven ground. A worked-out mine stops.
+- CLI `run --deposits FILE.csv`: year-end rows per deposit (reserves, remaining, proven, occupant).
+- Mining methods' unit cost (diffusion, `DefaultMethod`, `EstimateBuilding`) and background cost rise with the national field depth ×
+  the method's depth sensitivity (`deposits.json methodDepthSensitivity`, `fields`).
+
+## ADR-014 amendment (distress sale, 2026-12-13)
+- At the bankruptcy deadline a firm sells works, lowest profit trend first, at the demolish value less `lenders.json distress.saleDiscount`
+  (mortgagee paid first), until back within its line; it is declared bankrupt only if that is not enough.
+
 ## ADR-018 (bar iron, steel and engineering, 2026-12-13)
 - New goods `bar_iron`, `steel`, `machinery` (category `capital`) and works types `iron_forge`, `steelworks`, `engineering_works` (with methods).
 - `MarketSnapshot.Produced`: cumulative units made in the town since 1770 (background and works). CLI `--metrics` adds `produced_cumulative`.

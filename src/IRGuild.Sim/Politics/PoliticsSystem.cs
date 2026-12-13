@@ -323,6 +323,8 @@ public static class PoliticsSystem
                 break;
             case ActKind.Private:
                 ps.ExtraPlots.Add(new ExtraPlot(a.City, a.PlotKind, a.Promoter));
+                if (GameData.PlotKindNames[a.PlotKind] == "pithead")
+                    Systems.Deposits.OnExtraPlot(data, s, a.City, Systems.FirmActions.PlotCount(data, s, a.City) - 1);
                 s.Log(a.Promoter, $"Royal assent for {a.Name}: a new {GameData.PlotKindNames[a.PlotKind]} plot in {data.Cities[a.City].Name} is yours to build on.");
                 break;
         }

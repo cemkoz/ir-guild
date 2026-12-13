@@ -40,6 +40,8 @@ public sealed class GameData
     public Lines.LinesData? Lines { get; internal set; }
     /// <summary>Town wage levels by year and the adaptive phase (data/game/wages.json, ADR-017). Null = base wages throughout.</summary>
     public Systems.WagesData? Wages { get; internal set; }
+    /// <summary>Mineral deposits under pithead plots (ADR-025); null = legacy town-wide resources.</summary>
+    public Systems.DepositsData? Deposits { get; internal set; }
     /// <summary>Entry booms and busts (data/game/booms.json, ADR-021). Null = background capacity follows trends only.</summary>
     public Systems.BoomsData? Booms { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
@@ -84,6 +86,8 @@ public sealed class GameData
         if (File.Exists(lenders)) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(File.ReadAllText(lenders), gd);
         string wages = Path.Combine(dir, "wages.json");
         if (File.Exists(wages)) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(File.ReadAllText(wages), gd);
+        string deposits = Path.Combine(dir, "deposits.json");
+        if (File.Exists(deposits)) gd.Deposits = IRGuild.Sim.Systems.DepositsData.Parse(File.ReadAllText(deposits), gd);
         string booms = Path.Combine(dir, "booms.json");
         if (File.Exists(booms)) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(File.ReadAllText(booms), gd);
         string lines = Path.Combine(dir, "lines.json");
@@ -114,6 +118,8 @@ public sealed class GameData
             if (lenders != null) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(new StreamReader(lenders).ReadToEnd(), gd);
         using (var wages = asm.GetManifestResourceStream("IRGuild.Data.wages.json"))
             if (wages != null) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(new StreamReader(wages).ReadToEnd(), gd);
+        using (var deposits = asm.GetManifestResourceStream("IRGuild.Data.deposits.json"))
+            if (deposits != null) gd.Deposits = IRGuild.Sim.Systems.DepositsData.Parse(new StreamReader(deposits).ReadToEnd(), gd);
         using (var booms = asm.GetManifestResourceStream("IRGuild.Data.booms.json"))
             if (booms != null) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(new StreamReader(booms).ReadToEnd(), gd);
         using (var lines = asm.GetManifestResourceStream("IRGuild.Data.lines.json"))
@@ -222,7 +228,7 @@ public sealed class GameData
                     if (!hasMarket[q.Good]) throw new GameDataException($"City '{c.Id}': recipe '{recipes[ind.Recipe].Id}' uses '{goods[q.Good].Id}' with no market.");
             for (int g = 0; g < goods.Count; g++)
                 if (goods[g].HouseholdDemandPer1000PerMonth > Fixed.Zero && !hasMarket[g] && !c.Abroad)
-                    throw new GameDataException($"City '{c.Id}': consumer good '{goods[g].Id}' needs a market (abroad ports may leave it out, ADR-019).");
+                    throw new GameDataException($"City '{c.Id}': consumer good '{goods[g].Id}' needs a market (abroad ports may leave it out, ADR-021).");
             var resources = new bool[goods.Count];
             foreach (var e in endow) resources[e.Good] = true;
             // Plots: ids "<kind>-<n>", ordered by kind (ordinal) then n, so the order never depends on JSON key order.
@@ -423,9 +429,9 @@ public sealed record Good(int Index, string Id, string Name, string Unit, Fixed 
 {
     /// <summary>Bulk goods (coal, grain, raw materials) travel at the cheaper bulk freight rate (ADR-007).</summary>
     public bool Bulk { get; init; }
-    /// <summary>First year the good exists (ADR-019): before it its markets are closed, nobody makes, eats or carries it. 0 = always.</summary>
+    /// <summary>First year the good exists (ADR-021): before it its markets are closed, nobody makes, eats or carries it. 0 = always.</summary>
     public int FromYear { get; init; }
-    /// <summary>False for goods that cannot be carried between towns (electricity): no carriers, no routes (ADR-019).</summary>
+    /// <summary>False for goods that cannot be carried between towns (electricity): no carriers, no routes (ADR-021).</summary>
     public bool Tradable { get; init; } = true;
     /// <summary>food, raw_material, intermediate or consumer (goods.json); clients group by it.</summary>
     public string Category { get; init; } = "";

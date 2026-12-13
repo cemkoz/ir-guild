@@ -28,7 +28,7 @@ public partial class Main
     private BuildOption Option(IRGuild.Sim.Data.BuildingType bt, PlotSnapshot plot)
     {
         var g = _game!;
-        bool fits = bt.FitsPlot(plot.Kind);
+        bool fits = plot.Suits(g.Data, bt); // plot kind and, on pithead ground, the deposit under it (ADR-025)
         bool resourceOk = bt.RequiresResource < 0 || g.City(_city).HasResource[bt.RequiresResource];
         var methods = MethodsFor(bt.Id);
         bool notYet = methods.Count == 0 && (g.Snap.Technologies?.Any(t => t.BuildingType == bt.Id) ?? false);
@@ -150,6 +150,7 @@ public partial class Main
         content.AddChild(title);
         content.AddChild(Ui.Italic($"Vacant plot · {CityView.KindName(plot.Kind)} · {g.City(_city).Name} · {toBuild} to build"
             + (notYet > 0 ? $", {notYet} not yet available" : ""), 14, UiTheme.InkSoft, true));
+        if (plot.DepositLine() is { } depositLine) content.AddChild(Ui.Label(depositLine, 14, UiTheme.Ink, true));
 
         var list = Ui.Column(0);
         list.SizeFlagsHorizontal = SizeFlags.ExpandFill;

@@ -79,6 +79,7 @@ public sealed class WorldState
     public Lines.LinesState Lines { get; internal set; } = IRGuild.Sim.Lines.LinesState.Disabled();
     /// <summary>Town wage levels (ADR-017). Disabled when the data has no wages.json.</summary>
     public Systems.WageState Wages { get; internal set; } = Systems.WageState.Disabled();
+    public Systems.DepositState Deposits { get; internal set; } = Systems.DepositState.Disabled();
     public Systems.BoomState Booms { get; internal set; } = Systems.BoomState.Disabled();
     public const int MaxEvents = 200;
 
@@ -185,6 +186,7 @@ public sealed class WorldState
         Credit = o.Credit.Clone();
         Lines = o.Lines.Clone();
         Wages = o.Wages.Clone();
+        Deposits = o.Deposits.Clone();
         Booms = o.Booms.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();
@@ -205,7 +207,7 @@ public sealed class WorldState
     public int DayOfMonth => GameClock.DayOfMonth(Tick);
 
     /// <summary>Population relative to 1770, used to scale capacities in Phase 0.</summary>
-    /// <summary>Whether a good exists yet (ADR-019).</summary>
+    /// <summary>Whether a good exists yet (ADR-021).</summary>
     public bool Introduced(GameData data, int good) => Year(data) >= data.Goods[good].FromYear;
 
     public Fixed GrowthFactor(GameData data, int city) =>

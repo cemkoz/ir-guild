@@ -21,6 +21,15 @@ public sealed class LendersFile
     public MortgageDef Mortgage { get; init; } = new();
     public PartnerDef Partner { get; init; } = new();
     public PanicsDef Panics { get; init; } = new();
+    public DistressDef Distress { get; init; } = new();
+}
+
+/// <summary>Forced sale before bankruptcy: a solvent firm long beyond its line sells works, worst first, at a discount.</summary>
+public sealed class DistressDef
+{
+    public string Calibration { get; init; } = "";
+    /// <summary>Discount on a works' ordinary sale value (the demolish refund) when sold under distress.</summary>
+    public decimal SaleDiscount { get; init; } = 0.35m;
 }
 
 public sealed class UsuryDef

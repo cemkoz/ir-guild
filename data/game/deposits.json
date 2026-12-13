@@ -1,0 +1,55 @@
+{
+  "calibration": "Placement historical (literature recall, sources per deposit); size classes, depthCostMax and extensions placeholder-judgement (ADR-025), to be tuned against the playtest scorecard.",
+  "sizeLevelYears": { "small": 350, "medium": 1750, "large": 5000 },
+  "depthCostMax": 0.5,
+  "methodDepthSensitivity": {
+    "shallow_shaft_horse_gin": 3,
+    "steam_pumped_and_wound_colliery": 1,
+    "deep_shaft_cage_and_safety_lamp_colliery": 0.5,
+    "guibal_fan_ventilation": 0.4,
+    "coal_cutting_machine": 0.4
+  },
+  "fields": [
+    { "mineral": "coal", "shallowReserves": 400000000,
+      "calibration": "placeholder-judgement (ADR-025 addendum): about the cumulative hands-off British coal output to 1880, so the shallow field is about a third worked by 1850 and gone by 1880. Steam pits spread because shallow coal ran out (Flinn 1984, ch. 3; playtest). Playtest fits it and the sensitivities to the diffusion anchors." }
+  ],
+  "deposits": [
+    { "city": "birmingham", "plot": "pithead-1", "mineral": "coal", "name": "Thick Coal (Ten-Yard seam)", "size": "medium",
+      "source": "South Staffordshire Thick Coal, the Black Country's main seam, largely worked out by the 1880s: Flinn, History of the British Coal Industry II (1984); Church, III (1986)." },
+    { "city": "birmingham", "plot": "pithead-2", "mineral": "iron_ore", "name": "Black Country ironstone (Gubbin and White measures)", "size": "medium",
+      "source": "Coal-measure ironstone fed the Black Country furnaces; local output fell from the 1860s and furnaces turned to Northamptonshire ore: W.K.V. Gale, The Black Country Iron Industry (1966); Birch (1967)." },
+    { "city": "liverpool", "plot": "pithead-1", "mineral": "coal", "name": "Wigan Arley and cannel seams", "size": "large",
+      "source": "South-west Lancashire coalfield (Wigan, via the Leeds and Liverpool Canal): Flinn (1984); Langton, Geographical Change and Industrial Revolution (1979)." },
+    { "city": "liverpool", "plot": "pithead-2", "mineral": "coal", "name": "St Helens and Prescot coal", "size": "large",
+      "source": "St Helens coal reached Liverpool by the Sankey Navigation (1757): Langton (1979); Barker and Harris, A Merseyside Town in the Industrial Revolution (1954)." },
+    { "city": "manchester", "plot": "pithead-1", "mineral": "coal", "name": "Worsley coal (Bridgewater collieries)", "size": "large",
+      "source": "Duke of Bridgewater's Worsley mines and canal (1761): Flinn (1984); Malet, Bridgewater: the Canal Duke (1977)." },
+    { "city": "manchester", "plot": "pithead-2", "mineral": "coal", "name": "Oldham and Ashton coal", "size": "large",
+      "source": "East Lancashire coal measures around Oldham and Ashton-under-Lyne: Flinn (1984)." },
+    { "city": "newcastle", "plot": "pithead-1", "mineral": "coal", "name": "High Main seam (Tyne)", "size": "large",
+      "source": "Great Northern Coalfield, the leading coal-exporting field: Flinn (1984); Hatcher, History of the British Coal Industry I (1993)." },
+    { "city": "newcastle", "plot": "pithead-2", "mineral": "coal", "name": "Low Main seam (Tyne)", "size": "large",
+      "source": "Great Northern Coalfield: Flinn (1984)." },
+    { "city": "newcastle", "plot": "pithead-3", "mineral": "coal", "name": "Hutton seam (Wear)", "size": "large",
+      "source": "Great Northern Coalfield, Wearside collieries: Flinn (1984); Church (1986)." },
+    { "city": "newcastle", "plot": "pithead-4", "mineral": "coal", "name": "Durham steam coal", "size": "large",
+      "source": "Concealed Durham coalfield sunk from the 1820s: Church (1986)." },
+    { "city": "newcastle", "plot": "pithead-5", "mineral": "coal", "name": "Northumberland coal (Blyth and Bedlington)", "size": "large",
+      "source": "Northumberland part of the Great Northern Coalfield, shipped from Blyth: Flinn (1984). The north-east's thin coal-measure ironstones (Birch 1967) stay in background supply; the field's ironstone is Cleveland's." },
+    { "city": "newcastle", "plot": "pithead-6", "mineral": "iron_ore", "name": "Cleveland Main Seam ironstone", "size": "large", "discoveredYear": 1850,
+      "source": "Main Seam proven at Eston by Vaughan and Bolckow, June 1850; Cleveland became the largest British ore field by the 1870s: Birch (1967); Harrison, 'The Cleveland iron industry' (1980). Newcastle stands for Teesside (ADR-018)." },
+    { "city": "sheffield", "plot": "pithead-1", "mineral": "coal", "name": "Barnsley seam", "size": "large",
+      "source": "South Yorkshire coalfield, Barnsley Thick Coal: Flinn (1984); Church (1986)." },
+    { "city": "sheffield", "plot": "pithead-2", "mineral": "coal", "name": "Silkstone seam", "size": "large",
+      "source": "South Yorkshire coalfield: Flinn (1984)." },
+    { "city": "sheffield", "plot": "pithead-3", "mineral": "coal", "name": "Sheffield Park shallow coal", "size": "small",
+      "source": "Shallow seams worked under Sheffield Park (the Duke of Norfolk's collieries) from the 18th century: Flinn (1984)." }
+  ],
+  "extensions": [
+    { "city": "birmingham", "mineral": "coal", "name": "Black Country coal (new pit)", "size": "small" },
+    { "city": "liverpool", "mineral": "coal", "name": "Lancashire coal (new pit)", "size": "medium" },
+    { "city": "manchester", "mineral": "coal", "name": "Lancashire coal (new pit)", "size": "medium" },
+    { "city": "newcastle", "mineral": "coal", "name": "Northern coal (new colliery)", "size": "medium" },
+    { "city": "sheffield", "mineral": "coal", "name": "Yorkshire coal (new pit)", "size": "medium" }
+  ]
+}

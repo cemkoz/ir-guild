@@ -524,6 +524,15 @@
         "bankFailurePerMonth",
         "shocks"
       ]
+    },
+    "distress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["calibration", "saleDiscount"],
+      "properties": {
+        "calibration": { "type": "string", "minLength": 1 },
+        "saleDiscount": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
     }
   }
 }

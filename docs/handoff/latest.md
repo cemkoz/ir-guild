@@ -23,6 +23,12 @@
 - Also fixed a dynasty bug: a widowed head who remarried out left the family headless until next January (second Succession pass).
 - Next: AI use of bills/mortgages; Bank of England as lender of last resort (1866 vs 1825); country bank note issue; tune with Playtest.
 
+## Mineral deposits and distress sales, 2026-12-13 (ADR-025, ADR-014 amendment)
+- Each pithead plot holds one deposit (`data/game/deposits.json`); only the matching mine may use it; reserves deplete with rising cost;
+  Cleveland ironstone is proven in 1850. `PlotSnapshot.Deposit` / `Suits()`; CLI `--deposits`. Code: `Systems/Deposits.cs`.
+- A firm still beyond its line at the bankruptcy deadline sells works worst-first at 35% below sale value (`CreditSystem.DistressSale`).
+- Open: coal-mining return is ~10× target (worse with deposit rents); map icons (graphics); prospecting; background endowment depletion.
+
 ## Known issues / next
 - Balance: AI rivals compound fast (~20%/yr); late-century thin markets still spike (pig iron in Sheffield). Research proposes
   S* = κ·trailing throughput (docs/research/comparable-games-mechanics.md).

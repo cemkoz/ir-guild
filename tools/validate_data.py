@@ -26,7 +26,7 @@ def check(path, schema):
         print(f"{path.relative_to(ROOT)}: {loc}: {e.message}")
 
 game = ROOT / "data" / "game"
-for name in ["goods", "recipes", "cities", "links", "economy", "buildings", "scenario", "dynasty", "politics", "lenders", "technologies", "wages", "booms", "lines"]:
+for name in ["goods", "recipes", "cities", "links", "economy", "buildings", "scenario", "dynasty", "politics", "lenders", "technologies", "wages", "booms", "lines", "deposits"]:
     if name in ("politics", "technologies", "lines") and not (game / f"{name}.json").exists():
         continue
     check(game / f"{name}.json", load_schema("game", name))

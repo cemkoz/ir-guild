@@ -42,7 +42,7 @@ public sealed record WorldSnapshot(
             {
                 long? occupant = null;
                 foreach (var b in s.Buildings) if (b.City == c && b.Plot == p) { occupant = b.Id; break; }
-                plots.Add(new PlotSnapshot(FirmActions.PlotId(data, s, c, p), FirmActions.PlotKind(data, s, c, p), occupant));
+                plots.Add(new PlotSnapshot(FirmActions.PlotId(data, s, c, p), FirmActions.PlotKind(data, s, c, p), occupant, DepositSnapshot.From(data, s, c, p)));
             }
             cities.Add(new CitySnapshot(cd.Id, cd.Name, s.Population[c], markets, plots, cd.Abroad, cd.Region));
         }
@@ -131,7 +131,27 @@ public sealed record CitySnapshot(string Id, string Name, long Population, IRead
     IReadOnlyList<PlotSnapshot> Plots, bool Abroad = false, string? Region = null);
 
 /// <summary>A building plot in a city. Building is the id of the works standing on it, if any.</summary>
-public sealed record PlotSnapshot(string Id, string Kind, long? Building);
+/// <param name="Deposit">The mineral deposit under a pithead plot (ADR-025), or null for ordinary ground.</param>
+public sealed record PlotSnapshot(string Id, string Kind, long? Building, DepositSnapshot? Deposit = null)
+{
+    /// <summary>Whether a works type may go on this plot: its kind fits and, under ADR-025, only the matching mine on a proven,
+    /// unexhausted deposit, and nothing else on deposit ground.</summary>
+    public bool Suits(Data.GameData data, Data.BuildingType bt)
+    {
+        if (!bt.FitsPlot(Kind)) return false;
+        if (Deposit is null) return bt.RequiresResource < 0 || data.Deposits is null;
+        return bt.RequiresResource >= 0 && Deposit.Proven && Deposit.Remaining > 0 && Deposit.Mineral == data.Goods[bt.RequiresResource].Id;
+    }
+
+    /// <summary>One line on the deposit for the town plan ("Thick Coal (Ten-Yard seam): medium coal deposit, 82% left"), or null.</summary>
+    public string? DepositLine() => Deposit switch
+    {
+        null => null,
+        { Proven: false } => "Unproven ground: nothing can be sunk or built here yet.",
+        { Remaining: <= 0 } d => $"{d.Name}: worked out.",
+        var d => $"{d.Name}: {d.Size} {d.MineralName.ToLowerInvariant()} deposit, {d.Remaining * 100 / (d.Reserves > 0 ? d.Reserves : 1)}% left.",
+    };
+}
 /// <param name="Produced">Cumulative units made in this town since 1770, by background producers and works (ADR-018).</param>
 public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true, long Produced = 0);
 public sealed record InventorySnapshot(string City, string Good, long Quantity);

@@ -110,11 +110,11 @@ public sealed class CandidateGenerator
     /// <summary>Whether two buildings can both find plots in one city (greedy on distinct free plots).</summary>
     private static bool TwoFit(BotContext x, int c, BuildingType a, BuildingType b)
     {
-        var free = x.Snap.Cities[c].Plots.Where(p => p.Building is null).Select(p => p.Kind).ToList();
-        int ia = free.FindIndex(a.FitsPlot);
+        var free = x.Snap.Cities[c].Plots.Where(p => p.Building is null).ToList();
+        int ia = free.FindIndex(p => p.Suits(x.Data, a));
         if (ia < 0) return false;
         free.RemoveAt(ia);
-        return free.Exists(b.FitsPlot);
+        return free.Exists(p => p.Suits(x.Data, b));
     }
 
     private static bool CanBuildAt(GameData d, int c, BuildingType bt) => bt.RequiresResource < 0 || d.Cities[c].HasResource[bt.RequiresResource];

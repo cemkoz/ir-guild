@@ -137,5 +137,9 @@
       { "year": 1878, "fromMonth": 9, "months": 3, "hazard": 0.25, "weight": 0.4, "label": "City of Glasgow Bank fails" },
       { "year": 1890, "fromMonth": 10, "months": 2, "hazard": 0.25, "weight": 0.3, "label": "The Baring crisis" }
     ]
+  },
+  "distress": {
+    "calibration": "placeholder-judgement: a forced sale fetched well below a going-concern price; 35% off the ordinary sale value (playtest proposed 30-40%).",
+    "saleDiscount": 0.35
   }
 }

@@ -24,7 +24,7 @@ internal static class FirmSystems
             if (f.Bankrupt) continue;
             var method = Tech.Technology.Of(data, b);
             var r = data.Recipes[method.Recipe];
-            long convPerBatch = Tech.Technology.ConversionPerBatch(data, s, method);
+            long convPerBatch = Deposits.CostFactor(data, s, b.City, b.Plot, method.Index).MulRound(Tech.Technology.ConversionPerBatch(data, s, method));
             bool managed = Management.IsManaged(data, s, b);
             long salary = Dynasty.DynastyManagement.PaysSalary(data, s, b, managed) ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
             long wages = GameClock.Slice(WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level, week, GameClock.WeeksPerMonth) + salary;
@@ -57,6 +57,7 @@ internal static class FirmSystems
             long batches = runs ? cap : 0;
             foreach (var i in r.Inputs) batches = Math2.MinLong(batches, f.Inventory[s.Ix(b.City, i.Good)] / i.Quantity);
             if (convPerBatch > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Spendable) / convPerBatch);
+            batches = Deposits.MaxBatches(s, b, r, batches);
 
             b.Status = batches > 0 ? BuildingStatus.Working
                 : !runs ? BuildingStatus.Unprofitable
@@ -66,6 +67,7 @@ internal static class FirmSystems
             if (batches > 0)
             {
                 foreach (var i in r.Inputs) f.Inventory[s.Ix(b.City, i.Good)] -= batches * i.Quantity;
+                Deposits.Extract(data, s, b, r, batches);
                 // Share of output not delivered: agency loss (ADR-005, with appointees), then know-how (Dynasty.Productivity).
                 Fixed loss = Fixed.One - (Fixed.One - Dynasty.DynastyManagement.BuildingLoss(data, s, b, managed))
                     * Dynasty.Productivity.KnowHowFactor(data, s, b, managed);
@@ -209,6 +211,9 @@ internal static class FirmSystems
             if (f.MonthsInDebt == 1 && f.IsPlayer)
                 s.Log(f.Index, $"Your firm is beyond its credit line. Get back within it in {data.Scenario.BankruptcyMonths} months or face bankruptcy.");
             CreditSystem.AfterDistress(data, s, f);
+            // A solvent firm sells works at a distress discount rather than fail (ADR-014 amendment); it fails only if that is not enough.
+            if (f.MonthsInDebt >= data.Scenario.BankruptcyMonths && CreditSystem.DistressSale(data, s, f) && f.Cash >= -f.CreditLimit)
+                f.MonthsInDebt = 0;
             if (f.MonthsInDebt >= data.Scenario.BankruptcyMonths)
             {
                 CreditSystem.OnBankrupt(data, s, f);

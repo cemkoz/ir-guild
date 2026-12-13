@@ -81,6 +81,7 @@ public sealed class Simulation
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
         CreditSystem.Init(data, State);
         WageSystem.Init(data, State);
+        Deposits.Init(data, State);
         BoomSystem.Init(data, State);
         Lines.LineSystem.Init(data, State);
         Transport.UpdateEras(data, State, log: false);
@@ -213,6 +214,7 @@ public sealed class Simulation
             Dynasty.DynastySystem.Annual(Data, State);
             CreditSystem.Annual(Data, State);
             WageSystem.Annual(Data, State);
+            Deposits.Annual(Data, State);
             Lines.LineSystem.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
         }

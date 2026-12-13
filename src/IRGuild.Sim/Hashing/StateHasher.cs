@@ -85,6 +85,7 @@ public static class StateHasher
         s.Credit.Hash(W, U);
         s.Lines.Hash(W, U);
         s.Wages.Hash(W);
+        s.Deposits.Hash(W);
         s.Booms.Hash(W);
 
         return Convert.ToHexString(SHA256.HashData(ms.ToArray())).ToLowerInvariant();

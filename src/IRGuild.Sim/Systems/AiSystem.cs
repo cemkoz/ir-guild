@@ -89,7 +89,7 @@ internal static class AiSystem
                 {
                     var bt = data.BuildingTypes[t];
                     if (!InFocus(spec.Focus, t) || !spec.BuildsIn(c)) continue;
-                    if (!FirmActions.CanBuildAt(data, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
+                    if (!FirmActions.CanBuildAt(data, s, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
                     // A new works uses the cheapest method the trade offers now (ADR-012).
                     var method = Technology.BestNew(data, s, t, waitYears, f.Index);
                     if (!Technology.Buildable(data, s, method, f.Index)) continue;

@@ -40,9 +40,9 @@ public sealed class BotContext
     public long Stock(int c, int g) => Market(c, g).Stock;
     public long Price(int c, int g) => Market(c, g).PriceFarthings;
 
-    /// <summary>Free plots in city c that fit building type bt (the sim's own rule: BuildingType.FitsPlot).</summary>
+    /// <summary>Free plots in city c that suit building type bt (the sim's own rule: PlotSnapshot.Suits, deposits included).</summary>
     public int FreePlots(int c, IRGuild.Sim.Data.BuildingType bt) =>
-        Snap.Cities[c].Plots.Count(p => p.Building is null && bt.FitsPlot(p.Kind));
+        Snap.Cities[c].Plots.Count(p => p.Building is null && p.Suits(Data, bt));
 
     public long QuoteBuy(int c, int g, long q) => q <= 0 ? 0 : Sim.QuoteBuy(Data.Cities[c].Id, Data.Goods[g].Id, q);
     public long QuoteSell(int c, int g, long q) => q <= 0 ? 0 : Sim.QuoteSell(Data.Cities[c].Id, Data.Goods[g].Id, q);
