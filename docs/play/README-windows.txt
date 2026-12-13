@@ -18,6 +18,11 @@ Multiplayer (2 to 4 players)
 ============================
 Everyone needs the SAME build (same zip). One player hosts; their game is the server.
 
+Online with a room code (easiest)
+- The host clicks "Multiplayer...", then "Host online (room code)". The lobby shows a code like MILL-4821.
+- Friends click "Multiplayer...", type the code in "Room code or address" and click "Join".
+- Nothing else to set up: no Tailscale, no router settings.
+
 Try it on one PC first
 - Start IRGuild.exe, click "Multiplayer...", type a name, click "Host".
 - Start IRGuild.exe a second time, "Multiplayer...", another name, address 127.0.0.1, "Join".

@@ -24,7 +24,7 @@ public class LockstepTests
         var gs = new List<LockstepGuest>();
         for (int i = 0; i < guests; i++)
         {
-            var g = LockstepGuest.Connect(data, "127.0.0.1:" + host.Port, "Bot" + i);
+            var g = LockstepGuest.Connect(data, "127.0.0.1:" + host.Port, "Bot" + i, timeoutMs: 5000);
             gs.Add(g);
             Until(() => g.MySeat > 0 && host.Seats.Count == i + 2, () => { host.Poll(); g.Poll(); });
         }

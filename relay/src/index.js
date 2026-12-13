@@ -1,0 +1,127 @@
+// IR Guild multiplayer relay: one Durable Object per room, WebSockets only (ADR-010).
+// The relay is dumb: it never parses game messages. The host's game runs the lockstep logic.
+//   Host:  GET /host            (WebSocket) → first frame {"ev":"room","code":"MILL-4821"}
+//          relay → host: {"ev":"open","id":N} | {"ev":"msg","id":N,"data":"<line>"} | {"ev":"close","id":N}
+//          host → relay: {"to":N,"data":"<line>"}   (to 0 = every guest)
+//   Guest: GET /join/MILL-4821  (WebSocket) → text frames are protocol lines both ways
+//   GET /health → "ok"
+
+const WORDS = ["MILL", "LOOM", "KILN", "COKE", "SPINDLE", "FORGE", "CANAL", "WHARF", "MINE", "SHED", "MULE", "JENNY",
+  "ANVIL", "BOBBIN", "SHUTTLE", "PIT", "LOCK", "QUAY", "DOCK", "FOUNDRY"];
+const MAX_GUESTS = 7;
+const MAX_FRAME = 256 * 1024;
+
+function newCode() {
+  const r = new Uint32Array(2);
+  crypto.getRandomValues(r);
+  return `${WORDS[r[0] % WORDS.length]}-${String(1000 + (r[1] % 9000))}`;
+}
+
+function normalise(code) {
+  return String(code || "").trim().toUpperCase().replace(/\s+/g, "-");
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const parts = url.pathname.split("/").filter(Boolean);
+    if (parts[0] === "health") return new Response("ok");
+    if (request.headers.get("Upgrade") !== "websocket")
+      return new Response("IR Guild relay. Connect with the game.", { status: 426 });
+
+    if (parts[0] === "host") {
+      for (let i = 0; i < 8; i++) {
+        const code = newCode();
+        const stub = env.ROOMS.get(env.ROOMS.idFromName(code));
+        const res = await stub.fetch(new Request(`https://room/host?code=${code}`, request));
+        if (res.status !== 409) return res;
+      }
+      return new Response("No free room code", { status: 503 });
+    }
+    if (parts[0] === "join" && parts[1]) {
+      const code = normalise(parts[1]);
+      const stub = env.ROOMS.get(env.ROOMS.idFromName(code));
+      return stub.fetch(new Request(`https://room/join?code=${code}`, request));
+    }
+    return new Response("Not found", { status: 404 });
+  },
+};
+
+export class Room {
+  constructor(state) {
+    this.state = state;
+    this.host = null;
+    this.guests = new Map(); // id -> WebSocket
+    this.nextId = 1;
+    this.code = "";
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    const role = url.pathname.slice(1);
+    if (role === "host") {
+      if (this.host) return new Response("Room taken", { status: 409 });
+      this.code = url.searchParams.get("code");
+      const [client, server] = Object.values(new WebSocketPair());
+      server.accept();
+      this.host = server;
+      server.send(JSON.stringify({ ev: "room", code: this.code }));
+      server.addEventListener("message", (e) => this.fromHost(e.data));
+      const bye = () => this.closeRoom();
+      server.addEventListener("close", bye);
+      server.addEventListener("error", bye);
+      return new Response(null, { status: 101, webSocket: client });
+    }
+    if (role === "join") {
+      if (!this.host) return new Response("No such room", { status: 404 });
+      if (this.guests.size >= MAX_GUESTS) return new Response("Room full", { status: 403 });
+      const [client, server] = Object.values(new WebSocketPair());
+      server.accept();
+      const id = this.nextId++;
+      this.guests.set(id, server);
+      this.toHost({ ev: "open", id });
+      server.addEventListener("message", (e) => {
+        if (typeof e.data !== "string" || e.data.length > MAX_FRAME) return;
+        this.toHost({ ev: "msg", id, data: e.data });
+      });
+      const bye = () => {
+        if (!this.guests.delete(id)) return;
+        this.toHost({ ev: "close", id });
+      };
+      server.addEventListener("close", bye);
+      server.addEventListener("error", bye);
+      return new Response(null, { status: 101, webSocket: client });
+    }
+    return new Response("Not found", { status: 404 });
+  }
+
+  toHost(obj) {
+    try { this.host?.send(JSON.stringify(obj)); } catch { this.closeRoom(); }
+  }
+
+  fromHost(raw) {
+    if (typeof raw !== "string" || raw.length > MAX_FRAME) return;
+    let m;
+    try { m = JSON.parse(raw); } catch { return; }
+    if (typeof m.data !== "string") {
+      if (m.kick) this.kick(m.kick);
+      return;
+    }
+    const targets = m.to ? [this.guests.get(m.to)] : [...this.guests.values()];
+    for (const ws of targets) { try { ws?.send(m.data); } catch { /* closed; its close event cleans up */ } }
+  }
+
+  kick(id) {
+    const ws = this.guests.get(id);
+    this.guests.delete(id);
+    try { ws?.close(1000, "Removed by host"); } catch { }
+  }
+
+  closeRoom() {
+    const host = this.host;
+    this.host = null;
+    for (const ws of this.guests.values()) { try { ws.close(1001, "Host left"); } catch { } }
+    this.guests.clear();
+    try { host?.close(1001, "Room closed"); } catch { }
+  }
+}
