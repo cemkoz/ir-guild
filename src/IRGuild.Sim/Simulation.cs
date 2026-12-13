@@ -81,6 +81,7 @@ public sealed class Simulation
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
         CreditSystem.Init(data, State);
         WageSystem.Init(data, State);
+        TownSystem.Init(data, State);
         BoomSystem.Init(data, State);
         Lines.LineSystem.Init(data, State);
         Transport.UpdateEras(data, State, log: false);
@@ -216,7 +217,7 @@ public sealed class Simulation
             Lines.LineSystem.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
         }
-        if (GameClock.IsMonthStart(t)) EconomySystems.Monthly(Data, State);
+        if (GameClock.IsMonthStart(t)) { EconomySystems.Monthly(Data, State); TownSystem.Monthly(Data, State); }
         EconomySystems.Arrivals(Data, State);
         if (GameClock.IsWeekStart(t))
         {

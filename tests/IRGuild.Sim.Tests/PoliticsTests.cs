@@ -195,13 +195,28 @@ public class PoliticsTests
         PoliticsSystem.Pass(sim.Data, sim.State, bill, 1770);
         var mcr = sim.Snapshot().Cities.Single(c => c.Id == "manchester");
         Assert.Equal(plotsBefore + 1, mcr.Plots.Count);
-        Assert.Contains(mcr.Plots, p => p.Id == "riverside-x1" && p.Kind == "riverside");
+        Assert.Contains(mcr.Plots, p => p.Id == "riverside-x1" && p.Kind == "riverside" && p.ReservedFor == P);
+        Assert.All(mcr.Plots.Where(p => p.Id != "riverside-x1"), p => Assert.Null(p.ReservedFor));
 
         sim.Execute(new BuildCommand(0, P, "manchester", "spinning_mill", "riverside-x1"));
         var mill = sim.Snapshot().Buildings.Single(b => b.Firm == P);
         Assert.Equal("riverside-x1", mill.Plot);
         var clone = sim.Clone();
         Assert.Equal(sim.StateHash(), clone.StateHash());
+    }
+
+    [Fact]
+    public void Bills_CarryTheMembersOwnTitle_Cleaned()
+    {
+        var sim = NewSim();
+        sim.Execute(new ProposeBillCommand(0, P, "bounty", Good: "grain", Permille: 100, Title: "  Halden's\tCorn\n Bounty  "));
+        sim.Execute(new ProposeBillCommand(0, P, "bounty", Good: "grain", Permille: 100, Title: "   "));
+        sim.Execute(new PromotePrivateActCommand(0, P, "manchester", "riverside", new string('x', 200)));
+        var mine = sim.State.Politics.Acts.Where(a => a.Kind != ActKind.Public).ToList();
+        Assert.Equal("Halden's Corn Bounty", mine[0].Name);
+        Assert.EndsWith("Bill", mine[1].Name);   // blank → the clerk's default
+        Assert.Equal(BillTitle.MaxLength, mine[2].Name.Length);
+        Assert.Equal(sim.StateHash(), sim.Clone().StateHash());
     }
 
     [Fact]

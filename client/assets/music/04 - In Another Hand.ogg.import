@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c1ehyovfg3bs7"
+path="res://.godot/imported/04 - In Another Hand.ogg-7c542fd2a24b09ea0f1f7fbdf5aefec7.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/04 - In Another Hand.ogg"
+dest_files=["res://.godot/imported/04 - In Another Hand.ogg-7c542fd2a24b09ea0f1f7fbdf5aefec7.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

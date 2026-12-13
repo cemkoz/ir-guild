@@ -32,8 +32,8 @@ public partial class Main
         {
             int util = b.CapacityPerMonth > 0 ? (int)(100 * b.BatchesLastMonth / b.CapacityPerMonth) : 0;
             list.AddChild(InfoRow("w" + b.Id.ToString(CultureInfo.InvariantCulture), CityView.Icon(b.Type), BuildingName(b.Type) + (b.Level > 1 ? $" (size {b.Level})" : ""),
-                g.City(b.City).Name + (b.Status == "Working" ? "" : " · " + StatusText(b.Status)),
-                new (string, Color?)[] { (Signed(b.ProfitLastMonth), Ui.ProfitColor(b.ProfitLastMonth)), ($"{util}%", util < 50 ? UiTheme.Bad : null) }, widths));
+                g.City(b.City).Name + (b.Status == "Working" ? "" : " · " + StatusText(b)),
+                new (string, Color?)[] { (Signed(b.ProfitLastMonth), Ui.ProfitColor(b.ProfitLastMonth)), ($"{util}%", util < 50 ? UiTheme.Bad : null) }, widths, link: "arts:" + b.Type));
         }
         var sel = mine.FirstOrDefault(b => "w" + b.Id.ToString(CultureInfo.InvariantCulture) == _infoRow) ?? mine[0];
         _infoRow = "w" + sel.Id.ToString(CultureInfo.InvariantCulture);
@@ -76,7 +76,7 @@ public partial class Main
         col.AddChild(InfoFigures(
             ("Profit last month", Signed(b.ProfitLastMonth), Ui.ProfitColor(b.ProfitLastMonth)),
             ("Running", $"{util}%", util < 50 ? UiTheme.Bad : null),
-            ("Status", b.Status == "Working" ? "Working" : StatusText(b.Status), b.Status == "Working" ? null : UiTheme.Bad)));
+            ("Status", b.Status == "Working" ? "Working" : StatusText(b), b.Status == "Working" ? null : UiTheme.Bad)));
 
         // ── 1. Method.
         InfoSection(col, "Method", "the production technology in this works");

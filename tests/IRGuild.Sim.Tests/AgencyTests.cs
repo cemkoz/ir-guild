@@ -52,14 +52,23 @@ public class AgencyTests
     [Fact]
     public void AiTradingHouses_OpenAgenciesWhereTheyTrade()
     {
+        // Overseas ventures are rare and seed-dependent (the first is around 1805-1830), so watch two seeds for 60 years.
         var d = TestData.Load();
-        var sim = new Simulation(d, 1, "merchant");
-        for (int y = 0; y < 40; y++) sim.RunTicks(Simulation.TicksPerYear); // seed 1: the first overseas venture is about 1805
-        var s = sim.State;
-        foreach (var r in s.Routes.Where(r => s.Firms[r.Firm].IsAi))
-            foreach (int c in new[] { r.From, r.To })
-                Assert.True(Agencies.MayTrade(d, s.Firms[r.Firm], c), $"{s.Firms[r.Firm].Id} trades at {d.Cities[c].Id} without an agent");
-        Assert.Contains(s.Firms, f => f.IsAi && f.Agencies.Any(a => a));
+        bool seen = false;
+        foreach (ulong seed in new ulong[] { 1, 2 })
+        {
+            var sim = new Simulation(d, seed, "merchant");
+            var s = sim.State;
+            for (int y = 0; y < 60; y++)
+            {
+                sim.RunTicks(Simulation.TicksPerYear);
+                foreach (var r in s.Routes.Where(r => s.Firms[r.Firm].IsAi))
+                    foreach (int c in new[] { r.From, r.To })
+                        Assert.True(Agencies.MayTrade(d, s.Firms[r.Firm], c), $"{s.Firms[r.Firm].Id} trades at {d.Cities[c].Id} without an agent");
+                seen |= s.Firms.Any(f => f.IsAi && f.Agencies.Any(a => a));
+            }
+        }
+        Assert.True(seen, "no AI house ever opened an agency");
     }
 
     [Fact]

@@ -261,7 +261,7 @@ public static class PoliticsSystem
             int n = Systems.FirmActions.PlotCount(data, s, a.City);
             for (int q = 0; q < n; q++)
             {
-                if (Systems.FirmActions.PlotKindIndex(data, s, a.City, q) != a.PlotKind) continue;
+                if (Systems.FirmActions.PlotKindIndex(data, s, a.City, q) != a.PlotKind || !Systems.TownSystem.PlotOpen(data, s, a.City, q)) continue;
                 total++;
                 if (Systems.FirmActions.PlotTaken(s, a.City, q)) taken++;
             }

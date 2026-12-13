@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using IRGuild.Sim.Data;
+using IRGuild.Sim.Numerics;
 using IRGuild.Sim.Systems;
 using IRGuild.Sim.World;
 
@@ -18,6 +19,8 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(RetrofitBuildingCommand), "retrofit_building")]
 [JsonDerivedType(typeof(DemolishBuildingCommand), "demolish_building")]
 [JsonDerivedType(typeof(SetBuildingAutomationCommand), "set_building_automation")]
+[JsonDerivedType(typeof(FundTownCommand), "fund_town")]
+[JsonDerivedType(typeof(SetPayCommand), "set_pay")]
 [JsonDerivedType(typeof(BuyCommand), "buy")]
 [JsonDerivedType(typeof(SellCommand), "sell")]
 [JsonDerivedType(typeof(CreateRouteCommand), "create_route")]
@@ -145,6 +148,46 @@ public sealed record SetBuildingAutomationCommand(long Tick, string Firm, long B
         if (f is null || b is null || b.Firm != f.Index) { Reject(s, f, "no such building."); return; }
         b.AutoBuyInputs = AutoBuyInputs;
         b.AutoSellOutputs = AutoSellOutputs;
+    }
+}
+
+/// <summary>
+/// Give money to a town's improvement fund (ADR-026): spent on civic works over the following months, which raise the town's pull.
+/// Counts as philanthropy for the family's status (ADR-013).
+/// </summary>
+public sealed record FundTownCommand(long Tick, string Firm, string City, long Farthings) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        if (f is null || !TryIndex(() => data.CityIndex(City), out int c)) { Reject(s, f, "unknown firm or town."); return; }
+        if (!TownSystem.Grows(data, c) || !s.Towns.Enabled) { Reject(s, f, $"{data.Cities[c].Name} has no improvement fund."); return; }
+        if (f.Bankrupt) { Reject(s, f, "the firm is bankrupt."); return; }
+        if (Farthings <= 0) { Reject(s, f, "the amount must be positive."); return; }
+        if (f.Spendable < Farthings) { Reject(s, f, "not enough cash or credit for the gift."); return; }
+        f.Cash -= Farthings;
+        f.FamilyThisMonth += Farthings;
+        TownSystem.Give(s, c, f.Index, Farthings);
+        if (data.Dynasty != null && s.Dynasty.OfFirm(f.Index) is { } fam)
+        {
+            fam.Status += Dynasty.DynastyData.F(data.Dynasty.File.Status.PhilanthropyStatusPerThousandPounds) * Fixed.Ratio(Farthings, 960_000);
+            Dynasty.DynastySystem.Recompute(data, s);
+        }
+        if (f.IsPlayer) s.Log(f.Index, $"The family gives {Money.Format(Farthings)} to the improvement of {data.Cities[c].Name}.");
+    }
+}
+
+/// <summary>Pay a works' hands over the town rate (ADR-026): 0 to the data maximum (50%) percent. Costs wages; draws people to the town.</summary>
+public sealed record SetPayCommand(long Tick, string Firm, long BuildingId, int PremiumPercent) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        var b = s.Buildings.FirstOrDefault(x => x.Id == BuildingId);
+        if (f is null || b is null || b.Firm != f.Index) { Reject(s, f, "no such building."); return; }
+        int max = data.Towns?.File.MaxPayPremiumPercent ?? 50;
+        if (PremiumPercent < 0 || PremiumPercent > max) { Reject(s, f, $"pay over the town rate must be 0 to {max}%."); return; }
+        b.PayPremiumPercent = PremiumPercent;
     }
 }
 
