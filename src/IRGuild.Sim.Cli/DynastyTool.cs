@@ -14,7 +14,7 @@ internal static class DynastyTool
     private sealed record Wedding(int Year, int Bride, int Groom, SocialClass BrideClass, SocialClass GroomClass, int BrideTitle, int GroomTitle,
         int BrideAge, int GroomAge, bool BrideFirst, bool GroomFirst, long Portion);
 
-    private sealed record Honour(int Year, int Title, SocialClass Class);
+    private sealed record Honour(int Year, int Title, SocialClass Class, bool Firm);
 
     private sealed class RunLog
     {
@@ -100,7 +100,7 @@ internal static class DynastyTool
             for (int f = 0; f < st.Families.Count; f++)
             {
                 if (f >= titles.Count) titles.Add(st.Families[f].Title);
-                else if (st.Families[f].Title > titles[f]) r.Honours.Add(new Honour(year, st.Families[f].Title, st.Families[f].Class));
+                else if (st.Families[f].Title > titles[f]) r.Honours.Add(new Honour(year, st.Families[f].Title, st.Families[f].Class, st.Families[f].Firm >= 0));
                 titles[f] = st.Families[f].Title;
             }
             if (year % 40 == 10)
@@ -199,7 +199,8 @@ internal static class DynastyTool
             var ht = h.Where(x => x.Title == t).ToList();
             var first = ht.Where(x => x.Class == SocialClass.Manufacturer).Select(x => x.Year).DefaultIfEmpty(0).Min();
             Console.WriteLine($"  {(t == 1 ? "baronetcies" : "peerages"),-12} {ht.Count / (double)runs.Length,5:0.0}/run; business share to 1885 " +
-                              $"{Share(ht.Where(x => x.Year <= 1885).ToList(), x => Business(x.Class)),5:0.00}, 1886 on {Share(ht.Where(x => x.Year > 1885).ToList(), x => Business(x.Class)),5:0.00}; " +
+                              $"{Share(ht.Where(x => x.Year <= 1885).ToList(), x => Business(x.Class)),5:0.00}, 1886 on {Share(ht.Where(x => x.Year > 1885).ToList(), x => Business(x.Class)),5:0.00} " +
+                              $"(n {ht.Count(x => x.Year > 1885) / (double)runs.Length:0.0}/run, firm houses {Share(ht, x => x.Firm):0.00}); " +
                               $"earliest manufacturer {(first == 0 ? "-" : first.ToString(CultureInfo.InvariantCulture))}");
         }
     }

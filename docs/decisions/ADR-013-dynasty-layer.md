@@ -70,3 +70,8 @@ ranks → replace extinct background families with new money.
 - Eligibility rules live there, not here.
 
 Results and the remaining misses are in `docs/research/dynasty-calibration.md`.
+
+### v1.1
+- Honours go by seeded lottery among the qualifying families (`dynasty-honours` side stream keyed by year and honour), no longer to the highest σ.
+- `marriage.widowToAge`.
+- Succession runs again after the marriage market and departures.

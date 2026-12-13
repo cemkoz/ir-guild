@@ -112,14 +112,6 @@ public static class StatusQuery
         return Fixed.Clamp(m, DynastyData.F(sd.CreditMin), DynastyData.F(sd.CreditMax));
     }
 
-    /// <summary>Land the family holds, as collateral (a share of its value) for the firm's credit line.</summary>
-    public static long LandCollateral(GameData data, WorldState s, int firm)
-    {
-        var dd = data.Dynasty;
-        var f = s.Dynasty.OfFirm(firm);
-        if (dd is null || f is null) return 0;
-        return DynastyData.F(dd.File.Status.LandCollateralShare).MulRound(f.LandValue);
-    }
 }
 
 /// <summary>Who runs a works: family members and sons-in-law appointed by the council (marriage-market-mechanic.md §6).</summary>

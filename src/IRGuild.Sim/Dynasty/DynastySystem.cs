@@ -179,7 +179,7 @@ public static class DynastySystem
         Recompute(data, s);
         Marriage.Clear(data, s, year);
         Departures(data, s, year);
-        // A widowed head may have remarried out or left this year: the family needs a head again now, not next January.
+        // A widowed head who remarried out, or a head who left, hands the family on now, not next January.
         foreach (var fam in st.Families) if (!fam.Extinct) Succession(data, s, fam, year);
         AiChoices(data, s, year);
         UpdateStatus(data, s, year);
@@ -691,7 +691,9 @@ public static class DynastySystem
             st.TitleBacklog[t] = Fixed.Min(st.TitleBacklog[t] + supply / Fixed.FromInt(10), Fixed.FromInt(3));
             while (st.TitleBacklog[t] >= Fixed.One)
             {
-                FamilyState? best = null;
+                // Patronage, not a league table: the honour goes to one of the qualifying families (σ above the bar, an estate,
+                // the lesser honour first for trade), drawn from a side stream keyed by year and honour.
+                var pool = new List<FamilyState>();
                 foreach (var fam in st.Families)
                 {
                     if (fam.Extinct || fam.Title > t || fam.Sigma < DynastyData.F(def.MinSigma)) continue;
@@ -699,9 +701,11 @@ public static class DynastySystem
                     if (t > 0 && fam.Title < t && fam.Class is SocialClass.Merchant or SocialClass.Manufacturer or SocialClass.Artisan) continue;
                     if (fam.LandValue < Math2.MaxLong(sd.MagistrateMinLandFarthings, def.MinLandFarthings)) continue;
                     if (!ClassOpen(def, fam.Class, year)) continue;
-                    if (best is null || fam.Sigma > best.Sigma) best = fam;
+                    pool.Add(fam);
                 }
-                if (best is null) break;
+                if (pool.Count == 0) break;
+                var draw = Rng.ForSubsystem(s.Seed ^ Rng.SplitMix64(((ulong)(uint)year << 8) ^ ((ulong)(uint)t << 4) ^ (ulong)pool.Count), "dynasty-honours");
+                var best = pool[(int)draw.NextUInt((uint)pool.Count)];
                 best.Title = t + 1;
                 best.Status += DynastyData.F(def.OnAward);
                 st.TitleBacklog[t] -= Fixed.One;

@@ -1,5 +1,5 @@
 {
-  "calibration": "fitted-v1 (2026-12-13) by simulated method of moments: irguild-sim dynasty-report, 24 seeds 1770-1914, targets from data/history series uk_demography_by_class_1750_1911, moment_elite_marriage_sorting, uk_marriage_settlements_1770_1880, uk_peerage_size_and_creations_1780_1914 (T8/T11, literature recall, low-medium confidence). Results: docs/research/dynasty-calibration.md. Know-how, managers and status-conversion rates remain placeholder-phase0. Money scaled to the game economy (merchant start \u00a32,500).",
+  "calibration": "fitted-v1.1 (2026-12-13) by simulated method of moments: irguild-sim dynasty-report, 24 seeds 1770-1914, targets from data/history series uk_demography_by_class_1750_1911, moment_elite_marriage_sorting, uk_marriage_settlements_1770_1880, uk_peerage_size_and_creations_1780_1914 (T8/T11, literature recall, low-medium confidence). Results: docs/research/dynasty-calibration.md. Know-how, managers and status-conversion rates remain placeholder-phase0. Money scaled to the game economy (merchant start \u00a32,500).",
   "industries": [
     {
       "id": "agriculture",
@@ -193,11 +193,12 @@
     "calibration": "fitted-v1 to moment_elite_marriage_sorting (gentry within landed 0.70; middle-class within group 0.55; peers' sons' brides from peerage/baronetage 0.40 to 1849, business 0.10 then 0.20) and uk_demography_by_class_1750_1911 (age at first marriage, never-married share); portions validated against uk_marriage_settlements_1770_1880 (peer \u00a320k, gentry \u00a35k, merchant \u00a33k; jointure 10%). weddingTitledMultiplier is a design choice (Cem: marrying down costs aristocrats more)",
     "womenFromAge": 20,
     "womenToAge": 36,
+    "widowToAge": 45,
     "menFromAge": 23,
     "menToAge": 60,
     "annualMeetRate": 0.35,
     "statusComplementarity": 0.0,
-    "statusForMoney": 0.4,
+    "statusForMoney": 0.5,
     "knowHowComplementarity": 0.3,
     "sameTradeNetwork": 0.5,
     "sameDenomination": 0.3,
@@ -205,7 +206,7 @@
     "quakerDisownmentEndYear": 1859,
     "ageGapPenaltyPerYear": 0.03,
     "preferredAgeGap": 5,
-    "prestigeCostRank": 0.9,
+    "prestigeCostRank": 0.5,
     "prestigeTitledMultiplier": 0.0,
     "weddingTitledMultiplier": 1.5,
     "affectionSd": 0.45,
@@ -776,6 +777,19 @@
         "mining": 0.3
       },
       "title": "baronet"
+    },
+    {
+      "class": "gentry",
+      "count": 6,
+      "denomination": "anglican",
+      "statusMin": 30,
+      "statusMax": 50,
+      "wealthFarthings": 14400000,
+      "landFarthings": 19200000,
+      "knowHow": {
+        "agriculture": 0.6,
+        "mining": 0.3
+      }
     },
     {
       "class": "gentry",
