@@ -633,7 +633,7 @@ public partial class Main : Control
         _house.Text = p.Name.ToUpperInvariant();
         _cash.Text = Ui.Money(p.Cash);
         _cash.AddThemeColorOverride("font_color", p.Cash < 0 ? UiTheme.Bad : UiTheme.Ink);
-        string treasuryTip = $"Cash in hand {Ui.Money(p.Cash)}\nCredit available {Ui.Money(p.CreditLimit)}\nNet worth {Ui.Money(p.NetWorth)} (cash, stock and works)\nLast month {(p.LastMonthProfit >= 0 ? "+" : "")}{Ui.Money(p.LastMonthProfit)}";
+        string treasuryTip = $"Cash in hand {Ui.Money(p.Cash)}\nCredit lines {Ui.Money(p.CreditLimit)}\nNet worth {Ui.Money(p.NetWorth)} (cash, stock and works)\nLast month {(p.LastMonthProfit >= 0 ? "+" : "")}{Ui.Money(p.LastMonthProfit)}";
         _cash.TooltipText = treasuryTip;
         _treasuryBox.TooltipText = treasuryTip;
         if (g.NetWorthHistory.TryGetValue(p.Id, out var nw)) _spark.Values = nw.Skip(Math.Max(0, nw.Count - 24)).ToList();
@@ -916,7 +916,7 @@ public partial class Main : Control
         Line("Sales", p.Sales); Line("Purchases", p.Purchases, true);
         Line("Wages", p.Wages, true); Line("Running costs", p.ProductionCosts, true);
         Line("Carriage", p.Carriage, true); Line("Building", p.Investment, true);
-        Line("Interest", p.Interest, true);
+        Line("Finance costs", p.Interest, true);
         if (p.Insurance != 0) Line(p.Insurance > 0 ? "Insurance (premiums less claims)" : "Insurance (claims less premiums)", p.Insurance, true);
         Line("Market fees (in the above)", p.MarketFees, true);
         acc.AddChild(Ui.Label("Operating profit", 14));
@@ -938,7 +938,7 @@ public partial class Main : Control
                 ? $"Credit line {Ui.Money(p.CreditLimit)}, undrawn."
                 : $"Credit line {Ui.Money(p.CreditLimit)}: {Ui.Money(drawn)} drawn, {Ui.Money(Math.Max(0, p.CreditLimit - drawn))} left.",
                 13, drawn > p.CreditLimit ? UiTheme.Bad : UiTheme.InkSoft, true);
-            cl.TooltipText = "Your bankers let you overdraw against half the value of your works and stock, at 5% a year (the legal ceiling under the Usury Laws). Purchases and building can use it. Going beyond the line for six months means bankruptcy.";
+            cl.TooltipText = "Trade credit from your suppliers plus any overdraft you have arranged with a bank. Purchases and building can use it. A panic can cut it overnight. Going beyond the line for six months means bankruptcy. Banks, bills, mortgages and partners: Ledger, Loans.";
             cl.MouseFilter = Control.MouseFilterEnum.Pass;
             _firmBody.AddChild(cl);
         }

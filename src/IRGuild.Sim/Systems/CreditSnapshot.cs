@@ -11,8 +11,11 @@ public sealed record CreditSnapshot(
     IReadOnlyList<BankSnapshot> Banks,
     IReadOnlyList<LoanSnapshot> Loans,
     IReadOnlyList<FirmCreditSnapshot> Firms,
-    CreditOffersSnapshot? PlayerOffers)
+    IReadOnlyList<CreditOffersSnapshot> Offers)
 {
+    /// <summary>What this (human-run) firm could sign now; null for AI firms.</summary>
+    public CreditOffersSnapshot? OffersFor(string firm) => Offers.FirstOrDefault(o => o.Firm == firm);
+
     internal static CreditSnapshot? From(GameData data, WorldState s)
     {
         var cd = data.Credit;
@@ -60,7 +63,7 @@ public sealed record CreditSnapshot(
                 assets, assets > 0 ? Fixed.Ratio(totalDebt, assets).MulRound(1000) : 0, fc.SalesTrend, fc.PurchasesTrend);
         }).ToList();
 
-        return new CreditSnapshot(cond, banks, loans, firms, player is null ? null : Offers(data, s, player));
+        return new CreditSnapshot(cond, banks, loans, firms, s.Firms.Where(f => !f.IsAi && !f.Bankrupt).Select(f => BuildOffers(data, s, f)).ToList());
     }
 
     public static string KindId(LoanKind k) => k switch
@@ -68,7 +71,7 @@ public sealed record CreditSnapshot(
         LoanKind.Bill => "bill", LoanKind.Overdraft => "overdraft", LoanKind.Mortgage => "mortgage", _ => "partner",
     };
 
-    private static CreditOffersSnapshot Offers(GameData data, WorldState s, Firm f)
+    private static CreditOffersSnapshot BuildOffers(GameData data, WorldState s, Firm f)
     {
         var cd = data.Credit!;
         var banks = new List<BankOfferSnapshot>();
@@ -92,7 +95,7 @@ public sealed record CreditSnapshot(
         }
         var (kin, kinWhy) = CreditSystem.PartnerOffer(data, s, f, true);
         var (sleep, sleepWhy) = CreditSystem.PartnerOffer(data, s, f, false);
-        return new CreditOffersSnapshot(banks, mortgages, kin, kin > 0 ? CreditSystem.PartnerShare(data, s, f, kin).MulRound(1000) : 0, kinWhy,
+        return new CreditOffersSnapshot(f.Id, banks, mortgages, kin, kin > 0 ? CreditSystem.PartnerShare(data, s, f, kin).MulRound(1000) : 0, kinWhy,
             sleep, sleep > 0 ? CreditSystem.PartnerShare(data, s, f, sleep).MulRound(1000) : 0, sleepWhy,
             cd.File.Partner.FeeFarthings, cd.File.Bill.TenorsMonths.ToArray(), cd.File.Mortgage.TermsYears.ToArray(),
             cd.File.Bill.FeeFarthings, (long)(cd.File.Bill.FeeShare * 10000m));
@@ -126,7 +129,7 @@ public sealed record BankOfferSnapshot(string Bank, bool HasAccount, int Relatio
 
 public sealed record MortgageOfferSnapshot(long? Building, string Label, long MaxPrincipal, long Fee, string? WhyNot);
 
-/// <summary>What the player could sign now. Bill fee = BillFeeFarthings + BillFeeBasisPoints/10000 × face.</summary>
-public sealed record CreditOffersSnapshot(IReadOnlyList<BankOfferSnapshot> Banks, IReadOnlyList<MortgageOfferSnapshot> Mortgages,
+/// <summary>What a human-run firm could sign now. Bill fee = BillFeeFarthings + BillFeeBasisPoints/10000 × face.</summary>
+public sealed record CreditOffersSnapshot(string Firm, IReadOnlyList<BankOfferSnapshot> Banks, IReadOnlyList<MortgageOfferSnapshot> Mortgages,
     long KinCapital, long KinSharePermille, string? KinWhyNot, long SleepingCapital, long SleepingSharePermille, string? SleepingWhyNot,
     long PartnerFee, int[] BillTenors, int[] MortgageTerms, long BillFeeFarthings, long BillFeeBasisPoints);

@@ -179,6 +179,8 @@ public static class DynastySystem
         Recompute(data, s);
         Marriage.Clear(data, s, year);
         Departures(data, s, year);
+        // A widowed head may have remarried out or left this year: the family needs a head again now, not next January.
+        foreach (var fam in st.Families) if (!fam.Extinct) Succession(data, s, fam, year);
         AiChoices(data, s, year);
         UpdateStatus(data, s, year);
         Recompute(data, s);

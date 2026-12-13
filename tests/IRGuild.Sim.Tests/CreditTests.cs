@@ -39,7 +39,7 @@ public class CreditTests
         var sim = Gentry();
         var s0 = sim.Snapshot();
         var bank = s0.Credit!.Banks.Single(b => b.City == "birmingham");
-        var offer = s0.Credit.PlayerOffers!.Banks.Single(o => o.Bank == bank.Id);
+        var offer = s0.Credit.OffersFor(P)!.Banks.Single(o => o.Bank == bank.Id);
         Assert.True(offer.OverdraftLimit > 0, offer.OverdraftWhyNot);
         Assert.True(offer.OverdraftFee > 0);
         sim.Execute(new ArrangeOverdraftCommand(0, P, bank.Id));
@@ -58,7 +58,7 @@ public class CreditTests
         sim.Execute(new BuildCommand(0, P, "birmingham", "weaving_shed"));
         var bank = sim.Snapshot().Credit!.Banks.First(b => b.City == "birmingham");
         sim.Execute(new OpenAccountCommand(0, P, bank.Id));
-        var offer = sim.Snapshot().Credit!.PlayerOffers!.Banks.Single(o => o.Bank == bank.Id);
+        var offer = sim.Snapshot().Credit!.OffersFor(P)!.Banks.Single(o => o.Bank == bank.Id);
         Assert.Equal(0, offer.OverdraftLimit);
         Assert.Contains("months", offer.OverdraftWhyNot);
         sim.Execute(new ArrangeOverdraftCommand(0, P, bank.Id));
@@ -80,7 +80,7 @@ public class CreditTests
     {
         var sim = Gentry();
         var s0 = sim.Snapshot();
-        var offer = s0.Credit!.PlayerOffers!.Mortgages.Single(m => m.Building is null);
+        var offer = s0.Credit!.OffersFor(P)!.Mortgages.Single(m => m.Building is null);
         Assert.True(offer.MaxPrincipal > 0, offer.WhyNot);
         long amount = offer.MaxPrincipal / 2;
         sim.Execute(new TakeMortgageCommand(0, P, null, amount, 10));
@@ -101,7 +101,7 @@ public class CreditTests
         for (int i = 0; i < 4; i++) sim.StepMonth(); // build a sales record
         var c = sim.Snapshot().Credit!;
         var bank = c.Banks.Single(b => b.City == "birmingham");
-        var offer = c.PlayerOffers!.Banks.Single(o => o.Bank == bank.Id);
+        var offer = c.OffersFor(P)!.Banks.Single(o => o.Bank == bank.Id);
         Assert.True(offer.BillFace > 0, offer.BillWhyNot);
         long face = offer.BillFace;
         long cash0 = sim.Snapshot().Player!.Cash;
