@@ -159,7 +159,11 @@ public static class WageSystem
 
     /// <summary>Monthly wages of one level of a works of this type in this town.</summary>
     public static long Monthly(GameData data, WorldState s, int city, BuildingType bt) =>
-        Level(data, s, city).MulRound(bt.WagesPerMonthFarthings);
+        Monthly(data, s, city, bt.WagesPerMonthFarthings);
+
+    /// <summary>A base (1770-level) monthly wage bill, e.g. a method's WagesPerLevel, scaled to this town's wage level.</summary>
+    public static long Monthly(GameData data, WorldState s, int city, long baseWages) =>
+        Level(data, s, city).MulRound(baseWages);
 
     /// <summary>Background industry's conversion cost multiplier from wages: (1 − share) + share × level.</summary>
     public static Fixed BackgroundCostFactor(GameData data, WorldState s, int city)
@@ -205,7 +209,7 @@ public static class WageSystem
     {
         long bill = 0;
         foreach (var b in s.Buildings)
-            if (b.City == city && !s.Firms[b.Firm].Bankrupt) bill += data.BuildingTypes[b.Type].WagesPerMonthFarthings * b.Level;
+            if (b.City == city && !s.Firms[b.Firm].Bankrupt) bill += Tech.Technology.Of(data, b).WagesPerLevel * b.Level;
         long pop = s.Population[city];
         return pop <= 0 ? 0 : bill * 1000 / pop;
     }

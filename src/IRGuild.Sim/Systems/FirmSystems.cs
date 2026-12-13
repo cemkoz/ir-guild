@@ -22,16 +22,18 @@ internal static class FirmSystems
         {
             var f = s.Firms[b.Firm];
             if (f.Bankrupt) continue;
-            var type = data.BuildingTypes[b.Type];
-            var r = data.Recipes[type.Recipe];
+            var method = Tech.Technology.Of(data, b);
+            var r = data.Recipes[method.Recipe];
+            long convPerBatch = Tech.Technology.ConversionPerBatch(data, s, method);
             bool managed = Management.IsManaged(data, s, b);
             long salary = Dynasty.DynastyManagement.PaysSalary(data, s, b, managed) ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
-            long wages = GameClock.Slice(WageSystem.Monthly(data, s, b.City, type) * b.Level, week, GameClock.WeeksPerMonth) + salary;
+            long wages = GameClock.Slice(WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;
 
-            long cap = GameClock.Slice(type.BatchesPerMonth * b.Level, week, GameClock.WeeksPerMonth);
-            long margin = Markets.BatchMargin(data, s, b.City, r);
+            long cap = GameClock.Slice(method.BatchesPerLevel * b.Level, week, GameClock.WeeksPerMonth);
+            // The method's running cost (and any patent licence) replaces the recipe's (ADR-012).
+            long margin = Markets.BatchMargin(data, s, b.City, r) + r.ConversionCostFarthings - convPerBatch;
             bool runs = !b.AutoSellOutputs || margin > 0;
 
             if (b.AutoBuyInputs && runs)
@@ -44,7 +46,7 @@ internal static class FirmSystems
 
             long batches = runs ? cap : 0;
             foreach (var i in r.Inputs) batches = Math2.MinLong(batches, f.Inventory[s.Ix(b.City, i.Good)] / i.Quantity);
-            if (r.ConversionCostFarthings > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Spendable) / r.ConversionCostFarthings);
+            if (convPerBatch > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Spendable) / convPerBatch);
 
             b.Status = batches > 0 ? BuildingStatus.Working
                 : !runs ? BuildingStatus.Unprofitable
@@ -63,7 +65,7 @@ internal static class FirmSystems
                     f.Inventory[s.Ix(b.City, o.Good)] += made - loss.MulRound(made);
                 }
                 if (loss > Fixed.Zero) margin -= (loss * UnitOutputValue(data, s, b.City, r)).Floor();
-                long conv = batches * r.ConversionCostFarthings;
+                long conv = batches * convPerBatch;
                 f.Cash -= conv;
                 f.ProductionCostsThisMonth += conv;
             }
@@ -94,7 +96,7 @@ internal static class FirmSystems
             {
                 if (b.Firm != f.Index || !b.AutoSellOutputs) continue;
                 sells ??= new bool[f.Inventory.Length];
-                foreach (var o in data.Recipes[data.BuildingTypes[b.Type].Recipe].Outputs) sells[s.Ix(b.City, o.Good)] = true;
+                foreach (var o in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs) sells[s.Ix(b.City, o.Good)] = true;
             }
             if (sells is null) continue;
             for (int ix = 0; ix < sells.Length; ix++)

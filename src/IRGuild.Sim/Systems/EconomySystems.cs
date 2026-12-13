@@ -92,7 +92,9 @@ internal static class EconomySystems
                 int ix = s.Ix(c, e.Good);
                 Fixed relPrice = Fixed.Ratio(s.PriceFarthings[ix], data.Goods[e.Good].BasePriceFarthings);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, e.SupplyElasticity), ResponseFloor, ResponseCeiling);
-                Fixed factor = growth * s.SupplyShock[ix] * response * s.SupplyTrend[ix];
+                // Hinterland technique (ADR-012): e.g. steam winding raises a coalfield's output, drainage a county's yields.
+                Fixed tech = Tech.Technology.OutputFactor(data, s, data.Technology.TypeOfGood[e.Good], c);
+                Fixed factor = growth * s.SupplyShock[ix] * response * s.SupplyTrend[ix] * tech;
                 s.Stock[ix] = Math2.SatAdd(s.Stock[ix], GameClock.Slice(factor.MulRound(e.BaseOutputPerMonth), week, GameClock.WeeksPerMonth));
             }
         }
@@ -107,18 +109,27 @@ internal static class EconomySystems
             foreach (var ind in data.Cities[c].Industries)
             {
                 var r = data.Recipes[ind.Recipe];
+                // Technique (ADR-012): the national mix of methods sets capacity, running cost and input use (1 abroad).
+                int type = data.Technology.TypeOfRecipe[ind.Recipe];
+                Fixed costFactor = type >= 0 ? Tech.Technology.CostFactor(data, s, type, c) : Fixed.One;
+                Fixed outFactor = type >= 0 ? Tech.Technology.OutputFactor(data, s, type, c) : Fixed.One;
+                var perBatch = new Fixed[r.Inputs.Length];
+                for (int k = 0; k < r.Inputs.Length; k++)
+                    perBatch[k] = type >= 0 ? Tech.Technology.InputPerBatch(data, s, type, c, k) : Fixed.FromInt(r.Inputs[k].Quantity);
                 // Background producers (putting-out system) are less efficient than a firm's manufactory.
-                long margin = -(data.Economy.BackgroundCostMultiplier * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
+                long margin = -(data.Economy.BackgroundCostMultiplier * costFactor * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
                 foreach (var o in r.Outputs) margin += o.Quantity * s.PriceFarthings[s.Ix(c, o.Good)];
-                foreach (var i in r.Inputs) margin -= i.Quantity * s.PriceFarthings[s.Ix(c, i.Good)];
+                for (int k = 0; k < r.Inputs.Length; k++) margin -= perBatch[k].MulRound(s.PriceFarthings[s.Ix(c, r.Inputs[k].Good)]);
                 if (margin <= 0) continue;
 
-                // Secular supply trends of the main output scale background industry too (e.g. mechanised spinning).
+                // Secular supply trends of the main output scale background industry too (workforce and capital; technique is above).
                 Fixed trend = s.SupplyTrend[s.Ix(c, r.Outputs[0].Good)];
-                long batches = GameClock.Slice((growth * trend).MulRound(ind.BatchesPerMonth), week, GameClock.WeeksPerMonth);
-                foreach (var i in r.Inputs) batches = Math2.MinLong(batches, s.Stock[s.Ix(c, i.Good)] / i.Quantity);
+                long batches = GameClock.Slice((growth * trend * outFactor).MulRound(ind.BatchesPerMonth), week, GameClock.WeeksPerMonth);
+                for (int k = 0; k < r.Inputs.Length; k++)
+                    if (perBatch[k] > Fixed.Zero)
+                        batches = Math2.MinLong(batches, (long)(((Int128)s.Stock[s.Ix(c, r.Inputs[k].Good)] << 32) / perBatch[k].Raw));
                 if (batches <= 0) continue;
-                foreach (var i in r.Inputs) s.Stock[s.Ix(c, i.Good)] -= batches * i.Quantity;
+                for (int k = 0; k < r.Inputs.Length; k++) s.Stock[s.Ix(c, r.Inputs[k].Good)] -= perBatch[k].MulRound(batches);
                 foreach (var o in r.Outputs) s.Stock[s.Ix(c, o.Good)] = Math2.SatAdd(s.Stock[s.Ix(c, o.Good)], batches * o.Quantity);
             }
         }

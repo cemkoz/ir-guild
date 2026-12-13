@@ -128,9 +128,12 @@ internal static class FirmActions
     public static bool CanBuildNow(GameData data, WorldState s, int city, BuildingType bt, int firm) =>
         CanBuildAt(data, city, bt) && FreePlot(data, s, city, bt, firm) >= 0;
 
-    public static Building? Build(GameData data, WorldState s, Firm f, int city, int type, out string? error, bool free = false, int plot = -1)
+    /// <param name="method">Production method (ADR-012); -1 = the cheapest available now.</param>
+    public static Building? Build(GameData data, WorldState s, Firm f, int city, int type, out string? error, bool free = false, int plot = -1, int method = -1)
     {
         var bt = data.BuildingTypes[type];
+        var m = method >= 0 ? data.Technology.Methods[method] : Tech.Technology.BestNew(data, s, type);
+        long cost = m.BuildCostPerLevel;
         var c = data.Cities[city];
         error = null;
         if (plot < 0) plot = FreePlot(data, s, city, bt, f.Index);
@@ -143,15 +146,19 @@ internal static class FirmActions
             error = $"{Cap(Article(bt.Name))} {bt.Name} can't go on a {PlotKind(data, s, city, plot)} plot; it needs a {PlotPhrase(bt)}.";
         else if (PlotTaken(s, city, plot)) error = $"That plot in {c.Name} is already taken.";
         else if (!UsableBy(data, s, city, plot, f.Index)) error = $"That plot in {c.Name} was granted by private Act to another family.";
-        else if (!free && f.Spendable < bt.BuildCostFarthings) error = $"Not enough cash or credit to build {Article(bt.Name)} {bt.Name}.";
+        else if (m.BuildingType != type) error = $"{m.Name} is not a method for {Article(bt.Name)} {bt.Name}.";
+        else if (m.BackgroundOnly) error = $"{m.Name} is not worked in a manufactory.";
+        else if (!free && !Tech.Technology.Available(data, s, m)) error = $"{m.Name} is not available until {m.FromYear}.";
+        else if (!free && Tech.Technology.Obsolete(data, s, m)) error = $"Nobody builds {m.Name} any more; the trade has moved on.";
+        else if (!free && f.Spendable < cost) error = $"Not enough cash or credit to build {Article(bt.Name)} {bt.Name}.";
         if (error != null) return null;
 
         if (!free)
         {
-            f.Cash -= bt.BuildCostFarthings;
-            f.InvestmentThisMonth += bt.BuildCostFarthings;
+            f.Cash -= cost;
+            f.InvestmentThisMonth += cost;
         }
-        var b = new Building { Id = s.NextEntityId++, Firm = f.Index, City = city, Type = type, BuiltTick = s.Tick, Plot = plot };
+        var b = new Building { Id = s.NextEntityId++, Firm = f.Index, City = city, Type = type, BuiltTick = s.Tick, Plot = plot, Method = m.Index };
         s.Buildings.Add(b);
         if (!free) s.Log(f.Index, $"{f.Name} built {Article(bt.Name)} {bt.Name} in {data.Cities[city].Name}.");
         return b;
@@ -164,7 +171,22 @@ internal static class FirmActions
 
     internal static string Article(string noun) => "aeiouAEIOU".Contains(noun[0]) ? "an" : "a";
 
-    public static long UpgradeCost(GameData data, Building b) => data.BuildingTypes[b.Type].BuildCostFarthings * b.Level;
+    public static long UpgradeCost(GameData data, Building b) => Tech.Technology.Of(data, b).BuildCostPerLevel * b.Level;
+
+    /// <summary>Re-equip a works (all its levels) with a later method of its lineage (ADR-012).</summary>
+    public static bool Retrofit(GameData data, WorldState s, Firm f, Building b, int method, out string? error)
+    {
+        var m = data.Technology.Methods[method];
+        long cost = Tech.Technology.RetrofitCost(data, b, m);
+        error = f.Bankrupt ? "The firm is bankrupt." : Tech.Technology.RetrofitBlocked(data, s, b, m)
+            ?? (f.Spendable < cost ? "Not enough cash or credit to re-equip." : null);
+        if (error != null) return false;
+        f.Cash -= cost;
+        f.InvestmentThisMonth += cost;
+        b.Method = m.Index;
+        s.Log(f.Index, $"{f.Name} re-equipped its {data.BuildingTypes[b.Type].Name} in {data.Cities[b.City].Name} with {m.Name}.");
+        return true;
+    }
 
     public static bool Upgrade(GameData data, WorldState s, Firm f, Building b, out string? error)
     {
@@ -181,8 +203,8 @@ internal static class FirmActions
     public static void Demolish(GameData data, WorldState s, Firm f, Building b)
     {
         var bt = data.BuildingTypes[b.Type];
-        long invested = 0;
-        for (int l = 1; l <= b.Level; l++) invested += bt.BuildCostFarthings * l;
+        long invested = 0, unit = Tech.Technology.Of(data, b).BuildCostPerLevel;
+        for (int l = 1; l <= b.Level; l++) invested += unit * l;
         long refund = data.Scenario.DemolishRefundShare.MulRound(invested);
         f.Cash += refund;
         s.Buildings.Remove(b);
