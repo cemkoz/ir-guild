@@ -10,5 +10,6 @@
   "minFactor": 0.5,
   "maxFactor": 8,
   "bustHazardShare": 0.5,
-  "fallbackRate": 0.05
+  "fallbackRate": 0.05,
+  "entrantCostMultiplier": 1.6
 }

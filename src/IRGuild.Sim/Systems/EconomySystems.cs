@@ -121,13 +121,13 @@ internal static class EconomySystems
                 // Secular supply trends of the main output scale background industry too (workforce and capital; technique is in outFactor).
                 // Busts (ADR-021) scale the town's background capacity in its main output down.
                 Fixed trend = s.SupplyTrend[s.Ix(c, r.Outputs[0].Good)] * BoomSystem.Factor(s, s.Ix(c, r.Outputs[0].Good));
-                RunBackground(data, s, c, ind.Recipe, (growth * trend * outFactor).MulRound(ind.BatchesPerMonth), week);
+                RunBackground(data, s, c, ind.Recipe, (growth * trend * outFactor).MulRound(ind.BatchesPerMonth), week, data.Economy.BackgroundCostMultiplier);
             }
         }
     }
 
-    /// <summary>Entrants drawn in by booms (ADR-021): extra background output of a town × good, run like a background workshop
-    /// (same recipe, inputs bought from the town's market, background cost), so a boom also bids up its inputs.</summary>
+    /// <summary>Entrants drawn in by booms (ADR-021): extra output of a town × good, run like a background workshop (same recipe,
+    /// inputs bought from the town's market) at the entrants' cost, so a boom also bids up its inputs.</summary>
     public static void BoomEntrants(GameData data, WorldState s, int week)
     {
         var bd = data.Booms;
@@ -140,13 +140,13 @@ internal static class EconomySystems
             int c = ix / s.GoodCount;
             var r = data.Recipes[rec];
             if (!s.Introduced(data, r.Outputs[0].Good)) continue;
-            RunBackground(data, s, c, rec, extra / Math2.MaxLong(1, r.Outputs[0].Quantity), week);
+            RunBackground(data, s, c, rec, extra / Math2.MaxLong(1, r.Outputs[0].Quantity), week, bd.EntrantCostMultiplier);
         }
     }
 
     /// <summary>One week of a background workshop running recipe <paramref name="recipe"/> in town c, up to its monthly batches,
     /// when it pays at local prices and while inputs last.</summary>
-    private static void RunBackground(GameData data, WorldState s, int c, int recipe, long batchesPerMonth, int week)
+    private static void RunBackground(GameData data, WorldState s, int c, int recipe, long batchesPerMonth, int week, Fixed costMultiplier)
     {
         var r = data.Recipes[recipe];
         // Technique (ADR-012): the national mix of methods sets running cost and input use (1 abroad).
@@ -157,8 +157,9 @@ internal static class EconomySystems
         var perBatch = new Fixed[inGoods.Length];
         for (int k = 0; k < inGoods.Length; k++)
             perBatch[k] = type >= 0 ? Tech.Technology.InputPerBatch(data, s, type, c, k) : Fixed.FromInt(r.Inputs[k].Quantity);
-        // Background producers (putting-out system) are less efficient than a firm's manufactory.
-        long margin = -(data.Economy.BackgroundCostMultiplier * costFactor * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
+        // Background producers (putting-out system) are less efficient than a firm's manufactory; boom entrants are new capital
+        // and run nearer a firm's cost (booms.json entrantCostMultiplier).
+        long margin = -(costMultiplier * costFactor * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
         foreach (var o in r.Outputs) margin += o.Quantity * s.PriceFarthings[s.Ix(c, o.Good)];
         for (int k = 0; k < inGoods.Length; k++) margin -= perBatch[k].MulRound(s.PriceFarthings[s.Ix(c, inGoods[k])]);
         if (margin <= 0) return;

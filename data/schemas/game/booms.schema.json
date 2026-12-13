@@ -16,6 +16,7 @@
     "minFactor": { "type": "number", "exclusiveMinimum": 0 },
     "maxFactor": { "type": "number", "minimum": 1 },
     "bustHazardShare": { "type": "number", "minimum": 0, "description": "Bust hazard relative to boom hazard (0 = no busts)." },
-    "fallbackRate": { "type": "number", "minimum": 0, "description": "Bank rate used without lenders.json." }
+    "fallbackRate": { "type": "number", "minimum": 0, "description": "Bank rate used without lenders.json." },
+    "entrantCostMultiplier": { "type": "number", "minimum": 0.5, "maximum": 3, "description": "Boom entrants' running cost relative to the recipe (background uses economy.backgroundCostMultiplier)." }
   }
 }

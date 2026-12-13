@@ -31,6 +31,9 @@ public sealed class BoomsFile
     public decimal MaxFactor { get; init; } = 8m;
     /// <summary>Busts: annual hazard multiplier relative to booms (0 = no busts).</summary>
     public decimal BustHazardShare { get; init; } = 1m;
+    /// <summary>Entrants' running cost relative to the recipe's (economy backgroundCostMultiplier is the old background's). New capital
+    /// with the national technique: near a firm's own cost.</summary>
+    public decimal EntrantCostMultiplier { get; init; } = 1.6m;
     /// <summary>Bank rate used when lenders.json is absent.</summary>
     public decimal FallbackRate { get; init; } = 0.05m;
 }
@@ -47,6 +50,7 @@ public sealed class BoomsData
     public Fixed MaxFactor { get; private init; }
     public Fixed BustShare { get; private init; }
     public Fixed FallbackRate { get; private init; }
+    public Fixed EntrantCostMultiplier { get; private init; }
     /// <summary>Per city × good: whether the town has background output of the good (a hinterland endowment or a workshop recipe).</summary>
     public required bool[] HasBackground { get; init; }
     /// <summary>Per city × good: the recipe boom entrants run (the town's background recipe, else the first recipe making it; −1 none or abroad).</summary>
@@ -85,6 +89,7 @@ public sealed class BoomsData
             HazardPerExcess = Fixed.FromDecimal(f.HazardPerExcess), CloseShare = Fixed.FromDecimal(f.CloseShare),
             MaxStep = Fixed.FromDecimal(f.MaxStep), MinFactor = Fixed.FromDecimal(f.MinFactor), MaxFactor = Fixed.FromDecimal(f.MaxFactor),
             BustShare = Fixed.FromDecimal(f.BustHazardShare), FallbackRate = Fixed.FromDecimal(f.FallbackRate),
+            EntrantCostMultiplier = Fixed.FromDecimal(f.EntrantCostMultiplier),
         };
     }
 }
