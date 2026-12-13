@@ -57,6 +57,22 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 30000,
         "notes": "Grand Junction Railway"
+      },
+      {
+        "fromYear": 1870,
+        "mode": "rail",
+        "miles": 97,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 90000,
+        "notes": "Grand Junction widened; Trent Valley line. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1895,
+        "mode": "rail",
+        "miles": 97,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 180000,
+        "notes": "Quadrupled main lines. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
@@ -88,6 +104,22 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 30000,
         "notes": "Grand Junction Railway and connections"
+      },
+      {
+        "fromYear": 1870,
+        "mode": "rail",
+        "miles": 85,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 90000,
+        "notes": "Crewe-Manchester widened; Midland routes. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1895,
+        "mode": "rail",
+        "miles": 85,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 180000,
+        "notes": "Quadrupled main lines. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
@@ -127,6 +159,30 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 40000,
         "notes": "London and Birmingham Railway"
+      },
+      {
+        "fromYear": 1868,
+        "mode": "rail",
+        "miles": 112,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 120000,
+        "notes": "Midland main line to St Pancras; LNWR widening. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1890,
+        "mode": "rail",
+        "miles": 112,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 240000,
+        "notes": "LNWR quadrupled. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1900,
+        "mode": "rail",
+        "miles": 112,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 360000,
+        "notes": "Great Central London extension (1899). Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
@@ -150,6 +206,22 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 20000,
         "notes": "Birmingham and Derby Junction plus North Midland railways"
+      },
+      {
+        "fromYear": 1870,
+        "mode": "rail",
+        "miles": 90,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Midland widening. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1895,
+        "mode": "rail",
+        "miles": 90,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 150000,
+        "notes": "Midland goods lines. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
@@ -173,6 +245,22 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 20000,
         "notes": "Woodhead line"
+      },
+      {
+        "fromYear": 1880,
+        "mode": "rail",
+        "miles": 41,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Woodhead doubled; Midland via Chinley. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1897,
+        "mode": "rail",
+        "miles": 41,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 120000,
+        "notes": "Dore and Chinley line (1894). Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
@@ -292,6 +380,22 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 20000,
         "notes": "Railway from the Tyne to Sheffield via York"
+      },
+      {
+        "fromYear": 1871,
+        "mode": "rail",
+        "miles": 130,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 80000,
+        "notes": "East Coast main line widened. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
+      },
+      {
+        "fromYear": 1895,
+        "mode": "rail",
+        "miles": 130,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 160000,
+        "notes": "NER goods lines. Placeholder: more tracks, quadrupling and competing main lines. UK railway goods traffic grew about 4-5x 1850-70 and about 15x 1850-1913 (literature recall: ~38 Mt 1850, ~560 Mt 1913); capacities scale the opening line's by about that path."
       }
     ],
     "calibration": "placeholder-phase0",
