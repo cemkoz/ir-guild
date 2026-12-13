@@ -178,6 +178,7 @@ internal static class FirmSystems
             b.BatchesLastMonth = b.BatchesThisMonth;
             b.ProfitLastMonth = b.ProfitThisMonth;
             b.ProfitTrend += (b.ProfitLastMonth - b.ProfitTrend) / 6;
+            b.CloseMonth(b.ProfitLastMonth);
             b.BatchesThisMonth = b.ProfitThisMonth = 0;
         }
         foreach (var r in s.Routes) { r.ShippedLastMonth = r.ShippedThisMonth; r.ShippedThisMonth = 0; }

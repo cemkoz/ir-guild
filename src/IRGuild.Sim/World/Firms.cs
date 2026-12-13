@@ -1,3 +1,5 @@
+using IRGuild.Sim.Data;
+
 namespace IRGuild.Sim.World;
 
 /// <summary>A firm (the player's family firm or an AI rival). Owns cash, warehouses in every city, buildings and routes.</summary>
@@ -83,12 +85,34 @@ public sealed class Building
     /// <summary>Exponentially smoothed monthly profit (weight 1/6 on the newest month).</summary>
     public long ProfitTrend { get; internal set; }
     public BuildingStatus Status { get; internal set; } = BuildingStatus.Working;
+    /// <summary>Sum of every closed month's ProfitLastMonth since the works was built.</summary>
+    public long ProfitToDate { get; internal set; }
+    /// <summary>Closed months counted; the ring below holds the last min(MonthsClosed, 12).</summary>
+    public long MonthsClosed { get; internal set; }
+    internal long[] ProfitRing = new long[ProfitRingMonths];
+    public const int ProfitRingMonths = 12;
+
+    /// <summary>The last (up to) 12 monthly profits, oldest first.</summary>
+    public long[] RecentProfits()
+    {
+        int n = (int)Math2.MinLong(MonthsClosed, ProfitRingMonths);
+        var r = new long[n];
+        for (int i = 0; i < n; i++) r[i] = ProfitRing[(int)((MonthsClosed - n + i) % ProfitRingMonths)];
+        return r;
+    }
+
+    internal void CloseMonth(long profit)
+    {
+        ProfitToDate = Math2.SatAdd(ProfitToDate, profit);
+        ProfitRing[(int)(MonthsClosed % ProfitRingMonths)] = profit;
+        MonthsClosed++;
+    }
 
     internal Building Clone() => new()
     {
         Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Plot = Plot, Level = Level, Method = Method, AutoBuyInputs = AutoBuyInputs,
         AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, BatchesThisMonth = BatchesThisMonth, ProfitThisMonth = ProfitThisMonth, ProfitLastMonth = ProfitLastMonth,
-        ProfitTrend = ProfitTrend, Status = Status,
+        ProfitTrend = ProfitTrend, Status = Status, ProfitToDate = ProfitToDate, MonthsClosed = MonthsClosed, ProfitRing = (long[])ProfitRing.Clone(),
     };
 }
 

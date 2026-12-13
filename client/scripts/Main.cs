@@ -66,7 +66,7 @@ public partial class Main : Control
         if (_args.ContainsKey("host") || _args.ContainsKey("join")) { QuickNet(); return; }
         if (_args.TryGetValue("load", out var load))
         {
-            LoadSaved(load);
+            if (SaveGame.Read(load) is { IsMultiplayer: true }) ResumeMultiplayer(load, false); else LoadSaved(load);
             if (_game != null) GD.Print($"loaded {load} tick={_game.Sim.Tick} hash={_game.Sim.StateHash()}");
             if (_args.TryGetValue("ledger", out var lg0)) ShowLedger(lg0);
         }

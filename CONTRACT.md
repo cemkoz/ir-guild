@@ -141,3 +141,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - Net protocol 5: `NetMessage.AiHouses` on `start`/`resume`; `LockstepHost.StartMatch(seed, start, debates, aiHouses)`;
   `LockstepPeer.CreateSimulation(..., aiHouses)`.
 
+
+## Works profit history (2026-12-13, additive)
+- `BuildingSnapshot.ProfitToDate`: sum of every closed month's `ProfitLastMonth` since the works was built (farthings).
+- `BuildingSnapshot.RecentProfits`: the last up-to-12 monthly profits, oldest first (`ProfitLastMonth` is the final entry).
+  Kept in `WorldState` (hashed), so saves (command-log replay) restore it exactly.

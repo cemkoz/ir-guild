@@ -76,7 +76,7 @@ public sealed record WorldSnapshot(
             return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
                 b.BatchesLastMonth, Tech.Technology.Of(data, b).BatchesPerLevel * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
                 FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b),
-                Tech.Technology.Of(data, b).Id);
+                Tech.Technology.Of(data, b).Id, b.ProfitToDate, b.RecentProfits());
         }).ToList();
 
         var routes = s.Routes.Select(r =>
@@ -135,7 +135,7 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
     long CreditLimit = 0, long Interest = 0, long Insurance = 0);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
-    string Plot, bool Managed = false, string Method = "");
+    string Plot, bool Managed = false, string Method = "", long ProfitToDate = 0, IReadOnlyList<long>? RecentProfits = null);
 
 /// <summary>
 /// A production method (ADR-012). Share = its share of background capacity in Britain, OutputShare = of background output,
