@@ -94,7 +94,7 @@ public partial class Main
     private void CloseLedger() => CloseOverlay();
 
     /// <summary>One clickable row of the left page: icon, name and descriptor, then right-aligned figures.</summary>
-    private Control LedgerRow(string id, Texture2D? icon, string name, string descriptor, IEnumerable<(string text, Color? color)> figures, float[] widths)
+    private Control LedgerRow(string id, Texture2D? icon, string name, string descriptor, IEnumerable<(string text, Color? color)> figures, float[] widths, string? link = null)
     {
         bool selected = _ledgerRow == id;
         var row = Ui.Row();
@@ -105,13 +105,15 @@ public partial class Main
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, SizeFlagsVertical = SizeFlags.ShrinkCenter });
         var nm = Ui.Column(0);
         nm.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        nm.AddChild(Ui.Label(name, 16, UiTheme.Ink, true));
-        if (descriptor != "") nm.AddChild(Ui.Label(descriptor, 12, UiTheme.InkSoft, true));
+        var nameL = Ui.Label(name, 17, link != null ? Rich.Ink(Rich.KindOf(link)) : UiTheme.Ink, true);
+        if (link != null) { nameL.TooltipText = "~" + link; nameL.MouseFilter = MouseFilterEnum.Pass; }   // hover card (RichText/)
+        nm.AddChild(nameL);
+        if (descriptor != "") nm.AddChild(Rich.Label(Rich.Auto(descriptor), 14, UiTheme.InkSoft));
         row.AddChild(nm);
         int i = 0;
         foreach (var (text, color) in figures)
         {
-            var l = Ui.Label(text, 15, color ?? UiTheme.Ink);
+            var l = Ui.Label(text, 16, color ?? UiTheme.Ink);
             l.HorizontalAlignment = HorizontalAlignment.Right;
             l.CustomMinimumSize = new Vector2(widths[Math.Min(i++, widths.Length - 1)], 0);
             l.SizeFlagsVertical = SizeFlags.ShrinkCenter;
