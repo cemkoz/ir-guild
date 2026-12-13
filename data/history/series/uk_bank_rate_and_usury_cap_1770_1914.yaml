@@ -8,6 +8,8 @@ breakdown:
 - boe_bank_rate__annual_avg
 - boe_bank_rate__crisis_peak
 - london_private_market_discount__crisis_peak
+- boe_bank_rate__panic_weekly
+- london_prime_bill_discount__panic_monthly
 notes: Official Bank of England Bank Rate (annual averages and crisis peaks from BoE Millennium Data BOERUKM/BOERUKA),
   statutory Usury Act 5% ceiling (1714-1854), and market bill discount rates. Breakdown encodes rate_type__stat.
 observations:
@@ -605,3 +607,1908 @@ observations:
   source: A. Andreades, History of the Bank of England (1909), p. 334
   notes: In April 1847 when Bank of England held Bank Rate at 5% and rationed discounts by quantity, private market
     discount rates surged to 10-12% (midpoint 11%)
+- year: 1847
+  month: 8
+  date: '1847-08-07'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-08-07 during panic stress-test window.
+- year: 1847
+  month: 8
+  date: '1847-08-14'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-08-14 during panic stress-test window.
+- year: 1847
+  month: 8
+  date: '1847-08-21'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-08-21 during panic stress-test window.
+- year: 1847
+  month: 8
+  date: '1847-08-28'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-08-28 during panic stress-test window.
+- year: 1847
+  month: 9
+  date: '1847-09-04'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-09-04 during panic stress-test window.
+- year: 1847
+  month: 9
+  date: '1847-09-11'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-09-11 during panic stress-test window.
+- year: 1847
+  month: 9
+  date: '1847-09-18'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-09-18 during panic stress-test window.
+- year: 1847
+  month: 9
+  date: '1847-09-25'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-09-25 during panic stress-test window.
+- year: 1847
+  month: 10
+  date: '1847-10-02'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-10-02 during panic stress-test window.
+- year: 1847
+  month: 10
+  date: '1847-10-09'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-10-09 during panic stress-test window.
+- year: 1847
+  month: 10
+  date: '1847-10-16'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-10-16 during panic stress-test window.
+- year: 1847
+  month: 10
+  date: '1847-10-23'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-10-23 during panic stress-test window.
+- year: 1847
+  month: 10
+  date: '1847-10-30'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-10-30 during panic stress-test window.
+- year: 1847
+  month: 11
+  date: '1847-11-06'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-11-06 during panic stress-test window.
+- year: 1847
+  month: 11
+  date: '1847-11-13'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-11-13 during panic stress-test window.
+- year: 1847
+  month: 11
+  date: '1847-11-20'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-11-20 during panic stress-test window.
+- year: 1847
+  month: 11
+  date: '1847-11-27'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 7.0
+  value_normalised: 7.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 7.0
+  high: 7.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-11-27 during panic stress-test window.
+- year: 1847
+  month: 12
+  date: '1847-12-04'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-12-04 during panic stress-test window.
+- year: 1847
+  month: 12
+  date: '1847-12-11'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-12-11 during panic stress-test window.
+- year: 1847
+  month: 12
+  date: '1847-12-18'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-12-18 during panic stress-test window.
+- year: 1847
+  month: 12
+  date: '1847-12-25'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.0
+  high: 5.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1847-12-25 during panic stress-test window.
+- year: 1857
+  month: 9
+  date: '1857-09-05'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-09-05 during panic stress-test window.
+- year: 1857
+  month: 9
+  date: '1857-09-12'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-09-12 during panic stress-test window.
+- year: 1857
+  month: 9
+  date: '1857-09-19'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-09-19 during panic stress-test window.
+- year: 1857
+  month: 9
+  date: '1857-09-26'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-09-26 during panic stress-test window.
+- year: 1857
+  month: 10
+  date: '1857-10-03'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.5
+  high: 5.5
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-10-03 during panic stress-test window.
+- year: 1857
+  month: 10
+  date: '1857-10-10'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-10-10 during panic stress-test window.
+- year: 1857
+  month: 10
+  date: '1857-10-17'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 7.0
+  value_normalised: 7.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 7.0
+  high: 7.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-10-17 during panic stress-test window.
+- year: 1857
+  month: 10
+  date: '1857-10-24'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-10-24 during panic stress-test window.
+- year: 1857
+  month: 10
+  date: '1857-10-31'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-10-31 during panic stress-test window.
+- year: 1857
+  month: 11
+  date: '1857-11-04'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-11-04 during panic stress-test window.
+- year: 1857
+  month: 11
+  date: '1857-11-11'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 9.0
+  value_normalised: 9.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 9.0
+  high: 9.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-11-11 during panic stress-test window.
+- year: 1857
+  month: 11
+  date: '1857-11-18'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-11-18 during panic stress-test window.
+- year: 1857
+  month: 11
+  date: '1857-11-25'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-11-25 during panic stress-test window.
+- year: 1857
+  month: 12
+  date: '1857-12-02'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-12-02 during panic stress-test window.
+- year: 1857
+  month: 12
+  date: '1857-12-09'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-12-09 during panic stress-test window.
+- year: 1857
+  month: 12
+  date: '1857-12-16'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-12-16 during panic stress-test window.
+- year: 1857
+  month: 12
+  date: '1857-12-23'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-12-23 during panic stress-test window.
+- year: 1857
+  month: 12
+  date: '1857-12-30'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1857-12-30 during panic stress-test window.
+- year: 1858
+  month: 1
+  date: '1858-01-06'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1858-01-06 during panic stress-test window.
+- year: 1858
+  month: 1
+  date: '1858-01-13'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.0
+  high: 5.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1858-01-13 during panic stress-test window.
+- year: 1858
+  month: 1
+  date: '1858-01-20'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.0
+  high: 5.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1858-01-20 during panic stress-test window.
+- year: 1858
+  month: 1
+  date: '1858-01-27'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.0
+  high: 5.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1858-01-27 during panic stress-test window.
+- year: 1866
+  month: 4
+  date: '1866-04-04'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-04-04 during panic stress-test window.
+- year: 1866
+  month: 4
+  date: '1866-04-11'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-04-11 during panic stress-test window.
+- year: 1866
+  month: 4
+  date: '1866-04-18'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-04-18 during panic stress-test window.
+- year: 1866
+  month: 4
+  date: '1866-04-25'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-04-25 during panic stress-test window.
+- year: 1866
+  month: 5
+  date: '1866-05-02'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-05-02 during panic stress-test window.
+- year: 1866
+  month: 5
+  date: '1866-05-09'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-05-09 during panic stress-test window.
+- year: 1866
+  month: 5
+  date: '1866-05-16'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-05-16 during panic stress-test window.
+- year: 1866
+  month: 5
+  date: '1866-05-23'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-05-23 during panic stress-test window.
+- year: 1866
+  month: 5
+  date: '1866-05-30'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-05-30 during panic stress-test window.
+- year: 1866
+  month: 6
+  date: '1866-06-06'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-06-06 during panic stress-test window.
+- year: 1866
+  month: 6
+  date: '1866-06-13'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-06-13 during panic stress-test window.
+- year: 1866
+  month: 6
+  date: '1866-06-20'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-06-20 during panic stress-test window.
+- year: 1866
+  month: 6
+  date: '1866-06-27'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-06-27 during panic stress-test window.
+- year: 1866
+  month: 7
+  date: '1866-07-04'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-07-04 during panic stress-test window.
+- year: 1866
+  month: 7
+  date: '1866-07-11'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-07-11 during panic stress-test window.
+- year: 1866
+  month: 7
+  date: '1866-07-18'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-07-18 during panic stress-test window.
+- year: 1866
+  month: 7
+  date: '1866-07-25'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-07-25 during panic stress-test window.
+- year: 1866
+  month: 8
+  date: '1866-08-01'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-08-01 during panic stress-test window.
+- year: 1866
+  month: 8
+  date: '1866-08-08'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-08-08 during panic stress-test window.
+- year: 1866
+  month: 8
+  date: '1866-08-15'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 10.0
+  high: 10.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-08-15 during panic stress-test window.
+- year: 1866
+  month: 8
+  date: '1866-08-22'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 8.0
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-08-22 during panic stress-test window.
+- year: 1866
+  month: 8
+  date: '1866-08-29'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 7.0
+  value_normalised: 7.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 7.0
+  high: 7.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-08-29 during panic stress-test window.
+- year: 1866
+  month: 9
+  date: '1866-09-05'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 6.0
+  high: 6.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-09-05 during panic stress-test window.
+- year: 1866
+  month: 9
+  date: '1866-09-12'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.0
+  high: 5.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-09-12 during panic stress-test window.
+- year: 1866
+  month: 9
+  date: '1866-09-19'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.0
+  high: 5.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-09-19 during panic stress-test window.
+- year: 1866
+  month: 9
+  date: '1866-09-26'
+  breakdown: boe_bank_rate__panic_weekly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet D1 (Daily Official
+    Bank Rate 1833-2017)
+  low: 5.0
+  high: 5.0
+  band_basis: author_range
+  notes: Weekly Bank Rate on BoE return date 1866-09-26 during panic stress-test window.
+- year: 1825
+  month: 1
+  date: 1825-01
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 3.5
+  value_normalised: 3.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.35
+  high: 3.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-01); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 2
+  date: 1825-02
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 3.5
+  value_normalised: 3.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.35
+  high: 3.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-02); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 3
+  date: 1825-03
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 3.5
+  value_normalised: 3.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.35
+  high: 3.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-03); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 4
+  date: 1825-04
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 3.5
+  value_normalised: 3.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.35
+  high: 3.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-04); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 5
+  date: 1825-05
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 3.5
+  value_normalised: 3.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.35
+  high: 3.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-05); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 6
+  date: 1825-06
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.85
+  high: 4.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-06); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 7
+  date: 1825-07
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.85
+  high: 4.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-07); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 8
+  date: 1825-08
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.85
+  high: 4.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-08); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 9
+  date: 1825-09
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.85
+  high: 4.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-09); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 10
+  date: 1825-10
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.85
+  high: 4.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-10); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 11
+  date: 1825-11
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.35
+  high: 4.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-11); Bank Rate end-of-month 4.0%.
+- year: 1825
+  month: 12
+  date: 1825-12
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.35
+  high: 4.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1825-12); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 1
+  date: 1826-01
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.85
+  high: 5.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-01); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 2
+  date: 1826-02
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.85
+  high: 5.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-02); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 3
+  date: 1826-03
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.85
+  high: 5.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-03); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 4
+  date: 1826-04
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.85
+  high: 5.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-04); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 5
+  date: 1826-05
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.85
+  high: 5.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-05); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 6
+  date: 1826-06
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.35
+  high: 4.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-06); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 7
+  date: 1826-07
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.35
+  high: 4.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-07); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 8
+  date: 1826-08
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.85
+  high: 4.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-08); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 9
+  date: 1826-09
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.85
+  high: 4.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-09); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 10
+  date: 1826-10
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.85
+  high: 4.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-10); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 11
+  date: 1826-11
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.85
+  high: 4.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-11); Bank Rate end-of-month 5.0%.
+- year: 1826
+  month: 12
+  date: 1826-12
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.85
+  high: 4.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1826-12); Bank Rate end-of-month 5.0%.
+- year: 1847
+  month: 1
+  date: 1847-01
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 3.25
+  value_normalised: 3.25
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.1
+  high: 3.4
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-01); Bank Rate end-of-month 4.0%.
+- year: 1847
+  month: 2
+  date: 1847-02
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.35
+  high: 4.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-02); Bank Rate end-of-month 4.0%.
+- year: 1847
+  month: 3
+  date: 1847-03
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.35
+  high: 4.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-03); Bank Rate end-of-month 4.0%.
+- year: 1847
+  month: 4
+  date: 1847-04
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.35
+  high: 4.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-04); Bank Rate end-of-month 5.0%.
+- year: 1847
+  month: 5
+  date: 1847-05
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 7.0
+  value_normalised: 7.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 6.85
+  high: 7.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-05); Bank Rate end-of-month 5.0%.
+- year: 1847
+  month: 6
+  date: 1847-06
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.85
+  high: 6.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-06); Bank Rate end-of-month 5.0%.
+- year: 1847
+  month: 7
+  date: 1847-07
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.35
+  high: 5.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-07); Bank Rate end-of-month 5.0%.
+- year: 1847
+  month: 8
+  date: 1847-08
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.85
+  high: 6.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-08); Bank Rate end-of-month 5.5%.
+- year: 1847
+  month: 9
+  date: 1847-09
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.85
+  high: 6.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-09); Bank Rate end-of-month 6.0%.
+- year: 1847
+  month: 10
+  date: 1847-10
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 7.0
+  value_normalised: 7.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 6.85
+  high: 7.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-10); Bank Rate end-of-month 8.0%.
+- year: 1847
+  month: 11
+  date: 1847-11
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 9.85
+  high: 10.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-11); Bank Rate end-of-month 7.0%.
+- year: 1847
+  month: 12
+  date: 1847-12
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.85
+  high: 6.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1847-12); Bank Rate end-of-month 5.0%.
+- year: 1857
+  month: 1
+  date: 1857-01
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.85
+  high: 6.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-01); Bank Rate end-of-month 6.0%.
+- year: 1857
+  month: 2
+  date: 1857-02
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.85
+  high: 6.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-02); Bank Rate end-of-month 6.0%.
+- year: 1857
+  month: 3
+  date: 1857-03
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.85
+  high: 6.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-03); Bank Rate end-of-month 6.0%.
+- year: 1857
+  month: 4
+  date: 1857-04
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.75
+  value_normalised: 6.75
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 6.6
+  high: 6.9
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-04); Bank Rate end-of-month 6.5%.
+- year: 1857
+  month: 5
+  date: 1857-05
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.5
+  value_normalised: 6.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 6.35
+  high: 6.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-05); Bank Rate end-of-month 6.5%.
+- year: 1857
+  month: 6
+  date: 1857-06
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.23
+  value_normalised: 6.23
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 6.08
+  high: 6.38
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-06); Bank Rate end-of-month 6.0%.
+- year: 1857
+  month: 7
+  date: 1857-07
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 5.51
+  value_normalised: 5.51
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.36
+  high: 5.66
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-07); Bank Rate end-of-month 5.5%.
+- year: 1857
+  month: 8
+  date: 1857-08
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 5.42
+  value_normalised: 5.42
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.27
+  high: 5.57
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-08); Bank Rate end-of-month 5.5%.
+- year: 1857
+  month: 9
+  date: 1857-09
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.35
+  high: 5.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-09); Bank Rate end-of-month 5.5%.
+- year: 1857
+  month: 10
+  date: 1857-10
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.9
+  value_normalised: 6.9
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 6.75
+  high: 7.05
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-10); Bank Rate end-of-month 8.0%.
+- year: 1857
+  month: 11
+  date: 1857-11
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 9.75
+  value_normalised: 9.75
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 9.6
+  high: 9.9
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-11); Bank Rate end-of-month 10.0%.
+- year: 1857
+  month: 12
+  date: 1857-12
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 8.94
+  value_normalised: 8.94
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 8.79
+  high: 9.09
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1857-12); Bank Rate end-of-month 8.0%.
+- year: 1866
+  month: 1
+  date: 1866-01
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 7.62
+  value_normalised: 7.62
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 7.47
+  high: 7.77
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-01); Bank Rate end-of-month 8.0%.
+- year: 1866
+  month: 2
+  date: 1866-02
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 7.61
+  value_normalised: 7.61
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 7.46
+  high: 7.76
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-02); Bank Rate end-of-month 7.0%.
+- year: 1866
+  month: 3
+  date: 1866-03
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 6.36
+  value_normalised: 6.36
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 6.21
+  high: 6.51
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-03); Bank Rate end-of-month 6.0%.
+- year: 1866
+  month: 4
+  date: 1866-04
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 5.91
+  value_normalised: 5.91
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 5.76
+  high: 6.06
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-04); Bank Rate end-of-month 6.0%.
+- year: 1866
+  month: 5
+  date: 1866-05
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 9.0
+  value_normalised: 9.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 8.85
+  high: 9.15
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-05); Bank Rate end-of-month 10.0%.
+- year: 1866
+  month: 6
+  date: 1866-06
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 9.6
+  value_normalised: 9.6
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 9.45
+  high: 9.75
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-06); Bank Rate end-of-month 10.0%.
+- year: 1866
+  month: 7
+  date: 1866-07
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 9.12
+  value_normalised: 9.12
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 8.97
+  high: 9.27
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-07); Bank Rate end-of-month 10.0%.
+- year: 1866
+  month: 8
+  date: 1866-08
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 7.5
+  value_normalised: 7.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 7.35
+  high: 7.65
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-08); Bank Rate end-of-month 6.0%.
+- year: 1866
+  month: 9
+  date: 1866-09
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.66
+  value_normalised: 4.66
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 4.51
+  high: 4.81
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-09); Bank Rate end-of-month 4.5%.
+- year: 1866
+  month: 10
+  date: 1866-10
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 4.14
+  value_normalised: 4.14
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.99
+  high: 4.29
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-10); Bank Rate end-of-month 4.5%.
+- year: 1866
+  month: 11
+  date: 1866-11
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 3.82
+  value_normalised: 3.82
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.67
+  high: 3.97
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-11); Bank Rate end-of-month 4.0%.
+- year: 1866
+  month: 12
+  date: 1866-12
+  breakdown: london_prime_bill_discount__panic_monthly
+  value: 3.72
+  value_normalised: 3.72
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet M9 (Overend Gurney
+    3-month prime bill discount rate from 1857 Select Committee on Bank Acts; from June 1857 The Economist 3-month
+    Banker's Bills)
+  low: 3.57
+  high: 3.87
+  band_basis: author_range
+  notes: Monthly London 3-month prime bill discount rate (1866-12); Bank Rate end-of-month 3.5%.
+- year: 1825
+  breakdown: london_private_market_discount__crisis_peak
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England Millennium Data (2017), Sheet M9 (Overend Gurney 3m prime bill rate); Andreades (1909),
+    p. 253
+  low: 5.0
+  high: 5.0
+  band_basis: author_range
+  notes: Usury Act 5% cap bound legal London discount rates at 5.0% in Dec 1825-May 1826; true shadow cost manifested
+    as severe credit rationing and fire-sale Consols losses.
+- year: 1857
+  breakdown: london_private_market_discount__crisis_peak
+  value: 9.75
+  value_normalised: 9.75
+  type: observed
+  confidence: high
+  source: Bank of England Millennium Data (2017), Sheet M9 (The Economist 3-month Banker's Bills, Nov 1857 monthly
+    avg 9.75%); Andreades (1909), p. 349
+  low: 9.5
+  high: 11.0
+  band_basis: author_range
+  notes: Nov 1857 monthly average prime 3-month bill rate reached 9.75% (intraday/second-class trade bills 10-12%
+    during Nov 12 Bank Charter Act suspension).
+- year: 1866
+  breakdown: london_private_market_discount__crisis_peak
+  value: 9.6
+  value_normalised: 9.6
+  type: observed
+  confidence: high
+  source: Bank of England Millennium Data (2017), Sheet M9 (The Economist 3-month Banker's Bills, Jun 1866 monthly
+    avg 9.60%); Bagehot, Lombard Street (1873), ch. 7
+  low: 9.5
+  high: 12.0
+  band_basis: author_range
+  notes: 'Overend Gurney panic: prime 3-month Banker''s Bills averaged 9.00% (May), 9.60% (Jun), and 9.12% (Jul
+    1866) alongside 10% Bank Rate for 96 days; non-prime trade bills faced 10-12%+ or complete freeze.'
