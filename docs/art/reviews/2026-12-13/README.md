@@ -19,7 +19,7 @@ Screenshots: `--start merchant --demo --advance 3`, 1920×1080, downscaled to 12
 10. Matches the art well. Missing: Continue, Compendium, Settings; Load greyed (stub OK).
 
 ## P3 — not built yet
-11. Compendium (F1) — **graphics thread building it** in `client/scripts/Compendium/*.cs`, entry `Compendium.Open(Main host, string? page)`.
+11. Compendium (F1) — **built** (this PR): `client/scripts/Compendium/*.cs`, entry `Compendium.Open(Main host, string? page)`; screenshots `compendium_*.png`. Engine wires it to F1, the top bar and the menu.
 12. Commodity folio (trend %/decade, forecast confidence styles, hatched unknowns) — `ui-disclosure-spec.md` §commodity.
 
 Owner split: Engine takes 1–10 (Main.cs, MainMenu.cs, RouteDialog.cs); Graphics takes 11 and art fixes.
