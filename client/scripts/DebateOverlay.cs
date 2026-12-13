@@ -124,6 +124,8 @@ public partial class DebateOverlay : Control
         }
         if (g.Net is null)
             col.AddChild(Ui.Label("Single player: the House waits for you.", 12, UiTheme.InkSoft));
+        else
+            col.AddChild(Ui.Label("Pledges stay sealed until every member has pledged. A phase closes after two minutes if someone is away.", 12, UiTheme.InkSoft, true));
     }
 
     private static Control Stepper(string phase)
