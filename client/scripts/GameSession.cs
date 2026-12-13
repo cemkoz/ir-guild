@@ -151,6 +151,15 @@ public sealed class GameSession
         Snap.Routes.Any(r => r.Firm == Me && (City(r.From).Abroad || City(r.To).Abroad))
         || Snap.Shipments.Any(x => x.Firm == Me && (City(x.From).Abroad || City(x.To).Abroad));
     public bool Known(string id) => Known(Good(id));
+
+    /// <summary>Whether a works type can be built now (Cem: no electric power stations in 1770). With technology data: some
+    /// method for it is available to players. Without: every good it makes is already known.</summary>
+    public bool WorksAvailable(IRGuild.Sim.Data.BuildingType bt)
+    {
+        var techs = (Snap.Technologies ?? Array.Empty<TechnologySnapshot>()).Where(t => t.BuildingType == bt.Id).ToList();
+        if (techs.Count > 0) return techs.Any(t => t.Available && !t.BackgroundOnly && !t.Obsolete);
+        return Data.Recipes[bt.Recipe].Outputs.All(o => Known(Data.Goods[o.Good]));
+    }
     public City City(string id) => Data.Cities[Data.CityIndex(id)];
     public CitySnapshot CitySnap(string id) => Snap.Cities.First(c => c.Id == id);
     public MarketSnapshot Market(string city, string good) => CitySnap(city).Markets.First(m => m.Good == good);

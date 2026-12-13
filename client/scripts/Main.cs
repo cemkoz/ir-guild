@@ -661,14 +661,8 @@ public partial class Main : Control
         _profit.Text = (p.LastMonthProfit >= 0 ? "▲ +" : "▼ ") + Ui.Money(p.LastMonthProfit) + " /mo";
         _profit.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
         _profit.TooltipText = treasuryTip;
-        // The family council meets each January, after the marriage market: pause and open the Family tab.
-        if (g.Snap.Families != null && g.Snap.Month == 0 && g.Snap.Tick > 0 && g.Snap.Year > _councilYear && !g.IsGuest)
-        {
-            _councilYear = g.Snap.Year;
-            if (g.Net is null) _speed = 0;
-            _tabs.CurrentTab = 5;
-            fromTick = false;
-        }
+        // News popups and, each January, the year in review (which leads to the family council) (Notices.cs).
+        CheckNotices(g);
         MaybeAutosave(g);
         MaybeNewSurvey(g);
         ApplyEra();

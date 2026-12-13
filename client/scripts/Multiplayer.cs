@@ -56,7 +56,7 @@ public partial class Main
             _lobby = host;
             _lobbyError = "";
             PumpLobby(); // starts the game frame at once
-            _councilYear = _game!.Snap.Year;
+            _councilYear = _game!.Snap.Year; _seenTech = null; _notices.Clear();
             _autosaveYear = _game.Snap.Year;
             ShowResumeNotice(host, f);
         }
