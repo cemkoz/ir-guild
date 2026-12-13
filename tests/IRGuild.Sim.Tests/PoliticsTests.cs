@@ -210,6 +210,7 @@ public class PoliticsTests
     {
         var sim = NewSim();
         sim.Execute(new ProposeBillCommand(0, P, "bounty", Good: "grain", Permille: 100, Title: "  Halden's\tCorn\n Bounty  "));
+        sim.State.Politics.LastBillYear[0] = int.MinValue;   // the one-bill-per-3-years rule is tested elsewhere
         sim.Execute(new ProposeBillCommand(0, P, "bounty", Good: "grain", Permille: 100, Title: "   "));
         sim.Execute(new PromotePrivateActCommand(0, P, "manchester", "riverside", new string('x', 200)));
         var mine = sim.State.Politics.Acts.Where(a => a.Kind != ActKind.Public).ToList();
