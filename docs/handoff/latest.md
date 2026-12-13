@@ -164,4 +164,5 @@
 ## Technology thread, 2026-12-13 (ADR-022: canals and railways as projects)
 - Canals and railways are now projects (`data/game/lines.json`, `src/IRGuild.Sim/Lines/`). Each needs a private Act and capital, and players can promote, subscribe or lobby for and against. Outside investors promote on a time and traffic hazard. Hands-off openings are within about 2 years of history (table in the ADR). Railway returns are about 8%.
 - `irguild-sim run --lines f.csv` gives openings and returns per project per year.
-- Next: UI (engine thread); AI houses subscribing; a ledger row for dividends; turnpikes/telegraph; colliery depth/exhaustion rule (playtest suggestion) for realistic pit capital.
+- AI houses subscribe spare cash to lines (ADR-022 addendum).
+- Next: UI (engine thread); a ledger row for dividends; turnpikes/telegraph; colliery depth/exhaustion rule (playtest suggestion) for realistic pit capital.

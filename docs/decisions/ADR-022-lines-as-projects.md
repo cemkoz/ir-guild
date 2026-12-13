@@ -31,5 +31,12 @@ Parameters: slope 1.0/yr, utilisation weight 1, toll share 0.5, `otherRevenueFac
 
 ## Consequences and open seams
 - Hands-off openings are now stochastic (about ±2 years), which shifts every downstream path. Tests that pinned a date now wait for the project.
-- Dividends are paid to cash but are not yet a ledger row (Ledger is contract; the engine thread can add one). AI houses neither promote nor subscribe. There is no UI yet (engine thread).
+- Dividends are paid to cash but are not yet a ledger row (Ledger is contract; the engine thread can add one). AI houses subscribe (addendum) but do not promote. There is no UI yet (engine thread).
 - Not modelled: competing lines on one link, a share market or railway mania (parked by Cem), the telegraph, and turnpikes as projects.
+
+## Addendum: AI houses subscribe (2026-12-13)
+At each review (`AiSystem.InvestInLines`, after the plant choice), a house puts up to half its spare cash into lines that are at Bill or Building stage. Spare cash means cash beyond `Reserve`; a house never borrows for this.
+- **When it subscribes:** the expected return must clear half the house's plant hurdle. The expected return is what open lines of the same kind earn now on `CapitalNow`. Before any line of that kind is open, it uses half of what the other kind earns.
+- **Caps:** holdings may reach a quarter of the house's assets, and a fifth of any one line. Holdings are at par and already counted in `Assets` through collateral, so a house can borrow for plant against them.
+- **RNG:** no draws.
+- **Hands-off result (seeds 1, 2, 3, 42):** houses hold 0–38% of a line's capital. L&M holdings are 20–38% (Liverpool and Manchester merchants), Oxford and GJ canals 5–24%, and the L&B about 0. Houses do not promote lines.
