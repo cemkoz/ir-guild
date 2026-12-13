@@ -37,3 +37,12 @@ an engraved profile bust in the period oval frame. Face seeded by id (stable for
 age, sex, era, class and traits (old_fashioned and over-60s dress one era back; dandy; sickly; robust).
 `PortraitArt.Draw(ci, rect, spec)` draws into any control. `FamilyTree { Nodes = TreeNode[] }`: generations as rows,
 partners beside (`PartnerOf`), head gilt-ruled, `PersonClicked(id)`. Previews: `--page portraits`, `--page tree`.
+
+## Country seat (EstateHouse.cs)
+Mock `_mock_estate_house.png` (approved 2026-12-13). `EstateHouse.Build(model, onPerson, actions)` → whole house screen body:
+cut-away house (rooms by what people do), "away" strip, person folio. `EstateHouse.FromFamily(familySnapshot, year,
+industryNames, worksName, seatName, county)` places the family in rooms (head → study with office badge; managers and
+sons-in-law → away; widows → dowager's rooms; under-10s → nursery; marriageable → drawing room with a suitors tag;
+schooling/apprentices → library; the dead (Kin) → hall gallery; daughters married out → away + a letter on the hall
+table). `actions(personId)` returns `EstateAction(label, run, primary)` buttons; the screen owns the commands.
+House state "building" draws scaffolding; "none" shows the town house note. Preview: `--page estate`.
