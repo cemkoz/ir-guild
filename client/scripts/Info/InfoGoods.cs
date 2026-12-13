@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using Godot;
 using IRGuild.Sim;
+using IRGuild.Client.Widgets;
 
 namespace IRGuild.Client;
 
@@ -99,16 +100,7 @@ public partial class Main
 
     private static string PctSigned(double x) => (Math.Abs(x) < 0.005 ? "±" : x > 0 ? "+" : "−") + Math.Abs(x).ToString("0%", CultureInfo.InvariantCulture);
 
-    private static readonly Color BookBand = new("e6dcc4"), CardPaper = new("f7f1e3"), Vermilion = new("b5432f");
-
-    /// <summary>A bordered card in the mock's paper style; dashed is drawn as a lighter border.</summary>
-    private static PanelContainer InfoCard(Control content, bool strong = false, bool faint = false)
-    {
-        var p = new PanelContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        p.AddThemeStyleboxOverride("panel", UiTheme.Box(faint ? UiTheme.Parchment : CardPaper, strong ? UiTheme.Ink : UiTheme.Rule, strong ? 2 : 1, 0, 14, 10));
-        p.AddChild(content);
-        return p;
-    }
+    private static readonly Color BookBand = new("e6dcc4");
 
     /// <summary>The commodity page (_mock_v3_commodity): full width when a good is open.</summary>
     private Control GoodFolio(string goodId)
@@ -122,28 +114,24 @@ public partial class Main
         long now = hist.Count > 0 ? hist[^1] : gd.BasePriceFarthings;
 
         // ── Head: name, token, price per lot, change on the year, the posting stamp, back.
-        var head = Ui.Row();
-        head.AddThemeConstantOverride("separation", 18);
-        head.AddChild(Ui.Label(gd.Name, 34, UiTheme.Ink));
-        if (GoodIcon(goodId) is { } icon)
-            head.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(52, 52), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, SizeFlagsVertical = SizeFlags.ShrinkCenter });
-        var price = Ui.Row(Ui.Label(Ui.Money(now * Ui.Lot(gd)), 30, UiTheme.Ink), Ui.Label("per " + Ui.PerUnit(gd), 16, UiTheme.InkSoft));
-        price.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        head.AddChild(price);
+        var head = new HBoxContainer();
+        head.AddThemeConstantOverride("separation", Kit.Px(20));
+        head.AddChild(Kit.Label(gd.Name, Kit.Display, 46, Palette.Ink));
+        head.AddChild(new TextureRect { Texture = Kit.GoodIcon(goodId), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, CustomMinimumSize = new Vector2(58, 58) * Kit.U, SizeFlagsVertical = SizeFlags.ShrinkCenter });
+        var priceL = Kit.Label(Ui.Money(now * Ui.Lot(gd)), Kit.Sans, 34, Palette.Ink);
+        priceL.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        head.AddChild(priceL);
+        var perL = Kit.Label("per " + Ui.PerUnit(gd), Kit.Italic, 18, Palette.InkSoft);
+        perL.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        head.AddChild(perL);
         if (hist.Count > 12 && hist[^13] > 0)
         {
-            double ch = (now - hist[^13]) / (double)hist[^13];
-            var chl = Ui.Label((ch >= 0 ? "▲ " : "▼ ") + Math.Abs(ch).ToString("0%", CultureInfo.InvariantCulture) + " on the year", 16, UiTheme.Ink);
+            var chl = Kit.Label(ChangeText(now, hist[^13]) + " on the year", Kit.Sans, 18, Palette.Ink);
             chl.SizeFlagsVertical = SizeFlags.ShrinkCenter;
             head.AddChild(chl);
         }
-        var stampText = Ui.Column(0);
-        stampText.AddChild(Ui.Label("PRICE-CURRENT POSTED", 13, Vermilion));
-        stampText.AddChild(Ui.Label($"1 {Ui.MonthName(g.Snap.Month).ToUpperInvariant()} {g.Snap.Year}", 11, Vermilion));
-        var stamp = new PanelContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter, RotationDegrees = -2 };
-        stamp.AddThemeStyleboxOverride("panel", UiTheme.Box(new Color(0, 0, 0, 0), Vermilion, 2, 0, 10, 4));
-        stamp.AddChild(stampText);
+        var stamp = new PostedStamp("Price-current posted", $"1 {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}") { SizeFlagsVertical = SizeFlags.ShrinkCenter };
         head.AddChild(stamp);
         head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         var back = Ui.Button("← Back", () => { _infoRow = null; ShowInfo(); }, "All goods");
@@ -192,108 +180,109 @@ public partial class Main
         col.AddChild(bandBox);
 
         // ── Price, ten years (left) | Secular trends (right).
-        var split = Ui.Row();
-        split.AddThemeConstantOverride("separation", 28);
-        var leftCol = Ui.Column(8);
-        leftCol.SizeFlagsStretchRatio = 1.55f;
-        var rightCol = Ui.Column(8);
+        var split = new HBoxContainer();
+        split.AddThemeConstantOverride("separation", Kit.Px(36));
+        var leftCol = new VBoxContainer { CustomMinimumSize = new Vector2(1040 * Kit.U, 0) };
+        var rightCol = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        rightCol.AddThemeConstantOverride("separation", Kit.Px(12));
         split.AddChild(leftCol);
         split.AddChild(rightCol);
         col.AddChild(split);
 
-        leftCol.AddChild(Heading2("Price, ten years", "monthly · lines show the dearest and cheapest tenth of towns"));
-        var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 260), Title = $"{gd.Name}, per {Ui.PerUnit(gd)}",
-            Format = v => Ui.Money(v * Ui.Lot(gd)), FromZero = false };
+        leftCol.AddChild(new FieldHead("Price, ten years", $"monthly · per {Ui.PerUnit(gd)} · band shows the cheapest to dearest tenth of towns"));
         var towns = g.Snap.Cities.Where(c => g.Market(c.Id, goodId).HasMarket && g.PriceHistory.ContainsKey(c.Id + "/" + goodId)).ToList();
-        if (towns.Count > 0)
+        var trends = g.Snap.Trends.Where(t => t.Good == goodId && t.Announced && g.Snap.Year <= t.EndYear).OrderBy(t => t.StartYear).ToList();
+        long lot = Ui.Lot(gd);
+        int nowMonth = g.Snap.Year * 12 + g.Snap.Month;    // months since year 0, Month is 0-based
+        var chart = new BandChart { MinMock = new Vector2(1040, 252), Format = v => Ui.Money((long)Math.Round(v * 960)) };
+        if (towns.Count > 0 && hist.Count > 0)
         {
-            int n = towns.Min(c => g.PriceHistory[c.Id + "/" + goodId].Count);
-            var p10 = new List<long>(n); var p90 = new List<long>(n);
-            for (int i = 0; i < n; i++)
+            int n = Math.Min(hist.Count, 121);
+            int total = towns.Min(c => g.PriceHistory[c.Id + "/" + goodId].Count);
+            var lo = new List<double>(n); var hi = new List<double>(n); var mean = new List<double?>(n);
+            for (int i = total - n; i < total; i++)
             {
-                var vals = towns.Select(c => { var h = g.PriceHistory[c.Id + "/" + goodId]; return h[h.Count - n + i]; }).OrderBy(v => v).ToList();
-                p10.Add(vals[(int)Math.Floor(0.1 * (vals.Count - 1))]);
-                p90.Add(vals[(int)Math.Ceiling(0.9 * (vals.Count - 1))]);
+                var vals = towns.Select(c => { var h = g.PriceHistory[c.Id + "/" + goodId]; return h[h.Count - total + i]; }).OrderBy(v => v).ToList();
+                lo.Add(vals[(int)Math.Floor(0.1 * (vals.Count - 1))] * lot / 960.0);
+                hi.Add(vals[(int)Math.Ceiling(0.9 * (vals.Count - 1))] * lot / 960.0);
+                mean.Add(hist[hist.Count - total + i] * lot / 960.0);
             }
-            chart.Series.Add(("P90", new Color("9fb7b5"), p90));
-            chart.Series.Add(("Mean", UiTheme.Canal, hist));
-            chart.Series.Add(("P10", new Color("9fb7b5"), p10));
+            int firstMonth = nowMonth - (n - 1);
+            chart.XLabels = Enumerable.Range(0, n).Select(i => (firstMonth + i) % 12 == 0 ? ((firstMonth + i) / 12).ToString(CultureInfo.InvariantCulture) : null).ToList();
+            chart.BandLow = lo;
+            chart.BandHigh = hi;
+            chart.Series.Add(new ChartSeries(gd.Name, mean, Palette.Prussian));
+            foreach (var t in trends.Where(t => t.Active))
+            {
+                int idx = t.StartYear * 12 - firstMonth;
+                if (idx > 0 && idx < n) chart.Events.Add(new ChartEvent(idx, t.Name));
+            }
         }
         leftCol.AddChild(chart);
 
-        rightCol.AddChild(Heading2("Secular trends", "moving the base"));
-        var trends = g.Snap.Trends.Where(t => t.Good == goodId && t.Announced && g.Snap.Year <= t.EndYear).OrderBy(t => t.StartYear).ToList();
-        foreach (var t in trends)
+        rightCol.AddChild(new FieldHead("Secular trends", "moving the base"));
+        foreach (var t in trends.Take(4))
         {
-            bool confirmed = t.Active;
-            var row = Ui.Row();
-            row.AddThemeConstantOverride("separation", 12);
-            row.AddChild(Ui.Label(t.MeanPermille > 0 ? "▲" : t.MeanPermille < 0 ? "▼" : "◆", 16, UiTheme.Good));
-            var name = Ui.Column(0);
-            name.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-            name.AddChild(Ui.Label(t.Name, 17, UiTheme.Ink, true));
-            name.AddChild(Ui.Label(confirmed ? $"{t.Kind} · in effect since {t.StartYear} · CONFIRMED" : $"{t.Kind} · likely from {t.StartYear} to {t.EndYear} · reported in the trade",
-                13, UiTheme.InkSoft, true));
-            row.AddChild(name);
-            var fig = Ui.Label(PctSigned(PerDecade(t.MeanPermille)) + "/dec", 16, UiTheme.Ink);
-            fig.TooltipText = $"Mean {Permille(t.MeanPermille)} a year, give or take {Permille(t.SdPermille)}" + (t.Active ? $"; this year {Permille(t.ThisYearPermille)}" : "") + $". Runs to {t.EndYear}.";
-            fig.MouseFilter = MouseFilterEnum.Pass;
-            row.AddChild(fig);
-            row.TooltipText = t.Notes;
-            rightCol.AddChild(InfoCard(row, strong: confirmed));
+            string rate = PctSigned(PerDecade(t.MeanPermille)) + "/dec";
+            var card = t.Active
+                ? new TrendCard(Certainty.Confirmed, t.Name, rate, $"{t.Kind} · in effect since {t.StartYear}", t.MeanPermille >= 0)
+                : new TrendCard(Certainty.Likely, t.Name, rate, $"{t.Kind} · likely c.{t.StartYear}–{t.EndYear} · reported in the trade");
+            card.TooltipText = $"{t.Name}: mean {Permille(t.MeanPermille)} a year on {t.Kind}, give or take {Permille(t.SdPermille)}"
+                + (t.Active ? $"; this year {Permille(t.ThisYearPermille)}" : "") + $". Runs to {t.EndYear}." + (string.IsNullOrEmpty(t.Notes) ? "" : "\n" + t.Notes);
+            rightCol.AddChild(card);
         }
-        if (trends.Count == 0) rightCol.AddChild(Ui.Label("No trend is reported to be moving this good.", 14, UiTheme.InkSoft, true));
-        var locked = Ui.Column(0);
-        locked.AddChild(Ui.Label("🔒  More trends unknown", 16, UiTheme.InkSoft));
-        locked.AddChild(Ui.Label("Revealed when the trade reports them, usually a few years before they bite.", 13, UiTheme.InkSoft, true));
-        rightCol.AddChild(InfoCard(locked, faint: true));
+        if (trends.Count == 0) rightCol.AddChild(Kit.Label("No trend is reported to be moving this good.", Kit.Italic, 16, Palette.InkSoft, true));
+        rightCol.AddChild(new LockedTrendCard("More trends unknown", "revealed when the trade reports them, usually a few years before they bite"));
 
         // ── Outlook: dated changes from the known trends and the carriers, then what lies beyond.
-        col.AddChild(Heading2("Outlook", "what is known to be coming · confirmed and likely"));
-        var outlook = Ui.Column(4);
-        var dated = new List<(int year, string text, bool likely)>();
+        col.AddChild(new FieldHead("Outlook", "solid = confirmed · dashed = likely"));
+        double today = g.Snap.Year + g.Snap.Month / 12.0;
+        var items = new List<OutlookItem>();
         foreach (var t in trends)
         {
-            if (!t.Active && t.StartYear > g.Snap.Year) dated.Add((t.StartYear, $"{t.Name} begins: {t.Kind} {PctSigned(PerDecade(t.MeanPermille))}/dec", true));
-            if (t.EndYear > g.Snap.Year) dated.Add((t.EndYear, $"{t.Name} runs out", !t.Active));
+            string what = $"{t.Name}: {t.Kind} {PctSigned(PerDecade(t.MeanPermille))}/dec";
+            if (t.Active) items.Add(new OutlookItem(today, t.EndYear, what, $"to {t.EndYear} · confirmed", Certainty.Confirmed));
+            else items.Add(new OutlookItem(t.StartYear, t.EndYear, what, $"c.{t.StartYear}–{t.EndYear} · likely · reported in the trade", Certainty.Likely));
         }
-        foreach (var l in (g.Snap.Links ?? Array.Empty<LinkSnapshot>()).Where(l => l.NextEraYear is int y && y > g.Snap.Year && y <= g.Snap.Year + 15)
-                     .Where(l => towns.Any(c => c.Id == l.CityA) && towns.Any(c => c.Id == l.CityB)).OrderBy(l => l.NextEraYear).Take(3))
-                dated.Add((l.NextEraYear!.Value, $"{g.City(l.CityA).Name}–{g.City(l.CityB).Name}: {ModeName(l.NextEraMode ?? l.Mode).ToLowerInvariant()} expected", true));
+        // Carrier changes on routes between towns that trade this good, one item per year and mode.
+        foreach (var grp in (g.Snap.Links ?? Array.Empty<LinkSnapshot>()).Where(l => l.NextEraYear is int y && y > g.Snap.Year && y <= g.Snap.Year + 15)
+                     .Where(l => towns.Any(c => c.Id == l.CityA) && towns.Any(c => c.Id == l.CityB))
+                     .GroupBy(l => (year: l.NextEraYear!.Value, mode: l.NextEraMode ?? l.Mode)).OrderBy(x => x.Key.year).Take(2))
+        {
+            var routes = grp.Select(l => $"{g.City(l.CityA).Name}–{g.City(l.CityB).Name}").ToList();
+            string title = $"{ModeName(grp.Key.mode)}: " + (routes.Count == 1 ? routes[0] : $"{routes.Count} routes");
+            items.Add(new OutlookItem(grp.Key.year, null, title, $"c.{grp.Key.year} · likely", Certainty.Likely));
+        }
+        int horizon = items.Select(i => (int)Math.Ceiling(i.Start)).Where(y => y <= g.Snap.Year + 15).DefaultIfEmpty(g.Snap.Year + 2).Max();
+        horizon = Math.Max(horizon, g.Snap.Year + 2);
+        double toYear = Math.Max(today + 8, horizon + 4.5);
+        double known = Math.Max(horizon + 1.5, today + 4);
+        var tl = new OutlookTimeline { FromYear = today - 0.4, ToYear = toYear, Today = today, KnownUntil = known,
+            BeyondNote = "population, wars, Acts and your rivals' building move prices too" };
+        foreach (var it in items.OrderBy(i => i.Start).Take(4))
+            tl.Items.Add(it with { Start = Math.Max(it.Start, today), End = it.End is double e ? Math.Min(e, known) : null });
+        col.AddChild(tl);
+        long supLvl = supLevel, demLvl = demLevel;
         var (sMean, sLo, sHi) = Project(trends.Where(t => t.Kind == "supply"), g.Snap.Year, 10);
         var (dMean, dLo, dHi) = Project(trends.Where(t => t.Kind == "demand"), g.Snap.Year, 10);
         string F(double x) => "×" + x.ToString("0.00", CultureInfo.InvariantCulture);
-        outlook.AddChild(Ui.Label($"Today, {g.Snap.Year}: supply {F(supLevel / 1000.0)}, demand {F(demLevel / 1000.0)} of their 1770 base.", 14, Vermilion, true));
-        foreach (var (year, text, likely) in dated.OrderBy(x => x.year).Take(8))
-            outlook.AddChild(Ui.Label($"{year}  ·  {text}  ·  {(likely ? "likely" : "confirmed")}", 15, UiTheme.Ink, true));
-        outlook.AddChild(Ui.Label($"By {g.Snap.Year + 10}, if the known trends run at their means: supply {F(sMean)} (likely {F(sLo)}–{F(sHi)}), demand {F(dMean)} (likely {F(dLo)}–{F(dHi)}); "
-            + (dMean / sMean > 1.05 ? "pressure on price upward." : dMean / sMean < 0.95 ? "pressure on price downward." : "little pressure on price either way."), 14, UiTheme.Ink, true));
-        int horizon = dated.Where(x => x.year <= g.Snap.Year + 15).Select(x => x.year).DefaultIfEmpty(g.Snap.Year + 1).Max();
-        outlook.AddChild(Ui.Label($"After {horizon}: beyond your intelligence. Population, wars, Acts and your rivals' building move prices too.", 14, UiTheme.InkSoft, true));
-        var ob = new PanelContainer();
-        ob.AddThemeStyleboxOverride("panel", UiTheme.Box(BookBand, UiTheme.Rule, 1, 0, 16, 12));
-        ob.AddChild(outlook);
-        col.AddChild(ob);
+        col.AddChild(Kit.Label($"Today supply stands at {F(supLvl / 1000.0)} and demand at {F(demLvl / 1000.0)} of their 1770 base. By {g.Snap.Year + 10}, if the known trends run at their means: "
+            + $"supply {F(sMean)} (likely {F(sLo)}–{F(sHi)}), demand {F(dMean)} (likely {F(dLo)}–{F(dHi)}); "
+            + (dMean / sMean > 1.05 ? "pressure on price upward." : dMean / sMean < 0.95 ? "pressure on price downward." : "little pressure on price either way."),
+            Kit.Italic, 17, Palette.InkSoft, true));
 
         // ── Supply chain: inputs → this good → what it goes into, with your capacity at each stage.
-        col.AddChild(Heading2("Supply chain", "your capacity at each stage"));
+        col.AddChild(new FieldHead("Supply chain", "your capacity at each stage"));
         var makers = d.BuildingTypes.Where(bt => d.Recipes[bt.Recipe].Outputs.Any(o => o.Good == gi)).ToList();
         var users = d.BuildingTypes.Where(bt => d.Recipes[bt.Recipe].Inputs.Any(o => o.Good == gi)).ToList();
         var upstream = makers.SelectMany(bt => d.Recipes[bt.Recipe].Inputs.Select(i => i.Good)).Distinct().Take(2).ToList();
         var downstream = users.SelectMany(bt => d.Recipes[bt.Recipe].Outputs.Select(o => o.Good)).Where(x => x != gi).Distinct().Take(2).ToList();
-        var chain = Ui.Row();
-        chain.AddThemeConstantOverride("separation", 14);
-        bool first = true;
-        foreach (var stage in upstream.Concat(new[] { gi }).Concat(downstream))
-        {
-            if (!first) { var arrow = Ui.Label("→", 26, UiTheme.Ink); arrow.SizeFlagsVertical = SizeFlags.ShrinkCenter; chain.AddChild(arrow); }
-            first = false;
-            chain.AddChild(ChainCard(stage, stage == gi));
-        }
-        col.AddChild(chain);
+        var strip = new ChainStrip(upstream.Concat(new[] { gi }).Concat(downstream).Select(s => ChainStageFor(s, s == gi)).ToList());
+        strip.StageClicked += id => { if (id != goodId) { _infoRow = id; ShowInfo(); } };
+        col.AddChild(strip);
 
         // ── Where it trades (every town, the one grid on the page).
-        col.AddChild(Heading2("Where it trades", "price now · × normal · stock held"));
+        col.AddChild(new FieldHead("Where it trades", "price now · × normal · stock held"));
         var grid = new GridContainer { Columns = 8 };
         grid.AddThemeConstantOverride("h_separation", 22);
         foreach (var c in g.Snap.Cities.Where(c => g.Market(c.Id, goodId).HasMarket).OrderBy(c => g.Market(c.Id, goodId).PriceFarthings))
@@ -309,41 +298,21 @@ public partial class Main
         return col;
     }
 
-    private static Control Heading2(string title, string gloss)
-    {
-        var row = Ui.Row(Ui.Label(title.ToUpperInvariant(), 14, UiTheme.Ink), Ui.Label(gloss.ToUpperInvariant(), 12, UiTheme.InkSoft));
-        row.AddThemeConstantOverride("separation", 12);
-        return row;
-    }
-
-    /// <summary>One stage of the supply-chain strip: token, name, price, your capacity (or how you get it).</summary>
-    private Control ChainCard(int good, bool focus)
+    /// <summary>One stage of the supply-chain strip: name, national price, your capacity (or how you get it).</summary>
+    private ChainStage ChainStageFor(int good, bool focus)
     {
         var g = _game!;
-        var d = g.Data;
-        var gd = d.Goods[good];
-        var row = Ui.Row();
-        row.AddThemeConstantOverride("separation", 12);
-        if (GoodIcon(gd.Id) is { } icon)
-            row.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(48, 48), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, SizeFlagsVertical = SizeFlags.ShrinkCenter });
-        var c = Ui.Column(0);
-        c.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        c.AddChild(Ui.Label(gd.Name, 17, UiTheme.Ink, true));
+        var gd = g.Data.Goods[good];
         var hist = NationalPrice(gd.Id);
-        c.AddChild(Ui.Label(Ui.UnitPrice(hist.Count > 0 ? hist[^1] : gd.BasePriceFarthings, gd), 14, UiTheme.Ink));
+        string price = Ui.UnitPrice(hist.Count > 0 ? hist[^1] : gd.BasePriceFarthings, gd);
         var works = g.Snap.Buildings.Where(b => b.Firm == g.Me && WorksRecipe(b).Outputs.Any(o => o.Good == good)).ToList();
-        if (works.Count == 0) c.AddChild(Ui.Label("You buy on the market; no own supply", 13, UiTheme.InkSoft, true));
-        else
+        string note = "You buy on the market; no own supply";
+        if (works.Count > 0)
         {
             long perWeek = works.Sum(b => WorksRecipe(b).Outputs.First(o => o.Good == good).Quantity * b.CapacityPerMonth) / 4;
-            c.AddChild(Ui.Label($"Your capacity {Ui.Qty(perWeek)} {gd.Unit}/wk · " + string.Join(", ", works.GroupBy(b => b.Type).Select(x => $"{x.Count()} {BuildingName(x.Key)}")), 13, UiTheme.InkSoft, true));
+            note = $"Your capacity {Ui.Qty(perWeek)} {gd.Unit}/wk · " + string.Join(", ", works.GroupBy(b => b.Type).Select(x => $"{x.Count()} {BuildingName(x.Key)}"));
         }
-        var card = InfoCard(row, strong: focus);
-        row.AddChild(c);
-        card.MouseDefaultCursorShape = CursorShape.PointingHand;
-        if (!focus) card.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) { _infoRow = gd.Id; ShowInfo(); } };
-        return card;
+        return new ChainStage(gd.Id, gd.Name, price, note, focus);
     }
 
     /// <summary>Product of (1 + mean)^overlap over the trends' remaining years in [year, year+span], with a ±1 sd band in logs.</summary>

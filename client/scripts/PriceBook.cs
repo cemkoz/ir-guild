@@ -76,7 +76,7 @@ public partial class Main
             l.CustomMinimumSize = new Vector2(80, 0);
             grid.AddChild(l);
         }
-        foreach (var gd in g.Data.Goods.Where(x => _bookFilter == "all" || x.Category == _bookFilter))
+        foreach (var gd in g.Data.Goods.Where(x => g.Known(x) && (_bookFilter == "all" || x.Category == _bookFilter)))
         {
             var quotes = towns.Select(t => g.Market(t.Id, gd.Id)).ToList();
             var live = quotes.Where(q => q.HasMarket).Select(q => (double)q.PriceFarthings).ToList();

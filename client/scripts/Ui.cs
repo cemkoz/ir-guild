@@ -17,6 +17,33 @@ public static class Ui
         return l;
     }
 
+    private static Font? _italic, _sans, _display;
+
+    /// <summary>Libre Caslon Display for folio titles (mock "BUILD ON RIVERSIDE-2").</summary>
+    public static void UseDisplayFont(Label l)
+    {
+        if ((_display ??= LoadFont("LibreCaslonDisplay-Regular.ttf")) is { } f) l.AddThemeFontOverride("font", f);
+    }
+
+    private static Font? LoadFont(string file) =>
+        ResourceLoader.Exists("res://assets/fonts/" + file) ? new FontVariation { BaseFont = GD.Load<FontFile>("res://assets/fonts/" + file) } : null;
+
+    /// <summary>Libre Caslon italic (mock sublines and descriptors).</summary>
+    public static Label Italic(string text, int size = 14, Color? color = null, bool wrap = false)
+    {
+        var l = Label(text, size, color ?? UiTheme.InkSoft, wrap);
+        if ((_italic ??= LoadFont("LibreCaslonText-Italic-Variable.ttf")) is { } f) l.AddThemeFontOverride("font", f);
+        return l;
+    }
+
+    /// <summary>Libre Franklin small capitals for column labels and verdicts (mock "COST", "PROFITABLE").</summary>
+    public static Label Caps(string text, int size = 10, Color? color = null)
+    {
+        var l = Label(text.ToUpperInvariant(), size, color ?? UiTheme.InkSoft);
+        if ((_sans ??= LoadFont("LibreFranklin-Variable.ttf")) is { } f) l.AddThemeFontOverride("font", f);
+        return l;
+    }
+
     /// <summary>Text sizes in panel code are written at the original 15pt base; this enlarges them by 20% (Cem: larger text).</summary>
     public static int Scale(int size) => (size * 6 + 2) / 5;
 

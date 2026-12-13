@@ -100,6 +100,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   Credit contracts (engine) read `Sigma`, `Rank`, `LandValue` (farthings) and `KinLenders` (count and wealth of living
   in-law families), and call `ForecloseLand` (removes newest parcels first, costs standing) when a mortgage is called in.
 
+- `FirmSnapshot.Family` (ADR-013): last month's net family drawings (portions, jointures, schooling, gifts out; land rent and
+  portions in). Not part of `LastMonthProfit`. Land and house purchases count under `Investment`.
 ## ADR-012 (technology vintages, 2026-12-13)
 - Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
 - `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,
@@ -145,6 +147,12 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   `StartMatch(..., aiHouses, aiDifficulty)`; `CreateSimulation(..., aiHouses, aiDifficulty)`. `AiFirmSpec.Towns`/`BuildsIn`.
 
 
+## Works profit history (2026-12-13, additive)
+- `BuildingSnapshot.ProfitToDate`: sum of every closed month's `ProfitLastMonth` since the works was built (farthings).
+- `BuildingSnapshot.RecentProfits`: the last up-to-12 monthly profits, oldest first (`ProfitLastMonth` is the final entry).
+  Kept in `WorldState` (hashed), so saves (command-log replay) restore it exactly.
+- `BuildingSnapshot.RecentAccounts`: the same months as `WorksMonth { Sales, Inputs, Wages, Running, InputUnitsUsed, InputUnitsBought,
+  Commission, Spread }` (Sales − Inputs − Wages − Running = that month's profit; units bought by its own auto-buy, the rest own supply).
 ## ADR-019 (chemicals, electricity, rubber, motor, 2026-12-13)
 - Data: `goods.fromYear` (closed before it: no trade, production, demand or price change; markets open at target that January) and
   `goods.tradable` (false: no path, no carriers, `create_route` refused). Abroad ports may omit consumer-good markets.
