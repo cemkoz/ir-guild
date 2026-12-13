@@ -208,12 +208,20 @@ public sealed class TownState
     public Fixed[] AmenityPull { get; private init; } = Array.Empty<Fixed>();
     /// <summary>Total each firm has given to each town, at firm × city count + city (grows as firms are added).</summary>
     public List<long> Given { get; private init; } = new();
+    /// <summary>Civic institutions in every town (ADR-028), in founding order.</summary>
+    public List<Institution> Institutions { get; private init; } = new();
+    public long NextInstitutionId { get; internal set; } = 1;
+    /// <summary>Per institutions.json background entry: founded yet.</summary>
+    public bool[] BackgroundFounded { get; private init; } = Array.Empty<bool>();
+    /// <summary>Last month's coverage, [city * Service.Count + service], and health factor on the works term.</summary>
+    public Fixed[] Coverage { get; private init; } = Array.Empty<Fixed>();
+    public Fixed[] HealthFactor { get; private init; } = Array.Empty<Fixed>();
 
     public static TownState Disabled() => new() { Enabled = false };
 
-    internal static TownState Create(int cities, long[] population) => new()
+    internal static TownState Create(int cities, long[] population, int background) => new()
     {
-        Enabled = true, Fund = new long[cities], Amenity = new long[cities], Peak = (long[])population.Clone(),
+        Enabled = true, BackgroundFounded = new bool[background], Coverage = new Fixed[cities * Service.Count], HealthFactor = Ones(cities), Fund = new long[cities], Amenity = new long[cities], Peak = (long[])population.Clone(),
         ProvisionsRef = new Fixed[cities], Target = (long[])population.Clone(), Census = (long[])population.Clone(), BasePeople = (long[])population.Clone(),
         WorksPeople = new long[cities], WagePull = Ones(cities), ProvisionsPull = Ones(cities), AmenityPull = Ones(cities),
     };
@@ -226,6 +234,8 @@ public sealed class TownState
         ProvisionsRef = (Fixed[])ProvisionsRef.Clone(), Target = (long[])Target.Clone(), Census = (long[])Census.Clone(), BasePeople = (long[])BasePeople.Clone(),
         WorksPeople = (long[])WorksPeople.Clone(), WagePull = (Fixed[])WagePull.Clone(), ProvisionsPull = (Fixed[])ProvisionsPull.Clone(),
         AmenityPull = (Fixed[])AmenityPull.Clone(), Given = new List<long>(Given),
+        Institutions = Institutions.Select(i => i.Clone()).ToList(), NextInstitutionId = NextInstitutionId,
+        BackgroundFounded = (bool[])BackgroundFounded.Clone(), Coverage = (Fixed[])Coverage.Clone(), HealthFactor = (Fixed[])HealthFactor.Clone(),
     };
 
     internal void Hash(Action<long> w)
@@ -236,6 +246,11 @@ public sealed class TownState
         foreach (var a in new[] { ProvisionsRef, WagePull, ProvisionsPull, AmenityPull }) foreach (var v in a) w(v.Raw);
         w(Given.Count);
         foreach (var v in Given) w(v);
+        w(NextInstitutionId);
+        w(Institutions.Count);
+        foreach (var i in Institutions) i.Hash(w);
+        foreach (var b in BackgroundFounded) w(b ? 1 : 0);
+        foreach (var a in new[] { Coverage, HealthFactor }) foreach (var v in a) w(v.Raw);
     }
 }
 
@@ -249,7 +264,8 @@ public static class TownSystem
     internal static void Init(GameData data, WorldState s)
     {
         if (data.Towns is null) return;
-        s.Towns = TownState.Create(s.CityCount, s.Population);
+        s.Towns = TownState.Create(s.CityCount, s.Population, data.Civic?.BgCity.Length ?? 0);
+        InstitutionSystem.FoundBackground(data, s);
     }
 
     public static bool Grows(GameData data, int city) => data.Towns?.OfCity[city] != null;
@@ -302,6 +318,8 @@ public static class TownSystem
         var ts = s.Towns;
         if (t is null || !ts.Enabled) return;
         int year = s.Year(data), month = s.Month;
+        var civic = data.Civic;
+        InstitutionSystem.Monthly(data, s);
 
         // Provisions: mean basket cost over the growing towns relative to this town's.
         long total = 0;
@@ -341,10 +359,20 @@ public static class TownSystem
             ts.Fund[c] -= spend;
             ts.Amenity[c] += spend - t.AmenityDecayMonthly.MulRound(ts.Amenity[c]);
             Fixed fill = Fixed.Min(Fixed.One, Fixed.Ratio(ts.Amenity[c], Math2.MaxLong(1, t.AmenityFarthingsPerHead * p)));
-            Fixed amen = Fixed.One + t.AmenityMax * fill;
+            Fixed amen, health = Fixed.One;
+            if (civic is null) amen = Fixed.One + t.AmenityMax * fill;
+            else
+            {
+                // ADR-028: the fund's civic stock counts as streets; health scales the works term, the other services add pull.
+                var cov = InstitutionSystem.Coverage(data, s, c, fill);
+                for (int k = 0; k < Service.Count; k++) ts.Coverage[c * Service.Count + k] = cov[k];
+                health = InstitutionSystem.HealthFactor(civic, cov[Service.Health]);
+                amen = InstitutionSystem.CivicPull(civic, cov);
+            }
+            ts.HealthFactor[c] = health;
 
             long basePeople = t.Base(c, year, month);
-            long worksPeople = (t.Mu * works[c]).Round();
+            long worksPeople = (t.Mu * health * works[c]).Round();
             long census = t.Census(c, year, month);
             long target = (wage * prov * amen).MulRound(basePeople + worksPeople);
             var (lo, hi) = t.Band(c, year, month);
