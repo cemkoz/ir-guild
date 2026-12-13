@@ -1,6 +1,6 @@
 # Task Packages
 
-**Status 2026-12-13:** Gemini's usage ran out. Claude Research has taken over the queue in this order: T3b (done in first pass: 37 Era III–IV and new-family methods in `data/history/technologies.yaml`, provenance in `notes`) → T7 (done in first pass: `data/history/acts.yaml`, 82 public Acts; private Act counts and costs series; 3 debates. TODO: annual turnpike, improvement and estate Act counts 1770–1914; Villiers division numbers) → T10 (done in first pass: `moment_regional_price_gaps`, `moment_profit_rates_by_sector`, `moment_firm_size_distribution`, `moment_business_failures`, all with low/high bands. TODO: Silberling/NBER bankruptcy series, blocked by network allowlist) → T8 (done in first pass: see docs/research/claude-takeover/T8-dossier.md) → T11 (done in first pass: peerage, MPs by interest, Old Corruption and franchise, unrest series; 2 debates) → T6 (done in first pass: output benchmarks 1770–1913, supply-shift evidence, demand drivers, international competition 1870–1913; 4 debates) → T4 (done in first pass: docs/research/claude-takeover/T4-supply-chains.md, 6 events, 2 Acts. TODO: input price series for rubber, petroleum, nitrates, copper). If Gemini resumes, start from the first task not marked done here.
+**Status 2026-12-13:** Gemini's usage ran out. Claude Research has taken over the queue in this order: T3b (done in first pass: 37 Era III–IV and new-family methods in `data/history/technologies.yaml`, provenance in `notes`) → T7 (done in first pass: `data/history/acts.yaml`, 82 public Acts; private Act counts and costs series; 3 debates. TODO: annual turnpike, improvement and estate Act counts 1770–1914; Villiers division numbers) → T10 (done in first pass: `moment_regional_price_gaps`, `moment_profit_rates_by_sector`, `moment_firm_size_distribution`, `moment_business_failures`, all with low/high bands. TODO: Silberling/NBER bankruptcy series, blocked by network allowlist) → T8 (done in first pass: see docs/research/claude-takeover/T8-dossier.md) → T11 (done in first pass: peerage, MPs by interest, Old Corruption and franchise, unrest series; 2 debates) → T6 (done in first pass: output benchmarks 1770–1913, supply-shift evidence, demand drivers, international competition 1870–1913; 4 debates) → T4 (done in first pass: docs/research/claude-takeover/T4-supply-chains.md, 6 events, 2 Acts. TODO: input price series for rubber, petroleum, nitrates, copper). **Gemini resumed 2026-12-13: start with Batch 2 at the end of this file (T12 first).**
 
 Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 
@@ -190,3 +190,51 @@ Write series under `data/history/series/` with ids prefixed `moment_`. Each obse
 4. **Old Corruption:** cost of sinecures and pensions over time; the number of pocket/nomination boroughs pre-1832; the electorate before and after 1832, 1867 and 1884 (Rubinstein 1983; Harling 1996; O'Gorman).
 5. **Unrest series:** incidents per year for food riots, Luddism, Swing (Hobsbawm & Rudé; Aidt & Franck 2015 data), Chartist petitions and signatures, to calibrate grievance.
 6. **Debates:** threat vs voluntary franchise extension (Acemoglu–Robinson vs Lizzeri–Persico); the open vs closed elite (Stone vs Thompson vs Rubinstein); the gentrification thesis (Wiener vs critics).
+
+---
+
+# Batch 2 (added 2026-12-13, after Gemini's limit reset)
+
+**Order:** T12 → T13 → T14 → T15 → T16. Same formats as before (`data/history/series/*.yaml` with `low`/`high`/`band_basis`, `acts.yaml`, `events.yaml`, `debates.yaml`). Branch per task: `gemini/T12` etc. Every value needs a page-level citation.
+
+## T12. Verify Claude's literature-recall data (priority 1)
+
+**Why:** while Gemini was out, Claude Research filled T3b–T11 and several calibration series from memory. Each such value says "(L)" or "literature recall" in `source`/`notes`. Playtest is calibrating the game to these numbers now, so errors propagate.
+
+**Deliverables (in this order):**
+1. `uk_nominal_wages_by_region_1770_1914`, `uk_cost_of_living_1770_1913` (Feinstein 1998 table values; Feinstein 1991 / Bowley after 1850), `uk_fixed_capital_by_sector_1770_1913`, `uk_colliery_capital_and_royalties_1790_1913`, `uk_establishment_size_1790_1851`, `uk_wage_effects_of_policy_1825_1912`.
+2. The T10 moments: `moment_profit_rates_by_sector`, `moment_firm_size_distribution`, `moment_business_failures` (add the Silberling/NBER bankruptcy series we could not reach), `moment_regional_price_gaps`.
+3. T3b methods in `data/history/technologies.yaml` whose notes say "claude-T3b" (Eras III–IV).
+For each value: replace with the sourced figure (keep the id/breakdown), set `type: observed` where it is, tighten the band if the source allows, and write in `notes` what changed. Do not delete breakdowns; flag any you think are wrong in HANDOFF.md.
+
+## T13. Credit panics: 1825, 1847, 1857, 1866 (priority 2)
+
+**Why:** the credit system (country banks, bills, Bank Rate) is in the game; panics are its stress tests.
+1. Per panic: bank failures (country banks, London houses, joint-stock) with dates; Bank Rate path by week; bill discounts and Bank of England reserve; suspension of the Bank Charter Act (1847, 1857, 1866); commercial failures per month (Gazette bankruptcies).
+2. Mechanism evidence: share of failures among firms with bill exposure vs not; recovery time of output and prices.
+3. Overend Gurney (1866): liabilities, contagion list. 1825: Pole, Thornton & Co. and the ~70 country banks that failed.
+4. Events + debates: Bagehot's lender of last resort vs moral hazard; Currency vs Banking School.
+Extends `uk_credit_crises_bank_failures_1791_1890.yaml` and `uk_bank_rate_and_usury_cap_1770_1914.yaml`.
+
+## T14. Canals, turnpikes and railways as investment projects (priority 3)
+
+**Why:** players can promote these as joint projects that need a private Act and subscribed capital.
+1. Annual counts of canal, turnpike and railway Acts 1770–1914 (also fills the T7 TODO).
+2. Per mania (canal 1791–94, railway 1836–37 and 1844–47): authorised capital, paid-up capital, mileage authorised vs built, the share of projects abandoned, Act cost (parliamentary fees and legal costs per mile).
+3. Returns: canal share dividends and prices (e.g. Ward 1974); railway dividends 1840–1914; construction cost per mile over time.
+4. Who subscribed: landed vs commercial vs local share of subscribers (Ward; Reed; Broadbridge).
+
+## T15. Motor cars and late-era inputs, 1896–1914 (priority 3)
+
+**Why:** the game's late frontier. It currently makes about 2,600 cars a year against roughly 5,700 historically (this figure needs checking).
+1. UK motor vehicle output per year 1896–1914 (cars, commercial), firms in operation, employment, imports (largely French/US), and prices of a typical car.
+2. Inputs: price series 1870–1914 for raw rubber (Pará, plantation), crude petroleum/kerosene in London, Chilean nitrate, copper; plus UK import volumes.
+3. Diffusion: cars registered 1904–1914 (Motor Car Act 1903 registrations).
+See `docs/research/claude-takeover/T4-supply-chains.md` for context.
+
+## T16. Savings outlets: Consols, land and rents (priority 4)
+
+**Why:** gives a non-industrial alternative return for family wealth. Lower priority (the Creative Director is not designing this yet), but the data is cheap.
+1. Consols yield, annual 1770–1914 (Homer & Sylla; Mitchell).
+2. Agricultural land price (years' purchase) and rent per acre, 1770–1914 (Clark 2002; Thompson; Offer).
+3. Urban ground rents and house rents, if available.
