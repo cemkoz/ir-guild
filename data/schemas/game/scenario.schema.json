@@ -129,6 +129,25 @@
               "pattern": "^[a-z][a-z0-9_]*$"
             },
             "description": "Towns where the house may build; default anywhere."
+          },
+          "leverage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.9,
+            "description": "Most debt the house carries as a share of its assets (ADR-014). Default 0.25."
+          },
+          "funding": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "bill",
+                "mortgage",
+                "land",
+                "kin",
+                "partner"
+              ]
+            },
+            "description": "Contracts it raises money through, in order of preference. Default bill, mortgage, kin."
           }
         },
         "required": [
@@ -237,6 +256,19 @@
             "type": "number",
             "minimum": 0,
             "maximum": 1
+          },
+          "leverageScale": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "panicCaution": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "matchMaturity": {
+            "type": "boolean"
           }
         }
       }
