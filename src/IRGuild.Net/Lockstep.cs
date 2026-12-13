@@ -40,6 +40,20 @@ public abstract class LockstepPeer : IDisposable
     public event Action<string>? Notice;
     public event Action? LobbyChanged;
     public event Action? MatchStarted;
+    /// <summary>A player's free-text debate speech (name, text), shown to everyone as it is made.</summary>
+    public event Action<string, string>? SpeechHeard;
+
+    /// <summary>The host can turn free-text speeches into labels (online room with a classifier). Otherwise use the menus.</summary>
+    public bool CanClassifySpeech { get; protected set; }
+
+    /// <summary>Make a free-text speech in the open debate's speech phase. The host labels it (or falls back to no labels)
+    /// and submits the <see cref="DebateSpeechCommand"/> for this player's firm. Longer text is cut to <see cref="MaxSpeechChars"/>.</summary>
+    public abstract void Speak(string text);
+    public const int MaxSpeechChars = 2000;
+
+    /// <summary>The speech hash the sim records: lowercase hex SHA-256 of the UTF-8 text.</summary>
+    public static string SpeechHash(string text) =>
+        Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text))).ToLowerInvariant();
 
     protected LockstepPeer(GameData data, string name) { Data = data; MyName = name; }
 
@@ -53,6 +67,7 @@ public abstract class LockstepPeer : IDisposable
     protected void RaiseNotice(string s) => Notice?.Invoke(s);
     protected void RaiseLobby() => LobbyChanged?.Invoke();
     protected void RaiseStarted() => MatchStarted?.Invoke();
+    protected void RaiseSpeech(string name, string text) => SpeechHeard?.Invoke(name, text);
 
     /// <summary>Every seat is an external firm named after its player; no seat is the single-player "player" firm.</summary>
     public static Simulation CreateSimulation(GameData data, ulong seed, string start, IReadOnlyList<LobbySeat> seats, bool debates = false)
@@ -113,7 +128,7 @@ public sealed class LockstepHost : LockstepPeer
     {
         Seats = new[] { new LobbySeat(0, name, FirmIdFor(data, name, Array.Empty<string>())) };
         MySeat = 0;
-        if (!string.IsNullOrWhiteSpace(relayUrl)) _relay = new RelayHostLink(relayUrl, c => _incoming.Enqueue(c));
+        if (!string.IsNullOrWhiteSpace(relayUrl)) { _relay = new RelayHostLink(relayUrl, c => _incoming.Enqueue(c)); CanClassifySpeech = _relay.CanClassify; }
         if (port is null) return;
         try
         {
@@ -202,6 +217,7 @@ public sealed class LockstepHost : LockstepPeer
         }
         foreach (var cmd in _local) Route(cmd);
         _local.Clear();
+        DrainSpeeches();
         RunDebate();
         // Drop the departed.
         for (int i = _guests.Count - 1; i >= 0; i--)
@@ -253,7 +269,7 @@ public sealed class LockstepHost : LockstepPeer
                 {
                     // Hot-join: take back your own seat (same name), or an idle one, and replay the match so far.
                     seat = FreeSeatFor(m.Name)!;
-                    conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat });
+                    conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat, Classify = CanClassifySpeech });
                     conn.Send(new NetMessage { T = "resume", Seed = Seed, Start = StartOption, Seats = Seats.ToArray(), Ops = _journal.ToArray(), Speed = Speed, Debates = InteractiveDebates });
                     conn.Flush();
                     RaiseNotice($"{m.Name} joined the running game as {seat.Name}'s house.");
@@ -264,7 +280,7 @@ public sealed class LockstepHost : LockstepPeer
                 seat = new LobbySeat(next, string.IsNullOrWhiteSpace(m.Name) ? $"Player {next + 1}" : m.Name!.Trim(),
                     FirmIdFor(Data, m.Name ?? "", Seats.Select(s => s.FirmId)));
                 Seats = Seats.Append(seat).OrderBy(s => s.Seat).ToArray();
-                conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat });
+                conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat, Classify = CanClassifySpeech });
                 BroadcastLobby();
                 RaiseNotice($"{seat.Name} joined from {conn.Remote}.");
                 break;
@@ -281,6 +297,10 @@ public sealed class LockstepHost : LockstepPeer
                     Broadcast(new NetMessage { T = "desync", Tick = m.Tick, Text = Desync });
                     RaiseNotice(Desync);
                 }
+                break;
+            case "speech":
+                if (seat.Seat < 0 || string.IsNullOrWhiteSpace(m.Text)) break;
+                HearSpeech(seat.FirmId, seat.Name, m.Text);
                 break;
             case "chat":
                 if (seat.Seat < 0 || string.IsNullOrWhiteSpace(m.Text)) break;
@@ -300,6 +320,85 @@ public sealed class LockstepHost : LockstepPeer
 
     /// <summary>Seats with a player connected right now (the host's always).</summary>
     public int ConnectedSeats => 1 + _guests.Count(g => g.seat.Seat > 0 && !g.conn.Closed);
+
+    // ── Free-text speeches (ADR-010/011 amendment) ──
+    /// <summary>How long a speech waits for the relay's classifier before it goes in with no labels.</summary>
+    public int ClassifyTimeoutMs { get; set; } = 25000;
+    private readonly Dictionary<int, PendingSpeech> _speeches = new();
+    private sealed record PendingSpeech(string Firm, string Act, string Text, System.Diagnostics.Stopwatch Clock);
+
+    public override void Speak(string text) { if (MyFirm != null) HearSpeech(MyFirm, MyName, text); }
+
+    private void HearSpeech(string firm, string name, string text)
+    {
+        text = text.Trim();
+        if (text.Length > MaxSpeechChars) text = text[..MaxSpeechChars];
+        var snap = Sim?.Snapshot();
+        var d = snap?.Politics?.Debate;
+        if (snap is null || d is null || !d.Phase.Equals("speech", StringComparison.OrdinalIgnoreCase) || text.Length == 0) return;
+        if (_speeches.Values.Any(p => p.Firm == firm)) return; // one speech in flight per seat
+        Broadcast(new NetMessage { T = "said", Name = name, Text = text });
+        RaiseSpeech(name, text);
+        if (!CanClassifySpeech) { Route(new DebateSpeechCommand(Sim!.Tick, firm, d.Act, SpeechHash(text), SpeechLabels.Empty)); return; }
+        var p = Data.Politics;
+        var req = new System.Text.Json.Nodes.JsonObject
+        {
+            ["text"] = text,
+            ["year"] = snap.Year,
+            ["act"] = new System.Text.Json.Nodes.JsonObject { ["id"] = d.Act, ["name"] = p.Acts.FirstOrDefault(a => a.Id == d.Act)?.Name ?? d.Act },
+            ["addressees"] = Named(p.Factions.Select(f => (f.Id, f.Name))),
+            ["frames"] = Named(p.Frames.Where(f => f.FromYear <= snap.Year).Select(f => (f.Id, f.Name))),
+            ["acts"] = Named(p.Acts.Select(a => (a.Id, a.Name))),
+            ["cities"] = new System.Text.Json.Nodes.JsonArray(Data.Cities.Select(c => (System.Text.Json.Nodes.JsonNode)c.Id).ToArray()),
+            ["goods"] = new System.Text.Json.Nodes.JsonArray(Data.Goods.Select(g => (System.Text.Json.Nodes.JsonNode)g.Id).ToArray()),
+        };
+        int rid = _relay!.Classify(req);
+        _speeches[rid] = new PendingSpeech(firm, d.Act, text, System.Diagnostics.Stopwatch.StartNew());
+    }
+
+    private static System.Text.Json.Nodes.JsonArray Named(IEnumerable<(string Id, string Name)> xs) =>
+        new(xs.Select(x => (System.Text.Json.Nodes.JsonNode)new System.Text.Json.Nodes.JsonObject { ["id"] = x.Id, ["name"] = x.Name }).ToArray());
+
+    private void DrainSpeeches()
+    {
+        if (_relay is null) return;
+        while (_relay.Classified.TryDequeue(out var r))
+        {
+            if (!_speeches.Remove(r.Rid, out var sp)) continue;
+            if (r.Error != null) RaiseNotice($"Speech labels unavailable ({r.Error}); the speech stands without them.");
+            SubmitSpeech(sp, ParseLabels(r.Labels));
+        }
+        foreach (var (rid, sp) in _speeches.Where(kv => kv.Value.Clock.ElapsedMilliseconds >= ClassifyTimeoutMs).ToList())
+        {
+            _speeches.Remove(rid);
+            RaiseNotice("The speech classifier did not answer in time; the speech stands without labels.");
+            SubmitSpeech(sp, SpeechLabels.Empty);
+        }
+    }
+
+    private void SubmitSpeech(PendingSpeech sp, SpeechLabels labels)
+    {
+        if (Sim is null) return;
+        Route(new DebateSpeechCommand(Sim.Tick, sp.Firm, sp.Act, SpeechHash(sp.Text), labels));
+    }
+
+    /// <summary>The relay's JSON labels → <see cref="SpeechLabels"/>. The sim ignores unknown ids; this only fixes the shape.</summary>
+    internal static SpeechLabels ParseLabels(System.Text.Json.Nodes.JsonNode? n)
+    {
+        if (n is null) return SpeechLabels.Empty;
+        static string[] Strs(System.Text.Json.Nodes.JsonNode? a) =>
+            a is System.Text.Json.Nodes.JsonArray arr ? arr.Select(x => x?.GetValueKind() == System.Text.Json.JsonValueKind.String ? (string?)x : null).OfType<string>().ToArray() : Array.Empty<string>();
+        var claims = new List<Claim>();
+        if (n["claims"] is System.Text.Json.Nodes.JsonArray cs)
+            foreach (var c in cs)
+            {
+                if (c is not System.Text.Json.Nodes.JsonObject o || claims.Count >= 3) continue;
+                string? S(string k) => o[k]?.GetValueKind() == System.Text.Json.JsonValueKind.String ? (string?)o[k] : null;
+                long v = o["value"]?.GetValueKind() == System.Text.Json.JsonValueKind.Number && o["value"]!.AsValue().TryGetValue<long>(out var l) ? l : 0;
+                if (S("kind") is { } kind) claims.Add(new Claim(kind, S("city"), S("good"), S("act"), v));
+            }
+        return new SpeechLabels(Strs(n["addressees"]), Strs(n["frames"]), claims.ToArray(), Strs(n["flags"]));
+    }
 
     // ── Great Debates (ADR-011) ──
     /// <summary>Seconds each debate phase waits for players before the host moves it on.</summary>
@@ -425,6 +524,13 @@ public sealed class LockstepGuest : LockstepPeer
 
     public void Chat(string text) => _conn.Send(new NetMessage { T = "chat", Text = text });
 
+    public override void Speak(string text)
+    {
+        text = text.Trim();
+        if (text.Length > MaxSpeechChars) text = text[..MaxSpeechChars];
+        if (text.Length > 0) _conn.Send(new NetMessage { T = "speech", Text = text });
+    }
+
     public override int Poll(int maxSteps = 500)
     {
         int steps = 0;
@@ -433,7 +539,8 @@ public sealed class LockstepGuest : LockstepPeer
             _conn.Inbox.TryDequeue(out _);
             switch (m.T)
             {
-                case "welcome": MySeat = m.Seat; break;
+                case "welcome": MySeat = m.Seat; CanClassifySpeech = m.Classify; break;
+                case "said": RaiseSpeech(m.Name ?? "", m.Text ?? ""); break;
                 case "reject": RejectReason = m.Text; Disconnected = true; RaiseNotice("Refused: " + m.Text); break;
                 case "lobby": Seats = m.Seats ?? Array.Empty<LobbySeat>(); RaiseLobby(); break;
                 case "resume":
