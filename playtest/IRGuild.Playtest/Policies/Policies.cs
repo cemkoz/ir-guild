@@ -20,7 +20,8 @@ public sealed record Persona(
     PlanKind[] Kinds,       // which plan families this persona considers
     double Leverage = 0.5)  // share of the firm's credit line it will draw on for new commitments
 {
-    public IReadOnlySet<PlanKind> KindSet { get; } = new HashSet<PlanKind>(Kinds);
+    /// <summary>Plan kinds this persona considers; retrofits (ADR-012) go with upgrades.</summary>
+    public IReadOnlySet<PlanKind> KindSet { get; } = new HashSet<PlanKind>(Kinds.Contains(PlanKind.Upgrade) ? Kinds.Append(PlanKind.Retrofit) : Kinds);
 
     public double Score(Plan p, long netWorth) =>
         p.AnnualReturn - RiskAversion * p.Outlay / Math.Max(1.0, netWorth);
