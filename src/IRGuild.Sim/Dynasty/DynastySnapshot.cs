@@ -13,7 +13,11 @@ public sealed record FamilySnapshot(string Id, string Surname, string? Firm, str
     long StatusMilli, long SigmaPermille, long WealthRankPermille, string Rank, bool Magistrate, int Title, int Seats,
     long LandFarthings, long LandMaturePermille, string House, long LandRentLastYear, long PatronageLastYear, long? HeadId,
     long[] KnowHowPermille, int FrontierIndustries, long CreditMultiplierPermille, long VisibleTradePermille, bool Extinct,
-    IReadOnlyList<PersonSnapshot> Members, IReadOnlyList<PersonSnapshot> SonsInLaw, IReadOnlyList<SuitorListSnapshot> Suitors);
+    IReadOnlyList<PersonSnapshot> Members, IReadOnlyList<PersonSnapshot> SonsInLaw, IReadOnlyList<SuitorListSnapshot> Suitors,
+    IReadOnlyList<StatusDriverSnapshot>? StatusDrivers = null, long StatusTrendMilli = 0, long DrawingsPerYear = 0);
+
+/// <summary>One source of the family's yearly status change, in thousandths of a status point a year (decay is negative).</summary>
+public sealed record StatusDriverSnapshot(string Source, long MilliPerYear);
 
 public sealed record PersonSnapshot(long Id, string Name, bool Male, int Age, string Role, long? SpouseId, string? SpouseName,
     string? SpouseFamily, long[] KnowHowPermille, string Education, string? ApprenticeIndustry, bool Schooled, long? Manages,
@@ -68,6 +72,14 @@ public static class DynastySnapshots
             long mature = 0, land = fam.LandValue;
             foreach (var parcel in fam.Land)
                 mature += Fixed.Ratio(Math2.MinInt(year - parcel.YearBought, dd.File.Status.LandMaturityYears), Math2.MaxInt(1, dd.File.Status.LandMaturityYears)).MulRound(parcel.Farthings);
+            var fl = DynastySystem.FlowsOf(data, s, fam, year);
+            var drivers = new List<StatusDriverSnapshot>();
+            void Add(string what, Fixed v) { long m = v.MulRound(1000); if (m != 0) drivers.Add(new StatusDriverSnapshot(what, m)); }
+            Add("land", fl.Land); Add("house", fl.House); Add("schooling", fl.Schooling); Add("office", fl.Office); Add("titles", fl.Titles);
+            Add("fortune", fl.Wealth);
+            Add("decay", -(fl.BaseDecayRate * fam.Status));
+            Add("trade", -(fl.TradeDecayRate * fam.Status));
+            long trend = drivers.Sum(d => d.MilliPerYear);
             string house = fam.HouseStarted < 0 ? "none" : year - fam.HouseStarted >= dd.File.Status.CountryHouseBuildYears ? "built" : "building";
             list.Add(new FamilySnapshot(fam.Id, surname, firm ? s.Firms[fam.Firm].Id : null, fam.Class.ToString(), fam.Denomination.ToString(),
                 fam.Status.MulRound(1000), Pm(fam.Sigma), Pm(fam.WealthRank),
@@ -76,7 +88,8 @@ public static class DynastySnapshots
                 fam.Head >= 0 ? fam.Head : null, fam.KnowHow.Select(Pm).ToArray(),
                 firm ? Productivity.FrontierIndustries(data, s, fam.Firm) : 0,
                 firm ? Pm(StatusQuery.CreditMultiplier(data, s, fam.Firm)) : 1000,
-                Pm(DynastySystem.VisibleTrade(data, s, fam)), fam.Extinct, members, sils, suitors));
+                Pm(DynastySystem.VisibleTrade(data, s, fam)), fam.Extinct, members, sils, suitors, drivers, trend,
+                DynastySystem.DrawingsPerYear(data, s, fam)));
         }
         return list;
     }

@@ -45,8 +45,11 @@ public static class FamilyCouncil
 
         var figs = new List<Folio.Figure>
         {
-            new("Status", (fam.StatusMilli / 1000.0).ToString("0.0", CultureInfo.InvariantCulture), null,
-                "The family's status stock. It decays a little each year, faster while the family is visibly in trade, and is fed by land held a generation, a country house, schooling, offices and titles."),
+            new("Status", (fam.StatusMilli / 1000.0).ToString("0.0", CultureInfo.InvariantCulture) + " " + Trend(fam.StatusTrendMilli),
+                fam.StatusTrendMilli < 0 ? UiTheme.Bad : fam.StatusTrendMilli > 0 ? UiTheme.Good : null, StatusTip(fam)),
+            new("Household", Ui.Money(fam.DrawingsPerYear) + " a year", null,
+                "What the family spends on living: a base, plus a share of its fortune, more the higher its standing. " +
+                "Drawn monthly from the firm's cash above a working reserve; it shows on the Family line of the accounts."),
             new("Credit", $"×{fam.CreditMultiplierPermille / 1000.0:0.00}", fam.CreditMultiplierPermille >= 1000 ? UiTheme.Good : UiTheme.Bad,
                 "Bankers lend on character: the overdraft a bank will grant you is multiplied by this, from ×0.80 at the bottom of society to ×1.20 at the top."),
             new("In trade", $"{fam.VisibleTradePermille / 10}%", fam.VisibleTradePermille > 500 ? UiTheme.Bad : null,
@@ -339,5 +342,25 @@ public static class FamilyCouncil
         c.TooltipText = tip;
         c.MouseFilter = Control.MouseFilterEnum.Pass;
         return c;
+    }
+
+    private static string Trend(long milli) => milli == 0 ? "" : (milli > 0 ? "▲" : "▼") + (Math.Abs(milli) / 1000.0).ToString("0.00", CultureInfo.InvariantCulture) + "/yr";
+
+    private static readonly Dictionary<string, string> DriverNames = new()
+    {
+        ["land"] = "Land (full weight after a generation)", ["house"] = "Country house", ["schooling"] = "A schooled head",
+        ["office"] = "Bench and seats", ["titles"] = "Honours", ["fortune"] = "Fortune in town (capped)",
+        ["decay"] = "Fading memory (each year)", ["trade"] = "The smell of the shop",
+    };
+
+    private static string StatusTip(FamilySnapshot fam)
+    {
+        var lines = new List<string> { "The family's status stock. This year it changes by:" };
+        foreach (var d in fam.StatusDrivers ?? Array.Empty<StatusDriverSnapshot>())
+            lines.Add($"  {(d.MilliPerYear >= 0 ? "+" : "−")}{Math.Abs(d.MilliPerYear) / 1000.0:0.00}  {DriverNames.GetValueOrDefault(d.Source, d.Source)}");
+        lines.Add($"  = {(fam.StatusTrendMilli >= 0 ? "+" : "−")}{Math.Abs(fam.StatusTrendMilli) / 1000.0:0.00} a year");
+        if (fam.StatusTrendMilli < 0)
+            lines.Add("Standing fades unless it is fed: buy land and hold it, build a house, school the heir, take office, give to good works.");
+        return string.Join("\n", lines);
     }
 }

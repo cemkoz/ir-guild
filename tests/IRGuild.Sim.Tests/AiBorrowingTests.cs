@@ -27,7 +27,9 @@ public class AiBorrowingTests
     [Fact]
     public void A_house_short_of_cash_raises_it_through_its_preferred_contracts_within_its_leverage()
     {
-        var (sim, f, spec) = Grown("ai_corvell", "normal");
+        // Path-dependent: at some dates every works is already mortgaged, there are no in-laws and the bank's bill line
+        // is full, so nothing can be raised. Year 11 of seed 42 (with household drawings) has an unmortgaged source.
+        var (sim, f, spec) = Grown("ai_corvell", "normal", years: 11);
         var s = sim.State;
         Assert.False(f.Bankrupt);
         f.Cash = 0;
