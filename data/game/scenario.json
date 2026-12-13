@@ -32,6 +32,8 @@
       "name": "Halden & Sons",
       "cash": 4800000,
       "homeCity": "manchester",
+      "leverage": 0.25,
+      "funding": ["bill", "mortgage", "kin"],
       "description": "Manchester cotton masters: spinning and weaving.",
       "focus": [
         "spinning_mill",
@@ -48,6 +50,8 @@
       "name": "Corvell Iron Co.",
       "cash": 2880000,
       "homeCity": "birmingham",
+      "leverage": 0.3,
+      "funding": ["mortgage", "kin", "bill"],
       "description": "Birmingham ironmasters: coal, ore, furnaces, forges, hardware and engines.",
       "focus": [
         "coal_pit",
@@ -68,6 +72,8 @@
       "name": "Marrick Cutlers",
       "cash": 2400000,
       "homeCity": "sheffield",
+      "leverage": 0.2,
+      "funding": ["kin", "mortgage", "bill"],
       "description": "Sheffield cutlers and steelmakers, with their own coal and iron.",
       "focus": [
         "cutlery_workshop",
@@ -87,6 +93,8 @@
       "name": "Tavener & Lowe",
       "cash": 2880000,
       "homeCity": "liverpool",
+      "leverage": 0.4,
+      "funding": ["bill", "partner"],
       "description": "Liverpool merchants: buy cheap in one town, sell dear in another.",
       "trader": true,
       "maxRoutes": 5,
@@ -97,6 +105,8 @@
       "name": "Ashworth Estates",
       "cash": 1440000,
       "homeCity": "newcastle",
+      "leverage": 0.3,
+      "funding": ["land", "mortgage"],
       "description": "Tyneside landed gentry: home farms and coal under their own acres. Patient money, a low hurdle.",
       "focus": [
         "farm",
@@ -113,6 +123,8 @@
       "name": "Pemberton, Lacey & Co.",
       "cash": 4800000,
       "homeCity": "london",
+      "leverage": 0.5,
+      "funding": ["bill", "partner"],
       "description": "London overseas merchants: colonial and foreign ventures, every cargo insured.",
       "trader": true,
       "maxRoutes": 5,
@@ -124,6 +136,8 @@
       "name": "Garside Brothers",
       "cash": 1440000,
       "homeCity": "manchester",
+      "leverage": 0.3,
+      "funding": ["bill", "mortgage"],
       "description": "Fustian weavers who sell their own pieces in the country towns.",
       "focus": [
         "weaving_shed"
@@ -139,6 +153,8 @@
       "name": "Ellerby & Pollard",
       "cash": 2880000,
       "homeCity": "london",
+      "leverage": 0.25,
+      "funding": ["bill", "mortgage", "kin"],
       "description": "London projectors: they put money into whatever pays best this year."
     }
   ],
@@ -161,7 +177,10 @@
       "lotStockDivisor": 100,
       "routeShare": 0.4,
       "startCashShare": 0.5,
-      "creditUse": 0.0
+      "creditUse": 0.0,
+      "leverageScale": 0.6,
+      "panicCaution": 0,
+      "matchMaturity": false
     },
     {
       "id": "normal",
@@ -174,7 +193,10 @@
       "lotStockDivisor": 60,
       "routeShare": 0.6,
       "startCashShare": 0.8,
-      "creditUse": 0.0
+      "creditUse": 0.0,
+      "leverageScale": 1.0,
+      "panicCaution": 0.5,
+      "matchMaturity": true
     },
     {
       "id": "hard",
@@ -187,7 +209,10 @@
       "lotStockDivisor": 25,
       "routeShare": 1.0,
       "startCashShare": 1.0,
-      "creditUse": 0.25
+      "creditUse": 0.25,
+      "leverageScale": 1.0,
+      "panicCaution": 1.0,
+      "matchMaturity": true
     }
   ],
   "defaultAiDifficulty": "normal"
