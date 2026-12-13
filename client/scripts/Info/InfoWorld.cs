@@ -188,6 +188,7 @@ public partial class Main
                 ("Voyage", Ui.Days(l.LagDays), null),
                 ("Freight / ton", $"{Ui.Money(l.BulkFarthingsPerTonne)} bulk", null),
                 ("Cargoes lost", Permille(l.LossPermille), l.LossPermille >= 50 ? UiTheme.Bad : null)));
+            col.AddChild(Ui.Label(NewsText(g, l), 14, l.NewsLagDays > 0 ? UiTheme.InkSoft : UiTheme.Ink, true));   // ADR-023
             if (!l.PrivateTrade) col.AddChild(Ui.Label("Closed to private trade" + (l.Notes != null ? ": " + l.Notes : "."), 15, UiTheme.Bad, true));
             else if (l.Notes != null) col.AddChild(Ui.Label(l.Notes, 14, UiTheme.InkSoft, true));
             if (l.NextEraYear is int y) col.AddChild(Ui.Label($"Expected to change around {y}" + (l.NextEraMode != null ? $" ({ModeName(l.NextEraMode).ToLowerInvariant()})." : "."), 14, UiTheme.InkSoft, true));
