@@ -1807,3 +1807,97 @@
   confidence: high
   provenance: Claude Research T7 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
     and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: marriage_act_1753
+  name: Clandestine Marriages Act 1753 (Hardwicke's Act)
+  citation: 26 Geo. II c. 33
+  category: social
+  passed:
+    year: 1753
+  sponsors:
+  - Lord Hardwicke
+  game_levers:
+  - 'marriage: parental veto'
+  effects:
+  - text: Marriage valid only after banns or licence in the parish church; parental consent required under 21. Underpins
+      strategic marriage control by propertied fathers (Gretna Green elopements the escape route).
+  sources:
+  - Outhwaite, Clandestine Marriage in England 1500-1850 (1995)
+  type: observed
+  confidence: high
+  provenance: Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: matrimonial_causes_act_1857
+  name: Matrimonial Causes Act 1857
+  citation: 20 & 21 Vict. c. 85
+  category: social
+  passed:
+    year: 1857
+  game_levers:
+  - marriage dissolution cost
+  effects:
+  - text: Civil divorce court replaced divorce by private Act; unequal grounds for wives until 1923.
+  sources:
+  - Stone, Road to Divorce (1990)
+  type: observed
+  confidence: high
+  provenance: Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: married_womens_property_act_1870
+  name: Married Women's Property Act 1870
+  citation: 33 & 34 Vict. c. 93
+  category: social
+  passed:
+    year: 1870
+  amended_or_repealed_by:
+  - married_womens_property_act_1882
+  game_levers:
+  - wife's separate property
+  effects:
+  - text: Wives kept their own earnings and some investments.
+  sources:
+  - Holcombe, Wives and Property (1983)
+  type: observed
+  confidence: high
+  provenance: Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: married_womens_property_act_1882
+  name: Married Women's Property Act 1882
+  citation: 45 & 46 Vict. c. 75
+  category: social
+  passed:
+    year: 1882
+  game_levers:
+  - wife's separate property
+  effects:
+  - text: Married women held all property as separate estate; shifted household portfolios toward wives' holdings
+      of personal property.
+  - text: Wives' wealth holdings rose after 1882
+    source: Combs, "Wives and household wealth", EcHR 2006
+  sources:
+  - Holcombe (1983)
+  - Combs (2006)
+  type: observed
+  confidence: high
+  provenance: Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.
+- id: deceased_wifes_sister_marriage_act_1907
+  name: Deceased Wife's Sister's Marriage Act 1907
+  citation: 7 Edw. VII c. 47
+  category: social
+  failed_attempts:
+  - year: 1842
+    stage: commons_vote
+    note: bills introduced almost annually from 1842; repeatedly blocked by the Lords and bishops
+  passed:
+    year: 1907
+  game_levers:
+  - 'marriage: eligible matches'
+  effects:
+  - text: Legalised marriage to a deceased wife's sister (void since 1835 Act); Matthew Boulton had married his
+      late wife's sister in 1760, before it was void.
+  sources:
+  - Anderson, "The marriage with a deceased wife's sister bill controversy", Journal of British Studies 1982
+  type: observed
+  confidence: medium
+  provenance: Claude Research T8 takeover (2026-12-13), after Gemini usage ran out. Literature recall; citations
+    and dates should be spot-checked against legislation.gov.uk / Hansard before use as hard calibration targets.

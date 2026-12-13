@@ -467,3 +467,69 @@
     - Julian Hoppit, Failed Legislation 1660-1800 (1997); "Patterns of parliamentary legislation", HJ 1996
     sources:
     - 7,025 failed attempts against 14,216 Acts 1660-1800
+- id: open_elite
+  question: Was the English landed elite open to new (business) wealth, 1770-1914?
+  positions:
+  - view: 'Largely closed: few merchants or manufacturers bought into the county elite; entry was slow and mostly
+      by marriage of daughters.'
+    proponents:
+    - Lawrence & Jeanne Stone, An Open Elite? England 1540-1880 (1984)
+    sources:
+    - Stone & Stone (1984), county samples of country houses
+  - view: 'Open enough: new wealth bought land and married in, especially after 1870; the elite absorbed and neutralised
+      challengers.'
+    proponents:
+    - Harold Perkin, The Origins of Modern English Society (1969)
+    - F.M.L. Thompson, Gentrification and the Enterprise Culture (2001)
+    sources:
+    - Thompson (2001)
+    - W.D. Rubinstein, Men of Property (1981) on where wealth was held
+- id: companionate_marriage
+  question: Did affective, companionate marriage displace strategic marriage among propertied families?
+  positions:
+  - view: 'Yes: an 18th-century rise of affective individualism made choice and companionship central.'
+    proponents:
+    - Lawrence Stone, The Family, Sex and Marriage in England 1500-1800 (1977)
+    sources:
+    - Stone (1977)
+  - view: 'No sharp change: English marriage was long consensual and companionate, while property strategy persisted
+      alongside affection.'
+    proponents:
+    - Alan Macfarlane, Marriage and Love in England (1986)
+    - Ralph Houlbrooke, The English Family 1450-1700 (1984)
+    sources:
+    - Macfarlane (1986)
+- id: separate_spheres
+  question: Were middle-class women confined to a domestic sphere and excluded from business?
+  positions:
+  - view: Separate spheres ideology withdrew middle-class women from enterprise after c.1780, though their capital
+      and kin networks remained vital.
+    proponents:
+    - Leonore Davidoff & Catherine Hall, Family Fortunes (1987)
+    sources:
+    - Davidoff & Hall (1987)
+  - view: 'The ideology overstated practice: women continued as investors, partners and business owners.'
+    proponents:
+    - Amanda Vickery, "Golden age to separate spheres?", Historical Journal 1993
+    - Kay, The Foundations of Female Entrepreneurship (2009)
+    - Rutterford et al. on women investors
+    sources:
+    - Vickery (1993)
+    - Kay (2009)
+- id: coverture_in_practice
+  question: Did coverture strip married women of property in practice before 1870-1882?
+  positions:
+  - view: Formally yes, but settlements, trusts and equity protected many propertied wives' separate estates.
+    proponents:
+    - Amy Louise Erickson, Women and Property in Early Modern England (1993)
+    - Susan Staves, Married Women's Separate Property in England (1990)
+    sources:
+    - Erickson (1993)
+    - Staves (1990)
+  - view: Protection was limited to the propertied; the Married Women's Property Acts mattered for most women and
+      shifted household portfolios.
+    proponents:
+    - Combs, "Wives and household wealth", EcHR 2006
+    - Holcombe, Wives and Property (1983)
+    sources:
+    - Combs (2006)
