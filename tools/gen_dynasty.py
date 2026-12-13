@@ -50,7 +50,7 @@ doc={
    "maxSigmaDistance":0.6,"portionShareOfWealth":0.08,"portionStatusPremium":0.25,"portionMaxShare":0.25,
    "portionGridFarthings":[0]+[L(x) for x in [100,250,500,1000,2500,5000,10000,25000,50000]],
    "jointureRate":0.1,"weddingPrestigeLoss":0.15,"weddingPrestigeGain":0.05,"suitorsShown":5},
- "status":{"calibration":"conversion rates placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP £100/yr land qualification (1744). Honours fitted-v1 to uk_peerage_size_and_creations_1780_1914: first manufacturing peerage 1856 (classFromYear), creations ~13% of the peerage stock per decade rising after 1885; land status capped at a great estate and aiLandShareOfSurplus/tradeDepreciation tuned so business families do not take most honours before 1885",
+ "status":{"calibration":"conversion rates placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP £100/yr land qualification (1744). Household drawings (Cem 2026-12-13): (£150 + 2% of wealth) x (1 + sigma) a year, giving a 1770 merchant ~£330, gentry ~£1,000, a peer ~£3,500 (L: Colquhoun 1803 / Lindert-Williamson social tables put middling households at £150-500 and landed incomes from £1,000); a firm draws only from cash above £500 + two months running costs; background wealth grows 5% gross so landed wealth is roughly flat net of drawings (placeholder). Fortune adds 0.03 status per £1,000 outside land up to £20,000 (P). Honours fitted-v1 to uk_peerage_size_and_creations_1780_1914: first manufacturing peerage 1856 (classFromYear), creations ~13% of the peerage stock per decade rising after 1885; land status capped at a great estate and aiLandShareOfSurplus/tradeDepreciation tuned so business families do not take most honours before 1885",
    "baseDepreciation":0.02,"tradeDepreciation":0.04,"gentryTradeMultiplier":1.0,"landStatusPerThousandPounds":0.05,"landMaturityYears":25,
    "landRentAnnual":0.03,"landCollateralShare":0.25,"foreclosureStatusPerThousandPounds":0.1,"landStatusFullUpToFarthings":L(40000),"landStatusAboveCapShare":0.25,"countryHouseCostFarthings":L(6000),"countryHouseBuildYears":4,"countryHouseStatusPerYear":0.6,
    "schoolingCostPerYearFarthings":L(100),"schoolFromAge":13,"schoolToAge":21,"schooledHeadStatusPerYear":0.4,"philanthropyStatusPerThousandPounds":0.2,
@@ -59,7 +59,7 @@ doc={
    "titles":[{"id":"baronet","perDecade":0.4,"minSigma":0.8,"statusPerYear":0.5,"onAward":5},
              {"id":"peer","perDecade":0.3,"minSigma":0.8,"statusPerYear":1.5,"onAward":15,"perDecadeByYear":[{"year":1770,"value":0.3},{"year":1830,"value":0.3},{"year":1885,"value":0.45}],"classFromYear":[{"class":"manufacturer","year":1856}],"minLandFarthings":L(10000)}],
    "creditSlope":0.4,"creditMin":0.8,"creditMax":1.2,"patronageMinSigma":0.7,"patronageAnnualFarthings":L(400),
-   "aiLandShareOfSurplus":0.04,"aiCashReserveFarthings":L(3000),"backgroundWealthGrowth":0.03},
+   "aiLandShareOfSurplus":0.04,"aiCashReserveFarthings":L(3000),"backgroundWealthGrowth":0.05,"drawingsBaseFarthings":L(150),"drawingsWealthRate":0.02,"drawingsStatusSlope":1.0,"drawingsReserveFarthings":L(500),"wealthStatusPerThousandPounds":0.03,"wealthStatusCapFarthings":L(20000)},
  "names":{"male":names_m,"female":names_f,"surnames":surnames},
  "startOptions":[
    {"id":"merchant","surname":"Ashworth","class":"merchant","denomination":"unitarian","status":6,

@@ -56,6 +56,7 @@ public class WageTests
     {
         var sim = new Simulation(WithWages(Rising), 42, "merchant");
         ToYear(sim, 1780);
+        sim.State.Firms[0].Cash += 9_600_000; // an idle house has spent down to its reserve on living (ADR-013); fund the test
         sim.Execute(new BuildCommand(sim.Tick, P, "manchester", "weaving_shed"));
         var bt = sim.Data.BuildingTypes.Single(b => b.Id == "weaving_shed");
         Assert.Equal(Fixed.FromDecimal(1.65m).MulRound(bt.WagesPerMonthFarthings), WageSystem.Monthly(sim.Data, sim.State, sim.Data.CityIndex("manchester"), bt));

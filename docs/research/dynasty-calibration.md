@@ -112,3 +112,32 @@ These changes are recorded in ADR-013 (addendum), the code, and the `calibration
 **Extinction**
 - A landed or professional line that dies out passes its estate and title to an heir-at-law (a new family of the same class).
 - Only business lines are replaced by new money. Before this, the landed class shrank by half by 1890.
+
+## Household drawings (2026-12-13)
+
+**Formula:** (£150 + 2% of wealth) × (1 + σ) a year.
+
+| Family in 1771 | Drawings a year | Wealth |
+|---|---|---|
+| Merchant | £330 | £5.2k |
+| Manufacturer | £250 | £3.2k |
+| Gentry | £1,000 | £21k |
+| Peer | £3,500 | £81k |
+
+Background families now grow at 5% gross.
+
+Comparison runs: 16 seeds with drawings against 12 seeds without, 1770–1914.
+
+**Idle-cash share of AI houses** (cash as a share of net worth):
+
+| Year | Without | With |
+|---|---|---|
+| 1830 | 0.37 | 0.31 |
+| 1870 | 0.46 | 0.35 |
+| 1910 | 0.67 | 0.43 |
+
+**Bankruptcies.**
+- AI houses: 0.02 without drawings, 0.03 with.
+- Idle player seat: 0.08–0.17 bankrupt by 1870–1910 without; never with. Its cash settles near the £500 reserve.
+
+**Calibration moments.** All 17 stay in band. The business share of peerages after 1885 is 0.50, against a target of 0.35. That is 2 peerages a run, so the sampling noise is large.

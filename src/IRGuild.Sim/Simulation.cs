@@ -182,6 +182,7 @@ public sealed class Simulation
             EconomySystems.Prices(Data, State);
             Politics.PoliticsSystem.MonthEnd(Data, State);
             CreditSystem.MonthEnd(Data, State);
+            Dynasty.DynastySystem.MonthEnd(Data, State);
             FirmSystems.Accounts(Data, State);
         }
         State.Tick++;

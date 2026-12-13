@@ -210,6 +210,15 @@ public sealed class StatusDef
     public long AiCashReserveFarthings { get; init; }
     /// <summary>Background families' wealth growth per year (they have no firm).</summary>
     public decimal BackgroundWealthGrowth { get; init; } = 0.03m;
+    /// <summary>Household drawings a year: (DrawingsBase + DrawingsWealthRate × wealth) × (1 + DrawingsStatusSlope × σ).</summary>
+    public long DrawingsBaseFarthings { get; init; }
+    public decimal DrawingsWealthRate { get; init; }
+    public decimal DrawingsStatusSlope { get; init; }
+    /// <summary>A firm family draws only from cash above this plus two months' running costs.</summary>
+    public long DrawingsReserveFarthings { get; init; }
+    /// <summary>Status a year per £1,000 of wealth outside land (town respectability), counted up to WealthStatusCapFarthings.</summary>
+    public decimal WealthStatusPerThousandPounds { get; init; }
+    public long WealthStatusCapFarthings { get; init; }
 }
 
 public sealed class NamesDef

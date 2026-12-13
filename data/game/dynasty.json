@@ -233,7 +233,7 @@
     "suitorsShown": 5
   },
   "status": {
-    "calibration": "conversion rates placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP \u00a3100/yr land qualification (1744). Honours fitted-v1 to uk_peerage_size_and_creations_1780_1914: first manufacturing peerage 1856 (classFromYear), creations ~13% of the peerage stock per decade rising after 1885; land status capped at a great estate and aiLandShareOfSurplus/tradeDepreciation tuned so business families do not take most honours before 1885",
+    "calibration": "conversion rates placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP \u00a3100/yr land qualification (1744). Household drawings (Cem 2026-12-13): (\u00a3150 + 2% of wealth) x (1 + sigma) a year, giving a 1770 merchant ~\u00a3330, gentry ~\u00a31,000, a peer ~\u00a33,500 (L: Colquhoun 1803 / Lindert-Williamson social tables put middling households at \u00a3150-500 and landed incomes from \u00a31,000); a firm draws only from cash above \u00a3500 + two months running costs; background wealth grows 5% gross so landed wealth is roughly flat net of drawings (placeholder). Fortune adds 0.03 status per \u00a31,000 outside land up to \u00a320,000 (P). Honours fitted-v1 to uk_peerage_size_and_creations_1780_1914: first manufacturing peerage 1856 (classFromYear), creations ~13% of the peerage stock per decade rising after 1885; land status capped at a great estate and aiLandShareOfSurplus/tradeDepreciation tuned so business families do not take most honours before 1885",
     "baseDepreciation": 0.02,
     "tradeDepreciation": 0.04,
     "gentryTradeMultiplier": 1.0,
@@ -302,7 +302,13 @@
     "patronageAnnualFarthings": 384000,
     "aiLandShareOfSurplus": 0.04,
     "aiCashReserveFarthings": 2880000,
-    "backgroundWealthGrowth": 0.03
+    "backgroundWealthGrowth": 0.05,
+    "drawingsBaseFarthings": 144000,
+    "drawingsWealthRate": 0.02,
+    "drawingsStatusSlope": 1.0,
+    "drawingsReserveFarthings": 480000,
+    "wealthStatusPerThousandPounds": 0.03,
+    "wealthStatusCapFarthings": 19200000
   },
   "names": {
     "male": [
@@ -689,161 +695,6 @@
           "knowHow": {
             "trade": 0.7,
             "textiles": 0.3
-          }
-        },
-        {
-          "role": "spouse",
-          "sex": "f",
-          "age": 35
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 15
-        },
-        {
-          "role": "child",
-          "sex": "f",
-          "age": 13
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 8
-        }
-      ]
-    },
-    {
-      "id": "ai_ashworth",
-      "surname": "Ashworth",
-      "class": "gentry",
-      "denomination": "anglican",
-      "status": 20,
-      "landFarthings": 3840000,
-      "landHeldYears": 60,
-      "countryHouse": true,
-      "landShareOfSurplus": 0.5,
-      "members": [
-        {
-          "role": "head",
-          "sex": "m",
-          "age": 46,
-          "knowHow": {
-            "agriculture": 0.7,
-            "mining": 0.4
-          }
-        },
-        {
-          "role": "spouse",
-          "sex": "f",
-          "age": 35
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 15
-        },
-        {
-          "role": "child",
-          "sex": "f",
-          "age": 13
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 8
-        }
-      ]
-    },
-    {
-      "id": "ai_pemberton",
-      "surname": "Pemberton",
-      "class": "merchant",
-      "denomination": "anglican",
-      "status": 8,
-      "members": [
-        {
-          "role": "head",
-          "sex": "m",
-          "age": 42,
-          "knowHow": {
-            "trade": 0.8
-          }
-        },
-        {
-          "role": "spouse",
-          "sex": "f",
-          "age": 35
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 15
-        },
-        {
-          "role": "child",
-          "sex": "f",
-          "age": 13
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 8
-        }
-      ]
-    },
-    {
-      "id": "ai_garside",
-      "surname": "Garside",
-      "class": "manufacturer",
-      "denomination": "methodist",
-      "status": 2,
-      "members": [
-        {
-          "role": "head",
-          "sex": "m",
-          "age": 36,
-          "knowHow": {
-            "textiles": 0.6
-          }
-        },
-        {
-          "role": "spouse",
-          "sex": "f",
-          "age": 35
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 15
-        },
-        {
-          "role": "child",
-          "sex": "f",
-          "age": 13
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 8
-        }
-      ]
-    },
-    {
-      "id": "ai_ellerby",
-      "surname": "Ellerby",
-      "class": "merchant",
-      "denomination": "quaker",
-      "status": 5,
-      "members": [
-        {
-          "role": "head",
-          "sex": "m",
-          "age": 44,
-          "knowHow": {
-            "trade": 0.4,
-            "metalwares": 0.2,
-            "textiles": 0.2
           }
         },
         {
