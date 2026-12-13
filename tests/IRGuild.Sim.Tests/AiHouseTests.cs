@@ -13,8 +13,8 @@ public class AiHouseTests
     private static readonly Dictionary<string, string[]> Focus = new()
     {
         ["ai_halden"] = new[] { "spinning_mill", "weaving_shed" },
-        ["ai_corvell"] = new[] { "coal_pit", "iron_mine", "blast_furnace", "hardware_workshop" },
-        ["ai_marrick"] = new[] { "cutlery_workshop", "coal_pit", "iron_mine", "blast_furnace" },
+        ["ai_corvell"] = new[] { "coal_pit", "iron_mine", "blast_furnace", "hardware_workshop", "iron_forge", "engineering_works" },
+        ["ai_marrick"] = new[] { "cutlery_workshop", "coal_pit", "iron_mine", "blast_furnace", "steelworks" },
         ["ai_ashworth"] = new[] { "farm", "coal_pit", "iron_mine" },
         ["ai_garside"] = new[] { "weaving_shed" },
     };
