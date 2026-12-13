@@ -26,6 +26,7 @@ public partial class CityView : Control
     private Texture2D? _background;
     private readonly Dictionary<string, Rect2> _plots = new();
     private string? _hover;
+    private string? _previewPlot, _previewType;
     private readonly Dictionary<string, Texture2D?> _sprites = new();
 
     // From the art plan (if any): exact polygons and sprite anchors per sim plot, plus decorative fixtures and props.
@@ -142,10 +143,20 @@ public partial class CityView : Control
 
     public void Bind(GameSession game) => _game = game;
 
+    /// <summary>Shows a building type ghosted on a vacant plot while its build folio is open
+    /// (design proposal 2026-12-13, "Plot 6 · Preview"). Pass nulls to clear. Cleared by Open().</summary>
+    public void SetPreview(string? plotId, string? buildingType)
+    {
+        _previewPlot = plotId;
+        _previewType = buildingType;
+        QueueRedraw();
+    }
+
     public void Open(string city)
     {
         City = city;
         _hover = null;
+        _previewPlot = _previewType = null;
         _zoom = 1;
         _pan = Vector2.Zero;
         _plots.Clear();
@@ -172,6 +183,9 @@ public partial class CityView : Control
         var args = OS.GetCmdlineUserArgs();
         int hi = Array.IndexOf(args, "--hover");
         if (hi >= 0 && hi + 1 < args.Length) CallDeferred(nameof(DebugHover), args[hi + 1]);
+        // --preview <plot id>:<building type> ghosts a build on a plot.
+        int pi = Array.IndexOf(args, "--preview");
+        if (pi >= 0 && pi + 1 < args.Length && args[pi + 1].Split(':') is { Length: 2 } pv) SetPreview(pv[0], pv[1]);
         QueueRedraw();
     }
 
@@ -401,7 +415,7 @@ public partial class CityView : Control
         string owner = _game.IsMe(firm) ? "Yours" : $"Owned by {firm.Name}";
         string size = b.Level > 1 ? $" (size {b.Level})" : "";
         string profit = (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + " last month";
-        return $"{name}{size}\n{owner}\nRan {b.BatchesLastMonth} of {b.CapacityPerMonth} batches · {profit}" +
+        return $"{name}{size}\n{owner}\n{Main.OutputText(_game.Data, b)} · {profit}" +
                (_game.IsMe(firm) ? "\nClick to manage." : "");
     }
 
@@ -461,7 +475,19 @@ public partial class CityView : Control
                 DashedRect(r, hover ? UiTheme.Gold : new Color(UiTheme.Ink, 0.45f), hover ? 2.5f : 1.2f);
                 string lbl = plot.Kind == "pithead" ? "pit-head" : plot.Kind;
                 var sz = font.GetStringSize(lbl, HorizontalAlignment.Left, -1, Ui.Scale(11));
-                DrawString(font, r.GetCenter() + new Vector2(-sz.X / 2, 5), lbl, HorizontalAlignment.Left, -1, Ui.Scale(11), new Color(UiTheme.Ink, 0.55f));
+                if (plot.Id == _previewPlot && _previewType != null)
+                {
+                    var pt = Sprite(_previewType);
+                    if (pt != null)
+                    {
+                        var ts = pt.GetSize();
+                        float k = Mathf.Min(r.Size.X / ts.X, r.Size.Y / ts.Y);
+                        DrawTextureRect(pt, new Rect2(r.GetCenter() - ts * k / 2, ts * k), false, new Color(1, 1, 1, 0.72f));
+                    }
+                    DrawRect(r.Grow(2), Palette.Prussian, false, 2.5f);
+                    DrawPreviewPlate(font, new Vector2(r.GetCenter().X, r.Position.Y - 6), plot);
+                }
+                else DrawString(font, r.GetCenter() + new Vector2(-sz.X / 2, 5), lbl, HorizontalAlignment.Left, -1, Ui.Scale(11), new Color(UiTheme.Ink, 0.55f));
                 continue;
             }
             bool mine = b.Firm == _game.Me;
@@ -475,10 +501,8 @@ public partial class CityView : Control
                 DrawTextureRect(tex, dst, false);
             }
             else DrawRect(r, UiTheme.ParchmentDark);
-            // Owner pennant: gold for you, grey for rivals; size number if expanded.
-            var flagAt = r.Position + new Vector2(r.Size.X - 6, 4);
-            DrawLine(flagAt, flagAt + new Vector2(0, 22 * s + 6), UiTheme.Ink, 1.5f);
-            DrawColoredPolygon(new[] { flagAt, flagAt + new Vector2(-16, 5), flagAt + new Vector2(0, 10) }, mine ? UiTheme.Gold : UiTheme.Rival);
+            // Owner pennant: madder swallowtail for you, grey for rivals; size number if expanded.
+            DrawPennant(r.Position + new Vector2(r.Size.X - 6, 4), 22 * s + 6, mine);
             if (b.Level > 1)
                 DrawString(font, r.Position + new Vector2(4, Ui.Scale(13)), $"×{b.Level}", HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.Ink);
             if (b.Status != "Working")
@@ -512,7 +536,7 @@ public partial class CityView : Control
             title = name + (b.Level > 1 ? $" ×{b.Level}" : "") + " · " + (mine ? "yours" : firm.Name);
             figure = (b.ProfitLastMonth >= 0 ? "+" : "−") + Ui.Money(Math.Abs(b.ProfitLastMonth)) + " last month";
             figColor = b.ProfitLastMonth >= 0 ? UiTheme.Good : UiTheme.Bad;
-            note = $"Ran {b.BatchesLastMonth} of {b.CapacityPerMonth} batches." + (mine ? " Click to manage." : "");
+            note = Main.OutputText(_game.Data, b) + "." + (mine ? " Click to manage." : "");
         }
         int ts = Ui.Scale(16), fs = Ui.Scale(22), ns = Ui.Scale(14);
         float wrap = 340;
@@ -572,7 +596,21 @@ public partial class CityView : Control
             bool hover = plot.Id == _hover;
             var b = plot.Building is long bid ? _game!.Snap.Buildings.FirstOrDefault(x => x.Id == bid) : null;
             bool mine = b?.Firm == _game!.Me;
-            if (b == null)
+            if (b == null && plot.Id == _previewPlot && _previewType != null)
+            {
+                DrawColoredPolygon(pts, new Color(Palette.Prussian, 0.14f));
+                DrawPolyline(closed, Palette.Prussian, 3f, true);
+                var (anchor, scale) = _anchor[plot.Id];
+                var pv = plot; var ptex = Sprite(_previewType);
+                drawables.Add((anchor.Y, () =>
+                {
+                    DrawElevation(ptex, anchor, scale, new Vector2(64, 84), s, null, false, font, 0.72f);
+                    float top = pts.Min(q => q.Y);
+                    var topLeft = ToScreen(anchor - new Vector2(64, 84) * scale);
+                    DrawPreviewPlate(font, new Vector2(ToScreen(anchor).X, Mathf.Min(top, topLeft.Y) - 6), pv);
+                }));
+            }
+            else if (b == null)
             {
                 DrawColoredPolygon(pts, new Color(UiTheme.Parchment, hover ? 0.85f : 0.45f));
                 for (int i = 0; i < pts.Length; i++)
@@ -607,20 +645,44 @@ public partial class CityView : Control
         foreach (var (_, draw) in drawables.OrderBy(d => d.y)) draw();
     }
 
-    private void DrawElevation(Texture2D? tex, Vector2 anchor, float scale, Vector2 origin, float s, BuildingSnapshot? b, bool mine, Font font)
+    private void DrawElevation(Texture2D? tex, Vector2 anchor, float scale, Vector2 origin, float s, BuildingSnapshot? b, bool mine, Font font, float alpha = 1f)
     {
         if (tex == null) return;
         var ts = tex.GetSize();
         var topLeft = ToScreen(anchor - origin * scale);
         var dst = new Rect2(topLeft, ts * scale * s);
-        DrawTextureRect(tex, dst, false);
+        DrawTextureRect(tex, dst, false, new Color(1, 1, 1, alpha));
         if (b == null) return;
-        var flagAt = new Vector2(dst.End.X - 4, dst.Position.Y + 2);
-        DrawLine(flagAt, flagAt + new Vector2(0, 18), UiTheme.Ink, 1.5f);
-        DrawColoredPolygon(new[] { flagAt, flagAt + new Vector2(-14, 4), flagAt + new Vector2(0, 8) }, mine ? UiTheme.Gold : UiTheme.Rival);
+        DrawPennant(new Vector2(dst.End.X - 4, dst.Position.Y + 2), 18, mine);
         if (b.Level > 1)
             DrawString(font, dst.Position + new Vector2(2, Ui.Scale(12)), $"×{b.Level}", HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.Ink);
         if (b.Status != "Working") DrawCircle(new Vector2(dst.Position.X + 8, dst.End.Y - 8), 5, UiTheme.Bad);
+    }
+
+    /// <summary>Ownership mark: a madder swallowtail for the house, a plain grey pennant for rivals.</summary>
+    private void DrawPennant(Vector2 at, float pole, bool mine)
+    {
+        DrawLine(at, at + new Vector2(0, pole), UiTheme.Ink, 1.5f);
+        if (mine)
+        {
+            var fly = new[] { at, at + new Vector2(-18, 0), at + new Vector2(-12, 5), at + new Vector2(-18, 10), at + new Vector2(0, 10) };
+            DrawColoredPolygon(fly, Palette.Madder);
+            DrawPolyline(fly.Append(at).ToArray(), UiTheme.Ink, 1f, true);
+        }
+        else DrawColoredPolygon(new[] { at, at + new Vector2(-14, 4), at + new Vector2(0, 8) }, UiTheme.Rival);
+    }
+
+    /// <summary>"Plot · Preview" label plate centred above a ghosted build.</summary>
+    private void DrawPreviewPlate(Font font, Vector2 bottomCentre, PlotSnapshot plot)
+    {
+        int fs = Ui.Scale(12);
+        string num = plot.Id.Contains('-') ? " " + plot.Id[(plot.Id.LastIndexOf('-') + 1)..] : "";
+        string text = $"{Cap(plot.Kind == "pithead" ? "pit-head" : plot.Kind)}{num} · Preview";
+        var sz = font.GetStringSize(text, HorizontalAlignment.Left, -1, fs);
+        var box = new Rect2(bottomCentre - new Vector2(sz.X / 2 + 10, sz.Y + 8), new Vector2(sz.X + 20, sz.Y + 8));
+        box.Position = new Vector2(Mathf.Clamp(box.Position.X, 4, Mathf.Max(4, Area.X - box.Size.X - 4)), Mathf.Max(4, box.Position.Y));
+        DrawRect(box, Palette.Prussian);
+        DrawString(font, box.Position + new Vector2(10, 4 + font.GetAscent(fs)), text, HorizontalAlignment.Left, -1, fs, UiTheme.Parchment);
     }
 
     private void DrawProceduralGround(float s)

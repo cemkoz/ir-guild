@@ -88,7 +88,7 @@
     }
   },
   "text_on_paper": {
-    "profit_text": "#3A6A5D",
+    "profit_text": "#346454",
     "loss_text": "#9E3826",
     "_note": "Darkened washes for text: verdigris/vermilion fail 4.5:1 on paper; these pass (\u22654.98:1)."
   }

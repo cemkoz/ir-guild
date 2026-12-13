@@ -25,7 +25,7 @@ public static class Palette
     public static readonly Color Umber = new Color(0x7A5434FFu); // #7A5434
     public static readonly Color Soot = new Color(0x4A4440FFu); // #4A4440
     public static readonly Color Gilt = new Color(0xB08D3CFFu); // #B08D3C
-    public static readonly Color ProfitText = new Color(0x3A6A5DFFu); // #3A6A5D
+    public static readonly Color ProfitText = new Color(0x346454FFu); // #346454
     public static readonly Color LossText = new Color(0x9E3826FFu); // #9E3826
 
     // Semantic aliases

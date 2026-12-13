@@ -78,11 +78,17 @@ public partial class Main
             col.AddChild(Ui.Label("Industry and Dynasty, 1770–1914", 14, UiTheme.InkSoft));
             col.AddChild(Ui.Spacer(0, 8));
         }
+        var saves = SaveGame.List();
+        if (saves.Count > 0)
+        {
+            var (latest, meta, _) = saves[0];
+            col.AddChild(MenuItem("Continue", () => LoadSaved(latest), $"{meta.House}, {Ui.MonthName(meta.Month)} {meta.Year}"));
+        }
         col.AddChild(MenuItem("New game", ShowNewGameHouse, "Begin a new house in 1770"));
         col.AddChild(MenuItem("Multiplayer", ShowMultiplayer, "Host a game for up to four houses, or join a friend's"));
         col.AddChild(MenuItem("Overview of the game", () => ShowProspectus(0, false), "Six short pages on how the game works"));
         col.AddChild(MenuItem("Compendium", () => Compendium.Open(this), "The reference book: arts and methods, goods, towns, glossary (F1)"));
-        col.AddChild(MenuItem("Load game", () => { }, "In preparation", true));
+        col.AddChild(MenuItem("Load game", ShowLoadScreen, saves.Count == 0 ? "No saved games yet" : $"{saves.Count} saved game(s)", saves.Count == 0));
         col.AddChild(MenuItem("Quit", () => GetTree().Quit(), "Close the game"));
         col.AddChild(Ui.Spacer(0, 8));
         col.AddChild(Ui.Label("Prototype. Numbers are placeholders, not yet calibrated to history.", 11, UiTheme.InkSoft, true));
@@ -213,9 +219,12 @@ public partial class Main
         col.AddChild(MenuItem("Resume", CloseOverlay, "Back to the game (Esc)"));
         col.AddChild(MenuItem("Overview of the game", () => ShowInGameProspectus(0), "The six-page Prospectus"));
         col.AddChild(MenuItem("Compendium", () => { CloseOverlay(); Compendium.Open(this); }, "The reference book (F1)"));
-        col.AddChild(MenuItem("Save game", () => { }, "In preparation", true));
-        col.AddChild(MenuItem("Main menu", () => { CloseOverlay(); foreach (var c in GetChildren().Skip(1)) c.QueueFree(); _game = null; ShowStartScreen(); }, "Leave this game (it is not saved)"));
-        col.AddChild(MenuItem("Quit", () => GetTree().Quit(), "Close the game (it is not saved)"));
+        bool canSave = _game is { Net: null };
+        col.AddChild(MenuItem("Save game", SaveNow, canSave ? "Save to a new file; the game also saves itself each January" : "Multiplayer games can't be saved yet", !canSave));
+        if (_saveNotice != null) col.AddChild(Ui.Label(_saveNotice, 13, UiTheme.Good, true));
+        _saveNotice = null;
+        col.AddChild(MenuItem("Main menu", () => { CloseOverlay(); foreach (var c in GetChildren().Skip(1)) c.QueueFree(); _game = null; ShowStartScreen(); }, "Leave this game (unsaved progress since January's autosave is lost)"));
+        col.AddChild(MenuItem("Quit", () => GetTree().Quit(), "Close the game (unsaved progress since January's autosave is lost)"));
         ShowOverlay(col, 380);
     }
 
@@ -233,5 +242,73 @@ public partial class Main
             Ui.Button("‹ Back", () => { if (page > 0) ShowInGameProspectus(page - 1); else ShowPauseSheet(); }),
             Ui.Button(last ? "Done" : "Next  ›", () => { if (!last) ShowInGameProspectus(page + 1); else CloseOverlay(); })));
         ShowOverlay(col, 640);
+    }
+
+    // ───────────── Saved games.
+
+    private string? _saveNotice;
+    private int _autosaveYear;
+
+    private void SaveNow()
+    {
+        if (_game is not { Net: null } g) return;
+        try { _saveNotice = "Saved as \"" + SaveGame.Save(g) + "\"."; }
+        catch (Exception e) when (e is System.IO.IOException or UnauthorizedAccessException) { _saveNotice = "Could not save: " + e.Message; }
+        ShowPauseSheet();
+    }
+
+    /// <summary>Called from Refresh: one autosave each January in single-player.</summary>
+    private void MaybeAutosave(GameSession g)
+    {
+        if (g.Net != null || g.GameOver || g.Snap.Month != 0 || g.Snap.Tick == 0 || g.Snap.Year <= _autosaveYear) return;
+        _autosaveYear = g.Snap.Year;
+        try { SaveGame.Save(g, SaveGame.AutosaveName); }
+        catch (Exception e) when (e is System.IO.IOException or UnauthorizedAccessException) { GD.PushWarning("Autosave failed: " + e.Message); }
+    }
+
+    private void ShowLoadScreen()
+    {
+        var col = Ui.Column(6);
+        col.AddChild(Ui.Label("Load game", 26));
+        var saves = SaveGame.List();
+        if (saves.Count == 0) col.AddChild(Ui.Label("No saved games yet.", 14, UiTheme.InkSoft));
+        var list = Ui.Column(4);
+        foreach (var (name, meta, _) in saves.Take(30))
+        {
+            string n = name;
+            var row = Ui.Row();
+            var info = Ui.Column(0);
+            info.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            info.AddChild(Ui.Label((name == SaveGame.AutosaveName ? "Autosave: " : "") + $"{meta.House}, {Ui.MonthName(meta.Month)} {meta.Year}", 16));
+            info.AddChild(Ui.Label($"Net worth {Ui.Money(meta.NetWorth)} · saved {meta.SavedAt}" + (meta.Build != IRGuild.Net.Wire.Build ? $" · build {meta.Build}" : ""), 12, UiTheme.InkSoft));
+            row.AddChild(info);
+            row.AddChild(Ui.Button("Load", () => LoadSaved(n)));
+            row.AddChild(Ui.Button("Delete", () => { SaveGame.Delete(n); ShowLoadScreen(); }, "Removes this file"));
+            list.AddChild(row);
+        }
+        var sc = Ui.Scroll(list);
+        sc.CustomMinimumSize = new Vector2(0, 360);
+        col.AddChild(sc);
+        col.AddChild(Ui.Row(Ui.Button("‹ Back", ShowStartScreen, "Esc")));
+        ShowMenuPage(col, 620);
+    }
+
+    private void LoadSaved(string name)
+    {
+        var f = SaveGame.Read(name);
+        if (f == null) { ShowLoadScreen(); return; }
+        var session = new GameSession(f.Start, f.Seed);
+        bool same = session.Replay(f.Commands, f.Tick, f.Hash);
+        StartGame(session);
+        _councilYear = session.Snap.Year;
+        _autosaveYear = session.Snap.Year;
+        if (!same)
+        {
+            var col = Ui.Column(8);
+            col.AddChild(Ui.Label("This game was saved by another build", 22));
+            col.AddChild(Ui.Label($"It was saved by build {f.Build}. The rules have changed since, so replaying your orders gave a slightly different position from the one you saved. You can play on from here.", 14, null, true));
+            col.AddChild(Ui.Row(Ui.Button("Play on", CloseOverlay)));
+            ShowOverlay(col, 520);
+        }
     }
 }
