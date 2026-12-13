@@ -85,7 +85,7 @@ public partial class Main
         var nm = Ui.Row(wn, tn);
         names.AddChild(nm);
         // Plain, linked goods (was an italic subline).
-        names.AddChild(Rich.Label(Rich.Auto(InOut(b)) + (b.Status == "Working" ? "" : " · " + StatusText(b.Status)), 15, b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad));
+        names.AddChild(Rich.Label(Rich.Auto(InOut(b)) + (b.Status == "Working" ? "" : " · " + StatusText(b)), 15, b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad));
         row.AddChild(names);
 
         var p = Ui.Label(Signed(b.ProfitLastMonth), 17, Ui.ProfitColor(b.ProfitLastMonth));

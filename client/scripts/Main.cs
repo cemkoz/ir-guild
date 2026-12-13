@@ -87,6 +87,8 @@ public partial class Main : Control
                 g.Do(new CreateRouteCommand(g.Tick, g.Me, "manchester", "london", "cotton_cloth", 7000, false, true));
                 g.Do(new CreateRouteCommand(g.Tick, g.Me, "sheffield", "liverpool", "cutlery", 100, true, true));
             }
+            if (_args.TryGetValue("build", out var bld) && bld.Split(':') is [var bCity, var bType]) // --build newcastle:blast_furnace
+                _game!.Do(new BuildCommand(_game.Tick, _game.Me, bCity, bType));
             if (_args.TryGetValue("advance", out var adv))
             {
                 // No UI refresh per month: hundreds of rebuilds with no frame between them exhaust Godot's message queue.
@@ -102,6 +104,14 @@ public partial class Main : Control
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
             if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "family", "guide" }.ToList().IndexOf(tab);
             if (_args.ContainsKey("open")) Refresh();
+            // --works N (0-based) or --works idle: open that row of Your works on the Firm tab (screenshots)
+            if (_args.TryGetValue("works", out var wk))
+            {
+                var mineW = _game!.Snap.Buildings.Where(b => b.Firm == _game.Me).ToList();
+                var pick = wk == "idle" ? mineW.FirstOrDefault(b => b.Status != "Working") ?? mineW.FirstOrDefault()
+                    : int.TryParse(wk, out int wi) && wi < mineW.Count ? mineW[wi] : null;
+                if (pick != null) { _worksPanelOpen = pick.Id; Refresh(); }
+            }
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
             if (_args.TryGetValue("pricebook", out var pb)) ShowPriceBook(pb);
             if (_args.TryGetValue("pin", out var pinGood)) _pinnedGood = pinGood;
@@ -648,6 +658,7 @@ public partial class Main : Control
     {
         if (_game is null || _batch) return;
         var g = _game;
+        _statusGame = g;
         var p = g.Player;
         _date.Text = $"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
         _house.Text = g.HouseTitle.ToUpperInvariant();
@@ -762,12 +773,17 @@ public partial class Main : Control
         // Town card head (_mock_hud): name, tier and souls, then Market · Industry · Routes.
         _cityBody.AddChild(Ui.Label(c.Name.ToUpperInvariant(), 24, UiTheme.Ink));
         string tier = c.Population >= 200_000 ? "Metropolis" : c.Population >= 50_000 ? "Great town" : c.Population >= 20_000 ? "Borough" : "Market town";
-        _cityBody.AddChild(Ui.Label($"{tier} · {Ui.Qty(c.Population)} souls", 15, UiTheme.InkSoft));
+        string toward = c.Growth is { } gw && Math.Abs(gw.Target - c.Population) * 200 >= Math.Max(1, c.Population)
+            ? (gw.Target > c.Population ? $", growing toward {Ui.Qty(gw.Target)}" : $", shrinking toward {Ui.Qty(gw.Target)}") : "";
+        _cityBody.AddChild(Ui.Label($"{tier} · {Ui.Qty(c.Population)} souls{toward}", 15, UiTheme.InkSoft));
         if (c.Abroad && !g.HasAgency(c.Id))   // ADR-024: no trading here without an agency
             _cityBody.AddChild(InfoLink("overseas", c.Id, "No agency here: open one to buy, sell or run routes"));
         var tabs = Ui.Row();
         tabs.AddThemeConstantOverride("separation", 4);
-        foreach (var (id, label) in new[] { ("market", "Market"), ("industry", "Industry"), ("routes", "Routes") })
+        var townTabs = new List<(string, string)> { ("market", "Market"), ("industry", "Industry"), ("routes", "Routes") };
+        if (c.Growth != null) townTabs.Add(("growth", "Growth"));   // ADR-026: why the town grows
+        else if (_townTab == "growth") _townTab = "market";
+        foreach (var (id, label) in townTabs)
         {
             var b = Ui.Button(label, () => { _townTab = id; RefreshCity(); });
             b.ToggleMode = true;
@@ -778,6 +794,7 @@ public partial class Main : Control
         _cityBody.AddChild(tabs);
         if (_townTab == "industry") { TownIndustry(c); return; }
         if (_townTab == "routes") { TownRoutes(c); return; }
+        if (_townTab == "growth") { TownGrowth(c); return; }
 
         // Market: one row per good (price · vs normal · yours here), buy/sell on the row, detail on click.
         Folio.Header(_cityBody, "market", "Good", "Price", "Vs normal", "Yours here");
@@ -970,7 +987,7 @@ public partial class Main : Control
         col.AddChild(Ui.Row(
             Ui.Label($"{BuildingName(b.Type)}, {g.City(b.City).Name}" + (b.Level > 1 ? $" (size {b.Level})" : ""), 15),
             Ui.Label((b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + "/mo", 14, Ui.ProfitColor(b.ProfitLastMonth))));
-        var status = Ui.Label($"{StatusText(b.Status)} · {OutputText(g.Data, b).ToLowerInvariant()} last month", 12,
+        var status = Ui.Label($"{StatusText(b)} · {OutputText(g.Data, b).ToLowerInvariant()}", 12,
             b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad);
         status.MouseFilter = MouseFilterEnum.Pass;
         status.TooltipText = "Profit is valued at local prices: output you ship elsewhere may earn more.";
@@ -1076,24 +1093,7 @@ public partial class Main : Control
         }
 
         _firmBody.AddChild(Ui.Rule());
-        _firmBody.AddChild(Ui.Heading("Your works"));
-        var mine = g.Snap.Buildings.Where(b => b.Firm == g.Me).ToList();
-        if (mine.Count == 0) _firmBody.AddChild(Ui.Label("None yet. Open a town (click it on the map) and build.", 13, UiTheme.InkSoft, true));
-        foreach (var b in mine)
-        {
-            var bb = b;
-            int util = b.CapacityPerMonth > 0 ? (int)(100 * b.BatchesLastMonth / b.CapacityPerMonth) : 0;
-            var verdict = b.Status != "Working" ? Folio.Verdict.LossMaking : b.ProfitLastMonth > 0 ? Folio.Verdict.Profitable : b.ProfitLastMonth == 0 ? Folio.Verdict.Marginal : Folio.Verdict.LossMaking;
-            Folio.AddRow(_firmBody, "works", b.Id.ToString(CultureInfo.InvariantCulture), CityView.Icon(b.Type),
-                $"{BuildingName(b.Type)}, {g.City(b.City).Name}" + (b.Level > 1 ? $" (size {b.Level})" : ""),
-                b.Status == "Working" ? "" : StatusText(b.Status),
-                new List<Folio.Figure>
-                {
-                    new("Profit / month", (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth), Ui.ProfitColor(b.ProfitLastMonth), "Valued at local prices: output you ship elsewhere may earn more."),
-                    new("Running", $"{util}%", util < 50 ? UiTheme.Bad : null, OutputText(g.Data, b) + " last month"),
-                },
-                verdict, b.Status == "Working" ? null : StatusText(b.Status).ToUpperInvariant(), () => BuildingCard(bb), RefreshFirm, link: "arts:" + b.Type);
-        }
+        AddWorksPanel(_firmBody); // lean rows, expand in place (WorksPanel.cs; approved mock)
 
         _firmBody.AddChild(Ui.Rule());
         _firmBody.AddChild(Ui.Heading("Trade routes"));
@@ -1139,6 +1139,27 @@ public partial class Main : Control
                 market ? Ui.Button("Sell all here (" + Ui.Money(g.Sim.QuoteSell(city, gid, q)) + ")", () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)))
                        : Ui.Label("no market here: ship it", 12, UiTheme.InkSoft)));
         }
+    }
+
+    /// <summary>The session the static status/output helpers read (set on every refresh).</summary>
+    private static GameSession? _statusGame;
+
+    /// <summary>A works' status; when it is short of inputs, names which ones and whether they can be bought in the town.</summary>
+    private static string StatusText(BuildingSnapshot b)
+    {
+        var g = _statusGame;
+        if (b.Status != "NoInputs" || g is null || b.Firm != g.Me) return StatusText(b);
+        var d = g.Data;
+        var r = d.Recipes[d.BuildingTypes[d.BuildingTypeIndex(b.Type)].Recipe];
+        var shortOf = new List<string>();
+        foreach (var i in r.Inputs)
+        {
+            var good = d.Goods[i.Good];
+            if (g.Holding(b.City, good.Id) >= i.Quantity) continue;
+            var m = g.Market(b.City, good.Id);
+            shortOf.Add(good.Name.ToLowerInvariant() + (!m.HasMarket ? " (none to buy here)" : !b.AutoBuyInputs ? " (buying is off)" : m.Stock < i.Quantity ? " (sold out here)" : " (too dear here)"));
+        }
+        return shortOf.Count == 0 ? StatusText(b) : "Idle: short of " + string.Join(", ", shortOf);
     }
 
     private static string StatusText(string s) => s switch

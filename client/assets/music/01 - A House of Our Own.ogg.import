@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b7y0tuha65ur7"
+path="res://.godot/imported/01 - A House of Our Own.ogg-7e9678230ae729cd223135443f019ca1.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/01 - A House of Our Own.ogg"
+dest_files=["res://.godot/imported/01 - A House of Our Own.ogg-7e9678230ae729cd223135443f019ca1.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
