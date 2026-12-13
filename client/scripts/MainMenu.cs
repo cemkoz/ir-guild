@@ -285,7 +285,7 @@ public partial class Main
         var session = new GameSession(f.Start, f.Seed, f.AiHouses, f.AiDifficulty) { HouseName = f.HouseName, Crest = CrestSpec.Decode(f.Crest) };
         bool same = session.Replay(f.Commands, f.Tick, f.Hash);
         StartGame(session);
-        _councilYear = session.Snap.Year;
+        _councilYear = session.Snap.Year; _seenTech = null; _notices.Clear();
         _autosaveYear = session.Snap.Year;
         if (!same)
         {
