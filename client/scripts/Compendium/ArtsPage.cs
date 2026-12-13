@@ -26,6 +26,7 @@ public partial class ArtsPage : HBoxContainer
         _game = game;
         _book = book;
         _year = game?.Snap.Year ?? 1770;
+        ArtsData.SyncFromSim(game?.Snap);
         if (target != null)
         {
             if (_data.Families.Any(f => f.Id == target)) { _family = target; _method = null; }

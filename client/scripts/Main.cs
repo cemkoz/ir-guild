@@ -85,8 +85,8 @@ public partial class Main : Control
             if (_args.TryGetValue("advance", out var adv)) for (int i = 0; i < int.Parse(adv, CultureInfo.InvariantCulture); i++) _game!.AdvanceMonth();
             if (_args.TryGetValue("city", out var city)) SelectCity(city);
             if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
+            if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3, build:spinning_mill
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
-            if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3
             if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "family", "guide" }.ToList().IndexOf(tab);
             if (_args.ContainsKey("open")) Refresh();
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
@@ -564,24 +564,42 @@ public partial class Main : Control
         return host;
     }
 
+    private readonly Dictionary<string, string> _buildMethod = new();
+
+    /// <summary>Methods a firm could build this works type with now (ADR-012), oldest first; empty without technology data.</summary>
+    private List<IRGuild.Sim.TechnologySnapshot> MethodsFor(string type) =>
+        (_game!.Snap.Technologies ?? Array.Empty<IRGuild.Sim.TechnologySnapshot>())
+            .Where(t => t.BuildingType == type && t.Available && !t.BackgroundOnly && !t.Obsolete)
+            .OrderBy(t => t.FromYear).ToList();
+
+    private IRGuild.Sim.TechnologySnapshot? TechOf(string? id) =>
+        id is null ? null : _game!.Snap.Technologies?.FirstOrDefault(t => t.Id == id);
+
     private void AddBuildRow(VBoxContainer list, IRGuild.Sim.Data.BuildingType bt, PlotSnapshot plot, string plotId, Action refill)
     {
         var g = _game!;
         bool fits = bt.FitsPlot(plot.Kind);
         bool resourceOk = bt.RequiresResource < 0 || g.City(_city).HasResource[bt.RequiresResource];
-        var (_, est) = g.Sim.EstimateBuilding(_city, bt.Id);
-        bool affordable = g.Player.Cash + g.Player.CreditLimit >= bt.BuildCostFarthings;
-        double payback = est > 0 ? bt.BuildCostFarthings / (double)est / 12.0 : double.PositiveInfinity;
+        // Production methods (ADR-012): the player's pick, else the cheapest available now.
+        var methods = MethodsFor(bt.Id);
+        string? method = _buildMethod.TryGetValue(bt.Id, out var picked) && methods.Any(m => m.Id == picked) ? picked
+            : methods.Count > 0 ? g.Sim.DefaultMethod(bt.Id) : null;
+        var tech = method is null ? null : TechOf(method);
+        long buildCost = tech?.BuildCostPerLevel ?? bt.BuildCostFarthings;
+        long wages = tech?.WagesPerLevel ?? bt.WagesPerMonthFarthings;
+        var (_, est) = g.Sim.EstimateBuilding(_city, bt.Id, method);
+        bool affordable = g.Player.Cash + g.Player.CreditLimit >= buildCost;
+        double payback = est > 0 ? buildCost / (double)est / 12.0 : double.PositiveInfinity;
         var verdict = !fits || !resourceOk ? Folio.Verdict.Unavailable
             : est <= 0 ? Folio.Verdict.LossMaking : payback <= 5 ? Folio.Verdict.Profitable : Folio.Verdict.Marginal;
         string? chip = !fits ? "OTHER PLOT" : !resourceOk ? "NO " + g.Data.Goods[bt.RequiresResource].Name.ToUpperInvariant() : null;
         var figs = new List<Folio.Figure>
         {
-            new("Cost", Ui.Money(bt.BuildCostFarthings), affordable ? null : UiTheme.Bad, affordable ? null : "More than your cash plus credit line"),
+            new("Cost", Ui.Money(buildCost), affordable ? null : UiTheme.Bad, affordable ? null : "More than your cash plus credit line"),
             new("Profit / month", fits && resourceOk ? (est >= 0 ? "+" : "") + Ui.Money(est) : "–", fits && resourceOk ? Ui.ProfitColor(est) : UiTheme.InkSoft),
             new("Payback", fits && resourceOk && est > 0 ? $"{payback:0.#} years" : "–"),
         };
-        string descriptor = fits ? RecipeText(bt) + " a month" : $"Needs a {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot";
+        string descriptor = fits ? RecipeText(bt, method) + " a month" : $"Needs a {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot";
         Folio.AddRow(list, "build", bt.Id, CityView.Icon(bt.Id), bt.Name, descriptor, figs, verdict, chip, () =>
         {
             var f = Ui.Column(8);
@@ -589,21 +607,43 @@ public partial class Main : Control
             f.AddChild(CompendiumLink("arts:" + bt.Id, "Its history and methods in the Compendium"));
             f.AddChild(Folio.Section(1, "What it does"));
             var r = g.Data.Recipes[bt.Recipe];
-            f.AddChild(Ui.Label($"At full working, each month: {RecipeText(bt)}.", 14, null, true));
-            f.AddChild(Folio.Section(2, "Numbers"));
+            f.AddChild(Ui.Label($"At full working, each month: {RecipeText(bt, method)}.", 14, null, true));
+            if (tech != null)
+            {
+                f.AddChild(Folio.Section(2, "Method"));
+                if (methods.Count > 1)
+                {
+                    var pick = new OptionButton();
+                    for (int i = 0; i < methods.Count; i++)
+                    {
+                        var (_, mest) = g.Sim.EstimateBuilding(_city, bt.Id, methods[i].Id);
+                        pick.AddItem($"{methods[i].Name} (since {methods[i].FromYear}): {Ui.Money(methods[i].BuildCostPerLevel)}, {(mest >= 0 ? "+" : "−")}{Ui.Money(Math.Abs(mest))}/month");
+                        if (methods[i].Id == method) pick.Selected = i;
+                    }
+                    string typeId = bt.Id;
+                    pick.ItemSelected += i => { _buildMethod[typeId] = methods[(int)i].Id; refill(); };
+                    pick.TooltipText = "How the works is equipped. Newer methods usually cost more to build and save labour, fuel or materials.";
+                    f.AddChild(pick);
+                }
+                else f.AddChild(Ui.Label($"{tech.Name} (since {tech.FromYear}). The only method available now.", 14, null, true));
+                if (tech.PatentUntilYear > g.Snap.Year && tech.LicencePerBatch > 0)
+                    f.AddChild(Ui.Label($"Under patent until {tech.PatentUntilYear}: a licence of {Ui.Money(tech.LicencePerBatch)} per batch is paid to the patentee.", 13, UiTheme.InkSoft, true));
+                if (tech.HistoryId != null) f.AddChild(CompendiumLink("arts:" + tech.HistoryId, "This method in the Compendium"));
+            }
+            f.AddChild(Folio.Section(tech != null ? 3 : 2, "Numbers"));
             f.AddChild(Folio.Numbers(
-                ("Build cost", Ui.Money(bt.BuildCostFarthings), null),
-                ("Wages", Ui.Money(bt.WagesPerMonthFarthings) + " / month", "Paid whether or not the works runs"),
+                ("Build cost", Ui.Money(buildCost), null),
+                ("Wages", Ui.Money(wages) + " / month", "Paid whether or not the works runs"),
                 ("Profit", fits && resourceOk ? Ui.Money(est) + " / month" : "–", "At today's local prices, after wages, inputs and your own price impact"),
                 ("Payback", fits && resourceOk && est > 0 ? $"{payback:0.#} years" : "–", null)));
-            long after = g.Player.Cash - bt.BuildCostFarthings;
-            long monthCosts = bt.WagesPerMonthFarthings;
+            long after = g.Player.Cash - buildCost;
+            long monthCosts = wages;
             var cashAfter = Ui.Label($"Cash after building: {(after < 0 ? "−" : "")}{Ui.Money(Math.Abs(after))}"
                 + (after < 0 ? " (drawn on your credit line)" : after < monthCosts ? " (less than a month's wages)" : ""), 15, after < monthCosts ? UiTheme.Bad : UiTheme.Ink, true);
             cashAfter.TooltipText = "Your treasury less the build cost. Keep a month or two of wages and materials in hand.";
             cashAfter.MouseFilter = MouseFilterEnum.Pass;
             f.AddChild(cashAfter);
-            f.AddChild(Folio.Section(3, "Needs"));
+            f.AddChild(Folio.Section(tech != null ? 4 : 3, "Needs"));
             var needs = new List<string> { fits ? $"A {CityView.KindName(plot.Kind)} plot (this one fits)." : $"A {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot: not this one." };
             if (bt.RequiresResource >= 0) needs.Add(resourceOk ? $"Local {g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}: present here." : $"Local {g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}: not found in {g.City(_city).Name}.");
             foreach (var q in r.Inputs)
@@ -614,7 +654,7 @@ public partial class Main : Control
             }
             f.AddChild(Ui.Label(string.Join("\n", needs), 14, null, true));
             string id = bt.Id;
-            f.AddChild(Ui.Row(Ui.Button("Build " + Ui.Money(bt.BuildCostFarthings), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId)); ShowCardTabs(); },
+            f.AddChild(Ui.Row(Ui.Button("Build " + Ui.Money(buildCost), () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId, method)); ShowCardTabs(); },
                 affordable ? "Starts work next week" : "Not enough cash and credit", !fits || !resourceOk || !affordable)));
             return f;
         }, refill);
@@ -847,11 +887,13 @@ public partial class Main : Control
 
     private string BuildingName(string typeId) => _game!.Data.BuildingTypes[_game.Data.BuildingTypeIndex(typeId)].Name;
 
-    private string RecipeText(IRGuild.Sim.Data.BuildingType bt)
+    private string RecipeText(IRGuild.Sim.Data.BuildingType bt, string? method = null)
     {
         var d = _game!.Data;
         var r = d.Recipes[bt.Recipe];
-        string Part(IRGuild.Sim.Data.GoodQty q) => $"{q.Quantity * bt.BatchesPerMonth:N0} {d.Goods[q.Good].Unit} {d.Goods[q.Good].Name.ToLowerInvariant()}";
+        long batches = bt.BatchesPerMonth;
+        if (method != null && d.Technology?.Methods.FirstOrDefault(m => m.Id == method) is { } me) { r = d.Recipes[me.Recipe]; batches = me.BatchesPerLevel; }
+        string Part(IRGuild.Sim.Data.GoodQty q) => $"{q.Quantity * batches:N0} {d.Goods[q.Good].Unit} {d.Goods[q.Good].Name.ToLowerInvariant()}";
         string ins = r.Inputs.Length == 0 ? "(no inputs)" : string.Join(" + ", r.Inputs.Select(Part));
         return $"{ins} → {string.Join(" + ", r.Outputs.Select(Part))}";
     }
@@ -875,6 +917,23 @@ public partial class Main : Control
         status.TooltipText = "Profit is valued at local prices: output you ship elsewhere may earn more.";
         col.AddChild(status);
         long id = b.Id;
+        if (TechOf(b.Method) is { } tech)
+        {
+            var ml = Ui.Label($"Method: {tech.Name} (since {tech.FromYear})" + (tech.Obsolete ? ", now obsolete" : ""), 13, tech.Obsolete ? UiTheme.Bad : UiTheme.InkSoft, true);
+            ml.TooltipText = "How this works is equipped (ADR-012). Re-equip to a newer method below when it pays.";
+            ml.MouseFilter = MouseFilterEnum.Pass;
+            col.AddChild(ml);
+            foreach (var (m, cost, gain) in g.Sim.RetrofitOptions(b.Id).Take(3))
+            {
+                var mt = TechOf(m);
+                string mid = m;
+                string verb = mt?.Kind == "rebuild" ? "Rebuild with" : "Re-equip with";
+                col.AddChild(Ui.Row(
+                    Ui.Button($"{verb} {mt?.Name ?? m}: {Ui.Money(cost)}", () => Then(new RetrofitBuildingCommand(g.Tick, g.Me, id, mid)),
+                        (mt?.Kind == "rebuild" ? "The works stops while it is rebuilt. " : "") + "Gain at national prices and full working.", p.Cash + p.CreditLimit < cost),
+                    Ui.Label((gain >= 0 ? "+" : "−") + Ui.Money(Math.Abs(gain)) + "/month" + (gain > 0 ? $", pays back in {cost / (double)gain / 12.0:0.#} years" : ""), 13, Ui.ProfitColor(gain))));
+            }
+        }
         var buy = new CheckBox { Text = "Buy inputs here", ButtonPressed = b.AutoBuyInputs, TooltipText = "Buy a month's inputs in this town's market, when it pays" };
         var sell = new CheckBox { Text = "Sell output here", ButtonPressed = b.AutoSellOutputs, TooltipText = "Sell output in this town (stops when the price falls 30%). Untick to ship it with a route." };
         buy.Toggled += on => g.Do(new SetBuildingAutomationCommand(g.Tick, g.Me, id, on, sell.ButtonPressed));

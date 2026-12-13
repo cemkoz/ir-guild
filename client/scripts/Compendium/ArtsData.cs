@@ -54,7 +54,29 @@ public sealed class ArtsData
 
     /// <summary>Knowledge by date for now: methods in use in Britain are known; the next 15 years are expected,
     /// the 15 after that rumoured; anything later is unknown. Information assets will widen these windows later.</summary>
-    public static State StateOf(Method m, int year) =>
+    public static State StateOf(Method m, int year)
+    {
+        // The sim's methods (ADR-012) win where they map to this art: available there = known here; otherwise by its year.
+        if (SimMethods.TryGetValue(m.Id, out var sim))
+            return sim.available ? State.Available
+                : sim.fromYear <= year + 15 ? State.Expected
+                : sim.fromYear <= year + 30 ? State.Rumoured
+                : State.Unknown;
+        return ByDate(m, year);
+    }
+
+    /// <summary>Sim technology state by art id (TechnologySnapshot.HistoryId), refreshed when the book opens.</summary>
+    public static readonly System.Collections.Generic.Dictionary<string, (bool available, int fromYear)> SimMethods = new();
+
+    public static void SyncFromSim(IRGuild.Sim.WorldSnapshot? snap)
+    {
+        SimMethods.Clear();
+        foreach (var t in snap?.Technologies ?? System.Array.Empty<IRGuild.Sim.TechnologySnapshot>())
+            if (t.HistoryId is { } h)
+                SimMethods[h] = SimMethods.TryGetValue(h, out var o) ? (o.available || t.Available, System.Math.Min(o.fromYear, t.FromYear)) : (t.Available, t.FromYear);
+    }
+
+    private static State ByDate(Method m, int year) =>
         m.SortYear <= year ? State.Available
         : m.SortYear <= year + 15 ? State.Expected
         : m.SortYear <= year + 30 ? State.Rumoured
