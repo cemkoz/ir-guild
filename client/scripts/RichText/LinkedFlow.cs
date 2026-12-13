@@ -22,7 +22,7 @@ public partial class LinkedFlow : FlowDiagram
     public override string _GetTooltip(Vector2 at)
     {
         const float tok = 84, arrow = 44, mill = 104;
-        float x = at.X / Kit.U, w = base.Size.X / Kit.U;
+        float x = at.X / Kit.U, w = Size.X;   // Size is already in mock units (MockControl)
         float total = _ins.Count * tok + arrow + mill + arrow + _outs.Count * tok;
         float x0 = (w - total) / 2;
         if (x < x0) return "";
