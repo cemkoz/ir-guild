@@ -47,6 +47,17 @@ public static class StatusQuery
         return m;
     }
 
+    /// <summary>Years before the trade that the head may adopt a new method (Innovator: 1).</summary>
+    public static int EarlyAccessYears(GameData data, WorldState s, int firm)
+    {
+        var fam = s.Dynasty.OfFirm(firm);
+        var head = fam is null ? null : Traits.HeadOf(s.Dynasty, fam);
+        if (data.Dynasty is null || head is null || head.Traits == 0) return 0;
+        int m = 0;
+        for (int i = 0; i < data.Dynasty.Traits.Length; i++) if (head.Has(i)) m = Math2.MaxInt(m, data.Dynasty.Traits[i].EarlyAccessYears);
+        return m;
+    }
+
     /// <summary>Persuasion multiplier from the head's oratory (Orator 1.25). For the debate's persuasion score.</summary>
     public static Fixed Oratory(GameData data, WorldState s, int firm) => HeadProduct(data, s, firm, t => t.Oratory);
 

@@ -627,8 +627,11 @@ public partial class Main : Control
     /// <summary>Methods a firm could build this works type with now (ADR-012), oldest first; empty without technology data.</summary>
     private List<IRGuild.Sim.TechnologySnapshot> MethodsFor(string type) =>
         (_game!.Snap.Technologies ?? Array.Empty<IRGuild.Sim.TechnologySnapshot>())
-            .Where(t => t.BuildingType == type && t.Available && !t.BackgroundOnly && !t.Obsolete)
+            .Where(t => t.BuildingType == type && (t.Available || t.FromYear <= _game.Snap.Year + EarlyYears()) && !t.BackgroundOnly && !t.Obsolete)
             .OrderBy(t => t.FromYear).ToList();
+
+    /// <summary>An Innovator head of family may use new methods ahead of the trade (ADR-013 "Character traits").</summary>
+    private int EarlyYears() => _game!.Snap.Families?.FirstOrDefault(f => f.Firm == _game.Me)?.EarlyAccessYears ?? 0;
 
     private IRGuild.Sim.TechnologySnapshot? TechOf(string? id) =>
         id is null ? null : _game!.Snap.Technologies?.FirstOrDefault(t => t.Id == id);
