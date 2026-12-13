@@ -395,3 +395,307 @@
   sources:
   - W.T. Jackman, The Development of Transportation in Modern England, Vol. I (1916)
   - Charles Hadfield and Gordon Biddle, The Canals of North West England (1970)
+
+- id: panic_of_1825
+  name: Financial Panic of 1825 and Country Banking Reform (1826)
+  start: 1825-11
+  end: 1826-06
+  category: economic
+  effects_observed:
+  - series: uk_credit_crises_bank_failures_1791_1890
+    change: 76 English banks failed (6 London + ~70 country banks; 36 country banks in Dec 1825 alone);
+      BoE bullion fell from GBP 13.5m (Jan 1824) to GBP 1.26m (31 Dec 1825)
+    by: 1826
+    source: A. Andreades, History of the Bank of England (1909), pp. 251-254 (citing Sir Robert Peel,
+      Parl. Debates Vol. XIV, p. 286)
+  - series: uk_bank_rate_and_usury_cap_1770_1914
+    change: Bank Rate rose from 4% to the 5% statutory Usury Law ceiling on 13 Dec 1825; credit was rationed
+      by quantity until BoE emergency note expansion (+GBP 8.2m in Dec 1825)
+    by: 1825
+    source: Bank of England Millennium of Macroeconomic Data (BOERUKM); G.R. Porter (1851), p. 421
+  precursors:
+  - 1821 full resumption of gold convertibility and 1822-24 low interest rates (4% Bank Rate)
+  - Speculative boom in Latin American government bonds and mining shares (~GBP 150-200m subscribed)
+  - 1709 six-partner restriction leaving English country banks small and undercapitalised
+  british_policy_options_debated:
+  - Banking Copartnerships Act 1826 (7 Geo. IV c. 46) legalising joint-stock banks of issue >65 miles
+    from London
+  - abolition of notes under GBP 5 in England & Wales (effective April 1829)
+  - opening provincial Bank of England branches
+  sources:
+  - A. Andreades, History of the Bank of England (1909), pp. 248-255
+  - G.R. Porter, Progress of the Nation (1851), pp. 421-423
+  - L.S. Pressnell, Country Banking in the Industrial Revolution (1956)
+- id: liverpool_manchester_railway_opening_1830
+  name: Opening of the Liverpool and Manchester Railway
+  start: '1830-09-15'
+  end: '1831'
+  category: economic
+  effects_observed:
+  - series: uk_freight_rates_by_mode_1770_1914
+    change: Liverpool-Manchester light-goods/cotton freight cut one-third from 15s/ton (water) to 10s/ton
+      (rail); Bridgewater Canal cut tolls from 3s 8d to 2s 8d/ton
+    by: 1831
+    source: W.T. Jackman, Development of Transportation in Modern England (1916), Vol. II, pp. 529, 650
+  - series: uk_transit_times_by_corridor_1770_1914
+    change: Liverpool-Manchester transit cut from ~30 hours average by water (14h best) to ~2 hours by
+      steam railway
+    by: 1831
+    source: Edwin A. Pratt (1906), p. 25; G.R. Porter (1851), pp. 329-331
+  - series: uk_transport_capacity_and_tonnage_1770_1914
+    change: L&MR carried 108,558t goods + 11,235t coal + 445,047 passengers in 1831, rising to 230,634t
+      goods + 116,246t coal by 1835
+    by: 1835
+    source: G.R. Porter, Progress of the Nation (1851), p. 329
+  precursors:
+  - Congestion, Mersey tidal delays, and monopolistic 15s/ton water rates on Bridgewater & Mersey-Irwell
+    (Sandars 1824)
+  - Rainhill Trials locomotive competition (October 1829) won by Stephenson's Rocket
+  british_policy_options_debated:
+  - private statutory railway incorporation with maximum toll clauses vs canal-owner opposition
+  - carriage of Royal Mail by steam railway (commenced 11 Nov 1830)
+  sources:
+  - G.R. Porter, Progress of the Nation (1851), pp. 328-332
+  - W.T. Jackman (1916), Vol. II, Ch. VII, pp. 515-535
+- id: repeal_coastwise_coal_duty_1831
+  name: Repeal of Government Coastwise Coal Duty and London Coal Trade Act (1831)
+  start: '1831-03-01'
+  end: '1889-07-05'
+  category: economic
+  effects_observed:
+  - series: uk_coal_regional_prices_and_london_duties_1770_1913
+    change: Government coastwise coal duty (4s/ton, previously 7s 6d/ton to 1824) repealed 1 March 1831;
+      London Coal Exchange July price fell from 27s 6d (1830) to 19s 6d (1832) and 15s 9d (1833); City
+      municipal duties consolidated at 13d/ton until final abolition on 5 July 1889
+    by: 1833
+    source: G.R. Porter (1851), p. 278; John Holland, Fossil Fuel and Coal Trade (1835), pp. 372-373,
+      387-388
+  precursors:
+  - 1830 Parliamentary Select Committees on the State of the Coal Trade documenting 9s 4.5d/chaldron in
+    London statutory & customary charges
+  - Fraud and breakage inherent in volumetric chaldron sales vs weight sales
+  british_policy_options_debated:
+  - complete repeal of national coastwise coal taxation (enacted 1 & 2 Will. IV c. 16)
+  - mandatory sale by weight (ton/cwt) replacing the chaldron (1 & 2 Will. IV c. lxxvi)
+  - retention vs abolition of City of London Orphans/Metage improvement duties (finally expired 1889)
+  sources:
+  - John Holland, Fossil Fuel, Collieries, and Coal Trade (1835), Ch. XIX, pp. 368-389
+  - G.R. Porter, Progress of the Nation (1851), pp. 277-278
+- id: usury_laws_relaxation_and_repeal_1833_1854
+  name: Relaxation (1833, 1837) and Complete Repeal of the Usury Laws (1854)
+  start: '1833-08-29'
+  end: '1854-08-10'
+  category: economic
+  effects_observed:
+  - series: uk_bank_rate_and_usury_cap_1770_1914
+    change: Ended the 1714 5% statutory ceiling (12 Anne st. 2 c. 16) first for <=3-month bills (1833),
+      <=12-month bills (1837), and all loans (1854); Bank Rate breached 5% for the first time in August
+      1839 (6%), shifting crisis management from quantity rationing to price rationing (8% in 1847, 10%
+      in 1857 & 1866)
+    by: 1854
+    source: Statutes 3 & 4 Will. IV c. 98 (1833); 7 Will. IV & 1 Vict. c. 80 (1837); 17 & 18 Vict. c.
+      90 (1854); A. Andreades (1909), p. 261
+  precursors:
+  - Severe credit-rationing distress during 1793 and 1825 panics when 5% cap prevented Bank of England
+    from defending gold via Bank Rate
+  - 1832 Parliamentary Committee of Secrecy on the Bank of England Charter
+  british_policy_options_debated:
+  - selective bill-of-exchange exemption while keeping 5% cap on landed mortgages (1833-1854 compromise)
+  - complete free-market repeal of all statutory interest limits (enacted 1854)
+  sources:
+  - A. Andreades, History of the Bank of England (1909), pp. 260-262
+  - Thomas Tooke, History of Prices, Vol. II (1838)
+- id: commercial_crisis_1847
+  name: Commercial Crisis of 1847 and First Suspension of the Bank Charter Act
+  start: 1847-04
+  end: 1847-11
+  category: economic
+  effects_observed:
+  - series: uk_bank_rate_and_usury_cap_1770_1914
+    change: Bank Rate rose from 3.5% (Jan) to 5% (Apr, with private market discount jumping to 10-12%)
+      and peaked at 8% on 25 Oct 1847 upon Chancellor's Treasury Letter suspending the 1844 Act
+    by: 1847
+    source: A. Andreades (1909), pp. 334-337; Bank of England Millennium Data (BOERUKM)
+  - series: uk_credit_crises_bank_failures_1791_1890
+    change: GBP 15m in commercial liabilities failed Aug-Oct 1847; BoE banking reserve fell to GBP 1,176,000
+      on 23 Oct; Royal Bank of Liverpool and provincial banks collapsed before Treasury Letter restored
+      confidence without breaching fiduciary limit
+    by: 1847
+    source: A. Andreades (1909), pp. 335-337
+  precursors:
+  - 1846-47 Irish potato famine and European harvest failures triggering massive grain imports and bullion
+    outflow
+  - Railway Mania capital absorption (GBP 132.1m authorised in 1846) and abrupt mid-1847 wheat price crash
+    (131s to 49s 6d/qr)
+  british_policy_options_debated:
+  - strict enforcement of Peel's Bank Charter Act 1844 vs discretionary Treasury suspension letter
+  - lender-of-last-resort lending at penalty rate (8% minimum)
+  sources:
+  - A. Andreades, History of the Bank of England (1909), pp. 331-342
+  - R.H. Inglis Palgrave, Bank Rate and the Money Market (1903), pp. 58-59, 89
+- id: crisis_of_1857
+  name: Financial Crisis of 1857 and Statutory Breach of Bank Charter Act
+  start: 1857-10
+  end: 1857-12
+  category: economic
+  effects_observed:
+  - series: uk_bank_rate_and_usury_cap_1770_1914
+    change: Bank Rate raised rapidly to 10% (9 Nov 1857); Bank Charter Act suspended 12 Nov 1857 when
+      BoE banking reserve fell to GBP 384,114
+    by: 1857
+    source: A. Andreades (1909), pp. 348-351 (citing 1858 Select Committee on Bank Acts, pp. xl-xli)
+  - series: uk_credit_crises_bank_failures_1791_1890
+    change: Failure of Western Bank of Scotland, Liverpool Borough Bank, and Northumberland & Durham District
+      Bank; ONLY crisis in which BoE actually exceeded the 1844 fiduciary issue cap (GBP 928,000 max excess
+      in circulation on 20 Nov; Indemnity Act 21 Vict. c. 1)
+    by: 1857
+    source: A. Andreades (1909), pp. 349-351
+  precursors:
+  - August 1857 US banking and railway panic (Ohio Life Insurance & Trust failure) transmitted to British
+    American-trade houses and joint-stock banks
+  - Post-Crimean War trade expansion and thin provincial bank reserves
+  british_policy_options_debated:
+  - Treasury indemnity letter (12 Nov 1857) conditioned on >=10% Bank Rate
+  - Parliamentary Act of Indemnity (21 Vict. c. 1) passed 12 Dec 1857
+  sources:
+  - A. Andreades, History of the Bank of England (1909), pp. 343-352
+  - R.H. Inglis Palgrave, Bank Rate and the Money Market (1903), pp. 89-93
+- id: overend_gurney_crisis_1866
+  name: Overend, Gurney & Co. Collapse ('Black Friday') and 1866 Financial Crisis
+  start: '1866-05-10'
+  end: 1866-08
+  category: economic
+  effects_observed:
+  - series: uk_bank_rate_and_usury_cap_1770_1914
+    change: Bank Rate spiked to 10% on 12 May 1866 and remained at 10% for three months; Bank Charter
+      Act suspended evening of Black Friday (11 May 1866)
+    by: 1866
+    source: A. Andreades (1909), pp. 353-360; Bank of England Millennium Data (BOERUKM)
+  - series: uk_credit_crises_bank_failures_1791_1890
+    change: Overend, Gurney & Co. (London's largest discount house) failed with >GBP 11m liabilities;
+      BoE advanced GBP 4m on 11 May alone and GBP 12,225,000 in 5 days without breaching statutory issue
+      limit
+    by: 1866
+    source: A. Andreades (1909), pp. 356-360
+  precursors:
+  - 1862 Companies Act limited-liability finance-company boom and illiquid railway-contractor bills held
+    by Overend, Gurney
+  - Cotton Famine post-war price unwinding (1865-66)
+  british_policy_options_debated:
+  - Refusal to bail out insolvent Overend, Gurney while lending freely to solvent market at 10% penalty
+    rate (later codified in Walter Bagehot's Lombard Street, 1873)
+  - Third suspension of Bank Charter Act 1844 (11 May 1866)
+  sources:
+  - A. Andreades, History of the Bank of England (1909), pp. 353-361
+  - Walter Bagehot, Lombard Street (1873)
+- id: continental_system_1806_1814
+  name: Napoleon's Continental System (Berlin & Milan Decrees) and British Orders in Council
+  start: '1806-11-21'
+  end: 1814-04
+  category: war
+  effects_observed:
+  - series: uk_marine_insurance_and_shipping_loss_rates_1790_1913
+    change: Wartime Lloyd's marine insurance premia surged to 10-25% (vs 1.5-3% peacetime); Baltic/North
+      Sea trade diverted through Heligoland & Malta smuggling hubs
+    by: 1810
+    source: Christopher Kingston (2007), JEH 67(2); Francois Crouzet, L'Economie Britannique et le Blocus
+      Continental (1958)
+  precursors:
+  - Berlin Decree (21 Nov 1806) declaring British Isles under blockade
+  - British Orders in Council (Jan & Nov 1807) requiring neutral ships to call at British ports
+  - Milan Decree (17 Dec 1807) declaring ships obeying Orders in Council lawful prize
+  british_policy_options_debated:
+  - enforcement vs revocation of Orders in Council (revoked June 1812, too late to avert War of 1812)
+  - licensed contraband trade and expansion into Latin American & colonial markets
+  sources:
+  - Francois Crouzet, L'Economie Britannique et le Blocus Continental, 1806-1813 (1958)
+  - G.R. Porter, Progress of the Nation (1851), p. 415
+- id: us_embargo_act_1807_1809
+  name: U.S. Embargo Act (1807-1809) and Non-Intercourse Act
+  start: '1807-12-22'
+  end: '1809-03-01'
+  category: diplomatic
+  effects_observed:
+  - series: uk_cotton_and_yarn_prices_1770_1800
+    change: Temporary cutoff of US raw cotton & grain exports to Britain in 1808; Liverpool Upland cotton
+      prices surged >60% and UK imports shifted temporarily toward Brazil and West Indies
+    by: 1808
+    source: Thomas Tooke, History of Prices, Vol. I-II (1838); James A. Mann (1860)
+  precursors:
+  - Chesapeake-Leopard affair (22 June 1807) and British impressment of seamen
+  - British Orders in Council and French Milan Decree trapping neutral US shipping
+  british_policy_options_debated:
+  - refusal to revoke Orders in Council during Jefferson's embargo
+  - alternative raw cotton sourcing from Brazil and British West Indies
+  sources:
+  - 'Douglas A. Irwin, ''The Welfare Cost of Autarky: Evidence from the Jeffersonian Trade Embargo, 1807-09'',
+    Review of International Economics 13(4), 2005'
+  - Thomas Tooke, History of Prices, Vol. I (1838)
+- id: war_of_1812_trade_disruption
+  name: War of 1812 (Anglo-American War) and Atlantic Shipping Disruption
+  start: '1812-06-18'
+  end: '1815-02-17'
+  category: war
+  effects_observed:
+  - series: uk_marine_insurance_and_shipping_loss_rates_1790_1913
+    change: Atlantic & West Indies Lloyd's insurance premia jumped to 12-25%+ under American privateer
+      raids; US cotton & cloth trade halted until Treaty of Ghent ratification (Feb 1815)
+    by: 1814
+    source: Christopher Kingston (2007); Wright & Fayle, History of Lloyd's (1928)
+  precursors:
+  - US declaration of war (18 June 1812) two days after Britain announced repeal of Orders in Council
+    (16 June 1812)
+  - Impressment and maritime neutral-rights disputes
+  british_policy_options_debated:
+  - Royal Navy blockade of US Atlantic coast (1813-1814)
+  - Treaty of Ghent peace settlement (signed 24 Dec 1814; ratified 17 Feb 1815)
+  sources:
+  - 'Brian Arthur, How Britain Won the War of 1812: The Royal Navy''s Blockades of the United States,
+    1812-1815 (2011)'
+  - Thomas Ellison, The Cotton Trade of Great Britain (1886)
+- id: east_india_company_monopoly_abolition_1813_1833
+  name: Abolition of East India Company Trade Monopolies (India 1813; China 1833/34)
+  start: '1813-07-21'
+  end: '1834-04-22'
+  category: economic
+  effects_observed:
+  - series: uk_cotton_piece_goods_exports_by_destination_1820_1913
+    change: 'Opening India trade (Charter Act 1813, 53 Geo. III c. 155) and China trade (Charter Act 1833,
+      3 & 4 Will. IV c. 85, effective 22 April 1834) unlocked massive Lancashire Asian exports: India+China
+      rose from 14.2m yds (1820) to 175.0m yds (1840), 1,149.3m yds (1860), and 2,445.4m yds (1880)'
+    by: 1840
+    source: Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 63-64
+  precursors:
+  - Outport (Liverpool, Glasgow, Bristol) and Lancashire manufacturer petitions against London EIC monopoly
+    during Continental System closures
+  - Charter Act 1813 (53 Geo. III c. 155) ended India monopoly while keeping China tea monopoly; Charter
+    Act 1833 (3 & 4 Will. IV c. 85) ended China monopoly effective 22 April 1834
+  british_policy_options_debated:
+  - opening Indian and Chinese ports to private British shipping and cotton exports
+  - retention vs abolition of EIC commercial trading privileges
+  sources:
+  - Charter Act 1813 (53 Geo. III c. 155); Government of India / Charter Act 1833 (3 & 4 Will. IV c. 85)
+  - Thomas Ellison, The Cotton Trade of Great Britain (1886), pp. 63-64
+  - Michael Greenberg, British Trade and the Opening of China, 1800-42 (CUP, 1951)
+- id: repeal_of_navigation_acts_1849
+  name: Repeal of the British Navigation Acts (1849)
+  start: '1849-06-26'
+  end: '1854-03-23'
+  category: economic
+  effects_observed:
+  - series: uk_london_coal_imports_and_port_clearances_1770_1913
+    change: Navigation Act 1849 (12 & 13 Vict. c. 29, effective 1 Jan 1850) opened British foreign & colonial
+      carrying trades to foreign vessels (coasting trade opened 1854 by 17 & 18 Vict. c. 5); UK foreign
+      shipping clearances expanded rapidly from 7.08m tons (1849) to >66m tons entered by 1907
+    by: 1854
+    source: G.R. Porter, Progress of the Nation (1851), p. 398; Board of Trade Statistical Abstract No.
+      62 (1915), Table 59
+  precursors:
+  - Repeal of the Corn Laws (1846) and colonial complaints over high protected British freight rates
+  - Confidence in British iron/steam shipbuilding competitiveness
+  british_policy_options_debated:
+  - immediate repeal of foreign & colonial navigation restrictions (effective 1 Jan 1850)
+  - deferred opening of British coasting trade (completed 1854)
+  sources:
+  - Navigation Act 1849 (12 & 13 Vict. c. 29); Coasting Trade Act 1854 (17 & 18 Vict. c. 5)
+  - Sarah Palmer, Politics, Shipping and the Repeal of the Navigation Laws (MUP, 1990)

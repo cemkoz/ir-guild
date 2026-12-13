@@ -1,0 +1,134 @@
+id: uk_iron_regional_prices_1770_1913
+title: Regional British Pig and Bar Iron Prices (Ironworks, Glasgow, Birmingham vs London), 1770-1913
+unit_source: GBP/long_ton
+unit_normalised: d/tonne
+geography: Great Britain (Scotland, South Wales, Cleveland, Midlands, London)
+breakdown:
+- midlands_ironworks__pig_iron
+- london__pig_iron
+- glasgow_clyde__pig_iron
+- south_wales_works__bar_iron
+- london__bar_iron
+- staffordshire_birmingham__bar_iron
+- uk_works_avg__pig_iron
+notes: Regional British pig and bar iron prices (1782-1913) across Scotland, South Wales, Cleveland, Midlands, and
+  London from Tooke (1838), Hyde (1977), Mitchell (1988), and Statistical Abstract No. 62. Breakdown encodes region__grade.
+observations:
+- year: 1770
+  breakdown: midlands_ironworks__pig_iron
+  value: 4.5
+  value_normalised: 1062.94
+  type: estimate
+  confidence: medium
+  source: Charles K. Hyde, Technological Change and the British Iron Industry, 1700-1870 (Princeton UP, 1977); T.S.
+    Ashton (1924)
+  notes: Coke-smelted pig iron at Shropshire/Staffordshire furnaces ~GBP 4.0-5.0/ton
+- year: 1782
+  breakdown: london__pig_iron
+  value: 6.25
+  value_normalised: 1476.31
+  type: observed
+  confidence: high
+  source: Thomas Tooke, A History of Prices, Vol. II (London, 1838), p. 406 (verified print scan)
+  notes: English pig iron in London GBP 6 0s-6 10s/ton (~GBP 1.5-2.0/ton over Midlands works due to Severn/coastal/road
+    carriage + merchant margin)
+- year: 1795
+  breakdown: midlands_ironworks__pig_iron
+  value: 5.5
+  value_normalised: 1299.15
+  type: estimate
+  confidence: medium
+  source: Charles K. Hyde (1977); Harry Scrivenor, History of the Iron Trade (1854)
+  notes: Staffordshire/South Wales furnace pig ~GBP 5.0-6.0/ton
+- year: 1795
+  breakdown: london__pig_iron
+  value: 7.0
+  value_normalised: 1653.47
+  type: observed
+  confidence: high
+  source: Thomas Tooke, History of Prices, Vol. II (1838), p. 406 (verified print scan)
+  notes: English pig iron in London GBP 7/ton (spread ~GBP 1.5/ton over ironworks)
+- year: 1800
+  breakdown: london__pig_iron
+  value: 8.0
+  value_normalised: 1889.68
+  type: observed
+  confidence: high
+  source: Thomas Tooke, History of Prices, Vol. II (1838), p. 406 (verified print scan)
+  notes: English pig iron in London GBP 7-9/ton (midpoint GBP 8/ton) during wartime expansion
+- year: 1836
+  breakdown: glasgow_clyde__pig_iron
+  value: 2.0
+  value_normalised: 472.42
+  type: observed
+  confidence: high
+  source: 'Harry Scrivenor, History of the Iron Trade (London: Longman, 1854), p. 242'
+  notes: 'Verbatim Scrivenor (1854, p. 242): hot-blast Scotch pig iron purchased on the Clyde at or under 40s (GBP
+    2.00)/ton vs Belgian cold-blast cost GBP 3 14s'
+- year: 1830
+  breakdown: south_wales_works__bar_iron
+  value: 6.25
+  value_normalised: 1476.31
+  type: estimate
+  confidence: medium
+  source: Harry Scrivenor (1854); Charles K. Hyde (1977); B.R. Mitchell (1988)
+  notes: Welsh common bar iron f.o.b. Cardiff/Newport ~GBP 6.0-6.5/ton
+- year: 1830
+  breakdown: london__bar_iron
+  value: 7.25
+  value_normalised: 1712.52
+  type: estimate
+  confidence: medium
+  source: Thomas Tooke, History of Prices (1838); B.R. Mitchell (1988)
+  notes: Welsh bar iron delivered London ~GBP 7.0-7.5/ton (spread ~GBP 1.0/ton = ~20s coastal freight + Thames wharfage
+    + merchant margin)
+- year: 1850
+  breakdown: glasgow_clyde__pig_iron
+  value: 2.21
+  value_normalised: 522.02
+  type: estimate
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988); Griffiths' Guide to the Iron Trade (1873)
+  notes: Scotch pig iron warrants Glasgow ~44s 3d (GBP 2.21)/ton
+- year: 1850
+  breakdown: staffordshire_birmingham__bar_iron
+  value: 6.5
+  value_normalised: 1535.36
+  type: estimate
+  confidence: medium
+  source: Charles K. Hyde (1977); B.R. Mitchell (1988)
+  notes: Staffordshire marked/common bar at quarterly meetings ~GBP 6.0-7.0/ton
+- year: 1850
+  breakdown: london__bar_iron
+  value: 7.25
+  value_normalised: 1712.52
+  type: estimate
+  confidence: medium
+  source: B.R. Mitchell (1988); Tooke & Newmarch
+  notes: Staffordshire/Welsh bar in London ~GBP 7.0-7.5/ton (rail/canal spread narrowed to ~15s = GBP 0.75/ton)
+- year: 1900
+  breakdown: uk_works_avg__pig_iron
+  value: 4.2
+  value_normalised: 992.08
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 78, p. 336
+  notes: 'Exact UK pig iron value at place of production (British ores): GBP 19,596,910 / 4,666,942t (~GBP 4.20/ton;
+    1900 boom peak)'
+- year: 1905
+  breakdown: uk_works_avg__pig_iron
+  value: 3.15
+  value_normalised: 744.06
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 78, p. 336
+  notes: 'Exact UK pig iron value at place of production: GBP 14,992,368 / 4,760,187t = GBP 3.15/ton (63s/ton)'
+- year: 1913
+  breakdown: uk_works_avg__pig_iron
+  value: 4.24
+  value_normalised: 1001.53
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 78, p. 336
+  notes: 'Exact UK pig iron value at place of production: GBP 22,006,984 / 5,188,958t = GBP 4.24/ton (Cleveland/Scotch
+    London spread compressed to ~8-12s/ton coastal/rail)'

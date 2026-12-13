@@ -73,7 +73,9 @@ public static class Ui
     public static ScrollContainer Scroll(Control content)
     {
         var s = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
-            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+            // ShowNever (Auto, not Disabled): the content's width must not propagate up, or the side panel and the
+            // map/panel split resize every time a number on screen gets wider.
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Auto };
         s.AddChild(content);
         return s;
     }

@@ -1,0 +1,542 @@
+id: uk_cotton_piece_goods_exports_by_destination_1820_1913
+title: UK Cotton Piece-Goods Exports by World Destination at Decade Points, 1820-1913
+unit_source: million_yards
+unit_normalised: yards
+geography: United Kingdom (exports by world destination)
+breakdown:
+- europe_excl_turkey
+- turkey_egypt_africa
+- americas_excl_us
+- united_states
+- all_other
+- total_all_destinations
+- east_indies_and_china_combined
+- british_east_indies
+- china_japan_java
+notes: UK cotton piece-goods exports by world destination at decade points (1820-1913), transcribed verbatim from
+  Ellison (1886) pp. 63-64 and UK Board of Trade Statistical Abstracts. Breakdown encodes destination.
+observations:
+- year: 1820
+  breakdown: europe_excl_turkey
+  value: 127.7
+  value_normalised: 127700000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (50.9% of UK piece-goods exports)
+- year: 1820
+  breakdown: turkey_egypt_africa
+  value: 9.5
+  value_normalised: 9500000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (3.79% of UK piece-goods exports)
+- year: 1820
+  breakdown: americas_excl_us
+  value: 56.0
+  value_normalised: 56000000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (22.32% of UK piece-goods exports)
+- year: 1820
+  breakdown: united_states
+  value: 23.8
+  value_normalised: 23800000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (9.49% of UK piece-goods exports)
+- year: 1820
+  breakdown: all_other
+  value: 19.7
+  value_normalised: 19700000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (7.85% of UK piece-goods exports)
+- year: 1820
+  breakdown: total_all_destinations
+  value: 250.9
+  value_normalised: 250900000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (100.0% of UK piece-goods exports)
+- year: 1820
+  breakdown: east_indies_and_china_combined
+  value: 14.2
+  value_normalised: 14200000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Ellison brackets British East Indies & China/Japan/Java together in 1820 (5.66% of total)
+- year: 1830
+  breakdown: europe_excl_turkey
+  value: 137.4
+  value_normalised: 137400000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (30.9% of UK piece-goods exports)
+- year: 1830
+  breakdown: turkey_egypt_africa
+  value: 40.0
+  value_normalised: 40000000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (9.0% of UK piece-goods exports)
+- year: 1830
+  breakdown: americas_excl_us
+  value: 140.8
+  value_normalised: 140800000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (31.67% of UK piece-goods exports)
+- year: 1830
+  breakdown: united_states
+  value: 49.3
+  value_normalised: 49300000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (11.09% of UK piece-goods exports)
+- year: 1830
+  breakdown: all_other
+  value: 20.2
+  value_normalised: 20200000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (4.54% of UK piece-goods exports)
+- year: 1830
+  breakdown: total_all_destinations
+  value: 444.6
+  value_normalised: 444600000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (100.0% of UK piece-goods exports)
+- year: 1830
+  breakdown: east_indies_and_china_combined
+  value: 56.9
+  value_normalised: 56900000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Ellison brackets British East Indies & China/Japan/Java together in 1830 (12.8% of total)
+- year: 1840
+  breakdown: europe_excl_turkey
+  value: 200.4
+  value_normalised: 200400000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (25.35% of UK piece-goods exports)
+- year: 1840
+  breakdown: turkey_egypt_africa
+  value: 74.6
+  value_normalised: 74600000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (9.44% of UK piece-goods exports)
+- year: 1840
+  breakdown: americas_excl_us
+  value: 278.6
+  value_normalised: 278600000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (35.24% of UK piece-goods exports)
+- year: 1840
+  breakdown: united_states
+  value: 32.1
+  value_normalised: 32100000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (4.06% of UK piece-goods exports)
+- year: 1840
+  breakdown: all_other
+  value: 29.9
+  value_normalised: 29900000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (3.78% of UK piece-goods exports)
+- year: 1840
+  breakdown: total_all_destinations
+  value: 790.6
+  value_normalised: 790600000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (100.0% of UK piece-goods exports)
+- year: 1840
+  breakdown: british_east_indies
+  value: 145.1
+  value_normalised: 145100000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (18.35% of UK piece-goods exports)
+- year: 1840
+  breakdown: china_japan_java
+  value: 29.9
+  value_normalised: 29900000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (3.78% of UK piece-goods exports)
+- year: 1850
+  breakdown: europe_excl_turkey
+  value: 222.1
+  value_normalised: 222100000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (16.35% of UK piece-goods exports)
+- year: 1850
+  breakdown: turkey_egypt_africa
+  value: 193.9
+  value_normalised: 193900000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (14.28% of UK piece-goods exports)
+- year: 1850
+  breakdown: americas_excl_us
+  value: 360.4
+  value_normalised: 360400000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (26.54% of UK piece-goods exports)
+- year: 1850
+  breakdown: united_states
+  value: 104.2
+  value_normalised: 104200000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (7.67% of UK piece-goods exports)
+- year: 1850
+  breakdown: all_other
+  value: 58.9
+  value_normalised: 58900000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (4.34% of UK piece-goods exports)
+- year: 1850
+  breakdown: total_all_destinations
+  value: 1358.2
+  value_normalised: 1358200000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (100.0% of UK piece-goods exports)
+- year: 1850
+  breakdown: british_east_indies
+  value: 314.4
+  value_normalised: 314400000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (23.15% of UK piece-goods exports)
+- year: 1850
+  breakdown: china_japan_java
+  value: 104.3
+  value_normalised: 104300000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (7.68% of UK piece-goods exports)
+- year: 1860
+  breakdown: europe_excl_turkey
+  value: 200.5
+  value_normalised: 200500000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (7.49% of UK piece-goods exports)
+- year: 1860
+  breakdown: turkey_egypt_africa
+  value: 357.8
+  value_normalised: 357800000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (13.37% of UK piece-goods exports)
+- year: 1860
+  breakdown: americas_excl_us
+  value: 527.1
+  value_normalised: 527100000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (19.7% of UK piece-goods exports)
+- year: 1860
+  breakdown: united_states
+  value: 226.8
+  value_normalised: 226800000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (8.47% of UK piece-goods exports)
+- year: 1860
+  breakdown: all_other
+  value: 214.7
+  value_normalised: 214700000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (8.02% of UK piece-goods exports)
+- year: 1860
+  breakdown: total_all_destinations
+  value: 2676.2
+  value_normalised: 2676200000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (100.0% of UK piece-goods exports)
+- year: 1860
+  breakdown: british_east_indies
+  value: 825.1
+  value_normalised: 825100000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (30.83% of UK piece-goods exports)
+- year: 1860
+  breakdown: china_japan_java
+  value: 324.2
+  value_normalised: 324200000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (12.11% of UK piece-goods exports)
+- year: 1870
+  breakdown: europe_excl_turkey
+  value: 294.6
+  value_normalised: 294600000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (9.06% of UK piece-goods exports)
+- year: 1870
+  breakdown: turkey_egypt_africa
+  value: 670.5
+  value_normalised: 670500000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (20.61% of UK piece-goods exports)
+- year: 1870
+  breakdown: americas_excl_us
+  value: 594.5
+  value_normalised: 594500000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (18.28% of UK piece-goods exports)
+- year: 1870
+  breakdown: united_states
+  value: 103.3
+  value_normalised: 103300000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (3.18% of UK piece-goods exports)
+- year: 1870
+  breakdown: all_other
+  value: 188.4
+  value_normalised: 188400000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (5.79% of UK piece-goods exports)
+- year: 1870
+  breakdown: total_all_destinations
+  value: 3252.8
+  value_normalised: 3252800000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (100.0% of UK piece-goods exports)
+- year: 1870
+  breakdown: british_east_indies
+  value: 923.3
+  value_normalised: 923300000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (28.38% of UK piece-goods exports)
+- year: 1870
+  breakdown: china_japan_java
+  value: 478.2
+  value_normalised: 478200000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (14.7% of UK piece-goods exports)
+- year: 1880
+  breakdown: europe_excl_turkey
+  value: 365.1
+  value_normalised: 365100000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (8.12% of UK piece-goods exports)
+- year: 1880
+  breakdown: turkey_egypt_africa
+  value: 588.6
+  value_normalised: 588600000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (13.09% of UK piece-goods exports)
+- year: 1880
+  breakdown: americas_excl_us
+  value: 651.6
+  value_normalised: 651600000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (14.49% of UK piece-goods exports)
+- year: 1880
+  breakdown: united_states
+  value: 77.9
+  value_normalised: 77900000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (1.73% of UK piece-goods exports)
+- year: 1880
+  breakdown: all_other
+  value: 367.7
+  value_normalised: 367700000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (8.18% of UK piece-goods exports)
+- year: 1880
+  breakdown: total_all_destinations
+  value: 4496.3
+  value_normalised: 4496300000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (100.0% of UK piece-goods exports)
+- year: 1880
+  breakdown: british_east_indies
+  value: 1813.4
+  value_normalised: 1813400000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (40.33% of UK piece-goods exports)
+- year: 1880
+  breakdown: china_japan_java
+  value: 632.0
+  value_normalised: 632000000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (14.06% of UK piece-goods exports)
+- year: 1882
+  breakdown: europe_excl_turkey
+  value: 348.7
+  value_normalised: 348700000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (8.02% of UK piece-goods exports)
+- year: 1882
+  breakdown: turkey_egypt_africa
+  value: 540.2
+  value_normalised: 540200000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (12.42% of UK piece-goods exports)
+- year: 1882
+  breakdown: americas_excl_us
+  value: 783.9
+  value_normalised: 783900000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (18.03% of UK piece-goods exports)
+- year: 1882
+  breakdown: united_states
+  value: 74.0
+  value_normalised: 74000000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (1.7% of UK piece-goods exports)
+- year: 1882
+  breakdown: all_other
+  value: 331.5
+  value_normalised: 331500000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (7.62% of UK piece-goods exports)
+- year: 1882
+  breakdown: total_all_destinations
+  value: 4348.7
+  value_normalised: 4348700000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (100.0% of UK piece-goods exports)
+- year: 1882
+  breakdown: british_east_indies
+  value: 1664.8
+  value_normalised: 1664800000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (38.28% of UK piece-goods exports)
+- year: 1882
+  breakdown: china_japan_java
+  value: 605.6
+  value_normalised: 605600000.0
+  type: observed
+  confidence: high
+  source: 'Thomas Ellison, The Cotton Trade of Great Britain (London: Effingham Wilson, 1886), Ch. VI, pp. 63-64'
+  notes: Verbatim Ellison p. 63 (13.93% of UK piece-goods exports)
+- year: 1890
+  breakdown: total_all_destinations
+  value: 5125.0
+  value_normalised: 5125000000.0
+  type: estimate
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (CUP, 1988); D.A. Farnie (1979); UK Board of Trade Annual
+    Statements of Trade
+  notes: Total UK cotton piece-goods exports ~5,125m yards (India ~43% share; Europe ~7-8%)
+- year: 1900
+  breakdown: total_all_destinations
+  value: 5032.0
+  value_normalised: 5032000000.0
+  type: estimate
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (CUP, 1988); D.A. Farnie (1979); UK Board of Trade Annual
+    Statements of Trade
+  notes: Total UK cotton piece-goods exports ~5,032m yards (Board of Trade Trade & Navigation Returns)
+- year: 1913
+  breakdown: total_all_destinations
+  value: 7075.0
+  value_normalised: 7075000000.0
+  type: estimate
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (CUP, 1988); D.A. Farnie (1979); UK Board of Trade Annual
+    Statements of Trade
+  notes: All-time historical peak of British cotton piece-goods exports (~7,075m yards; India ~3,057m yds = 43.2%,
+    China/Hong Kong ~717m yds, D.A. Farnie 1979 / Mitchell 1988)

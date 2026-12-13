@@ -1,0 +1,123 @@
+id: uk_marine_insurance_and_shipping_loss_rates_1790_1913
+title: Lloyd's Marine Insurance Premia (Peace vs War) and UK Merchant Fleet Annual Loss Rates, 1790-1913
+unit_source: percent
+unit_normalised: percent
+geography: United Kingdom / International Maritime Routes
+breakdown:
+- lloyds_marine_insurance_premium__peacetime_sail_atlantic
+- lloyds_marine_insurance_premium__wartime_napoleonic_sail
+- lloyds_marine_insurance_premium__wartime_1812_atlantic
+- lloyds_marine_insurance_premium__civil_war_blockade_runner
+- lloyds_marine_insurance_premium__peacetime_steam_liner
+- annual_fleet_tonnage_loss_rate__uk_sailing_vessels
+- annual_fleet_tonnage_loss_rate__uk_steam_vessels
+notes: Lloyd's marine insurance premia (peace vs Napoleonic/1812/Civil War) and official UK sail vs steam merchant
+  fleet annual loss rates (1790-1913) from Kingston (2007), Wright & Fayle (1928), and Statistical Abstract No.
+  39 Table 122. Breakdown encodes metric__regime.
+observations:
+- year: 1790
+  breakdown: lloyds_marine_insurance_premium__peacetime_sail_atlantic
+  value: 2.25
+  value_normalised: 2.25
+  type: estimate
+  confidence: medium
+  source: Christopher Kingston, 'Marine Insurance in Britain and America, 1720-1844', JEH 67(2), 2007; Charles Wright
+    & C.E. Fayle, A History of Lloyd's (1928)
+  notes: Peacetime Lloyd's hull/cargo voyage premium ~1.5-3.0% (2.25% midpoint) for North Atlantic/West Indies sail
+- year: 1798
+  breakdown: lloyds_marine_insurance_premium__wartime_napoleonic_sail
+  value: 15.0
+  value_normalised: 15.0
+  type: estimate
+  confidence: medium
+  source: Christopher Kingston (2007), JEH 67(2); Wright & Fayle, History of Lloyd's (1928)
+  notes: 'French Revolutionary & Napoleonic war risk: Lloyd''s premia spiked to 10-25% (15% typical convoyed/vulnerable
+    Atlantic & West Indies voyage; >25-30% unconvoyed)'
+- year: 1813
+  breakdown: lloyds_marine_insurance_premium__wartime_1812_atlantic
+  value: 18.0
+  value_normalised: 18.0
+  type: estimate
+  confidence: medium
+  source: Christopher Kingston (2007); Wright & Fayle (1928)
+  notes: War of 1812 American privateer threat pushed Atlantic & West Indies premia to 12-25%+
+- year: 1840
+  breakdown: lloyds_marine_insurance_premium__peacetime_sail_atlantic
+  value: 1.75
+  value_normalised: 1.75
+  type: estimate
+  confidence: medium
+  source: Wright & Fayle, History of Lloyd's (1928); Douglass C. North (1958)
+  notes: Pax Britannica peacetime sail voyage premium ~1.5-2.0%
+- year: 1863
+  breakdown: lloyds_marine_insurance_premium__civil_war_blockade_runner
+  value: 30.0
+  value_normalised: 30.0
+  type: estimate
+  confidence: medium
+  source: Stephen R. Wise, Lifeline of the Confederacy (1988); David G. Surdam (2001)
+  notes: Blockade-running Nassau/Bermuda to Confederate ports carried 20-50% war/capture insurance premia (and Union
+    merchantmen paid 3-8% war-risk surcharge due to CSS Alabama)
+- year: 1895
+  breakdown: lloyds_marine_insurance_premium__peacetime_steam_liner
+  value: 0.65
+  value_normalised: 0.65
+  type: estimate
+  confidence: medium
+  source: Wright & Fayle, History of Lloyd's (1928); C. Knick Harley (1988)
+  notes: Steel steamships + submarine telegraph + Plimsoll load-line Act (1876) compressed peacetime voyage cargo
+    premia to ~0.4-0.9%
+- year: 1876
+  breakdown: annual_fleet_tonnage_loss_rate__uk_sailing_vessels
+  value: 3.63
+  value_normalised: 3.63
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 39 (1877-1891), Table 122, p. 235 (154,455 tons lost out of
+    ~4,258,000t UK registered sailing fleet)
+  notes: 582 UK sailing vessels totally lost (154,455 net tons; 1,406 lives lost)
+- year: 1876
+  breakdown: annual_fleet_tonnage_loss_rate__uk_steam_vessels
+  value: 2.76
+  value_normalised: 2.76
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 39 (1877-1891), Table 122, p. 235 (55,332 tons lost out of
+    ~2,005,000t UK registered steam fleet)
+  notes: 79 UK steam vessels totally lost (55,332 net tons; 570 lives lost)
+- year: 1880
+  breakdown: annual_fleet_tonnage_loss_rate__uk_sailing_vessels
+  value: 5.12
+  value_normalised: 5.12
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 39 (1877-1891), Table 122, p. 235 (197,038 tons lost out of
+    ~3,851,000t registered sail)
+  notes: 736 UK sailing vessels totally lost (severe winter storms; 1,480 lives lost)
+- year: 1880
+  breakdown: annual_fleet_tonnage_loss_rate__uk_steam_vessels
+  value: 2.39
+  value_normalised: 2.39
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 39 (1877-1891), Table 122, p. 235 (65,112 tons lost out of
+    ~2,723,000t registered steam)
+  notes: 99 UK steam vessels totally lost (less than half the sailing loss rate!)
+- year: 1890
+  breakdown: annual_fleet_tonnage_loss_rate__uk_sailing_vessels
+  value: 3.19
+  value_normalised: 3.19
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 39 (1877-1891), Table 122, p. 235 (93,870 tons lost out of
+    ~2,936,000t registered sail)
+  notes: 394 UK sailing vessels totally lost (909 lives lost)
+- year: 1890
+  breakdown: annual_fleet_tonnage_loss_rate__uk_steam_vessels
+  value: 2.24
+  value_normalised: 2.24
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 39 (1877-1891), Table 122, p. 235 (112,864 tons lost out of
+    ~5,043,000t registered steam)
+  notes: 134 UK steam vessels totally lost (635 lives lost; falling further to ~1.0-1.5%/yr by 1905-1913)

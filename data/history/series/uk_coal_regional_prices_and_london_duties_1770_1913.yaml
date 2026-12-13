@@ -1,0 +1,846 @@
+id: uk_coal_regional_prices_and_london_duties_1770_1913
+title: Regional British Coal Prices (Newcastle, Pithead, Manchester, Black Country, London) and London Coal Duties,
+  1760-1913
+unit_source: shillings/long_ton
+unit_normalised: d/tonne
+geography: Great Britain (Newcastle, Lancashire, Black Country, London, UK pithead)
+breakdown:
+- manchester_delivered__price
+- newcastle_pithead__price
+- london_coal_exchange__price
+- london_duties__total_london_statutory_duties
+- black_country_pithead__price
+- newcastle_tyne_fob__price
+- london_duties__government_coastwise_duty
+- london_duties__city_orphans_metage_duty
+- uk_pithead_avg__price
+notes: Regional coal prices (Newcastle Tyne f.o.b., London Coal Exchange, Manchester, Black Country, UK pithead)
+  and statutory London coastwise/municipal coal duties (1760-1913) from Porter (1851), Holland (1835), Flinn (1984),
+  and Statistical Abstract No. 62. Breakdown encodes location__component.
+observations:
+- year: 1760
+  breakdown: manchester_delivered__price
+  value: 11.67
+  value_normalised: 137.83
+  type: estimate
+  confidence: medium
+  source: Michael Flinn, History of the British Coal Industry, Vol. 2 (OUP, 1984); W.T. Jackman (1916), Vol. I;
+    John Aikin (1795)
+  notes: 'Pre-Bridgewater Canal delivered coal in Manchester: ~7d/cwt = 11s 8d (11.67s)/long ton by packhorse/cart
+    from Worsley'
+- year: 1765
+  breakdown: manchester_delivered__price
+  value: 6.25
+  value_normalised: 73.82
+  type: estimate
+  confidence: medium
+  source: Michael Flinn (1984), Vol. 2; W.T. Jackman (1916), Vol. I
+  notes: 'The Bridgewater Effect: following opening of Worsley-Manchester canal (1761), delivered coal fell to 3.5d-4d/cwt
+    = 5.83-6.67s/ton (midpoint 6.25s/ton, nearly halved)'
+- year: 1770
+  breakdown: newcastle_pithead__price
+  value: 3.25
+  value_normalised: 38.38
+  type: estimate
+  confidence: medium
+  source: 'Michael Flinn, History of the British Coal Industry, Vol. 2: 1700-1830 (OUP, 1984), Ch. 9; Gregory Clark
+    & David Jacks (2007)'
+  notes: Tyne pithead value ~3s-3s 6d/ton before keel/staith loading (~7s-8s/ton f.o.b. Tyne)
+- year: 1770
+  breakdown: london_coal_exchange__price
+  value: 28.0
+  value_normalised: 330.69
+  type: estimate
+  confidence: medium
+  source: Michael Flinn (1984), Vol. 2; B.R. Mitchell (1988); Gregory Clark & David Jacks (2007)
+  notes: London Pool/Exchange wholesale best Newcastle ~25s-32s/ton (typical peacetime ~28s/ton, ~3.5x-4x Tyne f.o.b.
+    and ~8x pithead due to coastal freight + King's & City duties)
+- year: 1770
+  breakdown: london_duties__total_london_statutory_duties
+  value: 7.2
+  value_normalised: 85.04
+  type: estimate
+  confidence: medium
+  source: John Holland (1835), pp. 369-373; Michael Flinn (1984), Vol. 2
+  notes: King's coastwise duty (~8s/London chaldron = ~6.3s/ton) + City Orphans & Metage (~1s/ton) = ~7.2s/ton statutory
+    tax wedge
+- year: 1795
+  breakdown: black_country_pithead__price
+  value: 4.5
+  value_normalised: 53.15
+  type: estimate
+  confidence: medium
+  source: Michael Flinn (1984), Vol. 2; T.S. Ashton & J. Sykes, The Coal Industry of the Eighteenth Century (1929)
+  notes: Staffordshire/Black Country thick-seam pithead coal ~4s-5s/ton; Birmingham delivered ~7s-9s/ton after Birmingham
+    Canal opened (1769)
+- year: 1801
+  breakdown: newcastle_tyne_fob__price
+  value: 10.33
+  value_normalised: 122.0
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277 (Mansion House ship certificates)
+  notes: 10s 4d/ton best Newcastle/Sunderland coal shipped for London in June 1801 (converted by Porter from 53
+    cwt Newcastle chaldron)
+- year: 1805
+  breakdown: newcastle_tyne_fob__price
+  value: 11.5
+  value_normalised: 135.82
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 277
+  notes: 11s 6d/ton best Newcastle shipped June 1805
+- year: 1810
+  breakdown: newcastle_tyne_fob__price
+  value: 13.0
+  value_normalised: 153.54
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 277
+  notes: 13s 0d/ton best Newcastle shipped June 1810
+- year: 1813
+  breakdown: newcastle_tyne_fob__price
+  value: 13.0
+  value_normalised: 153.54
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1813. Wartime peak; King's coastwise duty 7s 6d/ton
+- year: 1813
+  breakdown: london_coal_exchange__price
+  value: 42.0
+  value_normalised: 496.04
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1813. Spread over Newcastle f.o.b. = 29.00s/ton
+- year: 1813
+  breakdown: london_duties__government_coastwise_duty
+  value: 7.5
+  value_normalised: 88.58
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (7s 6d/ton)
+- year: 1813
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1814
+  breakdown: newcastle_tyne_fob__price
+  value: 13.0
+  value_normalised: 153.54
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: 'Best Newcastle/Sunderland coal shipped for London, June 1814. Napoleonic war high: London 44s 8d vs Newcastle
+    13s 0d (3.44x ratio; 31s 8d spread)'
+- year: 1814
+  breakdown: london_coal_exchange__price
+  value: 44.67
+  value_normalised: 527.57
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1814. Spread over Newcastle f.o.b. = 31.67s/ton
+- year: 1814
+  breakdown: london_duties__government_coastwise_duty
+  value: 7.5
+  value_normalised: 88.58
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (7s 6d/ton)
+- year: 1814
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1815
+  breakdown: newcastle_tyne_fob__price
+  value: 13.0
+  value_normalised: 153.54
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1815. London 39s 0d vs Newcastle 13s 0d
+- year: 1815
+  breakdown: london_coal_exchange__price
+  value: 39.0
+  value_normalised: 460.61
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1815. Spread over Newcastle f.o.b. = 26.00s/ton
+- year: 1815
+  breakdown: london_duties__government_coastwise_duty
+  value: 7.5
+  value_normalised: 88.58
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (7s 6d/ton)
+- year: 1815
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1818
+  breakdown: newcastle_tyne_fob__price
+  value: 13.0
+  value_normalised: 153.54
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: 'Best Newcastle/Sunderland coal shipped for London, June 1818. Post-war freight drop: London 32s 9d vs
+    Newcastle 13s 0d'
+- year: 1818
+  breakdown: london_coal_exchange__price
+  value: 32.75
+  value_normalised: 386.79
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1818. Spread over Newcastle f.o.b. = 19.75s/ton
+- year: 1818
+  breakdown: london_duties__government_coastwise_duty
+  value: 7.5
+  value_normalised: 88.58
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (7s 6d/ton)
+- year: 1818
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1820
+  breakdown: newcastle_tyne_fob__price
+  value: 13.0
+  value_normalised: 153.54
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1820. London 30s 7d vs Newcastle 13s 0d
+- year: 1820
+  breakdown: london_coal_exchange__price
+  value: 30.58
+  value_normalised: 361.16
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1820. Spread over Newcastle f.o.b. = 17.58s/ton
+- year: 1820
+  breakdown: london_duties__government_coastwise_duty
+  value: 7.5
+  value_normalised: 88.58
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (7s 6d/ton)
+- year: 1820
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1823
+  breakdown: newcastle_tyne_fob__price
+  value: 12.67
+  value_normalised: 149.64
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1823. Final full year of 7s 6d/ton Government duty
+    (London 33s 4d vs Newcastle 12s 8d)
+- year: 1823
+  breakdown: london_coal_exchange__price
+  value: 33.33
+  value_normalised: 393.64
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1823. Spread over Newcastle f.o.b. = 20.66s/ton
+- year: 1823
+  breakdown: london_duties__government_coastwise_duty
+  value: 7.5
+  value_normalised: 88.58
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (7s 6d/ton)
+- year: 1823
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1824
+  breakdown: newcastle_tyne_fob__price
+  value: 13.0
+  value_normalised: 153.54
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1824. Government coastwise duty cut by 3s 4d/chaldron
+    to 4s/ton (6s/chaldron)
+- year: 1824
+  breakdown: london_coal_exchange__price
+  value: 33.33
+  value_normalised: 393.64
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1824. Spread over Newcastle f.o.b. = 20.33s/ton
+- year: 1824
+  breakdown: london_duties__government_coastwise_duty
+  value: 4.0
+  value_normalised: 47.24
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (4s 0d/ton (6s/chaldron))
+- year: 1824
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1825
+  breakdown: newcastle_tyne_fob__price
+  value: 12.67
+  value_normalised: 149.64
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1825. London fell sharply to 23s 6d vs Newcastle
+    12s 8d
+- year: 1825
+  breakdown: london_coal_exchange__price
+  value: 23.5
+  value_normalised: 277.55
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1825. Spread over Newcastle f.o.b. = 10.83s/ton
+- year: 1825
+  breakdown: london_duties__government_coastwise_duty
+  value: 4.0
+  value_normalised: 47.24
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (4s 0d/ton (6s/chaldron))
+- year: 1825
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1828
+  breakdown: newcastle_tyne_fob__price
+  value: 13.5
+  value_normalised: 159.44
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1828. London 27s 6d vs Newcastle 13s 6d
+- year: 1828
+  breakdown: london_coal_exchange__price
+  value: 27.5
+  value_normalised: 324.79
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1828. Spread over Newcastle f.o.b. = 14.00s/ton
+- year: 1828
+  breakdown: london_duties__government_coastwise_duty
+  value: 4.0
+  value_normalised: 47.24
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (4s 0d/ton (6s/chaldron))
+- year: 1828
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1830
+  breakdown: newcastle_tyne_fob__price
+  value: 12.33
+  value_normalised: 145.62
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1830. Final full year before Government duty repeal
+    (London 27s 6d vs Newcastle 12s 4d; 15s 2d spread)
+- year: 1830
+  breakdown: london_coal_exchange__price
+  value: 27.5
+  value_normalised: 324.79
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1830. Spread over Newcastle f.o.b. = 15.17s/ton
+- year: 1830
+  breakdown: london_duties__government_coastwise_duty
+  value: 4.0
+  value_normalised: 47.24
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (4s 0d/ton (6s/chaldron))
+- year: 1830
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1831
+  breakdown: newcastle_tyne_fob__price
+  value: 12.33
+  value_normalised: 145.62
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1831. Government coastwise duty repealed 1 March
+    1831; 1831 Coal Act converted City Orphans/Metage/Market duties to 13d (1.08s)/ton
+- year: 1831
+  breakdown: london_coal_exchange__price
+  value: 22.75
+  value_normalised: 268.69
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1831. Spread over Newcastle f.o.b. = 10.42s/ton
+- year: 1831
+  breakdown: london_duties__government_coastwise_duty
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (repealed 1 March 1831)
+- year: 1831
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1832
+  breakdown: newcastle_tyne_fob__price
+  value: 12.25
+  value_normalised: 144.68
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: 'Best Newcastle/Sunderland coal shipped for London, June 1832. First full duty-free year: London 19s 6d
+    vs Newcastle 12s 3d (7s 3d spread)'
+- year: 1832
+  breakdown: london_coal_exchange__price
+  value: 19.5
+  value_normalised: 230.3
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1832. Spread over Newcastle f.o.b. = 7.25s/ton
+- year: 1832
+  breakdown: london_duties__government_coastwise_duty
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (repealed 1 March 1831)
+- year: 1832
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1833
+  breakdown: newcastle_tyne_fob__price
+  value: 10.5
+  value_normalised: 124.01
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: 'Best Newcastle/Sunderland coal shipped for London, June 1833. Breakdown of Vend cartel + no Gov duty:
+    London 15s 9d vs Newcastle 10s 6d (5s 3d spread)'
+- year: 1833
+  breakdown: london_coal_exchange__price
+  value: 15.75
+  value_normalised: 186.02
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1833. Spread over Newcastle f.o.b. = 5.25s/ton
+- year: 1833
+  breakdown: london_duties__government_coastwise_duty
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (repealed 1 March 1831)
+- year: 1833
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1835
+  breakdown: newcastle_tyne_fob__price
+  value: 11.0
+  value_normalised: 129.92
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: 'Best Newcastle/Sunderland coal shipped for London, June 1835. Vend reformed: London 20s 3d vs Newcastle
+    11s 0d'
+- year: 1835
+  breakdown: london_coal_exchange__price
+  value: 20.25
+  value_normalised: 239.16
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1835. Spread over Newcastle f.o.b. = 9.25s/ton
+- year: 1835
+  breakdown: london_duties__government_coastwise_duty
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (repealed 1 March 1831)
+- year: 1835
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1840
+  breakdown: newcastle_tyne_fob__price
+  value: 10.5
+  value_normalised: 124.01
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1840. London 22s 9d vs Newcastle 10s 6d
+- year: 1840
+  breakdown: london_coal_exchange__price
+  value: 22.75
+  value_normalised: 268.69
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1840. Spread over Newcastle f.o.b. = 12.25s/ton
+- year: 1840
+  breakdown: london_duties__government_coastwise_duty
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (repealed 1 March 1831)
+- year: 1840
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1845
+  breakdown: newcastle_tyne_fob__price
+  value: 8.0
+  value_normalised: 94.48
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: 'Best Newcastle/Sunderland coal shipped for London, June 1845. Permanent collapse of Newcastle Vend: Newcastle
+    8s 0d vs London 17s 3d'
+- year: 1845
+  breakdown: london_coal_exchange__price
+  value: 17.25
+  value_normalised: 203.73
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1845. Spread over Newcastle f.o.b. = 9.25s/ton
+- year: 1845
+  breakdown: london_duties__government_coastwise_duty
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (repealed 1 March 1831)
+- year: 1845
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1846
+  breakdown: newcastle_tyne_fob__price
+  value: 9.5
+  value_normalised: 112.2
+  type: estimate
+  confidence: medium
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1846. Porter p. 277 states 1846-50 Newcastle best
+    9s-10s (midpoint 9.5s); London 14s 6d
+- year: 1846
+  breakdown: london_coal_exchange__price
+  value: 14.5
+  value_normalised: 171.25
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1846. Spread over Newcastle f.o.b. = 5.00s/ton
+- year: 1846
+  breakdown: london_duties__government_coastwise_duty
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (repealed 1 March 1831)
+- year: 1846
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1848
+  breakdown: newcastle_tyne_fob__price
+  value: 9.5
+  value_normalised: 112.2
+  type: estimate
+  confidence: medium
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: Best Newcastle/Sunderland coal shipped for London, June 1848. Newcastle 9s-10s vs London 14s 6d
+- year: 1848
+  breakdown: london_coal_exchange__price
+  value: 14.5
+  value_normalised: 171.25
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1848. Spread over Newcastle f.o.b. = 5.00s/ton
+- year: 1848
+  breakdown: london_duties__government_coastwise_duty
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (repealed 1 March 1831)
+- year: 1848
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1850
+  breakdown: newcastle_tyne_fob__price
+  value: 9.5
+  value_normalised: 112.2
+  type: estimate
+  confidence: medium
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 277
+  notes: 'Best Newcastle/Sunderland coal shipped for London, June 1850. Rail competition + iron colliers: London
+    13s 6d vs Newcastle ~9s 6d (4s 0d spread = 1.42x ratio!)'
+- year: 1850
+  breakdown: london_coal_exchange__price
+  value: 13.5
+  value_normalised: 159.44
+  type: observed
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851), Sec. II, Ch. VI, p. 278
+  notes: Best Newcastle coal at Coal Exchange, London, July 1850. Spread over Newcastle f.o.b. = 4.00s/ton
+- year: 1850
+  breakdown: london_duties__government_coastwise_duty
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 278; John Holland (1835), pp. 372-373, 387-388
+  notes: Government (King's) coastwise duty on coal entering Port of London (repealed 1 March 1831)
+- year: 1850
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: John Holland (1835), pp. 372-373; London Coal Trade Act 1831 (1 & 2 Will. IV c. lxxvi)
+  notes: 'City of London municipal duties: 8d Orphans/London Bridge + 4d Metage + 1d Market = 13d (1.08s)/ton (in
+    force 1831-1889; pre-1831 equivalent ~14d-15d/chaldron)'
+- year: 1870
+  breakdown: uk_pithead_avg__price
+  value: 5.5
+  value_normalised: 64.96
+  type: estimate
+  confidence: medium
+  source: Roy Church, History of the British Coal Industry, Vol. 3 (1986); B.R. Mitchell (1988)
+  notes: UK average pithead coal ~5s 6d/ton before 1872-73 coal famine spike
+- year: 1870
+  breakdown: london_coal_exchange__price
+  value: 17.5
+  value_normalised: 206.68
+  type: estimate
+  confidence: medium
+  source: Roy Church (1986), Vol. 3; B.R. Mitchell (1988)
+  notes: Best Wallsend at London Coal Exchange ~17s-18s/ton
+- year: 1870
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: London Coal and Wine Duties Continuance Acts (1861, 1868)
+  notes: 13d/ton (1.08s/ton) levied on all coal entering 12-18 mile Metropolitan Coal-Duty boundary by sea, rail,
+    or canal
+- year: 1888
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 1.08
+  value_normalised: 12.76
+  type: observed
+  confidence: high
+  source: London Coal Duties Abolition Act 1889 (52 & 53 Vict. c. 17)
+  notes: Final full year of the 13d/ton City coal duty before statutory expiry on 5 July 1889
+- year: 1890
+  breakdown: london_duties__city_orphans_metage_duty
+  value: 0.0
+  value_normalised: 0.0
+  type: observed
+  confidence: high
+  source: London Coal Duties Abolition Act 1889 (52 & 53 Vict. c. 17)
+  notes: City of London coal duties expired 5 July 1889 (zero from 1890 onward; small 4d wine/metage winding-up
+    ended July 1890)
+- year: 1890
+  breakdown: uk_pithead_avg__price
+  value: 8.25
+  value_normalised: 97.44
+  type: estimate
+  confidence: medium
+  source: Roy Church (1986), Vol. 3; UK Mines & Quarries Reports
+  notes: UK average pithead value ~8s 3d/ton (1890 cyclical high)
+- year: 1890
+  breakdown: london_coal_exchange__price
+  value: 19.0
+  value_normalised: 224.4
+  type: estimate
+  confidence: medium
+  source: Roy Church (1986), Vol. 3; B.R. Mitchell (1988)
+  notes: Best Wallsend London Exchange ~19s/ton
+- year: 1900
+  breakdown: uk_pithead_avg__price
+  value: 10.8
+  value_normalised: 127.55
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 78, p. 336
+  notes: 'Exact pithead average: GBP 121,652,596 / 225,181,300 tons = 10s 9.6d/ton (Boer War coal boom)'
+- year: 1905
+  breakdown: uk_pithead_avg__price
+  value: 6.95
+  value_normalised: 82.08
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 78, p. 336
+  notes: 'Exact pithead average: GBP 82,038,553 / 236,128,936 tons = 6s 11.4d/ton'
+- year: 1905
+  breakdown: london_coal_exchange__price
+  value: 15.5
+  value_normalised: 183.06
+  type: estimate
+  confidence: medium
+  source: Roy Church (1986), Vol. 3; Board of Trade Coal Tables
+  notes: Best Wallsend London Exchange ~15s-16s/ton (spread over UK pithead ~8.5s; over Tyne f.o.b. ~5s)
+- year: 1910
+  breakdown: uk_pithead_avg__price
+  value: 8.23
+  value_normalised: 97.2
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 78, p. 336
+  notes: 'Exact pithead average: GBP 108,877,567 / 264,433,028 tons = 8s 2.8d/ton'
+- year: 1913
+  breakdown: uk_pithead_avg__price
+  value: 10.13
+  value_normalised: 119.64
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 78, p. 336
+  notes: 'Exact pithead average: GBP 145,535,669 / 287,430,473 tons = 10s 1.5d/ton'
+- year: 1913
+  breakdown: london_coal_exchange__price
+  value: 20.0
+  value_normalised: 236.21
+  type: estimate
+  confidence: medium
+  source: Roy Church (1986), Vol. 3; B.R. Mitchell (1988)
+  notes: Best Wallsend London Exchange ~20s/ton (~1.97x UK pithead, ~1.5x Tyne f.o.b. vs 3.44x in 1814)
