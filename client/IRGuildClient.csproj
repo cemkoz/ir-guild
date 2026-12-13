@@ -8,5 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\src\IRGuild.Sim\IRGuild.Sim.csproj" />
+    <ProjectReference Include="..\src\IRGuild.Net\IRGuild.Net.csproj" />
   </ItemGroup>
 </Project>

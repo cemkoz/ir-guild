@@ -70,3 +70,7 @@ Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) 
 - State: `SupplyTrend`/`DemandTrend`/`TrendLevel` are indexed per city·good (`Ix(c, g)`); `Shipment.Lost`, `Shipment.InsuredValue`.
 - Data: `cities.abroad`, `cities.region`, `cities.marketDepthMultiplier`; link eras `privateTrade`, `lossRate`; modes `ocean`,
   `ocean_steam`; `economy.insuranceLoading`; `goods.trends[].cities`. `import_house` and `import_raw_cotton` removed.
+
+## ADR-009 (multiplayer, 2026-12-13)
+No sim API change. Multiplayer seats are `externalFirms` with `withPlayer: false`; clients must identify "me" by firm id,
+not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code lives in `src/IRGuild.Net`.

@@ -31,6 +31,7 @@ public partial class Main : Control
     private TabContainer _tabs = null!;
     private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!;
     private RichTextLabel _log = null!;
+    private Label _netStatus = null!;
     private Label _date = null!, _cash = null!, _worth = null!, _profit = null!;
     private readonly List<Button> _speedButtons = new();
     private Control? _overlay;
@@ -47,6 +48,7 @@ public partial class Main : Control
         bg.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(bg);
         ParseArgs();
+        if (_args.ContainsKey("host") || _args.ContainsKey("join")) { QuickNet(); return; }
         if (_args.TryGetValue("start", out var start))
         {
             ulong seed = _args.TryGetValue("seed", out var s) ? ulong.Parse(s, CultureInfo.InvariantCulture) : 42;
@@ -78,10 +80,16 @@ public partial class Main : Control
 
     public override void _Process(double delta)
     {
-        if (_args.TryGetValue("screenshot", out var shot) && ++_frames == 8)
+        if (_args.TryGetValue("screenshot", out var shot) && ++_frames == (_args.TryGetValue("frames", out var fr) ? int.Parse(fr, CultureInfo.InvariantCulture) : 8))
         {
             GetViewport().GetTexture().GetImage().SavePng(shot);
             GetTree().Quit();
+        }
+        if (PumpLobby()) return;
+        if (_game?.Net != null)
+        {
+            _game.PumpNet();
+            if (_game.IsGuest) { if (_speed != _game.Net.Speed) SetSpeed(_game.Net.Speed); return; }
         }
         if (_game is null || _game.GameOver || _speed == 0) return;
         _acc += delta * Speeds[_speed];
@@ -131,6 +139,7 @@ public partial class Main : Control
             cards.AddChild(card);
         }
         col.AddChild(cards);
+        col.AddChild(Ui.Row(Ui.Button("Multiplayer…", ShowMultiplayer, "Host a game for up to four players, or join a friend's")));
         col.AddChild(Ui.Spacer(0, 6));
         col.AddChild(Ui.Label("Prototype (Phase 1). All numbers are placeholders, not yet calibrated to history.", 12, UiTheme.InkSoft));
         ShowOverlay(col, 860);
@@ -159,10 +168,14 @@ public partial class Main : Control
 
     // ───────────────────────── Game layout ─────────────────────────
 
-    private void StartGame(string start, ulong seed)
+    private void StartGame(string start, ulong seed) => StartGame(new GameSession(start, seed));
+
+    private void StartGame(GameSession session)
     {
         foreach (var child in GetChildren().Skip(1)) child.QueueFree(); // keep background
-        _game = new GameSession(start, seed);
+        _overlay = null;
+        _speedButtons.Clear();
+        _game = session;
         _game.Changed += () => Refresh(fromTick: true);
         _city = _game.Data.Cities[_game.Data.CityIndex(_game.Player.HomeCity)].Id;
         _speed = 0;
@@ -254,6 +267,8 @@ public partial class Main : Control
             _speedButtons.Add(b);
             row.AddChild(b);
         }
+        _netStatus = Ui.Label("", 14);
+        row.AddChild(_netStatus);
         row.AddChild(Ui.Button("Next week ›", () => { _game!.AdvanceDays(7); if (_game.GameOver) ShowGameOver(); }, "Advance one week"));
         row.AddChild(Ui.Button("Next month »", () => { _game!.AdvanceMonth(); if (_game.GameOver) ShowGameOver(); }, "Advance to the start of next month, when prices are posted and accounts close"));
         bar.AddChild(row);
@@ -268,6 +283,11 @@ public partial class Main : Control
 
     private void SetSpeed(int s)
     {
+        if (_game?.Net is { } net)
+        {
+            if (!net.IsHost) s = net.Speed; // only the host runs the clock
+            else if (net.Speed != s) ((IRGuild.Net.LockstepHost)net).SetSpeed(s);
+        }
         _speed = s;
         for (int i = 0; i < _speedButtons.Count; i++) _speedButtons[i].SetPressedNoSignal(i == s);
     }
@@ -389,6 +409,17 @@ public partial class Main : Control
         });
         string warn = g.Player.MonthsInDebt > 0
             ? $"[color=#9b2c2c][b]Overdrawn for {g.Player.MonthsInDebt} month(s): bankruptcy after {g.Data.Scenario.BankruptcyMonths}.[/b][/color]\n" : "";
+        if (g.Net != null)
+        {
+            var net = g.Net;
+            _netStatus.Text = net.Desync != null ? "OUT OF SYNC" : net.Disconnected ? "Disconnected"
+                : $"Online · {net.Seats.Count} players" + (net.IsHost ? " · you host" : " · host sets speed");
+            _netStatus.AddThemeColorOverride("font_color", net.Desync != null || net.Disconnected ? UiTheme.Bad : UiTheme.InkSoft);
+            if (net.Desync != null) warn = $"[color=#9b2c2c][b]{net.Desync} Save nothing from this match; start a new one.[/b][/color]\n" + warn;
+            var netLines = g.NetLog.AsEnumerable().Reverse().Take(4).Select(t => $"[color=#2b5c8a]{t}[/color]");
+            _log.Text = warn + string.Join("\n", netLines.Concat(lines));
+            return;
+        }
         _log.Text = warn + string.Join("\n", lines);
     }
 
@@ -452,9 +483,9 @@ public partial class Main : Control
         foreach (var grp in here.GroupBy(b => b.Firm))
         {
             var firm = g.Snap.Firms.First(f => f.Id == grp.Key);
-            string who = firm.IsPlayer ? "You" : firm.Name;
+            string who = g.IsMe(firm) ? "You" : firm.Name;
             _cityBody.AddChild(Ui.Label($"{who}: " + string.Join(", ", grp.GroupBy(b => b.Type).Select(t =>
-                $"{BuildingName(t.Key)}{(t.Count() > 1 ? " ×" + t.Count() : "")}")), 14, firm.IsPlayer ? UiTheme.Gold : UiTheme.Ink, true));
+                $"{BuildingName(t.Key)}{(t.Count() > 1 ? " ×" + t.Count() : "")}")), 14, g.IsMe(firm) ? UiTheme.Gold : UiTheme.Ink, true));
         }
 
         _cityBody.AddChild(Ui.Rule());
@@ -663,15 +694,15 @@ public partial class Main : Control
         var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 240), Title = "Net worth", Format = Ui.Money, Window = 240 };
         int i = 0;
         foreach (var f in g.Snap.Firms)
-            chart.Series.Add((f.IsPlayer ? "You" : f.Name, f.IsPlayer ? UiTheme.Gold : UiTheme.CityPalette[i++ % UiTheme.CityPalette.Length], g.NetWorthHistory[f.Id]));
+            chart.Series.Add((g.IsMe(f) ? "You" : f.Name, g.IsMe(f) ? UiTheme.Gold : UiTheme.CityPalette[i++ % UiTheme.CityPalette.Length], g.NetWorthHistory[f.Id]));
         _rivalsBody.AddChild(chart);
         var grid = new GridContainer { Columns = 5 };
         grid.AddThemeConstantOverride("h_separation", 18);
         foreach (var h in new[] { "House", "Net worth", "Cash", "Works", "Last month" }) grid.AddChild(Ui.Label(h, 13, UiTheme.InkSoft));
         foreach (var f in g.Snap.Firms.OrderByDescending(f => f.NetWorth))
         {
-            var col = f.IsPlayer ? UiTheme.Gold : UiTheme.Ink;
-            grid.AddChild(Ui.Label((f.IsPlayer ? "You" : f.Name) + (f.Bankrupt ? " (bankrupt)" : ""), 14, col));
+            var col = g.IsMe(f) ? UiTheme.Gold : UiTheme.Ink;
+            grid.AddChild(Ui.Label((g.IsMe(f) ? "You" : f.Name) + (f.Bankrupt ? " (bankrupt)" : ""), 14, col));
             grid.AddChild(Ui.Label(Ui.Money(f.NetWorth), 14, col));
             grid.AddChild(Ui.Label(Ui.Money(f.Cash), 14));
             grid.AddChild(Ui.Label(g.Snap.Buildings.Count(b => b.Firm == f.Id).ToString(CultureInfo.InvariantCulture), 14));
@@ -712,7 +743,7 @@ public partial class Main : Control
         col.AddChild(Ui.Label(bust ? "Bankrupt" : "The end of an era", 30));
         col.AddChild(Ui.Label(bust ? $"Your creditors closed the firm in {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}."
             : $"You reached {g.Snap.Year}. Your house is worth {Ui.Money(g.Player.NetWorth)}.", 16, null, true));
-        int rank = g.Snap.Firms.OrderByDescending(f => f.NetWorth).ToList().FindIndex(f => f.IsPlayer) + 1;
+        int rank = g.Snap.Firms.OrderByDescending(f => f.NetWorth).ToList().FindIndex(f => g.IsMe(f)) + 1;
         col.AddChild(Ui.Label($"You ranked {rank} of {g.Snap.Firms.Count} houses by net worth.", 15));
         col.AddChild(Ui.Button("New game", () => { CloseOverlay(); foreach (var c in GetChildren().Skip(1)) c.QueueFree(); _game = null; ShowStartScreen(); }));
         ShowOverlay(col, 520);
