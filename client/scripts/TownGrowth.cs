@@ -26,6 +26,11 @@ public partial class Main
             _cityBody.AddChild(Ui.Label("This town grows at its own pace; nothing you build here changes it.", 14, UiTheme.InkSoft, true));
             return;
         }
+        // The band (PR 168): history's path this month, and how far play can move the town from it.
+        if (gr.Census > 0)
+            _cityBody.AddChild(Ui.Label($"Historically about {Ui.Qty(gr.Census)} souls by now; your town can range from {Ui.Qty(gr.MinTarget)} to {Ui.Qty(gr.MaxTarget)}.",
+                14, UiTheme.InkSoft, true));
+
         // People: the works' payrolls against the rest of the town.
         Section("Where the people come from");
         long total = Math.Max(1, gr.BasePeople + gr.WorksPeople);
