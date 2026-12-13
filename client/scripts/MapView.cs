@@ -160,7 +160,15 @@ public partial class MapView : Control
         if (_map != null)
         {
             var (sc, _) = Transform();
-            DrawTextureRect(_map, new Rect2(ToScreen(Vector2.Zero), new Vector2(1600, 2000) * sc), false);
+            // Skip the sheet's printed neat-line (a few px at the edges): with the full-screen frame it would show
+            // as dark ticks beside the floating card.
+            const float trim = 16;
+            var src = new Rect2(trim, trim, 1600 - 2 * trim, 2000 - 2 * trim);
+            var tex = _map.GetSize();
+            var srcPx = new Rect2(src.Position * tex / new Vector2(1600, 2000), src.Size * tex / new Vector2(1600, 2000));
+            DrawTextureRectRegion(_map, new Rect2(ToScreen(src.Position), src.Size * sc), srcPx);
+            // Behind the floating card: plain sea, so the sheet's margin marks don't peek out around it.
+            if (InsetRight > 0) DrawRect(new Rect2(Area.X, 0, Size.X - Area.X, Size.Y), UiTheme.Sea);
         }
         if (_game is null) return;
         var font = GetThemeDefaultFont();
