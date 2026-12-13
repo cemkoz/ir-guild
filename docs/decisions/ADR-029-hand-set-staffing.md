@@ -16,7 +16,7 @@ price recover. Cem still saw the Newcastle forge/mine see-saw.
   to above 0 costs `economy.restartCostMonthsOfWages` (1.0) of the new monthly wage bill, booked as Wages.
 - At 0% the status is `Unstaffed` (client: "STOOD DOWN"). There are no wages and no output; a manager's salary is still paid.
 - AI houses keep the price rule with ADR-025 hysteresis and the ADR-027 pause.
-- Client: a "Staff" dropdown in the works panel (stood down / 25 / 50 / 75 / full), next to Pay.
+- Client: spec in docs/specs/staffing-ui.md (GUI is built by another team).
 - Playtest bots stand a locally selling works down when a month at full staff loses more than 5% of sales, and take the hands
   back on when it would earn more than 5% (`Housekeeping` 1b).
 

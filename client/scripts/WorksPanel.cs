@@ -168,7 +168,6 @@ public partial class Main
             "NoInputs" => ("IDLE", Palette.LossText),
             "Unprofitable" => ("IDLE", Palette.LossText),
             "NoCash" => ("NO CASH", Palette.LossText),
-            "Unstaffed" => ("STOOD DOWN", Palette.InkSoft),
             _ => (b.Status.ToUpperInvariant(), Palette.LossText),
         };
         var tag = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkCenter };
@@ -299,16 +298,6 @@ public partial class Main
                     () => g.Do(new RetrofitBuildingCommand(g.Tick, g.Me, id, mid)), null, p.Cash + p.CreditLimit < cost),
                 Ui.Label((gain >= 0 ? "+" : "−") + Ui.Money(Math.Abs(gain)) + " a month", 13, Ui.ProfitColor(gain))));
         }
-
-        // Staffing (ADR-029): the works runs at this level whatever the price; output piles up or goes to orders.
-        var staff = new OptionButton { FocusMode = FocusModeEnum.None };
-        int[] levels = { 0, 25, 50, 75, 100 };
-        foreach (var lv in levels) staff.AddItem(lv == 0 ? "stood down" : lv == 100 ? "full complement" : $"{lv}% of hands");
-        staff.Select(Math.Max(0, Array.FindLastIndex(levels, lv => lv <= b.StaffPercent)));
-        staff.ItemSelected += ix => g.Do(new SetStaffingCommand(g.Tick, g.Me, id, levels[ix]));
-        var staffHint = Kit.Label("wages and output scale with it; taking hands back on costs a month's wages", Kit.Italic, 14, Palette.InkSoft);
-        staffHint.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        col.AddChild(Ui.Row(Kit.Label("Staff", Kit.Serif, 16, Palette.Ink), staff, staffHint));
 
         // Pay over the town rate (ADR-026).
         var pay = new OptionButton { FocusMode = FocusModeEnum.None };

@@ -955,7 +955,7 @@ public partial class Main : Control
                 names.AddChild(Ui.Italic(mine ? "Your house" : firm.Name, 13, mine ? UiTheme.Gold : UiTheme.InkSoft));
                 names.AddChild(Ui.Label(OutputText(g.Data, b), 13, UiTheme.InkSoft, true));
                 row.AddChild(names);
-                string st = b.Status switch { "Working" => "working", "NoInputs" => "short of inputs", "Unprofitable" => "idle: unprofitable", "NoCash" => "idle: no cash", "Unstaffed" => "stood down", _ => b.Status.ToLowerInvariant() };
+                string st = b.Status switch { "Working" => "working", "NoInputs" => "short of inputs", "Unprofitable" => "idle: unprofitable", "NoCash" => "idle: no cash", _ => b.Status.ToLowerInvariant() };
                 var stl = Ui.Caps(st, 10, b.Status == "Working" ? Palette.Verdigris : Palette.Vermilion);
                 stl.SizeFlagsVertical = SizeFlags.ShrinkCenter;
                 row.AddChild(stl);
