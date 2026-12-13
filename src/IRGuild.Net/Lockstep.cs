@@ -175,6 +175,37 @@ public sealed class LockstepHost : LockstepPeer
         RaiseStarted();
     }
 
+    /// <summary>Everything applied so far (orders and runs of steps), oldest first: a saved match is this plus its start.</summary>
+    public IReadOnlyList<JournalOp> Journal => _journal;
+
+    /// <summary>
+    /// Resume a saved match: rebuild the world by replaying its journal. Seats keep their saved names and firms and stand idle
+    /// until their players join; a joiner takes back the seat with their name (or any idle one), as in a hot-join.
+    /// </summary>
+    public void ResumeMatch(ulong seed, string start, IReadOnlyList<LobbySeat> seats, bool debates, int? aiHouses, IEnumerable<JournalOp> journal)
+    {
+        if (Started) return;
+        if (seats.Count == 0 || seats.All(s => s.Seat != 0)) throw new ArgumentException("A saved match needs the host's seat (0).");
+        Seed = seed;
+        StartOption = start;
+        InteractiveDebates = debates;
+        AiHouses = aiHouses;
+        Seats = seats.OrderBy(s => s.Seat).ToArray();
+        MySeat = 0;
+        var sim = CreateSimulation(Data, seed, start, Seats, debates, aiHouses);
+        foreach (var op in journal)
+        {
+            if (op.Cmd != null) sim.Execute(op.Cmd);
+            else for (int i = 0; i < op.Steps; i++) { sim.Step(); _seq++; }
+            _journal.Add(op);
+        }
+        Sim = sim;
+        Speed = 0;
+        _hashes[_seq] = Sim.StateHash();
+        _hashOrder.Enqueue(_seq);
+        RaiseStarted();
+    }
+
     public override void Submit(SimCommand cmd)
     {
         if (Sim is null) return;

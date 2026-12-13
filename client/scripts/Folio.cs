@@ -18,6 +18,8 @@ public static class Folio
     public readonly record struct Figure(string Label, string Value, Color? Color = null, string? Tooltip = null);
 
     public static void Open(string list, string? row) => OpenRow[list] = row;
+    public static string? OpenId(string list) => OpenRow.TryGetValue(list, out var o) ? o : null;
+    public static StyleBoxFlat RowBox(bool open) => RowStyle(open);
 
     /// <summary>Width of one figure column when a list has a shared header row.</summary>
     public const float FigureWidth = 100;

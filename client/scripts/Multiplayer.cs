@@ -80,6 +80,47 @@ public partial class Main
         catch (System.IO.IOException e) { _lobbyError = "Could not reach the online relay: " + e.Message; ShowMultiplayer(); }
     }
 
+    private void LockstepHostResume(SaveGame.File f, bool online)
+    {
+        _inMenu = false;
+        CloseOverlay();
+        try
+        {
+            var host = new LockstepHost(GameData.LoadEmbedded(), f.Seats![0].Name, Wire.DefaultPort, online ? RelayUrl() : null);
+            host.ResumeMatch(f.Seed, f.Start, f.Seats, f.Debates, f.AiHouses, f.Journal!);
+            _pendingStart = f.Start;
+            _lobby?.Dispose();
+            _lobby = host;
+            _lobbyError = "";
+            PumpLobby(); // starts the game frame at once
+            _councilYear = _game!.Snap.Year;
+            _autosaveYear = _game.Snap.Year;
+            ShowResumeNotice(host, f);
+        }
+        catch (System.Net.Sockets.SocketException e) { _lobbyError = "Could not open the port: " + e.Message; ShowMultiplayer(); }
+        catch (System.IO.IOException e) { _lobbyError = "Could not reach the online relay: " + e.Message; ShowMultiplayer(); }
+    }
+
+    private void ShowResumeNotice(LockstepHost host, SaveGame.File f)
+    {
+        var col = Ui.Column(10);
+        col.AddChild(Ui.Label("Match resumed, paused", 24));
+        if (host.Sim!.StateHash() != f.Hash)
+            col.AddChild(Ui.Label($"Saved by build {f.Build}; the rules have changed since, so the position differs slightly from the save.", 13, UiTheme.InkSoft, true));
+        if (host.RoomCode is { } code)
+        {
+            col.AddChild(Ui.Label("Room code", 15));
+            col.AddChild(Ui.Label(code, 40, UiTheme.Gold));
+            col.AddChild(Ui.Row(Ui.Button("Copy code", () => DisplayServer.ClipboardSet(code))));
+        }
+        else foreach (var ip in LocalAddresses()) col.AddChild(Ui.Label($"Friends join {ip} (port {host.Port})", 16, UiTheme.Gold));
+        var others = host.Seats.Where(s => s.Seat != 0).Select(s => s.Name).ToList();
+        col.AddChild(Ui.Label((others.Count > 0 ? "Each friend joins with the name they played under and gets their house back: " + string.Join(", ", others) + ". "
+            : "") + "Houses with nobody seated stand idle. Start the clock when everyone is in.", 14, null, true));
+        col.AddChild(Ui.Row(Ui.Button("To the game", CloseOverlay)));
+        ShowOverlay(col, 560);
+    }
+
     /// <summary>The relay URL: --relay, else relay.txt next to the game, else the build's default.</summary>
     private string RelayUrl()
     {
@@ -201,6 +242,12 @@ public partial class Main
             // Test hooks: --demo places a weaving shed for this seat; --speed N sets the host's speed.
             if (_args.ContainsKey("demo")) _game!.Do(new IRGuild.Sim.Commands.BuildCommand(_game.Tick, _game.Me, "manchester", "weaving_shed"));
             if (_args.TryGetValue("speed", out var sp)) SetSpeed(int.Parse(sp, CultureInfo.InvariantCulture));
+            // --mpsteps N --save NAME: the host steps N days and saves (headless check of multiplayer saves).
+            if (peer is LockstepHost hs && _args.TryGetValue("mpsteps", out var ms) && _args.TryGetValue("save", out var svn))
+            {
+                for (int i = 0; i < int.Parse(ms, CultureInfo.InvariantCulture); i++) hs.StepOnce();
+                GD.Print($"saved {SaveGame.Save(_game!, svn)} tick={hs.Sim!.Tick} hash={hs.Sim.StateHash()}");
+            }
         }
         return true;
     }
