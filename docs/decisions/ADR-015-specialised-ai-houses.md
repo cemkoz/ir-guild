@@ -68,3 +68,19 @@ Cem asked for houses with distinct strategies, and for the number of rivals to b
   only while young and growing: mean house debt/assets 0.04 in 1770–99, ≈0.01 after (8 seeds, Normal). Panics therefore rarely ruin
   a house after 1800. Historically firms ran 0.2–0.4. Closing the gap needs an outlet for surplus cash (partners' drawings into land
   or the funds), which Cem parked; see the AI-houses thread.
+
+## Addendum (2026-12-13): stalled houses (Cem: "one AI house does well and the others crater")
+Diagnosis (seed 42, current main, Normal): returns differ by trade at 1770 prices. Spinning earns ~60–70%/yr on a £1,500 mill,
+engineering/coal/ironstone ~20%, cutlery, hardware and furnaces lose money, and pure domestic arbitrage clears no margin at all
+after the thin-market spread, carriage and risk. So the cotton house compounds while the cutlers, ironmasters and merchant stall,
+and household drawings slowly bleed the idle ones. Two AI faults made it worse:
+- **Unfunded choices.** Plans counted leverage headroom the banks would not actually lend (no account history, no sales for bills),
+  so a house kept choosing a project it could not pay for and built nothing. Now it asks the bankers once for its chosen project
+  and otherwise takes the best project its cash (plus what was raised) covers.
+- **No way out of a dead trade.** A house that has built nothing for 24 months (a merchant with no venture) now considers every
+  trade in its own towns, judged at the output its family's know-how would actually give (`FamilyKnowHow`, the ADR-013 factor),
+  so an unfamiliar trade must clear the hurdle on reduced output.
+Probe (`houses 8 30`, Normal, hands-off): idle houses per seed 1775 1.0 → 0.1; leading house's share of house wealth in 1799
+0.71 → 0.54 (mean); house bankruptcies 15 → 12 over 40 lineup-seeds. The early lead (~0.75 in 1775) remains: the first spinning
+mills earn what Arkwright's did. Economy-side causes (sector return spread; arbitrage killed by the spread) are flagged to playtest.
+`AiSystem.Trace` is a diagnostics hook (never set in play) that prints each candidate a review considers.

@@ -167,7 +167,8 @@ public class LineTests
         var d = TestData.Load();
         var sim = new Simulation(d, 1, "merchant");
         var s = sim.State;
-        while (s.Year(d) < 1795) sim.StepMonth();
+        // Houses put spare cash into works first (an idle house diversifies), so subscriptions come with the canal mania's later years.
+        while (s.Year(d) < 1810) sim.StepMonth();
         long total = 0;
         foreach (var f in s.Firms.Where(f => f.IsAi))
         {
@@ -178,7 +179,7 @@ public class LineTests
                 Assert.True(sub <= p.CapitalFarthings / 5, $"{f.Id} holds over a fifth of {p.Id}");
             }
         }
-        Assert.True(total > 0, "no house put money into a line by 1795");
+        Assert.True(total > 0, "no house put money into a line by 1810");
         // Before any canal is open and earning, no house can judge a line: none subscribes to the Trent and Mersey.
         int tm = d.Lines!.ProjectIndex("trent_mersey_canal");
         Assert.All(s.Firms.Where(f => f.IsAi), f => Assert.Equal(0, s.Lines.Subscribed[tm][f.Index]));

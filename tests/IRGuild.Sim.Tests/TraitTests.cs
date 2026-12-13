@@ -177,18 +177,23 @@ public class TraitTests(ITestOutputHelper output)
     [Fact]
     public void Robust_people_outlive_sickly_ones()
     {
-        var sim = new Simulation(TestData.Load(), 5, "merchant");
-        RunYears(sim, 110);
-        var dd = sim.Data.Dynasty!;
-        int robust = T(sim, "robust"), sickly = T(sim, "sickly");
-        double Life(int t)
+        // Pooled over seeds: one history's few dozen deaths per trait are too noisy to order (and any change to the
+        // economy reshuffles who dies when).
+        var robustAges = new List<int>(); var sicklyAges = new List<int>();
+        foreach (ulong seed in new ulong[] { 5, 6, 7 })
         {
-            var dead = sim.State.Dynasty.People.Where(p => p.Has(t) && p.DeathYear >= 0 && p.BirthYear >= 1770).ToList();
-            return dead.Count == 0 ? 0 : dead.Average(p => p.DeathYear - p.BirthYear);
+            var sim = new Simulation(TestData.Load(), seed, "merchant");
+            RunYears(sim, 110);
+            int robust = T(sim, "robust"), sickly = T(sim, "sickly");
+            foreach (var p in sim.State.Dynasty.People.Where(p => p.DeathYear >= 0 && p.BirthYear >= 1770))
+            {
+                if (p.Has(robust)) robustAges.Add(p.DeathYear - p.BirthYear);
+                if (p.Has(sickly)) sicklyAges.Add(p.DeathYear - p.BirthYear);
+            }
         }
-        output.WriteLine($"age at death: robust {Life(robust):0.0}, sickly {Life(sickly):0.0}");
-        Assert.True(Life(robust) > Life(sickly));
-        _ = dd;
+        double r = robustAges.Count == 0 ? 0 : robustAges.Average(), k = sicklyAges.Count == 0 ? 0 : sicklyAges.Average();
+        output.WriteLine($"age at death: robust {r:0.0} (n={robustAges.Count}), sickly {k:0.0} (n={sicklyAges.Count})");
+        Assert.True(r > k);
     }
 }
 
