@@ -1,0 +1,50 @@
+using System.Collections.Concurrent;
+using System.Globalization;
+using IRGuild.Sim;
+using IRGuild.Sim.Data;
+
+namespace IRGuild.Playtest.Runner;
+
+/// <summary>
+/// Profit rates by sector and year: for each building type, Σ monthly profit × 12 / Σ (build cost × level) over all
+/// firms' works, plus the count of works and levels, for a given lineup (empty = hands-off AI world).
+/// Output: sectors.csv (lineup, seed, year, type, works, levels, capital_gbp, profit_gbp, rate).
+/// </summary>
+public static class SectorProbe
+{
+    public static void Run(GameData data, int seeds, int years, IReadOnlyList<(string Name, string[] Specs)> lineups, string outDir, int jobs)
+    {
+        Directory.CreateDirectory(outDir);
+        var rows = new ConcurrentBag<string>();
+        var work = lineups.SelectMany(l => Enumerable.Range(1, seeds).Select(s => (l, (ulong)s))).ToList();
+        Parallel.ForEach(work, new ParallelOptions { MaxDegreeOfParallelism = jobs }, w =>
+        {
+            var (l, seed) = w;
+            int nt = data.BuildingTypes.Count;
+            var prof = new double[nt]; var cap = new double[nt]; var works = new int[nt]; var lev = new int[nt];
+            int month = 0;
+            GameRunner.Run(data, seed, years, l.Specs.Length == 0 ? new[] { GameRunner.Baseline } : l.Specs, "sectors", "merchant", (sim, s, ids) =>
+            {
+                month++;
+                foreach (var b in s.Buildings)
+                {
+                    int t = data.BuildingTypeIndex(b.Type);
+                    prof[t] += b.ProfitLastMonth / 960.0;
+                    cap[t] += data.BuildingTypes[t].BuildCostFarthings * (double)b.Level / 960.0 / 12.0;
+                    if (month % 12 == 0) { works[t]++; lev[t] += b.Level; }
+                }
+                if (month % 12 != 0) return;
+                int year = 1770 + month / 12 - 1;
+                for (int t = 0; t < nt; t++)
+                {
+                    if (cap[t] > 0)
+                        rows.Add(string.Create(CultureInfo.InvariantCulture,
+                            $"{l.Name},{seed},{year},{data.BuildingTypes[t].Id},{works[t]},{lev[t]},{cap[t]:F0},{prof[t]:F0},{prof[t] / cap[t]:F4}\n"));
+                    prof[t] = cap[t] = 0; works[t] = lev[t] = 0;
+                }
+            });
+        });
+        File.WriteAllText(Path.Combine(outDir, "sectors.csv"),
+            "lineup,seed,year,type,works,levels,capital_gbp,profit_gbp,rate\n" + string.Concat(rows.OrderBy(x => x, StringComparer.Ordinal)));
+    }
+}

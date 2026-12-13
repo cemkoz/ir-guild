@@ -64,6 +64,18 @@ if (args[0] == "gaps")
     Console.WriteLine($"gaps → {od}");
     return 0;
 }
+if (args[0] == "sectors")
+{
+    // irguild-playtest sectors [seeds] [years] [outDir] : hands-off vs bot league, profit rate per building type per year
+    int ss = args.Length > 1 ? int.Parse(args[1], CultureInfo.InvariantCulture) : 10;
+    int sy = args.Length > 2 ? int.Parse(args[2], CultureInfo.InvariantCulture) : 60;
+    string od = args.Length > 3 ? args[3] : "playtest/out/sectors";
+    var lg = "leverager:utility,greedy:utility,cautious:utility,industrialist:utility,integrator:utility,balanced:utility".Split(',');
+    SectorProbe.Run(GameData.LoadFromDirectory(FindDataDir()), ss, sy,
+        new[] { ("handsoff", Array.Empty<string>()), ("league", lg) }, od, Environment.ProcessorCount);
+    Console.WriteLine($"sectors → {od}");
+    return 0;
+}
 if (args[0] == "contention")
 {
     // irguild-playtest contention [seeds] [years] [outDir] [agents,comma,separated]
