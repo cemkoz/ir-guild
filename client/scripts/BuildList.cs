@@ -20,7 +20,7 @@ public partial class Main
     private const string BuildList = "build";
 
     private sealed record BuildOption(IRGuild.Sim.Data.BuildingType Type, bool Fits, bool ResourceOk, bool NotYet, string? Method,
-        TechnologySnapshot? Tech, long Cost, long Wages, long Estimate, long Low, long High, bool Affordable)
+        TechnologySnapshot? Tech, long Cost, long Wages, long Estimate, long Low, long High, bool Affordable, string Missing = "")
     {
         public bool Buildable => Fits && ResourceOk && !NotYet;
     }
@@ -38,12 +38,61 @@ public partial class Main
         long cost = tech?.BuildCostPerLevel ?? bt.BuildCostFarthings;
         long wages = tech?.WagesPerLevel ?? bt.WagesPerMonthFarthings;
         long est = 0, lo = 0, hi = 0;
+        string missing = "";
         if (!notYet)
         {
             (_, est) = g.Sim.EstimateBuilding(_city, bt.Id, method);
             (lo, hi) = ProfitRange(bt, method, est);
+            // Inputs with no market in this town: the sim's estimate prices them at the national normal price as if they
+            // could be had here. Cem: flag them and price them delivered from the cheapest home town instead.
+            long extra;
+            (missing, extra) = MissingInputs(bt, method);
+            est -= extra; lo -= extra; hi -= extra;
         }
-        return new BuildOption(bt, fits, resourceOk, notYet, method, tech, cost, wages, est, lo, hi, g.Player.Cash + g.Player.CreditLimit >= cost);
+        return new BuildOption(bt, fits, resourceOk, notYet, method, tech, cost, wages, est, lo, hi, g.Player.Cash + g.Player.CreditLimit >= cost, missing);
+    }
+
+    /// <summary>
+    /// Inputs this works needs that no market in this town sells, each with where it would come from, and the extra a month
+    /// that bringing them in costs over the estimate's national-normal price (cheapest home town's price plus carriage).
+    /// A good no home town sells is "not to be had": the extra is then the whole input bill again, so the row reads loss-making.
+    /// </summary>
+    private (string text, long extra) MissingInputs(IRGuild.Sim.Data.BuildingType bt, string? method)
+    {
+        var g = _game!;
+        var d = g.Data;
+        var r = d.Recipes[bt.Recipe];
+        long batches = bt.BatchesPerMonth;
+        if (method != null && d.Technology?.Methods.FirstOrDefault(m => m.Id == method) is { } me) { r = d.Recipes[me.Recipe]; batches = me.BatchesPerLevel; }
+        int here = d.CityIndex(_city);
+        var parts = new List<string>();
+        long extra = 0;
+        foreach (var i in r.Inputs)
+        {
+            var gd = d.Goods[i.Good];
+            if (g.Market(_city, gd.Id).HasMarket) continue;
+            long qty = batches * i.Quantity;
+            long normal = qty * gd.BasePriceFarthings;
+            (string town, long unit)? best = null;
+            foreach (var c in g.Snap.Cities.Where(c => !c.Abroad && c.Id != _city && g.Market(c.Id, gd.Id).HasMarket))
+            {
+                var (path, perTonne) = g.Sim.Path(d.CityIndex(c.Id), here, i.Good);
+                if (!path.Reachable) continue;
+                long unit = g.Market(c.Id, gd.Id).PriceFarthings + gd.WeightTonnes.MulRound(perTonne);
+                if (best is null || unit < best.Value.unit) best = (c.Name, unit);
+            }
+            if (best is { } b)
+            {
+                extra += Math.Max(0, qty * b.unit - normal);
+                parts.Add($"{gd.Name.ToLowerInvariant()} from {b.town}");
+            }
+            else
+            {
+                extra += normal;
+                parts.Add($"no {gd.Name.ToLowerInvariant()} to be had");
+            }
+        }
+        return (string.Join(", ", parts), extra);
     }
 
     /// <summary>
@@ -92,7 +141,7 @@ public partial class Main
         var g = _game!;
         var content = Ui.Column(8);
         content.SizeFlagsVertical = SizeFlags.ExpandFill;
-        var options = g.Data.BuildingTypes.Select(t => Option(t, plot)).ToList();
+        var options = g.Data.BuildingTypes.Where(g.WorksAvailable).Select(t => Option(t, plot)).ToList();   // not-yet-invented works stay off the list
         int toBuild = options.Count(o => o.Buildable), notYet = options.Count(o => o.NotYet && o.Fits);
         options = options.OrderBy(o => o.Buildable ? 0 : o.NotYet && o.Fits ? 1 : 2).ThenBy(o => o.Buildable ? -o.Estimate : o.Cost).ToList();
 
@@ -182,6 +231,9 @@ public partial class Main
             : PaybackYears(o.Cost, o.Estimate) <= 5 ? ("● profitable", Palette.Verdigris) : ("◆ marginal", Palette.Gamboge);
         if (o.Buildable) names.AddChild(new VerdictPill(o.Estimate <= 0 ? Verdict.LossMaking : PaybackYears(o.Cost, o.Estimate) <= 5 ? Verdict.Profitable : Verdict.Marginal));
         else names.AddChild(Ui.Caps(vt, 10, vc));
+        if (o.Buildable && o.Missing != "")
+            names.AddChild(Ui.Label("▲ No local market for inputs: " + o.Missing + ". Estimate includes carriage; set up a route or your own supply.", 12,
+                o.Missing.Contains("to be had") ? UiTheme.Bad : Palette.Umber, true));
         head.AddChild(names);
 
         Control Fig(string label, Control value, float w)

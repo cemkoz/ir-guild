@@ -505,7 +505,7 @@ public partial class CityView : Control
         Color figColor = UiTheme.Ink;
         if (b == null)
         {
-            var fits = _game!.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)).ToList();
+            var fits = _game!.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind) && _game.WorksAvailable(t)).ToList();
             title = $"Vacant plot · {Cap(KindName(plot.Kind))}";
             figure = fits.Count == 0 ? "Nothing fits here" : "from " + Ui.Money(fits.Min(t => t.BuildCostFarthings));
             note = fits.Count == 0 ? "" : "Suits " + string.Join(", ", fits.Select(t => t.Name.ToLowerInvariant())) + ". Click to build.";
