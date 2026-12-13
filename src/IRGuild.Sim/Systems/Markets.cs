@@ -16,7 +16,7 @@ internal static class Markets
     {
         var eco = data.Economy;
         long basePrice = data.Goods[good].BasePriceFarthings;
-        long target = Math2.MaxLong(1, s.GrowthFactor(data, city).MulRound(data.Cities[city].TargetStock[good]));
+        long target = Target(data, s, city, good);
         Fixed ratio = Fixed.Ratio(target, Math2.MaxLong(1, stock));
         Fixed factor = FixedMath.Pow(ratio, eco.PriceFlexibility);
         Fixed bounded = Fixed.Clamp(factor, eco.PriceFloorFactor, eco.PriceCeilingFactor);
@@ -24,9 +24,22 @@ internal static class Markets
         return Math2.MaxLong(1, bounded.MulRound(basePrice));
     }
 
+    /// <summary>
+    /// S*: the data's target stock grown with the town. A good that comes in after 1770 (ADR-019) starts from almost
+    /// nothing, so its markets also deepen with its demand trend (ADR-020); otherwise a market sized for the first
+    /// year's trade stays a few days of consumption deep, carriers' gap-closing flows (sized on stocks) stay small and
+    /// posted prices stick far above landed cost. 1770 goods are unchanged.
+    /// </summary>
+    private static long Target(GameData data, WorldState s, int city, int good)
+    {
+        Fixed depth = s.GrowthFactor(data, city, good);
+        if (data.Goods[good].FromYear > 0) depth *= Fixed.Max(Fixed.One, s.DemandTrend[s.Ix(city, good)]);
+        return Math2.MaxLong(1, depth.MulRound(data.Cities[city].TargetStock[good]));
+    }
+
     /// <summary>The stock at which the market posts its reference price (S*, grown with the town).</summary>
     public static long TargetStock(GameData data, WorldState s, int city, int good) =>
-        Math2.MaxLong(1, s.GrowthFactor(data, city).MulRound(data.Cities[city].TargetStock[good]));
+        Target(data, s, city, good);
 
     public static long PriceAt(GameData data, WorldState s, int city, int good, long stock) =>
         PriceAt(data, s, city, good, stock, out _);
@@ -42,7 +55,7 @@ internal static class Markets
     {
         var eco = data.Economy;
         long pBar = data.Goods[good].BasePriceFarthings;
-        long target = Math2.MaxLong(1, s.GrowthFactor(data, city).MulRound(data.Cities[city].TargetStock[good]));
+        long target = Target(data, s, city, good);
         Fixed oneMinusEta = Fixed.One - eta(eco);
         // G(S) = p̄ · T · (S/T)^(1−η) / (1−η): antiderivative of p̄ (T/S)^η.
         long G(long x) => (FixedMath.Pow(Fixed.Ratio(x, target), oneMinusEta) / oneMinusEta).MulRound(pBar * target);
