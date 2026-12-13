@@ -160,4 +160,27 @@ public class LineTests
         Assert.NotNull(a.Snapshot().Lines);
         Assert.Equal("open", a.Snapshot().Lines!.Single().Stage);
     }
+
+    [Fact]
+    public void AiHouses_SubscribeSpareCash_WithinTheirCaps()
+    {
+        var d = TestData.Load();
+        var sim = new Simulation(d, 1, "merchant");
+        var s = sim.State;
+        while (s.Year(d) < 1795) sim.StepMonth();
+        long total = 0;
+        foreach (var f in s.Firms.Where(f => f.IsAi))
+        {
+            foreach (var p in d.Lines!.Projects)
+            {
+                long sub = s.Lines.Subscribed[p.Index][f.Index];
+                total += sub;
+                Assert.True(sub <= p.CapitalFarthings / 5, $"{f.Id} holds over a fifth of {p.Id}");
+            }
+        }
+        Assert.True(total > 0, "no house put money into a line by 1795");
+        // Before any canal is open and earning, no house can judge a line: none subscribes to the Trent and Mersey.
+        int tm = d.Lines!.ProjectIndex("trent_mersey_canal");
+        Assert.All(s.Firms.Where(f => f.IsAi), f => Assert.Equal(0, s.Lines.Subscribed[tm][f.Index]));
+    }
 }
