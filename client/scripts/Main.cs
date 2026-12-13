@@ -29,6 +29,8 @@ public partial class Main : Control
     private CityView _cityView = null!;
     private TabContainer _tabs = null!;
     private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!;
+    private ParliamentPanel _parliament = null!;
+    private DebateOverlay _debate = null!;
     private RichTextLabel _log = null!;
     private PanelContainer _card = null!, _dispatches = null!;
     private VBoxContainer _buildCard = null!;
@@ -77,7 +79,7 @@ public partial class Main : Control
             if (_args.TryGetValue("city", out var city)) SelectCity(city);
             if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
-            if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "guide" }.ToList().IndexOf(tab);
+            if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "guide" }.ToList().IndexOf(tab);
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
         }
         else
@@ -114,7 +116,7 @@ public partial class Main : Control
             CheckDropped();
             if (_game.IsGuest) { if (_speed != _game.Net.Speed) SetSpeed(_game.Net.Speed); return; }
         }
-        if (_game is null || _game.GameOver || _speed == 0) return;
+        if (_game is null || _game.GameOver || _speed == 0 || _game.Sim.DebateOpen) return; // a Great Debate pauses the game
         _acc += delta * Speeds[_speed];
         while (_acc >= 1)
         {
@@ -232,11 +234,17 @@ public partial class Main : Control
         _firmBody = AddTab("Your firm", BuildFirmHeader());
         _marketsBody = AddTab("Markets", BuildMarketsHeader());
         _rivalsBody = AddTab("Rivals", null);
+        _parliament = new ParliamentPanel();
+        AddTab("Parliament", null).AddChild(_parliament);
+        _parliament.Bind(_game, Refresh);
         var guide = AddTab("How to play", null);
         BuildGuide(guide);
 
         _routeDialog = new RouteDialog(_game, cmd => { _game.Do(cmd); CloseRouteDialog(); });
         _routeDialog.Cancelled += CloseRouteDialog;
+        _debate = new DebateOverlay();
+        _debate.Closed += () => Refresh();
+        AddChild(_debate);
         _ready = true;
         Refresh();
     }
@@ -596,6 +604,7 @@ public partial class Main : Control
         _profit.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
         _profit.TooltipText = treasuryTip;
         SetSpeed(_speed);
+        _debate?.Sync(g);
         _map.QueueRedraw();
         _cityView.QueueRedraw();
         if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
@@ -605,6 +614,7 @@ public partial class Main : Control
             case 1: RefreshFirm(); break;
             case 2: RefreshMarkets(); break;
             case 3: RefreshRivals(); break;
+            case 4: _parliament.Refresh(); break;
         }
         RefreshLog();
         _map.QueueRedraw();

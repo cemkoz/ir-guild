@@ -168,7 +168,7 @@ public partial class Main
         var row = Ui.Row();
         if (l is LockstepHost host)
             row.AddChild(Ui.Button($"Start the game ({l.Seats.Count} player{(l.Seats.Count == 1 ? "" : "s")})",
-                () => host.StartMatch((ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, _pendingStart)));
+                () => host.StartMatch((ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, _pendingStart, debates: true)));
         row.AddChild(Ui.Button("Leave", () => { _lobby?.Dispose(); _lobby = null; CloseOverlay(); ShowMultiplayer(); }));
         col.AddChild(row);
         ShowOverlay(col, 640);
@@ -189,7 +189,7 @@ public partial class Main
         }
         if (_lobby is LockstepHost h && !h.Started && _args.TryGetValue("autostart", out var n)
             && int.TryParse(n, out var need) && h.Seats.Count >= need)
-            h.StartMatch(42, _pendingStart);
+            h.StartMatch(42, _pendingStart, debates: true);
         if (_lobby.Started)
         {
             var peer = _lobby;
