@@ -2,7 +2,7 @@
 """Calibration scorecard: simulated moments vs data/history moment_* series.
 
 Usage: scorecard.py SIM_DIR [--lineup none] [--md]
-SIM_DIR holds gaps.csv (irguild-playtest gaps) and sectors.csv (irguild-playtest sectors).
+SIM_DIR holds gaps.csv (irguild-playtest gaps), sectors.csv and works.csv (irguild-playtest sectors).
 Each target observation gets sigma = (high-low)/4 (bands read as ~±2σ, per research), the simulated value is the
 median across seeds of the annual mean in a ±2-year window around the target year, and z = (sim-target)/sigma.
 Objective J = Σ z² over matched moments (the SMM criterion with a diagonal weight).
@@ -49,6 +49,73 @@ def window(df, year, w=2):
     return df[(df.year >= year - w) & (df.year <= year + w)]
 
 
+def conversion(name, default):
+    """Capacity-to-employment conversions research added to moment_firm_size_distribution (PR 64), else defaults."""
+    for o in load('moment_firm_size_distribution'):
+        if o['breakdown'] == name: return o['value']
+    return default
+
+
+WEEKS_PER_MONTH = 4
+
+
+def firm_size_rows(w, unmatched):
+    """Employees inferred from output: spinning yarn lb/week ÷ lb per worker-week (research conversion)."""
+    lb_per_worker = conversion('spinning_yarn_lb_per_worker_week', 52)
+    out = []
+    for o in load('moment_firm_size_distribution'):
+        b, y = o['breakdown'], o['year']
+        x = window(w, y, 2)
+        spin = x[x.type == 'spinning_mill']
+        if b.startswith('cotton_') or b == 'manchester_median_textile_firm_employees':
+            if spin.empty: unmatched.add(b + ' (no mills in sim)'); continue
+            spin = spin.assign(emp=spin.output_month / WEEKS_PER_MONTH / lb_per_worker)
+            firms = spin.groupby(['seed', 'year', 'firm']).emp.sum().reset_index()
+            if b == 'cotton_mean_employees_per_factory': v = spin.groupby('seed').emp.mean().median()
+            elif b == 'cotton_mean_employees_per_firm_lancashire': v = firms.groupby('seed').emp.mean().median()
+            elif b == 'cotton_share_of_firms_under_100_employees': v = firms.groupby('seed').emp.apply(lambda e: (e < 100).mean()).median()
+            elif b == 'cotton_share_of_workers_in_firms_500_plus': v = firms.groupby('seed').emp.apply(lambda e: e[e >= 500].sum() / max(e.sum(), 1e-9)).median()
+            elif b == 'manchester_median_textile_firm_employees': v = firms.groupby('seed').emp.median().median()
+            else: unmatched.add(b); continue
+        elif b == 'coal_mean_output_per_colliery_long_tons':
+            c = x[x.type == 'coal_pit']
+            if c.empty: unmatched.add(b + ' (no pits in sim)'); continue
+            v = (c.output_month * 12).groupby(c.seed).mean().median()  # coal unit = 1,016 kg = 1 long ton
+        else:
+            unmatched.add(b); continue
+        out.append(('firm_size', b, o, v))
+    return out
+
+
+def failure_rows(w, unmatched):
+    """Works-level exit (a cotton works alive at end of year t and gone at t+1) and 5-year survival of entrants."""
+    out = []
+    cot = w[w.type.isin(['spinning_mill', 'weaving_shed'])]
+    alive = cot.groupby(['seed', 'year']).id.apply(set)
+    for o in load('moment_business_failures'):
+        b, y = o['breakdown'], o['year']
+        if b == 'cotton_firm_annual_exit_rate':
+            r = []
+            for (seed, yr), ids in alive.items():
+                if y - 5 <= yr <= y + 5 and (seed, yr + 1) in alive and ids:
+                    r.append((seed, len(ids - alive[(seed, yr + 1)]) / len(ids)))
+            if not r: unmatched.add(b); continue
+            v = pd.DataFrame(r, columns=['seed', 'e']).groupby('seed').e.mean().median()
+        elif b == 'cotton_firm_5yr_survival_new_entrants':
+            r = []
+            for seed in cot.seed.unique():
+                for yr in range(y - 5, y + 6):
+                    if (seed, yr - 1) not in alive or (seed, yr) not in alive or (seed, yr + 5) not in alive: continue
+                    new = alive[(seed, yr)] - alive[(seed, yr - 1)]
+                    if new: r.append((seed, len(new & alive[(seed, yr + 5)]) / len(new)))
+            if not r: unmatched.add(b + ' (no entrants)'); continue
+            v = pd.DataFrame(r, columns=['seed', 's']).groupby('seed').s.mean().median()
+        else:
+            unmatched.add(b); continue
+        out.append(('failures', b, o, v))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('sim_dir'); ap.add_argument('--lineup', default='none'); ap.add_argument('--md', action='store_true')
@@ -90,8 +157,15 @@ def main():
             per = x.groupby('seed')[['profit_gbp', 'capital_gbp']].sum()
             rows.append(('profit_rate_pct', b, o, 100 * (per.profit_gbp / per.capital_gbp).median()))
 
-    for name in ('moment_firm_size_distribution', 'moment_business_failures'):
-        for o in load(name): unmatched.add(o['breakdown'])
+    wp = os.path.join(a.sim_dir, 'works.csv')
+    if os.path.exists(wp):
+        w = pd.read_csv(wp, keep_default_na=False)
+        w = w[w.lineup == ('handsoff' if a.lineup == 'none' else a.lineup)]
+        rows += firm_size_rows(w, unmatched)
+        rows += failure_rows(w, unmatched)
+    else:
+        for name in ('moment_firm_size_distribution', 'moment_business_failures'):
+            for o in load(name): unmatched.add(o['breakdown'])
 
     out = []
     for fam, b, o, sim in rows:
