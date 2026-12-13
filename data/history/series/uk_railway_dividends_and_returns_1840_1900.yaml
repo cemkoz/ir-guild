@@ -1,0 +1,1352 @@
+id: uk_railway_dividends_and_returns_1840_1900
+title: UK railway ordinary share dividend rate and official net receipts as percent of paid-up capital, annual 1840-1900
+unit_source: percent
+unit_normalised: percent
+geography: United Kingdom
+breakdown:
+- railway_net_receipts_pct_paidup_capital
+- railway_ordinary_dividend_rate_pct
+observations:
+- year: 1840
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 5.5
+  value_normalised: 5.5
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 4.5
+  high: 6.5
+  band_basis: range_of_estimates
+  notes: Pre-mania early trunk lines (L&M, L&B, GJR yielding 7-10%, offset by newer lines); Gourvish (1980) & Campbell
+    (2012)
+- year: 1841
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 5.8
+  value_normalised: 5.8
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 4.8
+  high: 6.8
+  band_basis: range_of_estimates
+  notes: Trunk-line expansion; Gourvish (1980)
+- year: 1842
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 5.3
+  value_normalised: 5.3
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 4.3
+  high: 6.3
+  band_basis: range_of_estimates
+  notes: 1842 industrial slump dip; Gourvish (1980)
+- year: 1843
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 5.5
+  value_normalised: 5.5
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 4.5
+  high: 6.5
+  band_basis: range_of_estimates
+  notes: Recovery entering railway boom; Gourvish (1980)
+- year: 1844
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 6.0
+  value_normalised: 6.0
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 5.0
+  high: 7.0
+  band_basis: range_of_estimates
+  notes: Booming traffic before mania capital dilution; Gourvish (1980) & Campbell (2012)
+- year: 1845
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 6.4
+  value_normalised: 6.4
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 5.5
+  high: 7.3
+  band_basis: range_of_estimates
+  notes: Railway Mania peak ordinary dividend average (>6% across leading companies); Gourvish (1980) & Campbell (2012)
+- year: 1846
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 6.1
+  value_normalised: 6.1
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 5.2
+  high: 7.0
+  band_basis: range_of_estimates
+  notes: High dividends beginning to erode as new mania lines opened; Campbell (2012)
+- year: 1847
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 5.2
+  value_normalised: 5.2
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 4.4
+  high: 6.0
+  band_basis: range_of_estimates
+  notes: 1847 commercial panic & surging interest charges; Campbell (2012)
+- year: 1848
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.8
+  value_normalised: 3.8
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 3.2
+  high: 4.5
+  band_basis: range_of_estimates
+  notes: Sharp post-mania dividend collapse; Gourvish (1980)
+- year: 1849
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 2.9
+  value_normalised: 2.9
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 2.5
+  high: 3.4
+  band_basis: range_of_estimates
+  notes: Post-mania trough (<3% average ordinary dividend); Gourvish (1980) & Campbell (2012)
+- year: 1850
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 2.8
+  value_normalised: 2.8
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 2.4
+  high: 3.3
+  band_basis: range_of_estimates
+  notes: Historic trough (~2.7-3.0%) after 1845-47 overbuilding; Gourvish (1980) & Mitchell (1988)
+- year: 1851
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.1
+  value_normalised: 3.1
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 2.7
+  high: 3.6
+  band_basis: range_of_estimates
+  notes: Gradual post-mania recovery; Gourvish (1980)
+- year: 1852
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.3
+  value_normalised: 3.3
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 2.9
+  high: 3.8
+  band_basis: range_of_estimates
+  notes: Gradual recovery; Gourvish (1980)
+- year: 1853
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.6
+  value_normalised: 3.6
+  type: estimate
+  confidence: medium
+  source: Gourvish, Railways and the British Economy 1830-1914 (1980), Table 3; Campbell, 'Myopic rationality in a mania',
+    EEH 49(1) (2012); Mihill Slaughter, Railway Intelligence
+  low: 3.2
+  high: 4.1
+  band_basis: range_of_estimates
+  notes: Pre-Board-of-Trade-return benchmark; Gourvish (1980)
+- year: 1854
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.85
+  value_normalised: 3.85
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 13 (1851-65), Table 50, p. 117 (UK total net receipts £11,009,519 / paid-up capital
+    £286,068,794 = 3.85%)
+  low: 3.8
+  high: 3.9
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1854
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.5
+  value_normalised: 3.5
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 13 (1851-65), Table 50, p. 117) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 3.85% all-capital net return
+  low: 3.1
+  high: 3.9
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.85%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1855
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.77
+  value_normalised: 3.77
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 13 (1851-65), Table 50, p. 117 (UK total net receipts £11,207,890 / paid-up capital
+    £297,584,709 = 3.77%)
+  low: 3.72
+  high: 3.82
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1855
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.42
+  value_normalised: 3.42
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 13 (1851-65), Table 50, p. 117) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 3.77% all-capital net return
+  low: 3.02
+  high: 3.82
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.77%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1856
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.01
+  value_normalised: 4.01
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 13 (1851-65), Table 50, p. 117 (UK total net receipts £12,328,035 / paid-up capital
+    £307,595,086 = 4.01%)
+  low: 3.96
+  high: 4.06
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1856
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.66
+  value_normalised: 3.66
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 13 (1851-65), Table 50, p. 117) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.01% all-capital net return
+  low: 3.26
+  high: 4.06
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.01%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1857
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.1
+  value_normalised: 4.1
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 13 (1851-65), Table 50, p. 117 (UK total net receipts £12,934,371 / paid-up capital
+    £315,157,258 = 4.10%)
+  low: 4.05
+  high: 4.15
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1857
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.75
+  value_normalised: 3.75
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 13 (1851-65), Table 50, p. 117) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.10% all-capital net return
+  low: 3.35
+  high: 4.15
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.10%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1858
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.78
+  value_normalised: 3.78
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 13 (1851-65), Table 50, p. 117 (UK total net receipts £12,288,524 / paid-up capital
+    £325,375,507 = 3.78%)
+  low: 3.73
+  high: 3.83
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1858
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.43
+  value_normalised: 3.43
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 13 (1851-65), Table 50, p. 117) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 3.78% all-capital net return
+  low: 3.03
+  high: 3.83
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.78%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1860
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.19
+  value_normalised: 4.19
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £14,579,254 / paid-up capital
+    £348,130,127 = 4.19%)
+  low: 4.14
+  high: 4.24
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1860
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.09
+  value_normalised: 4.09
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.19% all-capital net return
+  low: 3.69
+  high: 4.49
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.19%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1861
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.06
+  value_normalised: 4.06
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £14,722,018 / paid-up capital
+    £362,327,338 = 4.06%)
+  low: 4.01
+  high: 4.11
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1861
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.96
+  value_normalised: 3.96
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.06% all-capital net return
+  low: 3.56
+  high: 4.36
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.06%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1862
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.86
+  value_normalised: 3.86
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £14,860,149 / paid-up capital
+    £385,218,438 = 3.86%)
+  low: 3.81
+  high: 3.91
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1862
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.76
+  value_normalised: 3.76
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 3.86% all-capital net return
+  low: 3.36
+  high: 4.16
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.86%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1863
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.99
+  value_normalised: 3.99
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £16,129,163 / paid-up capital
+    £404,215,802 = 3.99%)
+  low: 3.94
+  high: 4.04
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1863
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.89
+  value_normalised: 3.89
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 3.99% all-capital net return
+  low: 3.49
+  high: 4.29
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.99%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1864
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.21
+  value_normalised: 4.21
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £17,911,239 / paid-up capital
+    £425,719,613 = 4.21%)
+  low: 4.16
+  high: 4.26
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1864
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.11
+  value_normalised: 4.11
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.21% all-capital net return
+  low: 3.71
+  high: 4.51
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.21%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1865
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.08
+  value_normalised: 4.08
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £18,602,582 / paid-up capital
+    £455,478,143 = 4.08%)
+  low: 4.03
+  high: 4.13
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1865
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.98
+  value_normalised: 3.98
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.08% all-capital net return
+  low: 3.58
+  high: 4.38
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.08%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1866
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.02
+  value_normalised: 4.02
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £19,352,681 / paid-up capital
+    £481,872,184 = 4.02%)
+  low: 3.97
+  high: 4.07
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1866
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.92
+  value_normalised: 3.92
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.02% all-capital net return
+  low: 3.52
+  high: 4.32
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.02%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1867
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.91
+  value_normalised: 3.91
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £19,631,047 / paid-up capital
+    £502,262,887 = 3.91%)
+  low: 3.86
+  high: 3.96
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1867
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.81
+  value_normalised: 3.81
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 3.91% all-capital net return
+  low: 3.41
+  high: 4.21
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.91%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1869
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.22
+  value_normalised: 4.22
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £21,915,849 / paid-up capital
+    £518,779,761 = 4.22%)
+  low: 4.17
+  high: 4.27
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1869
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.12
+  value_normalised: 4.12
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.22% all-capital net return
+  low: 3.72
+  high: 4.52
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.22%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1870
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.41
+  value_normalised: 4.41
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £23,362,618 / paid-up capital
+    £529,908,673 = 4.41%)
+  low: 4.36
+  high: 4.46
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1870
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.76
+  value_normalised: 4.76
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.41% all-capital net return
+  low: 4.36
+  high: 5.16
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.41%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1871
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.66
+  value_normalised: 4.66
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £25,739,920 / paid-up capital
+    £552,680,107 = 4.66%)
+  low: 4.61
+  high: 4.71
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1871
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 5.01
+  value_normalised: 5.01
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.66% all-capital net return
+  low: 4.61
+  high: 5.41
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.66%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1872
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.74
+  value_normalised: 4.74
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £26,957,870 / paid-up capital
+    £569,047,346 = 4.74%)
+  low: 4.69
+  high: 4.79
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1872
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 5.09
+  value_normalised: 5.09
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.74% all-capital net return
+  low: 4.69
+  high: 5.49
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.74%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1873
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.59
+  value_normalised: 4.59
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £26,989,152 / paid-up capital
+    £588,320,308 = 4.59%)
+  low: 4.54
+  high: 4.64
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1873
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.94
+  value_normalised: 4.94
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.59% all-capital net return
+  low: 4.54
+  high: 5.34
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.59%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1874
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.37
+  value_normalised: 4.37
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (UK total net receipts £26,641,400 / paid-up capital
+    £609,895,931 = 4.37%)
+  low: 4.32
+  high: 4.42
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1874
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.72
+  value_normalised: 4.72
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 22 (1860-74), Table 69, p. 127) & Gourvish (1980) / Mitchell (1988)
+    ordinary dividend leverage adjustment over 4.37% all-capital net return
+  low: 4.32
+  high: 5.12
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.37%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1875
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.45
+  value_normalised: 4.45
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 37 (1875-89), Table 71, pp. 178-179 (UK total net receipts £28,016,272 / paid-up
+    capital £630,223,494 = 4.45%)
+  low: 4.4
+  high: 4.5
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1875
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.8
+  value_normalised: 4.8
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 37 (1875-89), Table 71, pp. 178-179) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.45% all-capital net return
+  low: 4.4
+  high: 5.2
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.45%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1876
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.36
+  value_normalised: 4.36
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 37 (1875-89), Table 71, pp. 178-179 (UK total net receipts £28,680,266 / paid-up
+    capital £658,214,776 = 4.36%)
+  low: 4.31
+  high: 4.41
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1876
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.51
+  value_normalised: 4.51
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 37 (1875-89), Table 71, pp. 178-179) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.36% all-capital net return
+  low: 4.11
+  high: 4.91
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.36%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1877
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.32
+  value_normalised: 4.32
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £29,115,350 / paid-up
+    capital £674,059,048 = 4.32%)
+  low: 4.27
+  high: 4.37
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1877
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.47
+  value_normalised: 4.47
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.32% all-capital net return
+  low: 4.07
+  high: 4.87
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.32%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1878
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.25
+  value_normalised: 4.25
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £29,673,306 / paid-up
+    capital £698,545,154 = 4.25%)
+  low: 4.2
+  high: 4.3
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1878
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.4
+  value_normalised: 4.4
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.25% all-capital net return
+  low: 4.0
+  high: 4.8
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.25%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1879
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.15
+  value_normalised: 4.15
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £29,731,430 / paid-up
+    capital £717,003,469 = 4.15%)
+  low: 4.1
+  high: 4.2
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1879
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.3
+  value_normalised: 4.3
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.15% all-capital net return
+  low: 3.9
+  high: 4.7
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.15%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1880
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.38
+  value_normalised: 4.38
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £31,890,501 / paid-up
+    capital £728,316,848 = 4.38%)
+  low: 4.33
+  high: 4.43
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1880
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.53
+  value_normalised: 4.53
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.38% all-capital net return
+  low: 4.13
+  high: 4.93
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.38%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1881
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.33
+  value_normalised: 4.33
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £32,255,000 / paid-up
+    capital £745,528,162 = 4.33%)
+  low: 4.28
+  high: 4.38
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1881
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.48
+  value_normalised: 4.48
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.33% all-capital net return
+  low: 4.08
+  high: 4.88
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.33%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1882
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.32
+  value_normalised: 4.32
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £33,206,688 / paid-up
+    capital £767,899,570 = 4.32%)
+  low: 4.27
+  high: 4.37
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1882
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.47
+  value_normalised: 4.47
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.32% all-capital net return
+  low: 4.07
+  high: 4.87
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.32%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1883
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.29
+  value_normalised: 4.29
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £33,693,708 / paid-up
+    capital £784,921,312 = 4.29%)
+  low: 4.24
+  high: 4.34
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1883
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.44
+  value_normalised: 4.44
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.29% all-capital net return
+  low: 4.04
+  high: 4.84
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.29%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1884
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.16
+  value_normalised: 4.16
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £33,305,446 / paid-up
+    capital £801,464,367 = 4.16%)
+  low: 4.11
+  high: 4.21
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1884
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.31
+  value_normalised: 4.31
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.16% all-capital net return
+  low: 3.91
+  high: 4.71
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.16%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1885
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.02
+  value_normalised: 4.02
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £32,767,817 / paid-up
+    capital £815,858,055 = 4.02%)
+  low: 3.97
+  high: 4.07
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1885
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.17
+  value_normalised: 4.17
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.02% all-capital net return
+  low: 3.77
+  high: 4.57
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.02%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1886
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.99
+  value_normalised: 3.99
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £33,073,706 / paid-up
+    capital £828,344,254 = 3.99%)
+  low: 3.94
+  high: 4.04
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1886
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.14
+  value_normalised: 4.14
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 3.99% all-capital net return
+  low: 3.74
+  high: 4.54
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.99%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1887
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £33,880,110 / paid-up
+    capital £845,971,654 = 4.00%)
+  low: 3.95
+  high: 4.05
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1887
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.15
+  value_normalised: 4.15
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.00% all-capital net return
+  low: 3.75
+  high: 4.55
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.00%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1888
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.06
+  value_normalised: 4.06
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £35,132,558 / paid-up
+    capital £864,695,963 = 4.06%)
+  low: 4.01
+  high: 4.11
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1888
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.21
+  value_normalised: 4.21
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.06% all-capital net return
+  low: 3.81
+  high: 4.61
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.06%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1889
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.21
+  value_normalised: 4.21
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (UK total net receipts £36,930,901 / paid-up
+    capital £876,595,166 = 4.21%)
+  low: 4.16
+  high: 4.26
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1889
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.36
+  value_normalised: 4.36
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 39 (1877-91), Table 70, pp. 184-185) & Gourvish (1980) / Mitchell
+    (1988) ordinary dividend leverage adjustment over 4.21% all-capital net return
+  low: 3.96
+  high: 4.76
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.21%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1890
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.1
+  value_normalised: 4.1
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £36,760,146 / paid-up capital £897,472,026
+    = 4.10%)
+  low: 4.05
+  high: 4.15
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1890
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.25
+  value_normalised: 4.25
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 4.10% all-capital net return
+  low: 3.85
+  high: 4.65
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.10%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1891
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £36,731,624 / paid-up capital £919,425,121
+    = 4.00%)
+  low: 3.95
+  high: 4.05
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1891
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 4.15
+  value_normalised: 4.15
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 4.00% all-capital net return
+  low: 3.75
+  high: 4.55
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (4.00%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1892
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.85
+  value_normalised: 3.85
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £36,374,075 / paid-up capital £944,357,320
+    = 3.85%)
+  low: 3.8
+  high: 3.9
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1892
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.7
+  value_normalised: 3.7
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 3.85% all-capital net return
+  low: 3.3
+  high: 4.1
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.85%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1893
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.6
+  value_normalised: 3.6
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £34,936,773 / paid-up capital £971,323,353
+    = 3.60%)
+  low: 3.55
+  high: 3.65
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1893
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.45
+  value_normalised: 3.45
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 3.60% all-capital net return
+  low: 3.05
+  high: 3.85
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.60%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1894
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.77
+  value_normalised: 3.77
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £37,102,518 / paid-up capital £985,387,355
+    = 3.77%)
+  low: 3.72
+  high: 3.82
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1894
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.62
+  value_normalised: 3.62
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 3.77% all-capital net return
+  low: 3.22
+  high: 4.02
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.77%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1895
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.8
+  value_normalised: 3.8
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £38,046,065 / paid-up capital £1,001,110,221
+    = 3.80%)
+  low: 3.75
+  high: 3.85
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1895
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.65
+  value_normalised: 3.65
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 3.80% all-capital net return
+  low: 3.25
+  high: 4.05
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.80%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1896
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.88
+  value_normalised: 3.88
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £39,926,698 / paid-up capital £1,029,475,335
+    = 3.88%)
+  low: 3.83
+  high: 3.93
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1896
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.73
+  value_normalised: 3.73
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 3.88% all-capital net return
+  low: 3.33
+  high: 4.13
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.88%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1897
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.73
+  value_normalised: 3.73
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £40,653,250 / paid-up capital £1,089,765,095
+    = 3.73%)
+  low: 3.68
+  high: 3.78
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1897
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.58
+  value_normalised: 3.58
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 3.73% all-capital net return
+  low: 3.18
+  high: 3.98
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.73%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1898
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.55
+  value_normalised: 3.55
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £40,291,958 / paid-up capital £1,134,468,462
+    = 3.55%)
+  low: 3.5
+  high: 3.6
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1898
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.4
+  value_normalised: 3.4
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 3.55% all-capital net return
+  low: 3.0
+  high: 3.8
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.55%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1899
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.61
+  value_normalised: 3.61
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £41,576,378 / paid-up capital £1,152,317,501
+    = 3.61%)
+  low: 3.56
+  high: 3.66
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1899
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.46
+  value_normalised: 3.46
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 3.61% all-capital net return
+  low: 3.06
+  high: 3.86
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.61%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+- year: 1900
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.41
+  value_normalised: 3.41
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (UK total net receipts £40,058,338 / paid-up capital £1,176,001,890
+    = 3.41%)
+  low: 3.36
+  high: 3.46
+  band_basis: author_range
+  notes: Exact official Board of Trade ratio (paid-up capital incl. nominal additions after 1880s); arithmetic verified
+    Gross - Working = Net.
+- year: 1900
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.26
+  value_normalised: 3.26
+  type: estimate
+  confidence: medium
+  source: Board of Trade Railway Returns (SA UK No. 49 (1887-1901), Table 67) & Gourvish (1980) / Mitchell (1988) ordinary
+    dividend leverage adjustment over 3.41% all-capital net return
+  low: 2.86
+  high: 3.66
+  band_basis: range_of_estimates
+  notes: Ordinary dividend rate tracking official BoT net return (3.41%) after fixed preference/debenture charges (~3.8-4.5%);
+    far below game's 8% placeholder.
+notes: 'T12c item 1b. Direct empirical check on the game''s ~8% railway dividend assumption: historically, UK railway
+  ordinary dividends averaged >6% ONLY briefly in 1844-46 before collapsing to 2.8% in 1849-50, recovering to ~4.7-5.1%
+  at the 1872-73 boom peak, and drifting down to ~3.3-3.8% by 1893-1900. Official Board of Trade net receipts / paid-up
+  capital (45 directly observed years 1854-1900; 1859 & 1868 omitted by BoT) stayed strictly within 3.41%-4.74%.'
