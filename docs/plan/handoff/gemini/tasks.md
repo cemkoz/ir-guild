@@ -212,6 +212,12 @@ For each value: replace with the sourced figure (keep the id/breakdown), set `ty
 2. **Retained share of profits in family firms, 1780–1880** (literature suggests 60–80%). Crouzet, *Capital Formation in the Industrial Revolution*; Pollard; firm histories (McConnel & Kennedy, Greg, Boulton & Watt, Crawshay).
 3. **Concentration anchor:** largest firm's share of output or capital in cotton, coal and iron c.1840 and c.1870 (e.g. Dowlais, Cyfarthfa/Crawshay in iron; Lambton, Londonderry in coal; Horrocks, McConnel in cotton), plus top-5 shares where known.
 
+## T12c. Tech thread's priority additions (after T12b)
+1. **Named lines** (feeds `data/game/lines.json`): Act year, opening year, authorised and actual capital, length, for Trent & Mersey, Oxford Canal, Grand Junction Canal, Liverpool & Manchester, Grand Junction Railway, London & Birmingham, Birmingham & Derby Junction / North Midland, Sheffield–Manchester (Woodhead), York & North Midland. Plus **railway ordinary dividend rate, annual 1840–1900** (game currently assumes ~8%).
+2. **Telegraph and submarine cable opening dates by route** (London–Manchester/Liverpool/Birmingham/Glasgow, Dover–Calais 1851, transatlantic 1858/1866, Bombay 1870, China/Hong Kong 1871, Brazil/Pará 1873-74); feeds `links.json` `telegraphYear`.
+3. **Cost of a merchant's correspondent or agency abroad c.1800** at New York, Bombay, Canton, Hamburg, Pará: set-up cost, commission rates (typically 2.5–5%), annual salary/expenses of a resident partner or agent (Chapman, *Merchant Enterprise in Britain*; Checkland; Buck). Game uses £300 + £5/month.
+4. Then T12 item 3 (T3b verification). T15 item 1 is now a check only (game gives ~5.0k cars in 1913 vs a 5.7k benchmark).
+
 ## T13. Credit panics: 1825, 1847, 1857, 1866 (priority 2)
 
 **Why:** the credit system (country banks, bills, Bank Rate) is in the game; panics are its stress tests.
