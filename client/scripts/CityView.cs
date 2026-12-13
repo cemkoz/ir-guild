@@ -34,6 +34,8 @@ public partial class CityView : Control
     private readonly Dictionary<string, (Vector2 anchor, float scale)> _anchor = new();
     private readonly List<(string asset, Vector2 anchor, float scale, Vector2[]? poly, bool unavailable)> _fixtures = new();
     private readonly List<(string asset, Vector2 at, float scale)> _props = new();
+    // Art-only `unavailable` plots: spare ground that a private Act's extra plot (ADR-011, "<kind>-x<n>") is drawn on.
+    private readonly List<(string terrain, Vector2[] poly, Vector2 anchor, float scale)> _spare = new();
 
     private const float RiverY = 400, RiverHalfWidth = 26;
 
@@ -73,6 +75,7 @@ public partial class CityView : Control
         b.AddThemeFontSizeOverride("font_size", Ui.Scale(16));
         b.AddThemeColorOverride("font_color", UiTheme.Ink);
         b.AddThemeColorOverride("font_hover_color", Palette.Prussian);
+        b.Pressed += onPress;   // was never connected: "Zoom out" and "Britain" did nothing (Cem, build 71)
         return b;
     }
 
@@ -164,17 +167,11 @@ public partial class CityView : Control
         _background = _fadingFrom = null;
         _edition = ""; _fade = 1f;
         _size = new Vector2(1200, 800);
-        _poly.Clear(); _anchor.Clear(); _fixtures.Clear(); _props.Clear();
+        _poly.Clear(); _anchor.Clear(); _fixtures.Clear(); _props.Clear(); _spare.Clear();
         string path = $"res://assets/city/{city}/plots.json";
         if (FileAccess.FileExists(path)) LoadPlan(city, path);
-        // Procedural positions for any plot the art file doesn't place.
         var snap = _game!.CitySnap(city);
-        foreach (var kind in snap.Plots.Select(p => p.Kind).Distinct())
-        {
-            var ids = snap.Plots.Where(p => p.Kind == kind).Select(p => p.Id).ToList();
-            for (int i = 0; i < ids.Count; i++)
-                if (!_plots.ContainsKey(ids[i])) _plots[ids[i]] = ProceduralPlot(kind, i, ids.Count);
-        }
+        PlaceUnplannedPlots(snap);
         if (_crumbCity != null)
         {
             _crumbCity.Text = snap.Name;
@@ -225,6 +222,7 @@ public partial class CityView : Control
                 string asset = d.TryGetValue("building", out var bv) && bv.VariantType == Variant.Type.String ? bv.AsString() : "";
                 bool unavailable = d["initial_state"].AsString() == "unavailable";
                 _fixtures.Add((asset, anchor, scale, poly, unavailable));
+                if (unavailable && asset == "" && d.TryGetValue("terrain", out var tv)) _spare.Add((tv.AsString(), poly, anchor, scale));
             }
         }
         if (root.TryGetValue("props", out var props))
@@ -233,6 +231,70 @@ public partial class CityView : Control
                 var d = item.AsGodotDictionary();
                 _props.Add((d["asset"].AsString(), new Vector2((float)d["x"].AsDouble(), (float)d["y"].AsDouble()), (float)d["s"].AsDouble()));
             }
+    }
+
+    /// <summary>
+    /// Gives every sim plot somewhere to be drawn. Without an art plan: procedural positions. With one: plots the plan doesn't
+    /// place (extra plots from private Acts, which appear mid-game) take the plan's spare ground of matching terrain, or else a
+    /// copy of a same-kind plot moved to clear ground. Re-run whenever the town gains a plot.
+    /// </summary>
+    private void PlaceUnplannedPlots(CitySnapshot snap)
+    {
+        if (_poly.Count == 0)
+        {
+            foreach (var kind in snap.Plots.Select(p => p.Kind).Distinct())
+            {
+                var ids = snap.Plots.Where(p => p.Kind == kind).Select(p => p.Id).ToList();
+                for (int i = 0; i < ids.Count; i++)
+                    if (!_plots.ContainsKey(ids[i])) _plots[ids[i]] = ProceduralPlot(kind, i, ids.Count);
+            }
+            return;
+        }
+        foreach (var plot in snap.Plots)
+        {
+            if (_poly.ContainsKey(plot.Id)) continue;
+            string terrain = plot.Kind switch { "riverside" => "waterside", "wharf" => "canal", "town" => "street", _ => "edge" };
+            int si = _spare.FindIndex(x => x.terrain == terrain);
+            if (si < 0 && plot.Kind is "wharf" or "riverside") si = _spare.FindIndex(x => x.terrain is "waterside" or "canal");
+            Vector2[] poly; Vector2 anchor; float scale;
+            if (si >= 0)
+            {
+                (_, poly, anchor, scale) = _spare[si];
+                var used = poly;
+                _spare.RemoveAt(si);
+                _fixtures.RemoveAll(f => ReferenceEquals(f.poly, used));
+            }
+            else
+            {
+                // Copy a plot of the same kind (or any plot) and slide it until it clears every placed plot.
+                var src = snap.Plots.FirstOrDefault(p => p.Kind == plot.Kind && _poly.ContainsKey(p.Id))?.Id ?? _poly.Keys.First();
+                var basePoly = _poly[src];
+                var (baseAnchor, baseScale) = _anchor[src];
+                var bb = Bounds(basePoly);
+                Vector2 off = Vector2.Zero;
+                bool found = false;
+                for (int ring = 1; ring <= 12 && !found; ring++)
+                    foreach (var dir in new[] { Vector2.Right, Vector2.Left, Vector2.Down, Vector2.Up })
+                    {
+                        var o = dir * ring * (dir.X != 0 ? bb.Size.X + 16 : bb.Size.Y + 16);
+                        var r = new Rect2(bb.Position + o, bb.Size);
+                        if (r.Position.X < 0 || r.Position.Y < 0 || r.End.X > _size.X || r.End.Y > _size.Y) continue;
+                        if (_poly.Values.Any(q => Bounds(q).Grow(6).Intersects(r))) continue;
+                        off = o; found = true; break;
+                    }
+                poly = basePoly.Select(q => q + off).ToArray();
+                anchor = baseAnchor + off; scale = baseScale;
+            }
+            _poly[plot.Id] = poly;
+            _anchor[plot.Id] = (anchor, scale);
+            _plots[plot.Id] = Bounds(poly);
+        }
+    }
+
+    private static Rect2 Bounds(Vector2[] poly)
+    {
+        float x0 = poly.Min(q => q.X), y0 = poly.Min(q => q.Y);
+        return new Rect2(x0, y0, poly.Max(q => q.X) - x0, poly.Max(q => q.Y) - y0);
     }
 
     private static Rect2 ProceduralPlot(string kind, int i, int n)
@@ -398,27 +460,7 @@ public partial class CityView : Control
         return p?.Building is long b ? _game.Snap.Buildings.FirstOrDefault(x => x.Id == b) : null;
     }
 
-    public override string _GetTooltip(Vector2 atPosition)
-    {
-        if (_game is null) return "";
-        var id = PlotAt(atPosition);
-        if (id == null) return "";
-        var plot = _game.CitySnap(City).Plots.First(p => p.Id == id);
-        string kind = KindName(plot.Kind);
-        var b = Occupant(id);
-        if (b == null)
-        {
-            var fits = _game.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)).Select(t => t.Name).ToList();
-            return $"Empty {kind} plot\nSuits: {string.Join(", ", fits)}\nClick to build.";
-        }
-        var firm = _game.Snap.Firms.First(f => f.Id == b.Firm);
-        string name = _game.Data.BuildingTypes[_game.Data.BuildingTypeIndex(b.Type)].Name;
-        string owner = _game.IsMe(firm) ? "Yours" : $"Owned by {firm.Name}";
-        string size = b.Level > 1 ? $" (size {b.Level})" : "";
-        string profit = (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + " last month";
-        return $"{name}{size}\n{owner}\n{Main.OutputText(_game.Data, b)} · {profit}" +
-               (_game.IsMe(firm) ? "\nClick to manage." : "");
-    }
+    // No _GetTooltip: the styled hover card (DrawHoverCard) is the only hover (Cem saw both at once, 2026-12-13).
 
     public static string KindName(string kind) => kind switch
     {
@@ -464,6 +506,7 @@ public partial class CityView : Control
 
         var font = GetThemeDefaultFont();
         var snap = _game.CitySnap(City);
+        if (snap.Plots.Count != _plots.Count) PlaceUnplannedPlots(snap);   // a private Act has added a plot
         if (_poly.Count > 0) DrawPlanPlots(s, font, snap);
         else foreach (var plot in snap.Plots)
         {
@@ -511,6 +554,7 @@ public partial class CityView : Control
                 DrawCircle(r.Position + new Vector2(10, r.Size.Y - 10), 6, UiTheme.Bad);
         }
 
+        DrawPlotKey(font, snap);
         DrawHoverCard(font, snap);
     }
 
@@ -525,10 +569,12 @@ public partial class CityView : Control
         Color figColor = UiTheme.Ink;
         if (b == null)
         {
-            var fits = _game!.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)).ToList();
-            title = $"Vacant plot · {Cap(KindName(plot.Kind))}";
+            var fits = _game!.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind) && _game.WorksAvailable(t)).ToList();
+            bool mineByAct = plot.ReservedFor == _game.Me;
+            title = (plot.ReservedFor == null ? "Vacant plot" : mineByAct ? "Your land by private Act" : "Reserved by private Act") + $" · {Cap(KindName(plot.Kind))}";
             figure = fits.Count == 0 ? "Nothing fits here" : "from " + Ui.Money(fits.Min(t => t.BuildCostFarthings));
-            note = fits.Count == 0 ? "" : "Suits " + string.Join(", ", fits.Select(t => t.Name.ToLowerInvariant())) + ". Click to build.";
+            note = plot.ReservedFor != null && !mineByAct ? $"Granted to {_game.Snap.Firms.FirstOrDefault(f => f.Id == plot.ReservedFor)?.Name ?? plot.ReservedFor}; closed to you."
+                : fits.Count == 0 ? "" : "Suits " + string.Join(", ", fits.Select(t => t.Name.ToLowerInvariant())) + ". Click to build.";
         }
         else
         {
@@ -614,9 +660,9 @@ public partial class CityView : Control
             }
             else if (b == null)
             {
-                DrawColoredPolygon(pts, new Color(UiTheme.Parchment, hover ? 0.85f : 0.45f));
-                for (int i = 0; i < pts.Length; i++)
-                    DrawDashedLine(pts[i], pts[(i + 1) % pts.Length], hover ? Palette.Prussian : new Color(UiTheme.Ink, 0.6f), hover ? 3f : 1.5f, 6);
+                DrawVacantPlot(pts, plot, hover, s);
+                if (plot.ReservedFor == _game!.Me)   // a private Act's plot, yours to build on: gilt border over the kind's marks
+                    DrawPolyline(closed, UiTheme.Gold, hover ? 5f : 4f, true);
             }
             else
             {

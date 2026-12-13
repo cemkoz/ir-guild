@@ -159,6 +159,16 @@
       "type": "number",
       "minimum": 1,
       "description": "Marine premium = loss rate \u00d7 loading \u00d7 cargo value."
+    },
+    "agencyFeeFarthings": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Opening an overseas agency (ADR-024)."
+    },
+    "agencyUpkeepPerMonthFarthings": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "An overseas agency's monthly upkeep (ADR-024)."
     }
   },
   "required": [

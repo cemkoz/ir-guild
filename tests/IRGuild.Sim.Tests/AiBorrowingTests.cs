@@ -37,6 +37,10 @@ public class AiBorrowingTests
         // and no one lends on property in a panic.
         s.Credit.Loans.RemoveAll(l => l.Firm == f.Index && l.Kind != LoanKind.Overdraft);
         s.Credit.PanicMonthsLeft = 0;
+        // And give it a works fresh enough to be worth mortgaging: whether its own plant is depends on the path (town growth,
+        // ADR-026, moves Birmingham's demand and so the record its works are valued on).
+        var mortgageable = FirmActions.Build(sim.Data, s, f, sim.Data.CityIndex("birmingham"), sim.Data.BuildingTypeIndex("engineering_works"), out _, free: true);
+        Assert.NotNull(mortgageable);
         Assert.NotEmpty(s.Buildings.Where(b => b.Firm == f.Index));
         var diff = Diff(sim, "normal");
         long room = AiSystem.Headroom(sim.Data, s, f, spec, diff);

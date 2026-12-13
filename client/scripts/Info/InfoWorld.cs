@@ -29,7 +29,7 @@ public partial class Main
                 (Ui.Qty(c.Population), null),
                 ($"{free} of {c.Plots.Count}", free == 0 ? UiTheme.InkSoft : null),
                 (mine > 0 ? mine.ToString(CultureInfo.InvariantCulture) : "–", null),
-            }, widths));
+            }, widths, link: "town:" + c.Id));
         }
         var sel = g.Snap.Cities.FirstOrDefault(c => c.Id == _infoRow && !c.Abroad) ?? g.CitySnap(_city);
         if (sel.Abroad) sel = g.Snap.Cities.First(c => !c.Abroad);
@@ -158,16 +158,38 @@ public partial class Main
         {
             var link = PortLink(c.Id);
             int routes = g.Snap.Routes.Count(r => r.Firm == g.Me && (r.From == c.Id || r.To == c.Id));
-            list.AddChild(InfoRow(c.Id, null, c.Name, (c.Region ?? "") + (link is { PrivateTrade: false } ? " · closed to private trade" : ""), new (string, Color?)[]
+            list.AddChild(InfoRow(c.Id, null, c.Name, (c.Region ?? "") + (g.HasAgency(c.Id) ? " · your agency" : "") + (link is { PrivateTrade: false } ? " · closed to private trade" : ""), new (string, Color?)[]
             {
                 (link is null ? "–" : Ui.Days(link.LagDays), null),
                 (link is null ? "–" : Permille(link.LossPermille), null),
                 (routes > 0 ? routes.ToString(CultureInfo.InvariantCulture) : "–", null),
-            }, widths));
+            }, widths, link: "town:" + c.Id));
         }
         var sel = abroad.FirstOrDefault(c => c.Id == _infoRow) ?? abroad.OrderBy(c => c.Region).ThenBy(c => c.Name).First();
         _infoRow = sel.Id;
         return PortFolio(sel);
+    }
+
+    /// <summary>ADR-024: trade at a port abroad needs an agency there (a fee, then monthly upkeep).</summary>
+    private void AgencyRow(VBoxContainer col, CitySnapshot c)
+    {
+        var g = _game!;
+        long fee = g.Data.Economy.AgencyFeeFarthings, upkeep = g.Data.Economy.AgencyUpkeepPerMonthFarthings;
+        if (g.HasAgency(c.Id))
+        {
+            int routes = g.Snap.Routes.Count(r => r.Firm == g.Me && (r.From == c.Id || r.To == c.Id));
+            col.AddChild(Ui.Label($"Your agency here: you may buy, sell and run routes. Upkeep {Ui.Money(upkeep)} a month.", 15, UiTheme.Ink, true));
+            col.AddChild(Ui.Row(Ui.Button("Close the agency", () => g.Do(new IRGuild.Sim.Trade.CloseAgencyCommand(g.Tick, g.Me, c.Id)),
+                routes > 0 ? $"Ends your {routes} route(s) through this port" : "Stops the upkeep")));
+        }
+        else
+        {
+            col.AddChild(Ui.Label($"You have no agency here, so you cannot trade at {c.Name}. A correspondent house costs {Ui.Money(fee)} to set up and {Ui.Money(upkeep)} a month; "
+                + "with one, the port's prices join your Markets list and the new-route form.", 15, UiTheme.InkSoft, true));
+            var b = Ui.Button($"Open an agency at {c.Name} ({Ui.Money(fee)}, then {Ui.Money(upkeep)} a month)", () => g.Do(new IRGuild.Sim.Trade.OpenAgencyCommand(g.Tick, g.Me, c.Id)));
+            b.Disabled = g.Player.Cash < fee;
+            col.AddChild(b);
+        }
     }
 
     /// <summary>The link that reaches a foreign port from home (the shortest, if several).</summary>
@@ -179,6 +201,7 @@ public partial class Main
         var g = _game!;
         var col = Ui.Column(12);
         InfoTitle(col, "PORT ABROAD · " + (c.Region ?? "").ToUpperInvariant(), c.Name);
+        AgencyRow(col, c);
         var links = (g.Snap.Links ?? Array.Empty<LinkSnapshot>()).Where(l => l.CityA == c.Id || l.CityB == c.Id).ToList();
         foreach (var l in links)
         {
@@ -246,7 +269,7 @@ public partial class Main
             {
                 ($"{Ui.Qty(s.Quantity)} {gd.Unit}", null),
                 (days == 0 ? "today" : $"in {Ui.Days((int)days)}", null),
-            }, widths));
+            }, widths, link: "good:" + s.Good));
         }
         var col = Ui.Column(12);
         InfoTitle(col, "ON THE WAY", "Afloat and on the road", $"{g.Snap.ShipmentsInTransit} consignments are moving across the country, {mine.Count} of them yours.");

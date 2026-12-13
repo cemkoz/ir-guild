@@ -75,6 +75,7 @@ internal static class FirmActions
 
     private static bool UsableBy(GameData data, WorldState s, int city, int plot, int firm)
     {
+        if (!TownSystem.PlotOpen(data, s, city, plot)) return false; // a growth plot the town has not reached yet (ADR-026)
         int r = PlotReservedFor(data, s, city, plot);
         return r < 0 || r == firm;
     }
@@ -110,7 +111,7 @@ internal static class FirmActions
             long total = 0, free = 0;
             for (int q = 0; q < n; q++)
             {
-                if (PlotKind(data, s, city, q) != kind) continue;
+                if (PlotKind(data, s, city, q) != kind || !TownSystem.PlotOpen(data, s, city, q)) continue;
                 total++;
                 if (!PlotTaken(s, city, q)) free++;
             }
@@ -132,7 +133,7 @@ internal static class FirmActions
     public static Building? Build(GameData data, WorldState s, Firm f, int city, int type, out string? error, bool free = false, int plot = -1, int method = -1)
     {
         var bt = data.BuildingTypes[type];
-        var m = method >= 0 ? data.Technology.Methods[method] : Tech.Technology.BestNew(data, s, type);
+        var m = method >= 0 ? data.Technology.Methods[method] : Tech.Technology.BestNew(data, s, type, firm: f.Index);
         long cost = m.BuildCostPerLevel;
         var c = data.Cities[city];
         error = null;
@@ -145,10 +146,12 @@ internal static class FirmActions
         else if (!bt.FitsPlot(PlotKind(data, s, city, plot)))
             error = $"{Cap(Article(bt.Name))} {bt.Name} can't go on a {PlotKind(data, s, city, plot)} plot; it needs a {PlotPhrase(bt)}.";
         else if (PlotTaken(s, city, plot)) error = $"That plot in {c.Name} is already taken.";
+        else if (!TownSystem.PlotOpen(data, s, city, plot))
+            error = $"That plot opens when {c.Name} reaches {data.Towns!.PlotOpensAt[city][plot]:N0} people.";
         else if (!UsableBy(data, s, city, plot, f.Index)) error = $"That plot in {c.Name} was granted by private Act to another family.";
         else if (m.BuildingType != type) error = $"{m.Name} is not a method for {Article(bt.Name)} {bt.Name}.";
         else if (m.BackgroundOnly) error = $"{m.Name} is not worked in a manufactory.";
-        else if (!free && !Tech.Technology.Available(data, s, m)) error = $"{m.Name} is not available until {m.FromYear}.";
+        else if (!free && !Tech.Technology.Available(data, s, m, f.Index)) error = $"{m.Name} is not available until {m.FromYear}.";
         else if (!free && Tech.Technology.Obsolete(data, s, m)) error = $"Nobody builds {m.Name} any more; the trade has moved on.";
         else if (!free && f.Spendable < cost) error = $"Not enough cash or credit to build {Article(bt.Name)} {bt.Name}.";
         if (error != null) return null;

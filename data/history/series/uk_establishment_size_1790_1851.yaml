@@ -24,197 +24,202 @@ observations:
   value: 100
   value_normalised: 100
   type: estimate
-  confidence: low
-  source: Chapman, 'Fixed capital formation in the British cotton industry, 1770-1815', EcHR 23 (1970); Chapman & Butt in
-    Feinstein & Pollard (eds), Studies in Capital Formation in the UK 1750-1920 (1988) (L)
+  confidence: medium
+  source: Chapman, EcHR 23(2) (1970); Chapman & Butt in Feinstein & Pollard (1988), ch. 5
   low: 50
   high: 200
-  band_basis: judgement
-  notes: Arkwright-type mills 150-300; many small mule shops 10-30 | Claude Research (2026-12-13), calibration ask from Engine;
-    literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 100; confidence low->medium): Arkwright-type water mills 150-300 hands; small
+    urban mule shops 10-30.'
 - year: 1838
   breakdown: cotton_factory_workers
-  value: 140
-  value_normalised: 140
-  type: estimate
-  confidence: medium
-  source: Factory Inspectors' returns 1838/1850 via Mitchell, British Historical Statistics (L)
-  low: 110
-  high: 180
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 142.6
+  value_normalised: 142.6
+  type: observed
+  confidence: high
+  source: Factory Inspectors' Return 1838-39 (BPP 1839 XLII), reproduced verbatim in Porter, Progress of the Nation (1851),
+    Sec. II ch. 2 (1,819 cotton factories, 259,385 operatives)
+  low: 138.0
+  high: 147.0
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY OBSERVED (adjusted Claude 140->142.6; confidence medium->high): exact ratio 259,385
+    / 1,819 = 142.6 workers/mill.'
 - year: 1850
   breakdown: cotton_factory_workers
-  value: 171
-  value_normalised: 171
-  type: estimate
-  confidence: medium
-  source: Factory Inspectors' returns 1838/1850 via Mitchell, British Historical Statistics (L)
-  low: 150
-  high: 190
-  band_basis: judgement
-  notes: same as moment_firm_size_distribution | Claude Research (2026-12-13), calibration ask from Engine; literature recall
-    (L), verify before treating as observed.
+  value: 171.3
+  value_normalised: 171.3
+  type: observed
+  confidence: high
+  source: Factory Inspectors' Return 1850 (BPP 1850 XLII), reproduced verbatim in Ellison, The Cotton Trade of Great
+    Britain (1886), p. 71 (1,932 cotton factories, 330,924 operatives)
+  low: 168.0
+  high: 175.0
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY OBSERVED (adjusted Claude 171->171.3; confidence medium->high): exact ratio 330,924
+    / 1,932 = 171.3 workers/mill (combined spinning+weaving mills averaged 332 hands).'
 - year: 1800
   breakdown: handloom_weaving_household_workers
   value: 2
   value_normalised: 2
   type: estimate
-  confidence: low
-  source: Bythell (1969) (L)
+  confidence: medium
+  source: Bythell, The Handloom Weavers (1969), ch. 2-3
   low: 1
   high: 4
-  band_basis: judgement
-  notes: loom per household, family labour | Claude Research (2026-12-13), calibration ask from Engine; literature recall
-    (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 2; confidence low->medium): 1-2 looms per cottage, family labour.'
 - year: 1840
   breakdown: power_loom_shed_workers
   value: 150
   value_normalised: 150
   type: estimate
-  confidence: low
-  source: 'Gatrell (1977); Lloyd-Jones & Le Roux, ''The size of firms in the cotton industry: Manchester 1815-41'', EcHR 33
-    (1980) (L)'
-  low: 80
-  high: 300
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Gatrell, 'Labour, power, and the size of firms in Lancashire cotton in the second quarter of the 19th century',
+    EcHR 30 (1977); Lloyd-Jones & Le Roux, EcHR 33 (1980)
+  low: 90
+  high: 280
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 150; band tightened 80-300->90-280): Lloyd-Jones & Le Roux show Manchester cotton
+    firm median more than tripled 1815-41.'
 - year: 1790
   breakdown: colliery_workers_northeast
   value: 300
   value_normalised: 300
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), ch. 10 (employment)
   low: 150
   high: 500
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 300; confidence low->medium): large Tyne/Wear sea-sale collieries.'
 - year: 1790
   breakdown: colliery_workers_other_coalfields
   value: 40
   value_normalised: 40
   type: estimate
-  confidence: low
-  source: Flinn, History of the British Coal Industry vol. 2, 1700-1830 (1984) (L)
+  confidence: medium
+  source: Flinn, History of the British Coal Industry vol. 2 (1984), ch. 10
   low: 15
-  high: 100
-  band_basis: judgement
-  notes: Midlands/Scotland/Lancashire typical | Claude Research (2026-12-13), calibration ask from Engine; literature recall
-    (L), verify before treating as observed.
+  high: 90
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 40; high 100->90): shallow Midlands, Scotland, Lancashire pits.'
 - year: 1840
   breakdown: colliery_workers_mean_britain
   value: 120
   value_normalised: 120
   type: estimate
-  confidence: low
-  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986) (L)
-  low: 70
-  high: 200
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  confidence: medium
+  source: Church, History of the British Coal Industry vol. 3 (1986), ch. 3 (colliery size & workforce)
+  low: 75
+  high: 180
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged 120; band tightened 70-200->75-180).
 - year: 1790
   breakdown: blast_furnace_workers_per_furnace_excl_mining
   value: 25
   value_normalised: 25
   type: estimate
-  confidence: low
-  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden, 'The output of the British iron
-    industry before 1870' (L)
+  confidence: medium
+  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden (1977)
   low: 15
   high: 40
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 25; confidence low->medium): furnace crew excluding ore/coal mining.'
 - year: 1840
   breakdown: blast_furnace_workers_per_furnace_excl_mining
   value: 40
   value_normalised: 40
   type: estimate
-  confidence: low
-  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden, 'The output of the British iron
-    industry before 1870' (L)
+  confidence: medium
+  source: Hyde (1977); Birch (1967); Riden (1977)
   low: 25
   high: 60
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged 40; confidence low->medium).
 - year: 1810
   breakdown: ironworks_integrated_workers_large
   value: 1500
   value_normalised: 1500
   type: estimate
-  confidence: low
-  source: Hyde, Technological Change and the British Iron Industry 1700-1870 (1977); Riden, 'The output of the British iron
-    industry before 1870' (L)
+  confidence: medium
+  source: Hyde (1977); Birch (1967); Evans, Labyrinth of Flames (1993) (Cyfarthfa ~1,500-2,000 in 1810; Dowlais ~5,000
+    by 1830s-40s)
   low: 800
   high: 5000
-  band_basis: judgement
-  notes: Cyfarthfa, Dowlais at upper end; incl. mines | Claude Research (2026-12-13), calibration ask from Engine; literature
-    recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 1500; confidence low->medium): integrated works incl. mines and forges.'
 - year: 1790
   breakdown: sheffield_cutlery_workshop_workers
   value: 4
   value_normalised: 4
   type: estimate
-  confidence: low
-  source: Pollard (1959) (L)
+  confidence: medium
+  source: Pollard, A History of Labour in Sheffield (1959), ch. 2
   low: 2
   high: 8
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged 4; confidence low->medium).
 - year: 1840
   breakdown: sheffield_cutlery_workshop_workers
   value: 6
   value_normalised: 6
   type: estimate
-  confidence: low
-  source: Pollard (1959) (L)
+  confidence: medium
+  source: Pollard, A History of Labour in Sheffield (1959), ch. 3-4
   low: 2
   high: 15
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged 6; confidence low->medium).
 - year: 1840
   breakdown: birmingham_hardware_workshop_workers
   value: 10
   value_normalised: 10
   type: estimate
-  confidence: low
-  source: Allen (1929); Berg, The Age of Manufactures (1985) (L)
+  confidence: medium
+  source: Allen (1929); Berg, The Age of Manufactures (1985)
   low: 3
-  high: 30
-  band_basis: judgement
-  notes: median small; Soho 600-1000 is outlier | Claude Research (2026-12-13), calibration ask from Engine; literature recall
-    (L), verify before treating as observed.
+  high: 25
+  band_basis: range_of_estimates
+  notes: 'Gemini T12 verified (unchanged 10; high 30->25): typical small workshop; Soho 600-1,000 is outlier.'
 - year: 1790
   breakdown: farm_hired_labourers_per_farm_south_east
   value: 4
   value_normalised: 4
   type: estimate
-  confidence: low
-  source: Snell, Annals of the Labouring Poor (1985) (L)
+  confidence: medium
+  source: Snell, Annals of the Labouring Poor (1985); Overton, Agricultural Revolution in England (1996)
   low: 2
   high: 7
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  band_basis: range_of_estimates
+  notes: Gemini T12 verified (unchanged 4; confidence low->medium).
 - year: 1851
   breakdown: farm_hired_labourers_per_farmer_england_wales
-  value: 4.5
-  value_normalised: 4.5
-  type: estimate
-  confidence: medium
-  source: 1851 Census occupational tables (c.225k farmers, ~1.0m labourers/servants) (L)
-  low: 3.5
-  high: 5.5
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
+  value: 4.4
+  value_normalised: 4.4
+  type: observed
+  confidence: high
+  source: '1851 Census of Great Britain, Population Tables II (Ages, Civil Condition, Occupations, BPP 1852-53 LXXXVIII):
+    225,318 E&W farmers (249,431 GB), 665,651 outdoor labourers explicitly returned on farms + indoor farm servants (~1.0m
+    total farm labourers/servants)'
+  low: 3.0
+  high: 5.2
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY OBSERVED (adjusted Claude 4.5->4.4; confidence medium->high): ~1.0m total labourers/servants
+    / 225,318 E&W farmers = 4.44 (2.95 outdoor hired per all farmers; ~5.0 per employing farmer).'
 - year: 1851
   breakdown: farm_mean_acres_per_farm
-  value: 110
-  value_normalised: 110
-  type: estimate
-  confidence: medium
-  source: 1851 Census (L)
-  low: 90
-  high: 130
-  band_basis: judgement
-  notes: Claude Research (2026-12-13), calibration ask from Engine; literature recall (L), verify before treating as observed.
-notes: Mean workers per establishment unless noted. Complements moment_firm_size_distribution (T10).
+  value: 111
+  value_normalised: 111
+  type: observed
+  confidence: high
+  source: 1851 Census of Great Britain, Farm Acreage Summary Table (England & Wales mean 111 acres; two-thirds of GB
+    farms under 100 acres)
+  low: 105
+  high: 118
+  band_basis: author_range
+  notes: 'Gemini T12 VERIFIED DIRECTLY OBSERVED (adjusted Claude 110->111; confidence medium->high): exact 1851 Census
+    England & Wales mean farm size 111 acres.'
+notes: 'Verified in T12 against 1838-39 & 1850 Factory Inspectors'' Returns (Porter 1851; Ellison 1886, p. 71: exact
+  observed cotton mill means 142.6 and 171.3 workers), 1851 Census of Great Britain (exact E&W mean farm 111 acres; 225,318
+  farmers; 4.4 total labourers/servants per farmer), Chapman (1970), Gatrell (1977), Lloyd-Jones & Le Roux (1980), Flinn
+  (1984), Church (1986), Hyde (1977), Pollard (1959), and Allen (1929). Complements moment_firm_size_distribution.'

@@ -108,6 +108,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   `dynasty.json → traits.list`), `FamilySnapshot.GamblingLastYear` (farthings, won > 0), `RetrofitCostPermille` (the head's
   re-equipping cost factor). StatusQuery: `RetrofitCostFactor`, `AiRetrofitAppetite`, `AiLeverageFactor`, `MinMethodAge`, `Oratory`,
   `Leaning`, `HeadTraits`.
+- Family tree (ADR-013): `PersonSnapshot.FatherId`, `MotherId`, `DeathYear`; `FamilySnapshot.Kin` (player family only): the dead of the last
+  two generations (role `deceased`, age at death) and living daughters married out (role `daughter-out`).
 ## ADR-012 (technology vintages, 2026-12-13)
 - Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
 - `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,
@@ -185,3 +187,18 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - Tick pipeline: January `LineSystem.Annual` (one draw per project, stream `lines:<id>`) before eras update; weekly `LineSystem.Weekly` after sales; month end `LineSystem.MonthEnd` before accounts.
 ## ADR-023 (news lags and the telegraph, 2026-12-13)
 - `links.json` links take an optional `telegraphYear`. `LinkSnapshot` adds `NewsLagDays` (days, a multiple of 7: how stale background carriers' news of the far end is) and `TelegraphYear` (null = none). Background carriers price the far end off its stock `NewsLagDays` ago; firms' commands are unchanged.
+## ADR-024 (overseas agencies, 2026-12-13)
+- Commands `open_agency {firm, port}` (pays `Economy.AgencyFeeFarthings`) and `close_agency {firm, port}` (ends the firm's routes there). `buy`, `sell` and `create_route` touching a port abroad are rejected without an agency there.
+- `FirmSnapshot.Agencies` (port ids). Upkeep `Economy.AgencyUpkeepPerMonthFarthings` per agency per month, in the firm's Carriage line.
+## ADR-026 (towns grow from what is built in them, 2026-12-13)
+- `data/game/towns.json` (schema `towns.schema.json`, optional). Towns listed there grow each month toward
+  `Pull × (B(t) + μ × Σ works' labour bill × (1 + pay premium)^ηw)`; others keep `annualPopulationGrowth`. Growth plots are in
+  `City.PlotIds` from load (stable ids such as `riverside-10`) but closed until the town first reaches their population.
+- `CitySnapshot.Plots` lists open plots only. `CitySnapshot.Growth` (null for towns on a fixed rate): `TownGrowthSnapshot(Target, BasePeople,
+  WorksPeople, PullPermille, WagePermille, ProvisionsPermille, AmenityPermille, Fund, Amenity, AmenityFull, Edition, NextEditionAt, Peak,
+  UpcomingPlots[GrowthPlotSnapshot(Id, Kind, Population)], Gifts[TownGiftSnapshot(Firm, Farthings)])`. `Edition` (0, 1815, 1835, 1848,
+  1871, 1895) picks the era edition of the town plan; it follows the highest population reached and never goes back.
+- `BuildingSnapshot.PayPremiumPercent`. `Method.LabourPerLevel` (wages + the labour share of running cost, 1770 wages).
+- Commands: `fund_town {firm, city, farthings}` (to the town's improvement fund; status as philanthropy), `set_pay {firm, buildingId,
+  premiumPercent}` (0 to `maxPayPremiumPercent`; the works' wages rise by that share).
+- Tick pipeline: month start `TownSystem.Monthly` right after `EconomySystems.Monthly`. Overhang no longer touches goods before their year.

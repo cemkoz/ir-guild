@@ -1,0 +1,164 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Route planner</title><style>@font-face{font-family:"Caslon";src:url(../fonts/LibreCaslonText-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"Caslon";font-style:italic;src:url(../fonts/LibreCaslonText-Italic-Variable.ttf);font-weight:400 700}
+@font-face{font-family:"CaslonDisplay";src:url(../fonts/LibreCaslonDisplay-Regular.ttf)}
+@font-face{font-family:"Franklin";src:url(../fonts/LibreFranklin-Variable.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:1080px;overflow:hidden}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#B7C6C4;font:400 18px/1.4 Caslon,serif;color:#2B2420}
+.n,.caps{font-family:Franklin,sans-serif;font-weight:500;font-feature-settings:"tnum" 1}
+.caps{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#5A4E44}
+.box{position:absolute}
+.sheet{border:12px solid;border-image:url(png/panel_sheet@2x.png) 24 fill/12px}
+.well{border:6px solid;border-image:url(png/panel_well@2x.png) 12 fill/6px}
+.title{font:700 24px Caslon;letter-spacing:.04em;font-variant-caps:small-caps}
+.ital{font-style:italic;color:#5A4E44;font-size:17px}
+.profit{color:#3A6A5D}.loss{color:#9E3826}
+.sep{width:1px;height:32px;background:#C9B892}
+/* top bar */
+#top{left:0;top:0;width:1920px;height:64px;background:#EFE6D2;border-bottom:1px solid #C9B892;display:flex;align-items:center;padding:0 32px;gap:32px}
+#top:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-top:1px solid #8C7E6E}
+.fam{font:700 22px Caslon;letter-spacing:.04em;font-variant-caps:small-caps;display:flex;align-items:center;gap:12px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .v{font-size:26px;line-height:1.05;display:block}
+.stat .caps{display:block;line-height:1.1}
+.mid{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:28px;pointer-events:none}
+.date{font:400 22px Caslon;display:flex;align-items:center;gap:10px}
+.spd{display:flex;gap:6px}
+.b{width:44px;height:44px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;display:flex;align-items:center;justify-content:center}
+.b img{width:24px}.b.on{border-image-source:url(png/button_pressed@2x.png)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0 12px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 18px Caslon;height:46px;white-space:nowrap}
+.btn img{width:24px}
+.btn.pri{border-image-source:url(png/button_primary_normal@2x.png);color:#F7F1E3}
+.btn.pri img{filter:grayscale(1) invert(1) brightness(1.5)}
+.badge{background:#B5432F;color:#F7F1E3;font:500 13px Franklin;border-radius:10px;padding:1px 8px}
+.label{position:absolute;font:400 20px Caslon;letter-spacing:.12em;text-transform:uppercase;color:#2B2420;white-space:nowrap;
+ text-shadow:-3px 0 #EFE6D2,3px 0 #EFE6D2,0 -3px #EFE6D2,0 3px #EFE6D2,-2px -2px #EFE6D2,2px 2px #EFE6D2,-2px 2px #EFE6D2,2px -2px #EFE6D2}
+.tag{position:absolute;font:500 14px Franklin;background:#F7F1E3;border:1px solid #2B2420;padding:1px 8px;color:#2B2420;white-space:nowrap}
+.mock{position:absolute;font:500 13px Franklin;letter-spacing:.07em;color:#2F4F6F;text-transform:uppercase;background:#EFE6D2;padding:2px 8px;border:1px solid #C9B892}
+.alert{display:flex;align-items:center;gap:12px;padding:0 16px 0 14px;border:8px solid;border-image:url(png/alert_bar_warning@2x.png) 16 fill/8px;height:60px;font-size:18px}
+.alert img{width:24px}.alert .ts{margin-left:auto;font:500 13px Franklin;letter-spacing:.07em;color:#5A4E44}.alert b{font-weight:700}
+.tabs{display:flex;gap:4px;padding-left:4px;position:relative;z-index:2;margin-bottom:-1px}
+.tab{height:40px;border:8px solid;border-bottom:0;border-image:url(png/tab_inactive@2x.png) 16 16 0 16 fill/8px 8px 0 8px;padding:5px 18px 0;font:700 17px Caslon;color:#5A4E44;margin-top:4px;height:36px}
+.tab.act{border-image-source:url(png/tab_active@2x.png);color:#2B2420;height:41px;margin-top:0}
+.pbody{border-top:1px solid #5A4E44;position:relative;z-index:1}
+.rule{display:block;margin:0 auto}
+
+.vc{display:flex;align-items:center;gap:8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420}
+.vc i.s{display:block;flex:none}.pfi{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mgi{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420;margin:0 1px}
+.lsi{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
+body{background:#B7C6C4}
+.ital{font-style:italic;color:#5A4E44}
+.tip{background:#F7F1E3;border:1px solid #2B2420;padding:14px 18px;outline:1px solid #C9B892;outline-offset:-5px;z-index:20}
+.tip .tt{font:700 18px Caslon}.tip .tn{font:500 16px Franklin}
+.notch{position:absolute;width:14px;height:14px;background:#F7F1E3;transform:rotate(45deg)}
+.gl{border-bottom:2px dotted #2F4F6F;cursor:help;white-space:nowrap}
+.gl.open{background:#F7F1E3;box-shadow:0 0 0 3px #F7F1E3,0 0 0 4px #2F4F6F}
+/* verdict chips: shape + colour */
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #5A4E44;background:#F7F1E3;padding:2px 10px 2px 8px;font:500 13px Franklin;letter-spacing:.07em;text-transform:uppercase;color:#2B2420;white-space:nowrap;line-height:1.3;height:26px}
+.chip i{display:block;flex:none}
+.pf i{width:10px;height:10px;border-radius:50%;background:#4F8A7B;border:1px solid #2B2420}
+.mg i{width:9px;height:9px;background:#D9A936;transform:rotate(45deg);border:1px solid #2B2420}
+.ls i{width:12px;height:10px;background:#B5432F;clip-path:polygon(0 0,100% 0,50% 100%)}
+.lk{border-style:dashed;border-color:#8C7E6E;color:#5A4E44}.lk img{width:15px;opacity:.75}
+.lk.dot{border-style:dotted;border-width:2px;font-style:italic}
+.lk.dash{border-style:dashed}
+/* range bar */
+.rbar{position:relative;height:8px;width:100px;background:#E2D5B8;border:1px solid #8C7E6E;margin-top:3px}
+.rbar b{position:absolute;top:-1px;bottom:-1px;border:1px solid #2B2420}
+.rbar u{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1px solid #2B2420}
+/* section heading inside folio */
+.fh{display:flex;align-items:center;gap:12px;font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;margin:0 0 6px}
+.fh:after{content:"";flex:1;border-top:1px solid #C9B892}
+.fh em{font:700 13px Caslon;font-style:normal;color:#2B2420;letter-spacing:0}
+.lnk{color:#2F4F6F;border-bottom:1px solid #2F4F6F;white-space:nowrap}
+.hatch{background:repeating-linear-gradient(135deg,transparent 0 5px,#C9B892 5px 6px),#EFE6D2}
+.stamp{display:inline-block;border:3px double #B5432F;color:#B5432F;padding:3px 12px 2px;font:700 14px Caslon;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg);line-height:1.2;text-align:center}
+.stamp small{display:block;font:500 12px Franklin;letter-spacing:.1em}
+.seg{display:flex}.seg div{height:44px;display:flex;align-items:center;padding:0 16px;margin-left:-2px;border:6px solid;border-image:url(png/button_normal@2x.png) 12 fill/6px;font:400 17px Caslon;color:#5A4E44}
+.seg div.on{border-image-source:url(png/button_pressed@2x.png);color:#2B2420;font-weight:700}
+
+body{background:#7A5434}
+#desk{position:absolute;inset:0;background:#7A5434}
+#desk:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,#6C4A2E 22px 23px)}
+.pg{position:absolute;left:36px;top:76px;width:1848px;height:990px;background:#EFE6D2;border:2px solid #2B2420;outline:5px solid #4A4440;padding:18px 32px 0}
+.pg:after{content:"";position:absolute;inset:8px;border:1px solid #C9B892;pointer-events:none}
+h1{font:400 46px "CaslonDisplay",Caslon;letter-spacing:.02em;line-height:1}
+.hd{display:flex;align-items:center;gap:20px;height:64px}
+.book{display:flex;align-items:center;gap:26px;height:44px;border-top:1px solid #2B2420;border-bottom:1px solid #C9B892;background:#E2D5B8;padding:0 14px;margin-top:6px;font-size:17px}
+.book .k{display:flex;align-items:baseline;gap:8px}
+svg text.ax{font:500 14px Franklin;fill:#5A4E44}svg text.ev{font:italic 400 15px Caslon;fill:#2F4F6F}svg text.cur{font:500 17px Franklin;fill:#2B2420}
+svg text.gr{font:italic 400 20px Caslon;fill:#5A4E44}svg text.gr2{font:400 15px Caslon;fill:#5A4E44;font-style:italic}
+svg text.evl{font:700 17px Caslon;fill:#2B2420}svg text.evs{font:400 15px Caslon;fill:#5A4E44;font-style:italic}
+.tr{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;margin-bottom:12px;background:#F7F1E3;min-height:68px}
+.tr .cf{font:500 12px Franklin;text-transform:uppercase;letter-spacing:.08em;color:#2B2420;font-style:normal}
+.tg{width:26px;display:flex;justify-content:center}
+.sc{display:flex;align-items:center;gap:14px;border:1px solid #C9B892;background:#F7F1E3;padding:10px 22px;flex:1;height:88px}
+.sc.hl{border:2px solid #2F4F6F}
+.is{display:flex;align-items:center;gap:16px;flex:1;border:1px solid #C9B892;background:#F7F1E3;padding:12px 20px;height:84px}
+.is.own{border:1px solid #2B2420;outline:1px solid #C9B892;outline-offset:-5px}
+.sh{margin:0 0 6px}
+.loss{color:#9E3826}
+*{font-variant-ligatures:no-common-ligatures}
+.pg{position:absolute;left:28px;top:84px;right:28px;bottom:24px;background:#EFE6D2;border:2px solid #2B2420;outline:5px solid #4A4440;padding:16px 30px}
+.pg:after{content:"";position:absolute;inset:7px;border:1px solid #C9B892;pointer-events:none}
+.term{color:#2F4F6F;border-bottom:1.5px dotted #2F4F6F;cursor:help}
+.step{display:inline-flex;align-items:center;gap:10px;font:700 18px Caslon;color:#8C7E6E}
+.step b{width:28px;height:28px;border-radius:50%;border:2px solid #8C7E6E;display:inline-flex;align-items:center;justify-content:center;font:700 16px Franklin}
+.step.done{color:#2B2420}.step.done b{background:#2B2420;border-color:#2B2420;color:#EFE6D2}
+.step.now{color:#2F4F6F}.step.now b{border-color:#2F4F6F;color:#2F4F6F}
+table.lg{width:100%;border-collapse:collapse;font-size:19px}
+table.lg th{font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;text-align:right;padding:6px 7px;border-bottom:1.5px solid #2B2420;white-space:nowrap}
+table.lg th:first-child{text-align:left}
+table.lg td{padding:9px 7px;border-bottom:1px solid #D8CBAA;text-align:right;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+table.lg td:first-child{text-align:left}
+table.lg tr.pick td{background:#E4EAEC;border-top:2px solid #2F4F6F;border-bottom:2px solid #2F4F6F}
+table.lg tr.pick td:first-child{border-left:2px solid #2F4F6F}table.lg tr.pick td:last-child{border-right:2px solid #2F4F6F}
+table.lg tr.lossrow td{color:#8C7E6E}
+.gd{display:flex;align-items:center;gap:10px;font:700 20px Caslon}.gd img{width:34px}
+.pos{color:#346454;font-weight:700}.neg{color:#9E3826}
+.cap{display:inline-block;width:64px;height:10px;background:#E2D5B8;border:1px solid #8C7E6E;position:relative;vertical-align:middle}
+.cap b{position:absolute;left:0;top:0;bottom:0;background:#6F7F3F}
+.foot{position:absolute;left:30px;right:30px;bottom:18px;height:118px;border-top:2px solid #2B2420;display:flex;align-items:center;gap:34px;padding-top:6px}
+.qty{display:flex;align-items:center;border:1.5px solid #2B2420;background:#FBF6E8}
+.qty span{font:700 26px Franklin;width:44px;text-align:center;color:#2B2420}
+.qty b{font:700 26px Caslon;padding:4px 22px;border-left:1px solid #C9B892;border-right:1px solid #C9B892;font-variant-numeric:tabular-nums}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:20px;margin-right:16px}
+.tog i{width:20px;height:20px;border:2px solid #2B2420;display:inline-block;position:relative}
+.tog.on i{background:#2F4F6F;border-color:#2F4F6F}
+.tog.on i:after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #EFE6D2;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.lbl{font:500 13px Franklin;letter-spacing:.09em;text-transform:uppercase;color:#5A4E44;display:block;margin-bottom:6px}
+.bigp{font:700 46px Caslon;color:#346454;line-height:1;font-variant-numeric:lining-nums}
+.bigp small{font:italic 20px Caslon;color:#5A4E44}
+.cta{background:#2F4F6F;color:#EFE6D2;font:700 24px Caslon;padding:16px 34px;border:2px solid #2B2420;box-shadow:3px 3px 0 #2B2420}
+.hov{position:absolute;background:#FBF6E8;border:1.5px solid #2B2420;box-shadow:4px 4px 0 rgba(43,36,32,.25);padding:12px 16px;font-size:17px;line-height:1.35;width:330px}
+.hov h4{margin:0 0 4px;font:700 19px Caslon}
+</style></head><body>
+<div id="desk"></div><div id="top" class="box">
+ <div class="fam"><svg width="26" height="30" viewBox="0 0 26 30" style=""><path d="M2 2H24V15C24 22 18 26 13 28C8 26 2 22 2 15Z" fill="#8E2F3A" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 7L16 12L13 17L10 12Z" fill="#B08D3C" stroke="#2B2420" stroke-width=".9" stroke-linejoin="round"/><path d="M6 19Q13 16 20 19" fill="none" stroke="#EFE6D2" stroke-width="1"/></svg>House of Ashworth</div><div class="sep"></div>
+ <div class="stat"><img src="png/icons/48/money.png" width="32"><div><span class="caps">Treasury</span><span class="n v">£6,412.50</span></div></div>
+ <div class="mid"><div class="date"><img src="png/icons/48/date.png" width="28">Thu 4 May 1815</div><div class="seg" style="pointer-events:auto"><div class="">Pause</div><div class="on">Day</div><div class="">Week</div><div class="">Month</div></div></div>
+ <div class="sp"></div>
+ <div class="btn"><img src="png/icons/48/ledger.png">Ledger</div>
+ <div class="btn"><img src="png/icons/48/alert.png">Dispatches<span class="badge">3</span></div>
+ <div class="btn" style="padding:0 8px"><img src="png/icons/48/settings.png"></div>
+</div><div class="pg">
+<div class="hd" style="height:52px"><h1 style="font-size:40px">Route planner</h1><span class="ital" style="font-size:20px">A standing order to carry goods between two towns, every trip, until you stop it</span>
+ <div style="margin-left:auto"><div class="btn">‹ Back to the map</div></div></div>
+<div style="display:flex;gap:26px;align-items:center;margin:2px 0 12px"><span class="step done"><b>1</b>From Liverpool</span><span style="color:#8C7E6E">—</span><span class="step done"><b>2</b>To Manchester</span><span style="color:#8C7E6E">—</span><span class="step now"><b>3</b>Pick a good</span><span style="color:#8C7E6E">—</span><span class="step"><b>4</b>Load and go</span></div>
+<div style="display:flex;gap:30px">
+ <div style="width:740px"><svg width="740" height="610" viewBox="806 1222 216 178" xmlns="http://www.w3.org/2000/svg" font-family="Caslon" style="display:block;border:2px solid #2B2420;background:#B7C6C4"><image href="../map/britain_1815.svg" x="0" y="0" width="1600" height="2000"/><circle cx="953.5" cy="1465.3" r="3.2" fill="#EFE6D2" stroke="#2B2420" stroke-width=".9"/><text x="958.5" y="1466.8999999999999" font-size="6.2" fill="#5A4E44">Birmingham</text><circle cx="994.5" cy="1316.6" r="3.2" fill="#EFE6D2" stroke="#2B2420" stroke-width=".9"/><text x="999.5" y="1318.1999999999998" font-size="6.2" fill="#5A4E44">Sheffield</text><circle cx="876.4" cy="1253.6" r="3.2" fill="#EFE6D2" stroke="#2B2420" stroke-width=".9"/><text x="881.4" y="1255.1999999999998" font-size="6.2" fill="#5A4E44">Preston</text><path d="M848.7,1312.2 C866,1296 893,1294 920.3,1299.8" fill="none" stroke="#8C7E6E" stroke-width="1.4" stroke-dasharray="3 2.4"/><g font-size="5.4" fill="#5A4E44" font-style="italic"><text x="868" y="1290">by road · 1 day · 3s 4d a cwt</text></g><path d="M848.7,1312.2 C862,1322 880,1318 892,1312 S910,1306 920.3,1299.8" fill="none" stroke="#EFE6D2" stroke-width="5.2" stroke-linecap="round"/><path d="M848.7,1312.2 C862,1322 880,1318 892,1312 S910,1306 920.3,1299.8" fill="none" stroke="#2F4F6F" stroke-width="2.6" stroke-linecap="round"/><path d="M848.7,1312.2 C862,1322 880,1318 892,1312 S910,1306 920.3,1299.8" fill="none" stroke="#EFE6D2" stroke-width=".7" stroke-dasharray="2 3"/><g transform="translate(884,1316.5)"><circle r="6.2" fill="#EFE6D2" stroke="#2F4F6F" stroke-width="1.2"/><path d="M-3.4,-3 L-3.4,3 M3.4,-3 L3.4,3 M-3.4,-1 L0,1.2 L3.4,-1" fill="none" stroke="#2F4F6F" stroke-width="1.1"/></g><g transform="translate(889,1321.5)"><rect width="50" height="13" fill="#2F4F6F"/><text x="25" y="9.2" font-size="7.2" fill="#EFE6D2" text-anchor="middle" font-weight="700">Canal · 2 days</text></g><path d="M912.3,1296.3999999999999 L917.3,1300.0 L912.0999999999999,1303.3999999999999" fill="none" stroke="#2F4F6F" stroke-width="1.6" stroke-linejoin="round"/><circle cx="848.7" cy="1312.2" r="5.6" fill="#B08D3C" stroke="#2B2420" stroke-width="1.3"/><circle cx="848.7" cy="1312.2" r="8.6" fill="none" stroke="#2B2420" stroke-width=".8"/><text x="842.7" y="1332.2" font-size="9.2" font-weight="700" fill="#2B2420" text-anchor="start">Liverpool</text><text x="842.7" y="1339.6000000000001" font-size="5" letter-spacing=".6" fill="#5A4E44" text-anchor="start" font-family="Franklin">BUY HERE</text><circle cx="920.3" cy="1299.8" r="5.6" fill="#4F8A7B" stroke="#2B2420" stroke-width="1.3"/><circle cx="920.3" cy="1299.8" r="8.6" fill="none" stroke="#2B2420" stroke-width=".8"/><text x="931.3" y="1298.8" font-size="9.2" font-weight="700" fill="#2B2420" text-anchor="start">Manchester</text><text x="931.3" y="1306.2" font-size="5" letter-spacing=".6" fill="#5A4E44" text-anchor="start" font-family="Franklin">SELL HERE</text></svg><div style="display:flex;gap:12px;margin-top:12px;align-items:center"><span class="lbl" style="margin:0">Way</span><span class="chip" style="border:2px solid #2F4F6F;height:32px;font-size:15px">Canal · 2 days · £0.014/lb</span><span class="chip lk dash" style="height:32px;font-size:15px">Road · 1 day · £0.031/lb</span></div><div class="ital" style="font-size:17px;margin-top:8px">Click a town for the origin, then the destination. Ports abroad show where you keep an <span class="term">agency</span>.</div></div>
+ <div style="flex:1"><div class="fh"><em>What pays on this road</em>Liverpool → Manchester · best first · click a row to pick</div><table class="lg"><tr><th>Good</th><th>Buy there</th><th>Sell here</th><th><span class="term">Carriage</span></th><th><span class="term">Delivered</span></th><th>Margin</th><th>Per month</th><th><span class="term">Stock</span></th></tr><tr class="pick"><td><span class="gd"><img src="../goods/png/64/raw_cotton.png">Raw cotton<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ lb</span></span></td><td>£0.290</td><td>£0.372</td><td>£0.014</td><td>£0.304</td><td class="pos">+£0.068</td><td class="pos" style="font-size:22px">+£2,448</td><td><span class="cap"><b style="width:72%"></b></span></td></tr><tr class=""><td><span class="gd"><img src="../goods/png/64/tea.png">Tea<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ lb</span></span></td><td>£0.310</td><td>£0.322</td><td>£0.004</td><td>£0.314</td><td class="pos">+£0.008</td><td class="pos" style="font-size:22px">+£96</td><td><span class="cap"><b style="width:18%"></b></span></td></tr><tr class=""><td><span class="gd"><img src="../goods/png/64/sugar.png">Sugar<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ cwt</span></span></td><td>£2.100</td><td>£2.460</td><td>£0.140</td><td>£2.240</td><td class="pos">+£0.220</td><td class="pos" style="font-size:22px">+£79</td><td><span class="cap"><b style="width:40%"></b></span></td></tr><tr class=""><td><span class="gd"><img src="../goods/png/64/salt.png">Salt<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ bushel</span></span></td><td>£0.090</td><td>£0.112</td><td>£0.012</td><td>£0.102</td><td class="pos">+£0.010</td><td class="pos" style="font-size:22px">+£54</td><td><span class="cap"><b style="width:90%"></b></span></td></tr><tr class=""><td><span class="gd"><img src="../goods/png/64/timber.png">Timber<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ load</span></span></td><td>£3.400</td><td>£3.820</td><td>£0.290</td><td>£3.690</td><td class="pos">+£0.130</td><td class="pos" style="font-size:22px">+£31</td><td><span class="cap"><b style="width:55%"></b></span></td></tr><tr class="lossrow"><td><span class="gd"><img src="../goods/png/64/tobacco.png">Tobacco<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ lb</span></span></td><td>£0.122</td><td>£0.124</td><td>£0.004</td><td>£0.126</td><td class="neg">−£0.002</td><td class="neg" style="font-size:22px">−£36</td><td><span class="cap"><b style="width:30%"></b></span></td></tr><tr class="lossrow"><td><span class="gd"><img src="../goods/png/64/wool.png">Wool<span class="ital" style="font:italic 15px Caslon;color:#8C7E6E">/ lb</span></span></td><td>£0.081</td><td>£0.078</td><td>£0.004</td><td>£0.085</td><td class="neg">−£0.007</td><td class="neg" style="font-size:22px">−£126</td><td><span class="cap"><b style="width:25%"></b></span></td></tr></table>
+  <div class="ital" style="font-size:16px;margin-top:8px;color:#5A4E44">Per month assumes six trips at the load below. Greyed goods lose money on this road; they stay listed so you can see why.</div></div>
+</div>
+<div class="hov" style="left:1290px;top:648px"><div style="position:absolute;left:150px;top:-26px;height:24px;border-left:1.5px solid #2B2420"></div><h4>Delivered cost</h4>What a pound of cotton costs you on the Manchester quay: the Liverpool price <b>£0.290</b> plus canal carriage and tolls <b>£0.014</b>. Sell above <b>£0.304</b> and the trip pays.</div><div class="foot">
+ <div><span class="lbl">Load a trip</span><div class="qty"><span>−</span><b>6,000 lb</b><span>+</span></div><div class="ital" style="font-size:15px;margin-top:4px">one flat · 72% of Liverpool stock</div></div>
+ <div><span class="lbl">Orders</span><span class="tog on"><i></i>Buy there</span><span class="tog on"><i></i>Sell here</span><span class="tog"><i></i><span class="term">Insure</span></span></div>
+ <div><span class="lbl">Risk</span><div style="font:700 26px Caslon">1% <span class="ital" style="font:italic 16px Caslon;color:#5A4E44">loss a trip</span></div></div>
+ <div><span class="lbl">News</span><div style="font:700 22px Caslon;color:#8E5A1A">prices 2 days old</div><div class="ital" style="font-size:15px">Manchester price by the canal packet</div></div>
+ <div style="margin-left:auto;text-align:right"><div class="bigp">+£408 <small>a trip</small></div><div class="ital" style="font-size:16px;color:#5A4E44">≈ +£2,450 a month at 6 trips</div></div>
+ <div class="cta">Create route ›</div>
+</div>
+</div>
+<div class="mock" style="left:36px;bottom:2px">MOCK — placeholder numbers, not game data · Route planner for the trade-route thread</div></body></html>

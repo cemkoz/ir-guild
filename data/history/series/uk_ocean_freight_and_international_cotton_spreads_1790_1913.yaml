@@ -16,7 +16,7 @@ observations:
 - year: 1815
   breakdown: cotton_ocean_freight__liverpool-new_orleans
   value: 1.25
-  value_normalised: 2.76
+  value_normalised: 2.7558
   type: estimate
   confidence: medium
   source: Douglass C. North, 'Ocean Freight Rates and Economic Development 1750-1913', JEH 18(4), 1958; C. Knick
@@ -26,7 +26,7 @@ observations:
 - year: 1830
   breakdown: cotton_ocean_freight__liverpool-new_orleans
   value: 0.7
-  value_normalised: 1.54
+  value_normalised: 1.5432
   type: estimate
   confidence: medium
   source: Douglass C. North (1958); C. Knick Harley (1988)
@@ -34,7 +34,7 @@ observations:
 - year: 1850
   breakdown: cotton_ocean_freight__liverpool-new_orleans
   value: 0.45
-  value_normalised: 0.99
+  value_normalised: 0.9921
   type: estimate
   confidence: medium
   source: Douglass C. North (1958); C. Knick Harley (1988); Thomas Ellison (1886)
@@ -43,7 +43,7 @@ observations:
 - year: 1875
   breakdown: cotton_ocean_freight__liverpool-new_orleans
   value: 0.32
-  value_normalised: 0.71
+  value_normalised: 0.7055
   type: estimate
   confidence: medium
   source: C. Knick Harley (1988); Douglass C. North (1958)
@@ -51,7 +51,7 @@ observations:
 - year: 1900
   breakdown: cotton_ocean_freight__liverpool-new_orleans
   value: 0.18
-  value_normalised: 0.4
+  value_normalised: 0.3968
   type: estimate
   confidence: medium
   source: C. Knick Harley (1988); Saif Mohammed & Jeffrey Williamson, 'Freight Rates and Productivity Gains in British
@@ -61,7 +61,7 @@ observations:
 - year: 1860
   breakdown: cotton_ocean_freight__liverpool-bombay
   value: 0.55
-  value_normalised: 1.21
+  value_normalised: 1.2125
   type: estimate
   confidence: medium
   source: Thomas Ellison (1886); C. Knick Harley (1988); Max Fletcher (1958)
@@ -70,7 +70,7 @@ observations:
 - year: 1890
   breakdown: cotton_ocean_freight__liverpool-bombay
   value: 0.22
-  value_normalised: 0.49
+  value_normalised: 0.485
   type: estimate
   confidence: medium
   source: Max Fletcher (1958); Mohammed & Williamson (2004)
@@ -78,7 +78,7 @@ observations:
 - year: 1825
   breakdown: price_gap_liverpool_minus_origin__liverpool-new_orleans_upland
   value: 1.6
-  value_normalised: 3.53
+  value_normalised: 3.5274
   type: estimate
   confidence: medium
   source: Douglass C. North (1958); C. Knick Harley (1988); Thomas Ellison (1886)
@@ -87,7 +87,7 @@ observations:
 - year: 1855
   breakdown: price_gap_liverpool_minus_origin__liverpool-new_orleans_upland
   value: 0.9
-  value_normalised: 1.98
+  value_normalised: 1.9842
   type: estimate
   confidence: medium
   source: C. Knick Harley (1988); Thomas Ellison (1886)
@@ -95,7 +95,7 @@ observations:
 - year: 1895
   breakdown: price_gap_liverpool_minus_origin__liverpool-new_orleans_upland
   value: 0.42
-  value_normalised: 0.93
+  value_normalised: 0.9259
   type: estimate
   confidence: medium
   source: C. Knick Harley (1988); Kevin O'Rourke & Jeffrey Williamson, Globalization and History (MIT Press, 1999)
@@ -104,7 +104,7 @@ observations:
 - year: 1860
   breakdown: price_gap_upland_minus_surat__liverpool_market
   value: 1.9
-  value_normalised: 4.19
+  value_normalised: 4.1888
   type: observed
   confidence: high
   source: The Economist Liverpool quotations via W. Walker Hanlon, Econometrica 83(1), 2015; Thomas Ellison (1886)
@@ -113,7 +113,7 @@ observations:
 - year: 1864
   breakdown: price_gap_upland_minus_surat__liverpool_market
   value: 6.0
-  value_normalised: 13.23
+  value_normalised: 13.2277
   type: observed
   confidence: high
   source: The Economist via W. Walker Hanlon (2015); Thomas Ellison (1886)
@@ -122,7 +122,7 @@ observations:
 - year: 1885
   breakdown: price_gap_upland_minus_surat__liverpool_market
   value: 1.15
-  value_normalised: 2.54
+  value_normalised: 2.5353
   type: estimate
   confidence: medium
   source: Thomas Ellison, The Cotton Trade of Great Britain (1886); D.A. Farnie (1979)
@@ -131,7 +131,7 @@ observations:
 - year: 1825
   breakdown: price_gap_destination_minus_manchester__manchester_to_calcutta_piece_goods
   value: 3.5
-  value_normalised: 7.72
+  value_normalised: 7.7162
   type: estimate
   confidence: low
   source: K.N. Chaudhuri (1978); Thomas Ellison (1886), p. 63; D.A. Farnie (1979)
@@ -140,7 +140,7 @@ observations:
 - year: 1885
   breakdown: price_gap_destination_minus_manchester__manchester_to_calcutta_piece_goods
   value: 1.0
-  value_normalised: 2.2
+  value_normalised: 2.2046
   type: estimate
   confidence: low
   source: Thomas Ellison (1886), p. 63; Max Fletcher (1958); D.A. Farnie (1979)

@@ -40,11 +40,13 @@ public sealed record WorldSnapshot(
             var plots = new List<PlotSnapshot>(nPlots);
             for (int p = 0; p < nPlots; p++)
             {
+                if (!TownSystem.PlotOpen(data, s, c, p)) continue; // growth plot not yet open (ADR-026): listed in Growth.UpcomingPlots
                 long? occupant = null;
                 foreach (var b in s.Buildings) if (b.City == c && b.Plot == p) { occupant = b.Id; break; }
-                plots.Add(new PlotSnapshot(FirmActions.PlotId(data, s, c, p), FirmActions.PlotKind(data, s, c, p), occupant));
+                int reserved = FirmActions.PlotReservedFor(data, s, c, p);
+                plots.Add(new PlotSnapshot(FirmActions.PlotId(data, s, c, p), FirmActions.PlotKind(data, s, c, p), occupant, reserved >= 0 ? s.Firms[reserved].Id : null));
             }
-            cities.Add(new CitySnapshot(cd.Id, cd.Name, s.Population[c], markets, plots, cd.Abroad, cd.Region));
+            cities.Add(new CitySnapshot(cd.Id, cd.Name, s.Population[c], markets, plots, cd.Abroad, cd.Region) { Growth = TownGrowthSnapshot.Of(data, s, c) });
         }
 
         string FirmId(int i) => s.Firms[i].Id;
@@ -69,7 +71,8 @@ public sealed record WorldSnapshot(
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
-                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family);
+                (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family,
+                Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList());
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -79,7 +82,8 @@ public sealed record WorldSnapshot(
                 b.BatchesLastMonth, Tech.Technology.Of(data, b).BatchesPerLevel * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
                 FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b),
                 Tech.Technology.Of(data, b).Id, b.ProfitToDate, b.RecentProfits(),
-                b.RecentAccounts().Select(a => new WorksMonth(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7])).ToList());
+                b.RecentAccounts().Select(a => new WorksMonth(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7])).ToList())
+            { PayPremiumPercent = b.PayPremiumPercent };
         }).ToList();
 
         var routes = s.Routes.Select(r =>
@@ -127,21 +131,69 @@ public sealed record TrendSnapshot(string Id, string Name, string Good, string K
     long MeanPermille, long SdPermille, int AnnouncedYear, bool Announced, bool Active, long LevelPermille, long ThisYearPermille, string Notes);
 
 public sealed record CitySnapshot(string Id, string Name, long Population, IReadOnlyList<MarketSnapshot> Markets,
-    IReadOnlyList<PlotSnapshot> Plots, bool Abroad = false, string? Region = null);
+    IReadOnlyList<PlotSnapshot> Plots, bool Abroad = false, string? Region = null)
+{
+    /// <summary>Why the town is growing (ADR-026); null for towns on a fixed growth rate (abroad).</summary>
+    public TownGrowthSnapshot? Growth { get; init; }
+}
+
+/// <summary>
+/// A town's growth terms (ADR-026), as of the first of this month. Target = Pull × (BasePeople + WorksPeople), and the population
+/// moves part of the way there each month. Pull = Wage × Provisions × Amenity (per mille each, 1000 = neutral).
+/// Edition = the era edition of the town plan reached (0 = the 1770 plan; else 1815, 1835, 1848, 1871 or 1895); it never goes back.
+/// Fund = improvement fund not yet spent; Amenity = civic works stock; AmenityFull = the stock at which the amenity term is full.
+/// </summary>
+public sealed record TownGrowthSnapshot(long Target, long BasePeople, long WorksPeople, long PullPermille, long WagePermille,
+    long ProvisionsPermille, long AmenityPermille, long Fund, long Amenity, long AmenityFull, int Edition, long NextEditionAt,
+    long Peak, IReadOnlyList<GrowthPlotSnapshot> UpcomingPlots, IReadOnlyList<TownGiftSnapshot> Gifts)
+{
+    internal static TownGrowthSnapshot? Of(GameData data, WorldState s, int c)
+    {
+        var t = data.Towns;
+        var def = t?.OfCity[c];
+        if (t is null || def is null || !s.Towns.Enabled) return null;
+        var ts = s.Towns;
+        int ed = TownSystem.Edition(data, s, c);
+        long next = 0;
+        foreach (var st in def.Stages) if (st.Edition > ed && (next == 0 || st.Population < next)) next = st.Population;
+        var plots = new List<GrowthPlotSnapshot>();
+        var opens = t.PlotOpensAt[c];
+        for (int p = 0; p < opens.Length; p++)
+            if (opens[p] > ts.Peak[c]) plots.Add(new GrowthPlotSnapshot(data.Cities[c].PlotIds[p], data.Cities[c].PlotKinds[p], opens[p]));
+        plots.Sort((a, b) => a.Population.CompareTo(b.Population));
+        var gifts = new List<TownGiftSnapshot>();
+        for (int f = 0; f < s.Firms.Count; f++)
+            if (TownSystem.GivenBy(s, c, f) is long g && g > 0) gifts.Add(new TownGiftSnapshot(s.Firms[f].Id, g));
+        Fixed pull = ts.WagePull[c] * ts.ProvisionsPull[c] * ts.AmenityPull[c];
+        return new TownGrowthSnapshot(ts.Target[c], ts.BasePeople[c], ts.WorksPeople[c], pull.MulRound(1000), ts.WagePull[c].MulRound(1000),
+            ts.ProvisionsPull[c].MulRound(1000), ts.AmenityPull[c].MulRound(1000), ts.Fund[c], ts.Amenity[c],
+            t.AmenityFarthingsPerHead * s.Population[c], ed, next, ts.Peak[c], plots, gifts);
+    }
+}
+
+/// <summary>A growth plot that opens when the town first reaches Population.</summary>
+public sealed record GrowthPlotSnapshot(string Id, string Kind, long Population);
+/// <summary>What a house has given to the town's improvement fund in all.</summary>
+public sealed record TownGiftSnapshot(string Firm, long Farthings);
 
 /// <summary>A building plot in a city. Building is the id of the works standing on it, if any.</summary>
-public sealed record PlotSnapshot(string Id, string Kind, long? Building);
+/// <param name="ReservedFor">Firm id a private-Act plot is reserved for (ADR-011); null for open plots.</param>
+public sealed record PlotSnapshot(string Id, string Kind, long? Building, string? ReservedFor = null);
 /// <param name="Produced">Cumulative units made in this town since 1770, by background producers and works (ADR-018).</param>
 public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true, long Produced = 0);
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
     IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0, int Establishments = 0, int SpanOfControl = 0, int AgencyLossPermille = 0,
-    long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0);
+    long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0, IReadOnlyList<string>? Agencies = null);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
     string Plot, bool Managed = false, string Method = "", long ProfitToDate = 0, IReadOnlyList<long>? RecentProfits = null,
-    IReadOnlyList<WorksMonth>? RecentAccounts = null);
+    IReadOnlyList<WorksMonth>? RecentAccounts = null)
+{
+    /// <summary>Pay over the town rate, percent (ADR-026 set_pay).</summary>
+    public int PayPremiumPercent { get; init; }
+}
 /// <summary>
 /// One closed month of a works' accounts (farthings at local prices): Sales − Inputs − Wages − Running = profit. Input units used and
 /// bought in the market by its own auto-buy (the rest came from the firm's warehouse: own supply); on those purchases, the broker's

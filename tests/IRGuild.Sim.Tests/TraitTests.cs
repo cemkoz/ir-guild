@@ -191,3 +191,49 @@ public class TraitTests(ITestOutputHelper output)
         _ = dd;
     }
 }
+
+public class InnovatorEarlyAccessTests
+{
+    [Fact]
+    public void An_innovator_head_may_use_a_new_method_a_year_before_the_trade()
+    {
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        var tech = sim.Data.Technology;
+        int year = sim.State.Year(sim.Data);
+        // A manufactory method that arrives next year.
+        var m = tech.Methods.FirstOrDefault(x => !x.BackgroundOnly && x.FromYear == year + 1)
+                ?? tech.Methods.Where(x => !x.BackgroundOnly && x.FromYear > year).OrderBy(x => x.FromYear).First();
+        while (sim.State.Year(sim.Data) < m.FromYear - 1) sim.RunTicks(Simulation.TicksPerYear);
+        Assert.Equal(m.FromYear - 1, sim.State.Year(sim.Data));
+        var st = sim.State.Dynasty;
+        var head = st.People[st.Families[0].Head];
+        head.Traits = 1UL << sim.Data.Dynasty!.TraitIndex("chess");
+        Assert.False(IRGuild.Sim.Tech.Technology.Available(sim.Data, sim.State, m, 0));
+        Assert.False(IRGuild.Sim.Tech.Technology.Available(sim.Data, sim.State, m));
+        head.Traits = 1UL << sim.Data.Dynasty!.TraitIndex("innovator");
+        Assert.Equal(1, StatusQuery.EarlyAccessYears(sim.Data, sim.State, 0));
+        Assert.True(IRGuild.Sim.Tech.Technology.Available(sim.Data, sim.State, m, 0));
+        Assert.False(IRGuild.Sim.Tech.Technology.Available(sim.Data, sim.State, m), "the trade at large still waits");
+        Assert.Equal(1, sim.Snapshot().Families!.First(f => f.Firm == Simulation.PlayerFirmId).EarlyAccessYears);
+    }
+}
+
+public class FamilyTreeSnapshotTests
+{
+    [Fact]
+    public void The_player_family_snapshot_carries_parents_the_recent_dead_and_daughters_married_out()
+    {
+        var sim = new Simulation(TestData.Load(), 42, "merchant");
+        sim.RunTicks(30 * Simulation.TicksPerYear);
+        var fam = sim.Snapshot().Families!.First(f => f.Firm == Simulation.PlayerFirmId);
+        Assert.NotNull(fam.Kin);
+        Assert.All(fam.Kin!.Where(k => k.Role == "deceased"), k => Assert.NotNull(k.DeathYear));
+        Assert.All(fam.Kin!.Where(k => k.Role == "daughter-out"), k => Assert.Null(k.DeathYear));
+        // Children born in play have both parents.
+        var born = fam.Members.Where(m => m.Age < 30 && m.Role is "son" or "daughter").ToList();
+        Assert.All(born, m => { Assert.NotNull(m.FatherId); Assert.NotNull(m.MotherId); });
+        // AI houses carry no kin list (it is only for the player's tree).
+        Assert.All(sim.Snapshot().Families!.Where(f => f.Firm != null && f.Firm != Simulation.PlayerFirmId), f => Assert.Null(f.Kin));
+        Assert.True(fam.Kin!.Count > 0);
+    }
+}
