@@ -27,6 +27,8 @@ public static class SaveGame
         public ulong Seed { get; set; }
         /// <summary>Rival AI houses at the start (ADR-015); null in older saves = the scenario default.</summary>
         public int? AiHouses { get; set; }
+        /// <summary>Rival skill (ADR-015); null in older saves = the scenario default.</summary>
+        public string? AiDifficulty { get; set; }
         public long Tick { get; set; }
         public string Hash { get; set; } = "";
         public List<SimCommand> Commands { get; set; } = new();
@@ -51,7 +53,7 @@ public static class SaveGame
         var f = new File
         {
             Build = IRGuild.Net.Wire.Build, House = p.Name, Year = g.Snap.Year, Month = g.Snap.Month, NetWorth = p.NetWorth,
-            Start = g.StartOption, Seed = g.Seed, AiHouses = g.Sim.AiHouses, Tick = g.Sim.Tick, Hash = g.Sim.StateHash(),
+            Start = g.StartOption, Seed = g.Seed, AiHouses = g.Sim.AiHouses, AiDifficulty = g.Sim.AiDifficultyId, Tick = g.Sim.Tick, Hash = g.Sim.StateHash(),
             Commands = g.Sim.CommandLog.ToList(), SavedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
         };
         if (g.Net is IRGuild.Net.LockstepHost h)

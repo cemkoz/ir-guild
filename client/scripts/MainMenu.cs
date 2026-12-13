@@ -178,7 +178,7 @@ public partial class Main
     {
         _inMenu = false;
         CloseOverlay();
-        StartGame(new GameSession(_startChoice, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, AiHousesChoice));
+        StartGame(new GameSession(_startChoice, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, AiHousesChoice, AiDifficultyChoice));
     }
 
     /// <summary>Rival AI houses for the next game (single player or the host's lobby); -1 until chosen = the scenario default.</summary>
@@ -190,6 +190,18 @@ public partial class Main
         {
             var scen = IRGuild.Sim.Data.GameData.LoadEmbedded().Scenario;
             return _aiHouses < 0 ? scen.DefaultAiHouses : Math.Clamp(_aiHouses, 0, scen.AiFirms.Length);
+        }
+    }
+
+    /// <summary>Rival skill for the next game; null until chosen = the scenario default.</summary>
+    private string? _aiDifficulty;
+
+    private string AiDifficultyChoice
+    {
+        get
+        {
+            var scen = IRGuild.Sim.Data.GameData.LoadEmbedded().Scenario;
+            return _aiDifficulty is { } d && scen.AiDifficultyIndex(d) >= 0 ? d : scen.DefaultAiDifficulty;
         }
     }
 
@@ -212,6 +224,19 @@ public partial class Main
         string names = n == 0 ? "None: the towns' own trade and industry only."
             : string.Join(" · ", scen.AiFirms.Take(n).Select(a => a.Name));
         col.AddChild(Ui.Label(names, 13, UiTheme.InkSoft, true));
+        // Rival skill: how often they review, how well they choose, how boldly they trade. Never cheaper costs or more information.
+        var skill = Ui.Row(Ui.Label("Rival skill", 17));
+        skill.AddThemeConstantOverride("separation", 12);
+        string cur = AiDifficultyChoice;
+        foreach (var d in scen.AiDifficulties)
+        {
+            string id = d.Id;
+            if (editable) skill.AddChild(Ui.Button(d.Name, () => { _aiDifficulty = id; redraw(); }, d.Description, id == cur));
+            else if (id == cur) skill.AddChild(Ui.Label(d.Name, 17));
+        }
+        col.AddChild(skill);
+        var curDesc = scen.AiDifficulties[Math.Max(0, scen.AiDifficultyIndex(cur))].Description;
+        if (curDesc.Length > 0) col.AddChild(Ui.Label(curDesc, 13, UiTheme.InkSoft, true));
         return col;
     }
 
@@ -353,7 +378,7 @@ public partial class Main
     {
         var f = SaveGame.Read(name);
         if (f == null) { ShowLoadScreen(); return; }
-        var session = new GameSession(f.Start, f.Seed, f.AiHouses);
+        var session = new GameSession(f.Start, f.Seed, f.AiHouses, f.AiDifficulty);
         bool same = session.Replay(f.Commands, f.Tick, f.Hash);
         StartGame(session);
         _councilYear = session.Snap.Year;

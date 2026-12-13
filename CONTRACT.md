@@ -140,6 +140,9 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - `AiFirmSpec` gains `Description`, `Focus`, `Trader`, `MaxRoutes`, `MaxOverseas`, `Insure`, `MinAnnualReturn`, `TradeGoods`.
 - Net protocol 5: `NetMessage.AiHouses` on `start`/`resume`; `LockstepHost.StartMatch(seed, start, debates, aiHouses)`;
   `LockstepPeer.CreateSimulation(..., aiHouses)`.
+- Difficulty (ADR-015 addendum): `Simulation(..., aiDifficulty = null)` takes an id from `Scenario.AiDifficulties`
+  ("easy"/"normal"/"hard"; null = `Scenario.DefaultAiDifficulty`); `sim.AiDifficultyId`. Protocol 6: `NetMessage.AiDifficulty`;
+  `StartMatch(..., aiHouses, aiDifficulty)`; `CreateSimulation(..., aiHouses, aiDifficulty)`. `AiFirmSpec.Towns`/`BuildsIn`.
 
 
 ## Works profit history (2026-12-13, additive)

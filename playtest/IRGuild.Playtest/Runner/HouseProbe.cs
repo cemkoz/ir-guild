@@ -19,7 +19,7 @@ public static class HouseProbe
         int Works, int Levels, int Routes, double Profit, double Share);
 
     public static void Run(GameData data, int seeds, int years, IReadOnlyList<(string Name, string[] Specs)> lineups, int? aiHouses,
-        string outDir, int jobs, TextWriter summary)
+        string outDir, int jobs, TextWriter summary, string? aiDifficulty = null)
     {
         Directory.CreateDirectory(outDir);
         var rows = new ConcurrentBag<Row>();
@@ -45,7 +45,7 @@ public static class HouseProbe
                         s.Routes.Count(r => r.Firm == f.Id), profit.GetValueOrDefault(f.Id), total > 0 && !f.Bankrupt ? Math.Max(0, nw) / total : 0));
                 }
                 profit.Clear();
-            }, aiHouses);
+            }, aiHouses, aiDifficulty);
         });
         var all = rows.OrderBy(r => r.Lineup, StringComparer.Ordinal).ThenBy(r => r.Seed).ThenBy(r => r.Year).ThenBy(r => r.Firm, StringComparer.Ordinal).ToList();
         File.WriteAllText(Path.Combine(outDir, "houses.csv"),
@@ -54,8 +54,33 @@ public static class HouseProbe
                     $"{r.Lineup},{r.Seed},{r.Year},{r.Firm},{(r.Ai ? 1 : 0)},{(r.Bankrupt ? 1 : 0)},{r.NetWorth:F0},{r.Plant:F0},{r.Works},{r.Levels},{r.Routes},{r.Profit:F0},{r.Share:F4}\n"))));
 
         int endYear = data.Economy.StartYear + years - 1;
+        // The yardstick for difficulty: the player seat's net worth against the median house's, per seed, at the end.
+        foreach (var lg in all.Where(r => r.Year == endYear).GroupBy(r => r.Lineup).OrderBy(g => g.Key, StringComparer.Ordinal))
+        {
+            var ratios = lg.GroupBy(r => r.Seed).Select(sg =>
+            {
+                var me = sg.FirstOrDefault(r => r.Firm == "player");
+                var hs = sg.Where(r => r.Ai).Select(r => r.Bankrupt ? 0 : r.NetWorth).OrderBy(v => v).ToList();
+                return me is null || hs.Count == 0 ? double.NaN : (me.Bankrupt ? 0 : me.NetWorth) / Math.Max(1, hs[hs.Count / 2]);
+            }).Where(v => !double.IsNaN(v)).OrderBy(v => v).ToList();
+            // What a player sees on the Rivals tab: the richest house against them, at 1780, 1800 and the end.
+            foreach (int y in new[] { 1780, 1800, endYear })
+            {
+                var lead = all.Where(r => r.Lineup == lg.Key && r.Year == y).GroupBy(r => r.Seed).Select(sg =>
+                {
+                    var me = sg.FirstOrDefault(r => r.Firm == "player");
+                    var top = sg.Where(r => r.Ai && !r.Bankrupt).Select(r => r.NetWorth).DefaultIfEmpty(0).Max();
+                    return me is null ? double.NaN : top / Math.Max(1, me.Bankrupt ? 1 : me.NetWorth);
+                }).Where(v => !double.IsNaN(v)).OrderBy(v => v).ToList();
+                if (lead.Count > 0)
+                    summary.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{lg.Key}: richest house / player in {y}: median {lead[lead.Count / 2]:F2}"));
+            }
+            if (ratios.Count > 0)
+                summary.WriteLine(string.Create(CultureInfo.InvariantCulture,
+                    $"{lg.Key}: player / median house net worth at the end: median {ratios[ratios.Count / 2]:F2}, player ahead of the median house in {ratios.Count(v => v > 1)}/{ratios.Count} seeds"));
+        }
         summary.WriteLine($"{"lineup",-8} {"firm",-14} {"alive",6} {"nw1800",9} {"nw1830",9} {"nwEnd",10} {"RoNW",6} {"works",5} {"routes",6} {"shareEnd",8}");
-        foreach (var g in all.GroupBy(r => (r.Lineup, Kind: r.Ai ? r.Firm : "bots")).OrderBy(g => g.Key.Lineup, StringComparer.Ordinal).ThenBy(g => g.Key.Kind, StringComparer.Ordinal))
+        foreach (var g in all.GroupBy(r => (r.Lineup, Kind: r.Ai ? r.Firm : r.Firm == "player" ? "player" : "bots")).OrderBy(g => g.Key.Lineup, StringComparer.Ordinal).ThenBy(g => g.Key.Kind, StringComparer.Ordinal))
         {
             var end = g.Where(r => r.Year == endYear).ToList();
             double Med(IEnumerable<double> v) { var a = v.OrderBy(x => x).ToList(); return a.Count == 0 ? double.NaN : a[a.Count / 2]; }

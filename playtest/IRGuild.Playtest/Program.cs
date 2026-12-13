@@ -89,14 +89,17 @@ if (args[0] == "contention")
 }
 if (args[0] == "houses")
 {
-    // irguild-playtest houses [seeds] [years] [outDir] [aiHouses|default] : AI houses in a hands-off world and against a bot league
+    // irguild-playtest houses [seeds] [years] [outDir] [aiHouses|default] [difficulty|default] : AI houses in a hands-off world and against a bot league
     int hs = args.Length > 1 ? int.Parse(args[1], CultureInfo.InvariantCulture) : 8;
     int hy = args.Length > 2 ? int.Parse(args[2], CultureInfo.InvariantCulture) : 100;
     string od = args.Length > 3 ? args[3] : "playtest/out/houses";
     int? n = args.Length > 4 && args[4] != "default" ? int.Parse(args[4], CultureInfo.InvariantCulture) : null;
+    string? diff = args.Length > 5 && args[5] != "default" ? args[5] : null;
     var lg = "leverager:utility,greedy:utility,cautious:utility,industrialist:utility,integrator:utility,balanced:utility".Split(',');
+    // "balanced" and "cautious": one player-like bot in the player's seat against the houses (the difficulty yardstick).
     HouseProbe.Run(GameData.LoadFromDirectory(FindDataDir()), hs, hy,
-        new[] { ("handsoff", Array.Empty<string>()), ("league", lg) }, n, od, Environment.ProcessorCount, Console.Out);
+        new[] { ("handsoff", Array.Empty<string>()), ("balanced", new[] { "balanced:utility" }), ("cautious", new[] { "cautious:utility" }), ("novice", new[] { "balanced:random" }), ("league", lg) },
+        n, od, Environment.ProcessorCount, Console.Out, diff);
     Console.WriteLine($"houses → {od}");
     return 0;
 }

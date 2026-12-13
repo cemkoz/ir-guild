@@ -25,6 +25,8 @@ public sealed class Simulation
     public string? StartOptionId { get; }
     /// <summary>Rival AI houses seated at the start (the first N of <see cref="Scenario.AiFirms"/>).</summary>
     public int AiHouses { get; }
+    /// <summary>Rival skill chosen at setup (an id from <see cref="Scenario.AiDifficulties"/>).</summary>
+    public string AiDifficultyId { get; } = "normal";
 
     /// <param name="startOption">Player start (e.g. "merchant", "gentry"). Null = the scenario's first option.
     /// Ignored when the data has no scenario (no firms at all).</param>
@@ -35,8 +37,10 @@ public sealed class Simulation
     /// start option's cash and buildings. Ids must be unique and not "player". Created after the player, before AI firms.</param>
     /// <param name="aiHouses">How many rival AI houses to seat, 0..<see cref="Scenario.AiFirms"/>.Length: the first N of the scenario's
     /// house list, in list order. Null = <see cref="Scenario.DefaultAiHouses"/>. Must be equal on all lockstep peers.</param>
+    /// <param name="aiDifficulty">Rival skill, an id from <see cref="Scenario.AiDifficulties"/> (e.g. "easy", "normal", "hard").
+    /// Null = <see cref="Scenario.DefaultAiDifficulty"/>. Must be equal on all lockstep peers.</param>
     public Simulation(GameData data, ulong seed, string? startOption = null, bool withPlayer = true,
-        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false, int? aiHouses = null)
+        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false, int? aiHouses = null, string? aiDifficulty = null)
     {
         Data = data;
         State = new WorldState(data, seed);
@@ -65,8 +69,12 @@ public sealed class Simulation
         AiHouses = aiHouses ?? scen.DefaultAiHouses;
         if (AiHouses < 0 || AiHouses > scen.AiFirms.Length)
             throw new ArgumentOutOfRangeException(nameof(aiHouses), $"AI houses must be 0..{scen.AiFirms.Length}, got {AiHouses}.");
+        int diff = scen.AiDifficultyIndex(aiDifficulty ?? scen.DefaultAiDifficulty);
+        if (diff < 0) throw new ArgumentException($"Unknown AI difficulty '{aiDifficulty}'.", nameof(aiDifficulty));
+        State.AiDifficulty = diff;
+        AiDifficultyId = scen.AiDifficulties[diff].Id;
         foreach (var ai in scen.AiFirms.Take(AiHouses).OrderBy(a => a.Id, StringComparer.Ordinal))
-            AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, ai.Cash);
+            AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, scen.AiDifficulties[diff].StartCashShare.MulRound(ai.Cash));
         State.Politics = Politics.PoliticsState.Create(data, seed, State.Firms.Count, interactiveDebates);
         Transport.UpdateEras(data, State, log: false);
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
@@ -82,6 +90,7 @@ public sealed class Simulation
         State = o.State.Clone();
         StartOptionId = o.StartOptionId;
         AiHouses = o.AiHouses;
+        AiDifficultyId = o.AiDifficultyId;
         _pending.AddRange(o._pending);
         CommandLog.AddRange(o.CommandLog);
         _seq = o._seq;
