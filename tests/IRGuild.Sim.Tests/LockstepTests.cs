@@ -107,4 +107,19 @@ public class LockstepTests
         Assert.Equal(m.Cmd, back.Cmd);
         Assert.Equal("Cem", Wire.FirmOf(back.Cmd!));
     }
+
+    [Fact]
+    public void A_guest_on_another_build_is_told_which_build_to_get()
+    {
+        var data = TestData.Load();
+        using var host = new LockstepHost(data, "Cem", port: 0);
+        using var conn = new TcpConnection(new System.Net.Sockets.TcpClient("127.0.0.1", host.Port));
+        conn.Send(new NetMessage { T = "hello", Protocol = Wire.ProtocolVersion, Name = "Old", Build = "21", DataHash = Wire.DataHash(data) });
+        Until(() => conn.Inbox.TryPeek(out _), () => host.Poll());
+        conn.Inbox.TryDequeue(out var m);
+        Assert.Equal("reject", m!.T);
+        Assert.Contains("build dev", m.Text);
+        Assert.Contains("build 21", m.Text);
+        Assert.Single(host.Seats);
+    }
 }

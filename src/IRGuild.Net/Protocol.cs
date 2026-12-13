@@ -25,6 +25,9 @@ public sealed class NetMessage
     public string? Hash { get; set; }
     public int Speed { get; set; }
     public string? Text { get; set; }
+    /// <summary>hello: the guest's build label and game-data fingerprint (version check).</summary>
+    public string? Build { get; set; }
+    public string? DataHash { get; set; }
 }
 
 /// <summary>A player's place in the match. Seat 0 is the host. FirmId is the sim firm that seat controls.</summary>
@@ -34,6 +37,13 @@ public static class Wire
 {
     public const int ProtocolVersion = 2; // 2: hashes keyed by step sequence (Seq)
     public const int DefaultPort = 7777;
+
+    /// <summary>This copy's build label (the release number, from build.txt beside the game; "dev" locally).</summary>
+    public static string Build { get; set; } = "dev";
+
+    /// <summary>Fingerprint of the game data and start-up rules: the state hash of a fresh world.</summary>
+    public static string DataHash(IRGuild.Sim.Data.GameData data) =>
+        new IRGuild.Sim.Simulation(data, 1, withPlayer: false).StateHash()[..16];
 
     private static readonly JsonSerializerOptions Options = new() { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault };
 

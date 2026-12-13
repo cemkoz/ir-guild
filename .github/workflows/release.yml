@@ -59,6 +59,7 @@ jobs:
           timeout 900 "$G" --headless --path . --export-release "Windows Desktop" export/windows/IRGuild.exe
           test -f export/windows/IRGuild.exe
           cp ../docs/play/README-windows.txt export/windows/README.txt
+          echo "${{ github.run_number }}" > export/windows/build.txt   # multiplayer version check
           cd export && mv windows IRGuild && zip -qr ../../IRGuild-windows.zip IRGuild
       - name: Publish release
         env:

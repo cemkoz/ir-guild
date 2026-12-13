@@ -48,6 +48,7 @@ public partial class Main : Control
         bg.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(bg);
         ParseArgs();
+        LoadBuildLabel();
         if (_args.ContainsKey("host") || _args.ContainsKey("join")) { QuickNet(); return; }
         if (_args.TryGetValue("start", out var start))
         {
