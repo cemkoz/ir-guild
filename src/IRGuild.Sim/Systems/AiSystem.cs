@@ -282,7 +282,7 @@ internal static class AiSystem
                     {
                         var (margin, cost) = TradeMargin(data, s, f, spec, diff, c, d, g, q, extraLoad: 1);
                         if (cost <= 0 || cost + agencyFee > budget) break;
-                        if (agencyFee > 0) margin -= data.Economy.AgencyUpkeepPerMonthFarthings;
+                        if (agencyFee > 0) margin -= IRGuild.Sim.Trade.Agencies.UpkeepAt(data, port);
                         if (margin <= 0) continue;
                         long ret = margin * 12 * 1000 / (cost * months);
                         if (ret < hurdle) continue;

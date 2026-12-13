@@ -1,9 +1,9 @@
 {
   "calibration": "placeholder-phase0",
-  "notes": "ADR-022. Capital and dates from literature recall; promoteYear fitted so hands-off openings centre on history; tollShareOfCarriage set so mature line returns are near the ~5-10% railway dividends of 1840-70 (literature recall: Mitchell, British Historical Statistics, railway capital and net receipts).",
+  "notes": "ADR-022. Capital, Act and opening years from data/history uk_named_canal_and_railway_lines_1766_1845 (game scale UK/6); promoteYear fitted so hands-off openings centre on history. tollShareOfCarriage 0.25 (tuned) so line net receipts on capital match uk_infrastructure_returns_and_costs_1790_1914: railway net receipts 3.4-4.4% of paid-up capital 1855-1914, canal weighted dividends ~6% c.1811-25 with top trunks far higher.",
   "hazardSlopePerYear": 1.0,
   "utilisationWeight": 1.0,
-  "tollShareOfCarriage": 0.5,
+  "tollShareOfCarriage": 0.25,
   "actAlpha": 1.0,
   "projects": [
     {
@@ -22,15 +22,15 @@
           "fromYear": 1777
         }
       ],
-      "capitalFarthings": 48000000,
+      "capitalFarthings": 53440000,
       "buildMonths": 132,
       "availableYear": 1770,
       "promoteYear": 1766,
       "underway": true,
       "actFeeFarthings": 768000,
       "otherRevenueFactor": 1.0,
-      "calibration": "placeholder-phase0",
-      "notes": "Act 1766, opened 1777; cost ~\u00a3300k (literature recall: Hadfield, Canals of the West Midlands). Capital at game scale (UK/6)."
+      "calibration": "historical:uk_named_canal_and_railway_lines_1766_1845",
+      "notes": "Act 1766, Harecastle and through route 1777; actual capital ~\u00a3334k (data/history uk_named_canal_and_railway_lines_1766_1845). Game scale UK/6. promoteYear fitted so hands-off openings centre on history."
     },
     {
       "id": "oxford_canal",
@@ -43,15 +43,15 @@
           "fromYear": 1790
         }
       ],
-      "capitalFarthings": 49120320,
+      "capitalFarthings": 52800000,
       "buildMonths": 252,
       "availableYear": 1770,
       "promoteYear": 1769,
       "underway": true,
       "actFeeFarthings": 768000,
       "otherRevenueFactor": 1.0,
-      "calibration": "placeholder-phase0",
-      "notes": "Act 1769, through to Oxford 1790; cost ~\u00a3307k (literature recall: Compton, The Oxford Canal). Game scale UK/6."
+      "calibration": "historical:uk_named_canal_and_railway_lines_1766_1845",
+      "notes": "Act 1769, through to Oxford 1790; actual capital ~\u00a3330k (data/history uk_named_canal_and_railway_lines_1766_1845). Game scale UK/6. promoteYear fitted so hands-off openings centre on history."
     },
     {
       "id": "grand_junction_canal",
@@ -64,15 +64,15 @@
           "fromYear": 1805
         }
       ],
-      "capitalFarthings": 288000000,
+      "capitalFarthings": 312000000,
       "buildMonths": 144,
       "availableYear": 1770,
       "promoteYear": 1793,
       "underway": false,
       "actFeeFarthings": 768000,
       "otherRevenueFactor": 1.0,
-      "calibration": "placeholder-phase0",
-      "notes": "Act 1793, through 1805; cost ~\u00a31.8M (literature recall: Faulkner, The Grand Junction Canal). Game scale UK/6."
+      "calibration": "historical:uk_named_canal_and_railway_lines_1766_1845",
+      "notes": "Act 1793, through 1805; actual capital ~\u00a31.95M (data/history uk_named_canal_and_railway_lines_1766_1845). Game scale UK/6. promoteYear fitted so hands-off openings centre on history."
     },
     {
       "id": "liverpool_manchester_railway",
@@ -85,15 +85,15 @@
           "fromYear": 1830
         }
       ],
-      "capitalFarthings": 131200320,
+      "capitalFarthings": 131200000,
       "buildMonths": 48,
       "availableYear": 1825,
       "promoteYear": 1826,
       "underway": false,
       "actFeeFarthings": 4800000,
       "otherRevenueFactor": 1.0,
-      "calibration": "placeholder-phase0",
-      "notes": "Act 1826, opened 1830; cost ~\u00a3820k; passengers about half of early receipts (literature recall: Donaghy, Liverpool & Manchester Railway Operations). Game scale UK/6."
+      "calibration": "historical:uk_named_canal_and_railway_lines_1766_1845",
+      "notes": "Act 1826, opened 1830; actual capital ~\u00a3820k (data/history uk_named_canal_and_railway_lines_1766_1845). Game scale UK/6. promoteYear fitted so hands-off openings centre on history."
     },
     {
       "id": "grand_junction_railway",
@@ -111,15 +111,15 @@
           "fromYear": 1837
         }
       ],
-      "capitalFarthings": 256000320,
+      "capitalFarthings": 240000000,
       "buildMonths": 48,
       "availableYear": 1825,
       "promoteYear": 1833,
       "underway": false,
       "actFeeFarthings": 4800000,
-      "otherRevenueFactor": 1.0,
-      "calibration": "placeholder-phase0",
-      "notes": "Act 1833, opened 1837; cost ~\u00a31.6M (literature recall: Reed, The Grand Junction Railway). Game scale UK/6."
+      "otherRevenueFactor": 0.3,
+      "calibration": "tuned",
+      "notes": "Act 1833, opened 1837; actual capital ~\u00a31.5M (data/history uk_named_canal_and_railway_lines_1766_1845). Game scale UK/6. promoteYear fitted so hands-off openings centre on history. otherRevenueFactor 0.3 (tuned): the game has no parallel competing trunk lines, so GJR stays saturated and earns monopoly rents; scaled so its 1850-1899 net return is ~6-7% (LNWR-class dividends), keeping the capital-weighted railway return near 4.5%."
     },
     {
       "id": "london_birmingham_railway",
@@ -132,15 +132,15 @@
           "fromYear": 1838
         }
       ],
-      "capitalFarthings": 880000320,
+      "capitalFarthings": 800000000,
       "buildMonths": 60,
       "availableYear": 1825,
       "promoteYear": 1833,
       "underway": false,
       "actFeeFarthings": 11520000,
-      "otherRevenueFactor": 1.0,
-      "calibration": "placeholder-phase0",
-      "notes": "Act 1833 after a failed 1832 bill, opened 1838; cost ~\u00a35.5M (literature recall: Thomas, The London and Birmingham Railway). Game scale UK/6."
+      "otherRevenueFactor": 0.4,
+      "calibration": "tuned",
+      "notes": "Act 1833, opened 1838; actual capital ~\u00a35.0M (data/history uk_named_canal_and_railway_lines_1766_1845). Game scale UK/6. promoteYear fitted so hands-off openings centre on history. otherRevenueFactor 0.4 (tuned): the game has no parallel competing trunk lines, so L&B stays saturated and earns monopoly rents; scaled so its 1850-1899 net return is ~6-7% (LNWR-class dividends), keeping the capital-weighted railway return near 4.5%."
     },
     {
       "id": "birmingham_derby_sheffield",
@@ -153,15 +153,15 @@
           "fromYear": 1840
         }
       ],
-      "capitalFarthings": 480000000,
+      "capitalFarthings": 648000000,
       "buildMonths": 48,
       "availableYear": 1825,
       "promoteYear": 1836,
       "underway": false,
       "actFeeFarthings": 4800000,
       "otherRevenueFactor": 1.0,
-      "calibration": "placeholder-phase0",
-      "notes": "Acts 1836, opened 1839-40; combined cost ~\u00a33M (literature recall: Williams, The Midland Railway). Game scale UK/6."
+      "calibration": "historical:uk_named_canal_and_railway_lines_1766_1845",
+      "notes": "Birmingham & Derby Junction (Act 1836, open 1839, ~\u00a31.05M) plus North Midland (Act 1836, open 1840, ~\u00a33.0M); capital is the sum (data/history uk_named_canal_and_railway_lines_1766_1845). Game scale UK/6. promoteYear fitted so hands-off openings centre on history."
     },
     {
       "id": "woodhead_railway",
@@ -174,15 +174,15 @@
           "fromYear": 1845
         }
       ],
-      "capitalFarthings": 288000000,
+      "capitalFarthings": 280000000,
       "buildMonths": 96,
       "availableYear": 1825,
       "promoteYear": 1837,
       "underway": false,
       "actFeeFarthings": 4800000,
       "otherRevenueFactor": 1.0,
-      "calibration": "placeholder-phase0",
-      "notes": "Act 1837, Woodhead tunnel opened 1845; cost ~\u00a31.8M (literature recall: Dow, Great Central vol. 1). Game scale UK/6."
+      "calibration": "historical:uk_named_canal_and_railway_lines_1766_1845",
+      "notes": "Sheffield, Ashton & Manchester: Act 1837, opened 1845; actual capital ~\u00a31.75M (data/history uk_named_canal_and_railway_lines_1766_1845). Game scale UK/6. promoteYear fitted so hands-off openings centre on history."
     },
     {
       "id": "york_north_midland_newcastle",
@@ -203,7 +203,7 @@
       "actFeeFarthings": 4800000,
       "otherRevenueFactor": 1.0,
       "calibration": "placeholder-phase0",
-      "notes": "Acts 1836-42, through route Newcastle-Sheffield 1844; combined cost ~\u00a33M (literature recall: Tomlinson, The North Eastern Railway). Game scale UK/6."
+      "notes": "York & North Midland (Act 1836, open 1840, ~\u00a3670k; uk_named_canal_and_railway_lines_1766_1845) is only the southern part of the 1844 through route to Newcastle (Great North of England, Newcastle & Darlington Junction); total ~\u00a33M is literature recall. Game scale UK/6."
     }
   ]
 }

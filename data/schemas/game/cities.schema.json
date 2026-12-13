@@ -149,6 +149,11 @@
         "type": "integer",
         "minimum": 1,
         "description": "Overrides economy.marketDepthMultiplier for this town."
+      },
+      "agencyUpkeepPerMonthFarthings": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Ports abroad (ADR-024 addendum): monthly cost of a firm's agency here; overrides economy.agencyUpkeepPerMonthFarthings."
       }
     },
     "required": [

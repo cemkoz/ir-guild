@@ -13,6 +13,10 @@ public static class Agencies
     /// <summary>Whether the firm may trade at this city: always at home towns; abroad only with an agency.</summary>
     public static bool MayTrade(GameData data, Firm f, int city) => !data.Cities[city].Abroad || f.Agencies[city];
 
+    /// <summary>Monthly upkeep of an agency at this port: the port's own figure, else the economy-wide default.</summary>
+    public static long UpkeepAt(GameData data, int city) =>
+        data.Cities[city].AgencyUpkeepPerMonthFarthings ?? data.Economy.AgencyUpkeepPerMonthFarthings;
+
     internal static void Open(GameData data, WorldState s, Firm f, int city)
     {
         f.Agencies[city] = true;
@@ -31,12 +35,11 @@ public static class Agencies
     /// <summary>Month end, in each firm's accounts: every standing agency costs its upkeep (booked with carriage: trade overhead).</summary>
     internal static void Upkeep(GameData data, Firm f)
     {
-        long upkeep = data.Economy.AgencyUpkeepPerMonthFarthings;
+        long upkeep = 0;
+        for (int c = 0; c < f.Agencies.Length; c++) if (f.Agencies[c]) upkeep += UpkeepAt(data, c);
         if (upkeep <= 0) return;
-        int n = 0;
-        foreach (var a in f.Agencies) if (a) n++;
-        f.Cash -= n * upkeep;
-        f.CarriageThisMonth += n * upkeep;
+        f.Cash -= upkeep;
+        f.CarriageThisMonth += upkeep;
     }
 }
 

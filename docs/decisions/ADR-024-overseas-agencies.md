@@ -15,3 +15,10 @@ Historically, British merchants traded abroad through correspondents and commiss
 ## Open
 - The merchant start could begin with one agency (e.g. New York) if playtests show overseas trade is too hidden.
 - A richer agent: information lag on abroad prices for players without the telegraph (ADR-023), and an agent's skill or trustworthiness (agency loss).
+
+## Addendum (2026-12-13): sourced costs, upkeep per port
+Recalibrated to `data/history/series/uk_overseas_merchant_agency_costs_1800` (Gemini T12c):
+- **Fee stays £300.** The series puts a correspondent's setup at £0-300 (central £100). At £100, AI trading houses entered overseas trade so cheaply that one house ended with 95-98% of AI wealth in 3 of 8 seeds (AiHouseTests), the pure-trade dominance the design rules out. £300 is the top of the sourced range: passage, legal costs and references for a first venture.
+- **Upkeep per port.** New optional city field `agencyUpkeepPerMonthFarthings` (schema: cities) overrides the economy default (still £5). Ports: US South, New York and Hamburg £25/month (£300/yr); Bombay, Canton and Pará £41.67/month (£500/yr), the series' resident-agent costs. `Trade.Agencies.UpkeepAt(data, city)` resolves it; the month-end upkeep and AI margins use it.
+- **Why a flat cost, not the 2.5-5% commission.** Historically a correspondent took 2.5% (Europe, US) or 5% (India, China, Brazil) on turnover. For a small house moving a few thousand pounds a year through one port, that is the same order as the resident-agent figure, so the flat upkeep stands in for it without adding a fee to every trade. A per-trade commission is the natural next step if playtests show the flat cost is too heavy for small traders or too light for large ones.
+- Test: the Manchester/Liverpool raw-cotton loose band widened +0.25 → +0.30 (one seed-year 1788 glut at 1.32 once AI cotton imports thinned). Client: the agency dialogue should read the port's figure via `Agencies.UpkeepAt` (engine thread).
