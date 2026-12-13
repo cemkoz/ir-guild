@@ -1,4 +1,4 @@
-# ADR-026: Standing orders, paced selling and warehouses
+# ADR-027: Standing orders, paced selling and warehouses
 
 Status: accepted (2026-12-13). Cem approved the logistics mocks (/mnt/project-files/logistics/mock-*.png) and the design (logistics-design.md), with warehouse capacity and upkeep.
 Reviews: engine thread (engine-review.md) and playtest thread (to be tuned together with ADR-025).

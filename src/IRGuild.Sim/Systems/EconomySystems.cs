@@ -77,7 +77,8 @@ internal static class EconomySystems
                 if (t.AppliesTo(c)) levels[s.Ix(c, t.Good)] = levels[s.Ix(c, t.Good)] * step;
         }
         for (int c = 0; c < s.CityCount; c++)
-            s.Population[c] += (data.Cities[c].AnnualPopulationGrowth / Fixed.FromInt(12)).MulRound(s.Population[c]);
+            if (!TownSystem.Grows(data, c)) // towns in towns.json grow from what is built in them (ADR-026)
+                s.Population[c] += (data.Cities[c].AnnualPopulationGrowth / Fixed.FromInt(12)).MulRound(s.Population[c]);
         int m = s.Month;
         if (m >= HarvestFirstMonth && m <= HarvestLastMonth)
         {
@@ -116,7 +117,7 @@ internal static class EconomySystems
             firm.Inventory[ix] += sh.Quantity;
             if (sh.SellOnArrival && !firm.Bankrupt)
             {
-                // ADR-026: with paced selling the cargo goes on offer there (sold weekly at the market's pace); else it sells at once.
+                // ADR-027: with paced selling the cargo goes on offer there (sold weekly at the market's pace); else it sells at once.
                 if (IRGuild.Sim.Trade.Logistics.Paced(data)) IRGuild.Sim.Trade.Logistics.PutOnOffer(data, s, firm, sh.ToCity, sh.Good, sh.Quantity, sh.OfferFloor);
                 else Markets.Sell(data, s, firm, sh.ToCity, sh.Good, sh.Quantity);
             }
@@ -236,7 +237,7 @@ internal static class EconomySystems
                 long demand = GameClock.Slice((response * s.DemandTrend[ix]).MulRound(good.HouseholdDemandPer1000PerMonth.MulRound(s.Population[c]) / 1000), week, GameClock.WeeksPerMonth);
                 long consumed = Math2.MinLong(demand, s.Stock[ix]);
                 s.Stock[ix] -= consumed;
-                s.Offtake[ix] = Math2.SatAdd(s.Offtake[ix], demand); // demand wanted, met or not: what paced selling can feed (ADR-026)
+                s.Offtake[ix] = Math2.SatAdd(s.Offtake[ix], demand); // demand wanted, met or not: what paced selling can feed (ADR-027)
                 s.UnmetDemandUnits += demand - consumed;
             }
         }
@@ -331,7 +332,7 @@ internal static class EconomySystems
         for (int c = 0; c < s.CityCount; c++)
             for (int g = 0; g < s.GoodCount; g++)
             {
-                if (!data.Cities[c].HasMarket[g]) continue;
+                if (!data.Cities[c].HasMarket[g] || !s.Introduced(data, g)) continue; // nothing spoils in a market not yet open
                 int ix = s.Ix(c, g);
                 long excess = s.Stock[ix] - Markets.TargetStock(data, s, c, g);
                 if (excess <= 0) continue;

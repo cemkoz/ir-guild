@@ -65,7 +65,7 @@ public class FirmTests
         var p = Player(sim);
         Assert.Equal(2000, p.Inventory.Single(i => i.City == "manchester" && i.Good == "cotton_yarn").Quantity);
         Assert.Equal(quoteBuy, p.Purchases);
-        long quoteSell = sim.QuoteSellNow("manchester", "cotton_yarn", 2000); // instant sale: dealers take a discount (ADR-026)
+        long quoteSell = sim.QuoteSellNow("manchester", "cotton_yarn", 2000); // instant sale: dealers take a discount (ADR-027)
         sim.Enqueue(new SellCommand(sim.Tick, P, "manchester", "cotton_yarn", 2000));
         sim.StepMonth();
         Assert.DoesNotContain(Player(sim).Inventory, i => i.Good == "cotton_yarn");

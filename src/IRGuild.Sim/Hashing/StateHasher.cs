@@ -62,7 +62,7 @@ public static class StateHasher
         foreach (var b in s.Buildings)
         {
             W(b.Id); W(b.Firm); W(b.City); W(b.Type); W(b.Plot); W(b.Level); W(b.Method); W(b.BuiltTick);
-            W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0);
+            W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0); W(b.PayPremiumPercent);
             W(b.BatchesLastMonth); W(b.BatchesThisMonth); W(b.ProfitThisMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
             W(b.ProfitToDate); W(b.MonthsClosed); foreach (var p in b.ProfitRing) W(p);
             foreach (var p in b.AcctThisMonth) W(p); foreach (var p in b.AcctRing) W(p);
@@ -96,6 +96,7 @@ public static class StateHasher
         s.Credit.Hash(W, U);
         s.Lines.Hash(W, U);
         s.Wages.Hash(W);
+        s.Towns.Hash(W);
         s.Booms.Hash(W);
 
         return Convert.ToHexString(SHA256.HashData(ms.ToArray())).ToLowerInvariant();

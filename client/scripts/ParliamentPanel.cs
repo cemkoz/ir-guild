@@ -150,7 +150,7 @@ public partial class ParliamentPanel : VBoxContainer
         return c;
     }
 
-    private static Control SectionHead(string title, string sub)
+    internal static Control SectionHead(string title, string sub)
     {
         var c = Ui.Column(0);
         c.AddChild(Ui.Spacer(0, 8));
@@ -159,7 +159,7 @@ public partial class ParliamentPanel : VBoxContainer
         return c;
     }
 
-    private static Control AmountPicker(Action refresh)
+    internal static Control AmountPicker(Action refresh)
     {
         var row = Ui.Row(Ui.Label("Spend per order", 13, UiTheme.InkSoft));
         var pick = new OptionButton();
@@ -176,7 +176,7 @@ public partial class ParliamentPanel : VBoxContainer
 
     // ------------------------------------------------------------------ bills
 
-    private static void ActRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, ActSnapshot a, Action refresh)
+    internal static void ActRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, ActSnapshot a, Action refresh)
     {
         long p = a.ProbabilityNowPermille;
         var verdict = p >= 500 ? Folio.Verdict.Profitable : p >= 150 ? Folio.Verdict.Marginal : Folio.Verdict.LossMaking;
@@ -195,6 +195,7 @@ public partial class ParliamentPanel : VBoxContainer
             new("Money for / against", $"{Ui.Money(a.ProEffortFarthings)} / {Ui.Money(a.ConEffortFarthings)}", null, "What families have spent this session (on top of the factions' standing pressure)."),
             new("Your side", mine),
         };
+        if (a.SessionsLeft > 0) figs.Add(new("Sessions left", a.SessionsLeft.ToString(), null, "A family's bill lapses if it has not passed within this many more sessions."));
         var actions = Ui.Row(
             Ui.Button("For", () => Lobby(g, a.Id, "aye"), $"Spend {Ui.Money(Amount)} for this bill", mine == "Against"),
             Ui.Button("Against", () => Lobby(g, a.Id, "no"), $"Spend {Ui.Money(Amount)} against this bill", mine == "For"));
@@ -287,7 +288,7 @@ public partial class ParliamentPanel : VBoxContainer
 
     // ------------------------------------------------------------------ influence
 
-    private static void InfluenceRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
+    internal static void InfluenceRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
     {
         var fam = pol.Families.First(f => f.Firm == g.Me);
         var figs = new List<Folio.Figure>
@@ -324,14 +325,16 @@ public partial class ParliamentPanel : VBoxContainer
     private static readonly string[] Templates = { "bounty", "duty", "regulation", "burden" };
     private static readonly string[] TemplateNames = { "Bounty on a good", "Duties on imports", "Regulate an industry", "Burden a rival" };
 
-    private static void BillRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
+    internal static void BillRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
     {
         var p = g.Data.Politics;
         bool seat = pol.Families.First(f => f.Firm == g.Me) is { } fam && fam.Boroughs + fam.Seats > 0;
         long fee = p.Bills.ProposalFeeFarthings + (seat ? 0 : p.Bills.PatronageFeeFarthings);
-        Folio.AddRow(body, "parliament-bills", "new", null, "A bill of your own", "Bounties, duties, regulation, or a burden on a rival",
-            new List<Folio.Figure> { new("Fee", Ui.Money(fee), null, seat ? "Your own MP brings it in." : "Includes paying an MP to bring it in.") },
-            Folio.Verdict.Neutral, null, () =>
+        int next = NextBill(g, pol);
+        Folio.AddRow(body, "parliament-bills", "new", null, "A bill of your own", next > 0 ? $"Your house's next bill: {next}" : "Bounties, duties, regulation, or a burden on a rival",
+            new List<Folio.Figure> { new("Fee", Ui.Money(fee), null, seat ? "Your own MP brings it in." : "Includes paying an MP to bring it in."),
+                new("Next bill", next > 0 ? next.ToString() : "now", null, BillRuleText(p)) },
+            next > 0 ? Folio.Verdict.Locked : Folio.Verdict.Neutral, null, () =>
             {
                 var c = Ui.Column(8);
                 var kind = new OptionButton();
@@ -368,7 +371,8 @@ public partial class ParliamentPanel : VBoxContainer
                     2 => "Radicals favour regulation; manufacturers resist it.",
                     _ => "Few will care either way, so it rarely passes. The rival will remember.",
                 }, 13, UiTheme.InkSoft, true));
-                c.AddChild(Ui.Button($"Introduce it ({Ui.Money(fee)})", () =>
+                c.AddChild(Ui.Label(BillRuleText(p), 13, UiTheme.InkSoft, true));
+                c.AddChild(Ui.Button(next > 0 ? $"Next bill in {next}" : $"Introduce it ({Ui.Money(fee)})", () =>
                 {
                     int t = Math.Max(0, target.Selected);
                     string tpl = Templates[_template];
@@ -380,18 +384,24 @@ public partial class ParliamentPanel : VBoxContainer
                         _ => new ProposeBillCommand(g.Tick, g.Me, tpl, TargetFirm: rivals.Count > t ? rivals[t].Id : "", Permille: Rates[_rate], Title: title),
                     });
                     _billTitle = "";
-                }));
+                }, null, next > 0));
                 return c;
             }, refresh);
     }
 
-    private static void DormantRows(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
+    internal static int NextBill(GameSession g, PoliticsSnapshot pol) => pol.Families.First(f => f.Firm == g.Me).NextBillYear;
+
+    internal static string BillRuleText(IRGuild.Sim.Politics.PoliticsData p) =>
+        $"One bill per house every {p.BillCooldownYears} years; it lapses if not passed within {p.BillMaxSessions} sessions. Private Acts don't count.";
+
+    internal static void DormantRows(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
     {
         var p = g.Data.Politics;
         int year = g.Snap.Year;
         var soon = pol.Acts.Where(a => a.Stage == "Dormant" && a.Kind == "Public").OrderBy(a => a.HistoricalYear).Take(4).ToList();
         bool seat = pol.Families.First(f => f.Firm == g.Me) is { } fam && fam.Boroughs + fam.Seats > 0;
         long fee = p.Bills.ProposalFeeFarthings + (seat ? 0 : p.Bills.PatronageFeeFarthings);
+        int next = NextBill(g, pol);
         foreach (var a in soon)
         {
             var def = p.Acts[p.ActIndex(a.Id)];
@@ -402,7 +412,8 @@ public partial class ParliamentPanel : VBoxContainer
                 {
                     var c = Ui.Column(8);
                     c.AddChild(Ui.Label(Effects(g, a, def), 14, UiTheme.Ink, true));
-                    c.AddChild(Ui.Button($"Bring it in now ({Ui.Money(fee)})", () => g.Do(new ProposeBillCommand(g.Tick, g.Me, "register", Act: a.Id)), null, !ready));
+                    if (next > 0) c.AddChild(Ui.Label($"Counts as your house's bill. {BillRuleText(p)}", 13, UiTheme.InkSoft, true));
+                    c.AddChild(Ui.Button(next > 0 ? $"Next bill in {next}" : $"Bring it in now ({Ui.Money(fee)})", () => g.Do(new ProposeBillCommand(g.Tick, g.Me, "register", Act: a.Id)), null, !ready || next > 0));
                     return c;
                 }, refresh, link: "act:" + a.Id);
         }
@@ -410,7 +421,7 @@ public partial class ParliamentPanel : VBoxContainer
 
     // ------------------------------------------------------------------ private Acts
 
-    private static void PrivateRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
+    internal static void PrivateRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, Action refresh)
     {
         var p = g.Data.Politics;
         var cities = g.Data.Cities.Where(c => !c.Abroad).ToList();

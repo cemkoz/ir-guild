@@ -4,7 +4,7 @@ using IRGuild.Sim.Trade;
 
 namespace IRGuild.Sim.Tests;
 
-/// <summary>ADR-026: paced selling, standing orders, Send orders on a surplus, sell-now discount, warehouse upkeep.</summary>
+/// <summary>ADR-027: paced selling, standing orders, Send orders on a surplus, sell-now discount, warehouse upkeep.</summary>
 public class LogisticsTests
 {
     private const string P = Simulation.PlayerFirmId;

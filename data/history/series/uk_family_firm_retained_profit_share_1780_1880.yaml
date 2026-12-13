@@ -1,0 +1,122 @@
+id: uk_family_firm_retained_profit_share_1780_1880
+title: Share of net profits retained (ploughed back) in British industrial family firms, 1780-1880
+unit_source: percent
+unit_normalised: percent
+geography: Great Britain
+breakdown:
+- boulton_and_watt_engineering
+- crawshay_cyfarthfa_ironworks
+- family_industrial_firms_aggregate
+- greg_quarry_bank_cotton
+- mcconnel_and_kennedy_cotton
+- oldham_joint_stock_cotton_contrast
+observations:
+- year: 1795
+  breakdown: family_industrial_firms_aggregate
+  value: 75.0
+  value_normalised: 75.0
+  type: estimate
+  confidence: medium
+  source: Crouzet, Capital Formation in the Industrial Revolution (1972), Introduction pp. 39-55 & ch. 6; Pollard, 'Fixed
+    Capital in the Industrial Revolution in Britain', JEH 24(3) (1964), pp. 299-314
+  low: 65.0
+  high: 85.0
+  band_basis: range_of_estimates
+  notes: Pioneering Industrial Revolution partnerships ploughed back ~65-85% of net profits after 5% notional interest
+    on partners' capital and frugal household drawings, funding almost all fixed capital expansion internally.
+- year: 1830
+  breakdown: family_industrial_firms_aggregate
+  value: 68.0
+  value_normalised: 68.0
+  type: estimate
+  confidence: medium
+  source: Crouzet (1972), pp. 42-55; Cottrell, Industrial Finance 1830-1914 (1980), ch. 2 (private partnerships & internal
+    finance)
+  low: 55.0
+  high: 80.0
+  band_basis: range_of_estimates
+  notes: Second-generation family partnerships remained heavily self-financed (~60-75%), with rising household/estate
+    withdrawals among mature dynasties.
+- year: 1870
+  breakdown: family_industrial_firms_aggregate
+  value: 55.0
+  value_normalised: 55.0
+  type: estimate
+  confidence: medium
+  source: Cottrell, Industrial Finance 1830-1914 (1980), ch. 2 & 4; Payne, British Entrepreneurship in the Nineteenth
+    Century (1974)
+  low: 40.0
+  high: 70.0
+  band_basis: range_of_estimates
+  notes: By 1860-80 established family firms retained ~45-65% of profits while increasingly diversifying distributions
+    into Consols, railways, overseas portfolio assets, and landed estates.
+- year: 1805
+  breakdown: mcconnel_and_kennedy_cotton
+  value: 80.0
+  value_normalised: 80.0
+  type: estimate
+  confidence: medium
+  source: 'Lee, A Cotton Enterprise 1795-1840: A History of M''Connel & Kennedy, Fine Cotton Spinners (1972), ch. 6 (capital
+    & profits); Crouzet (1972), p. 48'
+  low: 70.0
+  high: 90.0
+  band_basis: range_of_estimates
+  notes: During rapid expansion 1795-1810 (profits >25-30% on capital), McConnel & Kennedy ploughed back almost all profits
+    above modest personal drawings, multiplying firm capital from £1,770 (1795) to >£88,000 (1810) without external equity.
+- year: 1815
+  breakdown: greg_quarry_bank_cotton
+  value: 72.0
+  value_normalised: 72.0
+  type: estimate
+  confidence: medium
+  source: 'Rose, The Gregs of Quarry Bank Mill: The Rise and Decline of a Family Firm, 1750-1914 (1986), ch. 2-3; Crouzet
+    (1972)'
+  low: 60.0
+  high: 82.0
+  band_basis: range_of_estimates
+  notes: Samuel Greg & Co. financed mill expansion at Styal, Caton, Lancaster, and Bollington overwhelmingly from retained
+    earnings, turning to external mortgages/loans only during the 1820s slump and Bury acquisition.
+- year: 1790
+  breakdown: boulton_and_watt_engineering
+  value: 70.0
+  value_normalised: 70.0
+  type: estimate
+  confidence: medium
+  source: 'Roll, An Early Experiment in Industrial Organisation: A History of the Firm of Boulton & Watt, 1775-1805 (1930);
+    Pollard (1964); Crouzet (1972)'
+  low: 55.0
+  high: 80.0
+  band_basis: range_of_estimates
+  notes: Engine patent royalties and later Soho Foundry profits were heavily ploughed back to retire initial bank/partner
+    debt and fund Soho Foundry (1795-96).
+- year: 1810
+  breakdown: crawshay_cyfarthfa_ironworks
+  value: 75.0
+  value_normalised: 75.0
+  type: estimate
+  confidence: medium
+  source: 'Addis, The Crawshay Dynasty: A Study in Industrial Organisation and Development, 1765-1867 (1957); Evans,
+    Labyrinth of Flames (1993); Crouzet (1972)'
+  low: 60.0
+  high: 85.0
+  band_basis: range_of_estimates
+  notes: Richard and William Crawshay ploughed back massive wartime puddling/iron profits into blast furnaces, forges,
+    and canal shares before William II later diverted capital into Cyfarthfa Castle (1825) and securities.
+- year: 1878
+  breakdown: oldham_joint_stock_cotton_contrast
+  value: 25.0
+  value_normalised: 25.0
+  type: estimate
+  confidence: medium
+  source: Farnie, The English Cotton Industry and the World Market 1815-1896 (1979), ch. 7 (Oldham limiteds dividend
+    policy); Cottrell (1980), ch. 4
+  low: 15.0
+  high: 40.0
+  band_basis: range_of_estimates
+  notes: 'Contrast benchmark: unlike private family partnerships, Oldham limited-liability joint-stock spinning companies
+    distributed 60-85% of net profits in quarterly dividends (retaining only ~15-40% for depreciation/reserves) and financed
+    expansion via loan-money deposits.'
+notes: 'T12b item 2. Measures net profit retention (''plough-back'') ratio in British industrial family partnerships,
+  1780-1880. Consensus (Crouzet 1972; Pollard 1964; Cottrell 1980; Rose 1986; Lee 1972): 65-85% during early high-growth
+  family expansion (1780-1820), drifting to 55-75% mid-century and 40-65% by 1860-80 as mature dynasties diversified
+  wealth, in sharp contrast to late-Victorian joint-stock limiteds (Oldham mills ~15-40% retention).'

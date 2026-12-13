@@ -6,7 +6,7 @@ using IRGuild.Sim.World;
 namespace IRGuild.Sim.Trade;
 
 /// <summary>
-/// ADR-026: warehouses, standing orders and paced selling.
+/// ADR-027: warehouses, standing orders and paced selling.
 ///
 /// Weekly, in order:
 /// 1. <see cref="BuyOrders"/> (before production): BuyUpTo orders top their warehouse up, within their price cap.
@@ -15,7 +15,7 @@ namespace IRGuild.Sim.Trade;
 ///    what is still free of their outputs, at the auto-sell floor.
 /// 3. <see cref="Fills"/> (after households): goods on offer sell, at most θ × last week's offtake per market, pro rata.
 ///
-/// With <c>economy.absorptionShare</c> = 0 the pre-ADR-026 rules hold: offers sell at once (within their floor).
+/// With <c>economy.absorptionShare</c> = 0 the pre-ADR-027 rules hold: offers sell at once (within their floor).
 /// </summary>
 public static class Logistics
 {
@@ -118,7 +118,7 @@ public static class Logistics
                 }
             }
 
-            // Base layer: works set to "sell output here" offer what is still free of their outputs (ADR-026: simple stays simple).
+            // Base layer: works set to "sell output here" offer what is still free of their outputs (ADR-027: simple stays simple).
             if (paced)
                 foreach (var b in s.Buildings)
                 {
@@ -343,7 +343,7 @@ public static class Logistics
 
     /// <summary>
     /// Instant sale to the dealers (SellCommand; AI cash calls): from free stock first, then goods on offer, at the bid less the
-    /// dealer discount (ADR-026). Returns (sold, revenue).
+    /// dealer discount (ADR-027). Returns (sold, revenue).
     /// </summary>
     public static (long qty, long revenue) SellNow(GameData data, WorldState s, Firm f, int city, int good, long qty)
     {
@@ -368,7 +368,7 @@ public static class Logistics
 
     /// <summary>
     /// Tonnes that count against the warehouse: what the firm holds in a town beyond its works' yard there. A works keeps a
-    /// month of its own inputs and output in its yard at no charge (ADR-026), so storage bites on stockpiles and traders' goods.
+    /// month of its own inputs and output in its yard at no charge (ADR-027), so storage bites on stockpiles and traders' goods.
     /// </summary>
     public static long TonnesStored(GameData data, WorldState s, Firm f, int city) => Tonnes(data, s, f, city, yard: true);
 

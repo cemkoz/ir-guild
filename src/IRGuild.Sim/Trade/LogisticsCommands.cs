@@ -5,7 +5,7 @@ using IRGuild.Sim.World;
 
 namespace IRGuild.Sim.Trade;
 
-// ADR-026 commands: standing orders on warehouses, one-off offers, Send-order settings on routes, warehouse expansion.
+// ADR-027 commands: standing orders on warehouses, one-off offers, Send-order settings on routes, warehouse expansion.
 
 /// <summary>
 /// Create (OrderId = 0) or edit a Keep / Offer / BuyUpTo order on a firm's warehouse. Kind: "keep", "offer" or "buy".
@@ -97,7 +97,7 @@ public sealed record MoveOrderCommand(long Tick, string Firm, long Id, int Delta
 }
 
 /// <summary>
-/// Send-order settings on a route (ADR-026). Threshold: −1 = ship QuantityPerMonth each month; ≥ 0 = ship the free surplus over
+/// Send-order settings on a route (ADR-027). Threshold: −1 = ship QuantityPerMonth each month; ≥ 0 = ship the free surplus over
 /// it (capped at QuantityPerMonth when that is positive). OfferFloor: floor for goods offered on arrival. MaxBuyPrice: cap when
 /// buying at origin (0 = none).
 /// </summary>

@@ -28,7 +28,7 @@ public class AiBorrowingTests
     public void A_house_short_of_cash_raises_it_through_its_preferred_contracts_within_its_leverage()
     {
         // Path-dependent: at some dates every works is already mortgaged, there are no in-laws and the bank's bill line
-        // is full, so nothing can be raised. Year 8 of seed 42 (with paced selling, ADR-026) has an unmortgaged source.
+        // is full, so nothing can be raised. Year 8 of seed 42 (with paced selling, ADR-027) has an unmortgaged source.
         var (sim, f, spec) = Grown("ai_corvell", "normal", years: 8);
         var s = sim.State;
         Assert.False(f.Bankrupt);
@@ -37,6 +37,10 @@ public class AiBorrowingTests
         // and no one lends on property in a panic.
         s.Credit.Loans.RemoveAll(l => l.Firm == f.Index && l.Kind != LoanKind.Overdraft);
         s.Credit.PanicMonthsLeft = 0;
+        // And give it a works fresh enough to be worth mortgaging: whether its own plant is depends on the path (town growth,
+        // ADR-026, moves Birmingham's demand and so the record its works are valued on).
+        var mortgageable = FirmActions.Build(sim.Data, s, f, sim.Data.CityIndex("birmingham"), sim.Data.BuildingTypeIndex("engineering_works"), out _, free: true);
+        Assert.NotNull(mortgageable);
         Assert.NotEmpty(s.Buildings.Where(b => b.Firm == f.Index));
         var diff = Diff(sim, "normal");
         long room = AiSystem.Headroom(sim.Data, s, f, spec, diff);

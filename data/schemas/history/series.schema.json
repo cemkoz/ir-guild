@@ -44,8 +44,8 @@
           },
           "date": {
             "type": "string",
-            "pattern": "^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$",
-            "description": "Optional ISO 8601 date (YYYY-MM-DD or YYYY-MM) of the observation (e.g. issue date of a weekly price list)."
+            "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+            "description": "Optional ISO date (YYYY-MM or YYYY-MM-DD) for sub-annual observations; must fall in `year`."
           },
           "breakdown": {
             "type": "string"

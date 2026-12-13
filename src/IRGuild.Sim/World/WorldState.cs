@@ -16,7 +16,7 @@ public readonly record struct Shipment(long ArrivalTick, int ToCity, int Good, l
     public bool Lost { get; init; }
     /// <summary>Sum the underwriters pay if the cargo is lost (0 = uninsured).</summary>
     public long InsuredValue { get; init; }
-    /// <summary>Floor for goods put on offer on arrival (ADR-026); 0 = any price.</summary>
+    /// <summary>Floor for goods put on offer on arrival (ADR-027); 0 = any price.</summary>
     public long OfferFloor { get; init; }
 }
 
@@ -69,9 +69,9 @@ public sealed class WorldState
     public List<Firm> Firms { get; } = new();
     public List<Building> Buildings { get; } = new();
     public List<TradeRoute> Routes { get; } = new();
-    /// <summary>Warehouse standing orders (ADR-026), in creation order; evaluated by Priority.</summary>
+    /// <summary>Warehouse standing orders (ADR-027), in creation order; evaluated by Priority.</summary>
     public List<WarehouseOrder> Orders { get; } = new();
-    /// <summary>Units drawn from dealers' stock this week, per market (households, firms, carriers, background works; ADR-026).</summary>
+    /// <summary>Units drawn from dealers' stock this week, per market (households, firms, carriers, background works; ADR-027).</summary>
     public long[] Offtake { get; }
     /// <summary>Last week's <see cref="Offtake"/>: what paced selling's absorption is sized on.</summary>
     public long[] OfftakeLastWeek { get; }
@@ -87,6 +87,8 @@ public sealed class WorldState
     public Lines.LinesState Lines { get; internal set; } = IRGuild.Sim.Lines.LinesState.Disabled();
     /// <summary>Town wage levels (ADR-017). Disabled when the data has no wages.json.</summary>
     public Systems.WageState Wages { get; internal set; } = Systems.WageState.Disabled();
+    /// <summary>Endogenous town growth (ADR-026).</summary>
+    public Systems.TownState Towns { get; internal set; } = Systems.TownState.Disabled();
     public Systems.BoomState Booms { get; internal set; } = Systems.BoomState.Disabled();
     public const int MaxEvents = 200;
 
@@ -198,6 +200,7 @@ public sealed class WorldState
         Credit = o.Credit.Clone();
         Lines = o.Lines.Clone();
         Wages = o.Wages.Clone();
+        Towns = o.Towns.Clone();
         Booms = o.Booms.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();
@@ -213,7 +216,7 @@ public sealed class WorldState
 
     public int Ix(int city, int good) => city * GoodCount + good;
 
-    /// <summary>All firms' goods on offer in a market (ADR-026). The price reads stock + κ × this.</summary>
+    /// <summary>All firms' goods on offer in a market (ADR-027). The price reads stock + κ × this.</summary>
     public long OnOfferTotal(int ix)
     {
         long t = 0;

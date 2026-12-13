@@ -1,0 +1,2785 @@
+id: uk_cotton_yarn_and_cloth_prices_1779_1860
+title: British cotton yarn (40s mule, 30s water twist, 100s mule) and grey printing cloth (7/8 72-reed) annual prices,
+  1779-1860
+unit_source: mixed (d/lb for yarn; s/piece and d/yard for cloth; see breakdown)
+unit_normalised: mixed (d/lb for yarn; s/piece and d/yard for cloth; see breakdown)
+geography: Great Britain (Manchester / Lancashire market)
+breakdown:
+- cotton_grey_printing_cloth_72reed_d_per_yard
+- cotton_grey_printing_cloth_72reed_s_per_piece
+- cotton_yarn_100s_mule_d_per_lb
+- cotton_yarn_30s_water_twist_d_per_lb
+- cotton_yarn_40s_mule_d_per_lb
+observations:
+- year: 1779
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 192.0
+  value_normalised: 192.0
+  type: observed
+  confidence: high
+  source: 'Ellison (1886), The Cotton Trade of Great Britain, p. 61 (citing Kennedy): 40s yarn selling price 16s 0d (cotton
+    2s 0d, labour & capital 14s 0d)'
+  low: 176.64
+  high: 207.36
+  band_basis: author_range
+  notes: Source value 16s 0d/lb; benchmark prior to continuous annual Manchester series starting 1815.
+- year: 1784
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 131.0
+  value_normalised: 131.0
+  type: observed
+  confidence: high
+  source: 'Ellison (1886), p. 61 (citing Kennedy): 40s yarn selling price 10s 11d (cotton 2s 0d, labour & capital 8s
+    11d)'
+  low: 120.52
+  high: 141.48
+  band_basis: author_range
+  notes: Source value 10s 11d/lb; benchmark prior to continuous annual Manchester series starting 1815.
+- year: 1799
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 90.0
+  value_normalised: 90.0
+  type: observed
+  confidence: high
+  source: 'Ellison (1886), p. 61 (citing Kennedy): 40s yarn selling price 7s 6d (cotton 3s 4d, labour & capital 4s 2d)'
+  low: 82.8
+  high: 97.2
+  band_basis: author_range
+  notes: Source value 7s 6d/lb; benchmark prior to continuous annual Manchester series starting 1815.
+- year: 1812
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 30.0
+  value_normalised: 30.0
+  type: observed
+  confidence: high
+  source: 'Baines (1835), p. 353 & Ellison (1886), p. 61 (Kennedy parliamentary table): 40s yarn cost/price 2s 6d (cotton
+    1s 6d, labour 1s 0d)'
+  low: 27.6
+  high: 32.4
+  band_basis: author_range
+  notes: Source value 2s 6d/lb; benchmark prior to continuous annual Manchester series starting 1815.
+- year: 1815
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 36.5
+  value_normalised: 36.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 34.31
+  high: 38.69
+  band_basis: author_range
+  notes: Original 3s 0.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1816
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 31.5
+  value_normalised: 31.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 29.61
+  high: 33.39
+  band_basis: author_range
+  notes: Original 2s 7.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1817
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 30.0
+  value_normalised: 30.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 28.2
+  high: 31.8
+  band_basis: author_range
+  notes: Original 2s 6d/lb (year-end market price); visually verified from scanned table.
+- year: 1818
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 30.0
+  value_normalised: 30.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 28.2
+  high: 31.8
+  band_basis: author_range
+  notes: Original 2s 6d/lb (year-end market price); visually verified from scanned table.
+- year: 1819
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 22.5
+  value_normalised: 22.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 21.15
+  high: 23.85
+  band_basis: author_range
+  notes: Original 1s 10.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1820
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 19.25
+  value_normalised: 19.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 18.09
+  high: 20.41
+  band_basis: author_range
+  notes: Original 1s 7.25d/lb (year-end market price); visually verified from scanned table.
+- year: 1821
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 17.25
+  value_normalised: 17.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 16.21
+  high: 18.29
+  band_basis: author_range
+  notes: Original 1s 5.25d/lb (year-end market price); visually verified from scanned table.
+- year: 1822
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 16.75
+  value_normalised: 16.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 15.74
+  high: 17.76
+  band_basis: author_range
+  notes: Original 1s 4.75d/lb (year-end market price); visually verified from scanned table.
+- year: 1823
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 16.75
+  value_normalised: 16.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 15.74
+  high: 17.76
+  band_basis: author_range
+  notes: Original 1s 4.75d/lb (year-end market price); visually verified from scanned table.
+- year: 1824
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 15.5
+  value_normalised: 15.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 14.57
+  high: 16.43
+  band_basis: author_range
+  notes: Original 1s 3.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1825
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 17.5
+  value_normalised: 17.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 16.45
+  high: 18.55
+  band_basis: author_range
+  notes: Original 1s 5.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1826
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 13.0
+  value_normalised: 13.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 12.22
+  high: 13.78
+  band_basis: author_range
+  notes: Original 1s 1d/lb (year-end market price); visually verified from scanned table.
+- year: 1827
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 12.5
+  value_normalised: 12.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 40s Best Seconds Mule)
+  low: 11.75
+  high: 13.25
+  band_basis: author_range
+  notes: Original 1s 0.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1828
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 14.25
+  value_normalised: 14.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 13.39
+  high: 15.11
+  band_basis: author_range
+  notes: Original 1s 2.25d/lb (year-end market price); visually verified from scanned table.
+- year: 1829
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 14.0
+  value_normalised: 14.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 13.16
+  high: 14.84
+  band_basis: author_range
+  notes: Original 1s 2d/lb (year-end market price); visually verified from scanned table.
+- year: 1830
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 14.0
+  value_normalised: 14.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 13.16
+  high: 14.84
+  band_basis: author_range
+  notes: Original 1s 2d/lb (year-end market price); visually verified from scanned table.
+- year: 1831
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 13.5
+  value_normalised: 13.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 12.69
+  high: 14.31
+  band_basis: author_range
+  notes: Original 1s 1.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1832
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 12.5
+  value_normalised: 12.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 11.75
+  high: 13.25
+  band_basis: author_range
+  notes: Original 1s 0.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1833
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 13.25
+  value_normalised: 13.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 12.46
+  high: 14.04
+  band_basis: author_range
+  notes: Original 1s 1.25d/lb (year-end market price); visually verified from scanned table.
+- year: 1834
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 14.0
+  value_normalised: 14.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 13.16
+  high: 14.84
+  band_basis: author_range
+  notes: Original 1s 2d/lb (year-end market price); visually verified from scanned table.
+- year: 1835
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 16.5
+  value_normalised: 16.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 15.51
+  high: 17.49
+  band_basis: author_range
+  notes: Original 1s 4.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1836
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 16.0
+  value_normalised: 16.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 15.04
+  high: 16.96
+  band_basis: author_range
+  notes: Original 1s 4d/lb (year-end market price); visually verified from scanned table.
+- year: 1837
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 18.0
+  value_normalised: 18.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 16.92
+  high: 19.08
+  band_basis: author_range
+  notes: Original 1s 6d/lb (year-end market price); visually verified from scanned table.
+- year: 1838
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 14.0
+  value_normalised: 14.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 13.16
+  high: 14.84
+  band_basis: author_range
+  notes: Original 1s 2d/lb (year-end market price); visually verified from scanned table.
+- year: 1839
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 13.5
+  value_normalised: 13.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 12.69
+  high: 14.31
+  band_basis: author_range
+  notes: Original 1s 1.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1840
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 12.5
+  value_normalised: 12.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 11.75
+  high: 13.25
+  band_basis: author_range
+  notes: Original 1s 0.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1841
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 11.5
+  value_normalised: 11.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 10.81
+  high: 12.19
+  band_basis: author_range
+  notes: Original 0s 11.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1842
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 10.25
+  value_normalised: 10.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 9.63
+  high: 10.87
+  band_basis: author_range
+  notes: Original 0s 10.25d/lb (year-end market price); visually verified from scanned table.
+- year: 1843
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 11.25
+  value_normalised: 11.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 10.57
+  high: 11.93
+  band_basis: author_range
+  notes: Original 0s 11.25d/lb (year-end market price); visually verified from scanned table.
+- year: 1844
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 9.4
+  high: 10.6
+  band_basis: author_range
+  notes: Original 0s 10d/lb (year-end market price); visually verified from scanned table.
+- year: 1845
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 10.375
+  value_normalised: 10.375
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 9.75
+  high: 11.0
+  band_basis: author_range
+  notes: Original 0s 10.375d/lb (year-end market price); visually verified from scanned table.
+- year: 1846
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 11.75
+  value_normalised: 11.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 11.04
+  high: 12.46
+  band_basis: author_range
+  notes: Original 0s 11.75d/lb (year-end market price); visually verified from scanned table.
+- year: 1847
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 9.0
+  value_normalised: 9.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 8.46
+  high: 9.54
+  band_basis: author_range
+  notes: Original 0s 9d/lb (year-end market price); visually verified from scanned table.
+- year: 1848
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 7.5
+  value_normalised: 7.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 7.05
+  high: 7.95
+  band_basis: author_range
+  notes: Original 0s 7.5d/lb (year-end market price); visually verified from scanned table.
+- year: 1849
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 8.125
+  value_normalised: 8.125
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 7.64
+  high: 8.61
+  band_basis: author_range
+  notes: Original 0s 8.125d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1850
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 10.875
+  value_normalised: 10.875
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 10.22
+  high: 11.53
+  band_basis: author_range
+  notes: Original 0s 10.875d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1851
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 9.25
+  value_normalised: 9.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 8.7
+  high: 9.8
+  band_basis: author_range
+  notes: Original 0s 9.25d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1852
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 9.125
+  value_normalised: 9.125
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 8.58
+  high: 9.67
+  band_basis: author_range
+  notes: Original 0s 9.125d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1853
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 9.375
+  value_normalised: 9.375
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 8.81
+  high: 9.94
+  band_basis: author_range
+  notes: Original 0s 9.375d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1854
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 8.375
+  value_normalised: 8.375
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 7.87
+  high: 8.88
+  band_basis: author_range
+  notes: Original 0s 8.375d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1855
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 8.375
+  value_normalised: 8.375
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 7.87
+  high: 8.88
+  band_basis: author_range
+  notes: Original 0s 8.375d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1856
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 9.5
+  value_normalised: 9.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 8.93
+  high: 10.07
+  band_basis: author_range
+  notes: Original 0s 9.5d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1857
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 11.125
+  value_normalised: 11.125
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 10.46
+  high: 11.79
+  band_basis: author_range
+  notes: Original 0s 11.125d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1858
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 10.75
+  value_normalised: 10.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 10.1
+  high: 11.4
+  band_basis: author_range
+  notes: Original 0s 10.75d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1859
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 11.75
+  value_normalised: 11.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 40s Best Seconds Mule)
+  low: 11.04
+  high: 12.46
+  band_basis: author_range
+  notes: Original 0s 11.75d/lb (12-month average (Du Fay & Co.)); visually verified from scanned table.
+- year: 1860
+  breakdown: cotton_yarn_40s_mule_d_per_lb
+  value: 11.5
+  value_normalised: 11.5
+  type: observed
+  confidence: high
+  source: Ellison, The Cotton Trade of Great Britain (1886), p. 61 (40s yarn selling price 11.5d; cotton 6.875d, labour
+    & capital 4.625d)
+  low: 10.8
+  high: 12.2
+  band_basis: author_range
+  notes: Pre-Civil War benchmark; visually cross-checked with Mann 1859 (11.75d).
+- year: 1818
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 33.0
+  value_normalised: 33.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 30s Water Twist of common quality)
+  low: 31.02
+  high: 34.98
+  band_basis: author_range
+  notes: Original 2s 9d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1819
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 25.0
+  value_normalised: 25.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 30s Water Twist of common quality)
+  low: 23.5
+  high: 26.5
+  band_basis: author_range
+  notes: Original 2s 1d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1820
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 22.5
+  value_normalised: 22.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 30s Water Twist of common quality)
+  low: 21.15
+  high: 23.85
+  band_basis: author_range
+  notes: Original 1s 10.5d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1821
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 18.5
+  value_normalised: 18.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 30s Water Twist of common quality)
+  low: 17.39
+  high: 19.61
+  band_basis: author_range
+  notes: Original 1s 6.5d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1822
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 17.5
+  value_normalised: 17.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 30s Water Twist of common quality)
+  low: 16.45
+  high: 18.55
+  band_basis: author_range
+  notes: Original 1s 5.5d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1823
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 18.75
+  value_normalised: 18.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 30s Water Twist of common quality)
+  low: 17.62
+  high: 19.88
+  band_basis: author_range
+  notes: Original 1s 6.75d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1824
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 19.25
+  value_normalised: 19.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 30s Water Twist of common quality)
+  low: 18.09
+  high: 20.41
+  band_basis: author_range
+  notes: Original 1s 7.25d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1825
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 19.25
+  value_normalised: 19.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 30s Water Twist of common quality)
+  low: 18.09
+  high: 20.41
+  band_basis: author_range
+  notes: Original 1s 7.25d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1826
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 13.0
+  value_normalised: 13.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 30s Water Twist of common quality)
+  low: 12.22
+  high: 13.78
+  band_basis: author_range
+  notes: Original 1s 1d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1827
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 12.5
+  value_normalised: 12.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95 (No. 30s Water Twist of common quality)
+  low: 11.75
+  high: 13.25
+  band_basis: author_range
+  notes: Original 1s 0.5d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1828
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 12.125
+  value_normalised: 12.125
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 11.4
+  high: 12.85
+  band_basis: author_range
+  notes: Original 1s 0.125d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1829
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 12.5
+  value_normalised: 12.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 11.75
+  high: 13.25
+  band_basis: author_range
+  notes: Original 1s 0.5d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1830
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 12.25
+  value_normalised: 12.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 11.51
+  high: 12.99
+  band_basis: author_range
+  notes: Original 1s 0.25d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1831
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 10.5
+  value_normalised: 10.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 9.87
+  high: 11.13
+  band_basis: author_range
+  notes: Original 0s 10.5d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1832
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 11.75
+  value_normalised: 11.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 11.04
+  high: 12.46
+  band_basis: author_range
+  notes: Original 0s 11.75d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1833
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 11.5
+  value_normalised: 11.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 10.81
+  high: 12.19
+  band_basis: author_range
+  notes: Original 0s 11.5d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1839
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 11.0
+  value_normalised: 11.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 10.34
+  high: 11.66
+  band_basis: author_range
+  notes: Original 0s 11d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1840
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 10.25
+  value_normalised: 10.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 9.63
+  high: 10.87
+  band_basis: author_range
+  notes: Original 0s 10.25d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1841
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 9.5
+  value_normalised: 9.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 8.93
+  high: 10.07
+  band_basis: author_range
+  notes: Original 0s 9.5d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1842
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 9.25
+  value_normalised: 9.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 8.7
+  high: 9.8
+  band_basis: author_range
+  notes: Original 0s 9.25d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1843
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 9.0
+  value_normalised: 9.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 8.46
+  high: 9.54
+  band_basis: author_range
+  notes: Original 0s 9d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1844
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 9.0
+  value_normalised: 9.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 8.46
+  high: 9.54
+  band_basis: author_range
+  notes: Original 0s 9d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1845
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 8.875
+  value_normalised: 8.875
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 8.34
+  high: 9.41
+  band_basis: author_range
+  notes: Original 0s 8.875d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1846
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 10.625
+  value_normalised: 10.625
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 9.99
+  high: 11.26
+  band_basis: author_range
+  notes: Original 0s 10.625d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1847
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 7.52
+  high: 8.48
+  band_basis: author_range
+  notes: Original 0s 8d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1848
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 7.25
+  value_normalised: 7.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 6.81
+  high: 7.69
+  band_basis: author_range
+  notes: Original 0s 7.25d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1849
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 7.52
+  high: 8.48
+  band_basis: author_range
+  notes: Original 0s 8d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1850
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 11.0
+  value_normalised: 11.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 10.34
+  high: 11.66
+  band_basis: author_range
+  notes: Original 0s 11d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1851
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 9.75
+  value_normalised: 9.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 9.16
+  high: 10.34
+  band_basis: author_range
+  notes: Original 0s 9.75d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1852
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 9.75
+  value_normalised: 9.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 9.16
+  high: 10.34
+  band_basis: author_range
+  notes: Original 0s 9.75d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1853
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 9.75
+  value_normalised: 9.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 9.16
+  high: 10.34
+  band_basis: author_range
+  notes: Original 0s 9.75d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1854
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 8.75
+  value_normalised: 8.75
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 8.22
+  high: 9.28
+  band_basis: author_range
+  notes: Original 0s 8.75d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1855
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 9.0
+  value_normalised: 9.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 8.46
+  high: 9.54
+  band_basis: author_range
+  notes: Original 0s 9d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1856
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 9.375
+  value_normalised: 9.375
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 8.81
+  high: 9.94
+  band_basis: author_range
+  notes: Original 0s 9.375d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1857
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 11.0
+  value_normalised: 11.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 10.34
+  high: 11.66
+  band_basis: author_range
+  notes: Original 0s 11d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1858
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 10.875
+  value_normalised: 10.875
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 10.22
+  high: 11.53
+  band_basis: author_range
+  notes: Original 0s 10.875d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1859
+  breakdown: cotton_yarn_30s_water_twist_d_per_lb
+  value: 11.375
+  value_normalised: 11.375
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96 (No. 30s Water Twist of common quality)
+  low: 10.69
+  high: 12.06
+  band_basis: author_range
+  notes: Original 0s 11.375d/lb; 1834-1838 unquoted in Mann Table 2; visually verified from scan.
+- year: 1786
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 456.0
+  value_normalised: 456.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 428.64
+  high: 483.36
+  band_basis: author_range
+  notes: Original 38s 0d/lb; visually verified from scan.
+- year: 1787
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 456.0
+  value_normalised: 456.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 428.64
+  high: 483.36
+  band_basis: author_range
+  notes: Original 38s 0d/lb; visually verified from scan.
+- year: 1788
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 420.0
+  value_normalised: 420.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 394.8
+  high: 445.2
+  band_basis: author_range
+  notes: Original 35s 0d/lb; visually verified from scan.
+- year: 1789
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 408.0
+  value_normalised: 408.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 383.52
+  high: 432.48
+  band_basis: author_range
+  notes: Original 34s 0d/lb; visually verified from scan.
+- year: 1790
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 360.0
+  value_normalised: 360.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 338.4
+  high: 381.6
+  band_basis: author_range
+  notes: Original 30s 0d/lb; visually verified from scan.
+- year: 1791
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 357.0
+  value_normalised: 357.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 335.58
+  high: 378.42
+  band_basis: author_range
+  notes: Original 29s 9d/lb; visually verified from scan.
+- year: 1792
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 193.0
+  value_normalised: 193.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 181.42
+  high: 204.58
+  band_basis: author_range
+  notes: Original 16s 1d/lb; visually verified from scan.
+- year: 1793
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 181.0
+  value_normalised: 181.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 170.14
+  high: 191.86
+  band_basis: author_range
+  notes: Original 15s 1d/lb; visually verified from scan.
+- year: 1794
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 181.0
+  value_normalised: 181.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 170.14
+  high: 191.86
+  band_basis: author_range
+  notes: Original 15s 1d/lb; visually verified from scan.
+- year: 1795
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 228.0
+  value_normalised: 228.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 214.32
+  high: 241.68
+  band_basis: author_range
+  notes: Original 19s 0d/lb; spun from Bourbon cotton; visually verified from scan.
+- year: 1796
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 228.0
+  value_normalised: 228.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 214.32
+  high: 241.68
+  band_basis: author_range
+  notes: Original 19s 0d/lb; visually verified from scan.
+- year: 1797
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 228.0
+  value_normalised: 228.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 214.32
+  high: 241.68
+  band_basis: author_range
+  notes: Original 19s 0d/lb; visually verified from scan.
+- year: 1798
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 118.0
+  value_normalised: 118.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 110.92
+  high: 125.08
+  band_basis: author_range
+  notes: Original 9s 10d/lb; spun from Sea Island cotton; visually verified from scan.
+- year: 1799
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 131.0
+  value_normalised: 131.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 123.14
+  high: 138.86
+  band_basis: author_range
+  notes: Original 10s 11d/lb; visually verified from scan.
+- year: 1800
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 113.0
+  value_normalised: 113.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 106.22
+  high: 119.78
+  band_basis: author_range
+  notes: Original 9s 5d/lb; visually verified from scan.
+- year: 1801
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 105.0
+  value_normalised: 105.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 98.7
+  high: 111.3
+  band_basis: author_range
+  notes: Original 8s 9d/lb; visually verified from scan.
+- year: 1802
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 100.0
+  value_normalised: 100.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 94.0
+  high: 106.0
+  band_basis: author_range
+  notes: Original 8s 4d/lb; visually verified from scan.
+- year: 1803
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 100.0
+  value_normalised: 100.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 94.0
+  high: 106.0
+  band_basis: author_range
+  notes: Original 8s 4d/lb; visually verified from scan.
+- year: 1804
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 94.0
+  value_normalised: 94.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 88.36
+  high: 99.64
+  band_basis: author_range
+  notes: Original 7s 10d/lb; visually verified from scan.
+- year: 1805
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 94.0
+  value_normalised: 94.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 88.36
+  high: 99.64
+  band_basis: author_range
+  notes: Original 7s 10d/lb; visually verified from scan.
+- year: 1806
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 86.0
+  value_normalised: 86.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 80.84
+  high: 91.16
+  band_basis: author_range
+  notes: Original 7s 2d/lb; visually verified from scan.
+- year: 1807
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 81.0
+  value_normalised: 81.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 95; Baines (1835), p. 357 (1786-1807)
+  low: 76.14
+  high: 85.86
+  band_basis: author_range
+  notes: Original 6s 9d/lb; visually verified from scan.
+- year: 1812
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 62.0
+  value_normalised: 62.0
+  type: observed
+  confidence: high
+  source: 'Baines (1835), p. 353 & Ellison (1886), p. 61 (Kennedy table: 100s yarn 5s 2d/lb)'
+  low: 58.28
+  high: 65.72
+  band_basis: author_range
+  notes: Original 5s 2d/lb; visually verified from scan.
+- year: 1829
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 38.0
+  value_normalised: 38.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 35.72
+  high: 40.28
+  band_basis: author_range
+  notes: Original 3s 2d/lb; visually verified from scan.
+- year: 1830
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 35.0
+  value_normalised: 35.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 32.9
+  high: 37.1
+  band_basis: author_range
+  notes: Original 2s 11d/lb; visually verified from scan.
+- year: 1832
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 35.0
+  value_normalised: 35.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 32.9
+  high: 37.1
+  band_basis: author_range
+  notes: Original 2s 11d/lb; visually verified from scan.
+- year: 1833
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 39.0
+  value_normalised: 39.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 36.66
+  high: 41.34
+  band_basis: author_range
+  notes: Original 3s 3d/lb; visually verified from scan.
+- year: 1834
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 42.0
+  value_normalised: 42.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 39.48
+  high: 44.52
+  band_basis: author_range
+  notes: Original 3s 6d/lb; visually verified from scan.
+- year: 1835
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 51.0
+  value_normalised: 51.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 47.94
+  high: 54.06
+  band_basis: author_range
+  notes: Original 4s 3d/lb; visually verified from scan.
+- year: 1836
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 66.0
+  value_normalised: 66.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 62.04
+  high: 69.96
+  band_basis: author_range
+  notes: Original 5s 6d/lb; visually verified from scan.
+- year: 1837
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 42.0
+  value_normalised: 42.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 39.48
+  high: 44.52
+  band_basis: author_range
+  notes: Original 3s 6d/lb; visually verified from scan.
+- year: 1838
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 45.0
+  value_normalised: 45.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 42.3
+  high: 47.7
+  band_basis: author_range
+  notes: Original 3s 9d/lb; visually verified from scan.
+- year: 1839
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 49.0
+  value_normalised: 49.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 46.06
+  high: 51.94
+  band_basis: author_range
+  notes: Original 4s 1d/lb; visually verified from scan.
+- year: 1840
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 43.0
+  value_normalised: 43.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 40.42
+  high: 45.58
+  band_basis: author_range
+  notes: Original 3s 7d/lb; visually verified from scan.
+- year: 1841
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 36.0
+  value_normalised: 36.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 33.84
+  high: 38.16
+  band_basis: author_range
+  notes: Original 3s 0d/lb; visually verified from scan.
+- year: 1842
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 33.0
+  value_normalised: 33.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 31.02
+  high: 34.98
+  band_basis: author_range
+  notes: Original 2s 9d/lb; visually verified from scan.
+- year: 1843
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 35.0
+  value_normalised: 35.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 32.9
+  high: 37.1
+  band_basis: author_range
+  notes: Original 2s 11d/lb; visually verified from scan.
+- year: 1844
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 38.0
+  value_normalised: 38.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 35.72
+  high: 40.28
+  band_basis: author_range
+  notes: Original 3s 2d/lb; visually verified from scan.
+- year: 1845
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 38.0
+  value_normalised: 38.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 35.72
+  high: 40.28
+  band_basis: author_range
+  notes: Original 3s 2d/lb; visually verified from scan.
+- year: 1846
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 38.0
+  value_normalised: 38.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 35.72
+  high: 40.28
+  band_basis: author_range
+  notes: Original 3s 2d/lb; visually verified from scan.
+- year: 1847
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 20.0
+  value_normalised: 20.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 18.8
+  high: 21.2
+  band_basis: author_range
+  notes: Original 1s 8d/lb; visually verified from scan.
+- year: 1848
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 18.25
+  value_normalised: 18.25
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 17.15
+  high: 19.35
+  band_basis: author_range
+  notes: Original 1s 6.25d/lb; visually verified from scan.
+- year: 1849
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 24.0
+  value_normalised: 24.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 22.56
+  high: 25.44
+  band_basis: author_range
+  notes: Original 2s 0d/lb; visually verified from scan.
+- year: 1850
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 30.5
+  value_normalised: 30.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 28.67
+  high: 32.33
+  band_basis: author_range
+  notes: Original 2s 6.5d/lb; visually verified from scan.
+- year: 1851
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 21.0
+  value_normalised: 21.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 19.74
+  high: 22.26
+  band_basis: author_range
+  notes: Original 1s 9d/lb; visually verified from scan.
+- year: 1852
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 25.5
+  value_normalised: 25.5
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 23.97
+  high: 27.03
+  band_basis: author_range
+  notes: Original 2s 1.5d/lb; visually verified from scan.
+- year: 1853
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 29.0
+  value_normalised: 29.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 27.26
+  high: 30.74
+  band_basis: author_range
+  notes: Original 2s 5d/lb; visually verified from scan.
+- year: 1854
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 27.0
+  value_normalised: 27.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 25.38
+  high: 28.62
+  band_basis: author_range
+  notes: Original 2s 3d/lb; visually verified from scan.
+- year: 1855
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 29.0
+  value_normalised: 29.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 27.26
+  high: 30.74
+  band_basis: author_range
+  notes: Original 2s 5d/lb; visually verified from scan.
+- year: 1856
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 32.0
+  value_normalised: 32.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 30.08
+  high: 33.92
+  band_basis: author_range
+  notes: Original 2s 8d/lb; visually verified from scan.
+- year: 1857
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 25.0
+  value_normalised: 25.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 23.5
+  high: 26.5
+  band_basis: author_range
+  notes: Original 2s 1d/lb; visually verified from scan.
+- year: 1858
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 28.0
+  value_normalised: 28.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 26.32
+  high: 29.68
+  band_basis: author_range
+  notes: Original 2s 4d/lb; visually verified from scan.
+- year: 1859
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 28.0
+  value_normalised: 28.0
+  type: observed
+  confidence: high
+  source: Mann, The Cotton Trade of Great Britain (1860), Table No. 2, p. 96; Baines (1835), p. 357 (1786-1807)
+  low: 26.32
+  high: 29.68
+  band_basis: author_range
+  notes: Original 2s 4d/lb; visually verified from scan.
+- year: 1860
+  breakdown: cotton_yarn_100s_mule_d_per_lb
+  value: 28.0
+  value_normalised: 28.0
+  type: observed
+  confidence: high
+  source: Ellison, The Cotton Trade of Great Britain (1886), p. 61 (100s yarn 2s 4d/lb)
+  low: 26.32
+  high: 29.68
+  band_basis: author_range
+  notes: Original 2s 4d/lb; visually verified from scan.
+- year: 1781
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 75.0
+  value_normalised: 75.0
+  type: estimate
+  confidence: medium
+  source: Harley, 'Cotton Textile Prices and the Industrial Revolution', EcHR 51(1) (1998), pp. 49-83 (medium pure-cotton
+    calico equivalent c.75s/piece in 1781 vs ~9s in 1830)
+  low: 65.0
+  high: 85.0
+  band_basis: range_of_estimates
+  notes: Pre-1812 benchmark linking Neild's 1812-60 series back to early Industrial Revolution handloom calico.
+- year: 1781
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 31.03
+  value_normalised: 31.03
+  type: estimate
+  confidence: medium
+  source: Derived from Harley (1998) EcHR 51(1) (~75s per 29-yard piece)
+  low: 26.9
+  high: 35.17
+  band_basis: range_of_estimates
+  notes: Converted at 29 yards/piece (Neild 1861 p. 491 standard).
+- year: 1812
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 25.0
+  value_normalised: 25.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 23.0
+  high: 27.0
+  band_basis: author_range
+  notes: Original avg 25s 0d per 29-yd x 27-28in piece; 80-reed handloom (~9d above 72-reed); visually verified from
+    JSTOR 1861 scan.
+- year: 1812
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 10.34
+  value_normalised: 10.34
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 9.52
+  high: 11.17
+  band_basis: author_range
+  notes: Exact per-yard price (25s 0d / 29 yds = 10.34d/yd); 80-reed handloom (~9d above 72-reed).
+- year: 1813
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 25.0
+  value_normalised: 25.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 23.0
+  high: 27.0
+  band_basis: author_range
+  notes: Original avg 25s 0d per 29-yd x 27-28in piece; 80-reed handloom; visually verified from JSTOR 1861 scan.
+- year: 1813
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 10.34
+  value_normalised: 10.34
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 9.52
+  high: 11.17
+  band_basis: author_range
+  notes: Exact per-yard price (25s 0d / 29 yds = 10.34d/yd); 80-reed handloom.
+- year: 1814
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 39.0
+  value_normalised: 39.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 35.88
+  high: 49.0
+  band_basis: author_range
+  notes: Original avg 39s 0d per 29-yd x 27-28in piece; 80-reed handloom; post-Leipzig speculative peak 49s; visually
+    verified from JSTOR 1861 scan.
+- year: 1814
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 16.14
+  value_normalised: 16.14
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 14.85
+  high: 20.28
+  band_basis: author_range
+  notes: Exact per-yard price (39s 0d / 29 yds = 16.14d/yd); 80-reed handloom; post-Leipzig speculative peak 49s.
+- year: 1815
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 28.0
+  value_normalised: 28.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 25.76
+  high: 30.24
+  band_basis: author_range
+  notes: Original avg 28s 0d per 29-yd x 27-28in piece; 80-reed handloom; visually verified from JSTOR 1861 scan.
+- year: 1815
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 11.59
+  value_normalised: 11.59
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 10.66
+  high: 12.51
+  band_basis: author_range
+  notes: Exact per-yard price (28s 0d / 29 yds = 11.59d/yd); 80-reed handloom.
+- year: 1816
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 29.0
+  value_normalised: 29.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 26.68
+  high: 31.32
+  band_basis: author_range
+  notes: Original avg 29s 0d per 29-yd x 27-28in piece; 80-reed handloom; visually verified from JSTOR 1861 scan.
+- year: 1816
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 12.0
+  value_normalised: 12.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 11.04
+  high: 12.96
+  band_basis: author_range
+  notes: Exact per-yard price (29s 0d / 29 yds = 12.0d/yd); 80-reed handloom.
+- year: 1817
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 23.5
+  value_normalised: 23.5
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 21.62
+  high: 25.38
+  band_basis: author_range
+  notes: Original avg 23s 6d per 29-yd x 27-28in piece; 80-reed handloom; visually verified from JSTOR 1861 scan.
+- year: 1817
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 9.72
+  value_normalised: 9.72
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 8.95
+  high: 10.5
+  band_basis: author_range
+  notes: Exact per-yard price (23s 6d / 29 yds = 9.72d/yd); 80-reed handloom.
+- year: 1818
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 21.75
+  value_normalised: 21.75
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 21.0
+  high: 22.5
+  band_basis: author_range
+  notes: Original avg 21s 9d per 29-yd x 27-28in piece; 72-reed begins; visually verified from JSTOR 1861 scan.
+- year: 1818
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 9.0
+  value_normalised: 9.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 8.69
+  high: 9.31
+  band_basis: author_range
+  notes: Exact per-yard price (21s 9d / 29 yds = 9.0d/yd); 72-reed begins.
+- year: 1819
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 19.75
+  value_normalised: 19.75
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 18.0
+  high: 21.5
+  band_basis: author_range
+  notes: Original avg 19s 9d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1819
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 8.17
+  value_normalised: 8.17
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 7.45
+  high: 8.9
+  band_basis: author_range
+  notes: Exact per-yard price (19s 9d / 29 yds = 8.17d/yd).
+- year: 1820
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 15.75
+  value_normalised: 15.75
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 15.5
+  high: 16.0
+  band_basis: author_range
+  notes: Original avg 15s 9d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1820
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 6.52
+  value_normalised: 6.52
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 6.41
+  high: 6.62
+  band_basis: author_range
+  notes: Exact per-yard price (15s 9d / 29 yds = 6.52d/yd).
+- year: 1821
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 15.25
+  value_normalised: 15.25
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 15.0
+  high: 15.5
+  band_basis: author_range
+  notes: Original avg 15s 3d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1821
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 6.31
+  value_normalised: 6.31
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 6.21
+  high: 6.41
+  band_basis: author_range
+  notes: Exact per-yard price (15s 3d / 29 yds = 6.31d/yd).
+- year: 1822
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 14.5
+  value_normalised: 14.5
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 14.0
+  high: 15.0
+  band_basis: author_range
+  notes: Original avg 14s 6d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1822
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.79
+  high: 6.21
+  band_basis: author_range
+  notes: Exact per-yard price (14s 6d / 29 yds = 6.0d/yd).
+- year: 1823
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 14.0
+  value_normalised: 14.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 13.75
+  high: 14.5
+  band_basis: author_range
+  notes: Original avg 14s 0d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1823
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 5.79
+  value_normalised: 5.79
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.69
+  high: 6.0
+  band_basis: author_range
+  notes: Exact per-yard price (14s 0d / 29 yds = 5.79d/yd).
+- year: 1824
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 14.5
+  value_normalised: 14.5
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 13.5
+  high: 15.5
+  band_basis: author_range
+  notes: Original avg 14s 6d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1824
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.59
+  high: 6.41
+  band_basis: author_range
+  notes: Exact per-yard price (14s 6d / 29 yds = 6.0d/yd).
+- year: 1825
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 16.25
+  value_normalised: 16.25
+  type: estimate
+  confidence: medium
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 13.5
+  high: 19.0
+  band_basis: author_range
+  notes: 'Original avg 16s 3d per 29-yd x 27-28in piece; 1825 cotton speculation: Neild leaves average blank; midpoint
+    of observed range 13s 6d - 19s 0d; visually verified from JSTOR 1861 scan.'
+- year: 1825
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 6.72
+  value_normalised: 6.72
+  type: estimate
+  confidence: medium
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.59
+  high: 7.86
+  band_basis: author_range
+  notes: 'Exact per-yard price (16s 3d / 29 yds = 6.72d/yd); 1825 cotton speculation: Neild leaves average blank; midpoint
+    of observed range 13s 6d - 19s 0d.'
+- year: 1826
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 10.5
+  value_normalised: 10.5
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 9.75
+  high: 11.0
+  band_basis: author_range
+  notes: Original avg 10s 6d per 29-yd x 27-28in piece; post-1825 crash; visually verified from JSTOR 1861 scan.
+- year: 1826
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 4.34
+  value_normalised: 4.34
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 4.03
+  high: 4.55
+  band_basis: author_range
+  notes: Exact per-yard price (10s 6d / 29 yds = 4.34d/yd); post-1825 crash.
+- year: 1827
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 9.75
+  high: 10.25
+  band_basis: author_range
+  notes: Original avg 10s 0d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1827
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 4.14
+  value_normalised: 4.14
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 4.03
+  high: 4.24
+  band_basis: author_range
+  notes: Exact per-yard price (10s 0d / 29 yds = 4.14d/yd).
+- year: 1828
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 9.75
+  value_normalised: 9.75
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 9.5
+  high: 10.0
+  band_basis: author_range
+  notes: Original avg 9s 9d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1828
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 4.03
+  value_normalised: 4.03
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.93
+  high: 4.14
+  band_basis: author_range
+  notes: Exact per-yard price (9s 9d / 29 yds = 4.03d/yd).
+- year: 1829
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 8.75
+  value_normalised: 8.75
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 8.25
+  high: 9.125
+  band_basis: author_range
+  notes: Original avg 8s 9d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1829
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.62
+  value_normalised: 3.62
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.41
+  high: 3.78
+  band_basis: author_range
+  notes: Exact per-yard price (8s 9d / 29 yds = 3.62d/yd).
+- year: 1830
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 8.708
+  value_normalised: 8.708
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 8.125
+  high: 9.25
+  band_basis: author_range
+  notes: Original avg 8s 8.5d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1830
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.6
+  value_normalised: 3.6
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.36
+  high: 3.83
+  band_basis: author_range
+  notes: Exact per-yard price (8s 8.5d / 29 yds = 3.6d/yd).
+- year: 1831
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 8.917
+  value_normalised: 8.917
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 8.375
+  high: 9.5
+  band_basis: author_range
+  notes: Original avg 8s 11d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1831
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.69
+  value_normalised: 3.69
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.47
+  high: 3.93
+  band_basis: author_range
+  notes: Exact per-yard price (8s 11d / 29 yds = 3.69d/yd).
+- year: 1832
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 8.583
+  value_normalised: 8.583
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 8.0
+  high: 9.125
+  band_basis: author_range
+  notes: Original avg 8s 7d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1832
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.55
+  value_normalised: 3.55
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.31
+  high: 3.78
+  band_basis: author_range
+  notes: Exact per-yard price (8s 7d / 29 yds = 3.55d/yd).
+- year: 1833
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 8.917
+  value_normalised: 8.917
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 8.25
+  high: 9.625
+  band_basis: author_range
+  notes: Original avg 8s 11d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1833
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.69
+  value_normalised: 3.69
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.41
+  high: 3.98
+  band_basis: author_range
+  notes: Exact per-yard price (8s 11d / 29 yds = 3.69d/yd).
+- year: 1834
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 9.333
+  value_normalised: 9.333
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 8.5
+  high: 10.125
+  band_basis: author_range
+  notes: Original avg 9s 4d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1834
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.86
+  value_normalised: 3.86
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.52
+  high: 4.19
+  band_basis: author_range
+  notes: Exact per-yard price (9s 4d / 29 yds = 3.86d/yd).
+- year: 1835
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 10.167
+  value_normalised: 10.167
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 9.25
+  high: 11.0
+  band_basis: author_range
+  notes: Original avg 10s 2d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1835
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 4.21
+  value_normalised: 4.21
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.83
+  high: 4.55
+  band_basis: author_range
+  notes: Exact per-yard price (10s 2d / 29 yds = 4.21d/yd).
+- year: 1836
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 9.5
+  high: 10.5
+  band_basis: author_range
+  notes: Original avg 10s 0d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1836
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 4.14
+  value_normalised: 4.14
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.93
+  high: 4.34
+  band_basis: author_range
+  notes: Exact per-yard price (10s 0d / 29 yds = 4.14d/yd).
+- year: 1837
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 7.75
+  value_normalised: 7.75
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 7.25
+  high: 10.167
+  band_basis: author_range
+  notes: Original avg 7s 9d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1837
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.21
+  value_normalised: 3.21
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 495 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.0
+  high: 4.21
+  band_basis: author_range
+  notes: Exact per-yard price (7s 9d / 29 yds = 3.21d/yd).
+- year: 1838
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 8.417
+  value_normalised: 8.417
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 7.875
+  high: 8.958
+  band_basis: author_range
+  notes: Original avg 8s 5d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1838
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.48
+  value_normalised: 3.48
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.26
+  high: 3.71
+  band_basis: author_range
+  notes: Exact per-yard price (8s 5d / 29 yds = 3.48d/yd).
+- year: 1839
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 8.625
+  value_normalised: 8.625
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 7.5
+  high: 9.75
+  band_basis: author_range
+  notes: Original avg 8s 7.5d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1839
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.57
+  value_normalised: 3.57
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 3.1
+  high: 4.03
+  band_basis: author_range
+  notes: Exact per-yard price (8s 7.5d / 29 yds = 3.57d/yd).
+- year: 1840
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 7.25
+  value_normalised: 7.25
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 6.833
+  high: 8.583
+  band_basis: author_range
+  notes: Original avg 7s 3d per 29-yd x 27-28in piece; Neild Table B prints lowest as 7s 10d (> avg 7s 3d, ratio 64);
+    likely printer typo for 6s 10d; visually verified from JSTOR 1861 scan.
+- year: 1840
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.0
+  value_normalised: 3.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.83
+  high: 3.55
+  band_basis: author_range
+  notes: Exact per-yard price (7s 3d / 29 yds = 3.0d/yd); Neild Table B prints lowest as 7s 10d (> avg 7s 3d, ratio 64);
+    likely printer typo for 6s 10d.
+- year: 1841
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 7.25
+  value_normalised: 7.25
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 6.583
+  high: 8.167
+  band_basis: author_range
+  notes: Original avg 7s 3d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1841
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 3.0
+  value_normalised: 3.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.72
+  high: 3.38
+  band_basis: author_range
+  notes: Exact per-yard price (7s 3d / 29 yds = 3.0d/yd).
+- year: 1842
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.625
+  high: 6.5
+  band_basis: author_range
+  notes: Original avg 6s 0d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1842
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.48
+  value_normalised: 2.48
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.33
+  high: 2.69
+  band_basis: author_range
+  notes: Exact per-yard price (6s 0d / 29 yds = 2.48d/yd).
+- year: 1843
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 6.208
+  value_normalised: 6.208
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.5
+  high: 6.792
+  band_basis: author_range
+  notes: Original avg 6s 2.5d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1843
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.57
+  value_normalised: 2.57
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.28
+  high: 2.81
+  band_basis: author_range
+  notes: Exact per-yard price (6s 2.5d / 29 yds = 2.57d/yd).
+- year: 1844
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 6.25
+  value_normalised: 6.25
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.667
+  high: 7.458
+  band_basis: author_range
+  notes: Original avg 6s 3d per 29-yd x 27-28in piece; Neild Table B prints lowest as 6s 8d (> avg 6s 3d, ratio 56);
+    likely printer typo for 5s 8d; visually verified from JSTOR 1861 scan.
+- year: 1844
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.59
+  value_normalised: 2.59
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.34
+  high: 3.09
+  band_basis: author_range
+  notes: Exact per-yard price (6s 3d / 29 yds = 2.59d/yd); Neild Table B prints lowest as 6s 8d (> avg 6s 3d, ratio 56);
+    likely printer typo for 5s 8d.
+- year: 1845
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.958
+  value_normalised: 5.958
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.5
+  high: 6.25
+  band_basis: author_range
+  notes: Original avg 5s 11.5d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1845
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.47
+  value_normalised: 2.47
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.28
+  high: 2.59
+  band_basis: author_range
+  notes: Exact per-yard price (5s 11.5d / 29 yds = 2.47d/yd).
+- year: 1846
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.375
+  high: 5.75
+  band_basis: author_range
+  notes: Original avg 5s 6d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1846
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.28
+  value_normalised: 2.28
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.22
+  high: 2.38
+  band_basis: author_range
+  notes: Exact per-yard price (5s 6d / 29 yds = 2.28d/yd).
+- year: 1847
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.708
+  value_normalised: 5.708
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.25
+  high: 6.5
+  band_basis: author_range
+  notes: Original avg 5s 8.5d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1847
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.36
+  value_normalised: 2.36
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.17
+  high: 2.69
+  band_basis: author_range
+  notes: Exact per-yard price (5s 8.5d / 29 yds = 2.36d/yd).
+- year: 1848
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 4.792
+  value_normalised: 4.792
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 4.5
+  high: 5.167
+  band_basis: author_range
+  notes: Original avg 4s 9.5d per 29-yd x 27-28in piece; historic trough 4s 6d low / 4s 9.5d annual avg; visually verified
+    from JSTOR 1861 scan.
+- year: 1848
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 1.98
+  value_normalised: 1.98
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 1.86
+  high: 2.14
+  band_basis: author_range
+  notes: Exact per-yard price (4s 9.5d / 29 yds = 1.98d/yd); historic trough 4s 6d low / 4s 9.5d annual avg.
+- year: 1849
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.375
+  value_normalised: 5.375
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.0
+  high: 6.0
+  band_basis: author_range
+  notes: Original avg 5s 4.5d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1849
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.22
+  value_normalised: 2.22
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.07
+  high: 2.48
+  band_basis: author_range
+  notes: Exact per-yard price (5s 4.5d / 29 yds = 2.22d/yd).
+- year: 1850
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 6.042
+  value_normalised: 6.042
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.75
+  high: 6.375
+  band_basis: author_range
+  notes: Original avg 6s 0.5d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1850
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.5
+  value_normalised: 2.5
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.38
+  high: 2.64
+  band_basis: author_range
+  notes: Exact per-yard price (6s 0.5d / 29 yds = 2.5d/yd).
+- year: 1851
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.25
+  high: 6.0
+  band_basis: author_range
+  notes: Original avg 5s 6d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1851
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.28
+  value_normalised: 2.28
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.17
+  high: 2.48
+  band_basis: author_range
+  notes: Exact per-yard price (5s 6d / 29 yds = 2.28d/yd).
+- year: 1852
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.667
+  value_normalised: 5.667
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.5
+  high: 6.0
+  band_basis: author_range
+  notes: Original avg 5s 8d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1852
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.34
+  value_normalised: 2.34
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.28
+  high: 2.48
+  band_basis: author_range
+  notes: Exact per-yard price (5s 8d / 29 yds = 2.34d/yd).
+- year: 1853
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.917
+  value_normalised: 5.917
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.75
+  high: 6.25
+  band_basis: author_range
+  notes: Original avg 5s 11d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1853
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.45
+  value_normalised: 2.45
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.38
+  high: 2.59
+  band_basis: author_range
+  notes: Exact per-yard price (5s 11d / 29 yds = 2.45d/yd).
+- year: 1854
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.333
+  value_normalised: 5.333
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.125
+  high: 5.875
+  band_basis: author_range
+  notes: Original avg 5s 4d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1854
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.21
+  value_normalised: 2.21
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.12
+  high: 2.43
+  band_basis: author_range
+  notes: Exact per-yard price (5s 4d / 29 yds = 2.21d/yd).
+- year: 1855
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.25
+  value_normalised: 5.25
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.0
+  high: 5.5
+  band_basis: author_range
+  notes: Original avg 5s 3d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1855
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.17
+  value_normalised: 2.17
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.07
+  high: 2.28
+  band_basis: author_range
+  notes: Exact per-yard price (5s 3d / 29 yds = 2.17d/yd).
+- year: 1856
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.583
+  value_normalised: 5.583
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.375
+  high: 5.833
+  band_basis: author_range
+  notes: Original avg 5s 7d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1856
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.31
+  value_normalised: 2.31
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.22
+  high: 2.41
+  band_basis: author_range
+  notes: Exact per-yard price (5s 7d / 29 yds = 2.31d/yd).
+- year: 1857
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 6.167
+  value_normalised: 6.167
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.75
+  high: 6.5
+  band_basis: author_range
+  notes: Original avg 6s 2d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1857
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.55
+  value_normalised: 2.55
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.38
+  high: 2.69
+  band_basis: author_range
+  notes: Exact per-yard price (6s 2d / 29 yds = 2.55d/yd).
+- year: 1858
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 5.75
+  value_normalised: 5.75
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 5.375
+  high: 6.0
+  band_basis: author_range
+  notes: Original avg 5s 9d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1858
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.38
+  value_normalised: 2.38
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.22
+  high: 2.48
+  band_basis: author_range
+  notes: Exact per-yard price (5s 9d / 29 yds = 2.38d/yd).
+- year: 1859
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 6.417
+  value_normalised: 6.417
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 6.125
+  high: 6.875
+  band_basis: author_range
+  notes: Original avg 6s 5d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1859
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.66
+  value_normalised: 2.66
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.53
+  high: 2.84
+  band_basis: author_range
+  notes: Exact per-yard price (6s 5d / 29 yds = 2.66d/yd).
+- year: 1860
+  breakdown: cotton_grey_printing_cloth_72reed_s_per_piece
+  value: 7.0
+  value_normalised: 7.0
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 6.875
+  high: 7.125
+  band_basis: author_range
+  notes: Original avg 7s 0d per 29-yd x 27-28in piece; visually verified from JSTOR 1861 scan.
+- year: 1860
+  breakdown: cotton_grey_printing_cloth_72reed_d_per_yard
+  value: 2.9
+  value_normalised: 2.9
+  type: observed
+  confidence: high
+  source: Alderman William Neild, 'An Account of the Prices of Printing Cloth and Upland Cotton, from 1812 to 1860',
+    JSSL 24(4) (Dec. 1861), Table B, p. 496 (Thomas Hoyle & Sons Mayfield Works ledgers)
+  low: 2.84
+  high: 2.95
+  band_basis: author_range
+  notes: Exact per-yard price (7s 0d / 29 yds = 2.9d/yd).
+notes: 'T12b item 1 (Playtest priority). Directly visually transcribed from original primary tables: (1) James A. Mann,
+  The Cotton Trade of Great Britain (1860), Table No. 2, pp. 95-96 (40s Best Seconds Mule 1815-59, 30s Water Twist 1818-59,
+  100s Mule 1786-1807 & 1829-59); (2) Alderman William Neild, ''An Account of the Prices of Printing Cloth and Upland
+  Cotton, from 1812 to 1860'', JSSL 24(4) (Dec. 1861), Table B, pp. 495-496 (7/8 72-reed grey printing cloth, 29 yds
+  x 27-28 in., Thomas Hoyle & Sons actual purchase ledgers, with annual high/low bands); (3) Ellison (1886) p. 61 & Baines
+  (1835) pp. 353, 357 for pre-1815 40s/100s benchmarks and 1860; (4) Harley (1998) EcHR 51(1) for 1781 calico benchmark
+  (~75s/piece). Key calibration takeaway: 40s yarn fell -94% (192d in 1779 -> 36.5d in 1815 -> 14.0d in 1830 -> 10.9d
+  in 1850 -> 11.5d in 1860) and grey printing cloth fell -92% (75s in 1781 -> 28.0s in 1815 -> 8.71s in 1830 -> 4.79s
+  in 1848 -> 7.0s in 1860), compressing spinning/weaving value-added margins sharply as power-driven capacity scaled.'

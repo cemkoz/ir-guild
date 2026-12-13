@@ -1,0 +1,682 @@
+id: uk_named_canal_and_railway_lines_1766_1845
+title: 'Named British canal and early trunk railway lines: Act year, opening year, length (miles), authorised and actual
+  capital (GBP)'
+unit_source: mixed (year, miles, GBP; see breakdown suffix)
+unit_normalised: mixed (year, miles, GBP; see breakdown suffix)
+geography: Great Britain
+breakdown:
+- birmingham_and_derby_junction_railway__act_year
+- birmingham_and_derby_junction_railway__actual_capital_gbp
+- birmingham_and_derby_junction_railway__authorised_capital_gbp
+- birmingham_and_derby_junction_railway__length_miles
+- birmingham_and_derby_junction_railway__opening_year
+- grand_junction_canal__act_year
+- grand_junction_canal__actual_capital_gbp
+- grand_junction_canal__authorised_capital_gbp
+- grand_junction_canal__length_miles
+- grand_junction_canal__opening_year
+- grand_junction_railway__act_year
+- grand_junction_railway__actual_capital_gbp
+- grand_junction_railway__authorised_capital_gbp
+- grand_junction_railway__length_miles
+- grand_junction_railway__opening_year
+- liverpool_and_manchester_railway__act_year
+- liverpool_and_manchester_railway__actual_capital_gbp
+- liverpool_and_manchester_railway__authorised_capital_gbp
+- liverpool_and_manchester_railway__length_miles
+- liverpool_and_manchester_railway__opening_year
+- london_and_birmingham_railway__act_year
+- london_and_birmingham_railway__actual_capital_gbp
+- london_and_birmingham_railway__authorised_capital_gbp
+- london_and_birmingham_railway__length_miles
+- london_and_birmingham_railway__opening_year
+- north_midland_railway__act_year
+- north_midland_railway__actual_capital_gbp
+- north_midland_railway__authorised_capital_gbp
+- north_midland_railway__length_miles
+- north_midland_railway__opening_year
+- oxford_canal__act_year
+- oxford_canal__actual_capital_gbp
+- oxford_canal__authorised_capital_gbp
+- oxford_canal__length_miles
+- oxford_canal__opening_year
+- sheffield_manchester_woodhead_railway__act_year
+- sheffield_manchester_woodhead_railway__actual_capital_gbp
+- sheffield_manchester_woodhead_railway__authorised_capital_gbp
+- sheffield_manchester_woodhead_railway__length_miles
+- sheffield_manchester_woodhead_railway__opening_year
+- trent_and_mersey_canal__act_year
+- trent_and_mersey_canal__actual_capital_gbp
+- trent_and_mersey_canal__authorised_capital_gbp
+- trent_and_mersey_canal__length_miles
+- trent_and_mersey_canal__opening_year
+- york_and_north_midland_railway__act_year
+- york_and_north_midland_railway__actual_capital_gbp
+- york_and_north_midland_railway__authorised_capital_gbp
+- york_and_north_midland_railway__length_miles
+- york_and_north_midland_railway__opening_year
+observations:
+- year: 1766
+  breakdown: trent_and_mersey_canal__act_year
+  value: 1766
+  value_normalised: 1766
+  type: observed
+  confidence: high
+  source: Hadfield, Canals of the East Midlands (1966); Ward, Finance of Canal Building in 18th-Century England (1974),
+    pp. 25-35
+  low: 1766
+  high: 1766
+  band_basis: author_range
+  notes: 'Trent & Mersey Canal (Grand Trunk): Act May 1766 (6 Geo. 3 c. 96); Harecastle Tunnel opened 1777; initial share
+    capital £130k expanded via later Acts to ~£334k total.'
+- year: 1777
+  breakdown: trent_and_mersey_canal__opening_year
+  value: 1777
+  value_normalised: 1777
+  type: observed
+  confidence: high
+  source: Hadfield, Canals of the East Midlands (1966); Ward, Finance of Canal Building in 18th-Century England (1974),
+    pp. 25-35
+  low: 1777
+  high: 1777
+  band_basis: author_range
+  notes: 'Trent & Mersey Canal (Grand Trunk): Act May 1766 (6 Geo. 3 c. 96); Harecastle Tunnel opened 1777; initial share
+    capital £130k expanded via later Acts to ~£334k total.'
+- year: 1777
+  breakdown: trent_and_mersey_canal__length_miles
+  value: 93.0
+  value_normalised: 93.0
+  type: observed
+  confidence: high
+  source: Hadfield, Canals of the East Midlands (1966); Ward, Finance of Canal Building in 18th-Century England (1974),
+    pp. 25-35
+  low: 90.2
+  high: 95.8
+  band_basis: author_range
+  notes: 'Trent & Mersey Canal (Grand Trunk): Act May 1766 (6 Geo. 3 c. 96); Harecastle Tunnel opened 1777; initial share
+    capital £130k expanded via later Acts to ~£334k total.'
+- year: 1766
+  breakdown: trent_and_mersey_canal__authorised_capital_gbp
+  value: 130000
+  value_normalised: 130000
+  type: observed
+  confidence: high
+  source: Hadfield, Canals of the East Midlands (1966); Ward, Finance of Canal Building in 18th-Century England (1974),
+    pp. 25-35
+  low: 123500
+  high: 136500
+  band_basis: author_range
+  notes: 'Trent & Mersey Canal (Grand Trunk): Act May 1766 (6 Geo. 3 c. 96); Harecastle Tunnel opened 1777; initial share
+    capital £130k expanded via later Acts to ~£334k total.'
+- year: 1777
+  breakdown: trent_and_mersey_canal__actual_capital_gbp
+  value: 334000
+  value_normalised: 334000
+  type: estimate
+  confidence: medium
+  source: Hadfield, Canals of the East Midlands (1966); Ward, Finance of Canal Building in 18th-Century England (1974),
+    pp. 25-35
+  low: 300000
+  high: 360000
+  band_basis: range_of_estimates
+  notes: 'Trent & Mersey Canal (Grand Trunk): Act May 1766 (6 Geo. 3 c. 96); Harecastle Tunnel opened 1777; initial share
+    capital £130k expanded via later Acts to ~£334k total.'
+- year: 1769
+  breakdown: oxford_canal__act_year
+  value: 1769
+  value_normalised: 1769
+  type: observed
+  confidence: high
+  source: Hadfield, British Canals (1950); Ward (1974), pp. 42-48; Compton, The Oxford Canal (1976)
+  low: 1769
+  high: 1769
+  band_basis: author_range
+  notes: 'Oxford Canal: Act April 1769 (9 Geo. 3 c. 70); opened to Banbury 1778, Oxford Jan 1790; initial £150k-£200k
+    authorised capital rose to ~£330k actual.'
+- year: 1790
+  breakdown: oxford_canal__opening_year
+  value: 1790
+  value_normalised: 1790
+  type: observed
+  confidence: high
+  source: Hadfield, British Canals (1950); Ward (1974), pp. 42-48; Compton, The Oxford Canal (1976)
+  low: 1790
+  high: 1790
+  band_basis: author_range
+  notes: 'Oxford Canal: Act April 1769 (9 Geo. 3 c. 70); opened to Banbury 1778, Oxford Jan 1790; initial £150k-£200k
+    authorised capital rose to ~£330k actual.'
+- year: 1790
+  breakdown: oxford_canal__length_miles
+  value: 91.0
+  value_normalised: 91.0
+  type: observed
+  confidence: high
+  source: Hadfield, British Canals (1950); Ward (1974), pp. 42-48; Compton, The Oxford Canal (1976)
+  low: 88.3
+  high: 93.7
+  band_basis: author_range
+  notes: 'Oxford Canal: Act April 1769 (9 Geo. 3 c. 70); opened to Banbury 1778, Oxford Jan 1790; initial £150k-£200k
+    authorised capital rose to ~£330k actual.'
+- year: 1769
+  breakdown: oxford_canal__authorised_capital_gbp
+  value: 200000
+  value_normalised: 200000
+  type: observed
+  confidence: high
+  source: Hadfield, British Canals (1950); Ward (1974), pp. 42-48; Compton, The Oxford Canal (1976)
+  low: 190000
+  high: 210000
+  band_basis: author_range
+  notes: 'Oxford Canal: Act April 1769 (9 Geo. 3 c. 70); opened to Banbury 1778, Oxford Jan 1790; initial £150k-£200k
+    authorised capital rose to ~£330k actual.'
+- year: 1790
+  breakdown: oxford_canal__actual_capital_gbp
+  value: 330000
+  value_normalised: 330000
+  type: estimate
+  confidence: medium
+  source: Hadfield, British Canals (1950); Ward (1974), pp. 42-48; Compton, The Oxford Canal (1976)
+  low: 290000
+  high: 360000
+  band_basis: range_of_estimates
+  notes: 'Oxford Canal: Act April 1769 (9 Geo. 3 c. 70); opened to Banbury 1778, Oxford Jan 1790; initial £150k-£200k
+    authorised capital rose to ~£330k actual.'
+- year: 1793
+  breakdown: grand_junction_canal__act_year
+  value: 1793
+  value_normalised: 1793
+  type: observed
+  confidence: high
+  source: Hadfield, Canals of the East Midlands (1966); Ward (1974), pp. 115-125 (Braunston-Brentford main line 90 mi;
+    ~135 mi incl. branches)
+  low: 1793
+  high: 1793
+  band_basis: author_range
+  notes: 'Grand Junction Canal: Act April 1793 (33 Geo. 3 c. 80); Blisworth Tunnel completed full main line March 1805;
+    initial £350k-£500k authorised capital ballooned to ~£1.95m actual.'
+- year: 1805
+  breakdown: grand_junction_canal__opening_year
+  value: 1805
+  value_normalised: 1805
+  type: observed
+  confidence: high
+  source: Hadfield, Canals of the East Midlands (1966); Ward (1974), pp. 115-125 (Braunston-Brentford main line 90 mi;
+    ~135 mi incl. branches)
+  low: 1805
+  high: 1805
+  band_basis: author_range
+  notes: 'Grand Junction Canal: Act April 1793 (33 Geo. 3 c. 80); Blisworth Tunnel completed full main line March 1805;
+    initial £350k-£500k authorised capital ballooned to ~£1.95m actual.'
+- year: 1805
+  breakdown: grand_junction_canal__length_miles
+  value: 90.0
+  value_normalised: 90.0
+  type: observed
+  confidence: high
+  source: Hadfield, Canals of the East Midlands (1966); Ward (1974), pp. 115-125 (Braunston-Brentford main line 90 mi;
+    ~135 mi incl. branches)
+  low: 87.3
+  high: 92.7
+  band_basis: author_range
+  notes: 'Grand Junction Canal: Act April 1793 (33 Geo. 3 c. 80); Blisworth Tunnel completed full main line March 1805;
+    initial £350k-£500k authorised capital ballooned to ~£1.95m actual.'
+- year: 1793
+  breakdown: grand_junction_canal__authorised_capital_gbp
+  value: 500000
+  value_normalised: 500000
+  type: observed
+  confidence: high
+  source: Hadfield, Canals of the East Midlands (1966); Ward (1974), pp. 115-125 (Braunston-Brentford main line 90 mi;
+    ~135 mi incl. branches)
+  low: 475000
+  high: 525000
+  band_basis: author_range
+  notes: 'Grand Junction Canal: Act April 1793 (33 Geo. 3 c. 80); Blisworth Tunnel completed full main line March 1805;
+    initial £350k-£500k authorised capital ballooned to ~£1.95m actual.'
+- year: 1805
+  breakdown: grand_junction_canal__actual_capital_gbp
+  value: 1950000
+  value_normalised: 1950000
+  type: estimate
+  confidence: medium
+  source: Hadfield, Canals of the East Midlands (1966); Ward (1974), pp. 115-125 (Braunston-Brentford main line 90 mi;
+    ~135 mi incl. branches)
+  low: 1750000
+  high: 2100000
+  band_basis: range_of_estimates
+  notes: 'Grand Junction Canal: Act April 1793 (33 Geo. 3 c. 80); Blisworth Tunnel completed full main line March 1805;
+    initial £350k-£500k authorised capital ballooned to ~£1.95m actual.'
+- year: 1826
+  breakdown: liverpool_and_manchester_railway__act_year
+  value: 1826
+  value_normalised: 1826
+  type: observed
+  confidence: high
+  source: Pollins, 'A Note on Railway Constructional Costs, 1825-1850', Economica 19 (1952), pp. 395-407; Carlson (1969);
+    Jackman (1916)
+  low: 1826
+  high: 1826
+  band_basis: author_range
+  notes: 'Liverpool & Manchester Railway: Act May 1826 (7 Geo. 4 c. 49); opened 15 Sept 1830; £510k initial share capital,
+    £637k-£820k construction to opening, ~£1.20m incl. rolling stock & early extensions.'
+- year: 1830
+  breakdown: liverpool_and_manchester_railway__opening_year
+  value: 1830
+  value_normalised: 1830
+  type: observed
+  confidence: high
+  source: Pollins, 'A Note on Railway Constructional Costs, 1825-1850', Economica 19 (1952), pp. 395-407; Carlson (1969);
+    Jackman (1916)
+  low: 1830
+  high: 1830
+  band_basis: author_range
+  notes: 'Liverpool & Manchester Railway: Act May 1826 (7 Geo. 4 c. 49); opened 15 Sept 1830; £510k initial share capital,
+    £637k-£820k construction to opening, ~£1.20m incl. rolling stock & early extensions.'
+- year: 1830
+  breakdown: liverpool_and_manchester_railway__length_miles
+  value: 31.0
+  value_normalised: 31.0
+  type: observed
+  confidence: high
+  source: Pollins, 'A Note on Railway Constructional Costs, 1825-1850', Economica 19 (1952), pp. 395-407; Carlson (1969);
+    Jackman (1916)
+  low: 30.1
+  high: 31.9
+  band_basis: author_range
+  notes: 'Liverpool & Manchester Railway: Act May 1826 (7 Geo. 4 c. 49); opened 15 Sept 1830; £510k initial share capital,
+    £637k-£820k construction to opening, ~£1.20m incl. rolling stock & early extensions.'
+- year: 1826
+  breakdown: liverpool_and_manchester_railway__authorised_capital_gbp
+  value: 510000
+  value_normalised: 510000
+  type: observed
+  confidence: high
+  source: Pollins, 'A Note on Railway Constructional Costs, 1825-1850', Economica 19 (1952), pp. 395-407; Carlson (1969);
+    Jackman (1916)
+  low: 484500
+  high: 535500
+  band_basis: author_range
+  notes: 'Liverpool & Manchester Railway: Act May 1826 (7 Geo. 4 c. 49); opened 15 Sept 1830; £510k initial share capital,
+    £637k-£820k construction to opening, ~£1.20m incl. rolling stock & early extensions.'
+- year: 1830
+  breakdown: liverpool_and_manchester_railway__actual_capital_gbp
+  value: 820000
+  value_normalised: 820000
+  type: estimate
+  confidence: medium
+  source: Pollins, 'A Note on Railway Constructional Costs, 1825-1850', Economica 19 (1952), pp. 395-407; Carlson (1969);
+    Jackman (1916)
+  low: 637000
+  high: 1200000
+  band_basis: range_of_estimates
+  notes: 'Liverpool & Manchester Railway: Act May 1826 (7 Geo. 4 c. 49); opened 15 Sept 1830; £510k initial share capital,
+    £637k-£820k construction to opening, ~£1.20m incl. rolling stock & early extensions.'
+- year: 1833
+  breakdown: grand_junction_railway__act_year
+  value: 1833
+  value_normalised: 1833
+  type: observed
+  confidence: high
+  source: Pollins (1952) Economica 19:395-407; Jackman (1916); Webster, Britain's First Trunk Line (1972)
+  low: 1833
+  high: 1833
+  band_basis: author_range
+  notes: 'Grand Junction Railway (Birmingham-Warrington): Act May 1833 (3 & 4 Will. 4 c. 34); opened 4 July 1837 (82.5
+    mi incl. Warrington & Newton); £1.04m-£1.5m authorised, ~£1.5m actual construction (£18k-£23k/mi).'
+- year: 1837
+  breakdown: grand_junction_railway__opening_year
+  value: 1837
+  value_normalised: 1837
+  type: observed
+  confidence: high
+  source: Pollins (1952) Economica 19:395-407; Jackman (1916); Webster, Britain's First Trunk Line (1972)
+  low: 1837
+  high: 1837
+  band_basis: author_range
+  notes: 'Grand Junction Railway (Birmingham-Warrington): Act May 1833 (3 & 4 Will. 4 c. 34); opened 4 July 1837 (82.5
+    mi incl. Warrington & Newton); £1.04m-£1.5m authorised, ~£1.5m actual construction (£18k-£23k/mi).'
+- year: 1837
+  breakdown: grand_junction_railway__length_miles
+  value: 82.5
+  value_normalised: 82.5
+  type: observed
+  confidence: high
+  source: Pollins (1952) Economica 19:395-407; Jackman (1916); Webster, Britain's First Trunk Line (1972)
+  low: 80.0
+  high: 85.0
+  band_basis: author_range
+  notes: 'Grand Junction Railway (Birmingham-Warrington): Act May 1833 (3 & 4 Will. 4 c. 34); opened 4 July 1837 (82.5
+    mi incl. Warrington & Newton); £1.04m-£1.5m authorised, ~£1.5m actual construction (£18k-£23k/mi).'
+- year: 1833
+  breakdown: grand_junction_railway__authorised_capital_gbp
+  value: 1040000
+  value_normalised: 1040000
+  type: observed
+  confidence: high
+  source: Pollins (1952) Economica 19:395-407; Jackman (1916); Webster, Britain's First Trunk Line (1972)
+  low: 988000
+  high: 1092000
+  band_basis: author_range
+  notes: 'Grand Junction Railway (Birmingham-Warrington): Act May 1833 (3 & 4 Will. 4 c. 34); opened 4 July 1837 (82.5
+    mi incl. Warrington & Newton); £1.04m-£1.5m authorised, ~£1.5m actual construction (£18k-£23k/mi).'
+- year: 1837
+  breakdown: grand_junction_railway__actual_capital_gbp
+  value: 1500000
+  value_normalised: 1500000
+  type: estimate
+  confidence: medium
+  source: Pollins (1952) Economica 19:395-407; Jackman (1916); Webster, Britain's First Trunk Line (1972)
+  low: 1400000
+  high: 1900000
+  band_basis: range_of_estimates
+  notes: 'Grand Junction Railway (Birmingham-Warrington): Act May 1833 (3 & 4 Will. 4 c. 34); opened 4 July 1837 (82.5
+    mi incl. Warrington & Newton); £1.04m-£1.5m authorised, ~£1.5m actual construction (£18k-£23k/mi).'
+- year: 1833
+  breakdown: london_and_birmingham_railway__act_year
+  value: 1833
+  value_normalised: 1833
+  type: observed
+  confidence: high
+  source: Pollins (1952) Economica 19:395-407; Hawke (1970); Jackman (1916)
+  low: 1833
+  high: 1833
+  band_basis: author_range
+  notes: 'London & Birmingham Railway: Act May 1833 (3 & 4 Will. 4 c. 36); partial opening July 1837, full opening 17
+    Sept 1838; £2.5m initial estimate doubled to ~£4.5m-£5.5m (~£44k/mi) due to Kilsby Tunnel & Euston land.'
+- year: 1838
+  breakdown: london_and_birmingham_railway__opening_year
+  value: 1838
+  value_normalised: 1838
+  type: observed
+  confidence: high
+  source: Pollins (1952) Economica 19:395-407; Hawke (1970); Jackman (1916)
+  low: 1838
+  high: 1838
+  band_basis: author_range
+  notes: 'London & Birmingham Railway: Act May 1833 (3 & 4 Will. 4 c. 36); partial opening July 1837, full opening 17
+    Sept 1838; £2.5m initial estimate doubled to ~£4.5m-£5.5m (~£44k/mi) due to Kilsby Tunnel & Euston land.'
+- year: 1838
+  breakdown: london_and_birmingham_railway__length_miles
+  value: 112.5
+  value_normalised: 112.5
+  type: observed
+  confidence: high
+  source: Pollins (1952) Economica 19:395-407; Hawke (1970); Jackman (1916)
+  low: 109.1
+  high: 115.9
+  band_basis: author_range
+  notes: 'London & Birmingham Railway: Act May 1833 (3 & 4 Will. 4 c. 36); partial opening July 1837, full opening 17
+    Sept 1838; £2.5m initial estimate doubled to ~£4.5m-£5.5m (~£44k/mi) due to Kilsby Tunnel & Euston land.'
+- year: 1833
+  breakdown: london_and_birmingham_railway__authorised_capital_gbp
+  value: 2500000
+  value_normalised: 2500000
+  type: observed
+  confidence: high
+  source: Pollins (1952) Economica 19:395-407; Hawke (1970); Jackman (1916)
+  low: 2375000
+  high: 2625000
+  band_basis: author_range
+  notes: 'London & Birmingham Railway: Act May 1833 (3 & 4 Will. 4 c. 36); partial opening July 1837, full opening 17
+    Sept 1838; £2.5m initial estimate doubled to ~£4.5m-£5.5m (~£44k/mi) due to Kilsby Tunnel & Euston land.'
+- year: 1838
+  breakdown: london_and_birmingham_railway__actual_capital_gbp
+  value: 5000000
+  value_normalised: 5000000
+  type: estimate
+  confidence: medium
+  source: Pollins (1952) Economica 19:395-407; Hawke (1970); Jackman (1916)
+  low: 4500000
+  high: 5500000
+  band_basis: range_of_estimates
+  notes: 'London & Birmingham Railway: Act May 1833 (3 & 4 Will. 4 c. 36); partial opening July 1837, full opening 17
+    Sept 1838; £2.5m initial estimate doubled to ~£4.5m-£5.5m (~£44k/mi) due to Kilsby Tunnel & Euston land.'
+- year: 1836
+  breakdown: birmingham_and_derby_junction_railway__act_year
+  value: 1836
+  value_normalised: 1836
+  type: observed
+  confidence: high
+  source: 'Pollins (1952); Williams, The Midland Railway: Its Rise and Progress (1876); Jackman (1916)'
+  low: 1836
+  high: 1836
+  band_basis: author_range
+  notes: 'Birmingham & Derby Junction Railway: Act May 1836 (6 & 7 Will. 4 c. 35); opened 12 Aug 1839; £630k-£800k initial
+    authorised, ~£1.05m-£1.2m actual; merged into Midland Railway 1844.'
+- year: 1839
+  breakdown: birmingham_and_derby_junction_railway__opening_year
+  value: 1839
+  value_normalised: 1839
+  type: observed
+  confidence: high
+  source: 'Pollins (1952); Williams, The Midland Railway: Its Rise and Progress (1876); Jackman (1916)'
+  low: 1839
+  high: 1839
+  band_basis: author_range
+  notes: 'Birmingham & Derby Junction Railway: Act May 1836 (6 & 7 Will. 4 c. 35); opened 12 Aug 1839; £630k-£800k initial
+    authorised, ~£1.05m-£1.2m actual; merged into Midland Railway 1844.'
+- year: 1839
+  breakdown: birmingham_and_derby_junction_railway__length_miles
+  value: 48.5
+  value_normalised: 48.5
+  type: observed
+  confidence: high
+  source: 'Pollins (1952); Williams, The Midland Railway: Its Rise and Progress (1876); Jackman (1916)'
+  low: 47.0
+  high: 50.0
+  band_basis: author_range
+  notes: 'Birmingham & Derby Junction Railway: Act May 1836 (6 & 7 Will. 4 c. 35); opened 12 Aug 1839; £630k-£800k initial
+    authorised, ~£1.05m-£1.2m actual; merged into Midland Railway 1844.'
+- year: 1836
+  breakdown: birmingham_and_derby_junction_railway__authorised_capital_gbp
+  value: 630000
+  value_normalised: 630000
+  type: observed
+  confidence: high
+  source: 'Pollins (1952); Williams, The Midland Railway: Its Rise and Progress (1876); Jackman (1916)'
+  low: 598500
+  high: 661500
+  band_basis: author_range
+  notes: 'Birmingham & Derby Junction Railway: Act May 1836 (6 & 7 Will. 4 c. 35); opened 12 Aug 1839; £630k-£800k initial
+    authorised, ~£1.05m-£1.2m actual; merged into Midland Railway 1844.'
+- year: 1839
+  breakdown: birmingham_and_derby_junction_railway__actual_capital_gbp
+  value: 1050000
+  value_normalised: 1050000
+  type: estimate
+  confidence: medium
+  source: 'Pollins (1952); Williams, The Midland Railway: Its Rise and Progress (1876); Jackman (1916)'
+  low: 800000
+  high: 1200000
+  band_basis: range_of_estimates
+  notes: 'Birmingham & Derby Junction Railway: Act May 1836 (6 & 7 Will. 4 c. 35); opened 12 Aug 1839; £630k-£800k initial
+    authorised, ~£1.05m-£1.2m actual; merged into Midland Railway 1844.'
+- year: 1836
+  breakdown: north_midland_railway__act_year
+  value: 1836
+  value_normalised: 1836
+  type: observed
+  confidence: high
+  source: Pollins (1952); Williams, The Midland Railway (1876); Hawke (1970)
+  low: 1836
+  high: 1836
+  band_basis: author_range
+  notes: 'North Midland Railway (Derby-Leeds): Act July 1836 (6 & 7 Will. 4 c. 107); opened May-July 1840; £1.5m initial
+    share (raised to £3.0m authorised), ~£3.0m-£3.35m actual due to heavy Derbyshire earthworks/tunnels; merged into
+    Midland 1844.'
+- year: 1840
+  breakdown: north_midland_railway__opening_year
+  value: 1840
+  value_normalised: 1840
+  type: observed
+  confidence: high
+  source: Pollins (1952); Williams, The Midland Railway (1876); Hawke (1970)
+  low: 1840
+  high: 1840
+  band_basis: author_range
+  notes: 'North Midland Railway (Derby-Leeds): Act July 1836 (6 & 7 Will. 4 c. 107); opened May-July 1840; £1.5m initial
+    share (raised to £3.0m authorised), ~£3.0m-£3.35m actual due to heavy Derbyshire earthworks/tunnels; merged into
+    Midland 1844.'
+- year: 1840
+  breakdown: north_midland_railway__length_miles
+  value: 72.5
+  value_normalised: 72.5
+  type: observed
+  confidence: high
+  source: Pollins (1952); Williams, The Midland Railway (1876); Hawke (1970)
+  low: 70.3
+  high: 74.7
+  band_basis: author_range
+  notes: 'North Midland Railway (Derby-Leeds): Act July 1836 (6 & 7 Will. 4 c. 107); opened May-July 1840; £1.5m initial
+    share (raised to £3.0m authorised), ~£3.0m-£3.35m actual due to heavy Derbyshire earthworks/tunnels; merged into
+    Midland 1844.'
+- year: 1836
+  breakdown: north_midland_railway__authorised_capital_gbp
+  value: 1500000
+  value_normalised: 1500000
+  type: observed
+  confidence: high
+  source: Pollins (1952); Williams, The Midland Railway (1876); Hawke (1970)
+  low: 1425000
+  high: 1575000
+  band_basis: author_range
+  notes: 'North Midland Railway (Derby-Leeds): Act July 1836 (6 & 7 Will. 4 c. 107); opened May-July 1840; £1.5m initial
+    share (raised to £3.0m authorised), ~£3.0m-£3.35m actual due to heavy Derbyshire earthworks/tunnels; merged into
+    Midland 1844.'
+- year: 1840
+  breakdown: north_midland_railway__actual_capital_gbp
+  value: 3000000
+  value_normalised: 3000000
+  type: estimate
+  confidence: medium
+  source: Pollins (1952); Williams, The Midland Railway (1876); Hawke (1970)
+  low: 2800000
+  high: 3350000
+  band_basis: range_of_estimates
+  notes: 'North Midland Railway (Derby-Leeds): Act July 1836 (6 & 7 Will. 4 c. 107); opened May-July 1840; £1.5m initial
+    share (raised to £3.0m authorised), ~£3.0m-£3.35m actual due to heavy Derbyshire earthworks/tunnels; merged into
+    Midland 1844.'
+- year: 1837
+  breakdown: sheffield_manchester_woodhead_railway__act_year
+  value: 1837
+  value_normalised: 1837
+  type: observed
+  confidence: high
+  source: Dow, Great Central Vol. 1 (1959); Pollins (1952)
+  low: 1837
+  high: 1837
+  band_basis: author_range
+  notes: 'Sheffield, Ashton-under-Lyne & Manchester Railway (Woodhead): Act May 1837 (7 Will. 4 & 1 Vict. c. 21); opened
+    23 Dec 1845 on completion of 3-mile Woodhead Tunnel; £700k-£1.0m initial authorised rose to ~£1.75m actual.'
+- year: 1845
+  breakdown: sheffield_manchester_woodhead_railway__opening_year
+  value: 1845
+  value_normalised: 1845
+  type: observed
+  confidence: high
+  source: Dow, Great Central Vol. 1 (1959); Pollins (1952)
+  low: 1845
+  high: 1845
+  band_basis: author_range
+  notes: 'Sheffield, Ashton-under-Lyne & Manchester Railway (Woodhead): Act May 1837 (7 Will. 4 & 1 Vict. c. 21); opened
+    23 Dec 1845 on completion of 3-mile Woodhead Tunnel; £700k-£1.0m initial authorised rose to ~£1.75m actual.'
+- year: 1845
+  breakdown: sheffield_manchester_woodhead_railway__length_miles
+  value: 41.0
+  value_normalised: 41.0
+  type: observed
+  confidence: high
+  source: Dow, Great Central Vol. 1 (1959); Pollins (1952)
+  low: 39.8
+  high: 42.2
+  band_basis: author_range
+  notes: 'Sheffield, Ashton-under-Lyne & Manchester Railway (Woodhead): Act May 1837 (7 Will. 4 & 1 Vict. c. 21); opened
+    23 Dec 1845 on completion of 3-mile Woodhead Tunnel; £700k-£1.0m initial authorised rose to ~£1.75m actual.'
+- year: 1837
+  breakdown: sheffield_manchester_woodhead_railway__authorised_capital_gbp
+  value: 700000
+  value_normalised: 700000
+  type: observed
+  confidence: high
+  source: Dow, Great Central Vol. 1 (1959); Pollins (1952)
+  low: 665000
+  high: 735000
+  band_basis: author_range
+  notes: 'Sheffield, Ashton-under-Lyne & Manchester Railway (Woodhead): Act May 1837 (7 Will. 4 & 1 Vict. c. 21); opened
+    23 Dec 1845 on completion of 3-mile Woodhead Tunnel; £700k-£1.0m initial authorised rose to ~£1.75m actual.'
+- year: 1845
+  breakdown: sheffield_manchester_woodhead_railway__actual_capital_gbp
+  value: 1750000
+  value_normalised: 1750000
+  type: estimate
+  confidence: medium
+  source: Dow, Great Central Vol. 1 (1959); Pollins (1952)
+  low: 1500000
+  high: 2000000
+  band_basis: range_of_estimates
+  notes: 'Sheffield, Ashton-under-Lyne & Manchester Railway (Woodhead): Act May 1837 (7 Will. 4 & 1 Vict. c. 21); opened
+    23 Dec 1845 on completion of 3-mile Woodhead Tunnel; £700k-£1.0m initial authorised rose to ~£1.75m actual.'
+- year: 1836
+  breakdown: york_and_north_midland_railway__act_year
+  value: 1836
+  value_normalised: 1836
+  type: observed
+  confidence: high
+  source: Tomlinson, The North Eastern Railway (1914); Pollins (1952); Arnold & McCartney (2004)
+  low: 1836
+  high: 1836
+  band_basis: author_range
+  notes: 'York & North Midland Railway: Act June 1836 (6 & 7 Will. 4 c. 81); George Hudson''s initial trunk line opened
+    May 1839-July 1840; £370k-£375k initial authorised, ~£670k actual to opening.'
+- year: 1840
+  breakdown: york_and_north_midland_railway__opening_year
+  value: 1840
+  value_normalised: 1840
+  type: observed
+  confidence: high
+  source: Tomlinson, The North Eastern Railway (1914); Pollins (1952); Arnold & McCartney (2004)
+  low: 1840
+  high: 1840
+  band_basis: author_range
+  notes: 'York & North Midland Railway: Act June 1836 (6 & 7 Will. 4 c. 81); George Hudson''s initial trunk line opened
+    May 1839-July 1840; £370k-£375k initial authorised, ~£670k actual to opening.'
+- year: 1840
+  breakdown: york_and_north_midland_railway__length_miles
+  value: 27.5
+  value_normalised: 27.5
+  type: observed
+  confidence: high
+  source: Tomlinson, The North Eastern Railway (1914); Pollins (1952); Arnold & McCartney (2004)
+  low: 26.7
+  high: 28.3
+  band_basis: author_range
+  notes: 'York & North Midland Railway: Act June 1836 (6 & 7 Will. 4 c. 81); George Hudson''s initial trunk line opened
+    May 1839-July 1840; £370k-£375k initial authorised, ~£670k actual to opening.'
+- year: 1836
+  breakdown: york_and_north_midland_railway__authorised_capital_gbp
+  value: 370000
+  value_normalised: 370000
+  type: observed
+  confidence: high
+  source: Tomlinson, The North Eastern Railway (1914); Pollins (1952); Arnold & McCartney (2004)
+  low: 351500
+  high: 388500
+  band_basis: author_range
+  notes: 'York & North Midland Railway: Act June 1836 (6 & 7 Will. 4 c. 81); George Hudson''s initial trunk line opened
+    May 1839-July 1840; £370k-£375k initial authorised, ~£670k actual to opening.'
+- year: 1840
+  breakdown: york_and_north_midland_railway__actual_capital_gbp
+  value: 670000
+  value_normalised: 670000
+  type: estimate
+  confidence: medium
+  source: Tomlinson, The North Eastern Railway (1914); Pollins (1952); Arnold & McCartney (2004)
+  low: 580000
+  high: 750000
+  band_basis: range_of_estimates
+  notes: 'York & North Midland Railway: Act June 1836 (6 & 7 Will. 4 c. 81); George Hudson''s initial trunk line opened
+    May 1839-July 1840; £370k-£375k initial authorised, ~£670k actual to opening.'
+notes: T12c item 1a (feeds data/game/lines.json). Covers 3 major canals (Trent & Mersey, Oxford, Grand Junction) and
+  7 early trunk railways (L&M, Grand Junction, London & Birmingham, Birmingham & Derby Junction, North Midland, Sheffield-Manchester/Woodhead,
+  York & North Midland). Highlights systematic cost overruns (~1.6x-2.5x initial parliamentary estimates, especially
+  London & Birmingham £2.5m->£5.0m and Grand Junction Canal £0.5m->£1.95m).

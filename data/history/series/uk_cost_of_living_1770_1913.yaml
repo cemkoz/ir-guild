@@ -31,7 +31,9 @@ observations:
   high: 113.3
   band_basis: range_of_estimates
   notes: 'Gemini T12 verification: replaced Claude (L) 101 with exact Feinstein index 108.9 (+7.8%); Clark (2009/2014)=113.0,
-    Allen (2007)=106.2.'
+    Allen (2007)=106.2. Note (PR #146 audit): 1775 exceeds 1780 (108.9 vs 103.6) due to the 1774-75 poor-harvest grain
+    spike (wheat 48s 4d/qr in 1775 vs abundant-harvest 35s 8d/qr in 1780, Mann 1860 Table 2 p. 95; confirmed across Feinstein
+    1998, Clark 2009/14, and Allen 2007).'
 - year: 1780
   breakdown: gb_cost_of_living
   value: 103.6

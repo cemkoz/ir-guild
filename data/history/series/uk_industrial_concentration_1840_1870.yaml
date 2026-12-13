@@ -1,0 +1,172 @@
+id: uk_industrial_concentration_1840_1870
+title: 'Industrial concentration anchor: largest firm and top-5 firms'' share of UK output or capacity in cotton, coal,
+  and iron, c.1840 and c.1870'
+unit_source: percent
+unit_normalised: percent
+geography: Great Britain / United Kingdom
+breakdown:
+- coal_largest_firm_output_share_pct
+- coal_top5_firms_output_share_pct
+- cotton_largest_firm_capacity_share_pct
+- cotton_top5_firms_capacity_share_pct
+- iron_largest_firm_output_share_pct
+- iron_top5_firms_output_share_pct
+observations:
+- year: 1840
+  breakdown: iron_largest_firm_output_share_pct
+  value: 5.0
+  value_normalised: 5.0
+  type: estimate
+  confidence: medium
+  source: 'Birch, Economic History of the British Iron and Steel Industry 1784-1879 (1967), ch. 8; Elsas, Iron in the
+    Making: Dowlais Iron Company Letters 1782-1860 (1960); Scrivenor (1854) / Mitchell (1988) GB pig iron 1840 = 1.396mt
+    (1845 = 1.51mt)'
+  low: 4.2
+  high: 5.9
+  band_basis: range_of_estimates
+  notes: 'Dowlais Ironworks (Guest family, Merthyr Tydfil — largest ironworks in the world) operated 18 blast furnaces
+    producing ~70,000-88,400 tons/yr in 1840-45 = ~5.0% of GB pig iron (Cyfarthfa/Crawshay #2 at ~3.0-3.5%).'
+- year: 1840
+  breakdown: iron_top5_firms_output_share_pct
+  value: 17.0
+  value_normalised: 17.0
+  type: estimate
+  confidence: medium
+  source: Birch (1967); Hyde (1977); Scrivenor (1854) furnace lists by works (Dowlais, Cyfarthfa, Gartsherrie/Baird,
+    Ebbw Vale, Plymouth/Penydarren)
+  low: 14.0
+  high: 21.0
+  band_basis: range_of_estimates
+  notes: Top 5 integrated ironworks (led by Merthyr Tydfil cluster + Baird's Gartsherrie) produced ~230-290kt out of
+    1.396mt GB pig iron (~17%).
+- year: 1870
+  breakdown: iron_largest_firm_output_share_pct
+  value: 5.0
+  value_normalised: 5.0
+  type: estimate
+  confidence: medium
+  source: Birch (1967); Payne, 'Iron and Steel Manufactures' in Aldcroft (1968); Mitchell (1988) UK pig iron 1870 = 5.964mt
+    (William Baird & Co. 37 Scottish blast furnaces ~300kt/yr = 5.0%; Bolckow, Vaughan & Co. £2.5m capital ~250-300kt/yr)
+  low: 4.3
+  high: 5.5
+  band_basis: range_of_estimates
+  notes: William Baird & Co. (Gartsherrie + Eglinton, 37 furnaces, ~300kt/yr = 25% of Scotland, 5.0% of UK) and Bolckow,
+    Vaughan & Co. (Cleveland, ~250-300kt) tied near ~5% of UK pig iron; Dowlais (17 furnaces @ 174t/wk = ~150kt) ~2.5%.
+- year: 1870
+  breakdown: iron_top5_firms_output_share_pct
+  value: 17.5
+  value_normalised: 17.5
+  type: estimate
+  confidence: medium
+  source: Birch (1967); Burn, Economic History of Steelmaking (1940); Mitchell (1988) UK pig iron 5.964mt (Baird, Bolckow
+    Vaughan, Barrow Hematite, Dowlais, Bell Bros/Ebbw Vale)
+  low: 14.0
+  high: 21.0
+  band_basis: range_of_estimates
+  notes: Top 5 British iron/steel combines produced ~0.95-1.15mt out of 5.96mt UK pig iron (~17.5%).
+- year: 1840
+  breakdown: coal_largest_firm_output_share_pct
+  value: 1.3
+  value_normalised: 1.3
+  type: estimate
+  confidence: medium
+  source: Church, History of the British Coal Industry vol. 3, 1830-1913 (1986), ch. 3-4; Flinn vol. 2 (1984); Mitchell
+    (1988) GB coal c.1840 ~35-40mt
+  low: 0.9
+  high: 1.8
+  band_basis: range_of_estimates
+  notes: Largest proprietors (Lambton / Earl of Durham and Marquess of Londonderry in Durham) each raised ~400-600kt/yr
+    (~1.0-1.5% of GB total; Hetton Coal Co. ~250-350kt/yr). Regional Wearside concentration was much higher (~25-35%).
+- year: 1840
+  breakdown: coal_top5_firms_output_share_pct
+  value: 5.0
+  value_normalised: 5.0
+  type: estimate
+  confidence: low
+  source: Church (1986), ch. 3-4; Flinn (1984) (Lambton, Londonderry, Hetton, Ravensworth/Grand Allies, Bridgewater/Lancashire)
+  low: 3.5
+  high: 7.0
+  band_basis: range_of_estimates
+  notes: Top 5 British coal undertakings raised ~1.5-2.5mt out of ~38mt national output (~5%).
+- year: 1870
+  breakdown: coal_largest_firm_output_share_pct
+  value: 1.2
+  value_normalised: 1.2
+  type: estimate
+  confidence: medium
+  source: Church, History of the British Coal Industry vol. 3 (1986), ch. 4 (firm size & concentration); Mitchell (1988)
+    UK coal 1870 = 110.4mt
+  low: 0.9
+  high: 1.6
+  band_basis: range_of_estimates
+  notes: Largest UK colliery firms c.1870 (Lambton Collieries, Wigan Coal & Iron Co. Ltd. est. 1865, Powell Duffryn Steam
+    Coal Co. est. 1864, Londonderry) raised ~1.0-1.5mt/yr each = ~1.0-1.4% of 110.4mt UK output.
+- year: 1870
+  breakdown: coal_top5_firms_output_share_pct
+  value: 5.0
+  value_normalised: 5.0
+  type: estimate
+  confidence: medium
+  source: Church (1986), ch. 4 (persistent atomism of UK coal mining across ~3,000+ collieries); Mitchell (1988)
+  low: 4.0
+  high: 6.5
+  band_basis: range_of_estimates
+  notes: Top 5 UK coal combines accounted for only ~4.5-6.5mt out of 110.4mt (~5%); Church emphasizes coal remained far
+    less concentrated nationally than iron.
+- year: 1840
+  breakdown: cotton_largest_firm_capacity_share_pct
+  value: 1.1
+  value_normalised: 1.1
+  type: estimate
+  confidence: medium
+  source: 'Gatrell, EcHR 30 (1977); Lloyd-Jones & Le Roux, EcHR 33 (1980); Ellison (1886) p. 68 & 71 (1838: 259,385 hands;
+    1844-46: 19.5m spindles)'
+  low: 0.6
+  high: 1.5
+  band_basis: range_of_estimates
+  notes: Horrockses, Miller & Co. (Preston, integrated spinning+weaving) employed ~3,000-4,000 hands (~1.1-1.5% of UK
+    cotton workforce); McConnel & Co. (Manchester fine spinning) ran ~85-120k spindles / ~1,500 hands (~0.5-0.7% of UK
+    spindles).
+- year: 1840
+  breakdown: cotton_top5_firms_capacity_share_pct
+  value: 4.0
+  value_normalised: 4.0
+  type: estimate
+  confidence: medium
+  source: Gatrell (1977), EcHR 30 (1841 Lancashire factory returns); Lloyd-Jones & Le Roux (1980); Ellison (1886)
+  low: 3.0
+  high: 5.5
+  band_basis: range_of_estimates
+  notes: Top 5 cotton firms (Horrockses, Birley, McConnel, Houldsworth, Greg/Strutt) held only ~3-5% of UK cotton spindles/employment
+    across ~1,800+ factories.
+- year: 1870
+  breakdown: cotton_largest_firm_capacity_share_pct
+  value: 0.8
+  value_normalised: 0.8
+  type: estimate
+  confidence: medium
+  source: 'Farnie, The English Cotton Industry and the World Market 1815-1896 (1979), ch. 6-7; Ellison (1886) p. 71 (1870
+    UK: 34.7m spinning spindles, 450,087 hands)'
+  low: 0.5
+  high: 1.2
+  band_basis: range_of_estimates
+  notes: Largest cotton firms c.1870 (Horrockses Miller & Co. ~150-200k spindles + ~3,500 looms; Thomas Houldsworth &
+    Co. Reddish mill 138k spindles + Manchester mills; Rylands & Sons) each held <1% of UK spinning/weaving capacity;
+    proliferation of Oldham limiteds kept concentration ultra-low.
+- year: 1870
+  breakdown: cotton_top5_firms_capacity_share_pct
+  value: 3.2
+  value_normalised: 3.2
+  type: estimate
+  confidence: medium
+  source: Farnie (1979), ch. 6-7; Ellison (1886) (2,483 UK cotton factories in 1870)
+  low: 2.2
+  high: 4.5
+  band_basis: range_of_estimates
+  notes: 'Top 5 UK cotton firms held ~2.5-4% of total capacity c.1870 (note: specialist sewing-thread monopoly J.&P.
+    Coats occurred later, 1890s). Concentration ordering across all periods: Iron (~5% #1 / ~17% top-5) >> Coal (~1.2%
+    #1 / ~5% top-5) > Cotton (~0.8-1.1% #1 / ~3-4% top-5).'
+notes: 'T12b item 3 (Concentration anchor). Compares national C1 (largest firm) and C5 (top-5 firms) shares across iron,
+  coal, and cotton c.1840 and c.1870. Key Playtest calibration moment: even the world''s largest industrial plants (Dowlais,
+  William Baird, Horrockses, Lambton) held only ~5% nationally in iron and ~0.8-1.3% in coal and cotton — British Victorian
+  industry was remarkably competitive and unconcentrated at the national level (unlike single-monopolist runs).'

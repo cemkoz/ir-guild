@@ -94,7 +94,7 @@ public partial class Main
     private void CloseLedger() => CloseOverlay();
 
     /// <summary>One clickable row of the left page: icon, name and descriptor, then right-aligned figures.</summary>
-    private Control LedgerRow(string id, Texture2D? icon, string name, string descriptor, IEnumerable<(string text, Color? color)> figures, float[] widths)
+    private Control LedgerRow(string id, Texture2D? icon, string name, string descriptor, IEnumerable<(string text, Color? color)> figures, float[] widths, string? link = null)
     {
         bool selected = _ledgerRow == id;
         var row = Ui.Row();
@@ -105,13 +105,15 @@ public partial class Main
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, SizeFlagsVertical = SizeFlags.ShrinkCenter });
         var nm = Ui.Column(0);
         nm.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        nm.AddChild(Ui.Label(name, 16, UiTheme.Ink, true));
-        if (descriptor != "") nm.AddChild(Ui.Label(descriptor, 12, UiTheme.InkSoft, true));
+        var nameL = Ui.Label(name, 17, link != null ? Rich.Ink(Rich.KindOf(link)) : UiTheme.Ink, true);
+        if (link != null) { nameL.TooltipText = "~" + link; nameL.MouseFilter = MouseFilterEnum.Pass; }   // hover card (RichText/)
+        nm.AddChild(nameL);
+        if (descriptor != "") nm.AddChild(Rich.Label(Rich.Auto(descriptor), 14, UiTheme.InkSoft));
         row.AddChild(nm);
         int i = 0;
         foreach (var (text, color) in figures)
         {
-            var l = Ui.Label(text, 15, color ?? UiTheme.Ink);
+            var l = Ui.Label(text, 16, color ?? UiTheme.Ink);
             l.HorizontalAlignment = HorizontalAlignment.Right;
             l.CustomMinimumSize = new Vector2(widths[Math.Min(i++, widths.Length - 1)], 0);
             l.SizeFlagsVertical = SizeFlags.ShrinkCenter;
@@ -340,15 +342,18 @@ public partial class Main
 
     // ───────────── Helpers.
 
-    /// <summary>"Made 6,400 of 7,000 yard cotton cloth": a works' last month in its main output, not in recipe batches.</summary>
+    /// <summary>"Made 6,400 of 7,000 yard cotton cloth": a works' last month in its main output, not in recipe batches (or "new this month").</summary>
     internal static string OutputText(IRGuild.Sim.Data.GameData d, BuildingSnapshot b)
     {
         var bt = d.BuildingTypes[d.BuildingTypeIndex(b.Type)];
         var r = d.Recipes[bt.Recipe];
-        if (r.Outputs.Length == 0) return $"Ran at {(b.CapacityPerMonth > 0 ? 100 * b.BatchesLastMonth / b.CapacityPerMonth : 0)}% of capacity";
+        // Built this month: no month has closed yet, so "made 0 last month" would read as a fault.
+        if (_statusGame is { } g && b.BuiltTick > 0 && IRGuild.Sim.GameClock.MonthIndex(b.BuiltTick) == IRGuild.Sim.GameClock.MonthIndex(g.Tick))
+            return "New this month: first output counted at month end";
+        if (r.Outputs.Length == 0) return $"Ran at {(b.CapacityPerMonth > 0 ? 100 * b.BatchesLastMonth / b.CapacityPerMonth : 0)}% of capacity last month";
         var o = r.Outputs[0];
         var good = d.Goods[o.Good];
-        return $"Made {Ui.Qty(b.BatchesLastMonth * o.Quantity)} of {Ui.Qty(b.CapacityPerMonth * o.Quantity)} {good.Unit} {good.Name.ToLowerInvariant()}";
+        return $"Made {Ui.Qty(b.BatchesLastMonth * o.Quantity)} of {Ui.Qty(b.CapacityPerMonth * o.Quantity)} {good.Unit} {good.Name.ToLowerInvariant()} last month";
     }
 
     private static Control EmptyFolio(string title, string text)

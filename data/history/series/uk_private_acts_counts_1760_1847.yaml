@@ -123,49 +123,49 @@ observations:
   value: 48
   value_normalised: 48
   type: observed
-  confidence: medium
-  source: Lewin, The Railway Mania and its Aftermath (1936); Bagwell, The Transport Revolution (1974)
-  low: 43
-  high: 53
-  band_basis: judgement
-  notes: '~805 miles authorised | Claude Research T7 takeover (2026-12-13): literature recall; verify against the
-    cited tables before hard calibration.'
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, p. 327; H.G. Lewin (1936)
+  low: 48
+  high: 48
+  band_basis: author_range
+  notes: Verified in T14 against Porter (1851) p. 327 (26 new + 22 extension). Full 1801-1914 series + canal/turnpike
+    Acts in uk_infrastructure_acts_and_manias_1770_1914.yaml.
 - year: 1845
   breakdown: railway_acts
   value: 120
   value_normalised: 120
   type: observed
-  confidence: medium
-  source: Lewin, The Railway Mania and its Aftermath (1936); Bagwell, The Transport Revolution (1974)
-  low: 108
-  high: 132
-  band_basis: judgement
-  notes: '~2700 miles authorised | Claude Research T7 takeover (2026-12-13): literature recall; verify against the
-    cited tables before hard calibration.'
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, p. 327; H.G. Lewin (1936)
+  low: 120
+  high: 120
+  band_basis: author_range
+  notes: Verified in T14 against Porter (1851) p. 327 (76 new + 44 extension). Full 1801-1914 series + canal/turnpike
+    Acts in uk_infrastructure_acts_and_manias_1770_1914.yaml.
 - year: 1846
   breakdown: railway_acts
-  value: 272
-  value_normalised: 272
+  value: 270
+  value_normalised: 270
   type: observed
-  confidence: medium
-  source: Lewin, The Railway Mania and its Aftermath (1936); Bagwell, The Transport Revolution (1974)
-  low: 245
-  high: 299
-  band_basis: judgement
-  notes: '~4540 miles authorised | Claude Research T7 takeover (2026-12-13): literature recall; verify against the
-    cited tables before hard calibration.'
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, p. 327; H.G. Lewin (1936)
+  low: 270
+  high: 272
+  band_basis: author_range
+  notes: Verified in T14 against Porter (1851) p. 327 (225 new + 45 extension; Lewin counts 272). Full 1801-1914 series
+    + canal/turnpike Acts in uk_infrastructure_acts_and_manias_1770_1914.yaml.
 - year: 1847
   breakdown: railway_acts
   value: 190
   value_normalised: 190
   type: observed
-  confidence: medium
-  source: Lewin, The Railway Mania and its Aftermath (1936); Bagwell, The Transport Revolution (1974)
-  low: 171
-  high: 209
-  band_basis: judgement
-  notes: '~1295 miles authorised | Claude Research T7 takeover (2026-12-13): literature recall; verify against the
-    cited tables before hard calibration.'
+  confidence: high
+  source: G.R. Porter, The Progress of the Nation (1851 ed.), Sec. III, Ch. V, p. 327; H.G. Lewin (1936)
+  low: 190
+  high: 190
+  band_basis: author_range
+  notes: Verified in T14 against Porter (1851) p. 327 (115 new + 75 extension). Full 1801-1914 series + canal/turnpike
+    Acts in uk_infrastructure_acts_and_manias_1770_1914.yaml.
 - year: 1794
   breakdown: canal_navigation_acts_1791_1794_total
   value: 81
@@ -189,8 +189,8 @@ observations:
   low: 13500
   high: 15000
   band_basis: judgement
-  notes: 'public and private Acts combined | Claude Research T7 takeover (2026-12-13): literature recall; verify
-    against the cited tables before hard calibration.'
+  notes: 'public and private Acts combined | Claude Research T7 takeover (2026-12-13): literature recall; verify against
+    the cited tables before hard calibration.'
 - year: 1800
   breakdown: failed_bills_1660_1800_total
   value: 7025

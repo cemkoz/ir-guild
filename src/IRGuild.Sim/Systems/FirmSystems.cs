@@ -27,7 +27,9 @@ internal static class FirmSystems
             long convPerBatch = Tech.Technology.ConversionPerBatch(data, s, method);
             bool managed = Management.IsManaged(data, s, b);
             long salary = Dynasty.DynastyManagement.PaysSalary(data, s, b, managed) ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
-            long wages = GameClock.Slice(WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level, week, GameClock.WeeksPerMonth) + salary;
+            long payroll = WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level;
+            if (b.PayPremiumPercent > 0) payroll += payroll * b.PayPremiumPercent / 100; // ADR-026 set_pay
+            long wages = GameClock.Slice(payroll, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;
             b.Book(Building.Acct.Wages, wages);
@@ -155,7 +157,7 @@ internal static class FirmSystems
                 s.Buildings.RemoveAll(b => b.Firm == f.Index);
                 s.Routes.RemoveAll(r => r.Firm == f.Index);
                 s.Orders.RemoveAll(o => o.Firm == f.Index);
-                for (int ix = 0; ix < f.OnOffer.Length; ix++) // ADR-026: its offers leave the market
+                for (int ix = 0; ix < f.OnOffer.Length; ix++) // ADR-027: its offers leave the market
                     if (f.OnOffer[ix] > 0) Trade.Logistics.Withdraw(s, f, ix / s.GoodCount, ix % s.GoodCount, f.OnOffer[ix]);
                 s.Log(f.Index, $"{f.Name} has been declared bankrupt. Its works are sold to pay creditors.");
             }

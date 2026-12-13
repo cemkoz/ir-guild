@@ -113,8 +113,8 @@ internal static class Markets
     }
 
     /// <summary>
-    /// The stock the price reads (ADR-026): dealers' stock plus κ × all firms' goods on offer there, since buyers know a glut
-    /// is waiting. Equal to the stock when nothing is on offer (and always under the pre-ADR-026 rules, κ = 0).
+    /// The stock the price reads (ADR-027): dealers' stock plus κ × all firms' goods on offer there, since buyers know a glut
+    /// is waiting. Equal to the stock when nothing is on offer (and always under the pre-ADR-027 rules, κ = 0).
     /// </summary>
     public static long Seen(GameData data, WorldState s, int ix)
     {
@@ -124,7 +124,7 @@ internal static class Markets
         return offered == 0 ? s.Stock[ix] : Math2.SatAdd(s.Stock[ix], k.MulRound(offered));
     }
 
-    /// <summary>Bid for one unit at the stock the price reads: what a fill of goods on offer earns a unit (ADR-026).</summary>
+    /// <summary>Bid for one unit at the stock the price reads: what a fill of goods on offer earns a unit (ADR-027).</summary>
     public static long UnitBid(GameData data, WorldState s, int city, int good)
     {
         long p = PriceAt(data, s, city, good, Seen(data, s, s.Ix(city, good)));

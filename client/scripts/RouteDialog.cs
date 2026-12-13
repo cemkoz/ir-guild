@@ -126,7 +126,7 @@ public partial class RouteDialog : VBoxContainer
         _qtyNote = Kit.Label("", Kit.Caps, 13, new Color("8A6A22"));
         _footer.AddChild(Block("Load each month", stepper, _qtyNote));
 
-        // At the destination: into the warehouse, or on offer at the market with a floor (ADR-026: sales clear at the market's pace).
+        // At the destination: into the warehouse, or on offer at the market with a floor (ADR-027: sales clear at the market's pace).
         var seg = new HBoxContainer();
         seg.AddThemeConstantOverride("separation", 0);
         _toWarehouse = Segment("To my warehouse", () => { _sell = false; UpdateFooter(); }, "The goods wait in your warehouse there: for your works, or for an order to send or offer them");

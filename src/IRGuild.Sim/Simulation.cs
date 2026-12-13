@@ -81,6 +81,7 @@ public sealed class Simulation
         Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
         CreditSystem.Init(data, State);
         WageSystem.Init(data, State);
+        TownSystem.Init(data, State);
         BoomSystem.Init(data, State);
         Lines.LineSystem.Init(data, State);
         Transport.UpdateEras(data, State, log: false);
@@ -219,7 +220,7 @@ public sealed class Simulation
             Lines.LineSystem.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
         }
-        if (GameClock.IsMonthStart(t)) EconomySystems.Monthly(Data, State);
+        if (GameClock.IsMonthStart(t)) { EconomySystems.Monthly(Data, State); TownSystem.Monthly(Data, State); }
         EconomySystems.Arrivals(Data, State);
         if (GameClock.IsWeekStart(t))
         {
@@ -298,7 +299,7 @@ public sealed class Simulation
         return Data.Cities[c].HasMarket[g] ? Markets.SaleRevenue(Data, State, c, g, qty) : 0;
     }
 
-    /// <summary>What an instant sale to the dealers (SellCommand) would raise now: the market quote less the dealer discount (ADR-026).</summary>
+    /// <summary>What an instant sale to the dealers (SellCommand) would raise now: the market quote less the dealer discount (ADR-027).</summary>
     public long QuoteSellNow(string city, string good, long qty)
     {
         long q = QuoteSell(city, good, qty);
