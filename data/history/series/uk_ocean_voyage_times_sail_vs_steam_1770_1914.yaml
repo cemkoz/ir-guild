@@ -31,7 +31,7 @@ observations:
   value: 37.5
   value_normalised: 37.5
   type: estimate
-  confidence: high
+  confidence: medium
   source: Robert G. Albion, Square-Riggers on Schedule (Princeton UP, 1938); C. Knick Harley (1988)
   notes: Westbound sailing packets/merchantmen averaged 35-40 days against westerlies & Gulf Stream (eastbound return
     ~22-25 days)
@@ -48,7 +48,7 @@ observations:
   value: 9.0
   value_normalised: 9.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: C. Knick Harley (1988); Martin Stopford, Maritime Economics
   notes: Iron screw compound-engine liners 8-10 days (bulk tramp steamers ~12-14 days)
 - year: 1900
@@ -106,7 +106,7 @@ observations:
   value: 2.5
   value_normalised: 2.5
   type: estimate
-  confidence: high
+  confidence: medium
   source: General Steam Navigation Co. schedules (1825-1845); Philip Bagwell (1974)
   notes: Paddle steamers London-Hamburg ~48-60 hours (~2.5 days), cutting North Sea transit by two-thirds
 - year: 1890
@@ -114,7 +114,7 @@ observations:
   value: 1.5
   value_normalised: 1.5
   type: estimate
-  confidence: high
+  confidence: medium
   source: Board of Trade / Bradshaw Continental Guide
   notes: Screw cargo/mail steamers ~34-40 hours (~1.5 days)
 - year: 1800
@@ -122,7 +122,7 @@ observations:
   value: 120.0
   value_normalised: 120.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: K.N. Chaudhuri, The Trading World of Asia and the English East India Company (CUP, 1978); Daniel Headrick
     (1981)
   notes: 'East Indiamen via Cape of Good Hope: 3-5 months (90-150 days, monsoon-dependent)'
@@ -131,7 +131,7 @@ observations:
   value: 35.0
   value_normalised: 35.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: P&O / East India Company Overland Mail Route (Alexandria-Suez); Daniel Headrick, Tools of Empire (1981)
   notes: Hybrid steam-overland mail/passenger route via Alexandria & Red Sea cut transit to ~35 days (bulk freight
     still went ~100-120 days via Cape sail)
@@ -140,7 +140,7 @@ observations:
   value: 22.5
   value_normalised: 22.5
   type: estimate
-  confidence: high
+  confidence: medium
   source: Max Fletcher, 'The Suez Canal and World Shipping, 1869-1914', JEH 18(4), 1958, pp. 556-573
   notes: 'Suez Canal opened 17 Nov 1869 (~4,500 nautical miles saved): all-water steam transit London-Bombay fell
     immediately to 21-24 days'
@@ -149,7 +149,7 @@ observations:
   value: 17.0
   value_normalised: 17.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: P&O Mail Schedules; Max Fletcher (1958)
   notes: 'Mature Suez steamships: 16-18 days mail/passenger, ~22-26 days bulk cargo steamers'
 - year: 1800
@@ -157,7 +157,7 @@ observations:
   value: 150.0
   value_normalised: 150.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: K.N. Chaudhuri (1978); Michael Greenberg, British Trade and the Opening of China (1951)
   notes: 'East Indiamen via Cape of Good Hope: 4-6 months (120-180 days)'
 - year: 1865
@@ -173,7 +173,7 @@ observations:
   value: 55.0
   value_normalised: 55.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: Max Fletcher (1958), JEH 18(4); C. Knick Harley (1988)
   notes: Early Suez compound-engine cargo steamers ~50-60 days, rapidly displacing Tea Clippers in China trade
 - year: 1900
@@ -181,6 +181,6 @@ observations:
   value: 35.0
   value_normalised: 35.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: P&O / Blue Funnel Line schedules; Max Fletcher (1958)
   notes: 'Steel triple-expansion steamers via Suez: 30-40 days'
