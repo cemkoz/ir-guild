@@ -48,16 +48,21 @@ powers, ADR-011). Sources go in the data file. The figures below are game-design
 
 | Type | Service | From | Needs Act | Capital / upkeep | Capacity | Extra effect |
 |---|---|---|---|---|---|---|
-| Voluntary infirmary | Health | 1770 | none | £4k / £400 | 40k | |
-| Fever hospital | Health | 1796 | none | £3k / £300 | 30k | halves the death-rate hit of epidemic years (later) |
-| Waterworks | Health | 1810 | Public Health 1848 for municipal ones; private companies earlier | £30k / £1.5k | 150k | |
-| Improvement commission | Streets | 1770 | a local improvement Act (private Act, ADR-011) | £5k / £500 | 50k | |
-| Park | Culture | 1840 | none | £8k / £300 | 60k | |
-| Public library | Culture | 1850 | Public Libraries Act | £6k / £600 | 50k | |
-| Museum and art gallery | Culture | 1845 | Museums Act | £15k / £800 | 80k | large status |
-| Literary and philosophical society | Learning | 1781 | none | £2k / £200 | 30k | members' houses get new methods 1 year early, like Innovator (PR 142) |
-| Mechanics' institute | Learning | 1823 | none | £3k / £300 | 30k | local works −3% labour per batch at full Learning coverage |
-| University college | Learning | 1851 | none | £60k / £4k | 200k | doubles family know-how learning in town; local tech diffusion +25% |
+| Voluntary infirmary | Health | 1770 | none | £20k / £1.5k | 40k | |
+| Fever hospital | Health | 1796 | none | £15k / £1.2k | 30k | halves the death-rate hit of epidemic years (later) |
+| Waterworks | Health | 1810 | Public Health 1848 for municipal ones; private companies earlier | £120k / £6k | 150k | |
+| Improvement commission | Streets | 1770 | a local improvement Act (private Act, ADR-011) | £20k / £2k | 50k | |
+| Park | Culture | 1840 | none | £40k / £1.5k | 60k | |
+| Public library | Culture | 1850 | Public Libraries Act | £30k / £2.5k | 50k | |
+| Museum and art gallery | Culture | 1845 | Museums Act | £80k / £4k | 80k | large status |
+| Literary and philosophical society | Learning | 1781 | none | £10k / £1k | 30k | members' houses get new methods 1 year early, like Innovator (PR 142) |
+| Mechanics' institute | Learning | 1823 | none | £15k / £1.2k | 30k | local works −3% labour per batch at full Learning coverage |
+| University college | Learning | 1851 | none | £250k / £15k | 200k | doubles family know-how learning in town; local tech diffusion +25% |
+
+**Mostly consumption (Cem, 2026-12-13):** "they should be pretty expensive despite the benefits, so mostly consumption spending for the
+players." Prices are about 4–5× the first draft. Acceptance: for a house that owns works in the town, the present value of the extra
+profit from an institution's growth effects (more demand, labour and plots, at the house's discount rate) is **under 30% of its
+cost**. Status, the name and the look are the rest of the return. `towns-stress` gains a check that reports this ratio per type.
 
 **Hands-off:** historical institutions appear as background ("public subscription"), each when its town first reaches the
 population at which the historical one was founded, not on a date. Examples: Manchester Lit and Phil 1781, Royal Institution
@@ -65,8 +70,18 @@ Liverpool 1814, Owens College 1851, Mason College 1875. The background path of c
 player who founds early gets ahead of it.
 
 ## Commands and state
-- `found_institution {firm, city, type}` pays capital, adds an institution (patron = firm, named "The <House> <Type>"), and takes a
-  **civic site**.
+- `found_institution {firm, city, type, name?, look?}` pays capital, adds an institution with the firm as patron, and takes a **civic
+  site**. The default name is "The <House> <Type>".
+- **Naming and look (Cem, 2026-12-13):** you can name your institution and customise how it looks.
+  - `rename_institution {firm, institutionId, name}`: the patron only, 40 characters at most.
+  - `restyle_institution {firm, institutionId, look}`: the patron only. It costs 10% of capital (refacing) and can be used once a
+    decade.
+  - `look` is `{style, material, ornament}`. **Style** is one of Palladian, Greek Revival, Gothic Revival or Italianate, each available
+    from the year it became fashionable (Gothic Revival civic buildings from about 1835, Italianate from about 1845). **Material** is
+    brick, stone or terracotta (terracotta from 1860). **Ornament** is plain, columned, towered or domed; each step up adds 15% to
+    capital and gives more prestige.
+  - Look and name are hashed state, so every multiplayer peer sees the same building. Their only sim effect is prestige from ornament.
+    The client draws the elevation from these parts, and the graphics thread owns the sprite kit.
 - `endow_institution {firm, institutionId, farthings}` adds to its endowment. Upkeep is paid from the endowment first, then by the
   patron each January if `patronPays`. With neither, quality decays.
 - `set_patronage {firm, institutionId, pays}` sets `patronPays`.
@@ -87,7 +102,8 @@ Refit B(t) by `towns-calibrate` with background institutions on, then re-run `to
 
 ## Mock for Cem (before the client is built)
 The town card's Growth tab gets an **Institutions** section with four service bars (coverage), the list of institutions (patron, quality
-and upkeep) and a "Found…" folio for each available type (cost, upkeep and effects in one sentence). The graphics thread draws the mock.
+and upkeep) and a "Found…" folio for each available type (cost, upkeep and effects in one sentence). The "Found…" folio and each institution's own folio have a name field and a look picker (style, material and ornament, with a live
+elevation preview and the cost of each choice). The graphics thread draws the mock.
 
 ## Open
 - Epidemics (cholera 1832, 1849, 1866) as events whose death toll falls with health coverage.
