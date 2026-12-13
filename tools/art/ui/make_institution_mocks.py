@@ -177,3 +177,61 @@ for i, s in enumerate(K.STYLES):
 kit_html = kit_html.split('<div class="g">')[0] + f'<div class="g">{grid}</div>' + '<div class="mock"' + kit_html.split('<div class="mock"')[1]
 (UI / "_mock_institutions_kit.html").write_text(kit_html)
 print("wrote 3 mocks")
+
+# ---- v2 of the town tab (Cem 2026-12-13: "very text dense"): gauges, icon rows, type tiles; explanations on hover ----
+ICON = {  # small engraved glyphs per service
+    "Health": '<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="#F7F1E3" stroke="#2B2420" stroke-width="1.4"/>',
+    "Streets": '<path d="M12 21V8M8 8h8l-2-4h-4z" stroke="#2B2420" stroke-width="1.6" fill="#F7F1E3"/><circle cx="12" cy="11" r="2" fill="#D9A936"/>',
+    "Culture": '<path d="M4 9l8-5 8 5zM6 10v8M10 10v8M14 10v8M18 10v8M4 19h16" stroke="#2B2420" stroke-width="1.5" fill="#F7F1E3"/>',
+    "Learning": '<path d="M3 6c3-1 6-1 9 1c3-2 6-2 9-1v12c-3-1-6-1-9 1c-3-2-6-2-9-1z M12 7v12" stroke="#2B2420" stroke-width="1.5" fill="#F7F1E3"/>',
+}
+def ico(svc_, size=44):
+    return (f'<svg width="{size}" height="{size}" viewBox="-4 -4 32 32"><circle cx="12" cy="12" r="15" fill="{SVC_COL[svc_]}" stroke="#2B2420" stroke-width="1.6"/>{ICON[svc_]}</svg>')
+def gauge(svc_, pct, badge=""):
+    return (f'<div class="gg"><div style="display:flex;align-items:center;gap:10px">{ico(svc_)}<div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:baseline">'
+            f'<span style="font:400 19px Caslon">{svc_}</span><span style="font:700 26px Caslon">{pct}%</span></div>'
+            f'<div class="gbar"><b style="width:{pct}%;background:{SVC_COL[svc_]}"></b></div></div></div>{badge}</div>')
+def irow(style, mat, orn, name, svc_, q, you=False):
+    flag = '<svg width="18" height="22"><path d="M3 2V21" stroke="#2B2420" stroke-width="1.6"/><path d="M3 2h13l-4 4 4 4H3z" fill="#8E2F3A" stroke="#2B2420"/></svg>' if you else ""
+    pips = "".join(f'<i style="background:{"#346454" if k < round(q / 20) else "#E2D5B8"}"></i>' for k in range(5))
+    return (f'<div class="ir2"><div class="el">{el(style, mat, orn)}</div>{ico(svc_, 26)}<b>{name}</b>{flag}<span class="pp">{pips}</span><span style="color:#2F4F6F;font-weight:700">›</span></div>')
+def ttile(svc_, name, cost, lock=False):
+    return (f'<div class="tt{" lk2" if lock else ""}">{ico(svc_, 34)}<div><b>{name}</b><span>{"🔒 " if lock else ""}£{cost}</span></div></div>')
+
+STYLE2 = """
+.gg{background:#FBF6E8;border:1px solid #C9B892;padding:10px 12px;position:relative}
+.gbar{height:10px;background:#E2D5B8;border:1px solid #8C7E6E;position:relative;margin-top:4px}.gbar b{position:absolute;left:0;top:0;bottom:0}
+.bdg{display:inline-block;margin-top:8px;font:500 12px Franklin;letter-spacing:.06em;text-transform:uppercase;color:#9E3826;border:1.5px solid #9E3826;background:#F6E2DA;padding:2px 8px}
+.ir2{display:flex;align-items:center;gap:12px;padding:6px 10px;border-bottom:1px solid #D8CBAA;background:#FBF6E8}
+.ir2 .el{width:64px;height:50px;flex:none;overflow:hidden}.ir2 .el svg{width:64px;height:65px;margin-top:-12px}
+.ir2 b{font:700 19px Caslon;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp{display:flex;gap:3px}.pp i{width:12px;height:12px;border:1px solid #2B2420;display:inline-block}
+.tt{display:flex;gap:10px;align-items:center;border:1px solid #C9B892;background:#FBF6E8;padding:8px 10px}.tt b{display:block;font:700 17px Caslon;white-space:nowrap}.tt span{font:400 16px Caslon;color:#5A4E44}
+.tt.lk2{opacity:.5}
+.hov{position:absolute;background:#FBF6E8;border:1.5px solid #2B2420;box-shadow:5px 5px 0 rgba(43,36,32,.25);padding:10px 14px;font-size:16px;line-height:1.35;width:330px;z-index:4}
+"""
+side_v2 = f"""<div class="side">
+<div class="tabs"><span>Market</span><span>Industry</span><span>Routes</span><span class="on">Growth</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h1">Manchester</div><div style="font:400 19px Caslon">182,400 <span class="pos">▲ 2.4%</span></div></div>
+<div class="sub"><span>Services</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+{gauge("Health", 38, '<span class="bdg">Works keep ×0.81</span>')}{gauge("Streets", 64)}{gauge("Culture", 0)}{gauge("Learning", 45)}
+</div>
+<div class="sub" style="margin-top:16px"><span>Institutions</span><span style="display:flex;gap:8px;align-items:center">Sites <span class="sites"><i class="u"></i><i class="u"></i><i class="u"></i><i class="f"></i></span> 3 of 4</span></div>
+{irow("Palladian", "stone", "columned", "The Ashworth Infirmary", "Health", 92, True)}
+{irow("Greek Revival", "stone", "plain", "Manchester Lit. and Phil.", "Learning", 80)}
+{irow("Palladian", "brick", "towered", "Improvement Commission", "Streets", 70)}
+<div class="sub" style="margin-top:16px"><span>Found</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+{ttile("Health", "Fever hospital", "15,000")}{ttile("Health", "Waterworks", "120,000")}{ttile("Learning", "Mechanics’ inst.", "15,000")}
+{ttile("Culture", "Park", "40,000", True)}{ttile("Culture", "Library", "30,000", True)}{ttile("Learning", "University", "250,000", True)}
+</div>
+</div>
+<div class="hov" style="left:868px;top:212px"><b>Health 38%</b><br>Infirmaries and clean water. Works here keep <b>×0.81</b> of the people they draw: ×0.60 with none, ×1.15 with all. The rest die or leave.</div>"""
+town2 = f"""<!doctype html><html><head><meta charset="utf-8"><title>Institutions v2</title><style>{CSS}{EXTRA}{MORE}{STYLE}{STYLE2}
+.mapbg{{position:absolute;left:28px;top:84px;right:740px;bottom:24px;border:2px solid #2B2420;overflow:hidden;background:#E9DFC6}}
+.mapbg img{{width:100%;height:100%;object-fit:cover;opacity:.92}}</style></head><body>
+<div id="desk"></div>{TOP}<div class="mapbg"><img src="../city/manchester/plan_1835.svg"></div>{plan_overlay()}{side_v2}
+<div class="mock" style="left:36px;bottom:2px">MOCK v2 — placeholder numbers · Town card › Growth: gauges, icon rows, type tiles; explanations on hover (shown on Health)</div></body></html>"""
+(UI / "_mock_institutions_town_v2.html").write_text(town2)
+print("wrote v2")
