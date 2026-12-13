@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using Godot;
 using IRGuild.Sim.Commands;
+using IRGuild.Client.Widgets;
 using IRGuild.Sim.Dynasty;
 
 namespace IRGuild.Client;
@@ -40,6 +41,8 @@ public static class FamilyCouncil
         hc.AddChild(Tip(Ui.Label($"Standing: {Ordinal(place)} of {live} families", 16, UiTheme.Gold),
             "Status is positional: what counts is your rank among families, so the price of rank rises as everyone gets richer. " +
             "Rank improves marriages, credit, patronage and your weight in Parliament."));
+        hc.AddChild(Ui.Row(Ui.Button("Family tree", () => OpenTree(body, g, fam, dd, refresh),
+            "Three generations: parents, the head and his wife, children and their husbands and wives, grandchildren. The recent dead are in mourning frames.")));
         head.AddChild(hc);
         body.AddChild(head);
 
@@ -85,12 +88,13 @@ public static class FamilyCouncil
             {
                 new("Age", m.Age.ToString(CultureInfo.InvariantCulture)),
                 new("Best trade", BestTrade(dd, m.KnowHowPermille)),
-                new("Character", TraitNames(dd, m.Traits), null, TraitTip(dd, m.Traits)),
+                new("Character", ShortTraits(dd, m.Traits), null, TraitTip(dd, m.Traits)),
             };
             if (m.Manages is long b) mf.Add(new("Runs", WorksName(g, b)));
             var verdict = suit is { Suitors.Count: > 0 } && !m.Held ? Folio.Verdict.Marginal : Folio.Verdict.Neutral;
             Folio.AddRow(body, "members", m.Id.ToString(CultureInfo.InvariantCulture), null, m.Name, desc, mf, verdict,
-                verdict == Folio.Verdict.Marginal ? "MARRIAGEABLE" : null, () => MemberFolio(g, dd, fam, mm, suit, refresh), refresh);
+                verdict == Folio.Verdict.Marginal ? "MARRIAGEABLE" : null, () => MemberFolio(g, dd, fam, mm, suit, refresh), refresh,
+                lead: new Portrait(Spec(g, fam, m), 48));
         }
 
         // ── Sons-in-law ──
@@ -110,7 +114,7 @@ public static class FamilyCouncil
                             "How much of the family's interest he takes as his own (40–80%). Children and a happy match raise it; widowhood and quarrels lower it."),
                         new("Best trade", BestTrade(dd, s.KnowHowPermille)),
                         new("Runs", s.Manages is long sb ? WorksName(g, sb) : "nothing"),
-                    }, Folio.Verdict.Neutral, null, () => AppointFolio(g, fam, ss, refresh), refresh);
+                    }, Folio.Verdict.Neutral, null, () => AppointFolio(g, fam, ss, refresh), refresh, lead: new Portrait(Spec(g, fam, s), 48));
             }
         }
     }
@@ -151,7 +155,7 @@ public static class FamilyCouncil
         // ── Top: portrait beside the facts; then character and know-how (the panel is narrow, so these stack) ──
         var top = new HBoxContainer();
         top.AddThemeConstantOverride("separation", 20);
-        top.AddChild(Portrait(g.Snap.Year, m.Male, m.Age, m.Name));
+        top.AddChild(new Portrait(Spec(g, fam, m), 96) { TooltipText = m.Name, SizeFlagsVertical = Control.SizeFlags.ShrinkBegin });
         var side = Ui.Column(0);
         side.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         var facts = new List<(string, string, string?)>
@@ -313,23 +317,86 @@ public static class FamilyCouncil
 
     private static string Cap(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
 
-    /// <summary>A period portrait frame with a silhouette (placeholder until the graphics thread's portraits land).</summary>
-    private static Control Portrait(int year, bool male, int age, string name)
+    /// <summary>
+    /// The family tree as a drill-in window (style guide §0: heavy views are their own screens). Rows by generation, partners
+    /// beside. Clicking a living member or son-in-law opens their card in the Family tab.
+    /// </summary>
+    private static void OpenTree(Control anchor, GameSession g, FamilySnapshot fam, DynastyData dd, Action refresh)
     {
-        string frame = year < 1830 ? "portrait_oval_copperplate_1770" : year < 1860 ? "portrait_oval_steel_1830" : year < 1900 ? "portrait_oval_litho_1860" : "portrait_oval_chromo_1900";
-        string sil = $"silhouette_{(male ? "man" : "woman")}_{(year < 1820 ? "1770" : "1850")}";
-        var portrait = new Control { CustomMinimumSize = new Vector2(96, 120) };
-        portrait.SizeFlagsVertical = Control.SizeFlags.ShrinkBegin;
-        foreach (var path in new[] { $"res://assets/dynasty/frames/{sil}.svg", $"res://assets/dynasty/frames/{frame}.svg" })
-            if (Load(path) is { } tex)
-            {
-                var tr = new TextureRect { Texture = tex, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered };
-                tr.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-                portrait.AddChild(tr);
-            }
-        portrait.TooltipText = name;
-        return portrait;
+        var all = fam.Members.Concat(fam.SonsInLaw).Concat(fam.Kin ?? Array.Empty<PersonSnapshot>()).GroupBy(p => p.Id).Select(x => x.First()).ToList();
+        var byId = all.ToDictionary(p => p.Id);
+        var head = fam.Members.FirstOrDefault(m => m.Role == "head");
+        var nodes = new List<TreeNode>();
+        var placed = new HashSet<long>();
+        string Line(PersonSnapshot p) => p.DeathYear is int d ? $"d. {d}, aged {p.Age}"
+            : $"{p.Age}, {RoleWord(p.Role).ToLowerInvariant()}" + (p.Manages is long b ? $", runs {WorksName(g, b)}" : "");
+        void Add(PersonSnapshot p, int gen, long? partnerOf = null)
+        {
+            if (!placed.Add(p.Id)) return;
+            nodes.Add(new TreeNode(p.Id, p.Name, Line(p), gen, Spec(g, fam, p), partnerOf, head != null && p.Id == head.Id));
+        }
+        // The spouse of p, if known: a living member, a son-in-law, or one of the kin.
+        PersonSnapshot? SpouseOf(PersonSnapshot p) =>
+            p.SpouseId is long sid && byId.TryGetValue(sid, out var sp) ? sp
+            : all.FirstOrDefault(x => x.SpouseId == p.Id);
+        void Couple(PersonSnapshot p, int gen)
+        {
+            Add(p, gen);
+            if (SpouseOf(p) is { } sp) Add(sp, gen, p.Id);
+        }
+        bool ChildOf(PersonSnapshot c, PersonSnapshot p) => c.FatherId == p.Id || c.MotherId == p.Id;
+
+        if (head != null)
+        {
+            // Parents of the head.
+            var father = head.FatherId is long f && byId.TryGetValue(f, out var fp) ? fp : null;
+            var mother = head.MotherId is long mo && byId.TryGetValue(mo, out var mp) ? mp : null;
+            if (father != null) { Add(father, -1); if (mother != null) Add(mother, -1, father.Id); }
+            else if (mother != null) Add(mother, -1);
+            Couple(head, 0);
+            var couple = new[] { head, SpouseOf(head) }.Where(x => x != null).Select(x => x!).ToList();
+            var children = all.Where(c => couple.Any(p => ChildOf(c, p))).OrderByDescending(c => c.Age).ToList();
+            foreach (var c in children) Couple(c, 1);
+            foreach (var c in children)
+                foreach (var gc in all.Where(x => ChildOf(x, c) || (SpouseOf(c) is { } sc && ChildOf(x, sc))).OrderByDescending(x => x.Age))
+                    Add(gc, 2);
+        }
+        // Anyone living left over (a cousin who inherited, a widowed aunt): beside the head's generation.
+        foreach (var m in fam.Members.Where(m => !placed.Contains(m.Id))) Add(m, 0);
+
+        var tree = new FamilyTree { Nodes = nodes };
+        var win = new Window { Title = $"The {fam.Surname} family", Size = new Vector2I(1240, 760), Exclusive = true, Transient = true, WrapControls = false };
+        var scroll = new ScrollContainer();
+        scroll.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        var pad = new MarginContainer();
+        foreach (var side in new[] { "left", "right", "top", "bottom" }) pad.AddThemeConstantOverride("margin_" + side, 24);
+        pad.AddChild(tree);
+        scroll.AddChild(pad);
+        var bg = new PanelContainer();
+        bg.AddThemeStyleboxOverride("panel", new StyleBoxFlat { BgColor = Palette.PaperLight });
+        bg.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        bg.AddChild(scroll);
+        win.AddChild(bg);
+        tree.PersonClicked += id =>
+        {
+            if (fam.Members.Any(m => m.Id == id)) Folio.Open("members", id.ToString(CultureInfo.InvariantCulture));
+            else if (fam.SonsInLaw.Any(m => m.Id == id)) Folio.Open("sil", id.ToString(CultureInfo.InvariantCulture));
+            else return;
+            win.QueueFree();
+            refresh();
+        };
+        win.CloseRequested += win.QueueFree;
+        anchor.GetTree().Root.AddChild(win);
+        win.PopupCentered();
     }
+
+    private static PortraitSpec Spec(GameSession g, FamilySnapshot fam, PersonSnapshot m) =>
+        new(m.Id, m.Male, m.Age, g.Snap.Year, fam.Class, m.Traits, m.DeathYear != null);
+
+    /// <summary>First trait, and how many more (the full list is on hover and in the card).</summary>
+    private static string ShortTraits(DynastyData dd, string[]? ids) =>
+        ids is null || ids.Length == 0 ? "—" : (TraitOf(dd, ids[0])?.Name ?? ids[0]) + (ids.Length > 1 ? $" +{ids.Length - 1}" : "");
+
 
     private static Control SuitorTable(GameSession g, DynastyData dd, PersonSnapshot m, SuitorListSnapshot suit)
     {
@@ -416,7 +483,7 @@ public static class FamilyCouncil
         return Tex[path] = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
     }
 
-    /// <summary>The family's arms (from the crest kit's composed examples) beside the head's portrait silhouette in a period frame.</summary>
+    /// <summary>The family's arms (from the crest kit's composed examples) beside the head's engraved portrait.</summary>
     private static Control Crest(GameSession g, FamilySnapshot fam)
     {
         var row = Ui.Row();
@@ -427,19 +494,8 @@ public static class FamilyCouncil
         if (Load($"res://assets/dynasty/crest/examples/{crest}.svg") is { } c)
             row.AddChild(new TextureRect { Texture = c, CustomMinimumSize = new Vector2(96, 96), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         var headP = fam.Members.FirstOrDefault(m => m.Role == "head");
-        int year = g.Snap.Year;
-        string frame = year < 1830 ? "portrait_oval_copperplate_1770" : year < 1860 ? "portrait_oval_steel_1830" : year < 1900 ? "portrait_oval_litho_1860" : "portrait_oval_chromo_1900";
-        string sil = $"silhouette_{(headP?.Male ?? true ? "man" : "woman")}_{(year < 1820 ? "1770" : "1850")}";
-        var portrait = new Control { CustomMinimumSize = new Vector2(80, 100) };
-        foreach (var path in new[] { $"res://assets/dynasty/frames/{sil}.svg", $"res://assets/dynasty/frames/{frame}.svg" })
-            if (Load(path) is { } tex)
-            {
-                var tr = new TextureRect { Texture = tex, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered };
-                tr.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-                portrait.AddChild(tr);
-            }
-        if (headP != null) portrait.TooltipText = headP.Name + ", head of the family";
-        row.AddChild(portrait);
+        if (headP != null)
+            row.AddChild(new Portrait(Spec(g, fam, headP), 80) { TooltipText = headP.Name + ", head of the family" });
         return row;
     }
 
