@@ -40,29 +40,13 @@ public class AgencyTests
         sim.Enqueue(new CreateRouteCommand(sim.State.Tick, P, "manchester", "new_york", "cotton_cloth", 100, true, true));
         sim.StepMonth();
         Assert.Contains(sim.Snapshot().Routes, r => r.To == "new_york");
-        Assert.True(f.LastMonth.Carriage >= Agencies.UpkeepAt(d, d.CityIndex("new_york")));
+        Assert.True(f.LastMonth.Carriage >= d.Economy.AgencyUpkeepPerMonthFarthings);
 
         // Closing it ends the routes there.
         sim.Enqueue(new CloseAgencyCommand(sim.State.Tick, P, "new_york"));
         sim.RunTicks(1);
         Assert.DoesNotContain(sim.Snapshot().Routes, r => r.To == "new_york" && r.Firm == P);
         Assert.Empty(sim.Snapshot().Player!.Agencies!);
-    }
-
-    [Fact]
-    public void Upkeep_IsSetPerPort_FarPortsCostMore()
-    {
-        // ADR-024 addendum (uk_overseas_merchant_agency_costs_1800): ~£300/yr at Hamburg and New York, ~£500/yr at Bombay.
-        var d = TestData.Load();
-        long ny = Agencies.UpkeepAt(d, d.CityIndex("new_york")), bom = Agencies.UpkeepAt(d, d.CityIndex("bombay"));
-        Assert.Equal(300 * 960 / 12, ny);
-        Assert.Equal(500 * 960 / 12, bom);
-        var sim = new Simulation(d, 1, "merchant");
-        sim.Enqueue(new OpenAgencyCommand(0, P, "new_york"));
-        sim.Enqueue(new OpenAgencyCommand(0, P, "bombay"));
-        sim.StepMonth();
-        var f = sim.State.Firms.First(x => x.Id == P);
-        Assert.True(f.LastMonth.Carriage >= ny + bom);
     }
 
     [Fact]

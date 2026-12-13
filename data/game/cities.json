@@ -943,14 +943,13 @@
     ],
     "industries": [],
     "calibration": "placeholder-phase0",
-    "notes": "American South and West Indies: raw cotton for Liverpool; buys British cloth and hardware. Effective market size, not the region's population (ADR-008). Agency upkeep £300/yr (data/history uk_overseas_merchant_agency_costs_1800: resident agent ~£300/yr at Hamburg/New York, ~£500/yr at Bombay/Canton/Para; also the order of a 2.5-5% correspondent commission on a small house's turnover).",
+    "notes": "American South and West Indies: raw cotton for Liverpool; buys British cloth and hardware. Effective market size, not the region's population (ADR-008).",
     "mapX": 0,
     "mapY": 0,
     "plots": {},
     "abroad": true,
     "region": "America (cotton South)",
-    "marketDepthMultiplier": 20,
-    "agencyUpkeepPerMonthFarthings": 24000
+    "marketDepthMultiplier": 20
   },
   {
     "id": "new_york",
@@ -1044,14 +1043,13 @@
     ],
     "industries": [],
     "calibration": "placeholder-phase0",
-    "notes": "Northern states: grain to spare; buys British cloth and hardware. Effective market size, not the region's population (ADR-008). Agency upkeep £300/yr (data/history uk_overseas_merchant_agency_costs_1800: resident agent ~£300/yr at Hamburg/New York, ~£500/yr at Bombay/Canton/Para; also the order of a 2.5-5% correspondent commission on a small house's turnover).",
+    "notes": "Northern states: grain to spare; buys British cloth and hardware. Effective market size, not the region's population (ADR-008).",
     "mapX": 0,
     "mapY": 0,
     "plots": {},
     "abroad": true,
     "region": "America",
-    "marketDepthMultiplier": 20,
-    "agencyUpkeepPerMonthFarthings": 24000
+    "marketDepthMultiplier": 20
   },
   {
     "id": "hamburg",
@@ -1183,14 +1181,13 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "Gateway to northern Europe: Baltic grain; continental weavers buy British yarn. Effective market size, not the region's population (ADR-008). Agency upkeep £300/yr (data/history uk_overseas_merchant_agency_costs_1800: resident agent ~£300/yr at Hamburg/New York, ~£500/yr at Bombay/Canton/Para; also the order of a 2.5-5% correspondent commission on a small house's turnover).",
+    "notes": "Gateway to northern Europe: Baltic grain; continental weavers buy British yarn. Effective market size, not the region's population (ADR-008).",
     "mapX": 0,
     "mapY": 0,
     "plots": {},
     "abroad": true,
     "region": "Europe",
-    "marketDepthMultiplier": 20,
-    "agencyUpkeepPerMonthFarthings": 24000
+    "marketDepthMultiplier": 20
   },
   {
     "id": "bombay",
@@ -1284,14 +1281,13 @@
     ],
     "industries": [],
     "calibration": "placeholder-phase0",
-    "notes": "Western India: Surat raw cotton; handloom cloth that Lancashire may undersell. EIC monopoly until 1813. Effective market size, not the region's population (ADR-008). Agency upkeep £500/yr (data/history uk_overseas_merchant_agency_costs_1800: resident agent ~£300/yr at Hamburg/New York, ~£500/yr at Bombay/Canton/Para; also the order of a 2.5-5% correspondent commission on a small house's turnover).",
+    "notes": "Western India: Surat raw cotton; handloom cloth that Lancashire may undersell. EIC monopoly until 1813. Effective market size, not the region's population (ADR-008).",
     "mapX": 0,
     "mapY": 0,
     "plots": {},
     "abroad": true,
     "region": "India",
-    "marketDepthMultiplier": 20,
-    "agencyUpkeepPerMonthFarthings": 40000
+    "marketDepthMultiplier": 20
   },
   {
     "id": "canton",
@@ -1393,14 +1389,13 @@
       }
     ],
     "calibration": "placeholder-phase0",
-    "notes": "The Canton system: Chinese weavers buy Indian raw cotton; nankeens. EIC monopoly until 1834. Effective market size, not the region's population (ADR-008). Agency upkeep £500/yr (data/history uk_overseas_merchant_agency_costs_1800: resident agent ~£300/yr at Hamburg/New York, ~£500/yr at Bombay/Canton/Para; also the order of a 2.5-5% correspondent commission on a small house's turnover).",
+    "notes": "The Canton system: Chinese weavers buy Indian raw cotton; nankeens. EIC monopoly until 1834. Effective market size, not the region's population (ADR-008).",
     "mapX": 0,
     "mapY": 0,
     "plots": {},
     "abroad": true,
     "region": "China",
-    "marketDepthMultiplier": 20,
-    "agencyUpkeepPerMonthFarthings": 40000
+    "marketDepthMultiplier": 20
   },
   {
     "id": "para",
@@ -1424,13 +1419,12 @@
     ],
     "industries": [],
     "calibration": "placeholder-phase0",
-    "notes": "Belém do Pará: wild Hevea rubber tapped across the Amazon, shipped to Liverpool. Effective market size, not the region's population (ADR-008). Malayan plantations (after ~1910) are not modelled. Agency upkeep £500/yr (data/history uk_overseas_merchant_agency_costs_1800: resident agent ~£300/yr at Hamburg/New York, ~£500/yr at Bombay/Canton/Para; also the order of a 2.5-5% correspondent commission on a small house's turnover).",
+    "notes": "Belém do Pará: wild Hevea rubber tapped across the Amazon, shipped to Liverpool. Effective market size, not the region's population (ADR-008). Malayan plantations (after ~1910) are not modelled.",
     "mapX": 0,
     "mapY": 0,
     "plots": {},
     "abroad": true,
     "region": "Brazil (Amazon rubber)",
-    "marketDepthMultiplier": 20,
-    "agencyUpkeepPerMonthFarthings": 40000
+    "marketDepthMultiplier": 20
   }
 ]

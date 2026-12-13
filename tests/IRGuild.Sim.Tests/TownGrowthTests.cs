@@ -147,14 +147,13 @@ public class TownGrowthTests
     public void HandsOff_OneSeed_TracksTheCensus()
     {
         // The calibration (towns-calibrate) fits the 16-seed median; one seed varies with where the AI houses build
-        // (towns-stress: hands-off seeds span 0.72–1.55 of the census after the sourced line/agency recalibration, Sheffield and
-        // Birmingham widest; the 16-seed median stays within ±10% at every decade, ADR-026's acceptance).
+        // (towns-stress: hands-off seeds span 0.77–1.35 of the census, Sheffield and Birmingham widest).
         var sim = new Simulation(TestData.Load(), 7, withPlayer: false);
         Months(sim, (1831 - 1770) * 12);
         foreach (var t in sim.Data.Towns!.File.Towns)
         {
             long census = t.Census.Single(p => p.Year == 1831).Population;
-            Assert.InRange(Town(sim, t.City).Population, census * 70 / 100, census * 135 / 100);
+            Assert.InRange(Town(sim, t.City).Population, census * 75 / 100, census * 135 / 100);
         }
     }
 

@@ -172,7 +172,7 @@
 ## Technology thread, 2026-12-13 (recalibration to Gemini T12b/c)
 - lines.json capital/years from `uk_named_canal_and_railway_lines_1766_1845`; toll share 0.25, GJR/L&B revenue factor 0.3/0.4; railway net returns 1850-99 ≈ 4-7% per trunk line, capital-weighted ≈ 4.6% (history 3.4-4.4%). ADR-022 addendum.
 - Telegraph: London–Liverpool/Manchester 1848; notes cite `uk_telegraph_and_cable_opening_dates_1839_1874`.
-- Agencies: fee stays £300 (at £100 one AI house took 95%+ of AI wealth); per-port upkeep (cities.json `agencyUpkeepPerMonthFarthings`): £25/mo Hamburg/New York/US South, £41.67/mo Bombay/Canton/Pará. ADR-024 addendum. Open: client should show `Agencies.UpkeepAt`; per-trade commission if playtests ask.
+- Agencies: sourced per-port upkeep (£300/yr Europe/US, £500/yr far ports) tried and held back: as a flat cost it bankrupted small AI overseas houses (AI survival 0.70 → 0.65 over 24 seeds) and at a £100 fee one AI house took 95%+ of AI wealth. Next: model the correspondent's 2.5%/5% commission on turnover instead (uk_overseas_merchant_agency_costs_1800).
 
 ## Technology thread, 2026-12-13 (cars, rail capacity, Bessemer capital)
 - Rail links never gained capacity after opening, so every main line was at 97–100% use from 1850 (London–Birmingham since 1850). This starved Birmingham of magnetos, so car output fell to 2.6k a year. Added widening eras to links.json, e.g. London–Birmingham rail capacity goes 40k → 120k (1868) → 240k (1890) → 360k (1900). These are placeholders following the UK railway goods-tonnage path.
