@@ -48,12 +48,14 @@
       "name": "Corvell Iron Co.",
       "cash": 2880000,
       "homeCity": "birmingham",
-      "description": "Birmingham ironmasters: coal, ore, furnaces and hardware.",
+      "description": "Birmingham ironmasters: coal, ore, furnaces, forges, hardware and engines.",
       "focus": [
         "coal_pit",
         "iron_mine",
         "blast_furnace",
-        "hardware_workshop"
+        "hardware_workshop",
+        "iron_forge",
+        "engineering_works"
       ],
       "tradeGoods": "focus",
       "maxRoutes": 2,
@@ -66,12 +68,13 @@
       "name": "Marrick Cutlers",
       "cash": 2400000,
       "homeCity": "sheffield",
-      "description": "Sheffield cutlers, with their own coal and iron.",
+      "description": "Sheffield cutlers and steelmakers, with their own coal and iron.",
       "focus": [
         "cutlery_workshop",
         "coal_pit",
         "iron_mine",
-        "blast_furnace"
+        "blast_furnace",
+        "steelworks"
       ],
       "tradeGoods": "focus",
       "maxRoutes": 2,
