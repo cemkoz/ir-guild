@@ -136,6 +136,10 @@ public partial class Main : Control
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
             // --estate mine|<familyId>: the house screen; --seats: Family tab on the country seats list
             if (_args.TryGetValue("estate", out var es)) ShowEstate(es == "mine" ? _game!.Snap.Families?.FirstOrDefault(f => f.Firm == _game.Me)?.Id ?? "" : es);
+            // --found city:type opens the Found… sheet (Civic.cs); --civic service opens that gauge on Growth
+            if (_args.TryGetValue("civic", out var cv)) { _civicService = cv; Refresh(); }
+            if (_args.TryGetValue("found", out var fo) && fo.Split(':') is { Length: 2 } fp
+                && _game!.Snap.Cities.FirstOrDefault(x => x.Id == fp[0])?.Growth?.Civic?.Found.FirstOrDefault(o => o.Type == fp[1]) is { } fopt) ShowFoundSheet(fp[0], fopt);
             if (_args.ContainsKey("seats")) { _familySeats = true; _tabs.CurrentTab = 5; Refresh(); }
             if (_args.TryGetValue("letter", out var lt)) { while (_tutStep >= 0 && _tutStep < int.Parse(lt, CultureInfo.InvariantCulture) - 1) NextLetter(); }
         }

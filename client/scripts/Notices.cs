@@ -86,16 +86,30 @@ public partial class Main
 
     private static FamilySnapshot? MyFamily(GameSession g) => g.Snap.Families?.FirstOrDefault(f => f.Firm == g.Me);
 
+    private int _resumeSpeed;      // the speed a notice paused, restored when the last one is closed with Continue
+    private bool _resumeOnClose;
+
     private void PauseForNotice(GameSession g)
     {
-        if (g.Net is null) { _speed = 0; SetSpeed(0); }
+        if (g.Net is null) { if (_speed > 0) _resumeSpeed = _speed; _speed = 0; SetSpeed(0); }
+    }
+
+    /// <summary>Continue (Cem): when the last notice closes, the clock runs again at the speed it had.</summary>
+    private void ResumeAfterNotices()
+    {
+        if (!_resumeOnClose || _game is null || _game.Net != null) return;
+        _resumeOnClose = false;
+        int s = _resumeSpeed > 0 ? _resumeSpeed : 1;
+        _resumeSpeed = 0;
+        SetSpeed(s);
     }
 
     private void ShowNextNotice()
     {
         if (_noticeCard != null && IsInstanceValid(_noticeCard)) return;
-        if (_notices.Count == 0 || _game is null) return;
+        if (_notices.Count == 0 || _game is null) { ResumeAfterNotices(); return; }
         var n = _notices.Dequeue();
+        _resumeOnClose = false;
         PauseForNotice(_game);
         var p = new PanelContainer();
         p.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Ink, 2, 2, 22, 18));
@@ -110,8 +124,8 @@ public partial class Main
         var row = Ui.Row();
         void Close() { p.QueueFree(); _noticeCard = null; Callable.From(ShowNextNotice).CallDeferred(); }
         if (n.Action != null && n.Open != null) row.AddChild(Ui.Button(n.Action + " ›", () => { _notices.Clear(); Close(); n.Open(); }));
-        row.AddChild(Ui.Button("Continue", Close, "Enter"));
-        if (_notices.Count > 0) row.AddChild(Ui.Button("Dismiss all", () => { _notices.Clear(); Close(); }));
+        row.AddChild(Ui.Button("Continue", () => { _resumeOnClose = true; Close(); }, "Enter"));
+        if (_notices.Count > 0) row.AddChild(Ui.Button("Dismiss all", () => { _notices.Clear(); _resumeOnClose = true; Close(); }));
         col.AddChild(row);
         p.AddChild(col);
         AddChild(p);
@@ -198,7 +212,7 @@ public partial class Main
         void Close() { dim.QueueFree(); _noticeCard = null; Callable.From(ShowNextNotice).CallDeferred(); }
         if (g.Snap.Families != null) row.AddChild(Ui.Button("Family council ›", () => { Close(); _tabs.CurrentTab = 5; }, "Marriages, schooling, heirs"));
         row.AddChild(Ui.Button("Ledger ›", () => { Close(); ShowLedger("accounts", null); }));
-        row.AddChild(Ui.Button("Continue", Close, "Enter"));
+        row.AddChild(Ui.Button("Continue", () => { _resumeOnClose = true; Close(); }, "Enter"));
         col.AddChild(row);
         p.AddChild(col);
         AddChild(dim);
