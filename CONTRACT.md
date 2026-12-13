@@ -232,6 +232,6 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   fills. Month end: warehouse upkeep (towns with goods but none of the firm's works) and storage over capacity, booked as Carriage.
 - Snapshot (additive): `FirmSnapshot.OnOffer` (city, good, quantity, floorFarthings), `.Warehouses` (city, capacityTonnes,
   tonnesHeld), `.Orders` (id, city, good, kind, amount, weeks, priceLimit, priority, enabled, lastWeek, holding);
-  `RouteSnapshot.Threshold/OfferFloor/MaxBuyPrice/Priority/Enabled/SentLastWeek`; `MarketSnapshot.OnOfferTotal/AbsorptionPerWeek`.
+  `RouteSnapshot.Threshold/OfferFloor/MaxBuyPrice/Priority/Enabled/SentLastWeek/ShippedThisMonth` (month to date, for the logistics map); `MarketSnapshot.OnOfferTotal/AbsorptionPerWeek`.
   Net worth and credit collateral count goods on offer.
 - Saves: the rules changed, so a command log from an older build does not replay to the same state (client `SaveGame` rules version 2).

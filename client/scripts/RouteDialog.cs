@@ -532,7 +532,7 @@ public partial class RouteDialog : VBoxContainer
         return l;
     }
 
-    private static Control Block(string caption, Control main, Control? note, string? tip = null)
+    internal static Control Block(string caption, Control main, Control? note, string? tip = null)
     {
         var col = new VBoxContainer { TooltipText = tip ?? "", MouseFilter = tip != null ? MouseFilterEnum.Stop : MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkCenter };
         col.AddThemeConstantOverride("separation", Kit.Px(4));
@@ -543,7 +543,7 @@ public partial class RouteDialog : VBoxContainer
     }
 
     /// <summary>Price box in pounds a display lot, like the table.</summary>
-    private static SpinBox MoneyBox()
+    internal static SpinBox MoneyBox()
     {
         var b = new SpinBox { MinValue = 0, MaxValue = 100_000, Step = 0.001, Prefix = "£", SelectAllOnFocus = true, CustomMinimumSize = new Vector2(Kit.Px(130), Kit.Px(40)) };
         b.GetLineEdit().AddThemeFontOverride("font", Kit.Bold);
@@ -553,7 +553,7 @@ public partial class RouteDialog : VBoxContainer
     }
 
     /// <summary>One half of the mock's two-way switch: Prussian when chosen, parchment when not.</summary>
-    private static Button Segment(string text, Action onPress, string tip)
+    internal static Button Segment(string text, Action onPress, string tip)
     {
         var b = new Button { Text = text, TooltipText = tip, FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(0, Kit.Px(44)) };
         b.Pressed += onPress;
@@ -562,7 +562,7 @@ public partial class RouteDialog : VBoxContainer
         return b;
     }
 
-    private static void SegStyle(Button b, bool on)
+    internal static void SegStyle(Button b, bool on)
     {
         var fill = on ? Palette.Prussian : Palette.PaperLight;
         var ink = on ? Palette.PaperLight : Palette.Ink;
@@ -572,9 +572,10 @@ public partial class RouteDialog : VBoxContainer
         b.AddThemeColorOverride("font_disabled_color", Palette.InkFaint);
     }
 
-    private static CheckBox Check(string text, Action<bool> onToggle, string tip)
+    internal static CheckBox Check(string text, Action<bool> onToggle, string tip)
     {
         var b = new CheckBox { Text = text, TooltipText = tip, FocusMode = FocusModeEnum.None };
+        foreach (var s in new[] { "normal", "hover", "pressed", "hover_pressed", "focus", "disabled" }) b.AddThemeStyleboxOverride(s, new StyleBoxEmpty());
         b.AddThemeFontOverride("font", Kit.Serif);
         b.AddThemeFontSizeOverride("font_size", Kit.Px(22));
         foreach (var c in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color" }) b.AddThemeColorOverride(c, Palette.Ink);
@@ -593,7 +594,7 @@ public partial class RouteDialog : VBoxContainer
     }
 
     /// <summary>The mock's parchment button, or the dark Prussian primary.</summary>
-    private static Button PlanButton(string text, Action onPress, bool primary = false, string? tip = null)
+    internal static Button PlanButton(string text, Action onPress, bool primary = false, string? tip = null)
     {
         var b = new Button { Text = text, TooltipText = tip ?? "", FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(0, Kit.Px(52)) };
         b.Pressed += onPress;

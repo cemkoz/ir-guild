@@ -81,6 +81,7 @@ public static class StateHasher
         }
         foreach (var x in s.Offtake) W(x);
         foreach (var x in s.OfftakeLastWeek) W(x);
+        foreach (var x in s.OfftakeAvg) W(x);
         W(s.Events.Count);
         foreach (var e in s.Events) { W(e.Tick); W(e.Firm); U(Fnv1a.Hash64(e.Message)); }
         W(s.NextEntityId);

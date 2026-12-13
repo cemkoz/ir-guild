@@ -26,8 +26,13 @@ public static class Logistics
     internal static void RollOfftake(WorldState s)
     {
         Array.Copy(s.Offtake, s.OfftakeLastWeek, s.Offtake.Length);
+        for (int i = 0; i < s.Offtake.Length; i++) s.OfftakeAvg[i] += (s.Offtake[i] - s.OfftakeAvg[i]) / 4;
         Array.Clear(s.Offtake);
     }
+
+    /// <summary>Weekly offtake that paced selling feeds: the week's, or its moving average if that is more (a pause in the
+    /// background works that use a good, e.g. weavers taking yarn, doesn't stop the market taking offers).</summary>
+    public static long AbsorptionBase(WorldState s, int ix, long week) => Math2.MaxLong(week, s.OfftakeAvg[ix]);
 
     /// <summary>What a firm's works in a town use of a good in a week at full capacity.</summary>
     public static long WeeklyUse(GameData data, WorldState s, int firm, int city, int good)
@@ -282,7 +287,7 @@ public static class Logistics
             foreach (var f in s.Firms)
                 if (f.OnOffer[ix] > 0 && !f.Bankrupt && (f.OfferFloor[ix] <= 0 || bid >= f.OfferFloor[ix])) eligible = Math2.SatAdd(eligible, f.OnOffer[ix]);
             if (eligible <= 0) continue;
-            long cap = data.Economy.AbsorptionShare.MulRound(s.OfftakeLastWeek[ix]);
+            long cap = data.Economy.AbsorptionShare.MulRound(AbsorptionBase(s, ix, s.OfftakeLastWeek[ix]));
             if (cap <= 0) continue;
             long take = Math2.MinLong(cap, eligible);
             // Pro rata with largest remainders (Int128: offers × take can pass 2^63).
