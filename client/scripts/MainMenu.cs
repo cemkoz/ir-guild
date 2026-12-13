@@ -83,6 +83,7 @@ public partial class Main
         col.AddChild(MenuItem("New game", ShowNewGameHouse, "Begin a new house in 1770"));
         col.AddChild(MenuItem("Multiplayer", ShowMultiplayer, "Host a game for up to four houses, or join a friend's"));
         col.AddChild(MenuItem("Overview of the game", () => ShowProspectus(0, false), "Six short pages on how the game works"));
+        col.AddChild(MenuItem("Compendium", () => Compendium.Open(this), "The reference book: arts and methods, goods, towns, glossary (F1)"));
         col.AddChild(MenuItem("Load game", () => { }, "In preparation", true));
         col.AddChild(MenuItem("Quit", () => GetTree().Quit(), "Close the game"));
         col.AddChild(Ui.Spacer(0, 8));
@@ -205,6 +206,7 @@ public partial class Main
         col.AddChild(Ui.Label("Paused", 26));
         col.AddChild(MenuItem("Resume", CloseOverlay, "Back to the game (Esc)"));
         col.AddChild(MenuItem("Overview of the game", () => ShowInGameProspectus(0), "The six-page Prospectus"));
+        col.AddChild(MenuItem("Compendium", () => { CloseOverlay(); Compendium.Open(this); }, "The reference book (F1)"));
         col.AddChild(MenuItem("Save game", () => { }, "In preparation", true));
         col.AddChild(MenuItem("Main menu", () => { CloseOverlay(); foreach (var c in GetChildren().Skip(1)) c.QueueFree(); _game = null; ShowStartScreen(); }, "Leave this game (it is not saved)"));
         col.AddChild(MenuItem("Quit", () => GetTree().Quit(), "Close the game (it is not saved)"));
