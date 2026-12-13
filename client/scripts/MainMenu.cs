@@ -166,7 +166,7 @@ public partial class Main
         }
         cards.AddChild(Card("Read the overview", "Recommended for a first game: six short pages on making, moving, prices and time. Then the game starts, paused.", "Read the overview  ›", () => ShowProspectus(0, true)));
         cards.AddChild(Card("Straight in", "Start paused on 1 January 1770. The 'How to play' tab is always there.", "Begin  ›", BeginNewGame));
-        cards.AddChild(Card("Guided first year", "Letters from a senior clerk, one task at a time.", "In preparation", () => { }, true));
+        cards.AddChild(Card("Guided first year", "Letters from a senior clerk, one task at a time: open your town, build a works, ship goods, read the books. Dismiss them whenever you like.", "Begin guided  ›", () => { _tutorialPending = true; BeginNewGame(); }));
         col.AddChild(AiHousesPicker(ShowNewGameBegin));
         col.AddChild(cards);
         col.AddChild(Ui.Row(Ui.Button("‹ Back", ShowNewGameHouse)));
