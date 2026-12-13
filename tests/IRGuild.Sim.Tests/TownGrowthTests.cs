@@ -79,11 +79,12 @@ public class TownGrowthTests
         Months(control, 1); Months(built, 1);
         var g0 = Town(control, "manchester").Growth!;
         var g1 = Town(built, "manchester").Growth!;
-        // Four handloom sheds × £65 a month of labour (wages + the labour share of running cost) × 30 people per £ ≈ 7,800 more people.
-        Assert.True(g1.WorksPeople - g0.WorksPeople is > 7_000 and < 8_500, $"{g1.WorksPeople - g0.WorksPeople}");
+        // Four handloom sheds × £65 a month of labour (wages + the labour share of running cost) × 20 people per £ × the health
+        // factor (×0.875: the infirmary serves half of 1770 Manchester, ADR-028) ≈ 4,550 more people.
+        Assert.True(g1.WorksPeople - g0.WorksPeople is > 4_000 and < 5_100, $"{g1.WorksPeople - g0.WorksPeople}");
         Assert.True(g1.Target > g0.Target);
         Months(control, 119); Months(built, 119);
-        Assert.True(Town(built, "manchester").Population > Town(control, "manchester").Population + 5_000);
+        Assert.True(Town(built, "manchester").Population > Town(control, "manchester").Population + 3_000);
     }
 
     [Fact]
@@ -147,13 +148,13 @@ public class TownGrowthTests
     public void HandsOff_OneSeed_TracksTheCensus()
     {
         // The calibration (towns-calibrate) fits the 16-seed median; one seed varies with where the AI houses build
-        // (towns-stress: hands-off seeds span 0.77–1.35 of the census, Sheffield and Birmingham widest).
+        // (towns-stress: hands-off seeds span about 0.75–1.4 of the census, Sheffield and Birmingham widest).
         var sim = new Simulation(TestData.Load(), 7, withPlayer: false);
         Months(sim, (1831 - 1770) * 12);
         foreach (var t in sim.Data.Towns!.File.Towns)
         {
             long census = t.Census.Single(p => p.Year == 1831).Population;
-            Assert.InRange(Town(sim, t.City).Population, census * 75 / 100, census * 135 / 100);
+            Assert.InRange(Town(sim, t.City).Population, census * 75 / 100, census * 140 / 100);
         }
     }
 

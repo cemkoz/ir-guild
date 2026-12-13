@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Institutions: civic institutions and services (ADR-028)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["calibration", "healthFactorNone", "healthFactorFull", "streetsPull", "culturePull", "learningPull", "qualityDecayAnnual",
+    "qualityRecoverAnnual", "startingSites", "sitesPerGrowthPlot", "nameMaxLength", "restyleShareOfCapital", "restyleEveryYears",
+    "ornamentCostStep", "statusYearlyShare", "services", "styles", "materials", "ornaments", "types", "background"],
+  "$defs": {
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "part": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1 },
+        "fromYear": { "type": "integer" }, "step": { "type": "integer", "minimum": 0, "maximum": 10 }
+      }
+    }
+  },
+  "properties": {
+    "calibration": { "type": "string", "minLength": 1 },
+    "notes": { "type": "string" },
+    "healthFactorNone": { "type": "number", "exclusiveMinimum": 0 },
+    "healthFactorFull": { "type": "number", "exclusiveMinimum": 0 },
+    "streetsPull": { "$ref": "#/$defs/share" },
+    "culturePull": { "$ref": "#/$defs/share" },
+    "learningPull": { "$ref": "#/$defs/share" },
+    "qualityDecayAnnual": { "$ref": "#/$defs/share" },
+    "qualityRecoverAnnual": { "$ref": "#/$defs/share" },
+    "startingSites": { "type": "integer", "minimum": 0 },
+    "sitesPerGrowthPlot": { "type": "integer", "minimum": 0 },
+    "nameMaxLength": { "type": "integer", "minimum": 1 },
+    "restyleShareOfCapital": { "$ref": "#/$defs/share" },
+    "restyleEveryYears": { "type": "integer", "minimum": 0 },
+    "ornamentCostStep": { "type": "number", "minimum": 0 },
+    "statusYearlyShare": { "$ref": "#/$defs/share" },
+    "services": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": { "type": "object", "additionalProperties": false, "required": ["id", "name"],
+        "properties": { "id": { "enum": ["health", "streets", "culture", "learning"] }, "name": { "type": "string" } } }
+    },
+    "styles": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/part" } },
+    "materials": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/part" } },
+    "ornaments": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/part" } },
+    "types": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "service", "fromYear", "capitalPounds", "upkeepPounds", "capacity", "prestige"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1 },
+          "service": { "enum": ["health", "streets", "culture", "learning"] },
+          "fromYear": { "type": "integer" }, "needsAct": { "type": "string" },
+          "capitalPounds": { "type": "number", "exclusiveMinimum": 0 }, "upkeepPounds": { "type": "number", "minimum": 0 },
+          "capacity": { "type": "integer", "minimum": 1 }, "prestige": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "background": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["city", "type", "name", "year"],
+        "properties": { "city": { "$ref": "#/$defs/id" }, "type": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1 }, "year": { "type": "integer" } }
+      }
+    }
+  }
+}
