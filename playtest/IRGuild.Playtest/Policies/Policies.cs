@@ -1,3 +1,4 @@
+using IRGuild.Sim.Commands;
 using System.Diagnostics;
 using System.Text.Json;
 using IRGuild.Playtest.Agents;
@@ -60,11 +61,16 @@ public static class Budget
         long cash = x.Firm.Cash + (long)(persona.Leverage * x.Firm.CreditLimit);
         var chosen = new List<Plan>();
         var claimed = new List<(int City, int Type)>();
+        var ranked2 = ranked.ToList();
+        // Buildings being demolished this review: don't also upgrade or reconfigure them.
+        var closing = ranked2.Where(p => p.Kind == PlanKind.Close).SelectMany(p => p.Commands)
+            .OfType<DemolishBuildingCommand>().Select(c => c.BuildingId).ToHashSet();
         int added = 0;
-        foreach (var p in ranked)
+        foreach (var p in ranked2)
         {
             if (p.Kind == PlanKind.Hold) continue;
             if (p.Kind == PlanKind.Close) { chosen.Add(p); continue; }
+            if (p.Commands.OfType<UpgradeBuildingCommand>().Any(c => closing.Contains(c.BuildingId))) continue;
             if (added >= persona.MaxNewPerReview) continue;
             if (!accept(p)) continue;
             if (cash - p.Outlay < persona.Reserve * nw) continue;

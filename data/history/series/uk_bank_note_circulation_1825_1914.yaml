@@ -1,0 +1,144 @@
+id: uk_bank_note_circulation_1825_1914
+title: Bank of England and English Country Bank Note Circulation, 1825-1902
+unit_source: GBP_millions
+unit_normalised: GBP
+geography: England and Wales
+breakdown:
+- bank_of_england
+- england_and_wales_total_notes
+- english_country_banks
+notes: Bank of England and English country bank note circulation benchmarks (1825-1902), transcribed from Porter
+  (1851) p. 421, Palgrave (1903) Table 8 p. 75, and Statistical Abstracts. Breakdown encodes issuer.
+observations:
+- year: 1825
+  month: 12
+  date: '1825-12-03'
+  breakdown: bank_of_england
+  value: 17.48
+  value_normalised: 17480000.0
+  type: observed
+  confidence: high
+  source: G.R. Porter, Progress of the Nation (1851), Sec. III, Ch. XII, p. 421
+  notes: GBP 17,477,000 on 3 Dec 1825 at onset of Panic of 1825
+- year: 1825
+  month: 12
+  date: '1825-12-31'
+  breakdown: bank_of_england
+  value: 25.7
+  value_normalised: 25700000.0
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 421
+  notes: Emergency expansion to GBP 25,700,000 (+47% in 4 weeks, incl. 600,000 GBP 1 notes) to replace collapsed
+    country bank notes
+- year: 1844
+  breakdown: england_and_wales_total_notes
+  value: 28.42
+  value_normalised: 28420000.0
+  type: observed
+  confidence: high
+  source: 'R.H. Inglis Palgrave, Bank Rate and the Money Market (London: John Murray, 1903), Ch. VIII, p. 72'
+  notes: Total England & Wales note circulation (BoE + English private & joint-stock country banks) in Bank Charter
+    Act year 1844 (207 private + 72 joint-stock country banks retained capped issue rights, Andreades p. 173)
+- year: 1850
+  breakdown: english_country_banks
+  value: 6.79
+  value_normalised: 6790000.0
+  type: observed
+  confidence: high
+  source: R.H. Inglis Palgrave, Bank Rate and the Money Market (1903), Table 8, p. 75
+  notes: 1845-1854 ten-year annual average of English Private & Joint-Stock Country Bank note circulation = GBP
+    6,794,000
+- year: 1860
+  breakdown: english_country_banks
+  value: 6.34
+  value_normalised: 6340000.0
+  type: observed
+  confidence: high
+  source: R.H. Inglis Palgrave (1903), Table 8, p. 75
+  notes: 1855-1864 ten-year average = GBP 6,344,000 (Dec 1865 exact = GBP 5,766,918 in SA No. 13 p. 106)
+- year: 1865
+  breakdown: bank_of_england
+  value: 21.29
+  value_normalised: 21290000.0
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 13 (1851-1865), p. 106
+  notes: GBP 21,294,000 (month ended 9 Dec 1865); English country banks GBP 5,766,918 (Private 2.98m + Joint Stock
+    2.79m)
+- year: 1870
+  breakdown: english_country_banks
+  value: 5.12
+  value_normalised: 5120000.0
+  type: observed
+  confidence: high
+  source: R.H. Inglis Palgrave (1903), Table 8, p. 75
+  notes: 1865-1874 ten-year average = GBP 5,118,000; steady secular decline under 1844 Act as lapsed issues passed
+    to BoE
+- year: 1880
+  breakdown: bank_of_england
+  value: 26.92
+  value_normalised: 26920000.0
+  type: observed
+  confidence: high
+  source: R.H. Inglis Palgrave (1903), p. 73
+  notes: GBP 26,915,000 annual average notes held by public
+- year: 1880
+  breakdown: english_country_banks
+  value: 3.89
+  value_normalised: 3890000.0
+  type: observed
+  confidence: high
+  source: R.H. Inglis Palgrave (1903), Table 8, p. 75
+  notes: 1875-1884 ten-year average = GBP 3,888,000
+- year: 1890
+  breakdown: english_country_banks
+  value: 2.37
+  value_normalised: 2370000.0
+  type: observed
+  confidence: high
+  source: R.H. Inglis Palgrave (1903), Table 8, p. 75
+  notes: 1885-1894 ten-year average = GBP 2,366,000 (by 1888 only 19 private + 44 joint-stock issuing banks survived,
+    Andreades p. 173)
+- year: 1891
+  breakdown: bank_of_england
+  value: 25.24
+  value_normalised: 25240000.0
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 39 (1877-1891), p. 210
+  notes: GBP 25,240,628 (Dec 1891); English country banks GBP 2,292,482
+- year: 1898
+  breakdown: english_country_banks
+  value: 1.45
+  value_normalised: 1450000.0
+  type: observed
+  confidence: high
+  source: R.H. Inglis Palgrave (1903), Table 8, p. 75
+  notes: 1895-1900 six-year average = GBP 1,446,900
+- year: 1900
+  breakdown: bank_of_england
+  value: 29.36
+  value_normalised: 29360000.0
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 101, p. 368
+  notes: GBP 29,360,294 (month ended 22 Dec 1900; Palgrave p. 72 annual avg GBP 29,396,000)
+- year: 1900
+  breakdown: english_country_banks
+  value: 1.2
+  value_normalised: 1200000.0
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 101, p. 368
+  notes: 'GBP 1,202,695 (Dec 1900: Private GBP 354,981 + Joint Stock GBP 847,714; Palgrave p. 72 annual avg GBP
+    1,242,000)'
+- year: 1902
+  breakdown: english_country_banks
+  value: 0.81
+  value_normalised: 810000.0
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract No. 62 (1900-1914), Table 101, p. 368
+  notes: 'GBP 806,934 (Dec 1902: Private GBP 228,962 + Joint Stock GBP 577,972); country note issue nearly extinguished
+    as cheques & branch banking dominated'

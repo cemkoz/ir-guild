@@ -20,13 +20,24 @@ public partial class Main
     private LockstepPeer? _lobby;
     private string _lobbyError = "";
 
+    /// <summary>Read build.txt (written by the release workflow) so joins can check everyone runs the same build.</summary>
+    private static void LoadBuildLabel()
+    {
+        try
+        {
+            var file = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(OS.GetExecutablePath()) ?? ".", "build.txt");
+            if (System.IO.File.Exists(file)) Wire.Build = System.IO.File.ReadAllText(file).Trim();
+        }
+        catch (System.IO.IOException) { }
+    }
+
     private void ShowMultiplayer()
     {
         var data = GameData.LoadEmbedded();
         var col = Ui.Column(10);
         col.AddChild(Ui.Label("Multiplayer", 30));
         col.AddChild(Ui.Label("Up to four families compete in the same Britain. One player hosts; the others join the host's address. "
-            + "Everyone needs the same build of the game.", 14, UiTheme.InkSoft, true));
+            + $"Everyone needs the same build of the game (this is build {Wire.Build}).", 14, UiTheme.InkSoft, true));
         var name = new LineEdit { Text = System.Environment.UserName is { Length: > 0 } u ? u : "Player", CustomMinimumSize = new Vector2(240, 0) };
         col.AddChild(Ui.Row(Ui.Label("Your name", 15), name));
         col.AddChild(Ui.Rule());

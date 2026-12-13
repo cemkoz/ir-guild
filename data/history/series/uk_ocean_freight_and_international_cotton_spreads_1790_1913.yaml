@@ -1,0 +1,149 @@
+id: uk_ocean_freight_and_international_cotton_spreads_1790_1913
+title: Ocean Raw-Cotton Freight Rates and International Commodity Price Spreads, 1815-1900
+unit_source: d/lb
+unit_normalised: d/kg
+geography: International / Liverpool-New Orleans-Bombay-Calcutta
+breakdown:
+- cotton_ocean_freight__liverpool-new_orleans
+- cotton_ocean_freight__liverpool-bombay
+- price_gap_liverpool_minus_origin__liverpool-new_orleans_upland
+- price_gap_upland_minus_surat__liverpool_market
+- price_gap_destination_minus_manchester__manchester_to_calcutta_piece_goods
+notes: Ocean raw-cotton freight rates and international price gaps (New Orleans vs Liverpool upland; Liverpool upland
+  vs Surat; Calcutta/Bombay vs Manchester cloth) (1815-1900). Route IDs follow hyphenated port-pair convention (e.g.
+  liverpool-new_orleans). Breakdown encodes metric__route.
+observations:
+- year: 1815
+  breakdown: cotton_ocean_freight__liverpool-new_orleans
+  value: 1.25
+  value_normalised: 2.76
+  type: estimate
+  confidence: medium
+  source: Douglass C. North, 'Ocean Freight Rates and Economic Development 1750-1913', JEH 18(4), 1958; C. Knick
+    Harley, JEH 48(4), 1988
+  notes: Immediate post-war sailing freight ~1.0-1.5 d/lb (~GBP 11.7/ton); fell sharply with screw-pressed cotton
+    bales & larger packet hulls
+- year: 1830
+  breakdown: cotton_ocean_freight__liverpool-new_orleans
+  value: 0.7
+  value_normalised: 1.54
+  type: estimate
+  confidence: medium
+  source: Douglass C. North (1958); C. Knick Harley (1988)
+  notes: Sailing freight New Orleans-Liverpool ~0.60-0.80 d/lb (~GBP 6.5/ton; Charleston-Liverpool ~0.50-0.65 d/lb)
+- year: 1850
+  breakdown: cotton_ocean_freight__liverpool-new_orleans
+  value: 0.45
+  value_normalised: 0.99
+  type: estimate
+  confidence: medium
+  source: Douglass C. North (1958); C. Knick Harley (1988); Thomas Ellison (1886)
+  notes: Large sailing cotton ships + steam-compressed bales cut New Orleans-Liverpool freight to ~0.40-0.50 d/lb
+    (~GBP 4.2/ton)
+- year: 1875
+  breakdown: cotton_ocean_freight__liverpool-new_orleans
+  value: 0.32
+  value_normalised: 0.71
+  type: estimate
+  confidence: medium
+  source: C. Knick Harley (1988); Douglass C. North (1958)
+  notes: Iron steamships cut transatlantic cotton freight to ~0.28-0.38 d/lb (~GBP 3.0/ton)
+- year: 1900
+  breakdown: cotton_ocean_freight__liverpool-new_orleans
+  value: 0.18
+  value_normalised: 0.4
+  type: estimate
+  confidence: medium
+  source: C. Knick Harley (1988); Saif Mohammed & Jeffrey Williamson, 'Freight Rates and Productivity Gains in British
+    Tramp Shipping 1869-1950', EEH 41(2), 2004
+  notes: Steel tramp/liner steamships ~0.15-0.22 d/lb (~GBP 1.7/ton; general Atlantic bulk grain/coal tramp freight
+    ~10-18s/ton by 1900)
+- year: 1860
+  breakdown: cotton_ocean_freight__liverpool-bombay
+  value: 0.55
+  value_normalised: 1.21
+  type: estimate
+  confidence: medium
+  source: Thomas Ellison (1886); C. Knick Harley (1988); Max Fletcher (1958)
+  notes: Pre-Suez Cape sail Bombay-Liverpool ~0.45-0.65 d/lb (~GBP 4.5-6/ton; spiked >1.0 d/lb during 1862-64 Cotton
+    Famine rush)
+- year: 1890
+  breakdown: cotton_ocean_freight__liverpool-bombay
+  value: 0.22
+  value_normalised: 0.49
+  type: estimate
+  confidence: medium
+  source: Max Fletcher (1958); Mohammed & Williamson (2004)
+  notes: Post-Suez steamship freight Bombay-Liverpool ~0.18-0.26 d/lb (~GBP 1.8-2.4/ton)
+- year: 1825
+  breakdown: price_gap_liverpool_minus_origin__liverpool-new_orleans_upland
+  value: 1.6
+  value_normalised: 3.53
+  type: estimate
+  confidence: medium
+  source: Douglass C. North (1958); C. Knick Harley (1988); Thomas Ellison (1886)
+  notes: Transatlantic raw cotton price spread ~1.3-1.9 d/lb (freight ~0.75d + marine insurance ~0.2d + factorage/press/port
+    dues/interest during 50-day sail)
+- year: 1855
+  breakdown: price_gap_liverpool_minus_origin__liverpool-new_orleans_upland
+  value: 0.9
+  value_normalised: 1.98
+  type: estimate
+  confidence: medium
+  source: C. Knick Harley (1988); Thomas Ellison (1886)
+  notes: Spread compressed to ~0.75-1.1 d/lb before US Civil War (exploded to >10-15 d/lb during 1862-65 Union blockade)
+- year: 1895
+  breakdown: price_gap_liverpool_minus_origin__liverpool-new_orleans_upland
+  value: 0.42
+  value_normalised: 0.93
+  type: estimate
+  confidence: medium
+  source: C. Knick Harley (1988); Kevin O'Rourke & Jeffrey Williamson, Globalization and History (MIT Press, 1999)
+  notes: Steamships + 1866 Atlantic telegraph cable + futures arbitrage cut Liverpool-New Orleans spread to ~0.35-0.50
+    d/lb
+- year: 1860
+  breakdown: price_gap_upland_minus_surat__liverpool_market
+  value: 1.9
+  value_normalised: 4.19
+  type: observed
+  confidence: high
+  source: The Economist Liverpool quotations via W. Walker Hanlon, Econometrica 83(1), 2015; Thomas Ellison (1886)
+  notes: 'Pre-Civil War quality discount: Middling Upland 6.25 d/lb minus Fair Dhollerah/Surat ~4.35 d/lb = 1.90
+    d/lb (~30% discount for short-staple Indian cotton)'
+- year: 1864
+  breakdown: price_gap_upland_minus_surat__liverpool_market
+  value: 6.0
+  value_normalised: 13.23
+  type: observed
+  confidence: high
+  source: The Economist via W. Walker Hanlon (2015); Thomas Ellison (1886)
+  notes: 'Cotton Famine peak annual averages: Middling Upland 27.50 d/lb vs Fair Dhollerah ~21.50 d/lb = 6.00 d/lb
+    absolute gap (percentage discount narrowed to ~22% as mills retooled for Surat)'
+- year: 1885
+  breakdown: price_gap_upland_minus_surat__liverpool_market
+  value: 1.15
+  value_normalised: 2.54
+  type: estimate
+  confidence: medium
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886); D.A. Farnie (1979)
+  notes: 'Post-retuning & cleaner Indian ginning: Middling Upland ~5.6 d/lb vs Fair Dhollerah ~4.45 d/lb (~1.1-1.2
+    d/lb gap)'
+- year: 1825
+  breakdown: price_gap_destination_minus_manchester__manchester_to_calcutta_piece_goods
+  value: 3.5
+  value_normalised: 7.72
+  type: estimate
+  confidence: low
+  source: K.N. Chaudhuri (1978); Thomas Ellison (1886), p. 63; D.A. Farnie (1979)
+  notes: Cape sail freight + marine insurance (~2-3%) + 4-month capital lockup + Calcutta agency commission + 5%
+    Indian tariff added ~3-4 d/lb (~15-20% over Manchester ex-mill)
+- year: 1885
+  breakdown: price_gap_destination_minus_manchester__manchester_to_calcutta_piece_goods
+  value: 1.0
+  value_normalised: 2.2
+  type: estimate
+  confidence: low
+  source: Thomas Ellison (1886), p. 63; Max Fletcher (1958); D.A. Farnie (1979)
+  notes: Suez steamships + India telegraph (1870) + abolition of Indian cotton duties (1882) cut Calcutta-Manchester
+    cloth wedge to ~0.8-1.2 d/lb (~8-10%), driving British share of Indian cloth consumption from 3.9% (1831-35)
+    to 58.4% (1880-81) (Ellison p. 63)

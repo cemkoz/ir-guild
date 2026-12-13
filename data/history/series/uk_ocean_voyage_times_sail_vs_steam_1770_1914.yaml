@@ -1,0 +1,186 @@
+id: uk_ocean_voyage_times_sail_vs_steam_1770_1914
+title: International Ocean Voyage Times (Sail vs Steam, Cape vs Suez), 1800-1914
+unit_source: days
+unit_normalised: days
+geography: International Maritime Routes to/from Britain
+breakdown:
+- liverpool-new_york__sail
+- liverpool-new_york__early_steam
+- liverpool-new_york__iron_steam
+- liverpool-new_york__express_steam
+- liverpool-new_orleans__sail
+- liverpool-charleston__sail
+- liverpool-new_orleans__iron_steam
+- liverpool-new_orleans__express_steam
+- london-hamburg__sail
+- london-hamburg__early_steam
+- london-hamburg__iron_steam
+- london-bombay_cape__sail
+- london-bombay_overland__early_steam
+- london-bombay_suez__iron_steam
+- london-bombay_suez__express_steam
+- london-canton_cape__sail
+- london-canton_suez__iron_steam
+- london-canton_suez__express_steam
+notes: International ocean voyage times (sail vs steam, Cape vs Suez) across Liverpool-New York, Liverpool-New Orleans,
+  Liverpool-Charleston, London-Hamburg, London-Bombay, and London-Canton (1800-1914). Route IDs follow hyphenated
+  port-pair convention (e.g. liverpool-new_orleans). Breakdown encodes route__mode.
+observations:
+- year: 1800
+  breakdown: liverpool-new_york__sail
+  value: 37.5
+  value_normalised: 37.5
+  type: estimate
+  confidence: high
+  source: Robert G. Albion, Square-Riggers on Schedule (Princeton UP, 1938); C. Knick Harley (1988)
+  notes: Westbound sailing packets/merchantmen averaged 35-40 days against westerlies & Gulf Stream (eastbound return
+    ~22-25 days)
+- year: 1840
+  breakdown: liverpool-new_york__early_steam
+  value: 15.0
+  value_normalised: 15.0
+  type: observed
+  confidence: high
+  source: 'Cunard Line (RMS Britannia maiden voyage July 1840: 14 days 8 hours); Philip Bagwell (1974)'
+  notes: Early Atlantic paddle steamships 14-16 days (sailing packets still ~30-35 days westbound)
+- year: 1870
+  breakdown: liverpool-new_york__iron_steam
+  value: 9.0
+  value_normalised: 9.0
+  type: estimate
+  confidence: high
+  source: C. Knick Harley (1988); Martin Stopford, Maritime Economics
+  notes: Iron screw compound-engine liners 8-10 days (bulk tramp steamers ~12-14 days)
+- year: 1900
+  breakdown: liverpool-new_york__express_steam
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: high
+  source: Cunard / White Star transatlantic records; Bagwell (1974)
+  notes: Express mail/passenger liners 5-6 days (Mauretania 4.5 days by 1909); cargo liners ~9-11 days
+- year: 1800
+  breakdown: liverpool-new_orleans__sail
+  value: 52.0
+  value_normalised: 52.0
+  type: estimate
+  confidence: medium
+  source: Douglass C. North, 'Ocean Freight Rates and Economic Development 1750-1913', JEH 18(4), 1958; C. Knick
+    Harley (1988)
+  notes: Sailing cotton ships 45-60 days (eastbound New Orleans-Liverpool ~40-50 days; Liverpool-Charleston ~35-45
+    days sail)
+- year: 1820
+  breakdown: liverpool-charleston__sail
+  value: 38.0
+  value_normalised: 38.0
+  type: estimate
+  confidence: medium
+  source: R.G. Albion (1938); C. Knick Harley (1988)
+  notes: Sailing cotton packets Liverpool-Charleston ~32-44 days (eastbound ~26-34 days)
+- year: 1870
+  breakdown: liverpool-new_orleans__iron_steam
+  value: 16.0
+  value_normalised: 16.0
+  type: estimate
+  confidence: medium
+  source: C. Knick Harley (1988); Thomas Ellison (1886)
+  notes: Iron screw steamships ~14-18 days (Charleston-Liverpool ~12-14 days by steam)
+- year: 1900
+  breakdown: liverpool-new_orleans__express_steam
+  value: 11.0
+  value_normalised: 11.0
+  type: estimate
+  confidence: medium
+  source: C. Knick Harley (1988); Lloyd's Shipping Index
+  notes: Steel cotton cargo steamers ~10-12 days
+- year: 1800
+  breakdown: london-hamburg__sail
+  value: 7.0
+  value_normalised: 7.0
+  type: estimate
+  confidence: medium
+  source: John Armstrong; Simon Ville (1987); Ralph Davis (1962)
+  notes: North Sea sailing packet/collier London-Hamburg ~5-10 days depending on North Sea winds & Elbe winter ice
+- year: 1840
+  breakdown: london-hamburg__early_steam
+  value: 2.5
+  value_normalised: 2.5
+  type: estimate
+  confidence: high
+  source: General Steam Navigation Co. schedules (1825-1845); Philip Bagwell (1974)
+  notes: Paddle steamers London-Hamburg ~48-60 hours (~2.5 days), cutting North Sea transit by two-thirds
+- year: 1890
+  breakdown: london-hamburg__iron_steam
+  value: 1.5
+  value_normalised: 1.5
+  type: estimate
+  confidence: high
+  source: Board of Trade / Bradshaw Continental Guide
+  notes: Screw cargo/mail steamers ~34-40 hours (~1.5 days)
+- year: 1800
+  breakdown: london-bombay_cape__sail
+  value: 120.0
+  value_normalised: 120.0
+  type: estimate
+  confidence: high
+  source: K.N. Chaudhuri, The Trading World of Asia and the English East India Company (CUP, 1978); Daniel Headrick
+    (1981)
+  notes: 'East Indiamen via Cape of Good Hope: 3-5 months (90-150 days, monsoon-dependent)'
+- year: 1840
+  breakdown: london-bombay_overland__early_steam
+  value: 35.0
+  value_normalised: 35.0
+  type: estimate
+  confidence: high
+  source: P&O / East India Company Overland Mail Route (Alexandria-Suez); Daniel Headrick, Tools of Empire (1981)
+  notes: Hybrid steam-overland mail/passenger route via Alexandria & Red Sea cut transit to ~35 days (bulk freight
+    still went ~100-120 days via Cape sail)
+- year: 1870
+  breakdown: london-bombay_suez__iron_steam
+  value: 22.5
+  value_normalised: 22.5
+  type: estimate
+  confidence: high
+  source: Max Fletcher, 'The Suez Canal and World Shipping, 1869-1914', JEH 18(4), 1958, pp. 556-573
+  notes: 'Suez Canal opened 17 Nov 1869 (~4,500 nautical miles saved): all-water steam transit London-Bombay fell
+    immediately to 21-24 days'
+- year: 1900
+  breakdown: london-bombay_suez__express_steam
+  value: 17.0
+  value_normalised: 17.0
+  type: estimate
+  confidence: high
+  source: P&O Mail Schedules; Max Fletcher (1958)
+  notes: 'Mature Suez steamships: 16-18 days mail/passenger, ~22-26 days bulk cargo steamers'
+- year: 1800
+  breakdown: london-canton_cape__sail
+  value: 150.0
+  value_normalised: 150.0
+  type: estimate
+  confidence: high
+  source: K.N. Chaudhuri (1978); Michael Greenberg, British Trade and the Opening of China (1951)
+  notes: 'East Indiamen via Cape of Good Hope: 4-6 months (120-180 days)'
+- year: 1865
+  breakdown: london-canton_cape__sail
+  value: 95.0
+  value_normalised: 95.0
+  type: observed
+  confidence: high
+  source: 'Great Tea Race of 1866 (Taeping & Ariel: 99 days Foochow-London); Basil Lubbock'
+  notes: 'Composite Tea Clippers via Cape: 85-105 days (peak of commercial sail speed before Suez Canal opening)'
+- year: 1872
+  breakdown: london-canton_suez__iron_steam
+  value: 55.0
+  value_normalised: 55.0
+  type: estimate
+  confidence: high
+  source: Max Fletcher (1958), JEH 18(4); C. Knick Harley (1988)
+  notes: Early Suez compound-engine cargo steamers ~50-60 days, rapidly displacing Tea Clippers in China trade
+- year: 1900
+  breakdown: london-canton_suez__express_steam
+  value: 35.0
+  value_normalised: 35.0
+  type: estimate
+  confidence: high
+  source: P&O / Blue Funnel Line schedules; Max Fletcher (1958)
+  notes: 'Steel triple-expansion steamers via Suez: 30-40 days'
