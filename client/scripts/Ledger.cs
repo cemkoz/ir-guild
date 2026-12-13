@@ -332,7 +332,7 @@ public partial class Main
             acts.AddChild(Ui.Button("Sell all here for " + Ui.Money(quote), () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)), "Selling a large lot pushes the price down: the quote allows for that"));
         }
         else col.AddChild(Ui.Label("There is no market for it here: ship it to a town that buys it.", 15, UiTheme.InkSoft, true));
-        acts.AddChild(Ui.Button("Plan a shipment", () => { CloseLedger(); ShowCardTabs(); _tabs.CurrentTab = 1; OpenRouteDialog(); }, "Open the route planner"));
+        acts.AddChild(Ui.Button("Plan a shipment", () => { CloseLedger(); OpenRoutePlanner(city, null, gid); }, "Open the route planner with this good"));
         acts.AddChild(Ui.Button("Price-Current", () => { ShowPriceBook(gid); }));
         col.AddChild(acts);
         return col;
