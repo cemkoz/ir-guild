@@ -105,6 +105,7 @@ public partial class Main : Control
             if (_args.TryGetValue("pin", out var pinGood)) _pinnedGood = pinGood;
             if (_args.ContainsKey("dock")) ToggleDock();
             if (_args.TryGetValue("save", out var sv)) GD.Print($"saved {SaveGame.Save(_game!, sv)} tick={_game!.Sim.Tick} hash={_game.Sim.StateHash()}");
+            if (_args.ContainsKey("parliament")) OpenParliament();
             if (_args.TryGetValue("ledger", out var lg)) ShowLedger(lg.Split(':')[0], lg.Contains(':') ? lg.Split(':')[1] : null);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
             if (_args.TryGetValue("letter", out var lt)) { while (_tutStep >= 0 && _tutStep < int.Parse(lt, CultureInfo.InvariantCulture) - 1) NextLetter(); }
@@ -227,6 +228,20 @@ public partial class Main : Control
         dim.AddChild(center);
         AddChild(dim);
         _overlay = dim;
+    }
+
+    /// <summary>The full-screen House of Commons (ParliamentScreen.cs), below the top bar like the Ledger.</summary>
+    private void OpenParliament()
+    {
+        if (_game is null) return;
+        CloseOverlay();
+        _inMenu = false;
+        var house = new ParliamentScreen(_game, CloseOverlay, () => Refresh()) { OffsetTop = TopBarHeight };
+        house.SetAnchorsPreset(LayoutPreset.FullRect, true);
+        house.OffsetTop = TopBarHeight;
+        AddChild(house);
+        _overlay = house;
+        _debate?.Sync(_game);   // a debate in progress stays on top
     }
 
     private void CloseOverlay()
@@ -418,6 +433,7 @@ public partial class Main : Control
         row.AddChild(_netStatus);
         row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         row.AddChild(Ui.Button("Ledger", () => ShowLedger(), "Your house's accounts, works, routes and warehouses (L)"));
+        row.AddChild(Ui.Button("Parliament", () => OpenParliament(), "The House: Bills, divisions, your seats (P)"));
         _dispatchBtn = Ui.Button("Dispatches", ToggleLedger, "News of your house and its rivals");
         row.AddChild(_dispatchBtn);
         row.AddChild(Ui.Button("Compendium", () => Compendium.Open(this), "The reference book (F1)"));
@@ -475,6 +491,11 @@ public partial class Main : Control
         if (_game != null && e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.L } && (_overlay == null || _ledgerOpen))
         {
             if (_ledgerOpen) CloseOverlay(); else ShowLedger();
+            GetViewport().SetInputAsHandled();
+        }
+        if (_game != null && e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.P } && (_overlay == null || _overlay is ParliamentScreen))
+        {
+            if (_overlay is ParliamentScreen) CloseOverlay(); else OpenParliament();
             GetViewport().SetInputAsHandled();
         }
         if (e is InputEventKey { Pressed: true, Keycode: Key.Escape })
@@ -671,6 +692,7 @@ public partial class Main : Control
         _map.QueueRedraw();
         _cityView.QueueRedraw();
         if (_ledgerOpen && _overlay != null && (!fromTick || g.MyMonths.Count != _ledgerMonths)) ShowLedger(); // the Ledger follows each month and each command
+        if (_overlay is ParliamentScreen house && (!fromTick || g.NewWeek)) house.Refresh();
         RefreshInfo(fromTick); // Intelligence (Info/), likewise
         if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
         RefreshDock();
