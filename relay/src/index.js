@@ -6,18 +6,12 @@
 //   Guest: GET /join/MILL-4821  (WebSocket) → text frames are protocol lines both ways
 //   GET /health → "ok"
 //   GET /status → {"rooms":N,"players":M}  (counts only; rooms seen in the last 3 minutes)
-//   Speeches: host → relay {"classify":{rid,text,year,act,addressees,frames,cities,goods,acts}}
-//             relay → host {"ev":"labels","rid":N,"labels":{...}} | {"ev":"labels","rid":N,"error":"..."}
-//   The room frame says {"classify":true} when the Worker has an ANTHROPIC_API_KEY secret.
-
-import { classify } from "./classify.js";
+//   Debate speeches are labelled in the game by its clerk (ADR-011 addendum); the relay calls no outside service.
 
 const WORDS = ["MILL", "LOOM", "KILN", "COKE", "SPINDLE", "FORGE", "CANAL", "WHARF", "MINE", "SHED", "MULE", "JENNY",
   "ANVIL", "BOBBIN", "SHUTTLE", "PIT", "LOCK", "QUAY", "DOCK", "FOUNDRY"];
 const MAX_GUESTS = 7;
 const MAX_FRAME = 256 * 1024;
-const ROOM_SPEECHES = 150;          // per room, lifetime
-const DAILY_SPEECHES = 1500;        // all rooms, per UTC day (override with the CLASSIFY_DAILY_CAP var)
 
 function newCode() {
   const r = new Uint32Array(2);
@@ -67,15 +61,6 @@ export class Registry {
 
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname === "/spend") {
-      // One classification against today's cap. Returns 429 once it is used up.
-      const { cap } = await request.json();
-      const key = "spend:" + new Date().toISOString().slice(0, 10);
-      const used = (await this.storage.get(key)) || 0;
-      if (used >= cap) return new Response("cap", { status: 429 });
-      await this.storage.put(key, used + 1);
-      return new Response("ok");
-    }
     if (url.pathname === "/set") {
       const { code, players } = await request.json();
       if (players > 0) await this.storage.put(code, { players, at: Date.now() });
@@ -85,7 +70,7 @@ export class Registry {
     const now = Date.now();
     let rooms = 0, players = 0;
     for (const [code, v] of await this.storage.list()) {
-      if (code.startsWith("spend:")) continue;
+      if (code.startsWith("spend:")) { await this.storage.delete(code); continue; } // old classifier counters
       if (now - v.at > ROOM_TTL_MS) { await this.storage.delete(code); continue; }
       rooms++; players += v.players;
     }
@@ -102,7 +87,6 @@ export class Room {
     this.guests = new Map(); // id -> WebSocket
     this.nextId = 1;
     this.code = "";
-    this.speeches = 0;
   }
 
   async fetch(request) {
@@ -114,7 +98,7 @@ export class Room {
       const [client, server] = Object.values(new WebSocketPair());
       server.accept();
       this.host = server;
-      server.send(JSON.stringify({ ev: "room", code: this.code, classify: !!this.env.ANTHROPIC_API_KEY }));
+      server.send(JSON.stringify({ ev: "room", code: this.code }));
       this.report(true);
       server.addEventListener("message", (e) => this.fromHost(e.data));
       const bye = () => this.closeRoom();
@@ -170,25 +154,10 @@ export class Room {
     try { m = JSON.parse(raw); } catch { return; }
     if (typeof m.data !== "string") {
       if (m.kick) this.kick(m.kick);
-      if (m.classify && typeof m.classify === "object") this.state.waitUntil(this.classify(m.classify));
       return;
     }
     const targets = m.to ? [this.guests.get(m.to)] : [...this.guests.values()];
     for (const ws of targets) { try { ws?.send(m.data); } catch { /* closed; its close event cleans up */ } }
-  }
-
-  async classify(req) {
-    const rid = req.rid;
-    let out;
-    if (!this.env.ANTHROPIC_API_KEY) out = { error: "off" };
-    else if (++this.speeches > ROOM_SPEECHES) out = { error: "room cap" };
-    else {
-      const reg = this.env.REGISTRY.get(this.env.REGISTRY.idFromName("registry"));
-      const cap = Number(this.env.CLASSIFY_DAILY_CAP) || DAILY_SPEECHES;
-      const ok = await reg.fetch("https://registry/spend", { method: "POST", body: JSON.stringify({ cap }) }).then((r) => r.ok, () => false);
-      out = ok ? await classify(this.env, req) : { error: "daily cap" };
-    }
-    this.toHost({ ev: "labels", rid, ...out });
   }
 
   kick(id) {

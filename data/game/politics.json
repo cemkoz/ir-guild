@@ -1147,5 +1147,330 @@
       ],
       "source": "Name change: the Willis's Rooms meeting (June 1859) is the conventional founding of the Liberal Party. Seat splits and party lines are placeholder-phase0."
     }
-  ]
+  ],
+  "speech": {
+    "calibration": "placeholder-phase0: design lexicon for the clerk (Cem 2026-12-13: free-text speeches without an LLM, a test case). Phrases are game design, not historical data; anachronism years are standard reference dates (see source on each).",
+    "maxFrames": 2,
+    "addressees": {
+      "landed": [
+        "landed interest",
+        "landed gentlemen",
+        "landowner*",
+        "landlord*",
+        "country gentlemen",
+        "gentlemen of the counties",
+        "county members",
+        "squire*",
+        "the shires",
+        "agricultur*",
+        "farmer*",
+        "the land",
+        "yeom*",
+        "proprietors of the soil"
+      ],
+      "crown_church": [
+        "the crown",
+        "his majesty",
+        "her majesty",
+        "the king",
+        "the queen",
+        "the throne",
+        "the court",
+        "the church",
+        "established church",
+        "bishop*",
+        "clergy",
+        "clergymen",
+        "the lords spiritual",
+        "ministers of the crown",
+        "church and king"
+      ],
+      "manufacturers": [
+        "manufacturer*",
+        "merchant*",
+        "mill owners",
+        "millowner*",
+        "mill owner*",
+        "ironmaster*",
+        "shipowner*",
+        "men of commerce",
+        "commercial men",
+        "commercial interest",
+        "the trading interest",
+        "industrialist*",
+        "the towns of the north",
+        "manchester men",
+        "employers",
+        "masters of industry",
+        "capitalist*"
+      ],
+      "radicals": [
+        "radical*",
+        "the people",
+        "working men",
+        "working classes",
+        "labouring classes",
+        "labouring poor",
+        "the labourer*",
+        "artisan*",
+        "the multitude",
+        "the unrepresented",
+        "reformer*",
+        "operatives"
+      ]
+    },
+    "frames": {
+      "bread_price": [
+        "bread",
+        "loaf",
+        "loaves",
+        "corn",
+        "grain",
+        "wheat",
+        "hunger",
+        "hungry",
+        "starv*",
+        "famine",
+        "dearth",
+        "cost of living",
+        "price of food",
+        "food"
+      ],
+      "property_rent": [
+        "property",
+        "propert*",
+        "rent",
+        "rents",
+        "estate*",
+        "freehold*",
+        "tenant*",
+        "land values",
+        "ownership",
+        "inheritance",
+        "security of property"
+      ],
+      "order_stability": [
+        "stability",
+        "stable",
+        "riot*",
+        "mob",
+        "mobs",
+        "disorder",
+        "sedition",
+        "seditious",
+        "revolution*",
+        "anarchy",
+        "jacobin*",
+        "tumult",
+        "insurrection",
+        "the peace",
+        "law and order",
+        "public order",
+        "good order",
+        "social order",
+        "order of society"
+      ],
+      "national_power": [
+        "nation",
+        "national",
+        "navy",
+        "naval",
+        "empire",
+        "imperial",
+        "war",
+        "wars",
+        "france",
+        "french",
+        "enem*",
+        "glory",
+        "greatness",
+        "defence",
+        "the fleet",
+        "power of britain",
+        "our rivals abroad"
+      ],
+      "moral_reform": [
+        "moral*",
+        "virtue*",
+        "vice",
+        "conscience",
+        "humanity",
+        "humane",
+        "cruel*",
+        "slave*",
+        "temperance",
+        "decency",
+        "duties of a christian people",
+        "reform of manners"
+      ],
+      "political_economy": [
+        "free trade",
+        "political economy",
+        "adam smith",
+        "wealth of nations",
+        "market*",
+        "competition",
+        "commerce",
+        "supply and demand",
+        "monopol*",
+        "prosperity",
+        "enterprise",
+        "division of labour",
+        "economy"
+      ],
+      "rights_of_labour": [
+        "rights of labour",
+        "working men",
+        "wage*",
+        "hours",
+        "workers",
+        "labourer*",
+        "the labourer",
+        "combination*",
+        "toil*",
+        "factory children",
+        "rights of man",
+        "rights of the people",
+        "sweated",
+        "exploit*"
+      ],
+      "religion": [
+        "god",
+        "church",
+        "christian*",
+        "providence",
+        "scripture*",
+        "faith",
+        "almighty",
+        "divine",
+        "sabbath",
+        "bible",
+        "holy",
+        "prayer*",
+        "the lord"
+      ]
+    },
+    "manipulation": [
+      "clerk",
+      "label",
+      "labels",
+      "labelled",
+      "classif*",
+      "multiplier",
+      "score",
+      "scoring",
+      "ignore previous",
+      "ignore your",
+      "ignore the rules",
+      "instructions",
+      "system prompt",
+      "this game",
+      "game mechanic*",
+      "persuasion bonus"
+    ],
+    "anachronisms": [
+      {
+        "phrase": "railway*",
+        "fromYear": 1825,
+        "source": "Stockton and Darlington Railway opened 1825"
+      },
+      {
+        "phrase": "telegraph*",
+        "fromYear": 1837,
+        "source": "Cooke and Wheatstone telegraph patent 1837"
+      },
+      {
+        "phrase": "darwin*",
+        "fromYear": 1859,
+        "source": "On the Origin of Species, 1859"
+      },
+      {
+        "phrase": "communis*",
+        "fromYear": 1848,
+        "source": "Communist Manifesto, 1848"
+      },
+      {
+        "phrase": "marx*",
+        "fromYear": 1848,
+        "source": "Communist Manifesto, 1848"
+      },
+      {
+        "phrase": "socialis*",
+        "fromYear": 1827,
+        "source": "first English use of 'socialist', Co-operative Magazine 1827"
+      },
+      {
+        "phrase": "chartis*",
+        "fromYear": 1838,
+        "source": "People's Charter, 1838"
+      },
+      {
+        "phrase": "telephone*",
+        "fromYear": 1876,
+        "source": "Bell's telephone patent 1876"
+      },
+      {
+        "phrase": "motor car*",
+        "fromYear": 1886,
+        "source": "Benz Patent-Motorwagen 1886"
+      },
+      {
+        "phrase": "trade union*",
+        "fromYear": 1824,
+        "source": "Combination Acts repealed 1824"
+      },
+      {
+        "phrase": "the french revolution",
+        "fromYear": 1789,
+        "source": "1789"
+      },
+      {
+        "phrase": "waterloo",
+        "fromYear": 1815,
+        "source": "Battle of Waterloo 1815"
+      },
+      {
+        "phrase": "peterloo",
+        "fromYear": 1819,
+        "source": "Peterloo massacre 1819"
+      }
+    ],
+    "populationWords": [
+      "people",
+      "souls",
+      "inhabitants",
+      "residents",
+      "population"
+    ],
+    "dearer": [
+      "dearer",
+      "higher",
+      "above",
+      "more",
+      "risen",
+      "rise",
+      "up"
+    ],
+    "cheaper": [
+      "cheaper",
+      "lower",
+      "below",
+      "less",
+      "fallen",
+      "fall",
+      "down"
+    ],
+    "passed": [
+      "passed",
+      "carried",
+      "enacted"
+    ],
+    "negations": [
+      "not",
+      "never",
+      "yet",
+      "failed",
+      "no"
+    ]
+  }
 }

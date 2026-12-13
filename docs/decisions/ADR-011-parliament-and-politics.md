@@ -35,7 +35,7 @@ Politics is a self-contained module, `src/IRGuild.Sim/Politics/`, with its own d
 ### Great Debates (lockstep)
 Phases advance only through commands: `debate_pledge` (sealed; the host buffers and releases all at once), `debate_speech`
 (labels only), `debate_rebuttal`, `debate_abstain`, `debate_advance` (host timer). Auto-advance when every seat has acted.
-The model never runs in the sim: the arbiter (relay `/classify`, or the local client) classifies the speech text into
+The model never runs in the sim: the arbiter (the clerk, `SpeechClerk`, since 2026-12-13; formerly relay `/classify`) classifies the speech text into
 `SpeechLabels {addressees, frames, claims, flags, contests}` once and broadcasts them. `Persuasion.Multiplier` computes
 M ∈ [0.8, 1.3] from labels in Fixed arithmetic: weight × swing closeness × frame receptivity averaged over addressees,
 frame repetition decay, claims checked against state (true+relevant +, false −, refuted false −−), anachronistic frames −,
@@ -71,3 +71,25 @@ which means they differ from issue to issue."
   `PartyCohesionPermille`; `ActSnapshot.PartyLine` and `Leans` (every bloc's lean, permille).
 - Splits, lines and c are placeholder-phase0 (research to source from party-in-Parliament series). Party seat shares move only
   through interest seat shifts (e.g. Reform 1832 moves landed seats to commerce, which is mostly Whig).
+
+## Addendum (2026-12-13): the clerk, free-text speeches without an LLM
+Cem: "let's keep the free-text for now but without a claude API link." A **test case**; it may be extended if it proves worthwhile.
+- `SpeechClerk.Label(sim, act, text, menu?)` turns the text into `SpeechLabels` with the phrase lexicon in
+  `politics.json → speech`:
+  - Addressees: every faction whose phrases occur in the text.
+  - Frames: the `maxFrames` (2) most-used lines of argument, which limits keyword stuffing. A frame not yet available still
+    counts, so Persuasion treats it as an anachronism.
+  - Claims, at most `MaxClaims`, read from digits:
+    - price: a sum in £/s/d in a sentence that names a good and a city. Wheat defaults to the bread city.
+    - population: N, N thousand or N million followed by people/souls/inhabitants, in a sentence naming a city.
+    - bread: "bread … N% (or a third, half…) dearer/cheaper".
+    - act_passed: names another Act plus passed or carried, with a negation giving 0.
+  - Flags:
+    - manipulation: appeals to the clerk, labels or scoring.
+    - anachronism: a dated phrase list, e.g. railway 1825, telegraph 1837.
+    - off_topic: nothing recognised.
+  - Where the text gives no addressee, frame or claim, that part of the menu choice is used.
+- Pure function of (data, state, text), no floats. It runs once, on the host in multiplayer and on the client in single-player.
+  The labels travel in `DebateSpeechCommand` exactly as before, so lockstep and scoring are unchanged.
+- The relay classifier (ADR-010 amendment 2) and its `ANTHROPIC_API_KEY` dependency are removed.
+- Known limits: no negation of appeals; figures must be digits; no threat claims; English only.
