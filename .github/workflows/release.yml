@@ -44,7 +44,7 @@ jobs:
           git fetch -q --tags origin
           last=$(git tag -l 'build-*' --sort=-v:refname | head -1)
           if [ -z "$last" ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          made=$(gh api "repos/${{ github.repository }}/releases/tags/$last" --jq .created_at)
+          made=$(gh api "repos/${{ github.repository }}/releases/tags/$last" --jq .published_at)
           age=$(( $(date +%s) - $(date -d "$made" +%s) ))
           if [ "$age" -lt 10800 ]; then
             echo "Last release $last is only $((age / 60)) minutes old; waiting for 3 hours."
