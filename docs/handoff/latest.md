@@ -69,8 +69,8 @@
 - `src/IRGuild.Sim/Technology/`, `data/game/technologies.json` (31 methods over the 7 works types with methods; written by
   `tools/tech/build_methods.py`). Works carry a method; `build {method?}` and `retrofit_building`; patents with licence per batch.
 - Background economy diffuses methods by replicator dynamics on unit-cost advantage (Mansfield/Griliches logistic). Hands-off runs
-  match 8 register anchors, RMSE 0.044 share points (`tools/tech/diffusion_report.py` on `--tech-metrics` CSVs).
-- Technology trends cut to residuals (spinning 0.8%/yr, coal 1.55%/yr). Real prices of manufactures now fall 65–75% by 1913.
+  match 8 register anchors, RMSE 0.045 share points (`tools/tech/diffusion_report.py` on `--tech-metrics` CSVs).
+- Technology trends cut to residuals of PR 81's totals (ADR-012 calibration section). Obsolete methods (<2%, a later one >50%) can't be built. Real prices of manufactures now fall 65–75% by 1913.
 - Open for other owners:
   - AI houses: `AiSystem.Evaluate` still uses type base figures. Switch it to `Technology.BestNew(data, s, t)` figures, and re-equip with
     `Technology.RetrofitOptions` / `RetrofitGain`, then call `FirmActions.Retrofit`. Hands-off AI builds few textile works by 1913.

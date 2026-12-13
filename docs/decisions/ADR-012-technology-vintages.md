@@ -69,13 +69,17 @@ so they sum to exactly 1. `WorldState.Technology` is cloned and hashed; `Buildin
 | ring spindles 1885 / 1913 | 0.06 / 0.17 | 0.02 / 0.19 |
 | Sheffield steam grinding 1845 | 0.61 | >0.50 |
 | machine-cut coal 1913 | 0.07 | 0.08 |
-| hot blast 1840 (Scotland ~1.0 is an upper bound for Britain) | 0.30 | ≤0.95 |
-RMSE 0.044. Diffusion has no randomness, so seeds differ only through prices. Fitted: λ per type, ring's `otherCostFactor`
+| hot blast 1840 (Scotland ~1.0 is an upper bound for Britain) | 0.84 | ≤0.95 |
+RMSE 0.045. Diffusion has no randomness, so seeds differ only through prices. Fitted: λ per type, ring's `otherCostFactor`
 (0.95), self-acting mule κ. labourProductivity is the register's; κ, f, σ, w are judgement unless a note says otherwise.
-`tools/tech/build_methods.py` writes `technologies.json` with each record's derivation. The technology trends are cut to residuals:
-`mechanised_spinning` 6% → 0.8%/yr (raw cotton ×269 1770–1870 over technique ×~119), `coal_deep_mining` 2% → 1.55%/yr (keeps the
-earlier total); `power_weaving` keeps 5.5% (weaving's workforce grew). Real prices of manufactures now fall over the century
+`tools/tech/build_methods.py` writes `technologies.json` with each record's derivation. The technology trends are cut to residuals against the
+totals of PR 81 (`goods.json` names them `residual-ADR-012 of …`): spinning +4.05%/yr then 1.29%/yr of technique comes from methods,
+so `mechanised_spinning` → 0 and `lancashire_maturity_spin` → −2.27%/yr; weaving 1.71%/yr then 0.05%/yr (`power_weaving` 2.34%,
+maturity −1.05%); coal 0.38%/yr then 0.52%/yr (`coal_deep_mining` 0.42%, `_2` 0.77%). Demand trends unchanged. Real prices of manufactures fall over the century
 (1913 vs 1775: cloth −75%, pig iron −65%, hardware −65%), where before they were flat; pig iron output still lacks a growth source.
+
+**Obsolescence.** A method can't be built once its national share is under 2% and a later method of the same type holds more
+than 50% ("Nobody builds … any more"). Existing works keep running and can re-equip. Stops firms building handlooms in the 1860s.
 
 ## Contract additions
 - Commands: `build {…, method?}`, `retrofit_building {firm, buildingId, method}`.
