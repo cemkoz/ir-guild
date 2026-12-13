@@ -70,6 +70,25 @@ public sealed class CandidateGenerator
 
     // ---- valuation helpers -------------------------------------------------------------------------
 
+    /// <summary>
+    /// A month of a works at full staff, at its own town's quotes: sales − inputs − wages − running. Null when an output has no
+    /// market there (its output goes elsewhere by route, so the local price says nothing).
+    /// </summary>
+    public static (long Margin, long Revenue)? LocalMonth(BotContext x, BuildingSnapshot b)
+    {
+        var m = Of(x, b);
+        int c = x.Data.CityIndex(b.City);
+        long batches = m.Batches * b.Level, rev = 0, cost = Running(m, b.Level);
+        foreach (var o in m.Recipe.Outputs)
+        {
+            if (!x.HasMarket(c, o.Good)) return null;
+            rev += x.QuoteSell(c, o.Good, batches * o.Quantity);
+        }
+        foreach (var i in m.Recipe.Inputs)
+            if (x.HasMarket(c, i.Good)) cost += x.QuoteBuy(c, i.Good, batches * i.Quantity);
+        return (rev - cost, rev);
+    }
+
     /// <summary>Monthly cost of buying a building's full inputs at city c (null if not sourceable).</summary>
     private long? InputCost(BotContext x, int c, Recipe r, long batches, int skipGood = -1)
     {
