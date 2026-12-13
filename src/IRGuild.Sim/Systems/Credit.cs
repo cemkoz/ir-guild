@@ -21,7 +21,7 @@ public static class Credit
         for (int c = 0; c < s.CityCount; c++)
             for (int g = 0; g < s.GoodCount; g++)
             {
-                long q = f.Inventory[s.Ix(c, g)];
+                long q = f.Inventory[s.Ix(c, g)] + (f.OnOffer.Length > 0 ? f.OnOffer[s.Ix(c, g)] : 0); // ADR-027: goods on offer are still the firm's
                 if (q <= 0) continue;
                 stock += data.Cities[c].HasMarket[g] ? q * s.PriceFarthings[s.Ix(c, g)] : q * data.Goods[g].BasePriceFarthings / 2;
             }

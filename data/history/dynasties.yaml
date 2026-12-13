@@ -1,0 +1,3594 @@
+- id: arkwright
+  family_name: Arkwright
+  firm_name: Arkwright & Co. (Cromford & Masson Mills)
+  sector: cotton
+  seat_city: Cromford / Derby
+  founded_year: 1769
+  founder:
+    name: Sir Richard Arkwright
+    born: 1732
+    died: 1792
+  generations:
+  - generation: 1
+    head: Sir Richard Arkwright
+    born: 1732
+    died: 1792
+    probate_gbp: 500000
+    probate_year: 1792
+    probate_low_gbp: 450000
+    probate_high_gbp: 550000
+    wealth_type: estimate
+    confidence: medium
+    source: 'R.S. Fitton, The Arkwrights: Spinners of Fortune (MUP, 1989), p. 224; ODNB'
+    notes: Knighted 1786; built first water-powered cotton factory at Cromford 1771; pre-1809 probate estimate ~£500k.
+  - generation: 2
+    head: Richard Arkwright Jr.
+    born: 1755
+    died: 1843
+    probate_gbp: 3000000
+    probate_year: 1843
+    probate_low_gbp: 2800000
+    probate_high_gbp: 3500000
+    wealth_type: observed
+    confidence: high
+    source: W.D. Rubinstein, Men of Property (1981), Table 3.1; Fitton (1989), pp. 290-296; ODNB
+    notes: Pivoted from cotton spinning into banking, Consols & landed estates; sworn 'upper value' (>£1m personalty),
+      total estate >£3m — richest commoner in Britain in 1843.
+  - generation: 3
+    head: Peter Arkwright & brothers
+    born: 1784
+    died: 1866
+    probate_gbp: 800000
+    probate_year: 1866
+    probate_low_gbp: 600000
+    probate_high_gbp: 1000000
+    wealth_type: estimate
+    confidence: medium
+    source: Fitton (1989), Ch. 9; Rubinstein (1981)
+    notes: Fortune divided across 6 surviving sons into county landed gentry estates (Willersley, Hampton Court Herefordshire,
+      Sutton Scarsdale).
+  peak_wealth_gbp:
+    value: 3200000
+    low: 3000000
+    high: 3500000
+    year: 1843
+    type: estimate
+    confidence: medium
+    source: Fitton (1989); Rubinstein (1981)
+    notes: Combined personalty + landed estates of Richard Arkwright Jr. at death 1843.
+  firm_scale:
+    summary: 10+ licensed & owned water-frame mills employing ~5,000 hands across Derbyshire, Lancashire & Scotland
+      by 1790
+    year: 1790
+    capital_gbp: 200000
+    employees: 5000
+    source: Fitton (1989), Ch. 6
+  political_power:
+    mps_count: 3
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - High Sheriff of Derbyshire (1787, 1801)
+    notes: Knighted 1786; grandsons sat as MPs for Rye and North Derbyshire; declined peerage.
+  marriages_that_mattered:
+  - Richard Arkwright Jr. m. Mary Simpson (1780, Derby gentry)
+  - Grandchildren married into Hurt, Wigram, and Cavendish county gentry networks
+  land_purchases:
+    acres: 25000
+    year: 1810
+    estate_name: Willersley Castle (1782) & Hampton Court, Herefordshire (1810)
+    cost_gbp: 230000
+    notes: Richard Jr. bought Hampton Court (Herefordshire, £230k) and Sutton Scarsdale (1824, £216k), buying out
+      of cotton by the 1840s.
+  fate:
+    outcome: gentrified_out
+    year: 1845
+    cause: Classic 2nd/3rd-generation exit from cotton spinning into banking, Consols, and county landed gentry estates.
+  sources:
+  - R.S. Fitton, The Arkwrights (MUP, 1989)
+  - W.D. Rubinstein, Men of Property (1981)
+  - 'ODNB: Sir Richard Arkwright'
+- id: peel
+  family_name: Peel
+  firm_name: Peel, Yates & Co. (Bury & Tamworth)
+  sector: cotton
+  seat_city: Bury / Manchester / Tamworth
+  founded_year: 1778
+  founder:
+    name: Sir Robert Peel, 1st Baronet
+    born: 1750
+    died: 1830
+  generations:
+  - generation: 1
+    head: Sir Robert Peel, 1st Baronet
+    born: 1750
+    died: 1830
+    probate_gbp: 1500000
+    probate_year: 1830
+    probate_low_gbp: 1000000
+    probate_high_gbp: 2000000
+    wealth_type: observed
+    confidence: high
+    source: W.D. Rubinstein, Who Were the Rich? Vol. 1 (2009); S.D. Chapman (1996); ODNB
+    notes: Calico printing & spinning empire; personalty sworn between £1m-£2m (probate ceiling £1m+ 'upper value')
+      plus Staffordshire/Warwickshire estates (~£1.5m-£2.2m total).
+  - generation: 2
+    head: Sir Robert Peel, 2nd Baronet (Prime Minister)
+    born: 1788
+    died: 1850
+    probate_gbp: 600000
+    probate_year: 1850
+    probate_low_gbp: 500000
+    probate_high_gbp: 750000
+    wealth_type: observed
+    confidence: high
+    source: N. Gash, Sir Robert Peel (1972); Rubinstein (1981); ODNB
+    notes: Entered politics full-time (Harrow & Christ Church Oxford); left personal estate under £600,000 plus Drayton
+      Manor estate.
+  - generation: 3
+    head: Sir Robert Peel, 3rd Baronet (and Arthur Wellesley Peel, 1st Viscount Peel)
+    born: 1822
+    died: 1895
+    probate_gbp: 250000
+    probate_year: 1895
+    probate_low_gbp: 150000
+    probate_high_gbp: 350000
+    wealth_type: estimate
+    confidence: medium
+    source: 'ODNB: Sir Robert Peel 3rd Bt; Arthur Wellesley Peel (Speaker 1884-95, cr. Viscount Peel 1895)'
+    notes: 3rd Bt ran up turf/gambling debts; younger brother Arthur became Speaker of House of Commons and 1st Viscount
+      Peel (1895).
+  peak_wealth_gbp:
+    value: 1800000
+    low: 1500000
+    high: 2200000
+    year: 1830
+    type: estimate
+    confidence: medium
+    source: Rubinstein (2009); Chapman (1996)
+    notes: 1st Baronet's combined industrial personalty and Drayton Manor landed estates.
+  firm_scale:
+    summary: 23+ spinning & calico-printing works across Lancashire/Staffordshire employing ~15,000 workers in 1802
+    year: 1802
+    capital_gbp: 500000
+    employees: 15000
+    source: S.D. Chapman, Textile History (1996); F. Crouzet (1985)
+  political_power:
+    mps_count: 7
+    baronetcy_year: 1800
+    peerage_year: 1895
+    peerage_title: Viscount Peel
+    high_offices:
+    - Prime Minister (1834-35, 1841-46)
+    - Home Secretary
+    - Speaker of the House of Commons (1884-95)
+    notes: 'Fastest political ascent of any Industrial Revolution family: baronetcy in 22 years (1800), Prime Minister
+      in generation 2.'
+  marriages_that_mattered:
+  - 1st Bt m. Ellen Yates (1783, partner William Yates's daughter — consolidated Peel, Yates & Co.)
+  - 2nd Bt m. Julia Floyd (1820, daughter of General Sir John Floyd Bt)
+  - 3rd Bt m. Lady Emily Hay (daughter of 8th Marquess of Tweeddale)
+  land_purchases:
+    acres: 10000
+    year: 1790
+    estate_name: Drayton Manor, Tamworth (Staffordshire)
+    cost_gbp: 150000
+    notes: 1st Bt bought Drayton Manor (~1790) securing the Tamworth parliamentary borough seat.
+  fate:
+    outcome: gentrified_out
+    year: 1820
+    cause: Deliberate exit from cotton manufacturing into landed politics and national statesmanship in generation
+      2.
+  sources:
+  - W.D. Rubinstein, Men of Property (1981) & Who Were the Rich? Vol. 1 (2009)
+  - N. Gash, Mr Secretary Peel (1961) & Sir Robert Peel (1972)
+  - F. Crouzet, The First Industrialists (1985)
+  - ODNB
+- id: strutt
+  family_name: Strutt
+  firm_name: W.G. & J. Strutt (Belper & Milford Mills)
+  sector: cotton
+  seat_city: Belper / Derby
+  founded_year: 1776
+  founder:
+    name: Jedediah Strutt
+    born: 1726
+    died: 1797
+  generations:
+  - generation: 1
+    head: Jedediah Strutt
+    born: 1726
+    died: 1797
+    probate_gbp: 160000
+    probate_year: 1797
+    probate_low_gbp: 130000
+    probate_high_gbp: 200000
+    wealth_type: estimate
+    confidence: medium
+    source: R.S. Fitton & A.P. Wadsworth, The Strutts and the Arkwrights 1758-1830 (MUP, 1958), pp. 170-185
+    notes: Inventor of Derby rib stocking frame & Arkwright's initial partner (1769-81); built Belper & Milford fireproof
+      mills.
+  - generation: 2
+    head: William, George Benson & Joseph Strutt
+    born: 1756
+    died: 1844
+    probate_gbp: 450000
+    probate_year: 1830
+    probate_low_gbp: 350000
+    probate_high_gbp: 550000
+    wealth_type: estimate
+    confidence: medium
+    source: Fitton & Wadsworth (1958), pp. 220-260; ODNB
+    notes: Three brothers expanded Belper/Milford into model industrial towns; William FRS pioneered iron-framed fireproof
+      mill construction.
+  - generation: 3
+    head: Edward Strutt, 1st Baron Belper
+    born: 1801
+    died: 1880
+    probate_gbp: 100000
+    probate_year: 1880
+    probate_low_gbp: 80000
+    probate_high_gbp: 140000
+    wealth_type: observed
+    confidence: high
+    source: 'ODNB: Edward Strutt, 1st Baron Belper; Rubinstein (1981)'
+    notes: Trinity Cambridge, Liberal MP for Derby (1830-47), Chancellor of Duchy of Lancaster (1852-54); FIRST cotton-spinning
+      family elevated to the peerage (1856)! Personalty ~£100k + Kingston Hall estate.
+  peak_wealth_gbp:
+    value: 500000
+    low: 400000
+    high: 650000
+    year: 1830
+    type: estimate
+    confidence: medium
+    source: Fitton & Wadsworth (1958)
+    notes: Combined Strutt brothers' partnership capital and Derbyshire/Nottinghamshire estates.
+  firm_scale:
+    summary: Belper & Milford mills employing ~1,500-2,000 hands; partnership capital ~£230,000 in 1825
+    year: 1825
+    capital_gbp: 230000
+    employees: 1800
+    source: Fitton & Wadsworth (1958), p. 255
+  political_power:
+    mps_count: 3
+    baronetcy_year: null
+    peerage_year: 1856
+    peerage_title: Baron Belper
+    high_offices:
+    - Chancellor of the Duchy of Lancaster (1852-54)
+    notes: First cotton-manufacturing dynasty to enter the House of Lords (1856, 80 years after founding).
+  marriages_that_mattered:
+  - Edward Strutt (1st Baron Belper) m. Amelia Otter (1837, daughter of Bishop of Chichester)
+  - 2nd Baron Belper m. Lady Margaret Coke (1874, daughter of 2nd Earl of Leicester)
+  land_purchases:
+    acres: 5200
+    year: 1842
+    estate_name: Kingston Hall, Nottinghamshire
+    cost_gbp: 120000
+    notes: Edward Strutt acquired Kingston Hall estate (~5,200 acres) as seat for the Belper peerage.
+  fate:
+    outcome: transformed_plc
+    year: 1897
+    cause: Family gradually pivoted to peerage/county politics; W.G. & J. Strutt merged into English Sewing Cotton
+      Co. Ltd in 1897.
+  sources:
+  - R.S. Fitton & A.P. Wadsworth, The Strutts and the Arkwrights (MUP, 1958)
+  - 'ODNB: Jedediah Strutt; Edward Strutt, 1st Baron Belper'
+- id: greg
+  family_name: Greg
+  firm_name: Samuel Greg & Co. (Quarry Bank Mill, Styal)
+  sector: cotton
+  seat_city: Manchester / Styal (Cheshire)
+  founded_year: 1784
+  founder:
+    name: Samuel Greg
+    born: 1758
+    died: 1834
+  generations:
+  - generation: 1
+    head: Samuel Greg
+    born: 1758
+    died: 1834
+    probate_gbp: 150000
+    probate_year: 1834
+    probate_low_gbp: 120000
+    probate_high_gbp: 180000
+    wealth_type: estimate
+    confidence: medium
+    source: M.B. Rose, The Gregs of Quarry Bank Mill (CUP, 1986), Ch. 2-3
+    notes: Built Quarry Bank Mill (1784) plus 4 more mills (Catons, Lancaster, Bury, Bollington); also owned West
+      Indian Dominica plantations.
+  - generation: 2
+    head: Robert Hyde Greg
+    born: 1795
+    died: 1875
+    probate_gbp: 140000
+    probate_year: 1875
+    probate_low_gbp: 120000
+    probate_high_gbp: 160000
+    wealth_type: observed
+    confidence: high
+    source: 'Rose (1986), Ch. 5; ODNB: Robert Hyde Greg'
+    notes: MP for Manchester (1839-41), President Manchester Chamber of Commerce; probate personalty ~£140,000 + Norcliffe
+      Hall & Coles Park estates.
+  - generation: 3
+    head: Edward Hyde Greg
+    born: 1827
+    died: 1910
+    probate_gbp: 90000
+    probate_year: 1910
+    probate_low_gbp: 70000
+    probate_high_gbp: 120000
+    wealth_type: estimate
+    confidence: medium
+    source: Rose (1986), Ch. 6
+    notes: Retained Quarry Bank Mill as a family firm into the 20th century before donating it to the National Trust
+      (1939).
+  peak_wealth_gbp:
+    value: 250000
+    low: 200000
+    high: 320000
+    year: 1834
+    type: estimate
+    confidence: medium
+    source: Rose (1986), Ch. 3
+    notes: Combined five-mill cotton partnership + Cheshire/Hertfordshire estates + Dominica sugar holdings.
+  firm_scale:
+    summary: 5 cotton mills (~2,000 workers, ~1% of UK cotton spinning in 1832); firm capital ~£140,000
+    year: 1832
+    capital_gbp: 140000
+    employees: 2000
+    source: M.B. Rose (1986), Table 3.1
+  political_power:
+    mps_count: 2
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - President, Manchester Chamber of Commerce
+    notes: Unitarian liberal industrialists; R.H. Greg MP Manchester 1839-41; Samuel Greg Jr. & W.R. Greg noted political
+      essayists.
+  marriages_that_mattered:
+  - Samuel Greg m. Hannah Lightbody (1789, Liverpool Unitarian merchant heiress)
+  - Robert Hyde Greg m. Mary Philips (1824, Manchester Philips textile dynasty)
+  land_purchases:
+    acres: 2500
+    year: 1825
+    estate_name: Norcliffe Hall (Cheshire) & Coles Park (Herts)
+    cost_gbp: 65000
+    notes: Modest gentlemanly estates near Manchester rather than full aristocratic withdrawal.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Classic multi-generational Unitarian family-firm survival; split mills among sons in 1832, Quarry Bank
+      operated to 1959.
+  sources:
+  - M.B. Rose, The Gregs of Quarry Bank Mill (CUP, 1986)
+  - 'ODNB: Samuel Greg; Robert Hyde Greg'
+- id: horrocks
+  family_name: Horrocks
+  firm_name: Horrocks, Miller & Co. (Preston)
+  sector: cotton
+  seat_city: Preston
+  founded_year: 1791
+  founder:
+    name: John Horrocks
+    born: 1768
+    died: 1804
+  generations:
+  - generation: 1
+    head: John Horrocks
+    born: 1768
+    died: 1804
+    probate_gbp: 150000
+    probate_year: 1804
+    probate_low_gbp: 120000
+    probate_high_gbp: 180000
+    wealth_type: estimate
+    confidence: medium
+    source: 'F. Crouzet, The First Industrialists (1985); D.A. Farnie (1979); ODNB: John Horrocks'
+    notes: Quaker miller's son who built 6 spinning mills in Preston in 12 years; MP for Preston 1802-04; died aged
+      36 leaving ~£150,000.
+  - generation: 2
+    head: Samuel Horrocks (brother) & Peter Horrocks (son)
+    born: 1766
+    died: 1842
+    probate_gbp: 200000
+    probate_year: 1842
+    probate_low_gbp: 150000
+    probate_high_gbp: 260000
+    wealth_type: estimate
+    confidence: medium
+    source: ODNB; History of Parliament (Samuel Horrocks MP Preston 1804-26)
+    notes: Samuel led firm & sat as Preston MP for 22 years; son Peter retired early to Penwortham Lodge gentry life.
+  - generation: 3
+    head: Thomas Miller (partner line) / Horrockses, Crewdson & Co.
+    born: 1811
+    died: 1865
+    probate_gbp: 480000
+    probate_year: 1865
+    probate_low_gbp: 400000
+    probate_high_gbp: 550000
+    wealth_type: estimate
+    confidence: medium
+    source: D.A. Farnie (1979); Rubinstein (1981)
+    notes: Direct Horrocks male line exited active management by 1840s; partner Miller family took firm to largest
+      cotton employer in Britain (~4,500+ hands).
+  peak_wealth_gbp:
+    value: 480000
+    low: 350000
+    high: 600000
+    year: 1865
+    type: estimate
+    confidence: medium
+    source: Farnie (1979); Rubinstein (1981)
+    notes: Horrocks family peaked ~£200k before gentrifying; successor Miller partners reached ~£480k+.
+  firm_scale:
+    summary: Largest UK cotton spinning/weaving firm by 1833-40 (~100,000+ spindles, 3,000-4,500 employees)
+    year: 1840
+    capital_gbp: 400000
+    employees: 3500
+    source: Farnie (1979); Chapman (1992)
+  political_power:
+    mps_count: 2
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Mayor of Preston
+    notes: John Horrocks (MP 1802-04) & brother Samuel (MP 1804-26) broke Earl of Derby's political monopoly in Preston.
+  marriages_that_mattered:
+  - John Horrocks m. Mary Lomax (1790)
+  - Business alliance with Thomas Miller & Quaker Crewdson family (Horrockses, Crewdson & Co. 1887)
+  land_purchases:
+    acres: 1800
+    year: 1810
+    estate_name: Penwortham Lodge & Lark Hill, Preston
+    cost_gbp: 45000
+    notes: Peter Horrocks invested in local estates and withdrew from mill management.
+  fate:
+    outcome: gentrified_out
+    year: 1845
+    cause: Founding family exited active management in generation 2-3; firm continued as Horrockses, Crewdson & Co.
+      under partner families.
+  sources:
+  - 'ODNB: John Horrocks'
+  - History of Parliament 1790-1820
+  - D.A. Farnie, The English Cotton Industry (1979)
+- id: fielden
+  family_name: Fielden
+  firm_name: Fielden Brothers (Waterside Mill, Todmorden)
+  sector: cotton
+  seat_city: Todmorden / Manchester
+  founded_year: 1782
+  founder:
+    name: Joshua Fielden
+    born: 1748
+    died: 1811
+  generations:
+  - generation: 1
+    head: Joshua Fielden
+    born: 1748
+    died: 1811
+    probate_gbp: 25000
+    probate_year: 1811
+    probate_low_gbp: 18000
+    probate_high_gbp: 35000
+    wealth_type: estimate
+    confidence: medium
+    source: S.A. Weaver, John Fielden and the Politics of Popular Radicalism 1832-1847 (OUP, 1987)
+    notes: Quaker yeoman-weaver turned Todmorden cotton spinner; handed firm to his five sons (Fielden Brothers).
+  - generation: 2
+    head: John Fielden ('Honest John', MP)
+    born: 1784
+    died: 1849
+    probate_gbp: 1100000
+    probate_year: 1849
+    probate_low_gbp: 950000
+    probate_high_gbp: 1200000
+    wealth_type: observed
+    confidence: high
+    source: 'W.D. Rubinstein, Men of Property (1981); S.A. Weaver (1987); ODNB: John Fielden'
+    notes: Radical MP for Oldham (1832-47) & sponsor of Ten Hours Act 1847; one of Britain's biggest cotton manufacturers
+      & L&Y Railway investors (~£1.1m probate/estate).
+  - generation: 3
+    head: Samuel, Joshua & John Fielden Jr.
+    born: 1816
+    died: 1889
+    probate_gbp: 513000
+    probate_year: 1889
+    probate_low_gbp: 450000
+    probate_high_gbp: 600000
+    wealth_type: observed
+    confidence: high
+    source: Rubinstein (1981); ODNB (Samuel Fielden d. 1889, £513k; Joshua Fielden MP d. 1887)
+    notes: Built Dobroyd Castle & Todmorden Town Hall; Joshua sat as Conservative MP (1868-80); business incorporated
+      1889.
+  peak_wealth_gbp:
+    value: 1200000
+    low: 1000000
+    high: 1500000
+    year: 1849
+    type: estimate
+    confidence: medium
+    source: Weaver (1987); Rubinstein (1981)
+    notes: Combined Fielden Brothers partnership & John Fielden's ~£1.1m estate.
+  firm_scale:
+    summary: 'Waterside Mill Todmorden + 8 mills: ~100,000 spindles, 1,600 looms, ~2,000 workers; ~£500k partnership
+      capital'
+    year: 1845
+    capital_gbp: 500000
+    employees: 2000
+    source: Weaver (1987), Ch. 1
+  political_power:
+    mps_count: 3
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Sponsor of Factory Act 1847 (Ten Hours Act)
+    notes: Rare example of an ultra-wealthy Radical cotton dynasty (John MP Oldham 1832-47; son Joshua switched to
+      Tory MP 1868-80).
+  marriages_that_mattered:
+  - Unitarian/Quaker northern industrial marriage network (Grimshaw, Knowles, Cobbett political alliance)
+  land_purchases:
+    acres: 10000
+    year: 1866
+    estate_name: Dobroyd Castle (Todmorden), Grimston Park (Yorks) & Nutfield Priory
+    cost_gbp: 250000
+    notes: 3rd-generation brothers bought major Yorkshire and Surrey country estates in the 1860s-70s.
+  fate:
+    outcome: transformed_plc
+    year: 1889
+    cause: Incorporated as Fielden Brothers Ltd (1889); 3rd generation progressively moved to landed estates & county
+      politics.
+  sources:
+  - S.A. Weaver, John Fielden and the Politics of Popular Radicalism (OUP, 1987)
+  - W.D. Rubinstein, Men of Property (1981)
+  - ODNB
+- id: ashworth
+  family_name: Ashworth
+  firm_name: H. & E. Ashworth (New Eagley & Egerton Mills, Bolton)
+  sector: cotton
+  seat_city: Bolton
+  founded_year: 1802
+  founder:
+    name: John Ashworth
+    born: 1772
+    died: 1836
+  generations:
+  - generation: 1
+    head: John Ashworth
+    born: 1772
+    died: 1836
+    probate_gbp: 40000
+    probate_year: 1836
+    probate_low_gbp: 25000
+    probate_high_gbp: 60000
+    wealth_type: estimate
+    confidence: low
+    source: R. Boyson, The Ashworth Cotton Enterprise (OUP, 1970), Ch. 1-2
+    notes: Quaker cotton spinner at Turton near Bolton; handed management to sons Henry & Edmund in 1818.
+  - generation: 2
+    head: Henry Ashworth & Edmund Ashworth
+    born: 1794
+    died: 1880
+    probate_gbp: 220000
+    probate_year: 1880
+    probate_low_gbp: 180000
+    probate_high_gbp: 280000
+    wealth_type: observed
+    confidence: medium
+    source: 'Boyson (1970), pp. 235-250; ODNB: Henry Ashworth'
+    notes: Co-founder of Anti-Corn Law League (1838) & President Manchester Chamber of Commerce (1874-77); personalty
+      ~£220k (Henry £120k + Edmund's estate).
+  - generation: 3
+    head: George Binns Ashworth
+    born: 1820
+    died: 1901
+    probate_gbp: 110000
+    probate_year: 1901
+    probate_low_gbp: 80000
+    probate_high_gbp: 150000
+    wealth_type: estimate
+    confidence: medium
+    source: Boyson (1970), Ch. 10
+    notes: Consolidated New Eagley & Egerton mills; firm eventually absorbed into Fine Cotton Spinners' & Doublers'
+      Association.
+  peak_wealth_gbp:
+    value: 250000
+    low: 200000
+    high: 320000
+    year: 1875
+    type: estimate
+    confidence: medium
+    source: Boyson (1970)
+    notes: Combined capital of H. & E. Ashworth fine-spinning mills and Quaker family wealth.
+  firm_scale:
+    summary: 'Fine cotton spinning (New Eagley & Egerton): ~70,000 spindles, ~800-1,000 workers; model paternalist
+      mill village'
+    year: 1850
+    capital_gbp: 120000
+    employees: 900
+    source: R. Boyson (1970), Ch. 5
+  political_power:
+    mps_count: 0
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Co-founder, Anti-Corn Law League (1838)
+    - President, Manchester Chamber of Commerce (1874-77)
+    notes: Archetypal Manchester School free-trade industrialists; declined parliamentary seats to focus on League
+      & business.
+  marriages_that_mattered:
+  - Quaker Lancashire/Yorkshire marriage circle (Binns, Bright — close alliance with John Bright & Richard Cobden)
+  land_purchases:
+    acres: 500
+    year: 1840
+    estate_name: The Oaks, Turton (Bolton)
+    cost_gbp: 15000
+    notes: Refused aristocratic gentrification; invested in local mill-village housing rather than distant landed
+      estates.
+  fate:
+    outcome: transformed_plc
+    year: 1898
+    cause: Model 3-generation family firm; absorbed into Fine Cotton Spinners' & Doublers' Assoc. Ltd (1898).
+  sources:
+  - R. Boyson, The Ashworth Cotton Enterprise (OUP, 1970)
+  - 'ODNB: Henry Ashworth'
+- id: darby
+  family_name: Darby
+  firm_name: Coalbrookdale Company
+  sector: iron_steel_engineering
+  seat_city: Coalbrookdale (Shropshire)
+  founded_year: 1709
+  founder:
+    name: Abraham Darby I
+    born: 1678
+    died: 1717
+  generations:
+  - generation: 1
+    head: Abraham Darby I
+    born: 1678
+    died: 1717
+    probate_gbp: 6000
+    probate_year: 1717
+    probate_low_gbp: 4000
+    probate_high_gbp: 10000
+    wealth_type: estimate
+    confidence: low
+    source: 'A. Raistrick, Dynasty of Iron Founders: The Darbys and Coalbrookdale (1953); B. Trinder (1973)'
+    notes: Pioneered coke-smelted pig iron (1709) at Coalbrookdale; died young leaving mortgaged works.
+  - generation: 2
+    head: Abraham Darby II
+    born: 1711
+    died: 1763
+    probate_gbp: 45000
+    probate_year: 1763
+    probate_low_gbp: 30000
+    probate_high_gbp: 60000
+    wealth_type: estimate
+    confidence: medium
+    source: Raistrick (1953), Ch. 4; Trinder (1973)
+    notes: Perfected coke iron for forge/bar iron (Horsehay & Ketley furnaces, 1755).
+  - generation: 3
+    head: Abraham Darby III
+    born: 1750
+    died: 1789
+    probate_gbp: 80000
+    probate_year: 1789
+    probate_low_gbp: 60000
+    probate_high_gbp: 110000
+    wealth_type: estimate
+    confidence: medium
+    source: Raistrick (1953), Ch. 6; ODNB
+    notes: Built the Iron Bridge (1779) — world's first cast-iron arch bridge; heavily leveraged construction costs.
+  - generation: 4
+    head: Abraham Darby IV
+    born: 1804
+    died: 1878
+    probate_gbp: 120000
+    probate_year: 1878
+    probate_low_gbp: 90000
+    probate_high_gbp: 160000
+    wealth_type: observed
+    confidence: medium
+    source: Raistrick (1953), Ch. 9; ODNB
+    notes: Expanded into Ebbw Vale (South Wales) & decorative iron castings; converted to Anglicanism and bought Stoke
+      Court estate.
+  peak_wealth_gbp:
+    value: 200000
+    low: 140000
+    high: 280000
+    year: 1850
+    type: estimate
+    confidence: medium
+    source: Raistrick (1953); Trinder (1973)
+    notes: Peak combined Coalbrookdale & Ebbw Vale partner equity (far smaller than Welsh giants Crawshay/Guest).
+  firm_scale:
+    summary: Britain's largest ironworks c.1790 (~13,000 tons pig iron/yr across Coalbrookdale, Horsehay & Ketley),
+      eclipsed by South Wales after 1800
+    year: 1790
+    capital_gbp: 100000
+    employees: 1500
+    source: Raistrick (1953); Hyde (1977)
+  political_power:
+    mps_count: 0
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - High Sheriff of Buckinghamshire (1853, Abraham IV)
+    notes: Quaker pacifism kept generations 1-3 out of politics and armaments; Gen 4 conformed to Church of England.
+  marriages_that_mattered:
+  - 'Tight Quaker industrial endogamy: Reynolds (Ketley), Rathbone (Liverpool), Ford, and Dickinson families'
+  land_purchases:
+    acres: 1500
+    year: 1850
+    estate_name: Stoke Court, Buckinghamshire & Sunniside
+    cost_gbp: 50000
+    notes: Abraham Darby IV acquired Stoke Court (1850) as Shropshire iron ore depleted.
+  fate:
+    outcome: transformed_plc
+    year: 1881
+    cause: Converted to limited company 1881; shifted to stoves/castings (later AGA) after Shropshire lost primary
+      smelting edge.
+  sources:
+  - A. Raistrick, Dynasty of Iron Founders (1953)
+  - B. Trinder, The Industrial Revolution in Shropshire (1973)
+  - ODNB
+- id: crawshay
+  family_name: Crawshay
+  firm_name: Crawshay & Co. (Cyfarthfa Ironworks, Merthyr Tydfil)
+  sector: iron_steel_engineering
+  seat_city: Merthyr Tydfil / London
+  founded_year: 1786
+  founder:
+    name: Richard Crawshay
+    born: 1739
+    died: 1810
+  generations:
+  - generation: 1
+    head: Richard Crawshay ('The Iron King')
+    born: 1739
+    died: 1810
+    probate_gbp: 1500000
+    probate_year: 1810
+    probate_low_gbp: 1200000
+    probate_high_gbp: 1600000
+    wealth_type: observed
+    confidence: high
+    source: J.P. Addis, The Crawshay Dynasty (1957); C. Evans (1993); W.D. Rubinstein (2009); ODNB
+    notes: London ironmonger who adopted Cort's puddling process at Cyfarthfa (1787); sworn estate £1.5m in 1810 —
+      Britain's richest industrialist of the Napoleonic Wars!
+  - generation: 2
+    head: William Crawshay I
+    born: 1764
+    died: 1834
+    probate_gbp: 700000
+    probate_year: 1834
+    probate_low_gbp: 600000
+    probate_high_gbp: 900000
+    wealth_type: observed
+    confidence: high
+    source: Rubinstein, Who Were the Rich? Vol. 1 (2009); Addis (1957)
+    notes: Managed London merchant arm (George Yard); left ~£700k personalty.
+  - generation: 3
+    head: William Crawshay II ('Iron King of Merthyr')
+    born: 1788
+    died: 1867
+    probate_gbp: 2000000
+    probate_year: 1867
+    probate_low_gbp: 1800000
+    probate_high_gbp: 2200000
+    wealth_type: observed
+    confidence: high
+    source: W.D. Rubinstein, Men of Property (1981); Addis (1957); ODNB
+    notes: Built Cyfarthfa Castle (1825) and Caversham Park; sworn probate £2,000,000 in 1867 — among top 5 mid-Victorian
+      industrial fortunes!
+  - generation: 4
+    head: Robert Thompson Crawshay
+    born: 1817
+    died: 1879
+    probate_gbp: 1200000
+    probate_year: 1879
+    probate_low_gbp: 1000000
+    probate_high_gbp: 1400000
+    wealth_type: observed
+    confidence: high
+    source: Rubinstein (1981); Addis (1957); ODNB
+    notes: Refused to convert Cyfarthfa from puddled wrought iron to Bessemer steel during the 1870s; shut works 1874-79;
+      still left ~£1.2m probate!
+  peak_wealth_gbp:
+    value: 2000000
+    low: 1800000
+    high: 2200000
+    year: 1867
+    type: observed
+    confidence: high
+    source: Rubinstein (1981); Addis (1957)
+    notes: William Crawshay II probate £2.0m in 1867.
+  firm_scale:
+    summary: World's largest ironworks 1800-1830 (~20,000-45,000 tons bar iron/yr, ~5,000 workers at Cyfarthfa & Hirwaun)
+    year: 1830
+    capital_gbp: 600000
+    employees: 5000
+    source: Addis (1957); C. Hyde (1977)
+  political_power:
+    mps_count: 0
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - High Sheriff of Glamorgan (1829)
+    notes: Stubbornly independent iron kings; shunned Parliament and peerages in contrast to Merthyr rivals the Guests.
+  marriages_that_mattered:
+  - Richard Crawshay's daughter Charlotte m. Benjamin Hall (MP -> father of Lord Llanover)
+  - William II's heirs married into Berkshire/Oxfordshire county gentry
+  land_purchases:
+    acres: 12000
+    year: 1848
+    estate_name: Caversham Park (Oxfordshire) & Cyfarthfa Castle
+    cost_gbp: 200000
+    notes: William II retired to Caversham Park (1848); Gen 4-5 sold Cyfarthfa to Guest, Keen & Nettlefolds in 1902.
+  fate:
+    outcome: gentrified_out
+    year: 1902
+    cause: Gen 4 failed to invest early in steel; works belatedly converted in 1882 then sold to Guest, Keen & Nettlefolds
+      (GKN) in 1902.
+  sources:
+  - J.P. Addis, The Crawshay Dynasty (1957)
+  - W.D. Rubinstein, Men of Property (1981) & Who Were the Rich? (2009)
+  - ODNB
+- id: guest
+  family_name: Guest
+  firm_name: Dowlais Iron Company (later Guest, Keen & Nettlefolds)
+  sector: iron_steel_engineering
+  seat_city: Merthyr Tydfil / Wimborne
+  founded_year: 1767
+  founder:
+    name: John Guest
+    born: 1722
+    died: 1787
+  generations:
+  - generation: 1
+    head: John Guest
+    born: 1722
+    died: 1787
+    probate_gbp: 15000
+    probate_year: 1787
+    probate_low_gbp: 10000
+    probate_high_gbp: 25000
+    wealth_type: estimate
+    confidence: low
+    source: J.A. Owen, History of the Dowlais Iron Works (1977); ODNB
+    notes: Shropshire ironmaster hired to manage Dowlais (1767); acquired half-share by 1782.
+  - generation: 2
+    head: Thomas Guest
+    born: 1749
+    died: 1807
+    probate_gbp: 60000
+    probate_year: 1807
+    probate_low_gbp: 40000
+    probate_high_gbp: 80000
+    wealth_type: estimate
+    confidence: medium
+    source: Owen (1977); C. Hyde (1977)
+    notes: Expanded Dowlais with steam blowing engines and puddling furnaces.
+  - generation: 3
+    head: Sir Josiah John Guest, 1st Baronet (with Lady Charlotte Guest)
+    born: 1785
+    died: 1852
+    probate_gbp: 900000
+    probate_year: 1852
+    probate_low_gbp: 800000
+    probate_high_gbp: 1000000
+    wealth_type: observed
+    confidence: high
+    source: 'W.D. Rubinstein, Men of Property (1981); Owen (1977); ODNB: Sir Josiah John Guest'
+    notes: Made Dowlais the largest ironworks in the world (18 blast furnaces, 100k tons/yr, 7,000+ workers); personalty
+      sworn under £900,000 + Canford Manor estate. Widow Lady Charlotte ran works 1852-55.
+  - generation: 4
+    head: Ivor Bertie Guest, 1st Baron Wimborne
+    born: 1835
+    died: 1914
+    probate_gbp: 700000
+    probate_year: 1914
+    probate_low_gbp: 550000
+    probate_high_gbp: 900000
+    wealth_type: estimate
+    confidence: medium
+    source: 'ODNB: Ivor Guest, 1st Baron Wimborne; Rubinstein (1981)'
+    notes: Elevated to Baron Wimborne (1880); merged Dowlais into Guest, Keen & Co. (1900) and GKN (1902), pivoting
+      family into high aristocracy (son 1st Viscount Wimborne, Lord Lieutenant of Ireland).
+  peak_wealth_gbp:
+    value: 1400000
+    low: 1100000
+    high: 1700000
+    year: 1852
+    type: estimate
+    confidence: medium
+    source: Rubinstein (1981); Owen (1977)
+    notes: Sir Josiah John Guest's £900k personalty + Canford Manor (£335k) & Dowlais lease/capital.
+  firm_scale:
+    summary: 'World''s largest ironworks c.1845-55: 18 blast furnaces, ~100,000 tons iron/yr, ~7,300 employees; merged
+      into GKN (1902, £4.5m capital)'
+    year: 1845
+    capital_gbp: 1000000
+    employees: 7300
+    source: Owen (1977); Riden (1980)
+  political_power:
+    mps_count: 5
+    baronetcy_year: 1838
+    peerage_year: 1880
+    peerage_title: Baron Wimborne (Viscount 1918)
+    high_offices:
+    - Lord Lieutenant of Ireland (1915-18, Gen 5)
+    notes: First MP for Merthyr Tydfil (1832-52); textbook industrial-to-aristocratic assimilation via Lady Charlotte
+      Bertie & Churchill marriages.
+  marriages_that_mattered:
+  - Sir Josiah John Guest m. Lady Charlotte Bertie (1833, daughter of 9th Earl of Lindsey — aristocratic entry!)
+  - 1st Baron Wimborne m. Lady Cornelia Spencer-Churchill (1868, daughter of 7th Duke of Marlborough — Winston Churchill's
+    aunt!)
+  land_purchases:
+    acres: 83000
+    year: 1846
+    estate_name: Canford Manor, Dorset (1846) & Scottish/Welsh estates
+    cost_gbp: 335000
+    notes: Canford Manor bought 1846 for £335,000; by 1883 Bateman listed Lord Wimborne with 83,539 acres.
+  fate:
+    outcome: transformed_plc
+    year: 1902
+    cause: Dowlais merged with Arthur Keen & Nettlefolds into GKN plc (1902); Guest family ascended into the highest
+      peerage.
+  sources:
+  - J.A. Owen, History of the Dowlais Iron Works (1977)
+  - W.D. Rubinstein, Men of Property (1981)
+  - 'ODNB: Sir Josiah John Guest; Lady Charlotte Schreiber'
+- id: wilkinson
+  family_name: Wilkinson
+  firm_name: John Wilkinson Ironworks (Bradley, Bersham, Broseley)
+  sector: iron_steel_engineering
+  seat_city: Bradley (Black Country) / Bersham
+  founded_year: 1755
+  founder:
+    name: John Wilkinson ('Iron-Mad Wilkinson')
+    born: 1728
+    died: 1808
+  generations:
+  - generation: 1
+    head: John Wilkinson
+    born: 1728
+    died: 1808
+    probate_gbp: 130000
+    probate_year: 1808
+    probate_low_gbp: 100000
+    probate_high_gbp: 200000
+    wealth_type: estimate
+    confidence: low
+    source: 'J.R. Harris, The British Iron Industry 1700-1850 (1988); W.H. Chaloner (1951); ODNB: John Wilkinson'
+    notes: Invented precision cylinder boring machine (1774, vital for Watt steam engines); owned 4 ironworks, copper/lead
+      mines & iron barges; estate value ~£130k-£200k but wrecked by 20-year Chancery litigation between illegitimate
+      children and nephew Thomas Jones!
+  peak_wealth_gbp:
+    value: 200000
+    low: 130000
+    high: 300000
+    year: 1800
+    type: estimate
+    confidence: low
+    source: Chaloner (1951); ODNB
+    notes: Vast operating iron/coal empire (~£200k+ net worth c.1800) dissipated by succession litigation after 1808.
+  firm_scale:
+    summary: Britain's largest single-proprietor ironmaker in the 1780s (~10,000+ tons pig iron/yr across 4 sites,
+      own token coinage)
+    year: 1788
+    capital_gbp: 150000
+    employees: 1500
+    source: Chaloner (1951); Hyde (1977)
+  political_power:
+    mps_count: 0
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - High Sheriff of Denbighshire (1799)
+    notes: Radical Dissenter, brother-in-law of Joseph Priestley; shunned Westminster.
+  marriages_that_mattered:
+  - Sister Mary m. Joseph Priestley (chemist)
+  - 2nd marriage to Mary Lee (1763, brought £20,000 capital)
+  - No legitimate male heir — fatal succession failure!
+  land_purchases:
+    acres: 2000
+    year: 1778
+    estate_name: Castle Head, Lancashire & Brymbo Hall, Denbighshire
+    cost_gbp: 35000
+    notes: Bought mineral-rich estates rather than purely ornamental land.
+  fate:
+    outcome: failed
+    year: 1828
+    cause: 'Classic 1-generation succession failure: no legitimate heir; 20-year Chancery lawsuit (1808-28) bankrupted
+      & broke up the ironworks.'
+  sources:
+  - W.H. Chaloner, 'John Wilkinson, Ironmaster', History Today (1951)
+  - F. Crouzet (1985)
+  - 'ODNB: John Wilkinson'
+- id: boulton
+  family_name: Boulton
+  firm_name: Boulton & Watt (Soho Manufactory & Soho Foundry)
+  sector: iron_steel_engineering
+  seat_city: Birmingham
+  founded_year: 1762
+  founder:
+    name: Matthew Boulton
+    born: 1728
+    died: 1809
+  generations:
+  - generation: 1
+    head: Matthew Boulton
+    born: 1728
+    died: 1809
+    probate_gbp: 150000
+    probate_year: 1809
+    probate_low_gbp: 120000
+    probate_high_gbp: 180000
+    wealth_type: estimate
+    confidence: medium
+    source: E. Roll, An Early Experiment in Industrial Organisation (1930); J. Uglow, The Lunar Men (2002); ODNB
+    notes: Financed James Watt's separate-condenser steam engine (~£40k R&D risk), pioneered steam coining mint &
+      Soho Foundry; estate ~£150,000 (heavily invested in Soho & land).
+  - generation: 2
+    head: Matthew Robinson Boulton
+    born: 1770
+    died: 1842
+    probate_gbp: 300000
+    probate_year: 1842
+    probate_low_gbp: 250000
+    probate_high_gbp: 400000
+    wealth_type: observed
+    confidence: medium
+    source: Rubinstein, Who Were the Rich? Vol. 1 (2009); ODNB
+    notes: Ran Soho Foundry profitably with James Watt Jr. (building marine steam engines); bought Great Tew estate
+      (Oxfordshire, 1815) and transitioned family to landed gentry.
+  - generation: 3
+    head: Matthew Piers Watt Boulton
+    born: 1820
+    died: 1894
+    probate_gbp: 250000
+    probate_year: 1894
+    probate_low_gbp: 200000
+    probate_high_gbp: 320000
+    wealth_type: estimate
+    confidence: medium
+    source: 'ODNB: Matthew Piers Watt Boulton'
+    notes: Eton & Trinity Cambridge; gentleman inventor (patented ailerons 1868!) living on Great Tew estate; sold
+      Soho Foundry (1895) to W. & T. Avery.
+  peak_wealth_gbp:
+    value: 350000
+    low: 280000
+    high: 450000
+    year: 1842
+    type: estimate
+    confidence: medium
+    source: Roll (1930); Rubinstein (2009)
+    notes: Matthew Robinson Boulton's Soho Foundry wealth plus Great Tew estate.
+  firm_scale:
+    summary: Built ~496 Watt steam engines by 1800 (~70% UK steam-engine monopoly during 1775-1800 patent); ~1,000
+      workers at Soho
+    year: 1800
+    capital_gbp: 120000
+    employees: 1000
+    source: Roll (1930); Tann (1981)
+  political_power:
+    mps_count: 0
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - High Sheriff of Oxfordshire (1848)
+    - Fellow of the Royal Society (1785)
+    notes: Key Lunar Society industrialist; Gen 2-3 settled as Oxfordshire country squires.
+  marriages_that_mattered:
+  - Matthew Boulton m. Mary Robinson (1749) & Anne Robinson (1760 — brought £28,000 dowry that financed Soho Manufactory!)
+  land_purchases:
+    acres: 3500
+    year: 1815
+    estate_name: Great Tew Park, Oxfordshire
+    cost_gbp: 120000
+    notes: Matthew Robinson Boulton bought Great Tew (1815), completing gentrification.
+  fate:
+    outcome: gentrified_out
+    year: 1895
+    cause: Gen 3 lived as gentleman-scholar at Great Tew; Soho Foundry sold to W. & T. Avery in 1895.
+  sources:
+  - E. Roll, An Early Experiment in Industrial Organisation (1930)
+  - J. Uglow, The Lunar Men (2002)
+  - 'ODNB: Matthew Boulton'
+- id: armstrong
+  family_name: Armstrong
+  firm_name: W.G. Armstrong & Co. / Armstrong Whitworth (Elswick)
+  sector: iron_steel_engineering
+  seat_city: Newcastle upon Tyne
+  founded_year: 1847
+  founder:
+    name: William George Armstrong, 1st Baron Armstrong
+    born: 1810
+    died: 1900
+  generations:
+  - generation: 1
+    head: William George Armstrong, 1st Baron Armstrong
+    born: 1810
+    died: 1900
+    probate_gbp: 1353178
+    probate_year: 1900
+    probate_low_gbp: 1350000
+    probate_high_gbp: 1400000
+    wealth_type: observed
+    confidence: high
+    source: W.D. Rubinstein, Men of Property (1981); H. Heald, William Armstrong (2010); ODNB
+    notes: Solicitor turned hydraulic/armaments genius (rifled breech-loading Armstrong gun, Elswick shipyard); FIRST
+      engineer elevated to the peerage (1887); net probate £1,353,178 (plus Cragside & Bamburgh Castle!).
+  - generation: 2
+    head: William Watson-Armstrong, 1st Baron Armstrong (2nd cr., great-nephew)
+    born: 1863
+    died: 1941
+    probate_gbp: 400000
+    probate_year: 1941
+    probate_low_gbp: 300000
+    probate_high_gbp: 500000
+    wealth_type: estimate
+    confidence: medium
+    source: Heald (2010); ODNB
+    notes: Founder died childless; great-nephew inherited estates & peerage re-creation (1903), while professional
+      directors (Sir Andrew Noble) ran Armstrong Whitworth until 1927 merger into Vickers-Armstrongs.
+  peak_wealth_gbp:
+    value: 1600000
+    low: 1353178
+    high: 2000000
+    year: 1900
+    type: observed
+    confidence: high
+    source: Rubinstein (1981); ODNB
+    notes: £1,353,178 net personalty + Cragside & Bamburgh Castle realty at death 1900.
+  firm_scale:
+    summary: 'Elswick Works & shipyards: ~25,000 employees & £4.2m share capital after 1897 merger with Whitworth'
+    year: 1900
+    capital_gbp: 4200000
+    employees: 25000
+    source: K. Warren, Armstrongs of Elswick (1989)
+  political_power:
+    mps_count: 0
+    baronetcy_year: null
+    peerage_year: 1887
+    peerage_title: Baron Armstrong of Cragside
+    high_offices:
+    - President, Institution of Civil Engineers (1881)
+    - President, British Association (1863)
+    notes: Knighted 1859; peerage 1887 (40 years from firm founding) — first engineer/scientist peer.
+  marriages_that_mattered:
+  - Married Margaret Ramshaw (1835, builder's daughter); childless — heir was great-nephew William Watson-Armstrong
+  land_purchases:
+    acres: 16000
+    year: 1863
+    estate_name: Cragside (Rothbury, 1863) & Bamburgh Castle (1894)
+    cost_gbp: 250000
+    notes: Cragside was the world's first house lit by hydroelectricity (1878); bought Bamburgh Castle 1894 (£60k
+      + £100k+ restoration).
+  fate:
+    outcome: transformed_plc
+    year: 1882
+    cause: Became public company (1882), merged with Whitworth (1897) & Vickers (1927); no direct biological heirs.
+  sources:
+  - K. Warren, Armstrongs of Elswick (1989)
+  - W.D. Rubinstein, Men of Property (1981)
+  - 'ODNB: William George Armstrong'
+- id: vickers
+  family_name: Vickers
+  firm_name: Vickers, Sons & Maxim / Vickers Ltd
+  sector: iron_steel_engineering
+  seat_city: Sheffield / Barrow-in-Furness
+  founded_year: 1828
+  founder:
+    name: Edward Vickers
+    born: 1804
+    died: 1897
+  generations:
+  - generation: 1
+    head: Edward Vickers
+    born: 1804
+    died: 1897
+    probate_gbp: 150000
+    probate_year: 1897
+    probate_low_gbp: 100000
+    probate_high_gbp: 200000
+    wealth_type: estimate
+    confidence: medium
+    source: 'J.D. Scott, Vickers: A History (1962); ODNB: Vickers family'
+    notes: Sheffield miller who joined Naylor, Hutchinson & Vickers crucible steelworks (1828); Mayor of Sheffield
+      1847.
+  - generation: 2
+    head: Thomas Edward Vickers & Albert Vickers
+    born: 1833
+    died: 1919
+    probate_gbp: 886000
+    probate_year: 1919
+    probate_low_gbp: 750000
+    probate_high_gbp: 1100000
+    wealth_type: observed
+    confidence: high
+    source: W.D. Rubinstein (1981); Scott (1962); ODNB (Thomas Edward d. 1915 ~£717k; Albert d. 1919 ~£886k)
+    notes: Transformed family steelworks into Britain's premier vertically integrated Dreadnought, armour-plate, Maxim
+      gun & submarine giant!
+  - generation: 3
+    head: Douglas Vickers
+    born: 1861
+    died: 1937
+    probate_gbp: 500000
+    probate_year: 1937
+    probate_low_gbp: 400000
+    probate_high_gbp: 650000
+    wealth_type: estimate
+    confidence: medium
+    source: Scott (1962); ODNB
+    notes: Chairman of Vickers Ltd (1918-26) & MP for Sheffield Hallam (1918-22); steered merger with Armstrong Whitworth
+      (1927).
+  peak_wealth_gbp:
+    value: 1600000
+    low: 1400000
+    high: 1900000
+    year: 1915
+    type: estimate
+    confidence: medium
+    source: Scott (1962); Rubinstein (1981)
+    notes: Combined wealth of brothers Thomas Edward (~£717k) & Albert Vickers (~£886k).
+  firm_scale:
+    summary: 'Britain''s largest armaments/engineering combine: ~£8.5m capital & ~22,000+ workers pre-WWI (River Don
+      Works, Barrow Shipyard, Erith)'
+    year: 1913
+    capital_gbp: 8500000
+    employees: 22000
+    source: J.D. Scott, Vickers (1962), Ch. 5-7
+  political_power:
+    mps_count: 1
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Mayor of Sheffield (1847)
+    - Master Cutler
+    notes: Focused relentlessly on naval/armaments engineering and international government contracts rather than
+      peerages.
+  marriages_that_mattered:
+  - Edward Vickers m. Anne Naylor (1828 — brought Naylor steel partnership capital!)
+  - Albert Vickers m. Helen Gage (US marriage linking Maxim-Nordenfelt arms network)
+  land_purchases:
+    acres: 1000
+    year: 1900
+    estate_name: Chapel House & Temple Dinsley (Herts)
+    cost_gbp: 40000
+    notes: Modest estates; stayed actively in executive control across 3 generations.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Expanded aggressively via public capital (1867 ltd) and vertical integration (Barrow shipyard, Maxim 1897,
+      Wolseley Motors 1901) through WWI.
+  sources:
+  - 'J.D. Scott, Vickers: A History (1962)'
+  - W.D. Rubinstein, Men of Property (1981)
+  - ODNB
+- id: john_brown
+  family_name: Brown
+  firm_name: John Brown & Co. (Atlas Works, Sheffield & Clydebank)
+  sector: iron_steel_engineering
+  seat_city: Sheffield
+  founded_year: 1837
+  founder:
+    name: Sir John Brown
+    born: 1816
+    died: 1896
+  generations:
+  - generation: 1
+    head: Sir John Brown
+    born: 1816
+    died: 1896
+    probate_gbp: 250000
+    probate_year: 1896
+    probate_low_gbp: 150000
+    probate_high_gbp: 350000
+    wealth_type: estimate
+    confidence: medium
+    source: 'G. Tweedale, Steel City: Entrepreneurship, Strategy and Technology in Sheffield 1743-1993 (OUP, 1995);
+      ODNB: Sir John Brown'
+    notes: Slater's son who invented conical railway buffer spring (1848), pioneered Bessemer steel rails & rolled
+      naval armour plate at Atlas Works; knighted 1867; lost much of his personal wealth in late-life speculative
+      colliery/shipping ventures!
+  peak_wealth_gbp:
+    value: 400000
+    low: 300000
+    high: 500000
+    year: 1870
+    type: estimate
+    confidence: low
+    source: Tweedale (1995); ODNB
+    notes: Peak net worth ~£400k after floating John Brown & Co. Ltd (1864 for £1m), eroded before death in 1896.
+  firm_scale:
+    summary: 'Atlas Works Sheffield (+ Clydebank Shipyard acquired 1899, built RMS Lusitania): ~£1.0m initial ltd
+      capital (1864), ~4,000+ workers'
+    year: 1865
+    capital_gbp: 1000000
+    employees: 4000
+    source: Tweedale (1995), Ch. 2
+  political_power:
+    mps_count: 0
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Mayor of Sheffield (1861-63)
+    - Master Cutler (1865-67)
+    notes: Knighted 1867; quintessential self-made Sheffield civic leader.
+  marriages_that_mattered:
+  - Married Mary Schofield (1839); died childless — no dynastic successor in firm management.
+  land_purchases:
+    acres: 100
+    year: 1860
+    estate_name: Endcliffe Hall, Sheffield
+    cost_gbp: 25000
+    notes: Built grand suburban Italianate mansion Endcliffe Hall rather than a county estate.
+  fate:
+    outcome: transformed_plc
+    year: 1864
+    cause: Floated as John Brown & Co. Ltd (1864); founder resigned chairman 1870 & died childless 1896 while the
+      PLC became a shipbuilding/steel titan.
+  sources:
+  - G. Tweedale, Steel City (OUP, 1995)
+  - 'ODNB: Sir John Brown (1816-1896)'
+- id: lambton_durham
+  family_name: Lambton (Earls of Durham)
+  firm_name: Lambton Collieries (County Durham)
+  sector: coal
+  seat_city: Durham / Sunderland
+  founded_year: 1700
+  founder:
+    name: William Henry Lambton / John George Lambton, 1st Earl of Durham
+    born: 1792
+    died: 1840
+  generations:
+  - generation: 1
+    head: John George Lambton, 1st Earl of Durham ('Radical Jack')
+    born: 1792
+    died: 1840
+    probate_gbp: 1200000
+    probate_year: 1840
+    probate_low_gbp: 900000
+    probate_high_gbp: 1500000
+    wealth_type: estimate
+    confidence: medium
+    source: D. Spring, The English Landed Estate in the 19th Century (1963); R. Church, History of the British Coal
+      Industry Vol. 3 (1986); ODNB
+    notes: Aristocratic coal magnate; co-author of 1832 Great Reform Act & Durham Report on Canada; Lambton collieries
+      produced ~600k tons/yr.
+  - generation: 2
+    head: George Frederick D'Arcy Lambton, 2nd Earl of Durham
+    born: 1828
+    died: 1879
+    probate_gbp: 1800000
+    probate_year: 1879
+    probate_low_gbp: 1400000
+    probate_high_gbp: 2200000
+    wealth_type: estimate
+    confidence: medium
+    source: 'Church (1986), Vol. 3; Bateman, Great Landowners (1883): 30,471 acres, £71,671/yr rental + >£100k/yr
+      coal profits'
+    notes: Expanded Lambton collieries to ~2m tons/yr (one of Britain's 2 largest coal producers alongside Londonderry).
+  - generation: 3
+    head: John George Lambton, 3rd Earl of Durham
+    born: 1855
+    died: 1928
+    probate_gbp: 2200000
+    probate_year: 1928
+    probate_low_gbp: 1800000
+    probate_high_gbp: 2600000
+    wealth_type: estimate
+    confidence: medium
+    source: Church (1986); ODNB (sold Lambton Collieries to Sir James Joicey in 1896 for £1,050,000 cash!)
+    notes: Sold Lambton Collieries (1896) to Sir James Joicey for £1.05m while retaining valuable mineral royalties
+      & 30,000-acre estate.
+  peak_wealth_gbp:
+    value: 2200000
+    low: 1800000
+    high: 2600000
+    year: 1896
+    type: estimate
+    confidence: medium
+    source: Church (1986); Spring (1963)
+    notes: Coal enterprise (£1.05m sale 1896) + 30,471 acres & coal royalties.
+  firm_scale:
+    summary: 'One of Britain''s top 2 coal firms (1840-96): ~1.5-2.5m tons/yr (~1.5% of UK output), own fleet of steam
+      colliers & railway'
+    year: 1870
+    capital_gbp: 1000000
+    employees: 8000
+    source: R. Church (1986), Vol. 3
+  political_power:
+    mps_count: 4
+    baronetcy_year: null
+    peerage_year: 1828
+    peerage_title: Earl of Durham (1833; Baron 1828)
+    high_offices:
+    - Lord Privy Seal (1830-33)
+    - Governor-General of British North America (1838)
+    notes: Whig/Radical aristocrat-coalmasters; direct industrial operators rather than mere passive royalty landlords.
+  marriages_that_mattered:
+  - 1st Earl m. Lady Louisa Grey (1816, daughter of Prime Minister Earl Grey — fused Whig political dynasty with Durham
+    coal!)
+  land_purchases:
+    acres: 30471
+    year: 1820
+    estate_name: Lambton Castle, County Durham (ancestral + colliery acquisitions)
+    cost_gbp: null
+    notes: Ancestral medieval estate dramatically enriched by Wearside steam-coal seams.
+  fate:
+    outcome: gentrified_out
+    year: 1896
+    cause: Sold operating collieries to James Joicey for £1.05m in 1896, converting into passive mineral royalty &
+      landed rentiers.
+  sources:
+  - R. Church, History of the British Coal Industry Vol. 3 (OUP, 1986)
+  - D. Spring (1963)
+  - J. Bateman, Great Landowners (1883)
+  - ODNB
+- id: londonderry
+  family_name: Vane-Tempest-Stewart (Marquesses of Londonderry)
+  firm_name: Londonderry Collieries & Seaham Harbour
+  sector: coal
+  seat_city: Durham / Seaham / Belfast
+  founded_year: 1819
+  founder:
+    name: Charles William Vane, 3rd Marquess of Londonderry
+    born: 1778
+    died: 1854
+  generations:
+  - generation: 1
+    head: 3rd Marquess of Londonderry & Frances Anne Vane-Tempest
+    born: 1778
+    died: 1854
+    probate_gbp: 1500000
+    probate_year: 1854
+    probate_low_gbp: 1200000
+    probate_high_gbp: 2000000
+    wealth_type: estimate
+    confidence: medium
+    source: 'R.W. Sturgess, Aristocrat in Business: The Third Marquis of Londonderry as Coalowner and Portbuilder
+      (1975); ODNB'
+    notes: Married Durham coal heiress Frances Anne Vane-Tempest (1819); built Seaham Harbour & private railways at
+      >£300k outlay; heavily leveraged but ~£60k-£100k/yr coal income.
+  - generation: 2
+    head: George Vane-Tempest, 5th Marquess of Londonderry
+    born: 1821
+    died: 1884
+    probate_gbp: 2000000
+    probate_year: 1884
+    probate_low_gbp: 1600000
+    probate_high_gbp: 2500000
+    wealth_type: estimate
+    confidence: medium
+    source: 'Bateman (1883): 50,323 acres, £100,118/yr land rental + massive Durham coal profits; Church (1986)'
+    notes: Cleared father's construction debts; Seaham & Rainton collieries became huge cash engine (~1.5m+ tons/yr).
+  - generation: 3
+    head: Charles Vane-Tempest-Stewart, 6th Marquess of Londonderry
+    born: 1852
+    died: 1915
+    probate_gbp: 2500000
+    probate_year: 1915
+    probate_low_gbp: 2000000
+    probate_high_gbp: 3200000
+    wealth_type: estimate
+    confidence: medium
+    source: Church (1986); ODNB (Lord Lieutenant of Ireland, Postmaster General, President Board of Education)
+    notes: Maintained Londonderry Collieries Ltd (inc. 1899) into 20th century while serving in Conservative Cabinets.
+  peak_wealth_gbp:
+    value: 2500000
+    low: 2000000
+    high: 3200000
+    year: 1914
+    type: estimate
+    confidence: medium
+    source: Sturgess (1975); Church (1986)
+    notes: 50,323 acres (Durham + Ulster) + Seaham Harbour + Londonderry Collieries + Londonderry House Mayfair.
+  firm_scale:
+    summary: Britain's co-largest coal enterprise (~1.5-2.0m tons/yr, private port Seaham Harbour, private railway
+      & steam colliers)
+    year: 1870
+    capital_gbp: 1200000
+    employees: 7000
+    source: R.W. Sturgess (1975); R. Church (1986)
+  political_power:
+    mps_count: 5
+    baronetcy_year: null
+    peerage_year: 1816
+    peerage_title: Marquess of Londonderry (existing Anglo-Irish peerage; Earl Vane 1823)
+    high_offices:
+    - Lord Lieutenant of Ireland (1886-89)
+    - Postmaster General
+    - Leader of Ulster Unionists
+    notes: Tory aristocratic coal rivals to the Whig Earls of Durham across the Durham coalfield.
+  marriages_that_mattered:
+  - 3rd Marquess m. Frances Anne Vane-Tempest (1819 — brought vast Durham coal seams & Wynyard Park!)
+  - 6th Marquess m. Lady Theresa Talbot (daughter of 19th Earl of Shrewsbury)
+  land_purchases:
+    acres: 50323
+    year: 1828
+    estate_name: Wynyard Park & Seaham Harbour (Durham); Mount Stewart (Down)
+    cost_gbp: 300000
+    notes: Invested £300k+ building Seaham Harbour (opened 1831) to ship coal directly to London.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Operated Londonderry Collieries directly as a family enterprise right up to UK coal nationalisation in
+      1947!
+  sources:
+  - R.W. Sturgess, Aristocrat in Business (1975)
+  - R. Church, History of the British Coal Industry Vol. 3 (1986)
+  - J. Bateman (1883)
+  - ODNB
+- id: fitzwilliam
+  family_name: Wentworth-Fitzwilliam (Earls Fitzwilliam)
+  firm_name: Earl Fitzwilliam's Collieries (Elsecar & Wentworth, South Yorkshire)
+  sector: coal
+  seat_city: Rotherham / Sheffield (Wentworth Woodhouse)
+  founded_year: 1750
+  founder:
+    name: William Wentworth-Fitzwilliam, 4th Earl Fitzwilliam
+    born: 1748
+    died: 1833
+  generations:
+  - generation: 1
+    head: 4th Earl Fitzwilliam
+    born: 1748
+    died: 1833
+    probate_gbp: 2000000
+    probate_year: 1833
+    probate_low_gbp: 1600000
+    probate_high_gbp: 2500000
+    wealth_type: estimate
+    confidence: medium
+    source: 'G. Mee, Aristocratic Enterprise: The Fitzwilliam Industrial Undertakings 1795-1857 (1975); ODNB'
+    notes: Inherited Wentworth Woodhouse (largest private house in Britain) & 115,000 acres; operated Elsecar collieries
+      & ironworks directly under professional stewards.
+  - generation: 2
+    head: Charles William Wentworth-Fitzwilliam, 5th Earl Fitzwilliam
+    born: 1786
+    died: 1857
+    probate_gbp: 2500000
+    probate_year: 1857
+    probate_low_gbp: 2000000
+    probate_high_gbp: 3000000
+    wealth_type: estimate
+    confidence: medium
+    source: Mee (1975), Ch. 5-7; ODNB
+    notes: Modernised Elsecar collieries (vertical pumping engines, railways) & championed free trade / Corn Law repeal.
+  - generation: 3
+    head: William Thomas Spencer Wentworth-Fitzwilliam, 6th Earl Fitzwilliam
+    born: 1815
+    died: 1902
+    probate_gbp: 2882000
+    probate_year: 1902
+    probate_low_gbp: 2600000
+    probate_high_gbp: 3200000
+    wealth_type: observed
+    confidence: high
+    source: 'W.D. Rubinstein (1981); Bateman (1883): 115,743 acres, £138,801/yr land rental; probate 1902 £2,882,000
+      (settled + free estate)'
+    notes: One of Britain's richest aristocratic-industrial dynasties (~£2.88m probate 1902; 7th Earl left £2.8m+
+      in 1943).
+  peak_wealth_gbp:
+    value: 2882000
+    low: 2600000
+    high: 3500000
+    year: 1902
+    type: observed
+    confidence: high
+    source: Rubinstein (1981); Bateman (1883)
+    notes: 6th Earl Fitzwilliam estate valuation (~£2.88m) at death 1902.
+  firm_scale:
+    summary: South Yorkshire Barnsley-seam collieries (Elsecar, Simon Wood, Parkgate) & ironworks (~500k-1m tons coal/yr
+      + vast royalties)
+    year: 1875
+    capital_gbp: 800000
+    employees: 3500
+    source: G. Mee, Aristocratic Enterprise (1975)
+  political_power:
+    mps_count: 6
+    baronetcy_year: null
+    peerage_year: 1746
+    peerage_title: Earl Fitzwilliam (GB 1746)
+    high_offices:
+    - Lord President of the Council (1806)
+    - Lord Lieutenant of Ireland (1795)
+    notes: Leading Rockingham Whig dynasty controlling Malton & Peterborough pocket boroughs pre-1832.
+  marriages_that_mattered:
+  - 4th Earl inherited Rockingham/Wentworth estates via mother Lady Anne Watson-Wentworth (1782)
+  - 6th Earl m. Lady Frances Douglas (daughter of 17th Earl of Morton)
+  land_purchases:
+    acres: 115743
+    year: 1782
+    estate_name: Wentworth Woodhouse (Yorks), Milton (Northants), Coollattin (Wicklow)
+    cost_gbp: null
+    notes: 115,743 acres in Bateman (1883), yielding £138,801/yr surface rent plus huge South Yorkshire coal revenues.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Combined direct aristocratic colliery management with immense mineral royalties until 1947 coal nationalisation.
+  sources:
+  - G. Mee, Aristocratic Enterprise (1975)
+  - W.D. Rubinstein (1981)
+  - J. Bateman, Great Landowners (1883)
+  - ODNB
+- id: wedgwood
+  family_name: Wedgwood
+  firm_name: Josiah Wedgwood & Sons (Etruria, Staffordshire)
+  sector: pottery
+  seat_city: Stoke-on-Trent (Potteries)
+  founded_year: 1759
+  founder:
+    name: Josiah Wedgwood
+    born: 1730
+    died: 1795
+  generations:
+  - generation: 1
+    head: Josiah Wedgwood
+    born: 1730
+    died: 1795
+    probate_gbp: 250000
+    probate_year: 1795
+    probate_low_gbp: 180000
+    probate_high_gbp: 320000
+    wealth_type: estimate
+    confidence: medium
+    source: N. McKendrick (1960, 1982); B. Dolan, Josiah Wedgwood (2004); ODNB
+    notes: Master potter & marketing innovator (Queen's Ware, Jasperware, Trent & Mersey Canal promoter); left ~£200k-£300k
+      in cash, Etruria works & land (including £25k dowries).
+  - generation: 2
+    head: Josiah Wedgwood II
+    born: 1769
+    died: 1843
+    probate_gbp: 180000
+    probate_year: 1843
+    probate_low_gbp: 140000
+    probate_high_gbp: 220000
+    wealth_type: estimate
+    confidence: medium
+    source: 'ODNB: Josiah Wedgwood II (MP Stoke-on-Trent 1832-35)'
+    notes: Bought Maer Hall estate (1807); patron of Samuel Taylor Coleridge; introduced bone china; father-in-law
+      of Charles Darwin.
+  - generation: 3
+    head: Francis Wedgwood & Godfrey Wedgwood
+    born: 1800
+    died: 1888
+    probate_gbp: 120000
+    probate_year: 1888
+    probate_low_gbp: 90000
+    probate_high_gbp: 160000
+    wealth_type: estimate
+    confidence: medium
+    source: R. Reilly, Wedgwood (1989); ODNB
+    notes: Kept Etruria pottery operating as a respected family partnership (incorporated 1895) across five generations.
+  peak_wealth_gbp:
+    value: 250000
+    low: 180000
+    high: 320000
+    year: 1795
+    type: estimate
+    confidence: medium
+    source: McKendrick (1982); Dolan (2004)
+    notes: Josiah Wedgwood I's combined business and personal wealth at death 1795.
+  firm_scale:
+    summary: Britain's premier fine-ceramics brand; Etruria Works ~300-600 skilled workers; exported globally
+    year: 1790
+    capital_gbp: 100000
+    employees: 400
+    source: McKendrick (1960); Dolan (2004)
+  political_power:
+    mps_count: 2
+    baronetcy_year: null
+    peerage_year: 1942
+    peerage_title: Baron Wedgwood (1942, Gen 5 Josiah C. Wedgwood MP)
+    high_offices:
+    - Chancellor of the Duchy of Lancaster (1924, Gen 5)
+    notes: Josiah I led anti-slavery & canal lobbying; Josiah II MP Stoke 1832-35; famous intellectual dynasty.
+  marriages_that_mattered:
+  - Susannah Wedgwood m. Dr Robert Darwin (1796 -> son Charles Darwin!)
+  - Emma Wedgwood m. Charles Darwin (1839 — double Wedgwood-Darwin intellectual/wealth alliance)
+  land_purchases:
+    acres: 1500
+    year: 1807
+    estate_name: Etruria Hall (1769) & Maer Hall, Staffordshire (1807)
+    cost_gbp: 45000
+    notes: Josiah II bought Maer Hall (1807) while retaining control of Etruria.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Rare 5+ generation continuous family stewardship of a prestige manufacturing brand (Josiah Wedgwood & Sons
+      Ltd 1895).
+  sources:
+  - B. Dolan, Josiah Wedgwood (2004)
+  - N. McKendrick, Birth of a Consumer Society (1982)
+  - 'ODNB: Josiah Wedgwood'
+- id: whitbread
+  family_name: Whitbread
+  firm_name: Whitbread & Co. (Chiswell Street, London)
+  sector: brewing
+  seat_city: London
+  founded_year: 1742
+  founder:
+    name: Samuel Whitbread I
+    born: 1720
+    died: 1796
+  generations:
+  - generation: 1
+    head: Samuel Whitbread I
+    born: 1720
+    died: 1796
+    probate_gbp: 1000000
+    probate_year: 1796
+    probate_low_gbp: 800000
+    probate_high_gbp: 1200000
+    wealth_type: estimate
+    confidence: medium
+    source: 'P. Mathias, The Brewing Industry in England 1700-1830 (CUP, 1959); ODNB: Samuel Whitbread (1720-1796)'
+    notes: Pioneered mass-scale London porter brewing (installed Watt steam engine 1785); Gentleman's Magazine rated
+      him worth >£1m (£400k real estate alone)!
+  - generation: 2
+    head: Samuel Whitbread II (MP)
+    born: 1764
+    died: 1815
+    probate_gbp: 700000
+    probate_year: 1815
+    probate_low_gbp: 550000
+    probate_high_gbp: 900000
+    wealth_type: estimate
+    confidence: medium
+    source: Mathias (1959); R. Fulford, Samuel Whitbread (1967); ODNB
+    notes: Eton & Oxford; leading Foxite Whig MP for Bedford (1790-1815); committed suicide 1815 over Drury Lane theatre
+      & political despair.
+  - generation: 3
+    head: William Henry Whitbread & Samuel Charles Whitbread
+    born: 1795
+    died: 1879
+    probate_gbp: 500000
+    probate_year: 1867
+    probate_low_gbp: 400000
+    probate_high_gbp: 650000
+    wealth_type: estimate
+    confidence: medium
+    source: Mathias (1959); Gourvish & Wilson, The British Brewing Industry 1830-1980 (CUP, 1994)
+    notes: Retained large family shareholding & Southill Park estate while salaried managing partners (Martineau)
+      ran Chiswell Street brewery (Ltd 1889).
+  peak_wealth_gbp:
+    value: 1000000
+    low: 800000
+    high: 1200000
+    year: 1796
+    type: estimate
+    confidence: medium
+    source: Mathias (1959); ODNB
+    notes: Samuel Whitbread I (~£1m incl. £400k Bedfordshire/Essex estates) — richest UK manufacturer of the 1790s!
+  firm_scale:
+    summary: 'Britain''s #1 porter brewery in 1796 (~202,000 barrels/yr; £300k+ brewery capital); incorporated 1889
+      (£1.25m capital)'
+    year: 1796
+    capital_gbp: 350000
+    employees: 400
+    source: P. Mathias (1959), Table 21
+  political_power:
+    mps_count: 6
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Whig opposition leader in Commons (Samuel II)
+    notes: Continuous Bedfordshire Whig/Liberal MP dynasty from 1768 to 1910 (Samuel III MP Bedford 1852-95).
+  marriages_that_mattered:
+  - Samuel I m. Lady Mary Cornwallis (1769, daughter of 1st Earl Cornwallis — Gen 1 aristocratic alliance!)
+  - Samuel II m. Lady Elizabeth Grey (1788, sister of PM Earl Grey!)
+  land_purchases:
+    acres: 13800
+    year: 1795
+    estate_name: Southill Park, Bedfordshire (1795) & Cardington
+    cost_gbp: 400000
+    notes: Samuel I bought ~£400k of estates in Bedfordshire/Essex; Bateman (1883) lists 13,829 acres.
+  fate:
+    outcome: transformed_plc
+    year: 1889
+    cause: Converted to Whitbread & Co. Ltd (1889); family stayed major shareholders and Bedfordshire gentry/MPs.
+  sources:
+  - P. Mathias, The Brewing Industry in England 1700-1830 (CUP, 1959)
+  - T.R. Gourvish & R.G. Wilson (1994)
+  - ODNB
+- id: guinness
+  family_name: Guinness
+  firm_name: Arthur Guinness, Son & Co. (St James's Gate, Dublin / London)
+  sector: brewing
+  seat_city: Dublin / London
+  founded_year: 1759
+  founder:
+    name: Arthur Guinness
+    born: 1725
+    died: 1803
+  generations:
+  - generation: 1
+    head: Arthur Guinness
+    born: 1725
+    died: 1803
+    probate_gbp: 25000
+    probate_year: 1803
+    probate_low_gbp: 20000
+    probate_high_gbp: 35000
+    wealth_type: estimate
+    confidence: medium
+    source: P. Lynch & J. Vaizey, Guinness's Brewery in the Irish Economy 1759-1876 (CUP, 1960)
+    notes: Signed famous 9,000-year lease on St James's Gate Brewery (1759) at £45/yr; left ~£25k.
+  - generation: 2
+    head: Arthur Guinness II
+    born: 1768
+    died: 1855
+    probate_gbp: 250000
+    probate_year: 1855
+    probate_low_gbp: 200000
+    probate_high_gbp: 350000
+    wealth_type: estimate
+    confidence: medium
+    source: Lynch & Vaizey (1960); ODNB
+    notes: Built export trade to Great Britain; Governor of the Bank of Ireland.
+  - generation: 3
+    head: Sir Benjamin Lee Guinness, 1st Baronet
+    born: 1798
+    died: 1868
+    probate_gbp: 1100000
+    probate_year: 1868
+    probate_low_gbp: 1000000
+    probate_high_gbp: 1200000
+    wealth_type: observed
+    confidence: high
+    source: W.D. Rubinstein, Men of Property (1981); Lynch & Vaizey (1960); ODNB
+    notes: Made Guinness the world's largest brewery; restored St Patrick's Cathedral (£150k); cr. Baronet 1867; left
+      ~£1.1m personalty.
+  - generation: 4
+    head: Edward Cecil Guinness, 1st Earl of Iveagh (& Arthur, 1st Baron Ardilaun)
+    born: 1847
+    died: 1927
+    probate_gbp: 13486147
+    probate_year: 1927
+    probate_low_gbp: 13400000
+    probate_high_gbp: 13500000
+    wealth_type: observed
+    confidence: high
+    source: 'W.D. Rubinstein, Men of Property (1981), Table 3.1; ODNB: Edward Cecil Guinness'
+    notes: Floated Guinness on London Stock Exchange (1886 for £6m — 20x oversubscribed!), keeping 35% + £5m cash;
+      died 1927 leaving £13,486,147 probate — ALL-TIME BRITISH RECORD until 1933!
+  peak_wealth_gbp:
+    value: 13486147
+    low: 13400000
+    high: 13600000
+    year: 1927
+    type: observed
+    confidence: high
+    source: Rubinstein (1981); ODNB
+    notes: 1st Earl of Iveagh exact probate £13,486,146 16s 2d (1927) — richest business probate in British history
+      to 1933!
+  firm_scale:
+    summary: 'World''s largest brewery: 1.2m barrels/yr in 1886 (floated at £6m via Barings), >2.6m barrels/yr by
+      1914'
+    year: 1886
+    capital_gbp: 6000000
+    employees: 3500
+    source: Lynch & Vaizey (1960); Gourvish & Wilson (1994)
+  political_power:
+    mps_count: 4
+    baronetcy_year: 1867
+    peerage_year: 1880
+    peerage_title: Baron Ardilaun (1880); Baron (1891) / Viscount (1905) / Earl of Iveagh (1919)
+    high_offices:
+    - Lord Mayor of Dublin (1851)
+    - Chancellor of University of Dublin
+    notes: Two separate peerages in generation 4 (Ardilaun 1880 & Iveagh 1891->Earl 1919); massive philanthropy (£250k
+      Guinness Trust housing).
+  marriages_that_mattered:
+  - Arthur (Baron Ardilaun) m. Lady Olivia Hedges-White (1871, daughter of 3rd Earl of Bantry)
+  - Rupert (2nd Earl of Iveagh) m. Lady Gwendolen Onslow (1903, daughter of 4th Earl of Onslow)
+  land_purchases:
+    acres: 23000
+    year: 1894
+    estate_name: Elveden Hall, Suffolk (23,000 acres, 1894) & Farmleigh/Ashford Castle
+    cost_gbp: 250000
+    notes: Iveagh bought Elveden Hall from Maharajah Duleep Singh's estate (1894) & Kenwood House (bequeathed to nation).
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: 1886 London flotation unlocked £5m+ liquid wealth while family retained chairmanship & giant global brand.
+  sources:
+  - P. Lynch & J. Vaizey, Guinness's Brewery (CUP, 1960)
+  - W.D. Rubinstein, Men of Property (1981)
+  - ODNB
+- id: bass
+  family_name: Bass
+  firm_name: Bass, Ratcliff & Gretton (Burton-upon-Trent)
+  sector: brewing
+  seat_city: Burton-upon-Trent
+  founded_year: 1777
+  founder:
+    name: William Bass
+    born: 1717
+    died: 1787
+  generations:
+  - generation: 1
+    head: William Bass
+    born: 1717
+    died: 1787
+    probate_gbp: 10000
+    probate_year: 1787
+    probate_low_gbp: 6000
+    probate_high_gbp: 15000
+    wealth_type: estimate
+    confidence: low
+    source: 'C.C. Owen, The Greatest Brewery in the World: A History of Bass, Ratcliff & Gretton (1992)'
+    notes: Carrier who founded Burton brewery 1777 using Trent & Mersey Canal to export ale to Baltic/Russia.
+  - generation: 2
+    head: Michael Thomas Bass I
+    born: 1759
+    died: 1827
+    probate_gbp: 80000
+    probate_year: 1827
+    probate_low_gbp: 60000
+    probate_high_gbp: 110000
+    wealth_type: estimate
+    confidence: medium
+    source: Owen (1992); Gourvish & Wilson (1994)
+    notes: Pioneered India Pale Ale (IPA) for East India market in 1820s.
+  - generation: 3
+    head: Michael Thomas Bass II (MP)
+    born: 1799
+    died: 1884
+    probate_gbp: 1830000
+    probate_year: 1884
+    probate_low_gbp: 1750000
+    probate_high_gbp: 1900000
+    wealth_type: observed
+    confidence: high
+    source: 'W.D. Rubinstein, Men of Property (1981); Owen (1992); ODNB: Michael Thomas Bass'
+    notes: 'Used railway network to make Bass Pale Ale Britain''s #1 national beer (first UK trademark 1876!); Liberal
+      MP Derby 1848-83; declined peerage; probate ~£1.83m.'
+  - generation: 4
+    head: Michael Arthur Bass, 1st Baron Burton
+    born: 1837
+    died: 1909
+    probate_gbp: 2600000
+    probate_year: 1909
+    probate_low_gbp: 2400000
+    probate_high_gbp: 2800000
+    wealth_type: observed
+    confidence: high
+    source: 'W.D. Rubinstein, Men of Property (1981); ODNB: Michael Arthur Bass, 1st Baron Burton'
+    notes: Baronet 1882, Baron Burton 1886 (classic 'Beerage'!); limited company 1880; probate ~£2.6m (plus Rangemore
+      estate).
+  peak_wealth_gbp:
+    value: 2600000
+    low: 2400000
+    high: 2800000
+    year: 1909
+    type: observed
+    confidence: high
+    source: Rubinstein (1981); ODNB
+    notes: 1st Baron Burton's probate (~£2.6m) at death 1909.
+  firm_scale:
+    summary: 'Britain''s largest pale-ale brewer: ~1.0m barrels/yr by 1877, £3.2m share/debenture capital (1888),
+      ~3,000 workers'
+    year: 1888
+    capital_gbp: 3200000
+    employees: 3000
+    source: C.C. Owen (1992); Gourvish & Wilson (1994)
+  political_power:
+    mps_count: 3
+    baronetcy_year: 1882
+    peerage_year: 1886
+    peerage_title: Baron Burton
+    high_offices:
+    - MP Derby (1848-83)
+    - MP East Staffordshire (1865-86)
+    notes: 105 years from founding to baronetcy (1882), 109 years to peerage (1886) — archetype of the Victorian 'Beerage'.
+  marriages_that_mattered:
+  - 1st Baron Burton's daughter Nellie (2nd Baroness Burton) m. James Baillie of Dochfour (Highland landed gentry)
+  - Brother Hamar Bass m. Hon. Louisa Bagot (daughter of 3rd Baron Bagot)
+  land_purchases:
+    acres: 6000
+    year: 1852
+    estate_name: Rangemore Hall, Staffordshire (and Glen Quoich Highland deer forest)
+    cost_gbp: 150000
+    notes: Extensive Staffordshire estate & Highland sporting leases.
+  fate:
+    outcome: transformed_plc
+    year: 1888
+    cause: Converted to public company (1880/1888); family retained vast wealth & peerage while professional directors
+      managed the brewer.
+  sources:
+  - C.C. Owen, The Greatest Brewery in the World (1992)
+  - T.R. Gourvish & R.G. Wilson (1994)
+  - W.D. Rubinstein (1981)
+  - ODNB
+- id: allsopp
+  family_name: Allsopp
+  firm_name: Samuel Allsopp & Sons (Burton-upon-Trent)
+  sector: brewing
+  seat_city: Burton-upon-Trent
+  founded_year: 1807
+  founder:
+    name: Samuel Allsopp
+    born: 1780
+    died: 1838
+  generations:
+  - generation: 1
+    head: Samuel Allsopp
+    born: 1780
+    died: 1838
+    probate_gbp: 60000
+    probate_year: 1838
+    probate_low_gbp: 40000
+    probate_high_gbp: 90000
+    wealth_type: estimate
+    confidence: low
+    source: Gourvish & Wilson, The British Brewing Industry 1830-1980 (CUP, 1994), Ch. 3; ODNB
+    notes: Took over uncle Benjamin Wilson's Burton brewery (1807); pioneered India Pale Ale alongside Bass (1822).
+  - generation: 2
+    head: Henry Allsopp, 1st Baron Hindlip
+    born: 1811
+    died: 1887
+    probate_gbp: 1000000
+    probate_year: 1887
+    probate_low_gbp: 850000
+    probate_high_gbp: 1200000
+    wealth_type: estimate
+    confidence: medium
+    source: 'Gourvish & Wilson (1994), Ch. 6; Rubinstein (1981); ODNB: Henry Allsopp'
+    notes: 'Expanded Allsopp into Britain''s #2 pale-ale brewer; cr. Baronet 1880 & Baron Hindlip 1886; floated firm
+      in Feb 1887 for £3.3m just weeks before dying!'
+  - generation: 3
+    head: Samuel Charles Allsopp, 2nd Baron Hindlip
+    born: 1842
+    died: 1897
+    probate_gbp: 300000
+    probate_year: 1897
+    probate_low_gbp: 200000
+    probate_high_gbp: 450000
+    wealth_type: estimate
+    confidence: medium
+    source: Gourvish & Wilson (1994), pp. 255-268; ODNB
+    notes: Over-capitalised 1887 flotation & reckless tied-house pub buying triggered catastrophic dividend collapse
+      (1890-1911) and 1911 receivership!
+  peak_wealth_gbp:
+    value: 1200000
+    low: 900000
+    high: 1500000
+    year: 1887
+    type: estimate
+    confidence: medium
+    source: Gourvish & Wilson (1994); Rubinstein (1981)
+    notes: Family cashed out ~£2m+ in the massively overvalued Feb 1887 flotation before the brewery collapsed.
+  firm_scale:
+    summary: 'Britain''s #2 pale-ale brewer (~800,000 barrels/yr in 1886; floated 1887 at £3.3m -> crashed to £110k
+      ordinary equity write-down 1911)'
+    year: 1887
+    capital_gbp: 3300000
+    employees: 2000
+    source: Gourvish & Wilson (1994), Ch. 6
+  political_power:
+    mps_count: 4
+    baronetcy_year: 1880
+    peerage_year: 1886
+    peerage_title: Baron Hindlip
+    high_offices:
+    - MP East Worcestershire (1874-80)
+    notes: Elevated to 'Beerage' same year as rival Bass (1886); contrast in Gen 3 fate (Bass thrived, Allsopp went
+      bankrupt 1911!).
+  marriages_that_mattered:
+  - 2nd Baron Hindlip m. Georgiana Palmer (1868)
+  - 3rd Baron Hindlip m. Agatha Thynne (1904, Marquess of Bath lineage)
+  land_purchases:
+    acres: 4500
+    year: 1865
+    estate_name: Hindlip Hall, Worcestershire
+    cost_gbp: 120000
+    notes: Purchased Hindlip Hall (1865); family saved personal landed fortune by cashing out in 1887 flotation.
+  fate:
+    outcome: failed
+    year: 1911
+    cause: Classic over-leveraged 1887 flotation + tied-house bubble led to 1911 receivership/reconstruction (later
+      merged into Ind Coope 1934).
+  sources:
+  - T.R. Gourvish & R.G. Wilson, The British Brewing Industry 1830-1980 (CUP, 1994)
+  - W.D. Rubinstein (1981)
+  - ODNB
+- id: brunner
+  family_name: Brunner
+  firm_name: Brunner, Mond & Co. (Winnington, Cheshire)
+  sector: chemicals
+  seat_city: Northwich / Liverpool
+  founded_year: 1873
+  founder:
+    name: Sir John Tomlinson Brunner, 1st Baronet
+    born: 1842
+    died: 1919
+  generations:
+  - generation: 1
+    head: Sir John Tomlinson Brunner, 1st Baronet
+    born: 1842
+    died: 1919
+    probate_gbp: 906000
+    probate_year: 1919
+    probate_low_gbp: 850000
+    probate_high_gbp: 950000
+    wealth_type: observed
+    confidence: high
+    source: 'S.E. Koss, Sir John Brunner: Radical Plutocrat 1842-1919 (CUP, 1970); W.D. Rubinstein (1981); ODNB'
+    notes: Commercial partner of Ludwig Mond in introducing Solvay ammonia-soda process to Britain (obsoleting Leblanc
+      soda!); Liberal MP Northwich (1885-1910), cr. Baronet 1895; probate ~£906,000.
+  - generation: 2
+    head: Sir John Fowler Leece Brunner, 2nd Baronet
+    born: 1865
+    died: 1929
+    probate_gbp: 550000
+    probate_year: 1929
+    probate_low_gbp: 450000
+    probate_high_gbp: 650000
+    wealth_type: estimate
+    confidence: medium
+    source: Koss (1970); W.J. Reader, Imperial Chemical Industries Vol. 1 (1970)
+    notes: Director of Brunner, Mond & Liberal MP (1906-18, 1923-24); guided 1926 merger into ICI.
+  peak_wealth_gbp:
+    value: 1000000
+    low: 900000
+    high: 1200000
+    year: 1919
+    type: observed
+    confidence: high
+    source: Koss (1970); Rubinstein (1981)
+    notes: Sir John Brunner's ~£906k probate after major philanthropy (~£100k+ to University of Liverpool & Northwich).
+  firm_scale:
+    summary: 'Britain''s most profitable chemical firm (1881-1914): ~35-50% ROE, >£3m share capital, ~4,000+ workers,
+      8-hour shift pioneer'
+    year: 1913
+    capital_gbp: 3500000
+    employees: 4000
+    source: W.J. Reader, ICI Vol. 1 (1970)
+  political_power:
+    mps_count: 2
+    baronetcy_year: 1895
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Privy Counsellor (1906)
+    - President, National Liberal Federation (1911-18)
+    notes: Fast baronetcy (22 years from founding 1873->1895); leading Radical Liberal plutocrat & welfare employer.
+  marriages_that_mattered:
+  - Brunner & Mond dual-family business partnership (John Brunner commercial + Ludwig Mond chemical genius)
+  land_purchases:
+    acres: 1500
+    year: 1891
+    estate_name: Druids Cross (Liverpool) & Silverlands (Chertsey, Surrey)
+    cost_gbp: 60000
+    notes: Modest estates; kept wealth overwhelmingly in Brunner, Mond shares.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Crushed Leblanc alkali rivals (United Alkali Co.); core pillar of Imperial Chemical Industries (ICI) merger
+      in 1926.
+  sources:
+  - S.E. Koss, Sir John Brunner (CUP, 1970)
+  - 'W.J. Reader, ICI: A History Vol. 1 (1970)'
+  - ODNB
+- id: mond
+  family_name: Mond
+  firm_name: Brunner, Mond & Co. / Mond Nickel Co.
+  sector: chemicals
+  seat_city: Northwich / London
+  founded_year: 1873
+  founder:
+    name: Ludwig Mond
+    born: 1839
+    died: 1909
+  generations:
+  - generation: 1
+    head: Ludwig Mond
+    born: 1839
+    died: 1909
+    probate_gbp: 1000000
+    probate_year: 1909
+    probate_low_gbp: 1000000
+    probate_high_gbp: 1420000
+    wealth_type: observed
+    confidence: high
+    source: 'J.M. Cohen, The Life of Ludwig Mond (1956); W.D. Rubinstein (1981); ODNB: Ludwig Mond'
+    notes: German-Jewish immigrant chemist (Heidelberg under Bunsen); licensed Solvay soda process (1873) & discovered
+      nickel carbonyl (Mond Nickel 1900); probate £1.0m net (£1.42m gross) + art collection bequeathed to National
+      Gallery!
+  - generation: 2
+    head: Sir Alfred Mond, 1st Baron Melchett (& Sir Robert Mond)
+    born: 1868
+    died: 1930
+    probate_gbp: 1100000
+    probate_year: 1930
+    probate_low_gbp: 950000
+    probate_high_gbp: 1300000
+    wealth_type: observed
+    confidence: high
+    source: H. Bolitho, Alfred Mond, First Lord Melchett (1933); Reader (1970); ODNB
+    notes: Architect of ICI merger (1926), Cabinet Minister (Health 1921-22), Baronet 1910, Baron Melchett 1928; brother
+      Robert FRS was brilliant chemist/archaeologist.
+  peak_wealth_gbp:
+    value: 1420000
+    low: 1000000
+    high: 1600000
+    year: 1909
+    type: observed
+    confidence: high
+    source: Rubinstein (1981); Cohen (1956); ODNB
+    notes: Ludwig Mond gross probate £1.42m (1909); son Lord Melchett £1.1m+ (1930).
+  firm_scale:
+    summary: Brunner, Mond (~£3.5m capital) + Mond Nickel Co. (Sudbury Ontario & Clydach Wales, ~£1.5m capital)
+    year: 1913
+    capital_gbp: 5000000
+    employees: 5500
+    source: W.J. Reader, ICI Vol. 1 (1970)
+  political_power:
+    mps_count: 2
+    baronetcy_year: 1910
+    peerage_year: 1928
+    peerage_title: Baron Melchett
+    high_offices:
+    - First Commissioner of Works (1916-21)
+    - Minister of Health (1921-22)
+    notes: Prime example of German scientific human capital transforming British Era IV chemicals (cf. T4-supply-chains.md!).
+  marriages_that_mattered:
+  - Ludwig Mond m. Frida Löwenthal (1866, German-Jewish cultural/financial circle)
+  - Alfred Mond m. Violet Goetze (1894); daughter Eva m. 2nd Marquess of Reading
+  land_purchases:
+    acres: 3500
+    year: 1911
+    estate_name: Melchet Court, Hampshire (1911) & Palazzo Zuccari, Rome
+    cost_gbp: 90000
+    notes: Alfred Mond acquired Melchet Court (1911) while remaining an aggressive industrial executive.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Science-driven expansion across soda ash, Mond gas, and nickel; co-founded ICI in 1926.
+  sources:
+  - J.M. Cohen, The Life of Ludwig Mond (1956)
+  - W.J. Reader, ICI Vol. 1 (1970)
+  - W.D. Rubinstein (1981)
+  - ODNB
+- id: tennant
+  family_name: Tennant
+  firm_name: Charles Tennant & Co. (St Rollox Chemical Works, Glasgow)
+  sector: chemicals
+  seat_city: Glasgow
+  founded_year: 1799
+  founder:
+    name: Charles Tennant
+    born: 1768
+    died: 1838
+  generations:
+  - generation: 1
+    head: Charles Tennant
+    born: 1768
+    died: 1838
+    probate_gbp: 120000
+    probate_year: 1838
+    probate_low_gbp: 90000
+    probate_high_gbp: 160000
+    wealth_type: estimate
+    confidence: medium
+    source: 'S. Blow, Broken Blood: The Rise and Fall of the Tennant Family (1987); ODNB: Charles Tennant'
+    notes: Patented solid bleaching powder (1799); St Rollox Glasgow became the world's largest chemical works by
+      the 1830s.
+  - generation: 2
+    head: John Tennant
+    born: 1796
+    died: 1878
+    probate_gbp: 350000
+    probate_year: 1878
+    probate_low_gbp: 280000
+    probate_high_gbp: 450000
+    wealth_type: estimate
+    confidence: medium
+    source: Blow (1987); Reader (1970)
+    notes: Expanded St Rollox Leblanc soda & sulphuric acid production; left management to dynamic son Charles.
+  - generation: 3
+    head: Sir Charles Tennant, 1st Baronet
+    born: 1823
+    died: 1906
+    probate_gbp: 3151974
+    probate_year: 1906
+    probate_low_gbp: 3100000
+    probate_high_gbp: 3200000
+    wealth_type: observed
+    confidence: high
+    source: 'W.D. Rubinstein, Men of Property (1981), Table 3.1; Blow (1987); ODNB: Sir Charles Tennant'
+    notes: Diversified from Leblanc chemicals into Tharsis Sulphur & Copper Co. (Spain), Nobel Explosives, Steel Co.
+      of Scotland & Mysore gold; cr. Baronet 1885; left £3,151,974 probate (one of Scotland's richest industrialists)!
+  - generation: 4
+    head: Edward Tennant, 1st Baron Glenconner
+    born: 1859
+    died: 1920
+    probate_gbp: 1100000
+    probate_year: 1920
+    probate_low_gbp: 900000
+    probate_high_gbp: 1300000
+    wealth_type: estimate
+    confidence: medium
+    source: Blow (1987); ODNB
+    notes: Elevated to Baron Glenconner (1911); sister Margot Tennant married PM H.H. Asquith (1894)!
+  peak_wealth_gbp:
+    value: 3151974
+    low: 3100000
+    high: 3200000
+    year: 1906
+    type: observed
+    confidence: high
+    source: Rubinstein (1981); ODNB
+    notes: Sir Charles Tennant, 1st Bt exact probate £3,151,974 (1906).
+  firm_scale:
+    summary: St Rollox was world's largest chemical works in 1830s-60s (~1,000+ hands); Gen 3 chaired United Alkali
+      Co. (1890, £8.5m capital) & Tharsis Copper
+    year: 1890
+    capital_gbp: 3000000
+    employees: 2500
+    source: Reader (1970); Blow (1987)
+  political_power:
+    mps_count: 4
+    baronetcy_year: 1885
+    peerage_year: 1911
+    peerage_title: Baron Glenconner
+    high_offices:
+    - MP Glasgow (1879-80) & Peebles (1880-86)
+    - Brother-in-law to PM H.H. Asquith
+    notes: 86 years founding to baronetcy (1885), 112 years to peerage (1911); ultimate Edwardian political-society
+      marriage alliance.
+  marriages_that_mattered:
+  - Margot Tennant m. H.H. Asquith (1894 -> Prime Minister 1908-16!)
+  - Laura Tennant m. Alfred Lyttelton (Colonial Secretary)
+  - Charlotte Tennant m. 4th Baron Ribblesdale
+  land_purchases:
+    acres: 5200
+    year: 1852
+    estate_name: The Glen, Peeblesshire (1852) & Wilsford Manor
+    cost_gbp: 100000
+    notes: Sir Charles bought The Glen (3,500+ acres, 1852) and built a grand Scottish Baronial mansion.
+  fate:
+    outcome: transformed_plc
+    year: 1890
+    cause: Leblanc soda works merged into defensive United Alkali Co. (1890); Sir Charles preserved & multiplied fortune
+      via mining/explosives diversification.
+  sources:
+  - W.D. Rubinstein, Men of Property (1981)
+  - S. Blow, Broken Blood (1987)
+  - W.J. Reader, ICI Vol. 1 (1970)
+  - ODNB
+- id: coats
+  family_name: Coats
+  firm_name: J. & P. Coats Ltd (Paisley, Scotland)
+  sector: textiles_thread
+  seat_city: Paisley / Glasgow
+  founded_year: 1826
+  founder:
+    name: James Coats
+    born: 1774
+    died: 1857
+  generations:
+  - generation: 1
+    head: James Coats
+    born: 1774
+    died: 1857
+    probate_gbp: 60000
+    probate_year: 1857
+    probate_low_gbp: 40000
+    probate_high_gbp: 90000
+    wealth_type: estimate
+    confidence: medium
+    source: D.W. Kim, 'J. & P. Coats as a Multinational before 1914', Business History 37(4) (1995); ODNB
+    notes: Paisley weaver who built Ferguslie cotton-thread mill (1826); handed firm to sons James & Peter (1830).
+  - generation: 2
+    head: Sir Peter Coats & Thomas Coats
+    born: 1808
+    died: 1890
+    probate_gbp: 1300000
+    probate_year: 1883
+    probate_low_gbp: 1100000
+    probate_high_gbp: 1500000
+    wealth_type: observed
+    confidence: high
+    source: W.D. Rubinstein, Men of Property (1981); ODNB (Thomas d. 1883 £1.3m; Sir Peter d. 1890 ~£500k+)
+    notes: Conquered US sewing-machine thread market (Pawtucket Rhode Island mill 1869); Sir Peter knighted 1869;
+      Thomas left £1.3m.
+  - generation: 3
+    head: Sir Thomas Glen-Coats, 1st Bt / Sir James Coats, 1st Bt / Archibald & Peter Coats
+    born: 1846
+    died: 1913
+    probate_gbp: 3936000
+    probate_year: 1913
+    probate_low_gbp: 3800000
+    probate_high_gbp: 4100000
+    wealth_type: observed
+    confidence: high
+    source: W.D. Rubinstein, Men of Property (1981), Table 3.1 (Peter Coats d. 1913 £2.5m; Sir James d. 1913 £1.8m;
+      James Coats Jr. d. 1912 £1.9m; Archibald d. 1912 £1.36m — MULTIPLE multi-millionaires simultaneously!)
+    notes: 1896 thread amalgamation made J. & P. Coats Britain's LARGEST industrial company by market cap (£45m+ in
+      1905)! Four Coats cousins died 1912-13 leaving >£7.5m combined probate!!
+  peak_wealth_gbp:
+    value: 8000000
+    low: 7000000
+    high: 10000000
+    year: 1913
+    type: observed
+    confidence: high
+    source: Rubinstein (1981), Table 3.1
+    notes: 'Combined Coats family millionaire probates (1912-13: Peter £2.5m, James Jr £1.9m, Sir James £1.8m, Archibald
+      £1.36m + George Lord Glentanar £4.5m in 1918)!'
+  firm_scale:
+    summary: 'Britain''s #1 largest manufacturing company by market cap in 1905-13 (£45m+ equity value, ~80% of world
+      sewing-thread trade, global factories in US/Russia/Germany)'
+    year: 1910
+    capital_gbp: 10000000
+    employees: 35000
+    source: P.L. Payne (1967); D.W. Kim (1995)
+  political_power:
+    mps_count: 3
+    baronetcy_year: 1894
+    peerage_year: 1916
+    peerage_title: Baron Glentanar (George Coats, 1916)
+    high_offices:
+    - MP West Renfrewshire (1906-10)
+    notes: Two baronetcies (1894, 1905) and a peerage (1916, 90 years after founding); massive Scottish industrial
+      philanthropy.
+  marriages_that_mattered:
+  - Thomas Glen-Coats m. Elise Walker; George (Lord Glentanar) m. Margaret Lothian; integrated with Clark thread rivals
+    (1896 merger)
+  land_purchases:
+    acres: 35000
+    year: 1905
+    estate_name: Glen Tanar (Aberdeenshire, 29,000 acres, 1905), Auchendrane, Ferguslie Park
+    cost_gbp: 350000
+    notes: George Coats bought 29,000-acre Glen Tanar Highland estate (1905); family remained deeply engaged in Coats
+      board.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Britain's greatest pre-1914 multinational manufacturing triumph — dominated global sewing thread via 1896
+      merger & international plants.
+  sources:
+  - W.D. Rubinstein, Men of Property (1981)
+  - D.W. Kim, Business History 37(4) (1995)
+  - P.L. Payne (1967)
+  - ODNB
+- id: salt
+  family_name: Salt
+  firm_name: Sir Titus Salt, Sons & Co. (Saltaire, Bradford)
+  sector: textiles_thread
+  seat_city: Bradford
+  founded_year: 1833
+  founder:
+    name: Sir Titus Salt, 1st Baronet
+    born: 1803
+    died: 1876
+  generations:
+  - generation: 1
+    head: Sir Titus Salt, 1st Baronet
+    born: 1803
+    died: 1876
+    probate_gbp: 400000
+    probate_year: 1876
+    probate_low_gbp: 350000
+    probate_high_gbp: 450000
+    wealth_type: observed
+    confidence: high
+    source: 'J. Reynolds, The Great Paternalist: Titus Salt and the Growth of 19th-Century Bradford (1983); ODNB:
+      Sir Titus Salt'
+    notes: Pioneered Peruvian alpaca & mohair worsted textiles (1836); built colossal Italianate model mill & town
+      Saltaire (1853, cost £500k+); cr. Baronet 1869; probate ~£400k (after huge philanthropy).
+  - generation: 2
+    head: Sir William Henry Salt, 2nd Baronet & Titus Salt Jr.
+    born: 1831
+    died: 1892
+    probate_gbp: 180000
+    probate_year: 1892
+    probate_low_gbp: 120000
+    probate_high_gbp: 250000
+    wealth_type: estimate
+    confidence: medium
+    source: Reynolds (1983), Ch. 9; ODNB
+    notes: Hit by 1870s-80s fashion shift away from lustre alpaca & 1890 US McKinley Tariff; Salt family lost control
+      of Saltaire Ltd in 1892-93!
+  peak_wealth_gbp:
+    value: 750000
+    low: 600000
+    high: 900000
+    year: 1865
+    type: estimate
+    confidence: medium
+    source: Reynolds (1983)
+    notes: Peak mid-1860s net worth before Saltaire town capital outlays & 1870s worsted slump.
+  firm_scale:
+    summary: 'Saltaire Mill: 1,200 power looms, ~3,500 employees, 850 model worker houses — largest single textile
+      mill in Europe in 1853'
+    year: 1860
+    capital_gbp: 600000
+    employees: 3500
+    source: J. Reynolds (1983), Ch. 5
+  political_power:
+    mps_count: 1
+    baronetcy_year: 1869
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Mayor of Bradford (1848)
+    - MP Bradford (1859-61)
+    notes: Congregationalist paternalist; baronetcy in 36 years (1869).
+  marriages_that_mattered:
+  - Titus Salt m. Caroline Whitlam (1830, Grimsby farming family — 11 children diluted estate)
+  land_purchases:
+    acres: 1000
+    year: 1858
+    estate_name: Crow Nest, Lightcliffe & Milner Field, Saltaire
+    cost_gbp: 50000
+    notes: Invested capital primarily in Saltaire model town rather than vast county estates.
+  fate:
+    outcome: failed
+    year: 1893
+    cause: Fashion shift away from alpaca + 1890 US McKinley Tariff + Gen 2 managerial weakness forced 1892-93 liquidation
+      & sale of Saltaire to Bradford syndicate.
+  sources:
+  - J. Reynolds, The Great Paternalist (1983)
+  - 'ODNB: Sir Titus Salt'
+- id: lister_masham
+  family_name: Cunliffe-Lister (Barons Masham)
+  firm_name: Lister & Co. (Manningham Mills, Bradford)
+  sector: textiles_thread
+  seat_city: Bradford
+  founded_year: 1838
+  founder:
+    name: Samuel Cunliffe-Lister, 1st Baron Masham
+    born: 1815
+    died: 1906
+  generations:
+  - generation: 1
+    head: Samuel Cunliffe-Lister, 1st Baron Masham
+    born: 1815
+    died: 1906
+    probate_gbp: 1900000
+    probate_year: 1906
+    probate_low_gbp: 1750000
+    probate_high_gbp: 2100000
+    wealth_type: observed
+    confidence: high
+    source: 'W.D. Rubinstein, Men of Property (1981); E.M. Sigsworth (1958); ODNB: Samuel Cunliffe-Lister'
+    notes: 'Prolific textile inventor (150+ patents: Lister nip wool-combing machine 1851, waste-silk velvet loom
+      — spent £360k R&D before succeeding!); built Manningham Mills (1873); cr. Baron Masham 1891; probate ~£1.9m!'
+  - generation: 2
+    head: Samuel Cunliffe-Lister, 2nd Baron Masham
+    born: 1857
+    died: 1917
+    probate_gbp: 1500000
+    probate_year: 1917
+    probate_low_gbp: 1200000
+    probate_high_gbp: 1800000
+    wealth_type: estimate
+    confidence: medium
+    source: ODNB; Rubinstein (1981)
+    notes: Unmarried; inherited Swinton Park & Ackton Hall collieries; peerage went extinct 1924 (estates passed via
+      niece to Philip Lloyd-Greame, Earl of Swinton).
+  peak_wealth_gbp:
+    value: 2100000
+    low: 1900000
+    high: 2400000
+    year: 1906
+    type: observed
+    confidence: high
+    source: Rubinstein (1981); ODNB
+    notes: 1st Baron Masham ~£1.9m probate + Swinton Park (34,000 acres) & Ackton Hall collieries.
+  firm_scale:
+    summary: 'Manningham Mills Bradford: ~5,000+ employees; floated 1889 at £1.95m capital (famous 1890-91 Manningham
+      strike sparked ILP!)'
+    year: 1889
+    capital_gbp: 1950000
+    employees: 5000
+    source: ODNB; Reynolds (1983)
+  political_power:
+    mps_count: 0
+    baronetcy_year: null
+    peerage_year: 1891
+    peerage_title: Baron Masham
+    high_offices:
+    - President, Fair Trade League (champion of protectionism!)
+    notes: Peerage in 53 years (1891); rare prominent Yorkshire textile Protectionist / Fair Trader opposing free
+      trade.
+  marriages_that_mattered:
+  - Born into minor Yorkshire gentry (father Ellis Cunliffe-Lister MP Bradford); sons died unmarried (peerage extinct
+    1924)
+  land_purchases:
+    acres: 34000
+    year: 1882
+    estate_name: Swinton Park & Mashamshire (1882) & Jervaulx Abbey (1887)
+    cost_gbp: 700000
+    notes: Paid £400,000 for Swinton Park (22,000 acres, 1882) & £310,000 for Jervaulx Abbey (12,000 acres, 1887)
+      — largest landed purchase by a textile magnate!
+  fate:
+    outcome: transformed_plc
+    year: 1889
+    cause: Floated Lister & Co. Ltd (1889) while buying 34,000-acre Yorkshire estates; direct male line died out in
+      Gen 2 (1924).
+  sources:
+  - W.D. Rubinstein, Men of Property (1981)
+  - 'ODNB: Samuel Cunliffe-Lister, 1st Baron Masham'
+- id: wills
+  family_name: Wills
+  firm_name: W.D. & H.O. Wills (later Imperial Tobacco Co., Bristol)
+  sector: consumer_goods
+  seat_city: Bristol
+  founded_year: 1786
+  founder:
+    name: Henry Overton Wills I
+    born: 1761
+    died: 1826
+  generations:
+  - generation: 1
+    head: Henry Overton Wills I
+    born: 1761
+    died: 1826
+    probate_gbp: 20000
+    probate_year: 1826
+    probate_low_gbp: 12000
+    probate_high_gbp: 30000
+    wealth_type: estimate
+    confidence: low
+    source: B.W.E. Alford, W.D. & H.O. Wills and the Development of the UK Tobacco Industry 1786-1965 (1973)
+    notes: Founded small Bristol snuff & tobacco partnership (1786).
+  - generation: 2
+    head: William Day Wills & Henry Overton Wills II
+    born: 1797
+    died: 1871
+    probate_gbp: 250000
+    probate_year: 1871
+    probate_low_gbp: 200000
+    probate_high_gbp: 320000
+    wealth_type: estimate
+    confidence: medium
+    source: Alford (1973), Ch. 4-5
+    notes: Introduced branded packaged tobaccos (Bristol Bird's Eye, Three Castles).
+  - generation: 3
+    head: William Henry Wills (1st Baron Winterstoke), Henry Overton Wills III, Sir Edward & Sir Frederick Wills
+    born: 1830
+    died: 1911
+    probate_gbp: 5200000
+    probate_year: 1911
+    probate_low_gbp: 5000000
+    probate_high_gbp: 5500000
+    wealth_type: observed
+    confidence: high
+    source: W.D. Rubinstein, Men of Property (1981), Table 3.1; Alford (1973); ODNB (H.O. Wills III d. 1911 £5.2m!
+      Lord Winterstoke d. 1911 £2.58m; Sir Frederick d. 1909 £3.05m; Sir Edward d. 1910 £2.63m!)
+    notes: 'Bought exclusive UK patent to Bonsack cigarette-rolling machine (1883 -> ''Woodbine'' penny cigarettes!),
+      creating Britain''s single richest MANUFACTURING dynasty: 4 Gen-3 Wills cousins died 1909-11 leaving >£13.4m
+      COMBINED probate!!'
+  peak_wealth_gbp:
+    value: 13500000
+    low: 13000000
+    high: 15000000
+    year: 1911
+    type: observed
+    confidence: high
+    source: Rubinstein (1981), Table 3.1; Alford (1973)
+    notes: Combined 1909-11 probates of Gen 3 Wills cousins (H.O. III £5.2m, Frederick £3.05m, Edward £2.63m, Lord
+      Winterstoke £2.58m -> £13.46m!) — plus George Wills £10m in 1928!
+  firm_scale:
+    summary: Dominated UK cigarette market (>55% UK share); led formation of Imperial Tobacco Co. (1901, £15m capital)
+      to repel Duke's American Tobacco
+    year: 1901
+    capital_gbp: 15000000
+    employees: 10000
+    source: B.W.E. Alford (1973), Ch. 10
+  political_power:
+    mps_count: 3
+    baronetcy_year: 1893
+    peerage_year: 1906
+    peerage_title: Baron Winterstoke (1906); Baron Dulverton (1929)
+    high_offices:
+    - First Chancellor, University of Bristol (1909)
+    notes: 107 yrs founding to baronetcy (1893), 120 yrs to peerage (1906); funded University of Bristol (~£500k+
+      gifts).
+  marriages_that_mattered:
+  - Congregationalist Bristol merchant network (Procter, Stancomb, Chaning-Pearce); multiple baronetcies (1893, 1897,
+    1904, 1923)
+  land_purchases:
+    acres: 10000
+    year: 1895
+    estate_name: Coombe Lodge (Blagdon), Batsford Park (Glos), Northwick Park
+    cost_gbp: 300000
+    notes: Bought major Gloucestershire/Somerset estates while staying tightly in control of Imperial Tobacco.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Mechanised mass-market cigarette innovation (Bonsack machine 1883) & 1901 Imperial Tobacco cartel made
+      Wills Britain's richest manufacturing clan.
+  sources:
+  - B.W.E. Alford, W.D. & H.O. Wills (1973)
+  - W.D. Rubinstein, Men of Property (1981)
+  - ODNB
+- id: lever
+  family_name: Lever
+  firm_name: Lever Brothers (Port Sunlight, Merseyside -> Unilever)
+  sector: consumer_goods
+  seat_city: Bolton / Port Sunlight (Liverpool)
+  founded_year: 1885
+  founder:
+    name: William Hesketh Lever, 1st Viscount Leverhulme
+    born: 1851
+    died: 1925
+  generations:
+  - generation: 1
+    head: William Hesketh Lever, 1st Viscount Leverhulme
+    born: 1851
+    died: 1925
+    probate_gbp: 2300000
+    probate_year: 1925
+    probate_low_gbp: 2000000
+    probate_high_gbp: 2600000
+    wealth_type: observed
+    confidence: high
+    source: 'C. Wilson, The History of Unilever Vol. 1 (1954); W.D. Rubinstein (1981); ODNB: William Hesketh Lever'
+    notes: Wholesale grocer's son who revolutionised branded packaged soap ('Sunlight Soap', 1884), built model town
+      Port Sunlight (1888) & global palm-oil plantations (Congo/Solomons); resworn personal probate ~£2.3m (after
+      huge art & estate outlays).
+  - generation: 2
+    head: William Hulme Lever, 2nd Viscount Leverhulme
+    born: 1888
+    died: 1949
+    probate_gbp: 1200000
+    probate_year: 1949
+    probate_low_gbp: 900000
+    probate_high_gbp: 1500000
+    wealth_type: estimate
+    confidence: medium
+    source: Wilson (1954); ODNB
+    notes: Governor of Lever Brothers & Unilever (1929 merger); sustained family wealth & Leverhulme Trust.
+  peak_wealth_gbp:
+    value: 3500000
+    low: 2300000
+    high: 5000000
+    year: 1920
+    type: estimate
+    confidence: medium
+    source: Wilson (1954); Rubinstein (1981)
+    notes: Ordinary share control of Lever Bros (~£14m capital in 1914) + £2.3m probate + Lewis/Harris & art collections.
+  firm_scale:
+    summary: 'Britain''s #1 soap & FMCG multinational: £14m paid-up capital by 1914, global factories & West African/Congo
+      palm-oil concessions'
+    year: 1914
+    capital_gbp: 14000000
+    employees: 15000
+    source: C. Wilson, History of Unilever Vol. 1 (1954)
+  political_power:
+    mps_count: 1
+    baronetcy_year: 1911
+    peerage_year: 1917
+    peerage_title: Baron Leverhulme (1917) / Viscount Leverhulme (1922)
+    high_offices:
+    - MP Wirral (1906-09)
+    - High Sheriff of Lancashire (1917)
+    notes: 'Meteorically fast ennoblement: 26 years to baronetcy (1911), 32 years to peerage (1917).'
+  marriages_that_mattered:
+  - Married Elizabeth Hulme (1874, Bolton draper's daughter — lifelong partner, Lady Lever Art Gallery named for her)
+  land_purchases:
+    acres: 420000
+    year: 1918
+    estate_name: Thornton Manor (Wirral), Rivington, Isle of Lewis & Harris (1918-19)
+    cost_gbp: 250000
+    notes: Bought entire Isle of Lewis (from Matheson heirs, £143k in 1918!) and Harris to build commercial fisheries
+      — eccentric £1m+ loss.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Aggressive global branding, advertising, and vertical raw-material integration; merged into Unilever (1929).
+  sources:
+  - C. Wilson, The History of Unilever Vol. 1 (1954)
+  - W.D. Rubinstein (1981)
+  - 'ODNB: William Hesketh Lever'
+- id: cadbury
+  family_name: Cadbury
+  firm_name: Cadbury Brothers (Bournville, Birmingham)
+  sector: consumer_goods
+  seat_city: Birmingham
+  founded_year: 1824
+  founder:
+    name: John Cadbury
+    born: 1801
+    died: 1889
+  generations:
+  - generation: 1
+    head: John Cadbury
+    born: 1801
+    died: 1889
+    probate_gbp: 15000
+    probate_year: 1889
+    probate_low_gbp: 10000
+    probate_high_gbp: 25000
+    wealth_type: estimate
+    confidence: low
+    source: 'I.A. Williams, The Firm of Cadbury 1831-1931 (1931); ODNB: John Cadbury'
+    notes: Quaker grocer who opened Bull Street Birmingham tea/cocoa shop (1824); nearly failed by 1861 when sons
+      took over.
+  - generation: 2
+    head: Richard Cadbury & George Cadbury
+    born: 1839
+    died: 1922
+    probate_gbp: 1071
+    probate_year: 1922
+    probate_low_gbp: 1000
+    probate_high_gbp: 1100
+    wealth_type: observed
+    confidence: high
+    source: 'ODNB: George Cadbury (probate £1,071!); Williams (1931); Rubinstein (1981)'
+    notes: Introduced Van Houten cocoa press (1866 -> pure Cocoa Essence) & Dairy Milk (1905); built Bournville model
+      village (1879). Richard left ~£200k (1899); George deliberately placed >£1m+ into Bournville Village Trust &
+      family settlements before death, leaving just £1,071 probate!
+  - generation: 3
+    head: Edward, George Jr. & Barrow Cadbury
+    born: 1873
+    died: 1948
+    probate_gbp: 300000
+    probate_year: 1948
+    probate_low_gbp: 200000
+    probate_high_gbp: 450000
+    wealth_type: estimate
+    confidence: medium
+    source: Williams (1931); ODNB
+    notes: Led Cadbury Bros Ltd (1899) into merger with Fry's (1919); pioneered scientific management & worker welfare.
+  peak_wealth_gbp:
+    value: 1500000
+    low: 1000000
+    high: 2000000
+    year: 1914
+    type: estimate
+    confidence: medium
+    source: Williams (1931); ODNB
+    notes: Combined Cadbury family firm equity (~£1.2m+ paid-up capital 1914) + Bournville Trust endowment (masked
+      in George's £1,071 probate!).
+  firm_scale:
+    summary: 'Bournville factory: ~6,500 employees by 1914, ~£1.2m capital; UK''s #1 chocolate maker after Dairy Milk
+      (1905)'
+    year: 1914
+    capital_gbp: 1200000
+    employees: 6500
+    source: I.A. Williams (1931)
+  political_power:
+    mps_count: 0
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Owner, Daily News (Liberal national paper, 1901)
+    notes: Principled Quakers who REFUSED peerages/baronetcies and instead bought the Daily News to campaign for Old
+      Age Pensions & anti-sweating laws.
+  marriages_that_mattered:
+  - Quaker chocolate/industrial network (Barrow, Taylor, Fry — merged Cadbury & Fry 1919)
+  land_purchases:
+    acres: 1000
+    year: 1879
+    estate_name: Bournville Estate (placed in charitable Bournville Village Trust 1900)
+    cost_gbp: 180000
+    notes: George gifted ~£180k+ of land & 313 cottages into perpetual charitable garden-village trust rather than
+      private estate.
+  fate:
+    outcome: philanthropic_trust
+    year: 1900
+    cause: Thriving family firm (merged with Fry 1919) whose founder deliberately transferred wealth into charitable
+      trusts rather than gentrification.
+  sources:
+  - I.A. Williams, The Firm of Cadbury (1931)
+  - 'ODNB: George Cadbury; Richard Cadbury'
+- id: rowntree
+  family_name: Rowntree
+  firm_name: Rowntree & Co. (York)
+  sector: consumer_goods
+  seat_city: York
+  founded_year: 1862
+  founder:
+    name: Henry Isaac Rowntree & Joseph Rowntree
+    born: 1836
+    died: 1925
+  generations:
+  - generation: 1
+    head: Henry Isaac Rowntree & Joseph Rowntree
+    born: 1836
+    died: 1925
+    probate_gbp: 160000
+    probate_year: 1925
+    probate_low_gbp: 120000
+    probate_high_gbp: 220000
+    wealth_type: estimate
+    confidence: medium
+    source: 'R. Fitzgerald, Rowntree and the Marketing Revolution 1862-1969 (CUP, 1995); ODNB: Joseph Rowntree'
+    notes: Quaker York grocers who bought Tuke cocoa business (1862); Joseph joined 1869, built Haxby Road factory
+      (4,000+ hands), and settled half his wealth into three Rowntree Trusts (1904)!
+  - generation: 2
+    head: Benjamin Seebohm Rowntree
+    born: 1871
+    died: 1954
+    probate_gbp: 150000
+    probate_year: 1954
+    probate_low_gbp: 100000
+    probate_high_gbp: 200000
+    wealth_type: estimate
+    confidence: medium
+    source: 'Fitzgerald (1995); ODNB: Seebohm Rowntree'
+    notes: 'Authored landmark Poverty: A Study of Town Life (1901, York poverty line); chaired Rowntree & Co. (1923-41),
+      pioneering KitKat & Aero.'
+  peak_wealth_gbp:
+    value: 600000
+    low: 450000
+    high: 800000
+    year: 1914
+    type: estimate
+    confidence: medium
+    source: Fitzgerald (1995)
+    notes: Combined family equity + three Joseph Rowntree Trusts endowed with half of Joseph's shares in 1904.
+  firm_scale:
+    summary: 'York cocoa/confectionery works: grew from 30 workers (1869) to ~4,000+ employees & ~£600k capital by
+      1914'
+    year: 1914
+    capital_gbp: 600000
+    employees: 4000
+    source: R. Fitzgerald (1995), Table 2.1
+  political_power:
+    mps_count: 2
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Arnold Rowntree MP York (1910-18)
+    - Influenced Lloyd George 1908-11 welfare reforms
+    notes: Quaker social reformers; refused hereditary titles; shaped Liberal welfare state via Seebohm's poverty
+      surveys.
+  marriages_that_mattered:
+  - Quaker Yorkshire/Midlands network (Seebohm, Tuke, Richardson)
+  land_purchases:
+    acres: 150
+    year: 1901
+    estate_name: New Earswick model village, York (Joseph Rowntree Village Trust)
+    cost_gbp: 40000
+    notes: Purchased land solely for model worker housing trust, never aristocratic gentrification.
+  fate:
+    outcome: philanthropic_trust
+    year: 1904
+    cause: Endowed three permanent charitable/social-reform trusts in 1904 while expanding confectionery firm across
+      20th century.
+  sources:
+  - R. Fitzgerald, Rowntree and the Marketing Revolution (CUP, 1995)
+  - 'ODNB: Joseph Rowntree; B. Seebohm Rowntree'
+- id: baring
+  family_name: Baring
+  firm_name: Baring Brothers & Co. (London)
+  sector: banking_merchants
+  seat_city: London / Exeter
+  founded_year: 1762
+  founder:
+    name: Sir Francis Baring, 1st Baronet
+    born: 1740
+    died: 1810
+  generations:
+  - generation: 1
+    head: Sir Francis Baring, 1st Baronet
+    born: 1740
+    died: 1810
+    probate_gbp: 600000
+    probate_year: 1810
+    probate_low_gbp: 500000
+    probate_high_gbp: 750000
+    wealth_type: observed
+    confidence: high
+    source: 'P. Ziegler, The Sixth Great Power: Barings 1762-1929 (1988); R.W. Hidy (1949); Rubinstein (2009); ODNB'
+    notes: Exeter wool merchant's son; financed Louisiana Purchase (1803) & British Napoleonic war loans; cr. Baronet
+      1793; left ~£600k+ personalty & Stratton Park.
+  - generation: 2
+    head: Alexander Baring, 1st Baron Ashburton
+    born: 1774
+    died: 1848
+    probate_gbp: 350000
+    probate_year: 1848
+    probate_low_gbp: 350000
+    probate_high_gbp: 1200000
+    wealth_type: observed
+    confidence: high
+    source: 'Ziegler (1988); Rubinstein (1981); ODNB: Alexander Baring'
+    notes: President of Board of Trade, negotiated Webster-Ashburton Treaty (1842); cr. Baron Ashburton 1835; declared
+      personalty £350k + vast Hampshire/Wiltshire estates (>£1m total).
+  - generation: 3
+    head: Thomas Baring (MP) & Edward Charles Baring, 1st Baron Revelstoke
+    born: 1800
+    died: 1897
+    probate_gbp: 1500000
+    probate_year: 1873
+    probate_low_gbp: 1200000
+    probate_high_gbp: 1800000
+    wealth_type: observed
+    confidence: high
+    source: Ziegler (1988); Rubinstein (1981); ODNB (Thomas Baring d. 1873 £1.5m; Lord Revelstoke ruined in 1890 Baring
+      Crisis!)
+    notes: Thomas Baring left £1.5m (1873); nephew Edward (1st Baron Revelstoke, 1885) over-underwrote Argentine Buenos
+      Aires Waterworks, triggering the Nov 1890 Baring Crisis (rescued by BoE consortium; partners wiped out of personal
+      estates, firm reconstituted as Baring Bros & Co. Ltd)!
+  peak_wealth_gbp:
+    value: 2500000
+    low: 1800000
+    high: 3500000
+    year: 1875
+    type: estimate
+    confidence: medium
+    source: Ziegler (1988); Rubinstein (1981)
+    notes: 'Combined multi-branch Baring family banking & landed wealth (5 separate peerages: Ashburton, Northbrook,
+      Revelstoke, Cromer, Howick!) prior to 1890 crisis.'
+  firm_scale:
+    summary: 'Duc de Richelieu''s ''Sixth Great Power of Europe'' (1818): ~£2.5m partnership capital & £21m+ liabilities
+      at 1890 Baring Crisis'
+    year: 1890
+    capital_gbp: 2500000
+    employees: 120
+    source: P. Ziegler (1988), Ch. 11
+  political_power:
+    mps_count: 12
+    baronetcy_year: 1793
+    peerage_year: 1835
+    peerage_title: Baron Ashburton (1835), Northbrook (1866), Revelstoke (1885), Cromer (1892)
+    high_offices:
+    - Chancellor of the Exchequer (1839-41)
+    - Viceroy of India (1872-76)
+    - Proconsul of Egypt (Earl of Cromer)
+    notes: 'Unrivalled political dynasty: FIVE hereditary peerages created across one merchant-banking clan!'
+  marriages_that_mattered:
+  - Alexander Baring m. Ann Louisa Bingham (1798, daughter of richest US Senator William Bingham — $900k dowry!)
+  - Intermarried with Labouchere, Grey, and Spencer aristocracy
+  land_purchases:
+    acres: 36000
+    year: 1801
+    estate_name: Stratton Park (1801), The Grange Northington (1817), Membland
+    cost_gbp: 400000
+    notes: Bateman (1883) lists Lord Ashburton alone with 36,772 acres (plus Northbrook's 10,000+ acres).
+  fate:
+    outcome: transformed_plc
+    year: 1890
+    cause: 1890 Argentine underwriting crisis forced BoE bailout & conversion to Baring Bros & Co. Ltd; survived &
+      rebuilt under 2nd Lord Revelstoke.
+  sources:
+  - P. Ziegler, The Sixth Great Power (1988)
+  - S. Chapman, The Rise of Merchant Banking (1984)
+  - W.D. Rubinstein (1981)
+  - ODNB
+- id: rothschild
+  family_name: Rothschild
+  firm_name: N M Rothschild & Sons (New Court, London)
+  sector: banking_merchants
+  seat_city: Manchester / London
+  founded_year: 1798
+  founder:
+    name: Nathan Mayer Rothschild
+    born: 1777
+    died: 1836
+  generations:
+  - generation: 1
+    head: Nathan Mayer Rothschild
+    born: 1777
+    died: 1836
+    probate_gbp: 3500000
+    probate_year: 1836
+    probate_low_gbp: 3000000
+    probate_high_gbp: 5000000
+    wealth_type: estimate
+    confidence: medium
+    source: N. Ferguson, The House of Rothschild Vol. 1 (1998), pp. 290-305; Rubinstein (2009); ODNB
+    notes: Started in Manchester cotton textiles (1798), moved to London (1809), financed Wellington's Peninsular
+      army & European sovereign bonds; UK personalty sworn 'upper value' (>£1m), total personal wealth ~£3.5m-£5.0m
+      (richest man in Britain in 1836!).
+  - generation: 2
+    head: Baron Lionel de Rothschild (MP)
+    born: 1808
+    died: 1879
+    probate_gbp: 2700000
+    probate_year: 1879
+    probate_low_gbp: 2500000
+    probate_high_gbp: 3500000
+    wealth_type: observed
+    confidence: high
+    source: N. Ferguson, House of Rothschild Vol. 2 (1998); W.D. Rubinstein (1981); ODNB
+    notes: First practising Jewish MP (City of London, 1858); lent Disraeli £4m overnight to buy Suez Canal shares
+      (1875); probate £2.7m personalty + estates.
+  - generation: 3
+    head: Nathaniel Mayer Rothschild, 1st Baron Rothschild ('Natty')
+    born: 1840
+    died: 1915
+    probate_gbp: 2500000
+    probate_year: 1915
+    probate_low_gbp: 2300000
+    probate_high_gbp: 3000000
+    wealth_type: observed
+    confidence: high
+    source: Ferguson (1998) Vol. 2; Rubinstein (1981); ODNB
+    notes: First Jewish peer in House of Lords (1885); led 1890 Baring rescue syndicate & financed De Beers/Rio Tinto;
+      left £2.5m probate (brothers Alfred & Leopold left ~£1.5m each).
+  peak_wealth_gbp:
+    value: 7000000
+    low: 5500000
+    high: 9000000
+    year: 1890
+    type: estimate
+    confidence: medium
+    source: Ferguson (1998), Vol. 2; Rubinstein (1981)
+    notes: Combined English Rothschild partners' capital (N M Rothschild ~£6m-£7m capital) & Buckinghamshire estates.
+  firm_scale:
+    summary: World's premier sovereign-bond & bullion merchant bank (~£6.5m London capital c.1875; £35m+ across 5-house
+      European syndicate)
+    year: 1875
+    capital_gbp: 6500000
+    employees: 100
+    source: N. Ferguson (1998), Vol. 2, Appendix
+  political_power:
+    mps_count: 6
+    baronetcy_year: 1847
+    peerage_year: 1885
+    peerage_title: Baron Rothschild
+    high_offices:
+    - Leader of City of London finance
+    - Lord Lieutenant of Buckinghamshire
+    notes: 49 years from UK arrival to baronetcy (1847), 87 years to first Jewish peerage (1885); broke religious
+      barriers in Parliament.
+  marriages_that_mattered:
+  - Strict European cousin endogamy across London-Paris-Frankfurt-Vienna-Naples houses kept capital unified; Hannah
+    Rothschild m. 5th Earl of Rosebery (1878 -> Prime Minister 1894-95!)
+  land_purchases:
+    acres: 30000
+    year: 1851
+    estate_name: Mentmore Towers (1851), Tring Park (1872), Waddesdon Manor (1874), Halton
+    cost_gbp: 1200000
+    notes: '''Rothschildshire'': Vale of Aylesbury estates (~30,000 acres) accumulated across English branches while
+      staying fiercely active in New Court.'
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Remained Britain's premier private merchant bank across 3+ generations into the 21st century.
+  sources:
+  - N. Ferguson, The House of Rothschild Vols. 1-2 (1998)
+  - S. Chapman (1984)
+  - W.D. Rubinstein (1981)
+  - ODNB
+- id: gurney
+  family_name: Gurney
+  firm_name: Gurney & Co. (Norwich Bank) & Overend, Gurney & Co. (London)
+  sector: banking_merchants
+  seat_city: Norwich / London
+  founded_year: 1775
+  founder:
+    name: John & Henry Gurney / Samuel Gurney
+    born: 1786
+    died: 1856
+  generations:
+  - generation: 1
+    head: John Gurney (Earlham)
+    born: 1749
+    died: 1809
+    probate_gbp: 100000
+    probate_year: 1809
+    probate_low_gbp: 80000
+    probate_high_gbp: 140000
+    wealth_type: estimate
+    confidence: medium
+    source: 'M. Ackrill & L. Hannah, Barclays: The Business of Banking 1690-1996 (CUP, 2001); ODNB'
+    notes: Quaker wool merchants who founded Gurney's Bank in Norwich (1775); father of Elizabeth Fry & Samuel Gurney.
+  - generation: 2
+    head: Samuel Gurney ('The Bankers' Banker')
+    born: 1786
+    died: 1856
+    probate_gbp: 800000
+    probate_year: 1856
+    probate_low_gbp: 700000
+    probate_high_gbp: 1000000
+    wealth_type: observed
+    confidence: high
+    source: 'W.T.C. King, History of the London Discount Market (1936); Rubinstein (1981); ODNB: Samuel Gurney'
+    notes: Turned Overend, Gurney & Co. into the world's largest bill-discounting house (handling ~half of London's
+      discount market); left ~£800,000 personalty in 1856.
+  - generation: 3
+    head: Henry Edmund Gurney (London) & John Henry Gurney (Norwich)
+    born: 1821
+    died: 1905
+    probate_gbp: 50000
+    probate_year: 1866
+    probate_low_gbp: 0
+    probate_high_gbp: 100000
+    wealth_type: estimate
+    confidence: medium
+    source: King (1936), pp. 242-256; Ackrill & Hannah (2001)
+    notes: London branch (Henry Edmund Gurney) catastrophically ruined in Overend, Gurney Black Friday crash (10 May
+      1866, £11m liabilities; tried for fraud 1869, acquitted); Norwich Gurneys survived separately & co-founded Barclays
+      Bank Ltd (1896)!
+  peak_wealth_gbp:
+    value: 1200000
+    low: 900000
+    high: 1500000
+    year: 1856
+    type: estimate
+    confidence: medium
+    source: King (1936); Rubinstein (1981)
+    notes: Samuel Gurney & Norwich Gurney banking network peak just before 1856 death.
+  firm_scale:
+    summary: Overend, Gurney held ~£11m-£15m deposits & £60m+ annual bill turnover in 1856; Norwich Gurney Bank co-founded
+      Barclays (1896)
+    year: 1856
+    capital_gbp: 1500000
+    employees: 200
+    source: W.T.C. King (1936); Ackrill & Hannah (2001)
+  political_power:
+    mps_count: 3
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Hudson Gurney MP (1816-32)
+    - Samuel Gurney Jr. MP Penryn (1857-65)
+    notes: Quaker banking & social-reform clan (sister Elizabeth Fry prison reformer; brother-in-law Thomas Fowell
+      Buxton abolitionist).
+  marriages_that_mattered:
+  - Interlocked Quaker banking endogamy with Barclay, Buxton, Hoare, Fry, and Birkbeck families (enabled 1896 Barclays
+    Bank merger!)
+  land_purchases:
+    acres: 10000
+    year: 1812
+    estate_name: Ham House (Essex), Keswick Hall & Earlham Hall (Norfolk)
+    cost_gbp: 150000
+    notes: London partners' estates liquidated to pay Overend creditors after 1866.
+  fate:
+    outcome: failed
+    year: 1866
+    cause: London discount arm (Overend, Gurney) crashed on Black Friday 1866 (see T13); separate Norwich Gurney Bank
+      survived to co-found Barclays (1896).
+  sources:
+  - W.T.C. King, History of the London Discount Market (1936)
+  - M. Ackrill & L. Hannah, Barclays (CUP, 2001)
+  - ODNB
+- id: overend
+  family_name: Overend
+  firm_name: Richardson, Overend & Co. -> Overend, Gurney & Co.
+  sector: banking_merchants
+  seat_city: London
+  founded_year: 1800
+  founder:
+    name: John Overend
+    born: 1769
+    died: 1832
+  generations:
+  - generation: 1
+    head: John Overend
+    born: 1769
+    died: 1832
+    probate_gbp: 300000
+    probate_year: 1832
+    probate_low_gbp: 200000
+    probate_high_gbp: 400000
+    wealth_type: estimate
+    confidence: medium
+    source: 'W.T.C. King, History of the London Discount Market (1936), pp. 17-34; ODNB: John Overend'
+    notes: Chief clerk to Smith, Payne & Smiths who invented modern London bill broking (charging only the borrower,
+      not the lender, 1800); teamed with Thomas Richardson & Gurneys (1807); retired wealthy to Yorkshire, died 1832
+      with no active successor in firm.
+  peak_wealth_gbp:
+    value: 350000
+    low: 250000
+    high: 450000
+    year: 1832
+    type: estimate
+    confidence: medium
+    source: King (1936)
+    notes: Founder John Overend retired before the 1850s-60s reckless lending era; his name stayed on 'Overend, Gurney
+      & Co.'
+  firm_scale:
+    summary: Pioneered the London discount market; firm grew after Overend's death to £11m net / £18.7m gross liabilities
+      at 1866 crash
+    year: 1830
+    capital_gbp: 400000
+    employees: 40
+    source: W.T.C. King (1936), Ch. 1
+  political_power:
+    mps_count: 0
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices: []
+    notes: Pure City financial innovator; remained private Quaker/provincial figure.
+  marriages_that_mattered:
+  - Business partnership with Quaker Richardson and Gurney families (1802-07) supplied Norwich surplus agricultural
+    deposits to London bill market.
+  land_purchases:
+    acres: 1000
+    year: 1825
+    estate_name: Chigwell / Fangfoss (Yorkshire)
+    cost_gbp: 35000
+    notes: Modest retirement estate; Overend family exited the firm upon John's death in 1832.
+  fate:
+    outcome: failed
+    year: 1866
+    cause: Overend family exited in 1832; eponymous firm collapsed on Black Friday 10-11 May 1866 triggering the Panic
+      of 1866.
+  sources:
+  - W.T.C. King, History of the London Discount Market (1936)
+  - J.D. Turner, Banking in Crisis (2014)
+  - ODNB
+- id: rathbone
+  family_name: Rathbone
+  firm_name: Rathbone Brothers & Co. (Liverpool & London)
+  sector: banking_merchants
+  seat_city: Liverpool
+  founded_year: 1742
+  founder:
+    name: William Rathbone II & IV
+    born: 1757
+    died: 1809
+  generations:
+  - generation: 1
+    head: William Rathbone IV
+    born: 1757
+    died: 1809
+    probate_gbp: 80000
+    probate_year: 1809
+    probate_low_gbp: 60000
+    probate_high_gbp: 120000
+    wealth_type: estimate
+    confidence: medium
+    source: 'S. Marriner, Rathbones of Liverpool 1845-73 (1961); ODNB: Rathbone family'
+    notes: Quaker timber/US cotton merchant (imported first recorded American cotton consignment to Liverpool in 1784!);
+      militant opponent of Liverpool slave trade.
+  - generation: 2
+    head: William Rathbone V
+    born: 1787
+    died: 1868
+    probate_gbp: 250000
+    probate_year: 1868
+    probate_low_gbp: 200000
+    probate_high_gbp: 320000
+    wealth_type: estimate
+    confidence: medium
+    source: Marriner (1961); ODNB
+    notes: Lord Mayor of Liverpool (1837); expanded into China tea, US cotton consignments & ocean steam shipping
+      (backed Alfred Holt's Blue Funnel Line!).
+  - generation: 3
+    head: William Rathbone VI (MP)
+    born: 1819
+    died: 1902
+    probate_gbp: 412000
+    probate_year: 1902
+    probate_low_gbp: 380000
+    probate_high_gbp: 450000
+    wealth_type: observed
+    confidence: high
+    source: 'Marriner (1961); Rubinstein (1981); ODNB: William Rathbone VI (probate £412k)'
+    notes: Liberal MP for Liverpool & Caernarfonshire (1868-95); co-founded district nursing (with Florence Nightingale)
+      & University of Liverpool; pivoted firm from commodity merchanting into investment/merchant banking (still operating
+      as Rathbones plc!).
+  peak_wealth_gbp:
+    value: 600000
+    low: 450000
+    high: 800000
+    year: 1890
+    type: estimate
+    confidence: medium
+    source: Marriner (1961); Rubinstein (1981)
+    notes: Combined Liverpool Rathbone partners' merchant-banking & shipping stakes (William VI £412k probate).
+  firm_scale:
+    summary: Leading Liverpool Atlantic & China commission house (~£300k-£500k partnership capital; transitioned to
+      private wealth/investment management)
+    year: 1870
+    capital_gbp: 400000
+    employees: 60
+    source: S. Marriner, Rathbones of Liverpool (1961)
+  political_power:
+    mps_count: 2
+    baronetcy_year: null
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - Mayor of Liverpool (1837)
+    - MP Liverpool (1868-80) & Caernarfonshire (1880-95)
+    notes: Refused knighthoods/peerages; daughter Eleanor Rathbone (Gen 4) became iconic feminist MP & architect of
+      Family Allowances!
+  marriages_that_mattered:
+  - William IV m. Hannah Reynolds (Coalbrookdale Darby-Reynolds Quaker iron dynasty!)
+  - Allied commercially & socially with Liverpool Unitarians (Holts, Mellys, Gairs)
+  land_purchases:
+    acres: 200
+    year: 1788
+    estate_name: Greenbank House, Liverpool
+    cost_gbp: 15000
+    notes: Deliberately rejected rural aristocratic gentrification; stayed rooted in Liverpool civic life for 6+ generations.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: 'Model merchant adaptation: exited vulnerable cotton/tea consignments into shipping finance and private
+      wealth management (Rathbones plc today).'
+  sources:
+  - S. Marriner, Rathbones of Liverpool 1845-73 (1961)
+  - S. Chapman (1992)
+  - 'ODNB: Rathbone family'
+- id: jardine
+  family_name: Jardine
+  firm_name: Jardine, Matheson & Co. (Canton / Hong Kong / London)
+  sector: banking_merchants
+  seat_city: Canton / Hong Kong / Dumfriesshire
+  founded_year: 1832
+  founder:
+    name: William Jardine ('The Iron-Headed Old Rat')
+    born: 1784
+    died: 1843
+  generations:
+  - generation: 1
+    head: William Jardine
+    born: 1784
+    died: 1843
+    probate_gbp: 500000
+    probate_year: 1843
+    probate_low_gbp: 400000
+    probate_high_gbp: 650000
+    wealth_type: estimate
+    confidence: medium
+    source: M. Greenberg, British Trade and the Opening of China 1800-42 (1951); R. Grace, Opium and Empire (2014);
+      ODNB
+    notes: Scottish ship's surgeon who built China's dominant private agency house (opium & tea); successfully lobbied
+      Palmerston for the First Opium War (1839-42) & cession of Hong Kong; MP Ashburton 1841-43; died unmarried leaving
+      ~£500k to nephews.
+  - generation: 2
+    head: Sir Robert Jardine, 1st Baronet (nephew)
+    born: 1825
+    died: 1905
+    probate_gbp: 1798000
+    probate_year: 1905
+    probate_low_gbp: 1750000
+    probate_high_gbp: 1850000
+    wealth_type: observed
+    confidence: high
+    source: 'W.D. Rubinstein, Men of Property (1981); ODNB: Sir Robert Jardine (probate £1,798,000!)'
+    notes: Headed Matheson & Co. (London arm of Jardine Matheson); Liberal MP (1865-92), cr. Baronet 1885; left £1,798,000
+      probate + 10,000-acre Castlemilk estate!
+  peak_wealth_gbp:
+    value: 1800000
+    low: 1750000
+    high: 2200000
+    year: 1905
+    type: observed
+    confidence: high
+    source: Rubinstein (1981); ODNB
+    notes: Sir Robert Jardine exact probate £1,798,000 (1905) + Scottish landed estates.
+  firm_scale:
+    summary: 'Premier British Far East hong (''Princely Hong''): >£1m partnership capital, tea/silk/opium shipping,
+      Indo-China Steam Navigation & HK wharves'
+    year: 1875
+    capital_gbp: 1500000
+    employees: 500
+    source: M. Greenberg (1951); R. Grace (2014)
+  political_power:
+    mps_count: 3
+    baronetcy_year: 1885
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - MP Ashburton (1841-43)
+    - MP Dumfriesshire (1868-92)
+    notes: 53 years from founding (1832) to baronetcy (1885); decisive imperial trade lobbyist behind Treaty of Nanking
+      (1842).
+  marriages_that_mattered:
+  - William Jardine died unmarried; sister Jean's sons (David, Joseph & Robert Jardine) and Keswick nephews inherited
+    the hong (Keswick family still controls Jardine Matheson today!)
+  land_purchases:
+    acres: 10121
+    year: 1845
+    estate_name: Castlemilk (Dumfriesshire) & Lanrick Castle (Perthshire)
+    cost_gbp: 250000
+    notes: Sir Robert Jardine amassed 10,121 acres in Dumfriesshire & Perthshire while directing Matheson & Co. in
+      Lombard Street.
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: Transitioned smoothly from opium/tea into Hong Kong banking, railways, shipping, and real estate under
+      Jardine-Keswick nephews.
+  sources:
+  - M. Greenberg, British Trade and the Opening of China (1951)
+  - R. Grace, Opium and Empire (2014)
+  - W.D. Rubinstein (1981)
+  - ODNB
+- id: matheson
+  family_name: Matheson
+  firm_name: Jardine, Matheson & Co. / Matheson & Co. (London)
+  sector: banking_merchants
+  seat_city: Canton / London / Isle of Lewis
+  founded_year: 1832
+  founder:
+    name: Sir James Matheson, 1st Baronet
+    born: 1796
+    died: 1878
+  generations:
+  - generation: 1
+    head: Sir James Matheson, 1st Baronet
+    born: 1796
+    died: 1878
+    probate_gbp: 1200000
+    probate_year: 1878
+    probate_low_gbp: 1000000
+    probate_high_gbp: 1500000
+    wealth_type: estimate
+    confidence: medium
+    source: 'R. Grace, Opium and Empire (2014); W.D. Rubinstein (1981); ODNB: Sir James Matheson'
+    notes: Co-founder of Jardine, Matheson & Co. (1832) & Canton Register; bought entire 406,000-acre Isle of Lewis
+      (1844, £190k + £329k improvements = £519k!); MP (1843-68), cr. Baronet 1851; died childless leaving estates
+      to nephew Donald & London bank to Hugh Matheson.
+  - generation: 2
+    head: Hugh Mackay Matheson (nephew, Matheson & Co. London)
+    born: 1821
+    died: 1898
+    probate_gbp: 450000
+    probate_year: 1898
+    probate_low_gbp: 350000
+    probate_high_gbp: 600000
+    wealth_type: estimate
+    confidence: medium
+    source: 'S. Chapman (1984); ODNB: Hugh Mackay Matheson'
+    notes: Led Matheson & Co. (London); founded & chaired Rio Tinto Copper Co. (1873, Spain's giant copper mines!)
+      & financed early Japanese railways.
+  peak_wealth_gbp:
+    value: 1500000
+    low: 1200000
+    high: 1800000
+    year: 1878
+    type: estimate
+    confidence: medium
+    source: Rubinstein (1981); ODNB
+    notes: Sir James Matheson's Isle of Lewis (>£500k outlay) + Matheson & Co. banking/mining fortune.
+  firm_scale:
+    summary: Co-founded Jardine Matheson (1832), Matheson & Co. London (1848) & Rio Tinto Co. (1873, £2.25m capital)
+    year: 1875
+    capital_gbp: 2250000
+    employees: 200
+    source: S. Chapman (1984); C. Harvey, The Rio Tinto Company (1981)
+  political_power:
+    mps_count: 2
+    baronetcy_year: 1851
+    peerage_year: null
+    peerage_title: null
+    high_offices:
+    - MP Ross & Cromarty (1847-68)
+    - Chairman, Rio Tinto Co. (1873-98)
+    notes: 19 years from founding (1832) to baronetcy (1851 — awarded for Lewis famine relief spending!).
+  marriages_that_mattered:
+  - Sir James Matheson m. Mary Jane Perceval (1843); died childless -> Isle of Lewis passed to nephew (sold to Lord
+    Leverhulme 1918!), banking house to nephew Hugh Matheson
+  land_purchases:
+    acres: 406093
+    year: 1844
+    estate_name: Isle of Lewis (Lews Castle), Outer Hebrides
+    cost_gbp: 519000
+    notes: Bought entire Isle of Lewis (406,093 acres) from Seaforths for £190k in 1844 and poured £329k more into
+      Lews Castle & improvements (a massive economic sink, later sold to Leverhulme 1918!).
+  fate:
+    outcome: expanded
+    year: 1914
+    cause: London arm (Matheson & Co.) diversified brilliantly into Rio Tinto copper & imperial finance while Highland
+      estate was sold off in 1918.
+  sources:
+  - R. Grace, Opium and Empire (2014)
+  - C. Harvey, The Rio Tinto Company (1981)
+  - W.D. Rubinstein (1981)
+  - ODNB

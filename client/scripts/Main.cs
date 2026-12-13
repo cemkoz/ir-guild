@@ -124,6 +124,8 @@ public partial class Main : Control
             if (_args.TryGetValue("save", out var sv)) GD.Print($"saved {SaveGame.Save(_game!, sv)} tick={_game!.Sim.Tick} hash={_game.Sim.StateHash()}");
             if (_args.ContainsKey("parliament")) OpenParliament();
             if (_args.TryGetValue("ledger", out var lg)) ShowLedger(lg.Split(':')[0], lg.Contains(':') ? lg.Split(':')[1] : null);
+            if (_args.TryGetValue("route", out var rt) && rt.Split(':') is var rp && rp.Length >= 1)   // headless check: --route from[:to[:good]]
+                OpenRoutePlanner(rp[0], rp.Length > 1 && rp[1] != "" ? rp[1] : null, rp.Length > 2 ? rp[2] : null);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
             if (_args.TryGetValue("letter", out var lt)) { while (_tutStep >= 0 && _tutStep < int.Parse(lt, CultureInfo.InvariantCulture) - 1) NextLetter(); }
         }
@@ -264,6 +266,8 @@ public partial class Main : Control
     private void CloseOverlay()
     {
         _ledgerOpen = false;
+        // The route planner is built once and reused: take it out before its sheet is freed.
+        if (_overlay != null && _routeDialog != null && _overlay.IsAncestorOf(_routeDialog)) _routeDialog.GetParent().RemoveChild(_routeDialog);
         _overlay?.QueueFree();
         _overlay = null;
     }
@@ -830,7 +834,7 @@ public partial class Main : Control
             var good = g.Good(m.Good);
             long mine = g.Holding(_city, m.Good);
             long qBuy = g.Sim.QuoteBuy(_city, m.Good, _tradeSize);
-            long qSell = g.Sim.QuoteSell(_city, m.Good, Math.Min(_tradeSize, mine));
+            long qSell = g.Sim.QuoteSellNow(_city, m.Good, Math.Min(_tradeSize, mine));
             string goodId = m.Good;
             double rel = m.PriceFarthings / (double)Math.Max(1, good.BasePriceFarthings);
             var verdict = rel <= 0.9 ? Folio.Verdict.Profitable : rel >= 1.1 ? Folio.Verdict.LossMaking : Folio.Verdict.Neutral;
@@ -1054,10 +1058,29 @@ public partial class Main : Control
     private Control BuildFirmHeader() =>
         Ui.Row(Ui.Button("＋ New trade route…", OpenRouteDialog, "Ship goods every month between your warehouses"));
 
-    private void OpenRouteDialog()
+    private void OpenRouteDialog() => OpenRoutePlanner(null, null, null);
+
+    /// <summary>The route planner: a full sheet over the game like the Ledger (graphics mock route-planner-mock.png).</summary>
+    private void OpenRoutePlanner(string? from, string? to, string? good)
     {
-        _routeDialog.Reset(_city);
-        ShowOverlay(_routeDialog, 560);
+        if (_game is null) return;
+        CloseOverlay();
+        _inMenu = false;
+        var dim = new ColorRect { Color = new Color("6b4a2e"), MouseFilter = MouseFilterEnum.Stop };
+        dim.SetAnchorsPreset(LayoutPreset.FullRect);
+        dim.OffsetTop = TopBarHeight;
+        var frame = new PanelContainer();
+        frame.AddThemeStyleboxOverride("panel", UiTheme.Box(new Color("3b3430"), new Color("2b2420"), 2, 2, 6, 6));
+        frame.SetAnchorsPreset(LayoutPreset.FullRect);
+        frame.OffsetLeft = 22; frame.OffsetRight = -22; frame.OffsetTop = 16; frame.OffsetBottom = -16;
+        var page = new PanelContainer();
+        page.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Rule, 1, 0, 28, 20));
+        frame.AddChild(page);
+        page.AddChild(_routeDialog);
+        dim.AddChild(frame);
+        AddChild(dim);
+        _overlay = dim;
+        _routeDialog.Reset(from ?? _city, to, good);
     }
 
     private void CloseRouteDialog()
@@ -1163,7 +1186,7 @@ public partial class Main : Control
             long q = inv.Quantity;
             _firmBody.AddChild(Ui.Row(
                 Ui.Label($"{g.City(inv.City).Name}: {Ui.Qty(inv.Quantity)} {good.Unit} {good.Name.ToLowerInvariant()}", 14),
-                market ? Ui.Button("Sell all here (" + Ui.Money(g.Sim.QuoteSell(city, gid, q)) + ")", () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)))
+                market ? Ui.Button("Sell all here (" + Ui.Money(g.Sim.QuoteSellNow(city, gid, q)) + ")", () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)))
                        : Ui.Label("no market here: ship it", 12, UiTheme.InkSoft)));
         }
     }

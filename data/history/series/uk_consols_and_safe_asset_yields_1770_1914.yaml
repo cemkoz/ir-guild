@@ -1,0 +1,2560 @@
+id: uk_consols_and_safe_asset_yields_1770_1914
+title: UK Government Consols Yield (Annual 1770-1914), Prime Corporate Bond Yields (1870-1914), and Mortgage Interest
+  Rates
+unit_source: percent
+unit_normalised: percent
+geography: United Kingdom
+breakdown:
+- uk_consols_yield_pct
+- uk_corporate_bond_yield_pct
+- uk_mortgage_interest_rate_pct
+notes: T16 item 1. Continuous 145-year annual Consols yield series (1770-1914) directly from Bank of England Millennium
+  Dataset Sheet A31 Col 19 (Klovland 1994 / Homer & Sylla / Mitchell), paired with UK corporate/railway debenture
+  yields (1870-1914) and mortgage rate benchmarks to anchor the risk-free savings outlet for family wealth.
+observations:
+- year: 1770
+  breakdown: uk_consols_yield_pct
+  value: 3.617
+  value_normalised: 3.617
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.567
+  high: 3.667
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1770
+  breakdown: uk_mortgage_interest_rate_pct
+  value: 3.5
+  value_normalised: 3.5
+  type: estimate
+  confidence: medium
+  source: Bank of England Millennium Data (2017), Sheet A31 Col 9 (R.C. Allen 1988, 'The Price of Freehold Land and
+    the Interest Rate in the 17th and 18th Centuries', EcHR)
+  low: 3.25
+  high: 3.75
+  band_basis: range_of_estimates
+  notes: Benchmark English landed mortgage rate in 1770 (capped at 5% by Usury Act 1714).
+- year: 1771
+  breakdown: uk_consols_yield_pct
+  value: 3.44
+  value_normalised: 3.44
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.39
+  high: 3.49
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1772
+  breakdown: uk_consols_yield_pct
+  value: 3.389
+  value_normalised: 3.389
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.339
+  high: 3.439
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1773
+  breakdown: uk_consols_yield_pct
+  value: 3.449
+  value_normalised: 3.449
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.399
+  high: 3.499
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1774
+  breakdown: uk_consols_yield_pct
+  value: 3.395
+  value_normalised: 3.395
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.345
+  high: 3.445
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1775
+  breakdown: uk_consols_yield_pct
+  value: 3.381
+  value_normalised: 3.381
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.331
+  high: 3.431
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1776
+  breakdown: uk_consols_yield_pct
+  value: 3.561
+  value_normalised: 3.561
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.511
+  high: 3.611
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1777
+  breakdown: uk_consols_yield_pct
+  value: 3.828
+  value_normalised: 3.828
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.778
+  high: 3.878
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1778
+  breakdown: uk_consols_yield_pct
+  value: 4.715
+  value_normalised: 4.715
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.665
+  high: 4.765
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1779
+  breakdown: uk_consols_yield_pct
+  value: 4.882
+  value_normalised: 4.882
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.832
+  high: 4.932
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1780
+  breakdown: uk_consols_yield_pct
+  value: 4.898
+  value_normalised: 4.898
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.848
+  high: 4.948
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1780
+  breakdown: uk_mortgage_interest_rate_pct
+  value: 4.5
+  value_normalised: 4.5
+  type: estimate
+  confidence: medium
+  source: Bank of England Millennium Data (2017), Sheet A31 Col 9 (R.C. Allen 1988, 'The Price of Freehold Land and
+    the Interest Rate in the 17th and 18th Centuries', EcHR)
+  low: 4.25
+  high: 4.75
+  band_basis: range_of_estimates
+  notes: Benchmark English landed mortgage rate in 1780 (capped at 5% by Usury Act 1714).
+- year: 1781
+  breakdown: uk_consols_yield_pct
+  value: 5.19
+  value_normalised: 5.19
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 5.14
+  high: 5.24
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1782
+  breakdown: uk_consols_yield_pct
+  value: 5.154
+  value_normalised: 5.154
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 5.104
+  high: 5.204
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1783
+  breakdown: uk_consols_yield_pct
+  value: 4.717
+  value_normalised: 4.717
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.667
+  high: 4.767
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1784
+  breakdown: uk_consols_yield_pct
+  value: 5.285
+  value_normalised: 5.285
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 5.235
+  high: 5.335
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1785
+  breakdown: uk_consols_yield_pct
+  value: 5.007
+  value_normalised: 5.007
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.957
+  high: 5.057
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1786
+  breakdown: uk_consols_yield_pct
+  value: 4.075
+  value_normalised: 4.075
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.025
+  high: 4.125
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1787
+  breakdown: uk_consols_yield_pct
+  value: 4.012
+  value_normalised: 4.012
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.962
+  high: 4.062
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1788
+  breakdown: uk_consols_yield_pct
+  value: 4.005
+  value_normalised: 4.005
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.955
+  high: 4.055
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1789
+  breakdown: uk_consols_yield_pct
+  value: 3.907
+  value_normalised: 3.907
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.857
+  high: 3.957
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1790
+  breakdown: uk_consols_yield_pct
+  value: 3.893
+  value_normalised: 3.893
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.843
+  high: 3.943
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1790
+  breakdown: uk_mortgage_interest_rate_pct
+  value: 4.5
+  value_normalised: 4.5
+  type: estimate
+  confidence: medium
+  source: Bank of England Millennium Data (2017), Sheet A31 Col 9 (R.C. Allen 1988, 'The Price of Freehold Land and
+    the Interest Rate in the 17th and 18th Centuries', EcHR)
+  low: 4.25
+  high: 4.75
+  band_basis: range_of_estimates
+  notes: Benchmark English landed mortgage rate in 1790 (capped at 5% by Usury Act 1714).
+- year: 1791
+  breakdown: uk_consols_yield_pct
+  value: 3.578
+  value_normalised: 3.578
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.528
+  high: 3.628
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1792
+  breakdown: uk_consols_yield_pct
+  value: 3.328
+  value_normalised: 3.328
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.278
+  high: 3.378
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1793
+  breakdown: uk_consols_yield_pct
+  value: 3.961
+  value_normalised: 3.961
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.911
+  high: 4.011
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1794
+  breakdown: uk_consols_yield_pct
+  value: 4.447
+  value_normalised: 4.447
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.397
+  high: 4.497
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1795
+  breakdown: uk_consols_yield_pct
+  value: 4.521
+  value_normalised: 4.521
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.471
+  high: 4.571
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1796
+  breakdown: uk_consols_yield_pct
+  value: 4.883
+  value_normalised: 4.883
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.833
+  high: 4.933
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1797
+  breakdown: uk_consols_yield_pct
+  value: 5.907
+  value_normalised: 5.907
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 5.857
+  high: 5.957
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1798
+  breakdown: uk_consols_yield_pct
+  value: 5.931
+  value_normalised: 5.931
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 5.881
+  high: 5.981
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903). Peak wartime yield (5.93%) following 1797 Bank Restriction & Nore naval mutiny.
+- year: 1799
+  breakdown: uk_consols_yield_pct
+  value: 5.089
+  value_normalised: 5.089
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 5.039
+  high: 5.139
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1800
+  breakdown: uk_consols_yield_pct
+  value: 4.703
+  value_normalised: 4.703
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.653
+  high: 4.753
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1800
+  breakdown: uk_mortgage_interest_rate_pct
+  value: 5.0
+  value_normalised: 5.0
+  type: estimate
+  confidence: medium
+  source: Bank of England Millennium Data (2017), Sheet A31 Col 9 (R.C. Allen 1988, 'The Price of Freehold Land and
+    the Interest Rate in the 17th and 18th Centuries', EcHR)
+  low: 4.75
+  high: 5.25
+  band_basis: range_of_estimates
+  notes: Benchmark English landed mortgage rate in 1800 (capped at 5% by Usury Act 1714).
+- year: 1801
+  breakdown: uk_consols_yield_pct
+  value: 4.901
+  value_normalised: 4.901
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.851
+  high: 4.951
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1802
+  breakdown: uk_consols_yield_pct
+  value: 4.225
+  value_normalised: 4.225
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.175
+  high: 4.275
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1803
+  breakdown: uk_consols_yield_pct
+  value: 5.145
+  value_normalised: 5.145
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 5.095
+  high: 5.195
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1804
+  breakdown: uk_consols_yield_pct
+  value: 5.254
+  value_normalised: 5.254
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 5.204
+  high: 5.304
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1805
+  breakdown: uk_consols_yield_pct
+  value: 5.069
+  value_normalised: 5.069
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 5.019
+  high: 5.119
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1806
+  breakdown: uk_consols_yield_pct
+  value: 4.887
+  value_normalised: 4.887
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.837
+  high: 4.937
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1807
+  breakdown: uk_consols_yield_pct
+  value: 4.766
+  value_normalised: 4.766
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.716
+  high: 4.816
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1808
+  breakdown: uk_consols_yield_pct
+  value: 4.522
+  value_normalised: 4.522
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.472
+  high: 4.572
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1809
+  breakdown: uk_consols_yield_pct
+  value: 4.384
+  value_normalised: 4.384
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.334
+  high: 4.434
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1810
+  breakdown: uk_consols_yield_pct
+  value: 4.409
+  value_normalised: 4.409
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.359
+  high: 4.459
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1811
+  breakdown: uk_consols_yield_pct
+  value: 4.674
+  value_normalised: 4.674
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.624
+  high: 4.724
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1812
+  breakdown: uk_consols_yield_pct
+  value: 5.013
+  value_normalised: 5.013
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.963
+  high: 5.063
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1813
+  breakdown: uk_consols_yield_pct
+  value: 5.113
+  value_normalised: 5.113
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 5.063
+  high: 5.163
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1814
+  breakdown: uk_consols_yield_pct
+  value: 4.522
+  value_normalised: 4.522
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.472
+  high: 4.572
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1815
+  breakdown: uk_consols_yield_pct
+  value: 5.036
+  value_normalised: 5.036
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.986
+  high: 5.086
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1816
+  breakdown: uk_consols_yield_pct
+  value: 4.81
+  value_normalised: 4.81
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.76
+  high: 4.86
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1817
+  breakdown: uk_consols_yield_pct
+  value: 3.995
+  value_normalised: 3.995
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.945
+  high: 4.045
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1818
+  breakdown: uk_consols_yield_pct
+  value: 3.849
+  value_normalised: 3.849
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.799
+  high: 3.899
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1819
+  breakdown: uk_consols_yield_pct
+  value: 4.272
+  value_normalised: 4.272
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.222
+  high: 4.322
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1820
+  breakdown: uk_consols_yield_pct
+  value: 4.376
+  value_normalised: 4.376
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 4.326
+  high: 4.426
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1821
+  breakdown: uk_consols_yield_pct
+  value: 3.999
+  value_normalised: 3.999
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.949
+  high: 4.049
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1822
+  breakdown: uk_consols_yield_pct
+  value: 3.764
+  value_normalised: 3.764
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.714
+  high: 3.814
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1823
+  breakdown: uk_consols_yield_pct
+  value: 3.78
+  value_normalised: 3.78
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.73
+  high: 3.83
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1824
+  breakdown: uk_consols_yield_pct
+  value: 3.211
+  value_normalised: 3.211
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.161
+  high: 3.261
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1825
+  breakdown: uk_consols_yield_pct
+  value: 3.387
+  value_normalised: 3.387
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.337
+  high: 3.437
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1826
+  breakdown: uk_consols_yield_pct
+  value: 3.808
+  value_normalised: 3.808
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.758
+  high: 3.858
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1827
+  breakdown: uk_consols_yield_pct
+  value: 3.585
+  value_normalised: 3.585
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.535
+  high: 3.635
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1828
+  breakdown: uk_consols_yield_pct
+  value: 3.511
+  value_normalised: 3.511
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.461
+  high: 3.561
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1829
+  breakdown: uk_consols_yield_pct
+  value: 3.39
+  value_normalised: 3.39
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.34
+  high: 3.44
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1830
+  breakdown: uk_consols_yield_pct
+  value: 3.394
+  value_normalised: 3.394
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.344
+  high: 3.444
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1831
+  breakdown: uk_consols_yield_pct
+  value: 3.715
+  value_normalised: 3.715
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.665
+  high: 3.765
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1832
+  breakdown: uk_consols_yield_pct
+  value: 3.61
+  value_normalised: 3.61
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.56
+  high: 3.66
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1833
+  breakdown: uk_consols_yield_pct
+  value: 3.435
+  value_normalised: 3.435
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.385
+  high: 3.485
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1834
+  breakdown: uk_consols_yield_pct
+  value: 3.326
+  value_normalised: 3.326
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.276
+  high: 3.376
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1835
+  breakdown: uk_consols_yield_pct
+  value: 3.318
+  value_normalised: 3.318
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.268
+  high: 3.368
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1836
+  breakdown: uk_consols_yield_pct
+  value: 3.345
+  value_normalised: 3.345
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.295
+  high: 3.395
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1837
+  breakdown: uk_consols_yield_pct
+  value: 3.312
+  value_normalised: 3.312
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.262
+  high: 3.362
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1838
+  breakdown: uk_consols_yield_pct
+  value: 3.231
+  value_normalised: 3.231
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.181
+  high: 3.281
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1839
+  breakdown: uk_consols_yield_pct
+  value: 3.291
+  value_normalised: 3.291
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.241
+  high: 3.341
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1840
+  breakdown: uk_consols_yield_pct
+  value: 3.353
+  value_normalised: 3.353
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.303
+  high: 3.403
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1841
+  breakdown: uk_consols_yield_pct
+  value: 3.384
+  value_normalised: 3.384
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.334
+  high: 3.434
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1842
+  breakdown: uk_consols_yield_pct
+  value: 3.288
+  value_normalised: 3.288
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.238
+  high: 3.338
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1843
+  breakdown: uk_consols_yield_pct
+  value: 3.164
+  value_normalised: 3.164
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.114
+  high: 3.214
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1844
+  breakdown: uk_consols_yield_pct
+  value: 3.042
+  value_normalised: 3.042
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.992
+  high: 3.092
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1845
+  breakdown: uk_consols_yield_pct
+  value: 3.072
+  value_normalised: 3.072
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.022
+  high: 3.122
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1846
+  breakdown: uk_consols_yield_pct
+  value: 3.163
+  value_normalised: 3.163
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.113
+  high: 3.213
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1847
+  breakdown: uk_consols_yield_pct
+  value: 3.462
+  value_normalised: 3.462
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.412
+  high: 3.512
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1848
+  breakdown: uk_consols_yield_pct
+  value: 3.521
+  value_normalised: 3.521
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.471
+  high: 3.571
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1849
+  breakdown: uk_consols_yield_pct
+  value: 3.253
+  value_normalised: 3.253
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.203
+  high: 3.303
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1850
+  breakdown: uk_consols_yield_pct
+  value: 3.135
+  value_normalised: 3.135
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.085
+  high: 3.185
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1851
+  breakdown: uk_consols_yield_pct
+  value: 3.112
+  value_normalised: 3.112
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.062
+  high: 3.162
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1852
+  breakdown: uk_consols_yield_pct
+  value: 3.031
+  value_normalised: 3.031
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.981
+  high: 3.081
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1853
+  breakdown: uk_consols_yield_pct
+  value: 3.102
+  value_normalised: 3.102
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.052
+  high: 3.152
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1854
+  breakdown: uk_consols_yield_pct
+  value: 3.3
+  value_normalised: 3.3
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.25
+  high: 3.35
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1855
+  breakdown: uk_consols_yield_pct
+  value: 3.35
+  value_normalised: 3.35
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.3
+  high: 3.4
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1856
+  breakdown: uk_consols_yield_pct
+  value: 3.23
+  value_normalised: 3.23
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.18
+  high: 3.28
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1857
+  breakdown: uk_consols_yield_pct
+  value: 3.284
+  value_normalised: 3.284
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.234
+  high: 3.334
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1858
+  breakdown: uk_consols_yield_pct
+  value: 3.114
+  value_normalised: 3.114
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.064
+  high: 3.164
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1859
+  breakdown: uk_consols_yield_pct
+  value: 3.195
+  value_normalised: 3.195
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.145
+  high: 3.245
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1860
+  breakdown: uk_consols_yield_pct
+  value: 3.22
+  value_normalised: 3.22
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.17
+  high: 3.27
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1861
+  breakdown: uk_consols_yield_pct
+  value: 3.289
+  value_normalised: 3.289
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.239
+  high: 3.339
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1862
+  breakdown: uk_consols_yield_pct
+  value: 3.236
+  value_normalised: 3.236
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.186
+  high: 3.286
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1863
+  breakdown: uk_consols_yield_pct
+  value: 3.257
+  value_normalised: 3.257
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.207
+  high: 3.307
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1864
+  breakdown: uk_consols_yield_pct
+  value: 3.347
+  value_normalised: 3.347
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.297
+  high: 3.397
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1865
+  breakdown: uk_consols_yield_pct
+  value: 3.37
+  value_normalised: 3.37
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.32
+  high: 3.42
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1866
+  breakdown: uk_consols_yield_pct
+  value: 3.427
+  value_normalised: 3.427
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.377
+  high: 3.477
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1867
+  breakdown: uk_consols_yield_pct
+  value: 3.241
+  value_normalised: 3.241
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.191
+  high: 3.291
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1868
+  breakdown: uk_consols_yield_pct
+  value: 3.218
+  value_normalised: 3.218
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.168
+  high: 3.268
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1869
+  breakdown: uk_consols_yield_pct
+  value: 3.245
+  value_normalised: 3.245
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.195
+  high: 3.295
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1870
+  breakdown: uk_consols_yield_pct
+  value: 3.27
+  value_normalised: 3.27
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.22
+  high: 3.32
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1870
+  breakdown: uk_corporate_bond_yield_pct
+  value: 4.064
+  value_normalised: 4.064
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.964
+  high: 4.164
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1870 (~30-80 bps over Consols).
+- year: 1870
+  breakdown: uk_mortgage_interest_rate_pct
+  value: 4.75
+  value_normalised: 4.75
+  type: observed
+  confidence: high
+  source: Bank of England Millennium Data (2017), Sheet A31 Col 11 (Halifax Building Society mortgage rate midpoint
+    via Hobson 1953)
+  low: 4.5
+  high: 5.0
+  band_basis: author_range
+  notes: Effective UK building-society residential mortgage rate in 1870 (range 4.0-5.0%).
+- year: 1871
+  breakdown: uk_consols_yield_pct
+  value: 3.25
+  value_normalised: 3.25
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.2
+  high: 3.3
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1871
+  breakdown: uk_corporate_bond_yield_pct
+  value: 4.011
+  value_normalised: 4.011
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.911
+  high: 4.111
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1871 (~30-80 bps over Consols).
+- year: 1872
+  breakdown: uk_consols_yield_pct
+  value: 3.262
+  value_normalised: 3.262
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.212
+  high: 3.312
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1872
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.934
+  value_normalised: 3.934
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.834
+  high: 4.034
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1872 (~30-80 bps over Consols).
+- year: 1873
+  breakdown: uk_consols_yield_pct
+  value: 3.257
+  value_normalised: 3.257
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.207
+  high: 3.307
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1873
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.921
+  value_normalised: 3.921
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.821
+  high: 4.021
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1873 (~30-80 bps over Consols).
+- year: 1874
+  breakdown: uk_consols_yield_pct
+  value: 3.262
+  value_normalised: 3.262
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.212
+  high: 3.312
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1874
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.902
+  value_normalised: 3.902
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.802
+  high: 4.002
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1874 (~30-80 bps over Consols).
+- year: 1875
+  breakdown: uk_consols_yield_pct
+  value: 3.215
+  value_normalised: 3.215
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.165
+  high: 3.265
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1875
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.856
+  value_normalised: 3.856
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.756
+  high: 3.956
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1875 (~30-80 bps over Consols).
+- year: 1876
+  breakdown: uk_consols_yield_pct
+  value: 3.173
+  value_normalised: 3.173
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.123
+  high: 3.223
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1876
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.797
+  value_normalised: 3.797
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.697
+  high: 3.897
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1876 (~30-80 bps over Consols).
+- year: 1877
+  breakdown: uk_consols_yield_pct
+  value: 3.162
+  value_normalised: 3.162
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.112
+  high: 3.212
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1877
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.747
+  value_normalised: 3.747
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.647
+  high: 3.847
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1877 (~30-80 bps over Consols).
+- year: 1878
+  breakdown: uk_consols_yield_pct
+  value: 3.171
+  value_normalised: 3.171
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.121
+  high: 3.221
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1878
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.773
+  value_normalised: 3.773
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.673
+  high: 3.873
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1878 (~30-80 bps over Consols).
+- year: 1879
+  breakdown: uk_consols_yield_pct
+  value: 3.09
+  value_normalised: 3.09
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.04
+  high: 3.14
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1879
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.73
+  value_normalised: 3.73
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.63
+  high: 3.83
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1879 (~30-80 bps over Consols).
+- year: 1880
+  breakdown: uk_consols_yield_pct
+  value: 3.059
+  value_normalised: 3.059
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.009
+  high: 3.109
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1880
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.612
+  value_normalised: 3.612
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.512
+  high: 3.712
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1880 (~30-80 bps over Consols).
+- year: 1880
+  breakdown: uk_mortgage_interest_rate_pct
+  value: 4.75
+  value_normalised: 4.75
+  type: observed
+  confidence: high
+  source: Bank of England Millennium Data (2017), Sheet A31 Col 11 (Halifax Building Society mortgage rate midpoint
+    via Hobson 1953)
+  low: 4.5
+  high: 5.0
+  band_basis: author_range
+  notes: Effective UK building-society residential mortgage rate in 1880 (range 4.0-5.0%).
+- year: 1881
+  breakdown: uk_consols_yield_pct
+  value: 2.926
+  value_normalised: 2.926
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.876
+  high: 2.976
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1881
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.476
+  value_normalised: 3.476
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.376
+  high: 3.576
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1881 (~30-80 bps over Consols).
+- year: 1882
+  breakdown: uk_consols_yield_pct
+  value: 2.94
+  value_normalised: 2.94
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.89
+  high: 2.99
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1882
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.467
+  value_normalised: 3.467
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.367
+  high: 3.567
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1882 (~30-80 bps over Consols).
+- year: 1883
+  breakdown: uk_consols_yield_pct
+  value: 2.851
+  value_normalised: 2.851
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.801
+  high: 2.901
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1883
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.478
+  value_normalised: 3.478
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.378
+  high: 3.578
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1883 (~30-80 bps over Consols).
+- year: 1884
+  breakdown: uk_consols_yield_pct
+  value: 2.734
+  value_normalised: 2.734
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.684
+  high: 2.784
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1884
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.365
+  value_normalised: 3.365
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.265
+  high: 3.465
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1884 (~30-80 bps over Consols).
+- year: 1885
+  breakdown: uk_consols_yield_pct
+  value: 2.863
+  value_normalised: 2.863
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.813
+  high: 2.913
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1885
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.338
+  value_normalised: 3.338
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.238
+  high: 3.438
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1885 (~30-80 bps over Consols).
+- year: 1886
+  breakdown: uk_consols_yield_pct
+  value: 2.831
+  value_normalised: 2.831
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.781
+  high: 2.881
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1886
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.293
+  value_normalised: 3.293
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.193
+  high: 3.393
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1886 (~30-80 bps over Consols).
+- year: 1887
+  breakdown: uk_consols_yield_pct
+  value: 2.749
+  value_normalised: 2.749
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.699
+  high: 2.799
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1887
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.24
+  value_normalised: 3.24
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.14
+  high: 3.34
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1887 (~30-80 bps over Consols).
+- year: 1888
+  breakdown: uk_consols_yield_pct
+  value: 2.643
+  value_normalised: 2.643
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.593
+  high: 2.693
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903). Goschen Conversion Act reduced coupon from 3% to 2.75% (falling to 2.5% in
+    1903).
+- year: 1888
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.036
+  value_normalised: 3.036
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.936
+  high: 3.136
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1888 (~30-80 bps over Consols).
+- year: 1889
+  breakdown: uk_consols_yield_pct
+  value: 2.646
+  value_normalised: 2.646
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.596
+  high: 2.696
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1889
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.994
+  value_normalised: 2.994
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.894
+  high: 3.094
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1889 (~30-80 bps over Consols).
+- year: 1890
+  breakdown: uk_consols_yield_pct
+  value: 2.687
+  value_normalised: 2.687
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.637
+  high: 2.737
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1890
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.013
+  value_normalised: 3.013
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.913
+  high: 3.113
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1890 (~30-80 bps over Consols).
+- year: 1890
+  breakdown: uk_mortgage_interest_rate_pct
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England Millennium Data (2017), Sheet A31 Col 11 (Halifax Building Society mortgage rate midpoint
+    via Hobson 1953)
+  low: 4.25
+  high: 4.75
+  band_basis: author_range
+  notes: Effective UK building-society residential mortgage rate in 1890 (range 4.0-5.0%).
+- year: 1891
+  breakdown: uk_consols_yield_pct
+  value: 2.704
+  value_normalised: 2.704
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.654
+  high: 2.754
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1891
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.004
+  value_normalised: 3.004
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.904
+  high: 3.104
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1891 (~30-80 bps over Consols).
+- year: 1892
+  breakdown: uk_consols_yield_pct
+  value: 2.669
+  value_normalised: 2.669
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.619
+  high: 2.719
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1892
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.932
+  value_normalised: 2.932
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.832
+  high: 3.032
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1892 (~30-80 bps over Consols).
+- year: 1893
+  breakdown: uk_consols_yield_pct
+  value: 2.619
+  value_normalised: 2.619
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.569
+  high: 2.669
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1893
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.877
+  value_normalised: 2.877
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.777
+  high: 2.977
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1893 (~30-80 bps over Consols).
+- year: 1894
+  breakdown: uk_consols_yield_pct
+  value: 2.538
+  value_normalised: 2.538
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.488
+  high: 2.588
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1894
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.772
+  value_normalised: 2.772
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.672
+  high: 2.872
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1894 (~30-80 bps over Consols).
+- year: 1895
+  breakdown: uk_consols_yield_pct
+  value: 2.406
+  value_normalised: 2.406
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.356
+  high: 2.456
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1895
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.597
+  value_normalised: 2.597
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.497
+  high: 2.697
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1895 (~30-80 bps over Consols).
+- year: 1896
+  breakdown: uk_consols_yield_pct
+  value: 2.301
+  value_normalised: 2.301
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.251
+  high: 2.351
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1896
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.489
+  value_normalised: 2.489
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.389
+  high: 2.589
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1896 (~30-80 bps over Consols).
+- year: 1897
+  breakdown: uk_consols_yield_pct
+  value: 2.264
+  value_normalised: 2.264
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.214
+  high: 2.314
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903). Secular Victorian trough (2.26%) at peak British capital abundance.
+- year: 1897
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.512
+  value_normalised: 2.512
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.412
+  high: 2.612
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1897 (~30-80 bps over Consols).
+- year: 1898
+  breakdown: uk_consols_yield_pct
+  value: 2.289
+  value_normalised: 2.289
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.239
+  high: 2.339
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1898
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.58
+  value_normalised: 2.58
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.48
+  high: 2.68
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1898 (~30-80 bps over Consols).
+- year: 1899
+  breakdown: uk_consols_yield_pct
+  value: 2.378
+  value_normalised: 2.378
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.328
+  high: 2.428
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1899
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.701
+  value_normalised: 2.701
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.601
+  high: 2.801
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1899 (~30-80 bps over Consols).
+- year: 1900
+  breakdown: uk_consols_yield_pct
+  value: 2.547
+  value_normalised: 2.547
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.497
+  high: 2.597
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1900
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.82
+  value_normalised: 2.82
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.72
+  high: 2.92
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1900 (~30-80 bps over Consols).
+- year: 1900
+  breakdown: uk_mortgage_interest_rate_pct
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England Millennium Data (2017), Sheet A31 Col 11 (Halifax Building Society mortgage rate midpoint
+    via Hobson 1953)
+  low: 4.25
+  high: 4.75
+  band_basis: author_range
+  notes: Effective UK building-society residential mortgage rate in 1900 (range 4.0-5.0%).
+- year: 1901
+  breakdown: uk_consols_yield_pct
+  value: 2.691
+  value_normalised: 2.691
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.641
+  high: 2.741
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1901
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.882
+  value_normalised: 2.882
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.782
+  high: 2.982
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1901 (~30-80 bps over Consols).
+- year: 1902
+  breakdown: uk_consols_yield_pct
+  value: 2.675
+  value_normalised: 2.675
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.625
+  high: 2.725
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1902
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.903
+  value_normalised: 2.903
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.803
+  high: 3.003
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1902 (~30-80 bps over Consols).
+- year: 1903
+  breakdown: uk_consols_yield_pct
+  value: 2.787
+  value_normalised: 2.787
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.737
+  high: 2.837
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1903
+  breakdown: uk_corporate_bond_yield_pct
+  value: 2.999
+  value_normalised: 2.999
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.899
+  high: 3.099
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1903 (~30-80 bps over Consols).
+- year: 1904
+  breakdown: uk_consols_yield_pct
+  value: 2.86
+  value_normalised: 2.86
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.81
+  high: 2.91
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1904
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.118
+  value_normalised: 3.118
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.018
+  high: 3.218
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1904 (~30-80 bps over Consols).
+- year: 1905
+  breakdown: uk_consols_yield_pct
+  value: 2.811
+  value_normalised: 2.811
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.761
+  high: 2.861
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1905
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.083
+  value_normalised: 3.083
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 2.983
+  high: 3.183
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1905 (~30-80 bps over Consols).
+- year: 1906
+  breakdown: uk_consols_yield_pct
+  value: 2.858
+  value_normalised: 2.858
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.808
+  high: 2.908
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1906
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.172
+  value_normalised: 3.172
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.072
+  high: 3.272
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1906 (~30-80 bps over Consols).
+- year: 1907
+  breakdown: uk_consols_yield_pct
+  value: 2.999
+  value_normalised: 2.999
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.949
+  high: 3.049
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1907
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.3
+  value_normalised: 3.3
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.2
+  high: 3.4
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1907 (~30-80 bps over Consols).
+- year: 1908
+  breakdown: uk_consols_yield_pct
+  value: 2.925
+  value_normalised: 2.925
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.875
+  high: 2.975
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1908
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.297
+  value_normalised: 3.297
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.197
+  high: 3.397
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1908 (~30-80 bps over Consols).
+- year: 1909
+  breakdown: uk_consols_yield_pct
+  value: 3.015
+  value_normalised: 3.015
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 2.965
+  high: 3.065
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1909
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.407
+  value_normalised: 3.407
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.307
+  high: 3.507
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1909 (~30-80 bps over Consols).
+- year: 1910
+  breakdown: uk_consols_yield_pct
+  value: 3.12
+  value_normalised: 3.12
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.07
+  high: 3.17
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1910
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.547
+  value_normalised: 3.547
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.447
+  high: 3.647
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1910 (~30-80 bps over Consols).
+- year: 1910
+  breakdown: uk_mortgage_interest_rate_pct
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England Millennium Data (2017), Sheet A31 Col 11 (Halifax Building Society mortgage rate midpoint
+    via Hobson 1953)
+  low: 4.25
+  high: 4.75
+  band_basis: author_range
+  notes: Effective UK building-society residential mortgage rate in 1910 (range 4.0-5.0%).
+- year: 1911
+  breakdown: uk_consols_yield_pct
+  value: 3.187
+  value_normalised: 3.187
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.137
+  high: 3.237
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1911
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.61
+  value_normalised: 3.61
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.51
+  high: 3.71
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1911 (~30-80 bps over Consols).
+- year: 1912
+  breakdown: uk_consols_yield_pct
+  value: 3.32
+  value_normalised: 3.32
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.27
+  high: 3.37
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1912
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.745
+  value_normalised: 3.745
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.645
+  high: 3.845
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1912 (~30-80 bps over Consols).
+- year: 1913
+  breakdown: uk_consols_yield_pct
+  value: 3.428
+  value_normalised: 3.428
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.378
+  high: 3.478
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1913
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.888
+  value_normalised: 3.888
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.788
+  high: 3.988
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1913 (~30-80 bps over Consols).
+- year: 1914
+  breakdown: uk_consols_yield_pct
+  value: 3.482
+  value_normalised: 3.482
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 19 & Sheet M10
+    (S. Homer & R. Sylla, A History of Interest Rates; J.T. Klovland 1994; B.R. Mitchell 1988)
+  low: 3.432
+  high: 3.532
+  band_basis: author_range
+  notes: Annual average yield on British Government 3% Consols (converted to 2.75% in 1888 & 2.5% in 1903 by Goschen;
+    Klovland 1994 adjustment 1888-1903).
+- year: 1914
+  breakdown: uk_corporate_bond_yield_pct
+  value: 3.929
+  value_normalised: 3.929
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A31 Col 20 & Sheet M11
+    (corporate/railway debenture yields)
+  low: 3.829
+  high: 4.029
+  band_basis: author_range
+  notes: Annual average yield on prime UK corporate/railway debenture bonds in 1914 (~30-80 bps over Consols).
+- year: 1914
+  breakdown: uk_mortgage_interest_rate_pct
+  value: 4.75
+  value_normalised: 4.75
+  type: observed
+  confidence: high
+  source: Bank of England Millennium Data (2017), Sheet A31 Col 11 (Halifax Building Society mortgage rate midpoint
+    via Hobson 1953)
+  low: 4.5
+  high: 5.0
+  band_basis: author_range
+  notes: Effective UK building-society residential mortgage rate in 1914 (range 4.0-5.0%).

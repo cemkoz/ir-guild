@@ -41,6 +41,12 @@ public sealed class Firm
     public long Spendable => Cash + CreditLimit;
     /// <summary>Overseas agencies, by city (ADR-024): a firm trades at an abroad port only through its own agent there.</summary>
     public bool[] Agencies { get; init; } = Array.Empty<bool>();
+    /// <summary>Goods offered at the town's market, [city * goodCount + good] (ADR-027): still the firm's until a weekly fill.</summary>
+    public long[] OnOffer { get; init; } = Array.Empty<long>();
+    /// <summary>Lowest price (farthings a unit) the firm takes for its goods on offer there; 0 = any (ADR-027).</summary>
+    public long[] OfferFloor { get; init; } = Array.Empty<long>();
+    /// <summary>Warehouse capacity in tonnes per city (ADR-027).</summary>
+    public long[] WarehouseTonnes { get; init; } = Array.Empty<long>();
 
     internal Firm Clone() => new()
     {
@@ -50,6 +56,7 @@ public sealed class Firm
         CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
         CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth, InsuranceThisMonth = InsuranceThisMonth, FamilyThisMonth = FamilyThisMonth,
         LastMonth = LastMonth, Agencies = (bool[])Agencies.Clone(),
+        OnOffer = (long[])OnOffer.Clone(), OfferFloor = (long[])OfferFloor.Clone(), WarehouseTonnes = (long[])WarehouseTonnes.Clone(),
     };
 
     internal void CloseMonth()
@@ -164,11 +171,52 @@ public sealed class TradeRoute
     public bool Insured { get; internal set; }
     public long ShippedLastMonth { get; internal set; }
     public long ShippedThisMonth { get; internal set; }
+    /// <summary>ADR-027 Send order: −1 = ship QuantityPerMonth (fixed); ≥ 0 = ship the free surplus over this many units
+    /// (capped at QuantityPerMonth a month when that is positive).</summary>
+    public long Threshold { get; internal set; } = -1;
+    /// <summary>Floor (farthings a unit) for goods put on offer on arrival; 0 = any price.</summary>
+    public long OfferFloor { get; internal set; }
+    /// <summary>Most (farthings a unit) the route pays when buying at origin; 0 = no cap.</summary>
+    public long MaxBuyPrice { get; internal set; }
+    /// <summary>Place in the firm's order of evaluation (shared with warehouse orders); lower runs first.</summary>
+    public long Priority { get; internal set; }
+    public bool Enabled { get; internal set; } = true;
+    public long SentLastWeek { get; internal set; }
 
     internal TradeRoute Clone() => new()
     {
         Id = Id, Firm = Firm, From = From, To = To, Good = Good, QuantityPerMonth = QuantityPerMonth,
         BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, Insured = Insured, ShippedLastMonth = ShippedLastMonth, ShippedThisMonth = ShippedThisMonth,
+        Threshold = Threshold, OfferFloor = OfferFloor, MaxBuyPrice = MaxBuyPrice, Priority = Priority, Enabled = Enabled, SentLastWeek = SentLastWeek,
+    };
+}
+
+/// <summary>ADR-027 standing order kinds kept on a warehouse (Send orders are <see cref="TradeRoute"/>s).</summary>
+public enum OrderKind { Keep = 0, Offer = 1, BuyUpTo = 2 }
+
+/// <summary>
+/// A standing order on a firm's warehouse (ADR-027). Keep: hold Amount (or Weeks × the firm's local works' weekly use when Weeks &gt; 0).
+/// Offer: put the free surplus over Amount on offer here, floor PriceLimit. BuyUpTo: buy to Amount on hand, no dearer than PriceLimit.
+/// </summary>
+public sealed class WarehouseOrder
+{
+    public required long Id { get; init; }
+    public required int Firm { get; init; }
+    public required int City { get; init; }
+    public required int Good { get; init; }
+    public OrderKind Kind { get; internal set; }
+    public long Amount { get; internal set; }
+    public int Weeks { get; internal set; }
+    public long PriceLimit { get; internal set; }
+    public long Priority { get; internal set; }
+    public bool Enabled { get; internal set; } = true;
+    /// <summary>Units this order kept, offered or bought last week (for the warehouse screen).</summary>
+    public long LastWeek { get; internal set; }
+
+    internal WarehouseOrder Clone() => new()
+    {
+        Id = Id, Firm = Firm, City = City, Good = Good, Kind = Kind, Amount = Amount, Weeks = Weeks, PriceLimit = PriceLimit,
+        Priority = Priority, Enabled = Enabled, LastWeek = LastWeek,
     };
 }
 

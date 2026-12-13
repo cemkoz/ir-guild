@@ -304,6 +304,10 @@ public sealed class GameData
             FamilySpanOfControl = economy.FamilySpanOfControl,
             ManagerSalaryPerMonthFarthings = economy.ManagerSalaryPerMonthFarthings,
             AgencyFeeFarthings = economy.AgencyFeeFarthings, AgencyUpkeepPerMonthFarthings = economy.AgencyUpkeepPerMonthFarthings,
+            AbsorptionShare = Fixed.FromDecimal(economy.AbsorptionShare), OfferPriceWeight = Fixed.FromDecimal(economy.OfferPriceWeight),
+            DealerDiscount = Fixed.FromDecimal(economy.DealerDiscount), WarehouseBaseTonnes = economy.WarehouseBaseTonnes,
+            WarehouseUpkeepPerMonthFarthings = economy.WarehouseUpkeepPerMonthFarthings, StoragePerTonneMonthFarthings = economy.StoragePerTonneMonthFarthings,
+            WarehouseExpandTonnes = economy.WarehouseExpandTonnes, WarehouseExpandFarthings = economy.WarehouseExpandFarthings,
             AgencyLossPerSpan = Fixed.FromDecimal(economy.AgencyLossPerSpan),
             AgencyLossCap = Fixed.FromDecimal(economy.AgencyLossCap),
             AgencyLossExponent = economy.AgencyLossExponent,
@@ -581,6 +585,21 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     public long AgencyFeeFarthings { get; init; }
     /// <summary>An agency's standing cost per month (clerk, correspondence, retainer).</summary>
     public long AgencyUpkeepPerMonthFarthings { get; init; }
+    /// <summary>ADR-027 paced selling: share θ of a market's last-week offtake that goods on offer may fill each week.
+    /// 0 = goods on offer fill at once (instant selling, the pre-ADR-027 rule).</summary>
+    public Fixed AbsorptionShare { get; init; } = Fixed.Zero;
+    /// <summary>κ: weight of all firms' goods on offer in the stock the price reads (S + κ·OnOffer).</summary>
+    public Fixed OfferPriceWeight { get; init; } = Fixed.Zero;
+    /// <summary>Discount under the bid for an instant sale to the dealers (SellCommand, AI cash calls).</summary>
+    public Fixed DealerDiscount { get; init; } = Fixed.Zero;
+    /// <summary>Warehouse capacity every firm starts with in each town, tonnes (0 = unlimited).</summary>
+    public long WarehouseBaseTonnes { get; init; }
+    /// <summary>Monthly upkeep of a warehouse in a town where the firm holds goods.</summary>
+    public long WarehouseUpkeepPerMonthFarthings { get; init; }
+    /// <summary>Monthly charge per tonne held above capacity.</summary>
+    public long StoragePerTonneMonthFarthings { get; init; }
+    public long WarehouseExpandTonnes { get; init; }
+    public long WarehouseExpandFarthings { get; init; }
     /// <summary>Output lost at hired-managed establishments per span's worth of them (shirking, pilferage, slow decisions).</summary>
     public Fixed AgencyLossPerSpan { get; init; } = Fixed.Zero;
     public Fixed AgencyLossCap { get; init; } = Fixed.Zero;

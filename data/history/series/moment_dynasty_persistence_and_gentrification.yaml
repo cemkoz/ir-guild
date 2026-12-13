@@ -1,0 +1,196 @@
+id: moment_dynasty_persistence_and_gentrification
+title: 'Calibration moments: dynasty survival, gentrification, ennoblement lags, and generational wealth drag (1770-1914)'
+unit_source: share (years or percentage points where explicitly noted in breakdown name)
+unit_normalised: share (years or percentage points where noted)
+geography: United Kingdom (Great Britain and Ireland)
+breakdown:
+- founder_firm_survival_to_3rd_gen_general_share
+- founder_firm_survival_to_3rd_gen_top40_elite_share
+- heirs_exiting_business_for_land_or_politics_general_share
+- heirs_exiting_business_for_land_or_politics_top40_share
+- businessmen_owning_great_estate_2000_acres_dbb_share
+- top37_industrial_dynasties_buying_estate_2000_acres_share
+- years_founding_to_baronetcy_mean
+- years_founding_to_baronetcy_median
+- years_founding_to_peerage_mean
+- years_founding_to_peerage_median
+- inheritor_vs_founder_annual_wealth_growth_gap_pct_pts
+- top40_dynasties_with_mp_in_family_share
+observations:
+- year: 1850
+  breakdown: founder_firm_survival_to_3rd_gen_general_share
+  value: 0.3
+  value_normalised: 0.3
+  type: estimate
+  confidence: low
+  source: F. Crouzet, The First Industrialists (1985), ch. 3-4; P. L. Payne, British Entrepreneurship in the Nineteenth
+    Century (1974), pp. 24-35; M. B. Rose, 'The Family Firm in British Business, 1780-1914', in Kirby & Rose (eds.),
+    Business Enterprise in Modern Britain (1994), pp. 61-87.
+  low: 0.2
+  high: 0.4
+  band_basis: range_of_estimates
+  notes: Share of general Industrial Revolution / 19th-century founder firms surviving in founding-family control
+    into the 3rd generation (~25-35% across Lancashire cotton and Midlands metal cohorts; high attrition from partnership
+    dissolution, bankruptcy, lack of male heirs, or voluntary exit).
+- year: 1914
+  breakdown: founder_firm_survival_to_3rd_gen_top40_elite_share
+  value: 0.725
+  value_normalised: 0.725
+  type: observed
+  confidence: medium
+  source: Derived directly from data/history/dynasties.yaml (40 benchmark British dynasties, 1770-1914; compiled
+    from ODNB, Rubinstein 1981, and company histories).
+  low: 0.65
+  high: 0.8
+  band_basis: author_range
+  notes: '29 of 40 top benchmark dynasties (72.5%: 15 expanded + 12 transformed_plc + 2 philanthropic_trust) remained
+    active in business/PLC board control without failing (5/40 = 12.5%) or gentrifying out (6/40 = 15.0%) by 1914.
+    Reflects survivorship/elite selection relative to general firms (0.30).'
+- year: 1880
+  breakdown: heirs_exiting_business_for_land_or_politics_general_share
+  value: 0.25
+  value_normalised: 0.25
+  type: estimate
+  confidence: low
+  source: W. D. Rubinstein, Men of Property (1981), ch. 6-7; F. Crouzet, The First Industrialists (1985), ch. 4;
+    T. Nicholas, 'Businessmen and Land Ownership in the Late Nineteenth Century', Economic History Review 52(1)
+    (1999), pp. 27-48.
+  low: 0.15
+  high: 0.35
+  band_basis: range_of_estimates
+  notes: Estimated share of 2nd- and 3rd-generation heirs of wealthy British business founders (£100k+ estates)
+    who exited active business for landed gentility, Parliament, or rentier professions. Higher among early cotton/iron
+    titans (Arkwright, Peel, Crawshay) and lower among late-Victorian corporate/financial dynasties than Wiener
+    (1981) claimed.
+- year: 1914
+  breakdown: heirs_exiting_business_for_land_or_politics_top40_share
+  value: 0.15
+  value_normalised: 0.15
+  type: observed
+  confidence: medium
+  source: Derived directly from data/history/dynasties.yaml (40 benchmark British dynasties, 1770-1914; ODNB and
+    Rubinstein 1981).
+  low: 0.12
+  high: 0.2
+  band_basis: author_range
+  notes: '6 of 40 benchmark dynasties (15.0%: Arkwright, Peel, Horrocks, Crawshay, Boulton, Lambton) fully exited
+    their industrial core into landed estates/politics (5 of 37 = 13.5% excluding aristocratic-origin coal families).
+    Note many more bought country estates while retaining firm control.'
+- year: 1883
+  breakdown: businessmen_owning_great_estate_2000_acres_dbb_share
+  value: 0.15
+  value_normalised: 0.15
+  type: estimate
+  confidence: low
+  source: T. Nicholas, 'Businessmen and Land Ownership in the Late Nineteenth Century', Economic History Review
+    52(1) (1999), pp. 27-48 (n = 295 Dictionary of Business Biography businessmen matched against J. Bateman, The
+    Great Landowners of Great Britain and Ireland, 1883).
+  low: 0.1
+  high: 0.22
+  band_basis: judgement
+  notes: Small minority of late-19th-century DBB businessmen owned great landed estates (>=2,000 acres) and landed
+    assets formed a minor share of total wealth even among buyers — rebutting the strong Wiener / gentlemanly-capitalism
+    thesis of wholesale industrial gentrification.
+- year: 1914
+  breakdown: top37_industrial_dynasties_buying_estate_2000_acres_share
+  value: 0.676
+  value_normalised: 0.676
+  type: observed
+  confidence: medium
+  source: Derived directly from data/history/dynasties.yaml (37 non-landed-coal dynasties; ODNB, Bateman 1883, Rubinstein
+    1981).
+  low: 0.6
+  high: 0.75
+  band_basis: author_range
+  notes: 25 of 37 non-landed super-elite dynasties (67.6%; 17/37 = 45.9% bought >=10,000 acres, including Scottish
+    sporting estates such as Lever's 420k acres & Matheson's 406k acres) acquired >=2,000-acre estates — yet 20
+    of those 25 did NOT abandon their firms, buying land for status/diversification.
+- year: 1914
+  breakdown: years_founding_to_baronetcy_mean
+  value: 57.1
+  value_normalised: 57.1
+  type: observed
+  confidence: medium
+  source: Derived directly from data/history/dynasties.yaml (n = 16 post-founding baronetcies verified from Complete
+    Baronetage, History of Parliament, and ODNB).
+  low: 45.0
+  high: 70.0
+  band_basis: author_range
+  notes: 'Mean years from firm founding to first hereditary baronetcy across 16 elevated dynasties (range 19-108
+    years: fastest Matheson 19, Peel 22, Brunner 22, Lever 26, Baring 31; slowest Tennant 86, Bass 105, Wills 107,
+    Guinness 108). Unit is years, not share.'
+- year: 1914
+  breakdown: years_founding_to_baronetcy_median
+  value: 51.0
+  value_normalised: 51.0
+  type: observed
+  confidence: medium
+  source: Derived directly from data/history/dynasties.yaml (n = 16 post-founding baronetcies verified from Complete
+    Baronetage, History of Parliament, and ODNB).
+  low: 35.0
+  high: 72.0
+  band_basis: author_range
+  notes: 'Median years from firm founding to first baronetcy (midpoint of 8th and 9th values: Rothschild 49 and
+    Jardine 53; IQR ~30-76 years). Unit is years, not share.'
+- year: 1914
+  breakdown: years_founding_to_peerage_mean
+  value: 93.6
+  value_normalised: 93.6
+  type: observed
+  confidence: medium
+  source: Derived directly from data/history/dynasties.yaml (n = 17 post-founding peerages verified from Complete
+    Peerage and ODNB; n = 16 excluding Lambton coal gives mean 91.5 years).
+  low: 75.0
+  high: 112.0
+  band_basis: author_range
+  notes: 'Mean years from firm founding to first hereditary peerage across 17 elevated dynasties (range 32-183 years:
+    fastest Lever 32, Armstrong 40, Lister/Masham 53, Mond 55; slowest Wills 120, Guinness 121, Lambton 128, Wedgwood
+    183). Excluding already-landed Lambton coal gives mean 91.5 years. Note peerage awards accelerated sharply after
+    1880 (Beerage & industrial peers). Unit is years, not share.'
+- year: 1914
+  breakdown: years_founding_to_peerage_median
+  value: 90.0
+  value_normalised: 90.0
+  type: observed
+  confidence: medium
+  source: Derived directly from data/history/dynasties.yaml (n = 17 post-founding peerages verified from Complete
+    Peerage and ODNB; n = 16 excluding Lambton coal gives median 88.5 years).
+  low: 73.0
+  high: 115.0
+  band_basis: author_range
+  notes: 'Median years from firm founding to first peerage (9th of 17: Coats 90 years; excluding Lambton coal, median
+    is 88.5 years between Rothschild 87 and Coats 90). Roughly 3 generations from founding. Unit is years, not share.'
+- year: 1885
+  breakdown: inheritor_vs_founder_annual_wealth_growth_gap_pct_pts
+  value: -2.5
+  value_normalised: -2.5
+  type: estimate
+  confidence: low
+  source: T. Nicholas, 'Clogs to Clogs in Three Generations? Explaining Entrepreneurial Performance in Britain Since
+    1850', Journal of Economic History 59(3) (1999), pp. 688-713 (DBB lifetime wealth-accumulation regressions).
+  low: -4.5
+  high: -1.0
+  band_basis: judgement
+  notes: 'Directional calibration moment (percentage points per year, not share): Nicholas (1999) shows statistically
+    significant lower annualised lifetime wealth-accumulation rates (r) for 2nd/3rd-gen firm inheritors vs founders,
+    monotonically worsening with dynasty age and compounded by elite public-school/Oxbridge education. Exact point
+    value varies by regression specification and cohort.'
+- year: 1914
+  breakdown: top40_dynasties_with_mp_in_family_share
+  value: 0.75
+  value_normalised: 0.75
+  type: observed
+  confidence: medium
+  source: Derived directly from data/history/dynasties.yaml (30 of 40 benchmark dynasties had >=1 family member
+    sit as an MP in the House of Commons; History of Parliament & ODNB).
+  low: 0.7
+  high: 0.8
+  band_basis: author_range
+  notes: 75.0% (30/40) of top industrial, commercial, and banking dynasties placed at least one family member in
+    the House of Commons during 1770-1914, demonstrating that political influence usually preceded peerages by 1-2
+    generations and frequently ran alongside active business leadership.
+notes: Dynasty-layer calibration moments for T17 Deliverable 3. Combines literature-wide population moments (Crouzet
+  1985, Payne 1974, Rose 1994, Rubinstein 1981, Nicholas 1999 JEH & EcHR) with exact empirical moments computed
+  directly from the 40-dynasty benchmark register in data/history/dynasties.yaml. Separating general-firm vs top-40-elite
+  moments is essential so the game simulation distinguishes baseline family-firm attrition (~30% 3rd-gen survival)
+  from top-tier dynastic persistence (~72.5%).

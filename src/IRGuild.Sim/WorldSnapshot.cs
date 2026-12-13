@@ -34,7 +34,8 @@ public sealed record WorldSnapshot(
         {
             var markets = new List<MarketSnapshot>(s.GoodCount);
             for (int g = 0; g < s.GoodCount; g++)
-                markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g], s.Produced[s.Ix(c, g)]));
+                markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g], s.Produced[s.Ix(c, g)],
+                    s.OnOfferTotal(s.Ix(c, g)), data.Economy.AbsorptionShare.MulRound(s.Offtake[s.Ix(c, g)])));
             var cd = data.Cities[c];
             int nPlots = FirmActions.PlotCount(data, s, c);
             var plots = new List<PlotSnapshot>(nPlots);
@@ -64,6 +65,25 @@ public sealed record WorldSnapshot(
                     // reference price where there is no market), so cornering a market can't inflate it.
                     stockValue += data.Cities[c].HasMarket[g] ? Markets.SaleRevenue(data, s, c, g, q) : q * data.Goods[g].BasePriceFarthings / 2;
                 }
+            // ADR-027: goods on offer, valued at today's bid (the price already reads them).
+            var offers = new List<OfferSnapshot>();
+            for (int ix = 0; ix < f.OnOffer.Length; ix++)
+            {
+                if (f.OnOffer[ix] <= 0) continue;
+                int oc = ix / s.GoodCount, og = ix % s.GoodCount;
+                offers.Add(new OfferSnapshot(data.Cities[oc].Id, data.Goods[og].Id, f.OnOffer[ix], f.OfferFloor[ix]));
+                stockValue += f.OnOffer[ix] * Markets.UnitBid(data, s, oc, og);
+            }
+            var warehouses = new List<WarehouseSnapshot>();
+            for (int c = 0; c < s.CityCount; c++)
+            {
+                long held = Trade.Logistics.TonnesHeld(data, s, f, c);
+                if (held > 0 || (f.Agencies.Length > c && f.Agencies[c]) || s.Buildings.Any(b => b.Firm == f.Index && b.City == c))
+                    warehouses.Add(new WarehouseSnapshot(data.Cities[c].Id, f.WarehouseTonnes.Length > c ? f.WarehouseTonnes[c] : 0, held));
+            }
+            var orders = s.Orders.Where(o => o.Firm == f.Index).Select(o => new OrderSnapshot(o.Id, data.Cities[o.City].Id, data.Goods[o.Good].Id,
+                o.Kind switch { OrderKind.Keep => "keep", OrderKind.Offer => "offer", _ => "buy" }, o.Amount, o.Weeks, o.PriceLimit, o.Priority,
+                o.Enabled, o.LastWeek, o.Kind == OrderKind.Keep ? Trade.Logistics.KeepAmount(data, s, o) : o.Amount)).ToList();
             long plant = 0;
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index))
                 for (int l = 1; l <= b.Level; l++) plant += Tech.Technology.Of(data, b).BuildCostPerLevel * l / 2;
@@ -72,7 +92,8 @@ public sealed record WorldSnapshot(
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
                 (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family,
-                Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList());
+                Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList(),
+                offers, warehouses, orders);
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -93,7 +114,8 @@ public sealed record WorldSnapshot(
             return new RouteSnapshot(r.Id, FirmId(r.Firm), data.Cities[r.From].Id, data.Cities[r.To].Id, data.Goods[r.Good].Id,
                 r.QuantityPerMonth, r.BuyAtOrigin, r.SellAtDestination, r.ShippedLastMonth, carriagePerUnit, p.LagDays,
                 p.Cities.Select(c => data.Cities[c].Id).ToArray(), Management.IsManaged(data, s, r), r.Insured,
-                Transport.PathLossRate(data, s, p).MulRound(1000), Transport.ClosedLink(data, s, p) is int cl && cl >= 0 ? Transport.Era(data, s, cl).Notes ?? "closed to private trade" : null);
+                Transport.PathLossRate(data, s, p).MulRound(1000), Transport.ClosedLink(data, s, p) is int cl && cl >= 0 ? Transport.Era(data, s, cl).Notes ?? "closed to private trade" : null,
+                r.Threshold, r.OfferFloor, r.MaxBuyPrice, r.Priority, r.Enabled, r.SentLastWeek);
         }).ToList();
 
         var shipments = s.InTransit.Select(sh => new ShipmentSnapshot(data.Cities[sh.FromCity].Id, data.Cities[sh.ToCity].Id,
@@ -183,12 +205,26 @@ public sealed record TownGiftSnapshot(string Firm, long Farthings);
 /// <param name="ReservedFor">Firm id a private-Act plot is reserved for (ADR-011); null for open plots.</param>
 public sealed record PlotSnapshot(string Id, string Kind, long? Building, string? ReservedFor = null);
 /// <param name="Produced">Cumulative units made in this town since 1770, by background producers and works (ADR-018).</param>
-public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true, long Produced = 0);
+/// <param name="OnOfferTotal">Units all firms have on offer here (ADR-027); the price reads Stock + κ × this.</param>
+/// <param name="AbsorptionPerWeek">Units of goods on offer the market takes at the next weekly fill: θ × this week's offtake so far (every background draw happens at the week start, so this is the whole week but for later purchases).</param>
+public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true, long Produced = 0,
+    long OnOfferTotal = 0, long AbsorptionPerWeek = 0);
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
     IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0, int Establishments = 0, int SpanOfControl = 0, int AgencyLossPermille = 0,
-    long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0, IReadOnlyList<string>? Agencies = null);
+    long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0, IReadOnlyList<string>? Agencies = null,
+    IReadOnlyList<OfferSnapshot>? OnOffer = null, IReadOnlyList<WarehouseSnapshot>? Warehouses = null, IReadOnlyList<OrderSnapshot>? Orders = null);
+/// <summary>Goods a firm has on offer at a town's market (ADR-027), and the lowest price a unit it takes (0 = any).</summary>
+public sealed record OfferSnapshot(string City, string Good, long Quantity, long FloorFarthings);
+/// <summary>A firm's warehouse in a town (ADR-027): capacity and tonnes held (free stock + goods on offer). Over capacity pays storage.</summary>
+public sealed record WarehouseSnapshot(string City, long CapacityTonnes, long TonnesHeld);
+/// <summary>
+/// A standing order (ADR-027). Kind: keep / offer / buy. Amount: units (keep: fixed amount; offer: keep back this many; buy: top up
+/// to). Weeks &gt; 0 on keep = weeks of the local works' use. Holding = what a keep order holds back now. Priority is shared with routes.
+/// </summary>
+public sealed record OrderSnapshot(long Id, string City, string Good, string Kind, long Amount, int Weeks, long PriceLimit, long Priority,
+    bool Enabled, long LastWeek, long Holding);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
     string Plot, bool Managed = false, string Method = "", long ProfitToDate = 0, IReadOnlyList<long>? RecentProfits = null,
@@ -230,7 +266,8 @@ public sealed record TechnologySnapshot(string Id, string Name, string BuildingT
 }
 public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
     bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagDays, string[] Path, bool Managed = false, bool Insured = false,
-    long LossPermille = 0, string? ClosedBecause = null);
+    long LossPermille = 0, string? ClosedBecause = null, long Threshold = -1, long OfferFloor = 0, long MaxBuyPrice = 0, long Priority = 0,
+    bool Enabled = true, long SentLastWeek = 0);
 public sealed record ShipmentSnapshot(string From, string To, string Good, long Quantity, string? Firm, long DepartTick, long ArrivalTick);
 public sealed record EventSnapshot(long Tick, string? Firm, string Message);
 

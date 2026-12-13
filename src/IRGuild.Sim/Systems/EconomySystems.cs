@@ -115,7 +115,12 @@ internal static class EconomySystems
             if (sh.Firm < 0) { s.Stock[ix] = Math2.SatAdd(s.Stock[ix], sh.Quantity); continue; }
             var firm = s.Firms[sh.Firm];
             firm.Inventory[ix] += sh.Quantity;
-            if (sh.SellOnArrival && !firm.Bankrupt) Markets.Sell(data, s, firm, sh.ToCity, sh.Good, sh.Quantity);
+            if (sh.SellOnArrival && !firm.Bankrupt)
+            {
+                // ADR-027: with paced selling the cargo goes on offer there (sold weekly at the market's pace); else it sells at once.
+                if (IRGuild.Sim.Trade.Logistics.Paced(data)) IRGuild.Sim.Trade.Logistics.PutOnOffer(data, s, firm, sh.ToCity, sh.Good, sh.Quantity, sh.OfferFloor);
+                else Markets.Sell(data, s, firm, sh.ToCity, sh.Good, sh.Quantity);
+            }
         }
     }
 
@@ -204,7 +209,12 @@ internal static class EconomySystems
             if (perBatch[k] > Fixed.Zero)
                 batches = Math2.MinLong(batches, (long)(((Int128)s.Stock[s.Ix(c, inGoods[k])] << 32) / perBatch[k].Raw));
         if (batches <= 0) return;
-        for (int k = 0; k < inGoods.Length; k++) s.Stock[s.Ix(c, inGoods[k])] -= perBatch[k].MulRound(batches);
+        for (int k = 0; k < inGoods.Length; k++)
+        {
+            long used = perBatch[k].MulRound(batches);
+            s.Stock[s.Ix(c, inGoods[k])] -= used;
+            s.Offtake[s.Ix(c, inGoods[k])] = Math2.SatAdd(s.Offtake[s.Ix(c, inGoods[k])], used);
+        }
         foreach (var o in r.Outputs)
         {
             s.Stock[s.Ix(c, o.Good)] = Math2.SatAdd(s.Stock[s.Ix(c, o.Good)], batches * o.Quantity);
@@ -227,6 +237,7 @@ internal static class EconomySystems
                 long demand = GameClock.Slice((response * s.DemandTrend[ix]).MulRound(good.HouseholdDemandPer1000PerMonth.MulRound(s.Population[c]) / 1000), week, GameClock.WeeksPerMonth);
                 long consumed = Math2.MinLong(demand, s.Stock[ix]);
                 s.Stock[ix] -= consumed;
+                s.Offtake[ix] = Math2.SatAdd(s.Offtake[ix], demand); // demand wanted, met or not: what paced selling can feed (ADR-027)
                 s.UnmetDemandUnits += demand - consumed;
             }
         }
@@ -300,6 +311,7 @@ internal static class EconomySystems
                     if (qty <= 0) continue;
                     incoming[ixTo] += qty;
                     s.Stock[ixFrom] -= qty;
+                    s.Offtake[ixFrom] = Math2.SatAdd(s.Offtake[ixFrom], qty);
                     s.LinkTonnesThisWeek[link.Index] += (weight * qty).Ceiling();
                     long lag = Transport.Era(data, s, link.Index).LagDays;
                     bool lost = Transport.DrawLoss(s, Transport.Era(data, s, link.Index).LossRate, -1, from, to, g);
@@ -335,7 +347,7 @@ internal static class EconomySystems
             {
                 if (!data.Cities[c].HasMarket[g] || !s.Introduced(data, g)) continue; // no market (yet): price stays at reference
                 int ix = s.Ix(c, g);
-                long target = Markets.PriceAt(data, s, c, g, s.Stock[ix], out bool clamped);
+                long target = Markets.PriceAt(data, s, c, g, Markets.Seen(data, s, ix), out bool clamped);
                 if (clamped) s.PriceClampHits++;
                 // Posted prices close only part of the gap each month: merchants revise slowly (ADR-004).
                 long old = s.PriceFarthings[ix];
