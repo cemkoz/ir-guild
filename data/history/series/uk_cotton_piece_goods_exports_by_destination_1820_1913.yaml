@@ -517,7 +517,7 @@ observations:
   value: 5125.0
   value_normalised: 5125000000.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: B.R. Mitchell, British Historical Statistics (CUP, 1988); D.A. Farnie (1979); UK Board of Trade Annual
     Statements of Trade
   notes: Total UK cotton piece-goods exports ~5,125m yards (India ~43% share; Europe ~7-8%)
@@ -526,7 +526,7 @@ observations:
   value: 5032.0
   value_normalised: 5032000000.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: B.R. Mitchell, British Historical Statistics (CUP, 1988); D.A. Farnie (1979); UK Board of Trade Annual
     Statements of Trade
   notes: Total UK cotton piece-goods exports ~5,032m yards (Board of Trade Trade & Navigation Returns)
@@ -535,7 +535,7 @@ observations:
   value: 7075.0
   value_normalised: 7075000000.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: B.R. Mitchell, British Historical Statistics (CUP, 1988); D.A. Farnie (1979); UK Board of Trade Annual
     Statements of Trade
   notes: All-time historical peak of British cotton piece-goods exports (~7,075m yards; India ~3,057m yds = 43.2%,

@@ -54,7 +54,7 @@ public static class Folio
     /// <summary>Adds one row (and its folio, built lazily, if open) to <paramref name="parent"/>.</summary>
     public static void AddRow(Container parent, string list, string id, Texture2D? icon, string name, string descriptor,
         IReadOnlyList<Figure> figures, Verdict verdict, string? verdictText, Func<Control> folio, Action? onChanged, Control? actions = null,
-        Control? lead = null)
+        Control? lead = null, string? link = null)
     {
         bool open = OpenRow.TryGetValue(list, out var o) && o == id;
         var card = new PanelContainer();
@@ -67,11 +67,15 @@ public static class Folio
         // `lead` (e.g. a portrait) takes the icon's place and is the same width as its indent below.
         if (lead != null) { lead.SizeFlagsVertical = Control.SizeFlags.ShrinkBegin; head.AddChild(lead); }
         else if (icon != null)
-            head.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(44, 38), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+            head.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(44, 38), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                TooltipText = link != null ? "~" + link : "", MouseFilter = link != null ? Control.MouseFilterEnum.Pass : Control.MouseFilterEnum.Ignore });
         var titles = Ui.Column(0);
         titles.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-        titles.AddChild(Ui.Label(name, 17, verdict == Verdict.Locked ? UiTheme.InkSoft : UiTheme.Ink, true));
-        if (descriptor != "") titles.AddChild(Ui.Label(descriptor, 13, UiTheme.InkSoft, true));
+        var nameL = Ui.Label(name, 17, verdict == Verdict.Locked ? UiTheme.InkSoft : link != null ? Rich.Ink(Rich.KindOf(link)) : UiTheme.Ink, true);
+        // A linked row name shows its card on hover (goods: price, supply, demand); clicking still opens the folio.
+        if (link != null) { nameL.TooltipText = "~" + link; nameL.MouseFilter = Control.MouseFilterEnum.Pass; }
+        titles.AddChild(nameL);
+        if (descriptor != "") titles.AddChild(Rich.Label(Rich.Auto(descriptor), 14, UiTheme.InkSoft));
         head.AddChild(titles);
         head.AddChild(Chip(verdict, verdictText));
         head.AddChild(Ui.Label(open ? "▾" : "▸", 18, UiTheme.InkSoft));

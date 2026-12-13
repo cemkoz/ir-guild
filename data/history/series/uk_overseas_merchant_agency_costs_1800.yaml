@@ -1,0 +1,154 @@
+id: uk_overseas_merchant_agency_costs_1800
+title: 'Overseas merchant correspondent and resident agency costs c.1800: commission rates (%), set-up capital (GBP),
+  and annual upkeep (GBP/yr)'
+unit_source: mixed (percent, GBP, GBP/year; see breakdown)
+unit_normalised: mixed (percent, GBP, GBP/year; see breakdown)
+geography: Atlantic, Europe, India, China, Brazil (New York, Hamburg, Bombay, Canton, Pará)
+breakdown:
+- branch_setup_capital_gbp__bombay_or_canton
+- branch_setup_capital_gbp__hamburg_or_new_york
+- commission_rate_pct__bombay_agency_house
+- commission_rate_pct__canton_agency_house
+- commission_rate_pct__hamburg_correspondent
+- commission_rate_pct__new_york_correspondent
+- commission_rate_pct__para_brazil_correspondent
+- correspondent_setup_cost_gbp__all_ports
+- resident_agent_annual_cost_gbp__bombay_canton_para
+- resident_agent_annual_cost_gbp__hamburg_or_new_york
+observations:
+- year: 1800
+  breakdown: commission_rate_pct__hamburg_correspondent
+  value: 2.5
+  value_normalised: 2.5
+  type: estimate
+  confidence: medium
+  source: Chapman, Merchant Enterprise in Britain (1992), ch. 2-3; Buck, Development of the Organisation of Anglo-American
+    Trade 1800-1850 (1925), ch. 1
+  low: 2.0
+  high: 3.5
+  band_basis: range_of_estimates
+  notes: Standard European commission house rate ~2.0-2.5% on sales/purchases (+1.5-2.5% del credere if guaranteeing
+    buyer credit; 0.5-1.0% on bill acceptances).
+- year: 1800
+  breakdown: commission_rate_pct__new_york_correspondent
+  value: 2.5
+  value_normalised: 2.5
+  type: estimate
+  confidence: medium
+  source: Buck, Development of the Organisation of Anglo-American Trade 1800-1850 (1925), pp. 12-28; Chapman (1992),
+    ch. 3
+  low: 2.5
+  high: 5.0
+  band_basis: range_of_estimates
+  notes: Standard US port factor commission 2.5% on cotton/dry-goods sales + 2.5% del credere guarantee (5.0% total for
+    guaranteed consignment sales).
+- year: 1800
+  breakdown: commission_rate_pct__bombay_agency_house
+  value: 5.0
+  value_normalised: 5.0
+  type: estimate
+  confidence: medium
+  source: Chapman, Merchant Enterprise in Britain (1992), ch. 4 (East India agency houses); Webster, The Twilight of
+    the East India Company (2009)
+  low: 4.0
+  high: 5.0
+  band_basis: range_of_estimates
+  notes: Calcutta/Bombay agency houses (Forbes & Co., Bruce Fawcett) charged standard 5% commission on merchandise sales
+    & purchases + 2.5% on remittances.
+- year: 1800
+  breakdown: commission_rate_pct__canton_agency_house
+  value: 5.0
+  value_normalised: 5.0
+  type: estimate
+  confidence: medium
+  source: Greenberg, British Trade and the Opening of China 1800-42 (1951), ch. 6 (Jardine Matheson, Dent & Co. commission
+    scales); Chapman (1992)
+  low: 3.0
+  high: 5.0
+  band_basis: range_of_estimates
+  notes: Canton private agency houses charged 5% on sales/purchases of tea, opium, and cotton goods (3% on bullion/specie)
+    plus hong warehouse charges.
+- year: 1800
+  breakdown: commission_rate_pct__para_brazil_correspondent
+  value: 5.0
+  value_normalised: 5.0
+  type: estimate
+  confidence: low
+  source: Chapman (1992), ch. 4 (British merchant houses in South America post-1808); Platt, Latin America and British
+    Trade 1806-1914 (1972)
+  low: 4.0
+  high: 6.0
+  band_basis: range_of_estimates
+  notes: 'South American ports (Rio, Bahia, Pernambuco, Pará) carried higher credit & exchange risk: 5% sales commission
+    + 2.5% del credere standard.'
+- year: 1800
+  breakdown: branch_setup_capital_gbp__hamburg_or_new_york
+  value: 1500
+  value_normalised: 1500
+  type: estimate
+  confidence: medium
+  source: Buck (1925), ch. 2; Chapman (1992), ch. 3 (junior resident partner / salaried agent counting-house setup vs
+    pure correspondent)
+  low: 500
+  high: 5000
+  band_basis: range_of_estimates
+  notes: Opening a dedicated resident branch/counting-house (office lease, sample room, working credit float) cost £500-£5,000
+    (whereas appointing an existing local commission house required £0-£300 in legal/credit introduction fees).
+- year: 1800
+  breakdown: branch_setup_capital_gbp__bombay_or_canton
+  value: 3000
+  value_normalised: 3000
+  type: estimate
+  confidence: low
+  source: Greenberg (1951), ch. 6; Chapman (1992), ch. 4 (long-distance Eastern factory/agency house startup)
+  low: 1000
+  high: 10000
+  band_basis: range_of_estimates
+  notes: Establishing an independent resident agency in India/China required £1,000-£10,000+ (passage, godown/factory
+    lease, long 12-month credit float); most British houses started via existing commission houses instead.
+- year: 1800
+  breakdown: correspondent_setup_cost_gbp__all_ports
+  value: 100
+  value_normalised: 100
+  type: estimate
+  confidence: medium
+  source: Buck (1925), ch. 1; Chapman (1992), ch. 2-3 (appointing an independent foreign commission merchant via letter
+    of credit)
+  low: 0
+  high: 300
+  band_basis: range_of_estimates
+  notes: 'Direct check on game''s £300 setup: appointing a correspondent commission house had minimal cash setup (£0-£300
+    for travel/legal/banker references), paid mainly via 2.5-5% trade commissions rather than fixed fees.'
+- year: 1800
+  breakdown: resident_agent_annual_cost_gbp__hamburg_or_new_york
+  value: 300
+  value_normalised: 300
+  type: estimate
+  confidence: medium
+  source: Buck (1925), ch. 2; Checkland (1958); Chapman (1992) (salaried resident commercial agent / junior partner £150-£400
+    salary + £100-£200 counting-house rent & clerks)
+  low: 150
+  high: 600
+  band_basis: range_of_estimates
+  notes: 'Direct check on game''s £5/month (£60/yr): a dedicated resident agent + counting-house cost ~£250-£500/yr (£20-£40/month);
+    £60/yr (£5/month) matches only postage, price-currents, and retainer for an independent correspondent earning 2.5-5%
+    commission.'
+- year: 1800
+  breakdown: resident_agent_annual_cost_gbp__bombay_canton_para
+  value: 500
+  value_normalised: 500
+  type: estimate
+  confidence: low
+  source: Greenberg (1951), ch. 6; Chapman (1992), ch. 4 (tropical/East India hazard premium, European staff housing
+    & comprador/dubash fees)
+  low: 300
+  high: 1000
+  band_basis: range_of_estimates
+  notes: Tropical/Far East resident agencies carried heavy mortality/expatriate premiums, factory rent, and local comprador/dubash
+    costs (~£300-£1,000/yr = £25-£85/month).
+notes: 'T12c item 3 (checks game''s £300 setup + £5/month = £60/yr agency cost). Historically, British merchants chose
+  between: (A) an independent local correspondent/commission house (£0-£300 setup, ~£30-£80/yr postage/price-current
+  retainer, plus 2.5% commission in Hamburg/NY or 5% in Bombay/Canton/Pará [incl. del credere]), OR (B) a dedicated resident
+  branch/partner abroad (£500-£5,000 setup + £250-£600/yr in Atlantic/Europe, £300-£1,000/yr in Bombay/Canton/Pará).
+  Thus the game''s £300 + £5/mo accurately fits a correspondent retainer if paired with a 2.5-5% trade commission, but
+  is ~5x too low for a dedicated resident branch.'

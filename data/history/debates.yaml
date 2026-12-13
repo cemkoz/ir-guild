@@ -639,3 +639,84 @@
     - Davis & Huttenback (1986) on empire returns
     sources:
     - Edelstein (1982)
+- id: bagehot_lender_of_last_resort_vs_moral_hazard
+  question: During a financial panic, should the Bank of England act as an explicit Lender of Last Resort lending
+    freely at a penalty rate (Bagehot's rule), or does guaranteeing emergency liquidity create dangerous moral hazard?
+  positions:
+  - view: 'Bagehot''s Lender of Last Resort doctrine: Because the Bank of England holds Britain''s single central
+      gold reserve, hesitation during a panic turns liquidity shortages into systemic collapse (as in 1825). The
+      Bank must pre-commit to lend freely and aggressively to all solvent firms presenting good banking collateral,
+      at a high penalty rate (8-10%) to deter non-emergency borrowing and attract foreign gold—while allowing genuinely
+      insolvent institutions (such as Overend, Gurney in 1866) to fail.'
+    proponents:
+    - Walter Bagehot (1873)
+    - Henry Thornton (1802) [intellectual precursor]
+    - R.S. Sayers (1957)
+    - Michael Bordo (1990)
+    - Marc Flandreau & Stefano Ugolini (2013)
+    sources:
+    - 'Walter Bagehot, Lombard Street: A Description of the Money Market (London: Henry S. King, 1873), Ch. 2 &
+      Ch. 7'
+    - Henry Thornton, An Enquiry into the Nature and Effects of the Paper Credit of Great Britain (1802)
+    - 'Marc Flandreau and Stefano Ugolini, ''Where It All Began: Lending of Last Resort and Bank of England Monitoring
+      during the Overend-Gurney Panic of 1866'', in The Origins, History, and Future of the Federal Reserve (CUP,
+      2013)'
+  - view: 'Moral-hazard / anti-bailout critique: Former Bank of England Governor Thomson Hankey famously condemned
+      Bagehot''s doctrine as ''the most mischievous doctrine ever broached in the monetary or banking world'', arguing
+      that if commercial banks and discount houses expect automatic Bank of England liquidity during panics, they
+      will hold inadequate cash reserves, over-expand speculative bill portfolios, and privatise boom profits while
+      socialising crisis risk.'
+    proponents:
+    - Thomson Hankey (1867, 1873)
+    - George Warde Norman
+    - Charles Calomiris & Gary Gorton [modern moral-hazard literature]
+    sources:
+    - 'Thomson Hankey, The Principles of Banking: Its Utility and Economy (London: Effingham Wilson, 1867; 2nd ed.
+      1873), Preface & Ch. 1'
+    - 'John D. Turner, Banking in Crisis: The Rise and Fall of British Banking Stability, 1800 to the Present (CUP,
+      2014), Ch. 4'
+  - view: 'Institutional-evolution / Baring-rescue synthesis: In practice, the Bank of England never mechanically
+      applied a single formula; after 1866 it combined Bagehot-style collateral screening with private-sector loss-sharing
+      syndicates (exemplified by Governor Lidderdale''s 1890 Baring rescue guarantee fund), containing systemic
+      contagion while imposing losses on reckless partners and avoiding statutory suspension.'
+    proponents:
+    - Sir John Clapham (1944)
+    - Forrest Capie (2002)
+    - John D. Turner (2014)
+    sources:
+    - 'Sir John Clapham, The Bank of England: A History (CUP, 1944), Vol. II, Ch. 5-6'
+    - John D. Turner, Banking in Crisis (CUP, 2014), pp. 85-96
+- id: currency_school_vs_banking_school
+  question: Should banknotes be rigidly tied 1-for-1 to gold reserves to prevent credit bubbles (Currency School
+    / Bank Charter Act 1844), or do convertible notes and bills of exchange respond endogenously to real trade demand
+    (Banking School)?
+  positions:
+  - view: 'Currency School (Peel''s Bank Charter Act 1844): Over-issue of paper banknotes drives inflation, speculative
+      manias, and external gold drains (as in 1825 and 1836-39). Separating the Bank of England into an Issue Department
+      (capped fiduciary issue of £14m, 100% marginal gold backing) and Banking Department forces the paper circulation
+      to fluctuate exactly like a purely metallic currency, disciplining booms automatically.'
+    proponents:
+    - Samuel Jones Loyd (Lord Overstone)
+    - Robert Torrens
+    - George Warde Norman
+    - Sir Robert Peel
+    sources:
+    - Lord Overstone, Reflections Suggested by a Perusal of Mr. J. Horsley Palmer's Pamphlet (1837) & Tracts on
+      Metallic and Paper Currency (1857)
+    - Bank Charter Act 1844 (7 & 8 Vict. c. 32)
+    - Frank W. Fetter, Development of British Monetary Orthodoxy, 1797-1875 (Harvard UP, 1965), Ch. 6
+  - view: 'Banking School (real-bills & broader credit view): Banknotes are only one layer of the British credit
+      pyramid alongside bank deposits, cheques, and bills of exchange (which dwarfed notes in commercial trade).
+      Under convertibility, notes issued against genuine short-term trade bills cannot be persistently over-issued
+      (''Law of Reflux''). Rigidly capping Issue Department notes while ignoring deposits and bills actually worsens
+      panics by freezing the Banking Department''s reserve—proven by the forced suspensions of the 1844 Act in 1847,
+      1857, and 1866.'
+    proponents:
+    - Thomas Tooke
+    - John Fullarton
+    - James Wilson (The Economist)
+    - John Stuart Mill [sympathetic synthesizer]
+    sources:
+    - 'Thomas Tooke, An Inquiry into the Currency Principle (London: Longman, 1844)'
+    - 'John Fullarton, On the Regulation of Currencies (London: John Murray, 1844)'
+    - Frank W. Fetter, Development of British Monetary Orthodoxy, 1797-1875 (Harvard UP, 1965), Ch. 6-7

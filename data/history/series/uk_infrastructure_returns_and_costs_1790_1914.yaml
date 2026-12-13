@@ -1,0 +1,818 @@
+id: uk_infrastructure_returns_and_costs_1790_1914
+title: British Canal and Railway Investment Returns (Dividends & Net Receipts %) and Capital Cost per Open Mile (GBP/mile),
+  1780-1914
+unit_source: mixed (percent, GBP/mile; see breakdown)
+unit_normalised: mixed (percent, GBP/mile; see breakdown)
+geography: Great Britain / United Kingdom
+breakdown:
+- canal_construction_cost_per_mile_gbp
+- canal_top_trunk_dividend_pct
+- canal_weighted_avg_dividend_pct
+- railway_net_receipts_pct_paidup_capital
+- railway_ordinary_dividend_rate_pct
+- railway_paidup_capital_per_open_mile_gbp
+notes: T14 item 3. Pairs canal dividends & construction costs (Ward 1974; Arnold & McCartney 2011) with official Board
+  of Trade UK railway ordinary dividends & net returns for 1900-1914 (SA UK No. 62, Tables 75-76 — cleanly extending
+  T12c's 1840-1900 series to 1914) and UK railway paid-up capital per open mile 1830-1914.
+observations:
+- year: 1900
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.34
+  value_normalised: 3.34
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.29
+  high: 3.39
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1900 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1900
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.41
+  value_normalised: 3.41
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.36
+  high: 3.46
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£40,058,338) / paid-up capital (£1,176,002k) = 3.41% in 1900.
+- year: 1900
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 53809
+  value_normalised: 53809
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 52733
+  high: 54885
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1900: £1,176,002k / 21,855 miles = £53,809/mile (incl.
+    nominal additions & urban widening).'
+- year: 1901
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.05
+  value_normalised: 3.05
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.0
+  high: 3.1
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1901 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1901
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.27
+  value_normalised: 3.27
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.22
+  high: 3.32
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£39,069,076) / paid-up capital (£1,195,564k) = 3.27% in 1901.
+- year: 1901
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 54152
+  value_normalised: 54152
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 53069
+  high: 55235
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1901: £1,195,564k / 22,078 miles = £54,152/mile (incl.
+    nominal additions & urban widening).'
+- year: 1902
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.32
+  value_normalised: 3.32
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.27
+  high: 3.37
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1902 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1902
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.42
+  value_normalised: 3.42
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.37
+  high: 3.47
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£41,628,502) / paid-up capital (£1,216,861k) = 3.42% in 1902.
+- year: 1902
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 54932
+  value_normalised: 54932
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 53833
+  high: 56031
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1902: £1,216,861k / 22,152 miles = £54,932/mile (incl.
+    nominal additions & urban widening).'
+- year: 1903
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.3
+  value_normalised: 3.3
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.25
+  high: 3.35
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1903 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1903
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.43
+  value_normalised: 3.43
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.38
+  high: 3.48
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£42,326,859) / paid-up capital (£1,235,529k) = 3.43% in 1903.
+- year: 1903
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 55071
+  value_normalised: 55071
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 53970
+  high: 56172
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1903: £1,235,529k / 22,435 miles = £55,071/mile (incl.
+    nominal additions & urban widening).'
+- year: 1904
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.26
+  value_normalised: 3.26
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.21
+  high: 3.31
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1904 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1904
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.39
+  value_normalised: 3.39
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.34
+  high: 3.44
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£42,660,741) / paid-up capital (£1,258,295k) = 3.39% in 1904.
+- year: 1904
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 55593
+  value_normalised: 55593
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 54481
+  high: 56705
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1904: £1,258,295k / 22,634 miles = £55,593/mile (incl.
+    nominal additions & urban widening).'
+- year: 1905
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.29
+  value_normalised: 3.29
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.24
+  high: 3.34
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1905 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1905
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.42
+  value_normalised: 3.42
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.37
+  high: 3.47
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£43,466,356) / paid-up capital (£1,272,601k) = 3.42% in 1905.
+- year: 1905
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 55701
+  value_normalised: 55701
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 54587
+  high: 56815
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1905: £1,272,601k / 22,847 miles = £55,701/mile (incl.
+    nominal additions & urban widening).'
+- year: 1906
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.35
+  value_normalised: 3.35
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.3
+  high: 3.4
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1906 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1906
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.45
+  value_normalised: 3.45
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.4
+  high: 3.5
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£44,446,077) / paid-up capital (£1,286,883k) = 3.45% in 1906.
+- year: 1906
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 55799
+  value_normalised: 55799
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 54683
+  high: 56915
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1906: £1,286,883k / 23,063 miles = £55,799/mile (incl.
+    nominal additions & urban widening).'
+- year: 1907
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.31
+  value_normalised: 3.31
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.26
+  high: 3.36
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1907 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1907
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.47
+  value_normalised: 3.47
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.42
+  high: 3.52
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£44,939,729) / paid-up capital (£1,294,066k) = 3.47% in 1907.
+- year: 1907
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 56001
+  value_normalised: 56001
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 54881
+  high: 57121
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1907: £1,294,066k / 23,108 miles = £56,001/mile (incl.
+    nominal additions & urban widening).'
+- year: 1908
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 2.99
+  value_normalised: 2.99
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 2.94
+  high: 3.04
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1908 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1908
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.32
+  value_normalised: 3.32
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.27
+  high: 3.37
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£43,486,526) / paid-up capital (£1,310,533k) = 3.32% in 1908.
+- year: 1908
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 56476
+  value_normalised: 56476
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 55346
+  high: 57606
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1908: £1,310,533k / 23,205 miles = £56,476/mile (incl.
+    nominal additions & urban widening).'
+- year: 1909
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.15
+  value_normalised: 3.15
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.1
+  high: 3.2
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1909 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1909
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.43
+  value_normalised: 3.43
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.38
+  high: 3.48
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£45,136,464) / paid-up capital (£1,314,406k) = 3.43% in 1909.
+- year: 1909
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 56461
+  value_normalised: 56461
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 55332
+  high: 57590
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1909: £1,314,406k / 23,280 miles = £56,461/mile (incl.
+    nominal additions & urban widening).'
+- year: 1910
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.48
+  value_normalised: 3.48
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.43
+  high: 3.53
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1910 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1910
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.59
+  value_normalised: 3.59
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.54
+  high: 3.64
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£47,355,889) / paid-up capital (£1,318,515k) = 3.59% in 1910.
+- year: 1910
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 56378
+  value_normalised: 56378
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 55250
+  high: 57506
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1910: £1,318,515k / 23,387 miles = £56,378/mile (incl.
+    nominal additions & urban widening).'
+- year: 1911
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.63
+  value_normalised: 3.63
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.58
+  high: 3.68
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1911 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1911
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.67
+  value_normalised: 3.67
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.62
+  high: 3.72
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£48,581,746) / paid-up capital (£1,324,018k) = 3.67% in 1911.
+- year: 1911
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 56541
+  value_normalised: 56541
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 55410
+  high: 57672
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1911: £1,324,018k / 23,417 miles = £56,541/mile (incl.
+    nominal additions & urban widening).'
+- year: 1912
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.45
+  value_normalised: 3.45
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.4
+  high: 3.5
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1912 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1912
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.55
+  value_normalised: 3.55
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.5
+  high: 3.6
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£47,329,074) / paid-up capital (£1,334,964k) = 3.55% in 1912.
+- year: 1912
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 56950
+  value_normalised: 56950
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 55811
+  high: 58089
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1912: £1,334,964k / 23,441 miles = £56,950/mile (incl.
+    nominal additions & urban widening).'
+- year: 1913
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.74
+  value_normalised: 3.74
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.69
+  high: 3.79
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1913 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1913
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.91
+  value_normalised: 3.91
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.86
+  high: 3.96
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£52,130,879) / paid-up capital (£1,334,011k) = 3.91% in 1913.
+- year: 1913
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 56309
+  value_normalised: 56309
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 55183
+  high: 57435
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1913: £1,334,011k / 23,691 miles = £56,309/mile (incl.
+    nominal additions & urban widening).'
+- year: 1914
+  breakdown: railway_ordinary_dividend_rate_pct
+  value: 3.45
+  value_normalised: 3.45
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329
+  low: 3.4
+  high: 3.5
+  band_basis: author_range
+  notes: Official BoT average ordinary share dividend rate across UK railways in 1914 (incl. nominal capital additions
+    of ~£187m-£199m; extends T12c 1840-1900 series to 1914).
+- year: 1914
+  breakdown: railway_net_receipts_pct_paidup_capital
+  value: 3.8
+  value_normalised: 3.8
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 3.75
+  high: 3.85
+  band_basis: author_range
+  notes: Official BoT UK railway net receipts (£50,925,133) / paid-up capital (£1,341,222k) = 3.80% in 1914.
+- year: 1914
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 56589
+  value_normalised: 56589
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom No. 62 (1900-1914), Table 75 ('Paid-up Capital
+    of Railway Companies in the UK with Average Rates of Dividend or Interest'), pp. 328-329; Board of Trade, Statistical
+    Abstract for the United Kingdom No. 62 (1900-1914), Table 76 ('Length of Line, Traffic, Receipts, and Working
+    Expenses of Railways in the UK'), pp. 332-333
+  low: 55457
+  high: 57721
+  band_basis: author_range
+  notes: 'UK average railway capitalised cost per open mile in 1914: £1,341,222k / 23,701 miles = £56,589/mile (incl.
+    nominal additions & urban widening).'
+- year: 1830
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 26452
+  value_normalised: 26452
+  type: estimate
+  confidence: medium
+  source: H. Pollins, 'A Note on Railway Constructional Costs, 1825-1850', Economica 19 (1952), pp. 395-407
+  low: 22000
+  high: 32000
+  band_basis: range_of_estimates
+  notes: Liverpool & Manchester Railway pioneer trunk line (~£820k / 31 miles = £26,452/mile; rose to ~£38k/mi with
+    rolling stock & early extensions).
+- year: 1840
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 34000
+  value_normalised: 34000
+  type: estimate
+  confidence: medium
+  source: H. Pollins (1952), Economica 19:395-407; T.R. Gourvish (1980), Table 2
+  low: 28000
+  high: 42000
+  band_basis: range_of_estimates
+  notes: Early trunk lines completed by 1840 averaged ~£34,000/mile (Grand Junction £18k/mi vs London & Birmingham
+    £44k/mi).
+- year: 1848
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 40000
+  value_normalised: 40000
+  type: observed
+  confidence: high
+  source: D. Lardner, Railway Economy (1850), Ch. IV, p. 69 (£200.17m paid-up capital across 5,007 open miles to 1
+    Jan 1849)
+  low: 35000
+  high: 42000
+  band_basis: author_range
+  notes: Peak Railway Mania capitalised cost per open mile (~£40,000/mi incl. works in progress; £30,500/mi projected
+    once 9,500 mi finished).
+- year: 1854
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 35523
+  value_normalised: 35523
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 13 (1851-65), Table 50, p. 117 (£286,068,794 / 8,053 open miles = £35,523/mi)
+  low: 35000
+  high: 36000
+  band_basis: author_range
+  notes: Exact official BoT UK railway paid-up capital per open mile in 1854 (fell as cheaper provincial branches
+    opened).
+- year: 1860
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 33368
+  value_normalised: 33368
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (£348,130,127 / 10,433 open miles = £33,368/mi)
+  low: 33000
+  high: 33800
+  band_basis: author_range
+  notes: Exact official BoT UK railway paid-up capital per open mile in 1860 (secular trough of £/mile as rural/Scottish/Irish
+    lines diluted trunk average).
+- year: 1870
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 34106
+  value_normalised: 34106
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 22 (1860-74), Table 69, p. 127 (£529,908,673 / 15,537 open miles = £34,106/mi)
+  low: 33700
+  high: 34500
+  band_basis: author_range
+  notes: Exact official BoT UK railway paid-up capital per open mile in 1870.
+- year: 1880
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 40613
+  value_normalised: 40613
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 39 (1877-91), Table 70, pp. 184-185 (£728,316,848 / 17,933 open miles = £40,613/mi)
+  low: 40200
+  high: 41000
+  band_basis: author_range
+  notes: Exact official BoT UK railway paid-up capital per open mile in 1880 (rising with urban terminals, double-tracking,
+    and signalling).
+- year: 1890
+  breakdown: railway_paidup_capital_per_open_mile_gbp
+  value: 44710
+  value_normalised: 44710
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Table 67 (£897,472,026 / 20,073 open miles = £44,710/mi)
+  low: 44200
+  high: 45200
+  band_basis: author_range
+  notes: Exact official BoT UK railway paid-up capital per open mile in 1890 (also boosted by nominal stock-splitting
+    conversions).
+- year: 1780
+  breakdown: canal_construction_cost_per_mile_gbp
+  value: 3600
+  value_normalised: 3600
+  type: estimate
+  confidence: medium
+  source: J.R. Ward, Finance of Canal Building (1974), pp. 25-48; C. Hadfield (1966)
+  low: 2500
+  high: 5000
+  band_basis: range_of_estimates
+  notes: Early narrow canals (Trent & Mersey £3,591/mi, Oxford £3,626/mi, Staffordshire & Worcestershire ~£2,200/mi)
+    averaged ~£3,600/mile.
+- year: 1805
+  breakdown: canal_construction_cost_per_mile_gbp
+  value: 12000
+  value_normalised: 12000
+  type: estimate
+  confidence: medium
+  source: J.R. Ward (1974), pp. 86-125; C. Hadfield (1966)
+  low: 8000
+  high: 22000
+  band_basis: range_of_estimates
+  notes: Wide/broad canals built during 1793-1815 wartime inflation & heavy tunnelling (Grand Junction £21,667/mi,
+    Kennet & Avon ~£17k/mi, Leeds & Liverpool ~£9.5k/mi) cost 3x-6x early narrow canals.
+- year: 1811
+  breakdown: canal_weighted_avg_dividend_pct
+  value: 5.8
+  value_normalised: 5.8
+  type: estimate
+  confidence: medium
+  source: J.R. Ward, Finance of Canal Building (1974), Ch. 6, pp. 142-155; A.J. Arnold & S. McCartney, EcHR 64(1)
+    (2011), pp. 215-236
+  low: 4.5
+  high: 7.0
+  band_basis: range_of_estimates
+  notes: 'Weighted average English canal dividend on nominal capital c.1811 (~5.5%-6.0% overall, masking huge skew:
+    coal/Midland trunks paid 15-40%+, southern agricultural canals paid 0-2%).'
+- year: 1825
+  breakdown: canal_weighted_avg_dividend_pct
+  value: 6.2
+  value_normalised: 6.2
+  type: estimate
+  confidence: medium
+  source: J.R. Ward (1974), pp. 145-156; A.J. Arnold & S. McCartney, 'Veritable gold mines before the arrival of railway
+    competition', EcHR 64(1) (2011), pp. 215-236
+  low: 5.0
+  high: 7.5
+  band_basis: range_of_estimates
+  notes: Peak pre-railway English canal industry average dividend (~6.0%-6.5% on nominal capital across ~80 quoted
+    companies in 1824-25; top 10 coal/trunk canals like Trent & Mersey, Oxford, Birmingham, Loughborough paid 25%-75%+
+    on par and traded at 300%-1,500% of par!).
+- year: 1825
+  breakdown: canal_top_trunk_dividend_pct
+  value: 30.0
+  value_normalised: 30.0
+  type: estimate
+  confidence: medium
+  source: J.R. Ward (1974), p. 148; A.J. Arnold & S. McCartney (2011), EcHR 64(1), Table 2
+  low: 20.0
+  high: 75.0
+  band_basis: range_of_estimates
+  notes: Top-decile industrial/coal trunk canals (Trent & Mersey 75% on original £200 share, Oxford 32%, Coventry
+    44%, Loughborough ~150-200%, Birmingham ~25-30%) traded at 3x-15x par prior to 1830.
+- year: 1850
+  breakdown: canal_weighted_avg_dividend_pct
+  value: 3.5
+  value_normalised: 3.5
+  type: estimate
+  confidence: low
+  source: C. Hadfield, British Canals (1966); T.R. Gourvish (1980); Arnold & McCartney (2011)
+  low: 2.0
+  high: 5.0
+  band_basis: range_of_estimates
+  notes: Post-railway competition compressed canal dividends sharply (many trunk canals forced to cut tolls 50-70%
+    or sell/lease to railways at guaranteed ~3-4% annuities).

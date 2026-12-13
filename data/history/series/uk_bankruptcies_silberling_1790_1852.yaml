@@ -1,0 +1,1526 @@
+id: uk_bankruptcies_silberling_1790_1852
+title: Annual and peak-month business bankruptcies in Great Britain (London Gazette / Silberling / NBER), 1790-1852
+unit_source: bankruptcies (count)
+unit_normalised: bankruptcies (count)
+geography: Great Britain (London Gazette commissions/fiats)
+breakdown:
+- bankruptcies_annual_total_great_britain
+- bankruptcies_peak_month_great_britain
+observations:
+- year: 1790
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 596
+  value_normalised: 596
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 584
+  high: 608
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 93).
+- year: 1790
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 93
+  value_normalised: 93
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 91
+  high: 95
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1790 (annual total 596).
+- year: 1791
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 615
+  value_normalised: 615
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 603
+  high: 627
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 73).
+- year: 1791
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 73
+  value_normalised: 73
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 72
+  high: 74
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1791 (annual total 615).
+- year: 1792
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 638
+  value_normalised: 638
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 625
+  high: 651
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 93).
+- year: 1792
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 93
+  value_normalised: 93
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 91
+  high: 95
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1792 (annual total 638).
+- year: 1793
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1377
+  value_normalised: 1377
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1349
+  high: 1405
+  band_basis: author_range
+  notes: 1793 French War commercial panic (2.23x 1790-92 mean 616.3; peak month 220)
+- year: 1793
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 220
+  value_normalised: 220
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 216
+  high: 224
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1793 (annual total 1377).
+- year: 1794
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 844
+  value_normalised: 844
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 827
+  high: 861
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 104).
+- year: 1794
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 104
+  value_normalised: 104
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 102
+  high: 106
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1794 (annual total 844).
+- year: 1795
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 690
+  value_normalised: 690
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 676
+  high: 704
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 77).
+- year: 1795
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 77
+  value_normalised: 77
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 75
+  high: 79
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1795 (annual total 690).
+- year: 1796
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 749
+  value_normalised: 749
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 734
+  high: 764
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 94).
+- year: 1796
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 94
+  value_normalised: 94
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 92
+  high: 96
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1796 (annual total 749).
+- year: 1797
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 871
+  value_normalised: 871
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 854
+  high: 888
+  band_basis: author_range
+  notes: 1797 Bank Restriction liquidity crisis (peak month 121)
+- year: 1797
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 121
+  value_normalised: 121
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 119
+  high: 123
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1797 (annual total 871).
+- year: 1798
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 714
+  value_normalised: 714
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 700
+  high: 728
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 84).
+- year: 1798
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 84
+  value_normalised: 84
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 82
+  high: 86
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1798 (annual total 714).
+- year: 1799
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 546
+  value_normalised: 546
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 535
+  high: 557
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 102).
+- year: 1799
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 102
+  value_normalised: 102
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 100
+  high: 104
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1799 (annual total 546).
+- year: 1800
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 718
+  value_normalised: 718
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 704
+  high: 732
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 79).
+- year: 1800
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 79
+  value_normalised: 79
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 77
+  high: 81
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1800 (annual total 718).
+- year: 1801
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 881
+  value_normalised: 881
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 863
+  high: 899
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 98).
+- year: 1801
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 98
+  value_normalised: 98
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 96
+  high: 100
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1801 (annual total 881).
+- year: 1802
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 833
+  value_normalised: 833
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 816
+  high: 850
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 100).
+- year: 1802
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 100
+  value_normalised: 100
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 98
+  high: 102
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1802 (annual total 833).
+- year: 1803
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 899
+  value_normalised: 899
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 881
+  high: 917
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 123).
+- year: 1803
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 123
+  value_normalised: 123
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 121
+  high: 125
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1803 (annual total 899).
+- year: 1804
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 896
+  value_normalised: 896
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 878
+  high: 914
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 106).
+- year: 1804
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 106
+  value_normalised: 106
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 104
+  high: 108
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1804 (annual total 896).
+- year: 1805
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 867
+  value_normalised: 867
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 850
+  high: 884
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 114).
+- year: 1805
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 114
+  value_normalised: 114
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 112
+  high: 116
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1805 (annual total 867).
+- year: 1806
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 992
+  value_normalised: 992
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 972
+  high: 1012
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 117).
+- year: 1806
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 117
+  value_normalised: 117
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 115
+  high: 119
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1806 (annual total 992).
+- year: 1807
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1076
+  value_normalised: 1076
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1054
+  high: 1098
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 145).
+- year: 1807
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 145
+  value_normalised: 145
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 142
+  high: 148
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1807 (annual total 1076).
+- year: 1808
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1098
+  value_normalised: 1098
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1076
+  high: 1120
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 112).
+- year: 1808
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 112
+  value_normalised: 112
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 110
+  high: 114
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1808 (annual total 1098).
+- year: 1809
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1098
+  value_normalised: 1098
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1076
+  high: 1120
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 128).
+- year: 1809
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 128
+  value_normalised: 128
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 125
+  high: 131
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1809 (annual total 1098).
+- year: 1810
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1799
+  value_normalised: 1799
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1763
+  high: 1835
+  band_basis: author_range
+  notes: 1810-11 commercial/bullion crisis onset (peak month 285)
+- year: 1810
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 285
+  value_normalised: 285
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 279
+  high: 291
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1810 (annual total 1799).
+- year: 1811
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 2112
+  value_normalised: 2112
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 2070
+  high: 2154
+  band_basis: author_range
+  notes: 1810-11 commercial crisis peak (1.98x 1806-09 mean 1,066.0; peak month 239)
+- year: 1811
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 239
+  value_normalised: 239
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 234
+  high: 244
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1811 (annual total 2112).
+- year: 1812
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1813
+  value_normalised: 1813
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1777
+  high: 1849
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 269).
+- year: 1812
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 269
+  value_normalised: 269
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 264
+  high: 274
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1812 (annual total 1813).
+- year: 1813
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1583
+  value_normalised: 1583
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1551
+  high: 1615
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 181).
+- year: 1813
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 181
+  value_normalised: 181
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 177
+  high: 185
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1813 (annual total 1583).
+- year: 1814
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1258
+  value_normalised: 1258
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1233
+  high: 1283
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 126).
+- year: 1814
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 126
+  value_normalised: 126
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 123
+  high: 129
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1814 (annual total 1258).
+- year: 1815
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1759
+  value_normalised: 1759
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1724
+  high: 1794
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 205).
+- year: 1815
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 205
+  value_normalised: 205
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 201
+  high: 209
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1815 (annual total 1759).
+- year: 1816
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 2145
+  value_normalised: 2145
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 2102
+  high: 2188
+  band_basis: author_range
+  notes: 1816 post-Waterloo deflationary slump (peak month 277)
+- year: 1816
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 277
+  value_normalised: 277
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 271
+  high: 283
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1816 (annual total 2145).
+- year: 1817
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1578
+  value_normalised: 1578
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1546
+  high: 1610
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 212).
+- year: 1817
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 212
+  value_normalised: 212
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 208
+  high: 216
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1817 (annual total 1578).
+- year: 1818
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1012
+  value_normalised: 1012
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 992
+  high: 1032
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 121).
+- year: 1818
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 121
+  value_normalised: 121
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 119
+  high: 123
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1818 (annual total 1012).
+- year: 1819
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1582
+  value_normalised: 1582
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1550
+  high: 1614
+  band_basis: author_range
+  notes: 1819 pre-resumption commercial slump (peak month 199)
+- year: 1819
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 199
+  value_normalised: 199
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 195
+  high: 203
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1819 (annual total 1582).
+- year: 1820
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1385
+  value_normalised: 1385
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1357
+  high: 1413
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 161).
+- year: 1820
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 161
+  value_normalised: 161
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 158
+  high: 164
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1820 (annual total 1385).
+- year: 1821
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1268
+  value_normalised: 1268
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1243
+  high: 1293
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 138).
+- year: 1821
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 138
+  value_normalised: 138
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 135
+  high: 141
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1821 (annual total 1268).
+- year: 1822
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1132
+  value_normalised: 1132
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1109
+  high: 1155
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 121).
+- year: 1822
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 121
+  value_normalised: 121
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 119
+  high: 123
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1822 (annual total 1132).
+- year: 1823
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 988
+  value_normalised: 988
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 968
+  high: 1008
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 116).
+- year: 1823
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 116
+  value_normalised: 116
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 114
+  high: 118
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1823 (annual total 988).
+- year: 1824
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 999
+  value_normalised: 999
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 979
+  high: 1019
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 128).
+- year: 1824
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 128
+  value_normalised: 128
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 125
+  high: 131
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1824 (annual total 999).
+- year: 1825
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1141
+  value_normalised: 1141
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1118
+  high: 1164
+  band_basis: author_range
+  notes: Panic of Dec 1825 onset (Dec spike 206; main bankruptcy wave hit 1826)
+- year: 1825
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 206
+  value_normalised: 206
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 202
+  high: 210
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1825 (annual total 1141).
+- year: 1826
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 2650
+  value_normalised: 2650
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 2597
+  high: 2703
+  band_basis: author_range
+  notes: Panic of 1825-26 all-time record peak (2.55x 1822-24 mean 1,039.7; peak month 360)
+- year: 1826
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 360
+  value_normalised: 360
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 353
+  high: 367
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1826 (annual total 2650).
+- year: 1827
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1372
+  value_normalised: 1372
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1345
+  high: 1399
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 164).
+- year: 1827
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 164
+  value_normalised: 164
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 161
+  high: 167
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1827 (annual total 1372).
+- year: 1828
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1214
+  value_normalised: 1214
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1190
+  high: 1238
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 149).
+- year: 1828
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 149
+  value_normalised: 149
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 146
+  high: 152
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1828 (annual total 1214).
+- year: 1829
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1656
+  value_normalised: 1656
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1623
+  high: 1689
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 191).
+- year: 1829
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 191
+  value_normalised: 191
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 187
+  high: 195
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1829 (annual total 1656).
+- year: 1830
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1308
+  value_normalised: 1308
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1282
+  high: 1334
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 177).
+- year: 1830
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 177
+  value_normalised: 177
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 173
+  high: 181
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1830 (annual total 1308).
+- year: 1831
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1433
+  value_normalised: 1433
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1404
+  high: 1462
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 204).
+- year: 1831
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 204
+  value_normalised: 204
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 200
+  high: 208
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1831 (annual total 1433).
+- year: 1832
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1365
+  value_normalised: 1365
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1338
+  high: 1392
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 160).
+- year: 1832
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 160
+  value_normalised: 160
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 157
+  high: 163
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1832 (annual total 1365).
+- year: 1833
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1020
+  value_normalised: 1020
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1000
+  high: 1040
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 112).
+- year: 1833
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 112
+  value_normalised: 112
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 110
+  high: 114
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1833 (annual total 1020).
+- year: 1834
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1101
+  value_normalised: 1101
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1079
+  high: 1123
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 114).
+- year: 1834
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 114
+  value_normalised: 114
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 112
+  high: 116
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1834 (annual total 1101).
+- year: 1835
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1032
+  value_normalised: 1032
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1011
+  high: 1053
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 111).
+- year: 1835
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 111
+  value_normalised: 111
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 109
+  high: 113
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1835 (annual total 1032).
+- year: 1836
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 930
+  value_normalised: 930
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 911
+  high: 949
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 110).
+- year: 1836
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 110
+  value_normalised: 110
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 108
+  high: 112
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1836 (annual total 930).
+- year: 1837
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1668
+  value_normalised: 1668
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1635
+  high: 1701
+  band_basis: author_range
+  notes: 1837 Anglo-American credit crisis (1.63x 1833-36 mean 1,020.8; peak month 195)
+- year: 1837
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 195
+  value_normalised: 195
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 191
+  high: 199
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1837 (annual total 1668).
+- year: 1838
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1038
+  value_normalised: 1038
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1017
+  high: 1059
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 165).
+- year: 1838
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 165
+  value_normalised: 165
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 162
+  high: 168
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1838 (annual total 1038).
+- year: 1839
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1293
+  value_normalised: 1293
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1267
+  high: 1319
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 179).
+- year: 1839
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 179
+  value_normalised: 179
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 175
+  high: 183
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1839 (annual total 1293).
+- year: 1840
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1872
+  value_normalised: 1872
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1835
+  high: 1909
+  band_basis: author_range
+  notes: 1840-42 industrial depression wave
+- year: 1840
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 206
+  value_normalised: 206
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 202
+  high: 210
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1840 (annual total 1872).
+- year: 1841
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1809
+  value_normalised: 1809
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1773
+  high: 1845
+  band_basis: author_range
+  notes: 1840-42 industrial depression wave
+- year: 1841
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 183
+  value_normalised: 183
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 179
+  high: 187
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1841 (annual total 1809).
+- year: 1842
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1923
+  value_normalised: 1923
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1885
+  high: 1961
+  band_basis: author_range
+  notes: 1840-42 industrial depression peak (peak month 203)
+- year: 1842
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 203
+  value_normalised: 203
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 199
+  high: 207
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1842 (annual total 1923).
+- year: 1843
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1575
+  value_normalised: 1575
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1544
+  high: 1606
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 160).
+- year: 1843
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 160
+  value_normalised: 160
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 157
+  high: 163
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1843 (annual total 1575).
+- year: 1844
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1313
+  value_normalised: 1313
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1287
+  high: 1339
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 136).
+- year: 1844
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 136
+  value_normalised: 136
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 133
+  high: 139
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1844 (annual total 1313).
+- year: 1845
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1263
+  value_normalised: 1263
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1238
+  high: 1288
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 151).
+- year: 1845
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 151
+  value_normalised: 151
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 148
+  high: 154
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1845 (annual total 1263).
+- year: 1846
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1729
+  value_normalised: 1729
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1694
+  high: 1764
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 183).
+- year: 1846
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 183
+  value_normalised: 183
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 179
+  high: 187
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1846 (annual total 1729).
+- year: 1847
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 2156
+  value_normalised: 2156
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 2113
+  high: 2199
+  band_basis: author_range
+  notes: 1847 railway/corn commercial crisis (1.50x 1844-46 mean 1,435.0; peak month 260)
+- year: 1847
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 260
+  value_normalised: 260
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 255
+  high: 265
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1847 (annual total 2156).
+- year: 1848
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 2370
+  value_normalised: 2370
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 2323
+  high: 2417
+  band_basis: author_range
+  notes: 1847-48 commercial crisis peak (1.65x 1844-46 mean 1,435.0; peak month 286)
+- year: 1848
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 286
+  value_normalised: 286
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 280
+  high: 292
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1848 (annual total 2370).
+- year: 1849
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1693
+  value_normalised: 1693
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1659
+  high: 1727
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 195).
+- year: 1849
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 195
+  value_normalised: 195
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 191
+  high: 199
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1849 (annual total 1693).
+- year: 1850
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1253
+  value_normalised: 1253
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1228
+  high: 1278
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 124).
+- year: 1850
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 124
+  value_normalised: 124
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 122
+  high: 126
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1850 (annual total 1253).
+- year: 1851
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1379
+  value_normalised: 1379
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1351
+  high: 1407
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 168).
+- year: 1851
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 168
+  value_normalised: 168
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 165
+  high: 171
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1851 (annual total 1379).
+- year: 1852
+  breakdown: bankruptcies_annual_total_great_britain
+  value: 1222
+  value_normalised: 1222
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 1198
+  high: 1246
+  band_basis: author_range
+  notes: Sum of 12 monthly London Gazette counts (peak month 134).
+- year: 1852
+  breakdown: bankruptcies_peak_month_great_britain
+  value: 134
+  value_normalised: 134
+  type: observed
+  confidence: high
+  source: Silberling, 'British Prices and Business Cycles, 1779-1850', Review of Economics and Statistics 5 (Suppl. 2,
+    Oct. 1923), and London Gazette continuation (1830-1852) via NBER Macrohistory Series m09042 / FRED M09042GBM155NNBR
+  low: 131
+  high: 137
+  band_basis: author_range
+  notes: Highest single-month London Gazette bankruptcy count in 1852 (annual total 1222).
+notes: 'T12 item 2 addition: full 63-year annual & peak-month aggregation of the Silberling (1923) / NBER Macrohistory
+  monthly London Gazette bankruptcy series (FRED M09042GBM155NNBR, 756 monthly observations Jan 1790 - Dec 1852). Exact
+  observed crisis spikes: 1793 = 1,377 (2.23x 1790-92 trend 616); 1811 = 2,112 (1.98x 1806-09 trend 1,066); 1816 = 2,145;
+  1826 = 2,650 (2.55x 1822-24 trend 1,040; record single month 360); 1837 = 1,668; 1842 = 1,923; 1847 = 2,156; 1848 =
+  2,370. Also supports T13 credit panic calibration.'

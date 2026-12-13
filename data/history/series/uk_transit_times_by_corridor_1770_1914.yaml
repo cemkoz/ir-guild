@@ -61,7 +61,7 @@ observations:
   value: 0.75
   value_normalised: 0.75
   type: estimate
-  confidence: high
+  confidence: medium
   source: Bradshaw's Railway Guide; Philip Bagwell, The Transport Revolution (1974)
   notes: 40-45 minutes non-stop express; goods trains 1.5-2 hours
 - year: 1790
@@ -86,7 +86,7 @@ observations:
   value: 5.0
   value_normalised: 5.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: G.R. Porter (1851), p. 331; W.T. Jackman (1916), Vol. II
   notes: 'Grand Junction Railway opened July 1837 (~97 miles): passenger 4-4.5h, goods 5-8h (<1 day)'
 - year: 1900
@@ -94,7 +94,7 @@ observations:
   value: 2.5
   value_normalised: 2.5
   type: estimate
-  confidence: high
+  confidence: medium
   source: Bradshaw's Railway Guide; Bagwell (1974)
   notes: ~2.5h passenger, overnight goods delivery (<6h transit)
 - year: 1780
@@ -119,7 +119,7 @@ observations:
   value: 6.0
   value_normalised: 6.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: G.R. Porter (1851), pp. 328-331
   notes: 'London & Birmingham Railway opened Sept 1838 (112.5 miles): passenger ~4.5-5h, goods ~6-8h'
 - year: 1900
@@ -127,7 +127,7 @@ observations:
   value: 2.0
   value_normalised: 2.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: Bradshaw's Railway Guide; Bagwell (1974)
   notes: 2-hour LNWR/GWR express service; overnight goods delivery
 - year: 1780
@@ -169,7 +169,7 @@ observations:
   value: 3.75
   value_normalised: 3.75
   type: estimate
-  confidence: high
+  confidence: medium
   source: Bradshaw's Railway Guide; Bagwell (1974)
   notes: ~3h 45m express (goods overnight 8-10h)
 - year: 1790
@@ -202,7 +202,7 @@ observations:
   value: 3.25
   value_normalised: 3.25
   type: estimate
-  confidence: high
+  confidence: medium
   source: Bradshaw's Railway Guide
   notes: ~3h 15m express (Midland / Great Central); goods overnight
 - year: 1830
@@ -219,7 +219,7 @@ observations:
   value: 36.0
   value_normalised: 36.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: Roy Church (1986), Vol. 3; John Armstrong (1987)
   notes: Iron/steel screw steam collier Tyne-Thames ~32-40 hours (~36h), making 40-60 voyages/yr
 - year: 1855
@@ -227,6 +227,6 @@ observations:
   value: 7.0
   value_normalised: 7.0
   type: estimate
-  confidence: high
+  confidence: medium
   source: Bagwell (1974); Bradshaw's Railway Guide
   notes: 'East Coast Main Line (~272 miles): ~6.5-7.5h passenger (falling to ~5.25h by 1900); coal trains ~14-18h'

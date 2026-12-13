@@ -167,7 +167,7 @@ public static class PoliticsSystem
                 Fixed q = Logistic(L + p.DivisionGateOffset);
                 Fixed pd = Logistic(L + p.DivisionOffset);
                 a.LastProbabilityPermille = (q * pd).MulRound(1000);
-                if (gate >= q) { a.Sessions++; ClearEfforts(a); continue; }
+                if (gate >= q) { a.Sessions++; ClearEfforts(a); LapseIfStale(data, s, a); continue; }
                 if (ps.InteractiveDebates && seatsExist)
                 {
                     a.PendingDraw = draw;
@@ -210,8 +210,31 @@ public static class PoliticsSystem
             if (a.Line >= 0) Lines.LineSystem.Lapsed(data, s, a.Line);
             s.Log(a.Promoter, $"The private bill for {a.Name} has lapsed.");
         }
-        else if (a.Kind != ActKind.Public && a.Promoter >= 0)
-            s.Log(a.Promoter, $"Your bill, the {a.Name}, failed this session. It stays before Parliament.");
+        else if (!LapseIfStale(data, s, a) && a.Kind != ActKind.Public && a.Promoter >= 0)
+            s.Log(a.Promoter, $"Your bill, the {a.Name}, failed this session. {data.Politics.BillMaxSessions - (a.Sessions - a.StartSessions)} more before it lapses.");
+    }
+
+    /// <summary>
+    /// A family's bill lapses after <see cref="PoliticsData.BillMaxSessions"/> failed sessions; a register Act a family brought in
+    /// early falls back into the register (it returns by itself in its historical window). True if it lapsed.
+    /// </summary>
+    private static bool LapseIfStale(GameData data, WorldState s, ActState a)
+    {
+        var p = data.Politics;
+        if (a.Stage != ActStage.Proposed || a.Promoter < 0 || a.Kind == ActKind.Private) return false;
+        if (a.Sessions - a.StartSessions < p.BillMaxSessions) return false;
+        if (a.Kind == ActKind.Bill)
+        {
+            a.Stage = ActStage.Lapsed;
+            s.Log(a.Promoter, $"The {a.Name} has lapsed after {p.BillMaxSessions} sessions.");
+        }
+        else
+        {
+            s.Log(a.Promoter, $"The {a.Name}, brought in early by {s.Firms[a.Promoter].Name}, has lapsed after {p.BillMaxSessions} sessions and returns to the register.");
+            a.Stage = ActStage.Dormant;
+            a.Promoter = -1;
+        }
+        return true;
     }
 
     private static void ClearEfforts(ActState a)
@@ -225,7 +248,7 @@ public static class PoliticsSystem
         var p = data.Politics; var ps = s.Politics;
         Fixed hist = a.Alpha + p.Gamma * a.Opinion;
         Fixed pressure = Fixed.Zero;
-        for (int f = 0; f < p.Factions.Length; f++) pressure += ps.FactionSeats[f] * a.Stakes[f];
+        for (int f = 0; f < p.Factions.Length; f++) pressure += ps.FactionSeats[f] * InterestLean(p, a, f);
         hist += p.Beta * pressure;
         if (a.Def >= 0)
         {
@@ -238,7 +261,7 @@ public static class PoliticsSystem
             int n = Systems.FirmActions.PlotCount(data, s, a.City);
             for (int q = 0; q < n; q++)
             {
-                if (Systems.FirmActions.PlotKindIndex(data, s, a.City, q) != a.PlotKind) continue;
+                if (Systems.FirmActions.PlotKindIndex(data, s, a.City, q) != a.PlotKind || !Systems.TownSystem.PlotOpen(data, s, a.City, q)) continue;
                 total++;
                 if (Systems.FirmActions.PlotTaken(s, a.City, q)) taken++;
             }
@@ -246,6 +269,37 @@ public static class PoliticsSystem
         }
         Fixed share = ContestShare(data, s, a, m);
         return (hist, p.Theta * (share - Fixed.Half));
+    }
+
+    /// <summary>First year the firm may bring in another bill (private Acts are not counted).</summary>
+    internal static int NextBillYear(GameData data, WorldState s, int firm)
+    {
+        int last = s.Politics.LastBillYear[firm];
+        return last == int.MinValue ? int.MinValue : last + data.Politics.BillCooldownYears;
+    }
+
+    /// <summary>The party line if this is a party question (register Acts only), else null.</summary>
+    internal static Fixed[]? PartyLineOf(PoliticsData p, ActState a) =>
+        p.Parties.Length > 0 && a.Def >= 0 ? p.Acts[a.Def].PartyLine : null;
+
+    /// <summary>
+    /// Lean of the bloc (interest f, party q) on an Act: its interest's stake, pulled toward the party line on a party
+    /// question: (1−c)·stake + c·line. On a free vote every bloc of an interest leans as the interest does.
+    /// </summary>
+    internal static Fixed BlocLean(PoliticsData p, ActState a, int f, int q)
+    {
+        var line = PartyLineOf(p, a);
+        if (line is null) return a.Stakes[f];
+        return (Fixed.One - p.PartyCohesion) * a.Stakes[f] + p.PartyCohesion * line[q];
+    }
+
+    /// <summary>Seat-weighted lean of a whole interest across its party blocs (= its stake on a free vote).</summary>
+    internal static Fixed InterestLean(PoliticsData p, ActState a, int f)
+    {
+        if (PartyLineOf(p, a) is null) return a.Stakes[f];
+        Fixed l = Fixed.Zero;
+        for (int q = 0; q < p.Parties.Length; q++) l += p.Factions[f].PartyShare[q] * BlocLean(p, a, f, q);
+        return l;
     }
 
     /// <summary>Tullock share S = (B_pro + x_pro)^r / [(B_pro + x_pro)^r + (B_con + x_con)^r], blocking cheaper by BlockAdvantage.</summary>
@@ -257,7 +311,12 @@ public static class PoliticsSystem
             for (int f = 0; f < p.Factions.Length; f++)
             {
                 Fixed w = ps.FactionSeats[f] * p.Factions[f].Organisation;
-                if (a.Stakes[f] > Fixed.Zero) bp += w * a.Stakes[f]; else bc -= w * a.Stakes[f];
+                if (PartyLineOf(p, a) is null) { if (a.Stakes[f] > Fixed.Zero) bp += w * a.Stakes[f]; else bc -= w * a.Stakes[f]; continue; }
+                for (int q = 0; q < p.Parties.Length; q++)   // on a party question each bloc organises on its own lean
+                {
+                    Fixed l = BlocLean(p, a, f, q), wq = w * p.Factions[f].PartyShare[q];
+                    if (l > Fixed.Zero) bp += wq * l; else bc -= wq * l;
+                }
             }
         bp = bp * p.BaseOrganisedPounds;
         bc = bc * p.BaseOrganisedPounds;

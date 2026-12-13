@@ -1,0 +1,4195 @@
+id: uk_credit_panics_boe_balance_sheet_1825_1866
+title: 'Bank of England Balance Sheet during Major Credit Panics (1825 annual; 1847, 1857, and 1866 weekly): Bullion,
+  Reserve, Bill Discounts, and Note Circulation'
+unit_source: GBP millions
+unit_normalised: GBP millions
+geography: United Kingdom
+breakdown:
+- boe_banking_dept_reserve_gbp_m
+- boe_bullion_gbp_m
+- boe_discounts_and_advances_gbp_m
+- boe_notes_in_circulation_gbp_m
+- boe_other_securities_gbp_m
+notes: Direct primary weekly Issue and Banking Department returns from Bank of England Millennium Dataset (W1 &
+  W2) across the 1847 (Aug-Dec), 1857 (Sep 1857-Jan 1858), and 1866 (Apr-Sep) panics, plus pre-1844 annual February
+  accounts (Sheet A23, 1822-1828) covering the Panic of 1825.
+observations:
+- year: 1822
+  month: 2
+  date: 1822-02
+  breakdown: boe_bullion_gbp_m
+  value: 11.127
+  value_normalised: 11.127
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 11.016
+  high: 11.238
+  band_basis: author_range
+  notes: Annual Bank of England coin & bullion (Feb 1822, pre-1844 unified account); fell from £13.86m (1824) to
+    £2.58m (Feb 1826; intraday trough £1.261m on 31 Dec 1825).
+- year: 1822
+  month: 2
+  date: 1822-02
+  breakdown: boe_other_securities_gbp_m
+  value: 3.292
+  value_normalised: 3.292
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 3.259
+  high: 3.325
+  band_basis: author_range
+  notes: Annual Bank of England private/other securities incl. bill discounts (Feb 1822); jumped 2.25x from £5.37m
+    (1825) to £12.09m (Feb 1826) during Dec 1825 emergency lending.
+- year: 1822
+  month: 2
+  date: 1822-02
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 17.068
+  value_normalised: 17.068
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 16.897
+  high: 17.239
+  band_basis: author_range
+  notes: Annual Bank of England notes in circulation (Feb 1822); expanded from £18.44m (1825) to £23.00m (Feb 1826)
+    to replace failed country bank notes.
+- year: 1823
+  month: 2
+  date: 1823-02
+  breakdown: boe_bullion_gbp_m
+  value: 10.481
+  value_normalised: 10.481
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 10.376
+  high: 10.586
+  band_basis: author_range
+  notes: Annual Bank of England coin & bullion (Feb 1823, pre-1844 unified account); fell from £13.86m (1824) to
+    £2.58m (Feb 1826; intraday trough £1.261m on 31 Dec 1825).
+- year: 1823
+  month: 2
+  date: 1823-02
+  breakdown: boe_other_securities_gbp_m
+  value: 4.43
+  value_normalised: 4.43
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 4.386
+  high: 4.474
+  band_basis: author_range
+  notes: Annual Bank of England private/other securities incl. bill discounts (Feb 1823); jumped 2.25x from £5.37m
+    (1825) to £12.09m (Feb 1826) during Dec 1825 emergency lending.
+- year: 1823
+  month: 2
+  date: 1823-02
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 16.656
+  value_normalised: 16.656
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 16.489
+  high: 16.823
+  band_basis: author_range
+  notes: Annual Bank of England notes in circulation (Feb 1823); expanded from £18.44m (1825) to £23.00m (Feb 1826)
+    to replace failed country bank notes.
+- year: 1824
+  month: 2
+  date: 1824-02
+  breakdown: boe_bullion_gbp_m
+  value: 13.86
+  value_normalised: 13.86
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 13.721
+  high: 13.999
+  band_basis: author_range
+  notes: Annual Bank of England coin & bullion (Feb 1824, pre-1844 unified account); fell from £13.86m (1824) to
+    £2.58m (Feb 1826; intraday trough £1.261m on 31 Dec 1825).
+- year: 1824
+  month: 2
+  date: 1824-02
+  breakdown: boe_other_securities_gbp_m
+  value: 4.348
+  value_normalised: 4.348
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 4.305
+  high: 4.391
+  band_basis: author_range
+  notes: Annual Bank of England private/other securities incl. bill discounts (Feb 1824); jumped 2.25x from £5.37m
+    (1825) to £12.09m (Feb 1826) during Dec 1825 emergency lending.
+- year: 1824
+  month: 2
+  date: 1824-02
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 17.567
+  value_normalised: 17.567
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 17.391
+  high: 17.743
+  band_basis: author_range
+  notes: Annual Bank of England notes in circulation (Feb 1824); expanded from £18.44m (1825) to £23.00m (Feb 1826)
+    to replace failed country bank notes.
+- year: 1825
+  month: 2
+  date: 1825-02
+  breakdown: boe_bullion_gbp_m
+  value: 8.779
+  value_normalised: 8.779
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 8.691
+  high: 8.867
+  band_basis: author_range
+  notes: Annual Bank of England coin & bullion (Feb 1825, pre-1844 unified account); fell from £13.86m (1824) to
+    £2.58m (Feb 1826; intraday trough £1.261m on 31 Dec 1825).
+- year: 1825
+  month: 2
+  date: 1825-02
+  breakdown: boe_other_securities_gbp_m
+  value: 5.37
+  value_normalised: 5.37
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 5.316
+  high: 5.424
+  band_basis: author_range
+  notes: Annual Bank of England private/other securities incl. bill discounts (Feb 1825); jumped 2.25x from £5.37m
+    (1825) to £12.09m (Feb 1826) during Dec 1825 emergency lending.
+- year: 1825
+  month: 2
+  date: 1825-02
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.436
+  value_normalised: 18.436
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 18.252
+  high: 18.62
+  band_basis: author_range
+  notes: Annual Bank of England notes in circulation (Feb 1825); expanded from £18.44m (1825) to £23.00m (Feb 1826)
+    to replace failed country bank notes.
+- year: 1826
+  month: 2
+  date: 1826-02
+  breakdown: boe_bullion_gbp_m
+  value: 2.583
+  value_normalised: 2.583
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 2.557
+  high: 2.609
+  band_basis: author_range
+  notes: Annual Bank of England coin & bullion (Feb 1826, pre-1844 unified account); fell from £13.86m (1824) to
+    £2.58m (Feb 1826; intraday trough £1.261m on 31 Dec 1825).
+- year: 1826
+  month: 2
+  date: 1826-02
+  breakdown: boe_other_securities_gbp_m
+  value: 12.088
+  value_normalised: 12.088
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 11.967
+  high: 12.209
+  band_basis: author_range
+  notes: Annual Bank of England private/other securities incl. bill discounts (Feb 1826); jumped 2.25x from £5.37m
+    (1825) to £12.09m (Feb 1826) during Dec 1825 emergency lending.
+- year: 1826
+  month: 2
+  date: 1826-02
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 22.997
+  value_normalised: 22.997
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 22.767
+  high: 23.227
+  band_basis: author_range
+  notes: Annual Bank of England notes in circulation (Feb 1826); expanded from £18.44m (1825) to £23.00m (Feb 1826)
+    to replace failed country bank notes.
+- year: 1827
+  month: 2
+  date: 1827-02
+  breakdown: boe_bullion_gbp_m
+  value: 10.164
+  value_normalised: 10.164
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 10.062
+  high: 10.266
+  band_basis: author_range
+  notes: Annual Bank of England coin & bullion (Feb 1827, pre-1844 unified account); fell from £13.86m (1824) to
+    £2.58m (Feb 1826; intraday trough £1.261m on 31 Dec 1825).
+- year: 1827
+  month: 2
+  date: 1827-02
+  breakdown: boe_other_securities_gbp_m
+  value: 4.705
+  value_normalised: 4.705
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 4.658
+  high: 4.752
+  band_basis: author_range
+  notes: Annual Bank of England private/other securities incl. bill discounts (Feb 1827); jumped 2.25x from £5.37m
+    (1825) to £12.09m (Feb 1826) during Dec 1825 emergency lending.
+- year: 1827
+  month: 2
+  date: 1827-02
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.839
+  value_normalised: 19.839
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 19.641
+  high: 20.037
+  band_basis: author_range
+  notes: Annual Bank of England notes in circulation (Feb 1827); expanded from £18.44m (1825) to £23.00m (Feb 1826)
+    to replace failed country bank notes.
+- year: 1828
+  month: 2
+  date: 1828-02
+  breakdown: boe_bullion_gbp_m
+  value: 10.357
+  value_normalised: 10.357
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 10.253
+  high: 10.461
+  band_basis: author_range
+  notes: Annual Bank of England coin & bullion (Feb 1828, pre-1844 unified account); fell from £13.86m (1824) to
+    £2.58m (Feb 1826; intraday trough £1.261m on 31 Dec 1825).
+- year: 1828
+  month: 2
+  date: 1828-02
+  breakdown: boe_other_securities_gbp_m
+  value: 3.663
+  value_normalised: 3.663
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 3.626
+  high: 3.7
+  band_basis: author_range
+  notes: Annual Bank of England private/other securities incl. bill discounts (Feb 1828); jumped 2.25x from £5.37m
+    (1825) to £12.09m (Feb 1826) during Dec 1825 emergency lending.
+- year: 1828
+  month: 2
+  date: 1828-02
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.646
+  value_normalised: 19.646
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A23 (Bank of England
+    Balance Sheet, Feb annual accounts)
+  low: 19.45
+  high: 19.842
+  band_basis: author_range
+  notes: Annual Bank of England notes in circulation (Feb 1828); expanded from £18.44m (1825) to £23.00m (Feb 1826)
+    to replace failed country bank notes.
+- year: 1847
+  month: 8
+  date: '1847-08-07'
+  breakdown: boe_bullion_gbp_m
+  value: 8.635
+  value_normalised: 8.635
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.625
+  high: 8.645
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-07'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.688
+  value_normalised: 18.688
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.678
+  high: 18.698
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-07'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.564
+  value_normalised: 4.564
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.554
+  high: 4.574
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £3.946m (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-07'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 10.957
+  value_normalised: 10.957
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 10.947
+  high: 10.967
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-14'
+  breakdown: boe_bullion_gbp_m
+  value: 8.648
+  value_normalised: 8.648
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.638
+  high: 8.658
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-14'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.656
+  value_normalised: 18.656
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.646
+  high: 18.666
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-14'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.631
+  value_normalised: 4.631
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.621
+  high: 4.641
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £3.992m (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-14'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.339
+  value_normalised: 11.339
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.329
+  high: 11.349
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-21'
+  breakdown: boe_bullion_gbp_m
+  value: 8.615
+  value_normalised: 8.615
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.605
+  high: 8.625
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-21'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.127
+  value_normalised: 18.127
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.117
+  high: 18.137
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-21'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 5.113
+  value_normalised: 5.113
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 5.103
+  high: 5.123
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.488m (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-21'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 10.827
+  value_normalised: 10.827
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 10.817
+  high: 10.837
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-28'
+  breakdown: boe_bullion_gbp_m
+  value: 8.566
+  value_normalised: 8.566
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.556
+  high: 8.576
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-28'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.236
+  value_normalised: 18.236
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.226
+  high: 18.246
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-28'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.904
+  value_normalised: 4.904
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.894
+  high: 4.914
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.330m (Bank Rate 5.5%).
+- year: 1847
+  month: 8
+  date: '1847-08-28'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.449
+  value_normalised: 11.449
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.439
+  high: 11.459
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-04'
+  breakdown: boe_bullion_gbp_m
+  value: 8.397
+  value_normalised: 8.397
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.387
+  high: 8.407
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-04'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.207
+  value_normalised: 18.207
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.197
+  high: 18.217
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-04'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.752
+  value_normalised: 4.752
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.742
+  high: 4.762
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.190m (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-04'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.873
+  value_normalised: 11.873
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.863
+  high: 11.883
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-11'
+  breakdown: boe_bullion_gbp_m
+  value: 8.307
+  value_normalised: 8.307
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.297
+  high: 8.317
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-11'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 17.841
+  value_normalised: 17.841
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 17.831
+  high: 17.851
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-11'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 5.075
+  value_normalised: 5.075
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 5.065
+  high: 5.085
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.467m (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-11'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 12.168
+  value_normalised: 12.168
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 12.158
+  high: 12.178
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-18'
+  breakdown: boe_bullion_gbp_m
+  value: 8.205
+  value_normalised: 8.205
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.195
+  high: 8.215
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-18'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 17.932
+  value_normalised: 17.932
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 17.922
+  high: 17.942
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-18'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.948
+  value_normalised: 4.948
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.938
+  high: 4.958
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.273m (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-18'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 13.135
+  value_normalised: 13.135
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 13.125
+  high: 13.145
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-25'
+  breakdown: boe_bullion_gbp_m
+  value: 8.191
+  value_normalised: 8.191
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.181
+  high: 8.201
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-25'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.079
+  value_normalised: 18.079
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.069
+  high: 18.089
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-25'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.704
+  value_normalised: 4.704
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.694
+  high: 4.714
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.112m (Bank Rate 5.5%).
+- year: 1847
+  month: 9
+  date: '1847-09-25'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 14.431
+  value_normalised: 14.431
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 14.421
+  high: 14.441
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1847
+  month: 10
+  date: '1847-10-02'
+  breakdown: boe_bullion_gbp_m
+  value: 8.122
+  value_normalised: 8.122
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.112
+  high: 8.132
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-02'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.712
+  value_normalised: 18.712
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.702
+  high: 18.722
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-02'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.853
+  value_normalised: 3.853
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.843
+  high: 3.863
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £3.409m (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-02'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 15.663
+  value_normalised: 15.663
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 15.653
+  high: 15.673
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-09'
+  breakdown: boe_bullion_gbp_m
+  value: 7.962
+  value_normalised: 7.962
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 7.952
+  high: 7.972
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-09'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.64
+  value_normalised: 18.64
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.63
+  high: 18.65
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-09'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.769
+  value_normalised: 3.769
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.759
+  high: 3.779
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £3.322m (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-09'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 15.628
+  value_normalised: 15.628
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 15.618
+  high: 15.638
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-16'
+  breakdown: boe_bullion_gbp_m
+  value: 7.99
+  value_normalised: 7.99
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 7.98
+  high: 8.0
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-16'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.359
+  value_normalised: 19.359
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.349
+  high: 19.369
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-16'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.071
+  value_normalised: 3.071
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.061
+  high: 3.081
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.630m (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-16'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 13.046
+  value_normalised: 13.046
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 13.036
+  high: 13.056
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-23'
+  breakdown: boe_bullion_gbp_m
+  value: 7.865
+  value_normalised: 7.865
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 7.855
+  high: 7.875
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-23'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 20.318
+  value_normalised: 20.318
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 20.308
+  high: 20.328
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-23'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 1.995
+  value_normalised: 1.995
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 1.985
+  high: 2.005
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £1.547m (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-23'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 13.578
+  value_normalised: 13.578
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 13.568
+  high: 13.588
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-30'
+  breakdown: boe_bullion_gbp_m
+  value: 8.009
+  value_normalised: 8.009
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 7.999
+  high: 8.019
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-30'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 20.833
+  value_normalised: 20.833
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 20.823
+  high: 20.843
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-30'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 1.606
+  value_normalised: 1.606
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 1.596
+  high: 1.616
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £1.177m (Bank Rate 8.0%).
+- year: 1847
+  month: 10
+  date: '1847-10-30'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 14.464
+  value_normalised: 14.464
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 14.454
+  high: 14.474
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-06'
+  breakdown: boe_bullion_gbp_m
+  value: 8.427
+  value_normalised: 8.427
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.417
+  high: 8.437
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-06'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 20.396
+  value_normalised: 20.396
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 20.386
+  high: 20.406
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-06'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 2.333
+  value_normalised: 2.333
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 2.323
+  high: 2.343
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.030m (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-06'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 14.019
+  value_normalised: 14.019
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 14.009
+  high: 14.029
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-13'
+  breakdown: boe_bullion_gbp_m
+  value: 8.848
+  value_normalised: 8.848
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.838
+  high: 8.858
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-13'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 20.051
+  value_normalised: 20.051
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 20.041
+  high: 20.061
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-13'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.208
+  value_normalised: 3.208
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.198
+  high: 3.218
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.798m (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-13'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 13.618
+  value_normalised: 13.618
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 13.608
+  high: 13.628
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-20'
+  breakdown: boe_bullion_gbp_m
+  value: 9.526
+  value_normalised: 9.526
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 9.516
+  high: 9.536
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-20'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.298
+  value_normalised: 19.298
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.288
+  high: 19.308
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-20'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.719
+  value_normalised: 4.719
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.709
+  high: 4.729
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.228m (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-20'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 12.781
+  value_normalised: 12.781
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 12.771
+  high: 12.791
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-27'
+  breakdown: boe_bullion_gbp_m
+  value: 9.956
+  value_normalised: 9.956
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 9.946
+  high: 9.966
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 7.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-27'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.97
+  value_normalised: 18.97
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.96
+  high: 18.98
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 7.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-27'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 5.563
+  value_normalised: 5.563
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 5.553
+  high: 5.573
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.987m (Bank Rate 7.0%).
+- year: 1847
+  month: 11
+  date: '1847-11-27'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 12.547
+  value_normalised: 12.547
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 12.537
+  high: 12.557
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 7.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-04'
+  breakdown: boe_bullion_gbp_m
+  value: 10.366
+  value_normalised: 10.366
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 10.356
+  high: 10.376
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-04'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.783
+  value_normalised: 18.783
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.773
+  high: 18.793
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-04'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.25
+  value_normalised: 6.25
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.24
+  high: 6.26
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £5.583m (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-04'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 12.075
+  value_normalised: 12.075
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 12.065
+  high: 12.085
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-11'
+  breakdown: boe_bullion_gbp_m
+  value: 10.77
+  value_normalised: 10.77
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 10.76
+  high: 10.78
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-11'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.321
+  value_normalised: 18.321
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.311
+  high: 18.331
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-11'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 7.105
+  value_normalised: 7.105
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 7.095
+  high: 7.115
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £6.449m (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-11'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.529
+  value_normalised: 11.529
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.519
+  high: 11.539
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-18'
+  breakdown: boe_bullion_gbp_m
+  value: 11.309
+  value_normalised: 11.309
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 11.299
+  high: 11.319
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-18'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 17.758
+  value_normalised: 17.758
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 17.748
+  high: 17.768
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-18'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 8.233
+  value_normalised: 8.233
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 8.223
+  high: 8.243
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £7.551m (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-18'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.148
+  value_normalised: 11.148
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.138
+  high: 11.158
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-25'
+  breakdown: boe_bullion_gbp_m
+  value: 11.609
+  value_normalised: 11.609
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 11.599
+  high: 11.619
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-25'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 17.823
+  value_normalised: 17.823
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 17.813
+  high: 17.833
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-25'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 8.414
+  value_normalised: 8.414
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 8.404
+  high: 8.424
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £7.786m (Bank Rate 5.0%).
+- year: 1847
+  month: 12
+  date: '1847-12-25'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 10.973
+  value_normalised: 10.973
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 10.963
+  high: 10.983
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.0%).
+- year: 1857
+  month: 9
+  date: '1857-09-05'
+  breakdown: boe_bullion_gbp_m
+  value: 10.836
+  value_normalised: 10.836
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 10.826
+  high: 10.846
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-05'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.247
+  value_normalised: 19.247
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.237
+  high: 19.257
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-05'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.719
+  value_normalised: 6.719
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.709
+  high: 6.729
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £6.065m (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-05'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 8.969
+  value_normalised: 8.969
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 8.959
+  high: 8.979
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-12'
+  breakdown: boe_bullion_gbp_m
+  value: 10.592
+  value_normalised: 10.592
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 10.582
+  high: 10.602
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-12'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.873
+  value_normalised: 18.873
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.863
+  high: 18.883
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-12'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.821
+  value_normalised: 6.821
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.811
+  high: 6.831
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £6.194m (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-12'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 9.284
+  value_normalised: 9.284
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 9.274
+  high: 9.294
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-19'
+  breakdown: boe_bullion_gbp_m
+  value: 10.535
+  value_normalised: 10.535
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 10.525
+  high: 10.545
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-19'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 18.901
+  value_normalised: 18.901
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 18.891
+  high: 18.911
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-19'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.762
+  value_normalised: 6.762
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.752
+  high: 6.772
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £6.109m (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-19'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 9.577
+  value_normalised: 9.577
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 9.567
+  high: 9.587
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-26'
+  breakdown: boe_bullion_gbp_m
+  value: 10.681
+  value_normalised: 10.681
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 10.671
+  high: 10.691
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-26'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.142
+  value_normalised: 19.142
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.132
+  high: 19.152
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-26'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.609
+  value_normalised: 6.609
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.599
+  high: 6.619
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £6.014m (Bank Rate 5.5%).
+- year: 1857
+  month: 9
+  date: '1857-09-26'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 10.346
+  value_normalised: 10.346
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 10.336
+  high: 10.356
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1857
+  month: 10
+  date: '1857-10-03'
+  breakdown: boe_bullion_gbp_m
+  value: 10.078
+  value_normalised: 10.078
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 10.068
+  high: 10.088
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.5%).
+- year: 1857
+  month: 10
+  date: '1857-10-03'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.947
+  value_normalised: 19.947
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.937
+  high: 19.957
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.5%).
+- year: 1857
+  month: 10
+  date: '1857-10-03'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 5.19
+  value_normalised: 5.19
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 5.18
+  high: 5.2
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.606m (Bank Rate 5.5%).
+- year: 1857
+  month: 10
+  date: '1857-10-03'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.475
+  value_normalised: 11.475
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.465
+  high: 11.485
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.5%).
+- year: 1857
+  month: 10
+  date: '1857-10-10'
+  breakdown: boe_bullion_gbp_m
+  value: 9.54
+  value_normalised: 9.54
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 9.53
+  high: 9.55
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-10'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.99
+  value_normalised: 19.99
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.98
+  high: 20.0
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-10'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.595
+  value_normalised: 4.595
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.585
+  high: 4.605
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.024m (Bank Rate 6.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-10'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 12.004
+  value_normalised: 12.004
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.994
+  high: 12.014
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-17'
+  breakdown: boe_bullion_gbp_m
+  value: 8.925
+  value_normalised: 8.925
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.915
+  high: 8.935
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 7.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-17'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 20.183
+  value_normalised: 20.183
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 20.173
+  high: 20.193
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 7.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-17'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.816
+  value_normalised: 3.816
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.806
+  high: 3.826
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £3.217m (Bank Rate 7.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-17'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 10.301
+  value_normalised: 10.301
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 10.291
+  high: 10.311
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 7.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-24'
+  breakdown: boe_bullion_gbp_m
+  value: 8.777
+  value_normalised: 8.777
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.767
+  high: 8.787
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-24'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.766
+  value_normalised: 19.766
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.756
+  high: 19.776
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-24'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.079
+  value_normalised: 4.079
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.069
+  high: 4.089
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £3.486m (Bank Rate 8.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-24'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 10.142
+  value_normalised: 10.142
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 10.132
+  high: 10.152
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-31'
+  breakdown: boe_bullion_gbp_m
+  value: 8.155
+  value_normalised: 8.155
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.145
+  high: 8.165
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-31'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 20.372
+  value_normalised: 20.372
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 20.362
+  high: 20.382
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-31'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 2.835
+  value_normalised: 2.835
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 2.825
+  high: 2.845
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.258m (Bank Rate 8.0%).
+- year: 1857
+  month: 10
+  date: '1857-10-31'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.954
+  value_normalised: 11.954
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.944
+  high: 11.964
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-04'
+  breakdown: boe_bullion_gbp_m
+  value: 7.947
+  value_normalised: 7.947
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 7.937
+  high: 7.957
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-04'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 20.267
+  value_normalised: 20.267
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 20.257
+  high: 20.277
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-04'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 2.706
+  value_normalised: 2.706
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 2.696
+  high: 2.716
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.155m (Bank Rate 8.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-04'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 12.448
+  value_normalised: 12.448
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 12.438
+  high: 12.458
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-11'
+  breakdown: boe_bullion_gbp_m
+  value: 6.666
+  value_normalised: 6.666
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 6.656
+  high: 6.676
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 9.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-11'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 20.183
+  value_normalised: 20.183
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 20.173
+  high: 20.193
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 9.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-11'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 1.462
+  value_normalised: 1.462
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 1.452
+  high: 1.472
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £0.958m (Bank Rate 9.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-11'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 15.947
+  value_normalised: 15.947
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 15.937
+  high: 15.957
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 9.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-18'
+  breakdown: boe_bullion_gbp_m
+  value: 6.08
+  value_normalised: 6.08
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 6.07
+  high: 6.09
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-18'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 21.406
+  value_normalised: 21.406
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 21.396
+  high: 21.416
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-18'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 1.553
+  value_normalised: 1.553
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 1.543
+  high: 1.563
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £1.148m (Bank Rate 10.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-18'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 20.132
+  value_normalised: 20.132
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 20.122
+  high: 20.142
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-25'
+  breakdown: boe_bullion_gbp_m
+  value: 6.784
+  value_normalised: 6.784
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 6.774
+  high: 6.794
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-25'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 21.34
+  value_normalised: 21.34
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 21.33
+  high: 21.35
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-25'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 2.398
+  value_normalised: 2.398
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 2.388
+  high: 2.408
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £1.919m (Bank Rate 10.0%).
+- year: 1857
+  month: 11
+  date: '1857-11-25'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 21.185
+  value_normalised: 21.185
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 21.175
+  high: 21.195
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-02'
+  breakdown: boe_bullion_gbp_m
+  value: 6.896
+  value_normalised: 6.896
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 6.886
+  high: 6.906
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-02'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 21.102
+  value_normalised: 21.102
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 21.092
+  high: 21.112
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-02'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 2.729
+  value_normalised: 2.729
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 2.719
+  high: 2.739
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.268m (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-02'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 21.003
+  value_normalised: 21.003
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 20.993
+  high: 21.013
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-09'
+  breakdown: boe_bullion_gbp_m
+  value: 7.568
+  value_normalised: 7.568
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 7.558
+  high: 7.578
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-09'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 20.143
+  value_normalised: 20.143
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 20.133
+  high: 20.153
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-09'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.402
+  value_normalised: 4.402
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.392
+  high: 4.412
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £3.900m (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-09'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 19.911
+  value_normalised: 19.911
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 19.901
+  high: 19.921
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-16'
+  breakdown: boe_bullion_gbp_m
+  value: 8.926
+  value_normalised: 8.926
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 8.916
+  high: 8.936
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-16'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.644
+  value_normalised: 19.644
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.634
+  high: 19.654
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-16'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.282
+  value_normalised: 6.282
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.272
+  high: 6.292
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £5.757m (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-16'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 19.067
+  value_normalised: 19.067
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 19.057
+  high: 19.077
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-23'
+  breakdown: boe_bullion_gbp_m
+  value: 10.209
+  value_normalised: 10.209
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 10.199
+  high: 10.219
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-23'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.257
+  value_normalised: 19.257
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.247
+  high: 19.267
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-23'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 7.971
+  value_normalised: 7.971
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 7.961
+  high: 7.981
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £7.427m (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-23'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 17.873
+  value_normalised: 17.873
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 17.863
+  high: 17.883
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-30'
+  breakdown: boe_bullion_gbp_m
+  value: 10.906
+  value_normalised: 10.906
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 10.896
+  high: 10.916
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-30'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.316
+  value_normalised: 19.316
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.306
+  high: 19.326
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-30'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.614
+  value_normalised: 6.614
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.604
+  high: 6.624
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £6.065m (Bank Rate 8.0%).
+- year: 1857
+  month: 12
+  date: '1857-12-30'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 17.042
+  value_normalised: 17.042
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 17.032
+  high: 17.052
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-06'
+  breakdown: boe_bullion_gbp_m
+  value: 12.113
+  value_normalised: 12.113
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 12.103
+  high: 12.123
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-06'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.499
+  value_normalised: 19.499
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.489
+  high: 19.509
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-06'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 7.619
+  value_normalised: 7.619
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 7.609
+  high: 7.629
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £7.089m (Bank Rate 8.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-06'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 15.513
+  value_normalised: 15.513
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 15.503
+  high: 15.523
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-13'
+  breakdown: boe_bullion_gbp_m
+  value: 12.737
+  value_normalised: 12.737
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 12.727
+  high: 12.747
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-13'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.672
+  value_normalised: 19.672
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.662
+  high: 19.682
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-13'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 8.16
+  value_normalised: 8.16
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 8.15
+  high: 8.17
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £7.541m (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-13'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 13.693
+  value_normalised: 13.693
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 13.683
+  high: 13.703
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-20'
+  breakdown: boe_bullion_gbp_m
+  value: 13.746
+  value_normalised: 13.746
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 13.736
+  high: 13.756
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-20'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 20.022
+  value_normalised: 20.022
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 20.012
+  high: 20.032
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-20'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 8.889
+  value_normalised: 8.889
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 8.879
+  high: 8.899
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £8.199m (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-20'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 12.028
+  value_normalised: 12.028
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 12.018
+  high: 12.038
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-27'
+  breakdown: boe_bullion_gbp_m
+  value: 14.608
+  value_normalised: 14.608
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 14.598
+  high: 14.618
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-27'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 19.665
+  value_normalised: 19.665
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 19.655
+  high: 19.675
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-27'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 10.209
+  value_normalised: 10.209
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 10.199
+  high: 10.219
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £9.419m (Bank Rate 5.0%).
+- year: 1858
+  month: 1
+  date: '1858-01-27'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 10.796
+  value_normalised: 10.796
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 10.786
+  high: 10.806
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-04'
+  breakdown: boe_bullion_gbp_m
+  value: 13.486
+  value_normalised: 13.486
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 13.476
+  high: 13.496
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-04'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 22.333
+  value_normalised: 22.333
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 22.323
+  high: 22.343
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-04'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.919
+  value_normalised: 6.919
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.909
+  high: 6.929
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £6.153m (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-04'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 12.55
+  value_normalised: 12.55
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 12.54
+  high: 12.56
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-11'
+  breakdown: boe_bullion_gbp_m
+  value: 13.363
+  value_normalised: 13.363
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 13.353
+  high: 13.373
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-11'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 22.045
+  value_normalised: 22.045
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 22.035
+  high: 22.055
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-11'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 7.189
+  value_normalised: 7.189
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 7.179
+  high: 7.199
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £6.318m (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-11'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 10.069
+  value_normalised: 10.069
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 10.059
+  high: 10.079
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-18'
+  breakdown: boe_bullion_gbp_m
+  value: 13.042
+  value_normalised: 13.042
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 13.032
+  high: 13.052
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-18'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 22.304
+  value_normalised: 22.304
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 22.294
+  high: 22.314
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-18'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.585
+  value_normalised: 6.585
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.575
+  high: 6.595
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £5.738m (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-18'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 9.685
+  value_normalised: 9.685
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 9.675
+  high: 9.695
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-25'
+  breakdown: boe_bullion_gbp_m
+  value: 13.005
+  value_normalised: 13.005
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 12.995
+  high: 13.015
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-25'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 22.161
+  value_normalised: 22.161
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 22.151
+  high: 22.171
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-25'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.695
+  value_normalised: 6.695
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.685
+  high: 6.705
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £5.844m (Bank Rate 6.0%).
+- year: 1866
+  month: 4
+  date: '1866-04-25'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 9.216
+  value_normalised: 9.216
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 9.206
+  high: 9.226
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-02'
+  breakdown: boe_bullion_gbp_m
+  value: 12.712
+  value_normalised: 12.712
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 12.702
+  high: 12.722
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-02'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 22.873
+  value_normalised: 22.873
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 22.863
+  high: 22.883
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-02'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 5.636
+  value_normalised: 5.636
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 5.626
+  high: 5.646
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.839m (Bank Rate 6.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-02'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.087
+  value_normalised: 11.087
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.077
+  high: 11.097
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-09'
+  breakdown: boe_bullion_gbp_m
+  value: 12.295
+  value_normalised: 12.295
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 12.285
+  high: 12.305
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-09'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 22.344
+  value_normalised: 22.344
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 22.334
+  high: 22.354
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-09'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 5.812
+  value_normalised: 5.812
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 5.802
+  high: 5.822
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.950m (Bank Rate 8.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-09'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.53
+  value_normalised: 11.53
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.52
+  high: 11.54
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-16'
+  breakdown: boe_bullion_gbp_m
+  value: 11.852
+  value_normalised: 11.852
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 11.842
+  high: 11.862
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-16'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 26.121
+  value_normalised: 26.121
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 26.111
+  high: 26.131
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-16'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 1.203
+  value_normalised: 1.203
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 1.193
+  high: 1.213
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £0.731m (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-16'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 21.597
+  value_normalised: 21.597
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 21.587
+  high: 21.607
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-23'
+  breakdown: boe_bullion_gbp_m
+  value: 11.3
+  value_normalised: 11.3
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 11.29
+  high: 11.31
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-23'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 25.47
+  value_normalised: 25.47
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 25.46
+  high: 25.48
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-23'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 1.388
+  value_normalised: 1.388
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 1.378
+  high: 1.398
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £0.831m (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-23'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 21.705
+  value_normalised: 21.705
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 21.695
+  high: 21.715
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-30'
+  breakdown: boe_bullion_gbp_m
+  value: 11.434
+  value_normalised: 11.434
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 11.424
+  high: 11.444
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-30'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 26.019
+  value_normalised: 26.019
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 26.009
+  high: 26.029
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-30'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 0.86
+  value_normalised: 0.86
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 0.85
+  high: 0.87
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £0.415m (Bank Rate 10.0%).
+- year: 1866
+  month: 5
+  date: '1866-05-30'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 24.07
+  value_normalised: 24.07
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 24.06
+  high: 24.08
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-06'
+  breakdown: boe_bullion_gbp_m
+  value: 12.62
+  value_normalised: 12.62
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 12.61
+  high: 12.63
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-06'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 25.453
+  value_normalised: 25.453
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 25.443
+  high: 25.463
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-06'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 2.826
+  value_normalised: 2.826
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 2.816
+  high: 2.836
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.167m (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-06'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 22.377
+  value_normalised: 22.377
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 22.367
+  high: 22.387
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-13'
+  breakdown: boe_bullion_gbp_m
+  value: 13.696
+  value_normalised: 13.696
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 13.686
+  high: 13.706
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-13'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 25.966
+  value_normalised: 25.966
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 25.956
+  high: 25.976
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-13'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.516
+  value_normalised: 3.516
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.506
+  high: 3.526
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.729m (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-13'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 21.871
+  value_normalised: 21.871
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 21.861
+  high: 21.881
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-20'
+  breakdown: boe_bullion_gbp_m
+  value: 14.174
+  value_normalised: 14.174
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 14.164
+  high: 14.184
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-20'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 25.107
+  value_normalised: 25.107
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 25.097
+  high: 25.117
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-20'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.744
+  value_normalised: 4.744
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.734
+  high: 4.754
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.067m (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-20'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 21.784
+  value_normalised: 21.784
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 21.774
+  high: 21.794
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-27'
+  breakdown: boe_bullion_gbp_m
+  value: 14.171
+  value_normalised: 14.171
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 14.161
+  high: 14.181
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-27'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 24.824
+  value_normalised: 24.824
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 24.814
+  high: 24.834
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-27'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 5.218
+  value_normalised: 5.218
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 5.208
+  high: 5.228
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.347m (Bank Rate 10.0%).
+- year: 1866
+  month: 6
+  date: '1866-06-27'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 21.345
+  value_normalised: 21.345
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 21.335
+  high: 21.355
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-04'
+  breakdown: boe_bullion_gbp_m
+  value: 14.148
+  value_normalised: 14.148
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 14.138
+  high: 14.158
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-04'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 25.812
+  value_normalised: 25.812
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 25.802
+  high: 25.822
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-04'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.065
+  value_normalised: 4.065
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.055
+  high: 4.075
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £3.336m (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-04'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 21.285
+  value_normalised: 21.285
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 21.275
+  high: 21.295
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-11'
+  breakdown: boe_bullion_gbp_m
+  value: 13.288
+  value_normalised: 13.288
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 13.278
+  high: 13.298
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-11'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 25.193
+  value_normalised: 25.193
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 25.183
+  high: 25.203
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-11'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.801
+  value_normalised: 3.801
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.791
+  high: 3.811
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £3.095m (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-11'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 19.18
+  value_normalised: 19.18
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 19.17
+  high: 19.19
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-18'
+  breakdown: boe_bullion_gbp_m
+  value: 12.92
+  value_normalised: 12.92
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 12.91
+  high: 12.93
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-18'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 25.421
+  value_normalised: 25.421
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 25.411
+  high: 25.431
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-18'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.225
+  value_normalised: 3.225
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.215
+  high: 3.235
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.498m (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-18'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 18.163
+  value_normalised: 18.163
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 18.153
+  high: 18.173
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-25'
+  breakdown: boe_bullion_gbp_m
+  value: 12.893
+  value_normalised: 12.893
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 12.883
+  high: 12.903
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-25'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 25.263
+  value_normalised: 25.263
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 25.253
+  high: 25.273
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-25'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.454
+  value_normalised: 3.454
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.444
+  high: 3.464
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.630m (Bank Rate 10.0%).
+- year: 1866
+  month: 7
+  date: '1866-07-25'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 17.155
+  value_normalised: 17.155
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 17.145
+  high: 17.165
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-01'
+  breakdown: boe_bullion_gbp_m
+  value: 12.932
+  value_normalised: 12.932
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 12.922
+  high: 12.942
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-01'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 25.52
+  value_normalised: 25.52
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 25.51
+  high: 25.53
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-01'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.273
+  value_normalised: 3.273
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.263
+  high: 3.283
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.412m (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-01'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 16.48
+  value_normalised: 16.48
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 16.47
+  high: 16.49
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-08'
+  breakdown: boe_bullion_gbp_m
+  value: 12.775
+  value_normalised: 12.775
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 12.765
+  high: 12.785
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-08'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 25.042
+  value_normalised: 25.042
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 25.032
+  high: 25.052
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-08'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 3.58
+  value_normalised: 3.58
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 3.57
+  high: 3.59
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £2.733m (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-08'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 16.067
+  value_normalised: 16.067
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 16.057
+  high: 16.077
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-15'
+  breakdown: boe_bullion_gbp_m
+  value: 13.152
+  value_normalised: 13.152
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 13.142
+  high: 13.162
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-15'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 24.54
+  value_normalised: 24.54
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 24.53
+  high: 24.55
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-15'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 4.611
+  value_normalised: 4.611
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 4.601
+  high: 4.621
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £3.612m (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-15'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 15.026
+  value_normalised: 15.026
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 15.016
+  high: 15.036
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 10.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-22'
+  breakdown: boe_bullion_gbp_m
+  value: 13.691
+  value_normalised: 13.691
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 13.681
+  high: 13.701
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 8.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-22'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 24.182
+  value_normalised: 24.182
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 24.172
+  high: 24.192
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 8.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-22'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 5.59
+  value_normalised: 5.59
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 5.58
+  high: 5.6
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £4.509m (Bank Rate 8.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-22'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 14.683
+  value_normalised: 14.683
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 14.673
+  high: 14.693
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 8.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-29'
+  breakdown: boe_bullion_gbp_m
+  value: 14.732
+  value_normalised: 14.732
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 14.722
+  high: 14.742
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 7.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-29'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 23.899
+  value_normalised: 23.899
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 23.889
+  high: 23.909
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 7.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-29'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.934
+  value_normalised: 6.934
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.924
+  high: 6.944
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £5.834m (Bank Rate 7.0%).
+- year: 1866
+  month: 8
+  date: '1866-08-29'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 13.757
+  value_normalised: 13.757
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 13.747
+  high: 13.767
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 7.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-05'
+  breakdown: boe_bullion_gbp_m
+  value: 15.098
+  value_normalised: 15.098
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 15.088
+  high: 15.108
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 6.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-05'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 24.221
+  value_normalised: 24.221
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 24.211
+  high: 24.231
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 6.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-05'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 6.974
+  value_normalised: 6.974
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 6.964
+  high: 6.984
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £5.877m (Bank Rate 6.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-05'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 12.916
+  value_normalised: 12.916
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 12.906
+  high: 12.926
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 6.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-12'
+  breakdown: boe_bullion_gbp_m
+  value: 14.893
+  value_normalised: 14.893
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 14.883
+  high: 14.903
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-12'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 23.472
+  value_normalised: 23.472
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 23.462
+  high: 23.482
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-12'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 7.503
+  value_normalised: 7.503
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 7.493
+  high: 7.513
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £6.421m (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-12'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 12.115
+  value_normalised: 12.115
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 12.105
+  high: 12.125
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-19'
+  breakdown: boe_bullion_gbp_m
+  value: 15.158
+  value_normalised: 15.158
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 15.148
+  high: 15.168
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-19'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 23.317
+  value_normalised: 23.317
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 23.307
+  high: 23.327
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-19'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 7.907
+  value_normalised: 7.907
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 7.897
+  high: 7.917
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £6.841m (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-19'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.757
+  value_normalised: 11.757
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.747
+  high: 11.767
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-26'
+  breakdown: boe_bullion_gbp_m
+  value: 15.636
+  value_normalised: 15.636
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 15.626
+  high: 15.646
+  band_basis: author_range
+  notes: Weekly BoE Issue Department total coin and bullion (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-26'
+  breakdown: boe_notes_in_circulation_gbp_m
+  value: 23.05
+  value_normalised: 23.05
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W1 (Issue Department
+    weekly return)
+  low: 23.04
+  high: 23.06
+  band_basis: author_range
+  notes: Weekly BoE notes in circulation outside the Bank (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-26'
+  breakdown: boe_banking_dept_reserve_gbp_m
+  value: 8.68
+  value_normalised: 8.68
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 8.67
+  high: 8.69
+  band_basis: author_range
+  notes: Weekly BoE Banking Department reserve of notes and coin; notes-only reserve £7.586m (Bank Rate 5.0%).
+- year: 1866
+  month: 9
+  date: '1866-09-26'
+  breakdown: boe_discounts_and_advances_gbp_m
+  value: 11.395
+  value_normalised: 11.395
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet W2 (Banking Department
+    weekly return)
+  low: 11.385
+  high: 11.405
+  band_basis: author_range
+  notes: Weekly BoE Banking Department bill discounts and advances (private emergency liquidity) (Bank Rate 5.0%).

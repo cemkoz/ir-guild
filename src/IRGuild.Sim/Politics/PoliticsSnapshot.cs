@@ -15,7 +15,8 @@ public sealed record PoliticsSnapshot(
     int BoroughsAvailable, long BoroughPriceFarthings, int PlacesAvailable, long PlaceCostFarthings,
     IReadOnlyList<LeagueSnapshot> Leagues,
     DebateSnapshot? Debate, DivisionSnapshot? LastDivision, bool Revolution, bool InteractiveDebates,
-    IReadOnlyList<FrameSnapshot> Frames, int SessionMonth)
+    IReadOnlyList<FrameSnapshot> Frames, int SessionMonth,
+    IReadOnlyList<PartySnapshot>? Parties = null, IReadOnlyList<BlocSnapshot>? Blocs = null, long PartyCohesionPermille = 0)
 {
     internal static PoliticsSnapshot? From(GameData data, WorldState s)
     {
@@ -42,13 +43,35 @@ public sealed record PoliticsSnapshot(
                 a.PlotKind >= 0 ? GameData.PlotKindNames[a.PlotKind] : null, FirmId(a.TargetFirm), a.Permille, def?.Calibration,
                 p.Factions.Select(f => new StakeSnapshot(f.Id, a.Stakes[f.Index].MulRound(1000))).ToArray(),
                 Enumerable.Range(0, ps.FirmCount).Where(f => a.Stance[f] > 0).Select(f => s.Firms[f].Id).ToArray(),
-                Enumerable.Range(0, ps.FirmCount).Where(f => a.Stance[f] < 0).Select(f => s.Firms[f].Id).ToArray());
+                Enumerable.Range(0, ps.FirmCount).Where(f => a.Stance[f] < 0).Select(f => s.Firms[f].Id).ToArray())
+            {
+                SessionsLeft = a.Stage == ActStage.Proposed && a.Promoter >= 0 && a.Kind != ActKind.Private ? p.BillMaxSessions - (a.Sessions - a.StartSessions)
+                    : a.Stage == ActStage.Proposed && a.Kind == ActKind.Private ? p.PrivateMaxSessions - a.Sessions : 0,
+                PartyLine = PoliticsSystem.PartyLineOf(p, a) is { } line
+                    ? p.Parties.Select(q => new PartyLineSnapshot(q.Id, line[q.Index].MulRound(1000))).ToArray() : null,
+                Leans = p.Parties.Length == 0 ? null
+                    : p.Factions.SelectMany(f => p.Parties.Select(q => new BlocLeanSnapshot(f.Id, q.Id, PoliticsSystem.BlocLean(p, a, f.Index, q.Index).MulRound(1000)))).ToArray(),
+            };
         }).ToArray();
+        PartySnapshot[]? parties = null; BlocSnapshot[]? blocs = null;
+        if (p.Parties.Length > 0)
+        {
+            parties = p.Parties.Select(q =>
+            {
+                Fixed seats = Fixed.Zero;
+                foreach (var f in p.Factions) seats += ps.FactionSeats[f.Index] * f.PartyShare[q.Index];
+                var (name, adj) = q.In(year);
+                return new PartySnapshot(q.Id, name, adj, seats.MulRound(1000));
+            }).ToArray();
+            blocs = p.Factions.SelectMany(f => p.Parties.Where(q => f.PartyShare[q.Index] > Fixed.Zero).Select(q =>
+                new BlocSnapshot(f.Id, q.Id, $"{q.In(year).Adjective} {f.Short}", (ps.FactionSeats[f.Index] * f.PartyShare[q.Index]).MulRound(1000)))).ToArray();
+        }
         var families = s.Firms.Select(f => new FamilyPoliticsSnapshot(f.Id, ps.Boroughs[f.Index], ps.Places[f.Index], ps.Seats[f.Index],
             ps.StandingForSeat[f.Index], StatusBridge.Sigma(data, s, f.Index).MulRound(1000), ps.SpendLastMonth[f.Index], ps.IncomeLastMonth[f.Index],
             ps.Notoriety[f.Index].MulRound(1000),
             Enumerable.Range(0, ps.FirmCount).Where(g => ps.Hostility[f.Index * ps.FirmCount + g].Raw > 0)
-                .Select(g => new HostilitySnapshot(s.Firms[g].Id, ps.Hostility[f.Index * ps.FirmCount + g].MulRound(1000))).ToArray())).ToArray();
+                .Select(g => new HostilitySnapshot(s.Firms[g].Id, ps.Hostility[f.Index * ps.FirmCount + g].MulRound(1000))).ToArray())
+            { NextBillYear = PoliticsSystem.NextBillYear(data, s, f.Index) is var nb && nb > year ? nb : 0 }).ToArray();
         DebateSnapshot? debate = null;
         if (ps.Debate is { } d)
         {
@@ -80,7 +103,8 @@ public sealed record PoliticsSnapshot(
             ps.Leagues.Select(l => new LeagueSnapshot(l.Id, ps.Acts[l.Act].Id, l.Side > 0 ? "aye" : "no", s.Firms[l.Founder].Id,
                 Enumerable.Range(0, ps.FirmCount).Where(f => l.Members[f]).Select(f => s.Firms[f].Id).ToArray())).ToArray(),
             debate, div, ps.Revolution, ps.InteractiveDebates,
-            p.Frames.Where(f => f.FromYear <= year).Select(f => new FrameSnapshot(f.Id, f.Name)).ToArray(), p.SessionMonth);
+            p.Frames.Where(f => f.FromYear <= year).Select(f => new FrameSnapshot(f.Id, f.Name)).ToArray(), p.SessionMonth,
+            parties, blocs, p.PartyCohesion.MulRound(1000));
     }
 }
 
@@ -88,13 +112,31 @@ public sealed record StakeSnapshot(string Faction, long Permille);
 public sealed record ActSnapshot(string Id, string Name, string Kind, string Stage, bool Major, int HistoricalYear, int ProposedYear, int PassedYear,
     string? Promoter, long OpinionPermille, long ProbabilityNowPermille, long LastProbabilityPermille, long LastContestPermille,
     long ProEffortFarthings, long ConEffortFarthings, string Template, string? Good, string? City, string? PlotKind, string? TargetFirm,
-    int Permille, string? Calibration, IReadOnlyList<StakeSnapshot> Stakes, IReadOnlyList<string> For, IReadOnlyList<string> Against);
+    int Permille, string? Calibration, IReadOnlyList<StakeSnapshot> Stakes, IReadOnlyList<string> For, IReadOnlyList<string> Against)
+{
+    /// <summary>Sessions a family's bill or petition has left before it lapses (0 = not on a lapse clock).</summary>
+    public int SessionsLeft { get; init; }
+    /// <summary>Party line per party on a party question (permille, −1000..1000); null = free vote.</summary>
+    public IReadOnlyList<PartyLineSnapshot>? PartyLine { get; init; }
+    /// <summary>Lean of every (interest, party) bloc on this Act, permille; null when there is no party model.</summary>
+    public IReadOnlyList<BlocLeanSnapshot>? Leans { get; init; }
+}
+/// <summary>A party with its name in the current year (Tories → Conservatives 1834, Whigs → Liberals 1859) and seat share.</summary>
+public sealed record PartySnapshot(string Id, string Name, string Adjective, long SeatsPermille);
+/// <summary>An interest's members within one party, e.g. "Tory landed interest".</summary>
+public sealed record BlocSnapshot(string Faction, string Party, string Name, long SeatsPermille);
+public sealed record PartyLineSnapshot(string Party, long Permille);
+public sealed record BlocLeanSnapshot(string Faction, string Party, long Permille);
 public sealed record FactionSnapshot(string Id, string Name, long SeatsPermille);
 public sealed record GroupSnapshot(string Id, string Name, long GrievancePermille);
 public sealed record LeverSnapshot(string Id, string Name, bool On);
 public sealed record HostilitySnapshot(string Toward, long Permille);
 public sealed record FamilyPoliticsSnapshot(string Firm, int Boroughs, int Places, int Seats, bool Standing, long SigmaPermille,
-    long SpendLastMonth, long IncomeLastMonth, long NotorietyPermille, IReadOnlyList<HostilitySnapshot> Hostility);
+    long SpendLastMonth, long IncomeLastMonth, long NotorietyPermille, IReadOnlyList<HostilitySnapshot> Hostility)
+{
+    /// <summary>Year the family may next bring in a bill; 0 = it may now.</summary>
+    public int NextBillYear { get; init; }
+}
 public sealed record LeagueSnapshot(int Id, string Act, string Side, string Founder, IReadOnlyList<string> Members);
 public sealed record DebateSeatSnapshot(string Firm, bool Pledged, bool Spoke, bool Rebutted, bool Abstained, int Side, long PledgeFarthings,
     SpeechLabels? Speech, SpeechLabels? Rebuttal);

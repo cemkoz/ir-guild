@@ -78,9 +78,14 @@ public partial class Main
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, SizeFlagsVertical = SizeFlags.ShrinkCenter });
         var names = Ui.Column(0);
         names.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        var nm = Ui.Row(Ui.Label(BuildingName(b.Type) + (b.Level > 1 ? $" ×{b.Level}" : ""), 17, UiTheme.Ink), Ui.Label("· " + g.City(b.City).Name, 16, UiTheme.InkSoft));
+        var wn = Ui.Label(BuildingName(b.Type) + (b.Level > 1 ? $" ×{b.Level}" : ""), 18, Rich.Ink(Rich.Kind.Arts));
+        wn.TooltipText = "~arts:" + b.Type; wn.MouseFilter = MouseFilterEnum.Pass;   // hover card (RichText/)
+        var tn = Ui.Label("· " + g.City(b.City).Name, 17, Rich.Ink(Rich.Kind.Town));
+        tn.TooltipText = "~town:" + b.City; tn.MouseFilter = MouseFilterEnum.Pass;
+        var nm = Ui.Row(wn, tn);
         names.AddChild(nm);
-        names.AddChild(Ui.Italic(InOut(b) + (b.Status == "Working" ? "" : " · " + StatusText(b.Status)), 13, b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad));
+        // Plain, linked goods (was an italic subline).
+        names.AddChild(Rich.Label(Rich.Auto(InOut(b)) + (b.Status == "Working" ? "" : " · " + StatusText(b)), 15, b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad));
         row.AddChild(names);
 
         var p = Ui.Label(Signed(b.ProfitLastMonth), 17, Ui.ProfitColor(b.ProfitLastMonth));
