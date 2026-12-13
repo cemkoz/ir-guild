@@ -89,6 +89,12 @@
       "maximum": 4,
       "description": "Convexity of the agency loss in managed load (1 = linear)."
     },
+    "runHysteresis": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.5,
+      "description": "Stop/restart band for auto-selling works, as a share of a batch's output value."
+    },
     "agencyLossCap": {
       "type": "number",
       "minimum": 0,

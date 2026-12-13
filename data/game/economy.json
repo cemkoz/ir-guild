@@ -15,6 +15,7 @@
   "managerSalaryPerMonthFarthings": 2880,
   "agencyLossPerSpan": 0.08,
   "agencyLossExponent": 2,
+  "runHysteresis": 0.05,
   "agencyLossCap": 0.6,
   "creditCollateralShare": 0.5,
   "creditInterestAnnual": 0.05,

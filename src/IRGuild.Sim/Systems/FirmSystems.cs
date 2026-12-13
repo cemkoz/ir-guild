@@ -35,7 +35,10 @@ internal static class FirmSystems
             long cap = GameClock.Slice(method.BatchesPerLevel * b.Level, week, GameClock.WeeksPerMonth);
             // The method's running cost (and any patent licence) replaces the recipe's (ADR-012).
             long margin = Markets.BatchMargin(data, s, b.City, r) + r.ConversionCostFarthings - convPerBatch;
-            bool runs = !b.AutoSellOutputs || margin > 0;
+            // Hysteresis: a running works stops below −band and an idle one restarts above +band (relighting a furnace or
+            // re-manning a pit is not free), so works don't chatter on and off around break-even.
+            long band = data.Economy.RunHysteresis == Fixed.Zero ? 0 : (data.Economy.RunHysteresis * UnitOutputValue(data, s, b.City, r)).Floor();
+            bool runs = !b.AutoSellOutputs || (b.Status == BuildingStatus.Unprofitable ? margin > band : margin > -band);
             long inVal = 0, units = 0; // input value per batch at the prices the margin used
             foreach (var i in r.Inputs) { inVal += i.Quantity * Markets.UnitValue(data, s, b.City, i.Good); units += i.Quantity; }
 

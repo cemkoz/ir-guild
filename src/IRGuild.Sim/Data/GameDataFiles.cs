@@ -126,6 +126,7 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("agencyLossPerSpan")] decimal AgencyLossPerSpan = 0m,
     [property: JsonPropertyName("agencyLossCap")] decimal AgencyLossCap = 0m,
     [property: JsonPropertyName("agencyLossExponent")] int AgencyLossExponent = 1,
+    [property: JsonPropertyName("runHysteresis")] decimal RunHysteresis = 0m,
     [property: JsonPropertyName("creditCollateralShare")] decimal CreditCollateralShare = 0m,
     [property: JsonPropertyName("creditInterestAnnual")] decimal CreditInterestAnnual = 0m,
     [property: JsonPropertyName("transportModes")] IReadOnlyDictionary<string, TransportModeFile>? TransportModes = null,

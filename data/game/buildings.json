@@ -3,10 +3,10 @@
     "id": "farm",
     "name": "Estate farm",
     "recipe": "farm_grain",
-    "buildCostFarthings": 576000,
+    "buildCostFarthings": 1497600,
     "wagesPerMonthFarthings": 9600,
     "batchesPerMonth": 8,
-    "calibration": "placeholder-phase0",
+    "calibration": "historical:uk_fixed_capital_by_sector_1770_1913 (buildCost only: farm_tenant_capital_gbp_per_acre 4.5 in 1770; 480 qr wheat a year at ~3 qr/acre on a four-course rotation is ~350 acres -> ~£1,560 tenant capital; rent sits in the recipe's conversion cost); wages and batches placeholder-phase0",
     "requiresResource": "grain",
     "plotKinds": [
       "field"
