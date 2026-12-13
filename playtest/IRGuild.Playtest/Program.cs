@@ -52,6 +52,29 @@ if (args[0] == "impact")
         new[] { 2, 10, 25 }, args.Length > 2 ? int.Parse(args[2], CultureInfo.InvariantCulture) : 12, Console.Out);
     return 0;
 }
+if (args[0] == "gaps")
+{
+    // irguild-playtest gaps [seeds] [years] [outDir] [traderSpec]: lineups none, 1 trader, 3 traders
+    int gs = args.Length > 1 ? int.Parse(args[1], CultureInfo.InvariantCulture) : 10;
+    int gy = args.Length > 2 ? int.Parse(args[2], CultureInfo.InvariantCulture) : 80;
+    string od = args.Length > 3 ? args[3] : "playtest/out/gaps";
+    string ts = args.Length > 4 ? args[4] : "arbitrageur:utility";
+    GapProbe.Run(GameData.LoadFromDirectory(FindDataDir()), gs, gy,
+        new[] { Array.Empty<string>(), new[] { ts }, new[] { ts, ts, ts } }, od, Environment.ProcessorCount);
+    Console.WriteLine($"gaps → {od}");
+    return 0;
+}
+if (args[0] == "contention")
+{
+    // irguild-playtest contention [seeds] [years] [outDir] [agents,comma,separated]
+    int cs = args.Length > 1 ? int.Parse(args[1], CultureInfo.InvariantCulture) : 12;
+    int cy = args.Length > 2 ? int.Parse(args[2], CultureInfo.InvariantCulture) : 30;
+    string od = args.Length > 3 ? args[3] : "playtest/out/contention";
+    var ag = (args.Length > 4 ? args[4] : "passive,leverager:utility,greedy:utility,cautious:utility,trader:utility,industrialist:utility,integrator:utility,balanced:utility,balanced:random").Split(',');
+    Contention.Run(GameData.LoadFromDirectory(FindDataDir()), cs, cy, ag, od, Environment.ProcessorCount);
+    Console.WriteLine($"contention → {od}");
+    return 0;
+}
 if (args[0] != "batch") return Usage();
 
 string agentsArg = "all", start = "merchant", outDir = "playtest/out", dataDir = FindDataDir(), modes = "solo";

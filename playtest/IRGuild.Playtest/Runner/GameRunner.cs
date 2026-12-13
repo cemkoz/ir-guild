@@ -89,7 +89,7 @@ public static class GameRunner
     }
 
     public static WorldResult Run(GameData data, ulong seed, int years, IReadOnlyList<string> specs, string scenario,
-        string startOption = "merchant")
+        string startOption = "merchant", Action<Simulation, WorldSnapshot, IReadOnlyList<string>>? onMonth = null)
     {
         var wall = System.Diagnostics.Stopwatch.StartNew();
         var seatSpecs = specs.Where(s => s != Baseline).ToList();
@@ -132,6 +132,7 @@ public static class GameRunner
             }
             sim.StepMonth();
             var ms = sim.Snapshot();
+            onMonth?.Invoke(sim, ms, firmIds);
             foreach (var f in ms.Firms) profitAcc[f.Id] = (profitAcc.TryGetValue(f.Id, out var acc) ? acc : 0) + f.LastMonthProfit;
             foreach (var k in prices.Keys)
             {

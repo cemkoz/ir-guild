@@ -38,7 +38,10 @@ public sealed record Persona(
     /// <summary>Leverage-loop probe: borrows to the line for anything returning above ~8% (i = 5%).</summary>
     public static readonly Persona Leverager = new("leverager", 0.08, 0.0, 0.0, 3, 1, All, Leverage: 1.0);
 
-    public static IReadOnlyList<Persona> Presets { get; } = new[] { Greedy, Cautious, Trader, Industrialist, Integrator, Balanced, Leverager };
+    /// <summary>Optimising trading house for the price-gap validation: routes only, low hurdle, full credit, monthly.</summary>
+    public static readonly Persona Arbitrageur = new("arbitrageur", 0.06, 0.0, 0.0, 4, 1, new[] { PlanKind.Route, PlanKind.Close }, Leverage: 1.0);
+
+    public static IReadOnlyList<Persona> Presets { get; } = new[] { Greedy, Cautious, Trader, Industrialist, Integrator, Balanced, Leverager, Arbitrageur };
 }
 
 /// <summary>The decision model: picks which candidate plans to execute this review.</summary>
