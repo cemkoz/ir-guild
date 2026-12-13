@@ -32,7 +32,7 @@ public static class Ui
     public static Label Italic(string text, int size = 14, Color? color = null, bool wrap = false)
     {
         var l = Label(text, size, color ?? UiTheme.InkSoft, wrap);
-        if ((_italic ??= LoadFont("LibreCaslonText-Italic-Variable.ttf")) is { } f) l.AddThemeFontOverride("font", f);
+        l.AddThemeFontOverride("font", IRGuild.Client.Widgets.Kit.Italic);   // Kit.Italic turns off the Caslon long-s ligatures
         return l;
     }
 
