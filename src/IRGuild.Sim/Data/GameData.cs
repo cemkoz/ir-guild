@@ -241,7 +241,7 @@ public sealed class GameData
             }
             return new City(i, c.Id, c.Name, c.Population1770, Fixed.FromDecimal(c.AnnualPopulationGrowth),
                 initial, target, hasMarket, endow, inds, resources, c.MapX, c.MapY, plotIds.ToArray(), plotKinds.ToArray())
-            { Abroad = c.Abroad, Region = c.Region };
+            { Abroad = c.Abroad, Region = c.Region, AgencyCommission = Fixed.FromDecimal(c.AgencyCommission) };
         }).ToList();
         int C(string id)
         {
@@ -471,6 +471,8 @@ public sealed record City(int Index, string Id, string Name, long Population1770
     /// <summary>An overseas port (ADR-008): trade only, no plots; prices set by a deep local market.</summary>
     public bool Abroad { get; init; }
     public string? Region { get; init; }
+    /// <summary>Ports abroad (ADR-024 addendum): the agent's commission on the value of every purchase and sale a firm makes here.</summary>
+    public Fixed AgencyCommission { get; init; }
 }
 public sealed record BuildingType(int Index, string Id, string Name, int Recipe, long BuildCostFarthings,
     long WagesPerMonthFarthings, long BatchesPerMonth, int RequiresResource, string[] PlotKinds)

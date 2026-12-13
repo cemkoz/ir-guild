@@ -15,3 +15,11 @@ Historically, British merchants traded abroad through correspondents and commiss
 ## Open
 - The merchant start could begin with one agency (e.g. New York) if playtests show overseas trade is too hidden.
 - A richer agent: information lag on abroad prices for players without the telegraph (ADR-023), and an agent's skill or trustworthiness (agency loss).
+
+## Addendum (2026-12-13): the agent's commission
+Source: `data/history/series/uk_overseas_merchant_agency_costs_1800` (Gemini T12c). British houses traded abroad through correspondents who took a commission on turnover: 2.5% at Hamburg and New York (US factors likewise), 5% at the Bombay and Canton agency houses and the Brazilian ports. A resident agent cost £300-500 a year.
+- **Commission, not flat upkeep.** New optional city field `agencyCommission` (schema: cities; 0.025 for US South, New York, Hamburg; 0.05 for Bombay, Canton, Pará). `Trade.Agencies.Commission` charges it in cash on every firm purchase (`Markets.Buy`) and sale (`Markets.Sell`, paced sales in `Logistics.Fill`) at that port, booked with carriage as trade overhead. AI `TradeMargin` deducts it on both legs. Del credere (a further 2.5% to guarantee the buyer) is not charged: the game has no buyer default.
+- **Why not the resident agent's £300-500/yr.** As a flat monthly upkeep it bankrupted small AI overseas houses (AI survival over 24 seeds fell from 0.70 to 0.65; AiHouseTests guards 2/3). A commission scales with the business, as it did historically. With it, AI survival is 132/192 vs 128/192 without, the leading house's share 0.59 vs 0.58, and AI agency use is unchanged.
+- **Fee stays £300, upkeep £5.** The series puts a correspondent's setup at £0-300 (central £100), but at £100 AI survival fell to 121/192: cheap entry draws marginal houses abroad. £300 is the top of the sourced range (passage, legal costs, references for a first venture).
+- `SellNow`'s dealer discount now subtracts from cash rather than resetting it, so the commission survives an instant sale.
+- Client: the agency dialogue should show the port's commission (`City.AgencyCommission`) next to the fee and upkeep (engine thread).

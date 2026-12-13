@@ -1,5 +1,6 @@
 using IRGuild.Sim.Commands;
 using IRGuild.Sim.Data;
+using IRGuild.Sim.Numerics;
 using IRGuild.Sim.World;
 
 namespace IRGuild.Sim.Trade;
@@ -12,6 +13,20 @@ public static class Agencies
 {
     /// <summary>Whether the firm may trade at this city: always at home towns; abroad only with an agency.</summary>
     public static bool MayTrade(GameData data, Firm f, int city) => !data.Cities[city].Abroad || f.Agencies[city];
+
+    /// <summary>
+    /// The agent's commission on a purchase or sale of this value at this city (zero at home), charged in cash and booked
+    /// with carriage as trade overhead. Returns the commission.
+    /// </summary>
+    public static long Commission(GameData data, Firm f, int city, long value)
+    {
+        Fixed rate = data.Cities[city].AgencyCommission;
+        if (value <= 0 || rate <= Fixed.Zero) return 0;
+        long c = rate.MulRound(value);
+        f.Cash -= c;
+        f.CarriageThisMonth += c;
+        return c;
+    }
 
     internal static void Open(GameData data, WorldState s, Firm f, int city)
     {

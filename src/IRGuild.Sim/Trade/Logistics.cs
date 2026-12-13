@@ -339,6 +339,7 @@ public static class Logistics
         f.Cash += revenue;
         f.SalesThisMonth += revenue;
         f.MarketFeesThisMonth += Markets.WedgeFee(data.Economy, revenue);
+        Agencies.Commission(data, f, city, revenue);
     }
 
     /// <summary>
@@ -350,13 +351,12 @@ public static class Logistics
         int ix = s.Ix(city, good);
         long fromOffer = Math2.MinLong(f.OnOffer[ix], Math2.MaxLong(0, qty - f.Inventory[ix]));
         if (fromOffer > 0) Withdraw(s, f, city, good, fromOffer);
-        long cashBefore = f.Cash, salesBefore = f.SalesThisMonth;
         var (sold, revenue) = Markets.Sell(data, s, f, city, good, qty);
         long discount = data.Economy.DealerDiscount.MulRound(revenue);
         if (discount > 0)
         {
-            f.Cash = cashBefore + revenue - discount;
-            f.SalesThisMonth = salesBefore + revenue - discount;
+            f.Cash -= discount;
+            f.SalesThisMonth -= discount;
         }
         return (sold, revenue - discount);
     }

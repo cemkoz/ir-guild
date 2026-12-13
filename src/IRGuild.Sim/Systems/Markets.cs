@@ -169,6 +169,7 @@ internal static class Markets
         f.Cash -= cost;
         f.PurchasesThisMonth += cost;
         f.MarketFeesThisMonth += FeeIn(data.Economy, cost, purchase: true);
+        IRGuild.Sim.Trade.Agencies.Commission(data, f, city, cost);
         return (qty, cost);
     }
 
@@ -185,6 +186,7 @@ internal static class Markets
         f.Cash += revenue;
         f.SalesThisMonth += revenue;
         f.MarketFeesThisMonth += FeeIn(data.Economy, revenue, purchase: false);
+        IRGuild.Sim.Trade.Agencies.Commission(data, f, city, revenue);
         return (qty, revenue);
     }
 

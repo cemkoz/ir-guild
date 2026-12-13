@@ -50,6 +50,31 @@ public class AgencyTests
     }
 
     [Fact]
+    public void TheAgentTakesItsCommission_OnPurchasesAbroad_NotAtHome()
+    {
+        // ADR-024 addendum (uk_overseas_merchant_agency_costs_1800): 2.5% at New York, 5% at Bombay, nothing at home.
+        var d = TestData.Load();
+        Assert.Equal(Numerics.Fixed.FromDecimal(0.025m), d.Cities[d.CityIndex("new_york")].AgencyCommission);
+        Assert.Equal(Numerics.Fixed.FromDecimal(0.05m), d.Cities[d.CityIndex("bombay")].AgencyCommission);
+        var sim = new Simulation(d, 1, "merchant");
+        sim.Enqueue(new OpenAgencyCommand(0, P, "new_york"));
+        sim.RunTicks(1);
+        var f = sim.State.Firms.First(x => x.Id == P);
+        long cash0 = f.Cash, carriage0 = f.CarriageThisMonth, bought0 = f.PurchasesThisMonth;
+        sim.Enqueue(new BuyCommand(sim.State.Tick, P, "new_york", "grain", 10));
+        sim.RunTicks(1);
+        long cost = f.PurchasesThisMonth - bought0, commission = f.CarriageThisMonth - carriage0;
+        Assert.True(cost > 0);
+        Assert.Equal(Numerics.Fixed.FromDecimal(0.025m).MulRound(cost), commission);
+        Assert.Equal(cash0 - cost - commission, f.Cash);
+
+        long carriage1 = f.CarriageThisMonth;
+        sim.Enqueue(new BuyCommand(sim.State.Tick, P, "london", "grain", 10));
+        sim.RunTicks(1);
+        Assert.Equal(carriage1, f.CarriageThisMonth);
+    }
+
+    [Fact]
     public void AiTradingHouses_OpenAgenciesWhereTheyTrade()
     {
         // Overseas ventures are rare and seed-dependent (the first is around 1805-1830), so watch two seeds for 60 years.

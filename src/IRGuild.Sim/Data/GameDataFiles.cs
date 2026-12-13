@@ -67,7 +67,8 @@ public sealed record CityFile(
     [property: JsonPropertyName("plots")] IReadOnlyDictionary<string, int>? Plots = null,
     [property: JsonPropertyName("abroad")] bool Abroad = false,
     [property: JsonPropertyName("region")] string? Region = null,
-    [property: JsonPropertyName("marketDepthMultiplier")] long? MarketDepthMultiplier = null);
+    [property: JsonPropertyName("marketDepthMultiplier")] long? MarketDepthMultiplier = null,
+    [property: JsonPropertyName("agencyCommission")] decimal AgencyCommission = 0m);
 
 public sealed record GoodQuantityFile(
     [property: JsonPropertyName("good")] string Good,

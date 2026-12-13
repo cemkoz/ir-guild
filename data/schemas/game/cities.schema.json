@@ -149,6 +149,12 @@
         "type": "integer",
         "minimum": 1,
         "description": "Overrides economy.marketDepthMultiplier for this town."
+      },
+      "agencyCommission": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.2,
+        "description": "Ports abroad (ADR-024 addendum): the agent's commission on the value of each purchase and sale a firm makes here."
       }
     },
     "required": [

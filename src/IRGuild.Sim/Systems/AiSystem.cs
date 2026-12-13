@@ -330,7 +330,9 @@ internal static class AiSystem
             Fixed loss = MarginalAgencyLoss(eco, Management.Load(s, f.Index) + extraLoad - span);
             agency = eco.ManagerSalaryPerMonthFarthings + loss.MulRound(revenue);
         }
-        return (revenue - risk - cost - carriage - agency, cost);
+        // The overseas agent's commission on both legs (ADR-024 addendum).
+        long commission = data.Cities[c].AgencyCommission.MulRound(cost) + data.Cities[d].AgencyCommission.MulRound(revenue);
+        return (revenue - risk - cost - carriage - agency - commission, cost);
     }
 
     // ───────────────────────── Canal and railway subscriptions (ADR-022) ─────────────────────────
