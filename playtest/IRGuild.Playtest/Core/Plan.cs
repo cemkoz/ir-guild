@@ -18,6 +18,8 @@ public sealed record Plan(
 {
     /// <summary>Plots this plan needs: (city index, building type index), one entry per new building.</summary>
     public IReadOnlyList<(int City, int Type)> Plots { get; init; } = Array.Empty<(int, int)>();
+    /// <summary>Gross monthly sales of the new activity, if known (used to price agency loss on it).</summary>
+    public long EstMonthlyRevenue { get; init; }
     public double AnnualReturn => Outlay <= 0 ? (EstMonthlyProfit > 0 ? 10 : 0) : 12.0 * EstMonthlyProfit / Outlay;
     public static Plan Hold(long tick) => new("hold", PlanKind.Hold, Array.Empty<SimCommand>(), Array.Empty<FollowUp>(), 0, 0);
 }

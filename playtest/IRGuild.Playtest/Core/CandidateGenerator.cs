@@ -28,7 +28,42 @@ public sealed class CandidateGenerator
         if (kinds.Contains(PlanKind.Chain)) plans.AddRange(Chains(x));
         if (kinds.Contains(PlanKind.Route)) plans.AddRange(Routes(x));
         if (kinds.Contains(PlanKind.Close)) plans.AddRange(Closures(x));
-        return plans;
+        return SpanAware ? plans.Select(p => WithSpanCost(x, p)).ToList() : plans;
+    }
+
+    /// <summary>Price the span of control (ADR-005) into estimates: beyond the family's span each new site pays a
+    /// manager and loses a share of its output, and every extra load unit raises the loss on all managed sites.</summary>
+    public bool SpanAware { get; init; } = true;
+
+    private static Plan WithSpanCost(BotContext x, Plan p)
+    {
+        var e = x.Data.Economy;
+        int span = e.FamilySpanOfControl;
+        if (span <= 0 || p.Kind == PlanKind.Hold) return p;
+        int sites = 0, levels = 0;
+        foreach (var c in p.Commands)
+            switch (c)
+            {
+                case BuildCommand or CreateRouteCommand: sites++; break;
+                case DemolishBuildingCommand or DeleteRouteCommand: sites--; break;
+                case UpgradeBuildingCommand: levels++; break;
+            }
+        if (sites == 0 && levels == 0) return p;
+        int extra = x.MyBuildings.Sum(b => b.Level - 1);
+        int est = x.MyBuildings.Count() + x.MyRoutes.Count();
+        int load = est + extra / 2, load2 = est + sites + (extra + levels) / 2;
+        int m0 = Math.Max(0, load - span), m1 = Math.Max(0, load2 - span);
+        double a = Num.D(e.AgencyLossPerSpan), cap = Num.D(e.AgencyLossCap);
+        double Loss(int m) => Math.Min(cap, a * m / span);
+        double managedSales = est == 0 ? 0 : x.Firm.Sales * (double)Math.Max(0, est - span) / est;
+        double cost = (Loss(m1) - Loss(m0)) * managedSales;
+        int newManaged = Math.Max(0, Math.Min(sites, est + sites - span));
+        if (newManaged > 0)
+        {
+            long rev = p.EstMonthlyRevenue > 0 ? p.EstMonthlyRevenue : 3 * Math.Max(0, p.EstMonthlyProfit);
+            cost += newManaged * (e.ManagerSalaryPerMonthFarthings + Loss(m1) * rev / sites);
+        }
+        return p with { EstMonthlyProfit = p.EstMonthlyProfit - (long)cost };
     }
 
     // ---- valuation helpers -------------------------------------------------------------------------
@@ -110,7 +145,7 @@ public sealed class CandidateGenerator
                 }
                 long wc = WorkingCapitalMonths * (inCost.Value + Running(bt, r));
                 yield return new Plan($"build {bt.Id} in {d.Cities[c].Id}" + (outlet != c ? $", sell in {d.Cities[outlet].Id}" : ""),
-                    PlanKind.Build, cmds, fu, bt.BuildCostFarthings + wc, profit) { Plots = new[] { (c, bt.Index) } };
+                    PlanKind.Build, cmds, fu, bt.BuildCostFarthings + wc, profit) { Plots = new[] { (c, bt.Index) }, EstMonthlyRevenue = rev };
             }
     }
 
