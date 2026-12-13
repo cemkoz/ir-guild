@@ -1,6 +1,6 @@
 # Starter technology set (Research → Engine)
 
-`technologies.starter.json` contains **69 methods across 14 families and Eras I–IV**, in the game shape proposed in
+`technologies.starter.json` contains **73 methods across 14 families and Eras I–IV**, in the game shape proposed in
 `docs/art/ui-compendium-spec.md` §4 and `docs/research/technology-data-format.md`. Engine owns the final
 `data/game/technologies.json` shape and its ADR. Copy, rename or reshape the records as you need.
 
@@ -8,7 +8,7 @@
 - **Eras I–II (36 records, `calibration: gemini-T3a:<id>`).** These come from Gemini T3a `data/history/technologies.yaml`, which passed its Research audit on 2026-12-13 (PR #42).
   - `outputPerWorker` is the ratio of labour hours against `improves[0]`.
   - The range comes from the history `labour.range`.
-- **Eras III–IV and new families (33 records, `calibration: research-starter-L` or `-LP`).** These are Research literature recall.
+- **Eras III–IV and new families (37 records, `calibration: claude-T3b:<id>`, with `:has-placeholders` where any value is P).** Gemini's usage ran out on 2026-12-13, so Claude Research took over T3b. These records are now also in `data/history/technologies.yaml` (history layer, with provenance in `notes`). Values checked against a source carry VERIFIED in their notes: 8% of coal machine-cut in 1913, Steinwender's cable effect, the Bessemer peak in 1889, the Solvay cost advantage. Previously: These are Research literature recall.
   - Each record's `basis` marks every number as **L** (literature recall, citation given, not re-verified) or **P** (placeholder judgement).
   - Gemini T3b, now first in the Gemini queue, replaces them.
 - Rebuild after T3b with `python3 docs/research/technology-starter/build_starter.py`.
