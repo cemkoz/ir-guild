@@ -22,6 +22,8 @@ public sealed class GameSession
     /// <summary>Monthly price history per "city/good" (and net worth per firm id), oldest first.</summary>
     public readonly Dictionary<string, List<long>> PriceHistory = new();
     public readonly Dictionary<string, List<long>> NetWorthHistory = new();
+    /// <summary>Your house's accounts at each month start (the month just closed), oldest first: feeds the Ledger.</summary>
+    public readonly List<(int Year, int Month, FirmSnapshot Accounts)> MyMonths = new();
 
     public GameSession(string startOption, ulong seed)
     {
@@ -133,5 +135,6 @@ public sealed class GameSession
             if (!NetWorthHistory.TryGetValue(f.Id, out var list)) NetWorthHistory[f.Id] = list = new List<long>();
             list.Add(f.NetWorth);
         }
+        if (Snap.Firms.FirstOrDefault(f => f.Id == Me) is { } me) MyMonths.Add((Snap.Year, Snap.Month, me));
     }
 }

@@ -85,6 +85,7 @@ public partial class Main : Control
             if (_args.ContainsKey("open")) Refresh();
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
             if (_args.TryGetValue("pricebook", out var pb)) ShowPriceBook(pb);
+            if (_args.TryGetValue("ledger", out var lg)) ShowLedger(lg.Split(':')[0], lg.Contains(':') ? lg.Split(':')[1] : null);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
         }
         else
@@ -153,6 +154,7 @@ public partial class Main : Control
 
     private void CloseOverlay()
     {
+        _ledgerOpen = false;
         _overlay?.QueueFree();
         _overlay = null;
     }
@@ -333,7 +335,7 @@ public partial class Main : Control
         _netStatus = Ui.Label("", 14);
         row.AddChild(_netStatus);
         row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-        row.AddChild(Ui.Button("Ledger", () => { ShowCardTabs(); _tabs.CurrentTab = 1; }, "Your house's accounts, works and routes"));
+        row.AddChild(Ui.Button("Ledger", () => ShowLedger(), "Your house's accounts, works, routes and warehouses (L)"));
         _dispatchBtn = Ui.Button("Dispatches", ToggleLedger, "News of your house and its rivals");
         row.AddChild(_dispatchBtn);
         row.AddChild(Ui.Button("Compendium", () => Compendium.Open(this), "The reference book (F1)"));
@@ -386,6 +388,11 @@ public partial class Main : Control
     public override void _UnhandledInput(InputEvent e)
     {
         if (_game != null && e is InputEventKey { Pressed: true, Keycode: Key.Space }) SetSpeed(_speed == 0 ? 2 : 0);
+        if (_game != null && e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.L } && (_overlay == null || _ledgerOpen))
+        {
+            if (_ledgerOpen) CloseOverlay(); else ShowLedger();
+            GetViewport().SetInputAsHandled();
+        }
         if (e is InputEventKey { Pressed: true, Keycode: Key.Escape })
         {
             if (_overlay != null && !_inMenu) { CloseOverlay(); GetViewport().SetInputAsHandled(); }
@@ -557,15 +564,14 @@ public partial class Main : Control
             new("Profit / month", fits && resourceOk ? (est >= 0 ? "+" : "") + Ui.Money(est) : "–", fits && resourceOk ? Ui.ProfitColor(est) : UiTheme.InkSoft),
             new("Payback", fits && resourceOk && est > 0 ? $"{payback:0.#} years" : "–"),
         };
-        string descriptor = fits ? RecipeText(bt) : $"Needs a {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot";
+        string descriptor = fits ? RecipeText(bt) + " a month" : $"Needs a {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot";
         Folio.AddRow(list, "build", bt.Id, CityView.Icon(bt.Id), bt.Name, descriptor, figs, verdict, chip, () =>
         {
             var f = Ui.Column(8);
             f.AddChild(CompendiumLink("arts:" + bt.Id, "Its history and methods in the Compendium"));
             f.AddChild(Folio.Section(1, "What it does"));
             var r = g.Data.Recipes[bt.Recipe];
-            string Part(IRGuild.Sim.Data.GoodQty q) => $"{q.Quantity} {g.Data.Goods[q.Good].Unit} {g.Data.Goods[q.Good].Name.ToLowerInvariant()}";
-            f.AddChild(Ui.Label($"Each batch: {(r.Inputs.Length == 0 ? "(no inputs)" : string.Join(" + ", r.Inputs.Select(Part)))} → {string.Join(" + ", r.Outputs.Select(Part))}. Up to {bt.BatchesPerMonth} batches a month.", 14, null, true));
+            f.AddChild(Ui.Label($"At full working, each month: {RecipeText(bt)}.", 14, null, true));
             f.AddChild(Folio.Section(2, "Numbers"));
             f.AddChild(Folio.Numbers(
                 ("Build cost", Ui.Money(bt.BuildCostFarthings), null),
@@ -624,6 +630,7 @@ public partial class Main : Control
         _debate?.Sync(g);
         _map.QueueRedraw();
         _cityView.QueueRedraw();
+        if (_ledgerOpen && _overlay != null && (!fromTick || g.MyMonths.Count != _ledgerMonths)) ShowLedger(); // the Ledger follows each month and each command
         if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
         switch (_tabs.CurrentTab)
         {
@@ -817,7 +824,7 @@ public partial class Main : Control
         var r = d.Recipes[bt.Recipe];
         string Part(IRGuild.Sim.Data.GoodQty q) => $"{q.Quantity * bt.BatchesPerMonth:N0} {d.Goods[q.Good].Unit} {d.Goods[q.Good].Name.ToLowerInvariant()}";
         string ins = r.Inputs.Length == 0 ? "(no inputs)" : string.Join(" + ", r.Inputs.Select(Part));
-        return $"{ins} → {string.Join(" + ", r.Outputs.Select(Part))} per month";
+        return $"{ins} → {string.Join(" + ", r.Outputs.Select(Part))}";
     }
 
     // ───────────────────────── Firm tab ─────────────────────────
@@ -833,7 +840,7 @@ public partial class Main : Control
         col.AddChild(Ui.Row(
             Ui.Label($"{BuildingName(b.Type)}, {g.City(b.City).Name}" + (b.Level > 1 ? $" (size {b.Level})" : ""), 15),
             Ui.Label((b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + "/mo", 14, Ui.ProfitColor(b.ProfitLastMonth))));
-        var status = Ui.Label($"{StatusText(b.Status)} · ran {b.BatchesLastMonth} of {b.CapacityPerMonth} batches", 12,
+        var status = Ui.Label($"{StatusText(b.Status)} · {OutputText(g.Data, b).ToLowerInvariant()} last month", 12,
             b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad);
         status.MouseFilter = MouseFilterEnum.Pass;
         status.TooltipText = "Profit is valued at local prices: output you ship elsewhere may earn more.";
@@ -935,7 +942,7 @@ public partial class Main : Control
                 new List<Folio.Figure>
                 {
                     new("Profit / month", (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth), Ui.ProfitColor(b.ProfitLastMonth), "Valued at local prices: output you ship elsewhere may earn more."),
-                    new("Running", $"{util}%", util < 50 ? UiTheme.Bad : null, $"{b.BatchesLastMonth} of {b.CapacityPerMonth} batches last month"),
+                    new("Running", $"{util}%", util < 50 ? UiTheme.Bad : null, OutputText(g.Data, b) + " last month"),
                 },
                 verdict, b.Status == "Working" ? null : StatusText(b.Status).ToUpperInvariant(), () => BuildingCard(bb), RefreshFirm);
         }

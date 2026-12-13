@@ -401,7 +401,7 @@ public partial class CityView : Control
         string owner = _game.IsMe(firm) ? "Yours" : $"Owned by {firm.Name}";
         string size = b.Level > 1 ? $" (size {b.Level})" : "";
         string profit = (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + " last month";
-        return $"{name}{size}\n{owner}\nRan {b.BatchesLastMonth} of {b.CapacityPerMonth} batches · {profit}" +
+        return $"{name}{size}\n{owner}\n{Main.OutputText(_game.Data, b)} · {profit}" +
                (_game.IsMe(firm) ? "\nClick to manage." : "");
     }
 
@@ -512,7 +512,7 @@ public partial class CityView : Control
             title = name + (b.Level > 1 ? $" ×{b.Level}" : "") + " · " + (mine ? "yours" : firm.Name);
             figure = (b.ProfitLastMonth >= 0 ? "+" : "−") + Ui.Money(Math.Abs(b.ProfitLastMonth)) + " last month";
             figColor = b.ProfitLastMonth >= 0 ? UiTheme.Good : UiTheme.Bad;
-            note = $"Ran {b.BatchesLastMonth} of {b.CapacityPerMonth} batches." + (mine ? " Click to manage." : "");
+            note = Main.OutputText(_game.Data, b) + "." + (mine ? " Click to manage." : "");
         }
         int ts = Ui.Scale(16), fs = Ui.Scale(22), ns = Ui.Scale(14);
         float wrap = 340;
