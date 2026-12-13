@@ -317,6 +317,11 @@ public sealed class GameData
             AgencyLossPerSpan = Fixed.FromDecimal(economy.AgencyLossPerSpan),
             AgencyLossCap = Fixed.FromDecimal(economy.AgencyLossCap),
             AgencyLossExponent = economy.AgencyLossExponent,
+            RunHysteresis = Fixed.FromDecimal(economy.RunHysteresis),
+            SpreadDepthExponent = Fixed.FromDecimal(economy.SpreadDepthExponent),
+            BidAskSpreadMax = Fixed.FromDecimal(economy.BidAskSpreadMax),
+            RestartCostMonthsOfWages = Fixed.FromDecimal(economy.RestartCostMonthsOfWages),
+            StockCarryShareOfBankRate = Fixed.FromDecimal(economy.StockCarryShareOfBankRate),
             CreditCollateralShare = Fixed.FromDecimal(economy.CreditCollateralShare),
             CreditInterestAnnual = Fixed.FromDecimal(economy.CreditInterestAnnual),
         };
@@ -609,6 +614,16 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     public Fixed AgencyLossCap { get; init; } = Fixed.Zero;
     /// <summary>Convexity of the agency loss in managed load: loss = perSpan × (managed / span)^exponent, capped (1 = linear, ADR-005).</summary>
     public int AgencyLossExponent { get; init; } = 1;
+    /// <summary>Stop/restart band for auto-selling works, as a share of a batch's output value: a running works stops only when its
+    /// margin falls below −band, an idle one restarts only above +band (no week-to-week chatter at the break-even price).</summary>
+    public Fixed RunHysteresis { get; init; }
+    /// <summary>ADR-025: spread = bidAskSpread · (deepest British market's stock / this market's)^κ, capped at bidAskSpreadMax (κ = 0: uniform).</summary>
+    public Fixed SpreadDepthExponent { get; init; }
+    public Fixed BidAskSpreadMax { get; init; } = Fixed.One;
+    /// <summary>ADR-025: an idle auto-selling works pays this many months of its wages to start again (relighting, re-manning).</summary>
+    public Fixed RestartCostMonthsOfWages { get; init; }
+    /// <summary>ADR-025: monthly charge on stock held and goods on the road, as a share of the bank rate (working capital).</summary>
+    public Fixed StockCarryShareOfBankRate { get; init; }
     /// <summary>Share of plant (half build cost per level) and stock (local value) that bankers lend against (ADR-006).</summary>
     public Fixed CreditCollateralShare { get; init; } = Fixed.Zero;
     /// <summary>Annual interest on overdrafts. Usury Laws capped it at 5% until 1833 (bills) and 1854 (all loans).</summary>

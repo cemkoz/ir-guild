@@ -112,6 +112,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   `Leaning`, `HeadTraits`.
 - Family tree (ADR-013): `PersonSnapshot.FatherId`, `MotherId`, `DeathYear`; `FamilySnapshot.Kin` (player family only): the dead of the last
   two generations (role `deceased`, age at death) and living daughters married out (role `daughter-out`).
+- Country seat (ADR-013): `FamilySnapshot.Seat {Name, CountyId, County, MapX, MapY}` (Britain-map units of
+  client/assets/map/britain_layout.json); null until the family first holds land or begins a house. `House` says none/building/built.
 ## ADR-012 (technology vintages, 2026-12-13)
 - Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
 - `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,
@@ -192,6 +194,13 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 ## ADR-024 (overseas agencies, 2026-12-13)
 - Commands `open_agency {firm, port}` (pays `Economy.AgencyFeeFarthings`) and `close_agency {firm, port}` (ends the firm's routes there). `buy`, `sell` and `create_route` touching a port abroad are rejected without an agency there.
 - `FirmSnapshot.Agencies` (port ids). Upkeep `Economy.AgencyUpkeepPerMonthFarthings` per agency per month, in the firm's Carriage line.
+## ADR-025 (integration frictions, 2026-12-13, additive)
+- economy.json gains `runHysteresis`, `spreadDepthExponent`, `bidAskSpreadMax`, `restartCostMonthsOfWages` and `stockCarryShareOfBankRate`,
+  all off by default. `Markets.Spread(d,s,c,g)` is the per-market spread. Quotes, Buy and Sell use it through the wedge, and clients
+  showing a spread should call it rather than `Economy.BidAskSpread`.
+- Restart costs appear in a works' Wages. The stock carry charge appears in the firm's InterestThisMonth.
+- AI houses sell surplus stock monthly (beyond two months of own works' use plus own routes out of the town).
+
 ## ADR-026 (towns grow from what is built in them, 2026-12-13)
 - `data/game/towns.json` (schema `towns.schema.json`, optional). Towns listed there grow each month toward
   `Pull × (B(t) + μ × Σ works' labour bill × (1 + pay premium)^ηw)`; others keep `annualPopulationGrowth`. Growth plots are in

@@ -16,7 +16,11 @@ public sealed record FamilySnapshot(string Id, string Surname, string? Firm, str
     IReadOnlyList<PersonSnapshot> Members, IReadOnlyList<PersonSnapshot> SonsInLaw, IReadOnlyList<SuitorListSnapshot> Suitors,
     IReadOnlyList<StatusDriverSnapshot>? StatusDrivers = null, long StatusTrendMilli = 0, long DrawingsPerYear = 0,
     long GamblingLastYear = 0, long RetrofitCostPermille = 1000, int EarlyAccessYears = 0,
-    IReadOnlyList<PersonSnapshot>? Kin = null);
+    IReadOnlyList<PersonSnapshot>? Kin = null, SeatSnapshot? Seat = null);
+
+/// <summary>The family's country seat: name, county and position in Britain-map units (client/assets/map/britain_layout.json).
+/// Null until the family first holds land or begins a house; FamilySnapshot.House says whether the house is built.</summary>
+public sealed record SeatSnapshot(string Name, string CountyId, string County, int MapX, int MapY);
 
 /// <summary>One source of the family's yearly status change, in thousandths of a status point a year (decay is negative).</summary>
 public sealed record StatusDriverSnapshot(string Source, long MilliPerYear);
@@ -113,7 +117,7 @@ public static class DynastySnapshots
                 Pm(DynastySystem.VisibleTrade(data, s, fam)), fam.Extinct, members, sils, suitors, drivers, trend,
                 DynastySystem.DrawingsPerYear(data, s, fam), fam.GamblingLastYear,
                 firm ? Pm(StatusQuery.RetrofitCostFactor(data, s, fam.Firm)) : 1000,
-                firm ? StatusQuery.EarlyAccessYears(data, s, fam.Firm) : 0, kin));
+                firm ? StatusQuery.EarlyAccessYears(data, s, fam.Firm) : 0, kin, Seat(dd.File.Seats, fam)));
         }
         return list;
     }
@@ -139,6 +143,13 @@ public static class DynastySnapshots
             p.Family == fam.Index ? 1000 : Pm(p.Lambda), p.Held, Marriage.Eligible(dd, st, p, marketYear), p.Jointure,
             DynastySystem.Surname(dd, s, st.Families[p.BirthFamily]), TraitIds(dd, p),
             p.Father >= 0 ? p.Father : null, p.Mother >= 0 ? p.Mother : null, p.DeathYear >= 0 ? p.DeathYear : null);
+    }
+
+    private static SeatSnapshot? Seat(SeatsDef sd, FamilyState fam)
+    {
+        if (fam.SeatCounty < 0 || fam.SeatCounty >= sd.Counties.Count) return null;
+        var c = sd.Counties[fam.SeatCounty];
+        return new SeatSnapshot(Seats.Name(sd, fam.SeatName), c.Id, c.Name, c.X + fam.SeatDx, c.Y + fam.SeatDy);
     }
 
     /// <summary>Trait ids in data order (names and descriptions are in dynasty.json, which the client reads).</summary>

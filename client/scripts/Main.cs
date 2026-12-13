@@ -127,6 +127,9 @@ public partial class Main : Control
             if (_args.TryGetValue("route", out var rt) && rt.Split(':') is var rp && rp.Length >= 1)   // headless check: --route from[:to[:good]]
                 OpenRoutePlanner(rp[0], rp.Length > 1 && rp[1] != "" ? rp[1] : null, rp.Length > 2 ? rp[2] : null);
             if (_args.TryGetValue("towntab", out var tt)) { _townTab = tt; Refresh(); }
+            // --estate mine|<familyId>: the house screen; --seats: Family tab on the country seats list
+            if (_args.TryGetValue("estate", out var es)) ShowEstate(es == "mine" ? _game!.Snap.Families?.FirstOrDefault(f => f.Firm == _game.Me)?.Id ?? "" : es);
+            if (_args.ContainsKey("seats")) { _familySeats = true; _tabs.CurrentTab = 5; Refresh(); }
             if (_args.TryGetValue("letter", out var lt)) { while (_tutStep >= 0 && _tutStep < int.Parse(lt, CultureInfo.InvariantCulture) - 1) NextLetter(); }
         }
         else
@@ -302,6 +305,7 @@ public partial class Main : Control
         _map.SetAnchorsPreset(LayoutPreset.FullRect);
         _map.Bind(_game);
         _map.Select(_city);
+        _map.SeatClicked += ShowEstate;   // country seats (MapSeats.cs / EstateScreen.cs)
         _map.CityClicked += id => { if (id == _city && _mapClickArmed) EnterCity(id); else SelectCity(id); _mapClickArmed = true; }; // one click: the town card; a second: the plan
         stage.AddChild(_map);
         _cityView = new CityView { Visible = false, InsetRight = CardWidth + 2 * CardMargin };
@@ -725,7 +729,7 @@ public partial class Main : Control
             case 2: RefreshMarkets(); break;
             case 3: RefreshRivals(); break;
             case 4: _parliament.Refresh(); break;
-            case 5: FamilyCouncil.Build(_familyBody, g, Refresh); break;
+            case 5: BuildFamilyTab(g); break; // your family | country seats (EstateScreen.cs)
         }
         RefreshLog();
         _map.QueueRedraw();

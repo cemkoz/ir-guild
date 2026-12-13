@@ -219,6 +219,7 @@ public partial class MapView : Control
             var h = CityAt(mm.Position);
             if (h != _hover) { _hover = h; QueueRedraw(); }
             MouseDefaultCursorShape = h != null ? CursorShape.PointingHand : CursorShape.Arrow;
+            SeatInput(e, h); // country seats (MapSeats.cs)
             return;
         }
         if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left } lb)
@@ -227,6 +228,7 @@ public partial class MapView : Control
             bool wasPan = _panning;
             _pressed = _panning = false;
             if (wasPan) { MouseDefaultCursorShape = CursorShape.Arrow; AcceptEvent(); return; }
+            if (CityAt(lb.Position) == null && SeatInput(e, null)) { AcceptEvent(); return; }
         }
         else if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.WheelUp }) return;
         var mb = (InputEventMouseButton)e;
@@ -312,6 +314,8 @@ public partial class MapView : Control
 
         // Foreign ports: house-style cartouches on the map's edge, a chevron pointing out to sea.
         foreach (var c in snap.Cities.Where(c => c.Abroad && PortShown(c))) DrawPortCartouche(c);
+
+        DrawSeats(); // country seats, under the towns (MapSeats.cs)
 
         // Cities.
         foreach (var c in snap.Cities.Where(c => !c.Abroad))

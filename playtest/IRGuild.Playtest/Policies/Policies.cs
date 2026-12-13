@@ -18,8 +18,13 @@ public sealed record Persona(
     int MaxNewPerReview,    // new commitments per review
     int ReviewEvery,        // months between reviews
     PlanKind[] Kinds,       // which plan families this persona considers
-    double Leverage = 0.5)  // share of the firm's credit line it will draw on for new commitments
+    double Leverage = 0.5,  // share of the firm's credit line it will draw on for new commitments
+    bool LinkedBuildsOnly = false) // builds must link to an own works in the town (except the first works)
 {
+    /// <summary>Whether this persona may take plan <paramref name="p"/> given how many works it owns.</summary>
+    public bool Admits(Plan p, int ownWorks) =>
+        !LinkedBuildsOnly || p.Kind != PlanKind.Build || p.Linked || ownWorks == 0;
+
     /// <summary>Plan kinds this persona considers; retrofits (ADR-012) go with upgrades.</summary>
     public IReadOnlySet<PlanKind> KindSet { get; } = new HashSet<PlanKind>(Kinds.Contains(PlanKind.Upgrade) ? Kinds.Append(PlanKind.Retrofit) : Kinds);
 
@@ -34,7 +39,7 @@ public sealed record Persona(
     public static readonly Persona Industrialist = new("industrialist", 0.15, 0.15, 0.2, 1, 3,
         new[] { PlanKind.Build, PlanKind.Upgrade, PlanKind.Close });
     public static readonly Persona Integrator = new("integrator", 0.15, 0.15, 0.2, 1, 3,
-        new[] { PlanKind.Chain, PlanKind.Upgrade, PlanKind.Close });
+        new[] { PlanKind.Build, PlanKind.Chain, PlanKind.Upgrade, PlanKind.Close }, LinkedBuildsOnly: true);
     public static readonly Persona Balanced = new("balanced", 0.15, 0.20, 0.3, 1, 3, All);
 
     /// <summary>Leverage-loop probe: borrows to the line for anything returning above ~8% (i = 5%).</summary>

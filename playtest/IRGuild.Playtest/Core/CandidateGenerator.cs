@@ -186,11 +186,25 @@ public sealed class CandidateGenerator
                     }
                     long wc = WorkingCapitalMonths * (inCost.Value + Running(m));
                     var p = new Plan($"build {bt.Id}" + (m.Id is null ? "" : $" ({m.Id})") + $" in {d.Cities[c].Id}" + (outlet != c ? $", sell in {d.Cities[outlet].Id}" : ""),
-                        PlanKind.Build, cmds, fu, m.BuildCost + wc, profit) { Plots = new[] { (c, bt.Index) }, EstMonthlyRevenue = rev };
+                        PlanKind.Build, cmds, fu, m.BuildCost + wc, profit) { Plots = new[] { (c, bt.Index) }, EstMonthlyRevenue = rev, Linked = LinksOwn(x, c, r) };
                     if (best is null || p.AnnualReturn > best.AnnualReturn) best = p;
                 }
                 if (best != null) yield return best;
             }
+    }
+
+    /// <summary>Does a works with recipe <paramref name="r"/> in town <paramref name="c"/> trade goods with an own works there?</summary>
+    private static bool LinksOwn(BotContext x, int c, Recipe r)
+    {
+        string city = x.Data.Cities[c].Id;
+        foreach (var b in x.MyBuildings)
+        {
+            if (b.City != city) continue;
+            var o = Of(x, b).Recipe;
+            if (o.Outputs.Any(a => r.Inputs.Any(i => i.Good == a.Good)) || o.Inputs.Any(i => r.Outputs.Any(a => a.Good == i.Good)))
+                return true;
+        }
+        return false;
     }
 
     private IEnumerable<Plan> Upgrades(BotContext x)

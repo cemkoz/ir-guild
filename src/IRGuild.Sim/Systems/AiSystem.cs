@@ -38,6 +38,7 @@ internal static class AiSystem
             // warehouse (over two months' worth) is stopped; the works' own local buying covers any later need.
             s.Routes.RemoveAll(r => r.Firm == f.Index && r.BuyAtOrigin && !r.SellAtDestination
                 && f.Inventory[s.Ix(r.To, r.Good)] > 2 * r.QuantityPerMonth);
+            ClearSurplusStock(data, s, f);
             // A trading house reviews monthly: its commitments are a month's cargo, not a mill.
             if (spec.Trader)
             {
@@ -168,6 +169,36 @@ internal static class AiSystem
             InvestInLines(data, s, f, diff, hurdle);
             if (spec.MaxRoutes > 0) TradeReview(data, s, f, spec, diff);
         }
+    }
+
+    /// <summary>
+    /// Stock a house holds in a town beyond two months of what its own works there use and its own routes carry out of it
+    /// (output piling up past a route's volume) goes on offer there, paced (ADR-027), no lower than the auto-sell floor. Stock
+    /// that nothing of the house's uses or ships is Logistics.ClearDeadStock's. Stock ties up money (ADR-025's carry charge).
+    /// </summary>
+    private static void ClearSurplusStock(GameData data, WorldState s, Firm f)
+    {
+        int goods = s.GoodCount;
+        for (int c = 0; c < data.Cities.Count; c++)
+            for (int g = 0; g < goods; g++)
+            {
+                long have = f.Inventory[s.Ix(c, g)];
+                if (have <= 0 || !data.Cities[c].HasMarket[g]) continue;
+                long need = 0;
+                foreach (var b in s.Buildings)
+                {
+                    if (b.Firm != f.Index || b.City != c) continue;
+                    var m = Technology.Of(data, b);
+                    foreach (var i in data.Recipes[m.Recipe].Inputs)
+                        if (i.Good == g) need = Math2.SatAdd(need, i.Quantity * m.BatchesPerLevel * b.Level);
+                }
+                foreach (var r in s.Routes)
+                    if (r.Firm == f.Index && r.From == c && r.Good == g) need = Math2.SatAdd(need, r.QuantityPerMonth);
+                // Stock nothing of the house's uses or ships is Logistics.ClearDeadStock's (ADR-027); this is the surplus over a need.
+                long surplus = have - 2 * need;
+                if (need == 0 || surplus <= 0) continue;
+                Trade.Logistics.Offer(data, s, f, c, g, surplus, Markets.AutoSellFloor.MulRound(s.PriceFarthings[s.Ix(c, g)]));
+            }
     }
 
     /// <summary>Sell a works (and the sell routes that only it fed).</summary>

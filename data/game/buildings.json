@@ -3,10 +3,10 @@
     "id": "farm",
     "name": "Estate farm",
     "recipe": "farm_grain",
-    "buildCostFarthings": 576000,
+    "buildCostFarthings": 1497600,
     "wagesPerMonthFarthings": 9600,
     "batchesPerMonth": 8,
-    "calibration": "placeholder-phase0",
+    "calibration": "historical:uk_fixed_capital_by_sector_1770_1913 (buildCost only: farm_tenant_capital_gbp_per_acre 4.5 in 1770; 480 qr wheat a year at ~3 qr/acre on a four-course rotation is ~350 acres -> ~£1,560 tenant capital; rent sits in the recipe's conversion cost); wages and batches placeholder-phase0",
     "requiresResource": "grain",
     "plotKinds": [
       "field"
@@ -42,10 +42,10 @@
     "id": "blast_furnace",
     "name": "Coke blast furnace",
     "recipe": "smelt_pig_iron",
-    "buildCostFarthings": 1440000,
+    "buildCostFarthings": 2304000,
     "wagesPerMonthFarthings": 24000,
     "batchesPerMonth": 40,
-    "calibration": "placeholder-phase0",
+    "calibration": "historical:uk_fixed_capital_by_sector_1770_1913 (buildCost only: coke blast furnace £6,000 in 1790 (band 3,500-9,500) for ~1,200 t/yr = £5/t-yr; 480 t/yr -> £2,400); wages and batches placeholder-phase0",
     "plotKinds": [
       "field",
       "pithead"
@@ -105,7 +105,7 @@
     "id": "iron_forge",
     "name": "Iron forge",
     "recipe": "refine_bar_iron",
-    "buildCostFarthings": 2400000,
+    "buildCostFarthings": 4800000,
     "wagesPerMonthFarthings": 20000,
     "batchesPerMonth": 4,
     "plotKinds": [
@@ -113,7 +113,7 @@
       "wharf",
       "field"
     ],
-    "calibration": "historical:technologies.yaml#potting_and_stamping (~500 t/yr, ~2,500 GBP; 48 labour hours per t -> ~8 forgemen)"
+    "calibration": "historical:uk_fixed_capital_by_sector_1770_1913 (buildCost only: puddling forge and rolling mill £8,000 for ~1,750 t/yr in 1790 = £4.6/t-yr plus pig, coal and bar in stock; potting forge 480 t/yr -> £5,000 = £10/t-yr incl. working stock); wages and batches placeholder-phase0"
   },
   {
     "id": "steelworks",

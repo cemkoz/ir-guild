@@ -112,7 +112,8 @@ public sealed class PolicyAgent : IAgent, IDisposable
     {
         Housekeeping.Run(x, Memory);
         if (x.MonthIndex % Persona.ReviewEvery != 0) return;
-        var candidates = Generator.Generate(x, Persona.KindSet);
+        int own = x.MyBuildings.Count();
+        var candidates = Generator.Generate(x, Persona.KindSet).Where(p => Persona.Admits(p, own)).ToList();
         foreach (var p in Policy.Choose(x, candidates, Persona, Memory))
         {
             foreach (var c in p.Commands) x.Issue(c);

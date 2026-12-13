@@ -137,7 +137,7 @@ public class AiHouseTests
             var houses = sim.Snapshot().Firms.Where(f => f.IsAi).ToList();
             survived += houses.Count(f => !f.Bankrupt);
             long total = houses.Where(f => !f.Bankrupt).Sum(f => Math.Max(0, f.NetWorth));
-            var top = houses.OrderByDescending(f => f.NetWorth).First();
+            var top = houses.Where(f => !f.Bankrupt).DefaultIfEmpty(houses[0]).OrderByDescending(f => f.NetWorth).First(); // the leader among the living (a bankrupt house's book value is not wealth)
             notes.Add($"seed {seed}: {houses.Count(f => !f.Bankrupt)}/8 alive, top {top.Id} {100 * Math.Max(0, top.NetWorth) / Math.Max(1, total)}%");
             shareSum += (double)Math.Max(0, top.NetWorth) / Math.Max(1, total);
         }
