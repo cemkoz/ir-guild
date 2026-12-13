@@ -366,8 +366,14 @@ public static class InstitutionSystem
     {
         var civic = data.Civic;
         if (civic is null || !s.Towns.Enabled || firm < 0 || firm >= s.Firms.Count) return Fixed.One;
-        int city = s.Firms[firm].HomeCity;
-        if (!Has(s, city, civic.UniversityType)) return Fixed.One;
+        return TownLearnFactor(data, s, s.Firms[firm].HomeCity);
+    }
+
+    /// <summary>Know-how learning multiplier for families whose home town is this city.</summary>
+    public static Fixed TownLearnFactor(GameData data, WorldState s, int city)
+    {
+        var civic = data.Civic;
+        if (civic is null || !s.Towns.Enabled || !Has(s, city, civic.UniversityType)) return Fixed.One;
         return Fixed.One + civic.UniversityLearn * Learning(s, city);
     }
 
