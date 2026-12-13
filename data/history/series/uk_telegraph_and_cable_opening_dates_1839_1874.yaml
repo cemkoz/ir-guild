@@ -1,0 +1,187 @@
+id: uk_telegraph_and_cable_opening_dates_1839_1874
+title: Domestic electric telegraph and international submarine cable commercial opening years by route, 1839-1874
+unit_source: year
+unit_normalised: year
+geography: Great Britain and global cable network
+breakdown:
+- dover_calais_submarine
+- london_birmingham
+- london_bombay_overland
+- london_bombay_submarine
+- london_brazil_para
+- london_brazil_pernambuco
+- london_glasgow
+- london_hong_kong_shanghai
+- london_liverpool
+- london_manchester
+- london_west_drayton_gwr_first
+- transatlantic_first_brief
+- transatlantic_permanent
+observations:
+- year: 1839
+  breakdown: london_west_drayton_gwr_first
+  value: 1839
+  value_normalised: 1839
+  type: observed
+  confidence: high
+  source: 'Kieve, The Electric Telegraph: A Social and Economic History (1973), p. 33'
+  low: 1839
+  high: 1839
+  band_basis: author_range
+  notes: First commercial UK electric telegraph line (Cooke & Wheatstone five-needle telegraph along Great Western Railway,
+    13 miles).
+- year: 1847
+  breakdown: london_birmingham
+  value: 1847
+  value_normalised: 1847
+  type: observed
+  confidence: high
+  source: Kieve (1973), ch. 3, pp. 46-52 (Electric Telegraph Company incorporated 1846; LNWR trunk line wired 1847-48)
+  low: 1847
+  high: 1847
+  band_basis: author_range
+  notes: Electric Telegraph Co. wired London-Rugby-Birmingham along LNWR in 1847; public central office Lothbury opened
+    Feb 1848.
+- year: 1848
+  breakdown: london_manchester
+  value: 1848
+  value_normalised: 1848
+  type: observed
+  confidence: high
+  source: Kieve (1973), ch. 3, pp. 49-53 (Electric Telegraph Co. central station Lothbury Feb 1848 linking Manchester
+    & Leeds)
+  low: 1848
+  high: 1848
+  band_basis: author_range
+  notes: Direct public commercial service London-Manchester opened Feb 1848 via Electric Telegraph Co. (reduced information
+    lag from ~1 day to <1 hour).
+- year: 1848
+  breakdown: london_liverpool
+  value: 1848
+  value_normalised: 1848
+  type: observed
+  confidence: high
+  source: Kieve (1973), ch. 3, pp. 49-53 (Electric Telegraph Co. central station Lothbury Feb 1848 linking Liverpool
+    Exchange)
+  low: 1848
+  high: 1848
+  band_basis: author_range
+  notes: Direct public commercial service London-Liverpool opened Feb 1848 (connecting Liverpool cotton exchange with
+    London & Manchester).
+- year: 1848
+  breakdown: london_glasgow
+  value: 1848
+  value_normalised: 1848
+  type: observed
+  confidence: high
+  source: Kieve (1973), ch. 3, pp. 50-54 (Electric Telegraph Co. East Coast / Caledonian trunk completed to Edinburgh
+    & Glasgow 1848)
+  low: 1848
+  high: 1848
+  band_basis: author_range
+  notes: London-Edinburgh-Glasgow through electric telegraph completed 1848 (British Electric Telegraph Co. added competing
+    West Coast route 1850-51).
+- year: 1851
+  breakdown: dover_calais_submarine
+  value: 1851
+  value_normalised: 1851
+  type: observed
+  confidence: high
+  source: Kieve (1973), ch. 5, pp. 103-106; Bright, Submarine Telegraphs (1898)
+  low: 1851
+  high: 1851
+  band_basis: author_range
+  notes: First durable international submarine cable opened Nov 13, 1851 (Submarine Telegraph Co., Dover-Calais), linking
+    London & Paris/Hamburg bourses same-day.
+- year: 1858
+  breakdown: transatlantic_first_brief
+  value: 1858
+  value_normalised: 1858
+  type: observed
+  confidence: high
+  source: Bright, Submarine Telegraphs (1898); Gordon, A Thread Across the Ocean (2002)
+  low: 1858
+  high: 1858
+  band_basis: author_range
+  notes: First Atlantic Telegraph Co. cable (Valentia, Ireland - Trinity Bay, Newfoundland) transmitted Aug 5 - Sept
+    1, 1858 before insulation failure after ~732 messages.
+- year: 1866
+  breakdown: transatlantic_permanent
+  value: 1866
+  value_normalised: 1866
+  type: observed
+  confidence: high
+  source: Bright (1898); Steinwender, AER 108(3) (2018), pp. 657-696 (July 27, 1866 SS Great Eastern cable)
+  low: 1866
+  high: 1866
+  band_basis: author_range
+  notes: Permanent commercial transatlantic telegraph opened July 27, 1866; cut NY-Liverpool news lag from ~10-12 days
+    to same-day and cotton price gap from 2.56 to 1.65 d/lb.
+- year: 1865
+  breakdown: london_bombay_overland
+  value: 1865
+  value_normalised: 1865
+  type: observed
+  confidence: high
+  source: 'Headrick, The Invisible Weapon: Telecommunications and International Politics 1851-1945 (1991), ch. 2'
+  low: 1865
+  high: 1865
+  band_basis: author_range
+  notes: First Indo-European overland + Persian Gulf cable (Fao-Karachi) opened March 1865 (slow/unreliable 5-6 day transit
+    via Ottoman lines until 1870).
+- year: 1870
+  breakdown: london_bombay_submarine
+  value: 1870
+  value_normalised: 1870
+  type: observed
+  confidence: high
+  source: Headrick (1991), ch. 2; Barty-King, Girdle Round the Earth (1979) (British-Indian Submarine Telegraph Co.,
+    Suez-Aden-Bombay, June 23, 1870)
+  low: 1870
+  high: 1870
+  band_basis: author_range
+  notes: Direct all-British submarine cable London-Falmouth-Gibraltar-Malta-Alexandria-Suez-Aden-Bombay opened June 23,
+    1870 (same-day Bombay-Liverpool cotton quotes).
+- year: 1871
+  breakdown: london_hong_kong_shanghai
+  value: 1871
+  value_normalised: 1871
+  type: observed
+  confidence: high
+  source: Headrick (1991), ch. 2; Ahvenainen, The Far Eastern Telegraphs (1981) (Eastern Extension / Great Northern cable
+    to Hong Kong & Shanghai June 1871)
+  low: 1871
+  high: 1871
+  band_basis: author_range
+  notes: Submarine cable Madras-Penang-Singapore (1870) extended to Hong Kong & Shanghai June 3, 1871, linking Canton/China
+    tea & silk markets same-day.
+- year: 1874
+  breakdown: london_brazil_pernambuco
+  value: 1874
+  value_normalised: 1874
+  type: observed
+  confidence: high
+  source: Ahvenainen, The History of the South American Cable Companies (2004); Headrick (1991) (Brazilian Submarine
+    Telegraph Co. Lisbon-Madeira-Cape Verde-Pernambuco June 1874)
+  low: 1874
+  high: 1874
+  band_basis: author_range
+  notes: Transatlantic South American submarine cable (Lisbon-Pernambuco/Recife) opened June 22, 1874 (Western & Brazilian
+    coastal cable Pernambuco-Bahia-Rio opened Dec 1873).
+- year: 1873
+  breakdown: london_brazil_para
+  value: 1873
+  value_normalised: 1873
+  type: observed
+  confidence: high
+  source: Ahvenainen (2004); Headrick (1991) (Western & Brazilian Telegraph Co. coastal cable Pará/Belém-Pernambuco completed
+    Dec 1873; connected to Europe via Pernambuco June 1874)
+  low: 1873
+  high: 1873
+  band_basis: author_range
+  notes: Coastal cable Pará (Belém)-Pernambuco completed Dec 1873; direct Europe-Pará rubber market telegraph service
+    opened June 1874 upon Lisbon-Pernambuco cable completion (game links.json telegraphYear = 1874).
+notes: T12c item 2 (feeds links.json telegraphYear). Exact commercial opening years for domestic British trunk lines
+  (1847-48), English Channel (1851), Transatlantic (1858 brief / 1866 permanent), India/Bombay (1865 overland / 1870
+  reliable submarine), China/Hong Kong (1871), and Brazil/Pernambuco & Pará (1873 coastal / 1874 transatlantic link to
+  Europe).
