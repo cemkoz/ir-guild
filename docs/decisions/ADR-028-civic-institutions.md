@@ -1,4 +1,4 @@
-# ADR-027: Civic institutions
+# ADR-028: Civic institutions
 
 **Status:** proposed (2026-12-13). **Owner:** Engine (town-growth thread). Builds on ADR-026 (town growth), ADR-011 (Acts), ADR-012
 (technology), ADR-013 (status, know-how). New screens go to a mock for Cem's approval before the client is built.
