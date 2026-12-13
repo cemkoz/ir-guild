@@ -648,6 +648,7 @@ public partial class Main : Control
     {
         if (_game is null || _batch) return;
         var g = _game;
+        _statusGame = g;
         var p = g.Player;
         _date.Text = $"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
         _house.Text = g.HouseTitle.ToUpperInvariant();
@@ -970,7 +971,7 @@ public partial class Main : Control
         col.AddChild(Ui.Row(
             Ui.Label($"{BuildingName(b.Type)}, {g.City(b.City).Name}" + (b.Level > 1 ? $" (size {b.Level})" : ""), 15),
             Ui.Label((b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + "/mo", 14, Ui.ProfitColor(b.ProfitLastMonth))));
-        var status = Ui.Label($"{StatusText(b.Status)} · {OutputText(g.Data, b).ToLowerInvariant()} last month", 12,
+        var status = Ui.Label($"{StatusText(b)} · {OutputText(g.Data, b).ToLowerInvariant()}", 12,
             b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad);
         status.MouseFilter = MouseFilterEnum.Pass;
         status.TooltipText = "Profit is valued at local prices: output you ship elsewhere may earn more.";
@@ -1086,13 +1087,13 @@ public partial class Main : Control
             var verdict = b.Status != "Working" ? Folio.Verdict.LossMaking : b.ProfitLastMonth > 0 ? Folio.Verdict.Profitable : b.ProfitLastMonth == 0 ? Folio.Verdict.Marginal : Folio.Verdict.LossMaking;
             Folio.AddRow(_firmBody, "works", b.Id.ToString(CultureInfo.InvariantCulture), CityView.Icon(b.Type),
                 $"{BuildingName(b.Type)}, {g.City(b.City).Name}" + (b.Level > 1 ? $" (size {b.Level})" : ""),
-                b.Status == "Working" ? "" : StatusText(b.Status),
+                b.Status == "Working" ? "" : StatusText(b),
                 new List<Folio.Figure>
                 {
                     new("Profit / month", (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth), Ui.ProfitColor(b.ProfitLastMonth), "Valued at local prices: output you ship elsewhere may earn more."),
-                    new("Running", $"{util}%", util < 50 ? UiTheme.Bad : null, OutputText(g.Data, b) + " last month"),
+                    new("Running", $"{util}%", util < 50 ? UiTheme.Bad : null, OutputText(g.Data, b)),
                 },
-                verdict, b.Status == "Working" ? null : StatusText(b.Status).ToUpperInvariant(), () => BuildingCard(bb), RefreshFirm, link: "arts:" + b.Type);
+                verdict, b.Status == "Working" ? null : StatusText(b).ToUpperInvariant(), () => BuildingCard(bb), RefreshFirm, link: "arts:" + b.Type);
         }
 
         _firmBody.AddChild(Ui.Rule());
@@ -1139,6 +1140,27 @@ public partial class Main : Control
                 market ? Ui.Button("Sell all here (" + Ui.Money(g.Sim.QuoteSell(city, gid, q)) + ")", () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)))
                        : Ui.Label("no market here: ship it", 12, UiTheme.InkSoft)));
         }
+    }
+
+    /// <summary>The session the static status/output helpers read (set on every refresh).</summary>
+    private static GameSession? _statusGame;
+
+    /// <summary>A works' status; when it is short of inputs, names which ones and whether they can be bought in the town.</summary>
+    private static string StatusText(BuildingSnapshot b)
+    {
+        var g = _statusGame;
+        if (b.Status != "NoInputs" || g is null || b.Firm != g.Me) return StatusText(b);
+        var d = g.Data;
+        var r = d.Recipes[d.BuildingTypes[d.BuildingTypeIndex(b.Type)].Recipe];
+        var shortOf = new List<string>();
+        foreach (var i in r.Inputs)
+        {
+            var good = d.Goods[i.Good];
+            if (g.Holding(b.City, good.Id) >= i.Quantity) continue;
+            var m = g.Market(b.City, good.Id);
+            shortOf.Add(good.Name.ToLowerInvariant() + (!m.HasMarket ? " (none to buy here)" : !b.AutoBuyInputs ? " (buying is off)" : m.Stock < i.Quantity ? " (sold out here)" : " (too dear here)"));
+        }
+        return shortOf.Count == 0 ? StatusText(b) : "Idle: short of " + string.Join(", ", shortOf);
     }
 
     private static string StatusText(string s) => s switch

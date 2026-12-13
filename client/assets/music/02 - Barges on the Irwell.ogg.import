@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://w43eja5hs2gn"
+path="res://.godot/imported/02 - Barges on the Irwell.ogg-4ee8c1d3db3d06aebe2a278588451361.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/02 - Barges on the Irwell.ogg"
+dest_files=["res://.godot/imported/02 - Barges on the Irwell.ogg-4ee8c1d3db3d06aebe2a278588451361.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

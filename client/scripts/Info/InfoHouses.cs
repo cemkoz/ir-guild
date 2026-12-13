@@ -139,7 +139,7 @@ public partial class Main
             col.AddChild(Ui.Label(g.City(town.Key).Name, 15, UiTheme.Ink));
             foreach (var b in town)
                 col.AddChild(Ui.Label($"   {BuildingName(b.Type)}{(b.Level > 1 ? $" (size {b.Level})" : "")} · {OutputText(g.Data, b).ToLowerInvariant()} · {Signed(b.ProfitLastMonth)}/mo"
-                    + (b.Status == "Working" ? "" : " · " + StatusText(b.Status).ToLowerInvariant()), 13, UiTheme.InkSoft, true));
+                    + (b.Status == "Working" ? "" : " · " + StatusText(b).ToLowerInvariant()), 13, UiTheme.InkSoft, true));
         }
         InfoSection(col, "Routes");
         var routes = g.Snap.Routes.Where(r => r.Firm == f.Id).ToList();
