@@ -306,8 +306,8 @@ public partial class Main
         if (from.HasMarket && to.HasMarket)
         {
             long margin = to.PriceFarthings - from.PriceFarthings - sel.CarriagePerUnitFarthings;
-            col.AddChild(Ui.Label($"At today's prices: buy {Ui.Money(from.PriceFarthings)} in {g.City(sel.From).Name}, sell {Ui.Money(to.PriceFarthings)} in {g.City(sel.To).Name}, "
-                + $"carriage {Ui.Money(sel.CarriagePerUnitFarthings)}: {(margin >= 0 ? "a margin of " : "a loss of ")}{Ui.Money(Math.Abs(margin))} per {sg.Unit}.", 15, margin >= 0 ? UiTheme.Ink : UiTheme.Bad, true));
+            col.AddChild(Ui.Label($"At today's prices: buy {Ui.UnitPrice(from.PriceFarthings, sg)} in {g.City(sel.From).Name}, sell {Ui.UnitPrice(to.PriceFarthings, sg)} in {g.City(sel.To).Name}, "
+                + $"carriage {Ui.UnitPrice(sel.CarriagePerUnitFarthings, sg)}: {(margin >= 0 ? "a margin of " : "a loss of ")}{Ui.UnitPrice(Math.Abs(margin), sg)}.", 15, margin >= 0 ? UiTheme.Ink : UiTheme.Bad, true));
         }
         string flags = (sel.BuyAtOrigin ? "Buys at the origin. " : "Ships from your warehouse. ") + (sel.SellAtDestination ? "Sells on arrival. " : "Stores on arrival. ")
             + (sel.LossPermille > 0 ? $"About {sel.LossPermille / 10.0:0.#}% of cargoes are lost at sea. " : "") + (sel.Insured ? "Insured." : "");
@@ -352,11 +352,11 @@ public partial class Main
         var figs = Ui.Row();
         figs.AddThemeConstantOverride("separation", 36);
         figs.AddChild(LedgerFig("QUANTITY", $"{Ui.Qty(sel.Quantity)} {sg.Unit}", UiTheme.Ink));
-        figs.AddChild(LedgerFig("PRICE HERE", here.HasMarket ? Ui.Money(here.PriceFarthings) : "–", UiTheme.Ink));
+        figs.AddChild(LedgerFig("PRICE HERE", here.HasMarket ? Ui.UnitPrice(here.PriceFarthings, sg) : "–", UiTheme.Ink));
         // Best home market for it, before carriage.
         var best = g.Snap.Cities.Where(c => !g.City(c.Id).Abroad).Select(c => (c, m: g.Market(c.Id, sel.Good))).Where(x => x.m.HasMarket)
             .OrderByDescending(x => x.m.PriceFarthings).FirstOrDefault();
-        if (best.c != null) figs.AddChild(LedgerFig("DEAREST: " + Short(best.c.Name).ToUpperInvariant(), Ui.Money(best.m.PriceFarthings), UiTheme.Ink));
+        if (best.c != null) figs.AddChild(LedgerFig("DEAREST: " + Short(best.c.Name).ToUpperInvariant(), Ui.UnitPrice(best.m.PriceFarthings, sg), UiTheme.Ink));
         col.AddChild(figs);
         string city = sel.City, gid = sel.Good;
         long q = sel.Quantity;
