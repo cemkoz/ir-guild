@@ -25,7 +25,7 @@ internal static class FirmSystems
             var type = data.BuildingTypes[b.Type];
             var r = data.Recipes[type.Recipe];
             bool managed = Management.IsManaged(data, s, b);
-            long salary = managed ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
+            long salary = Dynasty.DynastyManagement.PaysSalary(data, s, b, managed) ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
             long wages = GameClock.Slice(type.WagesPerMonthFarthings * b.Level, week, GameClock.WeeksPerMonth) + salary;
             f.Cash -= wages;
             f.WagesThisMonth += wages;
@@ -54,7 +54,9 @@ internal static class FirmSystems
             if (batches > 0)
             {
                 foreach (var i in r.Inputs) f.Inventory[s.Ix(b.City, i.Good)] -= batches * i.Quantity;
-                Fixed loss = managed ? Management.LossShare(data, s, b.Firm) : Fixed.Zero;
+                // Share of output not delivered: agency loss (ADR-005, with appointees), then know-how (Dynasty.Productivity).
+                Fixed loss = Fixed.One - (Fixed.One - Dynasty.DynastyManagement.BuildingLoss(data, s, b, managed))
+                    * Dynasty.Productivity.KnowHowFactor(data, s, b, managed);
                 foreach (var o in r.Outputs)
                 {
                     long made = batches * o.Quantity;

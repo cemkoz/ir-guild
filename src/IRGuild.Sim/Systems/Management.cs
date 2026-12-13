@@ -25,10 +25,20 @@ public static class Management
     /// <summary>Management load: one per site or route, plus half a site per expansion level beyond the first.</summary>
     public static int Load(WorldState s, int firm)
     {
-        int extraLevels = 0;
-        foreach (var b in s.Buildings) if (b.Firm == firm) extraLevels += b.Level - 1;
-        return Establishments(s, firm) + extraLevels / 2;
+        int extraLevels = 0, appointed = 0;
+        foreach (var b in s.Buildings)
+            if (b.Firm == firm)
+            {
+                // Works run by an appointed family member or son-in-law don't draw on the head's span (Dynasty).
+                if (Appointed(s, b)) { appointed++; continue; }
+                extraLevels += b.Level - 1;
+            }
+        return Establishments(s, firm) - appointed + extraLevels / 2;
     }
+
+    private static bool Appointed(WorldState s, Building b) =>
+        s.Dynasty.Enabled && s.Dynasty.OfFirm(b.Firm) is { } fam && s.Dynasty.AppointeeOf(b.Id) is int id && id >= 0
+        && s.Dynasty.People[id] is { Alive: true } p && (p.Family == fam.Index || Dynasty.DynastyManagement.IsSonInLaw(s.Dynasty, p, fam.Index));
 
     /// <summary>Load beyond the family's span (what drives the agency loss).</summary>
     public static int Managed(GameData data, WorldState s, int firm)
@@ -47,12 +57,13 @@ public static class Management
         return loss > e.AgencyLossCap ? e.AgencyLossCap : loss;
     }
 
+    /// <summary>True when a hired manager runs this works: it is beyond the family's span and no family member or son-in-law is appointed to it.</summary>
     public static bool IsManaged(GameData data, WorldState s, Building b)
     {
         int span = data.Economy.FamilySpanOfControl;
-        if (span <= 0) return false;
+        if (span <= 0 || Appointed(s, b)) return false;
         int rank = 0;
-        foreach (var o in s.Buildings) if (o.Firm == b.Firm && o.Id < b.Id) rank++;
+        foreach (var o in s.Buildings) if (o.Firm == b.Firm && o.Id < b.Id && !Appointed(s, o)) rank++;
         return rank >= span;
     }
 
@@ -61,7 +72,7 @@ public static class Management
         int span = data.Economy.FamilySpanOfControl;
         if (span <= 0) return false;
         int rank = 0;
-        foreach (var o in s.Buildings) if (o.Firm == r.Firm) rank++;
+        foreach (var o in s.Buildings) if (o.Firm == r.Firm && !Appointed(s, o)) rank++;
         foreach (var o in s.Routes) if (o.Firm == r.Firm && o.Id < r.Id) rank++;
         return rank >= span;
     }

@@ -74,3 +74,11 @@ Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) 
 ## ADR-009 (multiplayer, 2026-12-13)
 No sim API change. Multiplayer seats are `externalFirms` with `withPlayer: false`; clients must identify "me" by firm id,
 not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code lives in `src/IRGuild.Net`.
+
+## ADR-013 (dynasty layer, 2026-12-13)
+- Commands: `buy_land`, `sell_land`, `build_country_house`, `philanthropy`, `set_education`, `appoint_manager`, `dismiss_manager`,
+  `propose_match`, `set_marriage_hold` (people referenced by numeric `person` id from `FamilySnapshot.Members`).
+- `WorldSnapshot.Families` (null when `data/game/dynasty.json` is absent): `FamilySnapshot`, `PersonSnapshot`, `SuitorSnapshot`.
+  Know-how vectors are per mille, indexed like `sim.Data.Dynasty.Industries`.
+- Tick pipeline: step 2 (January) now also runs the dynasty year after the economy's annual step.
+- Other modules read and write status through `IRGuild.Sim.Dynasty.StatusQuery`.

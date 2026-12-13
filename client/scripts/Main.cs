@@ -29,7 +29,8 @@ public partial class Main : Control
     private CityView _cityView = null!;
     private HSplitContainer _split = null!;
     private TabContainer _tabs = null!;
-    private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!;
+    private VBoxContainer _cityBody = null!, _firmBody = null!, _marketsBody = null!, _rivalsBody = null!, _familyBody = null!;
+    private int _councilYear;
     private RichTextLabel _log = null!;
     private Label _netStatus = null!;
     private Label _date = null!, _cash = null!, _worth = null!, _profit = null!;
@@ -66,7 +67,9 @@ public partial class Main : Control
             if (_args.TryGetValue("city", out var city)) SelectCity(city);
             if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
-            if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "guide" }.ToList().IndexOf(tab);
+            if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3
+            if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "family", "guide" }.ToList().IndexOf(tab);
+            if (_args.ContainsKey("open")) Refresh();
         }
         else
         {
@@ -182,13 +185,14 @@ public partial class Main : Control
         left.AddChild(logPanel);
         split.AddChild(left);
 
-        _tabs = new TabContainer { CustomMinimumSize = new Vector2(640, 0) };
+        _tabs = new TabContainer { CustomMinimumSize = new Vector2(640, 0), ClipTabs = true };
         _tabs.TabChanged += _ => { if (_ready) Refresh(); };
         split.AddChild(_tabs);
         _cityBody = AddTab("City", BuildCityHeader());
         _firmBody = AddTab("Your firm", BuildFirmHeader());
         _marketsBody = AddTab("Markets", BuildMarketsHeader());
         _rivalsBody = AddTab("Rivals", null);
+        _familyBody = AddTab("Family", null);
         var guide = AddTab("How to play", null);
         BuildGuide(guide);
 
@@ -392,6 +396,14 @@ public partial class Main : Control
         _worth.Text = "Net worth " + Ui.Money(p.NetWorth);
         _profit.Text = "Last month " + (p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit);
         _profit.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
+        // The family council meets each January, after the marriage market: pause and open the Family tab.
+        if (g.Snap.Families != null && g.Snap.Month == 0 && g.Snap.Tick > 0 && g.Snap.Year > _councilYear && !g.IsGuest)
+        {
+            _councilYear = g.Snap.Year;
+            if (g.Net is null) _speed = 0;
+            _tabs.CurrentTab = 4;
+            fromTick = false;
+        }
         SetSpeed(_speed);
         _map.QueueRedraw();
         _cityView.QueueRedraw();
@@ -402,6 +414,7 @@ public partial class Main : Control
             case 1: RefreshFirm(); break;
             case 2: RefreshMarkets(); break;
             case 3: RefreshRivals(); break;
+            case 4: FamilyCouncil.Build(_familyBody, g, Refresh); break;
         }
         RefreshLog();
         _map.QueueRedraw();

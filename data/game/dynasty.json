@@ -1,0 +1,848 @@
+{
+  "calibration": "placeholder-phase0: structure from docs/research/marriage-market-mechanic.md and status-mechanic.md; values await Gemini T8 (marriage, demography) and T11 (status, honours). Money scaled to the game economy (merchant start \u00a32,500).",
+  "industries": [
+    {
+      "id": "agriculture",
+      "name": "Agriculture and estates",
+      "buildingTypes": [
+        "farm"
+      ],
+      "complements": []
+    },
+    {
+      "id": "mining",
+      "name": "Mining",
+      "buildingTypes": [
+        "coal_pit",
+        "iron_mine"
+      ],
+      "complements": [
+        "iron"
+      ]
+    },
+    {
+      "id": "iron",
+      "name": "Ironmaking",
+      "buildingTypes": [
+        "blast_furnace"
+      ],
+      "complements": [
+        "mining",
+        "metalwares"
+      ]
+    },
+    {
+      "id": "metalwares",
+      "name": "Hardware and cutlery",
+      "buildingTypes": [
+        "hardware_workshop",
+        "cutlery_workshop"
+      ],
+      "complements": []
+    },
+    {
+      "id": "textiles",
+      "name": "Spinning and weaving",
+      "buildingTypes": [
+        "spinning_mill",
+        "weaving_shed"
+      ],
+      "complements": [
+        "trade"
+      ]
+    },
+    {
+      "id": "trade",
+      "name": "Wholesale trade and carrying",
+      "buildingTypes": [],
+      "complements": [
+        "banking"
+      ]
+    },
+    {
+      "id": "banking",
+      "name": "Banking and finance",
+      "buildingTypes": [],
+      "complements": []
+    }
+  ],
+  "demography": {
+    "calibration": "placeholder-phase0 (L): elite life tables after Hollingsworth's peerage studies and Wrigley-Schofield; replace with T8",
+    "mortality": [
+      {
+        "toAge": 1,
+        "rate": 0.14
+      },
+      {
+        "toAge": 5,
+        "rate": 0.025
+      },
+      {
+        "toAge": 15,
+        "rate": 0.006
+      },
+      {
+        "toAge": 30,
+        "rate": 0.008
+      },
+      {
+        "toAge": 45,
+        "rate": 0.011
+      },
+      {
+        "toAge": 55,
+        "rate": 0.018
+      },
+      {
+        "toAge": 65,
+        "rate": 0.032
+      },
+      {
+        "toAge": 75,
+        "rate": 0.065
+      },
+      {
+        "toAge": 85,
+        "rate": 0.14
+      },
+      {
+        "toAge": 200,
+        "rate": 0.3
+      }
+    ],
+    "fertileFromAge": 18,
+    "fertileToAge": 44,
+    "annualBirthRate": 0.28,
+    "maleBirthShare": 0.512,
+    "adultAge": 16,
+    "headMinAge": 18,
+    "departAge": 26
+  },
+  "knowHow": {
+    "calibration": "placeholder-phase0 (P)",
+    "frontierThreshold": 0.6,
+    "learnByDoingPerYear": 0.25,
+    "teachRatePerYear": 0.15,
+    "apprenticeTeachMultiplier": 2,
+    "teachFromAge": 12,
+    "teachToAge": 24,
+    "decayPerYear": 0.05,
+    "attentionIndustries": 2,
+    "sonInLawFamilyDiscount": 0.6,
+    "hiredManagerKnowHow": 0.6,
+    "productivityFloor": 0.85,
+    "ownerGapAgencyLoss": 0.5
+  },
+  "managers": {
+    "calibration": "placeholder-phase0: lambda range 0.4-0.8 from marriage-market-mechanic.md \u00a76 (Cem 2026-12-12)",
+    "sonInLawLambdaMin": 0.4,
+    "sonInLawLambdaMax": 0.8,
+    "sonInLawLambdaBase": 0.5,
+    "lambdaPerChild": 0.05,
+    "lambdaPerSurplus": 0.1,
+    "widowerLambdaFactor": 0.5,
+    "dismissalLambdaPenalty": 0.2,
+    "dismissalStatusCost": 0.03
+  },
+  "marriage": {
+    "calibration": "placeholder-phase0: coefficients to be fitted to T8 sorting tables (Choo-Siow); portion and jointure ratios (L) Habakkuk 1994",
+    "womenFromAge": 19,
+    "womenToAge": 35,
+    "menFromAge": 23,
+    "menToAge": 45,
+    "annualMeetRate": 0.35,
+    "statusComplementarity": 1.0,
+    "statusForMoney": 0.4,
+    "knowHowComplementarity": 0.3,
+    "sameDenomination": 0.3,
+    "quakerEndogamy": 1.0,
+    "quakerDisownmentEndYear": 1859,
+    "ageGapPenaltyPerYear": 0.03,
+    "preferredAgeGap": 3,
+    "prestigeCostRank": 0.8,
+    "prestigeTitledMultiplier": 1.5,
+    "affectionSd": 0.15,
+    "marriageCost": 0.3,
+    "maxSigmaDistance": 0.6,
+    "portionShareOfWealth": 0.08,
+    "portionStatusPremium": 0.25,
+    "portionMaxShare": 0.25,
+    "portionGridFarthings": [
+      0,
+      96000,
+      240000,
+      480000,
+      960000,
+      2400000,
+      4800000,
+      9600000,
+      24000000,
+      48000000
+    ],
+    "jointureRate": 0.1,
+    "weddingPrestigeLoss": 0.15,
+    "weddingPrestigeGain": 0.05,
+    "suitorsShown": 5
+  },
+  "status": {
+    "calibration": "placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP \u00a3100/yr land qualification (1744)",
+    "baseDepreciation": 0.02,
+    "tradeDepreciation": 0.03,
+    "gentryTradeMultiplier": 1.0,
+    "landStatusPerThousandPounds": 0.05,
+    "landMaturityYears": 25,
+    "landRentAnnual": 0.03,
+    "landCollateralShare": 0.25,
+    "countryHouseCostFarthings": 5760000,
+    "countryHouseBuildYears": 4,
+    "countryHouseStatusPerYear": 0.6,
+    "schoolingCostPerYearFarthings": 96000,
+    "schoolFromAge": 13,
+    "schoolToAge": 21,
+    "schooledHeadStatusPerYear": 0.4,
+    "philanthropyStatusPerThousandPounds": 0.2,
+    "magistrateMinSigma": 0.5,
+    "magistrateMinLandFarthings": 3199680,
+    "magistrateStatusPerYear": 0.2,
+    "mpStatusPerYearPerSeat": 0.4,
+    "dissenterOfficeYear": 1828,
+    "catholicOfficeYear": 1829,
+    "titles": [
+      {
+        "id": "baronet",
+        "perDecade": 1.5,
+        "minSigma": 0.8,
+        "statusPerYear": 0.5,
+        "onAward": 5
+      },
+      {
+        "id": "peer",
+        "perDecade": 0.5,
+        "minSigma": 0.9,
+        "statusPerYear": 1.5,
+        "onAward": 15
+      }
+    ],
+    "creditSlope": 0.4,
+    "creditMin": 0.8,
+    "creditMax": 1.2,
+    "patronageMinSigma": 0.7,
+    "patronageAnnualFarthings": 384000,
+    "aiLandShareOfSurplus": 0.1,
+    "aiCashReserveFarthings": 2880000,
+    "backgroundWealthGrowth": 0.03
+  },
+  "names": {
+    "male": [
+      "John",
+      "William",
+      "Thomas",
+      "James",
+      "George",
+      "Joseph",
+      "Richard",
+      "Edward",
+      "Henry",
+      "Charles",
+      "Samuel",
+      "Robert",
+      "Benjamin",
+      "Daniel",
+      "Matthew",
+      "Josiah",
+      "Abraham",
+      "Isaac",
+      "Nathaniel",
+      "Jonathan",
+      "Francis",
+      "Peter",
+      "Stephen",
+      "Arthur",
+      "Frederick",
+      "Walter",
+      "Alfred",
+      "Ralph",
+      "Hugh",
+      "Lawrence"
+    ],
+    "female": [
+      "Mary",
+      "Elizabeth",
+      "Anne",
+      "Sarah",
+      "Jane",
+      "Margaret",
+      "Hannah",
+      "Martha",
+      "Susannah",
+      "Catherine",
+      "Frances",
+      "Harriet",
+      "Charlotte",
+      "Eleanor",
+      "Lucy",
+      "Rebecca",
+      "Esther",
+      "Ruth",
+      "Priscilla",
+      "Rachel",
+      "Emma",
+      "Caroline",
+      "Louisa",
+      "Isabella",
+      "Agnes",
+      "Alice",
+      "Grace",
+      "Phoebe",
+      "Dorothy",
+      "Judith"
+    ],
+    "surnames": [
+      "Ashworth",
+      "Hartley",
+      "Pemberton",
+      "Halden",
+      "Corvell",
+      "Marrick",
+      "Tavener",
+      "Aldwin",
+      "Bramley",
+      "Cawthorne",
+      "Dunsford",
+      "Ellerby",
+      "Farrant",
+      "Garside",
+      "Hebblethwaite",
+      "Ingleby",
+      "Jessop",
+      "Kenworthy",
+      "Lacey",
+      "Midgley",
+      "Netherwood",
+      "Oldroyd",
+      "Pickersgill",
+      "Quarmby",
+      "Rawcliffe",
+      "Sowerby",
+      "Thackray",
+      "Underwood",
+      "Varley",
+      "Wainhouse",
+      "Yeadon",
+      "Ackroyd",
+      "Bentley",
+      "Crossley",
+      "Dalby",
+      "Earnshaw",
+      "Fothergill",
+      "Greenhalgh",
+      "Haworth",
+      "Illingworth",
+      "Kershaw",
+      "Lister",
+      "Mellor",
+      "Nuttall",
+      "Ormerod",
+      "Priestley",
+      "Rushworth",
+      "Stansfield",
+      "Tetley",
+      "Uttley",
+      "Whitworth",
+      "Ainsley",
+      "Brearley",
+      "Calvert",
+      "Denby",
+      "Eastwood",
+      "Firth",
+      "Gledhill",
+      "Holroyd",
+      "Jagger",
+      "Kilner",
+      "Lumb",
+      "Marsden",
+      "Normanton",
+      "Oddie",
+      "Pollard",
+      "Ramsden",
+      "Shackleton",
+      "Thornber",
+      "Walshaw",
+      "Wilberforth",
+      "Aspinall",
+      "Barraclough",
+      "Clegg",
+      "Dewhirst",
+      "Entwistle",
+      "Fawcett",
+      "Grimshaw",
+      "Hirst",
+      "Ibbotson"
+    ]
+  },
+  "startOptions": [
+    {
+      "id": "merchant",
+      "surname": "Ashworth",
+      "class": "merchant",
+      "denomination": "unitarian",
+      "status": 6,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 36,
+          "name": "John",
+          "knowHow": {
+            "textiles": 0.7,
+            "trade": 0.6
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 31,
+          "name": "Mary",
+          "knowHow": {
+            "trade": 0.3
+          }
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 17,
+          "name": "Anne",
+          "knowHow": {
+            "trade": 0.2
+          }
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 14,
+          "name": "Thomas",
+          "knowHow": {
+            "textiles": 0.2
+          }
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 9,
+          "name": "William"
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 5,
+          "name": "Elizabeth"
+        }
+      ]
+    },
+    {
+      "id": "gentry",
+      "surname": "Hartley",
+      "class": "gentry",
+      "denomination": "anglican",
+      "status": 25,
+      "landFarthings": 5760000,
+      "landHeldYears": 40,
+      "countryHouse": true,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 44,
+          "name": "Edward",
+          "knowHow": {
+            "agriculture": 0.7,
+            "mining": 0.3
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 38,
+          "name": "Caroline"
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 19,
+          "name": "Charles",
+          "knowHow": {
+            "agriculture": 0.3
+          }
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 18,
+          "name": "Harriet"
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 12,
+          "name": "Henry"
+        }
+      ]
+    }
+  ],
+  "aiFamilies": [
+    {
+      "id": "ai_halden",
+      "surname": "Halden",
+      "class": "manufacturer",
+      "denomination": "anglican",
+      "status": 4,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 40,
+          "knowHow": {
+            "textiles": 0.7,
+            "trade": 0.3
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    },
+    {
+      "id": "ai_corvell",
+      "surname": "Corvell",
+      "class": "manufacturer",
+      "denomination": "quaker",
+      "status": 4,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 40,
+          "knowHow": {
+            "iron": 0.7,
+            "mining": 0.5
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    },
+    {
+      "id": "ai_marrick",
+      "surname": "Marrick",
+      "class": "manufacturer",
+      "denomination": "anglican",
+      "status": 4,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 40,
+          "knowHow": {
+            "metalwares": 0.7
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    },
+    {
+      "id": "ai_tavener",
+      "surname": "Tavener",
+      "class": "merchant",
+      "denomination": "anglican",
+      "status": 4,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 40,
+          "knowHow": {
+            "trade": 0.7,
+            "textiles": 0.3
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    }
+  ],
+  "defaultAiFamily": {
+    "id": "default",
+    "class": "manufacturer",
+    "denomination": "anglican",
+    "status": 4,
+    "members": [
+      {
+        "role": "head",
+        "sex": "m",
+        "age": 40,
+        "knowHow": {
+          "trade": 0.5
+        }
+      },
+      {
+        "role": "spouse",
+        "sex": "f",
+        "age": 35
+      },
+      {
+        "role": "child",
+        "sex": "m",
+        "age": 15
+      },
+      {
+        "role": "child",
+        "sex": "f",
+        "age": 13
+      },
+      {
+        "role": "child",
+        "sex": "m",
+        "age": 8
+      }
+    ]
+  },
+  "backgroundFamilies": [
+    {
+      "class": "peer",
+      "count": 4,
+      "denomination": "anglican",
+      "statusMin": 70,
+      "statusMax": 110,
+      "wealthFarthings": 38400000,
+      "landFarthings": 38400000,
+      "knowHow": {
+        "agriculture": 0.5
+      },
+      "title": "peer"
+    },
+    {
+      "class": "gentry",
+      "count": 3,
+      "denomination": "anglican",
+      "statusMin": 30,
+      "statusMax": 45,
+      "wealthFarthings": 11520000,
+      "landFarthings": 14400000,
+      "knowHow": {
+        "agriculture": 0.6,
+        "mining": 0.3
+      },
+      "title": "baronet"
+    },
+    {
+      "class": "gentry",
+      "count": 9,
+      "denomination": "anglican",
+      "statusMin": 15,
+      "statusMax": 35,
+      "wealthFarthings": 5760000,
+      "landFarthings": 7680000,
+      "knowHow": {
+        "agriculture": 0.6,
+        "mining": 0.2
+      }
+    },
+    {
+      "class": "gentry",
+      "count": 1,
+      "denomination": "catholic",
+      "statusMin": 15,
+      "statusMax": 25,
+      "wealthFarthings": 4800000,
+      "landFarthings": 7680000,
+      "knowHow": {
+        "agriculture": 0.6
+      }
+    },
+    {
+      "class": "professions",
+      "count": 6,
+      "denomination": "anglican",
+      "statusMin": 8,
+      "statusMax": 15,
+      "wealthFarthings": 2880000,
+      "landFarthings": 960000,
+      "knowHow": {
+        "banking": 0.3
+      }
+    },
+    {
+      "class": "merchant",
+      "count": 5,
+      "denomination": "anglican",
+      "statusMin": 3,
+      "statusMax": 10,
+      "wealthFarthings": 4800000,
+      "landFarthings": 0,
+      "knowHow": {
+        "trade": 0.7
+      }
+    },
+    {
+      "class": "merchant",
+      "count": 3,
+      "denomination": "quaker",
+      "statusMin": 3,
+      "statusMax": 8,
+      "wealthFarthings": 7680000,
+      "landFarthings": 0,
+      "knowHow": {
+        "banking": 0.7,
+        "trade": 0.5
+      }
+    },
+    {
+      "class": "merchant",
+      "count": 1,
+      "denomination": "jewish",
+      "statusMin": 2,
+      "statusMax": 6,
+      "wealthFarthings": 5760000,
+      "landFarthings": 0,
+      "knowHow": {
+        "banking": 0.6,
+        "trade": 0.6
+      }
+    },
+    {
+      "class": "manufacturer",
+      "count": 3,
+      "denomination": "anglican",
+      "statusMin": 2,
+      "statusMax": 7,
+      "wealthFarthings": 3840000,
+      "landFarthings": 0,
+      "knowHow": {
+        "mining": 0.6,
+        "iron": 0.5
+      }
+    },
+    {
+      "class": "manufacturer",
+      "count": 2,
+      "denomination": "quaker",
+      "statusMin": 2,
+      "statusMax": 7,
+      "wealthFarthings": 3840000,
+      "landFarthings": 0,
+      "knowHow": {
+        "iron": 0.7,
+        "mining": 0.5
+      }
+    },
+    {
+      "class": "manufacturer",
+      "count": 3,
+      "denomination": "unitarian",
+      "statusMin": 2,
+      "statusMax": 6,
+      "wealthFarthings": 3360000,
+      "landFarthings": 0,
+      "knowHow": {
+        "textiles": 0.6,
+        "trade": 0.3
+      }
+    },
+    {
+      "class": "manufacturer",
+      "count": 2,
+      "denomination": "methodist",
+      "statusMin": 1,
+      "statusMax": 5,
+      "wealthFarthings": 2400000,
+      "landFarthings": 0,
+      "knowHow": {
+        "metalwares": 0.6
+      }
+    },
+    {
+      "class": "manufacturer",
+      "count": 2,
+      "denomination": "anglican",
+      "statusMin": 2,
+      "statusMax": 6,
+      "wealthFarthings": 2880000,
+      "landFarthings": 0,
+      "knowHow": {
+        "textiles": 0.6
+      }
+    }
+  ]
+}

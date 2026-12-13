@@ -50,8 +50,9 @@ public class FirmTests
         var sim = NewSim("gentry");
         for (int i = 0; i < 5; i++) sim.Enqueue(new BuildCommand(0, P, "manchester", "spinning_mill"));
         sim.Step();
-        Assert.True(sim.Snapshot().Buildings.Count(b => b.Firm == P && b.Type == "spinning_mill") <= 1);
-        Assert.True(Player(sim).Cash > -100_000);
+        // The gentry estate is mortgageable since the dynasty layer (land collateral), so one or two mills fit, not five.
+        Assert.True(sim.Snapshot().Buildings.Count(b => b.Firm == P && b.Type == "spinning_mill") <= 2);
+        Assert.True(Player(sim).Cash > -Player(sim).CreditLimit - 100_000);
     }
 
     [Fact]

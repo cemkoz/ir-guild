@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IR Guild dynasty data (families, know-how, marriage, status)",
+  "description": "data/game/dynasty.json. See src/IRGuild.Sim/Dynasty/DynastyData.cs and docs/research/marriage-market-mechanic.md, status-mechanic.md. Money in farthings (£1 = 960), rates per year, shares in [0,1].",
+  "type": "object",
+  "required": ["calibration", "industries", "demography", "knowHow", "managers", "marriage", "status", "names", "startOptions", "backgroundFamilies"],
+  "properties": {
+    "calibration": {"type": "string", "minLength": 1},
+    "industries": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "name", "buildingTypes"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z_]+$"}, "name": {"type": "string"},
+          "buildingTypes": {"type": "array", "items": {"type": "string"}},
+          "complements": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "demography": {"$ref": "#/$defs/block"},
+    "knowHow": {"$ref": "#/$defs/block"},
+    "managers": {"$ref": "#/$defs/block"},
+    "marriage": {"$ref": "#/$defs/block"},
+    "status": {"$ref": "#/$defs/block"},
+    "names": {
+      "type": "object", "required": ["male", "female", "surnames"],
+      "properties": {
+        "male": {"$ref": "#/$defs/names"}, "female": {"$ref": "#/$defs/names"}, "surnames": {"$ref": "#/$defs/names"}
+      },
+      "additionalProperties": false
+    },
+    "startOptions": {"type": "array", "items": {"$ref": "#/$defs/family"}},
+    "aiFamilies": {"type": "array", "items": {"$ref": "#/$defs/family"}},
+    "defaultAiFamily": {"$ref": "#/$defs/family"},
+    "backgroundFamilies": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["class", "count", "denomination", "statusMin", "statusMax", "wealthFarthings"],
+        "properties": {
+          "class": {"$ref": "#/$defs/class"}, "count": {"type": "integer", "minimum": 0},
+          "denomination": {"$ref": "#/$defs/denomination"},
+          "statusMin": {"type": "number", "minimum": 0}, "statusMax": {"type": "number", "minimum": 0},
+          "wealthFarthings": {"type": "integer", "minimum": 0}, "landFarthings": {"type": "integer", "minimum": 0},
+          "title": {"enum": ["baronet", "peer"]},
+          "knowHow": {"$ref": "#/$defs/knowHow"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "block": {"type": "object", "required": ["calibration"], "properties": {"calibration": {"type": "string", "minLength": 1}}},
+    "names": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "class": {"enum": ["peer", "gentry", "professions", "merchant", "manufacturer", "artisan"]},
+    "denomination": {"enum": ["anglican", "quaker", "unitarian", "methodist", "catholic", "jewish"]},
+    "knowHow": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
+    "family": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string"}, "surname": {"type": "string"}, "class": {"$ref": "#/$defs/class"},
+        "denomination": {"$ref": "#/$defs/denomination"}, "status": {"type": "number", "minimum": 0},
+        "landFarthings": {"type": "integer", "minimum": 0}, "landHeldYears": {"type": "integer", "minimum": 0},
+        "countryHouse": {"type": "boolean"}, "title": {"enum": ["baronet", "peer"]},
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["role", "sex", "age"],
+            "properties": {
+              "role": {"enum": ["head", "spouse", "child"]}, "sex": {"enum": ["m", "f"]},
+              "age": {"type": "integer", "minimum": 0}, "name": {"type": "string"}, "knowHow": {"$ref": "#/$defs/knowHow"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
