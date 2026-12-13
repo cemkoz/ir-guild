@@ -72,6 +72,8 @@ public sealed class Building
     /// <summary>Index into the city's plot list (<see cref="Data.City.PlotIds"/>).</summary>
     public required int Plot { get; init; }
     public int Level { get; internal set; } = 1;
+    /// <summary>Production method (index into <see cref="Data.GameData.Technology"/> methods), ADR-012.</summary>
+    public int Method { get; internal set; }
     public bool AutoBuyInputs { get; internal set; } = true;
     public bool AutoSellOutputs { get; internal set; } = true;
     public long BatchesLastMonth { get; internal set; }
@@ -84,7 +86,7 @@ public sealed class Building
 
     internal Building Clone() => new()
     {
-        Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Plot = Plot, Level = Level, AutoBuyInputs = AutoBuyInputs,
+        Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Plot = Plot, Level = Level, Method = Method, AutoBuyInputs = AutoBuyInputs,
         AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, BatchesThisMonth = BatchesThisMonth, ProfitThisMonth = ProfitThisMonth, ProfitLastMonth = ProfitLastMonth,
         ProfitTrend = ProfitTrend, Status = Status,
     };

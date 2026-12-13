@@ -97,3 +97,11 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - Other modules read and write status through `IRGuild.Sim.Dynasty.StatusQuery`.
   Credit contracts (engine) read `Sigma`, `Rank`, `LandValue` (farthings) and `KinLenders` (count and wealth of living
   in-law families), and call `ForecloseLand` (removes newest parcels first, costs standing) when a mortgage is called in.
+
+## ADR-012 (technology vintages, 2026-12-13)
+- Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
+- `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,
+  empty without `data/game/technologies.json`): per method its type, kind (`retrofit`|`rebuild`), `FromYear`, `Available`,
+  `BackgroundOnly`, `Improves[]`, background `SharePermille`/`OutputSharePermille`, patent, `HistoryId` (→ Compendium/Arts), per-level figures.
+- Planning: `EstimateBuilding(city, type, method?)`, `DefaultMethod(type)`, `RetrofitOptions(buildingId)` → (method, cost, monthly gain).
+- Tick pipeline: step 2 (January) runs the technology diffusion step after the economy's annual step, before the dynasty year.

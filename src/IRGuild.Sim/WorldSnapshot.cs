@@ -18,7 +18,8 @@ public sealed record WorldSnapshot(
     IReadOnlyList<TrendSnapshot> Trends,
     IReadOnlyList<LinkSnapshot>? Links = null,
     Politics.PoliticsSnapshot? Politics = null,
-    IReadOnlyList<Dynasty.FamilySnapshot>? Families = null)
+    IReadOnlyList<Dynasty.FamilySnapshot>? Families = null,
+    IReadOnlyList<TechnologySnapshot>? Technologies = null)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -59,7 +60,7 @@ public sealed record WorldSnapshot(
                 }
             long plant = 0;
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index))
-                for (int l = 1; l <= b.Level; l++) plant += data.BuildingTypes[b.Type].BuildCostFarthings * l / 2;
+                for (int l = 1; l <= b.Level; l++) plant += Tech.Technology.Of(data, b).BuildCostPerLevel * l / 2;
             return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, f.IsAi, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
                 f.LastMonthProfit, f.Cash + stockValue + plant,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
@@ -71,8 +72,9 @@ public sealed record WorldSnapshot(
         {
             var bt = data.BuildingTypes[b.Type];
             return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
-                b.BatchesLastMonth, bt.BatchesPerMonth * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
-                FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b));
+                b.BatchesLastMonth, Tech.Technology.Of(data, b).BatchesPerLevel * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
+                FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b),
+                Tech.Technology.Of(data, b).Id);
         }).ToList();
 
         var routes = s.Routes.Select(r =>
@@ -105,7 +107,8 @@ public sealed record WorldSnapshot(
                 Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode, e.PrivateTrade, Permille(e.LossRate));
         }).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
-            firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s));
+            firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
+            TechnologySnapshot.All(data, s));
     }
 }
 
@@ -129,7 +132,29 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
     long CreditLimit = 0, long Interest = 0, long Insurance = 0);
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
-    string Plot, bool Managed = false);
+    string Plot, bool Managed = false, string Method = "");
+
+/// <summary>
+/// A production method (ADR-012). Share = its share of background capacity in Britain, OutputShare = of background output,
+/// per mille. Kind is "retrofit" or "rebuild". Cost figures are per size level; UnitCost is per batch at national prices.
+/// </summary>
+public sealed record TechnologySnapshot(string Id, string Name, string BuildingType, string Kind, int FromYear, bool Available,
+    bool BackgroundOnly, string[] Improves, long SharePermille, long OutputSharePermille, int PatentUntilYear, string? HistoryId,
+    long BatchesPerLevel, long WagesPerLevel, long ConversionPerBatch, long BuildCostPerLevel, long RetrofitCostPerLevel,
+    long LicencePerBatch, long UnitCostPerBatch)
+{
+    internal static IReadOnlyList<TechnologySnapshot> All(GameData data, WorldState s)
+    {
+        var tech = data.Technology;
+        if (!tech.Enabled) return Array.Empty<TechnologySnapshot>();
+        return tech.Methods.Select(m => new TechnologySnapshot(m.Id, m.Name, data.BuildingTypes[m.BuildingType].Id,
+            m.Kind == Tech.MethodKind.Retrofit ? "retrofit" : "rebuild", m.FromYear, Tech.Technology.Available(data, s, m), m.BackgroundOnly,
+            m.Improves.Select(k => tech.Methods[k].Id).ToArray(), s.Technology.Share[m.Index].MulRound(1000),
+            Tech.Technology.OutputShare(data, s, m).MulRound(1000), m.PatentUntilYear, m.HistoryId,
+            m.BatchesPerLevel, m.WagesPerLevel, m.ConversionPerBatch, m.BuildCostPerLevel, m.RetrofitShare.MulRound(m.BuildCostPerLevel),
+            m.LicencePerBatch, Tech.Technology.UnitCost(data, s, m).Round())).ToList();
+    }
+}
 public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
     bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagDays, string[] Path, bool Managed = false, bool Insured = false,
     long LossPermille = 0, string? ClosedBecause = null);

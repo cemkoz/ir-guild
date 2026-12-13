@@ -15,6 +15,7 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(AdjustStockCommand), "adjust_stock")]
 [JsonDerivedType(typeof(BuildCommand), "build")]
 [JsonDerivedType(typeof(UpgradeBuildingCommand), "upgrade_building")]
+[JsonDerivedType(typeof(RetrofitBuildingCommand), "retrofit_building")]
 [JsonDerivedType(typeof(DemolishBuildingCommand), "demolish_building")]
 [JsonDerivedType(typeof(SetBuildingAutomationCommand), "set_building_automation")]
 [JsonDerivedType(typeof(BuyCommand), "buy")]
@@ -69,8 +70,11 @@ public sealed record AdjustStockCommand(long Tick, string City, string Good, lon
     }
 }
 
-/// <summary>Build on a named plot of the city (e.g. "riverside-2"), or on the first free suitable plot when Plot is null.</summary>
-public sealed record BuildCommand(long Tick, string Firm, string City, string BuildingType, string? Plot = null) : SimCommand(Tick)
+/// <summary>
+/// Build on a named plot of the city (e.g. "riverside-2"), or on the first free suitable plot when Plot is null.
+/// Method names the production method (ADR-012); null = the cheapest available now.
+/// </summary>
+public sealed record BuildCommand(long Tick, string Firm, string City, string BuildingType, string? Plot = null, string? Method = null) : SimCommand(Tick)
 {
     internal override void Apply(GameData data, WorldState s)
     {
@@ -80,7 +84,22 @@ public sealed record BuildCommand(long Tick, string Firm, string City, string Bu
         int plot = -1;
         if (Plot != null && (plot = FirmActions.PlotIndex(data, s, c, Plot)) < 0)
         { Reject(s, f, $"{data.Cities[c].Name} has no plot '{Plot}'."); return; }
-        if (FirmActions.Build(data, s, f, c, t, out var err, plot: plot) is null) Reject(s, f, err!);
+        int m = -1;
+        if (Method != null && !TryIndex(() => data.Technology.MethodIndex(Method), out m)) { Reject(s, f, $"unknown method '{Method}'."); return; }
+        if (FirmActions.Build(data, s, f, c, t, out var err, plot: plot, method: m) is null) Reject(s, f, err!);
+    }
+}
+
+/// <summary>Re-equip a works with a later method of its lineage (ADR-012): costs the method's retrofit share of its build cost per level.</summary>
+public sealed record RetrofitBuildingCommand(long Tick, string Firm, long BuildingId, string Method) : SimCommand(Tick)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        var f = FindFirm(s, Firm);
+        var b = s.Buildings.FirstOrDefault(x => x.Id == BuildingId);
+        if (f is null || b is null || b.Firm != f.Index) { Reject(s, f, "no such building."); return; }
+        if (!TryIndex(() => data.Technology.MethodIndex(Method), out int m)) { Reject(s, f, $"unknown method '{Method}'."); return; }
+        if (!FirmActions.Retrofit(data, s, f, b, m, out var err)) Reject(s, f, err!);
     }
 }
 

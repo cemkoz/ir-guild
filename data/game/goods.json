@@ -26,15 +26,15 @@
     "trends": [
       {
         "id": "coal_deep_mining",
-        "name": "Deep mining and steam pumping",
+        "name": "New coalfields and deeper winnings",
         "kind": "supply",
         "startYear": 1775,
         "endYear": 1914,
-        "meanAnnualGrowth": 0.02,
+        "meanAnnualGrowth": 0.0155,
         "annualSd": 0.01,
         "announcedYear": 1770,
-        "calibration": "placeholder-phase1",
-        "notes": "Newcomen and Watt engines drain deeper seams. Rate is a placeholder; Research to calibrate from coal output series.",
+        "calibration": "residual-ADR-012: keeps the pre-ADR-012 total (2%/yr) given the technique index x~1.9 by 1913",
+        "notes": "Growth of coal getting not explained by technique: steam winding, deep shafts, fans and coal cutters diffuse endogenously since ADR-012 (technologies.json). Coal output rose x33 1775-1913 (uk_output_benchmarks); this residual keeps the earlier calibration.",
         "cities": [
           "birmingham",
           "liverpool",
@@ -177,15 +177,15 @@
     "trends": [
       {
         "id": "mechanised_spinning",
-        "name": "Mechanised spinning spreads (jenny, water frame, mule)",
+        "name": "Spinning districts grow (hands, mills, capital)",
         "kind": "supply",
         "startYear": 1775,
         "endYear": 1870,
-        "meanAnnualGrowth": 0.06,
+        "meanAnnualGrowth": 0.008,
         "annualSd": 0.02,
         "announcedYear": 1771,
-        "calibration": "placeholder-phase1",
-        "notes": "Scales background spinning in Britain; ADR-008 needs it so raw cotton demand grows with imports.",
+        "calibration": "residual-ADR-012: raw cotton consumption x269 1770-1870 (uk_output_benchmarks) over the technique index x~119 (technologies.json)",
+        "notes": "Growth of the spinning trade not explained by technique: since ADR-012 the jenny, water frame and mule diffuse endogenously (technologies.json) and this trend is only the residual (workforce, capital).",
         "cities": [
           "birmingham",
           "liverpool",
@@ -222,15 +222,15 @@
       },
       {
         "id": "power_weaving",
-        "name": "Power looms replace handlooms",
+        "name": "Weaving districts grow (hands, sheds, capital)",
         "kind": "supply",
         "startYear": 1795,
         "endYear": 1860,
         "meanAnnualGrowth": 0.055,
         "annualSd": 0.02,
         "announcedYear": 1790,
-        "calibration": "placeholder-phase1",
-        "notes": "Scales background weaving in Britain.",
+        "calibration": "residual-ADR-012 (placeholder-phase1 rate kept)",
+        "notes": "Scales background weaving in Britain. Since ADR-012 power looms diffuse endogenously (technologies.json); this is the residual growth of the weaving workforce and capital (handloom weavers multiplied until ~1820), kept at its earlier rate: technique x~4 plus this trend gives cloth x~140 by 1860 against raw cotton x~270.",
         "cities": [
           "birmingham",
           "liverpool",
