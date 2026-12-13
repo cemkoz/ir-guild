@@ -25,3 +25,8 @@ viewport is 1600×900). The result is pixel-identical to the mocks at 1080p. Set
 
 Preview against the mocks:
 `godot --path client --resolution 1920x1080 res://scripts/Widgets/WidgetPreview.tscn -- --page commodity|works --shot /tmp/w.png`
+
+## Era kits (EraKit.cs)
+`EraKit.For(year)` → kit for era I–IV (boundaries 1815 / 1848 / 1880; era I always when `CityView.PeriodEditions` is off):
+`Panel()` stylebox, `DrawCorners(ci, rect)`, `RuleControl()` under headings, `TitleFont`/`TitleCaps` for screen titles,
+`Accent` for sub-heads. `EraPanel` is a PanelContainer that dresses itself. Preview: `--page era`.
