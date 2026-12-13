@@ -63,6 +63,35 @@ All of it is in `WorldState.Towns` (cloned and hashed). Commands: `fund_town {fi
 `set_pay {firm, building, premiumPercent}`. Snapshot: `CitySnapshot.Growth` (target, base, works term, pull components, fund,
 amenity stock, stage, next plot threshold) so the town card can explain why the town is growing.
 
+## Bounds (addendum, 2026-12-13)
+Cem: "no blowups or massive shrinkages … your actions should just shift the levels of the historical growth", but with a high cap:
+"x3 the historical rate; I should be able to make Newcastle into a London-sized town if I spend all my money and time on it".
+- **Floor:** the target never falls below 0.8 × the census path (interpolated), so losing every works cannot empty a town.
+- **Ceiling:** the larger of 3 × the census path and growth since 1770 at 3 × the historical rate, `P1770 · (census/census1770)^3`.
+  The second term is capped at the largest town's census (London). So Newcastle can become London, and London can triple.
+- **Speed:** a town grows at most 12% a year (about Middlesbrough's pace) and shrinks at most 4% a year.
+
+`irguild-sim towns-stress --seeds 4` runs three scripted players per town and seed:
+- **Hands-off.**
+- **Boom:** cash topped up to £2m every month; each January it fills every free plot with the most labour-heavy works, adds a level to
+  every works, pays 50% over the rate and gives £50k to the town.
+- **Bust:** the boom until 1840, then demolishes everything.
+
+Results (4 seeds, population/census over the census years):
+
+| town | hands-off | boom: range, 1911 | bust: 1911 | worst 1-yr rise / fall |
+|---|---|---|---|---|
+| London | 0.89–1.04 | 2.8–3.0×, 13.6M | 4.5M (census 4.5M) | 13% / 4% |
+| Manchester | 0.95–1.16 | 4.8–8.3×, 4.5M | 1.03M (0.95M) | 13% / 4% |
+| Birmingham | 0.80–1.23 | 3.8–9.6×, 4.5M | 0.60M (0.53M) | 13% / 4% |
+| Liverpool | 0.94–1.05 | 4.6–8.7×, 4.5M | 0.78M (0.75M) | 13% / 4% |
+| Sheffield | 0.77–1.35 | 2.9–16×, 4.5M | 0.49M (0.45M) | 13% / 4% |
+| Newcastle | 0.90–1.09 | 2.8–23×, 4.5M | 0.30M (0.27M) | 13% / 4% |
+
+The 13% is the 12% cap compounded monthly. Hands-off spread comes from where AI houses build: Sheffield and Birmingham, with steel
+and engineering works that have large labour bills, vary most by seed. After a bust a town drifts back to its historical path within
+about 30 years.
+
 ## Calibration
 `irguild-sim towns-calibrate --seeds 16 --passes 4 --write` runs hands-off seeds, takes the median population per town and census
 year and rescales `B(t)` multiplicatively (damped) until the median sits on the census. `towns-report` prints the fit. Acceptance:
