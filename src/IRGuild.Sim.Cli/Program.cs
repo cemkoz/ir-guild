@@ -26,6 +26,7 @@ static string FindDataDir()
     return cwd;
 }
 
+if (args.Length > 0 && args[0] is "politics-calibrate" or "politics-report") return PoliticsTool.Run(args, FindDataDir());
 if (args.Length == 0 || args[0] != "run") return Usage();
 
 ulong seed = 42;

@@ -1,0 +1,57 @@
+# ADR-011: Parliament and politics module
+
+**Status:** accepted (2026-12-13). **Design:** `docs/research/parliament-acts-mechanic.md` (§2–§5, §3b Great Debates) and
+`docs/research/status-mechanic.md` (§4–§6), both approved by Cem.
+
+## Decision
+Politics is a self-contained module, `src/IRGuild.Sim/Politics/`, with its own data file `data/game/politics.json`
+(schema `data/schemas/game/politics.schema.json`). Absent file ⇒ `GameData.Politics.Enabled == false` and the module is inert.
+
+### Hooks in the core (agreed with the engine thread)
+| Where | What |
+|---|---|
+| `WorldState.Politics` | all politics state (`PoliticsState`), deep-cloned, hashed by `PoliticsState.Write` from `StateHasher` |
+| `Simulation(..., interactiveDebates = false)` | `true` pauses for Great Debates; must be equal on all lockstep peers |
+| `Simulation.Step` | after due commands: `if Paused return` (no tick advance while a debate is open); month end: `PoliticsSystem.MonthEnd` before accounts |
+| `Simulation.DebateOpen` | read-only; `StepMonth` returns early when a debate opens |
+| `FirmActions.PlotCount/PlotKind/PlotId/PlotIndex/PlotReservedFor` | data plots + extra plots from private Acts (`"<kind>-x<n>"`), reserved for the promoter; `FreePlot`, `AiPlot`, `Build`, snapshots go through them |
+| `WorldSnapshot.Politics` | `PoliticsSnapshot` (null when disabled) |
+
+### Model (all `Fixed`, no floats)
+- **Session** = end of `sessionMonth` (July). Per proposed Act: logit L = α_a + β Σ_f w_f u_f + γ O_a + δ_b·bread_a·B + δ_θ·threat_a·Θ + θ(S − ½).
+  S is a Tullock share with r = 0.5 on baseline organised pressure (faction weight × organisation × stake × £base) plus families'
+  efforts; the "no" side is multiplied by `blockAdvantage` (blocking cheaper).
+- **Major Acts**: a gate draw σ(L + gateOffset) decides whether the Act reaches a division; the division passes with σ(L + divisionOffset).
+  Exactly two draws per proposed Act per session from its own stream `politics:act:<id>` (bills: `politics:bill:<id>`).
+- **Calibration**: `irguild-sim politics-calibrate` records bread series from full runs, replays politics alone, and bisects α_a so the
+  share passed by the statute year crosses ½ (median = history). `irguild-sim politics-report` validates on full runs.
+- **Grievance/threat** (status note §5): yearly Γ_j = ρΓ_j + bread term + Σ active levers × visibility × incidence × usage. Θ = σ(κ(Σω Γ − θ*)).
+  Θ raises Reform-type hazards; riots (draw 1) hit the most notorious family; a revolution tail (draw 2) switches every lever off.
+- **Capture** (status note §4): pocket boroughs (seats, rising price, dissolved by the 1832 Act), places (salary; need σ ≥ minSigma),
+  bills from templates (bounty, duty, regulation, burden on a rival), blocking rivals' private Acts. Targeted actions build hostility;
+  hostility cuts the cost of founding a League (Olson brake); League members' effort is multiplied and raises the Act's opinion.
+- **Effort conversion** falls as Reform, Ballot and Corrupt Practices Acts pass (`moneyEffortMultiplier`).
+
+### Great Debates (lockstep)
+Phases advance only through commands: `debate_pledge` (sealed; the host buffers and releases all at once), `debate_speech`
+(labels only), `debate_rebuttal`, `debate_abstain`, `debate_advance` (host timer). Auto-advance when every seat has acted.
+The model never runs in the sim: the arbiter (relay `/classify`, or the local client) classifies the speech text into
+`SpeechLabels {addressees, frames, claims, flags, contests}` once and broadcasts them. `Persuasion.Multiplier` computes
+M ∈ [0.8, 1.3] from labels in Fixed arithmetic: weight × swing closeness × frame receptivity averaged over addressees,
+frame repetition decay, claims checked against state (true+relevant +, false −, refuted false −−), anachronistic frames −,
+"manipulation" ⇒ floor. M multiplies only the family's efforts, so a speech with nothing behind it does nothing.
+The division draw is taken when the session opens the debate, so outcomes don't depend on phase timing.
+Offline fallback and AI: `Persuasion.Suggest` / menus produce the same labels. With `interactiveDebates = false` (CLI, bots, tests)
+major Acts resolve at once with M = 1.
+
+### Status interface
+`StatusBridge` is the single seam to the dynasty module (`IRGuild.Sim.Dynasty.StatusQuery`: `Sigma`, `SetSeatsHeld`, `AddStatus`).
+Until it lands, σ = wealth rank among solvent families and the push calls are no-ops.
+
+## Consequences / known limits
+- Import duties are stored (`PoliticsState.DutyPermille`) but not yet charged on foreign arrivals; meanwhile the producer's
+  rent is paid as a bounty on domestic output. Engine to wire duties into `Arrivals` (then drop the proxy).
+- AI families do not lobby yet; their stake is inside the faction baselines.
+- Act register, faction weights, receptivities and costs are placeholders until Gemini T7 (Acts) and T11 (status, boroughs, places).
+  Re-run `politics-calibrate --write` after any change to the register or hazard parameters.
+- Effects flagged only (`bank_charter`, `limited_liability`, …) wait for the credit and company-law systems to read them.
