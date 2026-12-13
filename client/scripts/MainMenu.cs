@@ -287,6 +287,7 @@ public partial class Main
         StartGame(session);
         _councilYear = session.Snap.Year; _seenTech = null; _notices.Clear();
         _autosaveYear = session.Snap.Year;
+        if (same) SetSpeed(1);   // Continue (Cem): the game runs on as soon as it is loaded
         if (!same)
         {
             var col = Ui.Column(8);
