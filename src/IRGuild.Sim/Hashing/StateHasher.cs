@@ -80,6 +80,7 @@ public static class StateHasher
         s.Technology.Hash(W);
         s.Credit.Hash(W, U);
         s.Wages.Hash(W);
+        s.Booms.Hash(W);
 
         return Convert.ToHexString(SHA256.HashData(ms.ToArray())).ToLowerInvariant();
     }

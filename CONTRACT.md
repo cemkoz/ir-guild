@@ -164,3 +164,11 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 ## Late goods (ADR-020)
 - New goods: `petroleum` (1862), `dyestuff` (1857), `magneto` (1896), `telephony` (1879, `tradable: false`). New works: `dye_works`, `magneto_works`, `telephone_exchange`. `build_motor_car` takes 5 magnetos per batch of 5 cars.
 - `WorldState.IntroPopulation` (per city and good, hashed): growth of a good's background capacity and market depth counts from its `fromYear`. `GrowthFactor(data, city, good)`. Late goods' target stocks also scale with their demand trend. No snapshot or command changes.
+## ADR-021 (profit-rate levers: convex agency loss, entry booms, 2026-12-13)
+- `economy.json` `agencyLossExponent` (int ≥ 1, default 1): agency loss per managed establishment = `agencyLossPerSpan × (managed/span)^exponent`,
+  capped. `Management.AgencyLoss(data, managed)` is the one formula; AI and bots call it.
+- `data/game/booms.json` (schema `booms.schema.json`, optional). `WorldSnapshot.Booms` (null without it): `SectorBoomSnapshot(City, Good,
+  ExcessReturnPermille, RunMonths, HazardPermillePerYear, CapacityPermille, LastEventYear, EntrantOutputPerMonth)`; a rising `HazardPermillePerYear` is the rumour of
+  coming competition (negative = slump). Booms and slumps log a public dispatch (firm = null).
+- Tick pipeline: weekly `EconomySystems.BoomEntrants` after background industries (entrants' output); month end runs `BoomSystem.MonthEnd`
+  after firms' accounts. One RNG stream `booms`, one draw per town × good per month.
