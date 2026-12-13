@@ -99,3 +99,6 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - Other modules read and write status through `IRGuild.Sim.Dynasty.StatusQuery`.
   Credit contracts (engine) read `Sigma`, `Rank`, `LandValue` (farthings) and `KinLenders` (count and wealth of living
   in-law families), and call `ForecloseLand` (removes newest parcels first, costs standing) when a mortgage is called in.
+
+## Links (2026-12-13)
+- Link eras may set `freightMultiplier` (default 1; e.g. war-time freight). New mode name `coastal_steam` (rates come from `economy.json` `transportModes`).

@@ -795,7 +795,7 @@ public partial class Main : Control
         foreach (var l in links.OrderBy(l => l.LagDays))
         {
             string other = l.CityA == _city ? l.CityB : l.CityA;
-            string mode = l.Mode switch { "road" => "Turnpike road", "canal" or "river_canal" => "River / canal", "rail" => "Railway", "coastal_sea" => "Coastal shipping", "ocean" => "Ocean shipping", _ => l.Mode.Replace("_", " ") };
+            string mode = l.Mode switch { "road" => "Turnpike road", "canal" or "river_canal" => "River / canal", "rail" => "Railway", "coastal_sea" => "Coastal shipping", "coastal_steam" => "Coastal steamers", "ocean" => "Ocean shipping", "ocean_steam" => "Ocean steamers", _ => l.Mode.Replace("_", " ") };
             Folio.AddRow(_cityBody, "townlinks", other, null, $"{g.City(other).Name}", mode + (l.PrivateTrade ? "" : " · closed to private trade"),
                 new List<Folio.Figure>
                 {
