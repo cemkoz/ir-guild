@@ -158,6 +158,15 @@ public partial class Main
             col.AddChild(Ui.Label("Profit in the accounts values output at local prices, so output you ship elsewhere may earn more than it shows.", 13, UiTheme.InkSoft, true));
         }
 
+        // ── Talk of newcomers or closures in this town's trade in what the works makes.
+        var outs = recipe.Outputs.Select(o => d.Goods[o.Good].Id).ToHashSet();
+        var talk = TradeTalk(x => x.City == b.City && outs.Contains(x.Good));
+        if (talk.Count > 0)
+        {
+            InfoSection(col, "Talk in the trade", "competition coming to this works' trade");
+            AddTradeTalkLines(col, talk, showTown: false, showGood: true);
+        }
+
         // ── 3. Profit over time.
         InfoSection(col, "Profit", "operating profit of this works, after wages and running costs");
         var hist = b.RecentProfits ?? Array.Empty<long>();
