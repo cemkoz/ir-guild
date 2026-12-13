@@ -30,26 +30,98 @@
     {
       "id": "ai_halden",
       "name": "Halden & Sons",
-      "cash": 2400000,
-      "homeCity": "manchester"
+      "cash": 4800000,
+      "homeCity": "manchester",
+      "description": "Manchester cotton masters: spinning and weaving.",
+      "focus": [
+        "spinning_mill",
+        "weaving_shed"
+      ],
+      "tradeGoods": "focus",
+      "maxRoutes": 2
     },
     {
       "id": "ai_corvell",
       "name": "Corvell Iron Co.",
       "cash": 2880000,
-      "homeCity": "birmingham"
+      "homeCity": "birmingham",
+      "description": "Birmingham ironmasters: coal, ore, furnaces and hardware.",
+      "focus": [
+        "coal_pit",
+        "iron_mine",
+        "blast_furnace",
+        "hardware_workshop"
+      ],
+      "tradeGoods": "focus",
+      "maxRoutes": 2
     },
     {
       "id": "ai_marrick",
       "name": "Marrick Cutlers",
       "cash": 1440000,
-      "homeCity": "sheffield"
+      "homeCity": "sheffield",
+      "description": "Sheffield cutlers, with their own coal and iron.",
+      "focus": [
+        "cutlery_workshop",
+        "coal_pit",
+        "iron_mine",
+        "blast_furnace"
+      ],
+      "tradeGoods": "focus",
+      "maxRoutes": 2
     },
     {
       "id": "ai_tavener",
       "name": "Tavener & Lowe",
       "cash": 2880000,
-      "homeCity": "liverpool"
+      "homeCity": "liverpool",
+      "description": "Liverpool merchants: buy cheap in one town, sell dear in another.",
+      "trader": true,
+      "maxRoutes": 5,
+      "maxOverseas": 1
+    },
+    {
+      "id": "ai_ashworth",
+      "name": "Ashworth Estates",
+      "cash": 1440000,
+      "homeCity": "newcastle",
+      "description": "Tyneside landed gentry: home farms and coal under their own acres. Patient money, a low hurdle.",
+      "focus": [
+        "farm",
+        "coal_pit",
+        "iron_mine"
+      ],
+      "minAnnualReturn": 0.12
+    },
+    {
+      "id": "ai_pemberton",
+      "name": "Pemberton, Lacey & Co.",
+      "cash": 4800000,
+      "homeCity": "london",
+      "description": "London overseas merchants: colonial and foreign ventures, every cargo insured.",
+      "trader": true,
+      "maxRoutes": 5,
+      "maxOverseas": 4,
+      "insure": true
+    },
+    {
+      "id": "ai_garside",
+      "name": "Garside Brothers",
+      "cash": 1440000,
+      "homeCity": "manchester",
+      "description": "Fustian weavers who sell their own pieces in the country towns.",
+      "focus": [
+        "weaving_shed"
+      ],
+      "tradeGoods": "focus",
+      "maxRoutes": 2
+    },
+    {
+      "id": "ai_ellerby",
+      "name": "Ellerby & Pollard",
+      "cash": 2880000,
+      "homeCity": "london",
+      "description": "London projectors: they put money into whatever pays best this year."
     }
   ],
   "bankruptcyMonths": 6,
@@ -57,5 +129,6 @@
   "aiMinAnnualReturn": 0.15,
   "demolishRefundShare": 0.5,
   "aiPlotReserveShare": 0.34,
-  "calibration": "placeholder-phase0"
+  "calibration": "placeholder-phase0",
+  "defaultAiHouses": 4
 }

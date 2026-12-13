@@ -89,14 +89,14 @@ public static class GameRunner
     }
 
     public static WorldResult Run(GameData data, ulong seed, int years, IReadOnlyList<string> specs, string scenario,
-        string startOption = "merchant", Action<Simulation, WorldSnapshot, IReadOnlyList<string>>? onMonth = null)
+        string startOption = "merchant", Action<Simulation, WorldSnapshot, IReadOnlyList<string>>? onMonth = null, int? aiHouses = null)
     {
         var wall = System.Diagnostics.Stopwatch.StartNew();
         var seatSpecs = specs.Where(s => s != Baseline).ToList();
         int n = seatSpecs.Count;
         var firmIds = Enumerable.Range(0, n).Select(i => i == 0 ? Simulation.PlayerFirmId : $"bot_{i}").ToList();
         var sim = new Simulation(data, seed, n == 0 ? null : startOption, withPlayer: n > 0,
-            externalFirms: n > 1 ? firmIds.Skip(1).ToList() : null);
+            externalFirms: n > 1 ? firmIds.Skip(1).ToList() : null, aiHouses: aiHouses);
         // Agent RNG streams differ per seat so two copies of a random policy don't move in lockstep.
         var agents = seatSpecs.Select((s, i) => MakeAgent(s, seed * 1000 + (ulong)i)).ToList();
 

@@ -23,6 +23,8 @@ public sealed class Simulation
     public GameData Data { get; }
     internal WorldState State { get; }
     public string? StartOptionId { get; }
+    /// <summary>Rival AI houses seated at the start (the first N of <see cref="Scenario.AiFirms"/>).</summary>
+    public int AiHouses { get; }
 
     /// <param name="startOption">Player start (e.g. "merchant", "gentry"). Null = the scenario's first option.
     /// Ignored when the data has no scenario (no firms at all).</param>
@@ -31,8 +33,10 @@ public sealed class Simulation
     /// rebutted (or the host sends debate_advance). Must be equal on all lockstep peers. False resolves debates at once (CLI, bots).</param>
     /// <param name="externalFirms">Extra externally controlled (non-AI) firms, e.g. bots in a league. Each gets the
     /// start option's cash and buildings. Ids must be unique and not "player". Created after the player, before AI firms.</param>
+    /// <param name="aiHouses">How many rival AI houses to seat, 0..<see cref="Scenario.AiFirms"/>.Length: the first N of the scenario's
+    /// house list, in list order. Null = <see cref="Scenario.DefaultAiHouses"/>. Must be equal on all lockstep peers.</param>
     public Simulation(GameData data, ulong seed, string? startOption = null, bool withPlayer = true,
-        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false)
+        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false, int? aiHouses = null)
     {
         Data = data;
         State = new WorldState(data, seed);
@@ -58,7 +62,10 @@ public sealed class Simulation
                 foreach (var (city, type) in opt.Buildings) FirmActions.Build(data, State, f, city, type, out _, free: true);
             }
         }
-        foreach (var ai in scen.AiFirms.OrderBy(a => a.Id, StringComparer.Ordinal))
+        AiHouses = aiHouses ?? scen.DefaultAiHouses;
+        if (AiHouses < 0 || AiHouses > scen.AiFirms.Length)
+            throw new ArgumentOutOfRangeException(nameof(aiHouses), $"AI houses must be 0..{scen.AiFirms.Length}, got {AiHouses}.");
+        foreach (var ai in scen.AiFirms.Take(AiHouses).OrderBy(a => a.Id, StringComparer.Ordinal))
             AddFirm(ai.Id, ai.Name, false, true, ai.HomeCity, ai.Cash);
         State.Politics = Politics.PoliticsState.Create(data, seed, State.Firms.Count, interactiveDebates);
         Transport.UpdateEras(data, State, log: false);
@@ -72,6 +79,7 @@ public sealed class Simulation
         Data = o.Data;
         State = o.State.Clone();
         StartOptionId = o.StartOptionId;
+        AiHouses = o.AiHouses;
         _pending.AddRange(o._pending);
         CommandLog.AddRange(o.CommandLog);
         _seq = o._seq;

@@ -1,5 +1,5 @@
 {
-  "calibration": "fitted-v1.1 (2026-12-13) by simulated method of moments: irguild-sim dynasty-report, 24 seeds 1770-1914, targets from data/history series uk_demography_by_class_1750_1911, moment_elite_marriage_sorting, uk_marriage_settlements_1770_1880, uk_peerage_size_and_creations_1780_1914 (T8/T11, literature recall, low-medium confidence). Results: docs/research/dynasty-calibration.md. Know-how, managers and status-conversion rates remain placeholder-phase0. Money scaled to the game economy (merchant start \u00a32,500).",
+  "calibration": "fitted-v1.1 (2026-12-13) by simulated method of moments: irguild-sim dynasty-report, 24 seeds 1770-1914, targets from data/history series uk_demography_by_class_1750_1911, moment_elite_marriage_sorting, uk_marriage_settlements_1770_1880, uk_peerage_size_and_creations_1780_1914 (T8/T11, literature recall, low-medium confidence). Results: docs/research/dynasty-calibration.md. Know-how, managers and status-conversion rates remain placeholder-phase0. Money scaled to the game economy (merchant start £2,500).",
   "industries": [
     {
       "id": "agriculture",
@@ -179,7 +179,7 @@
     "ownerGapAgencyLoss": 0.5
   },
   "managers": {
-    "calibration": "placeholder-phase0: lambda range 0.4-0.8 from marriage-market-mechanic.md \u00a76 (Cem 2026-12-12)",
+    "calibration": "placeholder-phase0: lambda range 0.4-0.8 from marriage-market-mechanic.md §6 (Cem 2026-12-12)",
     "sonInLawLambdaMin": 0.4,
     "sonInLawLambdaMax": 0.8,
     "sonInLawLambdaBase": 0.5,
@@ -190,7 +190,7 @@
     "dismissalStatusCost": 0.03
   },
   "marriage": {
-    "calibration": "fitted-v1 to moment_elite_marriage_sorting (gentry within landed 0.70; middle-class within group 0.55; peers' sons' brides from peerage/baronetage 0.40 to 1849, business 0.10 then 0.20) and uk_demography_by_class_1750_1911 (age at first marriage, never-married share); portions validated against uk_marriage_settlements_1770_1880 (peer \u00a320k, gentry \u00a35k, merchant \u00a33k; jointure 10%). weddingTitledMultiplier is a design choice (Cem: marrying down costs aristocrats more)",
+    "calibration": "fitted-v1 to moment_elite_marriage_sorting (gentry within landed 0.70; middle-class within group 0.55; peers' sons' brides from peerage/baronetage 0.40 to 1849, business 0.10 then 0.20) and uk_demography_by_class_1750_1911 (age at first marriage, never-married share); portions validated against uk_marriage_settlements_1770_1880 (peer £20k, gentry £5k, merchant £3k; jointure 10%). weddingTitledMultiplier is a design choice (Cem: marrying down costs aristocrats more)",
     "womenFromAge": 20,
     "womenToAge": 36,
     "widowToAge": 45,
@@ -233,7 +233,7 @@
     "suitorsShown": 5
   },
   "status": {
-    "calibration": "conversion rates placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP \u00a3100/yr land qualification (1744). Honours fitted-v1 to uk_peerage_size_and_creations_1780_1914: first manufacturing peerage 1856 (classFromYear), creations ~13% of the peerage stock per decade rising after 1885; land status capped at a great estate and aiLandShareOfSurplus/tradeDepreciation tuned so business families do not take most honours before 1885",
+    "calibration": "conversion rates placeholder-phase0 (P/L) per status-mechanic.md; office dates (L): Test and Corporation Acts repealed 1828, Catholic Relief 1829; JP £100/yr land qualification (1744). Honours fitted-v1 to uk_peerage_size_and_creations_1780_1914: first manufacturing peerage 1856 (classFromYear), creations ~13% of the peerage stock per decade rising after 1885; land status capped at a great estate and aiLandShareOfSurplus/tradeDepreciation tuned so business families do not take most honours before 1885",
     "baseDepreciation": 0.02,
     "tradeDepreciation": 0.04,
     "gentryTradeMultiplier": 1.0,
@@ -689,6 +689,161 @@
           "knowHow": {
             "trade": 0.7,
             "textiles": 0.3
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    },
+    {
+      "id": "ai_ashworth",
+      "surname": "Ashworth",
+      "class": "gentry",
+      "denomination": "anglican",
+      "status": 20,
+      "landFarthings": 3840000,
+      "landHeldYears": 60,
+      "countryHouse": true,
+      "landShareOfSurplus": 0.5,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 46,
+          "knowHow": {
+            "agriculture": 0.7,
+            "mining": 0.4
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    },
+    {
+      "id": "ai_pemberton",
+      "surname": "Pemberton",
+      "class": "merchant",
+      "denomination": "anglican",
+      "status": 8,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 42,
+          "knowHow": {
+            "trade": 0.8
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    },
+    {
+      "id": "ai_garside",
+      "surname": "Garside",
+      "class": "manufacturer",
+      "denomination": "methodist",
+      "status": 2,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 36,
+          "knowHow": {
+            "textiles": 0.6
+          }
+        },
+        {
+          "role": "spouse",
+          "sex": "f",
+          "age": 35
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 15
+        },
+        {
+          "role": "child",
+          "sex": "f",
+          "age": 13
+        },
+        {
+          "role": "child",
+          "sex": "m",
+          "age": 8
+        }
+      ]
+    },
+    {
+      "id": "ai_ellerby",
+      "surname": "Ellerby",
+      "class": "merchant",
+      "denomination": "quaker",
+      "status": 5,
+      "members": [
+        {
+          "role": "head",
+          "sex": "m",
+          "age": 44,
+          "knowHow": {
+            "trade": 0.4,
+            "metalwares": 0.2,
+            "textiles": 0.2
           }
         },
         {

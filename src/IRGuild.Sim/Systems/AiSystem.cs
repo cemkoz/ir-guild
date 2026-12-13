@@ -19,28 +19,36 @@ internal static class AiSystem
         foreach (var f in s.Firms)
         {
             if (!f.IsAi || f.Bankrupt) continue;
-            // Liquidity (checked monthly): an overdrawn firm sells its weakest works until back in credit.
-            while (f.Cash < 0)
+            var spec = data.Scenario.AiFirms.FirstOrDefault(a => a.Id == f.Id) ?? AiFirmSpec.Generalist;
+            // Liquidity (checked monthly): a firm over its credit line first stops buying cargoes, then sells the works
+            // that are losing most (by their own smoothed accounts) until it is back within the line.
+            if (f.Cash < -f.CreditLimit) s.Routes.RemoveAll(r => r.Firm == f.Index && r.BuyAtOrigin);
+            while (f.Cash < -f.CreditLimit)
             {
-                var worst = s.Buildings.Where(b => b.Firm == f.Index)
-                    .Select(b => (b, profit: Evaluate(data, s, b.City, b.Type)?.MonthlyProfit ?? long.MinValue))
-                    .OrderBy(x => x.profit).ThenBy(x => x.b.Id).FirstOrDefault();
-                if (worst.b is null) break;
-                FirmActions.Demolish(data, s, f, worst.b);
+                var worst = s.Buildings.Where(b => b.Firm == f.Index).OrderBy(b => b.ProfitTrend).ThenBy(b => b.Id).FirstOrDefault();
+                if (worst is null) break;
+                Close(data, s, f, worst);
             }
+            // A trading house reviews monthly: its commitments are a month's cargo, not a mill.
+            if (spec.Trader) { TradeReview(data, s, f, spec); continue; }
             if ((GameClock.MonthIndex(s.Tick) + f.Index) % every != 0) continue;
             // Always draw exactly one number per review so the AI stream doesn't depend on choices.
             uint pick = s.AiRng.NextUInt(3);
+            long hurdle = (spec.MinAnnualReturn ?? data.Scenario.AiMinAnnualReturn).MulRound(1000);
 
-            // 1. Close persistent loss-makers, and the routes that served them.
-            // Judged forward-looking (as if built today, best market), consistent with the build decision.
-            foreach (var b in s.Buildings.Where(b => b.Firm == f.Index && s.Tick - b.BuiltTick >= ClosureAgeDays
-                         && (Evaluate(data, s, b.City, b.Type)?.MonthlyProfit ?? long.MinValue) < -data.BuildingTypes[b.Type].WagesPerMonthFarthings).ToList())
+            // 1. Close persistent loss-makers, and the routes that served them. Judged on the works' own smoothed
+            // accounts, not as if built anew (which would count its own output against it and close sound works).
+            foreach (var b in s.Buildings.Where(b => b.Firm == f.Index && s.Tick - b.BuiltTick >= ClosureAgeDays && b.ProfitTrend < 0
+                         && b.ProfitLastMonth < 0).ToList())
+                Close(data, s, f, b);
+            // A works' own accounts are kept at local prices before its sales move them; the firm's books are the truth.
+            // A house in overdraft whose books show a loss retrenches: it sells its weakest works (least profit per pound
+            // invested) at each review until it pays its way again.
+            if (f.Cash < 0 && f.LastMonthProfit < 0)
             {
-                var outputs = data.Recipes[data.BuildingTypes[b.Type].Recipe].Outputs.Select(o => o.Good).ToHashSet();
-                if (!s.Buildings.Any(o => o != b && o.Firm == f.Index && o.City == b.City && o.Type == b.Type))
-                    s.Routes.RemoveAll(r => r.Firm == f.Index && r.From == b.City && outputs.Contains(r.Good));
-                FirmActions.Demolish(data, s, f, b);
+                var weakest = s.Buildings.Where(b => b.Firm == f.Index && s.Tick - b.BuiltTick >= ClosureAgeDays)
+                    .OrderBy(b => b.ProfitTrend * 1000 / Math2.MaxLong(1, FirmActions.UpgradeCost(data, b))).ThenBy(b => b.Id).FirstOrDefault();
+                if (weakest is not null) Close(data, s, f, weakest);
             }
 
             // 2. Expand into the best-returning project it can afford with a 25% cash buffer.
@@ -59,6 +67,7 @@ internal static class AiSystem
                 for (int t = 0; t < data.BuildingTypes.Count; t++)
                 {
                     var bt = data.BuildingTypes[t];
+                    if (!InFocus(spec.Focus, t)) continue;
                     if (!FirmActions.CanBuildAt(data, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
                     if (bt.BuildCostFarthings + bt.BuildCostFarthings / 4 > f.Cash) continue;
                     var o = Evaluate(data, s, c, t);
@@ -66,50 +75,162 @@ internal static class AiSystem
                     if (nextManaged)
                         o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - eco.ManagerSalaryPerMonthFarthings - nextLoss.MulRound(Math2.MaxLong(0, o.Value.Revenue)) };
                     long annualPermille = o.Value.MonthlyProfit * 12 * 1000 / bt.BuildCostFarthings;
-                    if (annualPermille < data.Scenario.AiMinAnnualReturn.MulRound(1000)) continue;
+                    if (annualPermille < hurdle) continue;
                     long owned = s.Buildings.Count(b => b.Firm == f.Index && b.City == c && b.Type == t);
                     options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned) });
                 }
-            // Expanding existing works needs no new plot: the outlet for capital once a town fills up.
-            foreach (var b in s.Buildings.Where(b => b.Firm == f.Index).OrderBy(b => b.Id))
+            // Expanding existing works needs no new plot: the outlet for capital once a town fills up. Only works that
+            // are paying their way on their own accounts are expanded.
+            foreach (var b in s.Buildings.Where(b => b.Firm == f.Index && b.ProfitTrend > 0).OrderBy(b => b.Id))
             {
                 long cost = FirmActions.UpgradeCost(data, b);
                 if (cost + cost / 4 > f.Cash) continue;
                 var o = Evaluate(data, s, b.City, b.Type);
                 if (o is null) continue;
                 long annualPermille = o.Value.MonthlyProfit * 12 * 1000 / cost;
-                if (annualPermille < data.Scenario.AiMinAnnualReturn.MulRound(1000)) continue;
+                if (annualPermille < hurdle) continue;
                 if (options.Any(x => x.UpgradeId != 0 && x.City == b.City && x.Type == b.Type)) continue;
                 long owned = s.Buildings.Count(x => x.Firm == f.Index && x.City == b.City && x.Type == b.Type);
                 options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), UpgradeId = b.Id });
             }
-            if (options.Count == 0) continue;
-            options.Sort((a, b) => a.ReturnPermille != b.ReturnPermille ? b.ReturnPermille.CompareTo(a.ReturnPermille)
-                : a.City != b.City ? a.City.CompareTo(b.City) : a.Type != b.Type ? a.Type.CompareTo(b.Type) : a.UpgradeId.CompareTo(b.UpgradeId));
-            var choice = options[(int)(pick % (uint)Math2.MinInt(3, options.Count))];
-            Building? built;
-            if (choice.UpgradeId != 0)
+            if (options.Count > 0)
             {
-                built = s.Buildings.First(b => b.Id == choice.UpgradeId);
-                if (!FirmActions.Upgrade(data, s, f, built, out _)) continue;
-            }
-            else built = FirmActions.Build(data, s, f, choice.City, choice.Type, out _,
-                plot: FirmActions.AiPlot(data, s, choice.City, data.BuildingTypes[choice.Type]));
-            if (built is null || choice.SellCity == choice.City) continue;
-            built.AutoSellOutputs = false;
-            var recipe = data.Recipes[data.BuildingTypes[choice.Type].Recipe];
-            foreach (var o in recipe.Outputs)
-            {
-                var existing = s.Routes.FirstOrDefault(r => r.Firm == f.Index && r.From == choice.City && r.To == choice.SellCity && r.Good == o.Good);
-                long qty = data.BuildingTypes[choice.Type].BatchesPerMonth * o.Quantity;
-                if (existing != null) { existing.QuantityPerMonth += qty; continue; }
-                s.Routes.Add(new TradeRoute
+                options.Sort((a, b) => a.ReturnPermille != b.ReturnPermille ? b.ReturnPermille.CompareTo(a.ReturnPermille)
+                    : a.City != b.City ? a.City.CompareTo(b.City) : a.Type != b.Type ? a.Type.CompareTo(b.Type) : a.UpgradeId.CompareTo(b.UpgradeId));
+                var choice = options[(int)(pick % (uint)Math2.MinInt(3, options.Count))];
+                Building? built;
+                if (choice.UpgradeId != 0)
                 {
-                    Id = s.NextEntityId++, Firm = f.Index, From = choice.City, To = choice.SellCity, Good = o.Good,
-                    QuantityPerMonth = qty, BuyAtOrigin = false, SellAtDestination = true,
-                });
+                    built = s.Buildings.First(b => b.Id == choice.UpgradeId);
+                    if (!FirmActions.Upgrade(data, s, f, built, out _)) built = null;
+                }
+                else built = FirmActions.Build(data, s, f, choice.City, choice.Type, out _,
+                    plot: FirmActions.AiPlot(data, s, choice.City, data.BuildingTypes[choice.Type]));
+                if (built is not null && choice.SellCity != choice.City) AddSellRoutes(data, s, f, choice);
+            }
+            // 3. A specialised house also deals in the goods of its own trade (buying its materials where they are
+            // cheap, selling its wares where they are dear), within its route allowance.
+            if (spec.MaxRoutes > 0) TradeReview(data, s, f, spec);
+        }
+    }
+
+    /// <summary>Sell a works (and the sell routes that only it fed).</summary>
+    private static void Close(GameData data, WorldState s, Firm f, Building b)
+    {
+        var outputs = data.Recipes[data.BuildingTypes[b.Type].Recipe].Outputs.Select(o => o.Good).ToArray();
+        FirmActions.Demolish(data, s, f, b);
+        s.Routes.RemoveAll(r => r.Firm == f.Index && !r.BuyAtOrigin && r.From == b.City && Array.IndexOf(outputs, r.Good) >= 0
+            && !s.Buildings.Any(o => o.Firm == f.Index && o.City == b.City
+                && Array.Exists(data.Recipes[data.BuildingTypes[o.Type].Recipe].Outputs, x => x.Good == r.Good)));
+    }
+
+    private static void AddSellRoutes(GameData data, WorldState s, Firm f, Option choice)
+    {
+        var built = s.Buildings.Where(b => b.Firm == f.Index && b.City == choice.City && b.Type == choice.Type);
+        foreach (var b in built) b.AutoSellOutputs = false;
+        var recipe = data.Recipes[data.BuildingTypes[choice.Type].Recipe];
+        foreach (var o in recipe.Outputs)
+        {
+            var existing = s.Routes.FirstOrDefault(r => r.Firm == f.Index && r.From == choice.City && r.To == choice.SellCity && r.Good == o.Good && !r.BuyAtOrigin);
+            long qty = data.BuildingTypes[choice.Type].BatchesPerMonth * o.Quantity;
+            if (existing != null) { existing.QuantityPerMonth += qty; continue; }
+            s.Routes.Add(new TradeRoute
+            {
+                Id = s.NextEntityId++, Firm = f.Index, From = choice.City, To = choice.SellCity, Good = o.Good,
+                QuantityPerMonth = qty, BuyAtOrigin = false, SellAtDestination = true,
+            });
+        }
+    }
+
+    /// <summary>A specialised house builds only in its own trades; an empty focus is a generalist.</summary>
+    private static bool InFocus(int[] focus, int type) => focus.Length == 0 || Array.IndexOf(focus, type) >= 0;
+
+    private static readonly long[] TradeLots = { 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000 };
+    /// <summary>A house buys or sells at most this share of a market's stock a month: it can't corner a town.</summary>
+    private const int LotStockDivisor = 40;
+
+    /// <summary>
+    /// A house's trade review: drop buy-and-sell routes whose margin has gone, then open the best new one in the goods it
+    /// deals in, sized to the lot with the largest monthly margin after its own price impact at both ends, carriage, a 5%
+    /// risk allowance, the expected loss at sea (or the premium, if it insures) and, beyond the family's span, an agent's
+    /// salary and the agency loss (ADR-005). The lot must clear the house's hurdle on the capital tied up
+    /// (purchase cost × months in transit) and fit within its budget for one more venture. Paths through a chartered
+    /// monopoly are skipped (ADR-008).
+    /// </summary>
+    private static void TradeReview(GameData data, WorldState s, Firm f, AiFirmSpec spec)
+    {
+        foreach (var r in s.Routes.Where(r => r.Firm == f.Index && r.BuyAtOrigin).ToList())
+        {
+            // Judge a standing route without its own lot in the agency count (it is already in it).
+            if (TradeMargin(data, s, f, spec, r.From, r.To, r.Good, r.QuantityPerMonth, extraLoad: 0).margin <= 0)
+                s.Routes.Remove(r);
+        }
+        int ventures = s.Routes.Count(r => r.Firm == f.Index && r.BuyAtOrigin);
+        if (ventures >= spec.MaxRoutes) return;
+        // Capital: a merchant keeps a reserve and spreads the rest over the ventures it may still open.
+        long budget = Math2.MaxLong(0, f.Cash) / (1 + spec.MaxRoutes - ventures);
+        int overseasCount = s.Routes.Count(r => r.Firm == f.Index && r.BuyAtOrigin && (data.Cities[r.From].Abroad || data.Cities[r.To].Abroad));
+        long hurdle = (spec.MinAnnualReturn ?? data.Scenario.AiMinAnnualReturn).MulRound(1000);
+        (int from, int to, int good, long qty, long margin) best = (-1, -1, -1, 0, 0);
+        for (int c = 0; c < s.CityCount; c++)
+        {
+            for (int d = 0; d < s.CityCount; d++)
+            {
+                if (d == c || (data.Cities[c].Abroad && data.Cities[d].Abroad)) continue;
+                bool overseas = data.Cities[c].Abroad || data.Cities[d].Abroad;
+                if (overseas && overseasCount >= spec.MaxOverseas) continue;
+                for (int g = 0; g < data.Goods.Count; g++)
+                {
+                    if (!spec.DealsIn(g)) continue;
+                    if (!data.Cities[c].HasMarket[g] || !data.Cities[d].HasMarket[g]) continue;
+                    if (s.Routes.Any(r => r.Firm == f.Index && r.From == c && r.To == d && r.Good == g)) continue;
+                    var path = Transport.Path(data, s, c, d, g);
+                    if (!path.Reachable) continue;
+                    long months = 1 + path.LagDays / GameClock.DaysPerMonth;
+                    foreach (long q in TradeLots)
+                    {
+                        var (margin, cost) = TradeMargin(data, s, f, spec, c, d, g, q, extraLoad: 1);
+                        if (cost <= 0 || cost > budget) break;
+                        if (margin <= 0) continue;
+                        long ret = margin * 12 * 1000 / (cost * months);
+                        if (ret < hurdle) continue;
+                        if (margin > best.margin) best = (c, d, g, q, margin);
+                    }
+                }
             }
         }
+        if (best.from < 0) return;
+        bool insure = spec.Insure && (data.Cities[best.from].Abroad || data.Cities[best.to].Abroad);
+        s.Routes.Add(new TradeRoute
+        {
+            Id = s.NextEntityId++, Firm = f.Index, From = best.from, To = best.to, Good = best.good,
+            QuantityPerMonth = best.qty, BuyAtOrigin = true, SellAtDestination = true, Insured = insure,
+        });
+    }
+
+    private static (long margin, long cost) TradeMargin(GameData data, WorldState s, Firm f, AiFirmSpec spec, int c, int d, int g, long q, int extraLoad)
+    {
+        if (q <= 0 || q > s.Stock[s.Ix(c, g)] / LotStockDivisor || q > s.Stock[s.Ix(d, g)] / LotStockDivisor) return (long.MinValue, 0);
+        var path = Transport.Path(data, s, c, d, g);
+        if (!path.Reachable || Transport.ClosedLink(data, s, path) >= 0) return (long.MinValue, 0);
+        long cost = Markets.BuyCost(data, s, c, g, q);
+        long revenue = Markets.SaleRevenue(data, s, d, g, q);
+        long carriage = (data.Goods[g].WeightTonnes * q).MulRound(path.CostFarthingsPerTonne);
+        Fixed lossRate = Transport.PathLossRate(data, s, path);
+        bool insure = spec.Insure && (data.Cities[c].Abroad || data.Cities[d].Abroad);
+        long sea = insure ? (lossRate * data.Economy.InsuranceLoading).MulRound(cost) : lossRate.MulRound(revenue);
+        long risk = revenue / 20 + sea;
+        // Beyond the family's span an agent runs the venture: his salary, and a share of the goods goes astray.
+        var eco = data.Economy;
+        long agency = 0;
+        int span = eco.FamilySpanOfControl;
+        if (span > 0 && Management.Load(s, f.Index) + extraLoad > span)
+        {
+            Fixed loss = eco.AgencyLossPerSpan * Fixed.Ratio(Management.Load(s, f.Index) + extraLoad - span, span);
+            if (loss > eco.AgencyLossCap) loss = eco.AgencyLossCap;
+            agency = eco.ManagerSalaryPerMonthFarthings + loss.MulRound(revenue);
+        }
+        return (revenue - risk - cost - carriage - agency, cost);
     }
 
     private readonly record struct Option(int City, int Type, int SellCity, long MonthlyProfit, long ReturnPermille = 0, long UpgradeId = 0, long Revenue = 0);

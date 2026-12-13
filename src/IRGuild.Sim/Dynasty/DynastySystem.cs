@@ -582,7 +582,9 @@ public static class DynastySystem
             long surplus = f.Cash - dd.File.Status.AiCashReserveFarthings;
             if (surplus > 0)
             {
-                long buy = DynastyData.F(dd.File.Status.AiLandShareOfSurplus).MulRound(surplus);
+                // A house's own appetite for land (a gentry estate buys more), else the common share.
+                decimal share = dd.File.AiFamilies.FirstOrDefault(a => a.Id == fam.Id)?.LandShareOfSurplus ?? dd.File.Status.AiLandShareOfSurplus;
+                long buy = DynastyData.F(share).MulRound(surplus);
                 if (buy > 0) { f.Cash -= buy; f.InvestmentThisMonth += buy; fam.Land.Add(new LandParcel(buy, year)); }
             }
         }

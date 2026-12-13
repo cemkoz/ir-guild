@@ -17,7 +17,7 @@ public class LockstepTests
         }
     }
 
-    private static (LockstepHost host, List<LockstepGuest> guests) Match(int guests, ulong seed = 7)
+    private static (LockstepHost host, List<LockstepGuest> guests) Match(int guests, ulong seed = 7, int? aiHouses = null)
     {
         var data = TestData.Load();
         var host = new LockstepHost(data, "Cem", port: 0);
@@ -28,7 +28,7 @@ public class LockstepTests
             gs.Add(g);
             Until(() => g.MySeat > 0 && host.Seats.Count == i + 2, () => { host.Poll(); g.Poll(); });
         }
-        host.StartMatch(seed, data.Scenario.StartOptions[0].Id);
+        host.StartMatch(seed, data.Scenario.StartOptions[0].Id, aiHouses: aiHouses);
         Until(() => gs.All(g => g.Started), () => { foreach (var g in gs) g.Poll(); });
         return (host, gs);
     }
@@ -155,5 +155,28 @@ public class LockstepTests
         Until(() => extra.Disconnected, () => { host.Poll(); extra.Poll(); });
         Assert.Contains("every seat", extra.RejectReason);
         back.Dispose(); guests[0].Dispose(); extra.Dispose();
+    }
+
+    [Fact]
+    public void The_hosts_AI_house_count_reaches_guests_and_hot_joiners()
+    {
+        var (host, guests) = Match(1, seed: 23, aiHouses: 7);
+        using var _h = host;
+        var data = host.Sim!.Data;
+        Assert.Equal(7, guests[0].AiHouses);
+        Assert.Equal(7, host.Sim.Snapshot().Firms.Count(f => f.IsAi));
+        Assert.Equal(7, guests[0].Sim!.Snapshot().Firms.Count(f => f.IsAi));
+        for (int i = 0; i < 3 * Simulation.TicksPerMonth; i++) host.StepOnce();
+        guests[0].Dispose();
+        Until(() => host.ConnectedSeats == 1, () => host.Poll());
+        var back = LockstepGuest.Connect(data, "127.0.0.1:" + host.Port, "Bot0", timeoutMs: 5000);
+        Until(() => back.Started, () => { host.Poll(); back.Poll(); });
+        Assert.Equal(7, back.AiHouses);
+        for (int i = 0; i < Simulation.TicksPerMonth; i++) host.StepOnce();
+        Until(() => back.Sim!.Tick == host.Sim.Tick, () => { host.Poll(); back.Poll(); });
+        Thread.Sleep(200); host.Poll();
+        Assert.Equal(host.Sim.StateHash(), back.Sim!.StateHash());
+        Assert.Null(host.Desync);
+        back.Dispose();
     }
 }

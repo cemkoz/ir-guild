@@ -153,7 +153,15 @@ public sealed record AiFirmFile(
     [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("name")] string Name,
     [property: JsonPropertyName("cash")] long Cash,
-    [property: JsonPropertyName("homeCity")] string HomeCity);
+    [property: JsonPropertyName("homeCity")] string HomeCity,
+    [property: JsonPropertyName("description")] string? Description = null,
+    [property: JsonPropertyName("focus")] IReadOnlyList<string>? Focus = null,
+    [property: JsonPropertyName("trader")] bool Trader = false,
+    [property: JsonPropertyName("maxRoutes")] int? MaxRoutes = null,
+    [property: JsonPropertyName("maxOverseas")] int MaxOverseas = 0,
+    [property: JsonPropertyName("insure")] bool Insure = false,
+    [property: JsonPropertyName("minAnnualReturn")] decimal? MinAnnualReturn = null,
+    [property: JsonPropertyName("tradeGoods")] string? TradeGoods = null);
 
 public sealed record ScenarioFile(
     [property: JsonPropertyName("startOptions")] IReadOnlyList<StartOptionFile> StartOptions,
@@ -163,4 +171,5 @@ public sealed record ScenarioFile(
     [property: JsonPropertyName("aiMinAnnualReturn")] decimal AiMinAnnualReturn,
     [property: JsonPropertyName("demolishRefundShare")] decimal DemolishRefundShare,
     [property: JsonPropertyName("calibration")] string Calibration,
-    [property: JsonPropertyName("aiPlotReserveShare")] decimal AiPlotReserveShare = 0m);
+    [property: JsonPropertyName("aiPlotReserveShare")] decimal AiPlotReserveShare = 0m,
+    [property: JsonPropertyName("defaultAiHouses")] int? DefaultAiHouses = null);
