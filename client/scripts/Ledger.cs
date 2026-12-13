@@ -22,7 +22,7 @@ public partial class Main
     private int _ledgerMonths;
 
     private static readonly (string id, string label)[] LedgerSections =
-        { ("accounts", "Accounts"), ("works", "Works"), ("routes", "Routes"), ("stock", "Warehouses"), ("loans", "Loans") };
+        { ("accounts", "Accounts"), ("works", "Works"), ("routes", "Routes"), ("stock", "Warehouses"), ("loans", "Loans"), ("lines", "Canals & Railways") };
 
     private void ShowLedger(string? section = null, string? row = null)
     {
@@ -78,6 +78,7 @@ public partial class Main
             "routes" => LedgerRoutes(list),
             "stock" => LedgerStock(list),
             "loans" => LedgerLoans(list),
+            "lines" => LedgerLines(list),
             _ => LedgerAccounts(list),
         };
         left.body.AddChild(Ui.Scroll(list));
