@@ -75,3 +75,16 @@ Results and the remaining misses are in `docs/research/dynasty-calibration.md`.
 - Honours go by seeded lottery among the qualifying families (`dynasty-honours` side stream keyed by year and honour), no longer to the highest σ.
 - `marriage.widowToAge`.
 - Succession runs again after the marriage market and departures.
+
+### Household drawings and status drivers (2026-12-13, Cem approved)
+
+**Drawings**
+- Each month every family draws `(drawingsBase + drawingsWealthRate × wealth) × (1 + drawingsStatusSlope × σ) / 12` (`DynastySystem.MonthEnd`, called from the month end before the accounts close).
+- A firm family draws only from cash above `drawingsReserve` plus two months of running costs, and at most a sixth of that excess in any month. It retrenches rather than borrows.
+- Jointures are paid only from cash on hand; arrears lapse.
+- All of this lands on `Firm.FamilyThisMonth`, shown as the Family line of the accounts, below operating profit.
+
+**Status flows**
+- `DynastySystem.FlowsOf` returns the status flows by source.
+- A new source, fortune outside land, is capped.
+- `FamilySnapshot.StatusDrivers`, `StatusTrendMilli` and `DrawingsPerYear` feed a status breakdown tooltip in the Family tab.

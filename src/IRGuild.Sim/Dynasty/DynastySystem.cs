@@ -207,7 +207,11 @@ public static class DynastySystem
             if (!p.Alive || p.Jointure <= 0 || p.Spouse < 0 || st.People[p.Spouse].Alive) continue;
             // A widow's jointure is a charge on her late husband's family.
             var payer = st.Families[st.People[p.Spouse].Family];
-            Pay(s, payer, p.Jointure);
+            // Paid out of what the estate has: arrears lapse rather than break the house (a jointure alone never bankrupts it).
+            long due = p.Jointure;
+            if (payer.Firm >= 0) due = s.Firms[payer.Firm].Bankrupt ? 0 : Math2.MinLong(due, Math2.MaxLong(0, s.Firms[payer.Firm].Cash));
+            else due = Math2.MinLong(due, Math2.MaxLong(0, payer.Wealth));
+            Pay(s, payer, due);
         }
     }
 
@@ -620,39 +624,96 @@ public static class DynastySystem
         return runsInPerson ? share : share * Fixed.FromDecimal(0.3m);
     }
 
-    private static void UpdateStatus(GameData data, WorldState s, int year)
+    /// <summary>A family's status flows for the year: what feeds the stock (per source) and how fast it decays.</summary>
+    public readonly record struct StatusFlows(Fixed Land, Fixed House, Fixed Schooling, Fixed Office, Fixed Titles, Fixed Wealth, Fixed DecayRate,
+        Fixed BaseDecayRate)
+    {
+        public Fixed Inflow => Land + House + Schooling + Office + Titles + Wealth;
+        public Fixed TradeDecayRate => DecayRate - BaseDecayRate;
+    }
+
+    internal static StatusFlows FlowsOf(GameData data, WorldState s, FamilyState fam, int year)
     {
         var dd = data.Dynasty!;
         var st = s.Dynasty;
         var sd = dd.File.Status;
         Fixed d0 = DynastyData.F(sd.BaseDepreciation), dtr = DynastyData.F(sd.TradeDepreciation), nu = DynastyData.F(sd.GentryTradeMultiplier);
         Fixed landPerK = DynastyData.F(sd.LandStatusPerThousandPounds);
+        bool gentle = fam.Class is SocialClass.Gentry or SocialClass.Peer || fam.Title > 0;
+        Fixed delta = d0 + dtr * VisibleTrade(data, s, fam) * (gentle ? Fixed.One + nu : Fixed.One);
+        Fixed land = Fixed.Zero;
+        foreach (var parcel in fam.Land)
+        {
+            // Bourdieu's slow conversion: land counts in full only after it has been held a generation.
+            Fixed tenure = Fixed.Ratio(Math2.MinInt(year - parcel.YearBought, sd.LandMaturityYears), Math2.MaxInt(1, sd.LandMaturityYears));
+            land += landPerK * Fixed.Ratio(parcel.Farthings, 960_000) * tenure;
+        }
+        // Diminishing returns: past a great estate, more acres add little standing.
+        if (sd.LandStatusFullUpToFarthings > 0)
+        {
+            Fixed cap = landPerK * Fixed.Ratio(sd.LandStatusFullUpToFarthings, 960_000);
+            if (land > cap) land = cap + (land - cap) * DynastyData.F(sd.LandStatusAboveCapShare);
+        }
+        Fixed house = fam.HouseStarted >= 0 && year - fam.HouseStarted >= sd.CountryHouseBuildYears ? DynastyData.F(sd.CountryHouseStatusPerYear) : Fixed.Zero;
+        Fixed school = fam.Head >= 0 && st.People[fam.Head].Schooled ? DynastyData.F(sd.SchooledHeadStatusPerYear) : Fixed.Zero;
+        Fixed office = (fam.Magistrate ? DynastyData.F(sd.MagistrateStatusPerYear) : Fixed.Zero) + DynastyData.F(sd.MpStatusPerYearPerSeat) * fam.Seats;
+        Fixed titles = Fixed.Zero;
+        if (fam.Title > 0 && fam.Title <= sd.Titles.Count)
+            for (int t = 0; t < fam.Title; t++) titles += DynastyData.F(sd.Titles[t].StatusPerYear);
+        // Town respectability: a substantial fortune (outside land) makes an alderman, a commissioner, a subscriber's name. Capped.
+        long liquid = Math2.MaxLong(0, WealthOf(data, s, fam) - fam.LandValue);
+        if (sd.WealthStatusCapFarthings > 0) liquid = Math2.MinLong(liquid, sd.WealthStatusCapFarthings);
+        Fixed wealth = DynastyData.F(sd.WealthStatusPerThousandPounds) * Fixed.Ratio(liquid / 96, 10_000);
+        return new StatusFlows(land, house, school, office, titles, wealth, delta, d0);
+    }
+
+    private static void UpdateStatus(GameData data, WorldState s, int year)
+    {
+        foreach (var fam in s.Dynasty.Families)
+        {
+            if (fam.Extinct) continue;
+            var fl = FlowsOf(data, s, fam, year);
+            fam.Status = Fixed.Max(Fixed.Zero, (Fixed.One - fl.DecayRate) * fam.Status + fl.Inflow);
+        }
+    }
+
+    /// <summary>
+    /// Household drawings, monthly: (base + rate × wealth) × (1 + slope × σ) a year, paid from the firm's cash (or a background
+    /// family's wealth). A family short of cash retrenches: it never borrows to keep up appearances.
+    /// </summary>
+    internal static void MonthEnd(GameData data, WorldState s)
+    {
+        var dd = data.Dynasty;
+        var st = s.Dynasty;
+        if (dd is null || !st.Enabled) return;
+        var sd = dd.File.Status;
+        if (sd.DrawingsBaseFarthings <= 0 && sd.DrawingsWealthRate == 0) return;
         foreach (var fam in st.Families)
         {
             if (fam.Extinct) continue;
-            bool gentle = fam.Class is SocialClass.Gentry or SocialClass.Peer || fam.Title > 0;
-            Fixed delta = d0 + dtr * VisibleTrade(data, s, fam) * (gentle ? Fixed.One + nu : Fixed.One);
-            Fixed h = Fixed.Zero;
-            foreach (var parcel in fam.Land)
+            long yearly = DrawingsPerYear(data, s, fam);
+            long month = yearly / GameClock.MonthsPerYear;
+            if (fam.Firm >= 0)
             {
-                // Bourdieu's slow conversion: land counts in full only after it has been held a generation.
-                Fixed tenure = Fixed.Ratio(Math2.MinInt(year - parcel.YearBought, sd.LandMaturityYears), Math2.MaxInt(1, sd.LandMaturityYears));
-                h += landPerK * Fixed.Ratio(parcel.Farthings, 960_000) * tenure;
+                var f = s.Firms[fam.Firm];
+                if (f.Bankrupt) continue;
+                // Working capital first: the house keeps a reserve plus two months' running costs, and draws at most a sixth
+                // of what lies above it in any month.
+                var lm = f.LastMonth;
+                long reserve = sd.DrawingsReserveFarthings + 2 * (lm.Wages + lm.Purchases + lm.ProductionCosts + lm.Carriage + lm.Interest);
+                month = Math2.MinLong(month, Math2.MaxLong(0, f.Cash - reserve) / 6);
             }
-            // Diminishing returns: past a great estate, more acres add little standing.
-            if (sd.LandStatusFullUpToFarthings > 0)
-            {
-                Fixed cap = landPerK * Fixed.Ratio(sd.LandStatusFullUpToFarthings, 960_000);
-                if (h > cap) h = cap + (h - cap) * DynastyData.F(sd.LandStatusAboveCapShare);
-            }
-            if (fam.HouseStarted >= 0 && year - fam.HouseStarted >= sd.CountryHouseBuildYears) h += DynastyData.F(sd.CountryHouseStatusPerYear);
-            if (fam.Head >= 0 && st.People[fam.Head].Schooled) h += DynastyData.F(sd.SchooledHeadStatusPerYear);
-            if (fam.Magistrate) h += DynastyData.F(sd.MagistrateStatusPerYear);
-            h += DynastyData.F(sd.MpStatusPerYearPerSeat) * fam.Seats;
-            if (fam.Title > 0 && fam.Title <= sd.Titles.Count)
-                for (int t = 0; t < fam.Title; t++) h += DynastyData.F(sd.Titles[t].StatusPerYear);
-            fam.Status = Fixed.Max(Fixed.Zero, (Fixed.One - delta) * fam.Status + h);
+            else month = Math2.MinLong(month, Math2.MaxLong(0, fam.Wealth));
+            Pay(s, fam, month);
         }
+    }
+
+    public static long DrawingsPerYear(GameData data, WorldState s, FamilyState fam)
+    {
+        var sd = data.Dynasty!.File.Status;
+        long w = WealthOf(data, s, fam);
+        long raw = sd.DrawingsBaseFarthings + DynastyData.F(sd.DrawingsWealthRate).MulRound(w);
+        return (Fixed.One + DynastyData.F(sd.DrawingsStatusSlope) * fam.Sigma).MulRound(raw);
     }
 
     internal static bool OfficeEligible(DynastyData dd, FamilyState fam, int year) => fam.Denomination switch

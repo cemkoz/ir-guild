@@ -15,6 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 GAME = ROOT / "data" / "game"
 BRITISH = ["london", "manchester", "birmingham", "liverpool", "sheffield", "newcastle"]
 POP = {}
+FROM_YEAR = {}
 PH = "placeholder-phase0"
 
 
@@ -227,9 +228,10 @@ recipes2 = [
      "outputs": [{"good": "electricity", "quantity": 5}], "conversionCostFarthings": 40000,
      "calibration": "historical:technologies.yaml#central_power_station (2.5-3 lb per kWh by 1913)", "notes": ""},
     {"id": "build_motor_car", "name": "Motor cars", "inputs": [{"good": "steel", "quantity": 4}, {"good": "machinery", "quantity": 1},
-                                                               {"good": "raw_rubber", "quantity": 2}, {"good": "coal", "quantity": 3}],
+                                                               {"good": "raw_rubber", "quantity": 2}, {"good": "coal", "quantity": 3},
+                                                               {"good": "magneto", "quantity": 5}],
      "outputs": [{"good": "motor_car", "quantity": 5}], "conversionCostFarthings": 400000, "calibration": PH,
-     "notes": "Batch of 5 cars: chassis and body steel, engines and gears (machinery), tyres (~25 kg of rubber a car). Petrol and magnetos are not goods."},
+     "notes": "Batch of 5 cars: chassis and body steel, engines and gears (machinery), tyres (~25 kg of rubber a car), one magneto a car (ADR-020). Petrol is bought by motorists, not the works."},
 ]
 
 buildings2 = [
@@ -244,7 +246,7 @@ buildings2 = [
 
 PARA = {"id": "para", "name": "Pará (Amazon)", "population1770": 20000, "annualPopulationGrowth": 0.01,
         "markets": [{"good": "raw_rubber", "initialStock": 400, "targetStock": 400}],
-        "endowments": [{"good": "raw_rubber", "baseOutputPerMonth": 50, "supplyElasticity": 0.6, "annualShockSd": 0.15}],
+        "endowments": [{"good": "raw_rubber", "baseOutputPerMonth": 100, "supplyElasticity": 0.6, "annualShockSd": 0.15}],
         "industries": [], "calibration": PH,
         "notes": "Belém do Pará: wild Hevea rubber tapped across the Amazon, shipped to Liverpool. Effective market size, not the region's population (ADR-008). Malayan plantations (after ~1910) are not modelled.",
         "mapX": 0, "mapY": 0, "plots": {}, "abroad": True, "region": "Brazil (Amazon rubber)", "marketDepthMultiplier": 20}
@@ -267,47 +269,145 @@ EXTRA_TRENDS2 = {
     "soda": district("alkali_districts", "Widnes, St Helens and Tyneside alkali", "soda", ["liverpool", "newcastle"],
                      [(1823, 1880, 0.02)], "Placeholder: Leblanc works multiply after the salt duty goes (1823)."),
     "electricity": district("supply_undertakings", "Supply companies and municipal stations", "electricity", BRITISH,
-                            [(1883, 1913, 0.1)], "Placeholder: matches the demand trend so towns stay supplied."),
+                            [(1883, 1913, 0.115)], "Placeholder: matches the demand trend so towns stay supplied."),
     "raw_rubber": district("amazon_boom", "The Amazon rubber boom", "raw_rubber", ["para"], [(1851, 1910, 0.055)],
                            "Placeholder: about 17 kt of UK rubber use by 1913 at the 1/6 scale (order of magnitude, literature recall)."),
     "motor_car": district("motor_towns", "Coventry, Birmingham and Trafford Park", "motor_car", ["manchester", "birmingham"],
-                          [(1897, 1913, 0.03)], "Placeholder."),
+                          [(1897, 1913, 0.21)], "Placeholder."),
+}
+
+
+# ================================================================ ADR-020: petroleum, dyes, magnetos, telephones
+goods3 = [
+    {"id": "petroleum", "name": "Petroleum (lamp oil, petrol)", "category": "consumer", "unit": "ton", "weightKgPerUnit": 1016,
+     "basePriceFarthings": 7680, "householdDemandPer1000PerMonth": 0.1, "demandElasticity": 0.8, "freightClass": "bulk",
+     "fromYear": 1862, "calibration": PH,
+     "notes": "American refined oil from 1861-62 (Pennsylvania), then petrol for motors. 8 GBP a ton is placeholder (literature recall: lamp oil about 6d a gallon in the 1890s). Scottish shale oil (Young, 1851) and Russian oil are not modelled; New York stands for all supply.",
+     "trends": [T1("lamp_oil_then_petrol", "Paraffin lamps, then motor spirit", "demand", 1863, 1913, 0.06, BRITISH,
+                   "Placeholder: aims at ~2 t per 1000 people a month by 1913 (UK imports of petroleum products of order 1-1.5 Mt, literature recall).")]},
+    {"id": "dyestuff", "name": "Synthetic dyes", "category": "intermediate", "unit": "cwt", "weightKgPerUnit": 50.8,
+     "basePriceFarthings": 9600, "householdDemandPer1000PerMonth": 0.02, "demandElasticity": 1.0, "freightClass": "merchandise",
+     "fromYear": 1857, "calibration": PH,
+     "notes": "Coal-tar dyes (mauveine 1856, alizarin 1869, azo dyes). Final demand stands for the dyers and calico printers. UK dye use ~20 kt in 1913, about four-fifths imported, mostly German (literature recall, Murmann 2003). Natural dyes are inside cloth costs.",
+     "trends": [T1("coal_tar_colours", "Dyers turn to coal-tar colours", "demand", 1858, 1913, 0.065, BRITISH, "Placeholder.")]},
+    {"id": "magneto", "name": "Magnetos", "category": "intermediate", "unit": "magneto", "weightKgPerUnit": 5,
+     "basePriceFarthings": 9600, "householdDemandPer1000PerMonth": 0, "demandElasticity": 0.8, "freightClass": "merchandise",
+     "fromYear": 1896, "calibration": PH,
+     "trends": [T1("motor_ignition", "Motor works buy more magnetos", "demand", 1897, 1913, 0.19, ["london", "manchester", "birmingham"],
+                   "No household demand, so this only deepens the magneto markets as the motor trade grows (ADR-020 market depth); matches motor_towns.")],
+     "notes": "Ignition magnetos for motor engines. Bosch (Stuttgart) supplied most of the world before 1914; Britain made few (literature recall), the gap exposed in 1914. 10 GBP placeholder."},
+    {"id": "telephony", "name": "Telephone service", "category": "consumer", "unit": "line-month", "weightKgPerUnit": 0.001,
+     "basePriceFarthings": 640, "householdDemandPer1000PerMonth": 0.5, "demandElasticity": 1.0, "freightClass": "merchandise",
+     "fromYear": 1879, "tradable": False, "overhangLossPerMonth": 0.5, "calibration": PH,
+     "notes": "Exchange lines rented by the month, sold only in the town of the exchange. 8 GBP a year is placeholder (literature recall: London subscriptions 20 GBP in the 1880s, 5-10 GBP by 1900s). Demand at 1879 is overstated (~0.5 lines per 1000 people, history ~0.05) so every town's first exchange can run; by 1913 ~17 per 1000 as in the UK (literature recall, Perry 1977). An unused line is lost (half the surplus a month, the schema's maximum).",
+     "trends": [T1("telephone_subscribers", "Offices and households take the telephone", "demand", 1880, 1913, 0.11, BRITISH,
+                   "Placeholder: ~0.5 to ~17 lines per 1000 people 1879-1913.", sd=0.03)]},
+]
+
+recipes3 = [
+    {"id": "make_dyestuff", "name": "Coal-tar dyes (aniline)", "inputs": [{"good": "coal", "quantity": 4}, {"good": "soda", "quantity": 1}],
+     "outputs": [{"good": "dyestuff", "quantity": 10}], "conversionCostFarthings": 60000, "calibration": PH,
+     "notes": "Batch of 10 cwt. Coal stands for gasworks tar and benzene; soda for the acids and alkalis."},
+    {"id": "make_magnetos", "name": "Magnetos", "inputs": [{"good": "steel", "quantity": 1}, {"good": "coal", "quantity": 1}],
+     "outputs": [{"good": "magneto", "quantity": 20}], "conversionCostFarthings": 150000, "calibration": PH,
+     "notes": "Batch of 20. Copper windings and magnet steel; precision fitting is the conversion."},
+    {"id": "run_telephone_exchange", "name": "Telephone exchange (manual)", "inputs": [{"good": "machinery", "quantity": 1}, {"good": "coal", "quantity": 1}],
+     "outputs": [{"good": "telephony", "quantity": 200}], "conversionCostFarthings": 48000, "calibration": PH,
+     "notes": "Batch of 200 line-months. Machinery stands for instruments, switchboards and cable renewals (about 2 GBP a line a year); conversion for operators (about one per 50 lines) and wayleaves."},
+]
+
+buildings3 = [
+    {"id": "dye_works", "name": "Dye works", "recipe": "make_dyestuff", "buildCostFarthings": 4800000, "wagesPerMonthFarthings": 20000,
+     "batchesPerMonth": 4, "plotKinds": ["riverside", "wharf", "field"], "calibration": PH},
+    {"id": "magneto_works", "name": "Magneto works", "recipe": "make_magnetos", "buildCostFarthings": 4800000, "wagesPerMonthFarthings": 30000,
+     "batchesPerMonth": 4, "plotKinds": ["town", "riverside"], "calibration": PH},
+    {"id": "telephone_exchange", "name": "Telephone exchange", "recipe": "run_telephone_exchange", "buildCostFarthings": 9600000,
+     "wagesPerMonthFarthings": 20000, "batchesPerMonth": 5, "plotKinds": ["town"], "calibration": PH},
+]
+
+MARKETS3 = {"petroleum": BRITISH + ["new_york", "hamburg"], "dyestuff": BRITISH + ["hamburg"], "telephony": BRITISH,
+            "magneto": ["birmingham", "manchester", "london", "hamburg"],
+}
+INDUSTRIES3 = {
+    "manchester": [("make_dyestuff", 2), ("run_telephone_exchange", 1)],
+    "london": [("make_dyestuff", 2), ("run_telephone_exchange", 5)],
+    "birmingham": [("run_telephone_exchange", 1)], "liverpool": [("run_telephone_exchange", 1)],
+    "sheffield": [("run_telephone_exchange", 1)], "newcastle": [("run_telephone_exchange", 1)],
+}
+ENDOWMENTS3 = {
+    "new_york": [{"good": "petroleum", "baseOutputPerMonth": 400, "supplyElasticity": 0.8, "annualShockSd": 0.2}],
+    "hamburg": [{"good": "petroleum", "baseOutputPerMonth": 20, "supplyElasticity": 0.8, "annualShockSd": 0.2},
+                {"good": "dyestuff", "baseOutputPerMonth": 20, "supplyElasticity": 0.6, "annualShockSd": 0.1},
+                {"good": "magneto", "baseOutputPerMonth": 30, "supplyElasticity": 0.6, "annualShockSd": 0.1}],
+}
+EXTRA_TRENDS3 = {
+    "petroleum": district("american_oil", "Pennsylvania, then Texas and Russian oil", "petroleum", ["new_york"], [(1863, 1913, 0.065)],
+                          "Placeholder: with Russian oil below, matches British demand growth.")
+                 + district("russian_oil", "Baku oil by Batum (Nobel, Rothschild)", "petroleum", ["hamburg"], [(1884, 1913, 0.14)],
+                            "Placeholder: Russian oil took about a third of the British lamp-oil market by the 1890s (literature recall). Hamburg stands for Batum and the Black Sea ports; it reaches London directly."),
+    "dyestuff": district("german_dyes", "BASF, Bayer and Hoechst", "dyestuff", ["hamburg"], [(1870, 1913, 0.12)],
+                         "Placeholder: German firms made ~85% of world dyes by 1913 (literature recall, Murmann 2003). Hamburg stands for Germany and Switzerland.")
+                + district("british_dyes", "Perkin, Read Holliday and Levinstein", "dyestuff", ["manchester", "london"], [(1858, 1913, 0.07)],
+                           "Placeholder: British dye-making grew slowly and lost the lead after 1873 (Perkin sold out 1874)."),
+    "magneto": district("bosch_magnetos", "Bosch magnetos", "magneto", ["hamburg"], [(1897, 1913, 0.19)], "Placeholder: matches motor output."),
+    "telephony": district("telephone_companies", "National Telephone Company and the Post Office", "telephony", BRITISH,
+                          [(1880, 1913, 0.12)], "Placeholder: matches the demand trend so towns stay supplied."),
 }
 
 
 def main():
     g = load("goods")
-    for x in goods + goods2:
+    for x in goods + goods2 + goods3:
         upsert(g, x)
     for x in g:
-        for t in EXTRA_TRENDS.get(x["id"], []) + EXTRA_TRENDS2.get(x["id"], []):
+        for t in EXTRA_TRENDS.get(x["id"], []) + EXTRA_TRENDS2.get(x["id"], []) + EXTRA_TRENDS3.get(x["id"], []):
             upsert(x.setdefault("trends", []), t)
     save("goods", g)
     r = load("recipes")
-    for x in recipes + recipes2:
+    for x in recipes + recipes2 + recipes3:
         upsert(r, x)
     save("recipes", r)
     b = load("buildings")
-    for x in buildings + buildings2:
+    for x in buildings + buildings2 + buildings3:
         upsert(b, x)
     save("buildings", b)
     cities = load("cities")
     upsert(cities, PARA)
-    for good, where in MARKETS2.items():
+    for good, where in list(MARKETS2.items()) + list(MARKETS3.items()):
         for w in where:
             MARKETS.setdefault(good, [])
             if w not in MARKETS[good]: MARKETS[good].append(w)
-    for cid, inds in INDUSTRIES2.items():
+    for cid, inds in list(INDUSTRIES2.items()) + list(INDUSTRIES3.items()):
         INDUSTRIES.setdefault(cid, []).extend(inds)
-    for x in goods2:
+    for cid, es in ENDOWMENTS3.items():
+        ENDOWMENTS.setdefault(cid, []).extend(es)
+    for x in goods2 + goods3:
         DEMAND[x["id"]] = x["householdDemandPer1000PerMonth"]
+        if "fromYear" in x: FROM_YEAR[x["id"]] = x["fromYear"]
+    # Goods that cannot be carried (ADR-019) are supplied by each town's own works: size them on local demand
+    # in the year the good comes in (background capacity grows with the town from then, ADR-020).
+    recipe_out = {r["id"]: r["outputs"][0] for r in recipes + recipes2 + recipes3}
+    local = {x["id"]: x for x in goods2 + goods3 if x.get("tradable") is False}
+    for cid, inds in INDUSTRIES.items():
+        c = next(x for x in cities if x["id"] == cid)
+        for i, (rid, n) in enumerate(inds):
+            out = recipe_out.get(rid)
+            if out and out["good"] in local:
+                gx = local[out["good"]]
+                pop = c["population1770"] * (1 + c["annualPopulationGrowth"]) ** (gx["fromYear"] - 1770)
+                inds[i] = (rid, max(1, round(pop * gx["householdDemandPer1000PerMonth"] / 1000 / out["quantity"])))
     for c in cities:
         cid = c["id"]
         for good, where in MARKETS.items():
             if cid not in where:
                 continue
-            # Two months of local final demand, at least 40 units (a working market for industrial buyers).
-            target = max(40, round(POP.get(cid, c["population1770"]) * DEMAND[good] / 1000 * 2))
+            # Two months of local final demand, at least 40 units (a working market for industrial buyers). A good that
+            # comes in later (ADR-019) is sized on the town's population in that year, since depth grows from then (ADR-020).
+            year = FROM_YEAR.get(good, 1770)
+            pop = POP.get(cid, c["population1770"]) * (1 + c["annualPopulationGrowth"]) ** (year - 1770)
+            # The 40-unit floor would make a late good's first markets years deep (40 cars against ~10 a month), and that depth
+            # now grows with demand (ADR-020), so late goods take a floor of 4.
+            target = max(4 if good in FROM_YEAR and DEMAND[good] > 0 else 40, round(pop * DEMAND[good] / 1000 * 2))
             if cid == "hamburg" and good == "bar_iron":
                 target = 900  # Baltic iron awaiting shipment: two months of exports
             upsert(c["markets"], {"good": good, "initialStock": target, "targetStock": target}, key="good")

@@ -23,6 +23,8 @@ internal static class DynastyTool
         public List<Person> People = new();
         public List<(int Year, SocialClass Class, double Sigma, long Land, int Title, bool Firm)> Fams = new();
         public int StartYear, EndYear;
+        public List<(int Year, bool Player, long Cash, long NetWorth, bool Bankrupt)> Firms = new();
+        public List<(int Year, SocialClass Class, long Drawings, long Wealth)> Draws = new();
     }
 
     public static int Run(string[] args, string dataDir)
@@ -102,6 +104,11 @@ internal static class DynastyTool
                 if (f >= titles.Count) titles.Add(st.Families[f].Title);
                 else if (st.Families[f].Title > titles[f]) r.Honours.Add(new Honour(year, st.Families[f].Title, st.Families[f].Class, st.Families[f].Firm >= 0));
                 titles[f] = st.Families[f].Title;
+            }
+            if (year is 1771 or 1800 or 1830 or 1870 or 1910)
+            {
+                foreach (var f in sim.Snapshot().Firms) r.Firms.Add((year, f.IsPlayer, f.Cash, f.NetWorth, f.Bankrupt));
+                foreach (var f in st.Families) if (!f.Extinct) r.Draws.Add((year, f.Class, DynastySystem.DrawingsPerYear(data, sim.State, f), DynastySystem.WealthOf(data, sim.State, f)));
             }
             if (year % 40 == 10)
                 foreach (var f in st.Families) if (!f.Extinct) r.Fams.Add((year, f.Class, (double)f.Sigma.ToDecimal(), f.LandValue / 960, f.Title, f.Firm >= 0));
@@ -188,6 +195,16 @@ internal static class DynastyTool
             Console.WriteLine($"  {c,-14}{(ps.Count == 0 ? 0 : ps.Average(x => x.Portion / 960.0)),10:N0}   n={ps.Count}");
         }
 
+        Console.WriteLine("firms: mean cash, net worth, idle-cash share (cash/net worth, cash>0), bankrupt share   [player idle start]");
+        foreach (var g in runs.SelectMany(r => r.Firms).GroupBy(f => (f.Year, f.Player)).OrderBy(g => g.Key.Year).ThenBy(g => g.Key.Player))
+        {
+            var live = g.Where(f => !f.Bankrupt && f.NetWorth > 0).ToList();
+            Console.WriteLine($"  {g.Key.Year} {(g.Key.Player ? "player" : "AI    ")}  cash £{(live.Count == 0 ? 0 : live.Average(f => f.Cash / 960.0)),10:N0}  worth £{(live.Count == 0 ? 0 : live.Average(f => f.NetWorth / 960.0)),10:N0}" +
+                              $"  idle {(live.Count == 0 ? 0 : live.Sum(f => Math.Max(0, f.Cash)) / (double)live.Sum(f => f.NetWorth)),5:0.00}  bankrupt {g.Count(f => f.Bankrupt) / (double)g.Count(),4:0.00}");
+        }
+        Console.WriteLine("drawings a year by class: mean £ (mean wealth £)");
+        foreach (var g in runs.SelectMany(r => r.Draws).GroupBy(f => (f.Year, f.Class)).Where(g => g.Key.Year is 1771 or 1870).OrderBy(g => g.Key.Year).ThenBy(g => g.Key.Class))
+            Console.WriteLine($"  {g.Key.Year} {g.Key.Class,-13} £{g.Average(f => f.Drawings / 960.0),8:N0}   (£{g.Average(f => f.Wealth / 960.0):N0})");
         Console.WriteLine("families by class: count, mean sigma, mean land £, share sigma>=0.9, titled   (per run)");
         foreach (var g in runs.SelectMany(r => r.Fams).GroupBy(f => (f.Year, f.Class)).OrderBy(g => g.Key.Year).ThenBy(g => g.Key.Class))
             Console.WriteLine($"  {g.Key.Year} {g.Key.Class,-13}{g.Count() / (double)runs.Length,5:0.0}{g.Average(f => f.Sigma),7:0.00}{g.Average(f => (double)f.Land),10:N0}" +

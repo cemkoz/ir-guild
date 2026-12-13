@@ -183,5 +183,44 @@
       "riverside"
     ],
     "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "dye_works",
+    "name": "Dye works",
+    "recipe": "make_dyestuff",
+    "buildCostFarthings": 4800000,
+    "wagesPerMonthFarthings": 20000,
+    "batchesPerMonth": 4,
+    "plotKinds": [
+      "riverside",
+      "wharf",
+      "field"
+    ],
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "magneto_works",
+    "name": "Magneto works",
+    "recipe": "make_magnetos",
+    "buildCostFarthings": 4800000,
+    "wagesPerMonthFarthings": 30000,
+    "batchesPerMonth": 4,
+    "plotKinds": [
+      "town",
+      "riverside"
+    ],
+    "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "telephone_exchange",
+    "name": "Telephone exchange",
+    "recipe": "run_telephone_exchange",
+    "buildCostFarthings": 9600000,
+    "wagesPerMonthFarthings": 20000,
+    "batchesPerMonth": 5,
+    "plotKinds": [
+      "town"
+    ],
+    "calibration": "placeholder-phase0"
   }
 ]
