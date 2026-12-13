@@ -1,0 +1,116 @@
+id: city_population_glasgow
+title: Population of Glasgow (1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Glasgow, Lanarkshire, Scotland
+notes: 'Boundary guide: Verbatim from 1911 Census of Scotland Vol. I Table VI (p. 54). Uses City+Suburbs (Barony
+  & Gorbals) 1801-1851, Municipal & Suburban 1861-1891, and expanded Municipal Burgh 1901-1911 (note 1846, 1891,
+  1905 extensions; major 1912 annexation of Govan/Partick occurred after the 1911 Census).'
+observations:
+- year: 1770
+  value: 38000
+  value_normalised: 38000
+  type: estimate
+  confidence: medium
+  source: 'T.M. Devine and Gordon Jackson (eds.), Glasgow, Vol. I: Beginnings to 1830 (1995); James Cleland (1832)'
+  notes: 'Method: Devine & Jackson (1995) / Flinn et al. (1977) interpolation between Webster''s 1755 enumeration
+    (23,546 city; ~31,700 incl. Barony/Gorbals) and the 1780 local magistrates'' count (42,832). Range ~35k-42k
+    c. 1770.'
+- year: 1801
+  value: 77385
+  value_normalised: 77385
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI (City of Glasgow), p. 54'
+  notes: Glasgow City including suburbs (Barony & Gorbals parishes).
+- year: 1811
+  value: 100749
+  value_normalised: 100749
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow City including suburbs (Barony & Gorbals).
+- year: 1821
+  value: 147043
+  value_normalised: 147043
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow City including suburbs (Barony & Gorbals).
+- year: 1831
+  value: 202426
+  value_normalised: 202426
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow City including suburbs (Barony & Gorbals).
+- year: 1841
+  value: 274324
+  value_normalised: 274324
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow City including suburbs (Parliamentary Burgh alone = 255,650).
+- year: 1851
+  value: 344986
+  value_normalised: 344986
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow City including suburbs (Parliamentary Burgh = 329,097; Royal Burgh = 148,116).
+- year: 1861
+  value: 419612
+  value_normalised: 419612
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow Municipal and Suburban (Parliamentary Burgh = 394,864).
+- year: 1871
+  value: 522477
+  value_normalised: 522477
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow Municipal and Suburban (Parliamentary Burgh = 477,156).
+- year: 1881
+  value: 586816
+  value_normalised: 586816
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow Municipal and Suburban (Parliamentary Burgh = 487,985).
+- year: 1891
+  value: 658198
+  value_normalised: 658198
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow Municipal and Suburban (Municipal/Parliamentary Burgh prior to 1891 annexations = 564,981).
+- year: 1901
+  value: 761709
+  value_normalised: 761709
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow Municipal Burgh (incorporating 1891 annexations of Crosshill, Govanhill, Maryhill, Hillhead, Pollokshields;
+    excludes Govan & Partick).
+- year: 1911
+  value: 784496
+  value_normalised: 784496
+  type: observed
+  confidence: high
+  source: 'Census of Scotland, 1911: Report on the Twelfth Decennial Census of Scotland, Vol. I (Cd. 6097, 1912),
+    Vol. I, Table VI, p. 54'
+  notes: Glasgow Municipal Burgh (incorporating 1905 Kinning Park annexation; rose to 1,008,487 in 1912 upon annexing
+    Govan & Partick).

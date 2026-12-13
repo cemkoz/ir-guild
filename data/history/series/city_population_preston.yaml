@@ -1,0 +1,113 @@
+id: city_population_preston
+title: Population of Preston (c. 1770-1911)
+unit_source: persons
+unit_normalised: count
+geography: Preston, Lancashire, England
+notes: 'Boundary guide: Preston Borough / County Borough (incorporated medieval borough; minor 1835 & 1880 Fishwick/Ribbleton
+  extensions). 1851-1911 consistent C.B. boundaries.'
+observations:
+- year: 1770
+  value: 6000
+  value_normalised: 6000
+  type: estimate
+  confidence: medium
+  source: C.W. Chalklin (1974); Michael Anderson, Family Structure in Nineteenth Century Lancashire (1971)
+  notes: 'Method: Chalklin (1974) / Michael Anderson (1971) interpolation from 1750s guild/visitation house counts
+    (~1,200 houses x ~5.0 persons/house -> ~6,000 c. 1770) and 1780s pre-Horrocks cotton-mill growth to 11,887 (1801
+    Census).'
+- year: 1801
+  value: 11887
+  value_normalised: 11887
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Preston Borough)
+  notes: Preston Borough.
+- year: 1811
+  value: 17065
+  value_normalised: 17065
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Preston Borough)
+  notes: Preston Borough.
+- year: 1821
+  value: 24575
+  value_normalised: 24575
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Preston Borough)
+  notes: Preston Borough.
+- year: 1831
+  value: 33112
+  value_normalised: 33112
+  type: observed
+  confidence: high
+  source: Parliamentary Papers, Comparative Account of the Population of Great Britain in the Years 1801, 1811,
+    1821, and 1831 (HC 348, 1831); Vision of Britain (Preston Borough)
+  notes: Preston Borough.
+- year: 1841
+  value: 50131
+  value_normalised: 50131
+  type: observed
+  confidence: high
+  source: 'Parliamentary Papers, Census of Great Britain, 1841: Enumeration Abstract (1843), as tabulated in Vision
+    of Britain / B.R. Mitchell, British Historical Statistics (1988)'
+  notes: Preston Municipal Borough.
+- year: 1851
+  value: 70309
+  value_normalised: 70309
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1901: Summary Tables (Cd. 1523, 1903), Table XIV (Large Towns, 1851-1901
+    on consistent 1901 boundaries), pp. 102-103'
+  notes: Preston C.B. (consistent 1901/1911 boundary).
+- year: 1861
+  value: 83872
+  value_normalised: 83872
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Preston C.B. (consistent 1911 Census boundary).
+- year: 1871
+  value: 87291
+  value_normalised: 87291
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Preston C.B. (consistent 1911 Census boundary).
+- year: 1881
+  value: 96537
+  value_normalised: 96537
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Preston C.B. (consistent 1911 Census boundary).
+- year: 1891
+  value: 107573
+  value_normalised: 107573
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Preston C.B. (consistent 1911 Census boundary).
+- year: 1901
+  value: 112989
+  value_normalised: 112989
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Preston C.B. (consistent 1911 Census boundary).
+- year: 1911
+  value: 117088
+  value_normalised: 117088
+  type: observed
+  confidence: high
+  source: 'Census of England and Wales, 1911: Summary Tables (Cd. 7929, 1915), Table 14 (Large Towns, 1861-1911
+    on consistent 1911 boundaries), pp. 64-65'
+  notes: Preston C.B. (consistent 1911 Census boundary).
