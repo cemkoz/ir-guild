@@ -97,3 +97,11 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - Other modules read and write status through `IRGuild.Sim.Dynasty.StatusQuery`.
   Credit contracts (engine) read `Sigma`, `Rank`, `LandValue` (farthings) and `KinLenders` (count and wealth of living
   in-law families), and call `ForecloseLand` (removes newest parcels first, costs standing) when a mortgage is called in.
+
+## ADR-015 (specialised AI houses, 2026-12-13)
+- `Simulation(data, seed, start, withPlayer, externalFirms, interactiveDebates, aiHouses = null)`: seats the first `aiHouses` of
+  `Scenario.AiFirms` (0..pool size; null = `Scenario.DefaultAiHouses`). `sim.AiHouses` reports it. Lockstep peers must agree.
+- `AiFirmSpec` gains `Description`, `Focus`, `Trader`, `MaxRoutes`, `MaxOverseas`, `Insure`, `MinAnnualReturn`, `TradeGoods`.
+- Net protocol 5: `NetMessage.AiHouses` on `start`/`resume`; `LockstepHost.StartMatch(seed, start, debates, aiHouses)`;
+  `LockstepPeer.CreateSimulation(..., aiHouses)`.
+
