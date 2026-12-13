@@ -122,7 +122,7 @@ public partial class RouteDialog : VBoxContainer
 
         _buyBox = Check("Buy there", v => { _buy = v; UpdateFooter(); }, "Buy at the origin market, after using what your warehouse there holds");
         _sellBox = Check("Sell here", v => { _sell = v; UpdateFooter(); }, "Sell on arrival; otherwise the goods wait in your warehouse (e.g. for your works there)");
-        _insureBox = Check("Insure", v => { _insure = v; Recompute(); }, "Insurance at Lloyd's: premium = risk × 1.3 of the cargo's cost, repaid in full if lost");
+        _insureBox = Check("Insure", v => { _insure = v; Recompute(); }, "@term:insurance");
         _insureBox.AddThemeColorOverride("font_color", Palette.Prussian);
         var orders = new HBoxContainer();
         orders.AddThemeConstantOverride("separation", Kit.Px(16));
@@ -342,7 +342,7 @@ public partial class RouteDialog : VBoxContainer
     private static readonly (string Text, string Tip)[] Heads =
     {
         ("Buy there", "What a lot costs you at the origin (the dealers' asking price)"), ("Sell here", "What a lot fetches at the destination (the dealers' bid)"),
-        ("Carriage", "Freight and tolls per unit on this way, at this week's congestion"),
+        ("Carriage", "@term:carriage"),
         ("Delivered", "What a unit costs you on the far quay: origin price plus carriage. Sell above it and the trip pays."),
         ("Margin", "What a lot fetches less its delivered cost, before your load's own effect on prices"),
         ("Per month", "Net of one month's load at the size that pays best today, after the load's own effect on both markets and expected losses"),
@@ -390,12 +390,12 @@ public partial class RouteDialog : VBoxContainer
         var name = new HBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, ClipContents = true };
         name.AddThemeConstantOverride("separation", Kit.Px(10));
         if (Kit.GoodIcon(gd.Id) is { } icon)
-            name.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(Kit.Px(36), Kit.Px(36)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Modulate = pays || l.Own ? Colors.White : new Color(1, 1, 1, 0.55f), SizeFlagsVertical = SizeFlags.ShrinkCenter });
+            name.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(Kit.Px(36), Kit.Px(36)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Modulate = pays || l.Own ? Colors.White : new Color(1, 1, 1, 0.55f), SizeFlagsVertical = SizeFlags.ShrinkCenter, TooltipText = "@good:" + gd.Id, MouseFilter = MouseFilterEnum.Stop });
         var titles = new VBoxContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter };
         titles.AddThemeConstantOverride("separation", 0);
         var line1 = new HBoxContainer();
         line1.AddThemeConstantOverride("separation", Kit.Px(8));
-        var nl = Kit.Label(gd.Name, Kit.Bold, 23, pays || l.Own ? Palette.Ink : Faint);
+        var nl = Kit.Label(gd.Name, Kit.Bold, 23, pays || l.Own ? Rich.Ink(Rich.Kind.Good) : Faint);
         line1.AddChild(nl);
         string why = !l.Leg.Reachable ? "no way through" : !l.MarketFrom ? "no market there" : !l.MarketTo ? "no market here" : "/" + Ui.PerUnit(gd);
         var ul = Kit.Label(why, Kit.Italic, 17, Faint);
