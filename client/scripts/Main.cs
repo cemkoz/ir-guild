@@ -54,6 +54,7 @@ public partial class Main : Control
     public override void _Ready()
     {
         Theme = UiTheme.Build();
+        InitRichText();   // rich links and nested tooltips (RichText/)
         LoadSettings();
         StartMusic();
         GetWindow().SizeChanged += ApplyUiScale;
@@ -96,6 +97,7 @@ public partial class Main : Control
             }
             if (_args.TryGetValue("city", out var city)) SelectCity(city);
             if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
+            // open before plot, so a plot's build folio (--open build:estate_farm) is open when its card is built
             if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3, build:spinning_mill
             if (_args.TryGetValue("plot", out var plot)) OnPlotClicked(plot, _game!.Snap.Buildings.FirstOrDefault(b => b.City == _city && b.Plot == plot));
             if (_args.TryGetValue("tab", out var tab)) _tabs.CurrentTab = new[] { "city", "firm", "markets", "rivals", "parliament", "family", "guide" }.ToList().IndexOf(tab);
