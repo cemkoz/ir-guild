@@ -161,6 +161,9 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - New goods `soda`, `electricity` (not tradable, from 1882), `raw_rubber` (from 1840), `motor_car` (from 1896). New works `alkali_works`,
   `power_station`, `motor_works`, and a new abroad port `para`. Buying or selling a good before its year is refused.
 
+## Late goods (ADR-020)
+- New goods: `petroleum` (1862), `dyestuff` (1857), `magneto` (1896), `telephony` (1879, `tradable: false`). New works: `dye_works`, `magneto_works`, `telephone_exchange`. `build_motor_car` takes 5 magnetos per batch of 5 cars.
+- `WorldState.IntroPopulation` (per city and good, hashed): growth of a good's background capacity and market depth counts from its `fromYear`. `GrowthFactor(data, city, good)`. Late goods' target stocks also scale with their demand trend. No snapshot or command changes.
 ## ADR-021 (profit-rate levers: convex agency loss, entry booms, 2026-12-13)
 - `economy.json` `agencyLossExponent` (int ≥ 1, default 1): agency loss per managed establishment = `agencyLossPerSpan × (managed/span)^exponent`,
   capped. `Management.AgencyLoss(data, managed)` is the one formula; AI and bots call it.

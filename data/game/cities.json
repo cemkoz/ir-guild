@@ -57,16 +57,36 @@
       },
       {
         "good": "electricity",
-        "initialStock": 300,
-        "targetStock": 300
+        "initialStock": 914,
+        "targetStock": 914
       },
       {
         "good": "raw_rubber",
-        "initialStock": 75,
-        "targetStock": 75
+        "initialStock": 151,
+        "targetStock": 151
       },
       {
         "good": "motor_car",
+        "initialStock": 11,
+        "targetStock": 11
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 375,
+        "targetStock": 375
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 71,
+        "targetStock": 71
+      },
+      {
+        "good": "telephony",
+        "initialStock": 2219,
+        "targetStock": 2219
+      },
+      {
+        "good": "magneto",
         "initialStock": 40,
         "targetStock": 40
       }
@@ -86,7 +106,15 @@
       },
       {
         "recipe": "generate_electricity",
-        "batchesPerMonth": 30
+        "batchesPerMonth": 91
+      },
+      {
+        "recipe": "make_dyestuff",
+        "batchesPerMonth": 2
+      },
+      {
+        "recipe": "run_telephone_exchange",
+        "batchesPerMonth": 6
       }
     ],
     "calibration": "placeholder-phase0",
@@ -169,16 +197,36 @@
       },
       {
         "good": "electricity",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 191,
+        "targetStock": 191
       },
       {
         "good": "raw_rubber",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 17,
+        "targetStock": 17
       },
       {
         "good": "motor_car",
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 58,
+        "targetStock": 58
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 10,
+        "targetStock": 10
+      },
+      {
+        "good": "telephony",
+        "initialStock": 443,
+        "targetStock": 443
+      },
+      {
+        "good": "magneto",
         "initialStock": 40,
         "targetStock": 40
       }
@@ -212,10 +260,18 @@
       },
       {
         "recipe": "generate_electricity",
-        "batchesPerMonth": 1
+        "batchesPerMonth": 19
       },
       {
         "recipe": "build_motor_car",
+        "batchesPerMonth": 1
+      },
+      {
+        "recipe": "make_dyestuff",
+        "batchesPerMonth": 2
+      },
+      {
+        "recipe": "run_telephone_exchange",
         "batchesPerMonth": 1
       }
     ],
@@ -293,16 +349,36 @@
       },
       {
         "good": "electricity",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 129,
+        "targetStock": 129
       },
       {
         "good": "raw_rubber",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 14,
+        "targetStock": 14
       },
       {
         "good": "motor_car",
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 43,
+        "targetStock": 43
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 8,
+        "targetStock": 8
+      },
+      {
+        "good": "telephony",
+        "initialStock": 303,
+        "targetStock": 303
+      },
+      {
+        "good": "magneto",
         "initialStock": 40,
         "targetStock": 40
       }
@@ -350,10 +426,14 @@
       },
       {
         "recipe": "generate_electricity",
-        "batchesPerMonth": 1
+        "batchesPerMonth": 13
       },
       {
         "recipe": "build_motor_car",
+        "batchesPerMonth": 1
+      },
+      {
+        "recipe": "run_telephone_exchange",
         "batchesPerMonth": 1
       }
     ],
@@ -427,18 +507,33 @@
       },
       {
         "good": "electricity",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 174,
+        "targetStock": 174
       },
       {
         "good": "raw_rubber",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 17,
+        "targetStock": 17
       },
       {
         "good": "motor_car",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 55,
+        "targetStock": 55
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 10,
+        "targetStock": 10
+      },
+      {
+        "good": "telephony",
+        "initialStock": 405,
+        "targetStock": 405
       }
     ],
     "endowments": [
@@ -462,6 +557,10 @@
       },
       {
         "recipe": "generate_electricity",
+        "batchesPerMonth": 17
+      },
+      {
+        "recipe": "run_telephone_exchange",
         "batchesPerMonth": 1
       }
     ],
@@ -535,18 +634,33 @@
       },
       {
         "good": "electricity",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 99,
+        "targetStock": 99
       },
       {
         "good": "raw_rubber",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 11,
+        "targetStock": 11
       },
       {
         "good": "motor_car",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 33,
+        "targetStock": 33
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 6,
+        "targetStock": 6
+      },
+      {
+        "good": "telephony",
+        "initialStock": 234,
+        "targetStock": 234
       }
     ],
     "endowments": [
@@ -574,6 +688,10 @@
       },
       {
         "recipe": "generate_electricity",
+        "batchesPerMonth": 10
+      },
+      {
+        "recipe": "run_telephone_exchange",
         "batchesPerMonth": 1
       }
     ],
@@ -650,18 +768,33 @@
       },
       {
         "good": "electricity",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 61,
+        "targetStock": 61
       },
       {
         "good": "raw_rubber",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 8,
+        "targetStock": 8
       },
       {
         "good": "motor_car",
-        "initialStock": 40,
-        "targetStock": 40
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 23,
+        "targetStock": 23
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 4,
+        "targetStock": 4
+      },
+      {
+        "good": "telephony",
+        "initialStock": 147,
+        "targetStock": 147
       }
     ],
     "endowments": [
@@ -699,6 +832,10 @@
       },
       {
         "recipe": "generate_electricity",
+        "batchesPerMonth": 6
+      },
+      {
+        "recipe": "run_telephone_exchange",
         "batchesPerMonth": 1
       }
     ],
@@ -859,6 +996,11 @@
         "good": "machinery",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 243,
+        "targetStock": 243
       }
     ],
     "endowments": [
@@ -891,6 +1033,12 @@
         "baseOutputPerMonth": 170,
         "supplyElasticity": 0.8,
         "annualShockSd": 0.05
+      },
+      {
+        "good": "petroleum",
+        "baseOutputPerMonth": 400,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.2
       }
     ],
     "industries": [],
@@ -953,6 +1101,21 @@
         "good": "machinery",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 50,
+        "targetStock": 50
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 10,
+        "targetStock": 10
+      },
+      {
+        "good": "magneto",
+        "initialStock": 40,
+        "targetStock": 40
       }
     ],
     "endowments": [
@@ -990,6 +1153,24 @@
         "good": "bar_iron",
         "baseOutputPerMonth": 450,
         "supplyElasticity": 0.5,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "petroleum",
+        "baseOutputPerMonth": 20,
+        "supplyElasticity": 0.8,
+        "annualShockSd": 0.2
+      },
+      {
+        "good": "dyestuff",
+        "baseOutputPerMonth": 20,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "magneto",
+        "baseOutputPerMonth": 30,
+        "supplyElasticity": 0.6,
         "annualShockSd": 0.1
       }
     ],
@@ -1231,7 +1412,7 @@
     "endowments": [
       {
         "good": "raw_rubber",
-        "baseOutputPerMonth": 50,
+        "baseOutputPerMonth": 100,
         "supplyElasticity": 0.6,
         "annualShockSd": 0.15
       }

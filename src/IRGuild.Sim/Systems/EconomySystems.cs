@@ -40,7 +40,11 @@ internal static class EconomySystems
             s.Population[c] += city.AnnualPopulationGrowth.MulRound(s.Population[c]);
             // A new good (ADR-019) opens with its markets at their reference stock, as the 1770 goods did.
             for (int g = 0; g < s.GoodCount; g++)
-                if (data.Goods[g].FromYear == year && city.HasMarket[g]) s.Stock[s.Ix(c, g)] = Markets.TargetStock(data, s, c, g);
+                if (data.Goods[g].FromYear == year)
+                {
+                    s.IntroPopulation[s.Ix(c, g)] = s.Population[c]; // growth of this good's trade counts from now (ADR-020)
+                    if (city.HasMarket[g]) s.Stock[s.Ix(c, g)] = Markets.TargetStock(data, s, c, g);
+                }
             // Draw a shock for every good in canonical order (even with no endowment) so that adding
             // an endowment in data never shifts the random stream for other cities or goods.
             for (int g = 0; g < s.GoodCount; g++)
@@ -89,11 +93,11 @@ internal static class EconomySystems
     {
         for (int c = 0; c < s.CityCount; c++)
         {
-            Fixed growth = s.GrowthFactor(data, c);
             foreach (var e in data.Cities[c].Endowments)
             {
                 if (!s.Introduced(data, e.Good)) continue;
                 int ix = s.Ix(c, e.Good);
+                Fixed growth = s.GrowthFactor(data, c, e.Good);
                 Fixed relPrice = Fixed.Ratio(s.PriceFarthings[ix], data.Goods[e.Good].BasePriceFarthings);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, e.SupplyElasticity), ResponseFloor, ResponseCeiling);
                 // Hinterland technique (ADR-012): e.g. steam winding raises a coalfield's output, drainage a county's yields.
@@ -111,11 +115,11 @@ internal static class EconomySystems
     {
         for (int c = 0; c < s.CityCount; c++)
         {
-            Fixed growth = s.GrowthFactor(data, c);
             foreach (var ind in data.Cities[c].Industries)
             {
                 var r = data.Recipes[ind.Recipe];
                 if (!s.Introduced(data, r.Outputs[0].Good)) continue;
+                Fixed growth = s.GrowthFactor(data, c, r.Outputs[0].Good);
                 int type = data.Technology.TypeOfRecipe[ind.Recipe];
                 Fixed outFactor = type >= 0 ? Tech.Technology.OutputFactor(data, s, type, c) : Fixed.One;
                 // Secular supply trends of the main output scale background industry too (workforce and capital; technique is in outFactor).
