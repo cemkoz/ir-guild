@@ -669,6 +669,382 @@
       }
     ]
   },
+  "seats": {
+    "calibration": "placeholder-phase0 (design values for map placement; county points are approximate rural locations, not historical seats). A family gets a seat when it first holds land or begins a country house: a county near its firm's home town (background families: any county), a generated name and a small offset.",
+    "jitter": 14,
+    "stems": [
+      "Ash",
+      "Thorn",
+      "Brack",
+      "Hol",
+      "Wel",
+      "Lang",
+      "Cran",
+      "Mar",
+      "Stan",
+      "Ald",
+      "Bel",
+      "Hart",
+      "Kirk",
+      "Lyn",
+      "Oak",
+      "Ral",
+      "Har",
+      "Hal",
+      "Mel",
+      "Brad",
+      "Chal",
+      "Ever",
+      "Fen",
+      "Gar",
+      "Hen",
+      "Kel",
+      "Lox",
+      "Ross",
+      "Sel",
+      "Wyn"
+    ],
+    "endings": [
+      "ley",
+      "ton",
+      "by",
+      "ford",
+      "wood",
+      "combe",
+      "mere",
+      "field",
+      "worth",
+      "stead",
+      "holme",
+      "bury"
+    ],
+    "kinds": [
+      "Park",
+      "Hall",
+      "Grange",
+      "Court",
+      "House",
+      "Manor",
+      "Abbey",
+      "Place"
+    ],
+    "counties": [
+      {
+        "id": "surrey",
+        "name": "Surrey",
+        "x": 1092,
+        "y": 1670,
+        "near": [
+          "london"
+        ]
+      },
+      {
+        "id": "kent",
+        "name": "Kent",
+        "x": 1207,
+        "y": 1676,
+        "near": [
+          "london"
+        ]
+      },
+      {
+        "id": "hertfordshire",
+        "name": "Hertfordshire",
+        "x": 1111,
+        "y": 1569,
+        "near": [
+          "london"
+        ]
+      },
+      {
+        "id": "essex",
+        "name": "Essex",
+        "x": 1188,
+        "y": 1578,
+        "near": [
+          "london"
+        ]
+      },
+      {
+        "id": "buckinghamshire",
+        "name": "Buckinghamshire",
+        "x": 1059,
+        "y": 1581,
+        "near": [
+          "london"
+        ]
+      },
+      {
+        "id": "berkshire",
+        "name": "Berkshire",
+        "x": 1020,
+        "y": 1635,
+        "near": [
+          "london"
+        ]
+      },
+      {
+        "id": "sussex",
+        "name": "Sussex",
+        "x": 1107,
+        "y": 1718,
+        "near": [
+          "london"
+        ]
+      },
+      {
+        "id": "cheshire",
+        "name": "Cheshire",
+        "x": 891,
+        "y": 1346,
+        "near": [
+          "manchester",
+          "liverpool"
+        ]
+      },
+      {
+        "id": "lancashire",
+        "name": "Lancashire",
+        "x": 886,
+        "y": 1231,
+        "near": [
+          "manchester",
+          "liverpool"
+        ]
+      },
+      {
+        "id": "derbyshire",
+        "name": "Derbyshire",
+        "x": 982,
+        "y": 1363,
+        "near": [
+          "manchester",
+          "sheffield",
+          "birmingham"
+        ]
+      },
+      {
+        "id": "west_riding",
+        "name": "West Riding",
+        "x": 968,
+        "y": 1223,
+        "near": [
+          "manchester",
+          "sheffield"
+        ]
+      },
+      {
+        "id": "denbighshire",
+        "name": "Denbighshire",
+        "x": 814,
+        "y": 1363,
+        "near": [
+          "liverpool"
+        ]
+      },
+      {
+        "id": "warwickshire",
+        "name": "Warwickshire",
+        "x": 982,
+        "y": 1495,
+        "near": [
+          "birmingham"
+        ]
+      },
+      {
+        "id": "worcestershire",
+        "name": "Worcestershire",
+        "x": 925,
+        "y": 1511,
+        "near": [
+          "birmingham"
+        ]
+      },
+      {
+        "id": "staffordshire",
+        "name": "Staffordshire",
+        "x": 944,
+        "y": 1412,
+        "near": [
+          "birmingham",
+          "manchester"
+        ]
+      },
+      {
+        "id": "shropshire",
+        "name": "Shropshire",
+        "x": 872,
+        "y": 1437,
+        "near": [
+          "birmingham"
+        ]
+      },
+      {
+        "id": "nottinghamshire",
+        "name": "Nottinghamshire",
+        "x": 1040,
+        "y": 1355,
+        "near": [
+          "sheffield"
+        ]
+      },
+      {
+        "id": "leicestershire",
+        "name": "Leicestershire",
+        "x": 1040,
+        "y": 1429,
+        "near": [
+          "birmingham"
+        ]
+      },
+      {
+        "id": "northumberland",
+        "name": "Northumberland",
+        "x": 944,
+        "y": 1016,
+        "near": [
+          "newcastle"
+        ]
+      },
+      {
+        "id": "durham",
+        "name": "Durham",
+        "x": 963,
+        "y": 1099,
+        "near": [
+          "newcastle"
+        ]
+      },
+      {
+        "id": "north_riding",
+        "name": "North Riding",
+        "x": 1011,
+        "y": 1165,
+        "near": [
+          "newcastle"
+        ]
+      },
+      {
+        "id": "norfolk",
+        "name": "Norfolk",
+        "x": 1231,
+        "y": 1429,
+        "near": []
+      },
+      {
+        "id": "suffolk",
+        "name": "Suffolk",
+        "x": 1231,
+        "y": 1511,
+        "near": []
+      },
+      {
+        "id": "lincolnshire",
+        "name": "Lincolnshire",
+        "x": 1107,
+        "y": 1363,
+        "near": []
+      },
+      {
+        "id": "gloucestershire",
+        "name": "Gloucestershire",
+        "x": 925,
+        "y": 1578,
+        "near": []
+      },
+      {
+        "id": "wiltshire",
+        "name": "Wiltshire",
+        "x": 953,
+        "y": 1660,
+        "near": []
+      },
+      {
+        "id": "somerset",
+        "name": "Somerset",
+        "x": 857,
+        "y": 1693,
+        "near": []
+      },
+      {
+        "id": "devon",
+        "name": "Devon",
+        "x": 771,
+        "y": 1751,
+        "near": []
+      },
+      {
+        "id": "dorset",
+        "name": "Dorset",
+        "x": 915,
+        "y": 1742,
+        "near": []
+      },
+      {
+        "id": "hampshire",
+        "name": "Hampshire",
+        "x": 1011,
+        "y": 1701,
+        "near": []
+      },
+      {
+        "id": "oxfordshire",
+        "name": "Oxfordshire",
+        "x": 1011,
+        "y": 1578,
+        "near": []
+      },
+      {
+        "id": "northamptonshire",
+        "name": "Northamptonshire",
+        "x": 1049,
+        "y": 1495,
+        "near": []
+      },
+      {
+        "id": "herefordshire",
+        "name": "Herefordshire",
+        "x": 867,
+        "y": 1528,
+        "near": []
+      },
+      {
+        "id": "cumberland",
+        "name": "Cumberland",
+        "x": 848,
+        "y": 1115,
+        "near": []
+      },
+      {
+        "id": "westmorland",
+        "name": "Westmorland",
+        "x": 881,
+        "y": 1140,
+        "near": []
+      },
+      {
+        "id": "east_riding",
+        "name": "East Riding",
+        "x": 1078,
+        "y": 1231,
+        "near": []
+      },
+      {
+        "id": "cambridgeshire",
+        "name": "Cambridgeshire",
+        "x": 1140,
+        "y": 1495,
+        "near": []
+      },
+      {
+        "id": "perthshire",
+        "name": "Perthshire",
+        "x": 771,
+        "y": 802,
+        "near": []
+      }
+    ]
+  },
   "names": {
     "male": [
       "John",

@@ -104,3 +104,11 @@ Results and the remaining misses are in `docs/research/dynasty-calibration.md`.
   `Technology.RetrofitCost` now takes WorldState; `Technology.BestNew` takes an optional minimum method age.
 - `traits.forceOnFirmHouses` / `irguild-sim dynasty-report --force-trait id` force traits on every member of a firm house (probe only).
 - Values are placeholder-phase0 design values, not historical frequencies.
+
+### Country seats (2026-12-13, map/house screen approved by Cem)
+- A family gets a seat the first time it holds land or begins a country house (checked in `Recompute`): a county from
+  `seats.counties` whose `near` list holds its firm's home town (background families, or no match: any county), a generated
+  name (stem + ending + kind, e.g. "Thornley Hall") and an offset of at most `seats.jitter` map units. Side stream
+  `dynasty-seat` keyed by family index: no other stream moves.
+- The seat stays when land is sold and passes with the estate to an heir-at-law. State: `FamilyState.SeatCounty/SeatName/SeatDx/SeatDy` (hashed).
+- County points are approximate rural locations projected with the client map's projection; placeholder-phase0, not historical seats.
