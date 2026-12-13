@@ -30,7 +30,9 @@ public static class Marriage
         if (p.Spouse >= 0 && st.People[p.Spouse].Alive) return false;
         var m = dd.File.Marriage;
         int age = p.Age(year);
-        return p.Male ? age >= m.MenFromAge && age <= m.MenToAge : age >= m.WomenFromAge && age <= m.WomenToAge;
+        // A widow stays in the market longer than a maid (jointure and children notwithstanding).
+        int womenTo = p.MarriedYear >= 0 && m.WidowToAge > m.WomenToAge ? m.WidowToAge : m.WomenToAge;
+        return p.Male ? age >= m.MenFromAge && age <= m.MenToAge : age >= m.WomenFromAge && age <= womenTo;
     }
 
     /// <summary>Seeded affection shock for a pair in a market year: N(0, sd), independent of every other draw.</summary>

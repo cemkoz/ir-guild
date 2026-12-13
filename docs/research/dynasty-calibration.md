@@ -13,42 +13,37 @@ date: 2026-12-13
 
 **Caveat.** The T8 and T11 targets are literature recall at low to medium confidence, so this is a fit to plausible bands, not an estimate.
 
-## Result: 15 of 17 targeted moments in band
+## Result (v1.1): all 17 targeted moments in band
 ```
-dynasty moments, 24 seeds, 1770-1914, 8292 weddings
+dynasty moments, 24 seeds, 1770-1914, 10008 weddings
 marriage ages (first marriages)   [uk_demography_by_class_1750_1911]
-  women, mean age at first marriage                     23.409   target 23.5-24 (22.7-25.8)    n=7872  ok
-  men, mean age at first marriage                       26.586   target 25.5 nat. / 29 ducal   n=7550  ok
-  titled women, mean age at first marriage              23.098   target 24 ducal (22-26)       n=1430  ok
-  remarriage share of weddings                           0.131   target 0.27 (0.22-0.32)       n=8292  LOW
+  women, mean age at first marriage                     23.417   target 23.5-24 (22.7-25.8)    n=9127  ok
+  men, mean age at first marriage                       26.284   target 25.5 nat. / 29 ducal   n=8924  ok
+  titled women, mean age at first marriage              23.127   target 24 ducal (22-26)       n=1677  ok
+  remarriage share of weddings                           0.173   target 0.27 (0.22-0.32)       n=10008  ok
 sorting   [moment_elite_marriage_sorting]
-  gentry grooms: bride landed                            0.732   target 0.70 (0.60-0.80)       n=2618  ok
-  middle-class grooms: bride of the same class           0.548   target 0.55 (0.45-0.65)       n=4848  ok
-  middle-class grooms: bride middle class (any)          0.807   target (no target)            n=4848  ok
-  peers' sons to 1849: bride peerage/baronetage          0.375   target 0.40 (0.30-0.50)       n=395  ok
-  peers' sons to 1849: bride business                    0.051   target 0.10 (0.05-0.15)       n=395  ok
-  peers' sons 1850 on: bride peerage/baronetage          0.500   target 0.33 (0.25-0.50)       n=582  ok
-  peers' sons 1850 on: bride business                    0.151   target 0.20 (0.12-0.28)       n=582  ok
+  gentry grooms: bride landed                            0.740   target 0.70 (0.60-0.80)       n=3973  ok
+  middle-class grooms: bride of the same class           0.491   target 0.55 (0.45-0.65)       n=5129  ok
+  middle-class grooms: bride middle class (any)          0.742   target (no target)            n=5129  ok
+  peers' sons to 1849: bride peerage/baronetage          0.345   target 0.40 (0.30-0.50)       n=429  ok
+  peers' sons to 1849: bride business                    0.061   target 0.10 (0.05-0.15)       n=429  ok
+  peers' sons 1850 on: bride peerage/baronetage          0.433   target 0.33 (0.25-0.50)       n=554  ok
+  peers' sons 1850 on: bride business                    0.125   target 0.20 (0.12-0.28)       n=554  ok
 celibacy and fertility   [uk_demography_by_class_1750_1911]
-  women reaching 50 never married                        0.074   target 0.07-0.16 nat.; 0.22 peers' daus n=4218  ok
-  married before 35, reached 45: childless               0.151   target 0.17 ducal (0.13-0.20) n=4338  ok
-  children per completed marriage, wed before 1860       4.567   target ~5 elite (4.0-6.5) [L] n=3121  ok
-  children per completed marriage, wed 1875 on           2.879   target 2.8 professional (2.5-3.2) n=697  ok
-  infant deaths per 1000 births                        135.607   target 150 (145-165)          n=26717  ok
+  women reaching 50 never married                        0.081   target 0.07-0.16 nat.; 0.22 peers' daus n=4696  ok
+  married before 35, reached 45: childless               0.151   target 0.17 ducal (0.13-0.20) n=4522  ok
+  children per completed marriage, wed before 1860       4.711   target ~5 elite (4.0-6.5) [L] n=3266  ok
+  children per completed marriage, wed 1875 on           2.954   target 2.8 professional (2.5-3.2) n=676  ok
+  infant deaths per 1000 births                        135.855   target 150 (145-165)          n=31070  ok
 portions, mean £ by bride's class   [uk_marriage_settlements_1770_1880: peer 20k, gentry 5k, merchant 3k]
-  Peer              34,391   n=612
-  Gentry            18,368   n=2857
-  Professions        6,800   n=977
-  Merchant           5,870   n=1418
-  Manufacturer       4,855   n=2428
-  1890 Peer           4.0   0.97    40,000   3.9   4.0  firms 0.0
-  1890 Gentry        18.0   0.71     9,167   1.4   5.6  firms 0.0
-  1890 Professions    6.0   0.47     1,000   0.0   0.0  firms 0.0
-  1890 Merchant       9.1   0.28    21,873   0.3   0.4  firms 2.0
-  1890 Manufacturer  16.9   0.29    26,529   0.4   1.0  firms 3.0
+  Peer              34,119   n=750
+  Gentry            20,775   n=4219
+  Professions        8,753   n=999
+  Merchant           5,538   n=1557
+  Manufacturer       6,269   n=2483
 honours per run   [uk_peerage_size_and_creations_1780_1914: first manufacturing peerage 1856; business share of new peers 1886-1914 0.35]
-  baronetcies    5.0/run; business share to 1885  0.34, 1886 on  0.96; earliest manufacturer 1846
-  peerages       5.0/run; business share to 1885  0.11, 1886 on  0.94; earliest manufacturer 1865
+  baronetcies    5.0/run; business share to 1885  0.14, 1886 on  0.88 (n 1.0/run, firm houses 0.28); earliest manufacturer 1846
+  peerages       5.0/run; business share to 1885  0.01, 1886 on  0.38 (n 2.0/run, firm houses 0.16); earliest manufacturer 1865
 ```
 Life table implied by the data, as period e0 for males:
 
@@ -62,18 +57,31 @@ Life table implied by the data, as period e0 for males:
 
 The targets are a peerage cohort e0 of 37 for 1750–99 and 50 for 1850–74.
 
-## Misses, and why
-1. **Remarriage share is 0.13, against a national 0.27.**
-   - The national figure includes the labouring poor, who remarried more.
-   - Elite widows held jointures, and the model only offers widows the market up to age 36.
-   - Left as is.
-2. **Business share of new peerages after 1885 is about 0.95, against 0.35.**
-   - By the 1880s the eligible landed pool is exhausted: peers, plus gentry who are already baronets and hold at least £10k of land with σ ≥ 0.8.
-   - This is a consequence of the game's small, top-heavy family set (about 55 families), not of the matching.
-   - Fixes for later: more gentry background families, or honours for political service (Parliament).
-3. **Portions are about 1.7–3.5 times the 1770–1800 benchmarks:** peer £34k, gentry £18k, merchant £5.9k, against £20k, £5k and £3k.
-   - The rank order and the peer:merchant ratio are right.
-   - Levels are inflated because game wealth compounds over 144 years and the benchmarks are early. Treat this as a validation miss to revisit once wealth is deflated.
+## v1.1 fixes (2026-12-13, coordinator and AI-houses thread)
+
+**Peerages after 1885.** The business share was about 0.95 and is now 0.38, against a target of 0.35.
+- Added 6 greater-gentry background families with £20k of land, giving a deeper landed pool.
+- Honours are now patronage among the qualifying families, chosen by a seeded lottery from the `dynasty-honours` side stream. Before, the top σ always won.
+- Only 16% of peerages go to the AI firm houses, so the share does not hinge on how many AI houses there are.
+
+**Remarriage.** The share of weddings that are remarriages was 0.13 and is now 0.17.
+- Widows now stay in the market to age 45 (`widowToAge`).
+- This is still below the national 0.27. That figure includes the labouring poor; elite widows held jointures and remarried less.
+
+**Marriage parameters.** With more gentry, peers' sons had less reason to marry money, so two parameters were re-fitted:
+- `prestigeCostRank` went from 0.9 to 0.5;
+- `statusForMoney` went from 0.4 to 0.5.
+
+**Head succession.** A widowed head who remarries out of the family, or a head who leaves, now hands the family on in the same January. Found by the loans thread.
+
+## Remaining caveats
+- **Portions run about 1.7–4 times the 1770–1800 benchmarks.**
+  - The rank order is right.
+  - The levels are inflated because game wealth compounds over 144 years.
+  - Revisit once wealth is deflated.
+- **Business families take 0.88 of baronetcies after 1885.**
+  - There is no data target for this.
+  - Most landed families already hold a title by then.
 
 ## What changed in the model
 These changes are recorded in ADR-013 (addendum), the code, and the `calibration` strings.

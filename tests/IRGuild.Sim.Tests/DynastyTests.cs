@@ -329,6 +329,27 @@ public class DynastyTests(ITestOutputHelper output)
         Assert.Equal(0, StatusQuery.ForecloseLand(data, sim.State, 0, 960));
     }
 
+    /// <summary>A widowed head who remarries out of the family (or leaves) hands it on in the same January, not a year later.</summary>
+    [Theory]
+    [InlineData(3UL)]
+    [InlineData(7UL)]
+    [InlineData(12UL)]
+    public void Heads_AreAlwaysLivingMembers_AfterEveryJanuary(ulong seed)
+    {
+        var sim = NewSim(seed: seed);
+        var st = sim.State.Dynasty;
+        for (int y = 0; y < 80; y++)
+        {
+            RunYears(sim, 1);
+            foreach (var f in st.Families.Where(f => !f.Extinct))
+            {
+                Assert.True(f.Head >= 0, $"{f.Id} has no head in {sim.State.Year(sim.Data)}");
+                var h = st.People[f.Head];
+                Assert.True(h.Alive && h.Family == f.Index, $"{f.Id}: head {h.Id} alive={h.Alive} family={h.Family} in {sim.State.Year(sim.Data)}");
+            }
+        }
+    }
+
     [Fact]
     public void YearSeries_InterpolatesAndHoldsFlat()
     {
