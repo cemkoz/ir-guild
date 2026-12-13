@@ -65,6 +65,11 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(TakePartnerCommand), "take_partner")]
 [JsonDerivedType(typeof(RepayLoanCommand), "repay_loan")]
 [JsonDerivedType(typeof(SetBillRenewalCommand), "set_bill_renewal")]
+[JsonDerivedType(typeof(FoundInstitutionCommand), "found_institution")]
+[JsonDerivedType(typeof(EndowInstitutionCommand), "endow_institution")]
+[JsonDerivedType(typeof(SetPatronageCommand), "set_patronage")]
+[JsonDerivedType(typeof(RenameInstitutionCommand), "rename_institution")]
+[JsonDerivedType(typeof(RestyleInstitutionCommand), "restyle_institution")]
 public abstract record SimCommand(long Tick)
 {
     internal abstract void Apply(GameData data, WorldState state);

@@ -1,6 +1,6 @@
 # ADR-028: Civic institutions
 
-**Status:** proposed (2026-12-13). **Owner:** Engine (town-growth thread). Builds on ADR-026 (town growth), ADR-011 (Acts), ADR-012
+**Status:** accepted, phase 1 built (2026-12-13). **Owner:** Engine (town-growth thread). Builds on ADR-026 (town growth), ADR-011 (Acts), ADR-012
 (technology), ADR-013 (status, know-how). New screens go to a mock for Cem's approval before the client is built.
 
 ## Problem
@@ -109,3 +109,21 @@ elevation preview and the cost of each choice). The graphics thread draws the mo
 - Epidemics (cholera 1832, 1849, 1866) as events whose death toll falls with health coverage.
 - AI houses founding institutions (status-seeking AI).
 - Whether Learning should feed the Parliament module (an educated electorate and reform pressure).
+
+## Phase 1 as built (2026-12-13)
+- Cem approved the mocks: the Found folio, the look kit, the v2 Growth tab (four gauges, icon rows, type tiles, hover cards) and
+  dropdowns on each service gauge showing inputs and effects (`CitySnapshot.Growth.Civic`: Services[], Institutions[], Found[]).
+- `data/game/institutions.json` plus its schema. Capacities were cut to roughly 0.4× the table above (infirmary 15k, waterworks 60k,
+  university 60k) so that hands-off health coverage falls as towns grow and the urban penalty bites. 64 historical background
+  institutions use literature-recall founding years (to be verified by Research).
+- Commands: `found_institution`, `endow_institution`, `set_patronage`, `rename_institution`, `restyle_institution`. Ornament is
+  fixed at founding because it sets the capital; restyling changes only style and material.
+- Capital, upkeep and endowments are family spending (`FamilyThisMonth`), not firm investment.
+- Upkeep is paid monthly: from the endowment first, then by the patron. Unfunded quality falls 5% a year and recovers 20% a year.
+- Status: philanthropy rate × capital/£1000 × prestige at founding, then 5% of that each January while the institution is funded at
+  quality ≥ 0.5.
+- μ went from 30 to 20; `towns-calibrate` was re-fitted (16 seeds, worst gap 8.2%).
+- `irguild-sim towns-civic --seeds N --town ID` runs the complement check and payoff ÷ cost per type (first run in Newcastle before
+  the capacity cut: worst 26%).
+- Not yet built (phase 2): Lit and Phil early methods, mechanics' institute −3% labour, university know-how/diffusion, AI founding,
+  epidemics, Act gating (`needsAct` is supported, but no type uses it yet).

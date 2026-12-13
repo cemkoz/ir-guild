@@ -226,3 +226,13 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   `RouteSnapshot.Threshold/OfferFloor/MaxBuyPrice/Priority/Enabled/SentLastWeek`; `MarketSnapshot.OnOfferTotal/AbsorptionPerWeek`.
   Net worth and credit collateral count goods on offer.
 - Saves: the rules changed, so a command log from an older build does not replay to the same state (client `SaveGame` rules version 2).
+
+## Civic institutions (ADR-028)
+Commands: `found_institution {firm, city, type, name?, style?, material?, ornament?}`, `endow_institution {firm, institution, farthings}`,
+`set_patronage {firm, institution, pays}`, `rename_institution {firm, institution, name}`, `restyle_institution {firm, institution, style?, material?}`.
+Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
+- `HealthFactorPermille`;
+- `Services[]` with id, coverage, served, fund served, and effect now/min/max;
+- `Institutions[]` with id, type, name, patron, founded, quality, capacity, served, endowment, upkeep, funded, style/material/ornament ids, restyleFrom and capital;
+- `Sites`, `SitesUsed`;
+- `Found[]`, the options for each type, with base capital, upkeep, capacity and Locked reason.

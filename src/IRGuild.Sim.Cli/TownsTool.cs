@@ -8,6 +8,7 @@ using IRGuild.Sim.Data;
 //   irguild-sim towns-report    [--seeds N]
 //   irguild-sim towns-calibrate [--seeds N] [--passes N] [--write]
 //   irguild-sim towns-stress    [--seeds N] [--town ID]   (boom and bust players; worst deviation from the census per town)
+//   irguild-sim towns-civic     [--seeds N] [--town ID]   (ADR-028: health as a complement to works; payoff PV / cost per institution type)
 // Hands-off runs (AI houses only, no player). The calibration rescales each town's base path B(t) at the census years by
 // census / hands-off median, pass by pass, so the median population sits on the census.
 internal static class TownsTool
@@ -29,6 +30,7 @@ internal static class TownsTool
         string? only = null;
         for (int i = 1; i < args.Length; i++) if (args[i] == "--town") only = args[i + 1];
         if (args[0] == "towns-stress") return Stress(GameData.LoadFromDirectory(dataDir), seeds, only);
+        if (args[0] == "towns-civic") return Civic(GameData.LoadFromDirectory(dataDir), seeds, only ?? "newcastle");
         if (args[0] == "towns-report")
         {
             var data = GameData.LoadFromDirectory(dataDir);
@@ -201,5 +203,128 @@ internal static class TownsTool
             if (cen != null) { double r = (double)p / cen.Population; lo = Math.Min(lo, r); hi = Math.Max(hi, r); }
         }
         return (lo, hi, up, down, sim.State.Population[c], max);
+    }
+
+    /// <summary>
+    /// ADR-028 checks in one town. (1) Complement: a "mills" house fills every free plot with the most labour-heavy works in 1800 and
+    /// keeps them; "mills+health" does the same and also founds health institutions each January until health coverage is full.
+    /// Reports median population in 1851/1881/1911 and works people. (2) Consumption: for each institution type, the "mills" house
+    /// founds one in the first year it can (≥ 1800); payoff = PV at 5% a year of the house's extra operating profit against the
+    /// plain "mills" run on the same seed; cost = capital + PV of upkeep. Acceptance: payoff / cost &lt; 30% (mostly consumption).
+    /// </summary>
+    private static int Civic(GameData data, int seeds, string town)
+    {
+        var civic = data.Civic ?? throw new InvalidOperationException("no institutions.json");
+        int c = data.CityIndex(town);
+        var modes = new List<string> { "mills", "mills+health" };
+        for (int k = 0; k < civic.File.Types.Count; k++) modes.Add("found:" + civic.File.Types[k].Id);
+        var jobs = new List<(string Mode, int Seed)>();
+        foreach (var m in modes) for (int k = 0; k < seeds; k++) jobs.Add((m, k));
+        var res = new CivicRun[jobs.Count];
+        Parallel.For(0, jobs.Count, j => res[j] = CivicRunOne(data, c, jobs[j].Mode, (ulong)(5000 + jobs[j].Seed)));
+        CivicRun[] Of(string m) => jobs.Select((x, i) => (x, i)).Where(z => z.x.Mode == m).OrderBy(z => z.x.Seed).Select(z => res[z.i]).ToArray();
+        long Med(IEnumerable<long> xs) { var a = xs.OrderBy(x => x).ToArray(); return a[a.Length / 2]; }
+
+        Console.WriteLine($"{town}: complement (median of {seeds} seeds)");
+        Console.WriteLine("mode            1851      1881      1911   worksPeople1881  health1881");
+        foreach (var m in new[] { "mills", "mills+health" })
+        {
+            var r = Of(m);
+            Console.WriteLine($"{m,-13} {Med(r.Select(x => x.P1851)) / 1000,6}k   {Med(r.Select(x => x.P1881)) / 1000,6}k   {Med(r.Select(x => x.P1911)) / 1000,6}k   " +
+                              $"{Med(r.Select(x => x.Works1881)),12}   {Med(r.Select(x => x.Health1881)),6}");
+        }
+        var bases = Of("mills");
+        Console.WriteLine();
+        Console.WriteLine("type                      founded  cost (PV)   payoff (PV)   payoff/cost");
+        double worst = 0;
+        for (int k = 0; k < civic.File.Types.Count; k++)
+        {
+            var r = Of("found:" + civic.File.Types[k].Id);
+            if (r.All(x => x.Founded == 0)) { Console.WriteLine($"{civic.File.Types[k].Id,-25} never"); continue; }
+            double payoff = 0, cost = 0;
+            for (int i = 0; i < r.Length; i++)
+            {
+                int y0 = r[i].Founded;
+                for (int y = y0; y < 1912; y++)
+                {
+                    double disc = Math.Pow(1.05, -(y - y0));
+                    payoff += (r[i].Profit[y - 1770] - bases[i].Profit[y - 1770]) * disc;
+                    cost += (y == y0 ? r[i].Capital : 0) + (double)civic.TypeUpkeep[k] * disc;
+                }
+            }
+            double ratio = payoff / cost;
+            worst = Math.Max(worst, ratio);
+            Console.WriteLine($"{civic.File.Types[k].Id,-25} {r[0].Founded,6}   £{cost / r.Length / 960,9:N0}   £{payoff / r.Length / 960,10:N0}   {ratio,8:P0}");
+        }
+        Console.WriteLine($"worst payoff/cost {worst:P0} (acceptance: < 30%)");
+        return 0;
+    }
+
+    private sealed record CivicRun(long P1851, long P1881, long P1911, long Works1881, long Health1881, int Founded, long Capital, double[] Profit);
+
+    private static CivicRun CivicRunOne(GameData data, int c, string mode, ulong seed)
+    {
+        var civic = data.Civic!;
+        var sim = new Simulation(data, seed, "merchant");
+        var f = sim.State.Firms.First(x => x.IsPlayer);
+        string town = data.Cities[c].Id;
+        var types = data.BuildingTypes.Select(bt => bt.Index).ToList();
+        var profit = new double[1912 - 1770];
+        long p1851 = 0, p1881 = 0, w1881 = 0, h1881 = 0, capital = 0;
+        int founded = 0;
+        string? foundType = mode.StartsWith("found:") ? mode[6..] : null;
+        int ft = foundType is null ? -1 : civic.TypeIndex(foundType);
+        for (int year = data.Economy.StartYear; year < 1912; year++)
+        {
+            if (year == 1800)
+            {
+                var ranked = types.Select(t => (t, l: data.Technology.Enabled ? IRGuild.Sim.Tech.Technology.BestNew(data, sim.State, t).LabourPerLevel : 0))
+                                  .OrderByDescending(x => x.l).Select(x => x.t).ToList();
+                f.Cash = Math.Max(f.Cash, 1_920_000_000);
+                for (int guard = 0; guard < 40; guard++)
+                {
+                    bool built = false;
+                    foreach (int t in ranked)
+                    {
+                        if (!IRGuild.Sim.Systems.FirmActions.CanBuildNow(data, sim.State, c, data.BuildingTypes[t], f.Index)) continue;
+                        if (IRGuild.Sim.Systems.FirmActions.Build(data, sim.State, f, c, t, out _) != null) { built = true; break; }
+                    }
+                    if (!built) break;
+                }
+            }
+            if (mode == "mills+health" && year >= 1800)
+            {
+                f.Cash = Math.Max(f.Cash, 1_920_000_000);
+                var health = sim.State.Towns.Coverage[c * IRGuild.Sim.Systems.Service.Count];
+                for (int guard = 0; guard < 20 && health < IRGuild.Sim.Numerics.Fixed.FromDecimal(0.95m); guard++)
+                {
+                    int before = sim.State.Towns.Institutions.Count;
+                    string pick = year >= 1810 ? "waterworks" : "infirmary";
+                    sim.Execute(new IRGuild.Sim.Commands.FoundInstitutionCommand(sim.Tick, f.Id, town, pick, Name: $"H{year}-{guard}"));
+                    if (sim.State.Towns.Institutions.Count == before) break;
+                    // count the new capacity now so the loop stops in time
+                    var cov = IRGuild.Sim.Systems.InstitutionSystem.Served(data, sim.State.Towns.Institutions[^1]);
+                    health += IRGuild.Sim.Numerics.Fixed.Ratio(cov, Math.Max(1, sim.State.Population[c]));
+                }
+            }
+            if (ft >= 0 && founded == 0 && year >= Math.Max(1800, civic.File.Types[ft].FromYear))
+            {
+                f.Cash = Math.Max(f.Cash, 1_920_000_000);
+                int before = sim.State.Towns.Institutions.Count;
+                sim.Execute(new IRGuild.Sim.Commands.FoundInstitutionCommand(sim.Tick, f.Id, town, foundType!));
+                if (sim.State.Towns.Institutions.Count > before) { founded = year; capital = sim.State.Towns.Institutions[^1].Capital; }
+            }
+            double yp = 0;
+            for (int m = 0; m < GameClock.MonthsPerYear; m++)
+            {
+                if (f.Cash < 960_000_000) f.Cash = 960_000_000; // never short of cash: profits compare like with like
+                sim.StepMonth();
+                yp += f.LastMonthProfit;
+            }
+            profit[year - 1770] = yp;
+            if (year == 1850) p1851 = sim.State.Population[c];
+            if (year == 1880) { p1881 = sim.State.Population[c]; w1881 = sim.State.Towns.WorksPeople[c]; h1881 = sim.State.Towns.HealthFactor[c].MulRound(1000); }
+        }
+        return new CivicRun(p1851, p1881, sim.State.Population[c], w1881, h1881, founded, capital, profit);
     }
 }

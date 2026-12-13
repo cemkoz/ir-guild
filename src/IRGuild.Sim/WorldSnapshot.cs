@@ -170,6 +170,9 @@ public sealed record TownGrowthSnapshot(long Target, long BasePeople, long Works
     long ProvisionsPermille, long AmenityPermille, long Fund, long Amenity, long AmenityFull, int Edition, long NextEditionAt,
     long Peak, IReadOnlyList<GrowthPlotSnapshot> UpcomingPlots, IReadOnlyList<TownGiftSnapshot> Gifts, long Census = 0, long MinTarget = 0, long MaxTarget = 0)
 {
+    /// <summary>Civic institutions and service coverage (ADR-028); null without institutions.json.</summary>
+    public CivicSnapshot? Civic { get; init; }
+
     internal static TownGrowthSnapshot? Of(GameData data, WorldState s, int c)
     {
         var t = data.Towns;
@@ -192,9 +195,84 @@ public sealed record TownGrowthSnapshot(long Target, long BasePeople, long Works
         return new TownGrowthSnapshot(ts.Target[c], ts.BasePeople[c], ts.WorksPeople[c], pull.MulRound(1000), ts.WagePull[c].MulRound(1000),
             ts.ProvisionsPull[c].MulRound(1000), ts.AmenityPull[c].MulRound(1000), ts.Fund[c], ts.Amenity[c],
             t.AmenityFarthingsPerHead * s.Population[c], ed, next, ts.Peak[c], plots, gifts, ts.Census[c],
-            lo, hi);
+            lo, hi) { Civic = CivicSnapshot.Of(data, s, c) };
     }
 }
+
+/// <summary>
+/// A town's civic institutions (ADR-028). Each service's coverage = min(1, Σ capacity × quality / population) (streets also counts the
+/// improvement fund's civic stock). Health scales the works term (HealthFactorPermille, 600 with none … 1150 with full coverage);
+/// streets, culture and learning add pull. Sites = civic sites for houses' institutions; SitesUsed = taken.
+/// Found lists every type with its base cost (before ornament) and, if it cannot be founded now, why (Locked).
+/// </summary>
+public sealed record CivicSnapshot(long HealthFactorPermille, IReadOnlyList<ServiceSnapshot> Services, IReadOnlyList<InstitutionSnapshot> Institutions,
+    int Sites, int SitesUsed, IReadOnlyList<InstitutionOptionSnapshot> Found)
+{
+    internal static CivicSnapshot? Of(GameData data, WorldState s, int c)
+    {
+        var civic = data.Civic;
+        if (civic is null) return null;
+        var ts = s.Towns;
+        long p = s.Population[c];
+        var list = new List<InstitutionSnapshot>();
+        var served = new long[Service.Count];
+        foreach (var i in ts.Institutions)
+        {
+            if (i.City != c) continue;
+            var def = civic.File.Types[i.Type];
+            long n = InstitutionSystem.Served(data, i);
+            served[civic.TypeService[i.Type]] += n;
+            list.Add(new InstitutionSnapshot(i.Id, def.Id, def.Name, civic.File.Services[civic.TypeService[i.Type]].Id, i.Name,
+                i.Patron >= 0 ? s.Firms[i.Patron].Id : null, i.Founded, i.Quality.MulRound(1000), def.Capacity, n, i.Endowment,
+                i.Patron >= 0 ? civic.TypeUpkeep[i.Type] : 0, i.PatronPays, i.Funded, civic.File.Styles[i.Style].Id,
+                civic.File.Materials[i.Material].Id, civic.File.Ornaments[i.Ornament].Id, i.Restyled + civic.File.RestyleEveryYears,
+                i.Capital));
+        }
+        Fixed fill = ts.Coverage[c * Service.Count + Service.Streets] - Fixed.Min(Fixed.One, Fixed.Ratio(served[Service.Streets], Math2.MaxLong(1, p)));
+        Fixed[] alpha = { Fixed.Zero, civic.StreetsPull, civic.CulturePull, civic.LearningPull };
+        var services = new List<ServiceSnapshot>();
+        for (int k = 0; k < Service.Count; k++)
+        {
+            Fixed cov = ts.Coverage[c * Service.Count + k];
+            long min, now, max;
+            if (k == Service.Health) { min = civic.H0.MulRound(1000); now = ts.HealthFactor[c].MulRound(1000); max = civic.H1.MulRound(1000); }
+            else { min = 1000; now = (Fixed.One + alpha[k] * cov).MulRound(1000); max = (Fixed.One + alpha[k]).MulRound(1000); }
+            services.Add(new ServiceSnapshot(civic.File.Services[k].Id, civic.File.Services[k].Name, cov.MulRound(1000), served[k],
+                k == Service.Streets ? Fixed.Max(Fixed.Zero, fill).MulRound(p) : 0, now, min, max));
+        }
+        var found = new List<InstitutionOptionSnapshot>();
+        for (int k = 0; k < civic.File.Types.Count; k++)
+        {
+            var def = civic.File.Types[k];
+            found.Add(new InstitutionOptionSnapshot(def.Id, def.Name, civic.File.Services[civic.TypeService[k]].Id, civic.TypeCapital[k],
+                civic.TypeUpkeep[k], def.Capacity, InstitutionSystem.Locked(data, s, c, k)));
+        }
+        return new CivicSnapshot(ts.HealthFactor[c].MulRound(1000), services, list, InstitutionSystem.Sites(data, s, c),
+            InstitutionSystem.SitesUsed(s, c), found);
+    }
+}
+
+/// <summary>
+/// One service in a town. CoveragePermille = people served / population (capped at 1000). Served = Σ capacity × quality of its
+/// institutions; FundServed = people the improvement fund's civic stock counts for (streets only). EffectPermille = what the service
+/// does now: for health the factor on people works bring (EffectMinPermille with no coverage … EffectMaxPermille with full); for the
+/// others the pull factor (1000 = none).
+/// </summary>
+public sealed record ServiceSnapshot(string Id, string Name, long CoveragePermille, long Served, long FundServed, long EffectPermille,
+    long EffectMinPermille, long EffectMaxPermille);
+
+/// <summary>
+/// An institution. Patron = founding house id, or null if founded by public subscription (historical). Served = Capacity × quality.
+/// UpkeepPerYear is paid from Endowment first, then by the patron if PatronPays; Funded = last month's upkeep was met (else quality
+/// falls). Style/Material/Ornament are look ids from institutions.json (the client draws the elevation). RestyleFrom = first year it
+/// can be refaced again.
+/// </summary>
+public sealed record InstitutionSnapshot(long Id, string Type, string TypeName, string Service, string Name, string? Patron, int Founded,
+    long QualityPermille, long Capacity, long Served, long Endowment, long UpkeepPerYear, bool PatronPays, bool Funded, string Style,
+    string Material, string Ornament, int RestyleFrom, long Capital);
+
+/// <summary>A type a house could found here: base capital (plain ornament; each ornament step adds 15%), upkeep a year, capacity; Locked = why not now, or null.</summary>
+public sealed record InstitutionOptionSnapshot(string Type, string Name, string Service, long Capital, long UpkeepPerYear, long Capacity, string? Locked);
 
 /// <summary>A growth plot that opens when the town first reaches Population.</summary>
 public sealed record GrowthPlotSnapshot(string Id, string Kind, long Population);
