@@ -95,7 +95,7 @@ public partial class RouteDialog : VBoxContainer
         _rows.AddThemeConstantOverride("separation", 0);
         scroll.AddChild(_rows);
         right.AddChild(scroll);
-        _footnote = Kit.Label("Per month is one load a month at the size that pays best today. Greyed goods lose money on this way; they stay listed so you can see why.",
+        _footnote = Kit.Label("Your own goods first (gilt tags), then the rest by profit. Per month is one load at the size that pays best today. Greyed goods lose money here.",
             Kit.Italic, 17, Palette.InkSoft, true);
         right.AddChild(_footnote);
         body.AddChild(right);
@@ -117,8 +117,8 @@ public partial class RouteDialog : VBoxContainer
         stepper.AddChild(PlanButton("+", () => _qty.Value += _qty.Step * 10));
         stepper.AddChild(Ui.Spacer(Kit.Px(8)));
         stepper.AddChild(PlanButton("Best", () => { if (Line() is { BestQty: > 0 } l) _qty.Value = l.BestQty; }, tip: "The load that nets the most at today's prices"));
-        _qtyNote = Kit.Label("", Kit.Italic, 17, Palette.InkSoft);
-        _footer.AddChild(Block("Load a month", stepper, _qtyNote));
+        _qtyNote = Kit.Label("", Kit.Caps, 13, new Color("8A6A22"));
+        _footer.AddChild(Block("Load each month", stepper, _qtyNote));
 
         _buyBox = Check("Buy there", v => { _buy = v; UpdateFooter(); }, "Buy at the origin market, after using what your warehouse there holds");
         _sellBox = Check("Sell here", v => { _sell = v; UpdateFooter(); }, "Sell on arrival; otherwise the goods wait in your warehouse (e.g. for your works there)");
@@ -202,6 +202,9 @@ public partial class RouteDialog : VBoxContainer
 
     private GoodLine? Line() => _lines.FirstOrDefault(l => l.Good.Id == _good);
 
+    /// <summary>Your own output by default (what your works made last month), else the best load, else ten lots.</summary>
+    private static long DefaultQty(GoodLine l) => l.MadeFrom > 0 ? l.MadeFrom : l.UsedTo > 0 ? l.UsedTo : l.BestQty > 0 ? l.BestQty : Ui.Lot(l.Good) * 10;
+
     private string Name(string? id) => id == null ? "" : _game.City(id).Name;
 
     private void Recompute()
@@ -209,7 +212,7 @@ public partial class RouteDialog : VBoxContainer
         _month = _game.Snap.Tick / GameClock.DaysPerMonth;
         _lines = _from != null && _to != null && _from != _to ? RoutePlan.Lines(_game, _from, _to, _insure) : new List<GoodLine>();
         if (_lines.Count > 0 && Line() == null) _good = _lines[0].Good.Id;
-        if (Line() is { } line && _qty.Value <= 0) _qty.Value = line.BestQty > 0 ? line.BestQty : Ui.Lot(line.Good) * 10;
+        if (Line() is { } line && _qty.Value <= 0) { _buy = line.MadeFrom <= 0; _qty.Value = DefaultQty(line); }
         Sync();
     }
 
@@ -228,6 +231,7 @@ public partial class RouteDialog : VBoxContainer
         _map.Select(null);
         _map.SetPlan(_from, _to, line?.Leg.Path ?? Array.Empty<string>(),
             line is { Leg.Reachable: true } ? $"{line.Leg.Modes} · {Ui.Days(line.Leg.LagDays)}" : null);
+        _map.SetPlanNotes(TownNote(_from), TownNote(_to));
         Ui.Clear(_way);
         if (line is { Leg.Reachable: true })
         {
@@ -292,8 +296,8 @@ public partial class RouteDialog : VBoxContainer
         _qty.Suffix = gd.Unit;
         long q = (long)_qty.Value;
         long avail = (line.MarketFrom ? line.StockFrom : 0) + line.Holding;
-        _qtyNote.Text = avail > 0 ? $"{q * 100 / Math.Max(1, avail)}% of {Name(_from)} stock" + (line.Holding > 0 ? $" · {Ui.Qty(line.Holding)} in your warehouse" : "") : $"none for sale in {Name(_from)}";
-        _qtyNote.AddThemeColorOverride("font_color", q > avail ? Palette.LossText : Palette.InkSoft);
+        _qtyNote.Text = line.MadeFrom > 0 && q == line.MadeFrom ? "= YOUR WORKS' OUTPUT" : line.UsedTo > 0 && q == line.UsedTo ? "= YOUR WORKS' USE THERE"
+            : line.BestQty > 0 && q == line.BestQty ? "= THE BEST LOAD TODAY" : "";
 
         _buyBox.SetPressedNoSignal(_buy && line.MarketFrom);
         _buyBox.Disabled = !line.MarketFrom;
@@ -316,7 +320,7 @@ public partial class RouteDialog : VBoxContainer
         {
             string risk = r.Risk > 0 ? $" · {(_insure ? "insurance" : "losses")} {Ui.Money(r.Risk)}" : "";
             SetProfit($"{(r.Net >= 0 ? "+" : "−")}{Ui.Money(Math.Abs(r.Net))} a month", r.Net >= 0 ? Palette.ProfitText : Palette.LossText,
-                $"buy {Ui.Money(r.Cost)} · carriage {Ui.Money(r.Carriage)}{risk} · sell {Ui.Money(r.Revenue)} · today's prices");
+                "one load · " + (_buy && line.MarketFrom ? (avail > 0 ? $"{q * 100 / Math.Max(1, avail)}% of stock there" : "none for sale there") : "your own goods") + $" · carriage {Ui.Money(r.Carriage)}{risk}");
         }
         else
         {
@@ -386,14 +390,27 @@ public partial class RouteDialog : VBoxContainer
         var name = new HBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, ClipContents = true };
         name.AddThemeConstantOverride("separation", Kit.Px(10));
         if (Kit.GoodIcon(gd.Id) is { } icon)
-            name.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(Kit.Px(36), Kit.Px(36)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Modulate = pays ? Colors.White : new Color(1, 1, 1, 0.55f) });
-        var nl = Kit.Label(gd.Name, Kit.Bold, 23, ink);
-        nl.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        name.AddChild(nl);
+            name.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(Kit.Px(36), Kit.Px(36)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Modulate = pays || l.Own ? Colors.White : new Color(1, 1, 1, 0.55f), SizeFlagsVertical = SizeFlags.ShrinkCenter });
+        var titles = new VBoxContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter };
+        titles.AddThemeConstantOverride("separation", 0);
+        var line1 = new HBoxContainer();
+        line1.AddThemeConstantOverride("separation", Kit.Px(8));
+        var nl = Kit.Label(gd.Name, Kit.Bold, 23, pays || l.Own ? Palette.Ink : Faint);
+        line1.AddChild(nl);
         string why = !l.Leg.Reachable ? "no way through" : !l.MarketFrom ? "no market there" : !l.MarketTo ? "no market here" : "/" + Ui.PerUnit(gd);
         var ul = Kit.Label(why, Kit.Italic, 17, Faint);
         ul.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        name.AddChild(ul);
+        line1.AddChild(ul);
+        titles.AddChild(line1);
+        if (OwnNote(l) is { } own)
+        {
+            var tag = Kit.Label(own.ToUpperInvariant(), Kit.Caps, 13, new Color("8A6A22"));
+            var tsb = new StyleBoxFlat { BgColor = new Color("F6EBCB"), BorderColor = Palette.Gilt, ContentMarginLeft = 8, ContentMarginRight = 8, ContentMarginTop = 1, ContentMarginBottom = 1, BorderWidthLeft = 3 };
+            tag.AddThemeStyleboxOverride("normal", tsb);
+            tag.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
+            titles.AddChild(tag);
+        }
+        name.AddChild(titles);
         row.AddChild(name);
 
         string M(long farthings) => Ui.Money(farthings);
@@ -419,11 +436,34 @@ public partial class RouteDialog : VBoxContainer
         {
             if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
             {
-                if (_good != gd.Id) { _good = gd.Id; _qty.Value = l.BestQty > 0 ? l.BestQty : lot * 10; Sync(); }
+                if (_good != gd.Id) { _good = gd.Id; _buy = l.MadeFrom <= 0; _qty.Value = DefaultQty(l); Sync(); }
                 card.AcceptEvent();
             }
         };
         return card;
+    }
+
+    /// <summary>"you make 6,400 yd a month · your works there use 2,000": your own works' part in this good on this route.</summary>
+    private string? OwnNote(GoodLine l)
+    {
+        var parts = new List<string>();
+        if (l.MadeFrom > 0) parts.Add($"you make {Ui.Qty(l.MadeFrom)} {l.Good.Unit} a month here");
+        if (l.UsedTo > 0) parts.Add($"your works there use {Ui.Qty(l.UsedTo)} {l.Good.Unit} a month");
+        return parts.Count > 0 ? string.Join(" · ", parts) : null;
+    }
+
+    /// <summary>For the map's gilt plate: what your works in a town made and used last month (up to two goods each).</summary>
+    private string? TownNote(string? city)
+    {
+        if (city == null) return null;
+        var flows = RoutePlan.OwnFlows(_game, city);
+        string Q(string id, long q) => $"{Ui.Qty(q)} {_game.Good(id).Unit} {_game.Good(id).Name.ToLowerInvariant()}";
+        var made = flows.Where(kv => kv.Value.Made > 0).Select(kv => Q(kv.Key, kv.Value.Made)).ToList();
+        var used = flows.Where(kv => kv.Value.Used > 0).Select(kv => Q(kv.Key, kv.Value.Used)).ToList();
+        var lines = new List<string>();
+        if (made.Count > 0) lines.Add(string.Join(", ", made.Take(2)) + " a month");
+        if (used.Count > 0) lines.Add("use " + string.Join(", ", used.Take(2)));
+        return lines.Count == 0 ? null : string.Join("\n", lines);
     }
 
     private static Label Fig(string text, Color c, int col, Font? font = null, float size = 21)

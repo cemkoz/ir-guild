@@ -15,8 +15,10 @@ public sealed record Leg(bool Reachable, string[] Path, string Modes, int LagDay
 /// destination (the quotes, so the bid-ask spread is in), carriage, and the most profitable month's load at today's prices.
 /// </summary>
 public sealed record GoodLine(Good Good, Leg Leg, bool MarketFrom, bool MarketTo, long BuyLot, long SellLot, long CarriageLot,
-    long StockFrom, long Holding, long MaxUnits, long BestQty, long BestNet, long SmallNet)
+    long StockFrom, long Holding, long MaxUnits, long BestQty, long BestNet, long SmallNet, long MadeFrom = 0, long UsedTo = 0)
 {
+    /// <summary>Your own works touch this good on this route: they make it at the origin or use it at the destination.</summary>
+    public bool Own => MadeFrom > 0 || UsedTo > 0;
     /// <summary>Delivered cost of a lot: what you pay at the origin plus carriage.</summary>
     public long Delivered => BuyLot + CarriageLot;
     /// <summary>What a lot fetches at the far end less its delivered cost, before your load's own effect on prices.</summary>
@@ -62,15 +64,16 @@ public static class RoutePlan
     /// <summary>
     /// Net of one month's run of <paramref name="qty"/> units at today's prices, with this run's own price impact at both ends.
     /// Uninsured cargo carries the expected loss; insured cargo pays the premium (risk × 1.3) instead. Null when the run does
-    /// not both buy and sell (goods come from or go to your warehouse, so there is no market profit to quote).
+    /// not sell (goods go to your warehouse, so there is no sale to quote). Without buying, the goods come from your warehouse
+    /// (e.g. your own works' output) at no cost here: the figure is the sale less carriage and risk.
     /// </summary>
     public static (long Net, long Cost, long Revenue, long Carriage, long Risk)? Run(GameSession g, string from, string to, Good gd, Leg leg,
         long qty, bool buy, bool sell, bool insure)
     {
-        if (!buy || !sell || qty <= 0 || !leg.Reachable) return null;
-        long cost = g.Sim.QuoteBuy(from, gd.Id, qty), revenue = g.Sim.QuoteSell(to, gd.Id, qty);
+        if (!sell || qty <= 0 || !leg.Reachable) return null;
+        long cost = buy ? g.Sim.QuoteBuy(from, gd.Id, qty) : 0, revenue = g.Sim.QuoteSell(to, gd.Id, qty);
         long carriage = leg.CarriagePerUnit * qty;
-        long risk = leg.LossPermille <= 0 ? 0 : insure ? cost * leg.LossPermille / 1000 * 13 / 10 : revenue * leg.LossPermille / 1000;
+        long risk = leg.LossPermille <= 0 ? 0 : insure ? (buy ? cost : revenue) * leg.LossPermille / 1000 * 13 / 10 : revenue * leg.LossPermille / 1000;
         return (revenue - cost - carriage - risk, cost, revenue, carriage, risk);
     }
 
@@ -106,11 +109,30 @@ public static class RoutePlan
         return (bestQ, bestNet);
     }
 
-    /// <summary>Every good you could carry between two towns, most profitable first.</summary>
+    /// <summary>
+    /// What your own works in a town made and used last month, by good id (recipe quantities × batches run; Cem: "show how
+    /// much you're actually producing in a location").
+    /// </summary>
+    public static Dictionary<string, (long Made, long Used)> OwnFlows(GameSession g, string city)
+    {
+        var res = new Dictionary<string, (long Made, long Used)>();
+        foreach (var b in g.Snap.Buildings.Where(b => b.Firm == g.Me && b.City == city))
+        {
+            var bt = g.Data.BuildingTypes[g.Data.BuildingTypeIndex(b.Type)];
+            var r = g.Data.Recipes[bt.Recipe];
+            foreach (var o in r.Outputs) { var id = g.Data.Goods[o.Good].Id; res.TryGetValue(id, out var v); res[id] = (v.Made + o.Quantity * b.BatchesLastMonth, v.Used); }
+            foreach (var i in r.Inputs) { var id = g.Data.Goods[i.Good].Id; res.TryGetValue(id, out var v); res[id] = (v.Made, v.Used + i.Quantity * b.BatchesLastMonth); }
+        }
+        return res;
+    }
+
+    /// <summary>Every good you could carry between two towns: your own works' goods first, then most profitable first.</summary>
     public static List<GoodLine> Lines(GameSession g, string from, string to, bool insure)
     {
         var res = new List<GoodLine>();
         if (from == to) return res;
+        var made = OwnFlows(g, from);
+        var used = OwnFlows(g, to);
         foreach (var gd in g.Data.Goods)
         {
             if (!gd.Tradable || !g.Known(gd)) continue;
@@ -125,9 +147,10 @@ public static class RoutePlan
             long buy = mf.HasMarket ? (mf.Stock >= lot ? g.Sim.QuoteBuy(from, gd.Id, lot) : mf.PriceFarthings * lot) : 0;
             long sell = mt.HasMarket ? g.Sim.QuoteSell(to, gd.Id, lot) : 0;
             long small = both ? Run(g, from, to, gd, leg, lot * 10, true, true, insure)?.Net ?? 0 : 0;
-            res.Add(new GoodLine(gd, leg, mf.HasMarket, mt.HasMarket, buy, sell, leg.CarriagePerUnit * lot, mf.Stock, holding, max, q, net, small));
+            res.Add(new GoodLine(gd, leg, mf.HasMarket, mt.HasMarket, buy, sell, leg.CarriagePerUnit * lot, mf.Stock, holding, max, q, net, small,
+                made.TryGetValue(gd.Id, out var m) ? m.Made : 0, used.TryGetValue(gd.Id, out var u) ? u.Used : 0));
         }
         // Paying goods by best month; then the rest by how little a small load loses; goods with no trade last.
-        return res.OrderByDescending(l => l.Tradeable).ThenByDescending(l => l.Pays ? l.BestNet : l.SmallNet).ToList();
+        return res.OrderByDescending(l => l.Own).ThenByDescending(l => l.Tradeable).ThenByDescending(l => l.Pays ? l.BestNet : l.SmallNet).ToList();
     }
 }

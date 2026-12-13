@@ -135,6 +135,10 @@ public partial class MapView : Control
         return r;
     }
 
+    private string? _planFromNote, _planToNote;
+    /// <summary>A line under each end of the planned route (e.g. what your works there make).</summary>
+    public void SetPlanNotes(string? fromNote, string? toNote) { _planFromNote = fromNote; _planToNote = toNote; QueueRedraw(); }
+
     public void SetPlan(string? from, string? to, string[] path, string? plate)
     {
         _planFrom = from; _planTo = to; _planPath = path; _planPlate = plate;
@@ -465,7 +469,7 @@ public partial class MapView : Control
     {
         var font = IRGuild.Client.Widgets.Kit.Caps;
         int cs = Ui.Scale(11);
-        void End(string? id, Color fill, string caption)
+        void End(string? id, Color fill, string caption, string? note)
         {
             if (id == null) return;
             var p = CityPos(id);
@@ -477,9 +481,23 @@ public partial class MapView : Control
             var at = p + new Vector2(-sz.X / 2, 36);
             DrawStringOutline(font, at, caption, HorizontalAlignment.Left, -1, cs, 5, Palette.Paper);
             DrawString(font, at, caption, HorizontalAlignment.Left, -1, cs, Palette.Ink);
+            if (note == null) return;
+            // Gilt plate (route planner mock v2): "YOUR WORKS" over one or two lines of what they make and use.
+            var nf = IRGuild.Client.Widgets.Kit.Bold;
+            int ns = Ui.Scale(12), hs = Ui.Scale(9);
+            var lines = note.Split('\n');
+            float w = lines.Max(l => nf.GetStringSize(l, HorizontalAlignment.Left, -1, ns).X) + 22;
+            float lh = ns + 4, h = hs + 8 + lh * lines.Length + 6;
+            var box = new Rect2(new Vector2(Mathf.Clamp(p.X - w / 2, 4, Mathf.Max(4, Size.X - w - 4)), at.Y + 8), new Vector2(w, h));
+            DrawRect(box, new Color("F6EBCB"));
+            DrawRect(box, Palette.Gilt, false, 1);
+            DrawRect(new Rect2(box.Position, new Vector2(3, box.Size.Y)), Palette.Gilt);
+            DrawString(font, box.Position + new Vector2(12, hs + 5), "YOUR WORKS", HorizontalAlignment.Left, -1, hs, new Color("8A6A22"));
+            for (int i = 0; i < lines.Length; i++)
+                DrawString(nf, box.Position + new Vector2(12, hs + 8 + lh * (i + 1)), lines[i], HorizontalAlignment.Left, -1, ns, Palette.Ink);
         }
-        End(_planFrom, Palette.Gilt, "BUY HERE");
-        End(_planTo, Palette.Verdigris, "SELL HERE");
+        End(_planFrom, Palette.Gilt, "BUY HERE", _planFromNote);
+        End(_planTo, Palette.Verdigris, "SELL HERE", _planToNote);
         if (_planPlate != null && _planPath.Length >= 2)
         {
             var pts = PlanPoints();
