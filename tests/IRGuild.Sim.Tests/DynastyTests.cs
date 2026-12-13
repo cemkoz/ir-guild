@@ -241,7 +241,7 @@ public class DynastyTests(ITestOutputHelper output)
         var data = TestData.Load();
         var sim = NewSim("gentry");
         var fam = PlayerFamily(sim);
-        sim.Execute(new BuyLandCommand(0, P, 960_000));
+        sim.Execute(new BuyLandCommand(0, P, 480_000)); // within the squire's cash: no free credit line (ADR-014)
         Assert.Equal(2, fam.Land.Count);
         Assert.Equal(sim.State.Year(data), fam.Land[1].YearBought);
 

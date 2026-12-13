@@ -18,7 +18,8 @@ public sealed record WorldSnapshot(
     IReadOnlyList<TrendSnapshot> Trends,
     IReadOnlyList<LinkSnapshot>? Links = null,
     Politics.PoliticsSnapshot? Politics = null,
-    IReadOnlyList<Dynasty.FamilySnapshot>? Families = null)
+    IReadOnlyList<Dynasty.FamilySnapshot>? Families = null,
+    CreditSnapshot? Credit = null)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -105,7 +106,8 @@ public sealed record WorldSnapshot(
                 Permille(Transport.CongestionFactor(data, s, l.Index)), e.Notes, next?.FromYear, next?.Mode, e.PrivateTrade, Permille(e.LossRate));
         }).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
-            firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s));
+            firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
+            CreditSnapshot.From(data, s));
     }
 }
 
