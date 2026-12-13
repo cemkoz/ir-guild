@@ -22,7 +22,7 @@ public partial class Main
 
     private static readonly (string id, string label)[] InfoSections =
     {
-        ("goods", "Goods"), ("houses", "Houses"), ("towns", "Towns"), ("overseas", "Overseas"),
+        ("works", "Your works"), ("goods", "Goods"), ("houses", "Houses"), ("towns", "Towns"), ("overseas", "Overseas"),
         ("afloat", "Afloat"), ("dispatches", "Dispatches"), ("nation", "The Nation"),
     };
 
@@ -39,6 +39,7 @@ public partial class Main
     /// <summary>Called from Main.Refresh: the open book follows each month and each command.</summary>
     private void RefreshInfo(bool fromTick)
     {
+        TrackWorks();
         if (!InfoOpen || _game is null) return;
         if (fromTick && _game.MyMonths.Count == _infoMonths && !(_infoSection is "dispatches" or "afloat" && _game.NewWeek)) return;
         ShowInfo();
@@ -112,6 +113,7 @@ public partial class Main
         var right = LedgerPage();
         Control folio = _infoSection switch
         {
+            "works" => InfoWorks(list),
             "houses" => InfoHouses(list),
             "towns" => InfoTowns(list),
             "overseas" => InfoOverseas(list),
