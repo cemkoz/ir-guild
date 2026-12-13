@@ -35,7 +35,7 @@ internal static class AiSystem
             // 1. Close persistent loss-makers, and the routes that served them.
             // Judged forward-looking (as if built today, best market), consistent with the build decision.
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index && s.Tick - b.BuiltTick >= ClosureAgeDays
-                         && (Evaluate(data, s, b.City, b.Type)?.MonthlyProfit ?? long.MinValue) < -data.BuildingTypes[b.Type].WagesPerMonthFarthings).ToList())
+                         && (Evaluate(data, s, b.City, b.Type)?.MonthlyProfit ?? long.MinValue) < -WageSystem.Monthly(data, s, b.City, data.BuildingTypes[b.Type])).ToList())
             {
                 var outputs = data.Recipes[data.BuildingTypes[b.Type].Recipe].Outputs.Select(o => o.Good).ToHashSet();
                 if (!s.Buildings.Any(o => o != b && o.Firm == f.Index && o.City == b.City && o.Type == b.Type))
@@ -123,7 +123,7 @@ internal static class AiSystem
         var bt = data.BuildingTypes[t];
         var r = data.Recipes[bt.Recipe];
         long cap = bt.BatchesPerMonth;
-        long cost = bt.WagesPerMonthFarthings + cap * r.ConversionCostFarthings;
+        long cost = WageSystem.Monthly(data, s, c, bt) + cap * r.ConversionCostFarthings;
         foreach (var i in r.Inputs)
         {
             if (!data.Cities[c].HasMarket[i.Good]) return null;

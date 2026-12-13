@@ -77,3 +77,31 @@
   `CreditMultiplier`/`LandCollateral` from Credit.Limit.
 - Next: AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;
   Playtest moments: top-σ persistence, share of AI wealth in land, firm survival with and without the layer.
+
+## Engine — technology vintages (ADR-012, 2026-12-13)
+- `src/IRGuild.Sim/Technology/`, `data/game/technologies.json` (31 methods over the 7 works types with methods; written by
+  `tools/tech/build_methods.py`). Works carry a method; `build {method?}` and `retrofit_building`; patents with licence per batch.
+- Background economy diffuses methods by replicator dynamics on unit-cost advantage (Mansfield/Griliches logistic). Hands-off runs
+  match 8 register anchors, RMSE 0.045 share points (`tools/tech/diffusion_report.py` on `--tech-metrics` CSVs).
+- Technology trends cut to residuals of PR 81's totals (ADR-012 calibration section). Obsolete methods (<2%, a later one >50%) can't be built. Price change 1775→1913: cloth −53%, yarn +5% (too flat, open), pig iron −10%, coal +44%.
+- Open for other owners:
+  - AI houses: `AiSystem.Evaluate` still uses type base figures. Switch it to `Technology.BestNew(data, s, t)` figures, and re-equip with
+    `Technology.RetrofitOptions` / `RetrofitGain`, then call `FirmActions.Retrofit`. Hands-off AI builds few textile works by 1913.
+  - Client: works folio should show `BuildingSnapshot.Method` and a re-equip button (`Simulation.RetrofitOptions`). The build card
+    should show `DefaultMethod` with a method picker. Compendium Arts can light "in use / available" from `WorldSnapshot.Technologies`
+    (`HistoryId` = arts id, `OutputSharePermille` = national diffusion).
+  - Credit, politics and dynasty plant values still use the type's base build cost (`Technology.Of(data, b).BuildCostPerLevel` is the method's).
+  - Playtest: `CandidateGenerator` uses base figures. Diffusion series for logistic fits: `--tech-metrics`.
+- Next (parallel track): new works and goods for the Era II–IV chains (bar iron, steel, engineering, chemicals, electricity, rubber, motor)
+  using the same method shape; power-engine vintages as a coal-use modifier; know-how penalty on a new method.
+
+## Client team 2 — Intelligence book (2026-12-13)
+- New `client/scripts/Info/` (partial `Main`, owned by client team 2): **Intelligence**, a Ledger-style two-page book, key **I**.
+  Sections: Goods (commodity folio per ui-disclosure-spec §5: national book, 10-year price, announced secular trends in %/decade,
+  10-year outlook with ±1 sd band, supply chain and your capacity, where it trades), Houses (dossier: accounts, credit, family,
+  Parliament interest, works, routes), Towns (plots by kind, works by house, local output/demand, banks, carriage), Overseas
+  (voyage, losses, monopolies, prices vs home), Afloat (every cargo of yours on the way), Dispatches (all 200 held, filter by house),
+  The Nation (money market, grievance/levers, Commons, all known trends).
+- Main.cs call sites only: `RefreshInfo(fromTick)` in Refresh, `InfoLink(...)` in the Dispatches drawer, Markets/town-market folios,
+  Rivals folio, town Industry tab. Screenshot arg: `--info section[:row]`.
+- Not covered (no sim data yet): intelligence sources/lead times (spec §5), P10–P90 price band, AI-house specialisation.

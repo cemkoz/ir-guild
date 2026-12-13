@@ -221,7 +221,7 @@ public partial class Main : Control
         _dispatches.OffsetBottom = -StripHeight - CardMargin;
         _dispatches.OffsetTop = -StripHeight - CardMargin - 300;
         var dcol = Ui.Column(6);
-        dcol.AddChild(Ui.Row(Ui.Heading("Dispatches"), new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }, Ui.Button("Close", ToggleLedger)));
+        dcol.AddChild(Ui.Row(Ui.Heading("Dispatches"), new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }, InfoLink("dispatches", null, "All dispatches"), Ui.Button("Close", ToggleLedger)));
         _log = new RichTextLabel { BbcodeEnabled = true, ScrollFollowing = false, SizeFlagsVertical = SizeFlags.ExpandFill };
         dcol.AddChild(_log);
         _dispatches.AddChild(dcol);
@@ -657,6 +657,7 @@ public partial class Main : Control
         _map.QueueRedraw();
         _cityView.QueueRedraw();
         if (_ledgerOpen && _overlay != null && (!fromTick || g.MyMonths.Count != _ledgerMonths)) ShowLedger(); // the Ledger follows each month and each command
+        RefreshInfo(fromTick); // Intelligence (Info/), likewise
         if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
         switch (_tabs.CurrentTab)
         {
@@ -769,7 +770,7 @@ public partial class Main : Control
                 verdict, chip, () =>
                 {
                     var f = Ui.Column(6);
-                    f.AddChild(CompendiumLink("goods:" + goodId, "About this good in the Compendium"));
+                    f.AddChild(Ui.Row(InfoLink("goods", goodId, "Trends and outlook"), CompendiumLink("goods:" + goodId, "About this good in the Compendium")));
                     var dearest = g.Snap.Cities.Where(x => x.Id != _city && g.Market(x.Id, goodId).HasMarket)
                         .OrderByDescending(x => g.Market(x.Id, goodId).PriceFarthings).FirstOrDefault();
                     f.AddChild(Folio.Numbers(
@@ -833,6 +834,7 @@ public partial class Main : Control
 
         _cityBody.AddChild(Ui.Rule());
         _cityBody.AddChild(Ui.Label(_cityView.Visible ? "To build, click an empty plot on the town plan." : "To build, open the town: click it on the map.", 14, UiTheme.InkSoft, true));
+        _cityBody.AddChild(InfoLink(c.Abroad ? "overseas" : "towns", _city, "Plots, local trade, banks and carriage"));
     }
 
     private static readonly Dictionary<string, Texture2D?> GoodIcons = new();
@@ -1084,6 +1086,7 @@ public partial class Main : Control
                         grid.AddChild(Ui.RelPrice(p, gd.BasePriceFarthings));
                     }
                     var f = Ui.Column(6);
+                    f.AddChild(InfoLink("goods", gid, "Trends and outlook"));
                     f.AddChild(grid);
                     f.AddChild(Ui.Label("Carriage and, overseas, the risk of loss eat into any gap: check a route's net before you commit.", 12, UiTheme.InkSoft, true));
                     return f;
@@ -1118,6 +1121,7 @@ public partial class Main : Control
                 f.Bankrupt ? Folio.Verdict.LossMaking : Folio.Verdict.Neutral, f.Bankrupt ? "BANKRUPT" : null, () =>
                 {
                     var c = Ui.Column(4);
+                    c.AddChild(InfoLink("houses", ff.Id, "Full dossier"));
                     c.AddChild(Ui.Label($"Cash {Ui.Money(ff.Cash)}.", 14));
                     foreach (var town in works.GroupBy(b => b.City).OrderBy(x => x.Key))
                         c.AddChild(Ui.Label($"{g.City(town.Key).Name}: " + string.Join(", ", town.GroupBy(b => b.Type).Select(t =>

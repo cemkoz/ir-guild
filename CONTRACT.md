@@ -100,6 +100,13 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   Credit contracts (engine) read `Sigma`, `Rank`, `LandValue` (farthings) and `KinLenders` (count and wealth of living
   in-law families), and call `ForecloseLand` (removes newest parcels first, costs standing) when a mortgage is called in.
 
+## ADR-012 (technology vintages, 2026-12-13)
+- Commands: `build {…, method?}` (null = cheapest available now), `retrofit_building {firm, buildingId, method}`.
+- `BuildingSnapshot.Method`; `CapacityPerMonth` and `UpgradeCost` are the method's. `WorldSnapshot.Technologies[]` (`TechnologySnapshot`,
+  empty without `data/game/technologies.json`): per method its type, kind (`retrofit`|`rebuild`), `FromYear`, `Available`,
+  `BackgroundOnly`, `Improves[]`, background `SharePermille`/`OutputSharePermille`, patent, `HistoryId` (→ Compendium/Arts), per-level figures.
+- Planning: `EstimateBuilding(city, type, method?)`, `DefaultMethod(type)`, `RetrofitOptions(buildingId)` → (method, cost, monthly gain).
+- Tick pipeline: step 2 (January) runs the technology diffusion step after the economy's annual step, before the dynasty year.
 ## ADR-014 (loan contracts and local banks, 2026-12-13)
 - Commands: `open_account {firm, bank}`, `arrange_overdraft {firm, bank}`, `discount_bill {firm, bank, farthings, tenorMonths, renew}`,
   `take_mortgage {firm, building|null (land), farthings, years}`, `take_partner {firm, farthings, kin}`, `repay_loan {firm, loan}`,
@@ -112,6 +119,12 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   `FirmSnapshot.Interest` now includes all finance costs: interest, discounts, arrangement fees, commissions and partners' profit shares.
 - Tick pipeline: January runs the credit year (bank capacity, new banks, AI lines) after the dynasty year; month end runs the credit month
   (relationships, panics, bank failures) before firms' accounts; each firm's accounts first settle its contracts.
+
+## ADR-017 (wage model, 2026-12-13)
+- `data/game/wages.json` (schema `wages.schema.json`): national and per-town wage index, regional factors, background labour share,
+  adaptive trigger Acts, per-Act wage shifts and the labour-market elasticity.
+- `WorldSnapshot.Wages` (null without wages.json): `TownWageSnapshot(City, LevelPermille, HistoricalPermille)` and `AdaptiveFromYear`.
+- Works' wages are `level × wagesPerMonthFarthings` per level; `Simulation.EstimateBuilding` uses the town's level.
 
 ## Links (2026-12-13)
 - Link eras may set `freightMultiplier` (default 1; e.g. war-time freight). New mode name `coastal_steam` (rates come from `economy.json` `transportModes`).

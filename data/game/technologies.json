@@ -1,0 +1,541 @@
+{
+  "calibration": "ADR-012. Coefficients relative to each type's base (buildings.json). labourProductivity from the register's labour hours (data/history/technologies.yaml); capitalPerOutput from register capital and capacity where given, else placeholder-judgement; diffusion rates fitted by tools/tech/diffusion_report.py.",
+  "seedShare": 0.01,
+  "extinctionShare": 0.0005,
+  "patentDrag": 0.5,
+  "capitalChargeAnnual": 0.1,
+  "types": [
+    {
+      "buildingType": "spinning_mill",
+      "diffusionRate": 0.7,
+      "labourShareOfRunningCost": 0.6,
+      "calibration": "diffusionRate fitted to register anchors (tools/tech/diffusion_report.py); labour share placeholder-judgement",
+      "methods": [
+        {
+          "id": "hand_spinning_wheel",
+          "name": "Hand spinning wheel",
+          "historyId": "hand_spinning_wheel",
+          "kind": "retrofit",
+          "backgroundOnly": true,
+          "fromYear": 1530,
+          "labourProductivity": 0.0533,
+          "capitalPerOutput": 0.15,
+          "otherCostFactor": 1,
+          "scale": 1,
+          "relativeWage": 0.5,
+          "initialShare": 0.985,
+          "calibration": "derived:history:hand_spinning_wheel; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 8/150 labour hours per lb (Allen 2009; Catling 1970). 1770 capacity share set so hand spinning makes ~90% of yarn (register, Baines 1835). relativeWage 0.5: cottage spinners (women, children) earned about half a mill hand's rate, placeholder-judgement."
+        },
+        {
+          "id": "spinning_jenny",
+          "name": "Spinning jenny",
+          "historyId": "spinning_jenny",
+          "kind": "retrofit",
+          "backgroundOnly": true,
+          "fromYear": 1767,
+          "improves": [
+            "hand_spinning_wheel"
+          ],
+          "labourProductivity": 0.4,
+          "capitalPerOutput": 0.15,
+          "otherCostFactor": 1,
+          "scale": 1,
+          "relativeWage": 0.5,
+          "initialShare": 0.015,
+          "calibration": "derived:history:spinning_jenny; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 8/20. Cottage machine: background only. relativeWage 0.5 as for the hand wheel."
+        },
+        {
+          "id": "water_frame",
+          "name": "Water frame mill",
+          "historyId": "water_frame",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1770,
+          "improves": [
+            "spinning_jenny"
+          ],
+          "patentUntilYear": 1785,
+          "calibration": "derived:history:water_frame (base: the type's own figures)",
+          "notes": "Historically first commercial use 1771 (Cromford); available from the start so the merchant start can own a mill. Arkwright's patents were annulled in 1785."
+        },
+        {
+          "id": "spinning_mule_hand",
+          "name": "Hand mule",
+          "historyId": "spinning_mule_hand",
+          "kind": "retrofit",
+          "fromYear": 1780,
+          "improves": [
+            "water_frame"
+          ],
+          "labourProductivity": 1.33,
+          "capitalPerOutput": 0.9,
+          "otherCostFactor": 1.0,
+          "scale": 1.0,
+          "calibration": "derived:history:spinning_mule_hand; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 8/6. Fitted into a water-frame mill (retrofit)."
+        },
+        {
+          "id": "power_assisted_mule",
+          "name": "Steam mule mill",
+          "historyId": "power_assisted_mule",
+          "kind": "rebuild",
+          "fromYear": 1790,
+          "improves": [
+            "spinning_mule_hand"
+          ],
+          "labourProductivity": 3.2,
+          "capitalPerOutput": 0.6,
+          "otherCostFactor": 1.1,
+          "scale": 3.0,
+          "recipe": "spin_yarn_fine",
+          "calibration": "derived:history:power_assisted_mule; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 8/2.5. Multi-storey steam mill, a new works. Waste 1.12 lb raw per lb yarn (register) -> 11 raw per 10 yarn."
+        },
+        {
+          "id": "throstle_frame",
+          "name": "Throstle frames",
+          "historyId": "throstle_frame",
+          "kind": "retrofit",
+          "fromYear": 1805,
+          "improves": [
+            "water_frame"
+          ],
+          "labourProductivity": 3.64,
+          "capitalPerOutput": 0.8,
+          "otherCostFactor": 1.1,
+          "scale": 3.0,
+          "recipe": "spin_yarn_fine",
+          "calibration": "derived:history:throstle_frame; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 8/2.2. Steam-driven successor of the water frame for warp."
+        },
+        {
+          "id": "self_acting_mule",
+          "name": "Self-acting mule",
+          "historyId": "self_acting_mule",
+          "kind": "retrofit",
+          "fromYear": 1830,
+          "improves": [
+            "power_assisted_mule"
+          ],
+          "labourProductivity": 6.96,
+          "capitalPerOutput": 0.45,
+          "otherCostFactor": 1.0,
+          "scale": 6.0,
+          "recipe": "spin_yarn_fine",
+          "calibration": "derived:history:self_acting_mule; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 8/1.15 (Roberts)."
+        },
+        {
+          "id": "ring_spinning_frame",
+          "name": "Ring frames",
+          "historyId": "ring_spinning_frame",
+          "kind": "retrofit",
+          "fromYear": 1875,
+          "improves": [
+            "throstle_frame",
+            "self_acting_mule"
+          ],
+          "labourProductivity": 14.5,
+          "capitalPerOutput": 0.45,
+          "otherCostFactor": 0.95,
+          "scale": 12.0,
+          "recipe": "spin_yarn_fine",
+          "calibration": "derived:history:ring_spinning_frame; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 8/0.55; waste 1.08 (register). otherCostFactor is unsourced and fitted so ring reaches ~19% of spindles by 1913 (register). The mule-vs-ring debate (Sandberg 1969, Lazonick 1981, Leunig 2001) turns on yarn counts and skilled mule spinners, which the game does not model."
+        }
+      ]
+    },
+    {
+      "buildingType": "weaving_shed",
+      "diffusionRate": 0.45,
+      "labourShareOfRunningCost": 0.8,
+      "calibration": "diffusionRate fitted to register anchors; labour share placeholder-judgement",
+      "methods": [
+        {
+          "id": "handloom_flying_shuttle",
+          "name": "Handlooms (flying shuttle)",
+          "historyId": "handloom_flying_shuttle",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1760,
+          "initialShare": 1,
+          "calibration": "derived:history:handloom_flying_shuttle (base)"
+        },
+        {
+          "id": "early_power_loom",
+          "name": "Power-loom shed",
+          "historyId": "early_power_loom",
+          "kind": "rebuild",
+          "fromYear": 1805,
+          "improves": [
+            "handloom_flying_shuttle"
+          ],
+          "labourProductivity": 2.17,
+          "capitalPerOutput": 3.0,
+          "otherCostFactor": 1.2,
+          "scale": 3.5,
+          "calibration": "derived:history:early_power_loom; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 26/12 hours per 28-yd piece. Capital per piece far above the handloom's (register: £6,000 shed of 100 looms vs £2.5 a loom)."
+        },
+        {
+          "id": "lancashire_power_loom",
+          "name": "Lancashire looms",
+          "historyId": "lancashire_power_loom",
+          "kind": "retrofit",
+          "fromYear": 1825,
+          "improves": [
+            "early_power_loom"
+          ],
+          "labourProductivity": 4.33,
+          "capitalPerOutput": 2.2,
+          "otherCostFactor": 1.1,
+          "scale": 7.0,
+          "calibration": "derived:history:lancashire_power_loom; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 26/6."
+        },
+        {
+          "id": "northrop_automatic_loom",
+          "name": "Northrop automatic looms",
+          "historyId": "northrop_automatic_loom",
+          "kind": "retrofit",
+          "fromYear": 1902,
+          "improves": [
+            "lancashire_power_loom"
+          ],
+          "labourProductivity": 10.8,
+          "capitalPerOutput": 3.6,
+          "otherCostFactor": 1.1,
+          "scale": 17.0,
+          "calibration": "derived:history:northrop_automatic_loom; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 4.33 x 2.5 (register). Capital per output placeholder-judgement; Britain adopted few (Lazonick)."
+        }
+      ]
+    },
+    {
+      "buildingType": "coal_pit",
+      "diffusionRate": 1.0,
+      "labourShareOfRunningCost": 0.7,
+      "calibration": "diffusionRate placeholder-judgement (no share anchors in the register except coal cutting 1913)",
+      "methods": [
+        {
+          "id": "shallow_shaft_horse_gin",
+          "name": "Horse-gin pit",
+          "historyId": "shallow_shaft_horse_gin",
+          "base": true,
+          "kind": "retrofit",
+          "fromYear": 1650,
+          "initialShare": 1,
+          "calibration": "derived:history:shallow_shaft_horse_gin (base)"
+        },
+        {
+          "id": "steam_pumped_and_wound_colliery",
+          "name": "Steam-drained colliery",
+          "historyId": "steam_pumped_and_wound_colliery",
+          "kind": "retrofit",
+          "fromYear": 1784,
+          "improves": [
+            "shallow_shaft_horse_gin"
+          ],
+          "labourProductivity": 1.25,
+          "capitalPerOutput": 0.45,
+          "otherCostFactor": 1.3,
+          "scale": 3.0,
+          "calibration": "derived:history:steam_pumped_and_wound_colliery; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 15/12. Capital per ton from register: £3,000 for 30-50,000 t/yr vs ~£800 horse-gin pit. f carries the engine's own coal (0.08 t/t)."
+        },
+        {
+          "id": "deep_shaft_cage_and_safety_lamp_colliery",
+          "name": "Deep shaft colliery",
+          "historyId": "deep_shaft_cage_and_safety_lamp_colliery",
+          "kind": "retrofit",
+          "fromYear": 1834,
+          "improves": [
+            "steam_pumped_and_wound_colliery"
+          ],
+          "labourProductivity": 1.76,
+          "capitalPerOutput": 0.5,
+          "otherCostFactor": 1.3,
+          "scale": 6.0,
+          "calibration": "derived:history:deep_shaft_cage_and_safety_lamp_colliery; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 15/8.5."
+        },
+        {
+          "id": "guibal_fan_ventilation",
+          "name": "Guibal fan ventilation",
+          "historyId": "guibal_fan_ventilation",
+          "kind": "retrofit",
+          "fromYear": 1862,
+          "improves": [
+            "deep_shaft_cage_and_safety_lamp_colliery"
+          ],
+          "labourProductivity": 1.94,
+          "capitalPerOutput": 0.5,
+          "otherCostFactor": 1.25,
+          "scale": 6.0,
+          "calibration": "derived:history:guibal_fan_ventilation; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p x1.1 (register)."
+        },
+        {
+          "id": "coal_cutting_machine",
+          "name": "Machine-cut longwall",
+          "historyId": "coal_cutting_machine",
+          "kind": "retrofit",
+          "fromYear": 1895,
+          "improves": [
+            "guibal_fan_ventilation"
+          ],
+          "labourProductivity": 2.52,
+          "capitalPerOutput": 0.75,
+          "otherCostFactor": 1.4,
+          "scale": 6.0,
+          "calibration": "derived:history:coal_cutting_machine; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p x1.3 (register). Fitted so ~8% of coal is machine-cut by 1913 (register, VERIFIED)."
+        }
+      ]
+    },
+    {
+      "buildingType": "farm",
+      "diffusionRate": 0.4,
+      "labourShareOfRunningCost": 0.7,
+      "calibration": "diffusionRate placeholder-judgement; register gives no share anchors",
+      "methods": [
+        {
+          "id": "norfolk_four_course",
+          "name": "Four-course rotation",
+          "historyId": "norfolk_four_course",
+          "base": true,
+          "kind": "retrofit",
+          "fromYear": 1730,
+          "initialShare": 1,
+          "calibration": "derived:history:norfolk_four_course (base)",
+          "notes": "Earlier open-field husbandry is not modelled; the improvements are a single cumulative chain (game simplification)."
+        },
+        {
+          "id": "threshing_machine",
+          "name": "Threshing machine",
+          "historyId": "threshing_machine",
+          "kind": "retrofit",
+          "fromYear": 1790,
+          "improves": [
+            "norfolk_four_course"
+          ],
+          "labourProductivity": 1.15,
+          "capitalPerOutput": 1.1,
+          "otherCostFactor": 1.0,
+          "scale": 1.0,
+          "backgroundOutput": 1.0,
+          "calibration": "derived:history:threshing_machine; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Labour saving only: yields unchanged."
+        },
+        {
+          "id": "tile_drainage",
+          "name": "Tile drainage",
+          "historyId": "tile_drainage",
+          "kind": "retrofit",
+          "fromYear": 1840,
+          "improves": [
+            "threshing_machine"
+          ],
+          "labourProductivity": 1.32,
+          "capitalPerOutput": 1.3,
+          "otherCostFactor": 1.0,
+          "scale": 1.15,
+          "backgroundOutput": 1.15,
+          "calibration": "derived:history:tile_drainage; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Yield x1.15 (register, range 1.05-1.3)."
+        },
+        {
+          "id": "superphosphate_fertiliser",
+          "name": "Superphosphate",
+          "historyId": "superphosphate_fertiliser",
+          "kind": "retrofit",
+          "fromYear": 1843,
+          "improves": [
+            "tile_drainage"
+          ],
+          "labourProductivity": 1.6,
+          "capitalPerOutput": 1.25,
+          "otherCostFactor": 1.3,
+          "scale": 1.265,
+          "backgroundOutput": 1.265,
+          "calibration": "derived:history:superphosphate_fertiliser; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Yield x1.1 and labour x1.1 on drainage (register); f = bought fertiliser."
+        },
+        {
+          "id": "mechanical_reaper",
+          "name": "Mechanical reaper",
+          "historyId": "mechanical_reaper",
+          "kind": "retrofit",
+          "fromYear": 1855,
+          "improves": [
+            "superphosphate_fertiliser"
+          ],
+          "labourProductivity": 1.92,
+          "capitalPerOutput": 1.3,
+          "otherCostFactor": 1.3,
+          "scale": 1.265,
+          "backgroundOutput": 1.265,
+          "calibration": "derived:history:mechanical_reaper; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Labour x1.2 (register)."
+        }
+      ]
+    },
+    {
+      "buildingType": "blast_furnace",
+      "diffusionRate": 0.9,
+      "labourShareOfRunningCost": 0.4,
+      "calibration": "diffusionRate fitted to the Scottish hot-blast anchor (register); labour share placeholder-judgement",
+      "methods": [
+        {
+          "id": "coke_blast_furnace_cold_blast",
+          "name": "Cold-blast coke furnace",
+          "historyId": "coke_blast_furnace_cold_blast",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1709,
+          "initialShare": 1,
+          "calibration": "derived:history:coke_blast_furnace_cold_blast (base)",
+          "notes": "Charcoal furnaces (about a third of furnaces in 1788) are not modelled: the game has no charcoal good."
+        },
+        {
+          "id": "hot_blast_furnace",
+          "name": "Hot blast (Neilson)",
+          "historyId": "hot_blast_furnace",
+          "kind": "retrofit",
+          "fromYear": 1829,
+          "improves": [
+            "coke_blast_furnace_cold_blast"
+          ],
+          "labourProductivity": 1.71,
+          "capitalPerOutput": 0.33,
+          "otherCostFactor": 1.0,
+          "scale": 2.0,
+          "recipe": "smelt_pig_iron_hot_blast",
+          "patentUntilYear": 1842,
+          "licenceFarthingsPerBatch": 48,
+          "calibration": "derived:history:hot_blast_furnace; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 24/14; coal 4.5 -> 2.5 t per t (register) -> recipe 2 coal per ton for 4. Capital per ton from register (£1/t vs £3/t). Neilson's patent 1828-42 at a licence of 1s a ton (= 48 farthings per batch of 1 ton)."
+        },
+        {
+          "id": "cleveland_furnace_cowper_stoves",
+          "name": "Cleveland furnace, Cowper stoves",
+          "historyId": "cleveland_furnace_cowper_stoves",
+          "kind": "retrofit",
+          "fromYear": 1860,
+          "improves": [
+            "hot_blast_furnace"
+          ],
+          "labourProductivity": 3.42,
+          "capitalPerOutput": 0.3,
+          "otherCostFactor": 0.9,
+          "scale": 4.0,
+          "recipe": "smelt_pig_iron_hot_blast",
+          "calibration": "derived:history:cleveland_furnace_cowper_stoves; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p x2 on hot blast (register); coal 1.9 t/t rounds to the hot-blast recipe."
+        }
+      ]
+    },
+    {
+      "buildingType": "hardware_workshop",
+      "diffusionRate": 0.2,
+      "labourShareOfRunningCost": 0.7,
+      "calibration": "diffusionRate placeholder-judgement (anchor: 169 steam engines in Birmingham by 1835, register)",
+      "methods": [
+        {
+          "id": "manual_smithy",
+          "name": "Hand smithy and fly-press shop",
+          "historyId": "manual_smithy_and_cutlery_workshop",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "derived:history:manual_smithy_and_cutlery_workshop (base)"
+        },
+        {
+          "id": "steam_stamping_works",
+          "name": "Steam stamping manufactory",
+          "historyId": "steam_stamping_and_grinding_factory",
+          "kind": "rebuild",
+          "fromYear": 1788,
+          "improves": [
+            "manual_smithy"
+          ],
+          "labourProductivity": 2.22,
+          "capitalPerOutput": 1.2,
+          "otherCostFactor": 1.1,
+          "scale": 2.0,
+          "calibration": "derived:history:steam_stamping_and_grinding_factory; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p = 40/18."
+        },
+        {
+          "id": "screw_making_machinery",
+          "name": "Automatic screw machinery",
+          "historyId": "screw_making_machinery",
+          "kind": "retrofit",
+          "fromYear": 1854,
+          "improves": [
+            "steam_stamping_works"
+          ],
+          "labourProductivity": 6.67,
+          "capitalPerOutput": 1.0,
+          "otherCostFactor": 1.0,
+          "scale": 3.0,
+          "calibration": "derived:history:screw_making_machinery; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p x3 on steam stamping (register)."
+        }
+      ]
+    },
+    {
+      "buildingType": "cutlery_workshop",
+      "diffusionRate": 0.2,
+      "labourShareOfRunningCost": 0.7,
+      "calibration": "diffusionRate fitted to the Sheffield anchor (>50% of grinding troughs steam-driven by the 1840s, register)",
+      "methods": [
+        {
+          "id": "manual_cutlers_shop",
+          "name": "Cutlers' hand shop and water troughs",
+          "historyId": "manual_smithy_and_cutlery_workshop",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "derived:history:manual_smithy_and_cutlery_workshop (base)"
+        },
+        {
+          "id": "steam_grinding_hull",
+          "name": "Steam grinding hull",
+          "historyId": "steam_stamping_and_grinding_factory",
+          "kind": "rebuild",
+          "fromYear": 1788,
+          "improves": [
+            "manual_cutlers_shop"
+          ],
+          "labourProductivity": 2.22,
+          "capitalPerOutput": 1.2,
+          "otherCostFactor": 1.1,
+          "scale": 2.0,
+          "calibration": "derived:history:steam_stamping_and_grinding_factory; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "Sheffield side of the register's steam stamping and grinding record; p = 40/18."
+        },
+        {
+          "id": "electroplating",
+          "name": "Electroplating (EPNS)",
+          "historyId": "electroplating",
+          "kind": "retrofit",
+          "fromYear": 1840,
+          "improves": [
+            "steam_grinding_hull"
+          ],
+          "labourProductivity": 3.33,
+          "capitalPerOutput": 1.1,
+          "otherCostFactor": 1.3,
+          "scale": 2.0,
+          "calibration": "derived:history:electroplating; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
+          "notes": "p x1.5 (register); f = silver salts and battery or dynamo current. Elkington's 1840 patents are not modelled."
+        }
+      ]
+    }
+  ]
+}

@@ -63,8 +63,12 @@ public sealed class WorldState
     public long NextEntityId { get; internal set; } = 1;
     /// <summary>Families, people, marriages and status (src/IRGuild.Sim/Dynasty). Disabled when the data has no dynasty.json.</summary>
     public Dynasty.DynastyState Dynasty { get; internal set; } = IRGuild.Sim.Dynasty.DynastyState.Disabled();
+    /// <summary>Background mix of production methods (ADR-012).</summary>
+    public Tech.TechnologyState Technology { get; internal set; }
     /// <summary>Banks, loan contracts and panics (ADR-014). Disabled when the data has no lenders.json.</summary>
     public Systems.CreditState Credit { get; internal set; } = Systems.CreditState.Disabled();
+    /// <summary>Town wage levels (ADR-017). Disabled when the data has no wages.json.</summary>
+    public Systems.WageState Wages { get; internal set; } = Systems.WageState.Disabled();
     public const int MaxEvents = 200;
 
     /// <summary>Derived price-curve constants (pure function of data + target stock). Not state: not hashed, rebuilt on clone.</summary>
@@ -125,6 +129,7 @@ public sealed class WorldState
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
         AiRng = Rng.ForSubsystem(seed, "ai-firms");
         Politics = global::IRGuild.Sim.Politics.PoliticsState.Create(data, seed, 0, false);
+        Technology = Tech.TechnologyState.Create(data);
     }
 
     /// <summary>Deep copy. Everything reachable from state is copied; GameData is immutable and shared.</summary>
@@ -152,11 +157,13 @@ public sealed class WorldState
         NextEntityId = o.NextEntityId;
         Dynasty = o.Dynasty.Clone();
         Credit = o.Credit.Clone();
+        Wages = o.Wages.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();
         CarrierFlow = (long[])o.CarrierFlow.Clone();
         Politics = o.Politics.Clone();
+        Technology = o.Technology.Clone();
     }
 
     internal WorldState Clone() => new(this);
