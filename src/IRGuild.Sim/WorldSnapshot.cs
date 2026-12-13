@@ -35,7 +35,7 @@ public sealed record WorldSnapshot(
             var markets = new List<MarketSnapshot>(s.GoodCount);
             for (int g = 0; g < s.GoodCount; g++)
                 markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g], s.Produced[s.Ix(c, g)],
-                    s.OnOfferTotal(s.Ix(c, g)), data.Economy.AbsorptionShare.MulRound(s.Offtake[s.Ix(c, g)])));
+                    s.OnOfferTotal(s.Ix(c, g)), data.Economy.AbsorptionShare.MulRound(Trade.Logistics.AbsorptionBase(s, s.Ix(c, g), s.Offtake[s.Ix(c, g)]))));
             var cd = data.Cities[c];
             int nPlots = FirmActions.PlotCount(data, s, c);
             var plots = new List<PlotSnapshot>(nPlots);
