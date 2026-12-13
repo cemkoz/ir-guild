@@ -1,0 +1,141 @@
+{
+  "calibration": "placeholder-phase1 except usury dates and Bank Rate (sourced); see ADR-014",
+  "usury": {
+    "capAnnual": 0.05,
+    "billsExemptFromYear": 1833,
+    "repealedInYear": 1854,
+    "calibration": "sourced: uk_bank_rate_and_usury_cap_1770_1914 (12 Anne st. 2 c. 16; 3 & 4 Will. IV c. 98 s. 7; 17 & 18 Vict. c. 90)"
+  },
+  "bankRate": {
+    "calibration": "sourced: uk_bank_rate_and_usury_cap_1770_1914 boe_bank_rate__annual_avg; in crisis-peak years (1839, 1847, 1857, 1864, 1866, 1873) the previous value carries, because the panic premium is endogenous",
+    "path": [
+      { "fromYear": 1770, "rate": 0.05 },
+      { "fromYear": 1822, "rate": 0.0442 },
+      { "fromYear": 1824, "rate": 0.04 },
+      { "fromYear": 1826, "rate": 0.05 },
+      { "fromYear": 1827, "rate": 0.045 },
+      { "fromYear": 1830, "rate": 0.04 },
+      { "fromYear": 1836, "rate": 0.0442 },
+      { "fromYear": 1837, "rate": 0.05 },
+      { "fromYear": 1844, "rate": 0.035 },
+      { "fromYear": 1845, "rate": 0.0271 },
+      { "fromYear": 1850, "rate": 0.0254 },
+      { "fromYear": 1854, "rate": 0.0512 },
+      { "fromYear": 1855, "rate": 0.05 },
+      { "fromYear": 1856, "rate": 0.0592 },
+      { "fromYear": 1860, "rate": 0.0438 },
+      { "fromYear": 1861, "rate": 0.0517 },
+      { "fromYear": 1870, "rate": 0.0308 },
+      { "fromYear": 1878, "rate": 0.0375 },
+      { "fromYear": 1880, "rate": 0.0275 },
+      { "fromYear": 1885, "rate": 0.0283 },
+      { "fromYear": 1890, "rate": 0.0458 },
+      { "fromYear": 1895, "rate": 0.02 },
+      { "fromYear": 1900, "rate": 0.0388 },
+      { "fromYear": 1905, "rate": 0.0308 },
+      { "fromYear": 1907, "rate": 0.0496 },
+      { "fromYear": 1910, "rate": 0.0383 },
+      { "fromYear": 1913, "rate": 0.0475 }
+    ]
+  },
+  "banks": {
+    "calibration": "placeholder-phase1: game-scale capacities; commission 1/4-1/2% from Pressnell (1956) via T9 dossier",
+    "privateCapacity1770Farthings": 3840000,
+    "jointStockCapacity1770Farthings": 15360000,
+    "capacityGrowthAnnual": 0.03,
+    "singleBorrowerShare": 0.3,
+    "startRelationshipMonths": 12,
+    "names": ["Heywood", "Arkwright", "Jones", "Loyd", "Taylor", "Lloyd", "Galton", "Spooner", "Attwood", "Smith", "Parker", "Shore",
+      "Ridley", "Lambton", "Backhouse", "Hoare", "Child", "Barclay", "Gurney", "Leyland", "Bullin", "Roscoe", "Clarke", "Byrom",
+      "Sedgwick", "Allen", "Cunliffe", "Brooks", "Walker", "Wentworth", "Chaloner", "Rishton", "Moss", "Dixon", "Woods", "Hammond"]
+  },
+  "towns": [
+    { "city": "birmingham", "jointStockFromYear": 1829,
+      "privateBanks": [ { "fromYear": 1770, "count": 1 }, { "fromYear": 1790, "count": 2 }, { "fromYear": 1805, "count": 3 }, { "fromYear": 1850, "count": 2 } ] },
+    { "city": "liverpool", "jointStockFromYear": 1831,
+      "privateBanks": [ { "fromYear": 1770, "count": 1 }, { "fromYear": 1790, "count": 2 }, { "fromYear": 1805, "count": 3 }, { "fromYear": 1850, "count": 2 } ] },
+    { "city": "london", "jointStockFromYear": 1834,
+      "privateBanks": [ { "fromYear": 1770, "count": 4 }, { "fromYear": 1795, "count": 5 }, { "fromYear": 1815, "count": 6 } ] },
+    { "city": "manchester", "jointStockFromYear": 1829,
+      "privateBanks": [ { "fromYear": 1770, "count": 1 }, { "fromYear": 1790, "count": 2 }, { "fromYear": 1805, "count": 3 }, { "fromYear": 1850, "count": 2 } ] },
+    { "city": "newcastle", "jointStockFromYear": 1836,
+      "privateBanks": [ { "fromYear": 1770, "count": 1 }, { "fromYear": 1790, "count": 2 }, { "fromYear": 1810, "count": 3 } ] },
+    { "city": "sheffield", "jointStockFromYear": 1831,
+      "privateBanks": [ { "fromYear": 1770, "count": 1 }, { "fromYear": 1800, "count": 2 } ] }
+  ],
+  "jointStockPerTown": [ { "afterYears": 0, "count": 1 }, { "afterYears": 15, "count": 2 } ],
+  "tradeCredit": {
+    "calibration": "placeholder-phase1: usance 2-3 months (T9 dossier, Pressnell 1956); implicit cost of forgoing a ~2.5% cash discount",
+    "months": 2,
+    "costAnnual": 0.1,
+    "smoothingMonths": 6
+  },
+  "bill": {
+    "calibration": "placeholder-phase1: tenors 2-3 months (T9 dossier); fee stands for stamp duty and commission",
+    "tenorsMonths": [2, 3],
+    "spread": 0.0,
+    "salesMonths": 2,
+    "feeFarthings": 480,
+    "feeShare": 0.0025
+  },
+  "overdraft": {
+    "calibration": "placeholder-phase1",
+    "spread": 0.0,
+    "commissionShare": 0.005,
+    "feeFarthings": 4800,
+    "minRelationshipMonths": 12,
+    "minSigma": 0.3,
+    "collateralShare": 0.4
+  },
+  "mortgage": {
+    "calibration": "placeholder-phase1: two-thirds of land value was the customary limit (L); fee stands for the attorney and conveyancing",
+    "worksLtv": 0.6,
+    "landLtv": 0.66,
+    "termsYears": [5, 10, 20],
+    "spread": 0.0,
+    "feeFarthings": 24000,
+    "feeShare": 0.015,
+    "foreclosureMonths": 3
+  },
+  "partner": {
+    "calibration": "placeholder-phase1",
+    "kinShareOfWealth": 0.1,
+    "sleepingShareOfNetWorth": 0.5,
+    "sleepingMinSigma": 0.4,
+    "profitPremium": 1.25,
+    "maxProfitShare": 0.5,
+    "feeFarthings": 9600,
+    "noticeMonths": 3,
+    "panicWithdrawal": 0.15
+  },
+  "panics": {
+    "calibration": "placeholder-phase1; shock years and weights from uk_credit_crises_bank_failures_1791_1890 and uk_bank_rate_and_usury_cap_1770_1914",
+    "baseMonthlyHazard": 0.002,
+    "utilisationThreshold": 0.7,
+    "utilisationSlope": 0.1,
+    "minMonths": 3,
+    "maxMonths": 6,
+    "minSeverity": 0.5,
+    "randomPanicWeight": 0.4,
+    "baseCut": 0.25,
+    "rationingPerPoint": 12,
+    "maxCut": 0.85,
+    "premiumMax": 0.06,
+    "renewalRefusal": 0.6,
+    "bankFailurePerMonth": 0.035,
+    "shocks": [
+      { "year": 1793, "fromMonth": 1, "months": 4, "hazard": 0.35, "weight": 0.8, "label": "War with France: a drain on the country banks" },
+      { "year": 1797, "fromMonth": 1, "months": 2, "hazard": 0.35, "weight": 0.6, "label": "Invasion scare: the Bank stops paying in gold" },
+      { "year": 1810, "fromMonth": 6, "months": 6, "hazard": 0.2, "weight": 0.4, "label": "Commercial crisis of 1810" },
+      { "year": 1815, "fromMonth": 6, "months": 12, "hazard": 0.15, "weight": 0.7, "label": "Peace and falling prices break the country banks" },
+      { "year": 1825, "fromMonth": 9, "months": 4, "hazard": 0.5, "weight": 1.0, "label": "The Panic of 1825" },
+      { "year": 1836, "fromMonth": 10, "months": 4, "hazard": 0.2, "weight": 0.4, "label": "American drain of 1836–37" },
+      { "year": 1839, "fromMonth": 5, "months": 4, "hazard": 0.2, "weight": 0.35, "label": "Gold drain of 1839" },
+      { "year": 1847, "fromMonth": 7, "months": 4, "hazard": 0.4, "weight": 0.8, "label": "Railway mania and the corn crisis of 1847" },
+      { "year": 1857, "fromMonth": 9, "months": 3, "hazard": 0.4, "weight": 0.8, "label": "The American panic of 1857" },
+      { "year": 1866, "fromMonth": 4, "months": 3, "hazard": 0.45, "weight": 0.9, "label": "Overend, Gurney fails" },
+      { "year": 1878, "fromMonth": 9, "months": 3, "hazard": 0.25, "weight": 0.4, "label": "City of Glasgow Bank fails" },
+      { "year": 1890, "fromMonth": 10, "months": 2, "hazard": 0.25, "weight": 0.3, "label": "The Baring crisis" }
+    ]
+  }
+}

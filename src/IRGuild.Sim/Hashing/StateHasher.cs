@@ -73,6 +73,7 @@ public static class StateHasher
         s.Politics.Write(W, U);
         s.Dynasty.Hash(W, U);
         s.Technology.Hash(W);
+        s.Credit.Hash(W, U);
 
         return Convert.ToHexString(SHA256.HashData(ms.ToArray())).ToLowerInvariant();
     }

@@ -1,0 +1,529 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lenders: banks, loan contracts and panics (ADR-014)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "calibration",
+    "usury",
+    "bankRate",
+    "banks",
+    "towns",
+    "jointStockPerTown",
+    "tradeCredit",
+    "bill",
+    "overdraft",
+    "mortgage",
+    "partner",
+    "panics"
+  ],
+  "properties": {
+    "calibration": {
+      "type": "string",
+      "minLength": 1
+    },
+    "usury": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capAnnual": {
+          "type": "number",
+          "minimum": 0
+        },
+        "billsExemptFromYear": {
+          "type": "integer"
+        },
+        "repealedInYear": {
+          "type": "integer"
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "capAnnual",
+        "billsExemptFromYear",
+        "repealedInYear",
+        "calibration"
+      ]
+    },
+    "bankRate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "fromYear": {
+                "type": "integer"
+              },
+              "rate": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "fromYear",
+              "rate"
+            ]
+          }
+        }
+      },
+      "required": [
+        "calibration",
+        "path"
+      ]
+    },
+    "banks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "privateCapacity1770Farthings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "jointStockCapacity1770Farthings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capacityGrowthAnnual": {
+          "type": "number",
+          "minimum": 0
+        },
+        "singleBorrowerShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "startRelationshipMonths": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "names": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "calibration",
+        "privateCapacity1770Farthings",
+        "jointStockCapacity1770Farthings",
+        "capacityGrowthAnnual",
+        "singleBorrowerShare",
+        "startRelationshipMonths",
+        "names"
+      ]
+    },
+    "towns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "jointStockFromYear": {
+            "type": "integer"
+          },
+          "privateBanks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fromYear": {
+                  "type": "integer"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "fromYear",
+                "count"
+              ]
+            }
+          }
+        },
+        "required": [
+          "city",
+          "jointStockFromYear",
+          "privateBanks"
+        ]
+      }
+    },
+    "jointStockPerTown": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "afterYears": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "afterYears",
+          "count"
+        ]
+      }
+    },
+    "tradeCredit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "months": {
+          "type": "number",
+          "minimum": 0
+        },
+        "costAnnual": {
+          "type": "number",
+          "minimum": 0
+        },
+        "smoothingMonths": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "calibration",
+        "months",
+        "costAnnual",
+        "smoothingMonths"
+      ]
+    },
+    "bill": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenorsMonths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "spread": {
+          "type": "number"
+        },
+        "salesMonths": {
+          "type": "number",
+          "minimum": 0
+        },
+        "feeFarthings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "feeShare": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "calibration",
+        "tenorsMonths",
+        "spread",
+        "salesMonths",
+        "feeFarthings",
+        "feeShare"
+      ]
+    },
+    "overdraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spread": {
+          "type": "number"
+        },
+        "commissionShare": {
+          "type": "number",
+          "minimum": 0
+        },
+        "feeFarthings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minRelationshipMonths": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minSigma": {
+          "type": "number",
+          "minimum": 0
+        },
+        "collateralShare": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "calibration",
+        "spread",
+        "commissionShare",
+        "feeFarthings",
+        "minRelationshipMonths",
+        "minSigma",
+        "collateralShare"
+      ]
+    },
+    "mortgage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "worksLtv": {
+          "type": "number",
+          "minimum": 0
+        },
+        "landLtv": {
+          "type": "number",
+          "minimum": 0
+        },
+        "termsYears": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "spread": {
+          "type": "number"
+        },
+        "feeFarthings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "feeShare": {
+          "type": "number",
+          "minimum": 0
+        },
+        "foreclosureMonths": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "calibration",
+        "worksLtv",
+        "landLtv",
+        "termsYears",
+        "spread",
+        "feeFarthings",
+        "feeShare",
+        "foreclosureMonths"
+      ]
+    },
+    "partner": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kinShareOfWealth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sleepingShareOfNetWorth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sleepingMinSigma": {
+          "type": "number",
+          "minimum": 0
+        },
+        "profitPremium": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxProfitShare": {
+          "type": "number",
+          "minimum": 0
+        },
+        "feeFarthings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "noticeMonths": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "panicWithdrawal": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "calibration",
+        "kinShareOfWealth",
+        "sleepingShareOfNetWorth",
+        "sleepingMinSigma",
+        "profitPremium",
+        "maxProfitShare",
+        "feeFarthings",
+        "noticeMonths",
+        "panicWithdrawal"
+      ]
+    },
+    "panics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseMonthlyHazard": {
+          "type": "number",
+          "minimum": 0
+        },
+        "utilisationThreshold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "utilisationSlope": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minMonths": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxMonths": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minSeverity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "randomPanicWeight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "baseCut": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rationingPerPoint": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxCut": {
+          "type": "number",
+          "minimum": 0
+        },
+        "premiumMax": {
+          "type": "number",
+          "minimum": 0
+        },
+        "renewalRefusal": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bankFailurePerMonth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "shocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "year": {
+                "type": "integer"
+              },
+              "fromMonth": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "months": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "hazard": {
+                "type": "number",
+                "minimum": 0
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "year",
+              "fromMonth",
+              "months",
+              "hazard",
+              "weight",
+              "label"
+            ]
+          }
+        }
+      },
+      "required": [
+        "calibration",
+        "baseMonthlyHazard",
+        "utilisationThreshold",
+        "utilisationSlope",
+        "minMonths",
+        "maxMonths",
+        "minSeverity",
+        "randomPanicWeight",
+        "baseCut",
+        "rationingPerPoint",
+        "maxCut",
+        "premiumMax",
+        "renewalRefusal",
+        "bankFailurePerMonth",
+        "shocks"
+      ]
+    }
+  }
+}

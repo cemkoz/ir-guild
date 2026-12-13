@@ -65,6 +65,8 @@ public sealed class WorldState
     public Dynasty.DynastyState Dynasty { get; internal set; } = IRGuild.Sim.Dynasty.DynastyState.Disabled();
     /// <summary>Background mix of production methods (ADR-012).</summary>
     public Tech.TechnologyState Technology { get; internal set; }
+    /// <summary>Banks, loan contracts and panics (ADR-014). Disabled when the data has no lenders.json.</summary>
+    public Systems.CreditState Credit { get; internal set; } = Systems.CreditState.Disabled();
     public const int MaxEvents = 200;
 
     /// <summary>Derived price-curve constants (pure function of data + target stock). Not state: not hashed, rebuilt on clone.</summary>
@@ -152,6 +154,7 @@ public sealed class WorldState
         Events = new List<GameEvent>(o.Events);
         NextEntityId = o.NextEntityId;
         Dynasty = o.Dynasty.Clone();
+        Credit = o.Credit.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();

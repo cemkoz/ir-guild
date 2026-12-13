@@ -19,7 +19,8 @@ public sealed record WorldSnapshot(
     IReadOnlyList<LinkSnapshot>? Links = null,
     Politics.PoliticsSnapshot? Politics = null,
     IReadOnlyList<Dynasty.FamilySnapshot>? Families = null,
-    IReadOnlyList<TechnologySnapshot>? Technologies = null)
+    IReadOnlyList<TechnologySnapshot>? Technologies = null,
+    CreditSnapshot? Credit = null)
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
@@ -108,7 +109,7 @@ public sealed record WorldSnapshot(
         }).ToList();
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
-            TechnologySnapshot.All(data, s));
+            TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s));
     }
 }
 
