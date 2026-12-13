@@ -143,6 +143,13 @@ public sealed class GameSession
     public Good Good(string id) => Data.Goods[Data.GoodIndex(id)];
     /// <summary>False for a good whose markets open later (ADR-019 fromYear): lists leave it out until then.</summary>
     public bool Known(Good gd) => gd.FromYear <= Snap.Year;
+
+    /// <summary>Whether this house trades overseas (Cem: ports abroad stay out of the price and route screens until you engage
+    /// with them). True once any route or cargo of yours touches a port abroad. Ports are still listed in Intelligence › Overseas,
+    /// and the new-route form can include them on request.</summary>
+    public bool OverseasOpen =>
+        Snap.Routes.Any(r => r.Firm == Me && (City(r.From).Abroad || City(r.To).Abroad))
+        || Snap.Shipments.Any(x => x.Firm == Me && (City(x.From).Abroad || City(x.To).Abroad));
     public bool Known(string id) => Known(Good(id));
     public City City(string id) => Data.Cities[Data.CityIndex(id)];
     public CitySnapshot CitySnap(string id) => Snap.Cities.First(c => c.Id == id);
