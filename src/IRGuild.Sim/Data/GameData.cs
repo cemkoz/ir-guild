@@ -32,6 +32,8 @@ public sealed class GameData
     }
     /// <summary>Families, marriage and status (data/game/dynasty.json). Null = the dynasty layer is off.</summary>
     public Dynasty.DynastyData? Dynasty { get; internal set; }
+    /// <summary>Production methods and diffusion (data/game/technologies.json, ADR-012). Without the file: one base method per type.</summary>
+    public Tech.TechnologyData Technology { get; internal set; } = null!;
     /// <summary>Banks, loan contracts and panics (data/game/lenders.json, ADR-014). Null = the ADR-006 credit line.</summary>
     public Systems.CreditData? Credit { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
@@ -68,6 +70,8 @@ public sealed class GameData
             File.Exists(Path.Combine(dir, "buildings.json")) ? Read<List<BuildingTypeFile>>("buildings.json") : null,
             File.Exists(Path.Combine(dir, "scenario.json")) ? Read<ScenarioFile>("scenario.json") : null)
             .WithPolitics(File.Exists(politicsPath) ? IRGuild.Sim.Politics.PoliticsData.Parse(File.ReadAllText(politicsPath)) : null);
+        string tech = Path.Combine(dir, "technologies.json");
+        if (File.Exists(tech)) gd.Technology = IRGuild.Sim.Tech.TechnologyData.Parse(File.ReadAllText(tech), gd);
         string dyn = Path.Combine(dir, "dynasty.json");
         if (File.Exists(dyn)) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(File.ReadAllText(dyn), gd);
         string lenders = Path.Combine(dir, "lenders.json");
@@ -90,6 +94,8 @@ public sealed class GameData
             Read<List<RecipeFile>>("recipes.json"), Read<List<LinkFile>>("links.json"), Read<EconomyFile>("economy.json"),
             Read<List<BuildingTypeFile>>("buildings.json"), Read<ScenarioFile>("scenario.json"))
             .WithPolitics(asm.GetManifestResourceStream("IRGuild.Data.politics.json") is { } ps ? IRGuild.Sim.Politics.PoliticsData.Parse(ps) : null);
+        using (var tech = asm.GetManifestResourceStream("IRGuild.Data.technologies.json"))
+            if (tech != null) gd.Technology = IRGuild.Sim.Tech.TechnologyData.Parse(new StreamReader(tech).ReadToEnd(), gd);
         using (var dyn = asm.GetManifestResourceStream("IRGuild.Data.dynasty.json"))
             if (dyn != null) gd.Dynasty = IRGuild.Sim.Dynasty.DynastyData.Parse(new StreamReader(dyn).ReadToEnd(), gd);
         using (var lenders = asm.GetManifestResourceStream("IRGuild.Data.lenders.json"))
@@ -344,11 +350,13 @@ public sealed class GameData
                 throw new GameDataException($"scenario.json: defaultAiHouses must be 0..{scenario.AiFirms.Length}.");
         }
 
-        return new GameData
+        var gd = new GameData
         {
             Goods = goods, Cities = cities, Recipes = recipes, Links = links, Economy = eco,
             BuildingTypes = buildingTypes, Scenario = scenario, Trends = trendList,
         };
+        gd.Technology = IRGuild.Sim.Tech.TechnologyData.Implicit(gd);
+        return gd;
     }
 
     private static long Positive(long q, string ctx) =>
