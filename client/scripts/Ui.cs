@@ -37,15 +37,18 @@ public static class Ui
     }
 
     /// <summary>Libre Franklin small capitals for column labels and verdicts (mock "COST", "PROFITABLE").</summary>
-    public static Label Caps(string text, int size = 10, Color? color = null)
+    public static Label Caps(string text, int size = 12, Color? color = null)
     {
         var l = Label(text.ToUpperInvariant(), size, color ?? UiTheme.InkSoft);
         if ((_sans ??= LoadFont("LibreFranklin-Variable.ttf")) is { } f) l.AddThemeFontOverride("font", f);
         return l;
     }
 
-    /// <summary>Text sizes in panel code are written at the original 15pt base; this enlarges them by 20% (Cem: larger text).</summary>
-    public static int Scale(int size) => (size * 6 + 2) / 5;
+    /// <summary>
+    /// Text sizes in panel code are written at the original 15pt base; this enlarges them by 30% (Cem: larger text, 20% in
+    /// build-30, 30% with the readability pass) and never below the 12 px floor of the type spec.
+    /// </summary>
+    public static int Scale(int size) => (Math.Max(size, 12) * 13 + 5) / 10;
 
     public static Label Heading(string text) => Label(text, 19, UiTheme.Ink);
 
