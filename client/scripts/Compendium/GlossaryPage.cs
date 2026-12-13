@@ -7,7 +7,7 @@ namespace IRGuild.Client;
 /// mechanism, not its current tuning, so they stay true while the numbers are calibrated.</summary>
 public static class GlossaryPage
 {
-    private static readonly (string Term, string Definition)[] Terms =
+    internal static readonly (string Term, string Definition)[] Terms =   // also the rich-text tooltips' source (RichText/)
     {
         ("Agency loss", "What a hired manager costs you beyond his salary: output and care lost because the works is not watched by the family. It grows with the size of the firm and is capped."),
         ("Arts", "The methods of making things. Each family of works passes through several methods; newer ones save labour or fuel but cost more capital."),

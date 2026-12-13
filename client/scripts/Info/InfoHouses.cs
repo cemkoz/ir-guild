@@ -26,7 +26,7 @@ public partial class Main
                 (Ui.Money(f.NetWorth), g.IsMe(f) ? UiTheme.Gold : null),
                 (Signed(f.LastMonthProfit), null),
                 (works.ToString(CultureInfo.InvariantCulture), null),
-            }, widths));
+            }, widths, link: "house:" + f.Id));
         }
         var sel = g.Snap.Firms.FirstOrDefault(f => f.Id == _infoRow) ?? g.Snap.Firms.Where(f => !g.IsMe(f)).OrderByDescending(f => f.NetWorth).FirstOrDefault() ?? g.Player;
         _infoRow = sel.Id;

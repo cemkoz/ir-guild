@@ -20,6 +20,11 @@ window/stretch/aspect="expand"
 
 project/assembly_name="IRGuildClient"
 
+[gui]
+
+; Godot's own tooltip is off: every TooltipText is shown as a rich, lockable card (client/scripts/RichText/Tips.cs).
+timers/tooltip_delay_sec=100000.0
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

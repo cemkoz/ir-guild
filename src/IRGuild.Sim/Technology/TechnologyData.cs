@@ -72,6 +72,9 @@ public sealed record Method(int Index, string Id, string Name, int BuildingType,
     public string? Notes { get; init; }
     /// <summary>Non-input cost per batch (wages + running cost + capital charge), for diffusion and background costs.</summary>
     public Fixed NonInputCostPerBatch { get; init; }
+    /// <summary>Whole labour bill of one size level a month at 1770 wages: the works' wages plus the labour share θ of its running cost
+    /// (hands paid by the piece). Town growth counts it as employment (ADR-026).</summary>
+    public long LabourPerLevel { get; init; }
 }
 
 public sealed class TechnologyData
@@ -225,7 +228,10 @@ public sealed class TechnologyData
                 var m = new Method(methods.Count, mf.Id, mf.Name, t, x.kind, mf.BackgroundOnly, mf.FromYear, x.improves, x.recipe,
                     x.batches, wages, conv, x.build, F(mf.RetrofitShare), p, mf.BackgroundOutput is { } bo ? F(bo) : p, F(mf.InitialShare),
                     mf.PatentUntilYear ?? 0, mf.LicenceFarthingsPerBatch)
-                { HistoryId = mf.HistoryId, Calibration = mf.Calibration, Notes = mf.Notes, NonInputCostPerBatch = u };
+                {
+                    HistoryId = mf.HistoryId, Calibration = mf.Calibration, Notes = mf.Notes, NonInputCostPerBatch = u,
+                    LabourPerLevel = wages + (theta * lab).MulRound(baseRecipe.ConversionCostFarthings) * x.batches,
+                };
                 if (mf.Base) baseIx = methods.Count;
                 own.Add(methods.Count);
                 methods.Add(m);
