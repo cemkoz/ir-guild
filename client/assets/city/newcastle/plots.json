@@ -750,6 +750,278 @@
    "notes": "Town Moor; common pasture of the freemen, not for sale.",
    "sim_id": null,
    "sim_kind": null
+  },
+  {
+   "id": "growth_wharf-5",
+   "kind": "plot",
+   "polygon": [
+    [
+     1648.0,
+     890.0
+    ],
+    [
+     1792.0,
+     890.0
+    ],
+    [
+     1792.0,
+     950.0
+    ],
+    [
+     1648.0,
+     950.0
+    ]
+   ],
+   "anchor": [
+    1720,
+    944.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 32,100 people).",
+   "sim_id": "wharf-5",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "growth_town-5",
+   "kind": "plot",
+   "polygon": [
+    [
+     368.0,
+     682.0
+    ],
+    [
+     512.0,
+     682.0
+    ],
+    [
+     512.0,
+     742.0
+    ],
+    [
+     368.0,
+     742.0
+    ]
+   ],
+   "anchor": [
+    440,
+    736.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 35,500 people).",
+   "sim_id": "town-5",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_town-6",
+   "kind": "plot",
+   "polygon": [
+    [
+     720.0,
+     506.0
+    ],
+    [
+     864.0,
+     506.0
+    ],
+    [
+     864.0,
+     566.0
+    ],
+    [
+     720.0,
+     566.0
+    ]
+   ],
+   "anchor": [
+    792,
+    560.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 38,900 people).",
+   "sim_id": "town-6",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_wharf-6",
+   "kind": "plot",
+   "polygon": [
+    [
+     1856.0,
+     762.0
+    ],
+    [
+     2000.0,
+     762.0
+    ],
+    [
+     2000.0,
+     822.0
+    ],
+    [
+     1856.0,
+     822.0
+    ]
+   ],
+   "anchor": [
+    1928,
+    816.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 56,500 people).",
+   "sim_id": "wharf-6",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "growth_riverside-3",
+   "kind": "plot",
+   "polygon": [
+    [
+     1856.0,
+     618.0
+    ],
+    [
+     2000.0,
+     618.0
+    ],
+    [
+     2000.0,
+     678.0
+    ],
+    [
+     1856.0,
+     678.0
+    ]
+   ],
+   "anchor": [
+    1928,
+    672.0
+   ],
+   "size": "medium",
+   "terrain": "waterside",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 83,000 people).",
+   "sim_id": "riverside-3",
+   "sim_kind": "riverside"
+  },
+  {
+   "id": "growth_field-3",
+   "kind": "plot",
+   "polygon": [
+    [
+     462.0,
+     582.0
+    ],
+    [
+     642.0,
+     582.0
+    ],
+    [
+     642.0,
+     650.0
+    ],
+    [
+     462.0,
+     650.0
+    ]
+   ],
+   "anchor": [
+    552,
+    644.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Opens as the town grows (about 115,300 people).",
+   "sim_id": "field-3",
+   "sim_kind": "field"
+  },
+  {
+   "id": "growth_town-7",
+   "kind": "plot",
+   "polygon": [
+    [
+     928.0,
+     490.0
+    ],
+    [
+     1072.0,
+     490.0
+    ],
+    [
+     1072.0,
+     550.0
+    ],
+    [
+     928.0,
+     550.0
+    ]
+   ],
+   "anchor": [
+    1000,
+    544.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 147,700 people).",
+   "sim_id": "town-7",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_field-4",
+   "kind": "plot",
+   "polygon": [
+    [
+     1150.0,
+     502.0
+    ],
+    [
+     1330.0,
+     502.0
+    ],
+    [
+     1330.0,
+     570.0
+    ],
+    [
+     1150.0,
+     570.0
+    ]
+   ],
+   "anchor": [
+    1240,
+    564.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Opens as the town grows (about 202,800 people).",
+   "sim_id": "field-4",
+   "sim_kind": "field"
   }
  ],
  "props": [

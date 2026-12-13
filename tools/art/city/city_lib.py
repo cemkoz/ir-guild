@@ -82,6 +82,14 @@ def build(spec, era=1770, rail=False):
         water_parts.append(g); canal_parts.append(g)
     for poly in spec.get("basins", []):
         g = Polygon(poly); water_parts.append(g); canal_parts.append(g)
+    # enclosed docks (spec key docks=[dict(name, from, poly, cut=[pts], cut_w)]): water from their year on; ground kept
+    # clear of base blocks in every edition so the dock can be dug without moving the old town
+    dock_geoms = []
+    for dk in spec.get("docks", []):
+        g = Polygon(dk["poly"])
+        if dk.get("cut"): g = g.union(LineString(dk["cut"]).buffer(dk.get("cut_w", 22) / 2, cap_style=2))
+        dock_geoms.append(g)
+        if dk["from"] <= era: water_parts.append(g); canal_parts.append(g)
     water = unary_union(water_parts).intersection(frame)
     canal = unary_union(canal_parts) if canal_parts else Polygon()
     street_parts = []
@@ -99,7 +107,7 @@ def build(spec, era=1770, rail=False):
         p["_rect"] = rect_poly(p["cx"], p["cy"], w, h)
         p["_scale"] = sc
         foot.append(p["_rect"].buffer(5).union(box(p["cx"] - w / 2 - 4, p["cy"] - h / 2 - 22, p["cx"] + w / 2 + 4, p["cy"])))
-    reserved = unary_union(foot + [Polygon(y) for y in spec.get("yards", [])] + [Polygon(k) for k in spec.get("keepouts", [])])
+    reserved = unary_union(foot + [Polygon(y) for y in spec.get("yards", [])] + [Polygon(k) for k in spec.get("keepouts", [])] + [g.buffer(8) for g in dock_geoms])
     ellipses = spec["town"]
     def score(x, y):
         return min(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 for cx, cy, rx, ry in ellipses)

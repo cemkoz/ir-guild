@@ -136,8 +136,8 @@
    "building": "warehouse",
    "draw_scale": 0.875,
    "notes": "Wharf warehouse between the basin arms.",
-   "sim_kind": "wharf",
-   "sim_id": "wharf-1"
+   "sim_id": "wharf-1",
+   "sim_kind": "wharf"
   },
   {
    "id": "canal_2",
@@ -170,8 +170,8 @@
    "building": null,
    "draw_scale": 0.875,
    "notes": "North quay of the basin.",
-   "sim_kind": "wharf",
-   "sim_id": "wharf-2"
+   "sim_id": "wharf-2",
+   "sim_kind": "wharf"
   },
   {
    "id": "canal_3",
@@ -204,8 +204,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Canal bank, west of the basin.",
-   "sim_kind": "wharf",
-   "sim_id": "wharf-3"
+   "sim_id": "wharf-3",
+   "sim_kind": "wharf"
   },
   {
    "id": "street_1",
@@ -238,8 +238,8 @@
    "building": null,
    "draw_scale": 0.875,
    "notes": "Bull Street workshop plot.",
-   "sim_kind": "town",
-   "sim_id": "town-1"
+   "sim_id": "town-1",
+   "sim_kind": "town"
   },
   {
    "id": "street_2",
@@ -272,8 +272,8 @@
    "building": null,
    "draw_scale": 0.875,
    "notes": "Back of Snow Hill.",
-   "sim_kind": "town",
-   "sim_id": "town-2"
+   "sim_id": "town-2",
+   "sim_kind": "town"
   },
   {
    "id": "street_3",
@@ -306,8 +306,8 @@
    "building": null,
    "draw_scale": 0.875,
    "notes": "Dale End frontage.",
-   "sim_kind": "town",
-   "sim_id": "town-3"
+   "sim_id": "town-3",
+   "sim_kind": "town"
   },
   {
    "id": "street_4",
@@ -340,8 +340,8 @@
    "building": null,
    "draw_scale": 0.875,
    "notes": "Edgbaston Street yard.",
-   "sim_kind": "town",
-   "sim_id": "town-4"
+   "sim_id": "town-4",
+   "sim_kind": "town"
   },
   {
    "id": "street_5",
@@ -374,8 +374,8 @@
    "building": null,
    "draw_scale": 0.875,
    "notes": "Workshop row, west of the basin.",
-   "sim_kind": "town",
-   "sim_id": "town-5"
+   "sim_id": "town-5",
+   "sim_kind": "town"
   },
   {
    "id": "street_6",
@@ -408,8 +408,8 @@
    "building": "counting_house",
    "draw_scale": 0.875,
    "notes": "Merchant's counting house, Digbeth.",
-   "sim_kind": "town",
-   "sim_id": "town-6"
+   "sim_id": "town-6",
+   "sim_kind": "town"
   },
   {
    "id": "street_7",
@@ -442,8 +442,8 @@
    "building": null,
    "draw_scale": 0.875,
    "notes": "Workshop yard off New Street.",
-   "sim_kind": "town",
-   "sim_id": "town-7"
+   "sim_id": "town-7",
+   "sim_kind": "town"
   },
   {
    "id": "street_8",
@@ -510,8 +510,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Rea brook, a small wheel at best.",
-   "sim_kind": "riverside",
-   "sim_id": "riverside-1"
+   "sim_id": "riverside-1",
+   "sim_kind": "riverside"
   },
   {
    "id": "edge_1",
@@ -544,8 +544,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Fields off Bull Street.",
-   "sim_kind": "pithead",
-   "sim_id": "pithead-1"
+   "sim_id": "pithead-1",
+   "sim_kind": "pithead"
   },
   {
    "id": "edge_2",
@@ -578,8 +578,8 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Fields beyond Edgbaston Street.",
-   "sim_kind": "field",
-   "sim_id": "field-1"
+   "sim_id": "field-1",
+   "sim_kind": "field"
   },
   {
    "id": "edge_3",
@@ -612,8 +612,280 @@
    "building": null,
    "draw_scale": 1.125,
    "notes": "Heath near the canal.",
-   "sim_kind": "pithead",
-   "sim_id": "pithead-2"
+   "sim_id": "pithead-2",
+   "sim_kind": "pithead"
+  },
+  {
+   "id": "growth_town-8",
+   "kind": "plot",
+   "polygon": [
+    [
+     512.0,
+     1114.0
+    ],
+    [
+     656.0,
+     1114.0
+    ],
+    [
+     656.0,
+     1174.0
+    ],
+    [
+     512.0,
+     1174.0
+    ]
+   ],
+   "anchor": [
+    584,
+    1168.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 50,300 people).",
+   "sim_id": "town-8",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_wharf-4",
+   "kind": "plot",
+   "polygon": [
+    [
+     384.0,
+     426.0
+    ],
+    [
+     528.0,
+     426.0
+    ],
+    [
+     528.0,
+     486.0
+    ],
+    [
+     384.0,
+     486.0
+    ]
+   ],
+   "anchor": [
+    456,
+    480.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 71,900 people).",
+   "sim_id": "wharf-4",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "growth_town-9",
+   "kind": "plot",
+   "polygon": [
+    [
+     912.0,
+     1290.0
+    ],
+    [
+     1056.0,
+     1290.0
+    ],
+    [
+     1056.0,
+     1350.0
+    ],
+    [
+     912.0,
+     1350.0
+    ]
+   ],
+   "anchor": [
+    984,
+    1344.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 93,600 people).",
+   "sim_id": "town-9",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_field-2",
+   "kind": "plot",
+   "polygon": [
+    [
+     1470.0,
+     246.0
+    ],
+    [
+     1650.0,
+     246.0
+    ],
+    [
+     1650.0,
+     314.0
+    ],
+    [
+     1470.0,
+     314.0
+    ]
+   ],
+   "anchor": [
+    1560,
+    308.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Opens as the town grows (about 138,200 people).",
+   "sim_id": "field-2",
+   "sim_kind": "field"
+  },
+  {
+   "id": "growth_town-10",
+   "kind": "plot",
+   "polygon": [
+    [
+     1184.0,
+     234.0
+    ],
+    [
+     1328.0,
+     234.0
+    ],
+    [
+     1328.0,
+     294.0
+    ],
+    [
+     1184.0,
+     294.0
+    ]
+   ],
+   "anchor": [
+    1256,
+    288.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 209,800 people).",
+   "sim_id": "town-10",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_wharf-5",
+   "kind": "plot",
+   "polygon": [
+    [
+     1872.0,
+     954.0
+    ],
+    [
+     2016.0,
+     954.0
+    ],
+    [
+     2016.0,
+     1014.0
+    ],
+    [
+     1872.0,
+     1014.0
+    ]
+   ],
+   "anchor": [
+    1944,
+    1008.0
+   ],
+   "size": "medium",
+   "terrain": "canal",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 305,700 people).",
+   "sim_id": "wharf-5",
+   "sim_kind": "wharf"
+  },
+  {
+   "id": "growth_town-11",
+   "kind": "plot",
+   "polygon": [
+    [
+     688.0,
+     1258.0
+    ],
+    [
+     832.0,
+     1258.0
+    ],
+    [
+     832.0,
+     1318.0
+    ],
+    [
+     688.0,
+     1318.0
+    ]
+   ],
+   "anchor": [
+    760,
+    1312.0
+   ],
+   "size": "medium",
+   "terrain": "street",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.125,
+   "notes": "Opens as the town grows (about 394,300 people).",
+   "sim_id": "town-11",
+   "sim_kind": "town"
+  },
+  {
+   "id": "growth_field-3",
+   "kind": "plot",
+   "polygon": [
+    [
+     1870.0,
+     534.0
+    ],
+    [
+     2050.0,
+     534.0
+    ],
+    [
+     2050.0,
+     602.0
+    ],
+    [
+     1870.0,
+     602.0
+    ]
+   ],
+   "anchor": [
+    1960,
+    596.0
+   ],
+   "size": "large",
+   "terrain": "edge",
+   "initial_state": "growth",
+   "building": null,
+   "draw_scale": 1.4,
+   "notes": "Opens as the town grows (about 474,600 people).",
+   "sim_id": "field-3",
+   "sim_kind": "field"
   }
  ],
  "props": [
