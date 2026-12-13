@@ -79,8 +79,9 @@ public class DynastyTests(ITestOutputHelper output)
         {
             Assert.True(f.Head >= 0 && st.People[f.Head].Alive && st.People[f.Head].Family == f.Index, $"family {f.Id} has a living head");
         }
-        // Some deaths of the 1770 generation must have happened, and the player was told.
-        Assert.Contains(sim.State.Events, e => e.Message.Contains("is now head of the family") || e.Message.Contains("has died"));
+        // Some of the 1770 generation must have died. (Not checked via State.Events: that log keeps only the
+        // last WorldState.MaxEvents entries, so a busy economy can scroll the death notices out.)
+        Assert.Contains(st.People.Take(startAlive), p => !p.Alive);
     }
 
     [Fact]

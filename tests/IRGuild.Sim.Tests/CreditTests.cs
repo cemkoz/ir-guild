@@ -45,8 +45,9 @@ public class CreditTests
         long cost = sim.Data.BuildingTypes.Single(b => b.Id == "weaving_shed").BuildCostFarthings;
         Assert.True(before.Player!.Cash < cost && before.Player.Cash + before.Player.CreditLimit >= cost,
             $"setup: cash {before.Player.Cash}, line {before.Player.CreditLimit}, cost {cost}");
-        sim.Enqueue(new BuildCommand(0, P, "manchester", "weaving_shed"));
-        sim.RunTicks(1);
+        // Execute, not Enqueue + RunTicks: since 2026-12-13 the estate's week of sales lands on the same first tick
+        // and can refill the overdraft, which is beside the point here.
+        sim.Execute(new BuildCommand(0, P, "manchester", "weaving_shed"));
         Assert.Contains(sim.Snapshot().Buildings, b => b.Firm == P && b.Type == "weaving_shed");
         Assert.True(sim.Snapshot().Player!.Cash < 0);
     }

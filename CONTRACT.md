@@ -46,6 +46,8 @@ Money is in farthings (4 per penny, 960 per pound). Display formatting (£ s d) 
 - `Tick` is a day (`Simulation.TicksPerMonth` = 28, `TicksPerYear` = 336). `WorldSnapshot` adds `Day` (1–28) and `Trends[]`
   (`TrendSnapshot`: rates in per mille; show only `Announced` ones). `FirmSnapshot.MarketFees`: fees inside last month's purchases and sales.
 - Posted prices change only at month end. Quotes (`QuoteBuy`/`QuoteSell`) include impact, spread and the market fee.
+- Household buying and firms' automatic local sales run weekly (2026-12-13), so stocks, quotes and cash from sales move once a week.
+- ADR-016: market stock above target decays monthly (`goods.json` `overhangLossPerMonth`).
 
 ## ADR-005 additions (2026-12-12)
 - `FirmSnapshot`: `Establishments`, `SpanOfControl`, `AgencyLossPermille` (output share lost at hired-managed works and routes).
