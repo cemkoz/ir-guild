@@ -459,6 +459,7 @@ public partial class Main : Control
 
     private void ShowCardTabs()
     {
+        _cityView?.SetPreview(null, null);
         _buildCard.Visible = false;
         _tabs.Visible = true;
     }
@@ -532,10 +533,12 @@ public partial class Main : Control
             content.AddChild(Ui.Label($"Vacant {CityView.KindName(plot.Kind)} plot · {g.City(_city).Name}", 15, UiTheme.InkSoft));
             content.AddChild(Ui.Label("Click a row for details. Profit is per month at today's local prices, after wages and your own price impact.", 13, UiTheme.InkSoft, true));
             var list = Ui.Column(0);
+            content.AddChild(BuildHeader());
             var types = g.Data.BuildingTypes.OrderBy(t => t.FitsPlot(plot.Kind) ? 0 : 1).ThenBy(t => t.BuildCostFarthings).ToList();
             void Fill()
             {
                 Ui.Clear(list);
+                _cityView.SetPreview(null, null); // the open row's folio sets it again
                 foreach (var bt in types) AddBuildRow(list, bt, plot, plotId, Fill);
             }
             Fill();
@@ -552,6 +555,13 @@ public partial class Main : Control
         var padded = Ui.Pad(content, 6);
         padded.SizeFlagsVertical = SizeFlags.ExpandFill;
         ShowBuildCard(padded);
+    }
+
+    private static Control BuildHeader()
+    {
+        var host = Ui.Column(0);
+        Folio.Header(host, "build", "Works", "Cost", "Profit / month", "Payback");
+        return host;
     }
 
     private void AddBuildRow(VBoxContainer list, IRGuild.Sim.Data.BuildingType bt, PlotSnapshot plot, string plotId, Action refill)
@@ -575,6 +585,7 @@ public partial class Main : Control
         Folio.AddRow(list, "build", bt.Id, CityView.Icon(bt.Id), bt.Name, descriptor, figs, verdict, chip, () =>
         {
             var f = Ui.Column(8);
+            if (fits) _cityView.SetPreview(plotId, bt.Id);
             f.AddChild(CompendiumLink("arts:" + bt.Id, "Its history and methods in the Compendium"));
             f.AddChild(Folio.Section(1, "What it does"));
             var r = g.Data.Recipes[bt.Recipe];
@@ -585,6 +596,13 @@ public partial class Main : Control
                 ("Wages", Ui.Money(bt.WagesPerMonthFarthings) + " / month", "Paid whether or not the works runs"),
                 ("Profit", fits && resourceOk ? Ui.Money(est) + " / month" : "–", "At today's local prices, after wages, inputs and your own price impact"),
                 ("Payback", fits && resourceOk && est > 0 ? $"{payback:0.#} years" : "–", null)));
+            long after = g.Player.Cash - bt.BuildCostFarthings;
+            long monthCosts = bt.WagesPerMonthFarthings;
+            var cashAfter = Ui.Label($"Cash after building: {(after < 0 ? "−" : "")}{Ui.Money(Math.Abs(after))}"
+                + (after < 0 ? " (drawn on your credit line)" : after < monthCosts ? " (less than a month's wages)" : ""), 15, after < monthCosts ? UiTheme.Bad : UiTheme.Ink, true);
+            cashAfter.TooltipText = "Your treasury less the build cost. Keep a month or two of wages and materials in hand.";
+            cashAfter.MouseFilter = MouseFilterEnum.Pass;
+            f.AddChild(cashAfter);
             f.AddChild(Folio.Section(3, "Needs"));
             var needs = new List<string> { fits ? $"A {CityView.KindName(plot.Kind)} plot (this one fits)." : $"A {string.Join(" or ", bt.PlotKinds.Select(CityView.KindName))} plot: not this one." };
             if (bt.RequiresResource >= 0) needs.Add(resourceOk ? $"Local {g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}: present here." : $"Local {g.Data.Goods[bt.RequiresResource].Name.ToLowerInvariant()}: not found in {g.City(_city).Name}.");
@@ -724,6 +742,7 @@ public partial class Main : Control
         if (_townTab == "routes") { TownRoutes(c); return; }
 
         // Market: one row per good (price · vs normal · yours here), buy/sell on the row, detail on click.
+        Folio.Header(_cityBody, "market", "Good", "Price", "Vs normal", "Yours here");
         foreach (var m in c.Markets.Where(m => m.HasMarket))
         {
             var good = g.Good(m.Good);
@@ -744,7 +763,7 @@ public partial class Main : Control
                 new List<Folio.Figure>
                 {
                     new("Price", $"{Ui.Money(m.PriceFarthings)} /{good.Unit}"),
-                    new("Vs normal", "×" + rel.ToString("0.00", CultureInfo.InvariantCulture), rel <= 0.9 ? UiTheme.Good : rel >= 1.1 ? UiTheme.Bad : null),
+                    new("Vs normal", "×" + rel.ToString("0.00", CultureInfo.InvariantCulture)),
                     new("Yours here", mine > 0 ? Ui.Qty(mine) : "–"),
                 },
                 verdict, chip, () =>
@@ -1049,8 +1068,8 @@ public partial class Main : Control
             Folio.AddRow(_marketsBody, "markets", gd.Id, GoodIcon(gd.Id), gd.Name, "",
                 new List<Folio.Figure>
                 {
-                    new("Cheapest", $"{lo.c.Name} {Rel(lo.p)}", UiTheme.Good),
-                    new("Dearest", $"{hi.c.Name} {Rel(hi.p)}", UiTheme.Bad),
+                    new("Cheapest", $"{lo.c.Name} {Rel(lo.p)}"),
+                    new("Dearest", $"{hi.c.Name} {Rel(hi.p)}"),
                     new("Spread", "×" + spread.ToString("0.00", CultureInfo.InvariantCulture), null, "Dearest price ÷ cheapest, before carriage and risk"),
                 },
                 spread >= 1.5 ? Folio.Verdict.Profitable : spread >= 1.2 ? Folio.Verdict.Marginal : Folio.Verdict.Neutral,

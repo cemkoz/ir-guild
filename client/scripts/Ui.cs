@@ -62,12 +62,11 @@ public static class Ui
 
     public static Color ProfitColor(long v) => v > 0 ? UiTheme.Good : v < 0 ? UiTheme.Bad : UiTheme.InkSoft;
 
-    /// <summary>Price relative to the reference price, as a coloured "×1.25".</summary>
+    /// <summary>Price relative to the reference price, as "×1.25".</summary>
     public static Label RelPrice(long price, long reference)
     {
         double r = (double)price / reference;
-        var col = r > 1.15 ? UiTheme.Bad : r < 0.87 ? UiTheme.Good : UiTheme.InkSoft;
-        return Label("×" + r.ToString("0.00", CultureInfo.InvariantCulture), 13, col);
+        return Label("×" + r.ToString("0.00", CultureInfo.InvariantCulture), 13, UiTheme.Ink); // neutral: green/red is for the house's own results
     }
 
     public static ScrollContainer Scroll(Control content)
