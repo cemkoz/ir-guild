@@ -1,0 +1,607 @@
+id: uk_bank_rate_and_usury_cap_1770_1914
+title: Bank of England Official Bank Rate, Statutory Usury Ceiling, and Crisis Peaks, 1770-1914
+unit_source: percent
+unit_normalised: percent
+geography: United Kingdom
+breakdown:
+- statutory_usury_ceiling__cap
+- boe_bank_rate__annual_avg
+- boe_bank_rate__crisis_peak
+- london_private_market_discount__crisis_peak
+notes: Official Bank of England Bank Rate (annual averages and crisis peaks from BoE Millennium Data BOERUKM/BOERUKA),
+  statutory Usury Act 5% ceiling (1714-1854), and market bill discount rates. Breakdown encodes rate_type__stat.
+observations:
+- year: 1770
+  breakdown: statutory_usury_ceiling__cap
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: 'Statutes of the Realm: 12 Anne st. 2 c. 16 (1714); 3 & 4 Will. IV c. 98 (1833); 7 Will. IV & 1 Vict.
+    c. 80 (1837); 17 & 18 Vict. c. 90 (1854); A. Andreades, History of the Bank of England (1909), p. 261'
+  notes: 'Usury Act 1713/14 (12 Anne st. 2 c. 16): strict 5% statutory maximum on all loans and discounts; bound
+    credit markets until 1833'
+- year: 1800
+  breakdown: statutory_usury_ceiling__cap
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: 'Statutes of the Realm: 12 Anne st. 2 c. 16 (1714); 3 & 4 Will. IV c. 98 (1833); 7 Will. IV & 1 Vict.
+    c. 80 (1837); 17 & 18 Vict. c. 90 (1854); A. Andreades, History of the Bank of England (1909), p. 261'
+  notes: 5% statutory ceiling binding during Napoleonic Wars; credit rationed by quantity (refused discounts) during
+    tight periods
+- year: 1825
+  breakdown: statutory_usury_ceiling__cap
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: 'Statutes of the Realm: 12 Anne st. 2 c. 16 (1714); 3 & 4 Will. IV c. 98 (1833); 7 Will. IV & 1 Vict.
+    c. 80 (1837); 17 & 18 Vict. c. 90 (1854); A. Andreades, History of the Bank of England (1909), p. 261'
+  notes: 5% statutory ceiling strictly bound during Panic of 1825; Bank Rate could not rise above 5%, forcing severe
+    quantity rationing
+- year: 1833
+  breakdown: statutory_usury_ceiling__cap
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: 'Statutes of the Realm: 12 Anne st. 2 c. 16 (1714); 3 & 4 Will. IV c. 98 (1833); 7 Will. IV & 1 Vict.
+    c. 80 (1837); 17 & 18 Vict. c. 90 (1854); A. Andreades, History of the Bank of England (1909), p. 261'
+  notes: Bank Charter Act 1833 (3 & 4 Will. IV c. 98, s. 7) exempted bills of exchange <= 3 months from 5% usury
+    cap; 5% cap remained on longer loans & mortgages
+- year: 1837
+  breakdown: statutory_usury_ceiling__cap
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: 'Statutes of the Realm: 12 Anne st. 2 c. 16 (1714); 3 & 4 Will. IV c. 98 (1833); 7 Will. IV & 1 Vict.
+    c. 80 (1837); 17 & 18 Vict. c. 90 (1854); A. Andreades, History of the Bank of England (1909), p. 261'
+  notes: 7 Will. IV & 1 Vict. c. 80 (1837) extended usury exemption to bills/notes <= 12 months (2 & 3 Vict. c.
+    37 [1839] exempted loans > GBP 10 not secured on land)
+- year: 1854
+  breakdown: statutory_usury_ceiling__cap
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: high
+  source: 'Statutes of the Realm: 12 Anne st. 2 c. 16 (1714); 3 & 4 Will. IV c. 98 (1833); 7 Will. IV & 1 Vict.
+    c. 80 (1837); 17 & 18 Vict. c. 90 (1854); A. Andreades, History of the Bank of England (1909), p. 261'
+  notes: Usury Laws Repeal Act 1854 (17 & 18 Vict. c. 90) completely repealed all remaining statutory interest caps
+    in Great Britain
+- year: 1770
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1775
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1780
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1785
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1790
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1793
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1797
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1800
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1805
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1810
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1815
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1820
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1822
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.42
+  value_normalised: 4.42
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-5.00% month-end)
+- year: 1824
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-4.00% month-end)
+- year: 1825
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.08
+  value_normalised: 4.08
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-5.00% month-end)
+- year: 1826
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1827
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.5
+  value_normalised: 4.5
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-5.00% month-end)
+- year: 1830
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-4.00% month-end)
+- year: 1833
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.0
+  value_normalised: 4.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-4.00% month-end)
+- year: 1836
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.42
+  value_normalised: 4.42
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-5.00% month-end)
+- year: 1837
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1839
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.17
+  value_normalised: 5.17
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-6.00% month-end)
+- year: 1839
+  breakdown: boe_bank_rate__crisis_peak
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England Historical Bank Rate Register; A. Andreades, History of the Bank of England (1909), pp.
+    336, 350, 358; R.H.I. Palgrave, Bank Rate and the Money Market (1903)
+  notes: 'First breach of 5% ceiling: Bank Rate hit 6% on 1 Aug 1839 following 1833/1837 usury exemptions'
+- year: 1840
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.00% month-end)
+- year: 1844
+  breakdown: boe_bank_rate__annual_avg
+  value: 3.5
+  value_normalised: 3.5
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 2.50%-4.00% month-end)
+- year: 1845
+  breakdown: boe_bank_rate__annual_avg
+  value: 2.71
+  value_normalised: 2.71
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 2.50%-3.50% month-end)
+- year: 1847
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.29
+  value_normalised: 5.29
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-8.00% month-end)
+- year: 1847
+  breakdown: boe_bank_rate__crisis_peak
+  value: 8.0
+  value_normalised: 8.0
+  type: observed
+  confidence: high
+  source: Bank of England Historical Bank Rate Register; A. Andreades, History of the Bank of England (1909), pp.
+    336, 350, 358; R.H.I. Palgrave, Bank Rate and the Money Market (1903)
+  notes: 'Panic of 1847: Bank Rate hit 8% on 25 Oct 1847 upon first suspension of Bank Charter Act 1844'
+- year: 1850
+  breakdown: boe_bank_rate__annual_avg
+  value: 2.54
+  value_normalised: 2.54
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 2.50%-3.00% month-end)
+- year: 1854
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.12
+  value_normalised: 5.12
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.00%-5.50% month-end)
+- year: 1855
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.0
+  value_normalised: 5.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 3.50%-7.00% month-end)
+- year: 1856
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.92
+  value_normalised: 5.92
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.50%-7.00% month-end)
+- year: 1857
+  breakdown: boe_bank_rate__annual_avg
+  value: 6.62
+  value_normalised: 6.62
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 5.50%-10.00% month-end)
+- year: 1857
+  breakdown: boe_bank_rate__crisis_peak
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England Historical Bank Rate Register; A. Andreades, History of the Bank of England (1909), pp.
+    336, 350, 358; R.H.I. Palgrave, Bank Rate and the Money Market (1903)
+  notes: 'Panic of 1857: Bank Rate hit 10% on 9 Nov 1857; Bank Charter Act suspended 12 Nov (statutory limit actually
+    exceeded by GBP 928k)'
+- year: 1860
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.38
+  value_normalised: 4.38
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-6.00% month-end)
+- year: 1861
+  breakdown: boe_bank_rate__annual_avg
+  value: 5.17
+  value_normalised: 5.17
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 3.00%-8.00% month-end)
+- year: 1864
+  breakdown: boe_bank_rate__annual_avg
+  value: 7.17
+  value_normalised: 7.17
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 6.00%-9.00% month-end)
+- year: 1864
+  breakdown: boe_bank_rate__crisis_peak
+  value: 9.0
+  value_normalised: 9.0
+  type: observed
+  confidence: high
+  source: Bank of England Historical Bank Rate Register; A. Andreades, History of the Bank of England (1909), pp.
+    336, 350, 358; R.H.I. Palgrave, Bank Rate and the Money Market (1903)
+  notes: 'Cotton Famine bullion drain: Bank Rate hit 9% in May & Sept-Nov 1864'
+- year: 1866
+  breakdown: boe_bank_rate__annual_avg
+  value: 6.62
+  value_normalised: 6.62
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 3.50%-10.00% month-end)
+- year: 1866
+  breakdown: boe_bank_rate__crisis_peak
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England Historical Bank Rate Register; A. Andreades, History of the Bank of England (1909), pp.
+    336, 350, 358; R.H.I. Palgrave, Bank Rate and the Money Market (1903)
+  notes: 'Overend, Gurney Black Friday panic: Bank Rate hit 10% on 12 May 1866 and remained at 10% for 96 days;
+    Bank Charter Act suspended 11 May'
+- year: 1870
+  breakdown: boe_bank_rate__annual_avg
+  value: 3.08
+  value_normalised: 3.08
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 2.50%-5.00% month-end)
+- year: 1873
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.67
+  value_normalised: 4.67
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 3.00%-7.00% month-end)
+- year: 1873
+  breakdown: boe_bank_rate__crisis_peak
+  value: 9.0
+  value_normalised: 9.0
+  type: observed
+  confidence: high
+  source: Bank of England Historical Bank Rate Register; A. Andreades, History of the Bank of England (1909), pp.
+    336, 350, 358; R.H.I. Palgrave, Bank Rate and the Money Market (1903)
+  notes: 'Panic of 1873: Bank Rate hit 9% intra-month (7-19 Nov 1873; month-end max 7%)'
+- year: 1878
+  breakdown: boe_bank_rate__annual_avg
+  value: 3.75
+  value_normalised: 3.75
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 2.00%-6.00% month-end)
+- year: 1878
+  breakdown: boe_bank_rate__crisis_peak
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England Historical Bank Rate Register; A. Andreades, History of the Bank of England (1909), pp.
+    336, 350, 358; R.H.I. Palgrave, Bank Rate and the Money Market (1903)
+  notes: 'City of Glasgow Bank collapse (Oct 1878): Bank Rate peaked at 6%'
+- year: 1880
+  breakdown: boe_bank_rate__annual_avg
+  value: 2.75
+  value_normalised: 2.75
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 2.50%-3.00% month-end)
+- year: 1885
+  breakdown: boe_bank_rate__annual_avg
+  value: 2.83
+  value_normalised: 2.83
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 2.00%-4.00% month-end)
+- year: 1890
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.58
+  value_normalised: 4.58
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 3.00%-6.00% month-end)
+- year: 1890
+  breakdown: boe_bank_rate__crisis_peak
+  value: 6.0
+  value_normalised: 6.0
+  type: observed
+  confidence: high
+  source: Bank of England Historical Bank Rate Register; A. Andreades, History of the Bank of England (1909), pp.
+    336, 350, 358; R.H.I. Palgrave, Bank Rate and the Money Market (1903)
+  notes: 'Baring Crisis (Nov 1890): Bank Rate peaked at 6%; Bank of England rescue consortium avoided suspension'
+- year: 1895
+  breakdown: boe_bank_rate__annual_avg
+  value: 2.0
+  value_normalised: 2.0
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 2.00%-2.00% month-end)
+- year: 1900
+  breakdown: boe_bank_rate__annual_avg
+  value: 3.88
+  value_normalised: 3.88
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 3.00%-4.00% month-end)
+- year: 1905
+  breakdown: boe_bank_rate__annual_avg
+  value: 3.08
+  value_normalised: 3.08
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 2.50%-4.00% month-end)
+- year: 1907
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.96
+  value_normalised: 4.96
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.00%-7.00% month-end)
+- year: 1907
+  breakdown: boe_bank_rate__crisis_peak
+  value: 7.0
+  value_normalised: 7.0
+  type: observed
+  confidence: high
+  source: Bank of England Historical Bank Rate Register; A. Andreades, History of the Bank of England (1909), pp.
+    336, 350, 358; R.H.I. Palgrave, Bank Rate and the Money Market (1903)
+  notes: 'US Panic of 1907: Bank Rate raised to 7% (7 Nov 1907 - 1 Jan 1908) to defend London gold reserve'
+- year: 1910
+  breakdown: boe_bank_rate__annual_avg
+  value: 3.83
+  value_normalised: 3.83
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 3.00%-5.00% month-end)
+- year: 1913
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.75
+  value_normalised: 4.75
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 4.50%-5.00% month-end)
+- year: 1914
+  breakdown: boe_bank_rate__annual_avg
+  value: 4.25
+  value_normalised: 4.25
+  type: observed
+  confidence: high
+  source: Bank of England, 'A Millennium of Macroeconomic Data for the UK' (FRED series BOERUKM, monthly end-of-period
+    Bank Rate 1694-2016); Sir John Clapham, The Bank of England (1944)
+  notes: 12-month average of official Bank of England minimum discount rate (range 3.00%-8.00% month-end)
+- year: 1914
+  breakdown: boe_bank_rate__crisis_peak
+  value: 10.0
+  value_normalised: 10.0
+  type: observed
+  confidence: high
+  source: Bank of England Historical Bank Rate Register; A. Andreades, History of the Bank of England (1909), pp.
+    336, 350, 358; R.H.I. Palgrave, Bank Rate and the Money Market (1903)
+  notes: 'Outbreak of WWI liquidity panic: Bank Rate jumped 3% -> 4% (30 Jul) -> 8% (31 Jul) -> 10% (1 Aug 1914),
+    then cut to 6% (6 Aug) & 5% (8 Aug)'
+- year: 1847
+  breakdown: london_private_market_discount__crisis_peak
+  value: 11.0
+  value_normalised: 11.0
+  type: observed
+  confidence: high
+  source: A. Andreades, History of the Bank of England (1909), p. 334
+  notes: In April 1847 when Bank of England held Bank Rate at 5% and rationed discounts by quantity, private market
+    discount rates surged to 10-12% (midpoint 11%)

@@ -321,3 +321,100 @@
       Exploded', Journal of Law and Economics 54(4), 2011, pp. 841-861
     - H.I. Dutton, The Patent System and Inventive Activity during the Industrial Revolution, 1750-1852 (MUP, 1984)
     - 'Christine MacLeod, Inventing the Industrial Revolution: The English Patent System, 1660-1800 (CUP, 1988)'
+- id: railway_social_savings
+  question: How large were the direct economic 'social savings' of British railways relative to an expanded canal,
+    coastal-shipping, and road counterfactual in the mid-nineteenth century?
+  positions:
+  - view: 'Large social savings (~7-11% of national income in England & Wales by 1865): G.R. Hawke''s cliometric
+      study found that freight savings (~4.1% of national income, dominated by coal and minerals) plus passenger
+      savings (~2.6-7.1% depending on comfort valuation) made British railways substantially more transformative
+      as a share of GDP than Fogel''s 4-6% estimate for antebellum US railways, because British inland waterways
+      faced steeper terrain, lock bottlenecks, and higher monopolistic tolls on key mineral routes.'
+    proponents:
+    - G.R. Hawke (1970)
+    - T.R. Gourvish (1980)
+    sources:
+    - 'G.R. Hawke, Railways and Economic Growth in England and Wales, 1840-1870 (Oxford: Clarendon Press, 1970),
+      Ch. 4 & Ch. 16'
+    - 'T.R. Gourvish, Railways and the British Economy, 1830-1914 (London: Macmillan, 1980)'
+  - view: 'Bounded / Fogel-style counterfactual modesty (~3-5% of GDP on freight; wider growth effects contested):
+      Drawing on Robert Fogel''s (1964) US counterfactual methodology and later critiques by Foreman-Peck and Leunig,
+      skeptics note that Britain''s dense coastline, screw steam colliers (which retained >50% of London coal supply
+      in 1905), and unmodernised canals could have carried much bulk traffic at lower cost had canal amalgamations
+      and lock-widening been pursued instead of railway buyouts; moreover, passenger time-savings valuations are
+      sensitive to leisure-wage assumptions.'
+    proponents:
+    - Robert W. Fogel (1964) [methodological benchmark]
+    - James Foreman-Peck (1991)
+    - Timothy Leunig (2006)
+    sources:
+    - 'Robert W. Fogel, Railroads and American Economic Growth: Essays in Econometric History (Baltimore: Johns
+      Hopkins Press, 1964)'
+    - 'Timothy Leunig, ''Time is Money: A Re-Assessment of the Passenger Social Savings from Victorian British Railways'',
+      Journal of Economic History 66(3), 2006, pp. 635-673'
+    - Royal Commission on Canals and Waterways, Final Report (Cd. 4979, 1909)
+- id: canals_vs_roads_market_integration
+  question: Was pre-railway British domestic market integration driven primarily by canals and inland waterways
+    or by turnpike roads and coastal shipping?
+  positions:
+  - view: 'Canals as the decisive low-cost energy and bulk-integration engine: Turnbull, Hadfield, and Maw argue
+      that canals uniquely broke the overland bulk-freight barrier for coal, iron, stone, salt, and pottery—halving
+      Manchester coal prices (7d to 3.5d-4d/cwt) and cutting Liverpool-Midlands carriage to one-quarter of road
+      rates—creating the regional industrial complexes (Lancashire, Black Country, Potteries) that roads could never
+      have fuelled.'
+    proponents:
+    - Gerard Turnbull (1987)
+    - Charles Hadfield (1950, 1966)
+    - Peter Maw (2013)
+    sources:
+    - Gerard Turnbull, 'Canals, Coal and Regional Growth during the Industrial Revolution', Economic History Review
+      40(4), 1987, pp. 537-560
+    - 'Peter Maw, Transport and the Industrial City: Manchester and the Canal Age, 1750-1850 (Manchester University
+      Press, 2013), Ch. 2'
+    - W.T. Jackman, The Development of Transportation in Modern England (CUP, 1916), Vol. II, Appendix 8, p. 724
+  - view: 'Turnpike roads and road carriers as broad, pervasive market integrators: Dan Bogart and Dorian Gerhold
+      demonstrate that turnpike trusts slashed real road freight charges by ~40% between 1750 and 1800, eliminated
+      winter mud seasonality, doubled wagon payloads and speeds, and knitted the entire national economy together—including
+      regions without canals—for textiles, manufactures, grain, livestock, and commercial information.'
+    proponents:
+    - Dan Bogart (2005, 2009)
+    - Dorian Gerhold (1988, 1993)
+    - Rick Szostak (1991)
+    sources:
+    - Dan Bogart, 'Turnpike Trusts and the Transportation Revolution in 18th Century England', Explorations in Economic
+      History 42(4), 2005, pp. 479-508
+    - Dorian Gerhold, 'The Growth of the London Carrying Trade, 1681-1838', Economic History Review 41(3), 1988,
+      pp. 392-410
+    - 'Dorian Gerhold, Road Transport before the Railways: Russell''s London Flying Waggons (CUP, 1993)'
+- id: pre_railway_transport_constraint
+  question: Did pre-railway transport infrastructure constitute a binding bottleneck on British industrial growth
+    before 1830, or did incremental road, canal, and coastal productivity gains largely keep pace with demand?
+  positions:
+  - view: 'Binding bottleneck thesis (traditional view): Jackman, Clapham, and contemporary railway promoters (e.g.,
+      Joseph Sandars, 1824) emphasise acute pre-1830 congestion on key industrial arteries—notably Liverpool-Manchester
+      water carriage slowed to 30 hours average by tidal Mersey winds, winter frosts closing canals for 2-6 weeks,
+      summer summit droughts, fragmented narrow-lock gauges (160 locks Birmingham-Thames), and monopolistic canal
+      tolls forcing merchants onto expensive road cartage.'
+    proponents:
+    - W.T. Jackman (1916)
+    - J.H. Clapham (1926)
+    - Joseph Sandars (1824) [contemporary]
+    sources:
+    - W.T. Jackman, The Development of Transportation in Modern England (CUP, 1916), Vol. II, pp. 515-530
+    - 'Edwin A. Pratt, British Canals (London: John Murray, 1906), Ch. III-IV, pp. 24-35'
+    - Royal Commission on Canals and Waterways, Vol. XI (1911), p. 14
+  - view: 'Pre-railway productivity revisionism: Dorian Gerhold and Dan Bogart argue that pre-railway road and water
+      transport was far more responsive and productive than railway-era polemics claimed—stronger selective horse
+      breeding, improved wagon design, turnpike surfacing, and relay ''flying'' services sustained rapid growth
+      in carrying capacity (1681-1838) without systemic paralysis, while coastal shipping and canals expanded steadily
+      even after railways opened (Bridgewater tonnage more than doubled from 675k tons in 1824-26 to 1.45m tons
+      in 1848-50).'
+    proponents:
+    - Dorian Gerhold (1993, 1996)
+    - Dan Bogart (2005)
+    - F.C. Mather (1970)
+    sources:
+    - Dorian Gerhold, 'Productivity Change in Road Transport before and after Turnpiking, 1690-1840', Economic History
+      Review 49(3), 1996, pp. 491-515
+    - F.C. Mather, After the Canal Duke (OUP, 1970), pp. 340-349
+    - G.R. Porter, The Progress of the Nation (1851), p. 622

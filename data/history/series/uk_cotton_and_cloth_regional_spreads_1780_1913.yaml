@@ -1,0 +1,135 @@
+id: uk_cotton_and_cloth_regional_spreads_1780_1913
+title: Raw Cotton (Liverpool vs Manchester) and Cotton Cloth (Manchester vs London) Regional Price Spreads, 1790-1900
+unit_source: d/lb
+unit_normalised: d/kg
+geography: Great Britain (Liverpool, Manchester, London)
+breakdown:
+- raw_cotton__liverpool
+- raw_cotton__manchester_spread_over_liverpool
+- cotton_cloth_grey__manchester
+- cotton_cloth_grey__london_spread_over_manchester
+notes: Raw cotton (Liverpool vs Manchester) and cotton cloth (Manchester vs London) regional price spreads (1790-1900).
+  Breakdown encodes good__location.
+observations:
+- year: 1790
+  breakdown: raw_cotton__liverpool
+  value: 16.5
+  value_normalised: 36.38
+  type: observed
+  confidence: high
+  source: Thomas Tooke, History of Prices, Vol. II (1838), p. 401 (West India cotton); James A. Mann (1860), p.
+    95
+  notes: Liverpool/London port wholesale middling cotton ~16.5 d/lb
+- year: 1790
+  breakdown: raw_cotton__manchester_spread_over_liverpool
+  value: 0.12
+  value_normalised: 0.26
+  type: estimate
+  confidence: medium
+  source: W.T. Jackman (1916), Vol. II, p. 518; Edwin A. Pratt (1906), p. 25
+  notes: Bridgewater/Mersey-Irwell freight (~12-15s/ton = 0.064-0.080 d/lb) + cartage/brokerage/storage (~0.04-0.06
+    d/lb) = ~0.12 d/lb (<1% of raw cotton price, spiking to ~0.35 d/lb during estuary frost/wind cartage)
+- year: 1824
+  breakdown: raw_cotton__liverpool
+  value: 8.5
+  value_normalised: 18.74
+  type: observed
+  confidence: high
+  source: James A. Mann, The Cotton Trade of Great Britain (1860), p. 95; Thomas Ellison (1886)
+  notes: Bowed Georgia / Middling Upland Liverpool ~8.5 d/lb
+- year: 1824
+  breakdown: raw_cotton__manchester_spread_over_liverpool
+  value: 0.13
+  value_normalised: 0.29
+  type: estimate
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 518 (15s/ton water carriage = 0.080 d/lb) + Liverpool brokerage 0.5%
+    (~0.043 d/lb)
+  notes: Exact transport+handling wedge ~0.12-0.14 d/lb (1.5% of price); road emergency cartage at 40-60s/ton added
+    0.21-0.32 d/lb
+- year: 1831
+  breakdown: raw_cotton__manchester_spread_over_liverpool
+  value: 0.09
+  value_normalised: 0.2
+  type: estimate
+  confidence: high
+  source: W.T. Jackman (1916), Vol. II, p. 529 (10s/ton L&MR rail carriage = 0.054 d/lb) + handling/brokerage
+  notes: L&MR opening cut Liverpool-Manchester raw-cotton freight from 15s to 10s/ton (0.054 d/lb) and eliminated
+    frost/wind delays
+- year: 1860
+  breakdown: raw_cotton__liverpool
+  value: 6.25
+  value_normalised: 13.78
+  type: observed
+  confidence: high
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886); W. Walker Hanlon (2015)
+  notes: Middling Upland Liverpool annual average 6.25 d/lb
+- year: 1860
+  breakdown: raw_cotton__manchester_spread_over_liverpool
+  value: 0.08
+  value_normalised: 0.18
+  type: estimate
+  confidence: high
+  source: Thomas Ellison (1886); D.A. Farnie (1979)
+  notes: Rail carriage ~8-9s/ton (0.045 d/lb) + 0.5% brokerage (0.031 d/lb) = ~0.08 d/lb (~1.3% of raw cotton value)
+- year: 1900
+  breakdown: raw_cotton__liverpool
+  value: 5.47
+  value_normalised: 12.06
+  type: observed
+  confidence: high
+  source: B.R. Mitchell, British Historical Statistics (1988); UK Board of Trade Statistical Abstract No. 62
+  notes: Middling American Liverpool ~5.47 d/lb; Manchester Ship Canal (1894) further compressed Manchester-Liverpool
+    cotton spread to ~0.05-0.07 d/lb
+- year: 1815
+  breakdown: cotton_cloth_grey__manchester
+  value: 24.0
+  value_normalised: 52.91
+  type: estimate
+  confidence: medium
+  source: Thomas Ellison, The Cotton Trade of Great Britain (1886); G.R. Porter (1851), Sec. II, Ch. II
+  notes: Coarse grey calico/shirtings Manchester wholesale (~24 d/lb cloth weight equivalent; ~6d-8d/yd); London
+    spread ~1.0-1.5 d/lb (~4-6% incl. canal/wagon carriage ~GBP 3-4/ton = 0.35-0.45 d/lb + factor commission)
+- year: 1815
+  breakdown: cotton_cloth_grey__london_spread_over_manchester
+  value: 1.25
+  value_normalised: 2.76
+  type: estimate
+  confidence: low
+  source: W.T. Jackman (1916), Vol. II; Gerard Turnbull (1979); D.A. Farnie (1979)
+  notes: Transport (~0.35-0.45 d/lb by canal/fly-wagon) + London warehouse/commission (~3-4% = ~0.8 d/lb)
+- year: 1850
+  breakdown: cotton_cloth_grey__manchester
+  value: 11.5
+  value_normalised: 25.35
+  type: estimate
+  confidence: medium
+  source: Thomas Ellison (1886); UK Board of Trade Statistical Abstract
+  notes: Power-loom grey shirtings ~11-12 d/lb cloth weight (~3.1d/yd); trunk rail cut Manchester-London carriage
+    to ~25-35s/ton (~0.15 d/lb)
+- year: 1850
+  breakdown: cotton_cloth_grey__london_spread_over_manchester
+  value: 0.45
+  value_normalised: 0.99
+  type: estimate
+  confidence: low
+  source: D.A. Farnie (1979); G.R. Hawke (1970)
+  notes: Rail freight (~0.15 d/lb) + wholesale distribution (~2.5% = ~0.30 d/lb); regional manufactured-good spread
+    compressed sharply
+- year: 1900
+  breakdown: cotton_cloth_grey__manchester
+  value: 9.8
+  value_normalised: 21.61
+  type: estimate
+  confidence: medium
+  source: UK Board of Trade Statistical Abstract No. 62; D.A. Farnie (1979)
+  notes: Standard export grey shirtings ~9.5-10 d/lb cloth weight (~2.5d/yd)
+- year: 1900
+  breakdown: cotton_cloth_grey__london_spread_over_manchester
+  value: 0.25
+  value_normalised: 0.55
+  type: estimate
+  confidence: low
+  source: D.A. Farnie (1979); Board of Trade Railway Returns
+  notes: Overnight express goods rail (~0.12 d/lb) + minimal national wholesale spread (~0.13 d/lb); unified national
+    wholesale market
