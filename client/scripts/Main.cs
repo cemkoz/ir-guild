@@ -666,6 +666,7 @@ public partial class Main : Control
         }
         MaybeAutosave(g);
         MaybeNewSurvey(g);
+        ApplyEra();
         SetSpeed(_speed);
         _debate?.Sync(g);
         _map.QueueRedraw();

@@ -56,7 +56,7 @@ public partial class Main
         col.AddChild(auto);
 
         var eras = new CheckBox { Text = "Towns change with the times (off keeps the 1770 look)", ButtonPressed = CityView.PeriodEditions };
-        eras.Toggled += on => { CityView.PeriodEditions = on; _cityView?.QueueRedraw(); };
+        eras.Toggled += on => { CityView.PeriodEditions = on; _cityView?.QueueRedraw(); ApplyEra(force: true); };
         col.AddChild(eras);
 
         col.AddChild(Ui.Label("Saved games and settings are kept in " + ProjectSettings.GlobalizePath("user://"), 12, UiTheme.InkSoft, true));
