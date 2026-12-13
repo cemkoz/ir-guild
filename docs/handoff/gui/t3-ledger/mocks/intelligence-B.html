@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel=stylesheet href="file:///mnt/project-files/gui-audit/kit/mockkit.css"><link rel=stylesheet href="book.css">
+<style>
+.left{flex:0 0 1010px}.right{flex:1}
+.grid td{height:44px;font:500 19px Franklin;font-variant-numeric:tabular-nums;padding:0 6px}
+.grid td:first-child{font:400 20px Caslon,serif;white-space:nowrap}
+.grid th{font-size:12px;padding:4px 6px}
+.grid td.lo{font-weight:700}
+.grid td.lo::after{content:" ▾";font-size:13px;color:var(--ink-soft)}
+.grid td.hi{font-style:italic;color:var(--ink-soft)}
+.grid td.hi::after{content:" ▴";font-size:13px}
+.grid td.na{color:var(--ink-faint)}
+.grid tr.sel td{background:var(--paper-light);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gilt);margin-left:4px;vertical-align:3px}
+.seg{display:inline-flex;border:1px solid var(--edge)}.seg span{padding:4px 12px;font:500 16px Franklin;color:var(--ink-soft)}.seg span.on{background:var(--ink);color:var(--paper)}
+.tchip{display:inline-block;padding:2px 9px;margin:0 4px 4px 0;font:500 15px Franklin;border:1px solid var(--edge);color:var(--ink-soft)}
+.tchip.on{background:var(--ink);color:var(--paper)}
+.big{font:500 34px Franklin;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div class="topbar"><span>top bar (t2)</span><span style="flex:1"></span><span class="tb">Ledger</span><span class="tb on">Intelligence</span><span class="tb">Parliament</span><span class="tb">Compendium</span></div>
+<div class="frame">
+ <div class="page left">
+  <div style="display:flex;align-items:baseline;gap:16px"><h1>Intelligence</h1><span class="sub">1 March 1771</span><span style="flex:1"></span>
+   <span class="navbtn">←</span><span class="navbtn">→</span><span class="navbtn">Esc ✕</span></div>
+  <div class="tabs"><span class="tab on">Goods</span><span class="tab">Houses</span><span class="tab">Towns</span><span class="tab">Overseas</span><span class="tab">Afloat <span class="b">2</span></span><span class="tab">Dispatches <span class="b">5</span></span><span class="tab">Nation</span></div>
+  <div style="display:flex;gap:14px;align-items:center;margin-bottom:8px">
+   <span class="seg"><span>List</span><span class="on">Town grid</span></span>
+   <span class="seg"><span class="on">All</span><span>Raw</span><span>Middle</span><span>Finished</span></span>
+   <span class="seg"><span class="on">Home</span><span>+ Abroad</span></span>
+   <span style="flex:1"></span><span class="faint" style="font:500 14px Franklin">▾ cheapest · ▴ dearest · <span class="dot"></span> your stock</span>
+  </div>
+  <table class="grid">
+   <tr><th>Good · unit</th><th>Birmingham</th><th>Liverpool</th><th>London</th><th>Manchester</th><th>Newcastle</th><th>Sheffield</th><th>Year</th></tr>
+   <tr><td><span class="icon b"></span>Bar iron <span class="faint" style="font-size:15px">ton</span></td><td class=lo>16.94</td><td>20.66</td><td>21.11</td><td>20.71</td><td class=hi>24.05</td><td>20.13</td><td>▲9%</td></tr>
+   <tr><td><span class="icon u"></span>Coal <span class="faint" style="font-size:15px">ton</span></td><td>0.526</td><td>0.522</td><td class=hi>1.16</td><td class=lo>0.481</td><td>0.638</td><td>0.566</td><td>▲4%</td></tr>
+   <tr class=sel><td><span class="icon"></span>Cotton cloth <span class="faint" style="font-size:15px">10 yd</span></td><td>0.521</td><td>0.542</td><td>0.542</td><td class=lo>0.510<span class=dot></span></td><td class=hi>0.573</td><td>0.531</td><td>▲4%</td></tr>
+   <tr><td><span class="icon b"></span>Cotton yarn <span class="faint" style="font-size:15px">lb</span></td><td class=na>–</td><td class=na>–</td><td class=na>–</td><td>0.150</td><td class=na>–</td><td class=na>–</td><td>▲1%</td></tr>
+   <tr><td><span class="icon"></span>Cutlery <span class="faint" style="font-size:15px">gross</span></td><td>1.34</td><td class=lo>0.925</td><td>1.33</td><td>1.33</td><td class=hi>1.39</td><td>1.24</td><td>▼2%</td></tr>
+   <tr><td><span class="icon u"></span>Wheat <span class="faint" style="font-size:15px">qr</span></td><td class=hi>2.64</td><td class=lo>2.07</td><td>2.13</td><td>2.27</td><td>2.33</td><td>2.34</td><td>▲3%</td></tr>
+   <tr><td><span class="icon"></span>Hardware <span class="faint" style="font-size:15px">cwt</span></td><td class=lo>0.594</td><td>0.872</td><td>0.909</td><td>0.848</td><td class=hi>1.01</td><td>0.824</td><td>▲2%</td></tr>
+   <tr><td><span class="icon u"></span>Iron ore <span class="faint" style="font-size:15px">ton</span></td><td class=hi>0.268</td><td class=na>–</td><td class=na>–</td><td class=na>–</td><td class=lo>0.238</td><td class=na>–</td><td>▲1%</td></tr>
+   <tr><td><span class="icon b"></span>Machinery <span class="faint" style="font-size:15px">ton</span></td><td class=lo>36.73</td><td>40.06</td><td class=hi>44.47</td><td>37.82</td><td>44.17</td><td>41.23</td><td>▲1%</td></tr>
+   <tr><td><span class="icon b"></span>Pig iron <span class="faint" style="font-size:15px">ton</span></td><td class=lo>5.42</td><td class=na>–</td><td>8.59</td><td class=hi>9.14</td><td>8.08</td><td>8.72</td><td>▲1%</td></tr>
+   <tr><td><span class="icon u"></span>Raw cotton <span class="faint" style="font-size:15px">10 lb</span></td><td class=na>–</td><td>0.573</td><td class=na>–</td><td>0.573</td><td class=na>–</td><td class=na>–</td><td>▼2%</td></tr>
+   <tr><td><span class="icon u"></span>Soda ash <span class="faint" style="font-size:15px">ton</span></td><td class=hi>18.47</td><td>14.23</td><td>15.90</td><td>15.37</td><td class=lo>14.44</td><td>16.96</td><td>▲1%</td></tr>
+  </table>
+  <div class="faint" style="font:500 14px Franklin;margin-top:8px">£ per unit shown in the first column. Click a row for the good; click a cell for that town's market.</div>
+ </div>
+ <div class="page right light">
+  <div style="display:flex;align-items:center;gap:12px"><span class="icon" style="width:40px;height:40px"></span><h2>Cotton cloth</h2><span class="soft">per 10 yard</span><span style="flex:1"></span><span class="navbtn">Pin ☆</span><span class="navbtn">Full page ↗</span></div>
+  <div style="display:flex;gap:40px;margin:14px 0 10px">
+   <div><div class="cap">National</div><div class="big">£0.536</div><div class="soft" style="font:500 15px Franklin">▲ 4% on the year</div></div>
+   <div><div class="cap">Cheapest</div><div class="big">£0.510</div><div class="soft" style="font:500 15px Franklin">Manchester</div></div>
+   <div><div class="cap">Dearest</div><div class="big">£0.573</div><div class="soft" style="font:500 15px Franklin">Newcastle · +12%</div></div>
+   <div><div class="cap">You hold</div><div class="big profit">14,000 yd</div><div class="soft" style="font:500 15px Franklin">Manchester</div></div>
+  </div>
+  <div class="cap" style="margin-top:6px">Price, 15 months · band = all towns</div>
+  <svg width="740" height="300" style="background:var(--paper);border:1px solid var(--edge);margin-top:6px">
+   <g stroke="#C9B892" stroke-dasharray="4 4"><line x1=40 y1=50 x2=730 y2=50 /><line x1=40 y1=130 x2=730 y2=130 /><line x1=40 y1=210 x2=730 y2=210 /></g>
+   <g font-family="Franklin" font-size="13" fill="#5A4E44"><text x=2 y=54>0.58</text><text x=2 y=134>0.54</text><text x=2 y=214>0.50</text><text x=40 y=290>Jan 1770</text><text x=650 y=290>Feb 1771</text></g>
+   <path d="M40,175 L140,175 L240,140 L340,140 L440,110 L540,100 L640,100 L730,60 L730,215 L640,205 L540,200 L440,205 L340,205 L240,235 L140,240 L40,215 Z" fill="#B7C6C4" opacity=".55"/>
+   <polyline fill=none stroke="#5A4E44" stroke-width="2" stroke-dasharray="6 5" points="40,195 140,195 240,175 340,170 440,160 540,155 640,155 730,140"/>
+   <polyline fill=none stroke="#2B2420" stroke-width="3.5" points="40,210 140,225 240,225 340,210 440,210 540,210 640,210 730,165"/>
+   <circle cx=730 cy=165 r=6 fill="#2B2420"/>
+   <text x=640 y=158 font-family="Franklin" font-size="15" fill="#2B2420">£0.510</text>
+   <text x=560 y=140 font-family="Franklin" font-size="13" fill="#5A4E44">mean</text>
+  </svg>
+  <div style="margin-top:8px"><span class="tchip">Birmingham</span><span class="tchip">Liverpool</span><span class="tchip">London</span><span class="tchip on">Manchester</span><span class="tchip">Newcastle</span><span class="tchip">Sheffield</span></div>
+  <div class="cap" style="margin-top:14px">Moving the price</div>
+  <div style="font-size:19px;margin-top:4px">▲ Fashion for printed calicoes <span class="soft">demand · +22%/decade · confirmed</span></div>
+  <div style="font-size:19px" class="soft">⌧ Ocean sail c.1776 · canal c.1777 <span class="faint">likely</span></div>
+  <div class="cap" style="margin-top:14px">Chain</div>
+  <div style="font-size:19px;margin-top:4px"><span class="link">Cotton yarn</span> £0.150/lb → <b>weaving shed</b> → cotton cloth · <span class="profit">your 1 shed, 2,000 yd/wk</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px"><span class="btn">Plan a shipment</span><span class="btn">Sell 14,000 yd here</span><span class="btn">About ↗</span></div>
+ </div>
+</div>
+<div class="annot" style="left:60px;top:960px;width:940px">Price-Current folded in as the Goods "Town grid" view. Neutral ink: cheapest bold ▾, dearest italic ▴, no red/green fills (Cem: colour only for your own results). One unit per good, same in every book.</div>
+<div class="annot" style="left:1300px;top:540px;width:520px">One highlighted town over a min–max band replaces 6 dashed lines with no labels</div>
+<div class="annot" style="left:540px;top:12px;width:560px">"Your works" leaves Intelligence for the Ledger; Price-Current leaves the strip-only entry</div>
+</body></html>
