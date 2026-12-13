@@ -34,9 +34,9 @@ public partial class Main
             : "Raw cotton lands at Liverpool. A route from Liverpool to " + home + " keeps your mill supplied each month; another can carry your yarn to where it is dear.";
         return new[]
         {
-            new Letter("Your home town", $"Sir, the house's business begins at {home}. Every town keeps its own market and its own plots; the map shows how they are joined by road, river and canal.",
-                $"Click {home} on the map to open its town plan.", m => m._cityView.Visible),
-            new Letter("A plot of ground", "Each plot in the town plan suits certain works: a riverside plot for a mill, a pithead for a pit, a town plot for a workshop. Clicking one shows what can be built there.",
+            new Letter("Your home town", $"Sir, the house's business begins at {home}. Every town keeps its own market and its own plots; the map shows how they are joined by road, river and canal. One click on a town opens its card (markets, industry, routes); a second click opens its town plan.",
+                $"Click {home} twice on the map to open its town plan.", m => m._cityView.Visible),
+            new Letter("A plot of ground", "Each plot in the town plan suits certain works: a riverside plot for a mill, a pithead for a pit, a town plot for a workshop. Clicking one lists what can be built there: each works with its cost, a profit range priced at the last year's prices, its payback and a verdict. Open a row to see what it takes in and puts out.",
                 "Click an empty plot and read the build list.", m => m._buildCard.Visible || m.MyBuildings() > m._tutBuildings),
             new Letter("Build a works", works + " Every works pays wages whether it runs or not, so keep it supplied.",
                 "Build one works.", m => m.MyBuildings() > m._tutBuildings),
@@ -44,9 +44,9 @@ public partial class Main
                 "Let a week pass.", m => m._game!.Tick >= m._tutStartTick + 7),
             new Letter("Moving goods", route + " Open the town card's Routes tab to set one up.",
                 "Set up a trade route.", m => m.MyRoutes() > m._tutRoutes),
-            new Letter("The Price-Current", "Prices differ from town to town and drift with harvests, wars and inventions. The Price-Current, on the strip at the foot of the screen, sets every good in every town side by side.",
+            new Letter("The Price-Current", "Prices differ from town to town and drift with harvests, wars and inventions. The Price-Current, on the strip at the foot of the screen, sets every good in every town side by side, with ten years of prices by town. Pin a good there and the ↑ on the strip opens a dock with your town's prices, your goods on the way and the pinned good's chart.",
                 "Open the Price-Current.", m => m._tutSawPriceBook),
-            new Letter("Keeping the books", "The Ledger (key L) shows what each works and route earned and cost, month by month. Read it before you add to a losing line.",
+            new Letter("Keeping the books", "The Ledger (key L) shows what each works and route earned and cost, month by month. Under Works, open a row for its last three months' accounts, its chain, and what supplying yourself saves over buying at market. Read it before you add to a losing line.",
                 "Open the Ledger.", m => m._ledgerOpen),
             new Letter("See out the year", "You have the tools of the trade. Watch your cash: six months beyond your credit line means ruin. The Guide tab and the Compendium answer most questions.",
                 "Reach January 1771.", m => m._game!.Snap.Year >= 1771),
