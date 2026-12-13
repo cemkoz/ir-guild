@@ -1,0 +1,51 @@
+<!doctype html><html><head><link rel=stylesheet href="file:///mnt/project-files/gui-audit/kit/mockkit.css"><link rel=stylesheet href="common.css">
+<style>.pp{position:absolute;display:flex;flex-direction:column;align-items:center}
+.bar{width:14px;background:repeating-linear-gradient(0deg,#2B2420 0 2px,#5A4E44 2px 4px);border:1px solid #2B2420}
+.plate{background:var(--paper-light);border:1px solid var(--ink);padding:2px 8px;font:600 17px Franklin;font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:2px}
+.plate i{font:500 14px Franklin;color:var(--ink-soft);font-style:normal}
+.tag{font:700 12px Franklin;letter-spacing:.08em;background:var(--ink);color:var(--paper-light);padding:1px 6px;margin-bottom:2px}
+</style></head><body>
+<img class=bg src="file:///mnt/project-files/gui-audit/teams/t1-map/baseline/map-merchant-1771.png">
+<div class=patch style="left:0;top:925px;width:268px;height:105px;background:#b7c6c4"></div>
+<div class=patch style="left:8px;top:66px;width:170px;height:38px;background:#b5c3c1"></div>
+<div class=patch style="left:450px;top:443px;width:240px;height:20px;background:#dcd0ac"></div>
+<!-- wash everything to push base map back -->
+<div class=patch style="left:0;top:64px;width:1255px;height:972px;background:rgba(239,230,210,.45)"></div>
+
+<!-- price columns -->
+<div class=pp style="left:690px;top:100px;flex-direction:row;gap:6px;align-items:center"><div class=bar style="height:0;width:0;border:0"></div><div class=plate>£0.573 <i>▲15%</i></div><div class=tag>DEAREST</div></div>
+<div class=pp style="left:400px;bottom:603px;width:124px"><div class=plate style="transform:translateX(-62px)">£0.520 <i>▲4%</i></div><div class=bar style="height:30px"></div></div>
+<div class=pp style="left:505px;bottom:620px;width:124px"><div class=tag style="background:var(--paper-light);color:var(--ink);border:1.5px solid var(--ink)">CHEAPEST</div><div class=plate>£0.510 <i>▲2%</i></div><div class=bar style="height:22px"></div></div>
+<div class=pp style="left:614px;bottom:597px;width:124px"><div class=plate style="transform:translateX(66px)">£0.548 <i>▲10%</i></div><div class=bar style="height:50px"></div></div>
+<div class=pp style="left:554px;bottom:379px;width:124px"><div class=plate>£0.556 <i>▲11%</i></div><div class=bar style="height:56px"></div></div>
+<div class=pp style="left:801px;bottom:143px;width:124px"><div class=plate>£0.529 <i>▲6%</i></div><div class=bar style="height:36px"></div></div>
+<!-- abroad -->
+<div style="position:absolute;left:162px;top:336px" class=plate>£0.61 <i>·  9 wk</i></div>
+<div style="position:absolute;left:1000px;top:258px" class=plate>£0.58 <i>· 3 wk</i></div>
+<div style="position:absolute;left:1010px;top:592px" class=plate>— <i>no market</i></div>
+
+<!-- lens header with good picker -->
+<div style="position:absolute;left:14px;top:76px;background:var(--paper-light);border:1px solid var(--ink);padding:8px 14px;box-shadow:2px 3px 0 rgba(43,36,32,.18);width:330px">
+ <div class=caps style="font-size:13px">Prices · per 10 yard · vs normal</div>
+ <div style="display:flex;align-items:center;gap:10px;margin-top:4px;font-size:24px"><span style="font-size:26px">▦</span><b>Cotton cloth</b><span style="margin-left:auto;font-size:18px;color:var(--ink-soft)">▾</span></div>
+ <div style="font-size:16px;color:var(--ink-soft);font-style:italic">Best spread now: Manchester → Newcastle <span class=num style="font-style:normal;color:var(--ink)">£0.063</span></div>
+</div>
+
+<div class=lensbar style="left:330px;top:958px;width:auto;display:flex;padding:0 6px;align-items:center">
+ <div class=lens><span>⚜</span><span class=k>1</span></div>
+ <div class=lens><span>⇄</span><span class=k>2</span></div>
+ <div class="lens on"><span style="font-family:Caslon">£</span><small>Prices</small><span class=k>3</span></div>
+ <div class=lens><span>⛏</span><span class=k>4</span></div>
+ <div class=lens><span>⚓</span><span class=k>5</span></div>
+ <div style="width:1px;height:50px;background:var(--edge);margin:0 6px"></div>
+ <div class=lens><span>⌂</span><span class=k>6</span></div>
+ <div class=lens><span>⚖</span><span class=k>7</span></div>
+</div>
+<div class=legend style="left:12px;top:900px;width:300px">
+ <div class=caps>Prices</div>
+ <div><span class=bar style="display:inline-block;height:22px"></span> column = dearer than normal</div>
+ <div><span class=plate style="font-size:14px;padding:0 4px">£0.51</span> price now · weeks old abroad</div>
+</div>
+<div class=annot style="left:905px;top:962px;width:330px">Neutral ink only (Cem): height + ▲% carry the signal, not red/green.</div>
+<div class=annot style="left:360px;top:110px;width:300px">Pin a good from the Price-current → map opens in this lens (Vic3 "market" map mode).</div>
+</body></html>

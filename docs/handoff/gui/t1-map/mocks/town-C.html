@@ -1,0 +1,34 @@
+<!doctype html><html><head><link rel=stylesheet href="file:///mnt/project-files/gui-audit/kit/mockkit.css"><link rel=stylesheet href="common.css">
+<style>.est{position:absolute;background:var(--paper-light);border:1.5px solid var(--prussian);padding:1px 7px;font:600 16px Franklin;white-space:nowrap;color:var(--ink)}
+.est.best{background:var(--prussian);color:var(--paper-light)}</style></head><body>
+<img class=bg src="file:///mnt/project-files/gui-audit/teams/t1-map/baseline/town-manchester-preview.png">
+<svg class=bg viewBox="0 0 1920 1080">
+ <defs><mask id=m><rect x=0 y=0 width=1920 height=1080 fill=white />
+  <rect x=58 y=333 width=82 height=40 fill=black /><rect x=372 y=422 width=80 height=40 fill=black /><rect x=602 y=335 width=80 height=40 fill=black />
+  <rect x=727 y=188 width=80 height=40 fill=black /><rect x=212 y=650 width=90 height=120 fill=black /><rect x=878 y=803 width=80 height=40 fill=black />
+  <rect x=686 y=686 width=84 height=56 fill=black /><rect x=458 y=492 width=92 height=60 fill=black />
+ </mask>
+ <marker id=ah markerUnits=userSpaceOnUse markerWidth=18 markerHeight=18 refX=12 refY=9 orient=auto><path d="M0,0 L18,9 L0,18 z" fill="#2F4F6F"/></marker></defs>
+ <rect x=18 y=148 width=1218 height=798 fill="rgba(43,36,32,.42)" mask="url(#m)"/>
+ <!-- production chain: raw cotton from market hall -> new mill -> your weaving shed -->
+ <path d="M470,535 C380,600 320,640 290,690" stroke="#F7F1E3" stroke-width=9 fill=none />
+ <path d="M470,535 C380,600 320,640 290,690" stroke="#2F4F6F" stroke-width=4 fill=none marker-end="url(#ah)"/>
+ <path d="M300,735 C450,760 560,730 680,715" stroke="#F7F1E3" stroke-width=9 fill=none />
+ <path d="M300,735 C450,760 560,730 680,715" stroke="#2F4F6F" stroke-width=4 fill=none marker-end="url(#ah)"/>
+ <rect x=686 y=686 width=84 height=56 fill=none stroke="#8E2F3A" stroke-width=4 />
+</svg>
+<div class=chip style="position:absolute;left:330px;top:575px;border-color:#2F4F6F">raw cotton 540 lb/wk · market</div>
+<div class=chip style="position:absolute;left:405px;top:752px;border-color:#2F4F6F">yarn 450 lb/wk → your shed (needs 2,000)</div>
+<div class=chip style="position:absolute;left:676px;top:650px"><span class=pen></span>Weaving shed</div>
+<!-- estimates on every fitting plot -->
+<div class="est best" style="left:170px;top:678px;padding:3px 9px">Riverside 4 · £75–81 ★</div>
+<div class=est style="left:52px;top:303px">£75–81</div>
+<div class=est style="left:368px;top:392px">£75–81</div>
+<div class=est style="left:598px;top:305px">£75–81</div>
+<div class=est style="left:722px;top:158px">£75–81</div>
+<div class=est style="left:874px;top:773px">£72–78 <span style="font-weight:500;color:var(--ink-soft)">far from shed</span></div>
+<!-- mode banner -->
+<div style="position:absolute;left:14px;top:76px;background:var(--prussian);color:var(--paper-light);padding:8px 16px;font-size:22px;border:1px solid var(--ink)">Placing <b>Spinning mill</b> · 6 plots fit · <span style="opacity:.8">Esc to cancel</span></div>
+<div class=annot style="left:960px;top:400px;width:270px">Build-first mode: pick a works, the plan lights every plot it fits with its estimate; the rest of town dims.</div>
+<div class=annot style="left:820px;top:560px;width:300px">Anno 1800 production-chain lines: where inputs come from and which of your works the output feeds.</div>
+</body></html>
