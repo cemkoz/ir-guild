@@ -824,20 +824,72 @@ public partial class Main : Control
     private void TownIndustry(CitySnapshot c)
     {
         var g = _game!;
-        _cityBody.AddChild(Ui.Label("Works in " + c.Name, 17));
         var here = g.Snap.Buildings.Where(b => b.City == _city).ToList();
+        _cityBody.AddChild(Ui.Label($"Works in {c.Name} · {here.Count}", 17));
         if (here.Count == 0) _cityBody.AddChild(Ui.Label("No firm owns works here yet.", 13, UiTheme.InkSoft));
-        foreach (var grp in here.GroupBy(b => b.Firm))
+        // Each works: its building icon, the owner's arms, name and owner, last month's output, and its state.
+        foreach (var grp in here.GroupBy(b => b.Firm).OrderBy(x => g.IsMe(g.Snap.Firms.First(f => f.Id == x.Key)) ? 0 : 1).ThenBy(x => x.Key, StringComparer.Ordinal))
         {
             var firm = g.Snap.Firms.First(f => f.Id == grp.Key);
-            string who = g.IsMe(firm) ? "You" : firm.Name;
-            _cityBody.AddChild(Ui.Label($"{who}: " + string.Join(", ", grp.GroupBy(b => b.Type).Select(t =>
-                $"{BuildingName(t.Key)}{(t.Count() > 1 ? " ×" + t.Count() : "")}")), 14, g.IsMe(firm) ? UiTheme.Gold : UiTheme.Ink, true));
+            bool mine = g.IsMe(firm);
+            foreach (var b in grp.OrderBy(b => b.Type, StringComparer.Ordinal).ThenBy(b => b.Id))
+            {
+                var card = new PanelContainer();
+                card.AddThemeStyleboxOverride("panel", Folio.RowBox(false));
+                var row = Ui.Row();
+                row.AddThemeConstantOverride("separation", 10);
+                row.AddChild(new TextureRect { Texture = CityView.Icon(b.Type), CustomMinimumSize = new Vector2(44, 38), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                    StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, SizeFlagsVertical = SizeFlags.ShrinkCenter });
+                var crest = new TextureRect { Texture = CrestFor(firm.Id), CustomMinimumSize = new Vector2(30, 34), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                    StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, SizeFlagsVertical = SizeFlags.ShrinkCenter, TooltipText = mine ? "Your house" : firm.Name };
+                row.AddChild(crest);
+                var names = Ui.Column(0);
+                names.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                names.AddChild(Ui.Label(BuildingName(b.Type) + (b.Level > 1 ? $", size {b.Level}" : ""), 16, UiTheme.Ink, true));
+                names.AddChild(Ui.Italic(mine ? "Your house" : firm.Name, 13, mine ? UiTheme.Gold : UiTheme.InkSoft));
+                names.AddChild(Ui.Label(OutputText(g.Data, b), 13, UiTheme.InkSoft, true));
+                row.AddChild(names);
+                string st = b.Status switch { "Working" => "working", "NoInputs" => "short of inputs", "Unprofitable" => "idle: unprofitable", "NoCash" => "idle: no cash", _ => b.Status.ToLowerInvariant() };
+                var stl = Ui.Caps(st, 10, b.Status == "Working" ? Palette.Verdigris : Palette.Vermilion);
+                stl.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+                row.AddChild(stl);
+                if (mine)
+                {
+                    var p = Ui.Label((b.ProfitLastMonth >= 0 ? "+" : "−") + Ui.Money(Math.Abs(b.ProfitLastMonth)) + " /mo", 15, Ui.ProfitColor(b.ProfitLastMonth));
+                    p.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+                    row.AddChild(p);
+                }
+                card.AddChild(row);
+                _cityBody.AddChild(card);
+            }
         }
 
         _cityBody.AddChild(Ui.Rule());
-        _cityBody.AddChild(Ui.Label(_cityView.Visible ? "To build, click an empty plot on the town plan." : "To build, open the town: click it on the map.", 14, UiTheme.InkSoft, true));
+        _cityBody.AddChild(Ui.Label(_cityView.Visible ? "To build, click an empty plot on the town plan." : "To build, click the town on the map again to open its plan.", 14, UiTheme.InkSoft, true));
         _cityBody.AddChild(InfoLink(c.Abroad ? "overseas" : "towns", _city, "Plots, local trade, banks and carriage"));
+    }
+
+    private static readonly string[] CrestFiles = { "crest_ex1_cog_pale", "crest_ex2_beehive", "crest_ex3_widow_sheaf", "crest_ex4_ship_chief",
+        "crest_ex5_anchor_chevron", "crest_ex6_house_mark", "crest_ex7_lion_quarterly", "crest_ex8_stag_bend" };
+    private static readonly Dictionary<string, Texture2D?> CrestTex = new();
+
+    /// <summary>A house's arms: the player's by family class (as in the Family tab), rivals' fixed per firm id.</summary>
+    private Texture2D? CrestFor(string firmId)
+    {
+        var g = _game!;
+        string file;
+        var fam = g.Snap.Families?.FirstOrDefault(f => f.Firm == firmId);
+        if (firmId == g.Me && fam != null)
+            file = fam.Class switch { "Gentry" or "Peer" => "crest_ex8_stag_bend", "Merchant" => "crest_ex4_ship_chief", "Manufacturer" => "crest_ex1_cog_pale", _ => "crest_ex2_beehive" };
+        else
+        {
+            int h = 0;
+            foreach (char ch in firmId) h = (h * 31 + ch) & 0x7fffffff;
+            file = CrestFiles[h % CrestFiles.Length];
+        }
+        if (CrestTex.TryGetValue(file, out var t)) return t;
+        string path = $"res://assets/dynasty/crest/examples/{file}.svg";
+        return CrestTex[file] = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
     }
 
     private static readonly Dictionary<string, Texture2D?> GoodIcons = new();
