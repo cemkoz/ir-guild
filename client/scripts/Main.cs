@@ -38,7 +38,7 @@ public partial class Main : Control
     private Label _strip = null!, _stripCash = null!;
     private Sparkline _spark = null!;
     private Button _dispatchBtn = null!;
-    private const int TopBarHeight = 60, StripHeight = 46, CardWidth = 640, CardMargin = 12;
+    private const int TopBarHeight = 60, StripHeight = 46, CardWidth = 680, CardMargin = 12;
     private string _latestEvent = "";
     private Label _netStatus = null!;
     private Control _treasuryBox = null!;
@@ -85,7 +85,14 @@ public partial class Main : Control
                 g.Do(new CreateRouteCommand(g.Tick, g.Me, "manchester", "london", "cotton_cloth", 7000, false, true));
                 g.Do(new CreateRouteCommand(g.Tick, g.Me, "sheffield", "liverpool", "cutlery", 100, true, true));
             }
-            if (_args.TryGetValue("advance", out var adv)) for (int i = 0; i < int.Parse(adv, CultureInfo.InvariantCulture); i++) _game!.AdvanceMonth();
+            if (_args.TryGetValue("advance", out var adv))
+            {
+                // No UI refresh per month: hundreds of rebuilds with no frame between them exhaust Godot's message queue.
+                _batch = true;
+                for (int i = 0; i < int.Parse(adv, CultureInfo.InvariantCulture); i++) _game!.AdvanceMonth();
+                _batch = false;
+                Refresh();
+            }
             if (_args.TryGetValue("city", out var city)) SelectCity(city);
             if (_args.TryGetValue("view", out var view) && view == "town") EnterCity(_city);
             if (_args.TryGetValue("open", out var open) && open.Split(':') is [var list, var row]) Folio.Open(list, row); // e.g. members:3, build:spinning_mill
@@ -112,6 +119,59 @@ public partial class Main : Control
         }
     }
 
+    private int _ovStep, _ovWait;
+
+    /// <summary>Headless check (--overflow): visit every card tab and town tab, report any that scroll sideways.</summary>
+    private void OverflowCheck()
+    {
+        var views = new List<(int tab, string town)>();
+        foreach (var t in new[] { "market", "industry", "routes" }) views.Add((0, t));
+        for (int i = 1; i < _tabs.GetTabCount(); i++) views.Add((i, ""));
+        if (_ovWait++ < 4) return;
+        _ovWait = 0;
+        if (_ovStep > 0)
+        {
+            var (pt, ptown) = views[_ovStep - 1];
+            foreach (var sc in FindAll<ScrollContainer>(_card))
+                if (sc.IsVisibleInTree() && sc.GetHScrollBar().Visible)
+                    GD.Print($"OVERFLOW tab={_tabs.GetTabTitle(pt)} {ptown} width={sc.Size.X:0} content={sc.GetChild<Control>(0).GetCombinedMinimumSize().X:0}"
+                        + " widest=" + Widest(sc.GetChild<Control>(0)));
+        }
+        if (_ovStep >= views.Count) { GD.Print("OVERFLOW-CHECK done"); GetTree().Quit(); return; }
+        var (tab, town) = views[_ovStep++];
+        _tabs.CurrentTab = tab;
+        if (town != "") _townTab = town;
+        Refresh();
+    }
+
+    private static string Widest(Control c)
+    {
+        var path = new List<string>();
+        var cur = c;
+        while (true)
+        {
+            var kids = cur.GetChildren().OfType<Control>().Where(k => k.Visible).ToList();
+            if (kids.Count == 0) break;
+            var w = kids.OrderByDescending(k => k.GetCombinedMinimumSize().X).First();
+            if (cur is HBoxContainer || cur is HFlowContainer || cur is GridContainer)
+            {
+                path.Add($"{cur.GetType().Name}[{string.Join(",", kids.Select(k => $"{k.GetType().Name}:{k.GetCombinedMinimumSize().X:0}" + (k is Label l ? $"'{l.Text}'" : k is Button b ? $"'{b.Text}'" : "")))}]");
+                break;
+            }
+            cur = w;
+        }
+        return string.Join(" > ", path);
+    }
+
+    private static IEnumerable<T> FindAll<T>(Node n) where T : Node
+    {
+        foreach (var c in n.GetChildren())
+        {
+            if (c is T t) yield return t;
+            foreach (var d in FindAll<T>(c)) yield return d;
+        }
+    }
+
     private void ParseArgs()
     {
         var a = OS.GetCmdlineUserArgs();
@@ -126,6 +186,7 @@ public partial class Main : Control
             GetViewport().GetTexture().GetImage().SavePng(shot);
             GetTree().Quit();
         }
+        if (_args.ContainsKey("overflow") && _game != null) { OverflowCheck(); return; }
         if (PumpLobby()) return;
         if (_game?.Net != null)
         {
@@ -670,9 +731,11 @@ public partial class Main : Control
 
     private void Refresh() => Refresh(false);
 
+    private bool _batch;
+
     private void Refresh(bool fromTick)
     {
-        if (_game is null) return;
+        if (_game is null || _batch) return;
         var g = _game;
         var p = g.Player;
         _date.Text = $"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
