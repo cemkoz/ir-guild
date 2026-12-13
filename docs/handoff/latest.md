@@ -35,3 +35,13 @@
 - Raw cotton now only arrives by sea. Carrier controller floor fix (see ADR-008): 1 of 66 markets flagged.
 - Next: Hamburg yarn supply; Cotton Famine magnitude (×2.8 vs ×3–4); pithead coal drift; trader-only CAGR check with
   ports (playtest); credit panics; family know-how and marriage; UI v3.1 Row→Folio.
+
+## Dynasty, 2026-12-13 (ADR-013)
+- Shipped: `src/IRGuild.Sim/Dynasty/` (families, people, know-how, marriage market, sons-in-law as managers, positional status,
+  offices and honours, patronage), `data/game/dynasty.json` (+ schema), Family tab (`client/scripts/FamilyCouncil.cs`), opens each January.
+- Hooks in core: WorldState/StateHasher/Simulation (Init + January), Management (appointees), FirmSystems (salary, loss, know-how
+  factor), Credit.Limit (status multiplier + land), SimCommand registrations, WorldSnapshot.Families, GameData.Dynasty.
+- Politics: `StatusQuery` is the interface (Sigma, Rank, SeatsHeld/SetSeatsHeld, AddStatus). Parliament's StatusBridge swaps to it.
+- Next: calibrate to Gemini T8 (sorting tables, portions, life tables) and T11 (honours per decade, land purchases by new wealth);
+  strict settlement/entail; AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;
+  Playtest moments: top-σ persistence, share of AI wealth in land, firm survival with and without the layer.

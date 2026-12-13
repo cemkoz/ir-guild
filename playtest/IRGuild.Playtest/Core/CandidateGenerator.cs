@@ -95,7 +95,8 @@ public sealed class CandidateGenerator
             {
                 if (!x.HasMarket(d, o.Good)) { ok = false; break; }
                 long q = batches * o.Quantity;
-                rev += x.QuoteSell(d, o.Good, q) - x.Carriage(c, d, o.Good, q);
+                long sale = x.QuoteSell(d, o.Good, q);
+                rev += sale - x.Carriage(c, d, o.Good, q) - (long)(sale * x.Risk(c, d, o.Good).LossRate);
             }
             if (!ok) continue;
             if (d != c) rev -= (long)(rev * ShippingHaircut);
@@ -250,6 +251,18 @@ public sealed class CandidateGenerator
         }
     }
 
+    private static double InsuranceLoading(BotContext x) => Num.D(x.Data.Economy.InsuranceLoading);
+
+    /// <summary>Expected monthly cost of marine risk, insuring when the premium (loading × risk × cost) is below the
+    /// expected loss of the sale value carried uninsured.</summary>
+    private static (double Risk, bool Insure, long Cost) RiskCost(BotContext x, int a, int b, int g, long buy, long sell)
+    {
+        double lr = x.Risk(a, b, g).LossRate;
+        if (lr <= 0) return (0, false, 0);
+        double prem = lr * InsuranceLoading(x) * buy, self = lr * sell;
+        return prem < self ? (lr, true, (long)prem) : (lr, false, (long)self);
+    }
+
     private IEnumerable<Plan> Routes(BotContext x)
     {
         var d = x.Data;
@@ -271,10 +284,11 @@ public sealed class CandidateGenerator
                     if (q <= 0) continue;
                     long buy = x.QuoteBuy(a, g, q);
                     long sell = x.QuoteSell(b, g, q);
-                    long profit = (long)(sell * (1 - ShippingHaircut)) - buy - x.Carriage(a, b, g, q);
+                    var (risk, insure, riskCost) = RiskCost(x, a, b, g, buy, sell);
+                    long profit = (long)(sell * (1 - ShippingHaircut)) - buy - x.Carriage(a, b, g, q) - riskCost;
                     long workingCapital = (buy + x.Carriage(a, b, g, q)) * (x.LagMonths(a, b, g) + 1);
-                    var p = new Plan($"route {q} {d.Goods[g].Id}/month {d.Cities[a].Id}->{d.Cities[b].Id}", PlanKind.Route,
-                        new SimCommand[] { new CreateRouteCommand(x.Tick, x.FirmId, d.Cities[a].Id, d.Cities[b].Id, d.Goods[g].Id, q, true, true) },
+                    var p = new Plan($"route {q} {d.Goods[g].Id}/month {d.Cities[a].Id}->{d.Cities[b].Id}" + (insure ? " insured" : ""), PlanKind.Route,
+                        new SimCommand[] { new CreateRouteCommand(x.Tick, x.FirmId, d.Cities[a].Id, d.Cities[b].Id, d.Goods[g].Id, q, true, true, insure) },
                         Array.Empty<FollowUp>(), workingCapital, profit);
                     if (best is null || p.EstMonthlyProfit > best.EstMonthlyProfit) best = p;
                 }
@@ -292,7 +306,10 @@ public sealed class CandidateGenerator
             if (!r.BuyAtOrigin || !r.SellAtDestination) continue; // in-house legs are judged with their works
             int a = d.CityIndex(r.From), b = d.CityIndex(r.To), g = d.GoodIndex(r.Good);
             long q = r.QuantityPerMonth;
-            long margin = x.QuoteSell(b, g, q) - x.QuoteBuy(a, g, q) - x.Carriage(a, b, g, q);
+            long sell = x.QuoteSell(b, g, q), buy = x.QuoteBuy(a, g, q);
+            double lr = x.Risk(a, b, g).LossRate;
+            long riskCost = r.Insured ? (long)(lr * InsuranceLoading(x) * buy) : (long)(lr * sell);
+            long margin = x.Risk(a, b, g).Closed is not null ? -1 : sell - buy - x.Carriage(a, b, g, q) - riskCost;
             if (margin < 0)
                 yield return new Plan($"close route #{r.Id} {r.Good} {r.From}->{r.To}", PlanKind.Close,
                     new SimCommand[] { new DeleteRouteCommand(x.Tick, x.FirmId, r.Id) }, Array.Empty<FollowUp>(), 0, -margin);

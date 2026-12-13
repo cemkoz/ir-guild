@@ -1,0 +1,481 @@
+id: uk_transport_capacity_and_tonnage_1770_1914
+title: British Canal, Railway, and Vehicle Transport Capacity and Annual Tonnage, 1770-1914
+unit_source: long_tons
+unit_normalised: tonnes
+geography: Great Britain / United Kingdom
+breakdown:
+- bridgewater_canal__annual_tonnage
+- bridgewater_and_mersey_irwell__annual_tonnage
+- mersey_and_irwell_navigation__annual_tonnage
+- leeds_and_liverpool_canal__annual_tonnage
+- trent_and_mersey_canal__annual_tonnage
+- birmingham_canal_navigations__annual_tonnage
+- aire_and_calder_navigation__annual_tonnage
+- grand_junction_canal__annual_tonnage
+- weaver_navigation__annual_tonnage
+- sheffield_and_south_yorkshire_navigation__annual_tonnage
+- england_and_wales_all_waterways__annual_tonnage
+- liverpool_and_manchester_railway__merchandise_tonnage
+- liverpool_and_manchester_railway__coal_tonnage
+- england_and_wales_railways__annual_tonnage
+- england_and_wales_railways__mineral_tonnage
+- england_and_wales_railways__merchandise_tonnage
+- scotland_railways__annual_tonnage
+- road_stage_wagon__vessel_payload
+- narrow_canal_boat__vessel_payload
+- bridgewater_and_mersey_barge__vessel_payload
+- coastal_collier_brig__vessel_payload
+- early_goods_train__vessel_payload
+notes: British canal, railway, and vehicle transport capacity and annual freight tonnage (1770-1914) from Bridgewater
+  Trust accounts (Mather 1970), Porter (1851) L&MR tables, Royal Commission on Canals Vol. XI (1911), and UK Statistical
+  Abstracts. Breakdown encodes system__metric.
+observations:
+- year: 1793
+  breakdown: bridgewater_canal__annual_tonnage
+  value: 271523
+  value_normalised: 275880.1
+  type: observed
+  confidence: high
+  source: F.C. Mather, After the Canal Duke (OUP, 1970), Appendix pp. 340-349; Peter Maw, Transport and the Industrial
+    City (MUP, 2013), Table 2.1
+  notes: 1791-1795 annual average from Bridgewater Trust General Accounts (68,357t Bridgewater coal + 151,235t Bridgewater
+    vessels + 51,931t public carriers)
+- year: 1810
+  breakdown: bridgewater_canal__annual_tonnage
+  value: 410799
+  value_normalised: 417391.05
+  type: observed
+  confidence: high
+  source: F.C. Mather (1970), pp. 340-349; Peter Maw (2013), Table 2.1
+  notes: 1809-1811 three-year annual average, Bridgewater Trust General Accounts
+- year: 1825
+  breakdown: bridgewater_canal__annual_tonnage
+  value: 674509
+  value_normalised: 685332.78
+  type: observed
+  confidence: high
+  source: F.C. Mather (1970), pp. 340-349; Peter Maw (2013), Table 2.1
+  notes: 1824-1826 three-year annual average (pre-railway peak congestion on Liverpool-Manchester corridor)
+- year: 1831
+  breakdown: bridgewater_canal__annual_tonnage
+  value: 709882
+  value_normalised: 721273.41
+  type: observed
+  confidence: high
+  source: F.C. Mather (1970), pp. 340-349; Peter Maw (2013), Table 2.1
+  notes: 1830-1832 three-year annual average; confirms Porter (1851, p. 622) that canal tonnage rose even after
+    L&MR opened in Sept 1830
+- year: 1843
+  breakdown: bridgewater_canal__annual_tonnage
+  value: 1096006
+  value_normalised: 1113593.5
+  type: observed
+  confidence: high
+  source: F.C. Mather (1970), pp. 340-349; Peter Maw (2013), Table 2.1
+  notes: 1842-1844 three-year annual average
+- year: 1849
+  breakdown: bridgewater_canal__annual_tonnage
+  value: 1452687
+  value_normalised: 1475998.12
+  type: observed
+  confidence: high
+  source: F.C. Mather (1970), pp. 340-349; Peter Maw (2013), Table 2.1
+  notes: 1848-1850 three-year annual average (Bridgewater Trustees had purchased Mersey & Irwell Navigation in 1844)
+- year: 1888
+  breakdown: bridgewater_and_mersey_irwell__annual_tonnage
+  value: 2769513
+  value_normalised: 2813955.1
+  type: observed
+  confidence: high
+  source: 'Royal Commission on Canals and Waterways, Vol. IV: Returns (Cd. 3719, 1908) & Final Report (Cd. 4979,
+    1909)'
+  notes: Statutory Board of Trade 1888 return for Bridgewater Undertaking (incl. Mersey & Irwell, 52 mi 15 ch) prior
+    to Manchester Ship Canal opening (1894)
+- year: 1905
+  breakdown: bridgewater_and_mersey_irwell__annual_tonnage
+  value: 2170381
+  value_normalised: 2205208.89
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (Cd. 5626, 1911), Table 8, p. 57 (citing Vol. VII, 1909)
+  notes: 'Official 1905 statutory return: 52 mi 15 ch; gross revenue GBP 280,536; net revenue GBP 32,926'
+- year: 1825
+  breakdown: mersey_and_irwell_navigation__annual_tonnage
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: low
+  source: W.T. Jackman (1916), Vol. II; Royal Commission on Canals and Waterways (1909)
+  notes: No continuous printed pre-1844 annual tonnage return in published parliamentary papers; merged into Bridgewater
+    Trust in 1844 and reported jointly thereafter (see bridgewater_and_mersey_irwell)
+- year: 1830
+  breakdown: leeds_and_liverpool_canal__annual_tonnage
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: low
+  source: Mike Clarke, The Leeds & Liverpool Canal (1990); Royal Commission on Canals and Waterways (1909)
+  notes: Pre-1888 company tonnage ledgers are archival (TNA/Lancashire Record Office); see 1905 official statutory
+    return (2,467,827 tons) below
+- year: 1830
+  breakdown: trent_and_mersey_canal__annual_tonnage
+  value: null
+  value_normalised: null
+  type: observed
+  confidence: low
+  source: Charles Hadfield, Canals of the West Midlands (1966); Royal Commission on Canals and Waterways (1909)
+  notes: Pre-1888 company tonnage ledgers are archival; absorbed by North Staffordshire Railway in 1847; see 1905
+    official statutory return (1,137,663 tons) below
+- year: 1905
+  breakdown: birmingham_canal_navigations__annual_tonnage
+  value: 7546453
+  value_normalised: 7667550.18
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (1911), Table 8, p. 57
+  notes: 158 mi 70 ch; largest tonnage of any British canal system (Black Country coal & iron); gross revenue GBP
+    190,873
+- year: 1905
+  breakdown: aire_and_calder_navigation__annual_tonnage
+  value: 2810988
+  value_normalised: 2856095.64
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (1911), Table 8, p. 57
+  notes: 85 mi 20 ch; Goole-Leeds/Barnsley compartment-boat coal waterway; gross revenue GBP 317,468
+- year: 1905
+  breakdown: leeds_and_liverpool_canal__annual_tonnage
+  value: 2467827
+  value_normalised: 2507427.97
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (1911), Table 8, p. 57
+  notes: 145 mi 40 ch; independent trans-Pennine canal; gross revenue GBP 165,144
+- year: 1905
+  breakdown: grand_junction_canal__annual_tonnage
+  value: 1794233
+  value_normalised: 1823024.88
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (1911), Table 8, p. 57
+  notes: 188 mi 51 ch; London-Midlands trunk canal; gross revenue GBP 101,926
+- year: 1905
+  breakdown: trent_and_mersey_canal__annual_tonnage
+  value: 1137663
+  value_normalised: 1155918.96
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (1911), Table 8, p. 57
+  notes: 119 mi 39 ch; railway-owned (North Staffordshire Railway); gross revenue GBP 56,559
+- year: 1905
+  breakdown: weaver_navigation__annual_tonnage
+  value: 1076572
+  value_normalised: 1093847.64
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (1911), Table 8, p. 57
+  notes: 20 mi 0 ch; Cheshire salt & chemicals navigation
+- year: 1905
+  breakdown: sheffield_and_south_yorkshire_navigation__annual_tonnage
+  value: 835982
+  value_normalised: 849396.92
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (1911), Table 8, p. 57
+  notes: 59 mi 49 ch; Don navigation / Sheffield-Humber link
+- year: 1888
+  breakdown: england_and_wales_all_waterways__annual_tonnage
+  value: 34193269
+  value_normalised: 34741964.97
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (1911), Table 7, p. 19
+  notes: 3,640 mi 23 ch reporting complete statistics; gross revenue GBP 1,874,275; net revenue GBP 681,195
+- year: 1898
+  breakdown: england_and_wales_all_waterways__annual_tonnage
+  value: 35818029
+  value_normalised: 36392797.33
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (1911), Table 7, p. 19
+  notes: 3,640 mi 23 ch; gross revenue GBP 1,969,195; net revenue GBP 536,620
+- year: 1905
+  breakdown: england_and_wales_all_waterways__annual_tonnage
+  value: 35969068
+  value_normalised: 36546260.04
+  type: observed
+  confidence: high
+  source: Royal Commission on Canals and Waterways, Vol. XI (1911), Table 7, p. 19
+  notes: 3,640 mi 23 ch; stagnant total tonnage (~36m tons) vs >419m tons on E&W railways by 1908 (p. 19, para.
+    56)
+- year: 1831
+  breakdown: liverpool_and_manchester_railway__merchandise_tonnage
+  value: 108558
+  value_normalised: 110300.02
+  type: observed
+  confidence: high
+  source: 'G.R. Porter, The Progress of the Nation (London: John Murray, 1851), Sec. III, Ch. V, p. 329'
+  notes: 'Full calendar year 1831 (H1+H2): 88,089t L-M through merchandise + 2,725t road traffic + 17,744t Liverpool-Bolton
+    Junction; 445,047 passengers booked'
+- year: 1831
+  breakdown: liverpool_and_manchester_railway__coal_tonnage
+  value: 11235
+  value_normalised: 11415.29
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1831 (2,839t H1 + 8,396t H2)
+- year: 1832
+  breakdown: liverpool_and_manchester_railway__merchandise_tonnage
+  value: 159443
+  value_normalised: 162001.57
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1832 (116,169t L-M merchandise + 9,718t road + 33,556t Bolton Junction)
+- year: 1832
+  breakdown: liverpool_and_manchester_railway__coal_tonnage
+  value: 69396
+  value_normalised: 70509.59
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1832 (29,456t H1 + 39,940t H2; surge after Wigan Branch Railway opened)
+- year: 1833
+  breakdown: liverpool_and_manchester_railway__merchandise_tonnage
+  value: 194704
+  value_normalised: 197828.4
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1833 (138,090t L-M merchandise + 18,445t road + 38,169t Bolton Junction)
+- year: 1833
+  breakdown: liverpool_and_manchester_railway__coal_tonnage
+  value: 81509
+  value_normalised: 82816.97
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1833 (41,375t H1 + 40,134t H2)
+- year: 1834
+  breakdown: liverpool_and_manchester_railway__merchandise_tonnage
+  value: 210736
+  value_normalised: 214117.66
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1834 (142,099t L-M merchandise + 26,683t road + 41,954t Bolton Junction)
+- year: 1834
+  breakdown: liverpool_and_manchester_railway__coal_tonnage
+  value: 99337
+  value_normalised: 100931.05
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1834 (46,039t H1 + 53,298t H2)
+- year: 1835
+  breakdown: liverpool_and_manchester_railway__merchandise_tonnage
+  value: 230634
+  value_normalised: 234334.96
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1835 (155,562t L-M merchandise + 27,297t road + 47,775t Bolton Junction)
+- year: 1835
+  breakdown: liverpool_and_manchester_railway__coal_tonnage
+  value: 116246
+  value_normalised: 118111.39
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1835 (55,444t H1 + 60,802t H2)
+- year: 1842
+  breakdown: liverpool_and_manchester_railway__merchandise_tonnage
+  value: 160589
+  value_normalised: 163165.96
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1842 goods (78,606t H1 + 81,983t H2); 1842 industrial slump
+- year: 1842
+  breakdown: liverpool_and_manchester_railway__coal_tonnage
+  value: 96958
+  value_normalised: 98513.88
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1842 coal (51,384t H1 + 45,574t H2)
+- year: 1844
+  breakdown: liverpool_and_manchester_railway__merchandise_tonnage
+  value: 201832
+  value_normalised: 205070.78
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1844 goods (93,819t H1 + 108,013t H2); final full year before amalgamation into Grand
+    Junction Railway (1845)
+- year: 1844
+  breakdown: liverpool_and_manchester_railway__coal_tonnage
+  value: 115922
+  value_normalised: 117782.19
+  type: observed
+  confidence: high
+  source: G.R. Porter (1851), p. 329
+  notes: Full calendar year 1844 coal (57,640t H1 + 58,282t H2)
+- year: 1875
+  breakdown: england_and_wales_railways__annual_tonnage
+  value: 168975743
+  value_normalised: 171687279.85
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table No. 71, p. 176
+  notes: Total weight of goods and minerals conveyed on 11,789 miles open in England & Wales
+- year: 1880
+  breakdown: england_and_wales_railways__annual_tonnage
+  value: 200393357
+  value_normalised: 203609049.16
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 37 (1875-1889), Table No. 71, p. 176
+  notes: 12,656 miles open in England & Wales
+- year: 1885
+  breakdown: england_and_wales_railways__annual_tonnage
+  value: 218748094
+  value_normalised: 222258322.79
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 37 (1875-1889), Table No. 71, p. 176
+  notes: 13,612 miles open in England & Wales
+- year: 1889
+  breakdown: england_and_wales_railways__annual_tonnage
+  value: 252479121
+  value_normalised: 256530628.21
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 37 (1875-1889), Table No. 71, p. 176
+  notes: 14,034 miles open in England & Wales
+- year: 1900
+  breakdown: england_and_wales_railways__mineral_tonnage
+  value: 256896000
+  value_normalised: 261018384.42
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table No. 76, p. 330
+  notes: 15,195 miles open; minerals = 71.5% of total E&W rail freight tonnage (359,525,000 tons total)
+- year: 1900
+  breakdown: england_and_wales_railways__merchandise_tonnage
+  value: 102629000
+  value_normalised: 104275877.3
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 62 (1900-1914), Table No. 76, p. 330
+  notes: General merchandise conveyed on E&W railways (classification revised in 1903 moving some heavy articles
+    into minerals)
+- year: 1905
+  breakdown: england_and_wales_railways__mineral_tonnage
+  value: 302269000
+  value_normalised: 307119480.42
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 62 (1900-1914), Table No. 76, p. 330
+  notes: 15,731 miles open; total E&W rail freight = 388,457,000 tons (10.8x total E&W canal tonnage of 35,969,068t
+    in same year)
+- year: 1905
+  breakdown: england_and_wales_railways__merchandise_tonnage
+  value: 86188000
+  value_normalised: 87571050.22
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 62 (1900-1914), Table No. 76, p. 330
+  notes: General merchandise post-1903 classification revision
+- year: 1910
+  breakdown: england_and_wales_railways__mineral_tonnage
+  value: 348674000
+  value_normalised: 354269136.81
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 62 (1900-1914), Table No. 76, p. 330
+  notes: 16,148 miles open; total E&W rail freight = 440,663,000 tons
+- year: 1910
+  breakdown: england_and_wales_railways__merchandise_tonnage
+  value: 91989000
+  value_normalised: 93465138.28
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 62 (1900-1914), Table No. 76, p. 330
+  notes: General merchandise conveyed on E&W railways
+- year: 1913
+  breakdown: england_and_wales_railways__mineral_tonnage
+  value: 387873000
+  value_normalised: 394097159.24
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 62 (1900-1914), Table No. 76, p. 330
+  notes: 16,401 miles open; pre-WWI peak total E&W rail freight = 488,824,000 tons (79.3% minerals)
+- year: 1913
+  breakdown: england_and_wales_railways__merchandise_tonnage
+  value: 100951000
+  value_normalised: 102570950.6
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 62 (1900-1914), Table No. 76, p. 330
+  notes: Pre-WWI peak E&W general merchandise
+- year: 1875
+  breakdown: scotland_railways__annual_tonnage
+  value: 27739694
+  value_normalised: 28184830.1
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 37 (1875-1889), Table No. 71, p. 176
+  notes: 2,721 miles open in Scotland
+- year: 1913
+  breakdown: scotland_railways__annual_tonnage
+  value: 73709000
+  value_normalised: 74891800.95
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 62 (1900-1914), Table No. 76, p. 330
+  notes: 3,880 miles open in Scotland (56,789,000t minerals + 16,920,000t general merchandise)
+- year: 1790
+  breakdown: road_stage_wagon__vessel_payload
+  value: 5.0
+  value_normalised: 5.08
+  type: estimate
+  confidence: high
+  source: 'Dorian Gerhold, Road Transport before the Railways: Russell''s London Flying Waggons (CUP, 1993)'
+  notes: Typical long-distance 8-horse flying/stage wagon gross weight up to 6 tons (net payload 3-6 tons; heavy
+    broad-wheeled wagons up to 8 tons gross under Turnpike Acts)
+- year: 1790
+  breakdown: narrow_canal_boat__vessel_payload
+  value: 25.0
+  value_normalised: 25.4
+  type: estimate
+  confidence: high
+  source: Charles Hadfield, British Canals (1950); Royal Commission on Canals and Waterways (1909)
+  notes: Standard 70 ft x 7 ft narrow boat on Trent & Mersey, Grand Junction, and Midlands canals carried 20-30
+    tons (25t typical)
+- year: 1790
+  breakdown: bridgewater_and_mersey_barge__vessel_payload
+  value: 45.0
+  value_normalised: 45.72
+  type: estimate
+  confidence: high
+  source: F.C. Mather (1970); Royal Commission on Canals and Waterways (1909)
+  notes: Wide-beam Bridgewater barges & Mersey flats carried 40-60 tons (45t typical; Mersey flats up to 60t)
+- year: 1830
+  breakdown: coastal_collier_brig__vessel_payload
+  value: 250.0
+  value_normalised: 254.01
+  type: observed
+  confidence: high
+  source: John Holland, History and Description of Fossil Fuel and Coal Trade (1835), pp. 371-372
+  notes: Standard Tyne-London sailing collier (204 register tons carrying 13 keels + 2 chaldrons = ~280 tons cargo;
+    10-15 voyages/year)
+- year: 1834
+  breakdown: early_goods_train__vessel_payload
+  value: 100.0
+  value_normalised: 101.6
+  type: estimate
+  confidence: medium
+  source: G.R. Porter (1851), p. 329; G.R. Hawke (1970)
+  notes: Early L&MR goods train averaged ~45-100 tons net payload (growing to 250-500t mineral trains by 1870-1910)

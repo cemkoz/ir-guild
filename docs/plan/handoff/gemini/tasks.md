@@ -1,5 +1,7 @@
 # Task Packages
 
+**Status 2026-12-13:** Gemini's usage ran out. Claude Research has taken over the queue in this order: T3b (done in first pass: 37 Era III–IV and new-family methods in `data/history/technologies.yaml`, provenance in `notes`) → T7 → T10 → T8 → T11 → T6 → T4. If Gemini resumes, start from the first task not marked done here.
+
 Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 
 ---
@@ -47,9 +49,11 @@ Do them in priority order. Each task ends with a `HANDOFF.md` (see README §5).
 
 ---
 
-## T3. Technology and invention register, 1760–1914 (priority 2: do T3a immediately after T2; reprioritised 2026-12-12)
+## T3. Technology and invention register, 1760–1914 (T3a delivered and merged 2026-12-13; **T3b is now priority 1, before T7 and T10**: the Creative Director's current focus is technology)
 
-**T3a first (needed now by the game's technology pages):** method lineages with coefficients for the core families, Eras I–II (1770–1850): spinning (hand wheel → jenny → water frame → mule → self-acting mule; throstle; ring from the later eras as a pointer), weaving (handloom → power loom), ironmaking (charcoal → coke smelting; finery → puddling; cold → hot blast), power (water wheel → Newcomen → Watt → high-pressure steam), coal mining (pumping and winding), pottery, and metal trades (forge, rolling and slitting, steam stamping). Use the extended `technologies.yaml` format in schemas.md §4 (`family`, `kind`, `era`, `method` coefficients). **Then T3b:** the rest of the register below.
+**T3b scope now:** every family in Eras III–IV (1850–1914), plus Era I–II families not yet covered (transport, chemicals, farming, communications), with the same `method` coefficients and full `inputs_chain`. Use `docs/research/technology-starter/technologies.starter.json` as the checklist of methods to source or correct. Every L/P value there is a claim to verify.
+
+**T3a (done) (needed now by the game's technology pages):** method lineages with coefficients for the core families, Eras I–II (1770–1850): spinning (hand wheel → jenny → water frame → mule → self-acting mule; throstle; ring from the later eras as a pointer), weaving (handloom → power loom), ironmaking (charcoal → coke smelting; finery → puddling; cold → hot blast), power (water wheel → Newcomen → Watt → high-pressure steam), coal mining (pumping and winding), pottery, and metal trades (forge, rolling and slitting, steam stamping). Use the extended `technologies.yaml` format in schemas.md §4 (`family`, `kind`, `era`, `method` coefficients). **Then T3b:** the rest of the register below.
 
 **Deliverables**
 - About 80–100 technologies (including electricity generation and distribution, the telephone, synthetic dyes, the Solvay process, internal-combustion engines, motor cars, pneumatic tyres, oil refining).

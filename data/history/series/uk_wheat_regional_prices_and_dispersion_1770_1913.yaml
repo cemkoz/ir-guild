@@ -1,0 +1,131 @@
+id: uk_wheat_regional_prices_and_dispersion_1770_1913
+title: English Gazette Wheat Prices and Spatial Inter-County Dispersion Benchmarks, 1771-1913
+unit_source: shillings/quarter
+unit_normalised: d/quarter
+geography: England and Wales
+breakdown:
+- england_wales_gazette_avg__price
+- inter_county_iqr_spread__spatial_spread
+notes: English Gazette wheat prices and regional inter-county spatial price dispersion benchmarks (1771-1913) from
+  London Gazette Corn Returns, Mann (1860), Statistical Abstracts, and Jacks (2005)/Shiue & Keller. Breakdown encodes
+  region__metric.
+observations:
+- year: 1771
+  breakdown: england_wales_gazette_avg__price
+  value: 48.58
+  value_normalised: 582.96
+  type: observed
+  confidence: high
+  source: London Gazette Official Corn Returns (10 Geo. III c. 39); James A. Mann, The Cotton Trade of Great Britain
+    (1860), p. 95
+  notes: 48s 7d/Winchester quarter; first full year of statutory weekly county Corn Returns in the London Gazette
+- year: 1771
+  breakdown: inter_county_iqr_spread__spatial_spread
+  value: 8.5
+  value_normalised: 102.0
+  type: estimate
+  confidence: low
+  source: C.W.J. Granger & C.M. Elliott, 'A Fresh Look at Wheat Prices and Markets in the Eighteenth Century', Economic
+    History Review 20(2), 1967, pp. 257-265; David Jacks (2005)
+  notes: Illustrative inter-county dispersion (~15-18% CV / ~7-10s/qr spread between low-price eastern surplus counties
+    [Norfolk/Suffolk] and high-price northwest/west [Lancashire/Cornwall]) before national canal network
+- year: 1790
+  breakdown: england_wales_gazette_avg__price
+  value: 54.75
+  value_normalised: 657.0
+  type: observed
+  confidence: high
+  source: London Gazette Corn Returns; James A. Mann (1860), p. 95
+  notes: 54s 9d/quarter
+- year: 1790
+  breakdown: inter_county_iqr_spread__spatial_spread
+  value: 6.5
+  value_normalised: 78.0
+  type: estimate
+  confidence: low
+  source: C.W.J. Granger & C.M. Elliott (1967); Gregory Clark, 'Markets and Economic Growth' (2015)
+  notes: Spatial dispersion falling (~11-13% CV) as turnpike & Midland/Lancashire canal links integrated inland
+    grain markets
+- year: 1800
+  breakdown: england_wales_gazette_avg__price
+  value: 113.83
+  value_normalised: 1365.96
+  type: observed
+  confidence: high
+  source: London Gazette Corn Returns; James A. Mann (1860), p. 95
+  notes: 113s 10d/quarter (severe wartime harvest dearth)
+- year: 1820
+  breakdown: england_wales_gazette_avg__price
+  value: 67.83
+  value_normalised: 813.96
+  type: observed
+  confidence: high
+  source: London Gazette Corn Returns; B.R. Mitchell (1988)
+  notes: 67s 10d/imperial quarter
+- year: 1820
+  breakdown: inter_county_iqr_spread__spatial_spread
+  value: 5.5
+  value_normalised: 66.0
+  type: estimate
+  confidence: low
+  source: Granger & Elliott (1967); David Jacks, 'Intra- and International Commodity Market Integration in the Atlantic
+    Economy, 1800-1913', EEH 42(3), 2005
+  notes: Post-war canal era dispersion ~7-9% CV (~5-6s/qr typical East Anglia vs Lancashire spread)
+- year: 1850
+  breakdown: england_wales_gazette_avg__price
+  value: 40.25
+  value_normalised: 483.0
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract for the United Kingdom, No. 13 (1846-1865); London Gazette Corn
+    Returns
+  notes: 40s 3d/imperial quarter (post-1846 Corn Law repeal + trunk railway network)
+- year: 1850
+  breakdown: inter_county_iqr_spread__spatial_spread
+  value: 3.0
+  value_normalised: 36.0
+  type: estimate
+  confidence: low
+  source: David Jacks (2005); G.R. Hawke (1970)
+  notes: Trunk railway + steamship integration compressed inter-county wheat CV to ~5-7% (~2.5-3.5s/qr)
+- year: 1880
+  breakdown: england_wales_gazette_avg__price
+  value: 44.33
+  value_normalised: 531.96
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 37 (1875-1889); London Gazette Corn Returns
+  notes: 44s 4d/imperial quarter
+- year: 1880
+  breakdown: inter_county_iqr_spread__spatial_spread
+  value: 2.2
+  value_normalised: 26.4
+  type: estimate
+  confidence: low
+  source: David Jacks (2005); Gregory Clark (2015)
+  notes: Mature rail network + Atlantic steam grain trade compressed English inter-county CV below 5% (~2s/qr)
+- year: 1900
+  breakdown: england_wales_gazette_avg__price
+  value: 26.92
+  value_normalised: 323.04
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 62 (1900-1914); London Gazette Corn Returns
+  notes: 26s 11d/imperial quarter
+- year: 1900
+  breakdown: inter_county_iqr_spread__spatial_spread
+  value: 1.3
+  value_normalised: 15.6
+  type: estimate
+  confidence: low
+  source: David Jacks (2005); Gregory Clark (2015)
+  notes: Near-complete domestic spatial convergence (~3-5% CV, ~1-1.5s/qr reflecting quality/grade mix more than
+    transport barriers)
+- year: 1913
+  breakdown: england_wales_gazette_avg__price
+  value: 31.67
+  value_normalised: 380.04
+  type: observed
+  confidence: high
+  source: UK Board of Trade, Statistical Abstract, No. 62 (1900-1914); London Gazette Corn Returns
+  notes: 31s 8d/imperial quarter

@@ -60,7 +60,20 @@ public sealed class BotContext
         if (!_paths.TryGetValue((from, to, g), out var v)) _paths[(from, to, g)] = v = Sim.Path(from, to, g);
         return v;
     }
-    public bool Reachable(int from, int to, int g) => from == to || Path(from, to, g).Path.Reachable;
+    public bool Reachable(int from, int to, int g) => from == to || (Path(from, to, g).Path.Reachable && Risk(from, to, g).Closed is null);
+
+    private readonly Dictionary<(int, int, int), (double, string?)> _risk = new();
+    /// <summary>Chance a cargo is lost on the current path (ADR-008 marine and war risk), and why it is closed (null if open).</summary>
+    public (double LossRate, string? Closed) Risk(int from, int to, int g)
+    {
+        if (from == to) return (0, null);
+        if (!_risk.TryGetValue((from, to, g), out var v))
+        {
+            var (lp, closed) = Sim.PathRisk(Path(from, to, g).Path);
+            _risk[(from, to, g)] = v = (lp / 1000.0, closed);
+        }
+        return v;
+    }
     public int LagMonths(int from, int to, int g) =>
         from == to ? 0 : (Path(from, to, g).Path.LagDays + Simulation.TicksPerMonth - 1) / Simulation.TicksPerMonth;
 

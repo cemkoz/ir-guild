@@ -196,4 +196,34 @@ public partial class Main
         col.AddChild(Ui.Row(back, next));
         ShowMenuPage(col, 640);
     }
+
+    /// <summary>Esc in game: pause and offer the menu (spec §1).</summary>
+    private void ShowPauseSheet()
+    {
+        if (_game is { Net: null }) SetSpeed(0);
+        var col = Ui.Column(6);
+        col.AddChild(Ui.Label("Paused", 26));
+        col.AddChild(MenuItem("Resume", CloseOverlay, "Back to the game (Esc)"));
+        col.AddChild(MenuItem("Overview of the game", () => ShowInGameProspectus(0), "The six-page Prospectus"));
+        col.AddChild(MenuItem("Save game", () => { }, "In preparation", true));
+        col.AddChild(MenuItem("Main menu", () => { CloseOverlay(); foreach (var c in GetChildren().Skip(1)) c.QueueFree(); _game = null; ShowStartScreen(); }, "Leave this game (it is not saved)"));
+        col.AddChild(MenuItem("Quit", () => GetTree().Quit(), "Close the game (it is not saved)"));
+        ShowOverlay(col, 380);
+    }
+
+    private void ShowInGameProspectus(int page)
+    {
+        var (art, title, text) = Prospectus[page];
+        var col = Ui.Column(12);
+        col.AddChild(Ui.Label($"Prospectus · {page + 1} of {Prospectus.Length}", 13, UiTheme.InkSoft));
+        var t = Tex($"res://assets/menu/png/2x/{art}.png");
+        if (t != null) col.AddChild(new TextureRect { Texture = t, CustomMinimumSize = new Vector2(560, 300), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+        col.AddChild(Ui.Label(title, 28));
+        col.AddChild(Ui.Label(text, 16, null, true));
+        bool last = page == Prospectus.Length - 1;
+        col.AddChild(Ui.Row(
+            Ui.Button("‹ Back", () => { if (page > 0) ShowInGameProspectus(page - 1); else ShowPauseSheet(); }),
+            Ui.Button(last ? "Done" : "Next  ›", () => { if (!last) ShowInGameProspectus(page + 1); else CloseOverlay(); })));
+        ShowOverlay(col, 640);
+    }
 }
