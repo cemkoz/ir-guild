@@ -93,6 +93,8 @@ public sealed class WorldState
     /// <summary>Endogenous town growth (ADR-026).</summary>
     public Systems.TownState Towns { get; internal set; } = Systems.TownState.Disabled();
     public Systems.BoomState Booms { get; internal set; } = Systems.BoomState.Disabled();
+    /// <summary>Newspapers (ADR-030). Disabled when the data has no newspapers.json.</summary>
+    public IRGuild.Sim.Press.PressState Press { get; internal set; } = IRGuild.Sim.Press.PressState.Disabled();
     public const int MaxEvents = 200;
 
     /// <summary>Derived price-curve constants (pure function of data + target stock). Not state: not hashed, rebuilt on clone.</summary>
@@ -207,6 +209,7 @@ public sealed class WorldState
         Wages = o.Wages.Clone();
         Towns = o.Towns.Clone();
         Booms = o.Booms.Clone();
+        Press = o.Press.Clone();
         CurveCache = new PriceCurveCache(CityCount * GoodCount);
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();

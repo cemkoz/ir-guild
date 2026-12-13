@@ -10,6 +10,21 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## Newspapers thread, 2026-12-13 (ADR-030)
+- **Papers.** The Manchester Guardian (Whig, from 1821) and The Times (Tory, from 1785) print weekly issues.
+  - News comes from a wire of game events, with a Whig and a Tory version of each template.
+  - Players place adverts (a brand premium on their own consumer-good sales), attacks (lower the target's standing, with press heat),
+    campaigns (Act opinion or seat chance) and notices (standing).
+  - Players can buy a paper: its profit, free space, an editorial line with 2 causes, no attacks on the owner, and private intelligence.
+- **Player text** is printed verbatim and has no effect (Cem).
+- **Taxes on knowledge** are 4 levers and 4 Acts. α was re-fitted for every Act.
+- **AI houses** advertise, campaign and attack.
+- `docs/specs/newspapers-ui.md` is for the GUI team (ChatGPT, via Cem).
+- **Open:**
+  - share prospectuses (needs a stock market);
+  - AI houses buying papers;
+  - verifying the circulation and duty figures with Research (literature recall).
+
 ## Town growth thread, 2026-12-13 (ADR-026)
 - British towns grow from what is built in them: `data/game/towns.json`, `src/IRGuild.Sim/Systems/Towns.cs`. Monthly partial adjustment to
   P* = Pull × (B(t) + 30 people per £ of works' monthly labour bill × (1 + pay premium)^1.5); Pull = labour-market wage premium (ADR-017)

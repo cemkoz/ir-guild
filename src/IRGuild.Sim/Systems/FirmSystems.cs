@@ -214,6 +214,7 @@ internal static class FirmSystems
                 for (int ix = 0; ix < f.OnOffer.Length; ix++) // ADR-027: its offers leave the market
                     if (f.OnOffer[ix] > 0) Trade.Logistics.Withdraw(s, f, ix / s.GoodCount, ix % s.GoodCount, f.OnOffer[ix]);
                 s.Log(f.Index, $"{f.Name} has been declared bankrupt. Its works are sold to pay creditors.");
+                Press.PressSystem.Post(s, Press.WireKind.Bankrupt, f.Index, f.HomeCity, -1, 0, f.Name);
             }
         }
     }

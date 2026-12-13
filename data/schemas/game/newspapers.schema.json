@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Newspapers: papers, duties, paid pieces and templates (ADR-030)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "calibration",
+    "influenceCopies",
+    "elasticity",
+    "priceRefPence",
+    "effectByIntensity",
+    "costByIntensity",
+    "rates",
+    "literacy",
+    "duties",
+    "ai",
+    "charges",
+    "papers",
+    "templates"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "share": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "pos": {
+      "type": "number",
+      "minimum": 0
+    },
+    "pence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "year",
+          "pence"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "pence": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "yearValue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "year",
+          "value"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "body"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      }
+    },
+    "three": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "properties": {
+    "calibration": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string"
+    },
+    "influenceCopies": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "elasticity": {
+      "$ref": "#/$defs/pos"
+    },
+    "priceRefPence": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "ownedPenalty": {
+      "$ref": "#/$defs/share"
+    },
+    "issueBaseSpace": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "effectByIntensity": {
+      "$ref": "#/$defs/three"
+    },
+    "costByIntensity": {
+      "$ref": "#/$defs/three"
+    },
+    "rates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "advert",
+        "notice",
+        "attack",
+        "campaign"
+      ],
+      "properties": {
+        "advert": {
+          "$ref": "#/$defs/pos"
+        },
+        "notice": {
+          "$ref": "#/$defs/pos"
+        },
+        "attack": {
+          "$ref": "#/$defs/pos"
+        },
+        "campaign": {
+          "$ref": "#/$defs/pos"
+        }
+      }
+    },
+    "attackStatus": {
+      "$ref": "#/$defs/pos"
+    },
+    "campaignOpinion": {
+      "$ref": "#/$defs/pos"
+    },
+    "actHeatDivisor": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "seatChance": {
+      "$ref": "#/$defs/pos"
+    },
+    "seatChanceMax": {
+      "$ref": "#/$defs/share"
+    },
+    "noticeStatus": {
+      "$ref": "#/$defs/pos"
+    },
+    "noticeWindowMonths": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "advertDecayQuarter": {
+      "$ref": "#/$defs/share"
+    },
+    "brandMax": {
+      "$ref": "#/$defs/share"
+    },
+    "brandScale": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "causeOpinionPerYear": {
+      "$ref": "#/$defs/pos"
+    },
+    "valueMultiple": {
+      "$ref": "#/$defs/pos"
+    },
+    "lettersTrait": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lettersBonus": {
+      "$ref": "#/$defs/pos"
+    },
+    "maxPerSection": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "priceMoveNews": {
+      "$ref": "#/$defs/pos"
+    },
+    "issuesKept": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "headlineMax": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bodyMax": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "wireKept": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "literacy": {
+      "$ref": "#/$defs/yearValue"
+    },
+    "duties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calibration",
+        "stamp",
+        "advert"
+      ],
+      "properties": {
+        "calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stamp": {
+          "$ref": "#/$defs/pence"
+        },
+        "stampLowPence": {
+          "$ref": "#/$defs/pos"
+        },
+        "advert": {
+          "$ref": "#/$defs/pence"
+        },
+        "paperPence": {
+          "$ref": "#/$defs/pos"
+        },
+        "highStampLever": {
+          "$ref": "#/$defs/id"
+        },
+        "stampLever": {
+          "$ref": "#/$defs/id"
+        },
+        "advertLever": {
+          "$ref": "#/$defs/id"
+        },
+        "paperLever": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "advertChance": {
+          "$ref": "#/$defs/share"
+        },
+        "campaignChance": {
+          "$ref": "#/$defs/share"
+        },
+        "attackChance": {
+          "$ref": "#/$defs/share"
+        },
+        "noticeChance": {
+          "$ref": "#/$defs/share"
+        },
+        "campaignMinStake": {
+          "$ref": "#/$defs/share"
+        },
+        "faction": {
+          "$ref": "#/$defs/id"
+        },
+        "intensity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "attackByDifficulty": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/pos"
+          }
+        },
+        "attackByTrait": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/pos"
+          }
+        }
+      }
+    },
+    "charges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "papers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "city",
+          "founded",
+          "lean",
+          "reach",
+          "scale",
+          "cover",
+          "editionsPerWeek",
+          "margin",
+          "floorPounds",
+          "calibration"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "city": {
+            "$ref": "#/$defs/id"
+          },
+          "founded": {
+            "type": "integer"
+          },
+          "lean": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "reach": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "defaultReach": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "scale": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "cover": {
+            "$ref": "#/$defs/pence"
+          },
+          "editionsPerWeek": {
+            "$ref": "#/$defs/yearValue"
+          },
+          "adShare": {
+            "$ref": "#/$defs/pos"
+          },
+          "margin": {
+            "$ref": "#/$defs/share"
+          },
+          "floorPounds": {
+            "$ref": "#/$defs/pos"
+          },
+          "calibration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string"
+          },
+          "marketShare": {
+            "$ref": "#/$defs/yearValue"
+          }
+        }
+      }
+    },
+    "templates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "whig",
+          "tory"
+        ],
+        "properties": {
+          "whig": {
+            "$ref": "#/$defs/template"
+          },
+          "tory": {
+            "$ref": "#/$defs/template"
+          }
+        }
+      }
+    }
+  }
+}

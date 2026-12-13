@@ -99,6 +99,7 @@ public static class StateHasher
         s.Wages.Hash(W);
         s.Towns.Hash(W);
         s.Booms.Hash(W);
+        s.Press.Hash(W, U);
 
         return Convert.ToHexString(SHA256.HashData(ms.ToArray())).ToLowerInvariant();
     }

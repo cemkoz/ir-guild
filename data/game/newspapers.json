@@ -1,0 +1,492 @@
+{
+  "calibration": "placeholder-phase0 (ADR-030). Circulation scales k_j fitted by `irguild-sim press-report` to literature-recall circulation (Times ~5k 1815, ~10k 1835, ~40k 1855; Guardian ~3k 1820s, 30k+ 1860s; Lee 1976, Brown 1985, to verify). Rates, effects and AI chances are game-design placeholders.",
+  "notes": "Two papers (Cem 2026-12-13): one Whig, one Tory. Player text is printed as written and never read; effects come only from structured choices.",
+  "influenceCopies": 10000,
+  "elasticity": 1.2,
+  "priceRefPence": 7,
+  "ownedPenalty": 0.5,
+  "issueBaseSpace": 20,
+  "effectByIntensity": [
+    1,
+    2.5,
+    6
+  ],
+  "costByIntensity": [
+    1,
+    3,
+    8
+  ],
+  "rates": {
+    "advert": 48,
+    "notice": 96,
+    "attack": 1920,
+    "campaign": 1920
+  },
+  "attackStatus": 0.05,
+  "campaignOpinion": 0.006,
+  "actHeatDivisor": 4,
+  "seatChance": 0.01,
+  "seatChanceMax": 0.15,
+  "noticeStatus": 0.05,
+  "noticeWindowMonths": 3,
+  "advertDecayQuarter": 0.25,
+  "brandMax": 0.05,
+  "brandScale": 10,
+  "causeOpinionPerYear": 0.05,
+  "valueMultiple": 12,
+  "lettersTrait": "letters",
+  "lettersBonus": 0.25,
+  "maxPerSection": 6,
+  "priceMoveNews": 0.2,
+  "issuesKept": 12,
+  "headlineMax": 80,
+  "bodyMax": 600,
+  "wireKept": 256,
+  "literacy": [
+    {
+      "year": 1770,
+      "value": 0.45
+    },
+    {
+      "year": 1800,
+      "value": 0.47
+    },
+    {
+      "year": 1840,
+      "value": 0.58
+    },
+    {
+      "year": 1870,
+      "value": 0.76
+    },
+    {
+      "year": 1900,
+      "value": 0.97
+    }
+  ],
+  "duties": {
+    "calibration": "literature recall (to verify): stamp 1d 1757, 1.5d 1776, 2d 1789, 3.5d 1797, 4d 1815, 1d 1836, abolished 1855; advertisement duty 2s 1757, 2s6d 1780, 3s 1789, 3s6d 1815, 1s6d 1833, abolished 1853; paper duty abolished 1861 (Collet 1899; Aspinall 1949)",
+    "stamp": [
+      {
+        "year": 1770,
+        "pence": 1
+      },
+      {
+        "year": 1776,
+        "pence": 1.5
+      },
+      {
+        "year": 1789,
+        "pence": 2
+      },
+      {
+        "year": 1797,
+        "pence": 3.5
+      },
+      {
+        "year": 1815,
+        "pence": 4
+      }
+    ],
+    "stampLowPence": 1,
+    "advert": [
+      {
+        "year": 1770,
+        "pence": 24
+      },
+      {
+        "year": 1780,
+        "pence": 30
+      },
+      {
+        "year": 1789,
+        "pence": 36
+      },
+      {
+        "year": 1815,
+        "pence": 42
+      },
+      {
+        "year": 1833,
+        "pence": 18
+      }
+    ],
+    "paperPence": 1,
+    "highStampLever": "high_stamp",
+    "stampLever": "newspaper_stamp",
+    "advertLever": "advert_duty",
+    "paperLever": "paper_duty"
+  },
+  "ai": {
+    "advertChance": 0.25,
+    "campaignChance": 0.05,
+    "attackChance": 0.0167,
+    "noticeChance": 0.5,
+    "campaignMinStake": 0.5,
+    "faction": "manufacturers",
+    "intensity": 2,
+    "attackByDifficulty": {
+      "easy": 0.5,
+      "normal": 1,
+      "hard": 1.5
+    },
+    "attackByTrait": {
+      "gambler": 1.5,
+      "serious": 0.5
+    }
+  },
+  "charges": [
+    "insolvency",
+    "cruelty",
+    "corruption",
+    "scandal",
+    "incompetence"
+  ],
+  "papers": [
+    {
+      "id": "manchester_guardian",
+      "name": "The Manchester Guardian",
+      "city": "manchester",
+      "founded": 1821,
+      "lean": -0.6,
+      "reach": {
+        "manchester": 1,
+        "liverpool": 0.4,
+        "sheffield": 0.15,
+        "birmingham": 0.1,
+        "newcastle": 0.05,
+        "london": 0.02
+      },
+      "defaultReach": 0,
+      "scale": 0.018,
+      "marketShare": [
+        {
+          "year": 1855,
+          "value": 1
+        },
+        {
+          "year": 1860,
+          "value": 0.55
+        },
+        {
+          "year": 1870,
+          "value": 0.3
+        },
+        {
+          "year": 1880,
+          "value": 0.22
+        },
+        {
+          "year": 1895,
+          "value": 0.17
+        }
+      ],
+      "cover": [
+        {
+          "year": 1821,
+          "pence": 2
+        },
+        {
+          "year": 1855,
+          "pence": 1
+        },
+        {
+          "year": 1857,
+          "pence": 0.5
+        },
+        {
+          "year": 1861,
+          "pence": 1
+        }
+      ],
+      "editionsPerWeek": [
+        {
+          "year": 1821,
+          "value": 1
+        },
+        {
+          "year": 1835,
+          "value": 1
+        },
+        {
+          "year": 1836,
+          "value": 2
+        },
+        {
+          "year": 1854,
+          "value": 2
+        },
+        {
+          "year": 1855,
+          "value": 6
+        }
+      ],
+      "adShare": 1.2,
+      "margin": 0.2,
+      "floorPounds": 20000,
+      "calibration": "placeholder-phase0; founded 1821 by J. E. Taylor, weekly to 1836, twice weekly to 1855, daily from 1855; 7d (with 4d stamp) in 1821, 1d from 1857 (literature recall); bought by C. P. Scott 1907 for about £240k",
+      "source": "literature recall (Ayerst 1971), to verify"
+    },
+    {
+      "id": "the_times",
+      "name": "The Times",
+      "city": "london",
+      "founded": 1785,
+      "lean": 0.5,
+      "reach": {
+        "london": 1,
+        "us_south": 0,
+        "new_york": 0,
+        "hamburg": 0,
+        "bombay": 0,
+        "canton": 0,
+        "para": 0
+      },
+      "defaultReach": 0.1,
+      "scale": 0.0096,
+      "marketShare": [
+        {
+          "year": 1860,
+          "value": 1
+        },
+        {
+          "year": 1870,
+          "value": 0.85
+        },
+        {
+          "year": 1880,
+          "value": 0.65
+        },
+        {
+          "year": 1895,
+          "value": 0.42
+        },
+        {
+          "year": 1908,
+          "value": 0.35
+        }
+      ],
+      "cover": [
+        {
+          "year": 1785,
+          "pence": 1.5
+        },
+        {
+          "year": 1815,
+          "pence": 2
+        },
+        {
+          "year": 1836,
+          "pence": 3
+        },
+        {
+          "year": 1861,
+          "pence": 3
+        }
+      ],
+      "editionsPerWeek": [
+        {
+          "year": 1785,
+          "value": 6
+        }
+      ],
+      "adShare": 1.0,
+      "margin": 0.08,
+      "floorPounds": 40000,
+      "calibration": "placeholder-phase0; Daily Universal Register 1785, The Times from 1788; 7d with 4d stamp in 1815, 5d 1836, 4d 1855, 3d 1861 (literature recall); sold to Northcliffe 1908 for about £320k. Lean +0.5 stands for the Tory side (the real paper was more independent).",
+      "source": "literature recall (History of The Times, 1935-52), to verify"
+    }
+  ],
+  "templates": {
+    "works_opened": {
+      "whig": {
+        "headline": "New Works at {town}",
+        "body": "{house} have opened {subject} at {town}, laid out at a cost of {amount}. The friends of industry will welcome every new hand it employs."
+      },
+      "tory": {
+        "headline": "New Works at {town}",
+        "body": "{house} have opened {subject} at {town}, at a cost of {amount}. We trust the proprietors will remember their duties to the parish as well as to their ledgers."
+      }
+    },
+    "bankrupt": {
+      "whig": {
+        "headline": "Failure at {town}",
+        "body": "The house of {subject} has stopped payment. Their works are to be sold for the benefit of the creditors. Such failures are the price of a free trade, and the town will recover."
+      },
+      "tory": {
+        "headline": "Failure at {town}",
+        "body": "The house of {subject} has stopped payment, and their works go to the hammer. Another warning against the speculative spirit of the age."
+      }
+    },
+    "price_rise": {
+      "whig": {
+        "headline": "Rise in {good} at {town}",
+        "body": "{good} at {town} has risen {amount} in a month. The consumer pays for every obstruction to the free course of trade."
+      },
+      "tory": {
+        "headline": "Rise in {good} at {town}",
+        "body": "{good} at {town} has risen {amount} in a month. Prudent buyers will have laid in stocks."
+      }
+    },
+    "price_fall": {
+      "whig": {
+        "headline": "Fall in {good} at {town}",
+        "body": "{good} at {town} has fallen {amount} in a month, to the relief of the working classes."
+      },
+      "tory": {
+        "headline": "Fall in {good} at {town}",
+        "body": "{good} at {town} has fallen {amount} in a month. Holders are uneasy, and the producer must look to his margins."
+      }
+    },
+    "act_passed": {
+      "whig": {
+        "headline": "The {subject}",
+        "body": "Parliament has passed the {subject}. The friends of reform and of the people may count it a step on the road."
+      },
+      "tory": {
+        "headline": "The {subject}",
+        "body": "Parliament has passed the {subject}. Whether the constitution is the stronger for it, time will tell."
+      }
+    },
+    "bill_passed": {
+      "whig": {
+        "headline": "A Private Bill",
+        "body": "Parliament has passed the {subject}, promoted by {house}."
+      },
+      "tory": {
+        "headline": "A Private Bill",
+        "body": "Parliament has passed the {subject}, promoted by {house}. The House grows generous with its time."
+      }
+    },
+    "elected": {
+      "whig": {
+        "headline": "Election Intelligence",
+        "body": "{subject} has secured the return of a member to Parliament. The commercial interest gains another voice."
+      },
+      "tory": {
+        "headline": "Election Intelligence",
+        "body": "{subject} has secured the return of a member to Parliament. We hope he will prove a sound man."
+      }
+    },
+    "birth": {
+      "whig": {
+        "headline": "Births",
+        "body": "To {subject}, a {child}."
+      },
+      "tory": {
+        "headline": "Births",
+        "body": "To {subject}, a {child}."
+      }
+    },
+    "wedding": {
+      "whig": {
+        "headline": "Marriages",
+        "body": "The marriage is announced of {subject}."
+      },
+      "tory": {
+        "headline": "Marriages",
+        "body": "The marriage is announced of {subject}."
+      }
+    },
+    "death": {
+      "whig": {
+        "headline": "Deaths",
+        "body": "We regret to record the death of {subject}, aged {amount}."
+      },
+      "tory": {
+        "headline": "Deaths",
+        "body": "We regret to record the death of {subject}, aged {amount}."
+      }
+    },
+    "baronetcy": {
+      "whig": {
+        "headline": "Honours",
+        "body": "The Crown has conferred a baronetcy on {subject}."
+      },
+      "tory": {
+        "headline": "Honours",
+        "body": "{sovereign} has been graciously pleased to confer a baronetcy on {subject}."
+      }
+    },
+    "peerage": {
+      "whig": {
+        "headline": "Honours",
+        "body": "{subject} is raised to the peerage."
+      },
+      "tory": {
+        "headline": "Honours",
+        "body": "{sovereign} has been graciously pleased to raise {subject} to the peerage."
+      }
+    },
+    "advert": {
+      "whig": {
+        "headline": "{house}",
+        "body": "{house} beg to inform the public that their {good} may be had of every respectable dealer at {town}."
+      },
+      "tory": {
+        "headline": "{house}",
+        "body": "{house} respectfully inform the nobility, gentry and public that their {good} may be had of the principal dealers at {town}."
+      }
+    },
+    "attack": {
+      "whig": {
+        "headline": "To the Editor",
+        "body": "Sir, the public would do well to look into the affairs of {target}, on a charge of {charge}. I am, Sir, yours, A Friend to Fair Dealing."
+      },
+      "tory": {
+        "headline": "To the Editor",
+        "body": "Sir, it is time the conduct of {target} was examined, on a charge of {charge}. I am, Sir, your obedient servant, Verax."
+      }
+    },
+    "campaign_act": {
+      "whig": {
+        "headline": "The {act}",
+        "body": "We are asked to state the case {side} the {act}, which every friend of liberty and cheap government will weigh."
+      },
+      "tory": {
+        "headline": "The {act}",
+        "body": "We are asked to state the case {side} the {act}, which every friend of Church and constitution will weigh."
+      }
+    },
+    "campaign_seat": {
+      "whig": {
+        "headline": "To the Electors",
+        "body": "Gentlemen, {house} solicit your votes and interest at the coming election, as friends of free trade and reform."
+      },
+      "tory": {
+        "headline": "To the Electors",
+        "body": "Gentlemen, {house} solicit your votes and interest at the coming election, in defence of our ancient institutions."
+      }
+    },
+    "notice_wedding": {
+      "whig": {
+        "headline": "Marriages",
+        "body": "The marriage of {subject}."
+      },
+      "tory": {
+        "headline": "Marriages",
+        "body": "The marriage of {subject}."
+      }
+    },
+    "notice_birth": {
+      "whig": {
+        "headline": "Births",
+        "body": "To {subject}, a child."
+      },
+      "tory": {
+        "headline": "Births",
+        "body": "To {subject}, a child."
+      }
+    },
+    "notice_obituary": {
+      "whig": {
+        "headline": "Obituary",
+        "body": "The death is announced of {subject}, of {house}, long respected in the trade of {town}."
+      },
+      "tory": {
+        "headline": "Obituary",
+        "body": "The death is announced of {subject}, of {house}, a gentleman much respected at {town}."
+      }
+    }
+  }
+}

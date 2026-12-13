@@ -163,7 +163,12 @@ internal static class FirmActions
         }
         var b = new Building { Id = s.NextEntityId++, Firm = f.Index, City = city, Type = type, BuiltTick = s.Tick, Plot = plot, Method = m.Index };
         s.Buildings.Add(b);
-        if (!free) s.Log(f.Index, $"{f.Name} built {Article(bt.Name)} {bt.Name} in {data.Cities[city].Name}.");
+        if (!free)
+        {
+            s.Log(f.Index, $"{f.Name} built {Article(bt.Name)} {bt.Name} in {data.Cities[city].Name}.");
+            Press.PressSystem.Post(s, Press.WireKind.WorksOpened, f.Index, city, data.Recipes[m.Recipe].Outputs[0].Good, cost,
+                $"{Article(bt.Name)} {bt.Name.ToLowerInvariant()}");
+        }
         return b;
     }
 
