@@ -177,7 +177,7 @@ internal static class FirmActions
     public static bool Retrofit(GameData data, WorldState s, Firm f, Building b, int method, out string? error)
     {
         var m = data.Technology.Methods[method];
-        long cost = Tech.Technology.RetrofitCost(data, b, m);
+        long cost = Tech.Technology.RetrofitCost(data, s, b, m);
         error = f.Bankrupt ? "The firm is bankrupt." : Tech.Technology.RetrofitBlocked(data, s, b, m)
             ?? (f.Spendable < cost ? "Not enough cash or credit to re-equip." : null);
         if (error != null) return false;

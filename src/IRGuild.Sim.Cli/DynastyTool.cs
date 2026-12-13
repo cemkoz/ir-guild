@@ -4,7 +4,7 @@ using IRGuild.Sim.Data;
 using IRGuild.Sim.Dynasty;
 
 /// <summary>
-/// irguild-sim dynasty-report [--seeds N] [--years N] [--start merchant|gentry|none]
+/// irguild-sim dynasty-report [--seeds N] [--years N] [--start merchant|gentry|none] [--ai N] [--force-trait id]... [--brief]
 /// Simulated dynasty moments against the T8/T11 targets in data/history (moment_elite_marriage_sorting,
 /// uk_demography_by_class_1750_1911, uk_marriage_settlements_1770_1880, uk_peerage_size_and_creations_1780_1914).
 /// Doubles are fine here: this is analysis outside the sim.
@@ -25,12 +25,16 @@ internal static class DynastyTool
         public int StartYear, EndYear;
         public List<(int Year, bool Player, long Cash, long NetWorth, bool Bankrupt)> Firms = new();
         public List<(int Year, SocialClass Class, long Drawings, long Wealth)> Draws = new();
+        public List<(int Year, double[] NetWorth, int Bankrupt, double Vintage, int Gambles)> Ai = new();
     }
 
     public static int Run(string[] args, string dataDir)
     {
         int seeds = 16, years = 100;
         string start = "merchant";
+        int? ai = null;
+        bool brief = false;
+        var forced = new List<string>();
         for (int i = 1; i < args.Length; i++)
         {
             string Next() => args[++i];
@@ -39,15 +43,21 @@ internal static class DynastyTool
                 case "--seeds": seeds = int.Parse(Next(), CultureInfo.InvariantCulture); break;
                 case "--years": years = int.Parse(Next(), CultureInfo.InvariantCulture); break;
                 case "--start": start = Next(); break;
+                case "--ai": ai = int.Parse(Next(), CultureInfo.InvariantCulture); break;
+                case "--force-trait": forced.Add(Next()); break;
+                case "--brief": brief = true; break;
                 default: Console.Error.WriteLine($"unknown option {args[i]}"); return 2;
             }
         }
         var data = GameData.LoadFromDirectory(dataDir);
         if (data.Dynasty is null) { Console.Error.WriteLine("no dynasty.json"); return 2; }
-        LifeTable(data);
+        // Probe: every member of every firm house carries these traits (player included; read the AI lines).
+        if (forced.Count > 0) { data.Dynasty.ForceTraits(forced); Console.WriteLine($"FORCED TRAITS on firm houses: {string.Join(", ", forced)}"); }
+        if (!brief) LifeTable(data);
         var runs = new RunLog[seeds];
-        Parallel.For(0, seeds, k => runs[k] = Simulate(data, (ulong)(500 + k), years, start));
-        Report(data, runs);
+        Parallel.For(0, seeds, k => runs[k] = Simulate(data, (ulong)(500 + k), years, start, ai));
+        if (!brief) Report(data, runs);
+        AiReport(runs);
         return 0;
     }
 
@@ -75,9 +85,9 @@ internal static class DynastyTool
         Console.WriteLine();
     }
 
-    private static RunLog Simulate(GameData data, ulong seed, int years, string start)
+    private static RunLog Simulate(GameData data, ulong seed, int years, string start, int? ai)
     {
-        var sim = new Simulation(data, seed, start);
+        var sim = ai is int n ? new Simulation(data, seed, start, aiHouses: n) : new Simulation(data, seed, start);
         var st = sim.State.Dynasty;
         var r = new RunLog { StartYear = sim.State.Year(data) };
         var everMarried = new HashSet<int>();
@@ -110,6 +120,16 @@ internal static class DynastyTool
                 foreach (var f in sim.Snapshot().Firms) r.Firms.Add((year, f.IsPlayer, f.Cash, f.NetWorth, f.Bankrupt));
                 foreach (var f in st.Families) if (!f.Extinct) r.Draws.Add((year, f.Class, DynastySystem.DrawingsPerYear(data, sim.State, f), DynastySystem.WealthOf(data, sim.State, f)));
             }
+            if (year % 20 == 10)
+            {
+                var snap = sim.Snapshot();
+                var houses = snap.Firms.Where(f => f.IsAi).ToList();
+                var ws = houses.Select(f => f.Bankrupt ? 0.0 : Math.Max(0, f.NetWorth / 960.0)).ToList();
+                var aiWorks = sim.State.Buildings.Where(b => sim.State.Firms[b.Firm].IsAi).ToList();
+                double vintage = aiWorks.Count == 0 ? double.NaN : aiWorks.Average(b => (double)data.Technology.Methods[b.Method].FromYear);
+                int gambles = st.Families.Count(f => f.Firm >= 0 && sim.State.Firms[f.Firm].IsAi && f.GamblingLastYear != 0);
+                r.Ai.Add((year, ws.ToArray(), houses.Count(f => f.Bankrupt), vintage, gambles));
+            }
             if (year % 40 == 10)
                 foreach (var f in st.Families) if (!f.Extinct) r.Fams.Add((year, f.Class, (double)f.Sigma.ToDecimal(), f.LandValue / 960, f.Title, f.Firm >= 0));
             lastScan = year - 1; // the annual step for `year` runs on the next tick
@@ -117,6 +137,22 @@ internal static class DynastyTool
         r.EndYear = sim.State.Year(data);
         r.People = st.People.ToList();
         return r;
+    }
+
+    /// <summary>AI houses: survival, mean and dispersion of net worth, largest house's share, mean vintage (first year of the methods they run).</summary>
+    private static void AiReport(RunLog[] runs)
+    {
+        Console.WriteLine("AI houses: bankrupt share, mean net worth £, median £, CV, top house share, mean method vintage, houses gambling that year");
+        foreach (var g in runs.SelectMany(r => r.Ai).GroupBy(x => x.Year).OrderBy(g => g.Key))
+        {
+            var all = g.SelectMany(x => x.NetWorth).OrderBy(x => x).ToList();
+            int n = all.Count;
+            double mean = all.Average(), sd = Math.Sqrt(all.Sum(x => (x - mean) * (x - mean)) / Math.Max(1, n - 1));
+            double top = g.Average(x => x.NetWorth.Sum() <= 0 ? 0 : x.NetWorth.Max() / x.NetWorth.Sum());
+            var v = g.Where(x => !double.IsNaN(x.Vintage)).ToList();
+            Console.WriteLine($"  {g.Key}  bankrupt {g.Sum(x => x.Bankrupt) / (double)n,4:0.00}  mean £{mean,10:N0}  median £{all[n / 2],10:N0}  CV {(mean <= 0 ? 0 : sd / mean),5:0.00}" +
+                              $"  top {top,4:0.00}  vintage {(v.Count == 0 ? 0 : v.Average(x => x.Vintage)),6:0}  gambling {g.Average(x => x.Gambles),4:0.0}");
+        }
     }
 
     private static bool Landed(SocialClass c, int title) => c is SocialClass.Peer or SocialClass.Gentry || title > 0;

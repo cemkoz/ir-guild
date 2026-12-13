@@ -48,8 +48,11 @@ public static class FamilyCouncil
             new("Status", (fam.StatusMilli / 1000.0).ToString("0.0", CultureInfo.InvariantCulture) + " " + Trend(fam.StatusTrendMilli),
                 fam.StatusTrendMilli < 0 ? UiTheme.Bad : fam.StatusTrendMilli > 0 ? UiTheme.Good : null, StatusTip(fam)),
             new("Household", Ui.Money(fam.DrawingsPerYear) + " a year", null,
-                "What the family spends on living: a base, plus a share of its fortune, more the higher its standing. " +
-                "Drawn monthly from the firm's cash above a working reserve; it shows on the Family line of the accounts."),
+                "What the family spends on living: a base, plus a share of its fortune, more the higher its standing, scaled by the head's " +
+                "and wife's tastes (Frugal, Spendthrift, Collector...). Drawn monthly from the firm's cash above a working reserve; it shows on " +
+                "the Family line of the accounts." +
+                (fam.GamblingLastYear > 0 ? $"\nLast year the head won {Ui.Money(fam.GamblingLastYear)} at the tables." :
+                 fam.GamblingLastYear < 0 ? $"\nLast year the head lost {Ui.Money(-fam.GamblingLastYear)} at the tables." : "")),
             new("Credit", $"×{fam.CreditMultiplierPermille / 1000.0:0.00}", fam.CreditMultiplierPermille >= 1000 ? UiTheme.Good : UiTheme.Bad,
                 "Bankers lend on character: the overdraft a bank will grant you is multiplied by this, from ×0.80 at the bottom of society to ×1.20 at the top."),
             new("In trade", $"{fam.VisibleTradePermille / 10}%", fam.VisibleTradePermille > 500 ? UiTheme.Bad : null,
@@ -82,6 +85,7 @@ public static class FamilyCouncil
             {
                 new("Age", m.Age.ToString(CultureInfo.InvariantCulture)),
                 new("Best trade", BestTrade(dd, m.KnowHowPermille)),
+                new("Character", TraitNames(dd, m.Traits), null, TraitTip(dd, m.Traits)),
             };
             if (m.Manages is long b) mf.Add(new("Runs", WorksName(g, b)));
             var verdict = suit is { Suitors.Count: > 0 } && !m.Held ? Folio.Verdict.Marginal : Folio.Verdict.Neutral;
@@ -142,6 +146,11 @@ public static class FamilyCouncil
     private static Control MemberFolio(GameSession g, DynastyData dd, FamilySnapshot fam, PersonSnapshot m, SuitorListSnapshot? suit, Action refresh)
     {
         var col = Ui.Column(6);
+        if (m.Traits is { Length: > 0 })
+        {
+            col.AddChild(Ui.Label("CHARACTER", 12, UiTheme.InkSoft));
+            col.AddChild(Ui.Label(TraitTip(dd, m.Traits) + (m.Role == "head" ? "" : "\nAs head of the family, their character would shape its spending and choices."), 13, UiTheme.InkSoft, true));
+        }
         col.AddChild(Folio.Section(1, "Know-how"));
         col.AddChild(KnowHowGrid(dd, m.KnowHowPermille, (int)(dd.File.KnowHow.FrontierThreshold * 1000)));
         var sd = dd.File.Status;
@@ -183,7 +192,10 @@ public static class FamilyCouncil
         {
             var ss = s;
             var card = Ui.Column(2);
-            card.AddChild(Ui.Label($"{s.Name}, {s.Age}. {ClassName(s.Class)}, {s.Denomination}. Their family knows {BestTrade(dd, s.FamilyKnowHowPermille)}.", 14, UiTheme.Ink, true));
+            var who = Ui.Label($"{s.Name}, {s.Age}. {ClassName(s.Class)}, {s.Denomination}. Their family knows {BestTrade(dd, s.FamilyKnowHowPermille)}." +
+                               (s.Traits is { Length: > 0 } ? $" Character: {TraitNames(dd, s.Traits)}." : ""), 14, UiTheme.Ink, true);
+            if (s.Traits is { Length: > 0 }) { who.TooltipText = TraitTip(dd, s.Traits); who.MouseFilter = Control.MouseFilterEnum.Pass; }
+            card.AddChild(who);
             var line = new HFlowContainer();
             line.AddThemeConstantOverride("h_separation", 14);
             var total = Ui.Label("Match " + Signed(s.TotalPermille), 14, s.TotalPermille > 0 ? UiTheme.Good : UiTheme.Bad);
@@ -284,6 +296,14 @@ public static class FamilyCouncil
         row.AddChild(portrait);
         return row;
     }
+
+    private static TraitDef? TraitOf(DynastyData dd, string id) => dd.File.Traits.List.FirstOrDefault(t => t.Id == id);
+
+    private static string TraitNames(DynastyData dd, string[]? ids) =>
+        ids is null || ids.Length == 0 ? "—" : string.Join(", ", ids.Select(i => TraitOf(dd, i)?.Name ?? i));
+
+    private static string TraitTip(DynastyData dd, string[]? ids) =>
+        ids is null || ids.Length == 0 ? "" : string.Join("\n", ids.Select(i => TraitOf(dd, i) is { } t ? $"{t.Name}: {t.Description}" : i));
 
     private static string Describe(GameSession g, DynastyData dd, PersonSnapshot m)
     {
