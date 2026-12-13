@@ -66,79 +66,6 @@ public partial class Main
         return b;
     }
 
-    /// <summary>Title and main menu (the game launches here unless --start is given).</summary>
-    private void ShowStartScreen()
-    {
-        GetWindow().Title = GameTitle;
-        var col = Ui.Column(2);
-        var logo = Tex("res://assets/brand/png/logo_full@2x.png");
-        if (logo == null)
-        {
-            col.AddChild(Ui.Label(GameTitle, 30));
-            col.AddChild(Ui.Label("Industry and Dynasty, 1770–1914", 14, UiTheme.InkSoft));
-            col.AddChild(Ui.Spacer(0, 8));
-        }
-        var saves = SaveGame.List();
-        var sp = saves.Where(x => !x.meta.IsMultiplayer).ToList(); // Continue = the latest single-player game
-        if (sp.Count > 0)
-        {
-            var (latest, meta, _) = sp[0];
-            col.AddChild(MenuItem("Continue", () => LoadSaved(latest), $"{meta.House}, {Ui.MonthName(meta.Month)} {meta.Year}"));
-        }
-        col.AddChild(MenuItem("New game", ShowNewGameHouse, "Begin a new house in 1770"));
-        col.AddChild(MenuItem("Multiplayer", ShowMultiplayer, "Host a game for up to four houses, or join a friend's"));
-        col.AddChild(MenuItem("Overview of the game", () => ShowProspectus(0, false), "Six short pages on how the game works"));
-        col.AddChild(MenuItem("Compendium", () => Compendium.Open(this), "The reference book: arts and methods, goods, towns, glossary (F1)"));
-        col.AddChild(MenuItem("Load game", ShowLoadScreen, saves.Count == 0 ? "No saved games yet" : $"{saves.Count} saved game(s)", saves.Count == 0));
-        col.AddChild(MenuItem("Settings", () => ShowSettings(false), "Interface size, full screen, autosave"));
-        col.AddChild(MenuItem("Quit", () => GetTree().Quit(), "Close the game"));
-        col.AddChild(Ui.Spacer(0, 8));
-        col.AddChild(Ui.Label("Prototype. Numbers are placeholders, not yet calibrated to history.", 11, UiTheme.InkSoft, true));
-        ShowMenuPage(col, 340, left: true);
-        // _mock_menu_title: the cartouche stands on its own, top centre, over the vignette.
-        if (logo != null && _overlay != null)
-        {
-            var tr = new TextureRect { Texture = logo, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
-            tr.SetAnchorsPreset(LayoutPreset.CenterTop);
-            tr.OffsetLeft = -330; tr.OffsetRight = 330; tr.OffsetTop = 24; tr.OffsetBottom = 300;
-            _overlay.AddChild(tr);
-        }
-    }
-
-    /// <summary>New game, page 1 of 2: choose your house.</summary>
-    private void ShowNewGameHouse()
-    {
-        var data = IRGuild.Sim.Data.GameData.LoadEmbedded();
-        var col = Ui.Column(14);
-        col.AddChild(Ui.Label("New game · 1 of 2", 13, UiTheme.InkSoft));
-        col.AddChild(Ui.Label("Your house", 30));
-        col.AddChild(Ui.Label("1770: the age of water. You play a family, not just a firm: cash, works and reputation pass down the line.", 15, UiTheme.InkSoft, true));
-        var cards = Ui.Row();
-        cards.AddThemeConstantOverride("separation", 20);
-        foreach (var opt in data.Scenario.StartOptions)
-        {
-            var card = new PanelContainer { CustomMinimumSize = new Vector2(400, 0) };
-            var c = Ui.Column(8);
-            var art = Tex($"res://assets/menu/png/2x/start_{opt.Id}.png");
-            if (art != null) c.AddChild(new TextureRect { Texture = art, CustomMinimumSize = new Vector2(380, 200), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered, ClipContents = true });
-            c.AddChild(Ui.Label(opt.Name, 22));
-            c.AddChild(Ui.Label(opt.Description, 14, UiTheme.InkSoft, true));
-            var figs = Ui.Row(
-                Fig("Cash", Ui.Money(opt.Cash)),
-                Fig("Starting works", opt.Buildings.Length.ToString(System.Globalization.CultureInfo.InvariantCulture)),
-                Fig("Home town", data.Cities[opt.HomeCity].Name));
-            figs.AddThemeConstantOverride("separation", 26);
-            c.AddChild(figs);
-            string id = opt.Id;
-            c.AddChild(Ui.Button("Choose " + opt.Name.ToLowerInvariant() + "  ›", () => { _startChoice = id; ShowNewGameBegin(); }));
-            card.AddChild(Ui.Pad(c, 12));
-            cards.AddChild(card);
-        }
-        col.AddChild(cards);
-        col.AddChild(Ui.Row(Ui.Button("‹ Back", ShowStartScreen, "Esc")));
-        ShowMenuPage(col, 880);
-    }
-
     private static Control Fig(string label, string value)
     {
         var c = Ui.Column(0);
@@ -147,38 +74,15 @@ public partial class Main
         return c;
     }
 
-    /// <summary>New game, page 2 of 2: overview or straight in.</summary>
-    private void ShowNewGameBegin()
-    {
-        var col = Ui.Column(14);
-        col.AddChild(Ui.Label("New game · 2 of 2", 13, UiTheme.InkSoft));
-        col.AddChild(Ui.Label("Before you begin", 30));
-        var cards = Ui.Row();
-        cards.AddThemeConstantOverride("separation", 20);
-        Control Card(string title, string text, string button, Action go, bool disabled = false)
-        {
-            var card = new PanelContainer { CustomMinimumSize = new Vector2(300, 0) };
-            var c = Ui.Column(10);
-            c.AddChild(Ui.Label(title, 21));
-            c.AddChild(Ui.Label(text, 14, UiTheme.InkSoft, true));
-            c.AddChild(Ui.Button(button, go, null, disabled));
-            card.AddChild(Ui.Pad(c, 14));
-            return card;
-        }
-        cards.AddChild(Card("Read the overview", "Recommended for a first game: six short pages on making, moving, prices and time. Then the game starts, paused.", "Read the overview  ›", () => ShowProspectus(0, true)));
-        cards.AddChild(Card("Straight in", "Start paused on 1 January 1770. The 'How to play' tab is always there.", "Begin  ›", BeginNewGame));
-        cards.AddChild(Card("Guided first year", "Letters from a senior clerk, one task at a time: open your town, build a works, ship goods, read the books. Dismiss them whenever you like.", "Begin guided  ›", () => { _tutorialPending = true; BeginNewGame(); }));
-        col.AddChild(AiHousesPicker(ShowNewGameBegin));
-        col.AddChild(cards);
-        col.AddChild(Ui.Row(Ui.Button("‹ Back", ShowNewGameHouse)));
-        ShowMenuPage(col, 980);
-    }
-
     private void BeginNewGame()
     {
         _inMenu = false;
         CloseOverlay();
-        StartGame(new GameSession(_startChoice, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, AiHousesChoice, AiDifficultyChoice));
+        var session = new GameSession(_startChoice, (ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, AiHousesChoice, AiDifficultyChoice)
+        {
+            HouseName = _houseName.Length > 0 ? _houseName : null, Crest = _crest,
+        };
+        StartGame(session);
     }
 
     /// <summary>Rival AI houses for the next game (single player or the host's lobby); -1 until chosen = the scenario default.</summary>
@@ -378,7 +282,7 @@ public partial class Main
     {
         var f = SaveGame.Read(name);
         if (f == null) { ShowLoadScreen(); return; }
-        var session = new GameSession(f.Start, f.Seed, f.AiHouses, f.AiDifficulty);
+        var session = new GameSession(f.Start, f.Seed, f.AiHouses, f.AiDifficulty) { HouseName = f.HouseName, Crest = CrestSpec.Decode(f.Crest) };
         bool same = session.Replay(f.Commands, f.Tick, f.Hash);
         StartGame(session);
         _councilYear = session.Snap.Year;
