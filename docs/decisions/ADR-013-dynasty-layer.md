@@ -51,3 +51,22 @@ ranks → replace extinct background families with new money.
 - Younger sons with no works leave at 26, which keeps the people count roughly stable (≈200–280 over 100 years).
 - Known gaps: no strict settlement or entail yet; no partible inheritance or death duties; wives' know-how is held and taught but not
   used to run works (period law and the separate-spheres debate); the market is greedy, not exactly surplus-maximising.
+
+## Addendum: calibration v1 (2026-12-13)
+
+**Data shape**
+- `demography` gains `mortalityTrend`, `fertilityTrend` (year series, interpolated linearly) and `sterileShare`.
+- `marriage` gains `sameTradeNetwork` and `weddingTitledMultiplier`.
+- `status` gains `foreclosureStatusPerThousandPounds`, `landStatusFullUpToFarthings` and `landStatusAboveCapShare`.
+- Each title gains `perDecadeByYear`, `classFromYear` and `minLandFarthings`.
+
+**Behaviour**
+- Mortality is applied by completed age at the start of the year, which fixes infant mortality never being applied.
+- Sterility is drawn per woman from a seeded side stream (`dynasty-sterility`). The demography stream's three draws per person are unchanged.
+- An extinct landed or professional line passes its estate and title to an heir-at-law family of the same class.
+
+**Loan contracts**
+- `StatusQuery.LandValue`, `KinLenders` and `ForecloseLand` serve the engine's discrete loan contracts (ADR-014).
+- Eligibility rules live there, not here.
+
+Results and the remaining misses are in `docs/research/dynasty-calibration.md`.

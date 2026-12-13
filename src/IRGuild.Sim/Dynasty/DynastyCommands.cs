@@ -47,15 +47,7 @@ public sealed record SellLandCommand(long Tick, string Firm, long Farthings) : D
         if (!Resolve(data, s, out var f, out var fam)) return;
         long want = Math2.MinLong(Farthings, fam!.LandValue);
         if (want <= 0) { Reject(s, f, "the family has no land to sell."); return; }
-        long left = want;
-        while (left > 0 && fam.Land.Count > 0)
-        {
-            int last = fam.Land.Count - 1;
-            for (int i = 0; i < fam.Land.Count; i++) if (fam.Land[i].YearBought > fam.Land[last].YearBought) last = i;
-            var p = fam.Land[last];
-            if (p.Farthings <= left) { left -= p.Farthings; fam.Land.RemoveAt(last); }
-            else { fam.Land[last] = p with { Farthings = p.Farthings - left }; left = 0; }
-        }
+        DynastySystem.RemoveLand(fam, want);
         f!.Cash += want;
         DynastySystem.Recompute(data, s);
         if (f.IsPlayer) s.Log(f.Index, $"Sold land for {Money.Format(want)}.");

@@ -57,6 +57,10 @@
 - Hooks in core: WorldState/StateHasher/Simulation (Init + January), Management (appointees), FirmSystems (salary, loss, know-how
   factor), Credit.Limit (status multiplier + land), SimCommand registrations, WorldSnapshot.Families, GameData.Dynasty.
 - Politics: `StatusQuery` is the interface (Sigma, Rank, SeatsHeld/SetSeatsHeld, AddStatus). Parliament's StatusBridge swaps to it.
-- Next: calibrate to Gemini T8 (sorting tables, portions, life tables) and T11 (honours per decade, land purchases by new wealth);
-  strict settlement/entail; AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;
+- Calibration v1 (2026-12-13): `irguild-sim dynasty-report` against the T8/T11 series puts 15 of 17 moments in band.
+  See `docs/research/dynasty-calibration.md`. Values are edited in `tools/gen_dynasty.py`.
+  Open misses: elite remarriage is 0.13 against 0.27 nationally, and the business share of peerages after 1885 is about 0.95 against 0.35.
+- Loans: `StatusQuery.LandValue/KinLenders/ForecloseLand` feed the engine's loan contracts (ADR-014). The engine removes
+  `CreditMultiplier`/`LandCollateral` from Credit.Limit.
+- Next: AI marriage strategy (AI uses the open market only); family tree view with the frames/tree art;
   Playtest moments: top-σ persistence, share of AI wealth in land, firm survival with and without the layer.
