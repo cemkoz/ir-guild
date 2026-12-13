@@ -51,7 +51,11 @@ internal static class AiSystem
                 if (weakest is not null) Close(data, s, f, weakest);
             }
 
-            // 2. Expand into the best-returning project it can afford with a 25% cash buffer.
+            // 2. Expand into the best-returning project it can afford with a 25% cash buffer, keeping back three
+            // months' wages for the works it already runs (a house that spends its last pound on plant is one bad
+            // quarter from the bankers' door).
+            long reserve = 3 * s.Buildings.Where(b => b.Firm == f.Index).Sum(b => data.BuildingTypes[b.Type].WagesPerMonthFarthings * b.Level);
+            long free = f.Cash - reserve;
             var options = new List<Option>();
             // A new site beyond the family's span needs a hired manager: salary plus the agency loss (ADR-005).
             var eco = data.Economy;
@@ -69,7 +73,7 @@ internal static class AiSystem
                     var bt = data.BuildingTypes[t];
                     if (!InFocus(spec.Focus, t)) continue;
                     if (!FirmActions.CanBuildAt(data, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
-                    if (bt.BuildCostFarthings + bt.BuildCostFarthings / 4 > f.Cash) continue;
+                    if (bt.BuildCostFarthings + bt.BuildCostFarthings / 4 > free) continue;
                     var o = Evaluate(data, s, c, t);
                     if (o is null) continue;
                     if (nextManaged)
@@ -84,7 +88,7 @@ internal static class AiSystem
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index && b.ProfitTrend > 0).OrderBy(b => b.Id))
             {
                 long cost = FirmActions.UpgradeCost(data, b);
-                if (cost + cost / 4 > f.Cash) continue;
+                if (cost + cost / 4 > free) continue;
                 var o = Evaluate(data, s, b.City, b.Type);
                 if (o is null) continue;
                 long annualPermille = o.Value.MonthlyProfit * 12 * 1000 / cost;

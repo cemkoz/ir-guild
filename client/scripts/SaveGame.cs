@@ -9,7 +9,7 @@ using IRGuild.Sim.Commands;
 namespace IRGuild.Client;
 
 /// <summary>
-/// Saved games. The sim is deterministic (ADR-001), so a save is the start option, the seed, the tick reached
+/// Saved games. The sim is deterministic (ADR-001), so a save is the start option, the seed, the number of AI houses, the tick reached
 /// and the command log; loading replays it. The state hash at the save is kept to check the replay.
 /// Files live in user://saves (on Windows, %APPDATA%\Godot\app_userdata\...\saves).
 /// </summary>
@@ -25,6 +25,8 @@ public static class SaveGame
         public long NetWorth { get; set; }
         public string Start { get; set; } = "";
         public ulong Seed { get; set; }
+        /// <summary>Rival AI houses at the start (ADR-015); null in older saves = the scenario default.</summary>
+        public int? AiHouses { get; set; }
         public long Tick { get; set; }
         public string Hash { get; set; } = "";
         public List<SimCommand> Commands { get; set; } = new();
@@ -44,7 +46,7 @@ public static class SaveGame
         var f = new File
         {
             Build = IRGuild.Net.Wire.Build, House = p.Name, Year = g.Snap.Year, Month = g.Snap.Month, NetWorth = p.NetWorth,
-            Start = g.StartOption, Seed = g.Seed, Tick = g.Sim.Tick, Hash = g.Sim.StateHash(),
+            Start = g.StartOption, Seed = g.Seed, AiHouses = g.Sim.AiHouses, Tick = g.Sim.Tick, Hash = g.Sim.StateHash(),
             Commands = g.Sim.CommandLog.ToList(), SavedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
         };
         name ??= $"{Slug(p.Name)}-{g.Snap.Year}-{g.Snap.Month + 1:00}";
