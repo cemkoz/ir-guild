@@ -38,14 +38,14 @@ public partial class Main
         };
         _cityBody.AddChild(bar);
         _cityBody.AddChild(Folio.Numbers(
-            ("Drawn by the works", Ui.Qty(gr.WorksPeople), "Hands and their families the works' payrolls support, before the pull below"),
+            ("Drawn by the works", Ui.Qty(gr.WorksPeople), "Hands and their families the works' payrolls support, before the pull below. Paying over the town rate in a works' folio weighs its payroll more."),
             ("The rest of the town", Ui.Qty(gr.BasePeople), "Trade, service and the countryside's natural growth"),
             ("Pull", Times(gr.PullPermille), "Wages × provisions × amenity: multiplies both")));
 
         // The three pull terms.
         Section("What draws people here");
-        Term("Wages", gr.WagePermille, "Pay in the works here against the country. Pay over the town rate in a works' folio raises it.");
-        Term("Provisions", gr.ProvisionsPermille, "The cost of bread and coal here. Dear food drives people away.");
+        Term("Wages", gr.WagePermille, "Wages here against the town's own trend: they rise when the works here hire many hands per head.");
+        Term("Provisions", gr.ProvisionsPermille, "The cost of living here (grain, coal, cloth, hardware, cutlery) against the average British town. Making or shipping cheap goods here draws people.");
         Term("Amenity", gr.AmenityPermille, gr.AmenityFull > 0
             ? $"Civic works: {Ui.Money(gr.Amenity)} of the {Ui.Money(gr.AmenityFull)} a town this size needs." + (gr.Fund > 0 ? $" {Ui.Money(gr.Fund)} in the fund, still to be spent." : "")
             : "Civic works: paving, water, lighting.");
