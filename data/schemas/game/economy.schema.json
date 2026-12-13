@@ -48,7 +48,7 @@
       "type": "number",
       "minimum": 0,
       "maximum": 0.5,
-      "description": "Firms buy at (1+s/2)\u00d7 and sell at (1\u2212s/2)\u00d7 the curve price (merchant's turn)."
+      "description": "Firms buy at (1+s/2)× and sell at (1−s/2)× the curve price (merchant's turn)."
     },
     "marketDepthMultiplier": {
       "type": "integer",
@@ -148,7 +148,7 @@
     "insuranceLoading": {
       "type": "number",
       "minimum": 1,
-      "description": "Marine premium = loss rate \u00d7 loading \u00d7 cargo value."
+      "description": "Marine premium = loss rate × loading × cargo value."
     },
     "agencyFeeFarthings": {
       "type": "integer",
@@ -159,6 +159,49 @@
       "type": "integer",
       "minimum": 0,
       "description": "An overseas agency's monthly upkeep (ADR-024)."
+    },
+    "absorptionShare": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "ADR-027 paced selling: share of a market's last-week offtake that goods on offer fill each week; 0 = instant. placeholder-phase0 (playtest: 0.5-1.0)."
+    },
+    "offerPriceWeight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "ADR-027 kappa: weight of firms' goods on offer in the stock the price reads. placeholder-phase0."
+    },
+    "dealerDiscount": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.9,
+      "description": "ADR-027: discount under the bid for an instant sale to the dealers. placeholder-phase0."
+    },
+    "warehouseBaseTonnes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "ADR-027: warehouse capacity per firm per town, tonnes (0 = unlimited). placeholder-phase0."
+    },
+    "warehouseUpkeepPerMonthFarthings": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "ADR-027: monthly warehouse upkeep in a town where the firm holds goods. placeholder-phase0."
+    },
+    "storagePerTonneMonthFarthings": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "ADR-027: monthly charge per tonne above capacity. placeholder-phase0."
+    },
+    "warehouseExpandTonnes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "ADR-027: tonnes added by one warehouse expansion. placeholder-phase0."
+    },
+    "warehouseExpandFarthings": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "ADR-027: cost of one warehouse expansion. placeholder-phase0."
     }
   },
   "required": [

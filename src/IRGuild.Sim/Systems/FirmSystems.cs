@@ -126,67 +126,6 @@ internal static class FirmSystems
         }
     }
 
-    /// <summary>Standing routes ship from the firm's warehouse at origin to its warehouse at destination.</summary>
-    public static void Routes(GameData data, WorldState s, int week)
-    {
-        foreach (var rt in s.Routes)
-        {
-            var f = s.Firms[rt.Firm];
-            if (f.Bankrupt) continue;
-            long perWeek = GameClock.Slice(rt.QuantityPerMonth, week, GameClock.WeeksPerMonth);
-            var path = Transport.Path(data, s, rt.From, rt.To, rt.Good);
-            if (!path.Reachable) continue;
-            if (Transport.ClosedLink(data, s, path) >= 0) continue; // chartered monopoly: private firms may not trade here yet
-            Fixed tonnesPerUnit = data.Goods[rt.Good].WeightTonnes;
-            // The carriers' space is shared with everyone on the way (ADR-007): ship no more than is left this week.
-            if (tonnesPerUnit > Fixed.Zero)
-                perWeek = Math2.MinLong(perWeek, (Fixed.FromInt(Transport.PathRemainingTonnes(data, s, path)) / tonnesPerUnit).Floor());
-            if (perWeek <= 0) continue;
-            long ratePerTonne = Transport.PathCostNow(data, s, path, data.Goods[rt.Good].Bulk);
-            int ixFrom = s.Ix(rt.From, rt.Good);
-            if (rt.BuyAtOrigin)
-            {
-                long shortfall = perWeek - f.Inventory[ixFrom];
-                if (shortfall > 0) Markets.Buy(data, s, f, rt.From, rt.Good, shortfall);
-            }
-            long qty = Math2.MinLong(perWeek, f.Inventory[ixFrom]);
-            long CarriageFor(long q) => (tonnesPerUnit * q).MulRound(ratePerTonne);
-            long carriage = CarriageFor(qty);
-            while (qty > 0 && carriage > Math2.MaxLong(0, f.Spendable))
-            {
-                qty = qty / 2;
-                carriage = CarriageFor(qty);
-            }
-            if (qty <= 0) continue;
-            f.Inventory[ixFrom] -= qty;
-            f.Cash -= carriage;
-            Transport.Use(s, path, (tonnesPerUnit * qty).Ceiling());
-            if (Management.IsManaged(data, s, rt))
-            {
-                // An agent beyond the family's span: salary, and a share of the goods goes astray.
-                long salary = GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth);
-                f.Cash -= salary;
-                f.WagesThisMonth += salary;
-                qty -= Management.LossShare(data, s, rt.Firm).MulRound(qty);
-            }
-            f.CarriageThisMonth += carriage;
-            rt.ShippedThisMonth += qty;
-            // Marine risk (ADR-008): the cargo may be lost; insured cargoes pay a premium and recover their value.
-            Fixed loss = Transport.PathLossRate(data, s, path);
-            long insured = 0;
-            if (rt.Insured && loss > Fixed.Zero)
-            {
-                insured = qty * Markets.UnitValue(data, s, rt.From, rt.Good);
-                long premium = (loss * data.Economy.InsuranceLoading).MulRound(insured);
-                f.Cash -= premium;
-                f.InsuranceThisMonth += premium;
-            }
-            bool lost = Transport.DrawLoss(s, loss, rt.Firm, rt.From, rt.To, rt.Good);
-            s.InTransit.Add(new Shipment(s.Tick + path.LagDays, rt.To, rt.Good, qty, rt.Firm, rt.SellAtDestination)
-                { FromCity = rt.From, DepartTick = s.Tick, Lost = lost, InsuredValue = insured });
-        }
-    }
-
     /// <summary>Close the month: record profit and bankrupt firms that stay in debt too long.</summary>
     public static void Accounts(GameData data, WorldState s)
     {
@@ -217,6 +156,9 @@ internal static class FirmSystems
                 f.Bankrupt = true;
                 s.Buildings.RemoveAll(b => b.Firm == f.Index);
                 s.Routes.RemoveAll(r => r.Firm == f.Index);
+                s.Orders.RemoveAll(o => o.Firm == f.Index);
+                for (int ix = 0; ix < f.OnOffer.Length; ix++) // ADR-027: its offers leave the market
+                    if (f.OnOffer[ix] > 0) Trade.Logistics.Withdraw(s, f, ix / s.GoodCount, ix % s.GoodCount, f.OnOffer[ix]);
                 s.Log(f.Index, $"{f.Name} has been declared bankrupt. Its works are sold to pay creditors.");
             }
         }

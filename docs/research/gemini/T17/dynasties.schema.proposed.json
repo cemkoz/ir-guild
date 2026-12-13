@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "irguild/history/dynasties.schema.json",
+  "title": "IR Guild historical atlas: industrial, commercial, and landed-mineral dynasties (1770-1914)",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "family_name",
+      "firm_name",
+      "sector",
+      "seat_city",
+      "founded_year",
+      "founder",
+      "generations",
+      "peak_wealth_gbp",
+      "firm_scale",
+      "political_power",
+      "marriages_that_mattered",
+      "land_purchases",
+      "fate",
+      "sources"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "family_name": { "type": "string" },
+      "firm_name": { "type": "string" },
+      "sector": {
+        "enum": [
+          "cotton",
+          "iron_steel_engineering",
+          "coal",
+          "pottery",
+          "brewing",
+          "chemicals",
+          "textiles_thread",
+          "consumer_goods",
+          "banking_merchants"
+        ]
+      },
+      "seat_city": { "type": "string" },
+      "founded_year": { "type": "integer", "minimum": 1600, "maximum": 1914 },
+      "founder": {
+        "type": "object",
+        "required": ["name", "born", "died"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "born": { "type": ["integer", "null"] },
+          "died": { "type": ["integer", "null"] }
+        }
+      },
+      "generations": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "generation",
+            "head",
+            "born",
+            "died",
+            "probate_gbp",
+            "probate_year",
+            "probate_low_gbp",
+            "probate_high_gbp",
+            "wealth_type",
+            "confidence",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "generation": { "type": "integer", "minimum": 1, "maximum": 8 },
+            "head": { "type": "string" },
+            "born": { "type": ["integer", "null"] },
+            "died": { "type": ["integer", "null"] },
+            "probate_gbp": { "type": ["number", "null"] },
+            "probate_year": { "type": ["integer", "null"] },
+            "probate_low_gbp": { "type": ["number", "null"] },
+            "probate_high_gbp": { "type": ["number", "null"] },
+            "wealth_type": { "enum": ["observed", "estimate"] },
+            "confidence": { "enum": ["high", "medium", "low"] },
+            "source": { "type": "string", "minLength": 3 },
+            "notes": { "type": "string" }
+          }
+        }
+      },
+      "peak_wealth_gbp": {
+        "type": "object",
+        "required": ["value", "low", "high", "year", "type", "confidence", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "type": "number" },
+          "low": { "type": "number" },
+          "high": { "type": "number" },
+          "year": { "type": "integer" },
+          "type": { "enum": ["observed", "estimate"] },
+          "confidence": { "enum": ["high", "medium", "low"] },
+          "source": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      },
+      "firm_scale": {
+        "type": "object",
+        "required": ["summary", "year", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "summary": { "type": "string" },
+          "year": { "type": "integer" },
+          "capital_gbp": { "type": ["number", "null"] },
+          "employees": { "type": ["integer", "null"] },
+          "source": { "type": "string" }
+        }
+      },
+      "political_power": {
+        "type": "object",
+        "required": ["mps_count", "baronetcy_year", "peerage_year", "peerage_title", "high_offices"],
+        "additionalProperties": false,
+        "properties": {
+          "mps_count": { "type": "integer", "minimum": 0 },
+          "baronetcy_year": { "type": ["integer", "null"] },
+          "peerage_year": { "type": ["integer", "null"] },
+          "peerage_title": { "type": ["string", "null"] },
+          "high_offices": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "notes": { "type": "string" }
+        }
+      },
+      "marriages_that_mattered": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "land_purchases": {
+        "type": "object",
+        "required": ["acres", "year", "estate_name", "notes"],
+        "additionalProperties": false,
+        "properties": {
+          "acres": { "type": ["number", "null"] },
+          "year": { "type": ["integer", "null"] },
+          "estate_name": { "type": ["string", "null"] },
+          "cost_gbp": { "type": ["number", "null"] },
+          "notes": { "type": "string" }
+        }
+      },
+      "fate": {
+        "type": "object",
+        "required": ["outcome", "year", "cause"],
+        "additionalProperties": false,
+        "properties": {
+          "outcome": {
+            "enum": [
+              "expanded",
+              "gentrified_out",
+              "failed",
+              "transformed_plc",
+              "philanthropic_trust"
+            ]
+          },
+          "year": { "type": ["integer", "null"] },
+          "cause": { "type": "string" }
+        }
+      },
+      "sources": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "minLength": 3 }
+      },
+      "notes": { "type": "string" }
+    }
+  }
+}

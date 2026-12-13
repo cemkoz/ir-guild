@@ -25,6 +25,13 @@ namespace IRGuild.Sim.Commands;
 [JsonDerivedType(typeof(SellCommand), "sell")]
 [JsonDerivedType(typeof(CreateRouteCommand), "create_route")]
 [JsonDerivedType(typeof(DeleteRouteCommand), "delete_route")]
+[JsonDerivedType(typeof(Trade.SetOrderCommand), "set_order")]
+[JsonDerivedType(typeof(Trade.DeleteOrderCommand), "delete_order")]
+[JsonDerivedType(typeof(Trade.MoveOrderCommand), "move_order")]
+[JsonDerivedType(typeof(Trade.SetRouteOrderCommand), "set_route_order")]
+[JsonDerivedType(typeof(Trade.OfferCommand), "offer")]
+[JsonDerivedType(typeof(Trade.WithdrawOfferCommand), "withdraw_offer")]
+[JsonDerivedType(typeof(Trade.ExpandWarehouseCommand), "expand_warehouse")]
 [JsonDerivedType(typeof(Trade.OpenAgencyCommand), "open_agency")]
 [JsonDerivedType(typeof(Trade.CloseAgencyCommand), "close_agency")]
 [JsonDerivedType(typeof(Politics.LobbyCommand), "lobby")]
@@ -217,14 +224,15 @@ public sealed record SellCommand(long Tick, string Firm, string City, string Goo
         if (!data.Cities[c].HasMarket[g]) { Reject(s, f, $"{data.Cities[c].Name} has no market for {data.Goods[g].Name}."); return; }
         if (!s.Introduced(data, g)) { Reject(s, f, $"{data.Goods[g].Name} is not made or sold before {data.Goods[g].FromYear}."); return; }
         if (!Trade.Agencies.MayTrade(data, f, c)) { Reject(s, f, $"you have no agent at {data.Cities[c].Name}: open an agency there first."); return; }
-        var (q, rev) = Markets.Sell(data, s, f, c, g, Quantity);
+        // ADR-027: an instant sale goes to the dealers at a discount; patient sellers offer instead (OfferCommand).
+        var (q, rev) = Trade.Logistics.SellNow(data, s, f, c, g, Quantity);
         if (q == 0) Reject(s, f, "nothing to sell in that warehouse.");
         else if (f.IsPlayer) s.Log(f.Index, $"Sold {q} {data.Goods[g].Unit} of {data.Goods[g].Name} in {data.Cities[c].Name} for {Money.Format(rev)}.");
     }
 }
 
 public sealed record CreateRouteCommand(long Tick, string Firm, string From, string To, string Good, long QuantityPerMonth,
-    bool BuyAtOrigin, bool SellAtDestination, bool Insured = false) : SimCommand(Tick)
+    bool BuyAtOrigin, bool SellAtDestination, bool Insured = false, long Threshold = -1, long OfferFloor = 0, long MaxBuyPrice = 0) : SimCommand(Tick)
 {
     internal override void Apply(GameData data, WorldState s)
     {
@@ -233,13 +241,15 @@ public sealed record CreateRouteCommand(long Tick, string Firm, string From, str
             || !TryIndex(() => data.GoodIndex(Good), out int g))
         { Reject(s, f, "unknown firm, city or good."); return; }
         if (!data.Goods[g].Tradable) { Reject(s, f, $"{data.Goods[g].Name} cannot be carried between towns."); return; }
-        if (a == b || QuantityPerMonth <= 0 || !Systems.Transport.Path(data, s, a, b, g).Reachable) { Reject(s, f, "a route needs two connected cities and a positive quantity."); return; }
+        if (Threshold < -1 || OfferFloor < 0 || MaxBuyPrice < 0) { Reject(s, f, "invalid route settings."); return; }
+        if (a == b || (QuantityPerMonth <= 0 && Threshold < 0) || QuantityPerMonth < 0 || !Systems.Transport.Path(data, s, a, b, g).Reachable) { Reject(s, f, "a route needs two connected cities and a positive quantity."); return; }
         foreach (int c in new[] { a, b })
             if (!Trade.Agencies.MayTrade(data, f, c)) { Reject(s, f, $"you have no agent at {data.Cities[c].Name}: open an agency there first."); return; }
         s.Routes.Add(new TradeRoute
         {
             Id = s.NextEntityId++, Firm = f.Index, From = a, To = b, Good = g,
             QuantityPerMonth = QuantityPerMonth, BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, Insured = Insured,
+            Threshold = Threshold, OfferFloor = OfferFloor, MaxBuyPrice = MaxBuyPrice, Priority = Trade.SetOrderCommand.NextPriority(s, f.Index),
         });
         s.Log(f.Index, $"New route: {QuantityPerMonth} {data.Goods[g].Unit} of {data.Goods[g].Name} a month, {data.Cities[a].Name} → {data.Cities[b].Name}.");
     }

@@ -16,6 +16,8 @@ public readonly record struct Shipment(long ArrivalTick, int ToCity, int Good, l
     public bool Lost { get; init; }
     /// <summary>Sum the underwriters pay if the cargo is lost (0 = uninsured).</summary>
     public long InsuredValue { get; init; }
+    /// <summary>Floor for goods put on offer on arrival (ADR-027); 0 = any price.</summary>
+    public long OfferFloor { get; init; }
 }
 
 /// <summary>
@@ -67,6 +69,12 @@ public sealed class WorldState
     public List<Firm> Firms { get; } = new();
     public List<Building> Buildings { get; } = new();
     public List<TradeRoute> Routes { get; } = new();
+    /// <summary>Warehouse standing orders (ADR-027), in creation order; evaluated by Priority.</summary>
+    public List<WarehouseOrder> Orders { get; } = new();
+    /// <summary>Units drawn from dealers' stock this week, per market (households, firms, carriers, background works; ADR-027).</summary>
+    public long[] Offtake { get; }
+    /// <summary>Last week's <see cref="Offtake"/>: what paced selling's absorption is sized on.</summary>
+    public long[] OfftakeLastWeek { get; }
     public List<GameEvent> Events { get; } = new();
     public long NextEntityId { get; internal set; } = 1;
     /// <summary>Families, people, marriages and status (src/IRGuild.Sim/Dynasty). Disabled when the data has no dynasty.json.</summary>
@@ -129,6 +137,8 @@ public sealed class WorldState
         IntroPopulation = new long[CityCount * GoodCount];
         for (int c = 0; c < CityCount; c++) for (int g = 0; g < GoodCount; g++) IntroPopulation[c * GoodCount + g] = Population[c];
         PriceFarthings = new long[CityCount * GoodCount];
+        Offtake = new long[CityCount * GoodCount];
+        OfftakeLastWeek = new long[CityCount * GoodCount];
         SupplyShock = new Fixed[CityCount * GoodCount];
         SupplyShockNext = new Fixed[CityCount * GoodCount];
         SupplyTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
@@ -181,6 +191,9 @@ public sealed class WorldState
         Firms = o.Firms.Select(f => f.Clone()).ToList();
         Buildings = o.Buildings.Select(b => b.Clone()).ToList();
         Routes = o.Routes.Select(r => r.Clone()).ToList();
+        Orders = o.Orders.Select(r => r.Clone()).ToList();
+        Offtake = (long[])o.Offtake.Clone();
+        OfftakeLastWeek = (long[])o.OfftakeLastWeek.Clone();
         Events = new List<GameEvent>(o.Events);
         NextEntityId = o.NextEntityId;
         Dynasty = o.Dynasty.Clone();
@@ -202,6 +215,14 @@ public sealed class WorldState
     internal WorldState Clone() => new(this);
 
     public int Ix(int city, int good) => city * GoodCount + good;
+
+    /// <summary>All firms' goods on offer in a market (ADR-027). The price reads stock + κ × this.</summary>
+    public long OnOfferTotal(int ix)
+    {
+        long t = 0;
+        foreach (var f in Firms) if (f.OnOffer.Length > ix) t = Math2.SatAdd(t, f.OnOffer[ix]);
+        return t;
+    }
 
     public int Year(GameData data) => data.Economy.StartYear + (int)(Tick / GameClock.DaysPerYear);
     public int Month => GameClock.MonthOfYear(Tick);

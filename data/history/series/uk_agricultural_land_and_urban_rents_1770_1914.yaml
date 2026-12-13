@@ -1,0 +1,1387 @@
+id: uk_agricultural_land_and_urban_rents_1770_1914
+title: British Agricultural Land Prices, Rents per Acre & Years' Purchase (1770-1913) and Urban House Rents, Ground
+  Rents & London House Prices (1850-1914)
+unit_source: mixed (shillings/acre, years_purchase, GBP/acre, index, percent; see breakdown)
+unit_normalised: mixed (shillings/acre, years_purchase, GBP/acre, index, percent; see breakdown)
+geography: England and Wales / United Kingdom
+breakdown:
+- agricultural_land_price_gbp_per_acre
+- agricultural_land_rent_shillings_per_acre
+- agricultural_land_years_purchase
+- london_house_price_index_1895_100
+- urban_freehold_ground_rent_yield_pct
+- urban_house_rent_index_1900_100
+- urban_working_class_housing_net_yield_pct
+notes: T16 items 2 & 3. Combines agricultural land rent/acre, years' purchase, and implied freehold £/acre (Clark
+  2002; R.J. Thompson 1907; Turner, Beckett & Afton 1997; F.M.L. Thompson 1963; Offer 1991) with annual UK urban house
+  rent index (Holmans 1874-1913, BoE A32), London hedonic house prices (Samy 1895-1914, BoE A32), and urban ground-rent
+  / housing yield benchmarks (Offer 1981; Daunton 1983).
+observations:
+- year: 1770
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 12.0
+  value_normalised: 12.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 10.0
+  high: 14.5
+  band_basis: range_of_estimates
+  notes: 'Pre-war baseline: ~12s/acre (~£0.60/acre) rent at ~27 YP -> ~£16/acre freehold (3.7% gross yield; Clark
+    2002; Allen 1988).'
+- year: 1770
+  breakdown: agricultural_land_years_purchase
+  value: 27.0
+  value_normalised: 27.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 25.0
+  high: 29.0
+  band_basis: range_of_estimates
+  notes: 'Capitalisation multiple (price / annual rent = 27.0 YP -> implied 3.70% gross yield, ~3.10% net after estate
+    upkeep/tithes). Pre-war baseline: ~12s/acre (~£0.60/acre) rent at ~27 YP -> ~£16/acre freehold (3.7% gross yield;
+    Clark 2002; Allen 1988).'
+- year: 1770
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 16.2
+  value_normalised: 16.2
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 12.5
+  high: 21.0
+  band_basis: range_of_estimates
+  notes: 'Implied English agricultural freehold price per acre (12.0s/20 * 27.0 YP = £16.2/acre). Pre-war baseline:
+    ~12s/acre (~£0.60/acre) rent at ~27 YP -> ~£16/acre freehold (3.7% gross yield; Clark 2002; Allen 1988).'
+- year: 1780
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 13.0
+  value_normalised: 13.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 11.0
+  high: 15.5
+  band_basis: range_of_estimates
+  notes: American War higher Consols yield (4.9%) compressed land multiples slightly to ~25 YP (~£16/acre).
+- year: 1780
+  breakdown: agricultural_land_years_purchase
+  value: 25.0
+  value_normalised: 25.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 23.0
+  high: 27.0
+  band_basis: range_of_estimates
+  notes: Capitalisation multiple (price / annual rent = 25.0 YP -> implied 4.00% gross yield, ~3.40% net after estate
+    upkeep/tithes). American War higher Consols yield (4.9%) compressed land multiples slightly to ~25 YP (~£16/acre).
+- year: 1780
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 16.2
+  value_normalised: 16.2
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 12.7
+  high: 20.9
+  band_basis: range_of_estimates
+  notes: Implied English agricultural freehold price per acre (13.0s/20 * 25.0 YP = £16.2/acre). American War higher
+    Consols yield (4.9%) compressed land multiples slightly to ~25 YP (~£16/acre).
+- year: 1790
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 15.0
+  value_normalised: 15.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 13.0
+  high: 17.5
+  band_basis: range_of_estimates
+  notes: Enclosure & rising urban food demand lifted rents to ~15s/acre at ~27.5 YP (~£21/acre).
+- year: 1790
+  breakdown: agricultural_land_years_purchase
+  value: 27.5
+  value_normalised: 27.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 25.5
+  high: 29.5
+  band_basis: range_of_estimates
+  notes: Capitalisation multiple (price / annual rent = 27.5 YP -> implied 3.64% gross yield, ~3.04% net after estate
+    upkeep/tithes). Enclosure & rising urban food demand lifted rents to ~15s/acre at ~27.5 YP (~£21/acre).
+- year: 1790
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 20.6
+  value_normalised: 20.6
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 16.6
+  high: 25.8
+  band_basis: range_of_estimates
+  notes: Implied English agricultural freehold price per acre (15.0s/20 * 27.5 YP = £20.6/acre). Enclosure & rising
+    urban food demand lifted rents to ~15s/acre at ~27.5 YP (~£21/acre).
+- year: 1800
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 19.5
+  value_normalised: 19.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 17.0
+  high: 22.5
+  band_basis: range_of_estimates
+  notes: French Revolutionary Wars corn-price surge drove rents up ~30% vs 1790 (~£26/acre).
+- year: 1800
+  breakdown: agricultural_land_years_purchase
+  value: 26.5
+  value_normalised: 26.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 24.5
+  high: 28.5
+  band_basis: range_of_estimates
+  notes: Capitalisation multiple (price / annual rent = 26.5 YP -> implied 3.77% gross yield, ~3.17% net after estate
+    upkeep/tithes). French Revolutionary Wars corn-price surge drove rents up ~30% vs 1790 (~£26/acre).
+- year: 1800
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 25.8
+  value_normalised: 25.8
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 20.8
+  high: 32.1
+  band_basis: range_of_estimates
+  notes: Implied English agricultural freehold price per acre (19.5s/20 * 26.5 YP = £25.8/acre). French Revolutionary
+    Wars corn-price surge drove rents up ~30% vs 1790 (~£26/acre).
+- year: 1815
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 25.5
+  value_normalised: 25.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 22.5
+  high: 28.5
+  band_basis: range_of_estimates
+  notes: 'Napoleonic War / Corn Law peak: agricultural rents doubled vs 1770 to ~25-26s/acre (~£36/acre; Clark 2002;
+    R.J. Thompson 1907).'
+- year: 1815
+  breakdown: agricultural_land_years_purchase
+  value: 28.0
+  value_normalised: 28.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 25.0
+  high: 31.0
+  band_basis: range_of_estimates
+  notes: 'Capitalisation multiple (price / annual rent = 28.0 YP -> implied 3.57% gross yield, ~2.97% net after estate
+    upkeep/tithes). Napoleonic War / Corn Law peak: agricultural rents doubled vs 1770 to ~25-26s/acre (~£36/acre;
+    Clark 2002; R.J. Thompson 1907).'
+- year: 1815
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 35.7
+  value_normalised: 35.7
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 28.1
+  high: 44.2
+  band_basis: range_of_estimates
+  notes: 'Implied English agricultural freehold price per acre (25.5s/20 * 28.0 YP = £35.7/acre). Napoleonic War /
+    Corn Law peak: agricultural rents doubled vs 1770 to ~25-26s/acre (~£36/acre; Clark 2002; R.J. Thompson 1907).'
+- year: 1825
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 22.0
+  value_normalised: 22.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 19.5
+  high: 25.0
+  band_basis: range_of_estimates
+  notes: Post-war deflation lowered nominal rents ~14% from 1815 peak (~£30/acre).
+- year: 1825
+  breakdown: agricultural_land_years_purchase
+  value: 27.5
+  value_normalised: 27.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 25.0
+  high: 30.0
+  band_basis: range_of_estimates
+  notes: Capitalisation multiple (price / annual rent = 27.5 YP -> implied 3.64% gross yield, ~3.04% net after estate
+    upkeep/tithes). Post-war deflation lowered nominal rents ~14% from 1815 peak (~£30/acre).
+- year: 1825
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 30.3
+  value_normalised: 30.3
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 24.4
+  high: 37.5
+  band_basis: range_of_estimates
+  notes: Implied English agricultural freehold price per acre (22.0s/20 * 27.5 YP = £30.3/acre). Post-war deflation
+    lowered nominal rents ~14% from 1815 peak (~£30/acre).
+- year: 1840
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 23.0
+  value_normalised: 23.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 20.5
+  high: 25.5
+  band_basis: range_of_estimates
+  notes: Pre-Corn Law repeal plateau (~23s/acre at ~28 YP -> ~£32/acre).
+- year: 1840
+  breakdown: agricultural_land_years_purchase
+  value: 28.0
+  value_normalised: 28.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 26.0
+  high: 30.0
+  band_basis: range_of_estimates
+  notes: Capitalisation multiple (price / annual rent = 28.0 YP -> implied 3.57% gross yield, ~2.97% net after estate
+    upkeep/tithes). Pre-Corn Law repeal plateau (~23s/acre at ~28 YP -> ~£32/acre).
+- year: 1840
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 32.2
+  value_normalised: 32.2
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 26.6
+  high: 38.2
+  band_basis: range_of_estimates
+  notes: Implied English agricultural freehold price per acre (23.0s/20 * 28.0 YP = £32.2/acre). Pre-Corn Law repeal
+    plateau (~23s/acre at ~28 YP -> ~£32/acre).
+- year: 1850
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 23.5
+  value_normalised: 23.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 21.0
+  high: 26.0
+  band_basis: range_of_estimates
+  notes: Early High Farming resilience after 1846 Corn Law repeal (~23.5s/acre -> ~£33.5/acre; R.J. Thompson 1907).
+- year: 1850
+  breakdown: agricultural_land_years_purchase
+  value: 28.5
+  value_normalised: 28.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 26.5
+  high: 30.5
+  band_basis: range_of_estimates
+  notes: Capitalisation multiple (price / annual rent = 28.5 YP -> implied 3.51% gross yield, ~2.91% net after estate
+    upkeep/tithes). Early High Farming resilience after 1846 Corn Law repeal (~23.5s/acre -> ~£33.5/acre; R.J. Thompson
+    1907).
+- year: 1850
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 33.5
+  value_normalised: 33.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 27.8
+  high: 39.6
+  band_basis: range_of_estimates
+  notes: Implied English agricultural freehold price per acre (23.5s/20 * 28.5 YP = £33.5/acre). Early High Farming
+    resilience after 1846 Corn Law repeal (~23.5s/acre -> ~£33.5/acre; R.J. Thompson 1907).
+- year: 1860
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 26.0
+  value_normalised: 26.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 23.5
+  high: 28.5
+  band_basis: range_of_estimates
+  notes: Mid-Victorian Golden Age of High Farming (~26s/acre at 30 YP -> ~£39/acre; 3.3% gross yield).
+- year: 1860
+  breakdown: agricultural_land_years_purchase
+  value: 30.0
+  value_normalised: 30.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 28.0
+  high: 32.0
+  band_basis: range_of_estimates
+  notes: Capitalisation multiple (price / annual rent = 30.0 YP -> implied 3.33% gross yield, ~2.73% net after estate
+    upkeep/tithes). Mid-Victorian Golden Age of High Farming (~26s/acre at 30 YP -> ~£39/acre; 3.3% gross yield).
+- year: 1860
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 39.0
+  value_normalised: 39.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 32.9
+  high: 45.6
+  band_basis: range_of_estimates
+  notes: Implied English agricultural freehold price per acre (26.0s/20 * 30.0 YP = £39.0/acre). Mid-Victorian Golden
+    Age of High Farming (~26s/acre at 30 YP -> ~£39/acre; 3.3% gross yield).
+- year: 1875
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 29.5
+  value_normalised: 29.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 27.0
+  high: 32.5
+  band_basis: range_of_estimates
+  notes: 'SECULAR PEAK OF ENGLISH LAND MARKET: rents ~29.5s/acre & positional/status demand from new wealth drove
+    multiples to 35-40 YP (~£52/acre avg, £70-£100+ prime estates; gross yield compressed to 2.6%-3.0%, BELOW Consols!;
+    F.M.L. Thompson 1963; Offer 1991).'
+- year: 1875
+  breakdown: agricultural_land_years_purchase
+  value: 35.0
+  value_normalised: 35.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 32.0
+  high: 40.0
+  band_basis: range_of_estimates
+  notes: 'Capitalisation multiple (price / annual rent = 35.0 YP -> implied 2.86% gross yield, ~2.26% net after estate
+    upkeep/tithes). SECULAR PEAK OF ENGLISH LAND MARKET: rents ~29.5s/acre & positional/status demand from new wealth
+    drove multiples to 35-40 YP (~£52/acre avg, £70-£100+ prime estates; gross yield compressed to 2.6%-3.0%, BELOW
+    Consols!; F.M.L. Thompson 1963; Offer 1991).'
+- year: 1875
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 51.6
+  value_normalised: 51.6
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 43.2
+  high: 65.0
+  band_basis: range_of_estimates
+  notes: 'Implied English agricultural freehold price per acre (29.5s/20 * 35.0 YP = £51.6/acre). SECULAR PEAK OF
+    ENGLISH LAND MARKET: rents ~29.5s/acre & positional/status demand from new wealth drove multiples to 35-40 YP
+    (~£52/acre avg, £70-£100+ prime estates; gross yield compressed to 2.6%-3.0%, BELOW Consols!; F.M.L. Thompson
+    1963; Offer 1991).'
+- year: 1885
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 24.5
+  value_normalised: 24.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 22.0
+  high: 27.0
+  band_basis: range_of_estimates
+  notes: Great Agricultural Depression (US prairie grain & steamships) slashed rents -17% and compressed YP from 35
+    to 26 (~£32/acre).
+- year: 1885
+  breakdown: agricultural_land_years_purchase
+  value: 26.0
+  value_normalised: 26.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 23.0
+  high: 29.0
+  band_basis: range_of_estimates
+  notes: Capitalisation multiple (price / annual rent = 26.0 YP -> implied 3.85% gross yield, ~3.25% net after estate
+    upkeep/tithes). Great Agricultural Depression (US prairie grain & steamships) slashed rents -17% and compressed
+    YP from 35 to 26 (~£32/acre).
+- year: 1885
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 31.9
+  value_normalised: 31.9
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 25.3
+  high: 39.2
+  band_basis: range_of_estimates
+  notes: Implied English agricultural freehold price per acre (24.5s/20 * 26.0 YP = £31.9/acre). Great Agricultural
+    Depression (US prairie grain & steamships) slashed rents -17% and compressed YP from 35 to 26 (~£32/acre).
+- year: 1895
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 21.0
+  value_normalised: 21.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 18.5
+  high: 23.5
+  band_basis: range_of_estimates
+  notes: 'AGRICULTURAL DEPRESSION TROUGH: rents down ~30% from 1875 peak (~21s/acre; arable Essex/East Anglia -50%!)
+    and YP crashed to ~20-22 YP -> ~£22/acre freehold (-58% capital wipeout vs 1875!; Offer 1991; R.J. Thompson 1907).'
+- year: 1895
+  breakdown: agricultural_land_years_purchase
+  value: 21.0
+  value_normalised: 21.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 19.0
+  high: 23.5
+  band_basis: range_of_estimates
+  notes: 'Capitalisation multiple (price / annual rent = 21.0 YP -> implied 4.76% gross yield, ~4.16% net after estate
+    upkeep/tithes). AGRICULTURAL DEPRESSION TROUGH: rents down ~30% from 1875 peak (~21s/acre; arable Essex/East Anglia
+    -50%!) and YP crashed to ~20-22 YP -> ~£22/acre freehold (-58% capital wipeout vs 1875!; Offer 1991; R.J. Thompson
+    1907).'
+- year: 1895
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 22.1
+  value_normalised: 22.1
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 17.6
+  high: 27.6
+  band_basis: range_of_estimates
+  notes: 'Implied English agricultural freehold price per acre (21.0s/20 * 21.0 YP = £22.1/acre). AGRICULTURAL DEPRESSION
+    TROUGH: rents down ~30% from 1875 peak (~21s/acre; arable Essex/East Anglia -50%!) and YP crashed to ~20-22 YP
+    -> ~£22/acre freehold (-58% capital wipeout vs 1875!; Offer 1991; R.J. Thompson 1907).'
+- year: 1905
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 21.5
+  value_normalised: 21.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 19.0
+  high: 24.0
+  band_basis: range_of_estimates
+  notes: Slow stabilisation as livestock/dairy replaced arable corn (~21.5s/acre at ~22 YP -> ~£23.7/acre).
+- year: 1905
+  breakdown: agricultural_land_years_purchase
+  value: 22.0
+  value_normalised: 22.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 20.0
+  high: 24.5
+  band_basis: range_of_estimates
+  notes: Capitalisation multiple (price / annual rent = 22.0 YP -> implied 4.55% gross yield, ~3.95% net after estate
+    upkeep/tithes). Slow stabilisation as livestock/dairy replaced arable corn (~21.5s/acre at ~22 YP -> ~£23.7/acre).
+- year: 1905
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 23.6
+  value_normalised: 23.6
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 19.0
+  high: 29.4
+  band_basis: range_of_estimates
+  notes: Implied English agricultural freehold price per acre (21.5s/20 * 22.0 YP = £23.6/acre). Slow stabilisation
+    as livestock/dairy replaced arable corn (~21.5s/acre at ~22 YP -> ~£23.7/acre).
+- year: 1913
+  breakdown: agricultural_land_rent_shillings_per_acre
+  value: 22.5
+  value_normalised: 22.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 20.0
+  high: 25.0
+  band_basis: range_of_estimates
+  notes: Modest pre-WWI recovery (~22.5s/acre at ~23.5 YP -> ~£26.4/acre; 4.25% gross yield; estate breakups accelerating
+    after 1909 Budget).
+- year: 1913
+  breakdown: agricultural_land_years_purchase
+  value: 23.5
+  value_normalised: 23.5
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 21.0
+  high: 26.0
+  band_basis: range_of_estimates
+  notes: Capitalisation multiple (price / annual rent = 23.5 YP -> implied 4.26% gross yield, ~3.66% net after estate
+    upkeep/tithes). Modest pre-WWI recovery (~22.5s/acre at ~23.5 YP -> ~£26.4/acre; 4.25% gross yield; estate breakups
+    accelerating after 1909 Budget).
+- year: 1913
+  breakdown: agricultural_land_price_gbp_per_acre
+  value: 26.4
+  value_normalised: 26.4
+  type: estimate
+  confidence: medium
+  source: G. Clark, EREH 6(3) (2002), pp. 281-308; R.J. Thompson, JRSS 70(4) (1907), pp. 587-624; Turner, Beckett
+    & Afton, Agricultural Rent in England 1690-1914 (1997); F.M.L. Thompson (1963); A. Offer, EcHR 44(1) (1991)
+  low: 21.0
+  high: 32.5
+  band_basis: range_of_estimates
+  notes: Implied English agricultural freehold price per acre (22.5s/20 * 23.5 YP = £26.4/acre). Modest pre-WWI recovery
+    (~22.5s/acre at ~23.5 YP -> ~£26.4/acre; 4.25% gross yield; estate breakups accelerating after 1909 Budget).
+- year: 1874
+  breakdown: urban_house_rent_index_1900_100
+  value: 82.6
+  value_normalised: 82.6
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 81.6
+  high: 83.6
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1874: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1875
+  breakdown: urban_house_rent_index_1900_100
+  value: 86.5
+  value_normalised: 86.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 85.5
+  high: 87.5
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1875: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1876
+  breakdown: urban_house_rent_index_1900_100
+  value: 86.3
+  value_normalised: 86.3
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 85.3
+  high: 87.3
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1876: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1877
+  breakdown: urban_house_rent_index_1900_100
+  value: 87.8
+  value_normalised: 87.8
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 86.8
+  high: 88.8
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1877: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1878
+  breakdown: urban_house_rent_index_1900_100
+  value: 88.5
+  value_normalised: 88.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 87.5
+  high: 89.5
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1878: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1879
+  breakdown: urban_house_rent_index_1900_100
+  value: 89.7
+  value_normalised: 89.7
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 88.7
+  high: 90.7
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1879: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1880
+  breakdown: urban_house_rent_index_1900_100
+  value: 90.5
+  value_normalised: 90.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 89.5
+  high: 91.5
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1880: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1881
+  breakdown: urban_house_rent_index_1900_100
+  value: 90.8
+  value_normalised: 90.8
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 89.8
+  high: 91.8
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1881: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1882
+  breakdown: urban_house_rent_index_1900_100
+  value: 91.6
+  value_normalised: 91.6
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 90.6
+  high: 92.6
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1882: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1883
+  breakdown: urban_house_rent_index_1900_100
+  value: 92.0
+  value_normalised: 92.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 91.0
+  high: 93.0
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1883: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1884
+  breakdown: urban_house_rent_index_1900_100
+  value: 91.9
+  value_normalised: 91.9
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 90.9
+  high: 92.9
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1884: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1885
+  breakdown: urban_house_rent_index_1900_100
+  value: 92.5
+  value_normalised: 92.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 91.5
+  high: 93.5
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1885: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1886
+  breakdown: urban_house_rent_index_1900_100
+  value: 92.7
+  value_normalised: 92.7
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 91.7
+  high: 93.7
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1886: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1887
+  breakdown: urban_house_rent_index_1900_100
+  value: 92.7
+  value_normalised: 92.7
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 91.7
+  high: 93.7
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1887: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1888
+  breakdown: urban_house_rent_index_1900_100
+  value: 92.9
+  value_normalised: 92.9
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 91.9
+  high: 93.9
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1888: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1889
+  breakdown: urban_house_rent_index_1900_100
+  value: 92.7
+  value_normalised: 92.7
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 91.7
+  high: 93.7
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1889: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1890
+  breakdown: urban_house_rent_index_1900_100
+  value: 92.7
+  value_normalised: 92.7
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 91.7
+  high: 93.7
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1890: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1891
+  breakdown: urban_house_rent_index_1900_100
+  value: 92.7
+  value_normalised: 92.7
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 91.7
+  high: 93.7
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1891: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1892
+  breakdown: urban_house_rent_index_1900_100
+  value: 92.9
+  value_normalised: 92.9
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 91.9
+  high: 93.9
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1892: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1893
+  breakdown: urban_house_rent_index_1900_100
+  value: 94.5
+  value_normalised: 94.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 93.5
+  high: 95.5
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1893: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1894
+  breakdown: urban_house_rent_index_1900_100
+  value: 95.4
+  value_normalised: 95.4
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 94.4
+  high: 96.4
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1894: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1895
+  breakdown: urban_house_rent_index_1900_100
+  value: 95.6
+  value_normalised: 95.6
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 94.6
+  high: 96.6
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1895: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1895
+  breakdown: london_house_price_index_1895_100
+  value: 100.0
+  value_normalised: 100.0
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 97.0
+  high: 103.0
+  band_basis: author_range
+  notes: Hedonic London house price index in 1895 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1896
+  breakdown: urban_house_rent_index_1900_100
+  value: 95.8
+  value_normalised: 95.8
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 94.8
+  high: 96.8
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1896: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1896
+  breakdown: london_house_price_index_1895_100
+  value: 104.93
+  value_normalised: 104.93
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 101.78
+  high: 108.08
+  band_basis: author_range
+  notes: Hedonic London house price index in 1896 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1897
+  breakdown: urban_house_rent_index_1900_100
+  value: 96.1
+  value_normalised: 96.1
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 95.1
+  high: 97.1
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1897: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1897
+  breakdown: london_house_price_index_1895_100
+  value: 112.83
+  value_normalised: 112.83
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 109.45
+  high: 116.21
+  band_basis: author_range
+  notes: Hedonic London house price index in 1897 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1898
+  breakdown: urban_house_rent_index_1900_100
+  value: 98.4
+  value_normalised: 98.4
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 97.4
+  high: 99.4
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1898: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1898
+  breakdown: london_house_price_index_1895_100
+  value: 121.54
+  value_normalised: 121.54
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 117.89
+  high: 125.19
+  band_basis: author_range
+  notes: Hedonic London house price index in 1898 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1899
+  breakdown: urban_house_rent_index_1900_100
+  value: 99.3
+  value_normalised: 99.3
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 98.3
+  high: 100.3
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1899: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1899
+  breakdown: london_house_price_index_1895_100
+  value: 122.67
+  value_normalised: 122.67
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 118.99
+  high: 126.35
+  band_basis: author_range
+  notes: Hedonic London house price index in 1899 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1900
+  breakdown: urban_house_rent_index_1900_100
+  value: 100.0
+  value_normalised: 100.0
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 99.0
+  high: 101.0
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1900: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1900
+  breakdown: london_house_price_index_1895_100
+  value: 121.12
+  value_normalised: 121.12
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 117.49
+  high: 124.75
+  band_basis: author_range
+  notes: Hedonic London house price index in 1900 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1901
+  breakdown: urban_house_rent_index_1900_100
+  value: 101.8
+  value_normalised: 101.8
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 100.8
+  high: 102.8
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1901: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1901
+  breakdown: london_house_price_index_1895_100
+  value: 124.41
+  value_normalised: 124.41
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 120.68
+  high: 128.14
+  band_basis: author_range
+  notes: Hedonic London house price index in 1901 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1902
+  breakdown: urban_house_rent_index_1900_100
+  value: 102.3
+  value_normalised: 102.3
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 101.3
+  high: 103.3
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1902: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1902
+  breakdown: london_house_price_index_1895_100
+  value: 126.82
+  value_normalised: 126.82
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 123.02
+  high: 130.62
+  band_basis: author_range
+  notes: Hedonic London house price index in 1902 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1903
+  breakdown: urban_house_rent_index_1900_100
+  value: 102.7
+  value_normalised: 102.7
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 101.7
+  high: 103.7
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1903: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1903
+  breakdown: london_house_price_index_1895_100
+  value: 122.92
+  value_normalised: 122.92
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 119.23
+  high: 126.61
+  band_basis: author_range
+  notes: Hedonic London house price index in 1903 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1904
+  breakdown: urban_house_rent_index_1900_100
+  value: 102.8
+  value_normalised: 102.8
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 101.8
+  high: 103.8
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1904: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1904
+  breakdown: london_house_price_index_1895_100
+  value: 119.95
+  value_normalised: 119.95
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 116.35
+  high: 123.55
+  band_basis: author_range
+  notes: Hedonic London house price index in 1904 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1905
+  breakdown: urban_house_rent_index_1900_100
+  value: 102.5
+  value_normalised: 102.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 101.5
+  high: 103.5
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1905: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1905
+  breakdown: london_house_price_index_1895_100
+  value: 114.11
+  value_normalised: 114.11
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 110.69
+  high: 117.53
+  band_basis: author_range
+  notes: Hedonic London house price index in 1905 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1906
+  breakdown: urban_house_rent_index_1900_100
+  value: 102.5
+  value_normalised: 102.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 101.5
+  high: 103.5
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1906: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1906
+  breakdown: london_house_price_index_1895_100
+  value: 107.98
+  value_normalised: 107.98
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 104.74
+  high: 111.22
+  band_basis: author_range
+  notes: Hedonic London house price index in 1906 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1907
+  breakdown: urban_house_rent_index_1900_100
+  value: 102.7
+  value_normalised: 102.7
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 101.7
+  high: 103.7
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1907: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1907
+  breakdown: london_house_price_index_1895_100
+  value: 98.71
+  value_normalised: 98.71
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 95.75
+  high: 101.67
+  band_basis: author_range
+  notes: Hedonic London house price index in 1907 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1908
+  breakdown: urban_house_rent_index_1900_100
+  value: 102.3
+  value_normalised: 102.3
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 101.3
+  high: 103.3
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1908: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1908
+  breakdown: london_house_price_index_1895_100
+  value: 92.62
+  value_normalised: 92.62
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 89.84
+  high: 95.4
+  band_basis: author_range
+  notes: Hedonic London house price index in 1908 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1909
+  breakdown: urban_house_rent_index_1900_100
+  value: 105.6
+  value_normalised: 105.6
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 104.6
+  high: 106.6
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1909: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1909
+  breakdown: london_house_price_index_1895_100
+  value: 88.17
+  value_normalised: 88.17
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 85.52
+  high: 90.82
+  band_basis: author_range
+  notes: Hedonic London house price index in 1909 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1910
+  breakdown: urban_house_rent_index_1900_100
+  value: 103.5
+  value_normalised: 103.5
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 102.5
+  high: 104.5
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1910: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1910
+  breakdown: london_house_price_index_1895_100
+  value: 86.46
+  value_normalised: 86.46
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 83.87
+  high: 89.05
+  band_basis: author_range
+  notes: Hedonic London house price index in 1910 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1911
+  breakdown: urban_house_rent_index_1900_100
+  value: 102.2
+  value_normalised: 102.2
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 101.2
+  high: 103.2
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1911: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1911
+  breakdown: london_house_price_index_1895_100
+  value: 85.12
+  value_normalised: 85.12
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 82.57
+  high: 87.67
+  band_basis: author_range
+  notes: Hedonic London house price index in 1911 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1912
+  breakdown: urban_house_rent_index_1900_100
+  value: 102.2
+  value_normalised: 102.2
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 101.2
+  high: 103.2
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1912: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1912
+  breakdown: london_house_price_index_1895_100
+  value: 78.4
+  value_normalised: 78.4
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 76.05
+  high: 80.75
+  band_basis: author_range
+  notes: Hedonic London house price index in 1912 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1913
+  breakdown: urban_house_rent_index_1900_100
+  value: 102.4
+  value_normalised: 102.4
+  type: observed
+  confidence: high
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 15 (A.E. Holmans,
+    Historical Statistics of Housing in Britain, Table H.2, p. 242, 1900=100)
+  low: 101.4
+  high: 103.4
+  band_basis: author_range
+  notes: 'UK index of urban/residential house rents (1900=100) in 1913: steady upward climb (+18.4% from 1875 to 1913)
+    in sharp contrast to the -25% collapse in agricultural rents.'
+- year: 1913
+  breakdown: london_house_price_index_1895_100
+  value: 80.1
+  value_normalised: 80.1
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 77.7
+  high: 82.5
+  band_basis: author_range
+  notes: Hedonic London house price index in 1913 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1914
+  breakdown: london_house_price_index_1895_100
+  value: 82.99
+  value_normalised: 82.99
+  type: estimate
+  confidence: medium
+  source: Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A32 Col 1 (L. Samy 2015,
+    fully-specified hedonic Chained Fisher index for London, 1895=100)
+  low: 80.5
+  high: 85.48
+  band_basis: author_range
+  notes: Hedonic London house price index in 1914 (peaked 121.1 in 1900 during Edwardian building boom, then slumped
+    -34% to 80.1 in 1913 as interest rates rose).
+- year: 1850
+  breakdown: urban_freehold_ground_rent_yield_pct
+  value: 3.8
+  value_normalised: 3.8
+  type: estimate
+  confidence: medium
+  source: A. Offer, Property and Politics 1870-1914 (CUP, 1981), Ch. 8; M.J. Daunton, House and Home in the Victorian
+    City (1983)
+  low: 3.3
+  high: 4.5
+  band_basis: range_of_estimates
+  notes: Secured urban freehold ground rents (99-year building leases, e.g. London/Manchester aristocratic estates)
+    traded at ~22-30 YP (~3.3%-4.5% yield — gilt-edged safety with reversionary upside).
+- year: 1895
+  breakdown: urban_freehold_ground_rent_yield_pct
+  value: 3.3
+  value_normalised: 3.3
+  type: estimate
+  confidence: medium
+  source: A. Offer, Property and Politics 1870-1914 (CUP, 1981), Ch. 8; L. Samy (2015)
+  low: 2.9
+  high: 3.8
+  band_basis: range_of_estimates
+  notes: At peak cheap-money 1895-99 (Consols 2.26%), prime London freehold ground rents reached ~28-33 YP (~3.0%-3.5%
+    yield) before rising back to ~4.0%-4.5% by 1913.
+- year: 1895
+  breakdown: urban_working_class_housing_net_yield_pct
+  value: 5.2
+  value_normalised: 5.2
+  type: estimate
+  confidence: medium
+  source: A. Offer (1981), Ch. 8; M.J. Daunton (1983), Ch. 5 (working-class terraced rental property)
+  low: 4.5
+  high: 6.5
+  band_basis: range_of_estimates
+  notes: Urban terraced rental housing yielded ~6.5%-8.5% gross (~4.5%-6.5% net after repairs, local rates & rent
+    arrears), making local brick-and-mortar property a major middle-class savings outlet.

@@ -102,6 +102,50 @@ public partial class MapView : Control
         QueueRedraw();
     }
 
+    /// <summary>Draw the key in the corner (off for the small map in the route planner).</summary>
+    public bool ShowLegend { get; set; } = true;
+    /// <summary>Which ports abroad to draw and accept clicks on (null: all). The route planner shows only those with an agency.</summary>
+    public Func<string, bool>? ShowPort { get; set; }
+    private bool PortShown(CitySnapshot c) => !c.Abroad || ShowPort == null || ShowPort(c.Id);
+
+    // Route planner preview: origin, destination, the chosen path (town ids) and a plate such as "Canal · 9 days".
+    private string? _planFrom, _planTo, _planPlate;
+    private string[] _planPath = Array.Empty<string>();
+
+    /// <summary>Zoom to the planned route's towns (route planner's small map).</summary>
+    public bool FitPlan { get; set; }
+    private Rect2? _focus;
+
+    private Vector2? WorldPos(string id) =>
+        _game == null || IsAbroad(id) ? null : _cityXY.TryGetValue(id, out var xy) ? xy
+            : Project(_game.City(id).MapX / 250.0 - 3.5, 54.2 - _game.City(id).MapY / 330.0);
+
+    /// <summary>World rect around the path's home towns, padded, at least a county wide; null (all Britain) if it goes abroad.</summary>
+    private Rect2? PlanFocus()
+    {
+        var ids = _planPath.Length > 0 ? _planPath : new[] { _planFrom, _planTo }.OfType<string>().ToArray();
+        if (ids.Length == 0 || ids.Any(IsAbroad)) return null;
+        var pts = ids.Select(WorldPos).OfType<Vector2>().ToList();
+        var r = new Rect2(pts[0], Vector2.Zero);
+        foreach (var p in pts) r = r.Expand(p);
+        r = r.Grow(90);
+        var min = new Vector2(320, 320);
+        if (r.Size.X < min.X) r = r.GrowIndividual((min.X - r.Size.X) / 2, 0, (min.X - r.Size.X) / 2, 0);
+        if (r.Size.Y < min.Y) r = r.GrowIndividual(0, (min.Y - r.Size.Y) / 2, 0, (min.Y - r.Size.Y) / 2);
+        return r;
+    }
+
+    private string? _planFromNote, _planToNote;
+    /// <summary>A line under each end of the planned route (e.g. what your works there make).</summary>
+    public void SetPlanNotes(string? fromNote, string? toNote) { _planFromNote = fromNote; _planToNote = toNote; QueueRedraw(); }
+
+    public void SetPlan(string? from, string? to, string[] path, string? plate)
+    {
+        _planFrom = from; _planTo = to; _planPath = path; _planPlate = plate;
+        if (FitPlan) { _focus = PlanFocus(); _pan = Vector2.Zero; }
+        QueueRedraw();
+    }
+
     /// <summary>Width on the right covered by the floating card: Britain is fitted into the rest.</summary>
     public float InsetRight { get; set; }
 
@@ -110,8 +154,9 @@ public partial class MapView : Control
     private (float scale, Vector2 offset) Transform()
     {
         var area = Area;
-        float scale = Mathf.Min(area.X / World.Size.X, area.Y / World.Size.Y);
-        var offset = (area - World.Size * scale) / 2 - World.Position * scale + _pan;
+        var w = _focus ?? World;
+        float scale = Mathf.Min(area.X / w.Size.X, area.Y / w.Size.Y);
+        var offset = (area - w.Size * scale) / 2 - w.Position * scale + _pan;
         return (scale, offset);
     }
 
@@ -123,7 +168,8 @@ public partial class MapView : Control
 
     private Vector2 CityPos(string id)
     {
-        if (AbroadEdge.TryGetValue(id, out var edge)) return new Vector2(edge.right ? Area.X - 96 : 96, Size.Y * edge.y);
+        // Ports abroad sit at the sheet's edge but move with the map, so lanes to them don't swing as you pan (Cem).
+        if (AbroadEdge.TryGetValue(id, out var edge)) return new Vector2(edge.right ? Area.X - 96 : 96, Size.Y * edge.y) + _pan;
         if (_cityXY.TryGetValue(id, out var xy)) return ToScreen(xy);
         var c = _game!.City(id); // fall back to the sim's schematic coordinates (x = (lon+3.5)·250, y = (54.2−lat)·330)
         return ToScreen(Project(c.MapX / 250.0 - 3.5, 54.2 - c.MapY / 330.0));
@@ -150,7 +196,7 @@ public partial class MapView : Control
     {
         string? best = null;
         float bestD = float.MaxValue;
-        foreach (var c in _game!.Snap.Cities)
+        foreach (var c in _game!.Snap.Cities.Where(PortShown))
         {
             float d = CityPos(c.Id).DistanceTo(pos);
             if (d < (c.Abroad ? 60 : CityRadius(c.Population) + 18) && d < bestD) { best = c.Id; bestD = d; }
@@ -218,6 +264,7 @@ public partial class MapView : Control
         // Transport links.
         foreach (var l in snap.Links ?? Array.Empty<LinkSnapshot>())
         {
+            if (ShowPort != null && ((IsAbroad(l.CityA) && !ShowPort(l.CityA)) || (IsAbroad(l.CityB) && !ShowPort(l.CityB)))) continue;
             var a = CityPos(l.CityA);
             var b = CityPos(l.CityB);
             switch (l.Mode)
@@ -248,20 +295,23 @@ public partial class MapView : Control
             for (int i = 0; i + 1 < r.Path.Length; i++)
                 DrawLine(CityPos(r.Path[i]), CityPos(r.Path[i + 1]), new Color(UiTheme.Gold, 0.55f), 7f, true);
 
-        // Cargo in transit: interpolate along the straight line between endpoints.
+        DrawPlanPath();
+
+        // Cargo in transit: along the roads, canals, rails and sea lanes it actually takes (Cem: not cross-country).
         float now = snap.Tick + TickProgress;
+        if (_pathMonth != snap.Month) { _pathCache.Clear(); _pathMonth = snap.Month; }
         foreach (var sh in snap.Shipments)
         {
             float span = Mathf.Max(1, sh.ArrivalTick - sh.DepartTick);
             float t = Mathf.Clamp((now - sh.DepartTick) / span, 0, 1);
-            var p = CityPos(sh.From).Lerp(CityPos(sh.To), t);
+            var p = AlongPath(ShipmentPoints(sh), t);
             if (sh.Firm == _game.Me) DrawCircle(p, 5f, UiTheme.Gold);
             else if (sh.Firm != null) DrawCircle(p, 3.5f, UiTheme.Rival);
             else DrawCircle(p, 2f, new Color(UiTheme.InkSoft, 0.45f));
         }
 
         // Foreign ports: house-style cartouches on the map's edge, a chevron pointing out to sea.
-        foreach (var c in snap.Cities.Where(c => c.Abroad)) DrawPortCartouche(c);
+        foreach (var c in snap.Cities.Where(c => c.Abroad && PortShown(c))) DrawPortCartouche(c);
 
         // Cities.
         foreach (var c in snap.Cities.Where(c => !c.Abroad))
@@ -315,7 +365,10 @@ public partial class MapView : Control
             }
         }
 
+        DrawPlanEnds();
+
         // Legend.
+        if (!ShowLegend) return;
         var lg = new Vector2(14, Size.Y - 92);
         DrawRect(new Rect2(lg - new Vector2(8, 18), new Vector2(250, 96)), new Color(UiTheme.Parchment, 0.9f));
         DrawLine(lg, lg + new Vector2(40, 0), UiTheme.Road, 4f);
@@ -366,6 +419,56 @@ public partial class MapView : Control
         DrawString(regionFont, new Vector2(tc - rsz.X / 2, p.Y + 15), region, HorizontalAlignment.Left, -1, rs, Palette.InkSoft);
     }
 
+    private readonly Dictionary<(string, string, string), string[]> _pathCache = new();
+    private int _pathMonth = -1;
+
+    /// <summary>The towns a cargo passes through (cached per month: new links change the cheapest path).</summary>
+    private string[] ShipmentTowns(ShipmentSnapshot sh)
+    {
+        var key = (sh.From, sh.To, sh.Good);
+        if (_pathCache.TryGetValue(key, out var towns)) return towns;
+        var d = _game!.Data;
+        towns = new[] { sh.From, sh.To };
+        try
+        {
+            var (path, _) = _game.Sim.Path(d.CityIndex(sh.From), d.CityIndex(sh.To), d.GoodIndex(sh.Good));
+            if (path.Reachable && path.Cities.Length >= 2) towns = path.Cities.Select(c => d.Cities[c].Id).ToArray();
+        }
+        catch (ArgumentException) { }
+        return _pathCache[key] = towns;
+    }
+
+    /// <summary>Screen polyline for a cargo: straight along land links, the drawn sea lanes at sea.</summary>
+    private List<Vector2> ShipmentPoints(ShipmentSnapshot sh)
+    {
+        var towns = ShipmentTowns(sh);
+        var pts = new List<Vector2> { CityPos(towns[0]) };
+        for (int i = 0; i + 1 < towns.Length; i++)
+        {
+            string a = towns[i], b = towns[i + 1];
+            bool sea = (_game!.Snap.Links ?? Array.Empty<LinkSnapshot>()).Any(l => ((l.CityA == a && l.CityB == b) || (l.CityA == b && l.CityB == a))
+                && l.Mode is "coastal_sea" or "coastal_steam" or "ocean" or "ocean_steam");
+            if (sea || IsAbroad(a) || IsAbroad(b)) pts.AddRange(LanePoints(a, b).Skip(1));
+            else pts.Add(CityPos(b));
+        }
+        return pts;
+    }
+
+    private static Vector2 AlongPath(List<Vector2> pts, float t)
+    {
+        if (pts.Count == 1) return pts[0];
+        float total = 0;
+        for (int i = 0; i + 1 < pts.Count; i++) total += pts[i].DistanceTo(pts[i + 1]);
+        float want = total * t;
+        for (int i = 0; i + 1 < pts.Count; i++)
+        {
+            float seg = pts[i].DistanceTo(pts[i + 1]);
+            if (want <= seg || i + 2 == pts.Count) return seg <= 0 ? pts[i + 1] : pts[i].Lerp(pts[i + 1], Mathf.Clamp(want / seg, 0, 1));
+            want -= seg;
+        }
+        return pts[^1];
+    }
+
     private Vector2[] LanePoints(string a, string b)
     {
         bool aAb = IsAbroad(a), bAb = IsAbroad(b);
@@ -386,5 +489,88 @@ public partial class MapView : Control
     {
         var pts = LanePoints(a, b);
         for (int i = 0; i + 1 < pts.Length; i++) DrawDashedLine(pts[i], pts[i + 1], new Color(UiTheme.SeaRoute, alpha), 2f, 8f);
+    }
+
+    private static bool IsSea(string mode) => mode is "coastal_sea" or "coastal_steam" or "ocean" or "ocean_steam";
+
+    private Vector2[] PlanPoints()
+    {
+        var pts = new List<Vector2>();
+        var links = _game!.Snap.Links ?? Array.Empty<LinkSnapshot>();
+        for (int i = 0; i + 1 < _planPath.Length; i++)
+        {
+            string a = _planPath[i], b = _planPath[i + 1];
+            var l = links.FirstOrDefault(x => (x.CityA == a && x.CityB == b) || (x.CityA == b && x.CityB == a));
+            var seg = l != null && IsSea(l.Mode) ? LanePoints(a, b) : new[] { CityPos(a), CityPos(b) };
+            if (seg.Length > 0 && seg[0].DistanceTo(CityPos(a)) > seg[^1].DistanceTo(CityPos(a))) seg = seg.Reverse().ToArray();
+            pts.AddRange(pts.Count > 0 ? seg.Skip(1) : seg);
+        }
+        return pts.ToArray();
+    }
+
+    private void DrawPlanPath()
+    {
+        if (_planPath.Length < 2) return;
+        var pts = PlanPoints();
+        DrawPolyline(pts, Palette.PaperLight, 12f, true);
+        DrawPolyline(pts, Palette.Prussian, 6f, true);
+        for (int i = 0; i + 1 < pts.Length; i++) DrawDashedLine(pts[i], pts[i + 1], Palette.PaperLight, 2f, 10f);
+    }
+
+    private void DrawPlanEnds()
+    {
+        var font = IRGuild.Client.Widgets.Kit.Caps;
+        int cs = Ui.Scale(11);
+        void End(string? id, Color fill, string caption, string? note)
+        {
+            if (id == null) return;
+            var p = CityPos(id);
+            DrawCircle(p, 17, Palette.PaperLight);
+            DrawCircle(p, 13, fill);
+            DrawArc(p, 17, 0, Mathf.Tau, 40, Palette.Ink, 2f, true);
+            DrawArc(p, 13, 0, Mathf.Tau, 40, Palette.Ink, 1.5f, true);
+            var sz = font.GetStringSize(caption, HorizontalAlignment.Left, -1, cs);
+            var at = p + new Vector2(-sz.X / 2, 36);
+            DrawStringOutline(font, at, caption, HorizontalAlignment.Left, -1, cs, 5, Palette.Paper);
+            DrawString(font, at, caption, HorizontalAlignment.Left, -1, cs, Palette.Ink);
+            if (note == null) return;
+            // Gilt plate (route planner mock v2): "YOUR WORKS" over one or two lines of what they make and use.
+            var nf = IRGuild.Client.Widgets.Kit.Bold;
+            int ns = Ui.Scale(12), hs = Ui.Scale(9);
+            var lines = note.Split('\n');
+            float w = lines.Max(l => nf.GetStringSize(l, HorizontalAlignment.Left, -1, ns).X) + 22;
+            float lh = ns + 4, h = hs + 8 + lh * lines.Length + 6;
+            var box = new Rect2(new Vector2(Mathf.Clamp(p.X - w / 2, 4, Mathf.Max(4, Size.X - w - 4)), at.Y + 8), new Vector2(w, h));
+            DrawRect(box, new Color("F6EBCB"));
+            DrawRect(box, Palette.Gilt, false, 1);
+            DrawRect(new Rect2(box.Position, new Vector2(3, box.Size.Y)), Palette.Gilt);
+            DrawString(font, box.Position + new Vector2(12, hs + 5), "YOUR WORKS", HorizontalAlignment.Left, -1, hs, new Color("8A6A22"));
+            for (int i = 0; i < lines.Length; i++)
+                DrawString(nf, box.Position + new Vector2(12, hs + 8 + lh * (i + 1)), lines[i], HorizontalAlignment.Left, -1, ns, Palette.Ink);
+        }
+        End(_planFrom, Palette.Gilt, "BUY HERE", _planFromNote);
+        End(_planTo, Palette.Verdigris, "SELL HERE", _planToNote);
+        if (_planPlate != null && _planPath.Length >= 2)
+        {
+            var pts = PlanPoints();
+            // Plate at the path's halfway point by length.
+            float total = 0;
+            for (int i = 0; i + 1 < pts.Length; i++) total += pts[i].DistanceTo(pts[i + 1]);
+            float half = total / 2, run = 0;
+            var mid = pts[0];
+            for (int i = 0; i + 1 < pts.Length; i++)
+            {
+                float d = pts[i].DistanceTo(pts[i + 1]);
+                if (run + d >= half) { mid = pts[i].Lerp(pts[i + 1], (half - run) / Mathf.Max(1, d)); break; }
+                run += d;
+            }
+            var pf = IRGuild.Client.Widgets.Kit.Bold;
+            int ps = Ui.Scale(14);
+            var sz = pf.GetStringSize(_planPlate, HorizontalAlignment.Left, -1, ps);
+            var box = new Rect2(mid + new Vector2(-sz.X / 2 - 8, 10), new Vector2(sz.X + 16, sz.Y + 6));
+            box.Position = new Vector2(Mathf.Clamp(box.Position.X, 4, Mathf.Max(4, Size.X - box.Size.X - 4)), box.Position.Y);
+            DrawRect(box, Palette.Prussian);
+            DrawString(pf, box.Position + new Vector2(8, sz.Y - 1), _planPlate, HorizontalAlignment.Left, -1, ps, Palette.PaperLight);
+        }
     }
 }
