@@ -46,6 +46,18 @@ SPEC = dict(
     '<rect x="652" y="1376" width="16" height="46" fill="#B7C6C4" stroke="#2F4F6F" stroke-width="1"/>'
     '<path d="M642,1388 L678,1388 M642,1398 L678,1398 M642,1408 L678,1408" stroke="#5A4E44" stroke-width=".7" fill="none"/>'
     '<path d="M652,1376 L652,1422 M668,1376 L668,1422" stroke="#2B2420" stroke-width="1.6" fill="none"/></g>'],
+  # Railways for the era editions (plan_<era>_rail.svg): drawn only when the sim has a rail link here.
+  # Stylised placements, not surveyed: Liverpool & Manchester (1830) to a Salford-bank terminus;
+  # Manchester & Leeds into a Victoria terminus by the Irk (1844); London Road (1842) and its line east.
+  park=dict(name="Philips Park", **{"from": 1846}, poly=[(1890,1262),(2110,1205),(2165,1300),(2120,1340),(1910,1345)]),
+  rails=[
+    dict(name="Liverpool Road", **{"from": 1830}, path=[(40,1150),(140,1122),(300,1102)],
+         station=[(170,1082),(300,1082),(300,1122),(170,1122)]),
+    dict(name="Victoria", **{"from": 1844}, path=[(2360,140),(2000,225),(1700,300),(1480,385),(1320,492),(1160,548),(1040,600),(975,622)],
+         station=[(935,595),(1040,595),(1040,650),(935,650)]),
+    dict(name="London Road", **{"from": 1842}, path=[(1700,952),(1900,935),(2100,915),(2360,880)],
+         station=[(1560,930),(1720,930),(1720,975),(1560,975)]),
+  ],
   compass=(2230,1400,70), scalebar=(1830,1480),
   props=[
     dict(asset="filler/cart", x=1210, y=905, s=1.1), dict(asset="filler/cart", x=760, y=772, s=1.0),
