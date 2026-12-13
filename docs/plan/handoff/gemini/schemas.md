@@ -31,6 +31,11 @@ observations:
     confidence: high            # high | medium | low
     source: "Mitchell, British Historical Statistics (1988), Table ... p. ..."
     notes: ""
+    # Optional uncertainty band (required for T10 calibration moments), in unit_normalised:
+    # low: 480000000
+    # high: 530000000
+    # central: 506162000        # optional; defaults to value_normalised
+    # band_basis: range_of_estimates   # range_of_estimates | ci90 | ci95 | plus_minus_1se | author_range | judgement
 ```
 
 ## 2. Goods: `goods.yaml`

@@ -107,7 +107,8 @@ public sealed class GameData
             if (t.EndYear < t.StartYear || t.AnnualSd < 0 || t.MeanAnnualGrowth <= -0.5m || t.MeanAnnualGrowth >= 0.5m)
                 throw new GameDataException($"Trend '{t.Id}': bad years, mean or sd.");
             return new Trend(i, t.Id, t.Name, x.gi, t.Kind == "supply", t.StartYear, t.EndYear,
-                Fixed.FromDecimal(t.MeanAnnualGrowth), Fixed.FromDecimal(t.AnnualSd), t.AnnouncedYear, t.Notes ?? "");
+                Fixed.FromDecimal(t.MeanAnnualGrowth), Fixed.FromDecimal(t.AnnualSd), t.AnnouncedYear, t.Notes ?? "")
+            { CityIds = t.Cities?.ToArray() };
         }).ToList();
 
         var recipesSorted = recipeFiles.OrderBy(r => r.Id, StringComparer.Ordinal).ToList();
@@ -143,8 +144,9 @@ public sealed class GameData
                 int g = G(m.Good);
                 if (m.TargetStock <= 0 || m.InitialStock < 0) throw new GameDataException($"City '{c.Id}' market '{m.Good}': bad stock.");
                 // Market depth (ADR-004): stocks scale up so one firm's trade dents prices only slightly.
-                initial[g] = m.InitialStock * depth;
-                target[g] = m.TargetStock * depth;
+                long d = c.MarketDepthMultiplier is long cd && cd >= 1 ? cd : depth;
+                initial[g] = m.InitialStock * d;
+                target[g] = m.TargetStock * d;
                 hasMarket[g] = true;
             }
             var endow = c.Endowments.OrderBy(e => e.Good, StringComparer.Ordinal).Select(e => new Endowment(
@@ -170,7 +172,8 @@ public sealed class GameData
                 for (int n = 1; n <= c.Plots![kind]; n++) { plotIds.Add($"{kind}-{n}"); plotKinds.Add(kind); }
             }
             return new City(i, c.Id, c.Name, c.Population1770, Fixed.FromDecimal(c.AnnualPopulationGrowth),
-                initial, target, hasMarket, endow, inds, resources, c.MapX, c.MapY, plotIds.ToArray(), plotKinds.ToArray());
+                initial, target, hasMarket, endow, inds, resources, c.MapX, c.MapY, plotIds.ToArray(), plotKinds.ToArray())
+            { Abroad = c.Abroad, Region = c.Region };
         }).ToList();
         int C(string id)
         {
@@ -179,6 +182,12 @@ public sealed class GameData
             return i;
         }
 
+        trendList = trendList.Select(t => t.CityIds is null ? t : t with
+        {
+            Applies = Enumerable.Range(0, cities.Count).Select(ci => t.CityIds.Contains(cities[ci].Id, StringComparer.Ordinal)).ToArray(),
+        }).ToList();
+        foreach (var t in trendList)
+            foreach (var id in t.CityIds ?? Array.Empty<string>()) C(id);
         var modes = economy.TransportModes ?? new Dictionary<string, TransportModeFile>();
         var links = linkFiles
             .Select(l =>
@@ -194,7 +203,8 @@ public sealed class GameData
                     return new LinkEra(e.FromYear, e.Mode, e.Miles, e.LagDays, e.CapacityTonnesPerMonth,
                         e.Miles * m.BulkFarthingsPerTonMile + m.TerminalFarthingsPerTonne,
                         e.Miles * m.MerchandiseFarthingsPerTonMile + m.TerminalFarthingsPerTonne,
-                        Fixed.FromDecimal(m.CongestionPremium), e.Notes);
+                        Fixed.FromDecimal(m.CongestionPremium), e.Notes)
+                    { PrivateTrade = e.PrivateTrade, LossRate = Fixed.FromDecimal(e.LossRate) };
                 }).ToArray();
                 if (eras.Select(e => e.FromYear).Distinct().Count() != eras.Length)
                     throw new GameDataException($"Link {l.From}->{l.To}: two eras start in the same year.");
@@ -219,6 +229,7 @@ public sealed class GameData
             PriceAdjustmentPerMonth = economy.PriceAdjustmentPerMonth is decimal a ? Fixed.FromDecimal(a) : Fixed.One,
             MarketFeeShare = Fixed.FromDecimal(economy.MarketFeeShare),
             CongestionThreshold = Fixed.FromDecimal(economy.CongestionThreshold),
+            InsuranceLoading = Fixed.FromDecimal(economy.InsuranceLoading),
             FamilySpanOfControl = economy.FamilySpanOfControl,
             ManagerSalaryPerMonthFarthings = economy.ManagerSalaryPerMonthFarthings,
             AgencyLossPerSpan = Fixed.FromDecimal(economy.AgencyLossPerSpan),
@@ -295,7 +306,14 @@ public readonly record struct GoodQty(int Good, long Quantity);
 /// AnnouncedYear is when it becomes public knowledge (information investments may reveal it earlier, later).
 /// </summary>
 public sealed record Trend(int Index, string Id, string Name, int Good, bool IsSupply, int StartYear, int EndYear,
-    Fixed MeanAnnualGrowth, Fixed AnnualSd, int AnnouncedYear, string Notes);
+    Fixed MeanAnnualGrowth, Fixed AnnualSd, int AnnouncedYear, string Notes)
+{
+    /// <summary>Towns the trend applies to (ADR-008); null = everywhere.</summary>
+    public string[]? CityIds { get; init; }
+    /// <summary>Per city index: whether the trend moves that town's supply or demand. Resolved at load.</summary>
+    public bool[] Applies { get; init; } = Array.Empty<bool>();
+    public bool AppliesTo(int city) => Applies.Length == 0 || Applies[city];
+}
 public sealed record Recipe(int Index, string Id, string Name, GoodQty[] Inputs, GoodQty[] Outputs, long ConversionCostFarthings);
 public readonly record struct Endowment(int Good, long BaseOutputPerMonth, Fixed SupplyElasticity, Fixed AnnualShockSd);
 public readonly record struct Industry(int Recipe, long BatchesPerMonth);
@@ -304,6 +322,9 @@ public sealed record City(int Index, string Id, string Name, long Population1770
     bool[] HasResource, int MapX, int MapY, string[] PlotIds, string[] PlotKinds)
 {
     public int PlotIndex(string plotId) => Array.IndexOf(PlotIds, plotId);
+    /// <summary>An overseas port (ADR-008): trade only, no plots; prices set by a deep local market.</summary>
+    public bool Abroad { get; init; }
+    public string? Region { get; init; }
 }
 public sealed record BuildingType(int Index, string Id, string Name, int Recipe, long BuildCostFarthings,
     long WagesPerMonthFarthings, long BatchesPerMonth, int RequiresResource, string[] PlotKinds)
@@ -326,7 +347,13 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
 public sealed record Link(int Index, int CityA, int CityB, LinkEra[] Eras);
 /// <summary>A link as worked from FromYear: freight per tonne for bulk and merchandise (miles × rate + terminal charges).</summary>
 public sealed record LinkEra(int FromYear, string Mode, long Miles, int LagDays, long CapacityTonnesPerMonth,
-    long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, Fixed CongestionPremium, string? Notes);
+    long BulkFarthingsPerTonne, long MerchandiseFarthingsPerTonne, Fixed CongestionPremium, string? Notes)
+{
+    /// <summary>False while a chartered monopoly (e.g. the East India Company) shuts private firms out (ADR-008).</summary>
+    public bool PrivateTrade { get; init; } = true;
+    /// <summary>Chance a cargo is lost on the passage (wreck, capture).</summary>
+    public Fixed LossRate { get; init; } = Fixed.Zero;
+}
 public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceFloorFactor, Fixed PriceCeilingFactor,
     Fixed TraderShareOfStockPerMonth, Fixed MinArbitrageMargin, Fixed BackgroundCostMultiplier, Fixed BidAskSpread)
 {
@@ -347,6 +374,8 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     public Fixed CreditInterestAnnual { get; init; } = Fixed.Zero;
     /// <summary>Share of a link's weekly capacity in use above which freight rates rise (congestion premium, ADR-007).</summary>
     public Fixed CongestionThreshold { get; init; } = Fixed.FromDecimal(0.8m);
+    /// <summary>Marine premium = loss rate × loading × cargo value (underwriters' margin, ADR-008).</summary>
+    public Fixed InsuranceLoading { get; init; } = Fixed.FromDecimal(1.3m);
 }
 
 public sealed class GameDataException(string message) : Exception(message);

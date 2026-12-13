@@ -18,6 +18,14 @@
         "lagDays": 1,
         "capacityTonnesPerMonth": 40000,
         "notes": "Liverpool and Manchester Railway"
+      },
+      {
+        "fromYear": 1850,
+        "mode": "rail",
+        "miles": 31,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 120000,
+        "notes": "Second lines and goods yards; rail and the Bridgewater canal together"
       }
     ],
     "calibration": "placeholder-phase0",
@@ -217,5 +225,435 @@
     ],
     "calibration": "placeholder-phase0",
     "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+  },
+  {
+    "from": "newcastle",
+    "to": "london",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "coastal_sea",
+        "miles": 300,
+        "lagDays": 14,
+        "capacityTonnesPerMonth": 120000,
+        "notes": "Tyne colliers to the Pool of London"
+      },
+      {
+        "fromYear": 1800,
+        "mode": "coastal_sea",
+        "miles": 300,
+        "lagDays": 12,
+        "capacityTonnesPerMonth": 180000,
+        "notes": "A larger collier fleet"
+      },
+      {
+        "fromYear": 1830,
+        "mode": "coastal_sea",
+        "miles": 300,
+        "lagDays": 10,
+        "capacityTonnesPerMonth": 300000,
+        "notes": "Collier fleet grows with London's demand"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+  },
+  {
+    "from": "newcastle",
+    "to": "sheffield",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 120,
+        "lagDays": 4,
+        "capacityTonnesPerMonth": 300
+      },
+      {
+        "fromYear": 1844,
+        "mode": "rail",
+        "miles": 130,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Railway from the Tyne to Sheffield via York"
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Values from docs/research/transport-credit-starter.md: rates (L) per ton-mile by mode and class; opening years (L) standard canal/railway chronology; miles, lag days, capacities (P). Gemini T9 will replace with sourced series."
+  },
+  {
+    "from": "liverpool",
+    "to": "us_south",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "ocean",
+        "miles": 4800,
+        "lagDays": 50,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Atlantic sailing packets",
+        "lossRate": 0.02
+      },
+      {
+        "fromYear": 1776,
+        "mode": "ocean",
+        "miles": 4800,
+        "lagDays": 60,
+        "capacityTonnesPerMonth": 3000,
+        "notes": "American War of Independence: privateers",
+        "lossRate": 0.15
+      },
+      {
+        "fromYear": 1783,
+        "mode": "ocean",
+        "miles": 4800,
+        "lagDays": 50,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Peace of Paris",
+        "lossRate": 0.02
+      },
+      {
+        "fromYear": 1793,
+        "mode": "ocean",
+        "miles": 4800,
+        "lagDays": 50,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "French wars: privateers",
+        "lossRate": 0.08
+      },
+      {
+        "fromYear": 1808,
+        "mode": "ocean",
+        "miles": 4800,
+        "lagDays": 50,
+        "capacityTonnesPerMonth": 2000,
+        "notes": "US Embargo Act",
+        "lossRate": 0.08
+      },
+      {
+        "fromYear": 1809,
+        "mode": "ocean",
+        "miles": 4800,
+        "lagDays": 50,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Embargo lifted",
+        "lossRate": 0.08
+      },
+      {
+        "fromYear": 1812,
+        "mode": "ocean",
+        "miles": 4800,
+        "lagDays": 60,
+        "capacityTonnesPerMonth": 1500,
+        "notes": "War of 1812",
+        "lossRate": 0.2
+      },
+      {
+        "fromYear": 1815,
+        "mode": "ocean",
+        "miles": 4800,
+        "lagDays": 45,
+        "capacityTonnesPerMonth": 30000,
+        "notes": "Peace: Treaty of Ghent",
+        "lossRate": 0.02
+      },
+      {
+        "fromYear": 1840,
+        "mode": "ocean",
+        "miles": 4800,
+        "lagDays": 40,
+        "capacityTonnesPerMonth": 80000,
+        "notes": "Bigger, faster cotton ships",
+        "lossRate": 0.015
+      },
+      {
+        "fromYear": 1861,
+        "mode": "ocean",
+        "miles": 4800,
+        "lagDays": 60,
+        "capacityTonnesPerMonth": 800,
+        "notes": "Union blockade of the Confederacy: the Cotton Famine",
+        "lossRate": 0.3
+      },
+      {
+        "fromYear": 1866,
+        "mode": "ocean_steam",
+        "miles": 4800,
+        "lagDays": 16,
+        "capacityTonnesPerMonth": 150000,
+        "notes": "Peace; steamships",
+        "lossRate": 0.01
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+  },
+  {
+    "from": "liverpool",
+    "to": "new_york",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "ocean",
+        "miles": 3200,
+        "lagDays": 40,
+        "capacityTonnesPerMonth": 10000,
+        "notes": "Atlantic sailing packets",
+        "lossRate": 0.02
+      },
+      {
+        "fromYear": 1776,
+        "mode": "ocean",
+        "miles": 3200,
+        "lagDays": 45,
+        "capacityTonnesPerMonth": 1000,
+        "notes": "American War of Independence",
+        "lossRate": 0.15
+      },
+      {
+        "fromYear": 1783,
+        "mode": "ocean",
+        "miles": 3200,
+        "lagDays": 40,
+        "capacityTonnesPerMonth": 10000,
+        "notes": "Peace of Paris",
+        "lossRate": 0.02
+      },
+      {
+        "fromYear": 1793,
+        "mode": "ocean",
+        "miles": 3200,
+        "lagDays": 40,
+        "capacityTonnesPerMonth": 10000,
+        "notes": "French wars: privateers",
+        "lossRate": 0.08
+      },
+      {
+        "fromYear": 1808,
+        "mode": "ocean",
+        "miles": 3200,
+        "lagDays": 40,
+        "capacityTonnesPerMonth": 1000,
+        "notes": "US Embargo Act",
+        "lossRate": 0.08
+      },
+      {
+        "fromYear": 1809,
+        "mode": "ocean",
+        "miles": 3200,
+        "lagDays": 40,
+        "capacityTonnesPerMonth": 10000,
+        "notes": "Embargo lifted",
+        "lossRate": 0.08
+      },
+      {
+        "fromYear": 1812,
+        "mode": "ocean",
+        "miles": 3200,
+        "lagDays": 45,
+        "capacityTonnesPerMonth": 800,
+        "notes": "War of 1812",
+        "lossRate": 0.2
+      },
+      {
+        "fromYear": 1815,
+        "mode": "ocean",
+        "miles": 3200,
+        "lagDays": 35,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Black Ball packet line (1818)",
+        "lossRate": 0.02
+      },
+      {
+        "fromYear": 1840,
+        "mode": "ocean_steam",
+        "miles": 3200,
+        "lagDays": 14,
+        "capacityTonnesPerMonth": 40000,
+        "notes": "Transatlantic steamers (Cunard)",
+        "lossRate": 0.01
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+  },
+  {
+    "from": "london",
+    "to": "hamburg",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "ocean",
+        "miles": 500,
+        "lagDays": 8,
+        "capacityTonnesPerMonth": 10000,
+        "notes": "North Sea traders",
+        "lossRate": 0.01
+      },
+      {
+        "fromYear": 1793,
+        "mode": "ocean",
+        "miles": 500,
+        "lagDays": 8,
+        "capacityTonnesPerMonth": 10000,
+        "notes": "French wars",
+        "lossRate": 0.04
+      },
+      {
+        "fromYear": 1806,
+        "mode": "ocean",
+        "miles": 500,
+        "lagDays": 12,
+        "capacityTonnesPerMonth": 800,
+        "notes": "Continental System: smuggling via Heligoland",
+        "lossRate": 0.15
+      },
+      {
+        "fromYear": 1814,
+        "mode": "ocean",
+        "miles": 500,
+        "lagDays": 8,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Continental System broken",
+        "lossRate": 0.01
+      },
+      {
+        "fromYear": 1830,
+        "mode": "ocean_steam",
+        "miles": 500,
+        "lagDays": 3,
+        "capacityTonnesPerMonth": 40000,
+        "notes": "North Sea steamers",
+        "lossRate": 0.005
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+  },
+  {
+    "from": "london",
+    "to": "bombay",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "ocean",
+        "miles": 11000,
+        "lagDays": 150,
+        "capacityTonnesPerMonth": 4000,
+        "notes": "East India Company monopoly: Indiamen round the Cape",
+        "privateTrade": false,
+        "lossRate": 0.04
+      },
+      {
+        "fromYear": 1814,
+        "mode": "ocean",
+        "miles": 11000,
+        "lagDays": 130,
+        "capacityTonnesPerMonth": 8000,
+        "notes": "Charter Act 1813: India opened to private traders",
+        "lossRate": 0.03
+      },
+      {
+        "fromYear": 1840,
+        "mode": "ocean",
+        "miles": 11000,
+        "lagDays": 110,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Faster sailing ships",
+        "lossRate": 0.02
+      },
+      {
+        "fromYear": 1870,
+        "mode": "ocean_steam",
+        "miles": 6200,
+        "lagDays": 30,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Suez Canal and steamers",
+        "lossRate": 0.01
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+  },
+  {
+    "from": "bombay",
+    "to": "canton",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "ocean",
+        "miles": 5000,
+        "lagDays": 60,
+        "capacityTonnesPerMonth": 3000,
+        "notes": "Country trade: Indian cotton to Canton (EIC licence)",
+        "privateTrade": false,
+        "lossRate": 0.03
+      },
+      {
+        "fromYear": 1834,
+        "mode": "ocean",
+        "miles": 5000,
+        "lagDays": 50,
+        "capacityTonnesPerMonth": 8000,
+        "notes": "Charter Act 1833: China trade opened",
+        "lossRate": 0.02
+      },
+      {
+        "fromYear": 1870,
+        "mode": "ocean_steam",
+        "miles": 5000,
+        "lagDays": 20,
+        "capacityTonnesPerMonth": 30000,
+        "notes": "Steamers",
+        "lossRate": 0.01
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
+  },
+  {
+    "from": "london",
+    "to": "canton",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "ocean",
+        "miles": 14000,
+        "lagDays": 160,
+        "capacityTonnesPerMonth": 3000,
+        "notes": "East India Company monopoly: the Canton system",
+        "privateTrade": false,
+        "lossRate": 0.04
+      },
+      {
+        "fromYear": 1834,
+        "mode": "ocean",
+        "miles": 14000,
+        "lagDays": 140,
+        "capacityTonnesPerMonth": 6000,
+        "notes": "Charter Act 1833: China opened to private traders",
+        "lossRate": 0.03
+      },
+      {
+        "fromYear": 1850,
+        "mode": "ocean",
+        "miles": 14000,
+        "lagDays": 110,
+        "capacityTonnesPerMonth": 12000,
+        "notes": "Tea clippers",
+        "lossRate": 0.02
+      },
+      {
+        "fromYear": 1870,
+        "mode": "ocean_steam",
+        "miles": 9500,
+        "lagDays": 45,
+        "capacityTonnesPerMonth": 40000,
+        "notes": "Suez Canal and steamers",
+        "lossRate": 0.01
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9."
   }
 ]

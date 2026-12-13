@@ -34,7 +34,15 @@
         "annualSd": 0.01,
         "announcedYear": 1770,
         "calibration": "placeholder-phase1",
-        "notes": "Newcomen and Watt engines drain deeper seams. Rate is a placeholder; Research to calibrate from coal output series."
+        "notes": "Newcomen and Watt engines drain deeper seams. Rate is a placeholder; Research to calibrate from coal output series.",
+        "cities": [
+          "birmingham",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "sheffield"
+        ]
       }
     ],
     "freightClass": "bulk"
@@ -60,7 +68,15 @@
         "annualSd": 0.01,
         "announcedYear": 1775,
         "calibration": "placeholder-phase1",
-        "notes": "Placeholder rate."
+        "notes": "Placeholder rate.",
+        "cities": [
+          "birmingham",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "sheffield"
+        ]
       }
     ],
     "freightClass": "bulk"
@@ -139,7 +155,10 @@
         "annualSd": 0.03,
         "announcedYear": 1793,
         "calibration": "placeholder-phase1",
-        "notes": "Whitney's gin (1793) makes short-staple upland cotton profitable; output grows on enslaved labour. Placeholder rate; Research/Gemini cotton series to calibrate."
+        "notes": "Whitney's gin (1793) makes short-staple upland cotton profitable; output grows on enslaved labour. Placeholder rate; Research/Gemini cotton series to calibrate.",
+        "cities": [
+          "us_south"
+        ]
       }
     ],
     "freightClass": "bulk"
@@ -154,7 +173,29 @@
     "householdDemandPer1000PerMonth": 0,
     "demandElasticity": 0.0,
     "calibration": "placeholder-phase0",
-    "freightClass": "merchandise"
+    "freightClass": "merchandise",
+    "trends": [
+      {
+        "id": "mechanised_spinning",
+        "name": "Mechanised spinning spreads (jenny, water frame, mule)",
+        "kind": "supply",
+        "startYear": 1775,
+        "endYear": 1870,
+        "meanAnnualGrowth": 0.06,
+        "annualSd": 0.02,
+        "announcedYear": 1771,
+        "calibration": "placeholder-phase1",
+        "notes": "Scales background spinning in Britain; ADR-008 needs it so raw cotton demand grows with imports.",
+        "cities": [
+          "birmingham",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "sheffield"
+        ]
+      }
+    ]
   },
   {
     "id": "cotton_cloth",
@@ -178,6 +219,26 @@
         "announcedYear": 1770,
         "calibration": "placeholder-phase1",
         "notes": "Cheap printed cottons displace linen and wool at home and abroad. Placeholder rate."
+      },
+      {
+        "id": "power_weaving",
+        "name": "Power looms replace handlooms",
+        "kind": "supply",
+        "startYear": 1795,
+        "endYear": 1860,
+        "meanAnnualGrowth": 0.055,
+        "annualSd": 0.02,
+        "announcedYear": 1790,
+        "calibration": "placeholder-phase1",
+        "notes": "Scales background weaving in Britain.",
+        "cities": [
+          "birmingham",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "sheffield"
+        ]
       }
     ],
     "freightClass": "merchandise"

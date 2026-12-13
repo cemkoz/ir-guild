@@ -31,9 +31,22 @@ Prices stay inside the freight band and gaps shrink as canals and railways open:
 hardware London/Birmingham 1.58 (1770s) → 1.33 (1800s) → 1.23 (1840s); pig iron Sheffield/Birmingham 1.64 → 1.75 → 1.23;
 raw cotton Manchester/Liverpool 1.06–1.08 throughout. Monthly |Δln p| p90 0.006; 0/31 markets flagged.
 
+## Background carriers as a PI controller
+Carriers keep a standing weekly flow per link, direction and good (`WorldState.CarrierFlow`, hashed) and adjust it each week by
+`traderShareOfStockPerMonth × q*` (q* signed: a gap below carriage + margin winds the flow down). The proportional-only rule of
+ADR-005 left a standing error wherever the destination consumes steadily during a long voyage (London coal sat ~20% above the
+arbitrage bound); the integral term removes it. Monthly |Δln p| p90 0.012; 0/36 markets flagged.
+
+## Newcastle and sea coal
+Newcastle upon Tyne is a node (Great Northern Coalfield, 20,000 t/month placeholder). London's local coal endowment is removed,
+so its coal comes by collier (300 sea miles, 10–14 days; fleet capacity rising 1800 and 1830). Seed 42: London coal 1,970 f
+(≈41s/ton) in the 1770s against Newcastle 396 f, ratio 5.0 (the historical 2–4× London/pithead spread included duties,
+which are not yet modelled, so the freight-only ratio should come down once supply calibration is fixed).
+Open issue: pithead prices drift down over the decades (Newcastle 396 → 82 f by the 1840s; Birmingham similar) because the
+coal supply trend outruns demand. Coal demand from steam power and iron is missing; research and playtest to calibrate.
+Parallel modes on one pair (sea and rail Tyne–London after 1844) need multi-link pairs; not yet supported, so that link stays sea.
+
 ## Known gaps for validation
-- Coal: London's coal came by sea from the North East, with London coal duties as a separate wedge. The map has no
-  Newcastle node and London has local coal supply, so the 2–4× pithead/London spread cannot appear yet. Needs a
-  North-East node (or an external coal source for London) and a duty mechanism (tie-in with Acts).
+- London coal duties (a separate wedge; tie-in with Acts).
 - Capacities are placeholders until canal and railway tonnages land (T9).
 - Validation needs the playtest probe: equilibrium gaps per link and good with and without an optimising trader bot.

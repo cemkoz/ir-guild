@@ -24,6 +24,10 @@ internal static class Markets
         return Math2.MaxLong(1, bounded.MulRound(basePrice));
     }
 
+    /// <summary>The stock at which the market posts its reference price (S*, grown with the town).</summary>
+    public static long TargetStock(GameData data, WorldState s, int city, int good) =>
+        Math2.MaxLong(1, s.GrowthFactor(data, city).MulRound(data.Cities[city].TargetStock[good]));
+
     public static long PriceAt(GameData data, WorldState s, int city, int good, long stock) =>
         PriceAt(data, s, city, good, stock, out _);
 

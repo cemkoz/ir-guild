@@ -58,6 +58,29 @@ public static class Transport
         return p.Links.Length == 0 ? 0 : r;
     }
 
+    /// <summary>Chance a cargo on this path is lost: 1 − Π(1 − loss) over its links (ADR-008).</summary>
+    public static Fixed PathLossRate(GameData data, WorldState s, PathInfo p)
+    {
+        Fixed survive = Fixed.One;
+        foreach (int l in p.Links) survive = survive * (Fixed.One - Era(data, s, l).LossRate);
+        return Fixed.One - survive;
+    }
+
+    /// <summary>The first link on the path closed to private firms (a chartered monopoly), or −1.</summary>
+    public static int ClosedLink(GameData data, WorldState s, PathInfo p)
+    {
+        foreach (int l in p.Links) if (!Era(data, s, l).PrivateTrade) return l;
+        return -1;
+    }
+
+    /// <summary>Deterministic loss draw for one cargo: its own RNG stream keyed by tick, owner, route and good.</summary>
+    public static bool DrawLoss(WorldState s, Fixed lossRate, int firm, int from, int to, int good)
+    {
+        if (lossRate <= Fixed.Zero) return false;
+        var rng = Random.Rng.ForSubsystem(s.Seed, $"wreck:{s.Tick}:{firm}:{from}:{to}:{good}");
+        return rng.NextUnit() < lossRate;
+    }
+
     public static void Use(WorldState s, PathInfo p, long tonnes)
     {
         foreach (int l in p.Links) s.LinkTonnesThisWeek[l] += tonnes;
