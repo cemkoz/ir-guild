@@ -85,10 +85,7 @@
     "feeFarthings": 4800,
     "minRelationshipMonths": 12,
     "minSigma": 0.3,
-    "collateralShare": 0.4,
-    "statusSlope": 0.6,
-    "statusMin": 0.7,
-    "statusMax": 1.3
+    "collateralShare": 0.4
   },
   "mortgage": {
     "calibration": "placeholder-phase1: two-thirds of land value was the customary limit (L); fee stands for the attorney and conveyancing",

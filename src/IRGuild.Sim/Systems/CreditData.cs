@@ -82,9 +82,6 @@ public sealed class OverdraftDef
     public int MinRelationshipMonths { get; init; } = 12;
     public decimal MinSigma { get; init; } = 0.3m;
     public decimal CollateralShare { get; init; } = 0.4m;
-    public decimal StatusSlope { get; init; }
-    public decimal StatusMin { get; init; } = 1;
-    public decimal StatusMax { get; init; } = 1;
 }
 
 public sealed class MortgageDef

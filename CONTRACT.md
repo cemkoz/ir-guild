@@ -97,3 +97,16 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - Other modules read and write status through `IRGuild.Sim.Dynasty.StatusQuery`.
   Credit contracts (engine) read `Sigma`, `Rank`, `LandValue` (farthings) and `KinLenders` (count and wealth of living
   in-law families), and call `ForecloseLand` (removes newest parcels first, costs standing) when a mortgage is called in.
+
+## ADR-014 (loan contracts and local banks, 2026-12-13)
+- Commands: `open_account {firm, bank}`, `arrange_overdraft {firm, bank}`, `discount_bill {firm, bank, farthings, tenorMonths, renew}`,
+  `take_mortgage {firm, building|null (land), farthings, years}`, `take_partner {firm, farthings, kin}`, `repay_loan {firm, loan}`,
+  `set_bill_renewal {firm, loan, renew}`. Banks are referenced by string id (`"<city>-<n>"`), loans by numeric id.
+- `WorldSnapshot.Credit` (null when `data/game/lenders.json` is absent): `CreditConditionsSnapshot` (Bank Rate, shadow rate, usury cap,
+  contract rates, panic, availability), `BankSnapshot[]`, `LoanSnapshot[]` (all firms), `FirmCreditSnapshot[]` (trade credit, debts by kind,
+  debt to assets), `CreditOffersSnapshot` for the player (per bank: overdraft limit/fee/why-not and bill capacity; mortgage offers per works
+  and for land; kin and sleeping-partner capital and profit share). Rates are permille per year.
+- `FirmSnapshot.CreditLimit` keeps its meaning (what may be drawn below zero cash): now trade credit + overdraft limits, cut in a panic.
+  `FirmSnapshot.Interest` now includes all finance costs: interest, discounts, arrangement fees, commissions and partners' profit shares.
+- Tick pipeline: January runs the credit year (bank capacity, new banks, AI lines) after the dynasty year; month end runs the credit month
+  (relationships, panics, bank failures) before firms' accounts; each firm's accounts first settle its contracts.

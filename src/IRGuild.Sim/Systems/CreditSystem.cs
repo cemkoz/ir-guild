@@ -222,15 +222,6 @@ public static class CreditSystem
     public static long BillFee(CreditData cd, long face) => Fee(cd.File.Bill.FeeFarthings, cd.File.Bill.FeeShare, face);
     public static long MortgageFee(CreditData cd, long principal) => Fee(cd.File.Mortgage.FeeFarthings, cd.File.Mortgage.FeeShare, principal);
 
-    /// <summary>Status multiplier on an overdraft: 1 + slope·(σ − ½), bounded. Bankers lent on character.</summary>
-    public static Fixed StatusFactor(GameData data, WorldState s, Firm f)
-    {
-        var od = data.Credit!.File.Overdraft;
-        Fixed sigma = Dynasty.StatusQuery.Sigma(data, s, f.Index);
-        Fixed m = Fixed.One + CreditData.F(od.StatusSlope) * (sigma - Fixed.Half);
-        return Fixed.Clamp(m, CreditData.F(od.StatusMin), CreditData.F(od.StatusMax));
-    }
-
     /// <summary>The overdraft limit this bank would grant now (0 with the reason when it would not).</summary>
     public static (long Limit, string? Why) OverdraftOffer(GameData data, WorldState s, Firm f, Bank b)
     {
@@ -241,7 +232,7 @@ public static class CreditSystem
         if (b.Relationship[f.Index] < od.MinRelationshipMonths)
             return (0, $"the partners want {od.MinRelationshipMonths} months of your account first ({b.Relationship[f.Index]} so far)");
         if (Dynasty.StatusQuery.Sigma(data, s, f.Index) < CreditData.F(od.MinSigma)) return (0, "your family's standing is too low");
-        long secured = (CreditData.F(od.CollateralShare) * StatusFactor(data, s, f)).MulRound(Credit.Collateral(data, s, f));
+        long secured = (CreditData.F(od.CollateralShare) * Dynasty.StatusQuery.CreditMultiplier(data, s, f.Index)).MulRound(Credit.Collateral(data, s, f));
         long existing = 0;
         foreach (var l in s.Credit.Loans) if (l.Firm == f.Index && l.Kind == LoanKind.Overdraft) existing += l.Principal;
         long room = BankRoom(data, s, b, f) + Exposure(s, b.Index, f.Index) - BillsAt(s, f.Index, b.Index);
@@ -288,7 +279,7 @@ public static class CreditSystem
         return v;
     }
 
-    public static long LandValue(WorldState s, int firm) => s.Dynasty.OfFirm(firm)?.LandValue ?? 0;
+    public static long LandValue(WorldState s, int firm) => Dynasty.StatusQuery.LandValue(s, firm);
 
     /// <summary>Most that can be borrowed on a works (building id) or on the family's land (building = -1).</summary>
     public static (long Principal, string? Why) MortgageOffer(GameData data, WorldState s, Firm f, long building)
@@ -310,31 +301,6 @@ public static class CreditSystem
         return q > 0 ? (q, null) : (0, land <= 0 ? "the family holds no land" : "the land is mortgaged to its limit");
     }
 
-    /// <summary>In-law families (wives' families, daughters' husbands' families): how many, and their combined wealth.</summary>
-    public static (int Count, long Wealth) KinLenders(WorldState s, int firm)
-    {
-        var st = s.Dynasty;
-        var fam = st.OfFirm(firm);
-        if (fam is null) return (0, 0);
-        var kin = new bool[st.Families.Count];
-        foreach (var p in st.People)
-        {
-            if (!p.Alive) continue;
-            if (p.Family == fam.Index && p.BirthFamily != fam.Index) kin[p.BirthFamily] = true;   // a wife's family
-            if (p.BirthFamily == fam.Index && p.Family != fam.Index) kin[p.Family] = true;        // a daughter's husband's
-        }
-        int n = 0;
-        long w = 0;
-        for (int i = 0; i < kin.Length; i++)
-        {
-            if (!kin[i] || st.Families[i].Extinct) continue;
-            n++;
-            var kf = st.Families[i];
-            w += kf.Firm >= 0 ? Math2.MaxLong(0, s.Firms[kf.Firm].Cash) + LandValue(s, kf.Firm) : kf.Wealth;
-        }
-        return (n, w);
-    }
-
     /// <summary>Net worth for sizing a partner's share: cash, plant, stock and land less debts (partner capital excluded).</summary>
     public static long NetWorth(GameData data, WorldState s, Firm f)
     {
@@ -352,7 +318,7 @@ public static class CreditSystem
         foreach (var l in s.Credit.Loans) if (l.Firm == f.Index && l.Kind == LoanKind.Partner && l.Kin == kin) existing += l.Principal;
         if (kin)
         {
-            var (n, w) = KinLenders(s, f.Index);
+            var (n, w) = Dynasty.StatusQuery.KinLenders(s, f.Index);
             if (n == 0) return (0, "no in-law family to ask");
             long c = CreditData.F(p.KinShareOfWealth).MulRound(w) - existing;
             return c > 0 ? (c, null) : (0, "your in-laws have put in all they will");
@@ -746,28 +712,9 @@ public static class CreditSystem
         }
         else
         {
-            long taken = ForecloseLand(data, s, f.Index, Math2.MinLong(LandValue(s, f.Index), m.Principal));
-            if (f.IsPlayer) s.Log(f.Index, $"Your mortgagee forecloses on {Money.Format(taken)} of the family's land.");
+            Dynasty.StatusQuery.ForecloseLand(data, s, f.Index, Math2.MinLong(LandValue(s, f.Index), m.Principal));
         }
         f.CreditLimit = Credit.Limit(data, s, f);
-    }
-
-    /// <summary>Take land, newest parcels first (old land carries the most standing). Until StatusQuery.ForecloseLand lands.</summary>
-    private static long ForecloseLand(GameData data, WorldState s, int firm, long farthings)
-    {
-        var fam = s.Dynasty.OfFirm(firm);
-        if (fam is null || farthings <= 0) return 0;
-        long left = farthings;
-        while (left > 0 && fam.Land.Count > 0)
-        {
-            int last = fam.Land.Count - 1;
-            for (int i = 0; i < fam.Land.Count; i++) if (fam.Land[i].YearBought > fam.Land[last].YearBought) last = i;
-            var p = fam.Land[last];
-            if (p.Farthings <= left) { left -= p.Farthings; fam.Land.RemoveAt(last); }
-            else { fam.Land[last] = p with { Farthings = p.Farthings - left }; left = 0; }
-        }
-        if (data.Dynasty != null) Dynasty.DynastySystem.Recompute(data, s);
-        return farthings - left;
     }
 
     /// <summary>A bankrupt firm's contracts are written off: banks book the bills and the drawn overdraft as losses.</summary>
