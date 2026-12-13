@@ -1,0 +1,109 @@
+id: moment_firm_size_distribution
+title: 'Calibration moments: firm and plant size (units in breakdown name)'
+unit_source: mixed (see breakdown)
+unit_normalised: mixed (see breakdown)
+geography: Great Britain
+breakdown:
+- coal_mean_output_per_colliery_long_tons
+- cotton_mean_employees_per_factory
+- cotton_mean_employees_per_firm_lancashire
+- cotton_share_of_firms_under_100_employees
+- cotton_share_of_workers_in_firms_500_plus
+- iron_furnaces_per_works
+- manchester_median_textile_firm_employees
+observations:
+- year: 1850
+  breakdown: cotton_mean_employees_per_factory
+  value: 171
+  value_normalised: 171
+  type: observed
+  confidence: medium
+  source: Factory Inspectors' Returns 1850 (1,932 cotton factories, 330,924 employees) via Mitchell, British Historical
+    Statistics
+  low: 150
+  high: 190
+  band_basis: judgement
+  notes: mean; verify counts | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1841
+  breakdown: cotton_mean_employees_per_firm_lancashire
+  value: 175
+  value_normalised: 175
+  type: estimate
+  confidence: low
+  source: Gatrell, "Labour, power and the size of firms in Lancashire cotton", EcHR 30 (1977) (VERIFIED article;
+    value L)
+  low: 140
+  high: 210
+  band_basis: judgement
+  notes: firm-level mean; size bins <100,100-199,200-299,300+ in Gatrell | Claude Research T10 takeover (2026-12-13),
+    after Gemini usage ran out.
+- year: 1841
+  breakdown: cotton_share_of_firms_under_100_employees
+  value: 0.45
+  value_normalised: 0.45
+  type: estimate
+  confidence: low
+  source: Gatrell (1977) (L)
+  low: 0.35
+  high: 0.55
+  band_basis: judgement
+  notes: share of firms; most firms small, most workers in large firms | Claude Research T10 takeover (2026-12-13),
+    after Gemini usage ran out.
+- year: 1841
+  breakdown: cotton_share_of_workers_in_firms_500_plus
+  value: 0.3
+  value_normalised: 0.3
+  type: estimate
+  confidence: low
+  source: Gatrell (1977) (L)
+  low: 0.2
+  high: 0.4
+  band_basis: judgement
+  notes: skewed distribution target | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1841
+  breakdown: manchester_median_textile_firm_employees
+  value: 375
+  value_normalised: 375
+  type: estimate
+  confidence: low
+  source: secondary report of Gatrell 1841 survey (search result; unverified)
+  low: 350
+  high: 400
+  band_basis: judgement
+  notes: median in 351-400 band for Manchester | Claude Research T10 takeover (2026-12-13), after Gemini usage ran
+    out.
+- year: 1854
+  breakdown: coal_mean_output_per_colliery_long_tons
+  value: 27000
+  value_normalised: 27000
+  type: estimate
+  confidence: low
+  source: Hunt, Mineral Statistics 1854 (~2,400 collieries, 64.7m tons) via Church (1986)
+  low: 22000
+  high: 32000
+  band_basis: judgement
+  notes: mean output | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1830
+  breakdown: iron_furnaces_per_works
+  value: 3.5
+  value_normalised: 3.5
+  type: estimate
+  confidence: low
+  source: Scrivenor (1854); Hyde (1977)
+  low: 2.5
+  high: 4.5
+  band_basis: judgement
+  notes: blast furnaces per ironworks | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1913
+  breakdown: coal_mean_output_per_colliery_long_tons
+  value: 90000
+  value_normalised: 90000
+  type: estimate
+  confidence: low
+  source: 'Church (1986): ~3,100 mines, 287m tons'
+  low: 75000
+  high: 110000
+  band_basis: judgement
+  notes: ' | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.'
+notes: 'T10 item 2. Units per breakdown: employees, shares, long tons, furnaces. Claude Research T10 takeover (2026-12-13),
+  after Gemini usage ran out.'

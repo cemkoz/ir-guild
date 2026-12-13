@@ -1,0 +1,469 @@
+id: moment_regional_price_gaps
+title: 'Calibration moments: proportional regional and international price gaps'
+unit_source: ratio
+unit_normalised: ratio
+geography: Great Britain and Atlantic
+breakdown:
+- bar_iron_london_over_south_wales_works
+- coal_london_ex_duty_over_newcastle_fob
+- cotton_liverpool_minus_new_york_d_per_lb_post_cable
+- cotton_liverpool_over_new_orleans
+- grey_cloth_london_over_manchester
+- pig_iron_london_over_midlands_works
+- raw_cotton_manchester_over_liverpool
+- wheat_inter_county_iqr_over_mean
+observations:
+- year: 1813
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 1.5708
+  value_normalised: 1.5708
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 1.2566
+  high: 1.8849
+  band_basis: judgement
+  notes: (London price 42.0s − duties) / Newcastle f.o.b. 13.0s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1814
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 1.7762
+  value_normalised: 1.7762
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 1.4209
+  high: 2.1314
+  band_basis: judgement
+  notes: (London price 44.67s − duties) / Newcastle f.o.b. 13.0s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1815
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 1.34
+  value_normalised: 1.34
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 1.072
+  high: 1.608
+  band_basis: judgement
+  notes: (London price 39.0s − duties) / Newcastle f.o.b. 13.0s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1818
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.8592
+  value_normalised: 0.8592
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.6874
+  high: 1.0311
+  band_basis: judgement
+  notes: (London price 32.75s − duties) / Newcastle f.o.b. 13.0s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1820
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.6923
+  value_normalised: 0.6923
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.5538
+  high: 0.8308
+  band_basis: judgement
+  notes: (London price 30.58s − duties) / Newcastle f.o.b. 13.0s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1823
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.9534
+  value_normalised: 0.9534
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.7627
+  high: 1.1441
+  band_basis: judgement
+  notes: (London price 33.33s − duties) / Newcastle f.o.b. 12.67s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1824
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 1.1731
+  value_normalised: 1.1731
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.9385
+  high: 1.4077
+  band_basis: judgement
+  notes: (London price 33.33s − duties) / Newcastle f.o.b. 13.0s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1825
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.4538
+  value_normalised: 0.4538
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.3631
+  high: 0.5446
+  band_basis: judgement
+  notes: (London price 23.5s − duties) / Newcastle f.o.b. 12.67s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1828
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.6607
+  value_normalised: 0.6607
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.5286
+  high: 0.7929
+  band_basis: judgement
+  notes: (London price 27.5s − duties) / Newcastle f.o.b. 13.5s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1830
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.8183
+  value_normalised: 0.8183
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.6547
+  high: 0.982
+  band_basis: judgement
+  notes: (London price 27.5s − duties) / Newcastle f.o.b. 12.33s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1831
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.7575
+  value_normalised: 0.7575
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.606
+  high: 0.909
+  band_basis: judgement
+  notes: (London price 22.75s − duties) / Newcastle f.o.b. 12.33s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1832
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.5037
+  value_normalised: 0.5037
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.4029
+  high: 0.6044
+  band_basis: judgement
+  notes: (London price 19.5s − duties) / Newcastle f.o.b. 12.25s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1833
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.3971
+  value_normalised: 0.3971
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.3177
+  high: 0.4766
+  band_basis: judgement
+  notes: (London price 15.75s − duties) / Newcastle f.o.b. 10.5s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1835
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.7427
+  value_normalised: 0.7427
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.5942
+  high: 0.8913
+  band_basis: judgement
+  notes: (London price 20.25s − duties) / Newcastle f.o.b. 11.0s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1840
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 1.0638
+  value_normalised: 1.0638
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.851
+  high: 1.2766
+  band_basis: judgement
+  notes: (London price 22.75s − duties) / Newcastle f.o.b. 10.5s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1845
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 1.0213
+  value_normalised: 1.0213
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.817
+  high: 1.2255
+  band_basis: judgement
+  notes: (London price 17.25s − duties) / Newcastle f.o.b. 8.0s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1846
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.4126
+  value_normalised: 0.4126
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.3301
+  high: 0.4952
+  band_basis: judgement
+  notes: (London price 14.5s − duties) / Newcastle f.o.b. 9.5s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1848
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.4126
+  value_normalised: 0.4126
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.3301
+  high: 0.4952
+  band_basis: judgement
+  notes: (London price 14.5s − duties) / Newcastle f.o.b. 9.5s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1850
+  breakdown: coal_london_ex_duty_over_newcastle_fob
+  value: 0.3074
+  value_normalised: 0.3074
+  type: estimate
+  confidence: medium
+  source: derived from data/history/series/uk_coal_regional_prices_and_london_duties_1770_1913 (Porter 1851)
+  low: 0.2459
+  high: 0.3688
+  band_basis: judgement
+  notes: (London price 13.5s − duties) / Newcastle f.o.b. 9.5s − 1; freight, insurance, factorage and lighterage
+    wedge. Band ±20% for price-quote basis | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1790
+  breakdown: raw_cotton_manchester_over_liverpool
+  value: 0.0073
+  value_normalised: 0.0073
+  type: estimate
+  confidence: medium
+  source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
+  low: 0.0051
+  high: 0.0095
+  band_basis: judgement
+  notes: Manchester spread / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran
+    out.
+- year: 1824
+  breakdown: raw_cotton_manchester_over_liverpool
+  value: 0.0153
+  value_normalised: 0.0153
+  type: estimate
+  confidence: medium
+  source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
+  low: 0.0107
+  high: 0.0199
+  band_basis: judgement
+  notes: Manchester spread / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran
+    out.
+- year: 1831
+  breakdown: raw_cotton_manchester_over_liverpool
+  value: 0.0106
+  value_normalised: 0.0106
+  type: estimate
+  confidence: medium
+  source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
+  low: 0.0074
+  high: 0.0138
+  band_basis: judgement
+  notes: Manchester spread / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran
+    out.
+- year: 1860
+  breakdown: raw_cotton_manchester_over_liverpool
+  value: 0.0128
+  value_normalised: 0.0128
+  type: estimate
+  confidence: medium
+  source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
+  low: 0.009
+  high: 0.0166
+  band_basis: judgement
+  notes: Manchester spread / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran
+    out.
+- year: 1815
+  breakdown: grey_cloth_london_over_manchester
+  value: 0.0521
+  value_normalised: 0.0521
+  type: estimate
+  confidence: medium
+  source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
+  low: 0.0365
+  high: 0.0677
+  band_basis: judgement
+  notes: London spread / Manchester price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1850
+  breakdown: grey_cloth_london_over_manchester
+  value: 0.0391
+  value_normalised: 0.0391
+  type: estimate
+  confidence: medium
+  source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
+  low: 0.0274
+  high: 0.0509
+  band_basis: judgement
+  notes: London spread / Manchester price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1900
+  breakdown: grey_cloth_london_over_manchester
+  value: 0.0255
+  value_normalised: 0.0255
+  type: estimate
+  confidence: medium
+  source: derived from uk_cotton_and_cloth_regional_spreads_1780_1913
+  low: 0.0179
+  high: 0.0332
+  band_basis: judgement
+  notes: London spread / Manchester price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1771
+  breakdown: wheat_inter_county_iqr_over_mean
+  value: 0.175
+  value_normalised: 0.175
+  type: estimate
+  confidence: low
+  source: derived from uk_wheat_regional_prices_and_dispersion_1770_1913 (Granger & Elliott 1967; Jacks)
+  low: 0.105
+  high: 0.245
+  band_basis: judgement
+  notes: IQR of county prices / national mean; convergence target | Claude Research T10 takeover (2026-12-13), after
+    Gemini usage ran out.
+- year: 1790
+  breakdown: wheat_inter_county_iqr_over_mean
+  value: 0.1187
+  value_normalised: 0.1187
+  type: estimate
+  confidence: low
+  source: derived from uk_wheat_regional_prices_and_dispersion_1770_1913 (Granger & Elliott 1967; Jacks)
+  low: 0.0712
+  high: 0.1662
+  band_basis: judgement
+  notes: IQR of county prices / national mean; convergence target | Claude Research T10 takeover (2026-12-13), after
+    Gemini usage ran out.
+- year: 1820
+  breakdown: wheat_inter_county_iqr_over_mean
+  value: 0.0811
+  value_normalised: 0.0811
+  type: estimate
+  confidence: low
+  source: derived from uk_wheat_regional_prices_and_dispersion_1770_1913 (Granger & Elliott 1967; Jacks)
+  low: 0.0487
+  high: 0.1135
+  band_basis: judgement
+  notes: IQR of county prices / national mean; convergence target | Claude Research T10 takeover (2026-12-13), after
+    Gemini usage ran out.
+- year: 1850
+  breakdown: wheat_inter_county_iqr_over_mean
+  value: 0.0745
+  value_normalised: 0.0745
+  type: estimate
+  confidence: low
+  source: derived from uk_wheat_regional_prices_and_dispersion_1770_1913 (Granger & Elliott 1967; Jacks)
+  low: 0.0447
+  high: 0.1043
+  band_basis: judgement
+  notes: IQR of county prices / national mean; convergence target | Claude Research T10 takeover (2026-12-13), after
+    Gemini usage ran out.
+- year: 1880
+  breakdown: wheat_inter_county_iqr_over_mean
+  value: 0.0496
+  value_normalised: 0.0496
+  type: estimate
+  confidence: low
+  source: derived from uk_wheat_regional_prices_and_dispersion_1770_1913 (Granger & Elliott 1967; Jacks)
+  low: 0.0298
+  high: 0.0695
+  band_basis: judgement
+  notes: IQR of county prices / national mean; convergence target | Claude Research T10 takeover (2026-12-13), after
+    Gemini usage ran out.
+- year: 1900
+  breakdown: wheat_inter_county_iqr_over_mean
+  value: 0.0483
+  value_normalised: 0.0483
+  type: estimate
+  confidence: low
+  source: derived from uk_wheat_regional_prices_and_dispersion_1770_1913 (Granger & Elliott 1967; Jacks)
+  low: 0.029
+  high: 0.0676
+  band_basis: judgement
+  notes: IQR of county prices / national mean; convergence target | Claude Research T10 takeover (2026-12-13), after
+    Gemini usage ran out.
+- year: 1795
+  breakdown: pig_iron_london_over_midlands_works
+  value: 0.2727
+  value_normalised: 0.2727
+  type: estimate
+  confidence: medium
+  source: derived from uk_iron_regional_prices_1770_1913
+  low: 0.1909
+  high: 0.3545
+  band_basis: judgement
+  notes: London / ironworks − 1 | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1830
+  breakdown: bar_iron_london_over_south_wales_works
+  value: 0.16
+  value_normalised: 0.16
+  type: estimate
+  confidence: medium
+  source: derived from uk_iron_regional_prices_1770_1913
+  low: 0.112
+  high: 0.208
+  band_basis: judgement
+  notes: London / works − 1 | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1825
+  breakdown: cotton_liverpool_over_new_orleans
+  value: 0.1882
+  value_normalised: 0.1882
+  type: estimate
+  confidence: medium
+  source: derived from uk_ocean_freight_and_international_cotton_spreads_1790_1913; Liverpool price denominators
+    1825 8.5d, 1855 6.0d, 1895 3.9d (L)
+  low: 0.1318
+  high: 0.2447
+  band_basis: judgement
+  notes: gap / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1855
+  breakdown: cotton_liverpool_over_new_orleans
+  value: 0.15
+  value_normalised: 0.15
+  type: estimate
+  confidence: medium
+  source: derived from uk_ocean_freight_and_international_cotton_spreads_1790_1913; Liverpool price denominators
+    1825 8.5d, 1855 6.0d, 1895 3.9d (L)
+  low: 0.105
+  high: 0.195
+  band_basis: judgement
+  notes: gap / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1895
+  breakdown: cotton_liverpool_over_new_orleans
+  value: 0.1077
+  value_normalised: 0.1077
+  type: estimate
+  confidence: medium
+  source: derived from uk_ocean_freight_and_international_cotton_spreads_1790_1913; Liverpool price denominators
+    1825 8.5d, 1855 6.0d, 1895 3.9d (L)
+  low: 0.0754
+  high: 0.14
+  band_basis: judgement
+  notes: gap / Liverpool price | Claude Research T10 takeover (2026-12-13), after Gemini usage ran out.
+- year: 1867
+  breakdown: cotton_liverpool_minus_new_york_d_per_lb_post_cable
+  value: 1.65
+  value_normalised: 1.65
+  type: observed
+  confidence: medium
+  source: Steinwender, AER 2018 (as reported by Richmond Fed Econ Focus 2018Q2)
+  low: 1.4
+  high: 1.9
+  band_basis: author_range
+  notes: absolute gap d/lb after July 1866 cable (2.56 before); value is in d/lb, not a ratio | Claude Research
+    T10 takeover (2026-12-13), after Gemini usage ran out.
+notes: T10 item 4. Proportional gaps (destination/origin − 1) derived from Gemini T9 series, with judgement bands
+  for SMM weighting. The post-cable cotton gap is in d/lb. Claude Research T10 takeover (2026-12-13), after Gemini
+  usage ran out.
