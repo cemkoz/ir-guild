@@ -1,0 +1,2471 @@
+id: uk_late_era_inputs_prices_and_imports_1870_1914
+title: Late-Era Frontier Raw Material Prices and UK Import Volumes (Raw Rubber, Petroleum & Motor Spirit, Chilean
+  Nitrate, and Unwrought Copper), 1870-1914
+unit_source: mixed (d/lb, USD/bbl, d/gallon, GBP/ton, long tons, million gallons; see breakdown)
+unit_normalised: mixed (d/lb, USD/bbl, d/gallon, GBP/ton, long tons, million gallons; see breakdown)
+geography: United Kingdom / Global benchmarks
+breakdown:
+- chilean_nitrate_uk_import_price_gbp_per_ton
+- chilean_nitrate_uk_imports_tons
+- copper_unwrought_uk_imports_tons
+- copper_unwrought_uk_price_gbp_per_ton
+- crude_oil_us_avg_price_usd_per_bbl
+- petroleum_lamp_kerosene_uk_import_price_d_per_gal
+- petroleum_motor_spirit_uk_import_price_d_per_gal
+- petroleum_uk_total_imports_million_gal
+- raw_rubber_uk_import_price_d_per_lb
+- raw_rubber_uk_imports_tons
+notes: T15 item 2 (resolves T4-supply-chains.md TODO). Direct primary official Board of Trade Statistical Abstract
+  (Nos. 26, 37/39, 49, 62) UK average import prices and import quantities for raw rubber (capturing the 1910 Amazon
+  Pará spike to 63.7d/lb and 1914 Malayan plantation crash to 25.1d/lb), refined lamp petroleum & motor spirit, Chilean
+  nitrate of soda, and unwrought copper, paired with annual BP/BoE Millennium crude oil prices (1870-1914).
+observations:
+- year: 1875
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 21.92
+  value_normalised: 21.92
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 37/39 (1875-1891), Average Import Prices (''Caoutchouc'':
+    £10.23/cwt = 21.92 d/lb)'
+  low: 21.62
+  high: 22.22
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber (wild Amazon Pará & West African rubber) in 1875.
+- year: 1876
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 20.74
+  value_normalised: 20.74
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 37/39 (1875-1891), Average Import Prices (''Caoutchouc'':
+    £9.68/cwt = 20.74 d/lb)'
+  low: 20.44
+  high: 21.04
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber (wild Amazon Pará & West African rubber) in 1876.
+- year: 1877
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 19.93
+  value_normalised: 19.93
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 37/39 (1875-1891), Average Import Prices (''Caoutchouc'':
+    £9.30/cwt = 19.93 d/lb)'
+  low: 19.63
+  high: 20.23
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber (wild Amazon Pará & West African rubber) in 1877.
+- year: 1878
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 18.79
+  value_normalised: 18.79
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 37/39 (1875-1891), Average Import Prices (''Caoutchouc'':
+    £8.77/cwt = 18.79 d/lb)'
+  low: 18.49
+  high: 19.09
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber (wild Amazon Pará & West African rubber) in 1878.
+- year: 1879
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 23.14
+  value_normalised: 23.14
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 37/39 (1875-1891), Average Import Prices (''Caoutchouc'':
+    £10.80/cwt = 23.14 d/lb)'
+  low: 22.84
+  high: 23.44
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber (wild Amazon Pará & West African rubber) in 1879.
+- year: 1880
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 30.17
+  value_normalised: 30.17
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 37/39 (1875-1891), Average Import Prices (''Caoutchouc'':
+    £14.08/cwt = 30.17 d/lb)'
+  low: 29.87
+  high: 30.47
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber (wild Amazon Pará & West African rubber) in 1880.
+- year: 1881
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 28.07
+  value_normalised: 28.07
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 37/39 (1875-1891), Average Import Prices (''Caoutchouc'':
+    £13.10/cwt = 28.07 d/lb)'
+  low: 27.77
+  high: 28.37
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber (wild Amazon Pará & West African rubber) in 1881.
+- year: 1882
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 32.49
+  value_normalised: 32.49
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 37/39 (1875-1891), Average Import Prices (''Caoutchouc'':
+    £15.16/cwt = 32.49 d/lb)'
+  low: 32.19
+  high: 32.79
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber (wild Amazon Pará & West African rubber) in 1882.
+- year: 1887
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 24.41
+  value_normalised: 24.41
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £11.39/cwt = 24.41 d/lb)'
+  low: 24.11
+  high: 24.71
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1887 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1888
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 24.86
+  value_normalised: 24.86
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £11.60/cwt = 24.86 d/lb)'
+  low: 24.56
+  high: 25.16
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1888 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1889
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 23.74
+  value_normalised: 23.74
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £11.08/cwt = 23.74 d/lb)'
+  low: 23.44
+  high: 24.04
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1889 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1890
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 27.58
+  value_normalised: 27.58
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £12.87/cwt = 27.58 d/lb)'
+  low: 27.28
+  high: 27.88
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1890 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1891
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 25.76
+  value_normalised: 25.76
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £12.02/cwt = 25.76 d/lb)'
+  low: 25.46
+  high: 26.06
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1891 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1892
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 23.36
+  value_normalised: 23.36
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £10.90/cwt = 23.36 d/lb)'
+  low: 23.06
+  high: 23.66
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1892 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1893
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 25.41
+  value_normalised: 25.41
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £11.86/cwt = 25.41 d/lb)'
+  low: 25.11
+  high: 25.71
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1893 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1894
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 23.19
+  value_normalised: 23.19
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £10.82/cwt = 23.19 d/lb)'
+  low: 22.89
+  high: 23.49
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1894 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1895
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 23.59
+  value_normalised: 23.59
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £11.01/cwt = 23.59 d/lb)'
+  low: 23.29
+  high: 23.89
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1895 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1896
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 24.81
+  value_normalised: 24.81
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £11.58/cwt = 24.81 d/lb)'
+  low: 24.51
+  high: 25.11
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1896 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1897
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 24.58
+  value_normalised: 24.58
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £11.47/cwt = 24.58 d/lb)'
+  low: 24.28
+  high: 24.88
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1897 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1898
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 27.19
+  value_normalised: 27.19
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £12.69/cwt = 27.19 d/lb)'
+  low: 26.89
+  high: 27.49
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1898 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1899
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 28.22
+  value_normalised: 28.22
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 49 (1887-1901), Average Import Prices (''Caoutchouc'':
+    £13.17/cwt = 28.22 d/lb)'
+  low: 27.92
+  high: 28.52
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of raw rubber in 1899 (bicycle pneumatic tyre boom from 1890
+    lifted demand).
+- year: 1900
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 29.16
+  value_normalised: 29.16
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    2.43 s/lb = 29.16 d/lb)'
+  low: 28.86
+  high: 29.46
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1900
+- year: 1901
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 26.76
+  value_normalised: 26.76
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    2.23 s/lb = 26.76 d/lb)'
+  low: 26.46
+  high: 27.06
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1901
+- year: 1902
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 26.52
+  value_normalised: 26.52
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    2.21 s/lb = 26.52 d/lb)'
+  low: 26.22
+  high: 26.82
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1902
+- year: 1903
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 29.76
+  value_normalised: 29.76
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    2.48 s/lb = 29.76 d/lb)'
+  low: 29.46
+  high: 30.06
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1903
+- year: 1904
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 33.24
+  value_normalised: 33.24
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    2.77 s/lb = 33.24 d/lb)'
+  low: 32.94
+  high: 33.54
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1904
+- year: 1905
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 34.8
+  value_normalised: 34.8
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    2.90 s/lb = 34.80 d/lb)'
+  low: 34.5
+  high: 35.1
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1905
+- year: 1906
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 35.16
+  value_normalised: 35.16
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    2.93 s/lb = 35.16 d/lb)'
+  low: 34.86
+  high: 35.46
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1906
+- year: 1907
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 34.8
+  value_normalised: 34.8
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    2.90 s/lb = 34.80 d/lb)'
+  low: 34.5
+  high: 35.1
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1907
+- year: 1909
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 43.32
+  value_normalised: 43.32
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    3.61 s/lb = 43.32 d/lb)'
+  low: 43.02
+  high: 43.62
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1909
+- year: 1910
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 63.72
+  value_normalised: 63.72
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    5.31 s/lb = 63.72 d/lb)'
+  low: 63.42
+  high: 64.02
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1910 — FAMOUS 1910 AMAZON RUBBER SPIKE (UK all-rubber
+    average surged +83% vs 1907; fine hard Pará peaked at 150d/lb [12s 6d] in April 1910!)
+- year: 1911
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 43.32
+  value_normalised: 43.32
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    3.61 s/lb = 43.32 d/lb)'
+  low: 43.02
+  high: 43.62
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1911
+- year: 1912
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 42.0
+  value_normalised: 42.0
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    3.50 s/lb = 42.00 d/lb)'
+  low: 41.7
+  high: 42.3
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1912
+- year: 1913
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 31.32
+  value_normalised: 31.32
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    2.61 s/lb = 31.32 d/lb)'
+  low: 31.02
+  high: 31.62
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1913 — Malayan/Ceylon plantation rubber overtook wild
+    Amazon Pará, collapsing landed prices -61% from 1910 peak.
+- year: 1914
+  breakdown: raw_rubber_uk_import_price_d_per_lb
+  value: 25.08
+  value_normalised: 25.08
+  type: observed
+  confidence: high
+  source: 'Board of Trade, Statistical Abstract for the UK No. 62 (1900-1914), Table 54, pp. 264-265 (''Rubber'':
+    2.09 s/lb = 25.08 d/lb)'
+  low: 24.78
+  high: 25.38
+  band_basis: author_range
+  notes: Official BoT UK average import price of raw rubber in 1914 — Malayan/Ceylon plantation rubber overtook wild
+    Amazon Pará, collapsing landed prices -61% from 1910 peak.
+- year: 1861
+  breakdown: raw_rubber_uk_imports_tons
+  value: 2891.7
+  value_normalised: 2891.7
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 26 (1861-1878), Imports Quantities (57,834 cwts)
+  low: 2862.8
+  high: 2920.6
+  band_basis: author_range
+  notes: 'UK gross imports of raw rubber (caoutchouc) in 1861: 57,834 cwts = 2,891.7 long tons (24x expansion 1861-1913).'
+- year: 1887
+  breakdown: raw_rubber_uk_imports_tons
+  value: 11875.5
+  value_normalised: 11875.5
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Imports Quantities (237,511 cwts)
+  low: 11756.7
+  high: 11994.3
+  band_basis: author_range
+  notes: 'UK gross imports of raw rubber (caoutchouc) in 1887: 237,511 cwts = 11,875.5 long tons (24x expansion 1861-1913).'
+- year: 1890
+  breakdown: raw_rubber_uk_imports_tons
+  value: 13200.4
+  value_normalised: 13200.4
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Imports Quantities (264,008 cwts)
+  low: 13068.4
+  high: 13332.4
+  band_basis: author_range
+  notes: 'UK gross imports of raw rubber (caoutchouc) in 1890: 264,008 cwts = 13,200.4 long tons (24x expansion 1861-1913).'
+- year: 1899
+  breakdown: raw_rubber_uk_imports_tons
+  value: 22482.5
+  value_normalised: 22482.5
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Imports Quantities (449,651 cwts)
+  low: 22257.7
+  high: 22707.3
+  band_basis: author_range
+  notes: 'UK gross imports of raw rubber (caoutchouc) in 1899: 449,651 cwts = 22,482.5 long tons (24x expansion 1861-1913).'
+- year: 1900
+  breakdown: raw_rubber_uk_imports_tons
+  value: 25664.3
+  value_normalised: 25664.3
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (513,286 cwts)
+  low: 25407.7
+  high: 25920.9
+  band_basis: author_range
+  notes: 'UK gross imports of raw rubber (caoutchouc) in 1900: 513,286 cwts = 25,664.3 long tons (24x expansion 1861-1913).'
+- year: 1902
+  breakdown: raw_rubber_uk_imports_tons
+  value: 20968.8
+  value_normalised: 20968.8
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (419,375 cwts)
+  low: 20759.1
+  high: 21178.5
+  band_basis: author_range
+  notes: 'UK gross imports of raw rubber (caoutchouc) in 1902: 419,375 cwts = 20,968.8 long tons (24x expansion 1861-1913).'
+- year: 1904
+  breakdown: raw_rubber_uk_imports_tons
+  value: 24801.6
+  value_normalised: 24801.6
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (496,032 cwts)
+  low: 24553.6
+  high: 25049.6
+  band_basis: author_range
+  notes: 'UK gross imports of raw rubber (caoutchouc) in 1904: 496,032 cwts = 24,801.6 long tons (24x expansion 1861-1913).'
+- year: 1905
+  breakdown: raw_rubber_uk_imports_tons
+  value: 29671.8
+  value_normalised: 29671.8
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (593,437 cwts)
+  low: 29375.1
+  high: 29968.5
+  band_basis: author_range
+  notes: 'UK gross imports of raw rubber (caoutchouc) in 1905: 593,437 cwts = 29,671.8 long tons (24x expansion 1861-1913).'
+- year: 1906
+  breakdown: raw_rubber_uk_imports_tons
+  value: 30350.3
+  value_normalised: 30350.3
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (607,007 cwts)
+  low: 30046.8
+  high: 30653.8
+  band_basis: author_range
+  notes: 'UK gross imports of raw rubber (caoutchouc) in 1906: 607,007 cwts = 30,350.3 long tons (24x expansion 1861-1913).'
+- year: 1913
+  breakdown: raw_rubber_uk_imports_tons
+  value: 70285.0
+  value_normalised: 70285.0
+  type: estimate
+  confidence: medium
+  source: 'Board of Trade, Annual Statement of Trade of the UK (1913) / Mitchell (1988): ~1,405,700 cwts (~70,285
+    tons gross imports; ~25,000 tons retained after re-exports as London became world rubber entrepôt)'
+  low: 66770.8
+  high: 73799.2
+  band_basis: range_of_estimates
+  notes: 'UK gross imports of raw rubber (caoutchouc) in 1913: 1,405,700 cwts = 70,285.0 long tons (24x expansion
+    1861-1913).'
+- year: 1870
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 3.86
+  value_normalised: 3.86
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 3.78
+  high: 3.94
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1870: $3.86/bbl (~£0.793/bbl at gold-standard parity £1=$4.8665).'
+- year: 1871
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 4.34
+  value_normalised: 4.34
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 4.25
+  high: 4.43
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1871: $4.34/bbl (~£0.892/bbl at gold-standard parity £1=$4.8665).'
+- year: 1872
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 3.64
+  value_normalised: 3.64
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 3.57
+  high: 3.71
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1872: $3.64/bbl (~£0.748/bbl at gold-standard parity £1=$4.8665).'
+- year: 1873
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 1.83
+  value_normalised: 1.83
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 1.79
+  high: 1.87
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1873: $1.83/bbl (~£0.376/bbl at gold-standard parity £1=$4.8665).'
+- year: 1874
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 1.17
+  value_normalised: 1.17
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 1.15
+  high: 1.19
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1874: $1.17/bbl (~£0.240/bbl at gold-standard parity £1=$4.8665).'
+- year: 1875
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 1.35
+  value_normalised: 1.35
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 1.32
+  high: 1.38
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1875: $1.35/bbl (~£0.277/bbl at gold-standard parity £1=$4.8665).'
+- year: 1876
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 2.56
+  value_normalised: 2.56
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 2.51
+  high: 2.61
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1876: $2.56/bbl (~£0.526/bbl at gold-standard parity £1=$4.8665).'
+- year: 1877
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 2.42
+  value_normalised: 2.42
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 2.37
+  high: 2.47
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1877: $2.42/bbl (~£0.497/bbl at gold-standard parity £1=$4.8665).'
+- year: 1878
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 1.19
+  value_normalised: 1.19
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 1.17
+  high: 1.21
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1878: $1.19/bbl (~£0.245/bbl at gold-standard parity £1=$4.8665).'
+- year: 1879
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.86
+  value_normalised: 0.86
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.84
+  high: 0.88
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1879: $0.86/bbl (~£0.177/bbl at gold-standard parity £1=$4.8665).'
+- year: 1880
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.95
+  value_normalised: 0.95
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.93
+  high: 0.97
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1880: $0.95/bbl (~£0.195/bbl at gold-standard parity £1=$4.8665).'
+- year: 1881
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.86
+  value_normalised: 0.86
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.84
+  high: 0.88
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1881: $0.86/bbl (~£0.177/bbl at gold-standard parity £1=$4.8665).'
+- year: 1882
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.78
+  value_normalised: 0.78
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.76
+  high: 0.8
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1882: $0.78/bbl (~£0.160/bbl at gold-standard parity £1=$4.8665).'
+- year: 1883
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 1.0
+  value_normalised: 1.0
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.98
+  high: 1.02
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1883: $1.00/bbl (~£0.205/bbl at gold-standard parity £1=$4.8665).'
+- year: 1884
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.84
+  value_normalised: 0.84
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.82
+  high: 0.86
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1884: $0.84/bbl (~£0.173/bbl at gold-standard parity £1=$4.8665).'
+- year: 1885
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.88
+  value_normalised: 0.88
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.86
+  high: 0.9
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1885: $0.88/bbl (~£0.181/bbl at gold-standard parity £1=$4.8665).'
+- year: 1886
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.71
+  value_normalised: 0.71
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.7
+  high: 0.72
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1886: $0.71/bbl (~£0.146/bbl at gold-standard parity £1=$4.8665).'
+- year: 1887
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.67
+  value_normalised: 0.67
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.66
+  high: 0.68
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1887: $0.67/bbl (~£0.138/bbl at gold-standard parity £1=$4.8665).'
+- year: 1888
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.88
+  value_normalised: 0.88
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.86
+  high: 0.9
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1888: $0.88/bbl (~£0.181/bbl at gold-standard parity £1=$4.8665).'
+- year: 1889
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.94
+  value_normalised: 0.94
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.92
+  high: 0.96
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1889: $0.94/bbl (~£0.193/bbl at gold-standard parity £1=$4.8665).'
+- year: 1890
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.87
+  value_normalised: 0.87
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.85
+  high: 0.89
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1890: $0.87/bbl (~£0.179/bbl at gold-standard parity £1=$4.8665).'
+- year: 1891
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.67
+  value_normalised: 0.67
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.66
+  high: 0.68
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1891: $0.67/bbl (~£0.138/bbl at gold-standard parity £1=$4.8665).'
+- year: 1892
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.56
+  value_normalised: 0.56
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.55
+  high: 0.57
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1892: $0.56/bbl (~£0.115/bbl at gold-standard parity £1=$4.8665).'
+- year: 1893
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.64
+  value_normalised: 0.64
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.63
+  high: 0.65
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1893: $0.64/bbl (~£0.132/bbl at gold-standard parity £1=$4.8665).'
+- year: 1894
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.84
+  value_normalised: 0.84
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.82
+  high: 0.86
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1894: $0.84/bbl (~£0.173/bbl at gold-standard parity £1=$4.8665).'
+- year: 1895
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 1.36
+  value_normalised: 1.36
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 1.33
+  high: 1.39
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1895: $1.36/bbl (~£0.279/bbl at gold-standard parity £1=$4.8665).'
+- year: 1896
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 1.18
+  value_normalised: 1.18
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 1.16
+  high: 1.2
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1896: $1.18/bbl (~£0.242/bbl at gold-standard parity £1=$4.8665).'
+- year: 1897
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.79
+  value_normalised: 0.79
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.77
+  high: 0.81
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1897: $0.79/bbl (~£0.162/bbl at gold-standard parity £1=$4.8665).'
+- year: 1898
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.91
+  value_normalised: 0.91
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.89
+  high: 0.93
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1898: $0.91/bbl (~£0.187/bbl at gold-standard parity £1=$4.8665).'
+- year: 1899
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 1.29
+  value_normalised: 1.29
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 1.26
+  high: 1.32
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1899: $1.29/bbl (~£0.265/bbl at gold-standard parity £1=$4.8665).'
+- year: 1900
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 1.19
+  value_normalised: 1.19
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 1.17
+  high: 1.21
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1900: $1.19/bbl (~£0.245/bbl at gold-standard parity £1=$4.8665).'
+- year: 1901
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.96
+  value_normalised: 0.96
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.94
+  high: 0.98
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1901: $0.96/bbl (~£0.197/bbl at gold-standard parity £1=$4.8665).'
+- year: 1902
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.8
+  value_normalised: 0.8
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.78
+  high: 0.82
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1902: $0.80/bbl (~£0.164/bbl at gold-standard parity £1=$4.8665).'
+- year: 1903
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.94
+  value_normalised: 0.94
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.92
+  high: 0.96
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1903: $0.94/bbl (~£0.193/bbl at gold-standard parity £1=$4.8665).'
+- year: 1904
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.86
+  value_normalised: 0.86
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.84
+  high: 0.88
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1904: $0.86/bbl (~£0.177/bbl at gold-standard parity £1=$4.8665).'
+- year: 1905
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.62
+  value_normalised: 0.62
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.61
+  high: 0.63
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1905: $0.62/bbl (~£0.127/bbl at gold-standard parity £1=$4.8665).'
+- year: 1906
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.73
+  value_normalised: 0.73
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.72
+  high: 0.74
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1906: $0.73/bbl (~£0.150/bbl at gold-standard parity £1=$4.8665).'
+- year: 1907
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.72
+  value_normalised: 0.72
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.71
+  high: 0.73
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1907: $0.72/bbl (~£0.148/bbl at gold-standard parity £1=$4.8665).'
+- year: 1908
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.72
+  value_normalised: 0.72
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.71
+  high: 0.73
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1908: $0.72/bbl (~£0.148/bbl at gold-standard parity £1=$4.8665).'
+- year: 1909
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.7
+  value_normalised: 0.7
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.69
+  high: 0.71
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1909: $0.70/bbl (~£0.144/bbl at gold-standard parity £1=$4.8665).'
+- year: 1910
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.61
+  value_normalised: 0.61
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.6
+  high: 0.62
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1910: $0.61/bbl (~£0.125/bbl at gold-standard parity £1=$4.8665).'
+- year: 1911
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.61
+  value_normalised: 0.61
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.6
+  high: 0.62
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1911: $0.61/bbl (~£0.125/bbl at gold-standard parity £1=$4.8665).'
+- year: 1912
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.74
+  value_normalised: 0.74
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.73
+  high: 0.75
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1912: $0.74/bbl (~£0.152/bbl at gold-standard parity £1=$4.8665).'
+- year: 1913
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.95
+  value_normalised: 0.95
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.93
+  high: 0.97
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1913: $0.95/bbl (~£0.195/bbl at gold-standard parity £1=$4.8665).'
+- year: 1914
+  breakdown: crude_oil_us_avg_price_usd_per_bbl
+  value: 0.81
+  value_normalised: 0.81
+  type: observed
+  confidence: high
+  source: 'Bank of England, A Millennium of Macroeconomic Data for the UK (v3.1, 2017), Sheet A47 Col 21 (from BP
+    Statistical Review of World Energy 2014: US Average crude oil price, $/barrel)'
+  low: 0.79
+  high: 0.83
+  band_basis: author_range
+  notes: 'Benchmark world crude oil price in 1914: $0.81/bbl (~£0.166/bbl at gold-standard parity £1=$4.8665).'
+- year: 1875
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 9.62
+  value_normalised: 9.62
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 37/39 (1875-91), Average Import Prices ('Petroleum, Refined')
+  low: 9.52
+  high: 9.72
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1875: 9.62
+    d/imperial gallon.'
+- year: 1876
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 13.74
+  value_normalised: 13.74
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 37/39 (1875-91), Average Import Prices ('Petroleum, Refined')
+  low: 13.64
+  high: 13.84
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1876: 13.74
+    d/imperial gallon.'
+- year: 1877
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 12.66
+  value_normalised: 12.66
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 37/39 (1875-91), Average Import Prices ('Petroleum, Refined')
+  low: 12.56
+  high: 12.76
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1877: 12.66
+    d/imperial gallon.'
+- year: 1878
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 9.7
+  value_normalised: 9.7
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 37/39 (1875-91), Average Import Prices ('Petroleum, Refined')
+  low: 9.6
+  high: 9.8
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1878: 9.70
+    d/imperial gallon.'
+- year: 1879
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 7.68
+  value_normalised: 7.68
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 37/39 (1875-91), Average Import Prices ('Petroleum, Refined')
+  low: 7.58
+  high: 7.78
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1879: 7.68
+    d/imperial gallon.'
+- year: 1887
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 6.62
+  value_normalised: 6.62
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum')
+  low: 6.52
+  high: 6.72
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1887: 6.62
+    d/imperial gallon.'
+- year: 1888
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 6.62
+  value_normalised: 6.62
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum')
+  low: 6.52
+  high: 6.72
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1888: 6.62
+    d/imperial gallon.'
+- year: 1889
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 6.04
+  value_normalised: 6.04
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum')
+  low: 5.94
+  high: 6.14
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1889: 6.04
+    d/imperial gallon.'
+- year: 1890
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 6.48
+  value_normalised: 6.48
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum')
+  low: 6.38
+  high: 6.58
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1890: 6.48
+    d/imperial gallon.'
+- year: 1891
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.93
+  value_normalised: 4.93
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum')
+  low: 4.83
+  high: 5.03
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1891: 4.93
+    d/imperial gallon.'
+- year: 1892
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.51
+  value_normalised: 4.51
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum')
+  low: 4.41
+  high: 4.61
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1892: 4.51
+    d/imperial gallon.'
+- year: 1893
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 3.94
+  value_normalised: 3.94
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum')
+  low: 3.84
+  high: 4.04
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1893: 3.94
+    d/imperial gallon.'
+- year: 1894
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 3.06
+  value_normalised: 3.06
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum')
+  low: 2.96
+  high: 3.16
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1894: 3.06
+    d/imperial gallon.'
+- year: 1897
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.21
+  value_normalised: 4.21
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum, Illuminating')
+  low: 4.11
+  high: 4.31
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1897: 4.21
+    d/imperial gallon.'
+- year: 1898
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 6.01
+  value_normalised: 6.01
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum, Illuminating')
+  low: 5.91
+  high: 6.11
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1898: 6.01
+    d/imperial gallon.'
+- year: 1899
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.63
+  value_normalised: 4.63
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum, Illuminating')
+  low: 4.53
+  high: 4.73
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1899: 4.63
+    d/imperial gallon.'
+- year: 1900
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.87
+  value_normalised: 4.87
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum, Illuminating')
+  low: 4.77
+  high: 4.97
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1900: 4.87
+    d/imperial gallon.'
+- year: 1901
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.35
+  value_normalised: 4.35
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices ('Petroleum, Illuminating')
+  low: 4.25
+  high: 4.45
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1901: 4.35
+    d/imperial gallon.'
+- year: 1903
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.16
+  value_normalised: 4.16
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 262 (''Petroleum: Lamp'')'
+  low: 4.06
+  high: 4.26
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1903: 4.16
+    d/imperial gallon.'
+- year: 1904
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.47
+  value_normalised: 4.47
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 262 (''Petroleum: Lamp'')'
+  low: 4.37
+  high: 4.57
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1904: 4.47
+    d/imperial gallon.'
+- year: 1905
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.06
+  value_normalised: 4.06
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 262 (''Petroleum: Lamp'')'
+  low: 3.96
+  high: 4.16
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1905: 4.06
+    d/imperial gallon.'
+- year: 1906
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.23
+  value_normalised: 4.23
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 262 (''Petroleum: Lamp'')'
+  low: 4.13
+  high: 4.33
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1906: 4.23
+    d/imperial gallon.'
+- year: 1907
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.07
+  value_normalised: 4.07
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 262 (''Petroleum: Lamp'')'
+  low: 3.97
+  high: 4.17
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1907: 4.07
+    d/imperial gallon.'
+- year: 1908
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 4.13
+  value_normalised: 4.13
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 263 (''Petroleum: Lamp'')'
+  low: 4.03
+  high: 4.23
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1908: 4.13
+    d/imperial gallon.'
+- year: 1909
+  breakdown: petroleum_lamp_kerosene_uk_import_price_d_per_gal
+  value: 3.75
+  value_normalised: 3.75
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 263 (''Petroleum: Lamp'')'
+  low: 3.65
+  high: 3.85
+  band_basis: author_range
+  notes: 'Official BoT UK landed average import price of refined illuminating/lamp petroleum (kerosene) in 1909: 3.75
+    d/imperial gallon.'
+- year: 1903
+  breakdown: petroleum_motor_spirit_uk_import_price_d_per_gal
+  value: 5.4
+  value_normalised: 5.4
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 262 (''Petroleum: Spirit incl. Motor Spirit'')'
+  low: 5.3
+  high: 5.5
+  band_basis: author_range
+  notes: First year Motor Spirit separately priced in BoT Statistical Abstract (5.40 d/gal CIF).
+- year: 1904
+  breakdown: petroleum_motor_spirit_uk_import_price_d_per_gal
+  value: 5.95
+  value_normalised: 5.95
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 262
+  low: 5.85
+  high: 6.05
+  band_basis: author_range
+  notes: 5.95 d/gal CIF.
+- year: 1905
+  breakdown: petroleum_motor_spirit_uk_import_price_d_per_gal
+  value: 5.7
+  value_normalised: 5.7
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 262
+  low: 5.6
+  high: 5.8
+  band_basis: author_range
+  notes: 5.70 d/gal CIF.
+- year: 1906
+  breakdown: petroleum_motor_spirit_uk_import_price_d_per_gal
+  value: 6.18
+  value_normalised: 6.18
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 262
+  low: 6.08
+  high: 6.28
+  band_basis: author_range
+  notes: 6.18 d/gal CIF.
+- year: 1907
+  breakdown: petroleum_motor_spirit_uk_import_price_d_per_gal
+  value: 7.01
+  value_normalised: 7.01
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 262
+  low: 6.91
+  high: 7.11
+  band_basis: author_range
+  notes: 7.01 d/gal CIF.
+- year: 1908
+  breakdown: petroleum_motor_spirit_uk_import_price_d_per_gal
+  value: 6.42
+  value_normalised: 6.42
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 263
+  low: 6.32
+  high: 6.52
+  band_basis: author_range
+  notes: 6.42 d/gal CIF (total UK Motor Spirit imports £1,118,847).
+- year: 1909
+  breakdown: petroleum_motor_spirit_uk_import_price_d_per_gal
+  value: 5.61
+  value_normalised: 5.61
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 263
+  low: 5.51
+  high: 5.71
+  band_basis: author_range
+  notes: 5.61 d/gal CIF before 1909 Budget 3d/gal Motor Spirit duty (imports £1,212,692).
+- year: 1913
+  breakdown: petroleum_motor_spirit_uk_import_price_d_per_gal
+  value: 9.05
+  value_normalised: 9.05
+  type: estimate
+  confidence: medium
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 39 (value £3,803,443) & Annual Statement of Trade (~100.9m
+    gal imported -> ~9.05 d/gal CIF)
+  low: 8.55
+  high: 9.55
+  band_basis: range_of_estimates
+  notes: Rapid petrol price inflation as motor fleet crossed 105k cars (~9.05 d/gal CIF + 3d excise duty; UK retail
+    ~1s 7d-1s 9d/gal).
+- year: 1875
+  breakdown: petroleum_uk_total_imports_million_gal
+  value: 33.9
+  value_normalised: 33.9
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 37/39 (1875-91), Imports Quantities (33.47m refined + 0.39m unrefined)
+  low: 33.6
+  high: 34.2
+  band_basis: author_range
+  notes: 'UK total petroleum imports in 1875: 33.9 million imperial gallons (14x growth 1875-1913).'
+- year: 1879
+  breakdown: petroleum_uk_total_imports_million_gal
+  value: 59.2
+  value_normalised: 59.2
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 37/39 (1875-91), Imports Quantities (58.37m refined + 0.87m unrefined)
+  low: 58.6
+  high: 59.8
+  band_basis: author_range
+  notes: 'UK total petroleum imports in 1879: 59.2 million imperial gallons (14x growth 1875-1913).'
+- year: 1888
+  breakdown: petroleum_uk_total_imports_million_gal
+  value: 94.4
+  value_normalised: 94.4
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Imports Quantities (94,401,285 gal)
+  low: 93.5
+  high: 95.3
+  band_basis: author_range
+  notes: 'UK total petroleum imports in 1888: 94.4 million imperial gallons (14x growth 1875-1913).'
+- year: 1890
+  breakdown: petroleum_uk_total_imports_million_gal
+  value: 105.1
+  value_normalised: 105.1
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Imports Quantities (105,080,863 gal)
+  low: 104.0
+  high: 106.2
+  band_basis: author_range
+  notes: 'UK total petroleum imports in 1890: 105.1 million imperial gallons (14x growth 1875-1913).'
+- year: 1893
+  breakdown: petroleum_uk_total_imports_million_gal
+  value: 155.1
+  value_normalised: 155.1
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Imports Quantities (155,125,007 gal)
+  low: 153.5
+  high: 156.7
+  band_basis: author_range
+  notes: 'UK total petroleum imports in 1893: 155.1 million imperial gallons (14x growth 1875-1913).'
+- year: 1900
+  breakdown: petroleum_uk_total_imports_million_gal
+  value: 255.0
+  value_normalised: 255.0
+  type: estimate
+  confidence: medium
+  source: 'Board of Trade, Board of Trade SA UK / Mitchell (1988): ~255m gal total petroleum imports'
+  low: 242.2
+  high: 267.8
+  band_basis: range_of_estimates
+  notes: 'UK total petroleum imports in 1900: 255.0 million imperial gallons (14x growth 1875-1913).'
+- year: 1913
+  breakdown: petroleum_uk_total_imports_million_gal
+  value: 488.1
+  value_normalised: 488.1
+  type: estimate
+  confidence: medium
+  source: 'Board of Trade, Annual Statement of Trade of UK (1913) / Mitchell (1988): ~488m gal total petroleum (incl.
+    ~101m gal Motor Spirit, ~157m gal Lamp Oil, ~95m gal Fuel Oil for Royal Navy/industry)'
+  low: 463.7
+  high: 512.5
+  band_basis: range_of_estimates
+  notes: 'UK total petroleum imports in 1913: 488.1 million imperial gallons (14x growth 1875-1913).'
+- year: 1887
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.69
+  value_normalised: 9.69
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (''Cubic Nitre'': 9.69 s/cwt = £9.69/ton)'
+  low: 9.59
+  high: 9.79
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1887.
+- year: 1888
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.59
+  value_normalised: 9.59
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (9.59 s/cwt)
+  low: 9.49
+  high: 9.69
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1888.
+- year: 1889
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.38
+  value_normalised: 9.38
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (9.38 s/cwt)
+  low: 9.28
+  high: 9.48
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1889.
+- year: 1890
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 8.3
+  value_normalised: 8.3
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (8.30 s/cwt)
+  low: 8.2
+  high: 8.4
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1890.
+- year: 1891
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 8.6
+  value_normalised: 8.6
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (8.60 s/cwt)
+  low: 8.5
+  high: 8.7
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1891.
+- year: 1892
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 8.53
+  value_normalised: 8.53
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (8.53 s/cwt)
+  low: 8.43
+  high: 8.63
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1892.
+- year: 1893
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.29
+  value_normalised: 9.29
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (9.29 s/cwt)
+  low: 9.19
+  high: 9.39
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1893.
+- year: 1894
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.31
+  value_normalised: 9.31
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (9.31 s/cwt)
+  low: 9.21
+  high: 9.41
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1894.
+- year: 1895
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 8.14
+  value_normalised: 8.14
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (8.14 s/cwt)
+  low: 8.04
+  high: 8.24
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1895.
+- year: 1896
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 7.86
+  value_normalised: 7.86
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (7.86 s/cwt)
+  low: 7.76
+  high: 7.96
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1896.
+- year: 1897
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 7.08
+  value_normalised: 7.08
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (7.08 s/cwt)
+  low: 6.98
+  high: 7.18
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1897.
+- year: 1898
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 7.46
+  value_normalised: 7.46
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (7.46 s/cwt)
+  low: 7.36
+  high: 7.56
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1898.
+- year: 1899
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 7.9
+  value_normalised: 7.9
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (7.90 s/cwt)
+  low: 7.8
+  high: 8.0
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1899.
+- year: 1900
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 8.19
+  value_normalised: 8.19
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Average Import Prices (8.19 s/cwt) & SA UK No. 62 Table 54 p.
+    264
+  low: 8.09
+  high: 8.29
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1900.
+- year: 1901
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 8.5
+  value_normalised: 8.5
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 264 (''Nitrate of Soda'': £8.50/ton)'
+  low: 8.4
+  high: 8.6
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1901.
+- year: 1902
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.29
+  value_normalised: 9.29
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 264 (£9.29/ton)
+  low: 9.19
+  high: 9.39
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1902.
+- year: 1903
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.25
+  value_normalised: 9.25
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 264 (£9.25/ton)
+  low: 9.15
+  high: 9.35
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1903.
+- year: 1904
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.76
+  value_normalised: 9.76
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 264 (£9.76/ton)
+  low: 9.66
+  high: 9.86
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1904.
+- year: 1905
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 10.58
+  value_normalised: 10.58
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 264 (£10.58/ton)
+  low: 10.48
+  high: 10.68
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1905.
+- year: 1906
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 10.91
+  value_normalised: 10.91
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 264 (£10.91/ton)
+  low: 10.81
+  high: 11.01
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1906.
+- year: 1907
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 11.08
+  value_normalised: 11.08
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 264 (£11.08/ton)
+  low: 10.98
+  high: 11.18
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1907.
+- year: 1908
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.98
+  value_normalised: 9.98
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Tables 38-39 (£1,455,000 / 145,724 tons = £9.98/ton)
+  low: 9.88
+  high: 10.08
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1908.
+- year: 1909
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.54
+  value_normalised: 9.54
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 265 (£9.54/ton; exact match to £860,860 / 90,207
+    tons)
+  low: 9.44
+  high: 9.64
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1909.
+- year: 1910
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.18
+  value_normalised: 9.18
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 265 (£9.18/ton; exact match to £1,161,127 / 126,498
+    tons)
+  low: 9.08
+  high: 9.28
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1910.
+- year: 1911
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 9.25
+  value_normalised: 9.25
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 265 (£9.25/ton; exact match to £1,189,019 / 128,487
+    tons)
+  low: 9.15
+  high: 9.35
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1911.
+- year: 1912
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 10.32
+  value_normalised: 10.32
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 265 (£10.32/ton; exact match to £1,274,752 / 123,580
+    tons)
+  low: 10.22
+  high: 10.42
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1912.
+- year: 1913
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 10.58
+  value_normalised: 10.58
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 265 (£10.58/ton; exact match to £1,490,669 / 140,926
+    tons)
+  low: 10.48
+  high: 10.68
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1913.
+- year: 1914
+  breakdown: chilean_nitrate_uk_import_price_gbp_per_ton
+  value: 10.01
+  value_normalised: 10.01
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 54, p. 265 (£10.01/ton; exact match to £1,721,138 / 171,910
+    tons)
+  low: 9.91
+  high: 10.11
+  band_basis: author_range
+  notes: Official BoT UK average landed import price of Chilean nitrate of soda (fertiliser & nitric acid/explosives
+    feedstock) in 1914.
+- year: 1870
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 56625
+  value_normalised: 56625
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 26 (1861-1878), Cubic Nitre (~1,132,500 cwts)
+  low: 56059
+  high: 57191
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1870: 56,625 long tons.'
+- year: 1888
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 102664
+  value_normalised: 102664
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Nitrate of Soda (2,053,282 cwts)
+  low: 101637
+  high: 103691
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1888: 102,664 long tons.'
+- year: 1890
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 108892
+  value_normalised: 108892
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 49 (1887-1901), Nitrate of Soda (2,177,842 cwts)
+  low: 107803
+  high: 109981
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1890: 108,892 long tons.'
+- year: 1900
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 141155
+  value_normalised: 141155
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (141,155 tons)
+  low: 139743
+  high: 142567
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1900: 141,155 long tons.'
+- year: 1901
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 107108
+  value_normalised: 107108
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (107,108 tons)
+  low: 106037
+  high: 108179
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1901: 107,108 long tons.'
+- year: 1902
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 114952
+  value_normalised: 114952
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (114,952 tons)
+  low: 113802
+  high: 116102
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1902: 114,952 long tons.'
+- year: 1903
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 116715
+  value_normalised: 116715
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (116,715 tons)
+  low: 115548
+  high: 117882
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1903: 116,715 long tons.'
+- year: 1904
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 120526
+  value_normalised: 120526
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (120,526 tons)
+  low: 119321
+  high: 121731
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1904: 120,526 long tons.'
+- year: 1905
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 104436
+  value_normalised: 104436
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (104,436 tons)
+  low: 103392
+  high: 105480
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1905: 104,436 long tons.'
+- year: 1906
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 108486
+  value_normalised: 108486
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (108,486 tons)
+  low: 107401
+  high: 109571
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1906: 108,486 long tons.'
+- year: 1908
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 145724
+  value_normalised: 145724
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (145,724 tons)
+  low: 144267
+  high: 147181
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1908: 145,724 long tons.'
+- year: 1909
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 90207
+  value_normalised: 90207
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (90,207 tons)
+  low: 89305
+  high: 91109
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1909: 90,207 long tons.'
+- year: 1910
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 126498
+  value_normalised: 126498
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (126,498 tons)
+  low: 125233
+  high: 127763
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1910: 126,498 long tons.'
+- year: 1911
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 128487
+  value_normalised: 128487
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (128,487 tons)
+  low: 127202
+  high: 129772
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1911: 128,487 long tons.'
+- year: 1912
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 123580
+  value_normalised: 123580
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (123,580 tons)
+  low: 122344
+  high: 124816
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1912: 123,580 long tons.'
+- year: 1913
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 140926
+  value_normalised: 140926
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (140,926 tons)
+  low: 139517
+  high: 142335
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1913: 140,926 long tons.'
+- year: 1914
+  breakdown: chilean_nitrate_uk_imports_tons
+  value: 171910
+  value_normalised: 171910
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (171,910 tons — wartime munitions surge)
+  low: 170191
+  high: 173629
+  band_basis: author_range
+  notes: 'Official BoT UK imports of Chilean nitrate of soda (cubic nitre) in 1914: 171,910 long tons.'
+- year: 1870
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 65.0
+  value_normalised: 65.0
+  type: estimate
+  confidence: medium
+  source: C.J. Schmitz, World Non-Ferrous Metal Production and Prices 1700-1976 (1979); Sauerbeck JSSL (Chili Bars
+    London)
+  low: 62.0
+  high: 68.0
+  band_basis: range_of_estimates
+  notes: London benchmark unwrought copper price in 1870 (£/long ton).
+- year: 1873
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 84.5
+  value_normalised: 84.5
+  type: estimate
+  confidence: medium
+  source: Schmitz (1979); Sauerbeck JSSL (1873 industrial boom peak)
+  low: 81.0
+  high: 88.0
+  band_basis: range_of_estimates
+  notes: London benchmark unwrought copper price in 1873 (£/long ton).
+- year: 1880
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 62.7
+  value_normalised: 62.7
+  type: estimate
+  confidence: medium
+  source: Schmitz (1979); Sauerbeck JSSL (Chili Bars / Standard Copper London)
+  low: 60.0
+  high: 65.0
+  band_basis: range_of_estimates
+  notes: London benchmark unwrought copper price in 1880 (£/long ton).
+- year: 1885
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 44.1
+  value_normalised: 44.1
+  type: estimate
+  confidence: medium
+  source: Schmitz (1979); Sauerbeck JSSL (rising US Montana/Michigan & Spanish Rio Tinto output)
+  low: 42.0
+  high: 46.0
+  band_basis: range_of_estimates
+  notes: London benchmark unwrought copper price in 1885 (£/long ton).
+- year: 1888
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 81.5
+  value_normalised: 81.5
+  type: estimate
+  confidence: medium
+  source: Schmitz (1979); Sauerbeck JSSL (Secrétan French copper syndicate corner spike, collapsed 1889)
+  low: 76.0
+  high: 86.0
+  band_basis: range_of_estimates
+  notes: London benchmark unwrought copper price in 1888 (£/long ton).
+- year: 1890
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 54.3
+  value_normalised: 54.3
+  type: estimate
+  confidence: medium
+  source: Schmitz (1979); Sauerbeck JSSL
+  low: 52.0
+  high: 57.0
+  band_basis: range_of_estimates
+  notes: London benchmark unwrought copper price in 1890 (£/long ton).
+- year: 1894
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 40.4
+  value_normalised: 40.4
+  type: estimate
+  confidence: medium
+  source: Schmitz (1979); Sauerbeck JSSL (late-19th-century price trough before electrical-engineering boom)
+  low: 39.0
+  high: 42.0
+  band_basis: range_of_estimates
+  notes: London benchmark unwrought copper price in 1894 (£/long ton).
+- year: 1899
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 73.7
+  value_normalised: 73.7
+  type: estimate
+  confidence: medium
+  source: Schmitz (1979); Sauerbeck JSSL (electrification & Boer War demand surge)
+  low: 71.0
+  high: 76.0
+  band_basis: range_of_estimates
+  notes: London benchmark unwrought copper price in 1899 (£/long ton).
+- year: 1900
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 77.4
+  value_normalised: 77.4
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 55 Exports Avg Price (Copper Unwrought Ingots £3.87/cwt = £77.40/ton)
+  low: 76.9
+  high: 77.9
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1900: £77.40/long ton.'
+- year: 1901
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 73.6
+  value_normalised: 73.6
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 55 (£3.68/cwt = £73.60/ton)
+  low: 73.1
+  high: 74.1
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1901: £73.60/long ton.'
+- year: 1902
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 56.4
+  value_normalised: 56.4
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 55 (£2.82/cwt = £56.40/ton)
+  low: 55.9
+  high: 56.9
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1902: £56.40/long ton.'
+- year: 1903
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 60.8
+  value_normalised: 60.8
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 55 (£3.04/cwt = £60.80/ton)
+  low: 60.3
+  high: 61.3
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1903: £60.80/long ton.'
+- year: 1904
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 60.2
+  value_normalised: 60.2
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 55 (£3.01/cwt = £60.20/ton)
+  low: 59.7
+  high: 60.7
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1904: £60.20/long ton.'
+- year: 1905
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 70.8
+  value_normalised: 70.8
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 55 (£3.54/cwt = £70.80/ton)
+  low: 70.3
+  high: 71.3
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1905: £70.80/long ton.'
+- year: 1906
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 87.4
+  value_normalised: 87.4
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 55 (£4.37/cwt = £87.40/ton)
+  low: 86.9
+  high: 87.9
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1906: £87.40/long ton.'
+- year: 1907
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 100.0
+  value_normalised: 100.0
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 55 (£5.00/cwt = £100.00/ton — 1907 electrical/copper boom peak!)
+  low: 99.5
+  high: 100.5
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1907: £100.00/long ton.'
+- year: 1908
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 60.24
+  value_normalised: 60.24
+  type: observed
+  confidence: high
+  source: 'Board of Trade, SA UK No. 62, Table 54, p. 267 (Imports Avg Price, Copper Unwrought & Part Wrought: £60.24/ton)'
+  low: 59.74
+  high: 60.74
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1908: £60.24/long ton.'
+- year: 1909
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 59.42
+  value_normalised: 59.42
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 54, p. 267 (£59.42/ton)
+  low: 58.92
+  high: 59.92
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1909: £59.42/long ton.'
+- year: 1910
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 58.24
+  value_normalised: 58.24
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 54, p. 267 (£58.24/ton)
+  low: 57.74
+  high: 58.74
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1910: £58.24/long ton.'
+- year: 1911
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 56.82
+  value_normalised: 56.82
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 54, p. 267 (£56.82/ton)
+  low: 56.32
+  high: 57.32
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1911: £56.82/long ton.'
+- year: 1912
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 72.16
+  value_normalised: 72.16
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 54, p. 267 (£72.16/ton)
+  low: 71.66
+  high: 72.66
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1912: £72.16/long ton.'
+- year: 1913
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 70.31
+  value_normalised: 70.31
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 54, p. 267 (£70.31/ton)
+  low: 69.81
+  high: 70.81
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1913: £70.31/long ton.'
+- year: 1914
+  breakdown: copper_unwrought_uk_price_gbp_per_ton
+  value: 61.84
+  value_normalised: 61.84
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62, Table 54, p. 267 (£61.84/ton)
+  low: 61.34
+  high: 62.34
+  band_basis: author_range
+  notes: 'Official BoT UK unwrought copper price in 1914: £61.84/long ton.'
+- year: 1900
+  breakdown: copper_unwrought_uk_imports_tons
+  value: 71086
+  value_normalised: 71086
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (71,086 tons unwrought + 87,739 tons regulus/precipitate)
+  low: 70375
+  high: 71797
+  band_basis: author_range
+  notes: 'UK imports of unwrought & part-wrought copper in 1900: 71,086 long tons (driven by electrical cables, dynamos,
+    and motor/telephony wiring).'
+- year: 1901
+  breakdown: copper_unwrought_uk_imports_tons
+  value: 67725
+  value_normalised: 67725
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (67,725 tons)
+  low: 67048
+  high: 68402
+  band_basis: author_range
+  notes: 'UK imports of unwrought & part-wrought copper in 1901: 67,725 long tons (driven by electrical cables, dynamos,
+    and motor/telephony wiring).'
+- year: 1902
+  breakdown: copper_unwrought_uk_imports_tons
+  value: 90895
+  value_normalised: 90895
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (90,895 tons)
+  low: 89986
+  high: 91804
+  band_basis: author_range
+  notes: 'UK imports of unwrought & part-wrought copper in 1902: 90,895 long tons (driven by electrical cables, dynamos,
+    and motor/telephony wiring).'
+- year: 1903
+  breakdown: copper_unwrought_uk_imports_tons
+  value: 63574
+  value_normalised: 63574
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (63,574 tons)
+  low: 62938
+  high: 64210
+  band_basis: author_range
+  notes: 'UK imports of unwrought & part-wrought copper in 1903: 63,574 long tons (driven by electrical cables, dynamos,
+    and motor/telephony wiring).'
+- year: 1904
+  breakdown: copper_unwrought_uk_imports_tons
+  value: 89288
+  value_normalised: 89288
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (89,288 tons)
+  low: 88395
+  high: 90181
+  band_basis: author_range
+  notes: 'UK imports of unwrought & part-wrought copper in 1904: 89,288 long tons (driven by electrical cables, dynamos,
+    and motor/telephony wiring).'
+- year: 1905
+  breakdown: copper_unwrought_uk_imports_tons
+  value: 70176
+  value_normalised: 70176
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (70,176 tons)
+  low: 69474
+  high: 70878
+  band_basis: author_range
+  notes: 'UK imports of unwrought & part-wrought copper in 1905: 70,176 long tons (driven by electrical cables, dynamos,
+    and motor/telephony wiring).'
+- year: 1906
+  breakdown: copper_unwrought_uk_imports_tons
+  value: 74298
+  value_normalised: 74298
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (74,298 tons)
+  low: 73555
+  high: 75041
+  band_basis: author_range
+  notes: 'UK imports of unwrought & part-wrought copper in 1906: 74,298 long tons (driven by electrical cables, dynamos,
+    and motor/telephony wiring).'
+- year: 1907
+  breakdown: copper_unwrought_uk_imports_tons
+  value: 82711
+  value_normalised: 82711
+  type: observed
+  confidence: high
+  source: Board of Trade, SA UK No. 62 (1900-1914), Table 38 (82,711 tons)
+  low: 81884
+  high: 83538
+  band_basis: author_range
+  notes: 'UK imports of unwrought & part-wrought copper in 1907: 82,711 long tons (driven by electrical cables, dynamos,
+    and motor/telephony wiring).'
+- year: 1913
+  breakdown: copper_unwrought_uk_imports_tons
+  value: 106948
+  value_normalised: 106948
+  type: estimate
+  confidence: medium
+  source: 'Board of Trade, Annual Statement of Trade of the UK (1913) / Mitchell (1988): ~106,948 tons unwrought &
+    part wrought (+ ~39,000 tons regulus/precipitate; US >50% of world copper supply)'
+  low: 101601
+  high: 112295
+  band_basis: range_of_estimates
+  notes: 'UK imports of unwrought & part-wrought copper in 1913: 106,948 long tons (driven by electrical cables, dynamos,
+    and motor/telephony wiring).'
