@@ -554,6 +554,7 @@ public partial class CityView : Control
                 DrawCircle(r.Position + new Vector2(10, r.Size.Y - 10), 6, UiTheme.Bad);
         }
 
+        DrawPlotKey(font, snap);
         DrawHoverCard(font, snap);
     }
 
@@ -659,10 +660,9 @@ public partial class CityView : Control
             }
             else if (b == null)
             {
-                bool granted = plot.ReservedFor == _game!.Me;   // a private Act's plot, yours to build on
-                DrawColoredPolygon(pts, granted ? new Color(UiTheme.Gold, hover ? 0.4f : 0.22f) : new Color(UiTheme.Parchment, hover ? 0.85f : 0.45f));
-                for (int i = 0; i < pts.Length; i++)
-                    DrawDashedLine(pts[i], pts[(i + 1) % pts.Length], hover ? Palette.Prussian : granted ? UiTheme.Gold : new Color(UiTheme.Ink, 0.6f), hover || granted ? 3f : 1.5f, 6);
+                DrawVacantPlot(pts, plot, hover, s);
+                if (plot.ReservedFor == _game!.Me)   // a private Act's plot, yours to build on: gilt border over the kind's marks
+                    DrawPolyline(closed, UiTheme.Gold, hover ? 5f : 4f, true);
             }
             else
             {

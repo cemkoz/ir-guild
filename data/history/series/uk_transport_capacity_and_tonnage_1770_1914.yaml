@@ -441,7 +441,7 @@ observations:
   value: 5.0
   value_normalised: 5.08
   type: estimate
-  confidence: high
+  confidence: medium
   source: 'Dorian Gerhold, Road Transport before the Railways: Russell''s London Flying Waggons (CUP, 1993)'
   notes: Typical long-distance 8-horse flying/stage wagon gross weight up to 6 tons (net payload 3-6 tons; heavy
     broad-wheeled wagons up to 8 tons gross under Turnpike Acts)
@@ -450,7 +450,7 @@ observations:
   value: 25.0
   value_normalised: 25.4
   type: estimate
-  confidence: high
+  confidence: medium
   source: Charles Hadfield, British Canals (1950); Royal Commission on Canals and Waterways (1909)
   notes: Standard 70 ft x 7 ft narrow boat on Trent & Mersey, Grand Junction, and Midlands canals carried 20-30
     tons (25t typical)
@@ -459,7 +459,7 @@ observations:
   value: 45.0
   value_normalised: 45.72
   type: estimate
-  confidence: high
+  confidence: medium
   source: F.C. Mather (1970); Royal Commission on Canals and Waterways (1909)
   notes: Wide-beam Bridgewater barges & Mersey flats carried 40-60 tons (45t typical; Mersey flats up to 60t)
 - year: 1830
