@@ -398,27 +398,7 @@ public partial class CityView : Control
         return p?.Building is long b ? _game.Snap.Buildings.FirstOrDefault(x => x.Id == b) : null;
     }
 
-    public override string _GetTooltip(Vector2 atPosition)
-    {
-        if (_game is null) return "";
-        var id = PlotAt(atPosition);
-        if (id == null) return "";
-        var plot = _game.CitySnap(City).Plots.First(p => p.Id == id);
-        string kind = KindName(plot.Kind);
-        var b = Occupant(id);
-        if (b == null)
-        {
-            var fits = _game.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind)).Select(t => t.Name).ToList();
-            return $"Empty {kind} plot\nSuits: {string.Join(", ", fits)}\nClick to build.";
-        }
-        var firm = _game.Snap.Firms.First(f => f.Id == b.Firm);
-        string name = _game.Data.BuildingTypes[_game.Data.BuildingTypeIndex(b.Type)].Name;
-        string owner = _game.IsMe(firm) ? "Yours" : $"Owned by {firm.Name}";
-        string size = b.Level > 1 ? $" (size {b.Level})" : "";
-        string profit = (b.ProfitLastMonth >= 0 ? "+" : "") + Ui.Money(b.ProfitLastMonth) + " last month";
-        return $"{name}{size}\n{owner}\n{Main.OutputText(_game.Data, b)} · {profit}" +
-               (_game.IsMe(firm) ? "\nClick to manage." : "");
-    }
+    // No _GetTooltip: the styled hover card (DrawHoverCard) is the only hover (Cem saw both at once, 2026-12-13).
 
     public static string KindName(string kind) => kind switch
     {
