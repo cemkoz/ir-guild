@@ -393,7 +393,18 @@ internal static class EconomySystems
                     // A background trading house (ADR-031 draft) buys and sells through the same markets as anyone: it pays the wedge
                     // at both ends, so a firm on the same lane at the same costs earns the carriers' margin rather than less than nothing.
                     Fixed wedges = data.Economy.CarriersPayWedge ? Markets.Wedge(data, s, from, g) + Markets.Wedge(data, s, to, g) : Fixed.Zero;
-                    long minNet = (data.Economy.MinArbitrageMargin + Transport.Era(data, s, link.Index).LossRate + wedges).MulRound(pFrom);
+                    Fixed margin = data.Economy.MinArbitrageMargin;
+                    if (data.Economy.CarrierDeepMarketShare > Fixed.Zero)
+                    {
+                        // Deep staple markets (Liverpool cotton) ran on brokers' commissions of ~½–1%; thin ones needed a merchant's
+                        // full margin. Margin and fee scale with the depth of the two markets; the spread is paid in full.
+                        Fixed dF = CarrierDepthShare(data, s, from, g), dT = CarrierDepthShare(data, s, to, g);
+                        margin = margin * (dF + dT) * Fixed.Half;
+                        if (data.Economy.CarriersPayWedge)
+                            wedges = (Markets.Spread(data, s, from, g) + Markets.Spread(data, s, to, g)) * Fixed.Half
+                                + data.Economy.MarketFeeShare * (dF + dT);
+                    }
+                    long minNet = (margin + Transport.Era(data, s, link.Index).LossRate + wedges).MulRound(pFrom);
                     // It leaves a lane a player is working, and comes back only when the gap exceeds k × its cost, so a player
                     // can't hold a gap open for ever as a free monopoly.
                     if (playerLane is not null && playerLane[(from * s.CityCount + to) * s.GoodCount + g])
@@ -450,6 +461,17 @@ internal static class EconomySystems
             }
         }
         s.NewsWeek++;
+    }
+
+    /// <summary>Share of carriers' full margin and fee in market (c, g): economy.carrierDeepMarketShare at the base spread, 1 at
+    /// bidAskSpreadMax, linear in between.</summary>
+    internal static Fixed CarrierDepthShare(GameData data, WorldState s, int c, int g)
+    {
+        var e = data.Economy;
+        Fixed range = e.BidAskSpreadMax - e.BidAskSpread;
+        if (range <= Fixed.Zero) return Fixed.One;
+        Fixed t = Fixed.Clamp((Markets.Spread(data, s, c, g) - e.BidAskSpread) / range, Fixed.Zero, Fixed.One);
+        return e.CarrierDeepMarketShare + (Fixed.One - e.CarrierDeepMarketShare) * t;
     }
 
     /// <summary>Iso-elastic stock pricing: p = p̄ (S*/S)^η, clamped to [floor·p̄, ceiling·p̄].</summary>

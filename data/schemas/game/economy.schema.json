@@ -99,6 +99,7 @@
     "incumbentTechLocked": { "type": "boolean" },
     "incumbentCrowdOut": { "type": "number", "minimum": 0, "maximum": 2 },
     "incumbentOnTop": { "type": "boolean" },
+    "carrierDeepMarketShare": { "type": "number", "minimum": 0, "maximum": 1, "description": "Carriers' required margin and market fee in the deepest markets, as a share of the full rate, rising linearly with the spread to the full rate at bidAskSpreadMax (0 = off)." },
     "carrierFlowMemory": { "type": "number", "minimum": 0, "maximum": 1, "description": "Carriers set each week's flow to a slow average of past flows (this weight a week) plus traderShareOfStockPerMonth × the gap-closing quantity (damped); 0 = integrate the gap (the old rule, which cycles on and off)." },
     "backgroundSmoothBand": { "type": "number", "minimum": 0, "maximum": 1, "description": "Background workshops run at full output while a batch pays and taper linearly to 0 at margin −b×unit cost (0 = on/off at break-even)." },
     "worksProfitOnSales": { "type": "boolean", "description": "A works selling locally books as profit only the share of its output that sold that month; the build estimate counts only what the town absorbs." },
