@@ -132,13 +132,8 @@ public sealed class RelayHostLink : IDisposable
     private readonly ConcurrentDictionary<int, Guest> _guests = new();
     private readonly Action<Connection> _onGuest;
     private volatile string? _code;
-    private int _rid;
 
     public string? Code => _code;
-    /// <summary>The relay can label debate speeches (it holds an LLM key).</summary>
-    public bool CanClassify { get; private set; }
-    /// <summary>Classifier answers: request id, then labels (null with an error).</summary>
-    public ConcurrentQueue<(int Rid, JsonNode? Labels, string? Error)> Classified { get; } = new();
     public bool Closed => _pipe.Closed;
 
     public RelayHostLink(string relayUrl, Action<Connection> onGuest, int timeoutMs = 8000)
@@ -160,10 +155,7 @@ public sealed class RelayHostLink : IDisposable
         int id = (int?)n["id"] ?? 0;
         switch (ev)
         {
-            case "room": CanClassify = (bool?)n["classify"] ?? false; _code = (string?)n["code"]; break;
-            case "labels":
-                Classified.Enqueue(((int?)n["rid"] ?? 0, n["labels"]?.DeepClone(), (string?)n["error"]));
-                break;
+            case "room": _code = (string?)n["code"]; break;
             case "open":
                 var g = new Guest(this, id);
                 _guests[id] = g;
@@ -180,15 +172,6 @@ public sealed class RelayHostLink : IDisposable
 
     private void SendTo(int id, string line) =>
         _pipe.Send(new JsonObject { ["to"] = id, ["data"] = line }.ToJsonString());
-
-    /// <summary>Ask the relay to label a speech (ADR-010 amendment). Returns the request id echoed in <see cref="Classified"/>.</summary>
-    public int Classify(JsonObject request)
-    {
-        int rid = Interlocked.Increment(ref _rid);
-        request["rid"] = rid;
-        _pipe.Send(new JsonObject { ["classify"] = request }.ToJsonString());
-        return rid;
-    }
 
     /// <summary>A frame the relay ignores, to keep the socket warm while the game is paused.</summary>
     public void Heartbeat() => _pipe.Send("{\"hb\":1}");

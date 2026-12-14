@@ -30,11 +30,15 @@ internal sealed class CommandFuzzer
     public CommandFuzzer(int seed) { _rng = new System.Random(seed); }
 
     private string _firm = "";
+    private long _budget; // what this round of orders may still spend
+    private long _cash; // the seat's cash: spending orders stay small against it, so bots stay solvent for decades
 
     /// <summary>Refresh the id pools from the current world, as seen by <paramref name="firm"/> (its own things are preferred).</summary>
     public void Observe(Simulation sim, string firm = "")
     {
         _firm = firm;
+        _cash = sim.Snapshot().Firms.FirstOrDefault(f => f.Id == firm)?.Cash ?? 0;
+        _budget = System.Math.Max(0, _cash) / 4;
         var ids = new Dictionary<string, List<JsonElement>>(StringComparer.OrdinalIgnoreCase);
         void Add(string key, JsonElement v)
         {
@@ -144,9 +148,12 @@ internal sealed class CommandFuzzer
         if (t == typeof(long) || t == typeof(int))
         {
             long v;
+            if (name is "OrderId" or "Id" && _rng.Next(2) == 0) return t == typeof(int) ? 0 : 0L; // 0 = a new order
+            if (name is "Intensity") return t == typeof(int) ? (object)_rng.Next(1, 4) : (long)_rng.Next(1, 4);
             var pool = Pool(name)?.Where(x => x.ValueKind == JsonValueKind.Number && x.TryGetInt64(out _)).ToList();
             if (pool is { Count: > 0 } && _rng.Next(6) != 0) v = Pick(pool).GetInt64();
-            else if (name.Contains("Farthings") || name is "Portion" or "Floor") v = (long)_rng.Next(0, 5000) * 960 / (_rng.Next(1, 4));
+            else if (name.Contains("Farthings") || name is "Portion") v = _rng.Next(20) == 0 ? (long)_rng.Next(0, 5000) * 960 : System.Math.Max(0, _cash) / _rng.Next(20, 200);
+            else if (name is "Floor") v = (long)_rng.Next(0, 200) * 96;
             else if (name.Contains("Percent") || name.Contains("Permille")) v = _rng.Next(-20, 1200);
             else if (name is "Quantity" or "Delta") v = _rng.Next(-5, 300);
             else if (name is "TenorMonths" or "Years" or "Intensity") v = _rng.Next(0, 30);
@@ -188,7 +195,7 @@ internal sealed class CommandFuzzer
 
     /// <summary>
     /// Like <see cref="Next"/>, but tries up to <paramref name="tries"/> candidates on a copy of the world and returns the
-    /// first one the sim accepts (no "Cannot do that" event), so the soak exercises real state changes, not just refusals.
+    /// first one the sim accepts (no "Cannot do that" event) within the round's budget (¼ of the seat's cash), so the soak exercises real state changes, not just refusals.
     /// Falls back to the last candidate. Counts acceptances per type in <see cref="Accepted"/>.
     /// </summary>
     public SimCommand NextValid(Simulation sim, string firm, IReadOnlyList<string> firms, int tries) => NextValid(Pick(PlayerTypes), sim, firm, firms, tries);
@@ -201,11 +208,17 @@ internal sealed class CommandFuzzer
             if (i > 0) cmd = Make(t, firm, firms);
             var copy = sim.Clone();
             long tick = copy.Tick;
+            long cashBefore = copy.Snapshot().Firms.FirstOrDefault(f => f.Id == firm)?.Cash ?? 0;
             copy.Execute(cmd with { Tick = tick });
             copy.Step();
-            if (!copy.Snapshot().Events.Any(e => e.Tick == tick && e.Message.StartsWith("Cannot do that", StringComparison.Ordinal)))
+            var after = copy.Snapshot();
+            long cashAfter = after.Firms.FirstOrDefault(f => f.Id == firm)?.Cash ?? 0;
+            long spend = cashBefore - cashAfter;
+            bool affordable = spend <= _budget; // stay solvent for decades: at most a quarter of the cash per round of orders
+            if (affordable && !after.Events.Any(e => e.Tick == tick && e.Message.StartsWith("Cannot do that", StringComparison.Ordinal)))
             {
                 Accepted[t.Name] = Accepted.GetValueOrDefault(t.Name) + 1;
+                if (spend > 0) _budget -= spend;
                 return cmd;
             }
         }

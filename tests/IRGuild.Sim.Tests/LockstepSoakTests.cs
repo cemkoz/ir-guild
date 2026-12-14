@@ -128,7 +128,14 @@ public class LockstepSoakTests
             }
             host.StepOnce();
             day++;
-            if (day % Simulation.TicksPerMonth == 0) CatchUp();
+            if (day % Simulation.TicksPerMonth == 0)
+            {
+                CatchUp();
+                if (Environment.GetEnvironmentVariable("SOAK_TRACE") != null)
+                    foreach (var f in host.Sim!.Snapshot().Firms.Where(f => !f.IsAi))
+                        _out.WriteLine($"y{host.Sim.Snapshot().Year} {f.Id} cash £{f.Cash / 960} debtMonths {f.MonthsInDebt} bankrupt {f.Bankrupt} last: " +
+                            string.Join(" | ", host.Sim.Snapshot().Events.Where(e => e.Firm == f.Id).TakeLast(3).Select(e => e.Message)));
+            }
             if (day == hotJoinDay) HotJoin();
             if (day == saveDay) SaveAndResume();
         }
@@ -145,7 +152,8 @@ public class LockstepSoakTests
         _out.WriteLine($"Accepted at least once: {accepted.Count}/{types.Count}. Never accepted: {string.Join(", ", types.Except(accepted).OrderBy(x => x, StringComparer.Ordinal))}");
         _out.WriteLine($"Soak {years}y via {(relayUrl ?? "TCP")}: {monthsChecked} monthly hash checks, {debates} debates ({speeches} speeches), " +
                        $"{hotJoins} hot-joins, {resumes} save/resumes, {sent.Values.Sum()} orders over {sent.Count}/{types.Count} command types, " +
-                       $"{host.Sim.CommandLog.Count} commands applied.");
+                       $"{host.Sim.CommandLog.Count} commands applied; bankrupt seats: " +
+                       string.Join(",", host.Sim.Snapshot().Firms.Where(f => !f.IsAi && f.Bankrupt).Select(f => f.Id)) + ".");
         Assert.True(years < 2 || types.IsSubsetOf(sent.Keys), "Never sent: " + string.Join(", ", types.Except(sent.Keys)));
         host.Dispose(); foreach (var g in guests) g.Dispose();
 

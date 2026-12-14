@@ -42,16 +42,12 @@ jobs:
         working-directory: relay
         run: |
           nohup npx wrangler dev --port 8787 --ip 127.0.0.1 > ../wrangler.log 2>&1 &
-          # A second relay whose speech classifier calls a mock Messages API that the test serves on :8899 (no real key, no spend).
-          nohup npx wrangler dev --port 8788 --ip 127.0.0.1 --inspector-port 9230 --persist-to ../.wrangler-classify \
-            --var ANTHROPIC_API_KEY:test --var CLASSIFY_URL:http://127.0.0.1:8899/v1/messages > ../wrangler-classify.log 2>&1 &
-          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8787/health && curl -sf http://127.0.0.1:8788/health && break; sleep 1; done
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8787/health && break; sleep 1; done
       - run: dotnet build IRGuild.sln -c Release
       - name: Lockstep through the relay
-        env: { IRGUILD_RELAY_URL: "http://127.0.0.1:8787", IRGUILD_RELAY_CLASSIFY_URL: "http://127.0.0.1:8788" }
+        env: { IRGUILD_RELAY_URL: "http://127.0.0.1:8787" }
         run: |
           dotnet test IRGuild.sln -c Release --no-build --filter "FullyQualifiedName~RelayTests" --logger "console;verbosity=normal"
-          grep -q "GET /join/" wrangler-classify.log || { echo "::error::classifier test did not reach its relay"; cat wrangler-classify.log; exit 1; }
           grep -q "GET /join/" wrangler.log || { echo "::error::relay tests did not reach the relay"; cat wrangler.log; exit 1; }
 
   deploy:
@@ -84,18 +80,6 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: relay
           command: deploy
-      - name: Speech classifier key
-        # Optional repo secret ANTHROPIC_API_KEY → Worker secret. Without it the relay answers {"error":"off"} and
-        # debates use the menu speeches. Stored as a Worker secret, never in the repo or the game.
-        working-directory: relay
-        env:
-          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          if [ -z "$KEY" ]; then echo "No ANTHROPIC_API_KEY repo secret: speech classifier stays off."; exit 0; fi
-          printf '%s' "$KEY" | npx wrangler secret put ANTHROPIC_API_KEY
-          echo "Speech classifier key set." >> "$GITHUB_STEP_SUMMARY"
       - name: Health check
         id: health
         run: |

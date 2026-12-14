@@ -259,7 +259,6 @@ public sealed class LockstepHost : LockstepPeer
         }
         foreach (var cmd in _local) Route(cmd);
         _local.Clear();
-        DrainSpeeches();
         RunDebate();
         // Drop the departed.
         for (int i = _guests.Count - 1; i >= 0; i--)
