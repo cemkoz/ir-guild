@@ -251,7 +251,7 @@ public partial class Main
                 long f = pounds * 960;
                 acts.AddChild(Ui.Button("Endow " + Ui.Money(f), () => g.Do(new EndowInstitutionCommand(g.Tick, g.Me, id, f)), null, spend < f));
             }
-            var pays = new CheckBox { Text = "Pay its upkeep each January", ButtonPressed = i.PatronPays };
+            var pays = new CheckBox { Text = "Pay its upkeep", ButtonPressed = i.PatronPays };
             pays.Toggled += on => g.Do(new SetPatronageCommand(g.Tick, g.Me, id, on));
             acts.AddChild(pays);
             d.AddChild(acts);
@@ -414,7 +414,7 @@ public partial class Main
                 costs.AddChild(r);
             }
             Cost("To found", step == 0 ? Ui.Money(total) : $"{Ui.Money(opt.Capital)} + {ornament} {Ui.Money(total - opt.Capital)} = {Ui.Money(total)}");
-            Cost("Upkeep", $"{Ui.Money(opt.UpkeepPerYear)} a year · endow it or pay each January");
+            Cost("Upkeep", $"{Ui.Money(opt.UpkeepPerYear)} a year · endow it or pay monthly");
             Cost("Serves", $"{Ui.Qty(opt.Capacity)} people");
             Cost("Standing", "a gift to the town, and more prestige while it bears your name", Palette.ProfitText);
             costs.AddChild(Kit.Label("Rename it whenever you like. Refacing in another style costs 10% and once a decade.", Kit.Italic, 16, Palette.InkSoft, true));
