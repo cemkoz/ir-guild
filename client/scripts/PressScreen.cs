@@ -68,6 +68,14 @@ public partial class PressScreen : Control
         _paper = paper;
         if (issueNumber != null)
             _issueTick = game.Snap.Press?.Papers.FirstOrDefault(p => p.Id == paper)?.Issues.FirstOrDefault(i => i.Number == issueNumber)?.Tick;
+        // --press news opens the most recent historical edition for a reproducible capture.
+        if (page == "news" && issueNumber == null)
+        {
+            var recent = game.Snap.Press?.Papers
+                .SelectMany(p => p.Issues.Where(i => i.Items.Any(IsHeadline)).Select(i => (Paper: p.Id, Issue: i)))
+                .OrderByDescending(x => x.Issue.Tick).FirstOrDefault();
+            if (recent is { Issue: not null } news) { _paper = news.Paper; _issueTick = news.Issue.Tick; }
+        }
         _page = page switch { "owner" or "pending" => page, "advert" or "attack" or "write" or "notice" => "write", _ => "front" };
         _kind = page is "advert" or "attack" or "notice" ? page : "campaign";
     }
@@ -242,6 +250,16 @@ public partial class PressScreen : Control
         return label;
     }
 
+    private static bool IsHeadline(PressItemSnapshot item) =>
+        !item.Paid && item.Kind.StartsWith("history_", StringComparison.Ordinal);
+
+    private static string EditionLabel(IssueSnapshot issue, string when)
+    {
+        string? title = issue.Items.FirstOrDefault(IsHeadline)?.Headline;
+        string suffix = string.IsNullOrWhiteSpace(title) ? "" : "   ·   " + (title.Length > 58 ? title[..55] + "…" : title);
+        return $"No. {issue.Number}  ·  {when}{suffix}";
+    }
+
     private void Front(PaperSnapshot p)
     {
         var city = _g.City(p.City).Name;
@@ -265,7 +283,7 @@ public partial class PressScreen : Control
             if (_issueTick.HasValue && issues[index].Tick != _issueTick) _issueTick = null;
             var issue = issues[index];
             void Flip(int i) { _issueTick = i == 0 ? null : issues[i].Tick; ShowPage("front"); }
-            var archive = Select(issues.Select((x,i) => $"No. {x.Number}  ·  " + (i == 0 ? "Latest" : Date(x.Tick))), index, Flip);
+            var archive = Select(issues.Select((x,i) => EditionLabel(x, i == 0 ? "Latest" : Date(x.Tick))), index, Flip);
             _desk.AddChild(Ui.Row(Ui.Button("‹", () => Flip(index + 1), "Older issue", index + 1 == issues.Count),
                 archive, Ui.Button("›", () => Flip(index - 1), "Newer issue", index == 0)));
             _content.AddChild(Ui.Row(Ui.Caps("No. " + issue.Number),
@@ -277,7 +295,8 @@ public partial class PressScreen : Control
             var reports = Ui.Column(10);
             _content.AddChild(Ui.Row(leadColumn, new VSeparator(), reports));
             bool empty = issue.Items.Count == 0;
-            string lead = issue.Items.FirstOrDefault(x => x.Section == "Business")?.Section
+            string lead = issue.Items.FirstOrDefault(IsHeadline)?.Section
+                ?? issue.Items.FirstOrDefault(x => x.Section == "Business")?.Section
                 ?? issue.Items.FirstOrDefault(x => x.Section != "Advertisements")?.Section
                 ?? issue.Items.FirstOrDefault()?.Section ?? "";
             var middle = leadColumn;
@@ -297,7 +316,7 @@ public partial class PressScreen : Control
             }
             foreach (var section in issue.Items.Select(i => i.Section).Distinct())
             {
-                var items = issue.Items.Where(i => i.Section == section).ToArray();
+                var items = issue.Items.Where(i => i.Section == section).OrderByDescending(IsHeadline).ToArray();
                 if (items.Length == 0) continue;
                 var col = section == lead || section == "Correspondence" ? leadColumn : reports;
                 if (col.GetChildCount() > 0) col.AddChild(Ui.Rule());
@@ -305,6 +324,8 @@ public partial class PressScreen : Control
                 foreach (var item in items)
                 {
                     if (item != items[0]) col.AddChild(Ui.Rule());
+                    if (IsHeadline(item))
+                        col.AddChild(Caption(item.Kind["history_".Length..].Replace('_', ' ')));
                     if (item.Paid) col.AddChild(Caption(section == "Advertisements" ? "Advertisement" : "Communicated"));
                     col.AddChild(Title(item.Headline, col == leadColumn ? 31 : 21));
                     col.AddChild(Ui.Label(item.Body, col == leadColumn ? 18 : 16, UiTheme.Ink, true));
