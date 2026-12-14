@@ -55,6 +55,58 @@ public sealed class Firm
     /// <summary>Units sold this month per [city * goodCount + good] (economy.worksProfitOnSales only; empty otherwise).</summary>
     public long[] SoldUnitsThisMonth { get; init; } = Array.Empty<long>();
 
+    /// <summary>
+    /// Goods flows per warehouse slot for the month in progress and the last closed month (non-AI firms only; empty for AI houses):
+    /// [kind × slots + city × goodCount + good], kinds <see cref="Flow"/>. What the works made and lost, what was bought, arrived,
+    /// used, sold and dispatched, so a client can show where the output went without attributing pooled sales to one works.
+    /// </summary>
+    public long[] FlowThisMonth { get; init; } = Array.Empty<long>();
+    public long[] FlowLastMonth { get; init; } = Array.Empty<long>();
+    public const int FlowKinds = 12;
+    public enum Flow
+    {
+        /// <summary>Units held (warehouse + on offer) at the start of the month.</summary>
+        Opening = 0,
+        /// <summary>Output delivered into the warehouse by the firm's works (after losses).</summary>
+        Made = 1,
+        /// <summary>Output the works did not deliver: agency and know-how losses (ADR-005, ADR-013).</summary>
+        Lost = 2,
+        /// <summary>Units bought at this market (works' auto-buy, buy orders, routes buying at origin, buy commands).</summary>
+        Bought = 3,
+        /// <summary>Units landed here by the firm's own shipments.</summary>
+        Arrived = 4,
+        /// <summary>Units the firm's works here used as inputs.</summary>
+        Used = 5,
+        /// <summary>Of Used: units not bought at market that week (the firm's own supply).</summary>
+        UsedOwn = 6,
+        /// <summary>Units sold here (paced fills, sell-now, unpaced sales, sales on arrival).</summary>
+        Sold = 7,
+        /// <summary>Units that left this warehouse on Send orders (before an agent's losses).</summary>
+        Dispatched = 8,
+        /// <summary>Of Dispatched: units an agent beyond the family's span lost on the way out (ADR-005).</summary>
+        AgentLoss = 9,
+        /// <summary>Farthings received for Sold.</summary>
+        Revenue = 10,
+        /// <summary>Farthings paid for Bought.</summary>
+        Cost = 11,
+    }
+
+    internal void AddFlow(Flow kind, int ix, long amount)
+    {
+        if (FlowThisMonth.Length == 0 || amount == 0) return;
+        int i = (int)kind * Inventory.Length + ix;
+        FlowThisMonth[i] = Math2.SatAdd(FlowThisMonth[i], amount);
+    }
+
+    /// <summary>Roll the flow book at month end: this month becomes last month, and the new month opens at what is held now.</summary>
+    internal void CloseFlows()
+    {
+        if (FlowThisMonth.Length == 0) return;
+        Array.Copy(FlowThisMonth, FlowLastMonth, FlowThisMonth.Length);
+        Array.Clear(FlowThisMonth);
+        for (int ix = 0; ix < Inventory.Length; ix++) FlowThisMonth[ix] = Inventory[ix] + OnOffer[ix];
+    }
+
     internal Firm Clone() => new()
     {
         Index = Index, Id = Id, Name = Name, IsPlayer = IsPlayer, IsAi = IsAi, HomeCity = HomeCity, Inventory = (long[])Inventory.Clone(),
@@ -65,6 +117,7 @@ public sealed class Firm
         LastMonth = LastMonth, Agencies = (bool[])Agencies.Clone(),
         OnOffer = (long[])OnOffer.Clone(), OfferFloor = (long[])OfferFloor.Clone(), WarehouseTonnes = (long[])WarehouseTonnes.Clone(),
         SoldUnitsThisMonth = (long[])SoldUnitsThisMonth.Clone(),
+        FlowThisMonth = (long[])FlowThisMonth.Clone(), FlowLastMonth = (long[])FlowLastMonth.Clone(),
     };
 
     internal void CloseMonth()
@@ -130,8 +183,17 @@ public sealed class Building
     /// <summary>Per-works monthly account lines (indices <see cref="Acct"/>): this month so far, and a ring of the last 12 closed months.</summary>
     internal long[] AcctThisMonth = new long[AcctLines];
     internal long[] AcctRing = new long[AcctLines * ProfitRingMonths];
-    public const int AcctLines = 8;
-    public enum Acct { Sales = 0, Inputs = 1, Wages = 2, Running = 3, InputUnitsUsed = 4, InputUnitsBought = 5, Commission = 6, Spread = 7 }
+    public const int AcctLines = 14;
+    /// <summary>
+    /// Sales − Inputs − Wages − Running is the works' account. Lines 8–13 are memos: Restart and Expert are already inside Wages
+    /// (restarting an idle works, ADR-025; a hired expert manager, ADR-036); WriteDown (unsold output, honest books) and LostValue
+    /// (output an agent or thin know-how lost) are already off Sales; OutputMade / OutputLost are units (made before losses / lost).
+    /// </summary>
+    public enum Acct
+    {
+        Sales = 0, Inputs = 1, Wages = 2, Running = 3, InputUnitsUsed = 4, InputUnitsBought = 5, Commission = 6, Spread = 7,
+        Restart = 8, Expert = 9, WriteDown = 10, LostValue = 11, OutputMade = 12, OutputLost = 13,
+    }
 
     internal void Book(Acct line, long amount) => AcctThisMonth[(int)line] = Math2.SatAdd(AcctThisMonth[(int)line], amount);
 
@@ -195,12 +257,64 @@ public sealed class TradeRoute
     public bool Enabled { get; internal set; } = true;
     public long SentLastWeek { get; internal set; }
 
+    // ── Last departure attempt (ADR-040): what the weekly pass asked for, what limited it and what left. ──
+    /// <summary>Tick of the last weekly pass that evaluated the order; −1 = never tried.</summary>
+    public long LastTryTick { get; internal set; } = -1;
+    /// <summary>Tick of the last departure that carried goods; −1 = none yet.</summary>
+    public long LastDepartTick { get; internal set; } = -1;
+    /// <summary>Units the order wanted to send at the last try (after its threshold and monthly cap).</summary>
+    public long LastRequested { get; internal set; }
+    /// <summary>Units that left the warehouse at the last try (before an agent's losses).</summary>
+    public long LastSent { get; internal set; }
+    /// <summary>Units an agent beyond the family's span lost from the last departure (ADR-005).</summary>
+    public long LastAgentLoss { get; internal set; }
+    /// <summary>Units bought at origin for the last try.</summary>
+    public long LastBought { get; internal set; }
+    /// <summary>Limits at the last try, in units; −1 = not binding / not applicable. Free stock, carriers' space left, cash.</summary>
+    public long LastLimitStock { get; internal set; } = -1;
+    public long LastLimitSpace { get; internal set; } = -1;
+    public long LastLimitCash { get; internal set; } = -1;
+    /// <summary>What stopped or cut the last try (<see cref="RouteBlock"/>).</summary>
+    public RouteBlock LastBlocker { get; internal set; } = RouteBlock.NotTried;
+    /// <summary>Last cargo of this order to reach its destination (or be lost on the way): tick, units landed, lost at sea.</summary>
+    public long LastArrivalTick { get; internal set; } = -1;
+    public long LastArrived { get; internal set; }
+    public bool LastArrivalLost { get; internal set; }
+
+    internal void ResetTry(long tick)
+    {
+        LastTryTick = tick; LastRequested = LastSent = LastAgentLoss = LastBought = 0;
+        LastLimitStock = LastLimitSpace = LastLimitCash = -1;
+        LastBlocker = RouteBlock.None;
+    }
+
     internal TradeRoute Clone() => new()
     {
         Id = Id, Firm = Firm, From = From, To = To, Good = Good, QuantityPerMonth = QuantityPerMonth,
         BuyAtOrigin = BuyAtOrigin, SellAtDestination = SellAtDestination, Insured = Insured, ShippedLastMonth = ShippedLastMonth, ShippedThisMonth = ShippedThisMonth,
         Threshold = Threshold, OfferFloor = OfferFloor, MaxBuyPrice = MaxBuyPrice, Priority = Priority, Enabled = Enabled, SentLastWeek = SentLastWeek,
+        LastTryTick = LastTryTick, LastDepartTick = LastDepartTick, LastRequested = LastRequested, LastSent = LastSent, LastAgentLoss = LastAgentLoss,
+        LastBought = LastBought, LastLimitStock = LastLimitStock, LastLimitSpace = LastLimitSpace, LastLimitCash = LastLimitCash, LastBlocker = LastBlocker,
+        LastArrivalTick = LastArrivalTick, LastArrived = LastArrived, LastArrivalLost = LastArrivalLost,
     };
+}
+
+/// <summary>
+/// Why a Send order's last weekly try sent nothing or less than it asked (ADR-040). None = it sent all it asked for.
+/// NotTried = no weekly pass has evaluated it yet; NothingToSend = it was tried but asked for nothing (free stock at or below its
+/// threshold, or this week's share of the monthly amount is 0) — an idle order, not a failed departure.
+/// </summary>
+public enum RouteBlock
+{
+    None = 0, NotTried = 1, Disabled = 2, NothingToSend = 3, NoStock = 4, Unreachable = 5, ClosedToPrivateTrade = 6,
+    NoCarrierSpace = 7, NoCash = 8, BuyCapOrNoSupply = 9, FirmBankrupt = 10,
+}
+
+/// <summary>Why a warehouse order did nothing last week (ADR-040). None = it acted (kept, offered or bought something).</summary>
+public enum OrderBlock
+{
+    None = 0, NotTried = 1, Disabled = 2, NothingFree = 3, NoMarket = 4, NotYetTraded = 5, NoAgency = 6,
+    PriceLimit = 7, MarketEmpty = 8, NoCash = 9, AlreadyStocked = 10, AllHeldBack = 11, FirmBankrupt = 12,
 }
 
 /// <summary>ADR-027 standing order kinds kept on a warehouse (Send orders are <see cref="TradeRoute"/>s).</summary>
@@ -227,11 +341,15 @@ public sealed class WarehouseOrder
     public bool Enabled { get; internal set; } = true;
     /// <summary>Units this order kept, offered or bought last week (for the warehouse screen).</summary>
     public long LastWeek { get; internal set; }
+    /// <summary>Why it did nothing last week (ADR-040); None when LastWeek &gt; 0.</summary>
+    public OrderBlock LastBlocker { get; internal set; } = OrderBlock.NotTried;
+    /// <summary>Units it wanted last week: to keep, offer or buy, before market and cash limits (ADR-040).</summary>
+    public long LastRequested { get; internal set; }
 
     internal WarehouseOrder Clone() => new()
     {
         Id = Id, Firm = Firm, City = City, Good = Good, Kind = Kind, Amount = Amount, Weeks = Weeks, PriceLimit = PriceLimit,
-        Priority = Priority, Enabled = Enabled, LastWeek = LastWeek,
+        Priority = Priority, Enabled = Enabled, LastWeek = LastWeek, LastBlocker = LastBlocker, LastRequested = LastRequested,
     };
 }
 

@@ -16,7 +16,29 @@ public sealed record FamilySnapshot(string Id, string Surname, string? Firm, str
     IReadOnlyList<PersonSnapshot> Members, IReadOnlyList<PersonSnapshot> SonsInLaw, IReadOnlyList<SuitorListSnapshot> Suitors,
     IReadOnlyList<StatusDriverSnapshot>? StatusDrivers = null, long StatusTrendMilli = 0, long DrawingsPerYear = 0,
     long GamblingLastYear = 0, long RetrofitCostPermille = 1000, int EarlyAccessYears = 0,
-    IReadOnlyList<PersonSnapshot>? Kin = null, SeatSnapshot? Seat = null);
+    IReadOnlyList<PersonSnapshot>? Kin = null, SeatSnapshot? Seat = null)
+{
+    /// <summary>The heir presumptive (eldest present son of the head, any age), null if none (ADR-040).</summary>
+    public long? HeirId { get; init; }
+    /// <summary>Who would head the family if the head died today, best first (ADR-040). Empty = a cousin would inherit.</summary>
+    public IReadOnlyList<SuccessorSnapshot> Succession { get; init; } = Array.Empty<SuccessorSnapshot>();
+    /// <summary>Year of the coming January's family step (learning, departures, marriages).</summary>
+    public int NextJanuary { get; init; }
+}
+
+/// <summary>A place in the line of succession (ADR-040). Rank: "son" (adult son of the head), "man" (another adult man), "widow"
+/// (the head's wife), "adult", "minor".</summary>
+public sealed record SuccessorSnapshot(long PersonId, string Name, string Rank);
+
+/// <summary>
+/// A member's know-how outlook and last January's change (ADR-040), indexed like FamilySnapshot.KnowHowPermille. Practises: industries
+/// the person will practise at the coming January as things stand (the works they run; the head: the family's works they attend to;
+/// adult sons: the family's main trade). Learner: will be taught at the coming January (age TeachFromAge..TeachToAge, not at school).
+/// Teacher: the best know-how they would learn from, per industry. Last*: last January's change, per mille: practised (gain), taught
+/// (gain), decayed (loss, positive). LastYear: that January's year, null if none yet.
+/// </summary>
+public sealed record LearningSnapshot(string[] Practises, bool Learner, long[] TeacherPermille, long[] LastPractisedPermille,
+    long[] LastTaughtPermille, long[] LastDecayedPermille, int? LastYear);
 
 /// <summary>The family's country seat: name, county and position in Britain-map units (client/assets/map/britain_layout.json).
 /// Null until the family first holds land or begins a house; FamilySnapshot.House says whether the house is built.</summary>
@@ -28,7 +50,15 @@ public sealed record StatusDriverSnapshot(string Source, long MilliPerYear);
 public sealed record PersonSnapshot(long Id, string Name, bool Male, int Age, string Role, long? SpouseId, string? SpouseName,
     string? SpouseFamily, long[] KnowHowPermille, string Education, string? ApprenticeIndustry, bool Schooled, long? Manages,
     long LambdaPermille, bool Held, bool Eligible, long JointureFarthings, string BirthFamily, string[]? Traits = null,
-    long? FatherId = null, long? MotherId = null, int? DeathYear = null);
+    long? FatherId = null, long? MotherId = null, int? DeathYear = null)
+{
+    /// <summary>Know-how outlook and last January's change (ADR-040); null for the dead and for kin outside the family.</summary>
+    public LearningSnapshot? Learning { get; init; }
+    /// <summary>Leaves the family's books at the coming January as things stand (a younger son with no works to run), ADR-040.</summary>
+    public bool LeavesInJanuary { get; init; }
+    /// <summary>The first January he would leave if nothing changes (reaches DepartAge without a works, not head or heir); null if never.</summary>
+    public int? LeavesYear { get; init; }
+}
 
 public sealed record SuitorListSnapshot(long PersonId, IReadOnlyList<SuitorSnapshot> Suitors);
 
@@ -117,9 +147,59 @@ public static class DynastySnapshots
                 Pm(DynastySystem.VisibleTrade(data, s, fam)), fam.Extinct, members, sils, suitors, drivers, trend,
                 DynastySystem.DrawingsPerYear(data, s, fam), fam.GamblingLastYear,
                 firm ? Pm(StatusQuery.RetrofitCostFactor(data, s, fam.Firm)) : 1000,
-                firm ? StatusQuery.EarlyAccessYears(data, s, fam.Firm) : 0, kin, Seat(dd.File.Seats, fam)));
+                firm ? StatusQuery.EarlyAccessYears(data, s, fam.Firm) : 0, kin, Seat(dd.File.Seats, fam))
+            {
+                HeirId = !fam.Extinct && DynastySystem.Heir(st, fam) is int h && h >= 0 ? h : null,
+                Succession = firm && !fam.Extinct && fam.Head >= 0
+                    ? DynastySystem.SuccessionLine(data, s, fam, fam.Head, year).Take(5)
+                        .Select(x => new SuccessorSnapshot(x.Person.Id, DynastySystem.FullName(dd, s, x.Person), RankName(x.Rank))).ToList()
+                    : Array.Empty<SuccessorSnapshot>(),
+                NextJanuary = marketYear,
+            });
         }
         return list;
+    }
+
+    private static string RankName(int r) => r switch { 0 => "son", 1 => "man", 2 => "widow", 3 => "adult", _ => "minor" };
+
+    private static LearningSnapshot Learning(GameData data, WorldState s, FamilyState fam, Person p, int jan)
+    {
+        var dd = data.Dynasty!;
+        var st = s.Dynasty;
+        var kh = dd.File.KnowHow;
+        int age = p.Age(jan);
+        var practise = new List<string>();
+        if (age >= dd.File.Demography.AdultAge)
+        {
+            if (p.Manages >= 0)
+            {
+                var b = s.Buildings.FirstOrDefault(x => x.Id == p.Manages);
+                if (b is not null && dd.IndustryOfBuildingType[b.Type] is int n && n >= 0) practise.Add(dd.Industries[n].Id);
+            }
+            else if (fam.Head == p.Id) practise.AddRange(DynastySystem.HeadIndustries(data, s, fam).Select(n => dd.Industries[n].Id));
+            else if (p.Male && p.Family == p.BirthFamily && DynastySystem.HeadIndustries(data, s, fam) is { Count: > 0 } hi) practise.Add(dd.Industries[hi[0]].Id);
+        }
+        bool learner = age >= kh.TeachFromAge && age <= kh.TeachToAge && p.Education != EducationKind.School;
+        var teacher = new long[dd.IndustryCount];
+        if (learner)
+            for (int n = 0; n < dd.IndustryCount; n++)
+            {
+                Fixed t = Fixed.Zero;
+                if (p.Father >= 0 && st.People[p.Father].Alive) t = Fixed.Max(t, st.People[p.Father].KnowHow[n]);
+                if (p.Mother >= 0 && st.People[p.Mother].Alive) t = Fixed.Max(t, st.People[p.Mother].KnowHow[n]);
+                if (p.Education == EducationKind.Works && (p.ApprenticeIndustry < 0 || p.ApprenticeIndustry == n)) t = Fixed.Max(t, fam.KnowHow[n]);
+                teacher[n] = Pm(t);
+            }
+        long[] Arr(Fixed[] a) => a.Length == 0 ? new long[dd.IndustryCount] : a.Select(Pm).ToArray();
+        return new LearningSnapshot(practise.ToArray(), learner, teacher, Arr(p.PracticedLastYear), Arr(p.TaughtLastYear), Arr(p.DecayedLastYear),
+            p.LearnYear >= 0 ? p.LearnYear : null);
+    }
+
+    private static int? LeavesYear(GameData data, WorldState s, FamilyState fam, Person p, int jan)
+    {
+        int depart = data.Dynasty!.File.Demography.DepartAge;
+        for (int y = jan; y <= jan + depart; y++) if (DynastySystem.WouldDepart(data, s, fam, p, y)) return y;
+        return null;
     }
 
     private static PersonSnapshot Person(GameData data, WorldState s, FamilyState fam, Person p, int year, int marketYear, string? roleOverride = null)
@@ -142,7 +222,12 @@ public static class DynastySnapshots
             p.KnowHow.Select(Pm).ToArray(), p.Education.ToString().ToLowerInvariant(), ind, p.Schooled, p.Manages >= 0 ? p.Manages : null,
             p.Family == fam.Index ? 1000 : Pm(p.Lambda), p.Held, Marriage.Eligible(dd, st, p, marketYear), p.Jointure,
             DynastySystem.Surname(dd, s, st.Families[p.BirthFamily]), TraitIds(dd, p),
-            p.Father >= 0 ? p.Father : null, p.Mother >= 0 ? p.Mother : null, p.DeathYear >= 0 ? p.DeathYear : null);
+            p.Father >= 0 ? p.Father : null, p.Mother >= 0 ? p.Mother : null, p.DeathYear >= 0 ? p.DeathYear : null)
+        {
+            Learning = p.Alive && p.Family == fam.Index && roleOverride is null ? Learning(data, s, fam, p, marketYear) : null,
+            LeavesInJanuary = p.Alive && p.Family == fam.Index && DynastySystem.WouldDepart(data, s, fam, p, marketYear),
+            LeavesYear = p.Alive && p.Family == fam.Index ? LeavesYear(data, s, fam, p, marketYear) : null,
+        };
     }
 
     private static SeatSnapshot? Seat(SeatsDef sd, FamilyState fam)

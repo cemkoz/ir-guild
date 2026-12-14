@@ -185,6 +185,8 @@ internal static class Markets
         f.Inventory[ix] += qty;
         f.Cash -= cost;
         f.PurchasesThisMonth += cost;
+        f.AddFlow(Firm.Flow.Bought, ix, qty);
+        f.AddFlow(Firm.Flow.Cost, ix, cost);
         f.MarketFeesThisMonth += FeeIn(data, s, city, good, cost, purchase: true);
         return (qty, cost);
     }
@@ -200,6 +202,8 @@ internal static class Markets
         s.Stock[ix] = Math2.SatAdd(s.Stock[ix], qty);
         f.Inventory[ix] -= qty;
         if (f.SoldUnitsThisMonth.Length > 0) f.SoldUnitsThisMonth[ix] = Math2.SatAdd(f.SoldUnitsThisMonth[ix], qty);
+        f.AddFlow(Firm.Flow.Sold, ix, qty);
+        f.AddFlow(Firm.Flow.Revenue, ix, revenue);
         f.Cash += revenue;
         f.SalesThisMonth += revenue;
         f.MarketFeesThisMonth += FeeIn(data, s, city, good, revenue, purchase: false);

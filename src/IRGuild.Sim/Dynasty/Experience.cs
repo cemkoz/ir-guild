@@ -204,7 +204,12 @@ public static class Experience
             var f = s.Firms[e.Firm];
             f.Cash -= pay;
             f.WagesThisMonth += pay;
-            b?.Book(Building.Acct.Wages, pay);
+            if (b is not null)
+            {
+                b.Book(Building.Acct.Wages, pay);
+                b.Book(Building.Acct.Expert, pay);
+                b.ProfitThisMonth -= pay; // the works' own profit carries its manager's salary (experts serve non-AI houses only)
+            }
         }
     }
 
