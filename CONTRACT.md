@@ -271,3 +271,6 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
   `advertisement_duty_repeal`, `stamp_duty_repeal`, `paper_duty_repeal`); all α re-fitted. Seat chance gains the press campaign bonus.
 - Selling (fills and instant sales) adds the house's brand premium from its adverts.
 - Saves: rules changed; older command logs do not replay to the same state.
+- Goods visibility (2026-12-14, docs/specs/goods-visibility-ui.md): `MarketSnapshot.Status` (`GoodStatus`: Closed / NotYet / Dormant / Active),
+  `WorldSnapshot.Goods[]` (`GoodSnapshot`: id, name, category, unit, fromYear, tradable, national status), `FirmSnapshot.GoodsInPlay`.
+  Derived at snapshot time; no state, no commands, hashes unchanged.
