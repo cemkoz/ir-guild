@@ -166,6 +166,7 @@ public sealed class Simulation
             Inventory = new long[State.CityCount * State.GoodCount], Agencies = new bool[State.CityCount],
             OnOffer = new long[State.CityCount * State.GoodCount], OfferFloor = new long[State.CityCount * State.GoodCount],
             WarehouseTonnes = Enumerable.Repeat(Data.Economy.WarehouseBaseTonnes, State.CityCount).ToArray(),
+            SoldUnitsThisMonth = Data.Economy.WorksProfitOnSales ? new long[State.CityCount * State.GoodCount] : Array.Empty<long>(),
         };
         f.Cash = cash;
         State.Firms.Add(f);
@@ -329,8 +330,18 @@ public sealed class Simulation
             m -= Data.Cities[c].HasMarket[i.Good] ? Markets.BuyCost(Data, State, c, i.Good, cap * i.Quantity)
                 : cap * i.Quantity * Data.Goods[i.Good].BasePriceFarthings;
         foreach (var o in r.Outputs)
-            m += Data.Cities[c].HasMarket[o.Good] ? Markets.SaleRevenue(Data, State, c, o.Good, cap * o.Quantity)
-                : cap * o.Quantity * Data.Goods[o.Good].BasePriceFarthings;
+        {
+            long qty = cap * o.Quantity;
+            // Honest books: the town takes only about a month of its offtake, less what other sellers already have waiting.
+            if (Data.Economy.WorksProfitOnSales && Data.Cities[c].HasMarket[o.Good])
+            {
+                int ix = State.Ix(c, o.Good);
+                long absorb = 4 * Math2.MaxLong(State.OfftakeAvg[ix], State.OfftakeLastWeek[ix]) - State.OnOfferTotal(ix);
+                qty = Math2.MinLong(qty, Math2.MaxLong(0, absorb));
+            }
+            m += Data.Cities[c].HasMarket[o.Good] ? Markets.SaleRevenue(Data, State, c, o.Good, qty)
+                : qty * Data.Goods[o.Good].BasePriceFarthings;
+        }
         bool allowed = FirmActions.CanBuildNow(Data, State, c, bt) && me.BuildingType == t && Tech.Technology.Buildable(Data, State, me);
         return (allowed, m);
     }
