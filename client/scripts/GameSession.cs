@@ -32,6 +32,7 @@ public sealed class GameSession
 
     /// <summary>Monthly price history per "city/good" (and net worth per firm id), oldest first.</summary>
     public readonly Dictionary<string, List<long>> PriceHistory = new();
+    public readonly Dictionary<string, List<long>> CirculationHistory = new();
     public readonly Dictionary<string, List<long>> NetWorthHistory = new();
     /// <summary>Your house's accounts at each month start (the month just closed), oldest first: feeds the Ledger.</summary>
     public readonly List<(int Year, int Month, FirmSnapshot Accounts)> MyMonths = new();
@@ -181,6 +182,12 @@ public sealed class GameSession
 
     private void Record()
     {
+        if (Snap.Press != null)
+            foreach (var p in Snap.Press.Papers.Where(p => p.Active))
+            {
+                if (!CirculationHistory.TryGetValue(p.Id, out var counts)) CirculationHistory[p.Id] = counts = new();
+                counts.Add(p.Circulation);
+            }
         foreach (var c in Snap.Cities)
             foreach (var m in c.Markets)
             {
