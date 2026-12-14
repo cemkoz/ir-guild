@@ -7,14 +7,16 @@ Usage: python3 playtest/tools/price_stability.py metrics.csv [--cv 0.5]
 """
 import argparse, collections, csv, json, pathlib, statistics, sys
 
+import os
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+GAME = pathlib.Path(os.environ["IRGUILD_DATA"]) if os.environ.get("IRGUILD_DATA") else ROOT / "data/game"
 ap = argparse.ArgumentParser()
 ap.add_argument("metrics")
 ap.add_argument("--cv", type=float, default=0.5)
 a = ap.parse_args()
 
-base = {g["id"]: g["basePriceFarthings"] for g in json.loads((ROOT / "data/game/goods.json").read_text())}
-eco = json.loads((ROOT / "data/game/economy.json").read_text())
+base = {g["id"]: g["basePriceFarthings"] for g in json.loads((GAME / "goods.json").read_text())}
+eco = json.loads((GAME / "economy.json").read_text())
 lo, hi = eco["priceFloorFactor"] * 1.001, eco["priceCeilingFactor"] * 0.999
 
 series = collections.defaultdict(list)

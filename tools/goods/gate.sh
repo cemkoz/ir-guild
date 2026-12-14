@@ -25,7 +25,7 @@ dotnet "$PT" batch --modes solo --agents $A --seeds "$S" --years 30 --out "$OUT/
 
 {
   echo "== data: $DATA"
-  echo "== price stability (3 seeds)"; for s in 1 2 3; do python3 playtest/tools/price_stability.py "$OUT/m$s.csv" | tail -1; done
+  echo "== price stability (3 seeds)"; for s in 1 2 3; do IRGUILD_DATA=$DATA python3 playtest/tools/price_stability.py "$OUT/m$s.csv" | tail -1; done
   echo "== scorecard hands-off"; python3 playtest/calibration/scorecard.py "$OUT/sim" 2>&1 | tail -15
   echo "== houses"; tail -25 "$OUT/houses.txt"
   echo "== solo batch"; python3 playtest/tools/report.py "$OUT/solo" 2>&1 | head -30

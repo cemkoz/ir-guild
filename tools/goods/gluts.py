@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gluts and shortages from irguild-sim --metrics CSVs: British towns' stock in 1911 (and its peak) relative to 1770.
-A good flagged GLUT ends above 4x its 1770 stock everywhere it trades; SHORT below 0.1x. Median over the files given."""
+Flags by mean British price in 1911 vs 1770: GLUT below 0.4x, SHORT above 2.5x (stocks grow with towns, so they only inform). Median over the files given."""
 import csv, sys, statistics, collections
 BRIT = {"london", "manchester", "birmingham", "liverpool", "sheffield", "newcastle", "leeds", "potteries"}
 runs = []
@@ -22,5 +22,5 @@ for g in goods:
         if p0 and p1: pr.append(statistics.mean(p1) / statistics.mean(p0))
     if not sr: continue
     s, p = statistics.median(sr), statistics.median(pr) if pr else float("nan")
-    flag = "GLUT" if s > 4 else "SHORT" if s < 0.1 else ""
+    flag = "GLUT" if p < 0.4 else "SHORT" if p > 2.5 else ""
     print(f"{g:15} {s:16.2f} {p:16.2f}  {flag}")

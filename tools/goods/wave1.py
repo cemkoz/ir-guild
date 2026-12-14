@@ -184,12 +184,15 @@ ENDOW = {
     "tallow": {"london": ("all", 0.4), "liverpool": ("all", 0.1), "newcastle": ("all", 0.1), "hamburg": ("all", 0.5)},
     "salt": {"liverpool": ("own", 0), "newcastle": ("own", 0)},
 }
-SHOCK = {"meat": (0.4, 0.08), "barley": (0.3, 0.12), "hops": (0.3, 0.3), "raw_wool": (0.4, 0.08), "tallow": (0.5, 0.1), "salt": (0.5, 0.05)}
+SHOCK = {"meat": (0.4, 0.08), "barley": (0.3, 0.12), "hops": (0.3, 0.15), "raw_wool": (0.4, 0.08), "tallow": (0.5, 0.1), "salt": (0.5, 0.05)}
 NEW_TOWN_STAPLES = {"leeds": [("grain", 1300, 0.3, 0.12), ("coal", 1500, 0.5, 0.05)],
                     "potteries": [("coal", 1500, 0.5, 0.05), ("grain", 750, 0.3, 0.12)]}
+# Extra British markets for inputs where a player may build (the works' input has no flow there yet).
+ENDOW_MARKET_TOWNS = {"raw_wool": ("manchester",), "tallow": ("manchester", "birmingham"), "sulphuric_acid": ("liverpool", "newcastle"),
+                      "barley": (), "hops": ("leeds", "manchester", "liverpool", "sheffield", "newcastle", "potteries")}
 # Overseas markets for the new goods (they trade, they don't all eat them).
 OVERSEAS_MARKETS = {"hamburg": ["tallow", "raw_wool", "woollen_cloth", "earthenware", "glass"],
-                    "new_york": ["woollen_cloth", "earthenware", "glass", "printed_cloth", "soap", "beer"],
+                    "new_york": ["woollen_cloth", "earthenware", "glass", "printed_cloth"],
                     "us_south": ["woollen_cloth", "earthenware", "printed_cloth"],
                     }
 OVERSEAS_DYES = {}
@@ -343,6 +346,50 @@ def main():
                                    for k, x in zip(["labouring", "middling", "upper"], m)]})
     classes["demand"] = demand
 
+    # Markets: a British town trades a good only where households buy it or works make or use it (thin markets with
+    # nothing flowing through them made phantom price gaps that bankrupted the trading bots in gate run 1). Target stock
+    # = two months of the flow through the market (households + works' use + output), at least 20.
+    for c in cities:
+        own = c["id"]
+        if own not in HOME: continue
+        flow = {}
+        for m in c["markets"]:
+            flow[m["good"]] = gmap[m["good"]]["householdDemandPer1000PerMonth"] * c["population1770"] / 1000
+        for e in c["endowments"]: flow[e["good"]] = flow.get(e["good"], 0) + e["baseOutputPerMonth"]
+        for i in c["industries"]:
+            r = R[i["recipe"]]
+            for x in r["inputs"] + r["outputs"]: flow[x["good"]] = flow.get(x["good"], 0) + x["quantity"] * i["batchesPerMonth"]
+        keep = []
+        for m in c["markets"]:
+            touched = m["good"] in gid or own in cid
+            if touched and flow.get(m["good"], 0) <= 0 and not (own in ENDOW_MARKET_TOWNS.get(m["good"], ())): continue
+            if touched:
+                m["initialStock"] = m["targetStock"] = max(20, round(2 * flow.get(m["good"], 0)))
+            keep.append(m)
+        c["markets"] = keep
+
+    # Supply trends: household demand grows with population x income^eta (ADR-034), background supply only with
+    # population (GrowthFactor). Without a trend every new good drifts into shortage. Real incomes rose ~2.6x 1770-1913
+    # (wages.json national index; classes.json middling 2.8, upper 2.0), so per-head use grows eta x ln(2.6)/143 a year.
+    # Inputs follow the good they go into. placeholder-phase0; firms' new works add to it.
+    INC = math.log(2.6) / 143
+    eta = {g["id"]: g.get("eta", 0) for g in GOODS}
+    follows = {"raw_wool": "woollen_cloth", "barley": "beer", "hops": "beer", "tallow": "soap", "sulphuric_acid": "printed_cloth"}
+    makers = {}
+    for c in cities:
+        for e in c["endowments"]:
+            if e["good"] in gid: makers.setdefault(e["good"], set()).add(c["id"])
+        for i in c["industries"]:
+            o = R[i["recipe"]]["outputs"][0]["good"]
+            if o in gid: makers.setdefault(o, set()).add(c["id"])
+    for g in goods:
+        if g["id"] not in gid or g["id"] not in makers: continue
+        rate = eta[follows.get(g["id"], g["id"])] * INC
+        if rate <= 0: continue
+        g["trends"] = [{"id": g["id"] + "_per_head", "name": "Rising incomes", "kind": "supply", "startYear": 1771,
+                        "endYear": 1913, "meanAnnualGrowth": round(rate, 4), "annualSd": 0.01, "announcedYear": 1770,
+                        "cities": sorted(makers[g["id"]]), "calibration": "placeholder-phase0",
+                        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."}]
     towns_and_links(cities)
     for lst in (goods, recipes, cities):
         for r in lst: calib(r)
