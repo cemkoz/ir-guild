@@ -593,10 +593,13 @@ public partial class CityView : Control
         Color figColor = UiTheme.Ink;
         if (b == null)
         {
-            var fits = _game!.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind) && _game.WorksAvailable(t)).ToList();
+            var fits = _game!.Data.BuildingTypes.Where(t => t.FitsPlot(plot.Kind) && _game.WorksAvailable(t)
+                && (t.RequiresResource < 0 || _game.City(City).HasResource[t.RequiresResource])).ToList();
+            var available = fits.Where(t => _game.BuildGate(t.Id)?.Ok != false).ToList();
             bool mineByAct = plot.ReservedFor == _game.Me;
             title = (plot.ReservedFor == null ? "Vacant plot" : mineByAct ? "Your land by private Act" : "Reserved by private Act") + $" · {Cap(KindName(plot.Kind))}";
-            figure = fits.Count == 0 ? "Nothing fits here" : "from " + Ui.Money(fits.Min(t => t.BuildCostFarthings));
+            figure = fits.Count == 0 ? "Nothing fits here" : available.Count == 0 ? "Experience required"
+                : "from " + Ui.Money(available.Min(t => t.BuildCostFarthings));
             note = plot.ReservedFor != null && !mineByAct ? $"Granted to {_game.Snap.Firms.FirstOrDefault(f => f.Id == plot.ReservedFor)?.Name ?? plot.ReservedFor}; closed to you."
                 : "";
         }
