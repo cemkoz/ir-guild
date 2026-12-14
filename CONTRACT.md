@@ -280,3 +280,5 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
   `StartSpec.Towns(data)`, `StartSpec.Expertises(data)`, `StartSpec.PresetDefaults(data, preset)` for menus. Bad ids throw ArgumentException.
 - `Simulation(..., externalStarts)`: one start per external firm. `StartOptionId` is the canonical wire string.
 - Net protocol 9: `LobbySeat.Start`; guest → host `family {start}` (lobby only); `LockstepHost/Guest.ChooseStart(start)`.
+- Net protocol 10 (lobby, ADR-009 amendment): `LobbySeat.Ready/House/Colour`, guest `seat {Mine}`, `lobby` carries match options;
+  `LockstepHost.EditMySeat`, `SetMatchOptions`, `AllReady`, `StartMatch(seed)`; `LockstepGuest.EditSeat`, `SetReady`, `Mine`. Spec: docs/specs/mp-lobby-ui.md.

@@ -10,7 +10,8 @@ namespace IRGuild.Net;
 /// <summary>One wire message. Newline-delimited JSON over TCP; <see cref="T"/> names the kind (see ADR-009).</summary>
 public sealed class NetMessage
 {
-    // guest → host: hello, family, cmd, hash, chat.   host → guest: lobby, reject, start, exec, step, speed, desync, notice, chat.
+    // guest → host: hello, seat, family, cmd, hash, resync, speech, chat.
+    // host → guest: welcome, lobby (seats + match options), reject, start, resume, ops, exec, step, speed, desync, notice, chat.
     public string T { get; set; } = "";
     public int Protocol { get; set; }
     public string? Name { get; set; }
@@ -40,6 +41,9 @@ public sealed class NetMessage
     public JournalOp[]? Ops { get; set; }
     /// <summary>resume/ops: more "ops" chunks follow (a long match's journal is bigger than one relay frame).</summary>
     public bool More { get; set; }
+    /// <summary>seat (guest → host, lobby only): the guest's wanted nickname, house, colour, start and ready flag.
+    /// Seat and FirmId in it are ignored; the host checks the rest and broadcasts the new lobby, or sends a notice why not.</summary>
+    public LobbySeat? Mine { get; set; }
 }
 
 /// <summary>One entry of the host's operation stream: an order (Cmd) or a run of Steps.</summary>
@@ -49,14 +53,28 @@ public sealed class JournalOp
     public int Steps { get; set; }
 }
 
-/// <summary>A player's place in the match. Seat 0 is the host. FirmId is the sim firm that seat controls. Start is the seat's own
-/// family (a canonical <see cref="IRGuild.Sim.StartSpec"/> string, ADR-032); null = the match's start.</summary>
-public sealed record LobbySeat(int Seat, string Name, string FirmId, string? Start = null);
+/// <summary>A player's place in the match. Seat 0 is the host. FirmId is the sim firm that seat controls: made from the house
+/// name (or the player's nickname while the house has none) and fixed once the match starts. Start is the seat's own family
+/// (a canonical <see cref="IRGuild.Sim.StartSpec"/> string, ADR-032); null = the match's start.</summary>
+public sealed record LobbySeat(int Seat, string Name, string FirmId, string? Start = null)
+{
+    /// <summary>Lobby: the player has said they are ready. Any change to their own seat, or to the match options, clears it.
+    /// The host's seat counts as always ready.</summary>
+    public bool Ready { get; init; }
+    /// <summary>The house (firm) name the player chose, e.g. "Ashworth &amp; Sons"; null = named after the player.</summary>
+    public string? House { get; init; }
+    /// <summary>House colour, one of <see cref="Wire.HouseColours"/>; unique among seats.</summary>
+    public string? Colour { get; init; }
+}
 
 public static class Wire
 {
-    public const int ProtocolVersion = 9; // 9: per-seat family starts (ADR-032, guest "family"); 2: hashes keyed by step sequence; 3: bundled multi-line frames; 4: free-text speeches; 5: AI-house count; 6: AI difficulty; 7: defaults written (fixes dropped false/0), chunked resume; 8: resync (guest "resync" request, resume while playing)
+    public const int ProtocolVersion = 10; // 2: hashes keyed by step sequence; 3: bundled multi-line frames; 4: free-text speeches; 5: AI-house count; 6: AI difficulty; 7: defaults written (fixes dropped false/0), chunked resume; 8: resync (guest "resync" request, resume while playing); 9: per-seat family starts (ADR-032, guest "family"); 10: lobby (nicknames, houses, colours, ready, match options; guest "seat")
     public const int DefaultPort = 7777;
+
+    /// <summary>House colours a seat can pick in the lobby (ids; the client maps them to paint). Unique per seat.</summary>
+    public static readonly string[] HouseColours = { "madder", "prussian", "sap", "gamboge", "umber", "viridian", "indigo", "rose" };
+    public const int MaxNameChars = 24, MaxHouseChars = 32;
 
     /// <summary>This copy's build label (the release number, from build.txt beside the game; "dev" locally).</summary>
     public static string Build { get; set; } = "dev";

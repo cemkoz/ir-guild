@@ -71,3 +71,19 @@ host's world is authoritative and unchanged. Cost: the drifted player waits for 
 after 40 years on the cloud VM). A seat that drifts again after `MaxResyncsPerSeat` (3) rebuilds points to a real
 determinism bug, so the host then flags the whole match as before. No full-state snapshot is sent: replaying the
 journal is already deterministic and needs no state serialiser. Screen changes: docs/specs/mp-resync-ui.md.
+
+## Amendment (2026-12-14): lobby (protocol 10)
+Cem asked for a proper lobby: nicknames, house customisation, per-seat starts.
+- `LobbySeat` gains `Ready`, `House` and `Colour` (from `Wire.HouseColours`). `Start` (ADR-032) was already there.
+- `FirmId` is made from the house name, or from the nickname when there is none, and is fixed at the start. So the house name is the firm's name in the game. `FirmIdFor` now allows `&` and `'`, up to 32 characters.
+- New guest → host message `seat {Mine}`. The host validates it and broadcasts `lobby`, or sends a notice saying why not. Validation covers:
+  - unique nickname, ignoring case;
+  - unique house name;
+  - a free colour;
+  - a valid start.
+- The ADR-032 `family` message goes through the same checks.
+- Any edit clears that seat's ready flag. `SetMatchOptions` clears every guest's ready flag.
+- `lobby` now also carries the match options: start, debates, AI houses and difficulty. Guests see them before the start.
+- `AllReady` gates the client's Start button. `StartMatch` itself does not enforce it: tests and `--autostart` start at once.
+- Fixed in passing: a joiner never received the lobby that announced its own join, so it saw no seats until the next change.
+- Colour is presentation only, not sim state. The house name changes the firm id and so the state, but it is fixed before tick 0 and identical on every peer.
