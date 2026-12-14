@@ -587,7 +587,22 @@ AI_FOCUS_ADD = {"ai_halden": ["print_works"],
                 "ai_garside": ["print_works"],
                 "ai_ashworth": ["glassworks", "salt_works", "grazing_farm", "sheep_walk"]}
 
+# ADR-036: every works type sits in one industry (experience tiers). Wave-1 types join the nearest existing trade.
+INDUSTRY_OF = {"sheep_walk": "agriculture", "grazing_farm": "agriculture", "barley_farm": "agriculture",
+               "hop_garden": "agriculture", "brewery": "agriculture",
+               "woollen_mill": "textiles", "print_works": "textiles",
+               "salt_works": "chemicals", "vitriol_works": "chemicals", "soap_works": "chemicals",
+               "glassworks": "chemicals", "pottery": "chemicals"}
+
+def industries():
+    dy = load("dynasty")
+    for ind in dy["industries"]:
+        for b, i in INDUSTRY_OF.items():
+            if ind["id"] == i and b not in ind["buildingTypes"]: ind["buildingTypes"].append(b)
+    dump("dynasty", dy)
+
 def ai_focus():
+    industries()
     sc = load("scenario")
     for f in sc["aiFirms"]:
         add = [b for b in AI_FOCUS_ADD.get(f["id"], []) if b not in f.get("focus", [])]
