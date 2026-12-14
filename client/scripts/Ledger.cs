@@ -153,19 +153,21 @@ public partial class Main
         new("purchases", "Purchases", "Inputs and goods bought at market, including what routes buy at their origin.", f => f.Purchases, true),
         new("wages", "Wages", "Hands at your works, plus the salaries of hired managers.", f => f.Wages, true),
         new("running", "Running costs", "Fuel, repairs and the other costs of keeping works going.", f => f.ProductionCosts, true),
-        new("carriage", "Carriage", "Freight paid on your routes, by road, canal, coast or sea.", f => f.Carriage, true),
+        new("carriage", "Carriage", "Freight on your routes and the upkeep of agencies.", f => f.Carriage, true),
+        new("storage", "Warehousing", StorageHint, f => f.Storage, true),
         new("interest", "Finance costs", "Interest, bill discounts, arrangement fees, commissions and partners' shares of profit.", f => f.Interest, true),
         new("insurance", "Insurance", "Marine premiums, less claims paid out on lost cargoes.", f => f.Insurance, true),
         new("profit", "Operating profit", "Sales less the costs above. Building is capital spending and sits below this line.", f => f.LastMonthProfit, false),
-        new("family", "Family", "Below the line, like a partner's drawings: daughters' portions, widows' jointures, schooling and gifts paid out, less land rent and sons' brides' portions received. See the Family tab.", f => f.Family, true),
+        new("family", "Family", "Below the line, like a partner's drawings: daughters' portions, widows' jointures, schooling and gifts paid out, less sons' brides' portions received.", f => f.Family, true),
+        new("rent", "Land rent", "Rent received on family estates this month.", f => f.Rent, false),
         new("building", "Building", "New works, expansions and plots: capital, not a running cost.", f => f.Investment, true),
-        new("networth", "Net worth", "Cash, stock at market prices and works at their written-down value, less debt.", f => f.NetWorth, false),
+        new("networth", "Net worth", "Cash, stock, works, shares and land, less debts.", f => f.NetWorth, false),
     };
 
     private Control LedgerAccounts(VBoxContainer list)
     {
         var g = _game!;
-        var months = g.MyMonths.Skip(Math.Max(0, g.MyMonths.Count - 4)).ToList();
+        var months = g.MyMonths.Where(m => m.Month != 0 || m.Year != g.Data.Economy.StartYear).TakeLast(4).ToList();
         var widths = new float[] { 96 };
         // Each snapshot holds the month before its date: label columns by the month just closed.
         static string Closed(int year, int month) => Ui.MonthName((month + 11) % 12)[..3] + " " + (month == 0 ? year - 1 : year).ToString(CultureInfo.InvariantCulture)[2..];
@@ -174,7 +176,7 @@ public partial class Main
         {
             if (line.Id == "insurance" && months.All(m => m.Accounts.Insurance == 0)) continue;
             if (line.Id == "interest" && months.All(m => m.Accounts.Interest == 0)) continue;
-            if (line.Id == "family" && months.All(m => m.Accounts.Family == 0)) continue;
+            if (line.Id == "family" && months.All(m => m.Accounts.Family == 0 && m.Accounts.Rent == 0)) continue;
             if (line.Id == "profit") list.AddChild(Ui.Rule());
             list.AddChild(LedgerRow(line.Id, null, line.Name, "",
                 months.Select(m => AccountCell(line, m.Accounts)), widths));
@@ -192,7 +194,8 @@ public partial class Main
     {
         long v = line.Value(f);
         if (line.Cost) return (v == 0 ? "–" : (v > 0 ? "−" : "+") + Ui.Money(Math.Abs(v)), v > 0 ? UiTheme.Bad : v < 0 ? UiTheme.Good : UiTheme.InkSoft);
-        if (line.Id == "profit") return ((v >= 0 ? "+" : "−") + Ui.Money(Math.Abs(v)), Ui.ProfitColor(v));
+        if (line.Id == "rent" && v == 0) return ("–", UiTheme.InkSoft);
+        if (line.Id is "profit" or "rent") return ((v >= 0 ? "+" : "−") + Ui.Money(Math.Abs(v)), Ui.ProfitColor(v));
         return (Ui.Money(v), null);
     }
 
@@ -203,18 +206,25 @@ public partial class Main
         col.SizeFlagsVertical = SizeFlags.ExpandFill;
         col.AddChild(Ui.Label("ACCOUNT", 12, UiTheme.InkSoft));
         col.AddChild(Ui.Label(line.Name, 32, UiTheme.Ink));
-        col.AddChild(Ui.Label(line.Explain, 15, UiTheme.InkSoft, true));
+        if (line.Id == "networth") col.AddChild(WorthAmounts(g.Player));
+        else col.AddChild(Ui.Label(line.Explain, 15, UiTheme.InkSoft, true));
         // Costs are positive in the snapshot. Plot and total them with the same sign as the table.
-        var vals = g.MyMonths.Select(m => line.Cost ? -line.Value(m.Accounts) : line.Value(m.Accounts)).ToList();
+        var months = g.MyMonths.Where(m => line.Id == "networth" || m.Month != 0 || m.Year != g.Data.Economy.StartYear).ToArray();
+        if (months.Length == 0)
+        {
+            col.AddChild(Ui.Label("The first month has yet to close.", 14, UiTheme.InkSoft));
+            return col;
+        }
+        var vals = months.Select(m => line.Cost ? -line.Value(m.Accounts) : line.Value(m.Accounts)).ToList();
         var last12 = vals.Skip(Math.Max(0, vals.Count - 12)).ToList();
         var figs = Ui.Row();
         figs.AddThemeConstantOverride("separation", 36);
-        figs.AddChild(LedgerFig("LAST MONTH", vals.Count > 0 ? Ui.Money(vals[^1]) : "–", (line.Cost || line.Id == "profit") && vals.Count > 0 ? Ui.ProfitColor(vals[^1]) : UiTheme.Ink));
-        if (line.Id != "networth")
+        figs.AddChild(LedgerFig("LAST MONTH", vals.Count > 0 ? Ui.Money(vals[^1]) : "–", (line.Cost || line.Id is "profit" or "rent") && vals.Count > 0 ? Ui.ProfitColor(vals[^1]) : UiTheme.Ink));
+        if (line.Id != "networth" && vals.Count > 1)
         {
             long year = last12.Sum();
             figs.AddChild(LedgerFig(last12.Count >= 12 ? "LAST 12 MONTHS" : $"LAST {last12.Count} MONTHS", Ui.Money(year),
-                line.Cost || line.Id == "profit" ? Ui.ProfitColor(year) : UiTheme.Ink));
+                line.Cost || line.Id is "profit" or "rent" ? Ui.ProfitColor(year) : UiTheme.Ink));
         }
         else if (vals.Count > 12)
         {
@@ -223,11 +233,12 @@ public partial class Main
             figs.AddChild(LedgerFig("OVER THE YEAR", gr.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "%", gr >= 0 ? UiTheme.Good : UiTheme.Bad));
         }
         col.AddChild(figs);
-        var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 280),
+        var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkBegin, CustomMinimumSize = new Vector2(0, 220),
             Title = line.Name + ", month by month", Format = Ui.Money, Window = 120, FromZero = true };
-        chart.Series.Add((line.Name, UiTheme.CityPalette[0], vals));
+        if (line.Id != "networth") chart.ClosedMonth = months[^1].Year * 12 + months[^1].Month - 1;
+        chart.Series.Add((line.Name, UiTheme.Canal, vals));
         if (line.Id == "profit")
-            chart.Series.Add(("Sales", UiTheme.CityPalette[2], g.MyMonths.Select(m => m.Accounts.Sales).ToList()));
+            chart.Series.Add(("Sales", UiTheme.Gold, months.Select(m => m.Accounts.Sales).ToList()));
         col.AddChild(chart);
         return col;
     }

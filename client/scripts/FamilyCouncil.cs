@@ -65,7 +65,7 @@ public static class FamilyCouncil
         };
         Folio.AddRow(body, "family", "estate", null, "Land, house and good works",
             fam.LandFarthings > 0
-                ? $"{Ui.Money(fam.LandFarthings)} of land, {fam.LandMaturePermille / 10}% of it held long enough to count in full. Rent last year {Ui.Money(fam.LandRentLastYear)}."
+                ? $"{Ui.Money(fam.LandFarthings)} of land, {fam.LandMaturePermille / 10}% of it held long enough to count in full."
                 : "No land. New land counts for little until the family has held it for a generation.",
             figs, Folio.Verdict.Neutral, null, () => EstateFolio(g, fam, dd), refresh);
 
@@ -126,6 +126,10 @@ public static class FamilyCouncil
         var col = Ui.Column(6);
         var sd = dd.File.Status;
         col.AddChild(Folio.Section(1, "Land"));
+        var income = Ui.Label($"Rent {Ui.Money(fam.LandRentLastYear)} a year · drawings on land about {Ui.Money(g.Player.LandDrawingsPerYear)} a year", 14, UiTheme.Ink, true);
+        income.MouseFilter = Control.MouseFilterEnum.Pass;
+        income.TooltipText = $"Household spending rises with wealth and standing. Land counts in both. It earns about {sd.LandRentAnnual * 100:0}% a year against the 0% cash earns.";
+        col.AddChild(income);
         col.AddChild(Ui.Label($"Land pays about {sd.LandRentAnnual * 100:0}% a year in rent and counts as collateral, but it reaches full weight in society only after {sd.LandMaturityYears} years.", 13, UiTheme.InkSoft, true));
         col.AddChild(Ui.Row(
             Ui.Button("Buy £500", () => g.Do(new BuyLandCommand(g.Tick, g.Me, 500 * Pound))),
