@@ -204,16 +204,17 @@ public partial class Main
         col.AddChild(Ui.Label("ACCOUNT", 12, UiTheme.InkSoft));
         col.AddChild(Ui.Label(line.Name, 32, UiTheme.Ink));
         col.AddChild(Ui.Label(line.Explain, 15, UiTheme.InkSoft, true));
-        var vals = g.MyMonths.Select(m => line.Value(m.Accounts)).ToList();
+        // Costs are positive in the snapshot. Plot and total them with the same sign as the table.
+        var vals = g.MyMonths.Select(m => line.Cost ? -line.Value(m.Accounts) : line.Value(m.Accounts)).ToList();
         var last12 = vals.Skip(Math.Max(0, vals.Count - 12)).ToList();
         var figs = Ui.Row();
         figs.AddThemeConstantOverride("separation", 36);
-        figs.AddChild(LedgerFig("LAST MONTH", vals.Count > 0 ? Ui.Money(vals[^1]) : "–", UiTheme.Ink));
+        figs.AddChild(LedgerFig("LAST MONTH", vals.Count > 0 ? Ui.Money(vals[^1]) : "–", (line.Cost || line.Id == "profit") && vals.Count > 0 ? Ui.ProfitColor(vals[^1]) : UiTheme.Ink));
         if (line.Id != "networth")
         {
             long year = last12.Sum();
             figs.AddChild(LedgerFig(last12.Count >= 12 ? "LAST 12 MONTHS" : $"LAST {last12.Count} MONTHS", Ui.Money(year),
-                line.Id == "profit" ? Ui.ProfitColor(year) : UiTheme.Ink));
+                line.Cost || line.Id == "profit" ? Ui.ProfitColor(year) : UiTheme.Ink));
         }
         else if (vals.Count > 12)
         {
@@ -223,7 +224,7 @@ public partial class Main
         }
         col.AddChild(figs);
         var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 280),
-            Title = line.Name + ", month by month", Format = Ui.Money, Window = 120, FromZero = vals.Count == 0 || vals.Min() >= 0 };
+            Title = line.Name + ", month by month", Format = Ui.Money, Window = 120, FromZero = true };
         chart.Series.Add((line.Name, UiTheme.CityPalette[0], vals));
         if (line.Id == "profit")
             chart.Series.Add(("Sales", UiTheme.CityPalette[2], g.MyMonths.Select(m => m.Accounts.Sales).ToList()));

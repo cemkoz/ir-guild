@@ -35,10 +35,12 @@ public partial class Main
         if (mine.Count > 0)
         {
             var tot = Kit.Label((total >= 0 ? "+" : "−") + Ui.Money(Math.Abs(total)), Kit.Bold, 20, total >= 0 ? Palette.ProfitText : Palette.LossText);
-            head.AddChild(tot);
-            var am = Kit.Label("a month", Kit.Italic, 14, Palette.InkSoft);
+            var am = Kit.Label("Works, at quoted prices", Kit.Italic, 15, Palette.InkSoft);
             am.SizeFlagsVertical = SizeFlags.ShrinkEnd;
+            am.MouseFilter = MouseFilterEnum.Pass;
+            am.TooltipText = "Each works’ output at the town price when made, less inputs, wages and running costs.";
             head.AddChild(am);
+            head.AddChild(tot);
         }
         parent.AddChild(head);
         if (mine.Count == 0)
@@ -137,6 +139,14 @@ public partial class Main
         chev.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         row.AddChild(chev);
         col.AddChild(row);
+
+        foreach (var output in r.Outputs)
+        {
+            var good = d.Goods[output.Good];
+            long offered = g.Player.OnOffer?.FirstOrDefault(o => o.City == b.City && o.Good == good.Id)?.Quantity ?? 0;
+            if (offered > output.Quantity * b.BatchesLastMonth)
+                col.AddChild(Ui.Label($"{good.Name} · {Ui.Qty(offered)} {good.Unit} unsold on offer in {g.City(b.City).Name}", 13, UiTheme.InkSoft, true));
+        }
 
         // Thin utilisation bar under the row.
         float util = b.CapacityPerMonth > 0 ? Math.Clamp(b.BatchesLastMonth / (float)b.CapacityPerMonth, 0f, 1f) : 0f;

@@ -1109,23 +1109,35 @@ public partial class Main : Control
         var g = _game!;
         var p = g.Player;
         Ui.Clear(_firmBody);
-        var acc = new GridContainer { Columns = 4 };
-        acc.AddThemeConstantOverride("h_separation", 24);
-        void Line(string k, long v, bool cost = false)
+        Control Accounts()
         {
-            acc.AddChild(Ui.Label(k, 14, UiTheme.InkSoft));
-            acc.AddChild(Ui.Label((cost && v > 0 ? "−" : "") + Ui.Money(v), 14, cost && v > 0 ? UiTheme.Bad : UiTheme.Ink));
+            var acc = Ui.Column(4);
+            void Line(string label, long amount, bool result = false, string? tip = null)
+            {
+                var value = Ui.Label(result || amount < 0 ? Signed(amount) : Ui.Money(amount), 14,
+                    result || amount < 0 ? Ui.ProfitColor(amount) : UiTheme.Ink);
+                value.HorizontalAlignment = HorizontalAlignment.Right;
+                var row = Ui.Row(Ui.Label(label, 14, result ? UiTheme.Ink : UiTheme.InkSoft, true), value);
+                if (tip != null) row.TooltipText = tip;
+                acc.AddChild(row);
+            }
+            Line("Sales", p.Sales);
+            Line("Purchases", -p.Purchases);
+            Line("Wages", -p.Wages);
+            Line("Running costs", -p.ProductionCosts);
+            Line("Carriage", -p.Carriage);
+            Line("Finance costs", -p.Interest);
+            if (p.Insurance != 0) Line("Insurance, net of claims", -p.Insurance, true);
+            Line("Operating profit", p.LastMonthProfit, true,
+                $"Market fees of {Ui.Money(p.MarketFees)} are already included.");
+            acc.AddChild(Ui.Rule());
+            Line("Spent on building", -p.Investment);
+            Line("Cash flow after building", p.LastMonthProfit - p.Investment, true,
+                "Operating profit less investment in buildings, expansions and plots.");
+            return acc;
         }
-        Line("Sales", p.Sales); Line("Purchases", p.Purchases, true);
-        Line("Wages", p.Wages, true); Line("Running costs", p.ProductionCosts, true);
-        Line("Carriage", p.Carriage, true); Line("Building", p.Investment, true);
-        Line("Finance costs", p.Interest, true);
-        if (p.Insurance != 0) Line(p.Insurance > 0 ? "Insurance (premiums less claims)" : "Insurance (claims less premiums)", p.Insurance, true);
-        Line("Market fees (in the above)", p.MarketFees, true);
-        acc.AddChild(Ui.Label("Operating profit", 14));
-        acc.AddChild(Ui.Label((p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit), 14, Ui.ProfitColor(p.LastMonthProfit)));
         long costs = p.Sales - p.LastMonthProfit;
-        Folio.AddRow(_firmBody, "firm", "accounts", null, "Accounts, last month", "Click for the full ledger: wages, carriage, interest, insurance.",
+        Folio.AddRow(_firmBody, "firm", "accounts", null, "Accounts, last month", "Operating costs and capital spending",
             new List<Folio.Figure>
             {
                 new("Sales", Ui.Money(p.Sales)),
@@ -1133,7 +1145,7 @@ public partial class Main : Control
                 new("Operating profit", (p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit), Ui.ProfitColor(p.LastMonthProfit)),
             },
             p.LastMonthProfit > 0 ? Folio.Verdict.Profitable : p.LastMonthProfit == 0 ? Folio.Verdict.Neutral : Folio.Verdict.LossMaking, null,
-            () => acc, RefreshFirm);
+            Accounts, RefreshFirm);
         if (p.CreditLimit > 0 || p.Cash < 0)
         {
             long drawn = Math.Max(0, -p.Cash);
@@ -1192,7 +1204,13 @@ public partial class Main : Control
 
         _firmBody.AddChild(Ui.Rule());
         _firmBody.AddChild(Ui.Heading("Warehouses"));
-        if (p.Inventory.Count == 0) _firmBody.AddChild(Ui.Label("Empty.", 13, UiTheme.InkSoft));
+        var offers = p.OnOffer ?? Array.Empty<OfferSnapshot>();
+        if (p.Inventory.Count == 0 && offers.Count == 0) _firmBody.AddChild(Ui.Label("Empty.", 13, UiTheme.InkSoft));
+        foreach (var offer in offers.OrderBy(o => o.City).ThenBy(o => o.Good))
+        {
+            var good = g.Good(offer.Good);
+            _firmBody.AddChild(Ui.Label($"On offer at {g.City(offer.City).Name} · {good.Name}  {Ui.Qty(offer.Quantity)} {good.Unit}", 14, UiTheme.InkSoft, true));
+        }
         foreach (var inv in p.Inventory.OrderBy(i => i.City))
         {
             var good = g.Good(inv.Good);
