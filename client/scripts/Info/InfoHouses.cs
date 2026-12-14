@@ -50,10 +50,12 @@ public partial class Main
         var fam = g.Snap.Families?.FirstOrDefault(x => x.Firm == f.Id);
         InfoTitle(col, me ? "YOUR HOUSE" : f.IsAi ? "RIVAL HOUSE" : "HOUSE", f.Name,
             $"Of {g.City(f.HomeCity).Name}" + (fam != null ? (fam.Rank is "None" or "" ? "" : $" · {fam.Rank}") + $" · {fam.Class}, {fam.Denomination}" : "") + (f.Bankrupt ? " · bankrupt" : ""));
-        col.AddChild(InfoFigures(
+        var summary = InfoFigures(
             ("Net worth", Ui.Money(f.NetWorth), me ? UiTheme.Gold : null),
             ("Cash", Ui.Money(f.Cash), f.Cash < 0 ? UiTheme.Bad : null),
-            ("Last month", Signed(f.LastMonthProfit), me ? Ui.ProfitColor(f.LastMonthProfit) : null)));
+            ("Last month", Signed(f.LastMonthProfit), me ? Ui.ProfitColor(f.LastMonthProfit) : null));
+        summary.GetChild<Control>(0).TooltipText = "~worth:" + f.Id;
+        col.AddChild(summary);
         if (g.NetWorthHistory.TryGetValue(f.Id, out var nw) && nw.Count > 1)
         {
             var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 170), Title = "Net worth", Format = Ui.Money, Window = 240 };
@@ -69,6 +71,7 @@ public partial class Main
             ("Wages", Ui.Money(f.Wages), null),
             ("Running costs", Ui.Money(f.ProductionCosts), null),
             ("Carriage", Ui.Money(f.Carriage), null),
+            ("Warehousing", Ui.Money(-f.Storage), StorageHint),
             ("Finance costs", Ui.Money(f.Interest), "Interest, discounts, fees and partners' shares"),
             ("Building", Ui.Money(f.Investment), "Capital spent on new works and expansions"),
             ("Span of control", f.SpanOfControl > 0 ? $"{f.Establishments} of {f.SpanOfControl} establishments" + (f.AgencyLossPermille > 0 ? $", {Permille(f.AgencyLossPermille)} lost to agency" : "") : "–",

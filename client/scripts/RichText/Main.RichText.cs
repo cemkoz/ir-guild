@@ -106,6 +106,7 @@ public partial class Main
             return kind switch
             {
                 "good" or "pricebook" => GoodTip(id),
+                "worth" when _game?.Snap.Firms.FirstOrDefault(f => f.Id == id) is { } firm => ("Net worth", WorthAmounts(firm)),
                 "town" => TownTip(id),
                 "term" => TermTip(id),
                 "arts" => ArtsTip(id),
@@ -120,6 +121,32 @@ public partial class Main
             GD.PushWarning($"tooltip {key}: {e.Message}");
             return null;
         }
+    }
+
+    private static VBoxContainer WorthAmounts(FirmSnapshot firm)
+    {
+        var col = TipColumn();
+        void Row(string name, long amount)
+        {
+            var figure = Ui.Label(Ui.Money(amount), 15);
+            figure.HorizontalAlignment = HorizontalAlignment.Right;
+            figure.CustomMinimumSize = new Vector2(Ui.Scale(118), 0);
+            var label = Ui.Label(name, 15, UiTheme.InkSoft);
+            label.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            col.AddChild(Ui.Row(label, figure));
+        }
+        if (firm.NetWorthParts is { } parts)
+        {
+            Row("Cash", firm.Cash);
+            Row("Stock", parts.Stock);
+            Row("Works", parts.Plant);
+            Row("Shares", parts.Shares);
+            Row("Land", parts.Land);
+            Row("Less debts", -parts.Debts);
+            col.AddChild(Ui.Rule());
+        }
+        Row("Net worth", firm.NetWorth);
+        return col;
     }
 
     private static VBoxContainer TipColumn() { var c = Ui.Column(4); c.MouseFilter = MouseFilterEnum.Ignore; return c; }

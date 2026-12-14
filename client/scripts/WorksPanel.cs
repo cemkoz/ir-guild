@@ -24,7 +24,7 @@ public partial class Main
         var g = _game!;
         var p = g.Player;
         var mine = g.Snap.Buildings.Where(b => b.Firm == g.Me).ToList();
-        long total = mine.Sum(b => b.ProfitLastMonth);
+        long total = p.WorksBridge?.WorksProfit ?? mine.Sum(b => b.ProfitLastMonth);
         var head = new HBoxContainer();
         head.AddThemeConstantOverride("separation", Kit.Px(8));
         head.AddChild(Kit.Label("Your works", Kit.Bold, 26, Palette.Ink));
@@ -32,14 +32,6 @@ public partial class Main
         sub.SizeFlagsVertical = SizeFlags.ShrinkEnd;
         head.AddChild(sub);
         head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-        if (mine.Count > 0)
-        {
-            var tot = Kit.Label((total >= 0 ? "+" : "−") + Ui.Money(Math.Abs(total)), Kit.Bold, 20, total >= 0 ? Palette.ProfitText : Palette.LossText);
-            head.AddChild(tot);
-            var am = Kit.Label("a month", Kit.Italic, 14, Palette.InkSoft);
-            am.SizeFlagsVertical = SizeFlags.ShrinkEnd;
-            head.AddChild(am);
-        }
         parent.AddChild(head);
         if (mine.Count == 0)
         {
@@ -49,6 +41,10 @@ public partial class Main
         var list = Ui.Column(Kit.Px(8));
         foreach (var b in mine) list.AddChild(WorksPanelRow(b));
         parent.AddChild(list);
+        var totalRow = Ui.Row(Ui.Label("Works, at quoted prices", 14, UiTheme.InkSoft, true),
+            Ui.Label(Signed(total), 15, Ui.ProfitColor(total)));
+        totalRow.TooltipText = QuotedHint;
+        parent.AddChild(totalRow);
         parent.AddChild(Kit.Label("Click a row for what's going on. Every figure and its history is in the Ledger.", Kit.Italic, 14, Palette.InkSoft, true));
     }
 
@@ -137,6 +133,14 @@ public partial class Main
         chev.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         row.AddChild(chev);
         col.AddChild(row);
+
+        foreach (var output in r.Outputs)
+        {
+            var good = d.Goods[output.Good];
+            long offered = g.Player.OnOffer?.FirstOrDefault(o => o.City == b.City && o.Good == good.Id)?.Quantity ?? 0;
+            if (offered > output.Quantity * b.BatchesLastMonth)
+                col.AddChild(Ui.Label($"{good.Name} · {Ui.Qty(offered)} {good.Unit} unsold on offer in {g.City(b.City).Name}", 13, UiTheme.InkSoft, true));
+        }
 
         // Thin utilisation bar under the row.
         float util = b.CapacityPerMonth > 0 ? Math.Clamp(b.BatchesLastMonth / (float)b.CapacityPerMonth, 0f, 1f) : 0f;
