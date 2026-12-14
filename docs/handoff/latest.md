@@ -10,6 +10,12 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## AI burden bills, 2026-12-14 (ADR-011 addendum)
+- AI houses now bring burden bills against rivals in their own trades or whom they hold a grudge against, human or AI, and lobby to
+  block burdens on themselves. `src/IRGuild.Sim/Politics/AiPolitics.cs`, `politics.json` → `aiBills`. No client change needed: the
+  bill shows in Parliament and the target gets a dispatch.
+- **Open:** AI houses still take no side on register Acts, bounties, duties or regulation; AI difficulty does not scale politics.
+
 ## Newspapers thread, 2026-12-13 (ADR-030)
 - **Papers.** The Manchester Guardian (Whig, from 1821) and The Times (Tory, from 1785) print weekly issues.
   - News comes from a wire of game events, with a Whig and a Tory version of each template.

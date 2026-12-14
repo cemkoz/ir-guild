@@ -1633,5 +1633,18 @@
       "failed",
       "no"
     ]
+  },
+  "aiBills": {
+    "proposeMonth": 0,
+    "chancePerYear": 0.08,
+    "hostilityChance": 0.25,
+    "maxChance": 0.6,
+    "hostilityWeight": 4.0,
+    "minCashFarthings": 2880000,
+    "permille": 50,
+    "defendShare": 0.5,
+    "promoteShare": 0.25,
+    "maxSpendShareOfCash": 0.2,
+    "calibration": "placeholder-phase0; design values (AI houses bring burden bills against human or AI rivals), not historical"
   }
 }
