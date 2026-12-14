@@ -411,7 +411,9 @@ public partial class Main : Control
         bar.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.ParchmentDark, UiTheme.Rule, 1, 0, 16, 6));
         var row = Ui.Row();
         row.AddThemeConstantOverride("separation", 14);
-        if (_game?.Crest is { } arms)
+        if (_game?.Net is { } peer)
+            row.AddChild(HouseColours.Badge(peer.Seats.First(s => s.Seat == peer.MySeat), 38, true));
+        else if (_game?.Crest is { } arms)
             row.AddChild(new TextureRect { Texture = CrestArt.Shield(arms, 96), CustomMinimumSize = new Vector2(34, 38),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         else if (ResourceLoader.Exists("res://assets/brand/icon.svg"))
@@ -419,6 +421,12 @@ public partial class Main : Control
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         _house = Ui.Label("", 19, UiTheme.Ink);
         _house.CustomMinimumSize = new Vector2(230, 0);
+        if (_game?.Net != null)
+        {
+            _house.ClipText = true;
+            _house.TooltipText = _game.HouseTitle;
+            _house.MouseFilter = MouseFilterEnum.Pass;
+        }
         row.AddChild(_house);
         row.AddChild(new VSeparator());
         var treasury = Ui.Column(0);
@@ -466,7 +474,19 @@ public partial class Main : Control
         };
         row.AddChild(step);
         _netStatus = Ui.Label("", 14);
-        row.AddChild(_netStatus);
+        if (_game?.Net is { } online)
+        {
+            var status = Ui.Column(0);
+            var marks = Ui.Row();
+            marks.AddThemeConstantOverride("separation", 2);
+            foreach (var seat in online.Seats) marks.AddChild(HouseColours.Badge(seat, 21, seat.Seat == online.MySeat));
+            status.AddChild(marks);
+            status.AddChild(_netStatus);
+            _netStatus.MouseFilter = MouseFilterEnum.Pass;
+            _netStatus.TooltipText = online.IsHost ? "You host the match" : "The host sets the speed";
+            row.AddChild(status);
+        }
+        else row.AddChild(_netStatus);
         row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         row.AddChild(Ui.Button("Ledger", () => ShowLedger(), "Your house's accounts, works, routes and warehouses (L)"));
         row.AddChild(Ui.Button("Parliament", () => OpenParliament(), "The House: Bills, divisions, your seats (P)"));
@@ -787,7 +807,7 @@ public partial class Main : Control
         {
             var net = g.Net;
             _netStatus.Text = net.Desync != null ? "OUT OF SYNC" : net.Disconnected ? "Disconnected"
-                : $"Online · {net.Seats.Count} players" + (net.IsHost ? " · you host" : " · host sets speed");
+                : $"{net.Seats.Count} seats · {(net.IsHost ? "host" : "guest")}";
             _netStatus.AddThemeColorOverride("font_color", net.Desync != null || net.Disconnected ? UiTheme.Bad : UiTheme.InkSoft);
             if (net.Desync != null) warn = $"[color=#9b2c2c][b]{net.Desync} Save nothing from this match; start a new one.[/b][/color]\n" + warn;
             var netLines = g.NetLog.AsEnumerable().Reverse().Take(4).Select(t => $"[color=#2b5c8a]{t}[/color]");
@@ -983,6 +1003,7 @@ public partial class Main : Control
     private Texture2D? CrestFor(string firmId)
     {
         var g = _game!;
+        if (HouseColours.Arms(g, firmId) is { } seatArms) return seatArms;
         string file;
         var fam = g.Snap.Families?.FirstOrDefault(f => f.Firm == firmId);
         if (firmId == g.Me && g.Crest is { } mine) return CrestArt.Shield(mine, 96);
@@ -1310,7 +1331,7 @@ public partial class Main : Control
         var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 240), Title = "Net worth", Format = Ui.Money, Window = 240 };
         int i = 0;
         foreach (var f in g.Snap.Firms)
-            chart.Series.Add((g.IsMe(f) ? "You" : f.Name, g.IsMe(f) ? UiTheme.Gold : UiTheme.CityPalette[i++ % UiTheme.CityPalette.Length], g.NetWorthHistory[f.Id]));
+            chart.Series.Add((g.IsMe(f) ? "You" : f.Name, HouseColours.For(g, f.Id) ?? (g.IsMe(f) ? UiTheme.Gold : UiTheme.CityPalette[i++ % UiTheme.CityPalette.Length]), g.NetWorthHistory[f.Id]));
         _rivalsBody.AddChild(chart);
         foreach (var f in g.Snap.Firms.OrderByDescending(f => f.NetWorth))
         {
@@ -1318,7 +1339,7 @@ public partial class Main : Control
             var main = works.GroupBy(b => b.Type).OrderByDescending(x => x.Count()).ThenBy(x => x.Key).FirstOrDefault();
             string trade = main is null ? (g.Snap.Routes.Any(r => r.Firm == f.Id) ? "Trading" : "No works yet") : $"Mainly {BuildingName(main.Key).ToLowerInvariant()}s";
             var ff = f;
-            Folio.AddRow(_rivalsBody, "rivals", f.Id, null, (g.IsMe(f) ? "You" : f.Name) + (f.Bankrupt ? " (bankrupt)" : ""), trade,
+            Folio.AddRow(_rivalsBody, "rivals", f.Id, HouseColours.Arms(g, f.Id), (g.IsMe(f) ? "You" : f.Name) + (f.Bankrupt ? " (bankrupt)" : ""), trade,
                 new List<Folio.Figure>
                 {
                     new("Net worth", Ui.Money(f.NetWorth), g.IsMe(f) ? UiTheme.Gold : null),

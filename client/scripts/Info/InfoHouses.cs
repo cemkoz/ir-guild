@@ -21,7 +21,7 @@ public partial class Main
         foreach (var f in g.Snap.Firms.OrderByDescending(f => f.NetWorth))
         {
             int works = g.Snap.Buildings.Count(b => b.Firm == f.Id);
-            list.AddChild(InfoRow(f.Id, null, (g.IsMe(f) ? "You: " : "") + f.Name + (f.Bankrupt ? " (bankrupt)" : ""), HouseTrade(f), new (string, Color?)[]
+            list.AddChild(InfoRow(f.Id, HouseColours.Arms(g, f.Id), (g.IsMe(f) ? "You: " : "") + f.Name + (f.Bankrupt ? " (bankrupt)" : ""), HouseTrade(f), new (string, Color?)[]
             {
                 (Ui.Money(f.NetWorth), g.IsMe(f) ? UiTheme.Gold : null),
                 (Signed(f.LastMonthProfit), null),
@@ -57,8 +57,8 @@ public partial class Main
         if (g.NetWorthHistory.TryGetValue(f.Id, out var nw) && nw.Count > 1)
         {
             var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 170), Title = "Net worth", Format = Ui.Money, Window = 240 };
-            chart.Series.Add((me ? "You" : f.Name, me ? UiTheme.Gold : UiTheme.CityPalette[2 % UiTheme.CityPalette.Length], nw));
-            if (!me && g.NetWorthHistory.TryGetValue(g.Me, out var mine)) chart.Series.Add(("You", UiTheme.Gold, mine));
+            chart.Series.Add((me ? "You" : f.Name, HouseColours.For(g, f.Id) ?? (me ? UiTheme.Gold : UiTheme.CityPalette[2 % UiTheme.CityPalette.Length]), nw));
+            if (!me && g.NetWorthHistory.TryGetValue(g.Me, out var mine)) chart.Series.Add(("You", HouseColours.For(g, g.Me) ?? UiTheme.Gold, mine));
             col.AddChild(chart);
         }
 
