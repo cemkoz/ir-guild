@@ -72,15 +72,21 @@ public partial class ArtsPage : HBoxContainer
         head.AddChild(pick);
         col.AddChild(head);
         var list = Ui.Column(10);
-        foreach (var f in _data.Families.Where(f => _group == "All" || f.Group == _group))
-            list.AddChild(FamilyCard(f));
+        var guide = _game?.Sectors ?? SectorGuide.Active;
+        var families = _data.Families.Where(f => _group == "All" || f.Group == _group);
+        foreach (var group in guide.Groups(families, f => guide.FamilySector(f, _data)))
+        {
+            var rows = guide.Section(list, "compendium-works", group.Key, group.Count());
+            if (group.Key == "") rows.AddChild(Ui.Caps("Other trades", 12));
+            foreach (var f in group) rows.AddChild(FamilyCard(f, group.Key));
+        }
         var scroll = Ui.Scroll(list);
         scroll.HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled;
         col.AddChild(scroll);
         return col;
     }
 
-    private Control FamilyCard(ArtsData.Family f)
+    private Control FamilyCard(ArtsData.Family f, string sector)
     {
         var methods = _data.InFamily(f.Id).ToList();
         var known = methods.Where(m => ArtsData.StateOf(m, _year) == S.Available).ToList();
@@ -97,7 +103,7 @@ public partial class ArtsPage : HBoxContainer
         var row = new HBoxContainer();
         row.AddThemeConstantOverride("separation", 14);
         var newest = known.LastOrDefault() ?? methods[0];
-        row.AddChild(CompendiumBook.Picture(CompendiumBook.BuildingArt(newest.Art), 64, 48));
+        row.AddChild(CompendiumBook.Picture(SectorGuide.Active.Badge(sector, CompendiumBook.BuildingArt(newest.Art)), 64, 48));
         var c = Ui.Column(4);
         var top = new HBoxContainer();
         var name = Ui.Label(f.Name, 19);

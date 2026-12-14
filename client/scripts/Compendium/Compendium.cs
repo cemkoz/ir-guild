@@ -250,7 +250,7 @@ public partial class CompendiumBook : Control
         return TexCache[path] = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
     }
 
-    internal static Texture2D? GoodIcon(string good) => Tex($"res://assets/goods/{good}.svg");
+    internal static Texture2D? GoodIcon(string good) => SectorGuide.Active.GoodIcon(good);
     internal static Texture2D? BuildingArt(string art) => Tex($"res://assets/buildings/{art}.svg");
 
     internal static TextureRect Picture(Texture2D? tex, float w, float h, float alpha = 1f) => new()

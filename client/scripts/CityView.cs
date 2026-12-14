@@ -39,15 +39,6 @@ public partial class CityView : Control
 
     private const float RiverY = 400, RiverHalfWidth = 26;
 
-    /// <summary>Building type id → sprite in res://assets/buildings/.</summary>
-    private static readonly Dictionary<string, string> SpriteFile = new()
-    {
-        ["farm"] = "farm", ["coal_pit"] = "colliery", ["iron_mine"] = "iron_mine", ["import_house"] = "warehouse",
-        ["blast_furnace"] = "blast_furnace", ["hardware_workshop"] = "hardware_workshop", ["cutlery_workshop"] = "cutlers_workshop",
-        ["spinning_mill"] = "spinning_mill", ["weaving_shed"] = "weaving_shed",
-        ["iron_forge"] = "puddling_forge", ["steelworks"] = "bessemer_works", ["engineering_works"] = "railway_works",
-    };
-
     public override void _Ready()
     {
         ClipContents = true;
@@ -474,22 +465,18 @@ public partial class CityView : Control
 
     // ───────────── drawing ─────────────
 
-    private static readonly Dictionary<string, Texture2D?> Icons = new();
-
-    /// <summary>The building's elevation, for list icons.</summary>
+    /// <summary>Building lists use the same tinted plate as plots on the town plan.</summary>
     public static Texture2D? Icon(string type)
     {
-        if (Icons.TryGetValue(type, out var t)) return t;
-        string path = $"res://assets/buildings/{type}.svg";
-        if (!ResourceLoader.Exists(path) && SpriteFile.TryGetValue(type, out var f)) path = $"res://assets/buildings/{f}.svg";
-        return Icons[type] = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
+        var guide = SectorGuide.Active;
+        return guide.Badge(guide.Works(type).Sector, Widgets.Kit.BuildingArt(type));
     }
 
     private Texture2D? Sprite(string type)
     {
         if (_sprites.TryGetValue(type, out var t)) return t;
         string path = type.StartsWith("filler/") ? $"res://assets/city/{type}.svg" : $"res://assets/buildings/{type}.svg";
-        if (!ResourceLoader.Exists(path) && SpriteFile.TryGetValue(type, out var f)) path = $"res://assets/buildings/{f}.svg";
+        if (!ResourceLoader.Exists(path) && Widgets.Kit.BuildingFile.TryGetValue(type, out var f)) path = $"res://assets/buildings/{f}.svg";
         t = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
         _sprites[type] = t;
         return t;
@@ -536,13 +523,14 @@ public partial class CityView : Control
                 continue;
             }
             bool mine = b.Firm == _game.Me;
-            if (hover || mine) DrawRect(r.Grow(3), new Color(mine ? UiTheme.Gold : UiTheme.Ink, hover ? 0.55f : 0.3f));
+            if (hover) DrawRect(r.Grow(3), new Color(UiTheme.Ink, 0.55f));
             var tex = Sprite(b.Type);
             if (tex != null)
             {
                 var ts = tex.GetSize();
                 float k = Mathf.Min(r.Size.X / ts.X, r.Size.Y / ts.Y);
                 var dst = new Rect2(r.GetCenter() - ts * k / 2, ts * k);
+                DrawBadge(dst, b.Type);
                 DrawTextureRect(tex, dst, false);
             }
             else DrawRect(r, UiTheme.ParchmentDark);
@@ -666,8 +654,9 @@ public partial class CityView : Control
             }
             else
             {
-                DrawColoredPolygon(pts, new Color(mine ? UiTheme.Gold : UiTheme.Rival, hover ? 0.5f : 0.28f));
-                DrawPolyline(closed, mine ? UiTheme.Gold : new Color(UiTheme.Ink, 0.5f), hover ? 3f : 1.5f, true);
+                var ink = _game.Sectors.Ink(_game.Sectors.Works(b.Type).Sector);
+                DrawColoredPolygon(pts, new Color(ink, hover ? 0.5f : 0.28f));
+                DrawPolyline(closed, ink, hover ? 3f : 1.5f, true);
                 var (anchor, scale) = _anchor[plot.Id];
                 var bb = b;
                 drawables.Add((anchor.Y, () => DrawElevation(Sprite(bb.Type), anchor, scale, new Vector2(64, 84), s, bb, mine, font)));
@@ -693,12 +682,21 @@ public partial class CityView : Control
         foreach (var (_, draw) in drawables.OrderBy(d => d.y)) draw();
     }
 
+    private void DrawBadge(Rect2 dst, string type)
+    {
+        var guide = _game!.Sectors;
+        string sector = guide.Works(type).Sector;
+        DrawRect(dst.Grow(2), guide.Tint(sector));
+        DrawRect(dst.Grow(2), guide.Ink(sector), false, 2.5f);
+    }
+
     private void DrawElevation(Texture2D? tex, Vector2 anchor, float scale, Vector2 origin, float s, BuildingSnapshot? b, bool mine, Font font, float alpha = 1f)
     {
         if (tex == null) return;
         var ts = tex.GetSize();
         var topLeft = ToScreen(anchor - origin * scale);
         var dst = new Rect2(topLeft, ts * scale * s);
+        if (b != null) DrawBadge(dst, b.Type);
         DrawTextureRect(tex, dst, false, new Color(1, 1, 1, alpha));
         if (b == null) return;
         DrawPennant(new Vector2(dst.End.X - 4, dst.Position.Y + 2), 18, mine);
