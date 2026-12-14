@@ -380,16 +380,46 @@
     "notes": "Phase 1 adds an origin attribute (US South, West Indies, Brazil, India, Egypt).",
     "trends": [
       {
+        "id": "atlantic_cotton_early",
+        "name": "West Indian and Brazilian cotton",
+        "kind": "supply",
+        "startYear": 1772,
+        "endYear": 1792,
+        "meanAnnualGrowth": 0.06,
+        "annualSd": 0.03,
+        "announcedYear": 1771,
+        "calibration": "fit 2026-12-14 to raw_cotton_imports_by_origin (UK imports / 6, game scale) and the Liverpool price series (raw cotton ~2x its 1770 price in the 1780s, ~0.5x by 1830-50)",
+        "notes": "UK imports rise from ~4m lb (1770) to ~30m lb (1790), almost all from the West Indies, Brazil and the Levant. The US South port stands in for them until those ports exist (goods wave 2).",
+        "cities": [
+          "us_south"
+        ]
+      },
+      {
         "id": "cotton_gin_south",
         "name": "The cotton gin and Southern cultivation",
         "kind": "supply",
-        "startYear": 1794,
-        "endYear": 1860,
+        "startYear": 1795,
+        "endYear": 1830,
         "meanAnnualGrowth": 0.05,
         "annualSd": 0.03,
         "announcedYear": 1793,
-        "calibration": "placeholder-phase1",
-        "notes": "Whitney's gin (1793) makes short-staple upland cotton profitable; output grows on enslaved labour. Placeholder rate; Research/Gemini cotton series to calibrate.",
+        "calibration": "fit 2026-12-14 to raw_cotton_imports_by_origin (UK imports / 6, game scale) and the Liverpool price series (raw cotton ~2x its 1770 price in the 1780s, ~0.5x by 1830-50)",
+        "notes": "Whitney's gin (1793) makes short-staple upland cotton profitable; output grows on enslaved labour. US cotton to Britain ~54m lb in 1815, ~211m lb in 1830.",
+        "cities": [
+          "us_south"
+        ]
+      },
+      {
+        "id": "cotton_kingdom",
+        "name": "The Cotton Kingdom",
+        "kind": "supply",
+        "startYear": 1831,
+        "endYear": 1860,
+        "meanAnnualGrowth": 0.04,
+        "annualSd": 0.03,
+        "announcedYear": 1830,
+        "calibration": "fit 2026-12-14 to raw_cotton_imports_by_origin (UK imports / 6, game scale) and the Liverpool price series (raw cotton ~2x its 1770 price in the 1780s, ~0.5x by 1830-50)",
+        "notes": "Expansion into the Southwest; US cotton to Britain ~493m lb in 1850 and ~1,116m lb in 1860, still on enslaved labour.",
         "cities": [
           "us_south"
         ]
@@ -400,10 +430,10 @@
         "kind": "supply",
         "startYear": 1815,
         "endYear": 1870,
-        "meanAnnualGrowth": 0.06,
+        "meanAnnualGrowth": 0.075,
         "annualSd": 0.03,
         "announcedYear": 1814,
-        "calibration": "fit 2026-12-14 to raw_cotton_imports_by_origin (India ~10-15% of UK imports 1820-1860)",
+        "calibration": "fit 2026-12-14 to raw_cotton_imports_by_origin (India ~10-15% of UK imports 1820-1860); 0.06 -> 0.075 with the US refit so Indian cotton still reaches Liverpool (history: India 7m lb 1815 -> 41m 1835 -> 204m 1860, ~9%/yr)",
         "notes": "After the Charter Act of 1813 opens India to private traders, Surat and Dhollera cotton is grown and shipped for Lancashire.",
         "cities": [
           "bombay"

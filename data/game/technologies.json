@@ -41,10 +41,10 @@
           "capitalPerOutput": 0.15,
           "otherCostFactor": 1,
           "scale": 1,
-          "relativeWage": 0.5,
+          "relativeWage": 1.5,
           "initialShare": 0.015,
           "calibration": "derived:history:spinning_jenny; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
-          "notes": "p = 8/20. Cottage machine: background only. relativeWage 0.5 as for the hand wheel."
+          "notes": "p = 8/20. Cottage machine: background only. relativeWage 1.5: adult women at ~6-8s a week against the water frame's children at ~4-5s (the base; see the hand mule's note). Jenny spinners out-earned wheel spinners (Allen 2009, ch. 8); placeholder-judgement. At 0.5 the cottage jenny undercut every water-frame mill and no firm could spin at a profit."
         },
         {
           "id": "water_frame",
