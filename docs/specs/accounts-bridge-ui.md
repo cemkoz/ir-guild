@@ -20,7 +20,8 @@ already `Sales − LastMonthProfit`; keep it.
 "Each works' output valued at the town's price when made, less its inputs, wages and running costs." In the accounts dropdown add
 a block "From works to operating profit":
 - Works, at quoted prices  +WorksProfit
-- Output not yet sold, or sold below the quoted price  −UnsoldAndTrading (if negative: "Earlier stock sold, and trading" +|x|)
+- Sales away from the quoted price, and trading  −UnsoldAndTrading (works already write off unsold output, PR 209; if negative show
+  "Earlier stock sold, and trading" +|x|)
 - Carriage  −Carriage · Warehousing  −Storage · Finance and insurance  −Finance
 - Other costs no works carries  −Other (hide when 0)
 - Operating profit  (= `LastMonthProfit`)

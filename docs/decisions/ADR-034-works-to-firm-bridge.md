@@ -35,3 +35,9 @@ showed an operating loss of −£6.44. He also paid "carriage" with no routes.
 - Until the client shows `Storage`, its firm card lists costs that no longer add to operating profit. The spec puts that first.
 - Running costs were checked and not changed: the coal pit alone earns £14–28 a month on £1,000 (17–33% a year). The loss is a
   demand problem: ironstone at Newcastle has no furnace to feed (its price falls from £0.29 to £0.08 a ton in a year of glut).
+
+## Addendum (2026-12-14): honest books
+PR 209 (`economy.worksProfitOnSales`) writes off the unsold share of a locally selling works' output at month end, as negative works
+Sales. The bridge needs no change: `WorksProfit` is now net of the write-off, and `UnsoldAndTrading` shrinks to selling away from the
+quoted price, stock sold from earlier months, and trading. In the Newcastle case month 1 reads works −£4.63, gap −£2.29, operating
+profit −£2.41 (was works +£42.30, gap £52.82).

@@ -362,7 +362,8 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
 /// From the works' profits to the firm's operating profit, last month (ADR-034). Exact:
 /// <c>LastMonthProfit = WorksProfit − UnsoldAndTrading − Carriage − Storage − Finance − Other</c>.
 /// </summary>
-/// <param name="WorksProfit">Sum of the firm's works' <c>ProfitLastMonth</c>: output valued at the town's quoted (middle) price as it is made.</param>
+/// <param name="WorksProfit">Sum of the firm's works' <c>ProfitLastMonth</c>: output valued at the town's quoted (middle) price as it is made,
+/// less the unsold share written off at month end when <c>economy.worksProfitOnSales</c> is on (honest books, PR 209).</param>
 /// <param name="UnsoldAndTrading">The works' output less inputs at quoted prices, less what the firm actually took at market (sales less
 /// purchases). Positive: output still in the warehouse or on offer, or sold under the quoted price; negative: stock from earlier months sold,
 /// or trading gains.</param>

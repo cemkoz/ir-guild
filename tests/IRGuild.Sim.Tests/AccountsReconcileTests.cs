@@ -28,8 +28,9 @@ public class AccountsReconcileTests
             AssertBridge(f);
             long works = s.Buildings.Where(b => b.Firm == f.Id).Sum(b => b.ProfitLastMonth);
             Assert.Equal(works, f.WorksBridge!.WorksProfit);
-            // Ironstone piles up unsold at Newcastle: the works count it at the quoted price, the till does not.
-            Assert.True(f.WorksBridge.UnsoldAndTrading > 0, $"month {m}: {f.WorksBridge}");
+            // Ironstone piles up unsold at Newcastle. With honest books (economy.worksProfitOnSales) the works write the unsold
+            // share off, so what is left between them and the till (selling away from the quoted price, earlier stock) is small.
+            Assert.True(System.Math.Abs(f.WorksBridge.UnsoldAndTrading) * 4 < f.Sales, $"month {m}: {f.WorksBridge}");
             // No routes, no agencies: nothing is carriage. The ironstone pile over the yard's capacity is warehousing.
             Assert.Equal(0, f.Carriage);
             Assert.Equal(f.Storage, f.WorksBridge.Storage);
