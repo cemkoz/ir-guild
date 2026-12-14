@@ -10,6 +10,10 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## Accounts thread, 2026-12-14 (ADR-034)
+- Works profit (quoted prices, as made) vs firm accounts (cash, as sold) now reconcile via `FirmSnapshot.WorksBridge`.
+- Storage over capacity and warehouse upkeep moved out of Carriage into `Storage`. A player works' restart charge now counts in its `ProfitLastMonth` (AI restart left alone: balance call for Cem).
+- Open: client spec `docs/specs/accounts-bridge-ui.md` (Storage line is urgent: the card's costs don't add up until it lands).
 ## Start-family thread, 2026-12-14 (ADR-032)
 - Starts are `preset[/town[/expertise]]` (`StartSpec`). Town moves the firm, seat and free works (works a town can't hold are paid
   out at build cost). Expertise swaps the head's main know-how with the chosen industry in every member. Bare preset = old world.

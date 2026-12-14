@@ -146,8 +146,7 @@ public class LogisticsTests
         sim.Enqueue(new BuyCommand(0, P, "manchester", "cotton_yarn", 500)); // the merchant has no works there: a warehouse
         sim.StepMonth();
         Assert.True(Held(sim, "manchester", "cotton_yarn") > 0);
-        long carriage = Player(sim).Carriage;
-        Assert.True(carriage >= e.WarehouseUpkeepPerMonthFarthings);
+        Assert.True(Player(sim).Storage >= e.WarehouseUpkeepPerMonthFarthings);
         var wh = Player(sim).Warehouses!.Single(w => w.City == "manchester");
         Assert.Equal(e.WarehouseBaseTonnes, wh.CapacityTonnes);
         sim.Enqueue(new ExpandWarehouseCommand(sim.Tick, P, "manchester"));
