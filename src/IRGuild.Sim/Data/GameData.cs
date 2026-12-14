@@ -120,6 +120,8 @@ public sealed class GameData
         if (File.Exists(lines)) gd.Lines = IRGuild.Sim.Lines.LinesData.Parse(File.ReadAllText(lines), gd);
         string press = Path.Combine(dir, "newspapers.json");
         if (File.Exists(press)) { gd.Press = IRGuild.Sim.Press.PressData.Parse(File.ReadAllText(press), gd); gd.Press.ResolveTraits(gd.Dynasty); }
+        string headlines = Path.Combine(dir, "headlines.json");
+        if (gd.Press != null && File.Exists(headlines)) gd.Press.Headlines = IRGuild.Sim.Press.HeadlinesData.Parse(File.ReadAllText(headlines), gd);
         return gd;
     }
 
@@ -160,6 +162,8 @@ public sealed class GameData
             if (lines != null) gd.Lines = IRGuild.Sim.Lines.LinesData.Parse(new StreamReader(lines).ReadToEnd(), gd);
         using (var press = asm.GetManifestResourceStream("IRGuild.Data.newspapers.json"))
             if (press != null) { gd.Press = IRGuild.Sim.Press.PressData.Parse(new StreamReader(press).ReadToEnd(), gd); gd.Press.ResolveTraits(gd.Dynasty); }
+        using (var headlines = asm.GetManifestResourceStream("IRGuild.Data.headlines.json"))
+            if (gd.Press != null && headlines != null) gd.Press.Headlines = IRGuild.Sim.Press.HeadlinesData.Parse(new StreamReader(headlines).ReadToEnd(), gd);
         return gd;
     }
 

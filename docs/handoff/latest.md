@@ -226,3 +226,11 @@
 
 ## Technology thread, 2026-12-13 (ADR-024: overseas agencies)
 - Ports abroad are opt-in: you need an agency there (£300 to open, £5 a month) to buy, sell or run routes. AI trading houses open agencies as they enter a port and let them go when they leave. The client hides abroad prices and routes without one (engine thread).
+
+## Headlines thread, 2026-12-14 (ADR-037: historical headlines)
+- `data/game/headlines.json`: 393 stories 1770–1914 in 17 categories, 107 with Whig/Tory slants. Dated stories print on the day the
+  news reached Britain; 33 are set off by this game's Acts, lines and panics instead (`on`). `requires`/`excludes` drop a story for
+  good when the world contradicts it. Code: `src/IRGuild.Sim/Press/Headlines.cs`, `PressSystem.FireHeadlines`. Tests: `HeadlinesTests`.
+- Seed 42 hands-off: 388 printed; Clare election, Wellington's duel and the unstamped war dropped (emancipation 1826, stamp cut 1835).
+- Open: no paper before 1785, so the six 1770–84 stories print nowhere (option: a Morning Chronicle masthead, 1769, Whig). Client
+  needs a `News` section and a RulesVersion bump. Research/Gemini to audit dates (calibration `literature-recall-2026-12`).
