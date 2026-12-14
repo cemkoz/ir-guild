@@ -1480,44 +1480,6 @@
           "age": 8
         }
       ]
-    },
-    {
-      "id": "ai_tavener",
-      "surname": "Tavener",
-      "class": "merchant",
-      "denomination": "anglican",
-      "status": 4,
-      "members": [
-        {
-          "role": "head",
-          "sex": "m",
-          "age": 40,
-          "knowHow": {
-            "trade": 0.7,
-            "textiles": 0.3
-          }
-        },
-        {
-          "role": "spouse",
-          "sex": "f",
-          "age": 35
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 15
-        },
-        {
-          "role": "child",
-          "sex": "f",
-          "age": 13
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 8
-        }
-      ]
     }
   ],
   "defaultAiFamily": {

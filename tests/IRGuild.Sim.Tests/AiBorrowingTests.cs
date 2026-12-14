@@ -102,8 +102,8 @@ public class AiBorrowingTests
     [Fact]
     public void Borrowing_is_deterministic()
     {
-        var a = new Simulation(TestData.Load(), 5, "merchant", aiHouses: 8, aiDifficulty: "easy");
-        var b = new Simulation(TestData.Load(), 5, "merchant", aiHouses: 8, aiDifficulty: "easy");
+        var a = new Simulation(TestData.Load(), 5, "merchant", aiHouses: 6, aiDifficulty: "easy");
+        var b = new Simulation(TestData.Load(), 5, "merchant", aiHouses: 6, aiDifficulty: "easy");
         bool borrowed = false;
         for (int m = 0; m < 30 * 12; m++)
         {

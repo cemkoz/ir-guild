@@ -58,7 +58,7 @@ public class IntegrationFrictionTests
     {
         // Stock left behind by a closed works or route used to sit for decades (and, with the carry charge, bleed the house).
         var d = TestData.Load();
-        var sim = new Simulation(d, 1, "merchant", aiHouses: 8);
+        var sim = new Simulation(d, 1, "merchant", aiHouses: 6);
         var s = sim.State;
         var house = s.Firms.First(f => f.IsAi);
         int c = City(d, "london"), g = Good(d, "coal");

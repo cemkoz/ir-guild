@@ -162,20 +162,20 @@ public class LockstepTests
     [Fact]
     public void The_hosts_AI_house_count_reaches_guests_and_hot_joiners()
     {
-        var (host, guests) = Match(1, seed: 23, aiHouses: 7, aiDifficulty: "hard");
+        var (host, guests) = Match(1, seed: 23, aiHouses: 5, aiDifficulty: "hard");
         using var _h = host;
         var data = host.Sim!.Data;
-        Assert.Equal(7, guests[0].AiHouses);
+        Assert.Equal(5, guests[0].AiHouses);
         Assert.Equal("hard", guests[0].AiDifficulty);
         Assert.Equal("hard", guests[0].Sim!.AiDifficultyId);
-        Assert.Equal(7, host.Sim.Snapshot().Firms.Count(f => f.IsAi));
-        Assert.Equal(7, guests[0].Sim!.Snapshot().Firms.Count(f => f.IsAi));
+        Assert.Equal(5, host.Sim.Snapshot().Firms.Count(f => f.IsAi));
+        Assert.Equal(5, guests[0].Sim!.Snapshot().Firms.Count(f => f.IsAi));
         for (int i = 0; i < 3 * Simulation.TicksPerMonth; i++) host.StepOnce();
         guests[0].Dispose();
         Until(() => host.ConnectedSeats == 1, () => host.Poll());
         var back = LockstepGuest.Connect(data, "127.0.0.1:" + host.Port, "Bot0", timeoutMs: 5000);
         Until(() => back.Started, () => { host.Poll(); back.Poll(); });
-        Assert.Equal(7, back.AiHouses);
+        Assert.Equal(5, back.AiHouses);
         Assert.Equal("hard", back.Sim!.AiDifficultyId);
         for (int i = 0; i < Simulation.TicksPerMonth; i++) host.StepOnce();
         Until(() => back.Sim!.Tick == host.Sim.Tick, () => { host.Poll(); back.Poll(); });
