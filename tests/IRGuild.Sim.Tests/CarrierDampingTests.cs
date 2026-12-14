@@ -54,3 +54,23 @@ public class CarrierDampingTests
         Assert.True(india > 0);
     }
 }
+
+public class CarrierDepthMarginTests
+{
+    [Fact]
+    public void DeepMarkets_ChargeCarriersAShareOfTheMargin_ThinOnesTheFullRate()
+    {
+        var sim = new Simulation(TestData.Load(), 1, "merchant");
+        var d = sim.Data; var s = sim.State;
+        Assert.True(d.Economy.CarrierDeepMarketShare > Numerics.Fixed.Zero);
+        var deep = Systems.EconomySystems.CarrierDepthShare(d, s, d.CityIndex("manchester"), d.GoodIndex("raw_cotton"));
+        Assert.True(deep < Numerics.Fixed.FromDecimal(0.5m), $"{deep}");
+        Assert.True(deep >= d.Economy.CarrierDeepMarketShare);
+        foreach (var c in d.Cities)
+            foreach (var g in d.Goods)
+            {
+                var x = Systems.EconomySystems.CarrierDepthShare(d, s, c.Index, g.Index);
+                Assert.True(x >= d.Economy.CarrierDeepMarketShare && x <= Numerics.Fixed.One);
+            }
+    }
+}

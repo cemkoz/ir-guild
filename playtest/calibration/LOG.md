@@ -170,3 +170,15 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
   UK imports fall 76% 1858→1863 (history −62% 1860→1862). Post-war US recovery is too fast (no labour disruption).
 - Combined (8 seeds): J 449 → 914, of which the cotton gap moment 2 → 534; excluding it 448 → 380 (economy-wide profit z² 152 → 75);
   AI houses alive 57 → 60/64. towns.json refitted. TechnologyTests retrofit test now grants textile know-how (ADR-036 gate).
+
+## 2026-12-14 — depth-scaled carrier margin (Cem: "I think that's fine" to shrinking carrier margins in deep markets)
+- After damping (PR 232) the Liverpool→Manchester raw cotton gap sat at the carriers' full cost stack, ~11% (history 0.7%).
+- `economy.carrierDeepMarketShare: 0.1`: carriers' required margin and market fee are 10% of the full rate in the deepest markets,
+  rising linearly with the market's spread to the full rate at bidAskSpreadMax; the spread itself is paid in full. Deep staple
+  trades ran on brokers' commissions of ~½–1%; thin markets still need a merchant's full margin. **placeholder-phase0** share.
+- Scorecard (8 seeds): J 816 → 385 (0.2: 379). Cotton gap 10.7% → 1.1% (z² 534 → 1); grey cloth London/Manchester 14.8% → 6.0%
+  (z² 93 → 0.5); pig iron 0.55 → 0.48. Costs: economy-wide 1800 profit rate 16% → 26% (z² 21 → 180), all from alkali (8 works at 48%
+  hands-off: cheaper carriage widens soda's market; goods wave 1 rewrites soda demand); coal London/Newcastle 0.60 → 0.50
+  (history 1.34, z² 112 → 137). AI houses alive 61 → 60/64, top share 40% → 44%. towns.json refitted.
+- LogisticsTests: the paced-selling test bounds a week's fill by the fill rule (θ × max(last week, 4-week average)), not by the
+  shown 4-week average (PR 220).

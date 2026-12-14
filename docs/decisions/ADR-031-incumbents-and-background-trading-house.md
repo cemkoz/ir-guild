@@ -62,3 +62,8 @@ unit cost, instead of stopping outright. Default 0 keeps the old on/off rule and
 `economy.carrierFlowMemory` (0.1): carriers set a lane's weekly flow to a slow average of past flows plus
 traderShareOfStockPerMonth × the gap-closing quantity, instead of adding that term to last week's flow. The old rule cycled on
 thin lanes (Newcastle coal to London 0 ↔ 18k a week). WorldState.CarrierFlowAvg (hashed; empty when 0). Calibration log, 2026-12-14.
+
+## Addendum (2026-12-14): depth-scaled carrier margin
+`economy.carrierDeepMarketShare` (0.1): carriers' minimum margin and market fee scale with market depth, from 10% of the full
+rate at the base spread to the full rate at bidAskSpreadMax; spreads are paid in full. A firm on a deep lane pays the full fee, so
+deep staple arbitrage is thin for players while thin lanes keep the ADR-031 trading margin. Calibration log, 2026-12-14.
