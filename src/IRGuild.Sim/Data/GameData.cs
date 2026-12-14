@@ -68,6 +68,19 @@ public sealed class GameData
 
     public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
 
+    private static ConstructionBill? ConstructionBillOf(ConstructionBillFile? f, Func<string, int> good)
+    {
+        if (f is null || !f.Enabled) return null;
+        var rows = f.Goods.Select(x => (g: good(x.Good), share: x.Share)).OrderBy(x => x.g).ToArray();
+        if (rows.Select(r => r.g).Distinct().Count() != rows.Length) throw new GameDataException("economy.constructionBill: a good is listed twice.");
+        if (rows.Any(r => r.share <= 0m) || rows.Sum(r => r.share) >= 1m)
+            throw new GameDataException("economy.constructionBill: shares must be > 0 and sum to less than 1.");
+        if (f.ShortfallPremium < 0m || f.MaxShareOfStock <= 0m || f.MaxShareOfStock > 1m)
+            throw new GameDataException("economy.constructionBill: shortfallPremium ≥ 0 and 0 < maxShareOfStock ≤ 1.");
+        return new ConstructionBill(rows.Select(r => r.g).ToArray(), rows.Select(r => Fixed.FromDecimal(r.share)).ToArray(),
+            Fixed.FromDecimal(f.ShortfallPremium), Fixed.FromDecimal(f.MaxShareOfStock));
+    }
+
     public int GoodIndex(string id) => IndexOf(Goods, g => g.Id, id, "good");
     public int CityIndex(string id) => IndexOf(Cities, c => c.Id, id, "city");
 
@@ -374,6 +387,7 @@ public sealed class GameData
             CarrierYieldMultiplier = Fixed.FromDecimal(economy.CarrierYieldMultiplier),
             CreditCollateralShare = Fixed.FromDecimal(economy.CreditCollateralShare),
             CreditInterestAnnual = Fixed.FromDecimal(economy.CreditInterestAnnual),
+            ConstructionBill = ConstructionBillOf(economy.ConstructionBill, G),
         };
         if (eco.PriceFlexibility == Fixed.One || eco.PriceFlexibility <= Fixed.Zero)
             throw new GameDataException("economy: priceFlexibility must be > 0 and ≠ 1 (the trade-cost integral divides by 1 − η).");
@@ -748,6 +762,17 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     public Fixed CongestionThreshold { get; init; } = Fixed.FromDecimal(0.8m);
     /// <summary>Marine premium = loss rate × loading × cargo value (underwriters' margin, ADR-008).</summary>
     public Fixed InsuranceLoading { get; init; } = Fixed.FromDecimal(1.3m);
+    /// <summary>ADR-038 construction bill; null = works are paid for wholly in cash.</summary>
+    public ConstructionBill? ConstructionBill { get; init; }
+}
+
+/// <summary>ADR-038: shares of a works' capital cost paid in goods (bought at the town's market), in canonical good order.</summary>
+public sealed record ConstructionBill(int[] Goods, Fixed[] Shares, Fixed ShortfallPremium, Fixed MaxShareOfStock)
+{
+    public Fixed TotalShare
+    {
+        get { var t = Fixed.Zero; foreach (var x in Shares) t += x; return t; }
+    }
 }
 
 public sealed class GameDataException(string message) : Exception(message);
