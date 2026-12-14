@@ -50,6 +50,23 @@ public class CreditTests
     }
 
     [Fact]
+    public void Works_ShortOfCash_DrawOnAnOverdraft()
+    {
+        var sim = Gentry();
+        sim.State.Firms[0].Cash += 9_600_000;
+        sim.Execute(new BuildCommand(0, P, "birmingham", "hardware_workshop"));
+        Assert.Contains(sim.Snapshot().Buildings, b => b.Firm == P);
+        sim.State.Firms[0].Cash = -480_000; // £500 overdrawn with no line: running costs can't be paid from cash
+        Assert.Empty(sim.Snapshot().Credit!.Loans.Where(l => l.Firm == P));
+        sim.StepMonth();
+        var s1 = sim.Snapshot();
+        Assert.True(s1.Credit!.Loans.Any(l => l.Kind == "overdraft" && l.Firm == P && l.FeesPaid > 0),
+            $"cash {s1.Player!.Cash}; offer {s1.Credit.OffersFor(P)!.Banks.Max(o => o.OverdraftLimit)} {string.Join(";", s1.Credit.OffersFor(P)!.Banks.Select(o => o.OverdraftWhyNot))}");
+        Assert.True(s1.Player!.CreditLimit > 0);
+        Assert.DoesNotContain(s1.Buildings, b => b.Firm == P && b.Status == "NoCash");
+    }
+
+    [Fact]
     public void Build_CanUseAnArrangedOverdraft()
     {
         var sim = Gentry();

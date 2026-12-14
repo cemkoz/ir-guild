@@ -290,6 +290,10 @@
         "collateralShare": {
           "type": "number",
           "minimum": 0
+        },
+        "autoForWorks": {
+          "type": "boolean",
+          "description": "A non-AI firm short of cash for wages or running costs takes the best overdraft its banks offer, fee included."
         }
       },
       "required": [
