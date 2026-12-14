@@ -374,7 +374,7 @@ public partial class OrderBuilder : VBoxContainer
                 long sold = Math.Min(sell, absHere * 4);
                 long rev = sold > 0 ? g.Sim.QuoteSell(_city, _good, sold) : 0;
                 Fig("ON OFFER", Q(sell), "free stock over your level, plus a month's output");
-                Fig("EST. SALES", Q(sold), sell == 0 ? "nothing to offer" : held ? "market price below your floor" : absHere > 0 ? $"all sellers share about {Q(absHere)} a week" : "no uptake this week", sell > 0 && absHere == 0 ? Palette.LossText : null);
+                Fig("EST. SALES", Q(sold), sell == 0 ? "nothing to offer" : held ? "market price below your floor" : absHere > 0 ? $"four-week average · {Q(absHere)} a week across sellers" : "no sales at the four-week average", sell > 0 && absHere == 0 ? Palette.LossText : null);
                 if (sell > sold) Fig("STILL ON OFFER", Q(sell - sold), weeks > 0 ? $"about {weeks - 4} weeks more" : "");
                 if (localMarket.Status == GoodStatus.Active) Net(rev, g.Sim.QuoteSellNow(_city, _good, sell), "vs selling it all to the dealers now");
                 Curve(sell, absHere);
@@ -410,7 +410,7 @@ public partial class OrderBuilder : VBoxContainer
                     bool held = dest.Status == GoodStatus.Active && dest.PriceFarthings < PerUnit(_floor);
                     long absThere = dest.Status == GoodStatus.Active && !held ? dest.AbsorptionPerWeek : 0, sold = Math.Min(sent, absThere * GameClock.WeeksPerMonth);
                     long rev = sold > 0 && dest.Status == GoodStatus.Active ? g.Sim.QuoteSell(_to, _good, sold) : 0;
-                    Fig("EST. SALES", Q(sold), sent == 0 ? "nothing to send" : dest.Status != GoodStatus.Active ? "no market there" : held ? "market price below your floor" : sold > 0 ? $"at {Ui.UnitPrice(rev / sold, gd)} average" : "no uptake this week", sent > 0 && sold == 0 ? Palette.LossText : null);
+                    Fig("EST. SALES", Q(sold), sent == 0 ? "nothing to send" : dest.Status != GoodStatus.Active ? "no market there" : held ? "market price below your floor" : sold > 0 ? $"at {Ui.UnitPrice(rev / sold, gd)} average" : "no sales at the four-week average", sent > 0 && sold == 0 ? Palette.LossText : null);
                     if (sent > sold) Fig("STILL ON OFFER", Q(sent - sold), absThere > 0 ? $"about {(sent - sold + absThere - 1) / absThere} weeks more" : "");
                     long here = Math.Min(sent, absHere * 4);
                     Net(rev - carriage, here > 0 ? g.Sim.QuoteSell(_city, _good, here) : 0, $"vs selling it here in {g.City(_city).Name}");
@@ -427,11 +427,11 @@ public partial class OrderBuilder : VBoxContainer
         }
     }
 
-    /// <summary>Weekly fills at today's pace: sold (verdigris) and still on offer (Prussian) for four weeks.</summary>
+    /// <summary>Weekly fills at the four-week average: sold (verdigris) and still on offer (Prussian) for four weeks.</summary>
     private void Curve(long offered, long perWeek)
     {
         var gd = _game.Good(_good);
-        _curveHead.Text = "HOW IT WOULD SELL, WEEK BY WEEK, AT TODAY'S PACE";
+        _curveHead.Text = "HOW IT WOULD SELL, WEEK BY WEEK, AT THE FOUR-WEEK AVERAGE";
         var left = new long[4]; var sold = new long[4];
         long rest = offered;
         for (int w = 0; w < 4; w++) { sold[w] = Math.Min(rest, perWeek); rest -= sold[w]; left[w] = rest; }

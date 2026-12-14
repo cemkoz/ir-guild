@@ -99,8 +99,8 @@ public partial class Main
                 if (below || slow || market.AbsorptionPerWeek == 0)
                 {
                     var why = below ? "The posted price is below your minimum."
-                        : market.AbsorptionPerWeek == 0 ? "The town is taking no offers this week."
-                        : $"All sellers share demand of about {Ui.Qty(market.AbsorptionPerWeek)} {good.Unit} a week.";
+                        : market.AbsorptionPerWeek == 0 ? "No weekly sales expected at the four-week average."
+                        : $"At the four-week average, sellers share about {Ui.Qty(market.AbsorptionPerWeek)} {good.Unit} a week.";
                     yield return new($"{good.Name} · {(below || market.AbsorptionPerWeek == 0 ? "sales held" : "slow sales")}",
                         $"Your house has {Ui.Qty(offer.Quantity)} {good.Unit} unsold in {town}. {why}",
                         "Selling desk", () => OpenSellingDesk(good.Id));

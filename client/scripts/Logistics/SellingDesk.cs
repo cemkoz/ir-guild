@@ -200,11 +200,11 @@ public partial class SellingDesk : VBoxContainer
             _body.AddChild(card);
         }
 
-        // ── Left on offer, week by week, at today's floors and pace.
+        // ── Left on offer, week by week, at today's floors and the four-week average.
         var rule = new HBoxContainer();
         rule.AddThemeConstantOverride("separation", Kit.Px(12));
         rule.AddChild(Kit.Label("LEFT ON OFFER, WEEK BY WEEK", Kit.Caps, 14, Palette.Ink));
-        rule.AddChild(Kit.Label("AT TODAY'S FLOORS AND PACE · ALL TOWNS", Kit.Caps, 13, Palette.InkSoft));
+        rule.AddChild(Kit.Label("TODAY’S FLOORS · FOUR-WEEK AVERAGE", Kit.Caps, 13, Palette.InkSoft));
         _body.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(8)) });
         _body.AddChild(rule);
         var left = new long[7];
@@ -216,7 +216,7 @@ public partial class SellingDesk : VBoxContainer
         }
         var chart = new WeekBars(left) { CustomMinimumSize = new Vector2(Kit.Px(1200), Kit.Px(220)), SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         _body.AddChild(chart);
-        _body.AddChild(Kit.Label($"Estimated at today’s pace. Sellers share about {g.Data.Economy.AbsorptionShare.MulRound(100)}% of weekly trade.",
+        _body.AddChild(Kit.Label($"Estimated from the four-week average. Sellers share about {g.Data.Economy.AbsorptionShare.MulRound(100)}% of weekly trade.",
             Kit.Italic, 19, Palette.InkSoft, true));
     }
 
