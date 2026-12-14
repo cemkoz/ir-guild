@@ -1,0 +1,17 @@
+{
+  "notes": "Historical price paths as a multiple of the good's 1770 base price (goods.json). price_stability.py divides sim prices by these before testing volatility, so a historical trend (Cort puddling, hot blast, Bessemer) is not flagged as instability. Piecewise linear, flat beyond the ends.",
+  "paths": {
+    "bar_iron": {
+      "source": "uk_iron_and_metal_prices_1770_1800 (bar £13-20 1782-1800); uk_iron_regional_prices_1770_1913 (Welsh/Staffordshire bar £6-7.25 1830-50); 1880/1913 recall (£6, £7.5), base £18",
+      "points": [[1770, 1.0], [1800, 1.0], [1830, 0.38], [1850, 0.38], [1880, 0.33], [1913, 0.42]]
+    },
+    "pig_iron": {
+      "source": "uk_iron_regional_prices_1770_1913 (£4.5 1770, £8 1800, Scotch £2.2 1850, UK £4.20 1900, £4.24 1913), base £6",
+      "points": [[1770, 0.75], [1800, 1.33], [1850, 0.37], [1900, 0.7], [1913, 0.71]]
+    },
+    "steel": {
+      "source": "recall (placeholder): crucible/blister ~£40-50 to 1860; Bessemer rails ~£12 1870s, ~£5-8 1880-1913; base £40",
+      "points": [[1770, 1.0], [1856, 1.0], [1875, 0.3], [1885, 0.18], [1913, 0.18]]
+    }
+  }
+}
