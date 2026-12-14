@@ -15,7 +15,32 @@ namespace IRGuild.Client;
 /// </summary>
 public partial class Main
 {
-    private bool _familySeats;   // Family tab: false = your family (council), true = country seats
+    // Existing House, H and country-seat shortcuts also use this switch.
+    private bool _showSeats;
+    private bool _familySeats
+    {
+        get => _showSeats;
+        set { _showSeats = value; ResetKnowHow(); }
+    }
+
+    private string? _knowHowIndustry;
+    private Action? _knowHowReturn;
+
+    private void ResetKnowHow()
+    {
+        _knowHowIndustry = null;
+        _knowHowReturn = null;
+    }
+
+    private void OpenKnowHow(string industry, Action? returnToPlot = null)
+    {
+        if (_game?.Experience == null) return;
+        _familySeats = false;
+        _knowHowIndustry = industry;
+        _knowHowReturn = returnToPlot;
+        SelectPage(5);
+        if (_familyBody.GetParent().GetParent() is ScrollContainer scroll) scroll.ScrollVertical = 0;
+    }
 
     private void ShowEstate(string familyId)
     {
@@ -72,32 +97,138 @@ public partial class Main
         _overlay = dim;
     }
 
-    /// <summary>The Family tab's switch between your family and the country seats list.</summary>
+    /// <summary>Three views of the same family card. A scenario without tiers keeps the original council.</summary>
     private void BuildFamilyTab(GameSession g)
     {
         Ui.Clear(_familyBody);
         if (g.Snap.Families is null) { FamilyCouncil.Build(_familyBody, g, Refresh); return; }
+        var experience = g.Experience;
+        var mine = g.Snap.Families.FirstOrDefault(f => f.Firm == g.Me);
+        bool canInspect = experience != null && mine != null && g.Data.Dynasty is { Tiers: true };
+        bool know = canInspect && _knowHowIndustry != null;
         var sw = Ui.Row();
-        foreach (var (seats, label) in new[] { (false, "Your family"), (true, "Country seats") })
+        void Tab(string label, bool selected, Action choose)
         {
-            var b = Ui.Button(label, () => { _familySeats = seats; Refresh(); });
-            b.ToggleMode = true;
-            b.SetPressedNoSignal(_familySeats == seats);
-            sw.AddChild(b);
+            var button = Ui.Button(label, choose);
+            button.ToggleMode = true;
+            button.SetPressedNoSignal(selected);
+            sw.AddChild(button);
         }
-        if (!_familySeats)
-        {
-            var inner = new VBoxContainer();
-            inner.AddThemeConstantOverride("separation", 8);
-            FamilyCouncil.Build(inner, g, Refresh);
-            _familyBody.AddChild(sw);
-            var mineFam = g.Snap.Families.FirstOrDefault(f => f.Firm == g.Me);
-            if (mineFam != null) _familyBody.AddChild(Ui.Button("Go up to the house ›", () => ShowEstate(mineFam.Id), "Your family at home: who is where, and what each is doing"));
-            _familyBody.AddChild(inner);
-            return;
-        }
+        Tab("Your family", !_familySeats && !know, () => { _familySeats = false; Refresh(); });
+        Tab("Country seats", _familySeats, () => { _familySeats = true; Refresh(); });
+        if (canInspect) Tab("Know-how", know, () => OpenKnowHow(_knowHowIndustry ?? "", _knowHowReturn));
         _familyBody.AddChild(sw);
-        SeatsList(_familyBody, g);
+        if (_familySeats) { SeatsList(_familyBody, g); return; }
+        if (know) { BuildKnowHow(mine!, g.Data.Dynasty!, experience!); return; }
+        var inner = Ui.Column(8);
+        FamilyCouncil.Build(inner, g, Refresh);
+        if (mine != null) _familyBody.AddChild(Ui.Button("Go up to the house ›", () => ShowEstate(mine.Id), "Your family at home: who is where, and what each is doing"));
+        _familyBody.AddChild(inner);
+    }
+
+    private void BuildKnowHow(FamilySnapshot house, DynastyData data, ExperienceSnapshot experience)
+    {
+        static string Value(long pm) => (pm / 1000m).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+        static Label Figure(long pm)
+        {
+            var amount = Ui.Label(Value(pm), 15, Palette.Ink);
+            amount.AddThemeFontOverride("font", Kit.Sans);
+            amount.CustomMinimumSize = new Vector2(54, 0);
+            amount.HorizontalAlignment = HorizontalAlignment.Right;
+            return amount;
+        }
+
+        // Finance and carrying contribute related knowledge without having their own buildable works.
+        var industries = experience.Industries.Where(i => data.Industries.Any(d => d.Id == i.Id && d.BuildingTypes.Count > 0))
+            .OrderByDescending(i => i.Works > 0 || i.OwnPermille > 0).ThenByDescending(i => i.OwnPermille).ToList();
+        var selected = industries.FirstOrDefault(i => i.Id == _knowHowIndustry) ?? industries.FirstOrDefault();
+        if (selected == null) { _familyBody.AddChild(Ui.Label("No industrial trades in this scenario.")); return; }
+        _knowHowIndustry = selected.Id;
+        long second = Experience.Threshold(data, 2).MulRound(1000);
+        long top = Experience.Threshold(data, 3).MulRound(1000);
+        _familyBody.AddChild(Ui.Row(Ui.Label($"The {house.Surname} family", 19, Palette.Ink, true), Ui.Caps("Know-how by trade")));
+        _familyBody.AddChild(Ui.Rule());
+        _familyBody.AddChild(Ui.Label($"I   Workshop and pit       II   Works  {Value(second)}       III   Great works  {Value(top)}", 14, Palette.InkSoft, true));
+
+        Control Meter(IndustryKnowHowSnapshot trade)
+        {
+            var bar = KnowBar(trade.OwnPermille, trade.SpilloverPermille, 1000, trade.Works > 0 ? trade.PracticeCeilingPermille : 0);
+            bar.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+            bar.MouseFilter = MouseFilterEnum.Ignore;
+            return bar;
+        }
+
+        foreach (var trade in industries)
+        {
+            bool active = selected.Id == trade.Id;
+            var name = Ui.Label(trade.Name, 15, active ? Palette.Prussian : Palette.Ink, true);
+            name.SizeFlagsStretchRatio = 1.35f;
+            var arrow = Ui.Label(active ? "▾" : "›", 15, Palette.InkSoft);
+            arrow.CustomMinimumSize = new Vector2(14, 0);
+            arrow.HorizontalAlignment = HorizontalAlignment.Center;
+            var row = Ui.Row(name, Meter(trade), Figure(trade.OwnPermille), arrow);
+            row.MouseFilter = MouseFilterEnum.Ignore;
+            var card = new PanelContainer
+            {
+                FocusMode = FocusModeEnum.All, MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.PointingHand,
+                AccessibilityName = $"{trade.Name}, family know-how {Value(trade.OwnPermille)}"
+            };
+            void Face(bool highlight) => card.AddThemeStyleboxOverride("panel", Folio.RowBox(active || highlight));
+            Face(false);
+            card.AddChild(row);
+            card.MouseEntered += () => Face(true);
+            card.MouseExited += () => Face(card.HasFocus());
+            card.FocusEntered += () => Face(true);
+            card.FocusExited += () => Face(false);
+            card.GuiInput += input =>
+            {
+                if (input is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } && !input.IsActionPressed("ui_accept")) return;
+                card.AcceptEvent();
+                if (trade.Id == _knowHowIndustry) return;
+                _knowHowIndustry = trade.Id;
+                BuildFamilyTab(_game!);
+            };
+            _familyBody.AddChild(card);
+        }
+
+        var paper = new PanelContainer();
+        paper.AddThemeStyleboxOverride("panel", UiTheme.Box(Palette.PaperLight, Palette.PaperEdge, 1, 0, 13, 11));
+        var details = Ui.Column(7);
+        paper.AddChild(details);
+        _familyBody.AddChild(paper);
+        details.AddChild(Ui.Row(Ui.Label(selected.Name, 18, Palette.Ink, true), Figure(selected.OwnPermille)));
+        details.AddChild(Meter(selected));
+        if (selected.SpilloverPermille > 0 && selected.SpilloverFrom is { } from)
+        {
+            string source = experience.Industries.FirstOrDefault(i => i.Id == from)?.Name ?? from;
+            details.AddChild(Ui.Label($"Striped band   +{Value(selected.SpilloverPermille)} from {source} · tier II only", 14, Palette.Prussian, true));
+        }
+        else details.AddChild(Ui.Label("No help from related trades.", 14, Palette.InkSoft, true));
+
+        details.AddChild(Ui.Rule());
+        if (selected.Works > 0)
+        {
+            details.AddChild(Ui.Label($"Your works can teach up to {Value(selected.PracticeCeilingPermille)}.", 15, Palette.Ink, true));
+            if (selected.OwnPermille < selected.PracticeCeilingPermille)
+                details.AddChild(Ui.Label(FormattableString.Invariant($"{selected.Works} works · learning {selected.LearnRatePermille / 10m:0.#}% of the gap each year."), 14, Palette.InkSoft, true));
+            else if (selected.PracticeCeilingPermille < 1000)
+                details.AddChild(Ui.Label("Build a higher-tier works to learn more.", 14, Palette.InkSoft, true));
+        }
+        else
+        {
+            string hint = selected.OwnPermille < second && selected.OwnPermille + selected.SpilloverPermille >= second
+                ? "Related experience opens tier II." : "Build in this trade to start learning.";
+            details.AddChild(Ui.Label(hint, 14, Palette.Ink, true));
+        }
+        if (selected.TopTierSlots > 0 || selected.TopTierUsed > 0)
+            details.AddChild(Ui.Label($"Family managers in use   {selected.TopTierUsed} of {selected.TopTierSlots}", 15, Palette.Prussian, true));
+
+        if (_knowHowReturn is { } back)
+        {
+            var returnButton = Ui.Button("‹ Return to plot", () => { ResetKnowHow(); back(); });
+            returnButton.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
+            _familyBody.AddChild(returnButton);
+        }
     }
 
     private void SeatsList(VBoxContainer body, GameSession g)

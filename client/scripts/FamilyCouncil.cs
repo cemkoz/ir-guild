@@ -64,7 +64,7 @@ public static class FamilyCouncil
             var verdict = suit is { Suitors.Count: > 0 } && !m.Held ? Folio.Verdict.Marginal : Folio.Verdict.Neutral;
             Folio.AddRow(body, "members", m.Id.ToString(CultureInfo.InvariantCulture), null, m.Name, desc, Array.Empty<Folio.Figure>(), verdict,
                 verdict == Folio.Verdict.Marginal ? "MARRIAGEABLE" : null, () => MemberFolio(g, dd, fam, mm, suit, refresh), refresh,
-                lead: new Portrait(Spec(g, fam, m), 48));
+                lead: CouncilPortrait(g, fam, dd, m, 48));
         }
 
         // ── Sons-in-law ──
@@ -83,7 +83,7 @@ public static class FamilyCouncil
                             "How much of the family's interest he takes as his own (40–80%). Children and a happy match raise it; widowhood and quarrels lower it."),
                         new("Best trade", BestTrade(dd, s.KnowHowPermille)),
                         new("Runs", s.Manages is long sb ? WorksName(g, sb) : "nothing"),
-                    }, Folio.Verdict.Neutral, null, () => AppointFolio(g, fam, ss, refresh), refresh, lead: new Portrait(Spec(g, fam, s), 48));
+                    }, Folio.Verdict.Neutral, null, () => AppointFolio(g, fam, ss, refresh), refresh, lead: CouncilPortrait(g, fam, dd, s, 48));
             }
         }
 
@@ -186,7 +186,7 @@ public static class FamilyCouncil
         // ── Top: portrait beside the facts; then character and know-how (the panel is narrow, so these stack) ──
         var top = new HBoxContainer();
         top.AddThemeConstantOverride("separation", 20);
-        top.AddChild(new Portrait(Spec(g, fam, m), 96) { TooltipText = m.Name, SizeFlagsVertical = Control.SizeFlags.ShrinkBegin });
+        top.AddChild(CouncilPortrait(g, fam, dd, m, 96));
         var side = Ui.Column(0);
         side.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         var facts = new List<(string, string, string?)>
@@ -463,6 +463,28 @@ public static class FamilyCouncil
         win.CloseRequested += win.QueueFree;
         anchor.GetTree().Root.AddChild(win);
         win.PopupCentered();
+    }
+
+    // Mirror FamilyTopSlots eligibility. A son-in-law heading his own house cannot also run ours.
+    private static Portrait CouncilPortrait(GameSession g, FamilySnapshot fam, DynastyData dd, PersonSnapshot person, int width)
+    {
+        var portrait = new Portrait(Spec(g, fam, person), width) { TooltipText = person.Name, SizeFlagsVertical = Control.SizeFlags.ShrinkBegin };
+        if (!dd.Tiers || g.Experience == null || person.Age < dd.File.Demography.AdultAge ||
+            (!person.Male && person.Id != fam.HeadId) ||
+            (person.Role == "son-in-law" && g.Snap.Families!.Any(f => f.HeadId == person.Id))) return portrait;
+        long threshold = Experience.Threshold(dd, 3).MulRound(1000);
+        var trades = dd.Industries.Where((industry, i) => industry.BuildingTypes.Count > 0 && person.KnowHowPermille[i] >= threshold)
+            .Select(industry => industry.Name).ToList();
+        if (trades.Count == 0) return portrait;
+        portrait.TooltipText = $"{person.Name} can manage great works in {string.Join(", ", trades)}.";
+        var centre = new Vector2(width - 7, 9);
+        var star = Enumerable.Range(0, 10).Select(i => centre + Vector2.Up.Rotated(i * Mathf.Tau / 10) * (i % 2 == 0 ? 9 : 4)).ToArray();
+        portrait.Draw += () =>
+        {
+            portrait.DrawCircle(centre, 11, Palette.Ink);
+            portrait.DrawColoredPolygon(star, new Color("f4cb85"));
+        };
+        return portrait;
     }
 
     private static PortraitSpec Spec(GameSession g, FamilySnapshot fam, PersonSnapshot m) =>

@@ -159,6 +159,10 @@ public partial class Main : Control
             if (_args.TryGetValue("found", out var fo) && fo.Split(':') is { Length: 2 } fp
                 && _game!.Snap.Cities.FirstOrDefault(x => x.Id == fp[0])?.Growth?.Civic?.Found.FirstOrDefault(o => o.Type == fp[1]) is { } fopt) ShowFoundSheet(fp[0], fopt);
             if (_args.ContainsKey("seats")) { _familySeats = true; _tabs.CurrentTab = 5; Refresh(); }
+            if (_args.TryGetValue("knowhow", out var industry)) OpenKnowHow(industry);
+            if (_args.ContainsKey("managers")) OpenManagers();
+            if (_args.TryGetValue("hire", out var town))
+                OpenHiring(_game!.Snap.Cities.Any(c => c.Id == town) ? town : _city, preview);
             if (_args.TryGetValue("letter", out var lt)) { while (_tutStep >= 0 && _tutStep < int.Parse(lt, CultureInfo.InvariantCulture) - 1) NextLetter(); }
         }
         else
@@ -321,6 +325,11 @@ public partial class Main : Control
         _overlay = null;
         _ready = _mapClickArmed = false;
         _buildSite = null;
+        ClearHiring();
+        _waitingForHire = null;
+        _managersOpen = _showPayroll = false;
+        _assignExpert = _dismissExpert = null;
+        ResetKnowHow();
         _displayedTownPage = null;
         _routeReturn = null;
         _speedButtons.Clear();
@@ -411,7 +420,13 @@ public partial class Main : Control
         cardStack.AddChild(MakeContext());
         _card.AddChild(cardStack);
         _tabs = new TabContainer { TabsVisible = false, SizeFlagsVertical = SizeFlags.ExpandFill, ClipContents = true, ClipTabs = true };
-        _tabs.TabChanged += _ => { if (_ready) { ShowCardTabs(); Refresh(); } };
+        _tabs.TabChanged += _ =>
+        {
+            if (!_ready) return;
+            if (_tabs.CurrentTab != 5) ResetKnowHow();
+            ShowCardTabs();
+            Refresh();
+        };
         cardStack.AddChild(_tabs);
         _buildCard = new VBoxContainer { Visible = false, SizeFlagsVertical = SizeFlags.ExpandFill };
         cardStack.AddChild(_buildCard);
@@ -702,6 +717,7 @@ public partial class Main : Control
 
     private void ShowCardTabs()
     {
+        ClearHiring();
         var site = _buildSite;
         _buildSite = null;
         _cityView?.SetPreview(null, null);
@@ -770,14 +786,15 @@ public partial class Main : Control
         Refresh();
     }
 
-    private void OpenPlot(string plotId, BuildingSnapshot? b, string? preview = null)
+    private void OpenPlot(string plotId, BuildingSnapshot? b, string? preview = null, BuildReturn? resume = null)
     {
+        ClearHiring();
         var g = _game!;
         if (b != null && b.Firm != g.Me) return;
         var plot = g.CitySnap(_city).Plots.First(p => p.Id == plotId);
         if (b != null) { InspectWorks(b.Id); return; }
         var content = Ui.Column(10);
-        content.AddChild(BuildListContent(plot, plotId, preview));
+        content.AddChild(BuildListContent(plot, plotId, preview, resume));
         content.SizeFlagsVertical = SizeFlags.ExpandFill;
         var back = Ui.Button("‹ Back", ShowCardTabs, "Back to the town card (Esc)");
         back.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
@@ -851,6 +868,8 @@ public partial class Main : Control
         if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
         SyncContext();
         RefreshDock();
+        RefreshHiring(g);
+        RefreshBuildPermission();
         switch (_tabs.CurrentTab)
         {
             case 0: RefreshCity(); break;
@@ -1091,6 +1110,12 @@ public partial class Main : Control
 
         _cityBody.AddChild(Ui.Rule());
         _cityBody.AddChild(InfoLink(c.Abroad ? "overseas" : "towns", _city, "Plots, local trade, banks and carriage"));
+        if (!c.Abroad && g.Experience != null)
+        {
+            _cityBody.AddChild(Ui.Rule());
+            _cityBody.AddChild(Ui.Row(Ui.Label("Managers", 18, null, true),
+                ManagerButton("Hire a manager ›", () => OpenHiring(_city))));
+        }
     }
 
     private static readonly string[] CrestFiles = { "crest_ex1_cog_pale", "crest_ex2_beehive", "crest_ex3_widow_sheaf", "crest_ex4_ship_chief",
@@ -1359,6 +1384,7 @@ public partial class Main : Control
                        : Ui.Label("no market here: ship it", 12, UiTheme.InkSoft))));
         }
         foreach (var (rows, item) in g.Sectors.Goods(_firmBody, "firm-stock", stock, x => x.good)) rows.AddChild(item.row);
+        AddManagers(g);
     }
 
     /// <summary>The session the static status/output helpers read (set on every refresh).</summary>

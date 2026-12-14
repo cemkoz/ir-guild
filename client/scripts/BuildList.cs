@@ -5,6 +5,7 @@ using System.Linq;
 using Godot;
 using IRGuild.Sim;
 using IRGuild.Sim.Commands;
+using IRGuild.Sim.Dynasty;
 using IRGuild.Client.Widgets;
 
 namespace IRGuild.Client;
@@ -13,7 +14,7 @@ namespace IRGuild.Client;
 public partial class Main
 {
     private sealed record BuildOption(IRGuild.Sim.Data.BuildingType Type, bool Fits, bool ResourceOk, bool NotYet, string? Method,
-        TechnologySnapshot? Tech, long Cost, long Wages, long Estimate, long Low, long High, bool Affordable, string Missing, bool HasQuote, long FreightAdjustment, int Samples, string? NoBuyer, IRGuild.Sim.Dynasty.BuildGateSnapshot? Gate)
+        TechnologySnapshot? Tech, long Cost, long Wages, long Estimate, long Low, long High, bool Affordable, string Missing, bool HasQuote, long FreightAdjustment, int Samples, string? NoBuyer, BuildGateSnapshot? Gate)
     {
         public bool Buildable => Fits && ResourceOk && !NotYet && Gate?.Ok != false;
     }
@@ -30,6 +31,7 @@ public partial class Main
         var tech = method is null ? null : TechOf(method);
         long cost = tech?.BuildCostPerLevel ?? bt.BuildCostFarthings;
         long wages = tech?.WagesPerLevel ?? bt.WagesPerMonthFarthings;
+        var gate = g.BuildGate(bt.Id);
         long est = 0, lo = 0, hi = 0;
         string missing = "";
         bool quoted = true;
@@ -42,12 +44,16 @@ public partial class Main
             // Inputs with no market in this town: the sim's estimate prices them at the national normal price as if they
             // could be had here. Cem: flag them and price them delivered from the cheapest home town instead.
             (missing, extra, quoted) = MissingInputs(bt, method);
-            est -= extra; lo -= extra; hi -= extra;
+            // A hired manager moves from family overhead to this works when it is built.
+            long managerPay = gate?.UsesExpert is long id
+                ? g.Experience?.Experts.FirstOrDefault(e => e.Id == id)?.SalaryPerMonthFarthings ?? 0 : 0;
+            long adjustment = extra + managerPay;
+            est -= adjustment; lo -= adjustment; hi -= adjustment;
         }
         var chosen = method == null ? null : g.Data.Technology?.Methods.FirstOrDefault(m => m.Id == method);
         var recipe = g.Data.Recipes[chosen?.Recipe ?? bt.Recipe];
         string? noBuyer = recipe.Outputs.Select(q => g.Data.Goods[q.Good]).FirstOrDefault(gd => g.Market(_city, gd.Id).Status != GoodStatus.Active)?.Name;
-        return new BuildOption(bt, fits, resourceOk, notYet, method, tech, cost, wages, est, lo, hi, g.Player.Cash + g.Player.CreditLimit >= cost, missing, quoted && noBuyer == null, extra, samples, noBuyer, g.BuildGate(bt.Id));
+        return new BuildOption(bt, fits, resourceOk, notYet, method, tech, cost, wages, est, lo, hi, g.Player.Cash + g.Player.CreditLimit >= cost, missing, quoted && noBuyer == null, extra, samples, noBuyer, gate);
     }
 
     /// <summary>
@@ -148,20 +154,37 @@ public partial class Main
         return opening > year && opening <= year + 10 ? opening : null;
     }
 
+    // Carry only plain values across a detour. The original card may have been freed by the time
+    // the player hires a manager, and another house may have built on the plot in the meantime.
+    private sealed record BuildReturn(Dictionary<string, string> Methods, string Search, int Scope, int ListScroll, int DetailScroll);
+
+    private void ResumeBuild(GameSession g, string city, string plotId, string type, BuildReturn state)
+    {
+        if (_game != g) return;
+        if (_city != city || !_cityView.Visible) EnterCity(city);
+        else SelectCity(city);
+        var site = g.CitySnap(city).Plots.FirstOrDefault(p => p.Id == plotId);
+        if (site != null && site.Building == null && (site.ReservedFor == null || site.ReservedFor == g.Me))
+            OpenPlot(plotId, null, type, state);
+    }
+
+    private Action? _checkBuildPermission;
+    private void RefreshBuildPermission() => _checkBuildPermission?.Invoke();
+
     /// <summary>The build list for a vacant plot: header, scrolling rows, and the Place button for the open row.</summary>
-    private Control BuildListContent(PlotSnapshot plot, string plotId, string? open)
+    private Control BuildListContent(PlotSnapshot plot, string plotId, string? open, BuildReturn? resume)
     {
         // Retain method choices across quote refreshes, never across construction sites.
-        var methodsByType = new Dictionary<string, string>();
+        var methodsByType = resume?.Methods ?? new Dictionary<string, string>();
         var g = _game!;
         var content = Ui.Column(8);
         content.SizeFlagsVertical = SizeFlags.ExpandFill;
         var options = g.Data.BuildingTypes.Where(bt => g.WorksAvailable(bt)
             && g.Data.Recipes[bt.Recipe].Outputs.Any(q => g.Snap.Goods[q.Good].Status != GoodStatus.NotYet))
-            .Select(t => Option(t, plot)).ToList();
+            .Select(t => Option(t, plot, methodsByType.GetValueOrDefault(t.Id))).ToList();
         var upcoming = g.Data.BuildingTypes.Where(bt => bt.FitsPlot(plot.Kind) && !options.Any(o => o.Type.Id == bt.Id))
             .Select(bt => (type: bt, year: FutureWorksYear(bt))).Where(x => x.year != null).OrderBy(x => x.year).ToList();
-        int toBuild = options.Count(o => o.Buildable);
+        int toBuild = options.Count(o => o.Fits && o.ResourceOk && !o.NotYet);
         options = options.OrderBy(o => o.Buildable ? (o.HasQuote ? 0 : 1) : o.NotYet && o.Fits ? 2 : 3).ThenBy(o => o.Buildable ? -o.Estimate : o.Cost).ToList();
 
         var list = Ui.Column(0);
@@ -212,7 +235,8 @@ public partial class Main
         place.Pressed += () => placeAction?.Invoke();
 
         var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever, VerticalScrollMode = ScrollContainer.ScrollMode.Reserve };
-        int previousScroll = 0;
+        int scope = resume?.Scope ?? 0;
+        int previousScroll = resume?.ListScroll ?? 0;
         back.Pressed += () =>
         {
             open = null;
@@ -228,14 +252,16 @@ public partial class Main
         }
         bool Matches(BuildOption o, string query)
         {
-            if (types.Selected == 1 && !o.Buildable) return false;
+            // A fit is physical. A lock should still teach the player what would open this works.
+            if (types.Selected == 1 && (!o.Fits || !o.ResourceOk || o.NotYet)) return false;
             if (query.Length == 0 || o.Type.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase)) return true;
             var method = o.Method == null ? null : g.Data.Technology?.Methods.FirstOrDefault(m => m.Id == o.Method);
             return g.Data.Recipes[method?.Recipe ?? o.Type.Recipe].Outputs.Any(q =>
                 g.Data.Goods[q.Good].Name.Contains(query, StringComparison.CurrentCultureIgnoreCase));
         }
+        types.Select(scope);
+        search.Text = resume?.Search ?? "";
         search.TextChanged += _ => { scroll.ScrollVertical = 0; Fill(); };
-        int scope = 0;
         types.ItemSelected += index =>
         {
             if (index >= 3)
@@ -279,20 +305,25 @@ public partial class Main
                         Modulate = new Color(1, 1, 1, .5f) };
                     var muted = new PanelContainer();
                     muted.AddThemeStyleboxOverride("panel", Folio.RowBox(false));
-                    muted.AddChild(Ui.Row(icon, Ui.Label(type.Name, 17, UiTheme.InkSoft, true), Ui.Label($"from {year}", 15, UiTheme.InkSoft)));
+                    muted.AddChild(Ui.Row(icon, Ui.Label(type.Name, 17, UiTheme.InkSoft, true), TierMark(type.Tier), Ui.Label($"from {year}", 15, UiTheme.InkSoft)));
                     rows.AddChild(muted);
                 }
             }
             else if (options.FirstOrDefault(x => x.Type.Id == open) is { } o)
             {
-                list.AddChild(BuildFolio(o, plot, warnings, Refill, method => { methodsByType[o.Type.Id] = method; Refill(); }));
+                string id = o.Type.Id, city = _city;
+                Action SaveReturn()
+                {
+                    var state = new BuildReturn(new(methodsByType), search.Text, scope, previousScroll, scroll.ScrollVertical);
+                    return () => ResumeBuild(g, city, plotId, id, state);
+                }
+                list.AddChild(BuildFolio(o, plot, warnings, Refill, method => { methodsByType[id] = method; Refill(); }, SaveReturn));
                 if (o.Fits) _cityView.SetPreview(plotId, o.Type.Id);
                 place.Visible = true;
                 place.Text = $"Build {o.Type.Name}   {Ui.Money(o.Cost)}";
                 place.Disabled = !o.Buildable || !o.Affordable;
                 place.TooltipText = !o.Fits ? "Needs another kind of plot" : !o.ResourceOk ? "The resource it needs isn't found here"
                     : o.NotYet ? "No method for it is known yet" : o.Gate is { Ok: false } denied ? denied.Reason ?? "Experience required" : !o.Affordable ? "More than your cash plus credit line" : "Build only. Supply plans are separate.";
-                string id = o.Type.Id, city = _city;
                 placeAction = () =>
                 {
                     if (g.BuildGate(id)?.Ok == false) { Refill(); return; }
@@ -311,6 +342,16 @@ public partial class Main
                 .OrderBy(o => o.Buildable ? (o.HasQuote ? 0 : 1) : o.NotYet && o.Fits ? 2 : 3).ThenBy(o => o.Buildable ? -o.Estimate : o.Cost).ToList();
             Fill();
         }
+        void UpdatePermission()
+        {
+            if (!content.IsVisibleInTree() || _game != g || _buildSite is not { } site || site.City != _city || site.Plot != plotId) return;
+            if (!options.Any(o => o.Gate != g.BuildGate(o.Type.Id))) return;
+            int retained = scroll.ScrollVertical;
+            Refill();
+            scroll.SetDeferred(ScrollContainer.PropertyName.ScrollVertical, retained);
+        }
+        _checkBuildPermission = UpdatePermission;
+        content.TreeExiting += () => { if (_checkBuildPermission == UpdatePermission) _checkBuildPermission = null; };
         Fill();
         var inner = Ui.Pad(list, 0);
         inner.AddThemeConstantOverride("margin_right", 12); // clear of the scrollbar
@@ -319,6 +360,7 @@ public partial class Main
         content.AddChild(scroll);
         content.AddChild(warnings);
         content.AddChild(place);
+        if (resume != null) scroll.SetDeferred(ScrollContainer.PropertyName.ScrollVertical, resume.DetailScroll);
         return content;
     }
 
@@ -339,7 +381,8 @@ public partial class Main
         var names = Ui.Column(0);
         names.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         names.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        names.AddChild(Ui.Label(o.Type.Name, 18, o.Buildable ? UiTheme.Ink : UiTheme.InkSoft, true));
+        var name = Ui.Label(o.Type.Name, 18, o.Buildable ? UiTheme.Ink : UiTheme.InkSoft, true);
+        names.AddChild(name);
         var (vt, vc) = !o.Fits ? ("▨ other plot", Palette.InkFaint)
             : !o.ResourceOk ? ("▨ no " + g.Data.Goods[o.Type.RequiresResource].Name.ToLowerInvariant() + " here", Palette.InkFaint)
             : o.NotYet ? ("◌ not yet available", Palette.InkFaint)
@@ -351,13 +394,19 @@ public partial class Main
             : o.Estimate <= 0 ? ("Loss at full output", Palette.Umber)
             : ("At full output", Palette.Prussian);
         var verdict = Ui.Label(vt, 13, vc, true);
-        if (o.Gate is { Ok: false, Reason: { } reason } && o.Fits && o.ResourceOk && !o.NotYet)
+        if (o.Gate is { Ok: false } gate)
         {
-            verdict.TooltipText = reason;
-            verdict.MouseFilter = MouseFilterEnum.Pass;
+            string reason = gate.Reason ?? "Experience required";
             head.TooltipText = reason;
+            head.AccessibilityName = $"{o.Type.Name} · {reason}";
+            foreach (var item in new Control[] { name, verdict, icon })
+            {
+                item.TooltipText = reason;
+                item.MouseFilter = MouseFilterEnum.Pass;
+            }
+            names.AddChild(Ui.Row(ExperienceLock(reason), verdict));
         }
-        names.AddChild(verdict);
+        else names.AddChild(verdict);
         if (o.Buildable && o.Missing != "")
         {
             var miss = Rich.Label("▲ " + o.Missing, 14, Palette.Umber);
@@ -365,6 +414,7 @@ public partial class Main
             names.AddChild(miss);
         }
         head.AddChild(names);
+        head.AddChild(TierMark(o.Type.Tier));
 
         Control Fig(string label, Control value, float w)
         {
@@ -378,7 +428,7 @@ public partial class Main
         }
         var costL = Ui.Label(Ui.Money(o.Cost), 18, o.Affordable ? UiTheme.Ink : UiTheme.Bad);
         if (!o.Affordable) { costL.TooltipText = "More than your cash plus credit line"; costL.MouseFilter = MouseFilterEnum.Pass; }
-        head.AddChild(Fig("Cost", costL, 70));
+        head.AddChild(Fig("Cost", costL, 82));
         var prof = Ui.Column(2);
         if (o.Buildable && o.HasQuote)
         {
@@ -409,7 +459,7 @@ public partial class Main
         return card;
     }
 
-    private Control BuildFolio(BuildOption o, PlotSnapshot plot, VBoxContainer warnings, Action refill, Action<string> chooseMethod)
+    private Control BuildFolio(BuildOption o, PlotSnapshot plot, VBoxContainer warnings, Action refill, Action<string> chooseMethod, Func<Action> saveReturn)
     {
         var g = _game!;
         var d = g.Data;
@@ -421,18 +471,37 @@ public partial class Main
         long firstTick = g.Tick + (GameClock.DaysPerWeek - GameClock.DayOfWeek(g.Tick)) % GameClock.DaysPerWeek;
         int week = GameClock.WeekOfMonth(firstTick);
         long first = GameClock.Slice(capacity, week, GameClock.WeeksPerMonth);
+        // A slow works may run only one or two batches a month. Quote the first actual
+        // production week so a zero slice cannot claim the empty warehouse covers the inputs.
+        int wait = 0;
+        while (first == 0 && capacity > 0 && wait < GameClock.WeeksPerMonth - 1)
+        {
+            week = (week + 1) % GameClock.WeeksPerMonth;
+            wait++;
+            first = GameClock.Slice(capacity, week, GameClock.WeeksPerMonth);
+        }
+        string period = wait == 0 ? "First week" : $"First batch · week {wait + 1}";
         long after = g.Player.Cash - o.Cost;
         long wageLevel = g.Snap.Wages?.Towns.FirstOrDefault(t => t.City == city)?.LevelPermille ?? 1000;
-        long payroll = o.Wages * wageLevel / 1000;
+        long salary = o.Gate?.UsesExpert is long expertId
+            ? g.Experience?.Experts.FirstOrDefault(e => e.Id == expertId)?.SalaryPerMonthFarthings ?? 0 : 0;
+        long payroll = o.Wages * wageLevel / 1000 + salary;
         long licence = o.Tech is { } tech && tech.PatentUntilYear > g.Snap.Year ? tech.LicencePerBatch : 0;
         long running = (method?.ConversionPerBatch ?? recipe.ConversionCostFarthings) + licence;
-        long weekCost = GameClock.Slice(payroll, week, GameClock.WeeksPerMonth) + running * first;
+        long weekCost = running * first;
+        for (int offset = 0; offset <= wait; offset++)
+        {
+            int part = (week + GameClock.WeeksPerMonth - offset) % GameClock.WeeksPerMonth;
+            weekCost += GameClock.Slice(payroll - salary, part, GameClock.WeeksPerMonth)
+                      + GameClock.Slice(salary, part, GameClock.WeeksPerMonth);
+        }
         bool quote = o.Buildable && o.HasQuote;
 
         var paper = Ui.Column(8);
         var name = Ui.Label(o.Type.Name, 24, Palette.Ink, true);
         Ui.UseDisplayFont(name);
-        var title = Ui.Row(name);
+        bool showGate = o.Gate is { } gate && (!gate.Ok || gate.Tier == 3 || gate.Via is "related" or "expert");
+        var title = showGate ? Ui.Row(name) : Ui.Row(TierMark(o.Type.Tier), name);
         if (methods.Count > 1)
         {
             var pick = new OptionButton { FitToLongestItem = false, ClipText = true,
@@ -501,7 +570,7 @@ public partial class Main
         if (!o.Fits) Warn($"Needs a {string.Join(" or ", o.Type.PlotKinds.Select(CityView.KindName))} plot. This is a {CityView.KindName(plot.Kind)} plot.");
         if (!o.ResourceOk) Warn($"No local {d.Goods[o.Type.RequiresResource].Name.ToLowerInvariant()}.");
         if (o.NotYet) Warn("No production method is available yet.");
-        if (o.Gate is { Ok: false, Reason: { } reason }) Warn(reason);
+        if (showGate) paper.AddChild(BuildRequirement(g, city, o.Gate!, saveReturn));
         if (!o.Affordable) Warn($"Construction exceeds available credit by {Ui.Money(-after - g.Player.CreditLimit)}.");
         if (!o.Buildable) return paper;
 
@@ -512,7 +581,7 @@ public partial class Main
         }
         string made = string.Join(" + ", recipe.Outputs.Select(Qty));
         string used = string.Join(" + ", recipe.Inputs.Select(Qty));
-        paper.AddChild(Rich.Label("[b]First week[/b]   " + (used.Length > 0 ? used + "   →   " : "") + made, 15));
+        paper.AddChild(Rich.Label($"[b]{period}[/b]   " + (used.Length > 0 ? used + "   →   " : "") + made, 15));
         var risks = new List<string>();
         foreach (var q in recipe.Outputs)
         {
@@ -546,7 +615,7 @@ public partial class Main
             weekCost += price;
             import |= shortfall > 0;
             if (shortfall > 0)
-                risks.Add((market.Status != GoodStatus.Active ? $"No local market for {good.Name.ToLowerInvariant()}. " : "") + $"You need another {Ui.Qty(shortfall)} {good.Unit} of {good.Name.ToLowerInvariant()} for the first week at full output. Arrange supply or production will be limited.");
+                risks.Add((market.Status != GoodStatus.Active ? $"No local market for {good.Name.ToLowerInvariant()}. " : "") + $"You need another {Ui.Qty(shortfall)} {good.Unit} of {good.Name.ToLowerInvariant()} for the first production run. Arrange supply or production will be limited.");
             else if (market.Status != GoodStatus.Active && needed > 0)
                 risks.Add($"No local supply of {good.Name.ToLowerInvariant()}. Replace the stock you use before it runs out.");
             var strip = new PanelContainer();
@@ -565,10 +634,10 @@ public partial class Main
                 // The route editor takes a recurring monthly target. Its first
                 // departure is one weekly share, not the whole amount.
                 long weekly = shortfall > 0 ? shortfall : gap;
-                long monthly = weekly * GameClock.WeeksPerMonth;
+                long monthly = Math.Min(weekly * GameClock.WeeksPerMonth, q.Quantity * capacity);
                 info.AddChild(Ui.Label($"Route draft · {Ui.Qty(monthly)} {good.Unit}/month in weekly loads", 13, Palette.Prussian, true));
                 var plan = Ui.Button("Plan supply  ›", () => OpenRoutePlanner(null, city, good.Id, refill, monthly),
-                    $"Allow {Ui.Qty(weekly)} {good.Unit} each week for your warehouse in {g.City(city).Name}. Choose a source and check travel time. No order is placed here.");
+                    $"Allow {Ui.Qty(monthly)} {good.Unit} per month for your warehouse in {g.City(city).Name}. Choose a source and check travel time. No order is placed here.");
                 plan.FocusMode = FocusModeEnum.All;
                 supply.AddChild(plan);
             }
@@ -577,12 +646,119 @@ public partial class Main
         }
         long headroom = after + g.Player.CreditLimit;
         if (o.Affordable && weekCost > headroom)
-            risks.Add($"First-week costs exceed remaining cash and credit by about {Ui.Money(weekCost - headroom)}" + (import ? " before imports." : "."));
+            risks.Add($"Costs through the first production run exceed remaining cash and credit by about {Ui.Money(weekCost - headroom)}" + (import ? " before imports." : "."));
         if (risks.Count > 0)
             warnings.AddChild(WarningSlip(new("Before you build", string.Join(" ", risks))));
         if (o.NoBuyer == null)
             paper.AddChild(Ui.Italic("Spare output goes on offer weekly. Cash arrives only when buyers take it.", 14, Palette.InkSoft, true));
         return paper;
+    }
+
+    private static TextureRect ExperienceLock(string reason) => new()
+    {
+        Texture = Tex("res://assets/ui/png/icons/24/lock.png"),
+        CustomMinimumSize = new Vector2(20, 20),
+        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+        StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+        SizeFlagsVertical = SizeFlags.ShrinkCenter,
+        MouseFilter = MouseFilterEnum.Pass,
+        TooltipText = reason
+    };
+
+    private Control BuildRequirement(GameSession g, string city, BuildGateSnapshot gate, Func<Action> saveReturn)
+    {
+        static string Skill(long value) => (value / 1000m).ToString("0.00", CultureInfo.InvariantCulture);
+        static Label Figure(string text) => Ui.Label(text, 16, Palette.Ink);
+        var xp = g.Experience!;
+        var trade = xp.Industries.First(i => i.Id == gate.Industry);
+        var expert = xp.Experts.FirstOrDefault(e => e.Id == gate.UsesExpert);
+        bool needsManager = !gate.Ok && gate.Tier == 3 && gate.HavePermille >= gate.NeedPermille;
+        var panel = new PanelContainer();
+        panel.AddThemeStyleboxOverride("panel", UiTheme.Box(Palette.PaperLight, Palette.PaperEdge, 1, 0, 16, 12));
+        var body = Ui.Column(8);
+        panel.AddChild(body);
+        var heading = Ui.Label(trade.Name, 21, UiTheme.Ink, true);
+        Ui.UseDisplayFont(heading);
+        var header = Ui.Row(TierMark(gate.Tier), heading);
+        if (!gate.Ok)
+        {
+            string reason = gate.Reason ?? "Experience required";
+            var lockText = Ui.Label(needsManager ? "Manager required" : "Experience required", 15, UiTheme.InkSoft);
+            header.AddChild(ExperienceLock(reason));
+            header.AddChild(lockText);
+            foreach (var part in new Control[] { heading, lockText, panel })
+            {
+                part.TooltipText = reason;
+                part.MouseFilter = MouseFilterEnum.Pass;
+            }
+        }
+        else if (expert != null) header.AddChild(Ui.Label("Manager available", 15, Palette.Prussian));
+        body.AddChild(header);
+        body.AddChild(Ui.Row(Ui.Label("Family know-how", 15, Palette.Ink, true),
+            Figure($"{Skill(gate.HavePermille)} / {Skill(gate.NeedPermille)}")));
+        if (gate.NeedPermille > 0)
+        {
+            var bar = KnowBar(trade.OwnPermille, gate.SpilloverPermille, gate.NeedPermille);
+            if (!gate.Ok && gate.Reason != null) { bar.TooltipText = gate.Reason; bar.MouseFilter = MouseFilterEnum.Pass; }
+            body.AddChild(bar);
+            var marks = Ui.Row();
+            marks.AddChild(Ui.Label("I  Workshop", 12, UiTheme.InkSoft, true));
+            if (gate.Tier == 3)
+            {
+                var threshold = g.Data.Dynasty!.File.KnowHow.TierThresholds[1];
+                var mid = Ui.Label("II  " + threshold.ToString("0.00", CultureInfo.InvariantCulture), 12, UiTheme.InkSoft, true);
+                mid.HorizontalAlignment = HorizontalAlignment.Center;
+                marks.AddChild(mid);
+            }
+            var end = Ui.Label((gate.Tier == 3 ? "III  " : "II  ") + Skill(gate.NeedPermille), 12, UiTheme.InkSoft, true);
+            end.HorizontalAlignment = HorizontalAlignment.Right;
+            marks.AddChild(end);
+            body.AddChild(marks);
+        }
+        if (gate.SpilloverPermille > 0)
+        {
+            var source = xp.Industries.FirstOrDefault(i => i.Id == trade.SpilloverFrom)?.Name ?? "related trades";
+            body.AddChild(Ui.Label($"{Skill(trade.OwnPermille)} in the trade  ·  +{Skill(gate.SpilloverPermille)} from {source}", 13, UiTheme.InkSoft, true));
+        }
+        if (gate.Tier == 3)
+        {
+            body.AddChild(Ui.Rule());
+            body.AddChild(Ui.Row(Ui.Label("Family managers · tier III", 15, Palette.Ink, true),
+                Figure($"{gate.TopTierUsed} of {gate.TopTierSlots} in use")));
+            int waiting = xp.Experts.Count(e => e.Industry == gate.Industry && e.Building == null && e.KnowHowPermille >= gate.NeedPermille);
+            if (waiting > 0) body.AddChild(Ui.Label(waiting == 1 ? "1 qualified hire waiting" : $"{waiting} qualified hires waiting", 13, UiTheme.InkSoft));
+        }
+        if (gate.Via == "expert")
+            body.AddChild(Ui.Label("Your hired manager will run it" +
+                (expert != null ? $"  ·  {Ui.Money(expert.SalaryPerMonthFarthings)} / month" : ""), 15, Palette.Prussian, true));
+        else if (gate.Via == "related")
+            body.AddChild(Ui.Label("Opened by related experience", 15, Palette.Prussian));
+        else if (!gate.Ok)
+            body.AddChild(Ui.Label(needsManager
+                ? "All qualified family managers are in charge of other works. Hire a manager to run this one."
+                : $"Run simpler works in this trade, or hire a manager with at least {Skill(gate.NeedPermille)} know-how.",
+                15, UiTheme.Ink, true));
+
+        var actions = new HFlowContainer();
+        if (!gate.Ok || gate.Via == "expert")
+        {
+            var hire = gate.Ok
+                ? Ui.Button("Your managers ›", OpenManagers)
+                : Ui.Button("Hire a manager ›", () => OpenHiring(city, gate.BuildingType, saveReturn()));
+            hire.FocusMode = FocusModeEnum.All;
+            foreach (var state in new[] { "normal", "hover", "pressed" })
+            {
+                hire.AddThemeStyleboxOverride(state, UiTheme.Box(state == "hover" ? Palette.Soot : Palette.Prussian, Palette.Soot, 1, 0, 11, 5));
+                hire.AddThemeColorOverride("font_" + (state == "normal" ? "" : state + "_") + "color", Palette.PaperLight);
+            }
+            hire.AddThemeColorOverride("font_focus_color", Palette.PaperLight);
+            actions.AddChild(hire);
+        }
+        var family = Ui.Button("Family know-how ›", () => OpenKnowHow(gate.Industry, saveReturn()));
+        family.FocusMode = FocusModeEnum.All;
+        actions.AddChild(family);
+        body.AddChild(actions);
+        return panel;
     }
 
     /// <summary>A labelled figure (value in rich markup); what used to be its italic subline is now its tooltip.</summary>

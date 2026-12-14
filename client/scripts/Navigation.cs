@@ -279,6 +279,7 @@ public partial class Main
         if (_overlay != null) { if (!_inMenu) CloseOverlay(); return; }
         if (_dispatches.Visible) { ToggleLedger(); return; }
         if (_dock.Visible) { ToggleDock(); return; }
+        if (_hiring != null) { HiringBack(); return; }
         if (_buildCard.Visible) { ShowCardTabs(); return; }
         if ((_tabs.CurrentTab == 1 || (_tabs.CurrentTab == 0 && _townTab == "works")) && CollapseWorks()) return;
         if (_tabs.CurrentTab is not (0 or 1)) { SelectPage(1); return; }
