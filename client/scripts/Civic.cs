@@ -134,6 +134,16 @@ public partial class Main
         col.AddChild(tot);
 
         col.AddChild(Kit.Label("WHAT IT DOES", Kit.Caps, 14, Palette.InkSoft));
+        if (s.Id == "learning")
+        {
+            void Benefit(string text) => col.AddChild(Kit.Label(text, Kit.Serif, 17, Palette.Ink, true));
+            if (civ.WageFactorPermille != 1000)
+                Benefit($"Works here pay {(1000 - civ.WageFactorPermille) / 10m:0.#}% less in wages (mechanics’ institute).");
+            if (civ.RetrofitFactorPermille != 1000)
+                Benefit($"Re-equipping works here costs {(1000 - civ.RetrofitFactorPermille) / 10m:0.#}% less (university college).");
+            if (civ.LearnFactorPermille != 1000)
+                Benefit($"Families based here learn their trade ×{civ.LearnFactorPermille / 1000m:0.###} faster (university college).");
+        }
         col.AddChild(Kit.Label(s.Id == "health"
             ? "Works here keep this share of the people they draw:"
             : "It draws people to the town: the pull on everyone who might come:", Kit.Serif, 17, Palette.Ink, true));
@@ -198,6 +208,43 @@ public partial class Main
         }
     }
 
+    private void SyncCivicSites() =>
+        _cityView.ShowCivicSites = _townTab == "growth" && _cityBody.IsVisibleInTree() && _cityView.City == _city;
+
+    private bool _revealCivic;
+
+    private void OnCivicClicked(int index)
+    {
+        string city = _cityView.City;
+        if (_game?.CitySnap(city).Growth?.Civic is not { } civic || index < 0 || index >= civic.Sites) return;
+        var house = civic.Institutions.Where(i => i.Patron != null).OrderBy(i => i.Id).ElementAtOrDefault(index);
+        if (house == null)
+        {
+            var options = civic.Found.Where(o => o.Locked == null).OrderBy(o => o.Capital).ToArray();
+            if (options.Length > 0) ShowFoundSheet(city, options[0], options);
+            return;
+        }
+
+        ShowCardTabs();
+        _townTab = "growth";
+        _tabs.CurrentTab = 0;
+        _civicOpen = house.Id;
+        _revealCivic = true;
+        SelectCity(city);
+    }
+
+    private async void RevealInstitution(Control row)
+    {
+        var tree = GetTree();
+        await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
+        await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
+        if (!IsInstanceValid(row) || !row.IsVisibleInTree()) return;
+        var scroll = row.GetParent();
+        while (scroll != null && scroll is not ScrollContainer) scroll = scroll.GetParent();
+        if (scroll is ScrollContainer sc)
+            sc.ScrollVertical += Mathf.RoundToInt(row.GlobalPosition.Y - sc.GlobalPosition.Y);
+    }
+
     private void InstitutionRow(CitySnapshot c, InstitutionSnapshot i)
     {
         var g = _game!;
@@ -207,7 +254,7 @@ public partial class Main
         row.AddThemeConstantOverride("separation", Kit.Px(10));
         var art = new CivicElevation { Look = new CivicLook(i.Style, i.Material, i.Ornament), CustomMinimumSize = new Vector2(Kit.Px(64), Kit.Px(48)), MouseFilter = MouseFilterEnum.Ignore };
         row.AddChild(art);
-        var nm = new LinkButton { Text = i.Name, Underline = LinkButton.UnderlineMode.Never, SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter };
+        var nm = new Button { Text = i.Name, Flat = true, ClipText = true, TooltipText = i.Name, Alignment = HorizontalAlignment.Left, SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter };
         nm.AddThemeFontOverride("font", Kit.Bold);
         nm.AddThemeFontSizeOverride("font_size", Kit.Px(18));
         nm.AddThemeColorOverride("font_color", Palette.Ink);
@@ -236,6 +283,12 @@ public partial class Main
         d.AddThemeConstantOverride("separation", Kit.Px(4));
         string who = i.Patron is null ? "public subscription" : mine ? "your house" : g.Snap.Firms.FirstOrDefault(f => f.Id == i.Patron)?.Name ?? i.Patron;
         d.AddChild(Kit.Label($"{i.TypeName}, founded {i.Founded} by {who}. Serves {Ui.Qty(i.Served)} of its {Ui.Qty(i.Capacity)} places.", Kit.Italic, 17, Palette.InkSoft, true));
+        if (i.Type == "lit_and_phil" && i.Patron != null && c.Growth!.Civic!.EarlyMethodsYears is > 0 and var years)
+        {
+            string when = i.Funded && i.QualityPermille >= 500 ? "" : " when upkeep is paid and quality reaches 50%";
+            d.AddChild(Kit.Label($"Its patron may adopt new methods {years} {(years == 1 ? "year" : "years")} early{when}.",
+                Kit.Serif, 17, Palette.Ink, true));
+        }
         if (i.Patron != null)
             d.AddChild(Folio.Numbers(
                 ("Endowment", Ui.Money(i.Endowment), "Upkeep is paid from the endowment first"),
@@ -263,33 +316,71 @@ public partial class Main
             ren.AddChild(Ui.Button("Rename", () => { if (le.Text.Trim().Length > 0) g.Do(new RenameInstitutionCommand(g.Tick, g.Me, id, le.Text.Trim())); }));
             d.AddChild(ren);
 
-            if (g.Snap.Year >= i.RestyleFrom)
-            {
-                var rs = new HFlowContainer();
-                rs.AddThemeConstantOverride("h_separation", Kit.Px(8));
-                rs.AddChild(Kit.Label("Reface in:", Kit.Serif, 17, Palette.Ink));
-                foreach (var st in CivicStyles.Where(x => x.From <= g.Snap.Year && x.Id != i.Style))
-                {
-                    string sid = st.Id;
-                    rs.AddChild(Ui.Button(st.Name, () => g.Do(new RestyleInstitutionCommand(g.Tick, g.Me, id, sid, null)), "Refacing costs 10% of its capital, once a decade"));
-                }
-                d.AddChild(rs);
-            }
-            else d.AddChild(Kit.Label($"It can be refaced in another style from {i.RestyleFrom}.", Kit.Italic, 16, Palette.InkSoft));
+            if (g.Snap.Year >= i.RestyleFrom) d.AddChild(CivicRestyle(i, spend));
+            else d.AddChild(Kit.Label($"Change style or material from {i.RestyleFrom}.", Kit.Italic, 16, Palette.InkSoft));
         }
         _cityBody.AddChild(d);
+        if (_revealCivic) { _revealCivic = false; RevealInstitution(row); }
+    }
+
+    // The town card is rebuilt each week. Keep the unsubmitted pair until a refacing takes effect.
+    private (long Id, int From, string Style, string Material)? _reface;
+
+    private Control CivicRestyle(InstitutionSnapshot i, long spend)
+    {
+        var g = _game!;
+        OptionButton Picker((string Id, string Name, int From)[] options, string current)
+        {
+            var picker = new OptionButton { FitToLongestItem = false, ClipText = true, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+            foreach (var part in options)
+            {
+                bool locked = part.From > g.Snap.Year;
+                picker.AddItem(locked ? $"{part.Name} · from {part.From}" : part.Name);
+                picker.SetItemDisabled(picker.ItemCount - 1, locked);
+                if (part.Id == current) picker.Select(picker.ItemCount - 1);
+            }
+            return picker;
+        }
+
+        var row = Ui.Row();
+        var choice = _reface is { } draft && draft.Id == i.Id && draft.From == i.RestyleFrom
+            ? (draft.Style, draft.Material) : (i.Style, i.Material);
+        var style = Picker(CivicStyles, choice.Style);
+        var material = Picker(CivicMaterials, choice.Material);
+        long cost = g.Data.Civic!.RestyleShare.MulRound(i.Capital);
+        string Style() => CivicStyles[style.Selected].Id;
+        string Material() => CivicMaterials[material.Selected].Id;
+        var go = Ui.Button("Reface · " + Ui.Money(cost), () =>
+            g.Do(new RestyleInstitutionCommand(g.Tick, g.Me, i.Id, Style(), Material())),
+            spend < cost ? "Not enough cash or credit" : "Change style, material or both once a decade. Ornament is fixed.");
+        void Update(long _)
+        {
+            _reface = (i.Id, i.RestyleFrom, Style(), Material());
+            go.Disabled = spend < cost || (Style() == i.Style && Material() == i.Material);
+        }
+        style.ItemSelected += Update;
+        material.ItemSelected += Update;
+        Update(0);
+        row.AddChild(style);
+        row.AddChild(material);
+        row.AddChild(go);
+        return row;
     }
 
     /// <summary>The Found… sheet: name, style, material, ornament, live elevation, cost.</summary>
-    private void ShowFoundSheet(string cityId, InstitutionOptionSnapshot opt)
+    private void ShowFoundSheet(string cityId, InstitutionOptionSnapshot opt, InstitutionOptionSnapshot[]? choices = null)
     {
         var g = _game;
         if (g is null) return;
         CloseOverlay();
         int year = g.Snap.Year;
         string surname = g.Snap.Families?.FirstOrDefault(f => f.Firm == g.Me)?.Surname ?? "";
-        string defName = (surname.Length > 0 ? $"The {surname} {opt.Name}" : $"The {g.City(cityId).Name} {opt.Name}");
-        if (defName.Length > 40) defName = defName[..40];
+        string SuggestedName()
+        {
+            string name = $"The {(surname.Length > 0 ? surname : g.City(cityId).Name)} {opt.Name}";
+            return name.Length > 40 ? name[..40] : name;
+        }
+        string defName = SuggestedName();
         string style = CivicStyles.Last(s => s.From <= year).Id, material = "brick", ornament = "plain";
 
         var dim = new ColorRect { Color = new Color(0.42f, 0.29f, 0.18f, 0.75f), MouseFilter = MouseFilterEnum.Stop };
@@ -309,7 +400,15 @@ public partial class Main
 
         var head = new HBoxContainer();
         head.AddThemeConstantOverride("separation", Kit.Px(10));
-        head.AddChild(Kit.Label("Found " + CivArticle(opt.Name) + " " + opt.Name.ToLowerInvariant(), Kit.Bold, 30, Palette.Ink));
+        OptionButton? picker = null;
+        if (choices != null)
+        {
+            picker = new OptionButton();
+            head.AddChild(Kit.Label("Found", Kit.Bold, 30, Palette.Ink));
+            foreach (var o in choices) picker.AddItem(o.Name);
+            head.AddChild(picker);
+        }
+        else head.AddChild(Kit.Label("Found " + CivArticle(opt.Name) + " " + opt.Name.ToLowerInvariant(), Kit.Bold, 30, Palette.Ink));
         head.AddChild(Kit.Label($"· {g.City(cityId).Name} · on a free civic site", Kit.Italic, 18, Palette.InkSoft));
         head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         head.AddChild(Ui.Button("×", CloseOverlay, "Esc"));
@@ -390,7 +489,7 @@ public partial class Main
         Group("STYLE", CivicStyles.Select(s => (s.Id, s.Name, s.From <= year ? "no extra cost" : $"from about {s.From}", s.From > year)), "style");
         Group("MATERIAL", CivicMaterials.Select(m => (m.Id, m.Name, m.From <= year ? "no extra cost" : $"from {m.From}", m.From > year)), "material");
         Group("ORNAMENT · EACH STEP ADDS 15% TO THE COST AND TO THE PRESTIGE",
-            CivicOrnaments.Select((o, k) => (o.Id, o.Name, k == 0 ? "+£0" : $"+{Ui.Money(opt.Capital * 15 * k / 100)} · +{15 * k}%", false)), "ornament");
+            CivicOrnaments.Select(o => (o.Id, o.Name, "", false)), "ornament");
 
         void Update()
         {
@@ -399,7 +498,13 @@ public partial class Main
             foreach (var t in tiles)
             {
                 t.B.SetPressedNoSignal(t.Kind == "style" ? t.Id == style : t.Kind == "material" ? t.Id == material : t.Id == ornament);
-                if (t.Kind == "ornament" && t.B.GetChild(0).GetChild(0) is CivicElevation ce) ce.Look = new CivicLook(style, material, t.Id);
+                if (t.Kind == "ornament")
+                {
+                    var tile = t.B.GetChild(0);
+                    tile.GetChild<CivicElevation>(0).Look = new CivicLook(style, material, t.Id);
+                    int level = CivicArt.OrnamentStep(t.Id);
+                    tile.GetChild<Label>(2).Text = level == 0 ? "+£0" : $"+{Ui.Money(opt.Capital * 15 * level / 100)} · +{15 * level}%";
+                }
             }
             preview.Look = new CivicLook(style, material, ornament);
             preview.Frieze = le.Text.Trim().ToUpperInvariant();
@@ -417,12 +522,21 @@ public partial class Main
             Cost("Upkeep", $"{Ui.Money(opt.UpkeepPerYear)} a year · endow it or pay each January");
             Cost("Serves", $"{Ui.Qty(opt.Capacity)} people");
             Cost("Standing", "a gift to the town, and more prestige while it bears your name", Palette.ProfitText);
-            costs.AddChild(Kit.Label("Rename it whenever you like. Refacing in another style costs 10% and once a decade.", Kit.Italic, 16, Palette.InkSoft, true));
+            costs.AddChild(Kit.Label("Rename it whenever you like. Change style or material once a decade for 10% of the capital cost.", Kit.Italic, 16, Palette.InkSoft, true));
             long spend = g.Player.Cash + g.Player.CreditLimit;
             go.Text = "Found it · " + Ui.Money(total);
             go.Disabled = spend < total || le.Text.Trim().Length == 0;
             go.TooltipText = spend < total ? "~Not enough cash or credit" : "";
         }
+        if (picker != null && choices != null)
+            picker.ItemSelected += index =>
+            {
+                bool automatic = le.Text == defName;
+                opt = choices[(int)index];
+                defName = SuggestedName();
+                if (automatic) le.Text = defName;
+                Update();
+            };
         le.TextChanged += _ => Update();
         go.Pressed += () =>
         {

@@ -164,7 +164,7 @@ public partial class Main : Control
     private void OverflowCheck()
     {
         var views = new List<(int tab, string town)>();
-        foreach (var t in new[] { "market", "industry", "routes" }) views.Add((0, t));
+        foreach (var t in new[] { "market", "industry", "routes", "growth" }) views.Add((0, t));
         for (int i = 1; i < _tabs.GetTabCount(); i++) views.Add((i, ""));
         if (_ovWait++ < 4) return;
         _ovWait = 0;
@@ -324,6 +324,8 @@ public partial class Main : Control
         _cityView.Bind(_game);
         _cityView.BackRequested += LeaveCity;
         _cityView.PlotClicked += OnPlotClicked;
+        _cityView.CivicClicked += OnCivicClicked;
+        _reface = null;
         stage.AddChild(_cityView);
 
         var top = BuildTopBar();
@@ -367,6 +369,7 @@ public partial class Main : Control
         root.AddChild(_card);
 
         _cityBody = AddTab("Town", BuildCityHeader());
+        _cityBody.VisibilityChanged += SyncCivicSites;
         _firmBody = AddTab("Firm", BuildFirmHeader());
         _marketsBody = AddTab("Markets", BuildMarketsHeader());
         _rivalsBody = AddTab("Rivals", null);
@@ -838,6 +841,7 @@ public partial class Main : Control
             tabs.AddChild(b);
         }
         _cityBody.AddChild(tabs);
+        SyncCivicSites();
         if (_townTab == "industry") { TownIndustry(c); return; }
         if (_townTab == "routes") { TownRoutes(c); return; }
         if (_townTab == "growth") { TownGrowth(c); return; }
