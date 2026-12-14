@@ -183,13 +183,19 @@ ENDOW = {
              "sheffield": ("own", 1.0), "newcastle": ("own", 1.1), "leeds": ("own", 1.1), "potteries": ("own", 1.1)},
     "barley": {t: ("own", 1.05) for t in HOME},
     "hops": {"london": ("all", 0.85), "birmingham": ("all", 0.25)},
-    "raw_wool": {"leeds": ("all", 0.75), "newcastle": ("all", 0.1), "birmingham": ("all", 0.1), "hamburg": ("all", 0.12)},
+    # Manchester grows its own (gate run 9: Newcastle wool to Manchester, two links apart, paid the London trading house
+    # GBP 50-85k by 1830 at a 39% gap that one-link carriers cannot close).
+    "raw_wool": {"leeds": ("all", 0.75), "newcastle": ("all", 0.06), "birmingham": ("all", 0.1), "hamburg": ("all", 0.12),
+                 "manchester": ("own", 1.0)},
     "tallow": {"london": ("all", 0.6), "liverpool": ("all", 0.15), "newcastle": ("all", 0.1), "birmingham": ("all", 0.1), "hamburg": ("all", 0.3)},
     "salt": {"liverpool": ("own", 0), "newcastle": ("own", 0)},
 }
 SHOCK = {"meat": (0.4, 0.08), "barley": (0.3, 0.12), "hops": (0.3, 0.15), "raw_wool": (0.4, 0.08), "tallow": (0.5, 0.1), "salt": (0.5, 0.05)}
-NEW_TOWN_STAPLES = {"leeds": [("grain", 1300, 0.3, 0.12), ("coal", 1500, 0.5, 0.05)],
-                    "potteries": [("coal", 1500, 0.5, 0.05), ("grain", 750, 0.3, 0.12)]}
+# Coal a little under the town's own use (households 50/1000 + the potbanks' firing; at exactly own use the Potteries still sat at 0.45 and leaked south). Endowments grow with the town (GrowthFactor),
+# and these towns grow 10-15x, so any 1770 surplus became a glut that ran down the canals (gate run 10: Manchester
+# coal 0.35 against main's 0.62 in 1815-20; coal pits and the ironmasters' and bots' coal plays lost their margin).
+NEW_TOWN_STAPLES = {"leeds": [("grain", 1300, 0.3, 0.12), ("coal", 680, 0.5, 0.05)],
+                    "potteries": [("coal", 900, 0.5, 0.05), ("grain", 1250, 0.3, 0.12)]}  # grain ~ 83 qr/1000/month x 15k (gate run 9: short, fed from Hamburg)
 # Extra British markets for inputs where a player may build (the works' input has no flow there yet).
 ENDOW_MARKET_TOWNS = {"raw_wool": ("manchester",), "tallow": ("manchester", "birmingham"), "sulphuric_acid": ("liverpool", "newcastle"),
                       "barley": (), "hops": ("leeds", "manchester", "liverpool", "sheffield", "newcastle", "potteries")}
@@ -274,6 +280,14 @@ def main():
         if r["id"] not in rid or r["id"] in ENDOWMENT_PRICED: continue
         va = sum(o["quantity"] * P[o["good"]] for o in r["outputs"]) - sum(o["quantity"] * P[o["good"]] for o in r["inputs"])
         r["conversionCostFarthings"] = int(round(BG_BREAKEVEN * va / bgm))
+    # Kelp alkali (an old recipe) now sells only to the soap and glass works. At its old conversion the background
+    # broke even at ~GBP 11.5 a ton, so soda settled at 0.85x base and alkali works lost money (16-seed check: on main
+    # soda ran short at 1.4-1.9x and alkali paid 100-150% a year, which was most of the bots' edge there).
+    for r in recipes:
+        if r["id"] == "make_soda_kelp":
+            va = sum(o["quantity"] * P[o["good"]] for o in r["outputs"]) - sum(o["quantity"] * P[o["good"]] for o in r["inputs"])
+            r["conversionCostFarthings"] = int(round(BG_BREAKEVEN * va / bgm))
+            r["notes"] = r.get("notes", "") + " Conversion set by tools/goods/wave1.py so background kelp breaks even near base price."
     Rr = {r["id"]: r for r in recipes}
     for b in BUILDINGS:
         r = Rr[b["recipe"]]
@@ -335,6 +349,16 @@ def main():
         if own in OVERSEAS_DYES:
             c["endowments"].append({"good": "dyestuff", "baseOutputPerMonth": OVERSEAS_DYES[own], "supplyElasticity": 0.5, "annualShockSd": 0.1})
 
+    # Overseas cloth makers shrink with overseas grey-cloth demand (households there also buy 0.5 yard a head printed,
+    # mostly their own). Gate run 8: with their 1770 output kept, abroad was glutted, British cloth exports fell and the
+    # Manchester cotton house ended at a quarter of its main-branch wealth (the top-house share rose to 47%).
+    cut = cc["householdDemandPer1000PerMonth"] / (cc["householdDemandPer1000PerMonth"] + per1000(pc["perHead"]))
+    for c in cities:
+        if c["id"] in HOME or c["id"] in cid: continue
+        for e in c["endowments"]:
+            if e["good"] == "cotton_cloth": e["baseOutputPerMonth"] = round(e["baseOutputPerMonth"] * cut)
+        for i in c["industries"]:
+            if i["recipe"] in ("weave_cloth", "spin_yarn"): i["batchesPerMonth"] = round(i["batchesPerMonth"] * cut)
     for c in cities:
         for g in OVERSEAS_MARKETS.get(c["id"], ()):
             if g not in crate: continue
@@ -449,6 +473,20 @@ def main():
                         "endYear": 1913, "meanAnnualGrowth": round(rate, 4), "annualSd": 0.01, "announcedYear": 1770,
                         "cities": sorted(makers[g["id"]]), "calibration": "placeholder-phase0",
                         "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."}]
+    # Printed calico shares grey calico's fashion trend (cotton_cloth demand trend calico_fashion, 2%/yr 1770-1850):
+    # its households' 0.5 yard a head came out of grey cloth, and without the trend that slice grew at ~0.9%/yr against
+    # grey cloth's ~3%, so by 1830 Manchester's yarn and cloth stocks were 30-70% above main and the cotton house
+    # stalled (gate run 8). Print and vitriol works' supply follows it.
+    gg = {g["id"]: g for g in goods}
+    for t in [t for t in gg["cotton_cloth"].get("trends", []) if t["kind"] == "demand"]:
+        d = dict(t, id=t["id"] + "_printed", calibration="placeholder-phase0",
+                 notes="Copy of cotton_cloth's " + t["id"] + " (tools/goods/wave1.py): printed calico is calico.")
+        gg["printed_cloth"].setdefault("trends", []).append(d)
+        for gid2 in ("printed_cloth", "sulphuric_acid"):
+            if gid2 not in makers: continue
+            sup = {k: v for k, v in d.items() if k != "cities"}
+            sup.update(id=t["id"] + "_" + gid2 + "_makers", kind="supply", cities=sorted(makers[gid2]))
+            gg[gid2].setdefault("trends", []).append(sup)
     towns_and_links(cities)
     for lst in (goods, recipes, cities):
         for r in lst: calib(r)
@@ -539,6 +577,22 @@ def towns_and_links(cities):
         w["city"] = t  # note: see WAGE_PROXY
         wages["towns"].append(w)
     dump("wages", wages)
+    ai_focus()
+
+# AI houses take up the new trades of their own sector and town (ADR-035 next step, "focus by sector"). Hands-off
+# gate runs 5-7: no house entered any wave-1 trade, and the unfocused houses (Tavener, Ellerby) took the new rents.
+# Historical fits (literature recall): Lancashire cotton masters moved into calico printing (Peels of Bury); Tyneside
+# coal owners ran the glasshouses and salt pans on their own coal, and their estates grazed cattle and sheep.
+AI_FOCUS_ADD = {"ai_halden": ["print_works"],
+                "ai_garside": ["print_works"],
+                "ai_ashworth": ["glassworks", "salt_works", "grazing_farm", "sheep_walk"]}
+
+def ai_focus():
+    sc = load("scenario")
+    for f in sc["aiFirms"]:
+        add = [b for b in AI_FOCUS_ADD.get(f["id"], []) if b not in f.get("focus", [])]
+        if add: f["focus"] = f.get("focus", []) + add
+    dump("scenario", sc)
 
 def report(goods, recipes, buildings, cities, town_rate):
     P = {g["id"]: g["basePriceFarthings"] for g in goods}; R = {r["id"]: r for r in recipes}
