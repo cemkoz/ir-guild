@@ -48,3 +48,17 @@ score as an ordinary command, so it is deterministic for guests), host migration
 - The host's timer issues `debate_advance` when a phase stalls. Guests cannot send it (no firm).
 - Speech classification: the host will call a `/classify` endpoint on the relay Worker (LLM key as a Worker secret) and
   submit `debate_speech` with the returned labels, so every peer applies the same labels. Not built yet.
+
+## Amendment: soak test and protocol v7 (2026-12-14)
+`LockstepSoakTests` plays host + 2 guests + 3 AI houses for `IRGUILD_SOAK_YEARS` (CI: 2, with a staged Great Debate) with
+`CommandFuzzer` bots: every registered player command type, built by reflection from live ids, tried on a copy of the
+world until accepted, plus a dependency-ordered tour (own things → orders on them → undo). It also drops and hot-joins a
+seat, saves and resumes the match through JSON, and requires identical state hashes every month and an offline replay of
+the journal at the end. `RelayTests` runs the same through `wrangler dev`. `WireCoverageTests` requires every concrete
+`SimCommand` to be registered and to round-trip with random and default values. Bugs it found, fixed in v7:
+- The wire omitted default values (`WhenWritingDefault`), so constructor defaults came back instead: `set_order`/
+  `set_route_order` with `Enabled: false` arrived enabled, `create_route` with `Threshold: 0` arrived as -1 → desync.
+  Now only nulls are omitted.
+- `ResumeMatch` ignored the saved AI difficulty, rebuilding a different world. It now takes `aiDifficulty`.
+- A hot-join's `resume` carried the whole journal in one line; past ~256 KB (a long game) the relay dropped it and the
+  joiner hung. The journal now goes in `resume` + `ops` chunks (`More`), and bundled frames split at 128 KB.

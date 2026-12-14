@@ -300,6 +300,9 @@ public static class DynastySystem
             var child = NewPerson(dd, st, p.Family, male, year, (int)((uBirth.Raw ^ uSex.Raw) % (male ? dd.File.Names.Male.Count : dd.File.Names.Female.Count)),
                 husband.Id, p.Id);
             var fam = st.Families[p.Family];
+            if (fam.Firm >= 0)
+                Press.PressSystem.Post(s, Press.WireKind.Birth, fam.Firm, -1, -1, male ? 1 : 0,
+                    $"{GivenName(dd, husband)} and {GivenName(dd, p)} {Surname(dd, s, fam)}", child.Id);
             if (fam.Firm >= 0 && s.Firms[fam.Firm].IsPlayer)
                 s.Log(fam.Firm, $"A {(male ? "son" : "daughter")}, {GivenName(dd, child)}, is born to {GivenName(dd, husband)} and {GivenName(dd, p)} {Surname(dd, s, fam)}.");
         }
@@ -311,6 +314,8 @@ public static class DynastySystem
         p.DeathYear = year;
         s.Dynasty.SetManages(p, -1);
         var fam = s.Dynasty.Families[p.Family];
+        if (fam.Firm >= 0 && p.Age(year) >= 16)
+            Press.PressSystem.Post(s, Press.WireKind.Death, fam.Firm, -1, -1, p.Age(year), FullName(dd, s, p), p.Id);
         if (fam.Firm >= 0 && s.Firms[fam.Firm].IsPlayer)
             s.Log(fam.Firm, $"{FullName(dd, s, p)} has died, aged {p.Age(year)}. What they knew of the trade dies with them unless it was taught.");
         else if (p.Spouse >= 0)
@@ -783,6 +788,8 @@ public static class DynastySystem
                 best.Status += DynastyData.F(def.OnAward);
                 st.TitleBacklog[t] -= Fixed.One;
                 if (IsPlayer(s, best)) s.Log(best.Firm, $"The Crown has made the head of the family a {(t == 0 ? "baronet" : "peer of the realm")}.");
+                if (best.Head >= 0)
+                    Press.PressSystem.Post(s, t == 0 ? Press.WireKind.Baronetcy : Press.WireKind.Peerage, best.Firm, -1, -1, 0, FullName(dd, s, st.People[best.Head]));
             }
         }
     }

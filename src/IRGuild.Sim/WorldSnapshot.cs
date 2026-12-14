@@ -27,6 +27,9 @@ public sealed record WorldSnapshot(
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
+    /// <summary>Newspapers (ADR-030); null without newspapers.json.</summary>
+    public IRGuild.Sim.Press.PressSnapshot? Press { get; init; }
+
     internal static WorldSnapshot From(GameData data, WorldState s)
     {
         var cities = new List<CitySnapshot>(s.CityCount);
@@ -141,7 +144,7 @@ public sealed record WorldSnapshot(
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
             TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s), SectorBoomSnapshot.All(data, s),
-            IRGuild.Sim.Lines.LineSnapshot.All(data, s));
+            IRGuild.Sim.Lines.LineSnapshot.All(data, s)) { Press = IRGuild.Sim.Press.PressSnapshot.From(data, s) };
     }
 }
 

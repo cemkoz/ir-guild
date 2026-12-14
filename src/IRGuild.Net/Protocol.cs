@@ -36,8 +36,10 @@ public sealed class NetMessage
     /// <summary>hello: the guest's build label and game-data fingerprint (version check).</summary>
     public string? Build { get; set; }
     public string? DataHash { get; set; }
-    /// <summary>resume: the host's whole operation stream so far, for a player joining a running game.</summary>
+    /// <summary>resume/ops: the host's operation stream so far, for a player joining a running game, in chunks.</summary>
     public JournalOp[]? Ops { get; set; }
+    /// <summary>resume/ops: more "ops" chunks follow (a long match's journal is bigger than one relay frame).</summary>
+    public bool More { get; set; }
 }
 
 /// <summary>One entry of the host's operation stream: an order (Cmd) or a run of Steps.</summary>
@@ -52,7 +54,7 @@ public sealed record LobbySeat(int Seat, string Name, string FirmId);
 
 public static class Wire
 {
-    public const int ProtocolVersion = 6; // 2: hashes keyed by step sequence; 3: bundled multi-line frames; 4: free-text speeches; 5: AI-house count; 6: AI difficulty
+    public const int ProtocolVersion = 7; // 2: hashes keyed by step sequence; 3: bundled multi-line frames; 4: free-text speeches; 5: AI-house count; 6: AI difficulty; 7: defaults written (fixes dropped false/0), chunked resume
     public const int DefaultPort = 7777;
 
     /// <summary>This copy's build label (the release number, from build.txt beside the game; "dev" locally).</summary>
@@ -62,7 +64,9 @@ public static class Wire
     public static string DataHash(IRGuild.Sim.Data.GameData data) =>
         new IRGuild.Sim.Simulation(data, 1, withPlayer: false).StateHash()[..16];
 
-    private static readonly JsonSerializerOptions Options = new() { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault };
+    // Only nulls are omitted. Omitting defaults (false, 0) corrupted commands whose constructor defaults differ from the type
+    // default: SetOrderCommand(Enabled: false) arrived as Enabled = true, CreateRouteCommand(Threshold: 0) as -1 (desync).
+    private static readonly JsonSerializerOptions Options = new() { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
 
     public static string Encode(NetMessage m) => JsonSerializer.Serialize(m, Options);
     public static NetMessage? Decode(string line)
@@ -107,6 +111,9 @@ public abstract class Connection : IDisposable
         }
     }
 
+    /// <summary>Largest frame sent in one write, in characters. The relay drops frames over 256 KB (ADR-010), so bundles split at line ends.</summary>
+    public const int MaxFrameChars = 128 * 1024;
+
     public void Flush()
     {
         string s;
@@ -116,7 +123,17 @@ public abstract class Connection : IDisposable
             s = _buf.ToString();
             _buf.Clear();
         }
-        if (!Closed) SendLines(s);
+        if (Closed) return;
+        int from = 0;
+        while (s.Length - from > MaxFrameChars)
+        {
+            int cut = s.LastIndexOf('\n', from + MaxFrameChars, MaxFrameChars);
+            if (cut <= from) cut = s.IndexOf('\n', from + MaxFrameChars); // one oversized line: send it alone
+            if (cut < 0) break;
+            SendLines(s[from..cut]);
+            from = cut + 1;
+        }
+        SendLines(from == 0 ? s : s[from..]);
     }
 
     /// <summary>Send one or more newline-separated protocol lines as a single write.</summary>

@@ -9,6 +9,9 @@ namespace IRGuild.Sim.Tests;
 /// </summary>
 public class RelayTests
 {
+    private readonly Xunit.Abstractions.ITestOutputHelper _out;
+    public RelayTests(Xunit.Abstractions.ITestOutputHelper output) { _out = output; }
+
     private static readonly string? Url = Environment.GetEnvironmentVariable("IRGUILD_RELAY_URL");
 
     private static void Until(Func<bool> cond, Action pump, int ms = 15000)
@@ -84,5 +87,40 @@ public class RelayTests
         host.Dispose();
         Until(() => g.Disconnected, () => g.Poll());
         g.Dispose();
+    }
+
+    /// <summary>The multiplayer soak (every command type, debates, hot-join, save/resume) through the relay.</summary>
+    [Fact]
+    public void Soak_through_the_relay()
+    {
+        if (string.IsNullOrEmpty(Url)) return;
+        new LockstepSoakTests(_out).Soak(1, Url, seed: 19);
+    }
+
+    /// <summary>A long match's journal is far bigger than one relay frame (256 KB): a hot-joiner must still get all of it.</summary>
+    [Fact]
+    public void A_hot_joiner_gets_a_journal_bigger_than_a_relay_frame()
+    {
+        if (string.IsNullOrEmpty(Url)) return;
+        var data = TestData.Load();
+        using var host = new LockstepHost(data, "Cem", port: null, relayUrl: Url);
+        var ada = LockstepGuest.Connect(data, host.RoomCode!, "Ada", Url, timeoutMs: 8000);
+        Until(() => ada.MySeat > 0 && host.Seats.Count == 2, () => { host.Poll(); ada.Poll(); });
+        host.StartMatch(5, data.Scenario.StartOptions[0].Id);
+        Until(() => ada.Started, () => { host.Poll(); ada.Poll(); });
+        string city = data.Cities[0].Id, good = data.Goods[0].Id;
+        for (int i = 0; i < 4000; i++)
+        {
+            host.Submit(new BuyCommand(0, "Cem", city, good, i % 3));
+            if (i % 40 == 0) { host.Poll(); host.StepOnce(); }
+        }
+        host.Poll();
+        ada.Dispose();
+        Until(() => host.ConnectedSeats == 1, () => host.Poll());
+        Assert.True(Wire.Encode(new NetMessage { T = "resume", Ops = host.Journal.ToArray() }).Length > 256 * 1024);
+        using var back = LockstepGuest.Connect(data, host.RoomCode!, "Ada", Url, timeoutMs: 8000);
+        Until(() => back.Started && back.Sim!.Tick == host.Sim!.Tick && back.Sim.CommandLog.Count == host.Sim.CommandLog.Count,
+            () => { host.Poll(); back.Poll(); }, 60000);
+        Assert.Equal(host.Sim!.StateHash(), back.Sim!.StateHash());
     }
 }

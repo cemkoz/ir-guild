@@ -198,6 +198,45 @@
         "labourers": 0.2,
         "middle_class": 0.2
       }
+    },
+    {
+      "id": "high_stamp",
+      "name": "High newspaper stamp",
+      "initiallyOn": true,
+      "visibility": 0.03,
+      "incidence": {
+        "artisans": 0.5,
+        "middle_class": 0.3
+      }
+    },
+    {
+      "id": "newspaper_stamp",
+      "name": "Newspaper stamp",
+      "initiallyOn": true,
+      "visibility": 0.03,
+      "incidence": {
+        "artisans": 0.5,
+        "middle_class": 0.3
+      }
+    },
+    {
+      "id": "advert_duty",
+      "name": "Advertisement duty",
+      "initiallyOn": true,
+      "visibility": 0.02,
+      "incidence": {
+        "middle_class": 0.3
+      }
+    },
+    {
+      "id": "paper_duty",
+      "name": "Paper duty",
+      "initiallyOn": true,
+      "visibility": 0.02,
+      "incidence": {
+        "artisans": 0.3,
+        "middle_class": 0.3
+      }
     }
   ],
   "frames": [
@@ -330,7 +369,7 @@
       "major": false,
       "proposedFrom": 1798,
       "agitationFrom": 1797,
-      "alpha": -3.867,
+      "alpha": -3.893,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.6,
@@ -390,7 +429,7 @@
       "major": false,
       "proposedFrom": 1823,
       "agitationFrom": 1822,
-      "alpha": -0.782,
+      "alpha": -0.779,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.8,
@@ -449,7 +488,7 @@
       "major": true,
       "proposedFrom": 1805,
       "agitationFrom": 1823,
-      "alpha": -2.484,
+      "alpha": -2.593,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.3,
@@ -479,7 +518,7 @@
       "major": true,
       "proposedFrom": 1785,
       "agitationFrom": 1815,
-      "alpha": -5.93,
+      "alpha": -6.066,
       "opinionInflow": 0.6,
       "stakes": {
         "manufacturers": 0.8,
@@ -519,7 +558,7 @@
       "major": false,
       "proposedFrom": 1831,
       "agitationFrom": 1830,
-      "alpha": -3.093,
+      "alpha": -3.095,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.7,
@@ -579,7 +618,7 @@
       "major": false,
       "proposedFrom": 1810,
       "agitationFrom": 1810,
-      "alpha": -4.86,
+      "alpha": -4.860,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.5,
@@ -607,7 +646,7 @@
       "major": false,
       "proposedFrom": 1834,
       "agitationFrom": 1833,
-      "alpha": -0.308,
+      "alpha": -0.260,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.6,
@@ -631,6 +670,37 @@
       "partyLine": {
         "whig": 1.0,
         "tory": -0.3
+      }
+    },
+    {
+      "id": "stamp_duty_reduction",
+      "name": "Newspaper Stamp Duties Act (stamp cut to 1d)",
+      "year": 1836,
+      "major": false,
+      "proposedFrom": 1831,
+      "agitationFrom": 1830,
+      "alpha": -2.254,
+      "opinionInflow": 0.3,
+      "stakes": {
+        "radicals": 0.8,
+        "manufacturers": 0.3,
+        "landed": -0.2,
+        "crown_church": -0.5
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "leversOff": [
+          "high_stamp"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate so hands-off median passage = statute year (ADR-030)",
+      "source": "literature recall (Collet 1899, History of the Taxes on Knowledge; Hewitt 2014), to verify; not yet in data/history (stamp reduced to 1d, 1836)",
+      "partyLine": {
+        "whig": 0.5,
+        "tory": -0.5
       }
     },
     {
@@ -667,7 +737,7 @@
       "major": false,
       "proposedFrom": 1841,
       "agitationFrom": 1840,
-      "alpha": -4.953,
+      "alpha": -4.955,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.5,
@@ -694,7 +764,7 @@
       "major": true,
       "proposedFrom": 1838,
       "agitationFrom": 1838,
-      "alpha": -1.528,
+      "alpha": -1.554,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 1.0,
@@ -763,7 +833,7 @@
       "major": false,
       "proposedFrom": 1847,
       "agitationFrom": 1846,
-      "alpha": -1.791,
+      "alpha": -1.794,
       "opinionInflow": 0.35,
       "stakes": {
         "manufacturers": 0.5,
@@ -782,6 +852,33 @@
       "relevantGoods": [],
       "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate (300 seeds) so hands-off median passage = statute year",
       "source": "data/history/acts.yaml#navigation_acts_repeal_1849 (passed year)"
+    },
+    {
+      "id": "advertisement_duty_repeal",
+      "name": "Repeal of the advertisement duty",
+      "year": 1853,
+      "major": false,
+      "proposedFrom": 1849,
+      "agitationFrom": 1849,
+      "alpha": -2.420,
+      "opinionInflow": 0.3,
+      "stakes": {
+        "radicals": 0.6,
+        "manufacturers": 0.4,
+        "landed": -0.1,
+        "crown_church": -0.3
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "leversOff": [
+          "advert_duty"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate so hands-off median passage = statute year (ADR-030)",
+      "source": "literature recall (Collet 1899, History of the Taxes on Knowledge; Hewitt 2014), to verify; not yet in data/history (advertisement duty abolished 1853)"
     },
     {
       "id": "limited_liability",
@@ -811,13 +908,77 @@
       "source": "data/history/acts.yaml#limited_liability_act_1855 (passed year)"
     },
     {
+      "id": "stamp_duty_repeal",
+      "name": "Newspaper Stamp Duty repeal",
+      "year": 1855,
+      "major": false,
+      "proposedFrom": 1849,
+      "agitationFrom": 1849,
+      "alpha": -2.770,
+      "opinionInflow": 0.3,
+      "stakes": {
+        "radicals": 0.8,
+        "manufacturers": 0.4,
+        "landed": -0.2,
+        "crown_church": -0.4
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [
+        "stamp_duty_reduction"
+      ],
+      "effects": {
+        "leversOff": [
+          "newspaper_stamp"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate so hands-off median passage = statute year (ADR-030)",
+      "source": "literature recall (Collet 1899, History of the Taxes on Knowledge; Hewitt 2014), to verify; not yet in data/history (newspaper stamp abolished 1855)",
+      "partyLine": {
+        "whig": 0.5,
+        "tory": -0.3
+      }
+    },
+    {
+      "id": "paper_duty_repeal",
+      "name": "Repeal of the paper duty",
+      "year": 1861,
+      "major": false,
+      "proposedFrom": 1858,
+      "agitationFrom": 1858,
+      "alpha": -1.979,
+      "opinionInflow": 0.3,
+      "stakes": {
+        "radicals": 0.6,
+        "manufacturers": 0.4,
+        "landed": -0.3,
+        "crown_church": -0.3
+      },
+      "breadTrigger": 0,
+      "threatTrigger": 0,
+      "requires": [],
+      "effects": {
+        "leversOff": [
+          "paper_duty"
+        ]
+      },
+      "relevantGoods": [],
+      "calibration": "placeholder-phase0; alpha fitted by irguild-sim politics-calibrate so hands-off median passage = statute year (ADR-030)",
+      "source": "literature recall (Collet 1899, History of the Taxes on Knowledge; Hewitt 2014), to verify; not yet in data/history (paper duty abolished 1861)",
+      "partyLine": {
+        "whig": 1.0,
+        "tory": -0.5
+      }
+    },
+    {
       "id": "reform_act_1867",
       "name": "Representation of the People Act (Second Reform Act)",
       "year": 1867,
       "major": true,
       "proposedFrom": 1852,
       "agitationFrom": 1864,
-      "alpha": -1.525,
+      "alpha": -1.552,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.8,
@@ -853,7 +1014,7 @@
       "major": false,
       "proposedFrom": 1867,
       "agitationFrom": 1865,
-      "alpha": -3.49,
+      "alpha": -3.490,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.5,
@@ -913,7 +1074,7 @@
       "major": false,
       "proposedFrom": 1833,
       "agitationFrom": 1867,
-      "alpha": -3.095,
+      "alpha": -3.113,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.8,
@@ -947,7 +1108,7 @@
       "major": false,
       "proposedFrom": 1880,
       "agitationFrom": 1880,
-      "alpha": -1.736,
+      "alpha": -1.743,
       "opinionInflow": 0.35,
       "stakes": {
         "radicals": 0.6,

@@ -86,6 +86,7 @@ public sealed class Simulation
         Lines.LineSystem.Init(data, State);
         Transport.UpdateEras(data, State, log: false);
         BurnIn(BurnInMonths);
+        Press.PressSystem.Init(data, State);
         foreach (var f in State.Firms) f.CreditLimit = Credit.Limit(data, State, f);
     }
 
@@ -219,6 +220,7 @@ public sealed class Simulation
             WageSystem.Annual(Data, State);
             Lines.LineSystem.Annual(Data, State);
             Transport.UpdateEras(Data, State, log: true);
+            Press.PressSystem.Annual(Data, State);
         }
         if (GameClock.IsMonthStart(t)) { EconomySystems.Monthly(Data, State); TownSystem.Monthly(Data, State); }
         EconomySystems.Arrivals(Data, State);
@@ -238,6 +240,7 @@ public sealed class Simulation
             if (Trade.Logistics.Paced(Data)) Trade.Logistics.Fills(Data, State);
             else FirmSystems.WeeklySales(Data, State);
             Lines.LineSystem.Weekly(Data, State);
+            Press.PressSystem.Weekly(Data, State);
         }
         if (GameClock.IsMonthEnd(t))
         {
@@ -251,6 +254,7 @@ public sealed class Simulation
             Trade.Logistics.MonthEnd(Data, State);
             FirmSystems.Accounts(Data, State);
             BoomSystem.MonthEnd(Data, State);
+            Press.PressSystem.MonthEnd(Data, State);
         }
         State.Tick++;
     }

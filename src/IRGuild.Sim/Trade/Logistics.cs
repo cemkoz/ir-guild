@@ -338,7 +338,7 @@ public static class Logistics
             qty = lo;
         }
         if (qty <= 0) return;
-        long revenue = qty * Markets.UnitBid(data, s, city, good);
+        long revenue = Press.PressSystem.WithPremium(data, s, f, city, good, qty * Markets.UnitBid(data, s, city, good)); // ADR-030 brand premium
         f.OnOffer[ix] -= qty;
         s.Stock[ix] = Math2.SatAdd(s.Stock[ix], qty);
         f.Cash += revenue;
@@ -358,12 +358,13 @@ public static class Logistics
         long cashBefore = f.Cash, salesBefore = f.SalesThisMonth;
         var (sold, revenue) = Markets.Sell(data, s, f, city, good, qty);
         long discount = data.Economy.DealerDiscount.MulRound(revenue);
-        if (discount > 0)
+        long net = Press.PressSystem.WithPremium(data, s, f, city, good, revenue - discount); // ADR-030 brand premium
+        if (net != revenue)
         {
-            f.Cash = cashBefore + revenue - discount;
-            f.SalesThisMonth = salesBefore + revenue - discount;
+            f.Cash = cashBefore + net;
+            f.SalesThisMonth = salesBefore + net;
         }
-        return (sold, revenue - discount);
+        return (sold, net);
     }
 
     // ───────────────────────── Month end: warehouse upkeep ─────────────────────────

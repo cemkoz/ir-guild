@@ -363,6 +363,7 @@ public static class PoliticsSystem
                 for (int g = 0; g < p.Groups.Length; g++) ps.Grievance[g] = Fixed.Max(Fixed.Zero, ps.Grievance[g] + e.GrievanceShift[g]);
                 foreach (var (good, permille) in e.Duties) ps.DutyPermille[good] = permille;
                 s.Log(-1, $"Parliament has passed the {a.Name} ({year}).");
+                Press.PressSystem.Post(s, Press.WireKind.ActPassed, -1, -1, -1, year, a.Name);
                 break;
             }
             case ActKind.Bill:
@@ -376,6 +377,7 @@ public static class PoliticsSystem
                 }
                 else if (a.Template is BillTemplate.Bounty or BillTemplate.Duty) ps.Notoriety[a.Promoter] += Fixed.One;
                 s.Log(a.Promoter, $"Parliament has passed {s.Firms[a.Promoter].Name}'s bill, the {a.Name} ({year}).");
+                Press.PressSystem.Post(s, Press.WireKind.BillPassed, a.Promoter, -1, -1, year, a.Name);
                 break;
             case ActKind.Private when a.Line >= 0:
                 Lines.LineSystem.Authorise(data, s, a.Line);
@@ -491,11 +493,13 @@ public static class PoliticsSystem
             if (ps.StandingForSeat[f])
             {
                 ps.StandingForSeat[f] = false;
-                Fixed chance = Fixed.Clamp(p.SeatBaseChance + p.SeatSigmaWeight * StatusBridge.Sigma(data, s, f), Fixed.Zero, Fixed.FromDecimal(0.95m));
+                Fixed chance = Fixed.Clamp(p.SeatBaseChance + p.SeatSigmaWeight * StatusBridge.Sigma(data, s, f) + Press.PressSystem.TakeSeatBonus(s, f),
+                    Fixed.Zero, Fixed.FromDecimal(0.95m)); // + press campaigns (ADR-030)
                 if (u < chance && ps.Seats[f] < p.Seats.MaxSeatsPerFamily)
                 {
                     ps.Seats[f]++; ps.SeatExpiryYear[f] = year + 7; changed = true;
                     s.Log(f, $"{s.Firms[f].Name}'s candidate has been returned to Parliament.");
+                    Press.PressSystem.Post(s, Press.WireKind.Elected, f, -1, -1, year, s.Firms[f].Name);
                 }
                 else s.Log(f, $"{s.Firms[f].Name}'s candidate lost the election.");
             }

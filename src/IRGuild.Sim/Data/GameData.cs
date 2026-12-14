@@ -44,6 +44,8 @@ public sealed class GameData
     public Systems.TownsData? Towns { get; internal set; }
     /// <summary>Civic institutions (data/game/institutions.json, ADR-028). Null = the single improvement fund of ADR-026.</summary>
     public Systems.InstitutionsData? Civic { get; internal set; }
+    /// <summary>Newspapers (data/game/newspapers.json, ADR-030). Null = no press.</summary>
+    public IRGuild.Sim.Press.PressData? Press { get; internal set; }
     /// <summary>Entry booms and busts (data/game/booms.json, ADR-021). Null = background capacity follows trends only.</summary>
     public Systems.BoomsData? Booms { get; internal set; }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
@@ -96,6 +98,8 @@ public sealed class GameData
         if (File.Exists(booms)) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(File.ReadAllText(booms), gd);
         string lines = Path.Combine(dir, "lines.json");
         if (File.Exists(lines)) gd.Lines = IRGuild.Sim.Lines.LinesData.Parse(File.ReadAllText(lines), gd);
+        string press = Path.Combine(dir, "newspapers.json");
+        if (File.Exists(press)) { gd.Press = IRGuild.Sim.Press.PressData.Parse(File.ReadAllText(press), gd); gd.Press.ResolveTraits(gd.Dynasty); }
         return gd;
     }
 
@@ -130,6 +134,8 @@ public sealed class GameData
             if (booms != null) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(new StreamReader(booms).ReadToEnd(), gd);
         using (var lines = asm.GetManifestResourceStream("IRGuild.Data.lines.json"))
             if (lines != null) gd.Lines = IRGuild.Sim.Lines.LinesData.Parse(new StreamReader(lines).ReadToEnd(), gd);
+        using (var press = asm.GetManifestResourceStream("IRGuild.Data.newspapers.json"))
+            if (press != null) { gd.Press = IRGuild.Sim.Press.PressData.Parse(new StreamReader(press).ReadToEnd(), gd); gd.Press.ResolveTraits(gd.Dynasty); }
         return gd;
     }
 
