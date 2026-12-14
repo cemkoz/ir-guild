@@ -191,9 +191,12 @@ public partial class Main
             _cityView.SetPreview(null, null);
             string? open = Folio.OpenId(BuildList);
             place.Visible = false;
-            void FutureRows()
+            var entries = options.Select(o => (type: o.Type, option: (BuildOption?)o, year: (int?)null))
+                .Concat(upcoming.Select(x => (type: x.type, option: (BuildOption?)null, year: x.year)));
+            foreach (var (rows, entry) in g.Sectors.Buildings(list, "build", entries, x => x.type))
             {
-                foreach (var (type, year) in upcoming)
+                var (type, o, year) = entry;
+                if (o == null)
                 {
                     var icon = new TextureRect { Texture = CityView.Icon(type.Id), CustomMinimumSize = new Vector2(40, 36),
                         ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
@@ -201,18 +204,19 @@ public partial class Main
                     var muted = new PanelContainer();
                     muted.AddThemeStyleboxOverride("panel", Folio.RowBox(false));
                     muted.AddChild(Ui.Row(icon, Ui.Label(type.Name, 17, UiTheme.InkSoft, true), Ui.Label($"from {year}", 15, UiTheme.InkSoft)));
-                    list.AddChild(muted);
+                    rows.AddChild(muted);
+                    continue;
                 }
-            }
-            bool addedFuture = false;
-            foreach (var o in options)
-            {
-                if (!o.Buildable && !addedFuture) { FutureRows(); addedFuture = true; }
                 bool isOpen = open == o.Type.Id;
-                list.AddChild(BuildRow(o, plot, plotId, isOpen, () => { Folio.Open(BuildList, isOpen ? null : o.Type.Id); Refill(); }, Refill));
+                rows.AddChild(BuildRow(o, plot, plotId, isOpen, () => { Folio.Open(BuildList, isOpen ? null : o.Type.Id); Refill(); }, Refill));
                 if (!isOpen) continue;
-                if (o.Fits) _cityView.SetPreview(plotId, o.Type.Id);
-                place.Visible = true;
+                void ShowChoice()
+                {
+                    place.Visible = rows.Visible;
+                    if (o.Fits) _cityView.SetPreview(rows.Visible ? plotId : null, rows.Visible ? o.Type.Id : null);
+                }
+                rows.VisibilityChanged += ShowChoice;
+                ShowChoice();
                 place.Text = $"Place {o.Type.Name}   {Ui.Money(o.Cost)}";
                 place.Disabled = !o.Buildable || !o.Affordable;
                 place.TooltipText = !o.Fits ? "Needs another kind of plot" : !o.ResourceOk ? "The resource it needs isn't found here"
@@ -220,7 +224,6 @@ public partial class Main
                 string id = o.Type.Id, m = o.Method ?? "";
                 placeAction = () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId, o.Method)); ShowCardTabs(); };
             }
-            if (!addedFuture) FutureRows();
         }
         void Refill()
         {

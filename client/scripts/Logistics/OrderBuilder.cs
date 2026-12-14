@@ -250,7 +250,7 @@ public partial class OrderBuilder : VBoxContainer
             if (id == "") choices.Toggle();
             else { _good = id; Defaults(); }
             Rebuild();
-        });
+        }, g.Sectors);
         switch (_kind)
         {
             case "keep":
@@ -482,7 +482,7 @@ public partial class OrderBuilder : VBoxContainer
     }
 
     /// <summary>A blank in the sentence: Prussian-bordered box with ▾ that opens a list (name, small note, value).</summary>
-    private static MenuButton Slot(string text, List<(string Name, string Note, string Value)> options, Action<string> pick)
+    private static MenuButton Slot(string text, List<(string Name, string Note, string Value)> options, Action<string> pick, SectorGuide? sectors = null)
     {
         var b = new MenuButton { Text = text + " ▾", FocusMode = FocusModeEnum.None, Flat = false };
         b.AddThemeFontOverride("font", Kit.Bold);
@@ -498,6 +498,7 @@ public partial class OrderBuilder : VBoxContainer
         pop.AddThemeFontSizeOverride("font_size", Kit.Px(22));
         pop.AddThemeColorOverride("font_color", Palette.Ink);
         pop.AddThemeStyleboxOverride("panel", UiTheme.Box(new Color("F8F1E2"), Palette.Ink, 1, 0, Kit.Px(10), Kit.Px(6)));
+        if (sectors != null) { sectors.OrderChoices(pop, options, pick); return b; }
         for (int i = 0; i < options.Count; i++)
             pop.AddItem(options[i].Note == "" ? options[i].Name : $"{options[i].Name}     ·  {options[i].Note}", i);
         pop.IdPressed += id => pick(options[(int)id].Value);

@@ -103,7 +103,7 @@ public partial class SellingDesk : VBoxContainer
         var g = _game;
         var row = Heads(("GOOD", 0, false), ("ON OFFER", 220, false), ("AT TODAY'S PRICES", 240, false), ("CLEARS IN", 200, false), ("CASH NOW", 260, false));
         _body.AddChild(row);
-        foreach (var id in goods)
+        foreach (var (rows, id) in g.Sectors.Goods(_body, "selling", goods, g.Good))
         {
             var gd = g.Good(id);
             var lines = Lines(id);
@@ -120,7 +120,7 @@ public partial class SellingDesk : VBoxContainer
             box.AddChild(Kit.Label(Ui.Money(cash) + "  ", Kit.Serif, 21, Palette.InkSoft));
             box.AddChild(b);
             r.Item2.AddChild(box);
-            _body.AddChild(r.Item1);
+            rows.AddChild(r.Item1);
         }
     }
 

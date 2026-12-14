@@ -295,14 +295,14 @@ public partial class RouteDialog : VBoxContainer
         _hint.Text = (_hintOverride ?? guide) + closed;
         _hint.AddThemeColorOverride("font_color", _hintOverride != null || closed != "" ? Palette.LossText : Palette.InkSoft);
 
-        _tableHead.Text = _from != null && _to != null ? $"What pays on this way  ·  {Name(_from)} → {Name(_to)}  ·  best first  ·  click a row to pick".ToUpperInvariant() : "WHAT PAYS ON THIS WAY";
+        _tableHead.Text = _from != null && _to != null ? $"What pays on this way  ·  {Name(_from)} → {Name(_to)}  ·  by sector  ·  click a row to pick".ToUpperInvariant() : "WHAT PAYS ON THIS WAY";
         Ui.Clear(_rows);
         if (_from == null || _to == null)
             _rows.AddChild(Kit.Label(_from == null ? "Click a town on the map to ship from." : $"Now click a town to ship to from {Name(_from)}.", Kit.Italic, 26, Palette.InkSoft, true));
         else if (_lines.Count == 0)
             _rows.AddChild(Kit.Label("Nothing can be carried between these two.", Kit.Italic, 24, Palette.InkSoft, true));
         else
-            foreach (var l in _lines) _rows.AddChild(Row(l));
+            foreach (var (rows, l) in _game.Sectors.Goods(_rows, "route", _lines, x => x.Good)) rows.AddChild(Row(l));
         _routeGoods?.AddToggle(_rows, Recompute);
         _footnote.Visible = _lines.Count > 0;
         UpdateFooter();

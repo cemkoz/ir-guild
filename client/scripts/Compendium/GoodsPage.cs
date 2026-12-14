@@ -21,12 +21,12 @@ public static class GoodsPage
             holder.AddChild(CompendiumBook.SectionHead("Every good traded in Britain", "click a row for the town-by-town table"));
             var rows = Ui.Column(6);
             var catalogue = new GoodsList(game, GoodsView.Compendium);
-            foreach (var g in catalogue.Items)
+            foreach (var (section, g) in game.Sectors.Goods(rows, List, catalogue.Items, x => x))
             {
                 var prices = game.Snap.Cities.Where(c => !c.Abroad).SelectMany(c => c.Markets.Where(m => m.Good == g.Id && m.Status == GoodStatus.Active).Select(m => m.PriceFarthings)).ToList();
                 if (prices.Count == 0)
                 {
-                    Folio.AddRow(rows, List, g.Id, CompendiumBook.GoodIcon(g.Id), g.Name, "No trade here",
+                    Folio.AddRow(section, List, g.Id, CompendiumBook.GoodIcon(g.Id), g.Name, "No trade here",
                         System.Array.Empty<Folio.Figure>(), Folio.Verdict.Neutral, null, () => GoodFolio(game, g, book), Fill);
                     continue;
                 }
@@ -39,7 +39,7 @@ public static class GoodsPage
                     new Folio.Figure("Spread", $"{spreadPct}%", spreadPct > 30 ? UiTheme.Good : null, $"Cheapest {Ui.Money(lo)}, dearest {Ui.Money(hi)}: room for carriage and profit"),
                     new Folio.Figure("Your stock", mine == 0 ? "—" : Ui.Qty(mine) + " " + g.Unit),
                 };
-                Folio.AddRow(rows, List, g.Id, CompendiumBook.GoodIcon(g.Id), g.Name, g.Bulk ? "Bulk: carried at the cheaper freight rate" : "",
+                Folio.AddRow(section, List, g.Id, CompendiumBook.GoodIcon(g.Id), g.Name, g.Bulk ? "Bulk: carried at the cheaper freight rate" : "",
                     figs, Folio.Verdict.Neutral, null, () => GoodFolio(game, g, book), Fill);
             }
             catalogue.AddToggle(rows, Fill);

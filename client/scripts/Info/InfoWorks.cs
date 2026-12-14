@@ -28,10 +28,10 @@ public partial class Main
             list.AddChild(Ui.Label("None yet. Open a town on the map and build on a plot.", 14, UiTheme.InkSoft, true));
             return EmptyFolio("No works", "The full accounts of each of your mills, pits, forges and farms will be here.");
         }
-        foreach (var b in mine)
+        foreach (var (rows, b) in g.Sectors.Buildings(list, "info-works", mine, b => g.Sectors.Works(b.Type)))
         {
             int util = b.CapacityPerMonth > 0 ? (int)(100 * b.BatchesLastMonth / b.CapacityPerMonth) : 0;
-            list.AddChild(InfoRow("w" + b.Id.ToString(CultureInfo.InvariantCulture), CityView.Icon(b.Type), BuildingName(b.Type) + (b.Level > 1 ? $" (size {b.Level})" : ""),
+            rows.AddChild(InfoRow("w" + b.Id.ToString(CultureInfo.InvariantCulture), CityView.Icon(b.Type), BuildingName(b.Type) + (b.Level > 1 ? $" (size {b.Level})" : ""),
                 g.City(b.City).Name + (b.Status == "Working" ? "" : " · " + StatusText(b)),
                 new (string, Color?)[] { (Signed(b.ProfitLastMonth), Ui.ProfitColor(b.ProfitLastMonth)), ($"{util}%", util < 50 ? UiTheme.Bad : null) }, widths, link: "arts:" + b.Type));
         }
