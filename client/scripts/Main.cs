@@ -419,14 +419,29 @@ public partial class Main : Control
         var bar = new PanelContainer();
         bar.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.ParchmentDark, UiTheme.Rule, 1, 0, 16, 6));
         var row = Ui.Row();
-        row.AddThemeConstantOverride("separation", 14);
-        if (_game?.Crest is { } arms)
+        row.AddThemeConstantOverride("separation", _game?.Net == null ? 14 : 7);
+        if (_game?.Net is { } peer)
+        {
+            var armsRow = Ui.Row();
+            armsRow.AddThemeConstantOverride("separation", 0);
+            armsRow.AddChild(HouseColours.Badge(peer.Seats.First(s => s.Seat == peer.MySeat), 38, true));
+            foreach (var seat in peer.Seats)
+                if (seat.Seat != peer.MySeat) armsRow.AddChild(HouseColours.Badge(seat, 23, false));
+            row.AddChild(armsRow);
+        }
+        else if (_game?.Crest is { } arms)
             row.AddChild(new TextureRect { Texture = CrestArt.Shield(arms, 96), CustomMinimumSize = new Vector2(34, 38),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         else if (ResourceLoader.Exists("res://assets/brand/icon.svg"))
             row.AddChild(new TextureRect { Texture = GD.Load<Texture2D>("res://assets/brand/icon.svg"), CustomMinimumSize = new Vector2(34, 34),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         _house = Ui.Label("", 19, UiTheme.Ink);
+        if (_game?.Net != null)
+        {
+            _house.ClipText = true;
+            _house.TooltipText = _game.HouseTitle;
+            _house.MouseFilter = MouseFilterEnum.Pass;
+        }
         _house.CustomMinimumSize = new Vector2(230, 0);
         if (_game?.Net != null)
         {
@@ -1030,6 +1045,7 @@ public partial class Main : Control
     private Texture2D? CrestFor(string firmId)
     {
         var g = _game!;
+        if (HouseColours.Arms(g, firmId) is { } seatArms) return seatArms;
         string file;
         var fam = g.Snap.Families?.FirstOrDefault(f => f.Firm == firmId);
         if (firmId == g.Me && g.Crest is { } mine) return CrestArt.Shield(mine, 96);
@@ -1411,7 +1427,7 @@ public partial class Main : Control
         var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 240), Title = "Net worth", Format = Ui.Money, Window = 240 };
         int i = 0;
         foreach (var f in g.Snap.Firms)
-            chart.Series.Add((g.IsMe(f) ? "You" : f.Name, g.IsMe(f) ? UiTheme.Gold : UiTheme.CityPalette[i++ % UiTheme.CityPalette.Length], g.NetWorthHistory[f.Id]));
+            chart.Series.Add((g.IsMe(f) ? "You" : f.Name, HouseColours.For(g, f.Id) ?? (g.IsMe(f) ? UiTheme.Gold : UiTheme.CityPalette[i++ % UiTheme.CityPalette.Length]), g.NetWorthHistory[f.Id]));
         _rivalsBody.AddChild(chart);
         foreach (var f in g.Snap.Firms.OrderByDescending(f => f.NetWorth))
         {
@@ -1419,7 +1435,7 @@ public partial class Main : Control
             var main = works.GroupBy(b => b.Type).OrderByDescending(x => x.Count()).ThenBy(x => x.Key).FirstOrDefault();
             string trade = main is null ? (g.Snap.Routes.Any(r => r.Firm == f.Id) ? "Trading" : "No works yet") : $"Mainly {BuildingName(main.Key).ToLowerInvariant()}s";
             var ff = f;
-            Folio.AddRow(_rivalsBody, "rivals", f.Id, null, (g.IsMe(f) ? "You" : f.Name) + (f.Bankrupt ? " (bankrupt)" : ""), trade,
+            Folio.AddRow(_rivalsBody, "rivals", f.Id, HouseColours.Arms(g, f.Id), (g.IsMe(f) ? "You" : f.Name) + (f.Bankrupt ? " (bankrupt)" : ""), trade,
                 new List<Folio.Figure>
                 {
                     new("Net worth", Ui.Money(f.NetWorth), g.IsMe(f) ? UiTheme.Gold : null),

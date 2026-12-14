@@ -429,7 +429,7 @@ public partial class ParliamentScreen : Control
     }
 
     /// <summary>"How they split": every bloc's expected share of Ayes on one bill, and whether the whips are on.</summary>
-    private static Control SplitCard(PoliticsSnapshot pol, ActSnapshot a)
+    private Control SplitCard(PoliticsSnapshot pol, ActSnapshot a)
     {
         var card = Card();
         var c = Ui.Column(4);
@@ -439,6 +439,20 @@ public partial class ParliamentScreen : Control
             Ui.Label("EXPECTED AYES ·", 12, UiTheme.InkSoft),
             Ui.Label(partyQ ? "PARTY QUESTION · WHIPS ON" : "NOT A PARTY QUESTION", 12, Palette.Vermilion));
         c.AddChild(head);
+        // A public stance on the Act is distinct from a sealed Great Debate pledge.
+        if (_g.Net is { } peer)
+        {
+            var houses = new HFlowContainer();
+            houses.AddThemeConstantOverride("h_separation", 16);
+            foreach (var seat in peer.Seats)
+            {
+                string stance = a.For.Contains(seat.FirmId) ? "For" : a.Against.Contains(seat.FirmId) ? "Against" : "Uncommitted";
+                bool mine = seat.Seat == peer.MySeat;
+                var firm = Ui.Label(mine ? "You" : seat.FirmId, 15, UiTheme.Ink);
+                houses.AddChild(Ui.Row(HouseColours.Badge(seat, 24, mine), firm, Ui.Label(stance, 14, UiTheme.InkSoft)));
+            }
+            c.AddChild(houses);
+        }
         var adj = (pol.Parties ?? Array.Empty<PartySnapshot>()).ToDictionary(q => q.Id, q => q.Adjective.ToUpperInvariant());
         var rows = pol.Blocs!.Select(b => (b, lean: a.Leans!.FirstOrDefault(l => l.Faction == b.Faction && l.Party == b.Party)?.Permille ?? 0))
             .OrderByDescending(x => x.lean).ToList();

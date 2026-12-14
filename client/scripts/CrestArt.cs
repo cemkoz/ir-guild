@@ -68,15 +68,16 @@ public static class CrestArt
     private static string Hex(string tincture) => "#" + (Tinctures.TryGetValue(tincture, out var c) ? c : Palette.PaperLight).ToHtml(false);
 
     /// <summary>The shield with field, division and charge, <paramref name="px"/> pixels wide (height × 112/96).</summary>
-    public static Texture2D Shield(CrestSpec s, int px = 96)
+    public static Texture2D Shield(CrestSpec s, int px = 96, Color? field = null)
     {
-        string key = s.Encode() + "@" + px;
+        string fill = field is Color paint ? "#" + paint.ToHtml(false) : Hex(s.Field);
+        string key = s.Encode() + "@" + px + fill;
         if (Cache.TryGetValue(key, out var hit)) return hit;
         string shield = ShieldPath.TryGetValue(s.Shield, out var sp) ? sp : ShieldPath["heater"];
         string div = DivisionPath.TryGetValue(s.Division, out var dp) ? dp : "";
         string svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 112\" width=\"96\" height=\"112\">"
             + $"<defs><clipPath id=\"c\"><path d=\"{shield}\"/></clipPath></defs>"
-            + $"<path d=\"{shield}\" fill=\"{Hex(s.Field)}\"/>"
+            + $"<path d=\"{shield}\" fill=\"{fill}\"/>"
             + (div.Length > 0 ? $"<path d=\"{div}\" fill=\"{Hex(s.Second)}\" clip-path=\"url(#c)\"/>" : "")
             + $"<path d=\"{shield}\" fill=\"none\" stroke=\"#2B2420\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/></svg>";
         var img = new Image();

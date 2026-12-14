@@ -54,6 +54,8 @@ public partial class Main
         titles.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         titles.AddChild(EraTitle("Ledger", 34));
         titles.AddChild(Ui.Label($"{p.Name}, {g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}", 15, UiTheme.InkSoft));
+        if (g.Net is { } peer)
+            head.AddChild(HouseColours.Badge(peer.Seats.First(s => s.Seat == peer.MySeat), 46, true));
         head.AddChild(titles);
         var back = Ui.Button("← Back to map", CloseLedger, "Esc");
         back.SizeFlagsVertical = SizeFlags.ShrinkBegin;

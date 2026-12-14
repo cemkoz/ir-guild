@@ -541,7 +541,7 @@ public partial class CityView : Control
             }
             else DrawRect(r, UiTheme.ParchmentDark);
             // Owner pennant: madder swallowtail for you, grey for rivals; size number if expanded.
-            DrawPennant(r.Position + new Vector2(r.Size.X - 6, 4), 22 * s + 6, mine);
+            DrawPennant(r.Position + new Vector2(r.Size.X - 6, 4), 22 * s + 6, mine, HouseColours.For(_game, b.Firm));
             if (b.Level > 1)
                 DrawString(font, r.Position + new Vector2(4, Ui.Scale(13)), $"×{b.Level}", HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.Ink);
             if (b.Status != "Working")
@@ -706,20 +706,26 @@ public partial class CityView : Control
         if (b != null) DrawBadge(dst, b.Type);
         DrawTextureRect(tex, dst, false, new Color(1, 1, 1, alpha));
         if (b == null) return;
-        DrawPennant(new Vector2(dst.End.X - 4, dst.Position.Y + 2), 18, mine);
+        DrawPennant(new Vector2(dst.End.X - 4, dst.Position.Y + 2), 18, mine, HouseColours.For(_game!, b.Firm));
         if (b.Level > 1)
             DrawString(font, dst.Position + new Vector2(2, Ui.Scale(12)), $"×{b.Level}", HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.Ink);
         if (b.Status != "Working") DrawCircle(new Vector2(dst.Position.X + 8, dst.End.Y - 8), 5, UiTheme.Bad);
     }
 
-    /// <summary>Ownership mark: a madder swallowtail for the house, a plain grey pennant for rivals.</summary>
-    private void DrawPennant(Vector2 at, float pole, bool mine)
+    /// <summary>Ownership mark: a swallowtail for your works, a pennant for rivals. Player houses fly their seat colour.</summary>
+    private void DrawPennant(Vector2 at, float pole, bool mine, Color? colour = null)
     {
         DrawLine(at, at + new Vector2(0, pole), UiTheme.Ink, 1.5f);
         if (mine)
         {
             var fly = new[] { at, at + new Vector2(-18, 0), at + new Vector2(-12, 5), at + new Vector2(-18, 10), at + new Vector2(0, 10) };
-            DrawColoredPolygon(fly, Palette.Madder);
+            DrawColoredPolygon(fly, colour ?? Palette.Madder);
+            DrawPolyline(fly.Append(at).ToArray(), UiTheme.Ink, 1f, true);
+        }
+        else if (colour is Color paint)
+        {
+            var fly = new[] { at, at + new Vector2(-18, 5), at + new Vector2(0, 10) };
+            DrawColoredPolygon(fly, paint);
             DrawPolyline(fly.Append(at).ToArray(), UiTheme.Ink, 1f, true);
         }
         else DrawColoredPolygon(new[] { at, at + new Vector2(-14, 4), at + new Vector2(0, 8) }, UiTheme.Rival);

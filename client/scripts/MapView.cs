@@ -325,8 +325,8 @@ public partial class MapView : Control
             float span = Mathf.Max(1, sh.ArrivalTick - sh.DepartTick);
             float t = Mathf.Clamp((now - sh.DepartTick) / span, 0, 1);
             var p = AlongPath(ShipmentPoints(sh), t);
-            if (sh.Firm == _game.Me) DrawCircle(p, 5f, UiTheme.Gold);
-            else if (sh.Firm != null) DrawCircle(p, 3.5f, UiTheme.Rival);
+            if (sh.Firm == _game.Me) DrawCircle(p, 5f, HouseColours.For(_game, sh.Firm) ?? UiTheme.Gold);
+            else if (sh.Firm != null) DrawCircle(p, 3.5f, HouseColours.For(_game, sh.Firm) ?? UiTheme.Rival);
             else DrawCircle(p, 2f, new Color(UiTheme.InkSoft, 0.45f));
         }
 
@@ -376,6 +376,17 @@ public partial class MapView : Control
                 labelPos = side < 0 ? p + new Vector2(-gap - size.X, 2) : p + new Vector2(gap, 2);
                 subPos = side < 0 ? p + new Vector2(-gap - subSize.X, 18) : p + new Vector2(gap, 18);
             }
+            // Each player with works here gets one matching shield, in lobby order.
+            if (_game.Net is { } peer && mine + rivals > 0)
+            {
+                var owners = peer.Seats.Where(seat => snap.Buildings.Any(b => b.City == c.Id && b.Firm == seat.FirmId)).ToArray();
+                float y = side is 1 or -1 ? -r - 6 : r - 16;
+                for (int j = 0; j < owners.Length; j++)
+                {
+                    var top = p + new Vector2((j - owners.Length * .5f) * 18, y);
+                    DrawTextureRect(HouseColours.Arms(owners[j]), new Rect2(top, new Vector2(18, 21)), false);
+                }
+            }
             // Label on a paper halo, no box.
             DrawStringOutline(font, labelPos, name, HorizontalAlignment.Left, -1, Ui.Scale(17), 6, UiTheme.Parchment);
             DrawString(font, labelPos, name, HorizontalAlignment.Left, -1, Ui.Scale(17), UiTheme.Ink);
@@ -400,8 +411,8 @@ public partial class MapView : Control
         DrawString(font, lg + new Vector2(50, 25), "River / canal (cheap)", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
         DrawDashedLine(lg + new Vector2(0, 40), lg + new Vector2(40, 40), UiTheme.SeaRoute, 2f, 8f);
         DrawString(font, lg + new Vector2(50, 45), "Coastal and ocean shipping", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
-        DrawCircle(lg + new Vector2(20, 60), 5f, UiTheme.Gold);
-        DrawString(font, lg + new Vector2(50, 65), "Your cargo (grey: rivals)", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
+        DrawCircle(lg + new Vector2(20, 60), 5f, HouseColours.For(_game, _game.Me) ?? UiTheme.Gold);
+        DrawString(font, lg + new Vector2(50, 65), _game.Net == null ? "Your cargo (grey: rivals)" : "Cargo in house colours", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
     }
 
     private void DrawPortCartouche(CitySnapshot c)
