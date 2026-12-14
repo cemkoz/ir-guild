@@ -385,7 +385,10 @@ public sealed class GameData
             return new BuildingType(i, b.Id, b.Name, R(b.Recipe), b.BuildCostFarthings, b.WagesPerMonthFarthings,
                 b.BatchesPerMonth, b.RequiresResource is null ? -1 : G(b.RequiresResource),
                 (b.PlotKinds ?? Array.Empty<string>()).OrderBy(k => k, StringComparer.Ordinal).ToArray())
-            { Sector = b.Sector ?? goods[recipes[R(b.Recipe)].Outputs[0].Good].Sector };
+            {
+                Sector = b.Sector ?? goods[recipes[R(b.Recipe)].Outputs[0].Good].Sector,
+                Tier = b.Tier is >= 1 and <= 3 ? b.Tier : throw new GameDataException($"Building type '{b.Id}': tier must be 1, 2 or 3."),
+            };
         }).ToList();
         int B(string id)
         {
@@ -544,6 +547,8 @@ public sealed record BuildingType(int Index, string Id, string Name, int Recipe,
 {
     /// <summary>Sector id (sectors.json): its own, or its recipe's main output's.</summary>
     public string Sector { get; init; } = "";
+    /// <summary>Complexity tier 1–3 (ADR-036): the know-how needed to build one (dynasty.json knowHow.tierThresholds).</summary>
+    public int Tier { get; init; } = 1;
     /// <summary>True if this building may stand on a plot of the given kind. No kinds listed means any plot.</summary>
     public bool FitsPlot(string kind) => PlotKinds.Length == 0 || Array.IndexOf(PlotKinds, kind) >= 0;
 }

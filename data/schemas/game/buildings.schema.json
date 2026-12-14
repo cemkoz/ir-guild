@@ -55,6 +55,12 @@
         "type": "string",
         "pattern": "^[a-z][a-z0-9_]*$",
         "description": "Sector id from sectors.json; default = the sector of its recipe's first output."
+      },
+      "tier": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3,
+        "description": "Complexity tier (ADR-036): 1 craft or extractive, 2 process works, 3 integrated or scientific plant. Building tier t needs know-how dynasty.json knowHow.tierThresholds[t-1] in the works' industry. Default 1."
       }
     },
     "required": [

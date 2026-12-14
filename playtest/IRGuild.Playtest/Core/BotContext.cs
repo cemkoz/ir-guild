@@ -80,6 +80,10 @@ public sealed class BotContext
 
     /// <summary>Commands issued through this context (for traces and tests).</summary>
     public List<SimCommand> Issued { get; } = new();
+    /// <summary>ADR-036: whether the house has the know-how to build this works type now (snapshot build gate; true when tiers are off).</summary>
+    public bool MayBuild(IRGuild.Sim.Data.BuildingType bt) =>
+        Snap.Experience?.FirstOrDefault(e => e.Firm == FirmId)?.Build.FirstOrDefault(b => b.BuildingType == bt.Id) is not { Ok: false };
+
     public void Issue(SimCommand cmd) { Sim.Enqueue(cmd); Issued.Add(cmd); }
 
     /// <summary>Net worth as the sim reports it (liquidation value since Phase 1 commit 9cdbea4).</summary>

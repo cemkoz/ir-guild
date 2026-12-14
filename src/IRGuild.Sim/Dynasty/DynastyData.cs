@@ -15,6 +15,8 @@ public sealed class DynastyFile
     public DemographyDef Demography { get; init; } = new();
     public KnowHowDef KnowHow { get; init; } = new();
     public ManagersDef Managers { get; init; } = new();
+    /// <summary>Hired expert managers (ADR-036); absent = none can be hired.</summary>
+    public ExpertsDef Experts { get; init; } = new();
     public MarriageDef Marriage { get; init; } = new();
     public StatusDef Status { get; init; } = new();
     public NamesDef Names { get; init; } = new();
@@ -148,6 +150,39 @@ public sealed class KnowHowDef
     public decimal ProductivityFloor { get; init; } = 0.85m;
     /// <summary>Hired agency loss rises by this share times the owner's know-how gap (he cannot judge the work).</summary>
     public decimal OwnerGapAgencyLoss { get; init; } = 0.5m;
+
+    // ADR-036: complexity tiers. Empty TierThresholds = no build gate and no practice ceilings (the pre-036 rules).
+    public string TierCalibration { get; init; } = "";
+    /// <summary>Know-how needed to build a works of tier 1, 2, 3.</summary>
+    public List<decimal> TierThresholds { get; init; } = new();
+    /// <summary>Highest know-how that running a works of tier 1, 2, 3 can teach.</summary>
+    public List<decimal> TierCeilings { get; init; } = new();
+    /// <summary>Learning by doing rises by this much a year for each further works the family runs in the industry...</summary>
+    public decimal LearnPerExtraWorks { get; init; }
+    /// <summary>...up to this rate.</summary>
+    public decimal LearnByDoingMax { get; init; } = 0.25m;
+    /// <summary>Related (complement) know-how counts towards the gate at this share, capped at SpilloverCap.</summary>
+    public decimal SpilloverShare { get; init; }
+    public decimal SpilloverCap { get; init; }
+    /// <summary>Tier-3 works a qualified head of family can run himself; every other one needs its own qualified manager.</summary>
+    public int HeadTopTierWorks { get; init; } = 2;
+}
+
+/// <summary>Hired expert managers (ADR-036): poached from running works, they carry that works' tier of know-how.</summary>
+public sealed class ExpertsDef
+{
+    public string Calibration { get; init; } = "";
+    /// <summary>Know-how of a manager hired out of a works of tier 1, 2, 3. Empty = no experts.</summary>
+    public List<decimal> KnowHowByTier { get; init; } = new();
+    /// <summary>Hireable managers per running works of that tier in the town.</summary>
+    public int PerWorks { get; init; } = 1;
+    /// <summary>A firm's own works counts towards its town's pool only after this many years (managers of its own take bringing on).</summary>
+    public int OwnWorksTrainYears { get; init; }
+    public long SalaryBasePerMonthFarthings { get; init; }
+    /// <summary>Salary = base × (1 + quadratic × k²).</summary>
+    public decimal SalaryQuadratic { get; init; }
+    /// <summary>The family's head learns from its experts in their industry at this rate a year (towards the expert's know-how).</summary>
+    public decimal TeachPerYear { get; init; }
 }
 
 public sealed class ManagersDef
@@ -378,6 +413,8 @@ public sealed class DynastyData
     public required int[] MortalityToAge { get; init; }
 
     public int IndustryCount => Industries.Count;
+    /// <summary>ADR-036 build gate and practice ceilings are on (knowHow.tierThresholds set).</summary>
+    public bool Tiers => File.KnowHow.TierThresholds.Count == 3;
 
     /// <summary>Traits in file order (bit i of Person.Traits = trait i).</summary>
     public Trait[] Traits { get; private set; } = Array.Empty<Trait>();
@@ -449,6 +486,15 @@ public sealed class DynastyData
                 if (byType[t] >= 0) throw new GameDataException($"dynasty.json: building type '{bt}' in two industries.");
                 byType[t] = i;
             }
+        var khd = file.KnowHow;
+        if (khd.TierThresholds.Count > 0)
+        {
+            if (khd.TierThresholds.Count != 3 || khd.TierCeilings.Count != 3)
+                throw new GameDataException("dynasty.json: knowHow.tierThresholds and tierCeilings need three values (tiers 1-3).");
+            for (int t = 0; t < byType.Length; t++)
+                if (byType[t] < 0) throw new GameDataException($"dynasty.json: building type '{data.BuildingTypes[t].Id}' is in no industry (ADR-036 needs every works type in one).");
+        }
+        if (file.Experts.KnowHowByTier.Count is not (0 or 3)) throw new GameDataException("dynasty.json: experts.knowHowByTier needs three values.");
         var res = new DynastyData
         {
             File = file, Industries = ind, IndustryOfBuildingType = byType,

@@ -294,3 +294,14 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
 - Sectors (2026-12-14, docs/specs/sectors-and-colours.md): `GameData.Sectors` (`Sector`: id, name, colour `#RRGGBB`, pigment; display order),
   `Good.Sector`, `BuildingType.Sector` (default: its recipe's main output's), `GoodSnapshot.Sector`. One colour per sector across goods and works.
 - Class-income demand (ADR-034): `data/game/classes.json`; no snapshot change. AI houses (ADR-035): `scenario.json → aiStrategy`; no contract change.
+
+## ADR-036 (experience tiers and the build gate, 2026-12-14)
+- `BuildingType.Tier` (1–3, buildings.json `tier`). Every works type is in one dynasty industry (`Dynasty.IndustryOfBuildingType`, no −1).
+  New industries: `engineering`, `chemicals`, `utilities`; `iron` (now "Iron and steel") holds iron mines, forges and steelworks; `mining` is coal.
+- `build` is rejected unless the house has the know-how for the tier (`Experience.Check`); the reason is the usual "Cannot do that: …" event.
+  Starting works are grandfathered. Upgrades and retrofits are not gated.
+- Commands: `hire_expert {firm, city, industry, tier=0 (best on offer)}`, `place_expert {firm, expert, buildingId (−1 = off)}`,
+  `release_expert {firm, expert}`.
+- Snapshot: `WorldSnapshot.Experience` (non-AI houses; null when tiers are off): `ExperienceSnapshot {Firm, Industries[], Build[], Experts[], Pool[]}`.
+  Spec: docs/specs/experience-tiers.md.
+- State: `DynastyState.Experts` (hashed). Net protocol 11.

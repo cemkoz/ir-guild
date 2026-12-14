@@ -21,6 +21,7 @@
     "demography": {"$ref": "#/$defs/block"},
     "knowHow": {"$ref": "#/$defs/block"},
     "managers": {"$ref": "#/$defs/block"},
+    "experts": {"$ref": "#/$defs/block"},
     "marriage": {"$ref": "#/$defs/block"},
     "status": {"$ref": "#/$defs/block"},
     "seats": {

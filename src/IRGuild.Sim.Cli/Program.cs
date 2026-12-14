@@ -30,6 +30,7 @@ if (args.Length > 0 && args[0] is "politics-calibrate" or "politics-report") ret
 if (args.Length > 0 && args[0] is "towns-report" or "towns-calibrate" or "towns-stress" or "towns-civic") return TownsTool.Run(args, FindDataDir());
 if (args.Length > 0 && args[0] == "dynasty-report") return DynastyTool.Run(args, FindDataDir());
 if (args.Length > 0 && args[0] == "press-report") return PressTool.Run(args, FindDataDir());
+if (args.Length > 0 && args[0] == "experience-report") return ExperienceTool.Run(args, FindDataDir());
 if (args.Length == 0 || args[0] != "run") return Usage();
 
 ulong seed = 42;
