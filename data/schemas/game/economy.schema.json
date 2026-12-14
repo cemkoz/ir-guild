@@ -103,6 +103,25 @@
     "carrierFlowMemory": { "type": "number", "minimum": 0, "maximum": 1, "description": "Carriers set each week's flow to a slow average of past flows (this weight a week) plus traderShareOfStockPerMonth × the gap-closing quantity (damped); 0 = integrate the gap (the old rule, which cycles on and off)." },
     "backgroundSmoothBand": { "type": "number", "minimum": 0, "maximum": 1, "description": "Background workshops run at full output while a batch pays and taper linearly to 0 at margin −b×unit cost (0 = on/off at break-even)." },
     "worksProfitOnSales": { "type": "boolean", "description": "A works selling locally books as profit only the share of its output that sold that month; the build estimate counts only what the town absorbs." },
+    "constructionBill": {
+      "type": "object",
+      "description": "ADR-038: shares of a works' build, expansion and re-equip cost paid in goods bought at the town's market (the rest is cash).",
+      "required": ["enabled", "goods"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "goods": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["good", "share"], "additionalProperties": false,
+            "properties": { "good": { "type": "string" }, "share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 } }
+          }
+        },
+        "shortfallPremium": { "type": "number", "minimum": 0, "description": "Mark-up over base price on what the town's market can't supply." },
+        "maxShareOfStock": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Most of a market's stock one bill may take." },
+        "calibration": { "type": "string" }
+      }
+    },
     "carriersPayWedge": { "type": "boolean", "description": "ADR-031 draft: background carriers need the market wedge (half spread + fee) at both ends on top of minArbitrageMargin." },
     "carrierYieldMultiplier": { "type": "number", "minimum": 0, "maximum": 5, "description": "ADR-031 draft: on a lane a player is shipping, carriers trade only gaps above this multiple of their cost (0 = off)." },
     "stockCarryShareOfBankRate": { "type": "number", "minimum": 0, "maximum": 3, "description": "ADR-025: working-capital charge on stock and goods in transit, as a share of the bank rate." },

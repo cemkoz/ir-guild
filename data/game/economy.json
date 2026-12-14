@@ -12,6 +12,18 @@
   "bidAskSpreadMax": 0.12,
   "restartCostMonthsOfWages": 1.0,
   "stockCarryShareOfBankRate": 1.0,
+  "constructionBill": {
+    "enabled": false,
+    "goods": [
+      { "good": "machinery", "share": 0.15 },
+      { "good": "bar_iron", "share": 0.05 },
+      { "good": "hardware", "share": 0.03 },
+      { "good": "coal", "share": 0.02 }
+    ],
+    "shortfallPremium": 0.25,
+    "maxShareOfStock": 0.5,
+    "calibration": "placeholder-phase0: shares recalled from Feinstein's plant-and-machinery vs buildings split; bricks/timber join with goods wave 1"
+  },
   "carriersPayWedge": true,
   "carrierYieldMultiplier": 1.2,
   "worksProfitOnSales": true,
