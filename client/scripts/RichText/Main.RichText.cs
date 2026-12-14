@@ -167,11 +167,12 @@ public partial class Main
         var gd = g.Data.Goods.FirstOrDefault(x => x.Id == id);
         if (gd == null) return null;
         var col = TipColumn();
-        string town = g.Market(_city, id).HasMarket ? _city : g.Snap.Cities.FirstOrDefault(c => !c.Abroad && g.Market(c.Id, id).HasMarket)?.Id ?? _city;
+        string town = g.Market(_city, id).Status is GoodStatus.Active or GoodStatus.Dormant ? _city : g.Snap.Cities.FirstOrDefault(c => !c.Abroad && g.Market(c.Id, id).Status == GoodStatus.Active)?.Id ?? _city;
         var m = g.Market(town, id);
         if (!g.Known(gd))
             col.AddChild(TipText($"Not yet made in Britain (from {gd.FromYear})."));
-        else if (m.HasMarket)
+        else if (m.Status == GoodStatus.Dormant) col.AddChild(TipText($"No trade here in [town:{town}].", 15, UiTheme.InkSoft));
+        else if (m.Status == GoodStatus.Active)
         {
             double rel = m.PriceFarthings / (double)Math.Max(1, gd.BasePriceFarthings);
             col.AddChild(TipText($"[b]{Ui.UnitPrice(m.PriceFarthings, gd)}[/b] in [town:{town}], ×{rel.ToString("0.00", CultureInfo.InvariantCulture)} of normal", 16));
@@ -189,13 +190,13 @@ public partial class Main
             if (t.Kind == "supply") sup += t.MeanPermille; else dem += t.MeanPermille;
         string Dir(long p) => p > 2 ? "growing" : p < -2 ? "falling" : "steady";
         string pressure = dem - sup > 2 ? "dearer" : dem - sup < -2 ? "cheaper" : "steady";
-        if (m.HasMarket) col.AddChild(TipText($"On the market here: {Ui.Qty(m.Stock)} {gd.Unit}"));
+        if (m.Status == GoodStatus.Active) col.AddChild(TipText($"On the market here: {Ui.Qty(m.Stock)} {gd.Unit}"));
         if (sup != 0 || dem != 0)
             col.AddChild(TipText($"Supply {Dir(sup)} ({TipPct(sup)}/decade), demand {Dir(dem)} ({TipPct(dem)}/decade): tending [b]{pressure}[/b]"));
         else col.AddChild(TipText("No [term:secular trend] announced for it."));
 
         // Cheapest and dearest town.
-        var towns = g.Snap.Cities.Where(c => !c.Abroad && g.Market(c.Id, id).HasMarket).Select(c => (c.Id, p: g.Market(c.Id, id).PriceFarthings)).OrderBy(x => x.p).ToList();
+        var towns = g.Snap.Cities.Where(c => !c.Abroad && g.Market(c.Id, id).Status == GoodStatus.Active).Select(c => (c.Id, p: g.Market(c.Id, id).PriceFarthings)).OrderBy(x => x.p).ToList();
         if (towns.Count > 1)
             col.AddChild(TipText($"Cheapest in [town:{towns[0].Id}] {Ui.Money(towns[0].p * Ui.Lot(gd))}, dearest in [town:{towns[^1].Id}] {Ui.Money(towns[^1].p * Ui.Lot(gd))}"));
 
@@ -227,14 +228,14 @@ public partial class Main
         var c = g.Snap.Cities.FirstOrDefault(x => x.Id == id);
         if (c == null) return null;
         col.AddChild(TipText($"Population [b]{Ui.Qty(c.Population)}[/b]" + (c.Region is { Length: > 0 } r ? $" · {r}" : "") + (c.Abroad ? " · overseas" : "")));
-        int markets = c.Markets.Count(x => x.HasMarket && g.Known(x.Good));
+        int markets = c.Markets.Count(x => x.Status == GoodStatus.Active);
         int vacant = c.Plots.Count(p => p.Building == null);
         col.AddChild(TipText($"{markets} goods traded · {vacant} of {c.Plots.Count} plots vacant"));
         int mineHere = g.Snap.Buildings.Count(b => b.City == id && b.Firm == g.Me);
         int rivals = g.Snap.Buildings.Count(b => b.City == id && b.Firm != g.Me);
         col.AddChild(TipText($"Your works here: {mineHere} · rivals': {rivals}"));
         // What is cheap here: the goods furthest below their normal price.
-        var cheap = c.Markets.Where(x => x.HasMarket && g.Known(x.Good)).OrderBy(x => x.PriceFarthings / (double)Math.Max(1, g.Good(x.Good).BasePriceFarthings)).Take(3).Select(x => $"[good:{x.Good}]").ToList();
+        var cheap = c.Markets.Where(x => x.Status == GoodStatus.Active).OrderBy(x => x.PriceFarthings / (double)Math.Max(1, g.Good(x.Good).BasePriceFarthings)).Take(3).Select(x => $"[good:{x.Good}]").ToList();
         if (cheap.Count > 0) col.AddChild(TipText("Cheapest here against normal: " + string.Join(", ", cheap)));
         col.AddChild(TipFoot("Click for the town in the Compendium"));
         return (c.Name, col);

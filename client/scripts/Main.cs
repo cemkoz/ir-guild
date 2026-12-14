@@ -737,6 +737,7 @@ public partial class Main : Control
         _cityView.QueueRedraw();
         if (_ledgerOpen && _overlay != null && (!fromTick || g.MyMonths.Count != _ledgerMonths)) ShowLedger(); // the Ledger follows each month and each command
         if (_overlay is ParliamentScreen house && (!fromTick || g.NewWeek)) house.Refresh();
+        if (_overlay != null && _overlay == _priceBookOverlay && (!fromTick || g.MyMonths.Count != _priceBookMonth)) ShowPriceBook();
         RefreshInfo(fromTick); // Intelligence (Info/), likewise
         if (fromTick && !g.NewWeek) return; // panels rebuild weekly while time runs; the top bar and maps update daily
         RefreshDock();
@@ -852,10 +853,18 @@ public partial class Main : Control
 
         // Market: one row per good (price · vs normal · yours here), buy/sell on the row, detail on click.
         Folio.Header(_cityBody, "market", "Good", "Price", "Vs normal", "Yours here");
-        foreach (var m in c.Markets.Where(m => m.HasMarket && g.Known(m.Good)))
+        var board = new GoodsList(g, GoodsView.Town, c.Id);
+        foreach (var good in board.Items)
         {
-            var good = g.Good(m.Good);
+            var m = g.Market(c.Id, good.Id);
             long mine = g.Holding(_city, m.Good);
+            if (m.Status == GoodStatus.Dormant)
+            {
+                Folio.AddRow(_cityBody, "market", m.Good, GoodIcon(m.Good), good.Name, "No trade here",
+                    new Folio.Figure[] { new("Price", "–"), new("Vs normal", "–"), new("Yours here", mine > 0 ? Ui.Qty(mine) : "–") },
+                    Folio.Verdict.Locked, null, () => InfoLink("goods", m.Good, "Trends and outlook"), RefreshCity);
+                continue;
+            }
             long qBuy = g.Sim.QuoteBuy(_city, m.Good, _tradeSize);
             long qSell = g.Sim.QuoteSellNow(_city, m.Good, Math.Min(_tradeSize, mine));
             string goodId = m.Good;
@@ -879,7 +888,7 @@ public partial class Main : Control
                 {
                     var f = Ui.Column(6);
                     f.AddChild(Ui.Row(InfoLink("goods", goodId, "Trends and outlook"), CompendiumLink("goods:" + goodId, "About this good in the Compendium")));
-                    var dearest = g.Snap.Cities.Where(x => x.Id != _city && g.Market(x.Id, goodId).HasMarket)
+                    var dearest = g.Snap.Cities.Where(x => x.Id != _city && g.Market(x.Id, goodId).Status == GoodStatus.Active)
                         .OrderByDescending(x => g.Market(x.Id, goodId).PriceFarthings).FirstOrDefault();
                     f.AddChild(Folio.Numbers(
                         ("On the market", $"{Ui.Qty(mm.Stock)} {good.Unit}", "Stock held by the town's merchants"),
@@ -889,8 +898,7 @@ public partial class Main : Control
                     return f;
                 }, RefreshCity, actions, link: "good:" + m.Good);
         }
-        var noMarket = c.Markets.Where(m => !m.HasMarket).Select(m => g.Good(m.Good).Name).ToList();
-        if (noMarket.Count > 0) _cityBody.AddChild(Ui.Label("No market here for: " + string.Join(", ", noMarket) + ". Ship them elsewhere.", 12, UiTheme.InkSoft, true));
+        board.AddToggle(_cityBody, RefreshCity);
         _cityBody.AddChild(Ui.Button("Open the Price-Current", () => ShowPriceBook(), "Every good in every town"));
     }
 
@@ -1241,13 +1249,13 @@ public partial class Main : Control
         foreach (var inv in p.Inventory.OrderBy(i => i.City))
         {
             var good = g.Good(inv.Good);
-            bool market = g.Market(inv.City, inv.Good).HasMarket;
+            bool market = g.Market(inv.City, inv.Good).Status == GoodStatus.Active;
             string city = inv.City, gid = inv.Good;
             long q = inv.Quantity;
             _firmBody.AddChild(Ui.Row(
                 Ui.Label($"{g.City(inv.City).Name}: {Ui.Qty(inv.Quantity)} {good.Unit} {good.Name.ToLowerInvariant()}", 14),
                 market ? Ui.Button("Sell all here (" + Ui.Money(g.Sim.QuoteSellNow(city, gid, q)) + ")", () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)))
-                       : Ui.Label("no market here: ship it", 12, UiTheme.InkSoft)));
+                       : Ui.Label("no trade here", 12, UiTheme.InkSoft)));
         }
     }
 
@@ -1285,37 +1293,56 @@ public partial class Main : Control
 
     // ───────────────────────── Markets tab ─────────────────────────
 
+    private OptionButton _marketPicker = null!;
+
     private Control BuildMarketsHeader()
     {
-        var goods = new OptionButton();
-        var ids = _game!.Data.Goods.Select(x => x.Id).ToList();
-        foreach (var gd in _game.Data.Goods) goods.AddItem(gd.Name);
-        goods.Selected = ids.IndexOf(_chartGood);
-        goods.ItemSelected += i => { _chartGood = ids[(int)i]; Refresh(); };
-        return Ui.Row(Ui.Label("Price history of", 14), goods);
+        _marketPicker = new OptionButton();
+        _marketPicker.ItemSelected += i =>
+        {
+            _chartGood = _game!.Data.Goods[_marketPicker.GetItemId((int)i)].Id;
+            RefreshMarkets();
+        };
+        return Ui.Row(Ui.Label("Price history of", 14), _marketPicker);
     }
 
     private void RefreshMarkets()
     {
         var g = _game!;
         Ui.Clear(_marketsBody);
+        var goods = new GoodsList(g, GoodsView.Markets);
+        _marketPicker.Clear();
+        foreach (var gd in goods.Items) _marketPicker.AddItem(gd.Name, gd.Index);
+        if (goods.Items.Count == 0)
+        {
+            goods.AddToggle(_marketsBody, RefreshMarkets);
+            return;
+        }
+        int selected = Math.Max(0, goods.Items.FindIndex(gd => gd.Id == _chartGood));
+        _chartGood = goods.Items[selected].Id;
+        _marketPicker.Selected = selected;
         var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 260), Title = g.Good(_chartGood).Name + " price, per " + Ui.PerUnit(g.Good(_chartGood)), Format = v => Ui.Money(v * Ui.Lot(g.Good(_chartGood))) };
         int ci = 0;
         bool abroad = g.OverseasOpen;
         foreach (var c in g.Snap.Cities)
         {
-            if (!g.Market(c.Id, _chartGood).HasMarket || !g.HasAgency(c.Id)) { ci++; continue; }
+            if (g.Market(c.Id, _chartGood).Status != GoodStatus.Active || !g.HasAgency(c.Id)) { ci++; continue; }
             chart.Series.Add((c.Name, UiTheme.CityPalette[ci++ % UiTheme.CityPalette.Length], g.PriceHistory[c.Id + "/" + _chartGood]));
         }
-        _marketsBody.AddChild(chart);
+        if (chart.Series.Count > 0) _marketsBody.AddChild(chart);
+        else { chart.QueueFree(); _marketsBody.AddChild(Ui.Label("No trade here", 14, UiTheme.InkSoft)); }
         _marketsBody.AddChild(Ui.Button("Open the Price-Current (every good, every town)", () => ShowPriceBook(_chartGood)));
         _marketsBody.AddChild(Ui.Label("Where each good is cheapest and dearest (× normal price). Click a good for every town."
             + (abroad ? "" : " Ports abroad show only where you keep an agency (open one in Intelligence › Overseas)."), 13, UiTheme.InkSoft, true));
-        foreach (var gd in g.Data.Goods.Where(g.Known))
+        foreach (var gd in goods.Items)
         {
-            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).HasMarket && g.HasAgency(c.Id))
+            var quotes = g.Snap.Cities.Where(c => g.Market(c.Id, gd.Id).Status == GoodStatus.Active && g.HasAgency(c.Id))
                 .Select(c => (c, p: g.Market(c.Id, gd.Id).PriceFarthings)).OrderBy(x => x.p).ToList();
-            if (quotes.Count == 0) continue;
+            if (quotes.Count == 0)
+            {
+                _marketsBody.AddChild(Ui.Label($"{gd.Name} · no trade here", 15, UiTheme.InkSoft, true));
+                continue;
+            }
             var lo = quotes[0];
             var hi = quotes[^1];
             double spread = hi.p / (double)Math.Max(1, lo.p);
@@ -1346,6 +1373,7 @@ public partial class Main : Control
                     return f;
                 }, RefreshMarkets, link: "good:" + gd.Id);
         }
+        goods.AddToggle(_marketsBody, RefreshMarkets);
     }
 
     // ───────────────────────── Rivals tab ─────────────────────────

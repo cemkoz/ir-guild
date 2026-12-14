@@ -135,14 +135,32 @@ public partial class Main
 
     private static string Range(long lo, long hi) => Pounds(lo) == Pounds(hi) ? Pounds(lo) : $"{Pounds(lo)}–{Pounds(hi)}";
 
+    // A future site is a date only. Never ask the sim for a quote on a method that cannot run yet.
+    private int? FutureWorksYear(IRGuild.Sim.Data.BuildingType bt)
+    {
+        var g = _game!;
+        var outputs = g.Data.Recipes[bt.Recipe].Outputs.Select(q => g.Snap.Goods[q.Good]).ToArray();
+        int year = g.Snap.Year;
+        int opening = outputs.Length > 0 && outputs.All(x => x.Status == GoodStatus.NotYet)
+            ? outputs.Min(x => x.FromYear) : year;
+        var methods = g.Snap.Technologies?.Where(t => t.BuildingType == bt.Id && !t.BackgroundOnly && !t.Obsolete).ToArray();
+        if (methods is { Length: > 0 } && MethodsFor(bt.Id).Count == 0)
+            opening = Math.Max(opening, methods.Min(t => t.FromYear));
+        return opening > year && opening <= year + 10 ? opening : null;
+    }
+
     /// <summary>The build list for a vacant plot: header, scrolling rows, and the Place button for the open row.</summary>
     private Control BuildListContent(PlotSnapshot plot, string plotId)
     {
         var g = _game!;
         var content = Ui.Column(8);
         content.SizeFlagsVertical = SizeFlags.ExpandFill;
-        var options = g.Data.BuildingTypes.Where(g.WorksAvailable).Select(t => Option(t, plot)).ToList();   // not-yet-invented works stay off the list
-        int toBuild = options.Count(o => o.Buildable), notYet = options.Count(o => o.NotYet && o.Fits);
+        var options = g.Data.BuildingTypes.Where(bt => g.WorksAvailable(bt)
+            && g.Data.Recipes[bt.Recipe].Outputs.Any(q => g.Snap.Goods[q.Good].Status != GoodStatus.NotYet))
+            .Select(t => Option(t, plot)).ToList();
+        var upcoming = g.Data.BuildingTypes.Where(bt => bt.FitsPlot(plot.Kind) && !options.Any(o => o.Type.Id == bt.Id))
+            .Select(bt => (type: bt, year: FutureWorksYear(bt))).Where(x => x.year != null).OrderBy(x => x.year).ToList();
+        int toBuild = options.Count(o => o.Buildable);
         options = options.OrderBy(o => o.Buildable ? 0 : o.NotYet && o.Fits ? 1 : 2).ThenBy(o => o.Buildable ? -o.Estimate : o.Cost).ToList();
 
         var title = Ui.Label($"BUILD ON {plotId.ToUpperInvariant()}", 22, UiTheme.Ink);
@@ -173,8 +191,23 @@ public partial class Main
             _cityView.SetPreview(null, null);
             string? open = Folio.OpenId(BuildList);
             place.Visible = false;
+            void FutureRows()
+            {
+                foreach (var (type, year) in upcoming)
+                {
+                    var icon = new TextureRect { Texture = CityView.Icon(type.Id), CustomMinimumSize = new Vector2(40, 36),
+                        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                        Modulate = new Color(1, 1, 1, .5f) };
+                    var muted = new PanelContainer();
+                    muted.AddThemeStyleboxOverride("panel", Folio.RowBox(false));
+                    muted.AddChild(Ui.Row(icon, Ui.Label(type.Name, 17, UiTheme.InkSoft, true), Ui.Label($"from {year}", 15, UiTheme.InkSoft)));
+                    list.AddChild(muted);
+                }
+            }
+            bool addedFuture = false;
             foreach (var o in options)
             {
+                if (!o.Buildable && !addedFuture) { FutureRows(); addedFuture = true; }
                 bool isOpen = open == o.Type.Id;
                 list.AddChild(BuildRow(o, plot, plotId, isOpen, () => { Folio.Open(BuildList, isOpen ? null : o.Type.Id); Refill(); }, Refill));
                 if (!isOpen) continue;
@@ -187,6 +220,7 @@ public partial class Main
                 string id = o.Type.Id, m = o.Method ?? "";
                 placeAction = () => { g.Do(new BuildCommand(g.Tick, g.Me, _city, id, plotId, o.Method)); ShowCardTabs(); };
             }
+            if (!addedFuture) FutureRows();
         }
         void Refill()
         {
@@ -356,7 +390,11 @@ public partial class Main
         if (o.Tech != null)
         {
             f.AddChild(SectionRule(4, "Method"));
-            if (methods.Count > 1)
+            var future = (g.Snap.Technologies ?? Array.Empty<TechnologySnapshot>())
+                .Where(t => t.BuildingType == bt.Id && !t.Obsolete && !t.BackgroundOnly
+                    && t.FromYear > g.Snap.Year && t.FromYear <= g.Snap.Year + 10 && !methods.Contains(t))
+                .OrderBy(t => t.FromYear).ToList();
+            if (methods.Count > 1 || future.Count > 0)
             {
                 var pick = new OptionButton();
                 for (int i = 0; i < methods.Count; i++)
@@ -365,6 +403,12 @@ public partial class Main
                     pick.AddItem($"{methods[i].Name} (since {methods[i].FromYear}): {Ui.Money(methods[i].BuildCostPerLevel)}, {(mest >= 0 ? "+" : "−")}{Ui.Money(Math.Abs(mest))}/month");
                     if (methods[i].Id == o.Method) pick.Selected = i;
                 }
+                foreach (var t in future)
+                {
+                    pick.AddItem($"{t.Name} · from {t.FromYear}");
+                    pick.SetItemDisabled(pick.ItemCount - 1, true);
+                }
+                pick.FitToLongestItem = false;
                 string typeId = bt.Id;
                 pick.ItemSelected += i => { _buildMethod[typeId] = methods[(int)i].Id; refill(); };
                 pick.TooltipText = "How the works is equipped. Newer methods usually cost more to build and save labour, fuel or materials.";
