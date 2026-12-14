@@ -14,6 +14,12 @@
 - Works profit (quoted prices, as made) vs firm accounts (cash, as sold) now reconcile via `FirmSnapshot.WorksBridge`.
 - Storage over capacity and warehouse upkeep moved out of Carriage into `Storage`. A player works' restart charge now counts in its `ProfitLastMonth` (AI restart left alone: balance call for Cem).
 - Open: client spec `docs/specs/accounts-bridge-ui.md` (Storage line is urgent: the card's costs don't add up until it lands).
+## Start-family thread, 2026-12-14 (ADR-032)
+- Starts are `preset[/town[/expertise]]` (`StartSpec`). Town moves the firm, seat and free works (works a town can't hold are paid
+  out at build cost). Expertise swaps the head's main know-how with the chosen industry in every member. Bare preset = old world.
+- MP protocol 9: per-seat `LobbySeat.Start`, guest `family` message. Multiplayer thread builds the lobby on top (protocol 10).
+- Balance grid: `playtest/reports/2026-12-14-custom-starts.md`. No expertise dominates; gentry in Sheffield beats the default by
+  1.35 pp CAGR; town is inert for merchants. Open: Cem's call on town effects. Menu: `docs/specs/custom-start-ui.md` (client team).
 
 ## Newspapers thread, 2026-12-13 (ADR-030)
 - **Papers.** The Manchester Guardian (Whig, from 1821) and The Times (Tory, from 1785) print weekly issues.

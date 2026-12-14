@@ -28,42 +28,54 @@ public sealed class Simulation
     /// <summary>Rival skill chosen at setup (an id from <see cref="Scenario.AiDifficulties"/>).</summary>
     public string AiDifficultyId { get; } = "normal";
 
-    /// <param name="startOption">Player start (e.g. "merchant", "gentry"). Null = the scenario's first option.
+    /// <param name="startOption">Player start: a preset id ("merchant", "gentry") or a <see cref="StartSpec"/> wire string
+    /// ("gentry/newcastle/mining"). Null = the scenario's first option. Also the default start of external firms.
     /// Ignored when the data has no scenario (no firms at all).</param>
     /// <param name="withPlayer">False runs only AI firms (for headless balance runs).</param>
     /// <param name="interactiveDebates">True pauses the game for Great Debates until every human seat has pledged, spoken and
     /// rebutted (or the host sends debate_advance). Must be equal on all lockstep peers. False resolves debates at once (CLI, bots).</param>
     /// <param name="externalFirms">Extra externally controlled (non-AI) firms, e.g. bots in a league. Each gets the
     /// start option's cash and buildings. Ids must be unique and not "player". Created after the player, before AI firms.</param>
+    /// <param name="externalStarts">Optional per-firm starts for <paramref name="externalFirms"/> (same length; null entries use
+    /// <paramref name="startOption"/>). Multiplayer: each seat's own family. Must be equal on all lockstep peers.</param>
     /// <param name="aiHouses">How many rival AI houses to seat, 0..<see cref="Scenario.AiFirms"/>.Length: the first N of the scenario's
     /// house list, in list order. Null = <see cref="Scenario.DefaultAiHouses"/>. Must be equal on all lockstep peers.</param>
     /// <param name="aiDifficulty">Rival skill, an id from <see cref="Scenario.AiDifficulties"/> (e.g. "easy", "normal", "hard").
     /// Null = <see cref="Scenario.DefaultAiDifficulty"/>. Must be equal on all lockstep peers.</param>
     public Simulation(GameData data, ulong seed, string? startOption = null, bool withPlayer = true,
-        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false, int? aiHouses = null, string? aiDifficulty = null)
+        IReadOnlyList<string>? externalFirms = null, bool interactiveDebates = false, int? aiHouses = null, string? aiDifficulty = null,
+        IReadOnlyList<string?>? externalStarts = null)
     {
         Data = data;
         State = new WorldState(data, seed);
         var scen = data.Scenario;
+        var families = new List<Dynasty.FamilySpec?>();
+        ResolvedStart Start(string? text) =>
+            (text is null ? new StartSpec(scen.StartOptions[0].Id) : StartSpec.Parse(text)).Resolve(data);
+        void Seat(Firm f, ResolvedStart rs)
+        {
+            foreach (var (city, type) in rs.Buildings)
+                if (FirmActions.Build(data, State, f, city, type, out _, free: true) is null) f.Cash += data.BuildingTypes[type].BuildCostFarthings;
+            families.Add(rs.Family);
+        }
         if (withPlayer && scen.StartOptions.Length > 0)
         {
-            var opt = startOption is null ? scen.StartOptions[0]
-                : scen.StartOptions.FirstOrDefault(o => o.Id == startOption)
-                  ?? throw new ArgumentException($"Unknown start option '{startOption}'.", nameof(startOption));
-            StartOptionId = opt.Id;
-            var player = AddFirm(PlayerFirmId, "Your family firm", true, false, opt.HomeCity, opt.Cash);
-            foreach (var (city, type) in opt.Buildings) FirmActions.Build(data, State, player, city, type, out _, free: true);
+            var rs = Start(startOption);
+            StartOptionId = rs.Spec.ToString();
+            Seat(AddFirm(PlayerFirmId, "Your family firm", true, false, rs.HomeCity, rs.Cash), rs);
         }
         if (externalFirms is { Count: > 0 })
         {
             if (scen.StartOptions.Length == 0) throw new ArgumentException("External firms need a scenario with start options.");
-            var opt = startOption is null ? scen.StartOptions[0] : scen.StartOptions.First(o => o.Id == startOption);
-            foreach (var id in externalFirms)
+            if (externalStarts != null && externalStarts.Count != externalFirms.Count)
+                throw new ArgumentException("externalStarts must have one entry per external firm.", nameof(externalStarts));
+            for (int i = 0; i < externalFirms.Count; i++)
             {
+                var id = externalFirms[i];
                 if (id == PlayerFirmId || State.Firms.Any(f => f.Id == id) || scen.AiFirms.Any(a => a.Id == id))
                     throw new ArgumentException($"Duplicate firm id '{id}'.", nameof(externalFirms));
-                var f = AddFirm(id, id, false, false, opt.HomeCity, opt.Cash);
-                foreach (var (city, type) in opt.Buildings) FirmActions.Build(data, State, f, city, type, out _, free: true);
+                var rs = Start(externalStarts?[i] ?? startOption);
+                Seat(AddFirm(id, id, false, false, rs.HomeCity, rs.Cash), rs);
             }
         }
         AiHouses = aiHouses ?? scen.DefaultAiHouses;
@@ -78,7 +90,7 @@ public sealed class Simulation
         State.Politics = Politics.PoliticsState.Create(data, seed, State.Firms.Count, interactiveDebates);
         Transport.UpdateEras(data, State, log: false);
         EconomySystems.Prices(data, State, immediate: true); // initial prices from initial stocks
-        Dynasty.DynastySystem.Init(data, State, StartOptionId ?? startOption);
+        Dynasty.DynastySystem.Init(data, State, families);
         CreditSystem.Init(data, State);
         WageSystem.Init(data, State);
         TownSystem.Init(data, State);
