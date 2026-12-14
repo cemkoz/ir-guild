@@ -411,8 +411,8 @@ public partial class MapView : Control
         DrawString(font, lg + new Vector2(50, 25), "River / canal (cheap)", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
         DrawDashedLine(lg + new Vector2(0, 40), lg + new Vector2(40, 40), UiTheme.SeaRoute, 2f, 8f);
         DrawString(font, lg + new Vector2(50, 45), "Coastal and ocean shipping", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
-        DrawCircle(lg + new Vector2(20, 60), 5f, UiTheme.Gold);
-        DrawString(font, lg + new Vector2(50, 65), "Your cargo (grey: rivals)", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
+        DrawCircle(lg + new Vector2(20, 60), 5f, HouseColours.For(_game, _game.Me) ?? UiTheme.Gold);
+        DrawString(font, lg + new Vector2(50, 65), _game.Net == null ? "Your cargo (grey: rivals)" : "Cargo in house colours", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.Ink);
     }
 
     private void DrawPortCartouche(CitySnapshot c)

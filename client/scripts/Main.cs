@@ -410,9 +410,16 @@ public partial class Main : Control
         var bar = new PanelContainer();
         bar.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.ParchmentDark, UiTheme.Rule, 1, 0, 16, 6));
         var row = Ui.Row();
-        row.AddThemeConstantOverride("separation", 14);
+        row.AddThemeConstantOverride("separation", _game?.Net == null ? 14 : 7);
         if (_game?.Net is { } peer)
-            row.AddChild(HouseColours.Badge(peer.Seats.First(s => s.Seat == peer.MySeat), 38, true));
+        {
+            var armsRow = Ui.Row();
+            armsRow.AddThemeConstantOverride("separation", 0);
+            armsRow.AddChild(HouseColours.Badge(peer.Seats.First(s => s.Seat == peer.MySeat), 38, true));
+            foreach (var seat in peer.Seats)
+                if (seat.Seat != peer.MySeat) armsRow.AddChild(HouseColours.Badge(seat, 23, false));
+            row.AddChild(armsRow);
+        }
         else if (_game?.Crest is { } arms)
             row.AddChild(new TextureRect { Texture = CrestArt.Shield(arms, 96), CustomMinimumSize = new Vector2(34, 38),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
@@ -420,14 +427,24 @@ public partial class Main : Control
             row.AddChild(new TextureRect { Texture = GD.Load<Texture2D>("res://assets/brand/icon.svg"), CustomMinimumSize = new Vector2(34, 34),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         _house = Ui.Label("", 19, UiTheme.Ink);
-        _house.CustomMinimumSize = new Vector2(230, 0);
         if (_game?.Net != null)
         {
             _house.ClipText = true;
             _house.TooltipText = _game.HouseTitle;
             _house.MouseFilter = MouseFilterEnum.Pass;
         }
-        row.AddChild(_house);
+        _house.CustomMinimumSize = new Vector2(230, 0);
+        if (_game?.Net != null)
+        {
+            // Use the space beneath the house so a status change cannot shift the clock or buttons.
+            var identity = Ui.Column(0);
+            identity.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
+            identity.AddChild(_house);
+            _netStatus = Ui.Label("", 12);
+            identity.AddChild(_netStatus);
+            row.AddChild(identity);
+        }
+        else row.AddChild(_house);
         row.AddChild(new VSeparator());
         var treasury = Ui.Column(0);
         treasury.AddChild(Ui.Label("TREASURY", 11, UiTheme.InkSoft));
@@ -473,20 +490,6 @@ public partial class Main : Control
             if (_game.GameOver) ShowGameOver();
         };
         row.AddChild(step);
-        _netStatus = Ui.Label("", 14);
-        if (_game?.Net is { } online)
-        {
-            var status = Ui.Column(0);
-            var marks = Ui.Row();
-            marks.AddThemeConstantOverride("separation", 2);
-            foreach (var seat in online.Seats) marks.AddChild(HouseColours.Badge(seat, 21, seat.Seat == online.MySeat));
-            status.AddChild(marks);
-            status.AddChild(_netStatus);
-            _netStatus.MouseFilter = MouseFilterEnum.Pass;
-            _netStatus.TooltipText = online.IsHost ? "You host the match" : "The host sets the speed";
-            row.AddChild(status);
-        }
-        else row.AddChild(_netStatus);
         row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         row.AddChild(Ui.Button("Ledger", () => ShowLedger(), "Your house's accounts, works, routes and warehouses (L)"));
         row.AddChild(Ui.Button("Parliament", () => OpenParliament(), "The House: Bills, divisions, your seats (P)"));
@@ -807,7 +810,7 @@ public partial class Main : Control
         {
             var net = g.Net;
             _netStatus.Text = net.Desync != null ? "OUT OF SYNC" : net.Disconnected ? "Disconnected"
-                : $"{net.Seats.Count} seats · {(net.IsHost ? "host" : "guest")}";
+                : $"Online · {net.Seats.Count} players" + (net.IsHost ? " · you host" : " · host sets speed");
             _netStatus.AddThemeColorOverride("font_color", net.Desync != null || net.Disconnected ? UiTheme.Bad : UiTheme.InkSoft);
             if (net.Desync != null) warn = $"[color=#9b2c2c][b]{net.Desync} Save nothing from this match; start a new one.[/b][/color]\n" + warn;
             var netLines = g.NetLog.AsEnumerable().Reverse().Take(4).Select(t => $"[color=#2b5c8a]{t}[/color]");
