@@ -1,7 +1,7 @@
 # 3D client handover
 
 Written 2026-12-14 for the team converting the IR Guild client to 3D (ChatGPT/Codex). Checked against `main` at
-`1409cf4` (PR 244) and the open client PRs listed in section 2. Cem is the Creative Director and approves every new
+`7343eb7` (PR 246) and the open client PRs listed in section 2. Cem is the Creative Director and approves every new
 screen as a mock before it is built.
 
 **In one paragraph.** The game is a deterministic C# sim (`src/IRGuild.Sim`, .NET 8) driven only through
@@ -66,8 +66,8 @@ been built by Codex in open PRs that are **not merged**:
 | [235](https://github.com/cemkoz/ir-guild/pull/235) | `codex/gui-managers` | Family know-how, hire managers | experience-tiers §2–3 |
 
 **Decide the base first.** A 3D client should start from #230 plus #231–#235 (or merge them), not from `main`'s client,
-or it will lose eleven features. `main`'s `SaveGame.RulesVersion` is still **3** while the sim needs **5** (section 3.6);
-#230 already fixes that.
+or it will lose eleven features. `main`'s `SaveGame.RulesVersion` is still **3** while the sim needs **6** (section 3.6);
+#230 sets 5, so bump it to 6.
 
 Not in any PR yet: sell orders (ADR-039), the playtest fields (ADR-040) and the town plots v2 client part.
 
@@ -140,7 +140,7 @@ Shares and rates per mille. Times in ticks (days). Know-how per mille, shown 0.0
 ### 3.6 Saves, rules version, lockstep
 - **A save is not a state dump.** It is start + seed + AI count/difficulty + tick + state hash + the command log
   (`client/scripts/SaveGame.cs`); loading replays the log and checks the hash. So any sim rule change breaks old saves, and the client
-  carries `SaveGame.RulesVersion`. Current sim rules = **5** (ADR-027 → 2, absorption smoothing PR 183 → 3, ADR-039 → 4, ADR-040 → 5; ADR-030 also changed rules without a bump).
+  carries `SaveGame.RulesVersion`. Current sim rules = **6** (ADR-027 → 2, absorption smoothing PR 183 → 3, ADR-039 → 4, ADR-040 → 5, ADR-041 → 6; ADR-030 also changed rules without a bump).
   Bump it whenever the sim side says so in `CONTRACT.md`. Anything 3D-only (camera, chosen view, house crest) goes in the save
   file as extra client fields, never into commands.
 - **Multiplayer is lockstep** (ADR-009/010, `src/IRGuild.Net`, protocol 11). The host serialises every seat's commands into one
@@ -169,7 +169,7 @@ Shares and rates per mille. Times in ticks (days). Know-how per mille, shown 0.0
 | `sectors-and-colours.md` | Group by 11 sectors; sector colour on icons, charts, plan badges | PR 226 / 230 |
 | `experience-tiers.md` | Tier badges and locks in the build list, know-how panel, hire/place/release experts | PRs 234, 235 (not in 230) |
 | `sell-orders-ui.md` | "Sell surplus here" order kind `sell` in warehouse/order builder; works switch now means "has a sell order" | **not built** |
-| `playtest-fields.md` | Flows table, route/order "last try" and blockers, quotes in builders, heir/succession, site eligibility, retrofit estimates; RulesVersion 5 | **not built** (only RulesVersion, in 230) |
+| `playtest-fields.md` | Flows table, route/order "last try" and blockers, quotes in builders, heir/succession, site eligibility, retrofit estimates; ADR-041 plot kinds per method; RulesVersion 6 | **not built** (only RulesVersion, in 230) |
 | `town-plots-v2.md` | Plans redrawn for the v2 plot counts, `opens_order`, sector-coloured plots, free/open bar on the map | **not built**; see section 5 |
 | `incumbents-ui.md` | Incumbent works as scenery | **parked**: ADR-031 incumbents not chosen; no snapshot fields |
 
@@ -185,8 +185,8 @@ contextual card, Outliner, map lenses; a 3D rework is the moment to show it to C
   `towns[].growthPlots` (`{plot, kind, population, censusYear}`: opens when the town first reaches that population).
 - A private Act (`promote_private_act {city, plotKind}`) adds extra plots `"<kind>-x<n>"`.
 - `PlotSnapshot.Building` = the building id on it; `ReservedFor` = firm id holding it for a works under construction.
-- Which kinds a works type may use: `buildings.json` `plotKinds` (e.g. `spinning_mill` riverside only; `iron_forge` riverside,
-  wharf, field). Resource works (`coal_pit`, `iron_mine`, `farm`) also need the town's resource.
+- Which kinds a works may use: `buildings.json` `plotKinds` per type (e.g. `iron_forge` riverside, wharf, field), overridden per
+  method by `technologies.json` `plotKinds` (ADR-041: steam spinning methods take riverside, town or wharf; water frame stays riverside). Resource works (`coal_pit`, `iron_mine`, `farm`) also need the town's resource.
 - **Ask the sim, don't recompute**: `sim.SiteEligibility(me, city, type, method)` returns per kind `{Fits, Open, Free, Upcoming}`,
   `FirstFreePlot`, `Bill`, `CanBuild`, `Blockers` codes and a `Reason` sentence. Use it to light plots in a 3D town.
 - Plots v2 (PR 239, shipped): base and growth counts per town are now:
@@ -250,8 +250,7 @@ Beyond the unbuilt specs in section 4:
 2. **Draw institutions on the town** and free civic sites (institutions-ui §1; PR 222 starts it).
 3. **Own property visible at a glance** (audit fix 3): madder marks on map and plan, a selection ring; own vs rival works look
    near-identical today. Matters more in 3D.
-4. **Steam mule mill is riverside-only** (`power_assisted_mule`, 1790): plot kinds belong to the works type. Cem's call whether
-   steam mills may take town/wharf plots; the client needs no change either way (read `SiteEligibility`).
+4. **Plot kinds now depend on the method** (ADR-041): pick the method before lighting plots, and read `SiteEligibility(…, method)`.
 5. **Order price limits compare with the mid price**, not the all-in ask/bid: label builders' limits "market price".
 6. **Logistics gaps** (`gui/logistics.md`): ▲▼ instead of drag, no glossary terms for warehouse/on offer/standing order/dealer
    discount, Keep/Offer/Buy orders not drawn on the logistics map, clunky number entry.
@@ -271,7 +270,7 @@ Beyond the unbuilt specs in section 4:
 | Overseas agents' commission | Sim PR 184 open | A cost line |
 | AI burden bills | Sim PR 204 open | Parliament items |
 | The Times from 1770 | Sim PR 229 open | Press list |
-| Steam mills on town/wharf plots (ADR-041); buy caps labelled market price | Sim PR 246 open | Plot eligibility via `SiteEligibility`; `RulesVersion` 6 |
+| Steam mills on town/wharf plots (ADR-041) | Merged (PR 246) | Plot kinds per method; `RulesVersion` 6 |
 
 Rule changes bump `RulesVersion`; watch `CONTRACT.md` for the line "client `SaveGame.RulesVersion` N".
 

@@ -1,6 +1,6 @@
 # Project handover to ChatGPT: everything
 
-Written 2026-12-14 at `main` `1409cf4` (PR 244). From now on ChatGPT/Codex owns the whole project: the sim, the data and balance,
+Written 2026-12-14 at `main` `7343eb7` (PR 246). From now on ChatGPT/Codex owns the whole project: the sim, the data and balance,
 playtesting, research and the client. Before this, Claude threads owned the sim and ChatGPT owned the client. Read this file first,
 then `CLAUDE.md` (its rules still apply; only the name is out of date), `CONTRACT.md`, and the client handover
 [`docs/handoff/3d/README.md`](../3d/README.md).
@@ -84,8 +84,7 @@ use technology methods, trade through standing orders and paced selling, borrow 
 know-how gates what they can build.
 
 **Saves and lockstep.** A save is start + seed + AI settings + tick + state hash + command log; loading replays it. So any rule
-change breaks old saves: bump the client's `SaveGame.RulesVersion` and note it in `CONTRACT.md` (current: **5**; PR 246 makes
-it 6). Multiplayer is lockstep: the host serialises all seats' commands into one step stream; guests compare hashes; a drifted
+change breaks old saves: bump the client's `SaveGame.RulesVersion` and note it in `CONTRACT.md` (current: **6**, ADR-041). Multiplayer is lockstep: the host serialises all seats' commands into one step stream; guests compare hashes; a drifted
 guest is rebuilt from the host's journal. Peers must match build, data hash and `Wire.ProtocolVersion` (11; bump it when the wire
 or command set changes). `LockstepSoakTests` + `CommandFuzzer` cover every command type by reflection; `WireCoverageTests`
 fails when a new command can't round-trip.
@@ -132,7 +131,7 @@ fails when a new command can't round-trip.
 | 038 | Construction bills (works paid partly in goods) | shipped **off** |
 | 039 | Sell orders replace the works' auto-sell switch | accepted |
 | 040 | Playtest fields (flows, order tries, quotes, sites) | accepted |
-| 041 | Steam spinning mills on town and wharf plots | PR 246, open |
+| 041 | Plot kinds per production method (steam spinning on riverside, town, wharf) | accepted (PR 246) |
 
 ## 5. Balance gate, scorecard, bots and probes
 
@@ -231,7 +230,6 @@ are edited by hand; keep `calibration` honest.
 - Goods wave 1: approved; being regenerated and gated (section 9). Then recheck **rival withering**: in 6-house probes only ~2.4/6
   houses thrive (net worth > £5k); Cem chose to wait for wave 1 before touching rivals.
 - Goods wave 2 (Glasgow, Bristol, West Indies port, remaining ~20 goods): approved in principle, not started.
-- Steam mule mill plot kinds and buy caps labelled as market price: PR 246 (ADR-041).
 - The Times printing from 1770 (ahistorical) vs no paper before 1785: PR 229.
 - Home town giving a real edge in custom starts (gentry in Sheffield +1.35 pp CAGR; merchants see no town effect).
 - Dynasty choices Cem has not reviewed: younger sons leave at 30; AI houses put 4% of cash over £3k into land a year; extinct
@@ -252,7 +250,6 @@ works' auto-sell used to reset player floors (check after ADR-039); bots need an
 | Item | Where | State |
 |---|---|---|
 | Goods wave 1 | branch `claude/goods-wave1-1797224914`; "Broaden the goods catalogue" thread | Cem approved; regenerating on main and gating (~1 h). Lands with `gate.sh`, Leeds and the Potteries, ~14 works types. Must delete the interim soda `industrialDemandPerMonth` in `cities.json` when soap/glass consume soda |
-| ADR-041 steam mills on town/wharf plots; buy caps as market price | PR 246 | open; `RulesVersion` 6 |
 | The Times from 1770 | PR 229 | open, Cem's call |
 | AI burden bills | PR 204 | open |
 | Overseas agents' commission 2.5% / 5% | PR 184 | open |
