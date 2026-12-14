@@ -39,6 +39,7 @@ public partial class CityView : Control
 
     private const float RiverY = 400, RiverHalfWidth = 26;
 
+
     public override void _Ready()
     {
         ClipContents = true;
@@ -50,7 +51,9 @@ public partial class CityView : Control
 
     // ───────────── chrome: breadcrumb and zoom/layer control (ui-style-guide §0, _mock_city_view) ─────────────
 
-    private Label _crumbCity = null!, _crumbSub = null!, _layer = null!;
+    private PanelContainer _townPlate = null!;
+    private TextureRect _people = null!;
+    private Label _crumbCity = null!, _population = null!, _freePlots = null!, _layer = null!;
 
     private static StyleBoxFlat Plate()
     {
@@ -72,15 +75,14 @@ public partial class CityView : Control
 
     private void BuildChrome()
     {
-        var crumb = new PanelContainer { Position = new Vector2(16, 14) };
+        var crumb = _townPlate = new PanelContainer { Position = new Vector2(16, 14) };
+        crumb.Resized += QueueRedraw;
         crumb.AddThemeStyleboxOverride("panel", Plate());
         var col = new VBoxContainer();
         col.AddThemeConstantOverride("separation", 0);
         var row = new HBoxContainer();
         row.AddThemeConstantOverride("separation", 8);
-        row.AddChild(Flat("←  Zoom out", () => BackRequested?.Invoke(), "Back to the map of Britain (Esc, or scroll out)"));
-        row.AddChild(new VSeparator());
-        var britain = Flat("Britain", () => BackRequested?.Invoke(), "The map of Britain");
+        var britain = Flat("← Britain", () => BackRequested?.Invoke(), "The map of Britain");
         britain.AddThemeColorOverride("font_color", UiTheme.InkSoft);
         row.AddChild(britain);
         var chev = Ui.Label("›", 16, UiTheme.InkSoft);
@@ -90,8 +92,21 @@ public partial class CityView : Control
         _crumbCity.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         row.AddChild(_crumbCity);
         col.AddChild(row);
-        _crumbSub = Ui.Label("", 12, UiTheme.InkSoft);
-        col.AddChild(_crumbSub);
+        var figures = Ui.Row();
+        figures.AddChild(_people = new TextureRect
+        {
+            Texture = GD.Load<Texture2D>("res://assets/ui/png/icons/24/population.png"),
+            CustomMinimumSize = new Vector2(24, 24), StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            MouseFilter = MouseFilterEnum.Ignore
+        });
+        _population = Ui.Label("", 18, Palette.Prussian);
+        _population.AddThemeFontOverride("font", Widgets.Kit.Bold);
+        _population.MouseFilter = MouseFilterEnum.Pass;
+        figures.AddChild(_population);
+        _freePlots = Ui.Label("", 12, UiTheme.InkSoft);
+        _freePlots.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        figures.AddChild(_freePlots);
+        col.AddChild(figures);
         crumb.AddChild(col);
         AddChild(crumb);
 
@@ -138,6 +153,21 @@ public partial class CityView : Control
 
     public void Bind(GameSession game) => _game = game;
 
+    public void ShowMapPopulation(bool visible)
+    {
+        _people.Visible = _population.Visible = visible;
+        RefreshTownFigures();
+    }
+
+    public void RefreshTownFigures()
+    {
+        if (_game == null || City.Length == 0 || _population == null) return;
+        var snap = _game.CitySnap(City);
+        _population.Text = Ui.Qty(snap.Population);
+        _population.AccessibilityName = "Population " + _population.Text;
+        _freePlots.Text = (_population.Visible ? "·  " : "") + $"{snap.Plots.Count(p => p.Building is null)} of {snap.Plots.Count} plots free";
+    }
+
     /// <summary>Shows a building type ghosted on a vacant plot while its build folio is open
     /// (design proposal 2026-12-13, "Plot 6 · Preview"). Pass nulls to clear. Cleared by Open().</summary>
     public void SetPreview(string? plotId, string? buildingType)
@@ -158,17 +188,13 @@ public partial class CityView : Control
         _background = _fadingFrom = null;
         _edition = ""; _fade = 1f;
         _size = new Vector2(1200, 800);
-        _poly.Clear(); _anchor.Clear(); _fixtures.Clear(); _props.Clear(); _spare.Clear();
-        _civicSites.Clear(); _hoverCivic = -1;
+        _poly.Clear(); _anchor.Clear(); _fixtures.Clear(); _props.Clear(); _spare.Clear(); _civicSites.Clear(); _hoverCivic = -1;
         string path = $"res://assets/city/{city}/plots.json";
         if (FileAccess.FileExists(path)) LoadPlan(city, path);
         var snap = _game!.CitySnap(city);
         PlaceUnplannedPlots(snap);
-        if (_crumbCity != null)
-        {
-            _crumbCity.Text = snap.Name;
-            _crumbSub.Text = $"{snap.Population / 1000:N0}k people · {snap.Plots.Count(p => p.Building is null)} of {snap.Plots.Count} plots free";
-        }
+        if (_crumbCity != null) _crumbCity.Text = snap.Name;
+        RefreshTownFigures();
         UpdateLayer();
         // Headless screenshot check: --hover <plot id> shows that plot's hover card.
         var args = OS.GetCmdlineUserArgs();
@@ -193,9 +219,10 @@ public partial class CityView : Control
     {
         static Vector2 V(Godot.Variant v) { var a = v.AsGodotArray(); return new Vector2((float)a[0].AsDouble(), (float)a[1].AsDouble()); }
         var root = Json.ParseString(FileAccess.GetFileAsString(path)).AsGodotDictionary();
-        if (root.TryGetValue("civicSites", out var sites)) _civicSites.AddRange(sites.AsGodotArray().Select(V));
         _size = new Vector2((float)root["width"].AsDouble(), (float)root["height"].AsDouble());
         SyncEdition(false);   // plan.svg or an era edition (CityEditions.cs)
+        if (root.TryGetValue("civicSites", out var sites))
+            _civicSites.AddRange(sites.AsGodotArray().Select(V));
         foreach (var item in root["plots"].AsGodotArray())
         {
             var d = item.AsGodotDictionary();
@@ -446,11 +473,6 @@ public partial class CityView : Control
         }
     }
 
-    public override void _UnhandledKeyInput(InputEvent e)
-    {
-        if (Visible && e is InputEventKey { Pressed: true, Keycode: Key.Escape }) { BackRequested?.Invoke(); GetViewport().SetInputAsHandled(); }
-    }
-
     private BuildingSnapshot? Occupant(string plotId)
     {
         var p = _game!.CitySnap(City).Plots.FirstOrDefault(x => x.Id == plotId);
@@ -492,9 +514,16 @@ public partial class CityView : Control
     {
         if (_game is null || City == "") return;
         var (s, _) = Xf();
-        DrawRect(new Rect2(Vector2.Zero, Size), UiTheme.Sea.Lerp(UiTheme.Land, 0.85f));
+        DrawRect(new Rect2(Vector2.Zero, Size), Whistle.On ? Whistle.Black : new Color("1a3039"));
         SyncEdition(true);
-        if (_background != null) DrawBackground();
+        if (_background != null)
+        {
+            var mat = ToScreen(new Rect2(Vector2.Zero, _size));
+            DrawRect(mat.Grow(4), new Color("423226"));
+            DrawRect(mat.Grow(6), new Color("b19158"), false, 1.4f);
+            DrawRect(mat.Grow(11), new Color("a38554"), false, .95f);
+            DrawBackground();
+        }
         else DrawProceduralGround(s);
 
         var font = GetThemeDefaultFont();
@@ -540,20 +569,20 @@ public partial class CityView : Control
                 DrawTextureRect(tex, dst, false);
             }
             else DrawRect(r, UiTheme.ParchmentDark);
-            // Owner pennant: madder swallowtail for you, grey for rivals; size number if expanded.
+            // Owner pennant: navy swallowtail for you, grey for rivals; size number if expanded.
             DrawPennant(r.Position + new Vector2(r.Size.X - 6, 4), 22 * s + 6, mine, HouseColours.For(_game, b.Firm));
             if (b.Level > 1)
                 DrawString(font, r.Position + new Vector2(4, Ui.Scale(13)), $"×{b.Level}", HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.Ink);
-            if (b.Status != "Working")
+            if (mine && b.Status is not ("Working" or "Unstaffed") && b.StaffPercent > 0)
                 DrawCircle(r.Position + new Vector2(10, r.Size.Y - 10), 6, UiTheme.Bad);
         }
 
         DrawCivicSites(snap);
-        DrawPlotKey(font, snap);
+        DrawWorksMarks(font, snap);
         DrawHoverCard(font, snap);
     }
 
-    /// <summary>The plot hover card (mock: "Vacant plot · Irwell bank / £… / Suits …"), drawn beside the cursor.</summary>
+    /// <summary>Plot type and cost, ownership restrictions or the current works.</summary>
     private void DrawHoverCard(Font font, CitySnapshot snap)
     {
         if (_hover == null || _dragging) return;
@@ -569,7 +598,7 @@ public partial class CityView : Control
             title = (plot.ReservedFor == null ? "Vacant plot" : mineByAct ? "Your land by private Act" : "Reserved by private Act") + $" · {Cap(KindName(plot.Kind))}";
             figure = fits.Count == 0 ? "Nothing fits here" : "from " + Ui.Money(fits.Min(t => t.BuildCostFarthings));
             note = plot.ReservedFor != null && !mineByAct ? $"Granted to {_game.Snap.Firms.FirstOrDefault(f => f.Id == plot.ReservedFor)?.Name ?? plot.ReservedFor}; closed to you."
-                : fits.Count == 0 ? "" : "Suits " + string.Join(", ", fits.Select(t => t.Name.ToLowerInvariant())) + ". Click to build.";
+                : "";
         }
         else
         {
@@ -579,7 +608,7 @@ public partial class CityView : Control
             title = name + (b.Level > 1 ? $" ×{b.Level}" : "") + " · " + (mine ? "yours" : firm.Name);
             figure = (b.ProfitLastMonth >= 0 ? "+" : "−") + Ui.Money(Math.Abs(b.ProfitLastMonth)) + " last month";
             figColor = b.ProfitLastMonth >= 0 ? UiTheme.Good : UiTheme.Bad;
-            note = Main.OutputText(_game.Data, b) + "." + (mine ? " Click to manage." : "");
+            note = Main.OutputText(_game.Data, b);
         }
         int ts = Ui.Scale(16), fs = Ui.Scale(22), ns = Ui.Scale(14);
         float wrap = 340;
@@ -706,21 +735,22 @@ public partial class CityView : Control
         if (b != null) DrawBadge(dst, b.Type);
         DrawTextureRect(tex, dst, false, new Color(1, 1, 1, alpha));
         if (b == null) return;
-        DrawPennant(new Vector2(dst.End.X - 4, dst.Position.Y + 2), 18, mine, HouseColours.For(_game!, b.Firm));
+        DrawPennant(new Vector2(dst.End.X - 4, dst.Position.Y - (mine ? 12 : 0)), mine ? 28 : 18, mine, HouseColours.For(_game!, b.Firm));
         if (b.Level > 1)
             DrawString(font, dst.Position + new Vector2(2, Ui.Scale(12)), $"×{b.Level}", HorizontalAlignment.Left, -1, Ui.Scale(12), UiTheme.Ink);
-        if (b.Status != "Working") DrawCircle(new Vector2(dst.Position.X + 8, dst.End.Y - 8), 5, UiTheme.Bad);
+        if (mine && b.Status is not ("Working" or "Unstaffed") && b.StaffPercent > 0) DrawCircle(new Vector2(dst.Position.X + 8, dst.End.Y - 8), 5, UiTheme.Bad);
     }
 
-    /// <summary>Ownership mark: a swallowtail for your works, a pennant for rivals. Player houses fly their seat colour.</summary>
+    /// <summary>Ownership mark: a navy swallowtail for the house, a plain grey pennant for rivals.</summary>
     private void DrawPennant(Vector2 at, float pole, bool mine, Color? colour = null)
     {
         DrawLine(at, at + new Vector2(0, pole), UiTheme.Ink, 1.5f);
         if (mine)
         {
-            var fly = new[] { at, at + new Vector2(-18, 0), at + new Vector2(-12, 5), at + new Vector2(-18, 10), at + new Vector2(0, 10) };
-            DrawColoredPolygon(fly, colour ?? Palette.Madder);
-            DrawPolyline(fly.Append(at).ToArray(), UiTheme.Ink, 1f, true);
+            var fly = new[] { at, at + new Vector2(-25, 0), at + new Vector2(-18, 8), at + new Vector2(-25, 16), at + new Vector2(0, 16) };
+            DrawColoredPolygon(fly, colour ?? Palette.Prussian);
+            DrawLine(at + new Vector2(-14, 8), at + new Vector2(-4, 8), UiTheme.Parchment, 2f);
+            DrawPolyline(fly.Append(at).ToArray(), UiTheme.Parchment, 1.4f, true);
         }
         else if (colour is Color paint)
         {

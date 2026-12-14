@@ -28,7 +28,7 @@ public partial class SellingDesk : VBoxContainer
     {
         _game = game; _good = good; _back = back;
         SizeFlagsVertical = SizeFlags.ExpandFill;
-        var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever, VerticalScrollMode = ScrollContainer.ScrollMode.Reserve };
         _body.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         _body.AddThemeConstantOverride("separation", Kit.Px(12));
         scroll.AddChild(_body);
@@ -67,10 +67,7 @@ public partial class SellingDesk : VBoxContainer
         var head = new HBoxContainer();
         head.AddThemeConstantOverride("separation", Kit.Px(20));
         head.AddChild(Kit.Label("Selling desk", Kit.Display, 44, Palette.Ink));
-        var sub = Kit.Label("What you have on offer, and how fast each market will take it", Kit.Italic, 20, Palette.InkSoft);
-        sub.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        sub.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        head.AddChild(sub);
+        head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         var tabs = new HBoxContainer();
         tabs.AddThemeConstantOverride("separation", 0);
         foreach (var id in goods.Take(5))
@@ -91,7 +88,7 @@ public partial class SellingDesk : VBoxContainer
 
         if (goods.Count == 0)
         {
-            _body.AddChild(Kit.Label("Nothing on offer. Your works offer their output in their own town each week; orders and routes can offer goods elsewhere.",
+            _body.AddChild(Kit.Label("Nothing on offer.",
                 Kit.Italic, 20, Palette.InkSoft, true));
             return;
         }
@@ -126,12 +123,12 @@ public partial class SellingDesk : VBoxContainer
 
     private string Clears(List<Line> lines)
     {
-        var moving = lines.Where(l => !l.Held).ToList();
-        var held = lines.Where(l => l.Held).Select(l => _game.City(l.City).Name).ToList();
-        string heldNote = held.Count > 0 ? $"; held in {string.Join(", ", held)}" : "";
-        if (moving.Count == 0) return "held: price under floor";
-        long weeks = moving.Select(l => l.PerWeek > 0 ? (l.Qty + l.PerWeek - 1) / l.PerWeek : 99).Max();
-        return (weeks >= 99 ? "the towns take none" : weeks <= 1 ? "this week" : $"about {weeks} weeks") + heldNote;
+        if (lines.All(l => l.Held)) return "Below floor";
+        if (lines.Any(l => l.Held)) return "Part held";
+        if (lines.Any(l => l.Takes == 0)) return lines.All(l => l.Takes == 0) ? "No uptake" : "Part stalled";
+        if (lines.Any(l => l.PerWeek == 0)) return "Under 1/wk";
+        long weeks = lines.Max(l => 1 + (l.Qty - 1) / l.PerWeek);
+        return weeks <= 1 ? "This week" : $"≈ {Ui.Qty(weeks)} wk";
     }
 
     private void BuildGood(string good)
@@ -153,9 +150,11 @@ public partial class SellingDesk : VBoxContainer
         var makers = g.Snap.Cities.Select(c => (c.Id, RoutePlan.OwnFlows(g, c.Id).TryGetValue(good, out var f) ? f.Made : 0)).Where(x => x.Item2 > 0).ToList();
         if (makers.Count > 0)
         {
-            var tag = Kit.Label($"YOU MAKE {Ui.Qty(makers.Sum(m => m.Item2))} {gd.Unit.ToUpperInvariant()} A MONTH · " + string.Join(", ", makers.Select(m => g.City(m.Id).Name.ToUpperInvariant())), Kit.Caps, 13, new Color("8A6A22"));
+            var tag = Kit.Label($"MADE LAST MONTH · {Ui.Qty(makers.Sum(m => m.Item2))} {gd.Unit.ToUpperInvariant()}", Kit.Caps, 13, new Color("8A6A22"));
             tag.AddThemeStyleboxOverride("normal", new StyleBoxFlat { BgColor = new Color("F6EBCB"), BorderColor = Palette.Gilt, ContentMarginLeft = 8, ContentMarginRight = 8, BorderWidthLeft = 3 });
             tag.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
+            tag.MouseFilter = MouseFilterEnum.Pass;
+            tag.TooltipText = string.Join("\n", makers.Select(m => $"{g.City(m.Id).Name} · {Ui.Qty(m.Item2)} {gd.Unit}"));
             idc.AddChild(tag);
         }
         id.AddChild(idc);
@@ -176,9 +175,9 @@ public partial class SellingDesk : VBoxContainer
             row.AddChild(town);
             Cell(row, $"{Ui.Qty(l.Qty)} {gd.Unit}", 170, Kit.Bold);
             Cell(row, $"{Ui.Qty(l.Takes)} {gd.Unit} / wk", 190);
-            Cell(row, l.OnOfferAll > 0 ? $"{l.Qty * 100 / l.OnOfferAll}%" : "—", 150);
+            Cell(row, l.OnOfferAll > 0 ? $"{(long)((Int128)l.Qty * 100 / l.OnOfferAll)}%" : "—", 150);
             long wk = l.PerWeek > 0 ? (l.Qty + l.PerWeek - 1) / l.PerWeek : 0;
-            var clear = Cell(row, l.Held ? "HELD · PRICE UNDER YOUR FLOOR" : wk == 0 ? "the town takes none" : wk <= 1 ? "this week" : $"about {wk} weeks", 330, l.Held ? Kit.Caps : Kit.Serif, l.Held ? Palette.LossText : Palette.Ink);
+            var clear = Cell(row, l.Held ? "HELD · PRICE UNDER YOUR FLOOR" : l.Takes == 0 ? "No uptake" : wk == 0 ? "Under 1 unit / wk" : wk <= 1 ? "this week" : $"about {wk} weeks", 330, l.Held ? Kit.Caps : Kit.Serif, l.Held ? Palette.LossText : Palette.Ink);
             if (l.Held) clear.AddThemeFontSizeOverride("font_size", Kit.Px(15));
             var slot = new MarginContainer { CustomMinimumSize = new Vector2(Kit.Px(420), Kit.Px(64)) };
             slot.AddThemeConstantOverride("margin_left", Kit.Px(24));
@@ -217,7 +216,7 @@ public partial class SellingDesk : VBoxContainer
         }
         var chart = new WeekBars(left) { CustomMinimumSize = new Vector2(Kit.Px(1200), Kit.Px(220)), SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         _body.AddChild(chart);
-        _body.AddChild(Kit.Label($"Each market takes about {g.Data.Economy.AbsorptionShare.MulRound(100)}% of its usual weekly trade from sellers like you; sellers share that pro rata. Lower your floor to sell faster; the price falls as you sell.",
+        _body.AddChild(Kit.Label($"Estimated at today’s pace. Sellers share about {g.Data.Economy.AbsorptionShare.MulRound(100)}% of weekly trade.",
             Kit.Italic, 19, Palette.InkSoft, true));
     }
 

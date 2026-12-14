@@ -51,7 +51,7 @@ public partial class Main
             _notices.Enqueue(new Notice("NEW METHOD · " + t.FromYear, t.Name,
                 (t.Kind == "rebuild" ? $"A new way to build {Article(bt.ToLowerInvariant())}: it needs a new works or a rebuild. " : $"Existing {bt.ToLowerInvariant()} works can be re-equipped with it. ")
                 + (t.PatentUntilYear > g.Snap.Year ? $"Under patent until {t.PatentUntilYear}: users pay a licence. " : "")
-                + "See the Compendium's Arts for its costs and output.", "Open the Compendium", () => Compendium.Open(this)));
+                + "See the Compendium's Arts for its costs and output.", "Open the Compendium", () => FollowLink("method:" + t.Id)));
         }
         _seenGoods ??= new(); _seenActs ??= new();
         foreach (var gd in goods.Where(x => _seenGoods!.Add(x.Id)))
@@ -63,7 +63,7 @@ public partial class Main
             _notices.Enqueue(new Notice(passed ? "ACT PASSED" : "BILL BEFORE PARLIAMENT", a.Name,
                 passed ? $"The {a.Name} has passed into law ({a.PassedYear})."
                        : $"A Bill for the {a.Name} has been brought in. Chance it passes this session: {ParliamentPanel.Pct(a.ProbabilityNowPermille)}. You can lobby for or against it.",
-                "Open Parliament", () => { _tabs.CurrentTab = 4; }));
+                "Open Parliament", OpenParliament));
         }
 
         // The yearly overview replaces the old January pause + jump to the Family tab.
@@ -104,10 +104,29 @@ public partial class Main
         SetSpeed(s);
     }
 
+    // A link consumes only the current notice. A book may be replaced by another
+    // in the same frame. Wait for that navigation to settle before presenting more.
+    private void ResumeUnreadNotices()
+    {
+        if (_notices.Count > 0) Callable.From(ShowNextNotice).CallDeferred();
+    }
+
+    private CompendiumBook? _noticeBook;
+
     private void ShowNextNotice()
     {
         if (_noticeCard != null && IsInstanceValid(_noticeCard)) return;
         if (_notices.Count == 0 || _game is null) { ResumeAfterNotices(); return; }
+        if (_overlay != null || _inMenu || _game.GameOver) return;
+        if (GetChildren().OfType<CompendiumBook>().FirstOrDefault() is { } book)
+        {
+            if (_noticeBook != book)
+            {
+                _noticeBook = book;
+                book.TreeExited += () => { _noticeBook = null; ResumeUnreadNotices(); };
+            }
+            return;
+        }
         var n = _notices.Dequeue();
         _resumeOnClose = false;
         PauseForNotice(_game);
@@ -120,10 +139,10 @@ public partial class Main
         var col = Ui.Column(10);
         col.AddChild(Ui.Label(n.Kicker + (_notices.Count > 0 ? $"   ·   {_notices.Count} more" : ""), 12, UiTheme.InkSoft));
         col.AddChild(Ui.Label(n.Title, 26, UiTheme.Ink, true));
-        col.AddChild(Ui.Label(n.Text, 15, UiTheme.InkSoft, true));
-        var row = Ui.Row();
+        col.AddChild(Rich.Label(Rich.Auto(n.Text), 15, UiTheme.InkSoft));
+        var row = new HFlowContainer();
         void Close() { p.QueueFree(); _noticeCard = null; Callable.From(ShowNextNotice).CallDeferred(); }
-        if (n.Action != null && n.Open != null) row.AddChild(Ui.Button(n.Action + " ›", () => { _notices.Clear(); Close(); n.Open(); }));
+        if (n.Action != null && n.Open != null) row.AddChild(Ui.Button(n.Action + " ›", () => { Close(); n.Open(); }));
         row.AddChild(Ui.Button("Continue", () => { _resumeOnClose = true; Close(); }, "Enter"));
         if (_notices.Count > 0) row.AddChild(Ui.Button("Dismiss all", () => { _notices.Clear(); _resumeOnClose = true; Close(); }));
         col.AddChild(row);
@@ -137,7 +156,9 @@ public partial class Main
     {
         PauseForNotice(g);
         if (_noticeCard != null && IsInstanceValid(_noticeCard)) _noticeCard.QueueFree();
-        var months = g.MyMonths.Where(m => m.Year == year).Select(m => m.Accounts).ToList();
+        // Each January snapshot closes the preceding December.
+        var months = g.MyMonths.Where(m => (m.Year == year && m.Month > 0) || (m.Year == year + 1 && m.Month == 0))
+            .Select(m => m.Accounts).ToList();
         long profit = months.Sum(m => m.LastMonthProfit), sales = months.Sum(m => m.Sales), wages = months.Sum(m => m.Wages);
         long worthNow = g.Player.NetWorth;
         long worthThen = g.MyMonths.Where(m => m.Year == year).Select(m => m.Accounts.NetWorth).FirstOrDefault(worthNow);
@@ -148,69 +169,114 @@ public partial class Main
         var p = new PanelContainer();
         p.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Ink, 2, 2, 30, 24));
         p.SetAnchorsPreset(LayoutPreset.Center);
-        p.OffsetLeft = -460; p.OffsetRight = 460; p.OffsetTop = 0; p.OffsetBottom = 0;   // grows from the centre to fit
-        p.GrowHorizontal = GrowDirection.Both; p.GrowVertical = GrowDirection.Both;
+        p.OffsetLeft = -460; p.OffsetRight = 460;
+        p.OffsetTop = -320; p.OffsetBottom = 320;
         dim.AddChild(p);
-        var col = Ui.Column(12);
-        col.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        var col = Ui.Column(8);
         col.AddChild(Ui.Label("THE YEAR IN REVIEW", 12, UiTheme.InkSoft));
         col.AddChild(EraTitle($"{g.HouseTitle}, {year}", 32));
 
-        // Accounts
-        col.AddChild(Ui.Heading("Accounts"));
-        col.AddChild(Figs(("PROFIT", (profit >= 0 ? "+" : "") + Ui.Money(profit), Ui.ProfitColor(profit)), ("SALES", Ui.Money(sales), UiTheme.Ink),
-            ("WAGES", Ui.Money(wages), UiTheme.Ink), ("NET WORTH", Ui.Money(worthNow), UiTheme.Ink)));
-        long dw = worthNow - worthThen;
+        // Long family lists and late-game accounts scroll independently of the title and actions.
+        var scroll = new ScrollContainer
+        {
+            SizeFlagsVertical = SizeFlags.ExpandFill,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever
+        };
+        var body = Ui.Column(8);
+        scroll.AddChild(body);
+        col.AddChild(scroll);
+
+        VBoxContainer Section(string title)
+        {
+            var box = new PanelContainer();
+            box.AddThemeStyleboxOverride("panel", Folio.RowBox(false));
+            var content = Ui.Column(4);
+            var line = Ui.Rule();
+            line.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            line.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+            content.AddChild(Ui.Row(Ui.Heading(title), line));
+            box.AddChild(content);
+            body.AddChild(box);
+            return content;
+        }
+
+        static void Fact(VBoxContainer section, string caption, string value, Color? ink = null)
+        {
+            var label = Ui.Caps(caption);
+            label.CustomMinimumSize = new Vector2(202, 0);
+            label.SizeFlagsVertical = SizeFlags.ShrinkBegin;
+            section.AddChild(Ui.Row(label, Ui.Label(value, 15, ink, true)));
+        }
+
+        var accounts = Section("Accounts");
+        var figures = Ui.Row();
+        void Amount(string caption, long value, bool signed = false)
+        {
+            var cell = Ui.Column(1);
+            cell.AddChild(Ui.Caps(caption));
+            string amount = (signed && value > 0 ? "+" : "") + Ui.Money(value);
+            cell.AddChild(Ui.Label(amount, 19, signed ? Ui.ProfitColor(value) : UiTheme.Ink, true));
+            figures.AddChild(cell);
+        }
+        Amount("Profit", profit, true);
+        Amount("Sales", sales);
+        Amount("Wages", wages);
+        Amount("Net worth", worthNow);
+        Amount("Worth change", worthNow - worthThen, true);
+        accounts.AddChild(figures);
+
         var mine = g.Snap.Buildings.Where(b => b.Firm == g.Me).ToList();
-        var best = mine.OrderByDescending(b => b.RecentProfits?.Sum() ?? b.ProfitLastMonth).FirstOrDefault();
-        var worst = mine.OrderBy(b => b.RecentProfits?.Sum() ?? b.ProfitLastMonth).FirstOrDefault();
-        string works = mine.Count == 0 ? "You own no works yet." :
-            $"Best works: {Pretty(g, best!)}." + (mine.Count > 1 && worst != best && (worst!.RecentProfits?.Sum() ?? worst.ProfitLastMonth) < 0 ? $" Losing money: {Pretty(g, worst)}." : "");
-        col.AddChild(Ui.Label($"Your house is worth {(dw >= 0 ? "+" : "−")}{Ui.Money(Math.Abs(dw))} more than a year ago. {works}", 15, UiTheme.InkSoft, true));
+        static long Earnings(BuildingSnapshot b) => b.RecentProfits?.Sum() ?? b.ProfitLastMonth;
+        if (mine.Count == 0) Fact(accounts, "Works", "None");
+        else
+        {
+            var best = mine.MaxBy(Earnings)!;
+            var worst = mine.MinBy(Earnings)!;
+            Fact(accounts, "Best works", Pretty(g, best));
+            if (worst != best && Earnings(worst) < 0)
+                Fact(accounts, "Losing money", Pretty(g, worst), UiTheme.Bad);
+        }
 
-        // Built
-        var built = g.Snap.Buildings.Where(b => b.BuiltTick > 0 && b.BuiltTick >= t0 && b.BuiltTick < t1).ToList();   // tick 0 = the starting holdings
+        var works = Section("Built");
+        var built = g.Snap.Buildings.Where(b => b.BuiltTick > 0 && b.BuiltTick >= t0 && b.BuiltTick < t1).ToList();
         var myBuilt = built.Where(b => b.Firm == g.Me).ToList();
-        col.AddChild(Ui.Heading("Built"));
-        col.AddChild(Ui.Label((myBuilt.Count == 0 ? "You built nothing." : "You built " + string.Join(", ", myBuilt.Select(b => Pretty(g, b))) + ".")
-            + (built.Count > myBuilt.Count ? $" Rival houses built {built.Count - myBuilt.Count} works"
-                + (built.Where(b => b.Firm != g.Me).GroupBy(b => b.City).OrderByDescending(x => x.Count()).FirstOrDefault() is { } top ? $", most in {g.City(top.Key).Name}." : ".") : " Rivals built nothing."),
-            15, UiTheme.InkSoft, true));
+        var rivals = built.Where(b => b.Firm != g.Me).ToList();
+        var top = rivals.GroupBy(b => b.City).OrderByDescending(x => x.Count()).FirstOrDefault();
+        Fact(works, "Your house", myBuilt.Count == 0 ? "None" : string.Join("\n", myBuilt.Select(b => Pretty(g, b))));
+        Fact(works, "Rival houses", top == null ? "None" : $"{rivals.Count} works  ·  {top.Count()} in {g.City(top.Key).Name}");
 
-        // Family
         if (MyFamily(g) is { } fam)
         {
-            col.AddChild(Ui.Heading("Family"));
-            var lines = new List<string>();
+            var family = Section("Family");
+            var head = fam.HeadId is long h ? fam.Members.FirstOrDefault(m => m.Id == h) : null;
+            if (head != null) Fact(family, "Head of house", $"{head.Name}, {head.Age}");
+            string trend = fam.StatusTrendMilli > 0 ? "  ·  Rising" : fam.StatusTrendMilli < 0 ? "  ·  Slipping" : "";
+            Fact(family, "Standing", $"{fam.Rank}{trend}");
+            if (fam.Seats > 0) Fact(family, "Parliamentary seats", fam.Seats.ToString());
             var born = fam.Members.Where(m => !_familyLastYear.ContainsKey(m.Id) && m.Age <= 1).Select(m => m.Name).ToList();
             var gone = _familyLastYear.Where(kv => fam.Members.All(m => m.Id != kv.Key)).Select(kv => kv.Value.Name).ToList();
             var wed = fam.Members.Where(m => m.SpouseId != null && _familyLastYear.TryGetValue(m.Id, out var was) && was.Spouse == null)
-                .Select(m => $"{m.Name} married {m.SpouseName}").ToList();
-            if (born.Count > 0) lines.Add("Born: " + string.Join(", ", born) + ".");
-            if (wed.Count > 0) lines.Add(string.Join("; ", wed) + ".");
-            if (gone.Count > 0) lines.Add("No longer with the family: " + string.Join(", ", gone) + ".");
-            if (lines.Count == 0) lines.Add("A quiet year for the family.");
-            var head = fam.HeadId is long h ? fam.Members.FirstOrDefault(m => m.Id == h) : null;
-            lines.Add($"{(head != null ? $"Head of the house: {head.Name}, {head.Age}. " : "")}Standing: {fam.Rank}" + (fam.StatusTrendMilli != 0 ? (fam.StatusTrendMilli > 0 ? ", rising." : ", slipping.") : ".")
-                + (fam.Seats > 0 ? $" Seats in Parliament: {fam.Seats}." : ""));
+                .Select(m => $"{m.Name} and {m.SpouseName}").ToList();
+            if (born.Count > 0) Fact(family, "Births", string.Join(", ", born));
+            if (wed.Count > 0) Fact(family, "Marriages", string.Join("\n", wed));
+            if (gone.Count > 0) Fact(family, "Left the family", string.Join(", ", gone));
+            if (born.Count + wed.Count + gone.Count == 0) Fact(family, "Family events", "None");
             var unwed = fam.Members.Count(m => m.Eligible && m.SpouseId == null);
-            if (unwed > 0) lines.Add($"{unwed} of the family can marry this year: the council meets now.");
-            col.AddChild(Ui.Label(string.Join(" ", lines), 15, UiTheme.InkSoft, true));
+            if (unwed > 0) Fact(family, "Family council", $"{unwed} eligible to marry this year");
         }
 
-        // The nation
         var passed = g.Snap.Politics?.Acts.Where(a => a.Stage == "Passed" && a.PassedYear == year).Select(a => a.Name).ToList() ?? new();
         var newTech = (g.Snap.Technologies ?? Array.Empty<TechnologySnapshot>()).Where(t => t.Available && !t.BackgroundOnly && t.FromYear == year && year > g.Data.Economy.StartYear).Select(t => t.Name).ToList();
         if (passed.Count + newTech.Count > 0)
         {
-            col.AddChild(Ui.Heading("The nation"));
-            col.AddChild(Ui.Label((passed.Count > 0 ? "Acts passed: " + string.Join(", ", passed) + ". " : "")
-                + (newTech.Count > 0 ? "New methods: " + string.Join(", ", newTech) + "." : ""), 15, UiTheme.InkSoft, true));
+            var nation = Section("The nation");
+            if (passed.Count > 0) Fact(nation, "Acts passed", string.Join("\n", passed));
+            if (newTech.Count > 0) Fact(nation, "New methods", string.Join("\n", newTech));
         }
 
         var row = Ui.Row();
         void Close() { dim.QueueFree(); _noticeCard = null; Callable.From(ShowNextNotice).CallDeferred(); }
-        if (g.Snap.Families != null) row.AddChild(Ui.Button("Family council ›", () => { Close(); _tabs.CurrentTab = 5; }, "Marriages, schooling, heirs"));
+        if (g.Snap.Families != null) row.AddChild(Ui.Button("Family council ›", () => { Close(); SelectPage(5); }, "Marriages, schooling, heirs"));
         row.AddChild(Ui.Button("Ledger ›", () => { Close(); ShowLedger("accounts", null); }));
         row.AddChild(Ui.Button("Continue", () => { _resumeOnClose = true; Close(); }, "Enter"));
         col.AddChild(row);

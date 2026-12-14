@@ -79,8 +79,8 @@ public partial class Main
             ("Status", b.Status == "Working" ? "Working" : StatusText(b), b.Status == "Working" ? null : UiTheme.Bad)));
 
         // ── 1. Method.
-        InfoSection(col, "Method", "the production technology in this works");
-        if (method is null) col.AddChild(Ui.Label("This game has no technology data: works run the type's single method.", 14, UiTheme.InkSoft, true));
+        InfoSection(col, "Method");
+        if (method is null) col.AddChild(Ui.Label("Only one production method is available.", 14, UiTheme.InkSoft, true));
         else
         {
             col.AddChild(Ui.Label(method.Name + (ms?.Obsolete == true ? " (obsolete: the trade has moved on)" : ""), 17, UiTheme.Ink, true));
@@ -144,7 +144,7 @@ public partial class Main
             col.AddChild(InfoNumbers(rows.ToArray()));
             col.AddChild(InfoFigures(
                 ("Unit cost", Ui.Money(unit), null),
-                ("Price here", Ui.Money(price), null),
+                (g.Market(b.City, mg.Id).HasMarket ? "Price here" : "Reference price", Ui.Money(price), null),
                 ("Margin", Signed(price - unit), Ui.ProfitColor(price - unit))));
             if (util > 0 && util < 100 && unitsLast > 0)
                 col.AddChild(Ui.Label($"At last month's rate ({util}%), wages come to {Ui.Money(PerLot(wages + salary, unitsLast))} per {Ui.PerUnit(mg)}: idle hands still draw pay.", 13, UiTheme.InkSoft, true));
@@ -154,10 +154,10 @@ public partial class Main
                 long there = g.Market(r.To, mg.Id).PriceFarthings * lot;
                 long carry = r.CarriagePerUnitFarthings * lot;
                 long risk = there * r.LossPermille / 1000;
-                col.AddChild(Ui.Label($"Shipped to {g.City(r.To).Name}: fetches {Ui.Money(there)}, less carriage {Ui.Money(carry)}" + (risk > 0 ? $" and losses {Ui.Money(risk)}" : "")
+                col.AddChild(Ui.Label($"At {g.City(r.To).Name} prices, {Ui.Money(there)} less carriage {Ui.Money(carry)}" + (risk > 0 ? $" and losses {Ui.Money(risk)}" : "")
                     + $" = {Ui.Money(there - carry - risk)}, margin {Signed(there - carry - risk - unit)}.", 14, UiTheme.Ink, true));
             }
-            col.AddChild(Ui.Label("Profit in the accounts values output at local prices, so output you ship elsewhere may earn more than it shows.", 13, UiTheme.InkSoft, true));
+            col.AddChild(Ui.Label("Works profit includes unsold output at local or reference prices. Sales receipts depend on how much sells and where.", 13, UiTheme.InkSoft, true));
         }
 
         // ── Talk of newcomers or closures in this town's trade in what the works makes.
@@ -165,12 +165,12 @@ public partial class Main
         var talk = TradeTalk(x => x.City == b.City && outs.Contains(x.Good));
         if (talk.Count > 0)
         {
-            InfoSection(col, "Talk in the trade", "competition coming to this works' trade");
+            InfoSection(col, "Talk in the trade");
             AddTradeTalkLines(col, talk, showTown: false, showGood: true);
         }
 
         // ── 3. Profit over time.
-        InfoSection(col, "Profit", "operating profit of this works, after wages and running costs");
+        InfoSection(col, "Operating profit");
         var hist = b.RecentProfits ?? Array.Empty<long>();
         long last12 = hist.Sum();
         long capital = (method?.BuildCostPerLevel ?? bt.BuildCostFarthings) * (1 + (long)b.Level * (b.Level - 1) / 2);
@@ -183,16 +183,16 @@ public partial class Main
             ("Capital laid out", "≈ " + Ui.Money(capital), "Building and expansions at this method's prices"),
             ("Return on capital", capital > 0 ? Permille(annual * 1000 / capital) + " a year" : "–", hist.Count >= 12 ? "Last 12 months' profit over capital" : "Recent months' profit at a yearly rate, over capital"),
             ("Payback", annual > 0 ? (capital / (double)annual).ToString("0.0", CultureInfo.InvariantCulture) + " years" : "not at this rate", null),
-            ("Repaid so far", capital > 0 ? Permille(Math.Max(0, b.ProfitToDate) * 1000 / capital) + " of capital" : "–", "Profit to date over capital laid out")));
+            ("Cost covered", capital > 0 ? Permille(Math.Max(0, b.ProfitToDate) * 1000 / capital) + " of capital" : "–", "Profit to date over capital laid out")));
         if (hist.Count > 1)
         {
-            var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 160), Title = "Profit, month by month (last 12)", Format = Ui.Money, FromZero = false, Window = 12 };
-            chart.Series.Add(("Monthly", UiTheme.Ink, hist.ToList()));
+            var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 160), Title = "Monthly profit", LastMonthIndex = g.Snap.Year * 12 + g.Snap.Month - 1, MonthlyBars = true, Window = 12 };
+            chart.Series.Add(("Profit", UiTheme.Canal, hist.ToList()));
             col.AddChild(chart);
         }
 
         // ── 4. Inputs: where they come from.
-        InfoSection(col, "Inputs", "a month at full capacity, and where they come from");
+        InfoSection(col, "Inputs", "per month at full capacity");
         if (recipe.Inputs.Length == 0) col.AddChild(Ui.Label("None: it works the land, the seam or the water.", 14, UiTheme.InkSoft, true));
         foreach (var i in recipe.Inputs)
         {
@@ -211,25 +211,28 @@ public partial class Main
             foreach (var r in g.Snap.Routes.Where(r => r.Firm == g.Me && r.To == b.City && r.Good == gd.Id))
                 src.Add($"your route from {g.City(r.From).Name}, {Ui.Qty(r.ShippedLastMonth)} {gd.Unit} last month, landing at {Ui.UnitPrice(g.Market(r.From, gd.Id).PriceFarthings + r.CarriagePerUnitFarthings, gd)}");
             if (b.AutoBuyInputs)
-                src.Add(g.Market(b.City, gd.Id).HasMarket ? $"bought at market here, {Ui.UnitPrice(g.Market(b.City, gd.Id).PriceFarthings, gd)} ({Ui.Qty(g.Market(b.City, gd.Id).Stock)} on offer)" : "no market here to buy from");
+                src.Add(g.Market(b.City, gd.Id).HasMarket ? $"local buying enabled · {Ui.UnitPrice(g.Market(b.City, gd.Id).PriceFarthings, gd)} ({Ui.Qty(g.Market(b.City, gd.Id).Stock)} available)" : "no market here to buy from");
             c.AddChild(Ui.Label(src.Count == 0 ? "No source: buy it here (tick \"Buy inputs here\"), make it, or ship it in." : "From " + string.Join("; ", src) + ".", 13, src.Count == 0 ? UiTheme.Bad : UiTheme.InkSoft, true));
             col.AddChild(c);
         }
 
         // ── 5. Outputs: where they go.
-        InfoSection(col, "Output", "a month, and where it goes");
+        InfoSection(col, "Output", "last month");
         foreach (var o in recipe.Outputs)
         {
             var gd = d.Goods[o.Good];
             var c = Ui.Column(0);
             c.AddChild(Ui.Label($"{gd.Name}: made {Ui.Qty(o.Quantity * b.BatchesLastMonth)} of {Ui.Qty(o.Quantity * capacity)} {gd.Unit} last month · {Ui.Qty(g.Holding(b.City, gd.Id))} in store here", 15, UiTheme.Ink, true));
+            long offered = p.OnOffer?.FirstOrDefault(x => x.City == b.City && x.Good == gd.Id)?.Quantity ?? 0;
+            if (offered > 0) c.AddChild(Ui.Label($"Your house has {Ui.Qty(offered)} {gd.Unit} on offer here, awaiting buyers.", 13, UiTheme.InkSoft, true));
             var dest = new List<string>();
-            if (b.AutoSellOutputs) dest.Add(g.Market(b.City, gd.Id).HasMarket ? $"sold at market here at {Ui.UnitPrice(g.Market(b.City, gd.Id).PriceFarthings, gd)}" : "no market here: it piles up unless shipped");
+            if (b.AutoSellOutputs) dest.Add(g.Market(b.City, gd.Id).HasMarket ? $"Local offers on · posted price {Ui.UnitPrice(g.Market(b.City, gd.Id).PriceFarthings, gd)}" : "No local buyers · ship it or use it here");
             foreach (var r in g.Snap.Routes.Where(r => r.Firm == g.Me && r.From == b.City && r.Good == gd.Id))
-                dest.Add($"to {g.City(r.To).Name} by route, {Ui.Qty(r.ShippedLastMonth)} of {Ui.Qty(r.QuantityPerMonth)} last month, fetching {Ui.UnitPrice(g.Market(r.To, gd.Id).PriceFarthings, gd)} less carriage {Ui.UnitPrice(r.CarriagePerUnitFarthings, gd)}");
+                dest.Add($"Route to {g.City(r.To).Name} · {Ui.Qty(r.ShippedLastMonth)} of {Ui.Qty(r.QuantityPerMonth)} last month · posted price {Ui.UnitPrice(g.Market(r.To, gd.Id).PriceFarthings, gd)} less carriage {Ui.UnitPrice(r.CarriagePerUnitFarthings, gd)}");
             foreach (var w in g.Snap.Buildings.Where(x => x.Firm == g.Me && x.City == b.City && x.Id != b.Id))
-                if (WorksRecipe(w).Inputs.Any(x => x.Good == o.Good)) dest.Add($"into your {BuildingName(w.Type).ToLowerInvariant()} here");
-            c.AddChild(Ui.Label(dest.Count == 0 ? "Not sold or shipped: it stays in the warehouse. Tick \"Sell output here\" or set up a route." : "Goes " + string.Join("; ", dest) + ".", 13, dest.Count == 0 ? UiTheme.Bad : UiTheme.InkSoft, true));
+                if (WorksRecipe(w).Inputs.Any(x => x.Good == o.Good)) dest.Add($"Input for your {BuildingName(w.Type).ToLowerInvariant()} here");
+            if (dest.Count == 0) dest.Add("Local offers are off. Check warehouse orders or plan a route.");
+            c.AddChild(Ui.Label(string.Join(" · ", dest), 13, UiTheme.InkSoft, true));
             col.AddChild(c);
         }
 

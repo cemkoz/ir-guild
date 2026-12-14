@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d1yqc5egk47k1"
+path="res://.godot/imported/11 - White Heat at Midnight.ogg-743de6937aafcba768dea97a65ed5517.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/11 - White Heat at Midnight.ogg"
+dest_files=["res://.godot/imported/11 - White Heat at Midnight.ogg-743de6937aafcba768dea97a65ed5517.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

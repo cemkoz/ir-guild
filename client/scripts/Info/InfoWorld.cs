@@ -19,7 +19,7 @@ public partial class Main
     {
         var g = _game!;
         var widths = new float[] { 100, 80, 70 };
-        list.AddChild(LedgerColumnHeads("TOWN", widths, "SOULS", "FREE PLOTS", "YOURS"));
+        list.AddChild(LedgerColumnHeads("TOWN", widths, "POPULATION", "FREE PLOTS", "YOURS"));
         foreach (var c in g.Snap.Cities.Where(c => !c.Abroad).OrderByDescending(c => c.Population))
         {
             int free = c.Plots.Count(p => p.Building is null);
@@ -28,7 +28,7 @@ public partial class Main
             {
                 (Ui.Qty(c.Population), null),
                 ($"{free} of {c.Plots.Count}", free == 0 ? UiTheme.InkSoft : null),
-                (mine > 0 ? mine.ToString(CultureInfo.InvariantCulture) : "–", null),
+                (mine.ToString(CultureInfo.InvariantCulture), null),
             }, widths, link: "town:" + c.Id));
         }
         var sel = g.Snap.Cities.FirstOrDefault(c => c.Id == _infoRow && !c.Abroad) ?? g.CitySnap(_city);
@@ -49,12 +49,12 @@ public partial class Main
         InfoTitle(col, "TOWN" + (c.Region != null ? " · " + c.Region.ToUpperInvariant() : ""), c.Name, TownTier(c.Population));
         double growth = cd.AnnualPopulationGrowth.ToDecimal() is var gr ? (double)gr : 0;
         col.AddChild(InfoFigures(
-            ("Souls", Ui.Qty(c.Population), null),
+            ("Population", Ui.Qty(c.Population), null),
             ("In 1770", Ui.Qty(cd.Population1770), null),
-            ("Growth", (growth >= 0 ? "+" : "") + growth.ToString("0.0%", CultureInfo.InvariantCulture) + " a year", null)));
+            ("Base growth", (growth >= 0 ? "+" : "") + growth.ToString("0.0%", CultureInfo.InvariantCulture) + " a year", null)));
         col.AddChild(Ui.Row(Ui.Button("Open the town plan", () => { CloseOverlay(); EnterCity(c.Id); })));
 
-        InfoSection(col, "Plots", "building land, by kind");
+        InfoSection(col, "Plots");
         var grid = new GridContainer { Columns = 4 };
         grid.AddThemeConstantOverride("h_separation", 22);
         foreach (var h in new[] { "Kind", "Free", "Yours", "Others'" }) grid.AddChild(Ui.Label(h, 12, UiTheme.InkSoft));
@@ -70,7 +70,7 @@ public partial class Main
         col.AddChild(grid);
         col.AddChild(Ui.Label("Towns gain plots as they grow; a private Act of Parliament can enclose more.", 13, UiTheme.InkSoft, true));
 
-        InfoSection(col, "Works here", "by house");
+        InfoSection(col, "Works by house");
         var here = g.Snap.Buildings.Where(b => b.City == c.Id).ToList();
         if (here.Count == 0) col.AddChild(Ui.Label("No house owns works here yet.", 14, UiTheme.InkSoft));
         foreach (var grp in here.GroupBy(b => b.Firm))
@@ -151,7 +151,7 @@ public partial class Main
         list.AddChild(LedgerColumnHeads("PORT", widths, "VOYAGE", "LOSSES", "YOUR ROUTES"));
         if (abroad.Count == 0)
         {
-            list.AddChild(Ui.Label("No foreign ports in this game.", 14, UiTheme.InkSoft, true));
+            list.AddChild(Ui.Label("No overseas ports.", 14, UiTheme.InkSoft, true));
             return EmptyFolio("No overseas trade", "This scenario has no ports abroad.");
         }
         foreach (var c in abroad.OrderBy(c => c.Region).ThenBy(c => c.Name))
@@ -210,36 +210,43 @@ public partial class Main
                 ("From", home, null),
                 ("Voyage", Ui.Days(l.LagDays), null),
                 ("Freight / ton", $"{Ui.Money(l.BulkFarthingsPerTonne)} bulk", null),
-                ("Cargoes lost", Permille(l.LossPermille), l.LossPermille >= 50 ? UiTheme.Bad : null)));
+                ("Cargoes lost", Permille(l.LossPermille), l.LossPermille >= 50 ? Palette.Umber : null)));
             col.AddChild(Ui.Label(NewsText(g, l), 14, l.NewsLagDays > 0 ? UiTheme.InkSoft : UiTheme.Ink, true));   // ADR-023
-            if (!l.PrivateTrade) col.AddChild(Ui.Label("Closed to private trade" + (l.Notes != null ? ": " + l.Notes : "."), 15, UiTheme.Bad, true));
+            if (!l.PrivateTrade) col.AddChild(Ui.Label("Closed to private trade" + (l.Notes != null ? ": " + l.Notes : "."), 15, Palette.Umber, true));
             else if (l.Notes != null) col.AddChild(Ui.Label(l.Notes, 14, UiTheme.InkSoft, true));
             if (l.NextEraYear is int y) col.AddChild(Ui.Label($"Expected to change around {y}" + (l.NextEraMode != null ? $" ({ModeName(l.NextEraMode).ToLowerInvariant()})." : "."), 14, UiTheme.InkSoft, true));
         }
         col.AddChild(Ui.Label("Insure a route to be paid for cargoes lost at sea; the premium is charged on each sailing.", 13, UiTheme.InkSoft, true));
 
-        InfoSection(col, "Prices here against home", "× normal · the home market to trade against");
-        var headings = new GridContainer { Columns = 4 };
-        headings.AddThemeConstantOverride("h_separation", 22);
-        foreach (var h in new[] { "Good", "Here", "×", "At home" }) headings.AddChild(Ui.Label(h, 12, UiTheme.InkSoft));
-        col.AddChild(headings);
-        var grids = new List<GridContainer> { headings };
+        InfoSection(col, "Prices against Britain", "before freight, losses and insurance");
+        var grid = new GridContainer { Columns = 4 };
+        grid.AddThemeConstantOverride("h_separation", 22);
+        void Figure(Label amount)
+        {
+            amount.HorizontalAlignment = HorizontalAlignment.Right;
+            grid.AddChild(amount);
+        }
+        grid.AddChild(Ui.Caps("Good"));
+        Figure(Ui.Caps("Here"));
+        Figure(Ui.Caps("× Base"));
+        Figure(Ui.Caps("In Britain"));
+        col.AddChild(grid);
+        var grids = new List<GridContainer> { grid };
         var overseas = new GoodsList(g, GoodsView.Overseas, c.Id);
         foreach (var group in g.Sectors.Groups(overseas.Items, x => x.Sector))
         {
-            var grid = new GridContainer { Columns = 4 };
+            grid = new GridContainer { Columns = 4 };
             grid.AddThemeConstantOverride("h_separation", 22);
             g.Sectors.Section(col, "overseas", group.Key, group.Count()).AddChild(grid);
             grids.Add(grid);
             foreach (var gd in group.OrderBy(SectorGuide.Stage))
             {
                 var m = g.Market(c.Id, gd.Id);
-                if (m.Status == GoodStatus.Dormant)
+                if (m.Status != GoodStatus.Active)
                 {
-                    grid.AddChild(Ui.Label(gd.Name, 14));
-                    grid.AddChild(Ui.Label("No trade here", 14, UiTheme.InkSoft));
-                    grid.AddChild(Ui.Label(""));
-                    grid.AddChild(Ui.Label(""));
+                    grid.AddChild(Ui.Label(gd.Name, 14, null, true));
+                    Figure(Ui.Label("No trade here", 14, UiTheme.InkSoft));
+                    Figure(Ui.Label("—")); Figure(Ui.Label("—"));
                     continue;
                 }
                 var homes = g.Snap.Cities.Where(x => !x.Abroad && g.Market(x.Id, m.Good).Status == GoodStatus.Active).ToList();
@@ -247,15 +254,14 @@ public partial class Main
                 var dearest = homes.OrderByDescending(x => g.Market(x.Id, m.Good).PriceFarthings).FirstOrDefault();
                 bool cheapHere = cheapest == null || m.PriceFarthings < g.Market(cheapest.Id, m.Good).PriceFarthings;
                 var other = cheapHere ? dearest : cheapest;
-                grid.AddChild(Ui.Label(gd.Name, 14));
-                grid.AddChild(Ui.Label($"{Ui.Money(m.PriceFarthings)} /{gd.Unit}", 14));
-                grid.AddChild(Ui.RelPrice(m.PriceFarthings, gd.BasePriceFarthings));
-                grid.AddChild(Ui.Label(other == null ? "no home market" : (cheapHere ? "dearest " : "cheapest ") + $"{Ui.Money(g.Market(other.Id, m.Good).PriceFarthings)}, {other.Name}", 13, UiTheme.InkSoft));
+                grid.AddChild(Ui.Label(gd.Name, 14, null, true));
+                Figure(Ui.Label(Ui.UnitPrice(m.PriceFarthings, gd), 14));
+                Figure(Ui.RelPrice(m.PriceFarthings, gd.BasePriceFarthings));
+                Figure(Ui.Label(other == null ? "—" : $"{other.Name} · {Ui.Money(g.Market(other.Id, m.Good).PriceFarthings * Ui.Lot(gd))}", 13, UiTheme.InkSoft, true));
             }
         }
         SectorGuide.Align(grids);
         overseas.AddToggle(col, ShowInfo);
-        col.AddChild(Ui.Label("Before freight, losses and insurance: check a route's net before you commit.", 13, UiTheme.InkSoft, true));
 
         InfoSection(col, "Your trade here");
         var mine = g.Snap.Routes.Where(r => r.Firm == g.Me && (r.From == c.Id || r.To == c.Id)).ToList();

@@ -32,8 +32,15 @@ public partial class Main
         _inMenu = false;
         var g = _game;
         var p = g.Player;
+        // Deep links must reveal the chosen row even if its sector was folded.
+        if (section == "works" && row != null && g.Snap.Buildings.FirstOrDefault(b =>
+                b.Firm == g.Me && "b" + b.Id.ToString(CultureInfo.InvariantCulture) == row) is { } target)
+            g.Sectors.Reveal("ledger-works", g.Sectors.Works(target.Type).Sector);
+        if (section == "stock" && row != null && p.Inventory.FirstOrDefault(i =>
+                "s" + i.City + "/" + i.Good == row) is { } stock)
+            g.Sectors.Reveal("ledger-stock", g.Good(stock.Good).Sector);
 
-        var dim = new ColorRect { Color = new Color("6b4a2e"), MouseFilter = MouseFilterEnum.Stop };
+        var dim = new ColorRect { Color = Whistle.On ? Whistle.Black : new Color("6b4a2e"), MouseFilter = MouseFilterEnum.Stop };
         dim.SetAnchorsPreset(LayoutPreset.FullRect);
         dim.OffsetTop = TopBarHeight;
         var frame = new PanelContainer();
@@ -47,7 +54,7 @@ public partial class Main
 
         // ── Left page: section rows.
         var left = LedgerPage();
-        left.page.SizeFlagsStretchRatio = _ledgerSection == "works" ? 2.0f : 1.25f; // the works table is the wide page (v3_1_firm_works)
+        left.page.SizeFlagsStretchRatio = 1.45f; // Keep the spine fixed when choosing a section.
         spread.AddChild(left.page);
         var head = Ui.Row();
         var titles = Ui.Column(0);
@@ -57,15 +64,26 @@ public partial class Main
         if (g.Net is { } peer)
             head.AddChild(HouseColours.Badge(peer.Seats.First(s => s.Seat == peer.MySeat), 46, true));
         head.AddChild(titles);
-        var back = Ui.Button("← Back to map", CloseLedger, "Esc");
+        if (GetViewportRect().Size.X >= 1320 && Tex("res://assets/ui/ledger_plate.svg") is { } ledgerArt)
+            head.AddChild(new TextureRect { Texture = ledgerArt, CustomMinimumSize = new Vector2(172, 74),
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                MouseFilter = MouseFilterEnum.Ignore });
+        var back = Ui.Button("← Back", CloseLedger, "Esc");
         back.SizeFlagsVertical = SizeFlags.ShrinkBegin;
         head.AddChild(back);
         left.body.AddChild(head);
 
-        var tabs = Ui.Row();
+        var tabs = new HFlowContainer();
+        tabs.AddThemeConstantOverride("h_separation", 6);
         foreach (var (id, label) in LedgerSections)
         {
             var b = Ui.Button(label, () => ShowLedger(id, null));
+            if (GetViewportRect().Size.X >= 1540)
+            {
+                var icon = id switch { "accounts" => "ledger", "works" => "factory", "routes" => "ship",
+                    "stock" => "warehouse", "loans" => "bank", _ => "train" };
+                b.Icon = Tex($"res://assets/ui/png/icons/24/{icon}.png");
+            }
             b.ToggleMode = true;
             b.SetPressedNoSignal(_ledgerSection == id);
             tabs.AddChild(b);
@@ -83,9 +101,13 @@ public partial class Main
             "lines" => LedgerLines(list),
             _ => LedgerAccounts(list),
         };
-        left.body.AddChild(Ui.Scroll(list));
+        var rows = Ui.Scroll(list);
+        rows.VerticalScrollMode = ScrollContainer.ScrollMode.Reserve;
+        left.body.AddChild(rows);
         spread.AddChild(right.page);
-        right.body.AddChild(folio);
+        var details = Ui.Scroll(folio);
+        details.VerticalScrollMode = ScrollContainer.ScrollMode.Reserve;
+        right.body.AddChild(details);
 
         AddChild(dim);
         _overlay = dim;
@@ -147,7 +169,17 @@ public partial class Main
 
     // ───────────── Accounts: one row per account line, the last four months side by side.
 
-    private sealed record AccountLine(string Id, string Name, string Explain, Func<FirmSnapshot, long> Value, bool Cost);
+    private const string StorageHint = "Upkeep of warehouses away from your works, and storage on goods held over your capacity. Sell, ship or enlarge to cut it.";
+    private const string QuotedHint = "Each works’ output at the town price when made, less inputs, wages and running costs.";
+
+    private sealed record AccountLine(string Id, string Name, string Explain, Func<FirmSnapshot, long> Value, bool Cost)
+    {
+        public long Amount(FirmSnapshot f) => Cost ? -Value(f) : Value(f);
+    }
+
+    // The opening balance has no corresponding month of activity.
+    private static IEnumerable<(int Year, int Month, FirmSnapshot Accounts)> ClosedMonths(GameSession g)
+        => g.MyMonths.Where(m => m.Year != g.Data.Economy.StartYear || m.Month != 0);
 
     private static readonly AccountLine[] AccountLines =
     {
@@ -160,7 +192,7 @@ public partial class Main
         new("interest", "Finance costs", "Interest, bill discounts, arrangement fees, commissions and partners' shares of profit.", f => f.Interest, true),
         new("insurance", "Insurance", "Marine premiums, less claims paid out on lost cargoes.", f => f.Insurance, true),
         new("profit", "Operating profit", "Sales less the costs above. Building is capital spending and sits below this line.", f => f.LastMonthProfit, false),
-        new("family", "Family", "Below the line, like a partner's drawings: daughters' portions, widows' jointures, schooling and gifts paid out, less sons' brides' portions received.", f => f.Family, true),
+        new("family", "Family", "Marriage portions received, less schooling, gifts, daughters’ portions and widows’ jointures.", f => f.Family, true),
         new("rent", "Land rent", "Rent received on family estates this month.", f => f.Rent, false),
         new("building", "Building", "New works, expansions and plots: capital, not a running cost.", f => f.Investment, true),
         new("networth", "Net worth", "Cash, stock, works, shares and land, less debts.", f => f.NetWorth, false),
@@ -169,19 +201,18 @@ public partial class Main
     private Control LedgerAccounts(VBoxContainer list)
     {
         var g = _game!;
-        var months = g.MyMonths.Where(m => m.Month != 0 || m.Year != g.Data.Economy.StartYear).TakeLast(4).ToList();
+        var months = ClosedMonths(g).TakeLast(4).ToList();
         var widths = new float[] { 96 };
         // Each snapshot holds the month before its date: label columns by the month just closed.
         static string Closed(int year, int month) => Ui.MonthName((month + 11) % 12)[..3] + " " + (month == 0 ? year - 1 : year).ToString(CultureInfo.InvariantCulture)[2..];
         list.AddChild(LedgerColumnHeads("ACCOUNT", widths, months.Select(m => Closed(m.Year, m.Month).ToUpperInvariant()).ToArray()));
         foreach (var line in AccountLines)
         {
-            if (line.Id == "insurance" && months.All(m => m.Accounts.Insurance == 0)) continue;
-            if (line.Id == "interest" && months.All(m => m.Accounts.Interest == 0)) continue;
-            if (line.Id == "family" && months.All(m => m.Accounts.Family == 0 && m.Accounts.Rent == 0)) continue;
+            if (line.Id is "insurance" or "interest" && !ClosedMonths(g).Any(m => line.Amount(m.Accounts) != 0)) continue;
+            if (line.Id == "family" && !ClosedMonths(g).Any(m => m.Accounts.Family != 0 || m.Accounts.Rent != 0)) continue;
             if (line.Id == "profit") list.AddChild(Ui.Rule());
             list.AddChild(LedgerRow(line.Id, null, line.Name, "",
-                months.Select(m => AccountCell(line, m.Accounts)), widths));
+                months.Select(m => AccountAmount(line, line.Amount(m.Accounts))), widths));
         }
         if (g.Player.CreditLimit > 0 || g.Player.Cash < 0) list.AddChild(LedgerRow("credit", null, "Credit lines", "Trade credit and overdrafts: details under Loans",
             new (string, Color?)[] { (g.Player.Cash < 0 ? "−" + Ui.Money(-g.Player.Cash) : "undrawn", g.Player.Cash < 0 ? UiTheme.Bad : null) }, new float[] { 140 }));
@@ -192,55 +223,111 @@ public partial class Main
         return AccountFolio(sel);
     }
 
-    private static (string, Color?) AccountCell(AccountLine line, FirmSnapshot f)
+    private static (string, Color?) AccountAmount(AccountLine line, long v)
     {
-        long v = line.Value(f);
-        if (line.Cost) return (v == 0 ? "–" : (v > 0 ? "−" : "+") + Ui.Money(Math.Abs(v)), v > 0 ? UiTheme.Bad : v < 0 ? UiTheme.Good : UiTheme.InkSoft);
+        if (line.Cost) return (v == 0 ? "–" : (v < 0 ? "−" : "+") + Ui.Money(Math.Abs(v)), v < 0 ? UiTheme.Bad : v > 0 ? UiTheme.Good : UiTheme.InkSoft);
         if (line.Id == "rent" && v == 0) return ("–", UiTheme.InkSoft);
         if (line.Id is "profit" or "rent") return ((v >= 0 ? "+" : "−") + Ui.Money(Math.Abs(v)), Ui.ProfitColor(v));
         return (Ui.Money(v), null);
     }
 
+    // The same simulation valuation feeds the treasury breakdown and the books.
+    private static (string Name, long Value, string Icon, string Tip)[] WealthSources(GameSession g)
+    {
+        var p = g.Player;
+        if (p.NetWorthParts is not { } parts) return Array.Empty<(string, long, string, string)>();
+        return new[]
+        {
+            (p.Cash < 0 ? "Credit drawn" : "Cash in hand", p.Cash, "money", "Cash balance, including any overdraft."),
+            ("Stock", parts.Stock, "warehouse", "Sale value of goods in store and on offer."),
+            ("Works", parts.Plant, "factory", "Written-down value of your works."),
+            ("Shares", parts.Shares, "ledger", "Shares in canals and railways."),
+            ("Land", parts.Land, "map", "The family’s landed estate."),
+            ("Less debts", -parts.Debts, "bank", "Outstanding debts deducted from net worth.")
+        };
+    }
+
+    private Control NetWorthFolio(GameSession g)
+    {
+        var col = Ui.Column(12);
+        col.AddChild(Ui.Caps($"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}"));
+        var total = Ui.Label(Ui.Money(g.Player.NetWorth), 27, Palette.Prussian);
+        total.AddThemeFontOverride("font", Kit.Bold);
+        col.AddChild(Ui.Row(Ui.Label("Net worth", 26, null, true), total));
+
+        var panel = new PanelContainer();
+        panel.AddThemeStyleboxOverride("panel", Folio.RowBox(false));
+        var sources = Ui.Column(7);
+        panel.AddChild(sources);
+        col.AddChild(panel);
+        foreach (var part in WealthSources(g))
+        {
+            if (sources.GetChildCount() > 0) sources.AddChild(Ui.Rule());
+            var art = new TextureRect { Texture = Kit.Icon(part.Icon), MouseFilter = MouseFilterEnum.Ignore,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, CustomMinimumSize = new Vector2(36, 32) };
+            var row = Ui.Row(art, Ui.Label(part.Name, 16, null, true), Ui.Label(Ui.Money(part.Value), 17));
+            row.TooltipText = part.Tip;
+            sources.AddChild(row);
+        }
+
+        var months = g.MyMonths.TakeLast(120).ToArray();
+        if (months.Length < 2) return col;
+        var values = months.Select(m => m.Accounts.NetWorth).ToArray();
+        var heading = Ui.Row(Ui.Caps("Monthly balances"), new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        if (months.Length > 12)
+        {
+            long delta = values[^1] - values[^13];
+            heading.AddChild(Ui.Label($"Year   {(delta > 0 ? "+" : "")}{Ui.Money(delta)}", 14, Ui.ProfitColor(delta)));
+        }
+        col.AddChild(heading);
+
+        var chart = new PriceChart
+        {
+            CustomMinimumSize = new Vector2(0, 180), SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            Title = "Net worth", FromZero = false, LastMonthIndex = months[^1].Year * 12 + months[^1].Month
+        };
+        chart.Series.Add(("Net worth", HouseColours.For(g, g.Me) ?? Palette.Prussian, values));
+        col.AddChild(chart);
+        return col;
+    }
+
     private Control AccountFolio(AccountLine line)
     {
         var g = _game!;
+        if (line.Id == "networth") return NetWorthFolio(g);
         var col = Ui.Column(14);
         col.SizeFlagsVertical = SizeFlags.ExpandFill;
         col.AddChild(Ui.Label("ACCOUNT", 12, UiTheme.InkSoft));
         col.AddChild(Ui.Label(line.Name, 32, UiTheme.Ink));
-        if (line.Id == "networth") col.AddChild(WorthAmounts(g.Player));
-        else col.AddChild(Ui.Label(line.Explain, 15, UiTheme.InkSoft, true));
-        // Costs are positive in the snapshot. Plot and total them with the same sign as the table.
-        var months = g.MyMonths.Where(m => line.Id == "networth" || m.Month != 0 || m.Year != g.Data.Economy.StartYear).ToArray();
+        col.AddChild(Ui.Label(line.Explain, 15, UiTheme.InkSoft, true));
+        var months = ClosedMonths(g).TakeLast(120).ToArray();
         if (months.Length == 0)
         {
-            col.AddChild(Ui.Label("The first month has yet to close.", 14, UiTheme.InkSoft));
+            col.AddChild(Ui.Label("The first month has yet to close.", 15, UiTheme.InkSoft));
             return col;
         }
-        var vals = months.Select(m => line.Cost ? -line.Value(m.Accounts) : line.Value(m.Accounts)).ToList();
-        var last12 = vals.Skip(Math.Max(0, vals.Count - 12)).ToList();
+        var vals = months.Select(m => line.Amount(m.Accounts)).ToArray();
+        int count = Math.Min(12, vals.Length);
         var figs = Ui.Row();
         figs.AddThemeConstantOverride("separation", 36);
-        figs.AddChild(LedgerFig("LAST MONTH", vals.Count > 0 ? Ui.Money(vals[^1]) : "–", (line.Cost || line.Id is "profit" or "rent") && vals.Count > 0 ? Ui.ProfitColor(vals[^1]) : UiTheme.Ink));
-        if (line.Id != "networth" && vals.Count > 1)
+        void Figure(string label, long amount)
         {
-            long year = last12.Sum();
-            figs.AddChild(LedgerFig(last12.Count >= 12 ? "LAST 12 MONTHS" : $"LAST {last12.Count} MONTHS", Ui.Money(year),
-                line.Cost || line.Id is "profit" or "rent" ? Ui.ProfitColor(year) : UiTheme.Ink));
+            var (text, color) = AccountAmount(line, amount);
+            figs.AddChild(LedgerFig(label, amount == 0 ? "£0" : text, color ?? UiTheme.Ink));
         }
-        else if (vals.Count > 12)
-        {
-            long then = vals[^13], now = vals[^1];
-            double gr = then != 0 ? (now - then) * 100.0 / Math.Abs(then) : 0;
-            figs.AddChild(LedgerFig("OVER THE YEAR", gr.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "%", gr >= 0 ? UiTheme.Good : UiTheme.Bad));
-        }
+        Figure("LAST MONTH", vals[^1]);
+        if (count > 1) Figure($"LAST {count} MONTHS", vals.TakeLast(count).Sum());
         col.AddChild(figs);
-        var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkBegin, CustomMinimumSize = new Vector2(0, 220),
-            Title = line.Name + ", month by month", Format = Ui.Money, Window = 120, FromZero = true };
-        if (line.Id != "networth") chart.ClosedMonth = months[^1].Year * 12 + months[^1].Month - 1;
-        chart.Series.Add((line.Name, UiTheme.Canal, vals));
+
+        var chart = new PriceChart
+        {
+            SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkBegin,
+            CustomMinimumSize = new Vector2(0, 236), Title = line.Id == "profit" ? "Monthly profit" : "Monthly cash flow",
+            LastMonthIndex = months[^1].Year * 12 + months[^1].Month - 1, MonthlyBars = true
+        };
+        chart.Series.Add((line.Name, Palette.Prussian, vals));
         if (line.Id == "profit")
-            chart.Series.Add(("Sales", UiTheme.Gold, months.Select(m => m.Accounts.Sales).ToList()));
+            chart.Series.Add(("Sales", UiTheme.Gold, months.Select(m => m.Accounts.Sales).ToArray()));
         col.AddChild(chart);
         return col;
     }
@@ -256,7 +343,7 @@ public partial class Main
         var widths = new float[] { 110, 110 };
         var top = Ui.Row(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill },
             Ui.Button("Logistics map", OpenLogisticsMap, "Every standing order as a flow on the map, and what needs you"),
-            Ui.Button("＋ New trade route…", () => { CloseLedger(); ShowCardTabs(); _tabs.CurrentTab = 1; OpenRouteDialog(); }, "Ship goods every month between your warehouses"));
+            Ui.Button("＋ New trade route…", () => { CloseLedger(); OpenRoutePlanner(null, null, null, () => ShowLedger("routes")); }, "Ship goods every month between your warehouses"));
         list.AddChild(top);
         list.AddChild(LedgerColumnHeads("ROUTE", widths, "PLANNED / MO", "SHIPPED"));
         if (routes.Count == 0) { list.AddChild(Ui.Label("None. Routes move goods every month between your warehouses; they can buy at the start and sell on arrival.", 14, UiTheme.InkSoft, true)); return EmptyFolio("No routes", "A route ships a good every month along the cheapest roads, canals and coasts."); }
@@ -349,7 +436,7 @@ public partial class Main
             acts.AddChild(Ui.Button("Sell all here for " + Ui.Money(quote), () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)), "Sold at once to the dealers, who take a discount; the quote allows for that and for the price falling as you sell"));
         }
         else col.AddChild(Ui.Label("There is no market for it here: ship it to a town that buys it.", 15, UiTheme.InkSoft, true));
-        acts.AddChild(Ui.Button("Plan a shipment", () => { CloseLedger(); OpenRoutePlanner(city, null, gid); }, "Open the route planner with this good"));
+        acts.AddChild(Ui.Button("Plan a shipment", () => { CloseLedger(); OpenRoutePlanner(city, null, gid, () => ShowLedger("stock", _ledgerRow)); }, "Open the route planner with this good"));
         acts.AddChild(Ui.Button("Price-Current", () => { ShowPriceBook(gid); }));
         acts.AddChild(Ui.Button($"{g.City(city).Name} warehouse ›", () => OpenWarehouse(city), "Its stock, your works' flows and the standing orders that run on it"));
         acts.AddChild(Ui.Button("Selling desk", () => OpenSellingDesk(gid), "What you have on offer, town by town"));

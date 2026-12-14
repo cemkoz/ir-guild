@@ -131,11 +131,8 @@ public partial class CompendiumBook : Control
         titles.AddChild(_kicker);
         titles.AddChild(_title);
         head.AddChild(titles);
-        var hint = Italic("Press F1 anywhere to open this book", 13, UiTheme.InkSoft);
-        hint.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        head.AddChild(hint);
-        head.AddChild(Ui.Spacer(16));
-        var close = Ui.Button("Close  ✕", QueueFree, "Esc");
+        var close = Ui.Button("Close  ✕", QueueFree, "Esc or F1");
+        close.FocusMode = FocusModeEnum.All;
         close.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         head.AddChild(close);
         col.AddChild(head);
@@ -151,7 +148,7 @@ public partial class CompendiumBook : Control
 
     private void Rebuild()
     {
-        _kicker.Text = "COMPENDIUM · " + _page.ToUpperInvariant();
+        _kicker.Text = "COMPENDIUM";
         _title.Text = Title(_page);
 
         Ui.Clear(_tabs);
@@ -159,7 +156,7 @@ public partial class CompendiumBook : Control
         foreach (var p in Compendium.Pages)
         {
             bool sel = p == _page;
-            var tab = new Button { Text = Title(p), FocusMode = FocusModeEnum.None, Alignment = HorizontalAlignment.Left, CustomMinimumSize = new Vector2(sel ? 176 : 164, 52) };
+            var tab = new Button { Text = Title(p), FocusMode = FocusModeEnum.All, Alignment = HorizontalAlignment.Left, CustomMinimumSize = new Vector2(sel ? 176 : 164, 52) };
             var normal = UiTheme.Box(sel ? Palette.Paper : Palette.PaperDeep, Palette.Ink, 1, 3, 16, 6);
             normal.BorderWidthLeft = sel ? 0 : 1;
             normal.ShadowColor = new Color(0, 0, 0, 0.3f);
@@ -181,7 +178,7 @@ public partial class CompendiumBook : Control
             "goods" => GoodsPage.Build(_game, _target, this),
             "towns" => TownsPage.Build(_game, _target, this),
             "glossary" => GlossaryPage.Build(_target),
-            _ => ComingPage(_page),
+            _ => ReferencePage(_page),
         };
         content.SizeFlagsVertical = SizeFlags.ExpandFill;
         content.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -201,25 +198,72 @@ public partial class CompendiumBook : Control
         _ => page,
     };
 
-    private static Control ComingPage(string page)
+    private static Control ReferencePage(string page)
     {
-        var (what, when) = page switch
+        var rows = page switch
         {
-            "routes" => ("The carriage table: every mode of carriage, its cost per ton-mile and how it changes from turnpike to canal to railway.", "with the transport eras"),
-            "houses" => ("Rival families and firms: their works, wealth and alliances, as far as your intelligence reaches.", "with the family and status systems"),
-            "institutions" => ("Banks, clubs, newspapers and offices: what each gives, what it costs and who may join.", "with credit and information"),
-            "politics" => ("Acts, duties and the franchise, in force and under debate, with their effect on trade.", "with Parliament"),
-            _ => ("", ""),
+            "routes" => new[]
+            {
+                ("Origin", "A route draws from your warehouse. Turn on buying at the origin if local merchants should cover a shortfall."),
+                ("Carriage", "Compare freight per ton and time in transit. Bulk goods travel at the lower rate."),
+                ("Destination", "Keep the cargo in store for your works, or sell on arrival. Check local demand before committing to a large shipment."),
+                ("At sea", "Marine insurance adds a premium to each sailing and covers losses at sea."),
+            },
+            "houses" => new[]
+            {
+                ("Your firm", "Works and routes share the family’s attention. Hired managers draw salaries and can reduce the output you receive."),
+                ("Net worth", "The Accounts page adds cash, the sale value of stock and the written-down value of works."),
+                ("Rivals", "Intelligence lists each house’s works, routes and last monthly result."),
+            },
+            "institutions" => new[]
+            {
+                ("Banks", "The Loans page shows credit terms and debts. A panic can reduce how much a house can borrow."),
+                ("Civic sites", "The Growth page on a town plan shows sites for new foundations. A public subscription needs no site of its own."),
+                ("Newspapers", "The paper reports public events. Intelligence keeps the trade’s reports on individual markets and houses."),
+            },
+            "politics" => new[]
+            {
+                ("The Commons", "The benches divide government from opposition. The marks on each bench show the interests represented there."),
+                ("Order paper", "Bills are grouped by their chance of passing this session. Open a bill to inspect its effects."),
+                ("Your interest", "A seat gives your house a voice in the Commons. The seats and boroughs page lists the available openings."),
+                ("Private Acts", "A petition can seek a local change such as enclosing land for more building plots."),
+            },
+            _ => Array.Empty<(string, string)>(),
         };
-        var c = Ui.Column(14);
-        c.AddChild(Ui.Spacer(0, 40));
-        c.AddChild(Italic("This chapter is in preparation.", 20, UiTheme.InkSoft));
-        c.AddChild(Ui.Label(what, 16, UiTheme.Ink, true));
-        c.AddChild(Ui.Label($"It arrives {when}.", 14, UiTheme.InkSoft));
-        return c;
+        var body = Ui.Column(8);
+        foreach (var (name, detail) in rows)
+        {
+            var row = new PanelContainer();
+            row.AddThemeStyleboxOverride("panel", Folio.RowBox(false));
+            var label = Ui.Caps(name, 13, Palette.Prussian);
+            label.CustomMinimumSize = new Vector2(195, 0);
+            label.SizeFlagsVertical = SizeFlags.ShrinkBegin;
+            row.AddChild(Ui.Row(label, Ui.Label(detail, 15, UiTheme.Ink, true)));
+            body.AddChild(row);
+        }
+        return Ui.Scroll(body);
     }
 
     // ───────────── shared helpers for the pages ─────────────
+
+    // Preserve the clicked row's screen position, even when a previous row above it closes.
+    internal static void Refill(ScrollContainer scroll, Control rows, int index, Action fill)
+    {
+        float offset = rows.GetChild<Control>(index).Position.Y - scroll.ScrollVertical;
+        fill();
+        ScrollToEntry(scroll, rows.GetChild<Control>(index), offset);
+    }
+
+    internal static void ScrollToEntry(ScrollContainer scroll, Control entry, float offset)
+    {
+        entry.Resized += Align;
+        void Align()
+        {
+            entry.Resized -= Align;
+            if (!entry.IsInsideTree()) return;
+            scroll.SetDeferred(ScrollContainer.PropertyName.ScrollVertical, Mathf.RoundToInt(entry.GlobalPosition.Y - scroll.GlobalPosition.Y + scroll.ScrollVertical - offset));
+        }
+    }
 
     internal static Label Italic(string text, int size, Color? color = null, bool wrap = false)
     {

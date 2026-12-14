@@ -95,6 +95,6 @@ public partial class CityView
             DrawTextureRect(_fadingFrom, rect, false);
             DrawTextureRect(_background!, rect, false, new Color(1, 1, 1, _fade));
         }
-        else DrawTextureRect(_background!, rect, false);
+        else DrawTextureRect(_background!, rect, false, Whistle.On ? new Color(1f,.968f,.923f) : Colors.White);
     }
 }

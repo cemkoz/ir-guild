@@ -636,7 +636,7 @@ public partial class PressScreen : Control
         if (_g.CirculationHistory.TryGetValue(p.Id, out var history) && history.Count > 1)
         {
             var graph = new PriceChart { Title = "Circulation per issue · monthly observations", Format = v => $"{v:N0}",
-                Window = 24, FromZero = false, CustomMinimumSize = new(0, 185) };
+                Window = 24, LastMonthIndex = _g.Snap.Year * 12 + _g.Snap.Month, FromZero = false, CustomMinimumSize = new(0, 185) };
             graph.Series.Add(("Copies", Navy, history));
             right.AddChild(graph);
         }

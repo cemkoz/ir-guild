@@ -26,7 +26,7 @@ public partial class FamilyTree : Control
 
     public IReadOnlyList<TreeNode> Nodes { get => _nodes; set { _nodes.Clear(); _nodes.AddRange(value); Layout(); } }
 
-    public FamilyTree() { MouseFilter = MouseFilterEnum.Stop; }
+    public FamilyTree() { TextureFilter = TextureFilterEnum.LinearWithMipmaps; MouseFilter = MouseFilterEnum.Stop; }
 
     private float CellW => PortraitWidth * 1.75f;
     private float RowH => PortraitWidth * 1.25f + 62;

@@ -18,7 +18,7 @@ public partial class MapView
     public event Action<string>? SeatClicked;
     private string? _hoverSeat;
     private PanelContainer? _seatCard;
-    private Button? _layerBtn;
+
 
     private const long ProminentSigmaPermille = 1500;
 
@@ -67,19 +67,9 @@ public partial class MapView
         return best;
     }
 
-    private void EnsureLayerToggle()
-    {
-        if (_layerBtn != null || _game?.Snap.Families is null) return;
-        _layerBtn = new Button { ToggleMode = true, ButtonPressed = ShowSeats, FocusMode = FocusModeEnum.None, Position = new Vector2(14, 12) };
-        void Label() => _layerBtn!.Text = "Country seats " + (ShowSeats ? "✓" : "○");
-        Label();
-        _layerBtn.Toggled += on => { ShowSeats = on; Label(); _hoverSeat = null; UpdateSeatCard(); QueueRedraw(); };
-        AddChild(_layerBtn);
-    }
-
     private void DrawSeats()
     {
-        EnsureLayerToggle();
+        if (!ShowSeats && _hoverSeat != null) { _hoverSeat = null; UpdateSeatCard(); }
         if (_game is null) return;
         var font = Kit.Serif;
         var ital = Kit.Italic;

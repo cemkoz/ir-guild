@@ -72,12 +72,12 @@ public partial class Main
         var root = new Control { MouseFilter = MouseFilterEnum.Stop };
         root.SetAnchorsPreset(LayoutPreset.FullRect);
         root.AddChild(new ColorRect { Color = Palette.Paper, AnchorRight = 1, AnchorBottom = 1 });
-        if (Tex("res://assets/menu/png/2x/title_vignette.png") is { } bg)
+        if (Tex(TourDir + "red-bank.png") is { } bg)
         {
             var tr = new TextureRect { Texture = bg, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered };
             tr.SetAnchorsPreset(LayoutPreset.FullRect);
             root.AddChild(tr);
-            root.AddChild(new ColorRect { Color = new Color(Palette.Paper, 0.62f), AnchorRight = 1, AnchorBottom = 1 });
+            root.AddChild(new ColorRect { Color = new Color("11202b42"), AnchorRight = 1, AnchorBottom = 1 });
         }
         var sheet = new PanelContainer { AnchorLeft = 0.05f, AnchorRight = 0.95f, AnchorTop = 0.044f, AnchorBottom = 0.956f };
         sheet.AddThemeStyleboxOverride("panel", Nine("panel_sheet.png", 12, 0));
@@ -96,7 +96,7 @@ public partial class Main
         head.AddThemeConstantOverride("separation", Kit.Px(14));
         if (step > 0)
         {
-            string[] names = { "Scenario", "Your house", "Before you begin" };
+            string[] names = { "Your house", "Before you begin" };
             for (int i = 0; i < names.Length; i++)
             {
                 if (i > 0) head.AddChild(new ColorRect { Color = Palette.PaperEdge, CustomMinimumSize = new Vector2(Kit.Px(56), 1), SizeFlagsVertical = SizeFlags.ShrinkCenter });
@@ -106,13 +106,6 @@ public partial class Main
             }
         }
         else if (crumb != null) head.AddChild(Kit.Label(crumb.ToUpperInvariant(), Kit.Caps, 14, Palette.InkSoft));
-        head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-        if (Png("res://assets/brand/png/logo_emblem@2x.png") is { } em)
-            head.AddChild(new TextureRect { Texture = em, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-                CustomMinimumSize = new Vector2(Kit.Px(64), Kit.Px(64)) });
-        if (Png("res://assets/brand/png/logo_wordmark@2x.png") is { } wm)
-            head.AddChild(new TextureRect { Texture = wm, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-                CustomMinimumSize = new Vector2(Kit.Px(210), Kit.Px(64)) });
         col.AddChild(head);
         var t = Kit.Label(title, Kit.Display, 52, Palette.Ink);
         col.AddChild(t);
@@ -166,7 +159,16 @@ public partial class Main
         sb.SetBorderWidthAll(chosen ? 3 : 1);
         sb.SetContentMarginAll(Kit.Px(26));
         card.AddThemeStyleboxOverride("panel", sb);
-        card.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) onPick(); };
+        card.FocusMode = FocusModeEnum.All;
+        card.FocusEntered += () => sb.BorderColor = Palette.Umber;
+        card.FocusExited += () => sb.BorderColor = chosen ? Palette.Prussian : Palette.PaperEdge;
+        card.GuiInput += e =>
+        {
+            if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }
+                && !e.IsActionPressed("ui_accept")) return;
+            card.AcceptEvent();
+            onPick();
+        };
         return card;
     }
 
@@ -177,102 +179,16 @@ public partial class Main
         return l;
     }
 
-    // ───────────── Title (_mock_menu_title).
-
-    private void ShowStartScreen()
+    private static Control Stat(string label, string value)
     {
-        GetWindow().Title = GameTitle;
-        CloseOverlay();
-        _inMenu = true;
-        var root = new Control { MouseFilter = MouseFilterEnum.Stop };
-        root.SetAnchorsPreset(LayoutPreset.FullRect);
-        root.AddChild(new ColorRect { Color = Palette.Paper, AnchorRight = 1, AnchorBottom = 1 });
-        if (Tex("res://assets/menu/png/2x/title_vignette.png") is { } bg)
-        {
-            var tr = new TextureRect { Texture = bg, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered };
-            tr.SetAnchorsPreset(LayoutPreset.FullRect);
-            root.AddChild(tr);
-        }
-        if (Tex("res://assets/brand/png/logo_full@2x.png") is { } logo)
-        {
-            var lr = new TextureRect { Texture = logo, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore,
-                AnchorLeft = 0.3f, AnchorRight = 0.7f, AnchorTop = 0.03f, AnchorBottom = 0.34f };
-            root.AddChild(lr);
-        }
-
-        var panel = new PanelContainer { AnchorLeft = 0, AnchorRight = 0, AnchorTop = 0.92f, AnchorBottom = 0.92f, GrowVertical = GrowDirection.Begin,
-            OffsetLeft = Kit.Px(80), OffsetRight = Kit.Px(80 + 470) };
-        var sb = new StyleBoxFlat { BgColor = new Color(Palette.Paper, 0.97f), BorderColor = Palette.PaperEdge, ShadowColor = new Color(0, 0, 0, 0.18f), ShadowSize = 6 };
-        sb.SetBorderWidthAll(1);
-        sb.SetContentMarginAll(Kit.Px(20));
-        sb.ContentMarginTop = Kit.Px(16);
-        panel.AddThemeStyleboxOverride("panel", sb);
-        var col = new VBoxContainer();
-        col.AddThemeConstantOverride("separation", 0);
-        panel.AddChild(col);
-
-        var saves = SaveGame.List();
-        var sp = saves.Where(x => !x.meta.IsMultiplayer).ToList(); // Continue = the latest single-player game
-        if (sp.Count > 0)
-        {
-            var (latest, meta, _) = sp[0];
-            col.AddChild(TitleItem("menu_continue", "Continue", () => LoadSaved(latest)));
-        }
-        col.AddChild(TitleItem("menu_new_game", "New game", ShowNewGameHouse));
-        col.AddChild(TitleItem("menu_load", "Load game", ShowLoadScreen, saves.Count == 0));
-        col.AddChild(TitleItem("menu_multiplayer", "Multiplayer", ShowMultiplayer));
-        col.AddChild(TitleItem("menu_compendium", "Compendium", () => Compendium.Open(this)));
-        col.AddChild(TitleItem("menu_settings", "Settings", () => ShowSettings(false)));
-        col.AddChild(TitleItem("menu_quit", "Quit", () => GetTree().Quit()));
-        root.AddChild(panel);
-
-        var build = Kit.Label($"BUILD {Wire.Build.ToUpperInvariant()}", Kit.Caps, 13, Palette.InkSoft);
-        var bsb = new StyleBoxFlat { BgColor = new Color(Palette.Paper, 0.9f), ContentMarginLeft = 8, ContentMarginRight = 8, ContentMarginTop = 2, ContentMarginBottom = 2 };
-        build.AddThemeStyleboxOverride("normal", bsb);
-        build.SetAnchorsPreset(LayoutPreset.BottomRight);
-        build.GrowHorizontal = GrowDirection.Begin;
-        build.GrowVertical = GrowDirection.Begin;
-        build.OffsetRight = -Kit.Px(30);
-        build.OffsetBottom = -Kit.Px(24);
-        root.AddChild(build);
-        AddChild(root);
-        _overlay = root;
+        var c = new VBoxContainer();
+        c.AddThemeConstantOverride("separation", 0);
+        c.AddChild(Kit.Label(label.ToUpperInvariant(), Kit.Caps, 14, Palette.InkSoft));
+        c.AddChild(Kit.Label(value, Kit.Serif, 26, Palette.Ink));
+        return c;
     }
 
-    /// <summary>A title-menu row: icon, Caslon 28, a rule below; hover lights it (inset Prussian bar) (no hint text: Cem).</summary>
-    private static Control TitleItem(string icon, string text, Action go, bool disabled = false)
-    {
-        var b = new Button { FocusMode = FocusModeEnum.None, Disabled = disabled, CustomMinimumSize = new Vector2(0, Kit.Px(64)), MouseDefaultCursorShape = CursorShape.PointingHand };
-        var normal = new StyleBoxFlat { BgColor = new Color(0, 0, 0, 0), BorderColor = Palette.PaperEdge, BorderWidthBottom = 1 };
-        var hover = new StyleBoxFlat { BgColor = Palette.PaperLight, BorderColor = Palette.PaperEdge, BorderWidthBottom = 1 };
-        var bar = new StyleBoxFlat { BgColor = Palette.PaperLight, BorderColor = Palette.Prussian, BorderWidthLeft = 4 };
-        b.AddThemeStyleboxOverride("normal", normal);
-        b.AddThemeStyleboxOverride("disabled", normal);
-        b.AddThemeStyleboxOverride("hover", hover);
-        b.AddThemeStyleboxOverride("pressed", hover);
-        b.Pressed += go;
-        var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        row.AddThemeConstantOverride("separation", Kit.Px(18));
-        row.SetAnchorsPreset(LayoutPreset.FullRect);
-        row.OffsetLeft = Kit.Px(20);
-        if (Kit.Icon(icon) is { } tex)
-            row.AddChild(new TextureRect { Texture = tex, CustomMinimumSize = new Vector2(Kit.Px(26), Kit.Px(26)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Ignore,
-                Modulate = disabled ? new Color(1, 1, 1, 0.45f) : Colors.White });
-        var l = Kit.Label(text, Kit.Serif, 28, disabled ? Palette.InkFaint : Palette.Ink);
-        l.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        l.MouseFilter = MouseFilterEnum.Ignore;
-        row.AddChild(l);
-        b.AddChild(row);
-        var accent = new Panel { MouseFilter = MouseFilterEnum.Ignore, Visible = false };
-        accent.AddThemeStyleboxOverride("panel", bar);
-        accent.SetAnchorsPreset(LayoutPreset.LeftWide);
-        accent.OffsetRight = 4;
-        b.AddChild(accent);
-        b.MouseEntered += () => { accent.Visible = !disabled; l.AddThemeColorOverride("font_color", disabled ? Palette.InkFaint : Palette.Ink); };
-        b.MouseExited += () => accent.Visible = false;
-        return b;
-    }
+    // Title and its controls live in CityTour.cs.
 
     // ───────────── New game, step 2: your house (_mock_menu_newgame_house).
 
@@ -290,7 +206,7 @@ public partial class Main
         });
         suggest.CustomMinimumSize = new Vector2(0, 36);
         suggest.SizeFlagsVertical = SizeFlags.ShrinkEnd;
-        var col = HouseSheet("New game · 2 of 3", "Your house", Ui.Row(FamilyField("House name", name), suggest));
+        var col = HouseSheet("New game · 1 of 2", "Your house", Ui.Row(FamilyField("House name", name), suggest));
         col.AddChild(FamilyPicker(data, StartSpec.Parse(_startChoice), spec => _startChoice = spec.ToString()));
 
         var crest = Ui.Row(CrestArt.View(_crest, 74),
@@ -306,7 +222,7 @@ public partial class Main
         random.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         crest.AddChild(random);
         col.AddChild(crest);
-        SheetNav(col, MockButton("←  Back", ShowStartScreen), PageDots(3, 1),
+        SheetNav(col, MockButton("←  Back", ShowStartScreen), PageDots(2, 0),
             MockButton("Continue ›", ShowNewGameBegin, primary: true));
     }
 
@@ -342,13 +258,14 @@ public partial class Main
         var family = StartSpec.Parse(_startChoice).Resolve(data);
         if (_houseName.Length == 0) _houseName = CrestArt.Surnames[0];
         string town = data.Cities[family.HomeCity].Name;
-        var col = MenuSheet(3, null, "Before you begin", $"House of {_houseName} · {FamilySummary(data, family)}");
+        var col = MenuSheet(2, null, "Before you begin", $"House of {_houseName} · {FamilySummary(data, family)}");
         var cards = new HBoxContainer();
         cards.AddThemeConstantOverride("separation", Kit.Px(30));
         void Card(string id, string art, string title, string text, bool recommended)
         {
             bool on = _beginChoice == id;
             var card = ChoiceCard(on, () => { _beginChoice = id; ShowNewGameBegin(); });
+            card.AccessibilityName = title;
             var c = new VBoxContainer();
             c.AddThemeConstantOverride("separation", Kit.Px(18));
             if (Tex($"res://assets/menu/png/2x/{art}.png") is { } t)
@@ -364,7 +281,7 @@ public partial class Main
             head.AddThemeConstantOverride("separation", Kit.Px(12));
             head.AddChild(Radio(on));
             head.AddChild(Kit.Label(title, Kit.Bold, 32, Palette.Ink));
-            if (recommended) { head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }); head.AddChild(MockTag("Recommended", Palette.ProfitText)); }
+            if (recommended) { head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }); head.AddChild(MockTag("Recommended", Palette.Prussian)); }
             c.AddChild(head);
             var body = Kit.Label(text, Kit.Serif, 22, Palette.Ink, true);
             c.AddChild(Ui.Pad(body, 0));
@@ -418,7 +335,7 @@ public partial class Main
     {
         var data = GameData.LoadEmbedded();
         var col = MenuSheet(0, "Main menu › Multiplayer", "Multiplayer",
-            $"Play the same economy with up to four houses. Everyone needs the same build of the game (this is build {Wire.Build}).");
+            $"Up to four houses · All players need build {Wire.Build}");
         var name = new LineEdit { MaxLength = Wire.MaxNameChars, Text = _houseName.Length > 0 ? _houseName : System.Environment.UserName is { Length: > 0 } u ? u : "Player", CustomMinimumSize = new Vector2(Kit.Px(300), Kit.Px(50)) };
         name.AddThemeFontOverride("font", Kit.Serif);
         name.AddThemeFontSizeOverride("font_size", Kit.Px(24));
@@ -477,9 +394,9 @@ public partial class Main
             HostLobby(name.Text, data.Scenario.StartOptions[start.Selected].Id, p, false);
         }, tooltip: "Friends connect to this computer directly: same PC, same network, Tailscale or a forwarded port"));
         hb.AddChild(MockButton("Host online", () => HostLobby(name.Text, data.Scenario.StartOptions[start.Selected].Id, Wire.DefaultPort, true), primary: true,
-            tooltip: online ? "Get a room code; friends anywhere type it to join. Nothing to set up." : "This build has no online relay", disabled: !online));
+            tooltip: online ? "Get a room code; friends anywhere type it to join. Nothing to set up." : "Online hosting unavailable. Host by address instead.", disabled: !online));
         hostCtl.AddChild(hb);
-        cards.AddChild(Card("Host a game", "Choose the default family and invite friends with a room code or your address. Everyone can customise their own house in the lobby.", hostCtl));
+        cards.AddChild(Card("Host a game", "Choose a default family and invite friends with a room code or your address. Each player can customise their house in the lobby.", hostCtl));
 
         var joinCtl = new VBoxContainer();
         joinCtl.AddThemeConstantOverride("separation", Kit.Px(12));
@@ -489,7 +406,7 @@ public partial class Main
         jr.AddChild(MockButton("Join", () => JoinLobby(name.Text, addr.Text), primary: true));
         joinCtl.AddChild(jr);
         joinCtl.AddChild(Kit.Label("Online: the host's room code. Same PC: 127.0.0.1. Same network: the host's LAN address, shown in their lobby.", Kit.Italic, 17, Palette.InkSoft, true));
-        cards.AddChild(Card("Join a game", "Enter a room code or a host's address and take a seat. You will see the other houses, their starts and who is ready before the first day begins.", joinCtl));
+        cards.AddChild(Card("Join a game", "Enter the host’s room code or address.", joinCtl));
         col.AddChild(cards);
         if (_lobbyError.Length > 0) col.AddChild(Kit.Label(_lobbyError, Kit.Serif, 20, Palette.LossText, true));
 

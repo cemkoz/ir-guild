@@ -13,7 +13,7 @@ public partial class Main
 
     private static Texture2D? Tex(string path) => ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
 
-    /// <summary>Full-screen page over the vignette backdrop; content sits on a paper sheet.</summary>
+    /// <summary>Full-screen page over the still Red Bank backdrop; content sits on a paper sheet.</summary>
     private void ShowMenuPage(Control content, float width, bool left = false)
     {
         CloseOverlay();
@@ -21,7 +21,7 @@ public partial class Main
         var root = new Control { MouseFilter = MouseFilterEnum.Stop };
         root.SetAnchorsPreset(LayoutPreset.FullRect);
         root.AddChild(new ColorRect { Color = Palette.Paper, AnchorRight = 1, AnchorBottom = 1 });
-        var bg = Tex("res://assets/menu/png/2x/title_vignette.png");
+        var bg = Tex(TourDir + "red-bank.png");
         if (bg != null)
         {
             var tr = new TextureRect { Texture = bg, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered };
@@ -150,8 +150,8 @@ public partial class Main
         ("prospectus_making", "Making things", "Works turn inputs into outputs: a spinning mill turns raw cotton into yarn, a weaving shed turns yarn into cloth. Each works pays wages whether or not it runs, so keep it supplied. Click a plot in a town to build."),
         ("prospectus_moving", "Moving things", "Goods travel by turnpike road (dear, slow), river and canal (cheap), coast and ocean, and later railway. Trade routes ship every month between your warehouses. Overseas voyages take weeks and some cargoes are lost; you can insure them."),
         ("prospectus_prices", "Prices", "Every town posts a price for each good, set by its stock. Flood a market and it collapses; starve one and it soars. Buy where goods are cheap, sell where they are dear, and watch your own price impact."),
-        ("prospectus_knowing", "Knowing first", "Prices drift with harvests, inventions and wars. The Markets tab compares towns; the event log reports new canals, railways, wars and blockades. Those who see a shift first profit from it."),
-        ("prospectus_time", "Time", "Each tick is a day; works produce weekly and prices settle monthly. The game starts paused: press Space or the speed buttons. You can overdraw against your works at 5%, but six months beyond your credit line means ruin."),
+        ("prospectus_knowing", "Knowing first", "Prices drift with harvests, inventions and wars. Prices compares towns. Dispatches report new canals, railways, wars and blockades. Those who see a shift first profit from it."),
+        ("prospectus_time", "Time", "Works produce weekly and prices settle monthly. Press Space to start or pause the clock. You can overdraw against your works at 5%, but six months beyond your credit line means ruin."),
     };
 
     private void ShowProspectus(int page, bool thenStart)
@@ -292,7 +292,7 @@ public partial class Main
         {
             var col = Ui.Column(8);
             col.AddChild(Ui.Label("This game was saved by another build", 22));
-            col.AddChild(Ui.Label($"It was saved by build {f.Build}. The rules have changed since, so replaying your orders gave a slightly different position from the one you saved. You can play on from here.", 14, null, true));
+            col.AddChild(Ui.Label($"Saved in build {f.Build}. Rule changes have altered this position slightly. You can continue playing.", 14, null, true));
             col.AddChild(Ui.Row(Ui.Button("Play on", CloseOverlay)));
             ShowOverlay(col, 520);
         }

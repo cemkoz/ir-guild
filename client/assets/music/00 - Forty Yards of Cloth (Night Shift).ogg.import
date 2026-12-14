@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ewsl1ax3swne"
+path="res://.godot/imported/00 - Forty Yards of Cloth (Night Shift).ogg-0cacb902d0f37916ab9f35ae7975d4ef.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/00 - Forty Yards of Cloth (Night Shift).ogg"
+dest_files=["res://.godot/imported/00 - Forty Yards of Cloth (Night Shift).ogg-0cacb902d0f37916ab9f35ae7975d4ef.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

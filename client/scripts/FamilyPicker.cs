@@ -16,11 +16,11 @@ public partial class Main
         _inMenu = true;
         var root = new Control { MouseFilter = MouseFilterEnum.Stop };
         root.SetAnchorsPreset(LayoutPreset.FullRect);
-        var backdrop = new TextureRect { Texture = Png("res://assets/menu/red-bank.png"),
+        var backdrop = new TextureRect { Texture = Tex(TourDir + "red-bank.png"),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered };
         backdrop.SetAnchorsPreset(LayoutPreset.FullRect);
         root.AddChild(backdrop);
-        root.AddChild(new ColorRect { Color = new Color(Palette.Ink, .45f), AnchorRight = 1, AnchorBottom = 1 });
+        root.AddChild(new ColorRect { Color = new Color("11202b42"), AnchorRight = 1, AnchorBottom = 1 });
         var centre = new CenterContainer();
         centre.SetAnchorsPreset(LayoutPreset.FullRect);
         root.AddChild(centre);
@@ -103,11 +103,14 @@ public partial class Main
                     if (selected) return;
                     ShowPreset(new StartSpec(opt.Id));
                 });
+                card.AccessibilityName = opt.Name;
                 var box = new StyleBoxFlat { BgColor = selected ? new Color("cbd6d4") : Palette.PaperLight,
                     BorderColor = selected ? Palette.Prussian : Palette.PaperEdge };
                 box.SetContentMarginAll(12);
                 box.SetBorderWidthAll(selected ? 2 : 1);
                 card.AddThemeStyleboxOverride("panel", box);
+                card.FocusEntered += () => box.BorderColor = Palette.Prussian;
+                card.FocusExited += () => box.BorderColor = selected ? Palette.Prussian : Palette.PaperEdge;
                 var text = Ui.Column(4);
                 text.Alignment = BoxContainer.AlignmentMode.Center;
                 string works = opt.Buildings.Length == 0 ? "NO WORKS" : $"{opt.Buildings.Length} WORKS";

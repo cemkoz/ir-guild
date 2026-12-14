@@ -80,7 +80,7 @@ public partial class OrderBuilder : VBoxContainer
         below.AddChild(left);
         var right = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsStretchRatio = 1.1f };
         right.AddThemeConstantOverride("separation", Kit.Px(12));
-        right.AddChild(Rule(Kit.Label("A MONTH AT TODAY'S PRICES", Kit.Caps, 14, Palette.Ink)));
+        right.AddChild(Rule(Kit.Label("MONTHLY ESTIMATE · TODAY’S PRICES", Kit.Caps, 14, Palette.Ink)));
         _estimate.AddThemeConstantOverride("separation", Kit.Px(10));
         right.AddChild(_estimate);
         _save = RouteDialog.PlanButton("Save order ›", Save, primary: true, tip: "It runs every week until you switch it off");
@@ -276,7 +276,7 @@ public partial class OrderBuilder : VBoxContainer
                     var leg = RoutePlan.Leg(g, _city, c, gd);
                     var m = g.Market(c, _good);
                     return (g.City(c).Name, $"{leg.Modes.ToLowerInvariant()} · {Ui.Days(leg.LagDays)} · {Ui.Money(leg.CarriagePerUnit * Ui.Lot(gd))}/{Ui.PerUnit(gd)}"
-                        + (m.Status == GoodStatus.Active ? $" · price {Ui.Money(m.PriceFarthings * Ui.Lot(gd))}" : " · no trade here"), c);
+                        + (m.Status == GoodStatus.Active ? $" · price {Ui.Money(m.PriceFarthings * Ui.Lot(gd))}" : " · no market"), c);
                 }).ToList();
                 Add(_line1, Slot(_to != null ? g.City(_to).Name : "a town", dests, c => { _to = c; Rebuild(); }));
                 W(_line2, "and");
@@ -345,14 +345,14 @@ public partial class OrderBuilder : VBoxContainer
             .Concat(g.Snap.Routes.Where(r => r.Firm == g.Me && r.From == _city).Select(r => (r.Priority, r.Id, Text: WarehouseScreen.Sentence(g, null, r))))
             .Where(x => x.Id != _editId).OrderBy(x => x.Priority).ToList();
         string Plain(string markup) => System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Replace(markup, @"\[(good|town):([^\]|]+)\]", m => m.Groups[1].Value == "good" ? g.Good(m.Groups[2].Value).Name.ToLowerInvariant() : g.City(m.Groups[2].Value).Name), @"\[[^\]]*\]", "");
-        _place.Text = _kind == "buy" ? "Buy orders run each week before your works start, so the works find their inputs waiting."
-            : _editId != null ? "Keeps its place in the order. Use ▲▼ on the warehouse page to move it."
-            : mine.Count == 0 ? "The first order here: it sees everything in the warehouse."
-            : $"Runs as order {mine.Count + 1} of {mine.Count + 1}, after “{Plain(mine[^1].Text)}”, so the orders above take their share first.";
+        _place.Text = _kind == "buy" ? "Runs weekly before production."
+            : _editId != null ? "Keeps its current priority."
+            : mine.Count == 0 ? "First after production."
+            : $"Order {mine.Count + 1} · after “{Plain(mine[^1].Text)}”.";
 
         long free = Math.Max(0, hold - (_kind == "keep" ? 0 : amount)) + Math.Max(0, f.Made - f.Used);
-        var market = g.Market(_city, _good);
-        long absHere = market.Status == GoodStatus.Active ? market.AbsorptionPerWeek : 0;
+        var localMarket = g.Market(_city, _good);
+        long absHere = localMarket.Status == GoodStatus.Active ? localMarket.AbsorptionPerWeek : 0;
         switch (_kind)
         {
             case "keep":
@@ -368,27 +368,30 @@ public partial class OrderBuilder : VBoxContainer
             case "offer":
             {
                 long sell = Math.Max(0, hold - amount) + f.Made;
+                bool held = localMarket.Status == GoodStatus.Active && localMarket.PriceFarthings < PerUnit(_floor);
+                if (held) absHere = 0;
                 long weeks = absHere > 0 ? (sell + absHere - 1) / absHere : 0;
                 long sold = Math.Min(sell, absHere * 4);
                 long rev = sold > 0 ? g.Sim.QuoteSell(_city, _good, sold) : 0;
                 Fig("ON OFFER", Q(sell), "free stock over your level, plus a month's output");
-                Fig("SOLD", Q(sold), absHere > 0 ? $"the town takes about {Q(absHere)} a week" : "the town takes none now", absHere > 0 ? null : Palette.LossText);
+                Fig("EST. SALES", Q(sold), sell == 0 ? "nothing to offer" : held ? "market price below your floor" : absHere > 0 ? $"all sellers share about {Q(absHere)} a week" : "no uptake this week", sell > 0 && absHere == 0 ? Palette.LossText : null);
                 if (sell > sold) Fig("STILL ON OFFER", Q(sell - sold), weeks > 0 ? $"about {weeks - 4} weeks more" : "");
-                if (market.Status == GoodStatus.Active) Net(rev, g.Sim.QuoteSellNow(_city, _good, sell), "vs selling it all to the dealers now");
-                else Fig("PRICE", "No trade here", null, Palette.InkSoft);
+                if (localMarket.Status == GoodStatus.Active) Net(rev, g.Sim.QuoteSellNow(_city, _good, sell), "vs selling it all to the dealers now");
                 Curve(sell, absHere);
                 break;
             }
             case "buy":
             {
                 long need = Math.Max(0, amount - hold);
-                long price = g.Market(_city, _good).PriceFarthings, cap = PerUnit(_cap);
-                bool active = market.Status == GoodStatus.Active;
-                bool ok = active && (cap <= 0 || price <= cap);
-                Fig("TOPS UP", Q(need), $"to {Q(amount)} on hand");
-                if (!active) Fig("PRICE", "No trade here", null, Palette.InkSoft);
-                else Fig("PRICE", Ui.UnitPrice(price, gd), ok ? "under your cap: it buys" : "over your cap: it waits", ok ? null : Palette.LossText);
-                if (need > 0 && ok) Fig("COSTS", Ui.Money(g.Sim.QuoteBuy(_city, _good, need)), "this week");
+                var market = g.Market(_city, _good);
+                long price = market.PriceFarthings, cap = PerUnit(_cap);
+                bool capped = cap > 0 && price > cap;
+                long available = capped || market.Status != GoodStatus.Active ? 0 : Math.Min(need, market.Stock);
+                string? reason = need == 0 ? "target reached" : market.Status != GoodStatus.Active ? "no market here" : capped ? "above your price cap"
+                    : available == 0 ? "no stock on the market" : available < need ? $"only {Q(available)} available" : null;
+                Fig("NEEDED", Q(need), reason ?? $"to reach {Q(amount)}", available < need ? Palette.LossText : null);
+                if (market.Status == GoodStatus.Active) Fig("PRICE", Ui.UnitPrice(price, gd), null);
+                if (available > 0) Fig("EST. COST", Ui.Money(g.Sim.QuoteBuy(_city, _good, available)), $"up to {Q(available)} this week");
                 _curveHead.Text = "WHAT IT BUYS, AGAINST YOUR WORKS' USE";
                 _curve.Set(new[] { amount, hold, useWk * 4 }, new[] { "level", "held now", "a month's use" }, null, gd.Unit);
                 break;
@@ -404,9 +407,10 @@ public partial class OrderBuilder : VBoxContainer
                 if (_onOffer)
                 {
                     var dest = g.Market(_to, _good);
-                    long absThere = dest.Status == GoodStatus.Active ? dest.AbsorptionPerWeek : 0, sold = Math.Min(sent, absThere * 4);
-                    long rev = sold > 0 && dest.HasMarket ? g.Sim.QuoteSell(_to, _good, sold) : 0;
-                    Fig("SOLD THERE", Q(sold), sold > 0 ? $"at {Ui.UnitPrice(rev / Math.Max(1, sold), gd)} average" : "the town takes none now", sold > 0 ? null : Palette.LossText);
+                    bool held = dest.Status == GoodStatus.Active && dest.PriceFarthings < PerUnit(_floor);
+                    long absThere = dest.Status == GoodStatus.Active && !held ? dest.AbsorptionPerWeek : 0, sold = Math.Min(sent, absThere * GameClock.WeeksPerMonth);
+                    long rev = sold > 0 && dest.Status == GoodStatus.Active ? g.Sim.QuoteSell(_to, _good, sold) : 0;
+                    Fig("EST. SALES", Q(sold), sent == 0 ? "nothing to send" : dest.Status != GoodStatus.Active ? "no market there" : held ? "market price below your floor" : sold > 0 ? $"at {Ui.UnitPrice(rev / sold, gd)} average" : "no uptake this week", sent > 0 && sold == 0 ? Palette.LossText : null);
                     if (sent > sold) Fig("STILL ON OFFER", Q(sent - sold), absThere > 0 ? $"about {(sent - sold + absThere - 1) / absThere} weeks more" : "");
                     long here = Math.Min(sent, absHere * 4);
                     Net(rev - carriage, here > 0 ? g.Sim.QuoteSell(_city, _good, here) : 0, $"vs selling it here in {g.City(_city).Name}");
@@ -442,7 +446,10 @@ public partial class OrderBuilder : VBoxContainer
         cap.CustomMinimumSize = new Vector2(Kit.Px(150), 0);
         cap.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         row.AddChild(cap);
-        var v = Kit.Label(value, Kit.Bold, 24, c ?? Palette.Ink);
+        var v = Kit.Label(value, Kit.Bold, 24, c ?? Palette.Ink, note == null);
+        if (note == null) v.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        else v.CustomMinimumSize = new Vector2(Kit.Px(154), 0);
+        v.HorizontalAlignment = HorizontalAlignment.Right;
         row.AddChild(v);
         if (!string.IsNullOrEmpty(note))
         {

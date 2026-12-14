@@ -40,7 +40,7 @@ public partial class ArtsPage : HBoxContainer
     private void Rebuild()
     {
         Ui.Clear(this);
-        if (_data.Methods.Count == 0) { AddChild(Ui.Label("The technology register is missing (assets/compendium/arts.json).", 16, UiTheme.Bad)); return; }
+        if (_data.Methods.Count == 0) { AddChild(Ui.Label("The technology register could not be loaded.", 16, UiTheme.InkSoft)); return; }
         AddChild(FamilyColumn());
         AddChild(LineageColumn());
     }
@@ -59,7 +59,7 @@ public partial class ArtsPage : HBoxContainer
         h.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         head.AddChild(h);
         var groups = new[] { "All", "Textiles", "Metals", "Fuel", "Transport", "Other" };
-        var pick = new OptionButton { FocusMode = FocusModeEnum.None, TooltipText = "Show one group of trades" };
+        var pick = new OptionButton { FocusMode = FocusModeEnum.All, TooltipText = "Show one group of trades" };
         foreach (var g in groups) pick.AddItem(g == "All" ? "All trades" : g);
         pick.Selected = Array.IndexOf(groups, _group);
         pick.ItemSelected += i =>
@@ -111,7 +111,7 @@ public partial class ArtsPage : HBoxContainer
         top.AddChild(name);
         var (chip, chipCol) = recent ? ("◆ NEW METHOD AVAILABLE", Palette.Gamboge.Darkened(0.25f))
             : next is { } n && ArtsData.StateOf(n, _year) == S.Expected ? ("○ CHANGE COMING", Palette.Prussian)
-            : ("● SETTLED", Palette.Verdigris);
+            : ("● SETTLED", Palette.Prussian);
         top.AddChild(Ui.Label(chip, 11, chipCol));
         c.AddChild(top);
         c.AddChild(CompendiumBook.Italic("Best known: " + Short(newest.Name), 13, UiTheme.InkSoft));
@@ -142,10 +142,10 @@ public partial class ArtsPage : HBoxContainer
         col.SizeFlagsHorizontal = SizeFlags.ExpandFill;
 
         var filter = new HBoxContainer();
-        filter.AddChild(CompendiumBook.SectionHead("How the works change", "same family, successive methods"));
+        filter.AddChild(CompendiumBook.SectionHead("How the works change"));
         col.AddChild(filter);
         col.AddChild(EvolutionStrip(methods));
-        col.AddChild(CompendiumBook.SectionHead("Lineage", "left to right in time · click a method"));
+        col.AddChild(CompendiumBook.SectionHead("Lineage", "earliest to latest"));
         col.AddChild(LineageStrip(methods, selected));
         var folio = MethodFolio(selected, methods);
         folio.SizeFlagsVertical = SizeFlags.ExpandFill;
@@ -385,7 +385,7 @@ public partial class ArtsPage : HBoxContainer
             u.AddChild(Ui.Label("LEADS TO", 11, UiTheme.InkSoft));
             foreach (var x in unlocks)
             {
-                var link = new LinkButton { Text = Short(x.Name), Underline = LinkButton.UnderlineMode.Always, FocusMode = FocusModeEnum.None };
+                var link = new LinkButton { Text = Short(x.Name), Underline = LinkButton.UnderlineMode.Always, FocusMode = FocusModeEnum.All };
                 link.AddThemeColorOverride("font_color", Palette.Prussian);
                 link.AddThemeFontSizeOverride("font_size", Ui.Scale(14));
                 link.Pressed += () => { _method = x.Id; Rebuild(); };
@@ -410,11 +410,11 @@ public partial class ArtsPage : HBoxContainer
             string value = m.LabourRange is { Length: 2 } r && r[0] is { } lo && r[1] is { } hi && lo != hi
                 ? $"{N(lo)}–{N(hi)} hrs" : $"{N(h)} hrs";
             string? delta = null; Color? col = null;
-            if (p?.LabourHours is { } ph && ph > 0 && h > 0 && p.OutputUnit == unit)
+            if (p?.LabourHours is { } ph && ph > 0 && h > 0 && p.OutputUnit == m.OutputUnit)
             {
                 double x = ph / h;
                 delta = $"×{x.ToString(x >= 10 ? "0" : "0.0", Inv)} per hand";
-                col = x >= 1 ? UiTheme.Good : UiTheme.Bad;
+                col = Palette.Prussian;
             }
             yield return CompendiumBook.Figure($"Labour per {unit}", value, delta, col, m.Skill != "" ? "Skill: " + m.Skill.Replace('_', '-') : null);
         }
@@ -425,7 +425,7 @@ public partial class ArtsPage : HBoxContainer
             {
                 var d = c - pc;
                 delta = (d >= 0 ? "+" : "−") + Pounds(Math.Abs(d));
-                col = d > 0 ? UiTheme.Bad : UiTheme.Good;
+                col = Palette.Prussian;
             }
             yield return CompendiumBook.Figure("Capital cost", Pounds(c), delta, col, m.CapitalNote != "" ? m.CapitalNote : null);
         }
@@ -440,7 +440,7 @@ public partial class ArtsPage : HBoxContainer
             {
                 var pct = (coal - pcoal) / pcoal * 100;
                 delta = (pct >= 0 ? "+" : "−") + Math.Abs(pct).ToString("0", Inv) + "%";
-                col = pct > 0 ? UiTheme.Bad : UiTheme.Good;
+                col = Palette.Prussian;
             }
             var coalUnit = m.CoalUnit.Split(' ', 2)[0].Replace('_', ' ');
             int per = m.CoalUnit.IndexOf(" per ", StringComparison.Ordinal);
@@ -469,7 +469,7 @@ public partial class ArtsPage : HBoxContainer
         col.AddChild(r);
         if (_game != null && _game.Data.Goods.Any(g => g.Id == m.OutputGood))
         {
-            var link = new LinkButton { Text = "Open " + GoodName(m.OutputGood).ToLowerInvariant() + " in Goods ↗", FocusMode = FocusModeEnum.None };
+            var link = new LinkButton { Text = "Open " + GoodName(m.OutputGood).ToLowerInvariant() + " in Goods ↗", FocusMode = FocusModeEnum.All };
             link.AddThemeColorOverride("font_color", Palette.Prussian);
             link.Pressed += () => _book.Go("goods:" + m.OutputGood);
             col.AddChild(link);

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b671d4ddegi52"
+path="res://.godot/imported/07 - Rainhill in Steam.ogg-dc662c87fd4fab8b04291dffce089e97.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/07 - Rainhill in Steam.ogg"
+dest_files=["res://.godot/imported/07 - Rainhill in Steam.ogg-dc662c87fd4fab8b04291dffce089e97.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

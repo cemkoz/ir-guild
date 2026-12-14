@@ -15,11 +15,15 @@ public static class TownsPage
         if (game == null) return GoodsPage.NoGame("The gazetteer fills in once a game is under way.");
         if (target != null) Folio.Open(List, target);
         var holder = new VBoxContainer();
+        holder.AddChild(CompendiumBook.SectionHead("Gazetteer"));
+        var rows = Ui.Column(6);
+        var scroll = Ui.Scroll(rows);
+        scroll.HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever;
+        scroll.VerticalScrollMode = ScrollContainer.ScrollMode.Reserve;
+        holder.AddChild(scroll);
         void Fill()
         {
-            Ui.Clear(holder);
-            holder.AddChild(CompendiumBook.SectionHead("Gazetteer", "towns at home, then ports abroad"));
-            var rows = Ui.Column(6);
+            Ui.Clear(rows);
             foreach (var c in game.Snap.Cities.OrderBy(c => c.Abroad).ThenByDescending(c => c.Population))
             {
                 int works = game.Snap.Buildings.Count(b => b.City == c.Id && b.Firm == game.Me);
@@ -30,14 +34,17 @@ public static class TownsPage
                     {
                         new Folio.Figure("Population", Ui.Qty(c.Population)),
                         new Folio.Figure("Free plots", $"{free} of {c.Plots.Count}"),
-                        new Folio.Figure("Your works", works == 0 ? "—" : works.ToString()),
+                        new Folio.Figure("Your works", works.ToString()),
                     };
-                Folio.AddRow(rows, List, c.Id, null, c.Name, c.Abroad ? "Port abroad: reached by sea" : "",
-                    figs, Folio.Verdict.Neutral, null, () => TownFolio(game, c), Fill);
+                int index = rows.GetChildCount();
+                Folio.AddRow(rows, List, c.Id, null, c.Name, "",
+                    figs, Folio.Verdict.Neutral, null, () => TownFolio(game, c), () => CompendiumBook.Refill(scroll, rows, index, Fill));
+                if (target == c.Id)
+                {
+                    target = null;
+                    CompendiumBook.ScrollToEntry(scroll, rows.GetChild<Control>(index), 0);
+                }
             }
-            var scroll = Ui.Scroll(rows);
-            scroll.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
-            holder.AddChild(scroll);
         }
         Fill();
         return holder;
@@ -61,12 +68,14 @@ public static class TownsPage
             return (m.Good, ratio: mean == 0 ? 1.0 : (double)m.PriceFarthings / mean);
         }).OrderBy(x => x.ratio).ToList();
         var mid = Ui.Column(6);
-        mid.AddChild(Folio.Section(2, "Cheap here"));
-        foreach (var x in rel.Take(3)) mid.AddChild(Line(game, x.Good, x.ratio));
+        mid.AddChild(Folio.Section(2, "Below British mean"));
+        foreach (var x in rel.Where(x => x.ratio < 0.995).Take(3)) mid.AddChild(Line(game, x.Good, x.ratio));
+        if (mid.GetChildCount() == 1) mid.AddChild(Ui.Label("None", 14, UiTheme.InkSoft));
         cols.AddChild(mid);
         var right = Ui.Column(6);
-        right.AddChild(Folio.Section(3, "Dear here"));
-        foreach (var x in rel.AsEnumerable().Reverse().Take(3)) right.AddChild(Line(game, x.Good, x.ratio));
+        right.AddChild(Folio.Section(3, "Above British mean"));
+        foreach (var x in rel.AsEnumerable().Reverse().Where(x => x.ratio > 1.005).Take(3)) right.AddChild(Line(game, x.Good, x.ratio));
+        if (right.GetChildCount() == 1) right.AddChild(Ui.Label("None", 14, UiTheme.InkSoft));
         cols.AddChild(right);
         return cols;
     }
@@ -75,9 +84,9 @@ public static class TownsPage
     {
         var h = new HBoxContainer();
         h.AddChild(CompendiumBook.Picture(CompendiumBook.GoodIcon(good), 26, 26));
-        h.AddChild(Ui.Label(game.Good(good).Name, 14));
+        h.AddChild(Ui.Label(game.Good(good).Name, 14, null, true));
         var pct = (int)System.Math.Round((ratio - 1) * 100);
-        h.AddChild(Ui.Label((pct >= 0 ? "+" : "−") + System.Math.Abs(pct) + "% vs national", 13, pct > 0 ? UiTheme.Bad : UiTheme.Good));
+        h.AddChild(Ui.Label((pct >= 0 ? "+" : "−") + System.Math.Abs(pct) + "%", 13, Palette.Prussian));
         return h;
     }
 

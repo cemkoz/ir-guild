@@ -79,8 +79,10 @@ public partial class CityView
             var art = new Rect2(r.GetCenter().X - side / 2, r.End.Y - side * .94f, side, side);
             if (hover) DrawRect(r, new Color(Palette.PaperLight, .42f));
             CivicArt.Draw(this, art, look, frieze: house.Name.ToUpperInvariant());
-            if (house.Patron == _game!.Me)
-                DrawPennant(new Vector2(r.End.X - 5, r.End.Y - side * .75f), 20, true);
+            bool mine = house.Patron == _game!.Me;
+            var paint = HouseColours.For(_game, house.Patron);
+            if (mine || paint != null)
+                DrawPennant(new Vector2(r.End.X - 5, r.End.Y - side * .75f), 20, mine, paint ?? Palette.Madder);
 
             if (!ShowCivicSites && !hover) continue;
             string text = house.Name;

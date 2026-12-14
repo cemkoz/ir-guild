@@ -18,6 +18,7 @@ public partial class Main
     private string _infoSection = "goods";
     private string? _infoRow;
     private Control? _infoOverlay;
+    private MarginContainer? _goodInset;
     private int _infoMonths = -1;
 
     private static readonly (string id, string label)[] InfoSections =
@@ -41,6 +42,19 @@ public partial class Main
     {
         if (!InfoOpen || _game is null) return;
         if (fromTick && _game.MyMonths.Count == _infoMonths && !(_infoSection is "dispatches" or "afloat" && _game.NewWeek)) return;
+        // A monthly update is not navigation. Keep the viewport (and any scrollbar
+        // drag) alive and replace only the contents for the same commodity.
+        if (_infoSection == "goods" && _infoRow != null && _goodInset is { } inset)
+        {
+            var previous = inset.GetChild<Control>(0);
+            var updated = GoodFolio(_infoRow);
+            updated.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            inset.AddChild(updated);
+            inset.RemoveChild(previous);
+            previous.QueueFree();
+            _infoMonths = _game.MyMonths.Count;
+            return;
+        }
         ShowInfo();
     }
 
@@ -58,6 +72,7 @@ public partial class Main
     {
         var b = Ui.Button(text + " ›", () => OpenInfo(section, row), "Opens Intelligence (I)");
         b.Flat = true;
+        b.FocusMode = FocusModeEnum.All;
         b.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
         return b;
     }
@@ -88,7 +103,7 @@ public partial class Main
         var titles = Ui.Column(0);
         titles.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         titles.AddChild(Ui.Label("Intelligence", 34, UiTheme.Ink));
-        titles.AddChild(Ui.Label($"What is known at {g.Player.Name}'s counting-house, {g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}", 15, UiTheme.InkSoft, true));
+        titles.AddChild(Ui.Label($"{g.Player.Name}  ·  {g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}", 15, UiTheme.InkSoft, true));
         head.AddChild(titles);
         var back = Ui.Button("← Back to map", CloseOverlay, "Esc");
         back.SizeFlagsVertical = SizeFlags.ShrinkBegin;
@@ -102,6 +117,7 @@ public partial class Main
         {
             if (id == "nation" && g.Snap.Politics is null && g.Snap.Credit is null) continue;
             var b = Ui.Button(label, () => OpenInfo(id));
+            b.FocusMode = FocusModeEnum.All;
             b.ToggleMode = true;
             b.SetPressedNoSignal(_infoSection == id);
             tabs.AddChild(b);
@@ -121,16 +137,20 @@ public partial class Main
             "nation" => InfoNation(list),
             _ => InfoGoods(list),
         };
-        left.body.AddChild(Ui.Scroll(list));
+        var rows = Ui.Scroll(list);
+        rows.HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever;
+        rows.VerticalScrollMode = ScrollContainer.ScrollMode.Reserve;
+        left.body.AddChild(rows);
         spread.AddChild(right.page);
         // A good's commodity page (_mock_v3_commodity) takes the whole spread; its Back returns to the list.
         if (_infoSection == "goods" && _infoRow != null) left.page.Visible = false;
         var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; // folios wrap to the page; they never scroll sideways
+            HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever, VerticalScrollMode = ScrollContainer.ScrollMode.Reserve };
         var inset = new MarginContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         inset.AddThemeConstantOverride("margin_right", 18); // clear of the scroll bar
         folio.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         inset.AddChild(folio);
+        _goodInset = _infoSection == "goods" && _infoRow != null ? inset : null;
         scroll.AddChild(inset);
         right.body.AddChild(scroll);
 
@@ -184,16 +204,17 @@ public partial class Main
     private static void InfoSection(VBoxContainer col, string title, string? gloss = null)
     {
         col.AddChild(Ui.Rule());
-        var row = Ui.Row(Ui.Label(title.ToUpperInvariant(), 13, UiTheme.Ink));
-        if (gloss != null) row.AddChild(Ui.Label(gloss, 13, UiTheme.InkSoft));
+        var row = Ui.Row(Ui.Caps(title, 13, UiTheme.Ink));
+        if (gloss != null) row.AddChild(Ui.Label(gloss, 13, UiTheme.InkSoft, true));
         col.AddChild(row);
     }
 
     /// <summary>A row of large figures (label over value), as on the Ledger's folios.</summary>
     private static Control InfoFigures(params (string label, string value, Color? color)[] figs)
     {
-        var row = Ui.Row();
-        row.AddThemeConstantOverride("separation", 36);
+        var row = new HFlowContainer();
+        row.AddThemeConstantOverride("h_separation", 24);
+        row.AddThemeConstantOverride("v_separation", 8);
         foreach (var (label, value, color) in figs) row.AddChild(LedgerFig(label, value, color ?? UiTheme.Ink));
         return row;
     }
@@ -206,11 +227,15 @@ public partial class Main
         g.AddThemeConstantOverride("v_separation", 4);
         foreach (var (k, v, tip) in rows)
         {
-            var kl = Ui.Label(k.ToUpperInvariant(), 12, UiTheme.InkSoft);
+            var kl = Ui.Caps(k);
+            kl.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+            kl.SizeFlagsVertical = SizeFlags.ShrinkBegin;
             kl.CustomMinimumSize = new Vector2(190, 0);
             if (tip != null) { kl.MouseFilter = MouseFilterEnum.Pass; kl.TooltipText = tip; }
             g.AddChild(kl);
-            g.AddChild(Ui.Label(v, 15, null, true));
+            var value = Ui.Label(v, 15, null, true);
+            value.HorizontalAlignment = HorizontalAlignment.Right;
+            g.AddChild(value);
         }
         return g;
     }
@@ -240,7 +265,10 @@ public partial class Main
         Callable.From(() =>
         {
             if (_game != null && _args.TryGetValue("info", out var info))
+            {
+                _followGoodChain = _args.ContainsKey("chain");
                 OpenInfo(info.Split(':')[0], info.Contains(':') ? info[(info.IndexOf(':') + 1)..] : null);
+            }
         }).CallDeferred();
     }
 }

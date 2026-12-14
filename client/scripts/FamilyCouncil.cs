@@ -25,7 +25,7 @@ public static class FamilyCouncil
         var fam = fams?.FirstOrDefault(f => f.Firm == g.Me);
         if (fams is null || dd is null || fam is null)
         {
-            body.AddChild(Ui.Label("Family, marriage and status are not in this game's data.", 14, UiTheme.InkSoft, true));
+            body.AddChild(Ui.Label("No family records available.", 14, UiTheme.InkSoft, true));
             return;
         }
         int live = fams.Count(f => !f.Extinct);
@@ -36,9 +36,10 @@ public static class FamilyCouncil
         head.AddThemeConstantOverride("separation", 16);
         head.AddChild(Crest(g, fam));
         var hc = Ui.Column(2);
-        hc.AddChild(Ui.Label($"The {fam.Surname} family", 22, UiTheme.Ink));
+        hc.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        hc.AddChild(Ui.Label($"The {fam.Surname} family", 22, UiTheme.Ink, true));
         hc.AddChild(Ui.Label($"{ClassName(fam.Class)}, {fam.Denomination}. {RankText(fam)}", 14, UiTheme.InkSoft, true));
-        hc.AddChild(Tip(Ui.Label($"Standing: {Ordinal(place)} of {live} families", 16, UiTheme.Gold),
+        hc.AddChild(Tip(Ui.Label($"Standing: {Ordinal(place)} of {live} families", 16, UiTheme.Gold, true),
             "Status is positional: what counts is your rank among families, so the price of rank rises as everyone gets richer. " +
             "Rank improves marriages, credit, patronage and your weight in Parliament."));
         hc.AddChild(Ui.Row(Ui.Button("Family tree", () => OpenTree(body, g, fam, dd, refresh),
@@ -46,19 +47,59 @@ public static class FamilyCouncil
         head.AddChild(hc);
         body.AddChild(head);
 
+        // ── Members ──
+        body.AddChild(Ui.Rule());
+        // Keep the order stable when an education command is sent. Put current decisions first.
+        int Priority(PersonSnapshot p) =>
+            p.Eligible && !p.Held && fam.Suitors.Any(s => s.PersonId == p.Id && s.Suitors.Count > 0) ? 0 :
+            CanTeach(dd, p) && p.Age >= dd.File.KnowHow.TeachFromAge ? 1 :
+            p.Role == "head" ? 2 : p.Role == "wife" ? 3 : 4;
+        foreach (var m in fam.Members.OrderBy(Priority).ThenByDescending(m => m.Age))
+        {
+            var mm = m;
+            var suit = fam.Suitors.FirstOrDefault(x => x.PersonId == m.Id);
+            string desc = RoleWord(m.Role) + " · " + m.Age;
+            if (CanTeach(dd, m)) desc += " · " + EducationText(dd, m);
+            if (m.Manages is long b) desc += " · " + WorksName(g, b);
+            var verdict = suit is { Suitors.Count: > 0 } && !m.Held ? Folio.Verdict.Marginal : Folio.Verdict.Neutral;
+            Folio.AddRow(body, "members", m.Id.ToString(CultureInfo.InvariantCulture), null, m.Name, desc, Array.Empty<Folio.Figure>(), verdict,
+                verdict == Folio.Verdict.Marginal ? "MARRIAGEABLE" : null, () => MemberFolio(g, dd, fam, mm, suit, refresh), refresh,
+                lead: new Portrait(Spec(g, fam, m), 48));
+        }
+
+        // ── Sons-in-law ──
+        if (fam.SonsInLaw.Count > 0)
+        {
+            body.AddChild(Ui.Rule());
+            body.AddChild(Ui.Heading("Sons-in-law"));
+            body.AddChild(Ui.Label("Sons-in-law lose less output than hired managers. Dismissal causes a public quarrel.", 13, UiTheme.InkSoft, true));
+            foreach (var s in fam.SonsInLaw)
+            {
+                var ss = s;
+                Folio.AddRow(body, "sil", s.Id.ToString(CultureInfo.InvariantCulture), null, s.Name, $"Married to your daughter {s.SpouseName}. Of the {s.BirthFamily} family.",
+                    new List<Folio.Figure>
+                    {
+                        new("Loyalty", $"{s.LambdaPermille / 10}%", null,
+                            "How much of the family's interest he takes as his own (40–80%). Children and a happy match raise it; widowhood and quarrels lower it."),
+                        new("Best trade", BestTrade(dd, s.KnowHowPermille)),
+                        new("Runs", s.Manages is long sb ? WorksName(g, sb) : "nothing"),
+                    }, Folio.Verdict.Neutral, null, () => AppointFolio(g, fam, ss, refresh), refresh, lead: new Portrait(Spec(g, fam, s), 48));
+            }
+        }
+
         var figs = new List<Folio.Figure>
         {
             new("Status", (fam.StatusMilli / 1000.0).ToString("0.0", CultureInfo.InvariantCulture) + " " + Trend(fam.StatusTrendMilli),
-                fam.StatusTrendMilli < 0 ? UiTheme.Bad : fam.StatusTrendMilli > 0 ? UiTheme.Good : null, StatusTip(fam)),
+                null, StatusTip(fam)),
             new("Household", Ui.Money(fam.DrawingsPerYear) + " a year", null,
                 "What the family spends on living: a base, plus a share of its fortune, more the higher its standing, scaled by the head's " +
                 "and wife's tastes (Frugal, Spendthrift, Collector...). Drawn monthly from the firm's cash above a working reserve; it shows on " +
                 "the Family line of the accounts." +
                 (fam.GamblingLastYear > 0 ? $"\nLast year the head won {Ui.Money(fam.GamblingLastYear)} at the tables." :
                  fam.GamblingLastYear < 0 ? $"\nLast year the head lost {Ui.Money(-fam.GamblingLastYear)} at the tables." : "")),
-            new("Credit", $"×{fam.CreditMultiplierPermille / 1000.0:0.00}", fam.CreditMultiplierPermille >= 1000 ? UiTheme.Good : UiTheme.Bad,
+            new("Credit", $"×{fam.CreditMultiplierPermille / 1000.0:0.00}", null,
                 "Bankers lend on character: the overdraft a bank will grant you is multiplied by this, from ×0.80 at the bottom of society to ×1.20 at the top."),
-            new("In trade", $"{fam.VisibleTradePermille / 10}%", fam.VisibleTradePermille > 500 ? UiTheme.Bad : null,
+            new("In trade", $"{fam.VisibleTradePermille / 10}%", null,
                 "The smell of the shop: how visibly the family runs its own works. Standing decays faster in trade, more so for gentry."),
             new("Frontier", $"{fam.FrontierIndustries} industr{(fam.FrontierIndustries == 1 ? "y" : "ies")}", null,
                 "Industries in which someone in the family (or a son-in-law, at a discount) knows the trade well enough to run works at full output."),
@@ -71,52 +112,10 @@ public static class FamilyCouncil
 
         // ── Know-how ──
         body.AddChild(Ui.Rule());
-        body.AddChild(Ui.Heading("What the family knows"));
-        body.AddChild(Ui.Label("Know-how is learned by running works, taught to children, and lost when the person who held it dies. " +
-                               "A son-in-law's knowledge counts at a discount. Works run without know-how lose up to 15% of their output.", 13, UiTheme.InkSoft, true));
+        body.AddChild(Tip(Ui.Heading("What the family knows"),
+            "Relatives learn a trade by running works and can teach children. Their knowledge dies with them. A son-in-law contributes less."));
+        body.AddChild(Ui.Label("Works without know-how lose up to 15% of output.", 13, UiTheme.InkSoft, true));
         body.AddChild(KnowHowGrid(dd, fam.KnowHowPermille, (int)(dd.File.KnowHow.FrontierThreshold * 1000)));
-
-        // ── Members ──
-        body.AddChild(Ui.Rule());
-        body.AddChild(Ui.Heading("The family"));
-        foreach (var m in fam.Members.OrderBy(m => m.Role == "head" ? 0 : m.Role == "wife" ? 1 : 2).ThenByDescending(m => m.Age))
-        {
-            var mm = m;
-            var suit = fam.Suitors.FirstOrDefault(x => x.PersonId == m.Id);
-            string desc = Describe(g, dd, m);
-            var mf = new List<Folio.Figure>
-            {
-                new("Age", m.Age.ToString(CultureInfo.InvariantCulture)),
-                new("Best trade", BestTrade(dd, m.KnowHowPermille)),
-                new("Character", ShortTraits(dd, m.Traits), null, TraitTip(dd, m.Traits)),
-            };
-            if (m.Manages is long b) mf.Add(new("Runs", WorksName(g, b)));
-            var verdict = suit is { Suitors.Count: > 0 } && !m.Held ? Folio.Verdict.Marginal : Folio.Verdict.Neutral;
-            Folio.AddRow(body, "members", m.Id.ToString(CultureInfo.InvariantCulture), null, m.Name, desc, mf, verdict,
-                verdict == Folio.Verdict.Marginal ? "MARRIAGEABLE" : null, () => MemberFolio(g, dd, fam, mm, suit, refresh), refresh,
-                lead: new Portrait(Spec(g, fam, m), 48));
-        }
-
-        // ── Sons-in-law ──
-        if (fam.SonsInLaw.Count > 0)
-        {
-            body.AddChild(Ui.Rule());
-            body.AddChild(Ui.Heading("Sons-in-law"));
-            body.AddChild(Ui.Label("A son-in-law can run a works in place of a hired manager. His children are your grandchildren and the settlement ties his " +
-                                   "fortune to yours, so he shirks and diverts less than a stranger. He is not family, though: dismissing him is a public quarrel.", 13, UiTheme.InkSoft, true));
-            foreach (var s in fam.SonsInLaw)
-            {
-                var ss = s;
-                Folio.AddRow(body, "sil", s.Id.ToString(CultureInfo.InvariantCulture), null, s.Name, $"Married to your daughter {s.SpouseName}. Of the {s.BirthFamily} family.",
-                    new List<Folio.Figure>
-                    {
-                        new("Loyalty", $"{s.LambdaPermille / 10}%", s.LambdaPermille >= 600 ? UiTheme.Good : null,
-                            "How much of the family's interest he takes as his own (40–80%). Children and a happy match raise it; widowhood and quarrels lower it."),
-                        new("Best trade", BestTrade(dd, s.KnowHowPermille)),
-                        new("Runs", s.Manages is long sb ? WorksName(g, sb) : "nothing"),
-                    }, Folio.Verdict.Neutral, null, () => AppointFolio(g, fam, ss, refresh), refresh, lead: new Portrait(Spec(g, fam, s), 48));
-            }
-        }
     }
 
     // ───────────────────────── Folios ─────────────────────────
@@ -126,11 +125,11 @@ public static class FamilyCouncil
         var col = Ui.Column(6);
         var sd = dd.File.Status;
         col.AddChild(Folio.Section(1, "Land"));
-        var income = Ui.Label($"Rent {Ui.Money(fam.LandRentLastYear)} a year · drawings on land about {Ui.Money(g.Player.LandDrawingsPerYear)} a year", 14, UiTheme.Ink, true);
+        var income = Ui.Label($"Rent last year {Ui.Money(fam.LandRentLastYear)} · Land drawings ≈ {Ui.Money(g.Player.LandDrawingsPerYear)} a year", 14, UiTheme.Ink, true);
         income.MouseFilter = Control.MouseFilterEnum.Pass;
-        income.TooltipText = $"Household spending rises with wealth and standing. Land counts in both. It earns about {sd.LandRentAnnual * 100:0}% a year against the 0% cash earns.";
+        income.TooltipText = "Household spending rises with wealth and standing. Land counts in both. Cash earns no rent.";
         col.AddChild(income);
-        col.AddChild(Ui.Label($"Land pays about {sd.LandRentAnnual * 100:0}% a year in rent and counts as collateral, but it reaches full weight in society only after {sd.LandMaturityYears} years.", 13, UiTheme.InkSoft, true));
+        col.AddChild(Ui.Label($"Rent about {sd.LandRentAnnual * 100:0}% a year · Eligible collateral · Full standing after {sd.LandMaturityYears} years", 13, UiTheme.InkSoft, true));
         col.AddChild(Ui.Row(
             Ui.Button("Buy £500", () => g.Do(new BuyLandCommand(g.Tick, g.Me, 500 * Pound))),
             Ui.Button("Buy £2,000", () => g.Do(new BuyLandCommand(g.Tick, g.Me, 2000 * Pound))),
@@ -140,14 +139,16 @@ public static class FamilyCouncil
         col.AddChild(Ui.Label(house, 13, UiTheme.InkSoft, true));
         if (fam.House == "none") col.AddChild(Ui.Button("Build a country house", () => g.Do(new BuildCountryHouseCommand(g.Tick, g.Me))));
         col.AddChild(Folio.Section(3, "Good works"));
-        col.AddChild(Ui.Label("A hospital wing, a chapel, a school: standing now, at a modest rate.", 13, UiTheme.InkSoft, true));
+        col.AddChild(Ui.Label("Gifts raise your standing immediately.", 13, UiTheme.InkSoft, true));
         col.AddChild(Ui.Row(
             Ui.Button("Give £100", () => g.Do(new PhilanthropyCommand(g.Tick, g.Me, 100 * Pound))),
             Ui.Button("Give £500", () => g.Do(new PhilanthropyCommand(g.Tick, g.Me, 500 * Pound)))));
         col.AddChild(Folio.Section(4, "Offices and honours"));
-        col.AddChild(Ui.Label($"Magistrate: {(fam.Magistrate ? "yes" : "no")} (needs land worth {Ui.Money(sd.MagistrateMinLandFarthings)} and a place in the upper half of society; " +
-                              $"Dissenters only from {sd.DissenterOfficeYear}). Seats in the Commons: {fam.Seats}. Baronetcies and peerages are rare and go to the very top. " +
-                              (fam.PatronageLastYear > 0 ? $"Patronage last year: {Ui.Money(fam.PatronageLastYear)}." : ""), 13, UiTheme.InkSoft, true));
+        col.AddChild(FactRow("Magistrate", fam.Magistrate ? "Yes" : "No", null));
+        if (!fam.Magistrate)
+            col.AddChild(Ui.Label($"Requires {Ui.Money(sd.MagistrateMinLandFarthings)} in land and standing in the top half of society. Dissenters qualify from {sd.DissenterOfficeYear}.", 13, UiTheme.InkSoft, true));
+        col.AddChild(FactRow("Commons seats", fam.Seats.ToString(CultureInfo.InvariantCulture), null));
+        if (fam.PatronageLastYear > 0) col.AddChild(FactRow("Patronage last year", Ui.Money(fam.PatronageLastYear), null));
         return col;
     }
 
@@ -156,6 +157,32 @@ public static class FamilyCouncil
         var col = Ui.Column(14);
         int frontier = (int)(dd.File.KnowHow.FrontierThreshold * 1000);
 
+        int n = 0;
+        if (CanTeach(dd, m))
+            col.AddChild(Education(g, dd, fam, m));
+        if (m.Age >= dd.File.Demography.AdultAge && m.Male)
+        {
+            col.AddChild(SectionRule(++n, "Works"));
+            col.AddChild(AppointFolio(g, fam, m, refresh));
+            if (m.Role == "son" && m.Manages is null)
+                col.AddChild(Ui.Italic($"A younger son with nothing to run leaves at {dd.File.Demography.DepartAge} for the Church, the Army or the law.", 13, UiTheme.InkSoft, true));
+        }
+        if (m.Role is "son" or "daughter" && m.SpouseId is null)
+        {
+            col.AddChild(SectionRule(++n, "Marriage"));
+            int from = m.Male ? dd.File.Marriage.MenFromAge : dd.File.Marriage.WomenFromAge;
+            if (m.Age < from)
+                col.AddChild(Ui.Italic($"Too young to marry: {(m.Male ? "sons" : "daughters")} enter the January marriage market at {from}.", 13, UiTheme.InkSoft, true));
+            else
+            {
+                if (m.Held || m.Eligible) col.AddChild(Ui.Label(m.Held ? "Excluded from January matches." : "Eligible for a January match unless kept at home.", 13, UiTheme.InkSoft, true));
+                col.AddChild(Ui.Row(Ui.Button(m.Held ? "Let them marry" : "Keep at home", () => g.Do(new SetMarriageHoldCommand(g.Tick, g.Me, m.Id, !m.Held)))));
+                if (suit is { Suitors.Count: > 0 }) col.AddChild(SuitorTable(g, dd, m, suit));
+                else if (!m.Held) col.AddChild(Ui.Italic(m.Eligible ? "No suitable match on the market this year." : "Not on the market this year.", 13, UiTheme.InkSoft));
+            }
+        }
+        var details = Ui.Column(8);
+        details.AddChild(Ui.Label(Describe(g, dd, m), 14, UiTheme.InkSoft, true));
         // ── Top: portrait beside the facts; then character and know-how (the panel is narrow, so these stack) ──
         var top = new HBoxContainer();
         top.AddThemeConstantOverride("separation", 20);
@@ -172,7 +199,7 @@ public static class FamilyCouncil
         if (m.Manages is long mb) facts.Add(("Runs", WorksName(g, mb), null));
         foreach (var (k, v, tip) in facts) side.AddChild(FactRow(k, v, tip));
         top.AddChild(side);
-        col.AddChild(top);
+        details.AddChild(top);
 
         var ch = Ui.Column(6);
         ch.AddChild(Caps("Character"));
@@ -185,58 +212,102 @@ public static class FamilyCouncil
                 if (tdef != null) line.AddChild(Ui.Italic(tdef.Description, 13, UiTheme.InkSoft, true));
                 ch.AddChild(line);
             }
-        else ch.AddChild(Ui.Italic("Nothing remarkable yet.", 13, UiTheme.InkSoft));
-        col.AddChild(ch);
+        else ch.AddChild(Ui.Label("No traits yet.", 13, UiTheme.InkSoft));
+        details.AddChild(ch);
         var kh = Ui.Column(6);
         kh.AddChild(Caps("Know-how"));
         kh.AddChild(PersonKnowHow(dd, m.KnowHowPermille, fam.KnowHowPermille, frontier));
-        col.AddChild(kh);
+        details.AddChild(kh);
 
-        // ── Decisions, numbered in order ──
-        int n = 0;
-        var sd = dd.File.Status;
-        if (m.Age < dd.File.KnowHow.TeachToAge && m.Role is "son" or "daughter")
-        {
-            col.AddChild(SectionRule(++n, "Education"));
-            var row = new HFlowContainer();
-            row.AddThemeConstantOverride("h_separation", 8);
-            row.AddThemeConstantOverride("v_separation", 6);
-            void Choice(string label, string kind, string? ind, string tip)
-            {
-                bool now = m.Education == (kind == "none" ? "none" : kind) && (kind != "works" || m.ApprenticeIndustry == ind);
-                var b = Ui.Button((now ? "✓ " : "") + label, () => g.Do(new SetEducationCommand(g.Tick, g.Me, m.Id, kind, ind)), now ? "Chosen. " + tip : tip);
-                // The current choice reads as pressed, not greyed out.
-                if (now) { b.ToggleMode = true; b.ButtonPressed = true; }
-                row.AddChild(b);
-            }
-            Choice("At home", "none", null, "Learns the trade slowly from both parents.");
-            Choice("School", "school", null, $"{Ui.Money(sd.SchoolingCostPerYearFarthings)} a year. Learns no trade, but a schooled head of family adds to its standing for life.");
-            foreach (var ind in dd.Industries.Where((x, i) => fam.KnowHowPermille[i] > 0))
-                Choice("Apprentice: " + ind.Name, "works", ind.Id, "Learns twice as fast, from whoever in the family knows the trade best (sons-in-law included).");
-            col.AddChild(row);
-        }
-        if (m.Age >= dd.File.Demography.AdultAge && m.Male)
-        {
-            col.AddChild(SectionRule(++n, "Works"));
-            col.AddChild(AppointFolio(g, fam, m, refresh));
-            if (m.Role == "son" && m.Manages is null)
-                col.AddChild(Ui.Italic($"A younger son with nothing to run leaves at {dd.File.Demography.DepartAge} for the Church, the Army or the law.", 13, UiTheme.InkSoft, true));
-        }
-        if (m.Role is "son" or "daughter" && m.SpouseId is null)
-        {
-            col.AddChild(SectionRule(++n, "Marriage"));
-            int from = m.Male ? dd.File.Marriage.MenFromAge : dd.File.Marriage.WomenFromAge;
-            if (m.Age < from)
-                col.AddChild(Ui.Italic($"Too young to marry: {(m.Male ? "sons" : "daughters")} enter the January marriage market at {from}.", 13, UiTheme.InkSoft, true));
-            else
-            {
-                col.AddChild(Ui.Italic(m.Held ? "Kept at home, out of the marriage market." : "In the marriage market. The January market may match them, or you can propose one of the matches below.", 13, UiTheme.InkSoft, true));
-                col.AddChild(Ui.Row(Ui.Button(m.Held ? "Let them marry" : "Keep at home", () => g.Do(new SetMarriageHoldCommand(g.Tick, g.Me, m.Id, !m.Held)))));
-                if (suit is { Suitors.Count: > 0 }) col.AddChild(SuitorTable(g, dd, m, suit));
-                else if (!m.Held) col.AddChild(Ui.Italic(m.Eligible ? "No suitable match on the market this year." : "Not on the market this year.", 13, UiTheme.InkSoft));
-            }
-        }
+        details.Visible = false;
+        var more = Ui.Button("Character and know-how  ▸", () => details.Visible = !details.Visible);
+        details.VisibilityChanged += () => more.Text = details.Visible ? "Character and know-how  ▾" : "Character and know-how  ▸";
+        col.AddChild(more);
+        col.AddChild(details);
         return col;
+    }
+
+    private static bool CanTeach(DynastyData dd, PersonSnapshot m) =>
+        m.Age < dd.File.KnowHow.TeachToAge && m.Role is "son" or "daughter";
+
+    private static Control Education(GameSession g, DynastyData dd, FamilySnapshot fam, PersonSnapshot child)
+    {
+        var kh = dd.File.KnowHow;
+        var sd = dd.File.Status;
+        var line = Ui.Row();
+        line.AddThemeConstantOverride("separation", 16);
+        var kin = fam.Members.Concat(fam.Kin ?? Array.Empty<PersonSnapshot>()).ToList();
+        var nodes = new List<TreeNode>();
+        void Add(PersonSnapshot p, int generation, long? partner = null) =>
+            nodes.Add(new TreeNode(p.Id, p.Name.Split(' ')[0], p.DeathYear is int year ? $"d. {year}" : p.Age.ToString(CultureInfo.InvariantCulture),
+                generation, Spec(g, fam, p), partner));
+        if (kin.FirstOrDefault(p => p.Id == child.FatherId) is { } father) Add(father, 0);
+        if (kin.FirstOrDefault(p => p.Id == child.MotherId) is { } mother) Add(mother, 0, nodes.FirstOrDefault()?.Id);
+        Add(child, 1);
+        var tree = new FamilyTree { PortraitWidth = 52, Nodes = nodes, MouseFilter = Control.MouseFilterEnum.Ignore };
+        line.AddChild(tree);
+        line.AddChild(new VSeparator());
+
+        var choices = Ui.Column(6);
+        choices.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        line.AddChild(choices);
+        choices.AddChild(Ui.Label("Education", 19, Palette.Ink));
+        var heading = Ui.Row(Ui.Caps("Apprenticeships"),
+            Tip(Ui.Italic($"{kh.ApprenticeTeachMultiplier:0.##}× teaching rate", 13, Palette.Prussian, true),
+                $"From age {kh.TeachFromAge}, the family's best knowledge sets the pace in the chosen trade."));
+        choices.AddChild(heading);
+        Button Choice(string label, string kind, string? industry, string tip)
+        {
+            bool chosen = child.Education == kind && (kind != "works" || child.ApprenticeIndustry == industry);
+            var button = Ui.Button(label,
+                () => g.Do(new SetEducationCommand(g.Tick, g.Me, child.Id, kind, industry)), tip);
+            button.FocusMode = Control.FocusModeEnum.All;
+            button.ToggleMode = true;
+            button.SetPressedNoSignal(chosen);
+            if (chosen)
+            {
+                button.AddThemeStyleboxOverride("pressed", UiTheme.Box(Palette.Prussian, Palette.Gilt, 1, 3, 12, 4));
+                button.AddThemeColorOverride("font_pressed_color", Palette.PaperLight);
+            }
+            return button;
+        }
+        int trades = 0;
+        for (int i = 0; i < dd.Industries.Count; i++)
+        {
+            if (fam.KnowHowPermille[i] <= 0) continue;
+            var industry = dd.Industries[i];
+            trades++;
+            var row = Ui.Row();
+            if (industry.BuildingTypes.FirstOrDefault() is string type && CityView.Icon(type) is { } image)
+                row.AddChild(new TextureRect { Texture = image, CustomMinimumSize = new Vector2(46, 38),
+                    ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+            var label = Ui.Column(0);
+            label.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            label.AddChild(Ui.Label(industry.Name, 15, Palette.Ink, true));
+            label.AddChild(Tip(Ui.Label($"Family skill · {fam.KnowHowPermille[i] / 10}%", 13, Palette.Prussian, true),
+                $"{child.Name} knows {child.KnowHowPermille[i] / 10}%. Full output requires {kh.FrontierThreshold * 100:0}% knowledge."));
+            row.AddChild(label);
+            row.AddChild(Choice("Apprentice",
+                "works", industry.Id, $"Learn {industry.Name.ToLowerInvariant()} from the family’s best."));
+            choices.AddChild(Ui.Rule());
+            choices.AddChild(row);
+        }
+        if (trades == 0) choices.AddChild(Ui.Italic("The family has no trade to teach yet.", 14, Palette.InkSoft, true));
+        choices.AddChild(Ui.Rule());
+        var other = new HFlowContainer();
+        other.AddChild(Choice("At home", "none", null, "Learn from parents at the usual rate."));
+        if (child.Age <= sd.SchoolToAge)
+            other.AddChild(Choice($"School · {Ui.Money(sd.SchoolingCostPerYearFarthings)} a year", "school", null,
+                $"Fees apply from ages {sd.SchoolFromAge} to {sd.SchoolToAge}. A schooled head improves family standing."));
+        choices.AddChild(other);
+        string note = child.Age < kh.TeachFromAge ? $"Trade teaching begins at {kh.TeachFromAge}." :
+            child.Education == "works" ? "Learns the chosen trade from the family’s best." :
+            child.Education == "school" ? "School pauses trade teaching. A schooled head improves standing." :
+            "Learns from parents at the usual rate.";
+        var teaching = Ui.Italic(note, 14, Palette.InkSoft, true);
+        teaching.CustomMinimumSize = new Vector2(0, 48);
+        choices.AddChild(teaching);
+        return line;
     }
 
     private static Control Caps(string text)
@@ -261,9 +332,9 @@ public static class FamilyCouncil
         var c = Ui.Column(2);
         var row = new HBoxContainer();
         var k = Ui.Label(key.ToUpperInvariant(), 13, UiTheme.InkSoft);
-        k.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        k.CustomMinimumSize = new Vector2(118, 0);
         row.AddChild(k);
-        var v = Ui.Label(value, 15, UiTheme.Ink);
+        var v = Ui.Label(value, 15, UiTheme.Ink, true);
         v.HorizontalAlignment = HorizontalAlignment.Right;
         if (tip != null) { v.TooltipText = tip; v.MouseFilter = Control.MouseFilterEnum.Pass; }
         row.AddChild(v);
@@ -287,11 +358,11 @@ public static class FamilyCouncil
         {
             if (mine[i] <= 0 && family[i] <= 0) continue;
             shown++;
-            grid.AddChild(Ui.Label(dd.Industries[i].Name, 14, mine[i] >= frontier ? UiTheme.Ink : UiTheme.InkSoft));
+            grid.AddChild(Ui.Label(dd.Industries[i].Name, 14, mine[i] >= frontier ? UiTheme.Ink : UiTheme.InkSoft, true));
             var bar = new ProgressBar { MinValue = 0, MaxValue = frontier, Value = Math.Min(mine[i], frontier), ShowPercentage = false, CustomMinimumSize = new Vector2(120, 10) };
             bar.AddThemeStyleboxOverride("fill", new StyleBoxFlat { BgColor = mine[i] >= frontier ? Palette.Verdigris : Palette.Gamboge });
             bar.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
-            bar.TooltipText = $"{mine[i] / 10}% (the family's best: {family[i] / 10}%)";
+            bar.TooltipText = $"This member {mine[i] / 10}% · Family best {family[i] / 10}% · Full output from {frontier / 10}%";
             grid.AddChild(bar);
             grid.AddChild(Ui.Label($"{mine[i] / 10}%" + (mine[i] >= frontier ? " · full" : ""), 14, mine[i] >= frontier ? UiTheme.Good : UiTheme.Ink));
         }
@@ -299,7 +370,7 @@ public static class FamilyCouncil
         else
         {
             col.AddChild(grid);
-            col.AddChild(Ui.Italic($"Bars fill at {frontier / 10}%, where a works under them runs at full output. Trades the family does not know are hidden.", 12, UiTheme.InkSoft, true));
+            col.AddChild(Ui.Label($"Full output from {frontier / 10}% know-how.", 12, UiTheme.InkSoft, true));
         }
         return col;
     }
@@ -441,7 +512,7 @@ public static class FamilyCouncil
         var works = g.Snap.Buildings.Where(b => b.Firm == g.Me).ToList();
         if (p.Manages is long b)
         {
-            col.AddChild(Ui.Label("Runs " + WorksName(g, b) + ".", 13));
+            col.AddChild(Ui.Label("Runs " + WorksName(g, b) + ".", 13, null, true));
             col.AddChild(Ui.Row(Ui.Button("Relieve him", () => g.Do(new DismissManagerCommand(g.Tick, g.Me, b)),
                     p.Role == "son-in-law" ? "A public quarrel: the family loses a little standing and his loyalty never fully recovers." : null)));
             return col;
@@ -468,7 +539,7 @@ public static class FamilyCouncil
         grid.AddThemeConstantOverride("v_separation", 2);
         for (int i = 0; i < dd.IndustryCount; i++)
         {
-            grid.AddChild(Ui.Label(dd.Industries[i].Name, 13, permille[i] >= frontier ? UiTheme.Ink : UiTheme.InkSoft));
+            grid.AddChild(Ui.Label(dd.Industries[i].Name, 13, permille[i] >= frontier ? UiTheme.Ink : UiTheme.InkSoft, true));
             var bar = new ProgressBar { MinValue = 0, MaxValue = 1000, Value = permille[i], ShowPercentage = false, CustomMinimumSize = new Vector2(220, 12) };
             bar.TooltipText = $"{permille[i] / 10}% (full output from {frontier / 10}%)";
             var fill = new StyleBoxFlat { BgColor = permille[i] >= frontier ? Palette.Verdigris : Palette.Gamboge };
@@ -479,12 +550,13 @@ public static class FamilyCouncil
         return grid;
     }
 
-    private static readonly Dictionary<string, Texture2D?> Tex = new();
+    private static readonly Dictionary<string, Texture2D> Tex = new();
 
     private static Texture2D? Load(string path)
     {
-        if (Tex.TryGetValue(path, out var t)) return t;
-        return Tex[path] = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
+        if (Tex.TryGetValue(path, out var t) && GodotObject.IsInstanceValid(t)) return t;
+        if (!ResourceLoader.Exists(path) || GD.Load<Texture2D>(path) is not { } loaded) return null;
+        return Tex[path] = loaded;
     }
 
     /// <summary>The family's arms (from the crest kit's composed examples) beside the head's engraved portrait.</summary>

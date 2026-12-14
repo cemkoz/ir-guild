@@ -182,6 +182,13 @@ public sealed class GameSession
     public long Holding(string city, string good) =>
         Player.Inventory.Where(i => i.City == city && i.Good == good).Sum(i => i.Quantity);
 
+    // The snapshot's Produced counter is cumulative. Keep two month boundaries so
+    // a new campaign or a mid-month multiplayer join never reports a partial month.
+    private readonly Dictionary<(string city, string good), long> _priorProduction = new();
+    private readonly Dictionary<(string city, string good), (long Town, long Own)> _output = new();
+    public (long Town, long Own)? OutputLastMonth(string city, string good)
+        => _output.TryGetValue((city, good), out var result) ? result : null;
+
     private void Record()
     {
         if (Snap.Press != null)
@@ -190,13 +197,24 @@ public sealed class GameSession
                 if (!CirculationHistory.TryGetValue(p.Id, out var counts)) CirculationHistory[p.Id] = counts = new();
                 counts.Add(p.Circulation);
             }
+        bool monthStart = GameClock.IsMonthStart(Snap.Tick);
         foreach (var c in Snap.Cities)
+        {
+            var flows = Routes.RoutePlan.OwnFlows(this, c.Id);
             foreach (var m in c.Markets)
             {
+                var pair = (c.Id, m.Good);
+                if (monthStart)
+                {
+                    if (_priorProduction.TryGetValue(pair, out long before))
+                        _output[pair] = (m.Produced - before, flows.GetValueOrDefault(m.Good).Made);
+                    _priorProduction[pair] = m.Produced;
+                }
                 string key = c.Id + "/" + m.Good;
                 if (!PriceHistory.TryGetValue(key, out var list)) PriceHistory[key] = list = new List<long>();
                 list.Add(m.PriceFarthings);
             }
+        }
         foreach (var f in Snap.Firms)
         {
             if (!NetWorthHistory.TryGetValue(f.Id, out var list)) NetWorthHistory[f.Id] = list = new List<long>();

@@ -62,7 +62,7 @@ public static class Folio
         var col = Ui.Column(4);
         card.AddChild(col);
 
-        var head = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Stop };
+        var head = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Stop, FocusMode = Control.FocusModeEnum.All, AccessibilityName = name };
         head.AddThemeConstantOverride("separation", 12);
         // `lead` (e.g. a portrait) takes the icon's place and is the same width as its indent below.
         if (lead != null) { lead.SizeFlagsVertical = Control.SizeFlags.ShrinkBegin; head.AddChild(lead); }
@@ -122,7 +122,15 @@ public static class Folio
         col.AddChild(figs);
 
         void Toggle() { OpenRow[list] = open ? null : id; onChanged?.Invoke(); }
-        head.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) Toggle(); };
+        head.FocusEntered += () => card.AddThemeStyleboxOverride("panel", RowStyle(true));
+        head.FocusExited += () => card.AddThemeStyleboxOverride("panel", RowStyle(open));
+        head.GuiInput += e =>
+        {
+            if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }
+                && !e.IsActionPressed("ui_accept")) return;
+            head.AcceptEvent();
+            Toggle();
+        };
         figs.MouseFilter = Control.MouseFilterEnum.Stop;
         figs.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) Toggle(); };
         head.MouseDefaultCursorShape = figs.MouseDefaultCursorShape = Control.CursorShape.PointingHand;
@@ -150,7 +158,10 @@ public static class Folio
             var kl = Ui.Label(k.ToUpperInvariant(), 12, UiTheme.InkSoft);
             if (tip != null) { kl.MouseFilter = Control.MouseFilterEnum.Pass; kl.TooltipText = tip; }
             g.AddChild(kl);
-            g.AddChild(Ui.Label(v, 15));
+            var value = Ui.Label(v, 15);
+            value.HorizontalAlignment = HorizontalAlignment.Right;
+            if (tip != null) { value.MouseFilter = Control.MouseFilterEnum.Pass; value.TooltipText = tip; }
+            g.AddChild(value);
         }
         return g;
     }

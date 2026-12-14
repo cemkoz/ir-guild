@@ -52,14 +52,14 @@ public partial class Main
             $"Of {g.City(f.HomeCity).Name}" + (fam != null ? (fam.Rank is "None" or "" ? "" : $" · {fam.Rank}") + $" · {fam.Class}, {fam.Denomination}" : "") + (f.Bankrupt ? " · bankrupt" : ""));
         var summary = InfoFigures(
             ("Net worth", Ui.Money(f.NetWorth), me ? UiTheme.Gold : null),
-            ("Cash", Ui.Money(f.Cash), f.Cash < 0 ? UiTheme.Bad : null),
+            ("Cash", Ui.Money(f.Cash), me && f.Cash < 0 ? UiTheme.Bad : null),
             ("Last month", Signed(f.LastMonthProfit), me ? Ui.ProfitColor(f.LastMonthProfit) : null));
         summary.GetChild<Control>(0).TooltipText = "~worth:" + f.Id;
         col.AddChild(summary);
         if (g.NetWorthHistory.TryGetValue(f.Id, out var nw) && nw.Count > 1)
         {
-            var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 170), Title = "Net worth", Format = Ui.Money, Window = 240 };
-            chart.Series.Add((me ? "You" : f.Name, HouseColours.For(g, f.Id) ?? (me ? UiTheme.Gold : UiTheme.CityPalette[2 % UiTheme.CityPalette.Length]), nw));
+            var chart = new PriceChart { SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 170), Title = "Net worth", LastMonthIndex = g.Snap.Year * 12 + g.Snap.Month, Window = 240 };
+            chart.Series.Add((me ? "You" : f.Name, HouseColours.For(g, f.Id) ?? (me ? UiTheme.Gold : PriceChart.ComparisonInk(0)), nw));
             if (!me && g.NetWorthHistory.TryGetValue(g.Me, out var mine)) chart.Series.Add(("You", HouseColours.For(g, g.Me) ?? UiTheme.Gold, mine));
             col.AddChild(chart);
         }
@@ -70,6 +70,7 @@ public partial class Main
             ("Purchases", Ui.Money(f.Purchases), null),
             ("Wages", Ui.Money(f.Wages), null),
             ("Running costs", Ui.Money(f.ProductionCosts), null),
+            ("Net insurance", Ui.Money(f.Insurance), "Premiums less insurance claims"),
             ("Carriage", Ui.Money(f.Carriage), null),
             ("Warehousing", Ui.Money(-f.Storage), StorageHint),
             ("Finance costs", Ui.Money(f.Interest), "Interest, discounts, fees and partners' shares"),

@@ -105,8 +105,10 @@ public partial class Main
         {
             return kind switch
             {
-                "good" or "pricebook" => GoodTip(id),
                 "worth" when _game?.Snap.Firms.FirstOrDefault(f => f.Id == id) is { } firm => ("Net worth", WorthAmounts(firm)),
+                "treasury" => TreasuryTip(id),
+                "marketgood" => MarketGoodTip(id),
+                "good" or "pricebook" => GoodTip(id),
                 "town" => TownTip(id),
                 "term" => TermTip(id),
                 "arts" => ArtsTip(id),
@@ -121,6 +123,36 @@ public partial class Main
             GD.PushWarning($"tooltip {key}: {e.Message}");
             return null;
         }
+    }
+
+    private static VBoxContainer TipColumn() { var c = Ui.Column(4); c.MouseFilter = MouseFilterEnum.Ignore; return c; }
+    private static RichLabel TipText(string markup, int size = 15, Color? color = null)
+    {
+        var l = Rich.Label(markup, size, color);
+        l.CustomMinimumSize = new Vector2(Ui.Scale(340), 0);
+        return l;
+    }
+    private static RichLabel TipFoot(string markup) => TipText(markup, 12, UiTheme.InkSoft);
+
+    private static GridContainer TipAmounts(params (string Label, string Amount)[] rows)
+    {
+        var table = new GridContainer
+        {
+            Columns = 2,
+            CustomMinimumSize = new Vector2(Ui.Scale(234), 0),
+            MouseFilter = MouseFilterEnum.Ignore
+        };
+        table.AddThemeConstantOverride("h_separation", Ui.Scale(18));
+        table.AddThemeConstantOverride("v_separation", 3);
+        foreach (var (name, value) in rows)
+        {
+            table.AddChild(Ui.Label(name, 15, UiTheme.InkSoft));
+            var amount = Ui.Label(value, 15);
+            amount.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            amount.HorizontalAlignment = HorizontalAlignment.Right;
+            table.AddChild(amount);
+        }
+        return table;
     }
 
     private static VBoxContainer WorthAmounts(FirmSnapshot firm)
@@ -149,14 +181,43 @@ public partial class Main
         return col;
     }
 
-    private static VBoxContainer TipColumn() { var c = Ui.Column(4); c.MouseFilter = MouseFilterEnum.Ignore; return c; }
-    private static RichLabel TipText(string markup, int size = 15, Color? color = null)
+    private (string, Control)? TreasuryTip(string id)
     {
-        var l = Rich.Label(markup, size, color);
-        l.CustomMinimumSize = new Vector2(Ui.Scale(340), 0);
-        return l;
+        if (_game is not { } g) return null;
+        var p = g.Player;
+        var col = TipColumn();
+        switch (id)
+        {
+            case "networth":
+                col.AddChild(TipAmounts(WealthSources(g).Select(x => (x.Name, Ui.Money(x.Value))).ToArray()));
+                col.AddChild(Ui.Rule());
+                col.AddChild(TipAmounts(("Net worth", Ui.Money(p.NetWorth))));
+                break;
+            case "month":
+                var rows = new List<(string, string)>();
+                foreach (var line in AccountLines.TakeWhile(line => line.Id != "profit"))
+                {
+                    long amount = line.Value(p);
+                    if (line.Cost && amount == 0) continue;
+                    rows.Add((line.Name, Ui.Money(line.Cost ? -amount : amount)));
+                }
+                if (rows.Count == 1) rows.Add(("Costs", Ui.Money(0)));
+                col.AddChild(TipAmounts(rows.ToArray()));
+                col.AddChild(Ui.Rule());
+                col.AddChild(TipAmounts(("Operating profit", (p.LastMonthProfit > 0 ? "+" : "") + Ui.Money(p.LastMonthProfit))));
+                break;
+            case "credit":
+                col.AddChild(TipAmounts(
+                    ("Credit limit", Ui.Money(p.CreditLimit)),
+                    ("Drawn", Ui.Money(Math.Max(0, -p.Cash))),
+                    ("Over limit", Ui.Money(Math.Max(0, -p.Cash - p.CreditLimit)))));
+                col.AddChild(TipFoot("Open Loans to review the next monthly check."));
+                break;
+            default:
+                return null;
+        }
+        return ("", col);
     }
-    private static RichLabel TipFoot(string markup) => TipText(markup, 12, UiTheme.InkSoft);
 
     // ---- Goods: price here, the last two years, supply and demand, where it's cheap and dear, chain ----
 
@@ -292,7 +353,7 @@ public partial class Main
         var col = TipColumn();
         var bt = g.Data.BuildingTypes.FirstOrDefault(b => b.Id == t.BuildingType);
         col.AddChild(TipText($"A method for the [arts:{t.BuildingType}], since {t.FromYear}" + (t.Obsolete ? " (obsolete)" : "")));
-        col.AddChild(TipText($"Build [b]{Ui.Money(t.BuildCostPerLevel)}[/b] · wages {Ui.Money(t.WagesPerLevel)} a month"));
+        col.AddChild(TipAmounts(("Build cost", Ui.Money(t.BuildCostPerLevel)), ("Monthly wages", Ui.Money(t.WagesPerLevel))));
         if (t.SharePermille > 0) col.AddChild(TipText($"{t.SharePermille / 10.0:0.#}% of British capacity uses it"));
         if (t.PatentUntilYear > g.Snap.Year) col.AddChild(TipText($"Under patent until {t.PatentUntilYear}: a licence is paid on every run"));
         col.AddChild(TipFoot("Click for the Compendium"));

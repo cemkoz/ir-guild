@@ -27,15 +27,10 @@ public partial class Main
         string home = g.Data.Cities[g.Data.CityIndex(g.Player.HomeCity)].Name;
         var start = IRGuild.Sim.StartSpec.Parse(g.StartOption);
         bool gentry = start.Preset == "gentry";
-        bool moved = start.Town != null;
-        string works = moved
-            ? $"Look at the estimated profit in each folio. Check that {home} can supply the materials your new works needs."
-            : gentry
+        string works = start.Town != null ? $"Check supplies in {home} before you build." : gentry
             ? "Your estate farm and coal pit already run. With little cash in hand, a small works that uses your own coal, or a second pit, is the cautious step; the Treasury shows what credit you have."
             : "Cotton is the trade of this town. A spinning mill turns raw cotton into yarn; a weaving shed turns yarn into cloth. Look at the estimated profit in each folio before you commit.";
-        string route = moved
-            ? $"Compare prices in the Price-Current. Send goods from {home} to a dearer market, allowing for carriage."
-            : gentry
+        string route = start.Town != null ? $"Compare prices and carriage from {home} in the Price-Current." : gentry
             ? "Coal is heavy and cheap; it pays only where water carriage is cheap. Try a route from " + home + " to a dearer town."
             : "Raw cotton lands at Liverpool. A route from Liverpool to " + home + " keeps your mill supplied each month; another can carry your yarn to where it is dear.";
         return new[]
@@ -48,13 +43,13 @@ public partial class Main
                 "Build one works.", m => m.MyBuildings() > m._tutBuildings),
             new Letter("Set the clock going", "Nothing moves while the clock is stopped. Each tick is a day: works produce weekly and prices settle monthly. Space pauses and resumes; the buttons beside the date set the pace.",
                 "Let a week pass.", m => m._game!.Tick >= m._tutStartTick + 7),
-            new Letter("Moving goods", route + " Open the town card's Routes tab to set one up.",
+            new Letter("Moving goods", route + " Use the arrows beside Trade routes in Firm to choose both towns from Britain.",
                 "Set up a trade route.", m => m.MyRoutes() > m._tutRoutes),
             new Letter("The Price-Current", "Prices differ from town to town and drift with harvests, wars and inventions. The Price-Current, on the strip at the foot of the screen, sets every good in every town side by side, with ten years of prices by town. Pin a good there and the ↑ on the strip opens a dock with your town's prices, your goods on the way and the pinned good's chart.",
                 "Open the Price-Current.", m => m._tutSawPriceBook),
             new Letter("Keeping the books", "The Ledger (key L) shows what each works and route earned and cost, month by month. Under Works, open a row for its last three months' accounts, its chain, and what supplying yourself saves over buying at market. Read it before you add to a losing line.",
                 "Open the Ledger.", m => m._ledgerOpen),
-            new Letter("See out the year", "You have the tools of the trade. Watch your cash: six months beyond your credit line means ruin. The Guide tab and the Compendium answer most questions.",
+            new Letter("See out the year", "You have the tools of the trade. Watch your cash: six months beyond your credit line means ruin. Open the Compendium with F1 for the rules.",
                 "Reach January 1771.", m => m._game!.Snap.Year >= 1771),
         };
     }
@@ -121,9 +116,9 @@ public partial class Main
             _tutPanel = new PanelContainer { MouseFilter = MouseFilterEnum.Stop };
             _tutPanel.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Rule, 1, 2, 14, 10));
             _tutPanel.SetAnchorsPreset(LayoutPreset.TopLeft);
-            _tutPanel.OffsetLeft = CardMargin;
+            _tutPanel.OffsetLeft = RailWidth + CardMargin;
             _tutPanel.OffsetTop = TopBarHeight + CardMargin;
-            _tutPanel.OffsetRight = CardMargin + 400;
+            _tutPanel.OffsetRight = RailWidth + CardMargin + 400;
             _tutPanel.OffsetBottom = TopBarHeight + CardMargin + 40;
             _tutPanel.GrowVertical = GrowDirection.End;
             // Above the frame, below overlays (the Ledger and Price-Current cover it while open).
@@ -136,7 +131,7 @@ public partial class Main
         col.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         col.AddChild(Ui.Row(Ui.Label($"LETTER {_tutStep + 1} OF {letters.Length} · FROM THE SENIOR CLERK", 11, UiTheme.InkSoft),
             new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill },
-            Ui.Button("Dismiss", EndTutorial, "End the guided year; the Guide tab stays")));
+            Ui.Button("Dismiss", EndTutorial, "End the guided year. The Compendium remains available with F1.")));
         col.AddChild(Ui.Heading(l.Title));
         col.AddChild(Ui.Label(l.Body, 14, null, true));
         col.AddChild(Ui.Label((_tutStepDone ? "✓  " : "☐  ") + l.Task, 15, _tutStepDone ? UiTheme.Good : UiTheme.Ink, true));

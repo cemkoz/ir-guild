@@ -7,235 +7,244 @@ using IRGuild.Sim;
 
 namespace IRGuild.Client;
 
-/// <summary>
-/// The Price-Current book (_mock_ledger_screen): a two-page spread over the map. Left, every good × every
-/// home town, shaded by distance from the national mean; right, the selected good's history by town.
-/// </summary>
+/// <summary>One good, one selected market. Book navigation must never retarget the map.</summary>
 public partial class Main
 {
-    private Control? _priceBookOverlay;
-    private int _priceBookMonth;
     private string _bookGood = "wheat";
-    private string _bookFilter = "all";
+    private string? _bookTown, _pinnedTown;
 
-    private static readonly Color CheapDeep = new("37566a"), CheapLight = new("c0d1d4"), DearLight = new("e2bf97"), DearDeep = new("825632");
-
-    private void ShowPriceBook(string? good = null)
+    private void ShowPriceBook(string? good = null, string? town = null)
     {
-        if (_game is null) return;
+        if (_game is not { } g) return;
+        var catalogue = new GoodsList(g, GoodsView.PriceBook);
+        var goods = catalogue.Items;
+        var towns = g.Snap.Cities.Where(c => !g.City(c.Id).Abroad).Select(c => c.Id).ToList();
+        if (goods.Count == 0 || towns.Count == 0) return;
         _tutSawPriceBook = true;
-        if (good != null) _bookGood = good;
-        var catalogue = new GoodsList(_game, GoodsView.PriceBook);
-        if (!catalogue.Items.Any(x => x.Id == _bookGood)) _bookGood = catalogue.Items.FirstOrDefault()?.Id ?? "";
+        _bookGood = goods.Any(x => x.Id == (good ?? _bookGood)) ? (good ?? _bookGood) : goods[0].Id;
+        _bookTown = town ?? _bookTown ?? _city;
+        if (!towns.Contains(_bookTown)) _bookTown = towns[0];
         CloseOverlay();
         _inMenu = false;
-        var g = _game;
 
         var dim = new ColorRect { Color = new Color("6b4a2e"), MouseFilter = MouseFilterEnum.Stop };
         dim.SetAnchorsPreset(LayoutPreset.FullRect);
         dim.OffsetTop = TopBarHeight;
         var frame = new PanelContainer();
-        frame.AddThemeStyleboxOverride("panel", UiTheme.Box(new Color("3b3430"), new Color("2b2420"), 2, 2, 10, 10));
+        frame.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Ink, 3, 0, 26, 18));
         frame.SetAnchorsPreset(LayoutPreset.FullRect);
-        frame.OffsetLeft = 28; frame.OffsetRight = -28; frame.OffsetTop = 22; frame.OffsetBottom = -22;
+        frame.OffsetLeft = 28; frame.OffsetRight = -28; frame.OffsetTop = 18; frame.OffsetBottom = -18;
         dim.AddChild(frame);
-        var spread = new HBoxContainer();
-        spread.AddThemeConstantOverride("separation", 6);
-        frame.AddChild(spread);
 
-        // ── Left page: the grid.
-        var left = Page();
-        left.page.SizeFlagsStretchRatio = 1.4f;
-        spread.AddChild(left.page);
-        var head = Ui.Row();
-        var titles = Ui.Column(0);
-        titles.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        titles.AddChild(Ui.Label("Price-Current", 34, UiTheme.Ink));
-        titles.AddChild(Ui.Label($"Prices at market, {g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}, in pounds", 15, UiTheme.InkSoft));
-        head.AddChild(titles);
-        var back = Ui.Button("← Back to map", CloseOverlay, "Esc");
-        back.SizeFlagsVertical = SizeFlags.ShrinkBegin;
-        head.AddChild(back);
-        left.body.AddChild(head);
+        var page = Ui.Column(12);
+        frame.AddChild(page);
+        var picker = new OptionButton { FitToLongestItem = false, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        void PickGoods()
+        {
+            g.Sectors.PickList(picker, goods.Select((x, i) => (i, x.Name, x.Sector, SectorGuide.Stage(x))), goods.FindIndex(x => x.Id == _bookGood));
+        }
+        PickGoods();
+        var icon = GoodIconRect(_bookGood, 46);
+        var date = Ui.Label("", 15);
+        var back = Ui.Button("‹ Map", CloseOverlay, "Close the book (Esc)");
+        back.FocusMode = FocusModeEnum.All;
+        page.AddChild(Ui.Row(Ui.Label("Price-Current", 29), Ui.Spacer(18), icon, picker, Ui.Spacer(18), date, back));
+        page.AddChild(Ui.Rule());
+        var spread = Ui.Row();
+        spread.AddThemeConstantOverride("separation", 22);
+        spread.SizeFlagsVertical = SizeFlags.ExpandFill;
+        var left = Ui.Column(6);
+        left.SizeFlagsStretchRatio = 1.12f;
+        var right = Ui.Column(9);
+        spread.AddChild(left);
+        spread.AddChild(new VSeparator());
+        spread.AddChild(right);
+        page.AddChild(spread);
+        bool outlook = false;
+        var selected = _bookTown!;
+        ScrollContainer? townList = null;
+        string CityName(string id) => Short(g.City(id).Name);
 
-        var filters = Ui.Row();
-        foreach (var (id, label) in new[] { ("all", "All goods"), ("food", "Food"), ("raw_material", "Raw materials"), ("intermediate", "Intermediate"), ("consumer", "Consumer") })
+        static Label Figure(string value, Color color)
         {
-            var b = Ui.Button(label, () => { _bookFilter = id; ShowPriceBook(); });
-            b.ToggleMode = true;
-            b.SetPressedNoSignal(_bookFilter == id);
-            filters.AddChild(b);
+            var label = Ui.Label(value, 16, color);
+            label.AddThemeFontOverride("font", Widgets.Kit.Sans);
+            return label;
         }
-        left.body.AddChild(filters);
 
-        var towns = g.Snap.Cities.Where(c => !g.City(c.Id).Abroad).ToList();
-        // One grid per sector lets the heading span the full table. Share column minima so prices align.
-        var table = Ui.Column(2);
-        var grids = new List<GridContainer>();
-        GridContainer Grid(Container parent)
+        static Control Row(Control townCell, Label priceCell, Label changeCell)
         {
-            var grid = new GridContainer { Columns = towns.Count + 1 };
-            grid.AddThemeConstantOverride("h_separation", 2);
-            grid.AddThemeConstantOverride("v_separation", 2);
-            parent.AddChild(grid);
-            grids.Add(grid);
-            return grid;
+            townCell.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            priceCell.CustomMinimumSize = new Vector2(143, 0);
+            changeCell.CustomMinimumSize = new Vector2(112, 0);
+            priceCell.HorizontalAlignment = changeCell.HorizontalAlignment = HorizontalAlignment.Right;
+            return Ui.Row(townCell, priceCell, changeCell);
         }
-        var headings = Grid(table);
-        headings.AddChild(Ui.Label("GOOD", 12, UiTheme.InkSoft));
-        foreach (var t in towns)
+
+        void DrawQuote(bool focusTown = false)
         {
-            var l = Ui.Label(Short(t.Name), 13, UiTheme.InkSoft);
-            l.HorizontalAlignment = HorizontalAlignment.Right;
-            l.CustomMinimumSize = new Vector2(80, 0);
-            headings.AddChild(l);
-        }
-        var choices = new GoodsList(g, GoodsView.PriceBook, include: x => _bookFilter == "all" || x.Category == _bookFilter);
-        foreach (var group in g.Sectors.Groups(choices.Items, x => x.Sector))
-        {
-            var grid = Grid(g.Sectors.Section(table, "pricebook", group.Key, group.Count()));
-            foreach (var gd in group.OrderBy(SectorGuide.Stage))
+            int offset = townList?.ScrollVertical ?? 0;
+            Ui.Clear(left);
+            Ui.Clear(right);
+            date.Text = $"{g.Snap.Day} {Ui.MonthName(g.Snap.Month)} {g.Snap.Year}";
+            catalogue = new GoodsList(g, GoodsView.PriceBook);
+            if (!catalogue.Items.SequenceEqual(goods))
             {
-                var quotes = towns.Select(t => g.Market(t.Id, gd.Id)).ToList();
-                var live = quotes.Where(q => q.Status == GoodStatus.Active).Select(q => (double)q.PriceFarthings).ToList();
-                double mean = live.Count == 0 ? 1 : live.Average();
-                string gid = gd.Id;
-                var name = Ui.Row(GoodIconRect(gid, 28));
-                var nm = Ui.Column(0);
-                var nml = Ui.Label(gd.Name, 16, UiTheme.Ink, true);
-                nml.CustomMinimumSize = new Vector2(130, 0);
-                nm.AddChild(nml);
-                nm.AddChild(Ui.Label("per " + Ui.PerUnit(gd), 12, UiTheme.InkSoft));
-                nm.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-                name.AddChild(nm);
-                grid.AddChild(Cell(name, gid == _bookGood ? new Color("fbf6e8") : new Color("f3ead5"), () => { _bookGood = gid; ShowPriceBook(); }, 205));
-                for (int i = 0; i < towns.Count; i++)
-                {
-                    var q = quotes[i];
-                    if (q.Status != GoodStatus.Active)
-                    {
-                        string note = q.Status == GoodStatus.Dormant && (choices.Expanded || g.Player.GoodsInPlay.Contains(gid)) ? "No trade here" : "–";
-                        grid.AddChild(Cell(Ui.Label(note, 12, UiTheme.InkSoft, true), new Color("f3ead5"), null, 80, right: true));
-                        continue;
-                    }
-                    double rel = q.PriceFarthings / mean;
-                    var (bg, ink) = rel <= 0.85 ? (CheapDeep, new Color("fbf6e8")) : rel <= 0.95 ? (CheapLight, UiTheme.Ink)
-                        : rel < 1.05 ? (new Color("f3ead5"), UiTheme.Ink) : rel < 1.15 ? (DearLight, UiTheme.Ink) : (DearDeep, new Color("fbf6e8"));
-                    var v = Ui.Label(Ui.Money(q.PriceFarthings * Ui.Lot(gd)), 16, ink);
-                    v.HorizontalAlignment = HorizontalAlignment.Right;
-                    var c = Cell(v, bg, () => { _bookGood = gid; ShowPriceBook(); }, 80, right: true);
-                    c.TooltipText = $"{gd.Name} in {towns[i].Name}: {Ui.UnitPrice(q.PriceFarthings, gd)}, {(rel - 1) * 100:+0;-0}% vs the national mean";
-                    grid.AddChild(c);
-                }
+                goods = catalogue.Items;
+                if (!goods.Any(x => x.Id == _bookGood) && goods.Count > 0) _bookGood = goods[0].Id;
+                PickGoods();
             }
-        }
-        SectorGuide.Align(grids);
-        left.body.AddChild(Ui.Scroll(table));
-        choices.AddToggle(left.body, () => ShowPriceBook());
-        var key = Ui.Row();
-        foreach (var (col, lbl) in new[] { (CheapDeep, "CHEAP"), (CheapLight, ""), (new Color("f3ead5"), "MEAN"), (DearLight, ""), (DearDeep, "DEAR") })
-        {
-            key.AddChild(new ColorRect { Color = col, CustomMinimumSize = new Vector2(26, 12) });
-            if (lbl != "") key.AddChild(Ui.Label(lbl, 11, UiTheme.InkSoft));
-        }
-        key.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-        key.AddChild(Ui.Label("Shading: distance from the national mean", 13, UiTheme.InkSoft));
-        left.body.AddChild(key);
+            var gd = g.Good(_bookGood);
+            icon.Texture = GoodIcon(gd.Id);
+            var live = towns.Select(id => g.Market(id, gd.Id)).Where(m => m.Status == GoodStatus.Active).ToList();
+            double mean = live.Count == 0 ? 0 : live.Average(m => (double)m.PriceFarthings);
+            string Offset(long price) => mean <= 0 ? "–" : ((price / mean - 1) * 100).ToString("+0;−0;0", CultureInfo.InvariantCulture) + "%";
+            string unit = Ui.PerUnit(gd);
+            long lot = Ui.Lot(gd);
+            var headings = Row(Ui.Caps("Town"), Ui.Caps("Per " + unit), Ui.Caps("Vs mean"));
+            left.AddChild(Ui.Pad(headings, 9));
+            var rows = Ui.Column(4);
+            var scroller = Ui.Scroll(rows);
+            townList = scroller;
+            scroller.HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever;
+            scroller.VerticalScrollMode = ScrollContainer.ScrollMode.Reserve;
+            left.AddChild(scroller);
+            catalogue.AddToggle(left, () => DrawQuote());
+            foreach (string id in towns)
+            {
+                var quote = g.Market(id, gd.Id);
+                var active = selected == id;
+                var ink = active ? Palette.PaperLight : Palette.Ink;
+                string price = quote.Status == GoodStatus.Active ? Ui.Money(quote.PriceFarthings * lot) : quote.Status == GoodStatus.Dormant ? "No trade here" : "–";
+                var line = Row(Ui.Label((active ? "›  " : "    ") + CityName(id), 17, ink),
+                    Figure(price, ink), Figure(quote.Status == GoodStatus.Active ? Offset(quote.PriceFarthings) : "–", ink));
+                line.MouseFilter = MouseFilterEnum.Ignore;
+                foreach (Control child in line.GetChildren()) child.MouseFilter = MouseFilterEnum.Ignore;
+                var b = new Button
+                {
+                    CustomMinimumSize = new Vector2(0, 54), MouseDefaultCursorShape = CursorShape.PointingHand,
+                    TooltipText = quote.Status == GoodStatus.Active ? $"{gd.Name} in {CityName(id)} · {price} per {unit} · {Offset(quote.PriceFarthings)} against the national mean"
+                        : $"No market for {gd.Name.ToLowerInvariant()} in {CityName(id)}."
+                };
+                foreach (string style in new[] { "normal", "hover", "pressed" })
+                    b.AddThemeStyleboxOverride(style, UiTheme.Box(active ? Palette.Prussian : style == "normal" ? Palette.PaperLight : Palette.PaperDeep, active ? Palette.Gilt : Palette.PaperEdge, 1, 0, 0, 0));
+                b.AddChild(line);
+                line.SetAnchorsPreset(LayoutPreset.FullRect);
+                line.OffsetLeft = 9; line.OffsetRight = -9;
+                b.Pressed += () => { selected = id; _bookTown = id; DrawQuote(true); };
+                rows.AddChild(b);
+                if (active && focusTown) b.CallDeferred(Control.MethodName.GrabFocus);
+            }
+            if (offset != 0) scroller.SetDeferred(ScrollContainer.PropertyName.ScrollVertical, offset);
+            left.AddChild(Ui.Rule());
+            left.AddChild(Ui.Row(Ui.Label("National mean", 17, UiTheme.Ink, true),
+                Figure(mean > 0 ? $"{Ui.Money((long)Math.Round(mean * lot))} per {unit}" : "–", UiTheme.Ink)));
 
-        // ── Right page: the selected good.
-        var right = Page();
-        spread.AddChild(right.page);
+            string here = selected;
+            var local = g.Market(here, gd.Id);
+            bool pinned = _pinnedGood == gd.Id && (_pinnedTown ?? _city) == here;
+            var pin = Ui.Button(pinned ? "Unpin" : "Pin", () =>
+            {
+                _pinnedGood = pinned ? null : gd.Id;
+                _pinnedTown = pinned ? null : here;
+                RefreshDock();
+                DrawQuote();
+            }, "Keep this town and good in the price dock.");
+            pin.FocusMode = FocusModeEnum.All;
+            right.AddChild(Ui.Row(Ui.Label(CityName(here), 23, UiTheme.Ink, true), pin));
+            right.AddChild(Ui.Label(local.Status == GoodStatus.Active ? Ui.UnitPrice(local.PriceFarthings, gd) : local.Status == GoodStatus.Dormant ? "No trade here" : "No market here", 23, Palette.Prussian, true));
+            bool hasHistory = local.Status == GoodStatus.Active && g.PriceHistory.TryGetValue(here + "/" + gd.Id, out var prices) && prices.Count > 1;
+            if (outlook || !hasHistory)
+            {
+                var notes = Ui.Column(10);
+                void Fact(string name, string value)
+                {
+                    var number = Ui.Label(value, 15);
+                    number.HorizontalAlignment = HorizontalAlignment.Right;
+                    notes.AddChild(Ui.Row(Ui.Label(name, 15, Palette.InkSoft, true), number));
+                }
+                Fact("Your warehouse", $"{Ui.Qty(g.Holding(here, gd.Id))} {gd.Unit}");
+                if (local.Status == GoodStatus.Active)
+                {
+                    Fact("Market stock", $"{Ui.Qty(local.Stock)} {gd.Unit}");
+                    if (local.Stock >= lot)
+                        Fact($"Cost to buy {unit}", Ui.Money(g.Sim.QuoteBuy(here, gd.Id, lot)));
+                }
+                notes.AddChild(Ui.Rule());
+                if (!outlook)
+                {
+                    if (local.Status == GoodStatus.Active) notes.AddChild(Ui.Italic("Price history begins after the next posting.", 15, Palette.InkSoft, true));
+                    else notes.AddChild(Ui.Italic("Choose another town to compare market prices.", 15, Palette.InkSoft, true));
+                }
+                else
+                {
+                    var trends = g.Snap.Trends.Where(t => t.Good == gd.Id && t.Active && t.Announced
+                        && g.Data.Trends.Any(x => x.Id == t.Id && x.AppliesTo(g.City(here).Index))).ToList();
+                    if (trends.Count == 0) notes.AddChild(Ui.Italic("No active trend announced.", 15));
+                    foreach (var change in trends)
+                        Fact(change.Name, $"{PctSigned(PerDecade(change.MeanPermille))} per decade");
+                    notes.AddChild(Ui.Button("Full outlook in Intelligence ›", () => OpenInfo("goods", gd.Id)));
+                }
+                var detail = Ui.Scroll(notes);
+                detail.HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever;
+                detail.VerticalScrollMode = ScrollContainer.ScrollMode.Reserve;
+                right.AddChild(detail);
+            }
+            else
+            {
+                right.AddChild(Ui.Label($"Monthly · {CityName(here)} against the range of home markets", 13, Palette.InkSoft, true));
+                var chart = PriceCurrentChart(g, gd, towns, town: here);
+                chart.SizeFlagsVertical = SizeFlags.ExpandFill;
+                right.AddChild(chart);
+            }
+            var actions = new HFlowContainer();
+            var ship = RouteDialog.PlanButton("Plan a shipment", () =>
+                OpenRoutePlanner(here, null, gd.Id, () => ShowPriceBook(gd.Id, here)), primary: true,
+                tip: gd.Tradable ? $"From {CityName(here)} · {gd.Name}" : "This good cannot be shipped.");
+            ship.Disabled = !gd.Tradable;
+            actions.AddChild(ship);
+            actions.AddChild(Ui.Button(outlook ? "‹ History" : "Outlook", () => { outlook = !outlook; DrawQuote(); }));
+            actions.AddChild(Ui.Button("Compendium", () => Compendium.Open(this, "goods:" + gd.Id)));
+            foreach (Control button in actions.GetChildren()) button.FocusMode = FocusModeEnum.All;
+            right.AddChild(actions);
+        }
+
+        picker.ItemSelected += index => { _bookGood = goods[picker.GetItemId((int)index)].Id; DrawQuote(); };
+        DrawQuote();
         AddChild(dim);
-        _overlay = _priceBookOverlay = dim;
-        _priceBookMonth = g.MyMonths.Count;
-        if (_bookGood == "")
+        _overlay = dim;
+        void UpdateQuote()
         {
-            right.body.AddChild(Ui.Label("No goods in trade.", 15, UiTheme.InkSoft));
-            return;
+            if (_overlay == dim && dim.IsInsideTree() && g.NewWeek) DrawQuote();
         }
-        var sel = g.Good(_bookGood);
-        right.body.AddChild(Ui.Label("SELECTED", 12, UiTheme.InkSoft));
-        var st = Ui.Row(GoodIconRect(sel.Id, 40), Ui.Label(sel.Name, 32, UiTheme.Ink), Ui.Label("per " + Ui.PerUnit(sel), 17, UiTheme.InkSoft));
-        right.body.AddChild(st);
-        var here = g.Market(_city, sel.Id);
-        var homeLive = towns.Select(t => g.Market(t.Id, sel.Id)).Where(m => m.Status == GoodStatus.Active).Select(m => (double)m.PriceFarthings).ToList();
-        double nmean = homeLive.Count == 0 ? 0 : homeLive.Average();
-        var figs = Ui.Row();
-        figs.AddThemeConstantOverride("separation", 36);
-        long lot = Ui.Lot(sel);
-        figs.AddChild(Fig(g.City(_city).Name.ToUpperInvariant(), here.Status == GoodStatus.Active ? Ui.Money(here.PriceFarthings * lot) : here.Status == GoodStatus.Dormant ? "No trade here" : "–", here.Status == GoodStatus.Active ? UiTheme.Ink : UiTheme.InkSoft));
-        figs.AddChild(Fig("NATIONAL MEAN", nmean > 0 ? Ui.Money((long)Math.Round(nmean * lot)) : "–", UiTheme.Ink));
-        if (here.Status == GoodStatus.Active && nmean > 0)
-        {
-            double d = (here.PriceFarthings / nmean - 1) * 100;
-            figs.AddChild(Fig("VS MEAN", d.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "%", d > 0 ? DearDeep : d < 0 ? CheapDeep : Palette.Ink));
-        }
-        right.body.AddChild(figs);
-        var bchart = PriceCurrentChart(g, sel, towns.Select(t => t.Id).ToList());
-        bchart.SizeFlagsVertical = SizeFlags.ExpandFill;
-        bchart.MinMock = new Vector2(320, 420);
-        right.body.AddChild(bchart);
-        var pin = Ui.Button(_pinnedGood == sel.Id ? "Pinned ✓" : "Pin this good", () => { _pinnedGood = _pinnedGood == sel.Id ? null : sel.Id; ShowPriceBook(); RefreshDock(); },
-            "Keep this good's chart in the dock at the foot of the map");
-        pin.ToggleMode = true;
-        pin.SetPressedNoSignal(_pinnedGood == sel.Id);
-        var acts = Ui.Row(
-            Ui.Button("Plan a shipment", () => { OpenRoutePlanner(null, null, sel.Id); }, "Open the route planner with this good"),
-            pin,
-            Ui.Button("In the Compendium", () => Compendium.Open(this, "goods:" + sel.Id), "The good's history and uses"));
-        right.body.AddChild(acts);
-
-
-        static (PanelContainer page, VBoxContainer body) Page()
-        {
-            var p = new PanelContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-            p.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Rule, 1, 0, 34, 26));
-            var b = Ui.Column(14);
-            p.AddChild(b);
-            return (p, b);
-        }
-
-        static Control Fig(string label, string value, Color color)
-        {
-            var c = Ui.Column(0);
-            c.AddChild(Ui.Label(label, 12, UiTheme.InkSoft));
-            c.AddChild(Ui.Label(value, 28, color));
-            return c;
-        }
+        g.Changed += UpdateQuote;
+        dim.TreeExiting += () => g.Changed -= UpdateQuote;
     }
 
-    /// <summary>
-    /// A good's price by town on the engraved BandChart (_mock_ledger_screen): the last <paramref name="months"/> months,
-    /// one line style per town (your town first in bold), dated ticks each January, legend underneath.
-    /// </summary>
-    private Widgets.BandChart PriceCurrentChart(GameSession g, IRGuild.Sim.Data.Good sel, IReadOnlyList<string> townIds, int months = 121, bool legend = true)
+    private Widgets.BandChart PriceCurrentChart(GameSession g, IRGuild.Sim.Data.Good sel, IReadOnlyList<string> townIds,
+        int months = 121, bool legend = true, string? town = null)
     {
         long lot = Ui.Lot(sel);
         var chart = new Widgets.BandChart { Format = v => Ui.Money((long)Math.Round(v * lot)), Legend = legend, ShowToday = true, TodaySuffix = "" };
+        var selected = town ?? _pinnedTown ?? _city;
         var ids = townIds.Where(id => g.Market(id, sel.Id).Status == GoodStatus.Active && g.PriceHistory.ContainsKey(id + "/" + sel.Id)).ToList();
-        if (ids.Count == 0) return chart;
-        ids = ids.OrderBy(id => id == _city ? 0 : 1).ToList();
-        int total = ids.Min(id => g.PriceHistory[id + "/" + sel.Id].Count);
-        int n = Math.Min(total, months);
-        int nowMonth = g.Snap.Year * 12 + g.Snap.Month, first = nowMonth - (n - 1);
-        int yearsShown = (n + 11) / 12, every = yearsShown > 6 ? 2 : 1;
+        if (!ids.Contains(selected)) return chart;
+        var histories = ids.Select(id => g.PriceHistory[id + "/" + sel.Id]).ToList();
+        int n = Math.Min(histories.Min(h => h.Count), months);
+        int first = g.Snap.Year * 12 + g.Snap.Month - n + 1;
+        int every = n > 72 ? 2 : 1;
         chart.XLabels = Enumerable.Range(0, n).Select(i => (first + i) % 12 == 0 && ((first + i) / 12) % every == 0
             ? ((first + i) / 12).ToString(CultureInfo.InvariantCulture) : null).ToList();
-        int k = 0;
-        foreach (var id in ids)
-        {
-            var h = g.PriceHistory[id + "/" + sel.Id];
-            var vals = Enumerable.Range(h.Count - n, n).Select(i => (double?)h[i]).ToList();
-            var col = g.Sectors.Ink(sel.Sector);
-            var dash = Widgets.Kit.Pattern(k++);
-            chart.Series.Add(new Widgets.ChartSeries(Short(g.City(id).Name), vals, col, dash, id == _city ? 3f : 2f));
-        }
+        chart.BandLow = Enumerable.Range(0, n).Select(i => histories.Min(h => (double)h[h.Count - n + i])).ToList();
+        chart.BandHigh = Enumerable.Range(0, n).Select(i => histories.Max(h => (double)h[h.Count - n + i])).ToList();
+        var chosen = g.PriceHistory[selected + "/" + sel.Id];
+        chart.Series.Add(new Widgets.ChartSeries(Short(g.City(selected).Name), chosen.Skip(chosen.Count - n).Select(v => (double?)v).ToList(), g.Sectors.Ink(sel.Sector), Width: 3));
         return chart;
     }
 
     private static string Short(string town) => town.Replace(" upon Tyne", "");
 
-    private Control GoodIconRect(string good, int px) => new TextureRect
+    private TextureRect GoodIconRect(string good, int px) => new TextureRect
     {
         Texture = GoodIcon(good), CustomMinimumSize = new Vector2(px, px),
         ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,

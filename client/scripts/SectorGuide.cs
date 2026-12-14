@@ -37,6 +37,7 @@ internal sealed class SectorGuide
         return ink;
     }
 
+    public void Reveal(string view, string sector) => _folded.Remove((view, sector));
     public Color Ink(string sector) => _inks.GetValueOrDefault(sector, Palette.InkSoft);
     public Color Tint(string sector) => Palette.Paper.Lerp(Ink(sector), .25f);
     public string FamilySector(ArtsData.Family family, ArtsData data)

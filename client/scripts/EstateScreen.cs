@@ -103,8 +103,10 @@ public partial class Main
     private void SeatsList(VBoxContainer body, GameSession g)
     {
         var fams = g.Snap.Families!.Where(f => !f.Extinct).ToList();
-        body.AddChild(Kit.Label("Country seats", Kit.Bold, 28, Palette.Ink));
-        body.AddChild(Kit.Label("Who has a house in the country, and how far each has risen. Your rivals' seats show how they spend their profits.", Kit.Italic, 16, Palette.InkSoft, true));
+        var heading = Kit.Label("Country seats", Kit.Bold, 28, Palette.Ink);
+        heading.MouseFilter = MouseFilterEnum.Pass;
+        heading.TooltipText = "A seat appears on the map when a family buys its first land. The house rises as construction progresses.";
+        body.AddChild(heading);
         void Group(string title, IEnumerable<FamilySnapshot> list)
         {
             body.AddChild(Kit.Label(title.ToUpperInvariant(), Kit.Caps, 13, Palette.InkSoft));
@@ -114,8 +116,6 @@ public partial class Main
         var houses = fams.Where(f => f.Firm != null && f.Firm != g.Me).OrderByDescending(f => f.LandFarthings);
         Group("Manufacturing and merchant houses", mine.Concat(houses));
         Group("Old landed families", fams.Where(f => f.Firm == null && f.Seat != null).OrderByDescending(f => f.LandFarthings).Take(8));
-        body.AddChild(Kit.Label("Click a seat, here or on the map, to go up to the house. A seat appears on the map when a family buys its first land; the house rises over the building years.",
-            Kit.Italic, 15, Palette.InkSoft, true));
     }
 
     private Control SeatRow(GameSession g, FamilySnapshot f)
@@ -128,7 +128,17 @@ public partial class Main
         sb.SetContentMarginAll(Kit.Px(10));
         card.AddThemeStyleboxOverride("panel", sb);
         string id = f.Id;
-        card.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) ShowEstate(id); };
+        card.FocusMode = FocusModeEnum.All;
+        card.AccessibilityName = f.Seat?.Name ?? f.Surname;
+        card.TooltipText = $"Visit the {f.Surname} family";
+        card.GuiInput += e =>
+        {
+            if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } || e.IsActionPressed("ui_accept"))
+            {
+                card.AcceptEvent();
+                ShowEstate(id);
+            }
+        };
         var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", Kit.Px(12));
         var swatch = new ColorRect { Color = MapView.FamilyColour(f.Surname), CustomMinimumSize = new Vector2(Kit.Px(14), Kit.Px(36)), MouseFilter = MouseFilterEnum.Ignore };
@@ -137,10 +147,10 @@ public partial class Main
         names.AddThemeConstantOverride("separation", 0);
         var top = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         top.AddThemeConstantOverride("separation", Kit.Px(8));
-        top.AddChild(Kit.Label(f.Seat?.Name ?? "No seat yet", Kit.Bold, 20, f.Seat == null ? Palette.InkSoft : Palette.Ink));
+        top.AddChild(Kit.Label(f.Seat?.Name ?? "No seat yet", Kit.Bold, 20, f.Seat == null ? Palette.InkSoft : Palette.Ink, true));
         if (f.Seat != null)
         {
-            var (t, c) = f.House switch { "built" => ("BUILT", Palette.Verdigris), "building" => ("BUILDING", Palette.Umber), _ => ("LAND ONLY", Palette.InkFaint) };
+            var (t, c) = f.House switch { "built" => ("BUILT", Palette.Prussian), "building" => ("BUILDING", Palette.Umber), _ => ("LAND ONLY", Palette.InkFaint) };
             var tag = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkCenter };
             var ts = new StyleBoxFlat { BgColor = new Color(c, 0.06f), BorderColor = c };
             ts.SetBorderWidthAll(1);
@@ -157,7 +167,7 @@ public partial class Main
         if (f.Title > 0) bits.Add("titled");
         else if (f.Seats > 0) bits.Add("MP");
         else if (f.Magistrate) bits.Add("magistrate");
-        names.AddChild(Kit.Label(string.Join(" · ", bits), Kit.Italic, 15, Palette.InkSoft));
+        names.AddChild(Kit.Label(string.Join(" · ", bits), Kit.Serif, 15, Palette.InkSoft, true));
         row.AddChild(names);
         var land = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         land.AddThemeConstantOverride("separation", 0);
