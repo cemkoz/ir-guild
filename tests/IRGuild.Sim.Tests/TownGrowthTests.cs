@@ -84,7 +84,9 @@ public class TownGrowthTests
         Assert.True(g1.WorksPeople - g0.WorksPeople is > 4_000 and < 5_100, $"{g1.WorksPeople - g0.WorksPeople}");
         Assert.True(g1.Target > g0.Target);
         Months(control, 119); Months(built, 119);
-        Assert.True(Town(built, "manchester").Population > Town(control, "manchester").Population + 3_000);
+        // Ten years on, about half the first-month works effect remains in the gap: the sheds displace some background weaving,
+        // and carriers that pay the market wedge (ADR-031) leave Manchester's yarn and cloth markets a little thinner.
+        Assert.True(Town(built, "manchester").Population > Town(control, "manchester").Population + 2_000, $"{Town(built, "manchester").Population} vs {Town(control, "manchester").Population}");
     }
 
     [Fact]

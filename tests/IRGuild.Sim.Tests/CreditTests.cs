@@ -119,14 +119,14 @@ public class CreditTests
         long face = offer.BillFace;
         long cash0 = sim.Snapshot().Player!.Cash;
         sim.Execute(new DiscountBillCommand(sim.Tick, P, bank.Id, face, 2, Renew: false));
-        var loan = sim.Snapshot().Credit!.Loans.Single(l => l.Kind == "bill");
+        var loan = sim.Snapshot().Credit!.Loans.Single(l => l.Kind == "bill" && l.Firm == P);
         long proceeds = face - loan.InterestPaid - loan.FeesPaid;
         Assert.Equal(cash0 + proceeds, sim.Snapshot().Player!.Cash);
         Assert.True(loan.InterestPaid > 0 && loan.FeesPaid > 0);
         // Discount ≈ 5% × 2/12 × face.
         Assert.InRange(loan.InterestPaid, face * 50 * 2 / 12 / 1000 - 1, face * 50 * 2 / 12 / 1000 + 1);
         sim.StepMonth(); sim.StepMonth(); sim.StepMonth();
-        Assert.DoesNotContain(sim.Snapshot().Credit!.Loans, l => l.Kind == "bill");
+        Assert.DoesNotContain(sim.Snapshot().Credit!.Loans, l => l.Kind == "bill" && l.Firm == P);
     }
 
     [Fact]

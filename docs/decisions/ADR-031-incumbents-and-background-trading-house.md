@@ -1,7 +1,7 @@
-# ADR-031 (draft): Incumbent works and a background trading house
+# ADR-031: Incumbent works and a background trading house
 
-Status: **draft, nothing switched on.** Every key below defaults off and the state hash on main is unchanged. Cem picks a variant
-before anything lands. Report: `playtest/reports/2026-12-14-incumbents-and-trading-house.md`.
+Status: **trading house accepted (2026-12-14); incumbents parked.** Cem chose "Trading house, k = 1.2": `economy.json` sets
+`carriersPayWedge: true` and `carrierYieldMultiplier: 1.2`. The incumbent keys stay in the code, off. Report: `playtest/reports/2026-12-14-incumbents-and-trading-house.md`.
 
 ## Context
 Cem wants profit to equal a firm's cost advantage over the baseline it displaces, and an integration premium. He asked for two tests:
@@ -45,6 +45,6 @@ Lane detection is by route endpoints (from, to, good). A multi-hop player route 
 - **The step-back multiplier k is a rent dial with a threshold.** Arbitrageur median CAGR: 6.0% (off), 8.3% (1.2), 25.5% (1.3),
   23.7% (1.5), 27.7% (2.0). At 1.2, 3 of 8 seeds already reach ~17%.
 
-## Proposed decision (for Cem)
+## Decision
 Land `carriersPayWedge: true` with `carrierYieldMultiplier: 1.2`. Keep the incumbent keys in the code, off, until the integration
 problem has a fix. The candidate fix is incumbents with a sunk-labour share below 1, so they are partly price-elastic.
