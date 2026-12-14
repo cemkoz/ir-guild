@@ -1,6 +1,14 @@
 # Town plots v2: more slots for a bigger catalogue (spec for the client owner)
 
-Status: proposal, 2026-12-14. Sim side ships with goods wave 1 (ADR-036 construction bills PR). Client owner: ChatGPT.
+Status: sim steps 1–2 shipped 2026-12-14. Leased ground (step 3) is deferred, because hands-off peak use is 24% and
+plots don't bind yet; it returns with goods wave 1 if needed. Client owner: ChatGPT.
+
+**Shipped (sim):** base plots in `data/game/cities.json`. Growth plots come from `tools/towns/build_towns.py --keep-base`
+(`GROWTH_COUNT`, log-spaced between the 1770 population and the census peak). New plots take the next ids, kind by kind.
+A plot id that used to be a growth plot (e.g. Manchester `riverside-10`) is now a base plot, open from 1770. Saves keep
+their buildings. The growth ring is renumbered after the new base plots, and `CitySnapshot.Growth.UpcomingPlots` lists
+each plot with its opening population. Probe (4 seeds × 141 years, 6 rival houses): peak use is 24% of open plots,
+against 42% on main.
 Do not start the redraw until Cem approves a mock (rule of 2026-12-13: every screen redesign is shown to Cem first).
 
 ## Why

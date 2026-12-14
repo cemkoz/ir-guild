@@ -502,8 +502,8 @@
         "mode": "ocean",
         "miles": 4800,
         "lagDays": 60,
-        "capacityTonnesPerMonth": 800,
-        "notes": "Union blockade of the Confederacy: the Cotton Famine",
+        "capacityTonnesPerMonth": 40,
+        "notes": "Union blockade of the Confederacy: the Cotton Famine. Capacity at game scale (the sim cotton trade is ~1/35 of history) so the US share of UK imports falls to a few % as in 1862-64 (raw_cotton_imports_by_origin)",
         "lossRate": 0.3
       },
       {
@@ -708,6 +708,52 @@
     ],
     "calibration": "placeholder-phase0",
     "notes": "ADR-008 placeholders. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1870: all-British submarine cable to Bombay June 1870; the 1865 overland/Persian Gulf line was slow and unreliable (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
+    "telegraphYear": 1870
+  },
+  {
+    "from": "liverpool",
+    "to": "bombay",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "ocean",
+        "miles": 11000,
+        "lagDays": 150,
+        "capacityTonnesPerMonth": 5,
+        "notes": "East India Company monopoly: a little Surat cotton on licensed ships",
+        "privateTrade": false,
+        "lossRate": 0.04
+      },
+      {
+        "fromYear": 1814,
+        "mode": "ocean",
+        "miles": 11000,
+        "lagDays": 130,
+        "capacityTonnesPerMonth": 8000,
+        "notes": "Charter Act 1813: India opened to private traders",
+        "lossRate": 0.03
+      },
+      {
+        "fromYear": 1840,
+        "mode": "ocean",
+        "miles": 11000,
+        "lagDays": 110,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Faster sailing ships",
+        "lossRate": 0.02
+      },
+      {
+        "fromYear": 1870,
+        "mode": "ocean_steam",
+        "miles": 6200,
+        "lagDays": 30,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Suez Canal and steamers",
+        "lossRate": 0.01
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Indian raw cotton to Liverpool (Cem 2026-12-14). Eras as London-Bombay; pre-1814 capacity cut to licensed EIC freight. Capacities, lags, loss rates placeholder-phase0. Dates (L) from research (Charter Acts 1813/1833, Embargo 1807-09, War of 1812, Continental System 1806-14, Union blockade 1861-65, Suez 1869); miles, lags, capacities, loss rates (P) until Gemini T9. telegraphYear 1870: all-British submarine cable to Bombay June 1870; the 1865 overland/Persian Gulf line was slow and unreliable (data/history uk_telegraph_and_cable_opening_dates_1839_1874).",
     "telegraphYear": 1870
   },
   {

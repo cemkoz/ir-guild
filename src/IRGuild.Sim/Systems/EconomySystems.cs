@@ -232,6 +232,18 @@ internal static class EconomySystems
         }
     }
 
+    /// <summary>Background utilisation (economy.backgroundSmoothBand b): full output while the margin is positive; below break-even
+    /// putting-out work tapers (fewer hands, shorter weeks) as u = 1 + margin/(b·c), c = unit cost, reaching 0 at margin −b·c.
+    /// b = 0 is the old on/off rule, which made workshops' input buying jump week to week around break-even.</summary>
+    internal static long SmoothedBatches(long batches, long margin, long unitCost, Fixed band)
+    {
+        long width = band > Fixed.Zero ? band.MulRound(unitCost) : 0;
+        if (width <= 0) return margin > 0 ? batches : 0;
+        if (margin <= -width) return 0;
+        if (margin >= 0) return batches;
+        return (long)((Int128)batches * (margin + width) / width);
+    }
+
     /// <summary>One week of a background workshop running recipe <paramref name="recipe"/> in town c, up to its monthly batches,
     /// when it pays at local prices and while inputs last.</summary>
     private static void RunBackground(GameData data, WorldState s, int c, int recipe, long batchesPerMonth, int week, Fixed costMultiplier, int incumbentSlot = -1)
@@ -261,7 +273,8 @@ internal static class EconomySystems
         long batches = GameClock.Slice(batchesPerMonth, week, GameClock.WeeksPerMonth);
         if (!incumbent || e.IncumbentMode == 0)
         {
-            if (margin <= 0) return;
+            batches = SmoothedBatches(batches, margin, conv + inputCost, e.BackgroundSmoothBand);
+            if (batches <= 0) return;
         }
         else if (margin <= 0)
         {
@@ -380,7 +393,18 @@ internal static class EconomySystems
                     // A background trading house (ADR-031 draft) buys and sells through the same markets as anyone: it pays the wedge
                     // at both ends, so a firm on the same lane at the same costs earns the carriers' margin rather than less than nothing.
                     Fixed wedges = data.Economy.CarriersPayWedge ? Markets.Wedge(data, s, from, g) + Markets.Wedge(data, s, to, g) : Fixed.Zero;
-                    long minNet = (data.Economy.MinArbitrageMargin + Transport.Era(data, s, link.Index).LossRate + wedges).MulRound(pFrom);
+                    Fixed margin = data.Economy.MinArbitrageMargin;
+                    if (data.Economy.CarrierDeepMarketShare > Fixed.Zero)
+                    {
+                        // Deep staple markets (Liverpool cotton) ran on brokers' commissions of ~½–1%; thin ones needed a merchant's
+                        // full margin. Margin and fee scale with the depth of the two markets; the spread is paid in full.
+                        Fixed dF = CarrierDepthShare(data, s, from, g), dT = CarrierDepthShare(data, s, to, g);
+                        margin = margin * (dF + dT) * Fixed.Half;
+                        if (data.Economy.CarriersPayWedge)
+                            wedges = (Markets.Spread(data, s, from, g) + Markets.Spread(data, s, to, g)) * Fixed.Half
+                                + data.Economy.MarketFeeShare * (dF + dT);
+                    }
+                    long minNet = (margin + Transport.Era(data, s, link.Index).LossRate + wedges).MulRound(pFrom);
                     // It leaves a lane a player is working, and comes back only when the gap exceeds k × its cost, so a player
                     // can't hold a gap open for ever as a free monopoly.
                     if (playerLane is not null && playerLane[(from * s.CityCount + to) * s.GoodCount + g])
@@ -416,9 +440,15 @@ internal static class EconomySystems
                     long harmonic = (long)((Int128)sFrom * sTo / (sFrom + sTo));
                     Fixed perWeek = data.Economy.TraderShareOfStockPerMonth;
                     long qStar = (Fixed.Ratio(excessPermille, 1000) / data.Economy.PriceFlexibility).MulRound(harmonic);
-                    long desired = Math2.MaxLong(0, s.CarrierFlow[flowIx] + perWeek.MulRound(qStar));
+                    // Damped (economy.carrierFlowMemory λ > 0): a standing flow learnt slowly (f̄ += λ(f − f̄)) plus a proportional
+                    // response to the gap. Integrating the gap directly makes flow and stock a double integrator, which cycles
+                    // between shipping hard and stopping (e.g. Newcastle coal to London, ~15 weeks).
+                    Fixed memory = data.Economy.CarrierFlowMemory;
+                    long baseFlow = memory > Fixed.Zero ? s.CarrierFlowAvg[flowIx] : s.CarrierFlow[flowIx];
+                    long desired = Math2.MaxLong(0, baseFlow + perWeek.MulRound(qStar));
                     long qty = Math2.MaxLong(0, Math2.MinLong(Math2.MinLong(desired, fits), s.Stock[ixFrom] / 2));
                     s.CarrierFlow[flowIx] = qty;
+                    if (memory > Fixed.Zero) s.CarrierFlowAvg[flowIx] += memory.MulRound(qty - s.CarrierFlowAvg[flowIx]);
                     if (qty <= 0) continue;
                     incoming[ixTo] += qty;
                     s.Stock[ixFrom] -= qty;
@@ -431,6 +461,17 @@ internal static class EconomySystems
             }
         }
         s.NewsWeek++;
+    }
+
+    /// <summary>Share of carriers' full margin and fee in market (c, g): economy.carrierDeepMarketShare at the base spread, 1 at
+    /// bidAskSpreadMax, linear in between.</summary>
+    internal static Fixed CarrierDepthShare(GameData data, WorldState s, int c, int g)
+    {
+        var e = data.Economy;
+        Fixed range = e.BidAskSpreadMax - e.BidAskSpread;
+        if (range <= Fixed.Zero) return Fixed.One;
+        Fixed t = Fixed.Clamp((Markets.Spread(data, s, c, g) - e.BidAskSpread) / range, Fixed.Zero, Fixed.One);
+        return e.CarrierDeepMarketShare + (Fixed.One - e.CarrierDeepMarketShare) * t;
     }
 
     /// <summary>Iso-elastic stock pricing: p = p̄ (S*/S)^η, clamped to [floor·p̄, ceiling·p̄].</summary>

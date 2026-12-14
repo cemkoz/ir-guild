@@ -181,6 +181,7 @@ public static class DynastySystem
         foreach (var fam in st.Families) if (!fam.Extinct) Succession(data, s, fam, year);
         Recompute(data, s);
         KnowHowAndSchooling(data, s, year);
+        Experience.Teach(data, s); // ADR-036: heads learn from hired expert managers
         Recompute(data, s);
         Marriage.Clear(data, s, year);
         Departures(data, s, year);
@@ -195,6 +196,29 @@ public static class DynastySystem
         ReplaceExtinct(data, s, year);
     }
 
+    /// <summary>
+    /// Land rent, monthly (ADR-034 addendum): a twelfth of the year's rent at the family's land value, into the firm's cash on its own
+    /// ledger line (not Family), or into a background family's wealth. Was paid once a year in January inside Family.
+    /// </summary>
+    private static void Rents(GameData data, WorldState s)
+    {
+        var dd = data.Dynasty!;
+        var st = s.Dynasty;
+        foreach (var fam in st.Families)
+        {
+            if (fam.Extinct) continue;
+            long year = (DynastyData.F(dd.File.Status.LandRentAnnual) * Traits.Head(dd, st, fam, t => t.LandRent)).MulRound(fam.LandValue);
+            fam.LastLandRent = year;
+            long month = year / GameClock.MonthsPerYear;
+            if (month <= 0) continue;
+            if (fam.Firm < 0) { fam.Wealth += month; continue; }
+            var f = s.Firms[fam.Firm];
+            if (f.Bankrupt) continue;
+            f.Cash += month;
+            f.RentThisMonth += month;
+        }
+    }
+
     private static void RentsAndJointures(GameData data, WorldState s, int year)
     {
         var dd = data.Dynasty!;
@@ -202,9 +226,6 @@ public static class DynastySystem
         foreach (var fam in st.Families)
         {
             if (fam.Extinct) continue;
-            long rent = (DynastyData.F(dd.File.Status.LandRentAnnual) * Traits.Head(dd, st, fam, t => t.LandRent)).MulRound(fam.LandValue);
-            fam.LastLandRent = rent;
-            Pay(s, fam, -rent);
             if (fam.Firm < 0) fam.Wealth += DynastyData.F(dd.File.Status.BackgroundWealthGrowth).MulRound(Math2.MaxLong(0, fam.Wealth));
         }
         foreach (var p in st.People)
@@ -477,6 +498,11 @@ public static class DynastySystem
         // ADR-028: a university college in the family's home town speeds its learning.
         var civicLearn = new Fixed[st.Families.Count];
         for (int i = 0; i < civicLearn.Length; i++) civicLearn[i] = Systems.InstitutionSystem.LearnFactor(data, s, st.Families[i].Firm);
+        // ADR-036: works per industry per family (more works, faster learning) for the learning-by-doing rate.
+        var worksIn = new int[st.Families.Count, dd.IndustryCount];
+        if (dd.Tiers)
+            foreach (var b in s.Buildings)
+                if (st.OfFirm(b.Firm) is { } of && dd.IndustryOfBuildingType[b.Type] is int bn && bn >= 0) worksIn[of.Index, bn]++;
         foreach (var p in st.People)
         {
             if (!p.Alive) continue;
@@ -497,7 +523,13 @@ public static class DynastySystem
             for (int n = 0; n < dd.IndustryCount; n++)
             {
                 Fixed k = p.KnowHow[n];
-                if (practise[n]) k += learn * Traits.LearnFactor(dd, p, n) * civicLearn[fam.Index] * (Fixed.One - k);
+                if (practise[n])
+                {
+                    // ADR-036: running works of tier t teaches only up to that tier's ceiling; already past it, nothing is lost.
+                    Fixed ceiling = Experience.PracticeCeiling(data, s, fam, n, p.Manages);
+                    Fixed rate = dd.Tiers ? Experience.LearnRate(dd, worksIn[fam.Index, n]) : learn;
+                    if (k < ceiling) k += rate * Traits.LearnFactor(dd, p, n) * civicLearn[fam.Index] * (ceiling - k);
+                }
                 else if (age >= adult) k -= decay * k;
                 if (taught[p.Id] is { } g) k += g[n];
                 p.KnowHow[n] = Fixed.Clamp(k, Fixed.Zero, Fixed.One);
@@ -703,6 +735,7 @@ public static class DynastySystem
         var st = s.Dynasty;
         if (dd is null || !st.Enabled) return;
         var sd = dd.File.Status;
+        Rents(data, s);
         if (sd.DrawingsBaseFarthings <= 0 && sd.DrawingsWealthRate == 0) return;
         foreach (var fam in st.Families)
         {
@@ -716,12 +749,23 @@ public static class DynastySystem
                 // Working capital first: the house keeps a reserve plus two months' running costs, and draws at most a sixth
                 // of what lies above it in any month.
                 var lm = f.LastMonth;
-                long reserve = sd.DrawingsReserveFarthings + 2 * (lm.Wages + lm.Purchases + lm.ProductionCosts + lm.Carriage + lm.Interest);
+                long reserve = sd.DrawingsReserveFarthings + 2 * (lm.Wages + lm.Purchases + lm.ProductionCosts + lm.Carriage + lm.Storage + lm.Interest);
                 month = Math2.MinLong(month, Math2.MaxLong(0, f.Cash - reserve) / 6);
             }
             else month = Math2.MinLong(month, Math2.MaxLong(0, fam.Wealth));
             Pay(s, fam, month);
         }
+    }
+
+    /// <summary>
+    /// The part of a year's drawings that the family's land brings on (Cem, 2026-12-14: land stays a status asset, explained on
+    /// screen): the wealth-rate share of drawings on the land's value at today's standing. Leaves out land's lift to standing.
+    /// </summary>
+    public static long LandDrawingsPerYear(GameData data, WorldState s, FamilyState fam)
+    {
+        var sd = data.Dynasty!.File.Status;
+        long raw = DynastyData.F(sd.DrawingsWealthRate).MulRound(fam.LandValue);
+        return ((Fixed.One + DynastyData.F(sd.DrawingsStatusSlope) * fam.Sigma) * Traits.DrawingsFactor(data.Dynasty, s.Dynasty, fam)).MulRound(raw);
     }
 
     public static long DrawingsPerYear(GameData data, WorldState s, FamilyState fam)

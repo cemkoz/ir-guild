@@ -1,6 +1,7 @@
 [
   {
     "id": "farm",
+    "tier": 1,
     "name": "Estate farm",
     "recipe": "farm_grain",
     "buildCostFarthings": 1497600,
@@ -14,6 +15,7 @@
   },
   {
     "id": "coal_pit",
+    "tier": 1,
     "name": "Coal pit",
     "recipe": "mine_coal",
     "buildCostFarthings": 960000,
@@ -27,6 +29,7 @@
   },
   {
     "id": "iron_mine",
+    "tier": 1,
     "name": "Ironstone mine",
     "recipe": "mine_iron_ore",
     "buildCostFarthings": 480000,
@@ -40,6 +43,7 @@
   },
   {
     "id": "blast_furnace",
+    "tier": 2,
     "name": "Coke blast furnace",
     "recipe": "smelt_pig_iron",
     "buildCostFarthings": 2304000,
@@ -53,6 +57,7 @@
   },
   {
     "id": "hardware_workshop",
+    "tier": 1,
     "name": "Hardware workshop",
     "recipe": "forge_hardware",
     "buildCostFarthings": 576000,
@@ -65,6 +70,7 @@
   },
   {
     "id": "cutlery_workshop",
+    "tier": 1,
     "name": "Cutlers' workshop",
     "recipe": "forge_cutlery",
     "buildCostFarthings": 576000,
@@ -78,6 +84,7 @@
   },
   {
     "id": "spinning_mill",
+    "tier": 2,
     "name": "Spinning mill",
     "recipe": "spin_yarn",
     "buildCostFarthings": 1440000,
@@ -90,6 +97,7 @@
   },
   {
     "id": "weaving_shed",
+    "tier": 1,
     "name": "Weaving shed",
     "recipe": "weave_cloth",
     "buildCostFarthings": 672000,
@@ -103,6 +111,7 @@
   },
   {
     "id": "iron_forge",
+    "tier": 3,
     "name": "Iron forge",
     "recipe": "refine_bar_iron",
     "buildCostFarthings": 4800000,
@@ -117,6 +126,7 @@
   },
   {
     "id": "steelworks",
+    "tier": 3,
     "name": "Steelworks",
     "recipe": "make_steel",
     "buildCostFarthings": 1920000,
@@ -131,6 +141,7 @@
   },
   {
     "id": "engineering_works",
+    "tier": 2,
     "name": "Engineering works",
     "recipe": "build_machinery",
     "buildCostFarthings": 1440000,
@@ -145,6 +156,7 @@
   },
   {
     "id": "alkali_works",
+    "tier": 2,
     "name": "Alkali works",
     "recipe": "make_soda_kelp",
     "buildCostFarthings": 2400000,
@@ -159,6 +171,7 @@
   },
   {
     "id": "power_station",
+    "tier": 2,
     "name": "Power station",
     "recipe": "generate_electricity",
     "buildCostFarthings": 19200000,
@@ -173,6 +186,7 @@
   },
   {
     "id": "motor_works",
+    "tier": 3,
     "name": "Motor works",
     "recipe": "build_motor_car",
     "buildCostFarthings": 19200000,
@@ -186,6 +200,7 @@
   },
   {
     "id": "dye_works",
+    "tier": 3,
     "name": "Dye works",
     "recipe": "make_dyestuff",
     "buildCostFarthings": 4800000,
@@ -200,6 +215,7 @@
   },
   {
     "id": "magneto_works",
+    "tier": 3,
     "name": "Magneto works",
     "recipe": "make_magnetos",
     "buildCostFarthings": 4800000,
@@ -213,6 +229,7 @@
   },
   {
     "id": "telephone_exchange",
+    "tier": 2,
     "name": "Telephone exchange",
     "recipe": "run_telephone_exchange",
     "buildCostFarthings": 9600000,

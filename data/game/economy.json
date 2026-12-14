@@ -15,6 +15,7 @@
   "carriersPayWedge": true,
   "carrierYieldMultiplier": 1.2,
   "worksProfitOnSales": true,
+  "backgroundSmoothBand": 0.1,
   "marketDepthMultiplier": 8,
   "priceAdjustmentPerMonth": 0.35,
   "marketFeeShare": 0.03,
@@ -81,5 +82,7 @@
   "warehouseUpkeepPerMonthFarthings": 1920,
   "storagePerTonneMonthFarthings": 12,
   "warehouseExpandTonnes": 100,
-  "warehouseExpandFarthings": 144000
+  "warehouseExpandFarthings": 144000,
+  "carrierFlowMemory": 0.1,
+  "carrierDeepMarketShare": 0.1
 }

@@ -89,18 +89,6 @@
       ]
     },
     {
-      "id": "ai_tavener",
-      "name": "Tavener & Lowe",
-      "cash": 2880000,
-      "homeCity": "liverpool",
-      "leverage": 0.4,
-      "funding": ["bill", "partner"],
-      "description": "Liverpool merchants: buy cheap in one town, sell dear in another.",
-      "trader": true,
-      "maxRoutes": 5,
-      "maxOverseas": 1
-    },
-    {
       "id": "ai_ashworth",
       "name": "Ashworth Estates",
       "cash": 1440000,
@@ -117,19 +105,6 @@
       "towns": [
         "newcastle"
       ]
-    },
-    {
-      "id": "ai_pemberton",
-      "name": "Pemberton, Lacey & Co.",
-      "cash": 4800000,
-      "homeCity": "london",
-      "leverage": 0.5,
-      "funding": ["bill", "partner"],
-      "description": "London overseas merchants: colonial and foreign ventures, every cargo insured.",
-      "trader": true,
-      "maxRoutes": 5,
-      "maxOverseas": 4,
-      "insure": true
     },
     {
       "id": "ai_garside",

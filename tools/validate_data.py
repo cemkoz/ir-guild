@@ -27,7 +27,7 @@ def check(path, schema):
         print(f"{path}: {loc}: {e.message}")
 
 game = pathlib.Path(os.environ["IRGUILD_DATA"]) if os.environ.get("IRGUILD_DATA") else ROOT / "data" / "game"
-for name in ["goods", "recipes", "cities", "links", "economy", "buildings", "scenario", "dynasty", "politics", "lenders", "technologies", "wages", "booms", "lines", "towns", "institutions", "newspapers", "classes", "sectors"]:
+for name in ["goods", "recipes", "cities", "links", "economy", "buildings", "scenario", "dynasty", "politics", "lenders", "technologies", "wages", "booms", "lines", "towns", "institutions", "newspapers", "headlines", "classes", "sectors"]:
     if name in ("politics", "technologies", "lines") and not (game / f"{name}.json").exists():
         continue
     check(game / f"{name}.json", load_schema("game", name))

@@ -166,6 +166,13 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   Kept in `WorldState` (hashed), so saves (command-log replay) restore it exactly.
 - `BuildingSnapshot.RecentAccounts`: the same months as `WorksMonth { Sales, Inputs, Wages, Running, InputUnitsUsed, InputUnitsBought,
   Commission, Spread }` (Sales − Inputs − Wages − Running = that month's profit; units bought by its own auto-buy, the rest own supply).
+## ADR-034 (works-to-firm bridge, warehousing line, 2026-12-14, additive)
+- `FirmSnapshot.Storage`: warehousing last month (upkeep away from works + storage over capacity). No longer inside `Carriage`.
+- `FirmSnapshot.WorksBridge { WorksProfit, UnsoldAndTrading, Carriage, Storage, Finance, Other }`:
+  `LastMonthProfit = WorksProfit − UnsoldAndTrading − Carriage − Storage − Finance − Other` exactly.
+- `FirmSnapshot.NetWorth` = Cash + Stock + Plant + Shares + Land − Debts; parts in `FirmSnapshot.NetWorthParts { Stock, Plant, Shares, Land, Debts }`.
+- `FirmSnapshot.Rent`: land rent received last month, now monthly and no longer inside `Family`.
+- A player works' restart charge (`set_staffing` from 0) now counts in its `ProfitLastMonth` (it was only in `RecentAccounts`).
 ## ADR-019 (chemicals, electricity, rubber, motor, 2026-12-13)
 - Data: `goods.fromYear` (closed before it: no trade, production, demand or price change; markets open at target that January) and
   `goods.tradable` (false: no path, no carriers, `create_route` refused). Abroad ports may omit consumer-good markets.
@@ -287,3 +294,21 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
 - Sectors (2026-12-14, docs/specs/sectors-and-colours.md): `GameData.Sectors` (`Sector`: id, name, colour `#RRGGBB`, pigment; display order),
   `Good.Sector`, `BuildingType.Sector` (default: its recipe's main output's), `GoodSnapshot.Sector`. One colour per sector across goods and works.
 - Class-income demand (ADR-034): `data/game/classes.json`; no snapshot change. AI houses (ADR-035): `scenario.json → aiStrategy`; no contract change.
+
+## ADR-037 (historical headlines, 2026-12-14, additive)
+- Data: `data/game/headlines.json` (optional; loaded with the press). No new commands.
+- Snapshot: `PressItemSnapshot.Section` may be `"News"` (new section), and `Kind` may be `history_<category>` (war, politics, unrest,
+  economy, empire, crime, scandal, disaster, royal, science, technology, exploration, sport, arts, religion, society, health).
+  Historical items have no author or target. Politics/unrest stories print in `Politics`, economy in `Business`.
+- State: `PressState.StoryDone` (hashed). Wire kind `History` = 12.
+
+## ADR-036 (experience tiers and the build gate, 2026-12-14)
+- `BuildingType.Tier` (1–3, buildings.json `tier`). Every works type is in one dynasty industry (`Dynasty.IndustryOfBuildingType`, no −1).
+  New industries: `engineering`, `chemicals`, `utilities`; `iron` (now "Iron and steel") holds iron mines, forges and steelworks; `mining` is coal.
+- `build` is rejected unless the house has the know-how for the tier (`Experience.Check`); the reason is the usual "Cannot do that: …" event.
+  Starting works are grandfathered. Upgrades and retrofits are not gated.
+- Commands: `hire_expert {firm, city, industry, tier=0 (best on offer)}`, `place_expert {firm, expert, buildingId (−1 = off)}`,
+  `release_expert {firm, expert}`.
+- Snapshot: `WorldSnapshot.Experience` (non-AI houses; null when tiers are off): `ExperienceSnapshot {Firm, Industries[], Build[], Experts[], Pool[]}`.
+  Spec: docs/specs/experience-tiers.md.
+- State: `DynastyState.Experts` (hashed). Net protocol 11.

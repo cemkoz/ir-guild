@@ -1,0 +1,532 @@
+id: uk_alkali_end_use_shares_1820_1885
+title: UK alkali (Leblanc & early Solvay) domestic end-use shares, export share, output, and soda-ash prices (1825-1885)
+unit_source: share (0-1), thousand long tons (soda ash equiv.), or GBP per long ton (see breakdown name)
+unit_normalised: mixed (see breakdown name)
+geography: United Kingdom (Lancashire/Widnes, St Helens, Tyneside, Glasgow)
+breakdown:
+- export_share_of_total_alkali_output
+- glass_domestic_end_use_share
+- other_domestic_end_use_share
+- paper_domestic_end_use_share
+- soap_domestic_end_use_share
+- textiles_bleaching_domestic_end_use_share
+- uk_soda_ash_price_gbp_per_ton
+- uk_total_alkali_output_thousand_tons_soda_ash_equiv
+observations:
+- year: 1825
+  breakdown: soap_domestic_end_use_share
+  value: 0.52
+  value_normalised: 0.52
+  type: estimate
+  confidence: low
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.42
+  high: 0.62
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Liverpool/Lancashire & London
+    soap-boilers were James Muspratt's first major Leblanc customers after 1823/1825 salt-tax repeal.
+- year: 1825
+  breakdown: glass_domestic_end_use_share
+  value: 0.26
+  value_normalised: 0.26
+  type: estimate
+  confidence: low
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.18
+  high: 0.34
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Crown window & bottle glassworks
+    (St Helens, Tyneside, Bristol) rapidly substituted Leblanc soda ash/salt cake for expensive Spanish barilla
+    & kelp.
+- year: 1825
+  breakdown: textiles_bleaching_domestic_end_use_share
+  value: 0.15
+  value_normalised: 0.15
+  type: estimate
+  confidence: low
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.1
+  high: 0.22
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Cotton & linen bucking/scouring
+    plus early bleaching-powder demand (Tennant St Rollox).
+- year: 1825
+  breakdown: paper_domestic_end_use_share
+  value: 0.03
+  value_normalised: 0.03
+  type: estimate
+  confidence: low
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.01
+  high: 0.06
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Small early rag-boiling & bleaching
+    demand while paper excise remained 3d/lb.
+- year: 1825
+  breakdown: other_domestic_end_use_share
+  value: 0.04
+  value_normalised: 0.04
+  type: estimate
+  confidence: low
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.02
+  high: 0.08
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Dyeing, pottery glazes, medicinal/household
+    washing soda & miscellaneous chemical uses.
+- year: 1825
+  breakdown: export_share_of_total_alkali_output
+  value: 0.05
+  value_normalised: 0.05
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.02
+  high: 0.1
+  band_basis: range_of_estimates
+  notes: Minimal exports in 1820s while British Leblanc works were still displacing imported Spanish barilla (~10-15k
+    tons/yr barilla imported in early 1820s).
+- year: 1825
+  breakdown: uk_total_alkali_output_thousand_tons_soda_ash_equiv
+  value: 15.0
+  value_normalised: 15.0
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 10.0
+  high: 22.0
+  band_basis: range_of_estimates
+  notes: Early British synthetic Leblanc soda-ash equivalent output (~12-20k tons/yr right after 1825 Salt Duty
+    repeal).
+- year: 1825
+  breakdown: uk_soda_ash_price_gbp_per_ton
+  value: 20.0
+  value_normalised: 20.0
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 16.0
+  high: 26.0
+  band_basis: range_of_estimates
+  notes: Early Leblanc soda ash wholesale (~£18-£24/ton, undercutting £28-£35/ton Spanish barilla; Warren 1980,
+    ch. 2).
+- year: 1845
+  breakdown: soap_domestic_end_use_share
+  value: 0.4
+  value_normalised: 0.4
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.32
+  high: 0.48
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Soap remained single largest
+    domestic outlet; GB excise soap jumped from 103m lbs (1831) to 190m lbs (1845) after 1833 duty cut & cheap soda!
+- year: 1845
+  breakdown: textiles_bleaching_domestic_end_use_share
+  value: 0.28
+  value_normalised: 0.28
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.22
+  high: 0.35
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Rapidly expanding Lancashire
+    cotton & Yorkshire woollen scouring/finishing plus bleaching-powder complex (Tyneside, St Helens, Glasgow).
+- year: 1845
+  breakdown: glass_domestic_end_use_share
+  value: 0.2
+  value_normalised: 0.2
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.14
+  high: 0.26
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). St Helens (Pilkington) & Tyneside
+    glass boomed immediately following Peel's 1845 repeal of the glass excise.
+- year: 1845
+  breakdown: paper_domestic_end_use_share
+  value: 0.07
+  value_normalised: 0.07
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.04
+  high: 0.11
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Rising rag-boiling & chlorine
+    bleaching use after 1836 halving of paper duty (UK paper doubled 1831-1845).
+- year: 1845
+  breakdown: other_domestic_end_use_share
+  value: 0.05
+  value_normalised: 0.05
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.03
+  high: 0.08
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Domestic washing soda (soda
+    crystals), metallurgy, and general industrial uses.
+- year: 1845
+  breakdown: export_share_of_total_alkali_output
+  value: 0.2
+  value_normalised: 0.2
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.14
+  high: 0.27
+  band_basis: range_of_estimates
+  notes: UK alkali exports growing rapidly to USA and continental Europe (~15-20k tons exported by mid-1840s; Porter
+    1851; Warren 1980).
+- year: 1845
+  breakdown: uk_total_alkali_output_thousand_tons_soda_ash_equiv
+  value: 85.0
+  value_normalised: 85.0
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 70.0
+  high: 105.0
+  band_basis: range_of_estimates
+  notes: UK Leblanc soda-ash equivalent output (~75-100k tons/yr; Muspratt, Gamble, Kurtz, Tennant, Tyneside works;
+    Warren 1980; Haber 1958).
+- year: 1845
+  breakdown: uk_soda_ash_price_gbp_per_ton
+  value: 10.0
+  value_normalised: 10.0
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 8.5
+  high: 12.0
+  band_basis: range_of_estimates
+  notes: 48% soda ash wholesale (~£9-£11/ton, half the 1825 price; Warren 1980; Haber 1958).
+- year: 1865
+  breakdown: soap_domestic_end_use_share
+  value: 0.36
+  value_normalised: 0.36
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.29
+  high: 0.43
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Soap boiling (Gossage, Crosfield,
+    Knight, Lever precursors) remained top single domestic consumer, shifting toward caustic soda & silicate soaps.
+- year: 1865
+  breakdown: textiles_bleaching_domestic_end_use_share
+  value: 0.28
+  value_normalised: 0.28
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.22
+  high: 0.34
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Cotton, linen & wool scouring
+    plus Weldon/Deacon bleaching-powder integration anchored Widnes & St Rollox.
+- year: 1865
+  breakdown: glass_domestic_end_use_share
+  value: 0.18
+  value_normalised: 0.18
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.13
+  high: 0.24
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Sheet, plate & bottle glass
+    (Pilkington St Helens, Chance Bros Birmingham, Tyneside) using salt cake & soda ash.
+- year: 1865
+  breakdown: paper_domestic_end_use_share
+  value: 0.12
+  value_normalised: 0.12
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.08
+  high: 0.17
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Fastest-growing domestic end-use
+    after 1861 repeal of paper excise and Routledge's esparto-grass caustic-soda pulping (1861).
+- year: 1865
+  breakdown: other_domestic_end_use_share
+  value: 0.06
+  value_normalised: 0.06
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.04
+  high: 0.09
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Household washing soda, bicarbonate,
+    dyeing, and fine chemicals.
+- year: 1865
+  breakdown: export_share_of_total_alkali_output
+  value: 0.38
+  value_normalised: 0.38
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.32
+  high: 0.45
+  band_basis: range_of_estimates
+  notes: UK exported ~100k+ tons/yr of soda ash, caustic soda & bicarbonate (heavily to USA; UK was world's dominant
+    alkali exporter — Warren 1980; Lindert & Trace 1971).
+- year: 1865
+  breakdown: uk_total_alkali_output_thousand_tons_soda_ash_equiv
+  value: 260.0
+  value_normalised: 260.0
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 225.0
+  high: 300.0
+  band_basis: range_of_estimates
+  notes: UK total Leblanc alkali output in soda-ash equivalent (~250-280k tons; ~300k+ tons salt decomposed across
+    Widnes, St Helens, Tyneside & Glasgow; Lindert & Trace 1971).
+- year: 1865
+  breakdown: uk_soda_ash_price_gbp_per_ton
+  value: 8.5
+  value_normalised: 8.5
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 7.0
+  high: 10.5
+  band_basis: range_of_estimates
+  notes: Soda ash 48% wholesale (~£8-£9/ton in 1860s; Lindert & Trace 1971; Warren 1980).
+- year: 1885
+  breakdown: soap_domestic_end_use_share
+  value: 0.35
+  value_normalised: 0.35
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.28
+  high: 0.42
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Mass branded soap boom (Lever
+    Brothers Sunlight 1884, Crosfield, Gossage) consumed huge caustic soda & soda ash volumes.
+- year: 1885
+  breakdown: textiles_bleaching_domestic_end_use_share
+  value: 0.23
+  value_normalised: 0.23
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.18
+  high: 0.29
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Still major domestic user (especially
+    Leblanc chlorine bleaching powder, which kept Leblanc alive vs Solvay!), though smaller share as paper & soap
+    grew faster.
+- year: 1885
+  breakdown: glass_domestic_end_use_share
+  value: 0.18
+  value_normalised: 0.18
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.13
+  high: 0.23
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Large-scale plate/sheet/bottle
+    glass using Siemens tank furnaces & Solvay/Leblanc soda ash and salt cake.
+- year: 1885
+  breakdown: paper_domestic_end_use_share
+  value: 0.17
+  value_normalised: 0.17
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.12
+  high: 0.23
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Esparto grass & chemical wood-pulp
+    paper mills became a top-3 domestic alkali/caustic consumer (UK paper output >350k tons).
+- year: 1885
+  breakdown: other_domestic_end_use_share
+  value: 0.07
+  value_normalised: 0.07
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.04
+  high: 0.1
+  band_basis: range_of_estimates
+  notes: Share of UK DOMESTIC alkali consumption (5 domestic end-uses sum to 1.000). Household soda crystals, petroleum
+    refining, water softening, dyes & misc chemicals.
+- year: 1885
+  breakdown: export_share_of_total_alkali_output
+  value: 0.42
+  value_normalised: 0.42
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 0.36
+  high: 0.48
+  band_basis: range_of_estimates
+  notes: Peak British alkali export share (~220-260k tons exported to USA & Europe in 1880s before 1890s US tariffs
+    & domestic Solvay plants eroded share; Lindert & Trace 1971).
+- year: 1885
+  breakdown: uk_total_alkali_output_thousand_tons_soda_ash_equiv
+  value: 520.0
+  value_normalised: 520.0
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 470.0
+  high: 580.0
+  band_basis: range_of_estimates
+  notes: UK total alkali in soda-ash equivalent (~430k tons Leblanc + ~90k tons Brunner Mond Solvay ammonia-soda;
+    Warren 1980 Table; Lindert & Trace 1971).
+- year: 1885
+  breakdown: uk_soda_ash_price_gbp_per_ton
+  value: 4.8
+  value_normalised: 4.8
+  type: estimate
+  confidence: medium
+  source: 'K. Warren, Chemical Foundations: The Alkali Industry in Britain to 1926 (1980), ch. 2-6; D. W. F. Hardie,
+    A History of the Chemical Industry in Widnes (1950), ch. 1-4; A. & N. Clow, The Chemical Revolution (1952),
+    ch. 6-8; L. F. Haber, The Chemical Industry during the Nineteenth Century (1958), ch. 1-4; P. H. Lindert & K.
+    Trace, ''Yardsticks for Victorian Entrepreneurs'', in McCloskey (ed.), Essays on a Mature Economy: Britain after
+    1840 (1971), pp. 239-274.'
+  low: 4.0
+  high: 5.8
+  band_basis: range_of_estimates
+  notes: Solvay ammonia-soda price war drove soda ash down from ~£8.5/ton (1865) to ~£4.5-£5.5/ton by mid-1880s
+    (Lindert & Trace 1971; Warren 1980).
+notes: 'T18 Deliverable 4: End-use structure of the British alkali industry across the 1820s, 1840s, 1860s, and
+  1880s (Warren 1980 Chemical Foundations; Hardie 1950 Widnes; Clow & Clow 1952; Haber 1958; Lindert & Trace 1971).
+  The five domestic end-use shares (soap, glass, textiles/bleaching, paper, other) sum strictly to 1.000 in each
+  benchmark year. Crucially for the simulation''s alkali-glut calibration, export_share_of_total_alkali_output documents
+  that overseas exports absorbed ~20% (1845) rising to ~38-42% (1865-1885) of total UK alkali production.'

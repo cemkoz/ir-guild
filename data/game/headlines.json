@@ -1,0 +1,3686 @@
+{
+  "calibration": "literature-recall-2026-12: dates and figures are from standard reference histories, recalled, not yet checked line by line against data/history; Research or Gemini to audit",
+  "notes": "Historical headlines (ADR-037). A story has a date (the day the news reached the British papers; foreign news carries its real lag) or an 'on' game event (act:<id> passed, line:<id> opened, panic:<shock year> begins). 'requires' must all hold and 'excludes' must all fail when it falls due, or the story is dropped for good. Whig and Tory slants override the plain text in the paper of that lean. No paper is in print before the Times (1785), so the 1770-84 stories wait for an earlier masthead. Acts and panics already print from the wire; stories here only add colour around them.",
+  "stories": [
+    {
+      "id": "boston_tea_party",
+      "date": "1774-01-20",
+      "category": "empire",
+      "headline": "Tea Thrown into Boston Harbour",
+      "body": "Disguised colonists have broken open the East India Company's chests and emptied 342 of them into the harbour. Ministers speak of closing the port.",
+      "whig": {
+        "headline": "Ministers Reap the Harvest of the Tea Duty",
+        "body": "A tax the colonies never consented to has been answered with violence. Coercion will only widen the breach."
+      },
+      "tory": {
+        "headline": "Outrage at Boston",
+        "body": "A mob has destroyed private property in defiance of Parliament. The authority of the Crown must be upheld."
+      }
+    },
+    {
+      "id": "cook_killed",
+      "date": "1780-01-11",
+      "category": "exploration",
+      "headline": "Captain Cook Slain at Owhyhee",
+      "body": "Word has come by way of Kamchatka that Captain James Cook was killed by islanders at Kealakekua Bay last February. The Resolution and Discovery are bound home."
+    },
+    {
+      "id": "gordon_riots",
+      "date": "1780-06-08",
+      "category": "unrest",
+      "headline": "London in Flames: the No Popery Riots",
+      "body": "For five days a mob raised by Lord George Gordon's Protestant Association has burned Newgate, chapels and the houses of Catholics. Troops fired on rioters at the Bank; some 285 are dead.",
+      "whig": {
+        "headline": "A Capital Abandoned to the Mob",
+        "body": "The magistrates hid while Newgate burned. Toleration is not to be undone by a drunken rabble."
+      },
+      "tory": {
+        "headline": "Order Restored by the King's Troops",
+        "body": "His Majesty's firmness has saved the Bank and the city. The agitators must answer for the blood."
+      }
+    },
+    {
+      "id": "uranus_discovered",
+      "date": "1781-04",
+      "category": "science",
+      "headline": "A New Planet",
+      "body": "Mr. William Herschel of Bath reports a body beyond Saturn that moves among the fixed stars. He proposes to name it the Georgium Sidus, after the King."
+    },
+    {
+      "id": "yorktown",
+      "date": "1781-11-25",
+      "category": "war",
+      "headline": "Surrender at Yorktown",
+      "body": "Lord Cornwallis has surrendered his army to General Washington and the French. Lord North is said to have cried, 'O God, it is all over.'",
+      "whig": {
+        "headline": "The American War Is Lost",
+        "body": "Seven years of folly end in surrender. Lord North's ministry cannot survive it."
+      },
+      "tory": {
+        "headline": "A Grievous Reverse in Virginia",
+        "body": "The French fleet, not American arms, decided the day. The nation must not lose heart."
+      }
+    },
+    {
+      "id": "lunardi_balloon",
+      "date": "1784-09-15",
+      "category": "science",
+      "headline": "Lunardi Ascends from Moorfields",
+      "body": "Before a crowd of 150,000, Signor Vincenzo Lunardi rose in a hydrogen balloon from the Artillery Ground, with a cat, a dog and a pigeon, and came down at Standon in Hertfordshire."
+    },
+    {
+      "id": "channel_balloon",
+      "date": "1785-01-08",
+      "category": "science",
+      "headline": "The Channel Crossed by Air",
+      "body": "Monsieur Blanchard and Dr. Jeffries have flown by balloon from Dover Castle to the forest of Guînes, throwing out ballast, provisions and at last their clothes to stay aloft."
+    },
+    {
+      "id": "mendoza_humphries",
+      "date": "1788-01-10",
+      "category": "sport",
+      "headline": "Humphries Beats Mendoza at Odiham",
+      "body": "Richard Humphries has defeated Daniel Mendoza in a stable yard at Odiham, Hampshire, after twenty-nine minutes."
+    },
+    {
+      "id": "hastings_impeachment",
+      "date": "1788-02-13",
+      "category": "scandal",
+      "headline": "Trial of Warren Hastings Opens",
+      "body": "In Westminster Hall, Mr. Burke opened the impeachment of the late Governor-General of Bengal for high crimes and misdemeanours. Ladies paid fifty guineas for a seat.",
+      "whig": {
+        "headline": "Burke Arraigns the Oppressor of Bengal",
+        "body": "Mr. Burke spoke for four days on the plunder of India. Justice must reach the Company's servants."
+      },
+      "tory": {
+        "headline": "A Faithful Servant Persecuted",
+        "body": "Mr. Hastings saved British India. Faction now tries him for it."
+      }
+    },
+    {
+      "id": "regency_crisis",
+      "date": "1788-11-12",
+      "category": "royal",
+      "headline": "The King's Malady",
+      "body": "His Majesty has been taken ill at Windsor and is said to be deranged. Mr. Fox claims the Regency for the Prince of Wales by right; Mr. Pitt says Parliament must decide.",
+      "whig": {
+        "headline": "The Prince Must Be Regent",
+        "body": "The heir has the right. Mr. Pitt delays only to keep his place."
+      },
+      "tory": {
+        "headline": "Mr. Pitt Defends the Constitution",
+        "body": "Parliament, not the Prince's friends, shall settle the Regency."
+      }
+    },
+    {
+      "id": "first_fleet",
+      "date": "1789-03",
+      "category": "empire",
+      "headline": "Botany Bay Settled",
+      "body": "Despatches from Captain Phillip report the landing of 750 convicts at Port Jackson, New South Wales, last January. A colony of felons is begun on the far side of the world."
+    },
+    {
+      "id": "king_recovers",
+      "date": "1789-04-24",
+      "category": "royal",
+      "headline": "Thanksgiving for the King's Recovery",
+      "body": "His Majesty went in state to St Paul's to give thanks for his restored health. London was illuminated; the Regency Bill is dropped."
+    },
+    {
+      "id": "bastille",
+      "date": "1789-07-21",
+      "category": "war",
+      "headline": "Revolution in Paris: the Bastille Taken",
+      "body": "The people of Paris have stormed the royal fortress of the Bastille and killed its governor. The King has recalled Necker and the troops are withdrawn.",
+      "whig": {
+        "headline": "France Throws Off Her Chains",
+        "body": "Mr. Fox calls it the greatest event that ever happened in the world, and the best."
+      },
+      "tory": {
+        "headline": "Anarchy in Paris",
+        "body": "The mob rules France. Heads are carried on pikes through the streets."
+      }
+    },
+    {
+      "id": "bounty_mutiny",
+      "date": "1790-03-15",
+      "category": "exploration",
+      "headline": "Mutiny on the Bounty",
+      "body": "Lieutenant Bligh has reached England after sailing 3,600 miles in an open boat. His master's mate Fletcher Christian seized the ship off Tofua and set him adrift with eighteen men."
+    },
+    {
+      "id": "burke_reflections",
+      "date": "1790-11-01",
+      "category": "arts",
+      "headline": "Mr. Burke's Reflections",
+      "body": "Mr. Burke's Reflections on the Revolution in France has sold 7,000 copies in six days. He warns that the French will end in tyranny.",
+      "whig": {
+        "headline": "Burke Turns on Liberty",
+        "body": "The old friend of America defends the Bastille's masters."
+      },
+      "tory": {
+        "headline": "Burke Unmasks the Jacobins",
+        "body": "A great book: the wisdom of our ancestors against the madness of abstract rights."
+      }
+    },
+    {
+      "id": "wesley_dies",
+      "date": "1791-03-02",
+      "category": "religion",
+      "headline": "Death of John Wesley",
+      "body": "The Reverend John Wesley died at City Road, aged eighty-seven. He travelled a quarter of a million miles and preached some 40,000 sermons."
+    },
+    {
+      "id": "rights_of_man",
+      "date": "1791-03-16",
+      "category": "politics",
+      "headline": "Paine's Rights of Man",
+      "body": "Thomas Paine's reply to Mr. Burke calls for a republic, the end of hereditary rank and relief for the poor. Cheap editions pass from hand to hand in the manufacturing towns.",
+      "whig": {
+        "headline": "Paine Answers Burke",
+        "body": "A bold book, whatever one thinks of it. It is read in every workshop."
+      },
+      "tory": {
+        "headline": "A Seditious Libel",
+        "body": "Paine preaches levelling and republicanism to the ignorant. It must be suppressed."
+      }
+    },
+    {
+      "id": "boswell_johnson",
+      "date": "1791-05-16",
+      "category": "arts",
+      "headline": "Boswell's Life of Johnson",
+      "body": "Mr. James Boswell has published his Life of Samuel Johnson, in two quarto volumes. The town is quoting the Doctor again."
+    },
+    {
+      "id": "priestley_riots",
+      "date": "1791-07-16",
+      "category": "unrest",
+      "headline": "Church and King Mob in Birmingham",
+      "body": "A mob crying 'Church and King' has burned Dr. Priestley's house and laboratory and the meeting houses of Dissenters, after a dinner held for the fall of the Bastille.",
+      "whig": {
+        "headline": "Bigotry Burns a Philosopher's Library",
+        "body": "The greatest chemist in England has been driven from his home while the magistrates looked on."
+      },
+      "tory": {
+        "headline": "Birmingham's Loyal Temper",
+        "body": "The disorders are to be deplored, but those who toast the French Revolution provoke them."
+      }
+    },
+    {
+      "id": "paine_outlawed",
+      "date": "1792-12-18",
+      "category": "politics",
+      "headline": "Paine Convicted in His Absence",
+      "body": "A jury at Guildhall convicted Thomas Paine of seditious libel without leaving the box. He has fled to France and sits in the National Convention."
+    },
+    {
+      "id": "louis_executed",
+      "date": "1793-01-24",
+      "category": "war",
+      "headline": "The King of France Beheaded",
+      "body": "Louis XVI was guillotined in Paris on Monday. The court has gone into mourning and the French envoy is ordered to leave.",
+      "whig": {
+        "headline": "A Crime and a Blunder",
+        "body": "The regicides have handed every despot in Europe his excuse."
+      },
+      "tory": {
+        "headline": "Murder of the King of France",
+        "body": "The regicides have filled their cup. England will not stand by."
+      }
+    },
+    {
+      "id": "war_with_france_1793",
+      "date": "1793-02-04",
+      "category": "war",
+      "headline": "France Declares War on Britain",
+      "body": "The National Convention has declared war on Great Britain and Holland. Mr. Pitt expects a short war.",
+      "whig": {
+        "headline": "War, and Mr. Pitt's Short War",
+        "body": "Mr. Fox warns that a war of opinion has no end."
+      },
+      "tory": {
+        "headline": "The Nation Stands Against the Regicides",
+        "body": "Every loyal heart is with the King."
+      }
+    },
+    {
+      "id": "glorious_first_june",
+      "date": "1794-06-11",
+      "category": "war",
+      "headline": "Lord Howe's Victory",
+      "body": "Earl Howe has beaten the French fleet 400 miles out in the Atlantic, taking six ships of the line and sinking another. London is illuminated three nights running."
+    },
+    {
+      "id": "treason_trials",
+      "date": "1794-11-06",
+      "category": "politics",
+      "headline": "Hardy Acquitted of High Treason",
+      "body": "After nine days a jury has acquitted Thomas Hardy, shoemaker and secretary of the London Corresponding Society. Crowds drew his carriage through the streets.",
+      "whig": {
+        "headline": "An English Jury Saves Liberty",
+        "body": "Ministers tried to hang men for asking for reform. Twelve honest men refused."
+      },
+      "tory": {
+        "headline": "A Lenient Verdict",
+        "body": "The jury has spoken, but the danger from the corresponding societies remains."
+      }
+    },
+    {
+      "id": "royal_wedding_1795",
+      "date": "1795-04-09",
+      "category": "royal",
+      "headline": "The Prince of Wales Marries",
+      "body": "The Prince of Wales has married his cousin Princess Caroline of Brunswick at the Chapel Royal. Parliament is asked to settle his debts of £630,000.",
+      "whig": {
+        "headline": "The Prince's Debts",
+        "body": "The people starve while the Prince's creditors are paid."
+      }
+    },
+    {
+      "id": "hastings_acquitted",
+      "date": "1795-04-24",
+      "category": "scandal",
+      "headline": "Hastings Acquitted",
+      "body": "After seven years the Lords have acquitted Warren Hastings on every charge. The trial has cost him £70,000."
+    },
+    {
+      "id": "kings_coach_attacked",
+      "date": "1795-10-30",
+      "category": "unrest",
+      "headline": "The King's Coach Attacked",
+      "body": "A crowd crying 'Bread!' and 'No war!' broke the windows of His Majesty's coach on his way to open Parliament. Ministers bring in bills against treasonable practices and seditious meetings.",
+      "whig": {
+        "headline": "Hunger Is Not Treason",
+        "body": "The Two Acts will gag the country for a riot of starving men."
+      },
+      "tory": {
+        "headline": "An Assault on the Sovereign",
+        "body": "The corresponding societies have done their work. The Two Acts come none too soon."
+      }
+    },
+    {
+      "id": "fishguard_landing",
+      "date": "1797-02-25",
+      "category": "war",
+      "headline": "French Land in Wales",
+      "body": "A force of 1,400 French troops landed at Fishguard and surrendered within two days to the Pembroke yeomanry. Women in red cloaks are said to have been taken for soldiers."
+    },
+    {
+      "id": "spithead_mutiny",
+      "date": "1797-04-18",
+      "category": "war",
+      "headline": "Mutiny at Spithead",
+      "body": "The Channel Fleet has refused to sail until the seamen's pay, unchanged since 1653, is raised. The delegates are orderly and loyal to the King."
+    },
+    {
+      "id": "nore_mutiny",
+      "date": "1797-06-30",
+      "category": "war",
+      "headline": "Parker Hanged",
+      "body": "Richard Parker, president of the delegates of the mutiny at the Nore, was hanged from the yardarm of HMS Sandwich. The blockade of the Thames is over."
+    },
+    {
+      "id": "camperdown",
+      "date": "1797-10-13",
+      "category": "war",
+      "headline": "Duncan Beats the Dutch at Camperdown",
+      "body": "Admiral Duncan has destroyed the Dutch fleet off the coast of Holland, taking eleven ships. The invasion of Ireland is put off."
+    },
+    {
+      "id": "irish_rebellion",
+      "date": "1798-06",
+      "category": "war",
+      "headline": "Rebellion in Ireland",
+      "body": "The United Irishmen have risen in Wexford and Ulster. Thousands have died at Vinegar Hill and New Ross. A French force is expected.",
+      "whig": {
+        "headline": "Ireland Bleeds",
+        "body": "Martial law and the triangle have driven a people to despair."
+      },
+      "tory": {
+        "headline": "Treason in Ireland",
+        "body": "The rebels are in league with France. They must be crushed."
+      }
+    },
+    {
+      "id": "lyrical_ballads",
+      "date": "1798-10",
+      "category": "arts",
+      "headline": "Lyrical Ballads",
+      "body": "A slim anonymous volume of poems from Bristol, the work of Mr. Wordsworth and Mr. Coleridge, includes the strange Rime of the Ancient Mariner."
+    },
+    {
+      "id": "battle_of_nile",
+      "date": "1798-10-02",
+      "category": "war",
+      "headline": "Nelson Destroys the French at the Nile",
+      "body": "Rear-Admiral Nelson has annihilated the French fleet in Aboukir Bay. Bonaparte's army is cut off in Egypt. Nelson is made a baron."
+    },
+    {
+      "id": "income_tax_1799",
+      "date": "1799-01-09",
+      "category": "economy",
+      "headline": "Mr. Pitt's Income Tax",
+      "body": "A tax of two shillings in the pound on incomes over £200 is to pay for the war. Every householder must declare his income.",
+      "whig": {
+        "headline": "An Inquisition into Every Purse",
+        "body": "The tax-gatherer is to know every man's affairs."
+      },
+      "tory": {
+        "headline": "A Patriotic Tax",
+        "body": "The rich will pay for the war that defends their property."
+      }
+    },
+    {
+      "id": "act_of_union",
+      "date": "1801-01-02",
+      "category": "politics",
+      "headline": "The United Kingdom Proclaimed",
+      "body": "The Act of Union takes effect: Ireland's Parliament is no more, and 100 Irish members will sit at Westminster. A new flag flies on the Tower."
+    },
+    {
+      "id": "pitt_resigns",
+      "date": "1801-02-10",
+      "category": "politics",
+      "headline": "Mr. Pitt Resigns",
+      "body": "The King refuses to admit Catholics to office, and Mr. Pitt, who promised it to the Irish, has resigned after seventeen years. Mr. Addington forms a ministry.",
+      "excludes": [
+        "act:catholic_emancipation"
+      ]
+    },
+    {
+      "id": "copenhagen",
+      "date": "1801-04-16",
+      "category": "war",
+      "headline": "Nelson at Copenhagen",
+      "body": "Lord Nelson has destroyed the Danish fleet at Copenhagen. He is said to have put his telescope to his blind eye when signalled to break off."
+    },
+    {
+      "id": "peace_of_amiens",
+      "date": "1802-03-29",
+      "category": "war",
+      "headline": "Peace Signed at Amiens",
+      "body": "After nine years of war, peace is signed with France. English visitors flock to Paris to see the First Consul and the Louvre.",
+      "whig": {
+        "headline": "Peace at Last",
+        "body": "Trade will revive and taxes fall."
+      },
+      "tory": {
+        "headline": "A Hollow Peace",
+        "body": "We give back every conquest and Bonaparte gives nothing."
+      }
+    },
+    {
+      "id": "war_resumed",
+      "date": "1803-05-18",
+      "category": "war",
+      "headline": "War Renewed with France",
+      "body": "Britain has declared war on France. Bonaparte gathers an army of invasion at Boulogne; volunteers drill on every village green."
+    },
+    {
+      "id": "dalton_atoms",
+      "date": "1803-10-21",
+      "category": "science",
+      "headline": "A Manchester Theory of Atoms",
+      "body": "Mr. John Dalton has told the Manchester Literary and Philosophical Society that each element is made of atoms of a fixed weight, and given a table of their weights."
+    },
+    {
+      "id": "penydarren",
+      "date": "1804-02-22",
+      "category": "technology",
+      "headline": "A Steam Carriage on Rails",
+      "body": "At Penydarren, Mr. Richard Trevithick's high-pressure engine has drawn ten tons of iron and seventy men nine miles along the tramroad, winning a wager of 500 guineas."
+    },
+    {
+      "id": "trafalgar",
+      "date": "1805-11-06",
+      "category": "war",
+      "headline": "Victory at Trafalgar: Nelson Is Dead",
+      "body": "Lord Nelson has destroyed the combined fleets of France and Spain off Cape Trafalgar, but fell on the Victory's quarterdeck. The invasion is over. The country does not know whether to rejoice or mourn."
+    },
+    {
+      "id": "nelson_funeral",
+      "date": "1806-01-10",
+      "category": "war",
+      "headline": "Nelson Buried at St Paul's",
+      "body": "Lord Nelson's body went up the Thames from Greenwich and was buried beneath the dome of St Paul's. The seamen of the Victory tore a piece of the ensign each for a keepsake."
+    },
+    {
+      "id": "pitt_dies",
+      "date": "1806-01-24",
+      "category": "politics",
+      "headline": "Death of Mr. Pitt",
+      "body": "William Pitt died at Putney, aged forty-six, worn out by the war. His last words are reported as 'Oh, my country! How I leave my country!'",
+      "whig": {
+        "headline": "Mr. Pitt Is Dead",
+        "body": "A great minister, though not a friend to reform."
+      },
+      "tory": {
+        "headline": "The Pilot That Weathered the Storm",
+        "body": "The nation has lost its greatest son."
+      }
+    },
+    {
+      "id": "fox_dies",
+      "date": "1806-09-14",
+      "category": "politics",
+      "headline": "Death of Mr. Fox",
+      "body": "Charles James Fox died at Chiswick, eight months after his rival Pitt. His last cause in office was the abolition of the slave trade.",
+      "whig": {
+        "headline": "Fox Is Gone",
+        "body": "The friend of liberty, of Ireland and of the slave."
+      },
+      "tory": {
+        "headline": "Death of Mr. Fox",
+        "body": "An eloquent opponent, now at rest."
+      }
+    },
+    {
+      "id": "slave_trade_abolished",
+      "date": "1807-03-26",
+      "category": "empire",
+      "headline": "The Slave Trade Abolished",
+      "body": "The Royal Assent has been given to the bill abolishing the trade in slaves. After twenty years Mr. Wilberforce has carried his cause; the House rose and cheered him.",
+      "whig": {
+        "headline": "Twenty Years, and Justice Done",
+        "body": "The trade is ended. Slavery itself must follow."
+      },
+      "tory": {
+        "headline": "Abolition Carried",
+        "body": "A humane measure, though the West India interest must be heard on its losses."
+      }
+    },
+    {
+      "id": "gas_pall_mall",
+      "date": "1807-06",
+      "category": "technology",
+      "headline": "Pall Mall Lit by Gas",
+      "body": "Mr. Winsor has lit one side of Pall Mall with coal gas in honour of the King's birthday. Crowds walked up and down to look at the flames."
+    },
+    {
+      "id": "covent_garden_fire",
+      "date": "1808-09-21",
+      "category": "disaster",
+      "headline": "Covent Garden Theatre Burned",
+      "body": "Covent Garden Theatre was destroyed by fire after a performance of Pizarro. Twenty-three firemen died when a roof fell. Handel's organ is lost."
+    },
+    {
+      "id": "corunna",
+      "date": "1809-01-24",
+      "category": "war",
+      "headline": "Corunna: Moore Killed",
+      "body": "Sir John Moore has fallen covering the embarkation of the army at Corunna. The troops are home, ragged and starved, after the retreat across the mountains."
+    },
+    {
+      "id": "drury_lane_fire",
+      "date": "1809-02-25",
+      "category": "disaster",
+      "headline": "Drury Lane Burned",
+      "body": "Drury Lane Theatre is burned to the ground. Mr. Sheridan watched it from a coffee house, saying a man may take a glass of wine by his own fireside."
+    },
+    {
+      "id": "duke_of_york_scandal",
+      "date": "1809-03-20",
+      "category": "scandal",
+      "headline": "The Duke of York and Mrs. Clarke",
+      "body": "The Commander-in-Chief has resigned after his former mistress, Mrs. Mary Anne Clarke, told the Commons she sold army commissions with his knowledge.",
+      "whig": {
+        "headline": "Corruption at the Horse Guards",
+        "body": "Places for sale in the army itself. The system rots from the top."
+      },
+      "tory": {
+        "headline": "The Duke Steps Aside",
+        "body": "The House cleared him of corruption; he resigns for the honour of the army."
+      }
+    },
+    {
+      "id": "barclay_walk",
+      "date": "1809-07-13",
+      "category": "sport",
+      "headline": "Captain Barclay's Thousand Miles",
+      "body": "Captain Barclay of Ury has walked a mile in each of 1,000 successive hours on Newmarket Heath and won 1,000 guineas. £100,000 is said to have been wagered."
+    },
+    {
+      "id": "walcheren",
+      "date": "1809-09",
+      "category": "war",
+      "headline": "The Walcheren Fiasco",
+      "body": "The great expedition to the Scheldt has failed. Fever has killed 4,000 men and laid low 11,000 more without the fleet at Antwerp being touched.",
+      "whig": {
+        "headline": "Ministers' Folly at Walcheren",
+        "body": "40,000 men sent to rot in a marsh. Who will answer?"
+      },
+      "tory": {
+        "headline": "A Sad Miscarriage",
+        "body": "The commanders quarrelled and the fever did the rest."
+      }
+    },
+    {
+      "id": "cribb_molineaux",
+      "date": "1810-12-19",
+      "category": "sport",
+      "headline": "Cribb Beats Molineaux",
+      "body": "Tom Cribb, champion of England, has beaten Tom Molineaux, the freed slave from Virginia, in thirty-three rounds at Copthall Common, in sleet and rain."
+    },
+    {
+      "id": "regency_1811",
+      "date": "1811-02-06",
+      "category": "royal",
+      "headline": "The Prince Becomes Regent",
+      "body": "The King has lapsed into madness after the death of Princess Amelia. The Prince of Wales is sworn in as Regent; he keeps his father's Tory ministers.",
+      "whig": {
+        "headline": "The Prince Deserts His Friends",
+        "body": "The Whigs waited twenty years for the Prince. He keeps Mr. Perceval."
+      }
+    },
+    {
+      "id": "luddites",
+      "date": "1811-11",
+      "category": "unrest",
+      "headline": "Frame-Breaking in Nottinghamshire",
+      "body": "Bands following a 'General Ludd' are breaking stocking frames at night. Hundreds are broken; the yeomanry cannot catch them.",
+      "whig": {
+        "headline": "Hunger Breaks the Frames",
+        "body": "Trade is ruined by the Orders in Council, and the knitters starve."
+      },
+      "tory": {
+        "headline": "Outrages in the Midlands",
+        "body": "The law must protect property. Troops are being sent."
+      }
+    },
+    {
+      "id": "ratcliff_highway",
+      "date": "1811-12-10",
+      "category": "crime",
+      "headline": "Horrid Murders at Ratcliff Highway",
+      "body": "A draper's family of four has been murdered in Ratcliff Highway, the infant in its cradle. Twelve days later, the Williamsons at the King's Arms were killed in the same manner. Wapping is in terror."
+    },
+    {
+      "id": "childe_harold",
+      "date": "1812-03-10",
+      "category": "arts",
+      "headline": "Lord Byron's Childe Harold",
+      "body": "The first two cantos of Childe Harold's Pilgrimage are the rage of the town. The author says he awoke one morning and found himself famous."
+    },
+    {
+      "id": "rawfolds",
+      "date": "1812-04-13",
+      "category": "unrest",
+      "headline": "Luddites Beaten Off at Rawfolds",
+      "body": "Mr. Cartwright and a handful of soldiers have held Rawfolds Mill at Cleckheaton against 150 croppers. Two attackers died of their wounds."
+    },
+    {
+      "id": "perceval_shot",
+      "date": "1812-05-12",
+      "category": "crime",
+      "headline": "The Prime Minister Shot Dead",
+      "body": "Mr. Spencer Perceval was shot in the lobby of the House of Commons by John Bellingham, a bankrupt Liverpool broker with a grievance against the government. Crowds cheered the murderer in the street."
+    },
+    {
+      "id": "felling_colliery",
+      "date": "1812-05-26",
+      "category": "disaster",
+      "headline": "Explosion at Felling Colliery",
+      "body": "Ninety-two men and boys have died in an explosion of firedamp at Felling Colliery near Gateshead. The youngest was eight years old."
+    },
+    {
+      "id": "war_of_1812",
+      "date": "1812-07-30",
+      "category": "war",
+      "headline": "The United States Declares War",
+      "body": "Congress has declared war on Britain over impressment and the Orders in Council, which our government repealed five days later, too late. Canada is to be invaded."
+    },
+    {
+      "id": "comet_steamer",
+      "date": "1812-08",
+      "category": "technology",
+      "headline": "Steam Packet on the Clyde",
+      "body": "Mr. Henry Bell's Comet carries passengers between Glasgow and Greenock by steam, three times a week. It makes five knots."
+    },
+    {
+      "id": "salamanca",
+      "date": "1812-08-17",
+      "category": "war",
+      "headline": "Wellington's Victory at Salamanca",
+      "body": "Lord Wellington has routed Marmont's army at Salamanca and will enter Madrid. Two eagles have been taken."
+    },
+    {
+      "id": "moscow_retreat",
+      "date": "1812-12",
+      "category": "war",
+      "headline": "Bonaparte Flees Russia",
+      "body": "The Grand Army has perished in the Russian snows. Of 600,000 men, fewer than 100,000 have recrossed the Niemen. Bonaparte has hurried back to Paris."
+    },
+    {
+      "id": "luddites_hanged",
+      "date": "1813-01-18",
+      "category": "unrest",
+      "headline": "Fourteen Luddites Hanged at York",
+      "body": "After the special commission at York, fourteen men have been hanged, including the murderers of Mr. Horsfall. Frame-breaking is now a capital crime.",
+      "whig": {
+        "headline": "Justice or Butchery?",
+        "body": "Fourteen men hanged in a morning. Bread would have served better than the rope."
+      },
+      "tory": {
+        "headline": "The Law Vindicated",
+        "body": "The outrages of the West Riding have been punished. Order will return."
+      }
+    },
+    {
+      "id": "pride_and_prejudice",
+      "date": "1813-01-28",
+      "category": "arts",
+      "headline": "A New Novel by the Author of Sense and Sensibility",
+      "body": "Pride and Prejudice, a novel in three volumes, is published by Mr. Egerton. It is much talked of in the circulating libraries."
+    },
+    {
+      "id": "vitoria",
+      "date": "1813-07-03",
+      "category": "war",
+      "headline": "Vitoria: the French Driven from Spain",
+      "body": "Lord Wellington has routed King Joseph at Vitoria, taking 151 guns and his baggage, including the King's own chamber pot. The Pyrenees lie ahead."
+    },
+    {
+      "id": "leipzig",
+      "date": "1813-11-04",
+      "category": "war",
+      "headline": "Bonaparte Beaten at Leipzig",
+      "body": "The Allies have defeated Bonaparte in a three-day battle at Leipzig. Germany is free, and the French are in retreat to the Rhine."
+    },
+    {
+      "id": "kean_shylock",
+      "date": "1814-01-27",
+      "category": "arts",
+      "headline": "A New Shylock at Drury Lane",
+      "body": "Mr. Edmund Kean, an unknown from the provinces, has played Shylock with such fire that the pit rose to him. Drury Lane is saved."
+    },
+    {
+      "id": "napoleon_abdicates",
+      "date": "1814-04-09",
+      "category": "war",
+      "headline": "Bonaparte Abdicates",
+      "body": "The Allies are in Paris; Bonaparte has abdicated and is sent to Elba. Louis XVIII is to return. London is illuminated."
+    },
+    {
+      "id": "waverley",
+      "date": "1814-07",
+      "category": "arts",
+      "headline": "Waverley Published",
+      "body": "An anonymous novel of the Forty-Five has sold out in five weeks. Everyone suspects Mr. Walter Scott."
+    },
+    {
+      "id": "washington_burned",
+      "date": "1814-09-28",
+      "category": "war",
+      "headline": "Washington in Flames",
+      "body": "General Ross has taken Washington and burned the Capitol and the President's house in return for York in Upper Canada. Mr. Madison fled."
+    },
+    {
+      "id": "beer_flood",
+      "date": "1814-10-19",
+      "category": "disaster",
+      "headline": "A Flood of Porter in St Giles",
+      "body": "A vat of porter burst at Meux's brewery in Tottenham Court Road. Some 320,000 gallons swept away houses in St Giles; eight people died."
+    },
+    {
+      "id": "southcott_dies",
+      "date": "1814-12-29",
+      "category": "religion",
+      "headline": "Joanna Southcott Dead",
+      "body": "The prophetess Joanna Southcott, aged sixty-four, who said she would bear the new Messiah, Shiloh, has died. Her followers wait for her to rise."
+    },
+    {
+      "id": "new_orleans",
+      "date": "1815-03",
+      "category": "war",
+      "headline": "Disaster at New Orleans",
+      "body": "General Pakenham was killed and 2,000 men lost in an assault on General Jackson's lines at New Orleans. The battle was fought two weeks after peace was signed at Ghent."
+    },
+    {
+      "id": "elba_escape",
+      "date": "1815-03-11",
+      "category": "war",
+      "headline": "Bonaparte Escapes from Elba",
+      "body": "Bonaparte has landed in France with 1,000 men. The troops sent against him have gone over to him. King Louis has fled."
+    },
+    {
+      "id": "waterloo",
+      "date": "1815-06-22",
+      "category": "war",
+      "headline": "Victory at Waterloo",
+      "body": "Major Percy has brought the Duke of Wellington's despatch and two eagles to London. The Duke and Marshal Blücher have destroyed Bonaparte's army near Brussels. Losses have been terrible."
+    },
+    {
+      "id": "napoleon_plymouth",
+      "date": "1815-07-27",
+      "category": "war",
+      "headline": "Bonaparte in Plymouth Sound",
+      "body": "Bonaparte surrendered to Captain Maitland of the Bellerophon. Boats crowd round the ship to see him walk the deck. He is to be sent to St Helena."
+    },
+    {
+      "id": "davy_lamp",
+      "date": "1815-11-10",
+      "category": "technology",
+      "headline": "Sir Humphry Davy's Safety Lamp",
+      "body": "Sir Humphry Davy has shown the Royal Society a miner's lamp whose flame cannot fire the gas, since it is wrapped in wire gauze. Mr. George Stephenson of Killingworth claims to have made one first."
+    },
+    {
+      "id": "income_tax_repealed",
+      "date": "1816-03-19",
+      "category": "economy",
+      "headline": "The Income Tax Thrown Out",
+      "body": "The Commons has rejected the renewal of the income tax by 238 to 201. Ministers wanted it in peacetime; the House ordered its records pulped.",
+      "whig": {
+        "headline": "The Inquisitor Is Gone",
+        "body": "A great victory for the taxpayer over a wasteful ministry."
+      },
+      "tory": {
+        "headline": "A Blow to Public Credit",
+        "body": "The debt must now be paid by duties on what the poor consume."
+      }
+    },
+    {
+      "id": "elgin_marbles",
+      "date": "1816-06-08",
+      "category": "arts",
+      "headline": "The Elgin Marbles Bought for the Nation",
+      "body": "Parliament has voted £35,000 to buy Lord Elgin's marbles from the Parthenon, for the British Museum. Lord Byron calls it plunder."
+    },
+    {
+      "id": "year_without_summer",
+      "date": "1816-08",
+      "category": "disaster",
+      "headline": "A Year Without a Summer",
+      "body": "Rain has fallen almost every day since May, and frosts in July. The harvest is ruined across Europe; wheat stands at over 100 shillings a quarter."
+    },
+    {
+      "id": "spa_fields",
+      "date": "1816-12-03",
+      "category": "unrest",
+      "headline": "Riot After Spa Fields Meeting",
+      "body": "After Mr. Hunt spoke at Spa Fields, a party broke into gunsmiths' shops and marched on the Tower. They were dispersed at the Royal Exchange."
+    },
+    {
+      "id": "habeas_corpus_1817",
+      "date": "1817-03-04",
+      "category": "politics",
+      "headline": "Habeas Corpus Suspended",
+      "body": "After an attack on the Regent's coach, Parliament has suspended habeas corpus. Reformers may be held without trial.",
+      "whig": {
+        "headline": "Liberty Suspended",
+        "body": "Ministers fear petitioners more than the French."
+      },
+      "tory": {
+        "headline": "Necessary Powers",
+        "body": "Sedition is abroad. The government must be able to act."
+      }
+    },
+    {
+      "id": "blanketeers",
+      "date": "1817-03-11",
+      "category": "unrest",
+      "headline": "The Blanketeers Stopped",
+      "body": "Some 5,000 Manchester weavers set out to march to London with blankets on their backs to petition the Regent. Dragoons stopped them at Stockport; one man reached London.",
+      "whig": {
+        "headline": "Weavers Ask for Bread and Get Sabres",
+        "body": "Their only crime was to petition."
+      },
+      "tory": {
+        "headline": "A Dangerous March Stopped",
+        "body": "Thousands on the roads would have meant plunder at every town."
+      }
+    },
+    {
+      "id": "pentrich_rising",
+      "date": "1817-06-10",
+      "category": "unrest",
+      "headline": "Rising at Pentrich",
+      "body": "Three hundred labourers from Pentrich, Derbyshire, set out for Nottingham to overthrow the government. They were scattered by the Hussars. It is said a government spy, 'Oliver', led them on.",
+      "whig": {
+        "headline": "Oliver the Spy",
+        "body": "A rising made by the Home Office's own agent."
+      },
+      "tory": {
+        "headline": "Insurrection in Derbyshire",
+        "body": "Brandreth and his men meant to take Nottingham Castle."
+      }
+    },
+    {
+      "id": "princess_charlotte",
+      "date": "1817-11-07",
+      "category": "royal",
+      "headline": "Death of Princess Charlotte",
+      "body": "The Princess Charlotte, only child of the Regent and heir to the throne, has died at Claremont after giving birth to a stillborn son. The nation is in mourning; shops are shut."
+    },
+    {
+      "id": "frankenstein",
+      "date": "1818-01",
+      "category": "arts",
+      "headline": "A Strange Romance: Frankenstein",
+      "body": "An anonymous novel, Frankenstein; or, the Modern Prometheus, tells of a student who makes a living man from parts of the dead. It is said to be by a young lady of Mr. Shelley's circle."
+    },
+    {
+      "id": "peterloo",
+      "date": "1819-08-17",
+      "category": "unrest",
+      "headline": "Massacre at St Peter's Field",
+      "body": "Yeomanry cavalry rode into a crowd of 60,000 gathered peacefully in Manchester to hear Mr. Hunt speak for reform. At least eleven are dead and hundreds cut down.",
+      "whig": {
+        "headline": "The Peterloo Massacre",
+        "body": "Women and children sabred by drunken yeomen at a peaceful meeting. The magistrates must be tried."
+      },
+      "tory": {
+        "headline": "Riotous Meeting Dispersed in Manchester",
+        "body": "The magistrates did their duty. Hunt and the agitators are to blame for the blood shed."
+      },
+      "excludes": [
+        "act:reform_act_1832"
+      ],
+      "source": "Times 19 Aug 1819 (reporter John Tyas arrested on the hustings)"
+    },
+    {
+      "id": "six_acts",
+      "date": "1819-12-30",
+      "category": "politics",
+      "headline": "The Six Acts",
+      "body": "Parliament has passed six acts against seditious meetings, drilling and blasphemous libel, with a stamp on cheap papers. The radical press is to be priced out.",
+      "whig": {
+        "headline": "Gagging the Nation",
+        "body": "No meeting of more than fifty; no cheap paper; no drilling. England is to be ruled by fear."
+      },
+      "tory": {
+        "headline": "Order Restored",
+        "body": "Ministers have armed the law against the radical agitators."
+      },
+      "excludes": [
+        "act:reform_act_1832"
+      ]
+    },
+    {
+      "id": "george_iii_dies",
+      "date": "1820-01-31",
+      "category": "royal",
+      "headline": "Death of King George III",
+      "body": "The King died at Windsor, blind, deaf and mad, after a reign of sixty years. The Regent becomes King George IV."
+    },
+    {
+      "id": "cato_street",
+      "date": "1820-02-24",
+      "category": "crime",
+      "headline": "The Cato Street Conspiracy",
+      "body": "Police have surprised Arthur Thistlewood and his gang in a loft in Cato Street, where they plotted to murder the whole Cabinet at dinner. A Bow Street officer was killed.",
+      "whig": {
+        "headline": "Another Spy's Plot",
+        "body": "The man who led them on, Edwards, was in the pay of the Home Office."
+      },
+      "tory": {
+        "headline": "A Plot to Murder the Cabinet",
+        "body": "The radicals' work: assassination, then revolution."
+      }
+    },
+    {
+      "id": "queen_caroline_trial",
+      "date": "1820-08-18",
+      "category": "royal",
+      "headline": "The Queen on Trial",
+      "body": "The Lords have begun the trial of Queen Caroline on a bill to dissolve the King's marriage for her adultery with an Italian courier. London is for the Queen.",
+      "whig": {
+        "headline": "The King Accuses His Wife",
+        "body": "The most debauched man in England calls his wife an adulteress."
+      },
+      "tory": {
+        "headline": "A Painful Necessity",
+        "body": "The evidence of the Queen's conduct abroad must be heard."
+      }
+    },
+    {
+      "id": "caroline_bill_dropped",
+      "date": "1820-11-11",
+      "category": "royal",
+      "headline": "Bill Against the Queen Dropped",
+      "body": "With the majority down to nine, Lord Liverpool has abandoned the bill against the Queen. Illuminations everywhere; windows that stay dark are broken."
+    },
+    {
+      "id": "napoleon_dies",
+      "date": "1821-07-05",
+      "category": "war",
+      "headline": "Bonaparte Dead on St Helena",
+      "body": "News has come that Napoleon Bonaparte died on St Helena on 5 May, aged fifty-one."
+    },
+    {
+      "id": "caroline_coronation",
+      "date": "1821-07-20",
+      "category": "royal",
+      "headline": "The Queen Turned Away from the Abbey",
+      "body": "King George IV was crowned at a cost of £238,000. Queen Caroline was turned away at every door of the Abbey. The crowd jeered her."
+    },
+    {
+      "id": "caroline_dies",
+      "date": "1821-08-08",
+      "category": "royal",
+      "headline": "Death of Queen Caroline",
+      "body": "Queen Caroline has died at Hammersmith, three weeks after the coronation. Her funeral cortège was forced through the City by the crowd; two men were shot by the Life Guards."
+    },
+    {
+      "id": "babbage_engine",
+      "date": "1822-07",
+      "category": "science",
+      "headline": "A Calculating Engine",
+      "body": "Mr. Charles Babbage has shown a model of an engine that calculates tables by machinery. The Treasury is to fund a full-sized engine."
+    },
+    {
+      "id": "shelley_drowned",
+      "date": "1822-08",
+      "category": "arts",
+      "headline": "Mr. Shelley Drowned",
+      "body": "The poet Percy Bysshe Shelley has drowned when his boat went down in a squall in the Gulf of Spezia. Lord Byron and Mr. Trelawny burned his body on the beach."
+    },
+    {
+      "id": "castlereagh_suicide",
+      "date": "1822-08-13",
+      "category": "politics",
+      "headline": "Lord Londonderry Takes His Life",
+      "body": "The Foreign Secretary, Lord Londonderry (Castlereagh), has cut his throat with a penknife at North Cray. Crowds cheered his coffin at Westminster Abbey."
+    },
+    {
+      "id": "thurtell_murder",
+      "date": "1823-11",
+      "category": "crime",
+      "headline": "The Radlett Murder",
+      "body": "John Thurtell, a gambler, has murdered William Weare in a lane near Elstree and sunk the body in a pond. The papers have done little else for a month; theatres stage the murder nightly."
+    },
+    {
+      "id": "national_gallery",
+      "date": "1824-05",
+      "category": "arts",
+      "headline": "A National Gallery",
+      "body": "The government has bought Mr. Angerstein's thirty-eight pictures for £57,000. They hang in his house in Pall Mall, open free to the public."
+    },
+    {
+      "id": "byron_dies",
+      "date": "1824-05-15",
+      "category": "arts",
+      "headline": "Lord Byron Dead in Greece",
+      "body": "Lord Byron has died of fever at Missolonghi, where he was raising troops for the Greek cause. He was thirty-six. Westminster Abbey refuses his body."
+    },
+    {
+      "id": "stockton_darlington",
+      "date": "1825-09-28",
+      "category": "technology",
+      "headline": "The Stockton and Darlington Opened",
+      "body": "Mr. George Stephenson's Locomotion has drawn a train of thirty-three wagons, with coal and 450 passengers, from Shildon to Stockton at up to fifteen miles an hour."
+    },
+    {
+      "id": "menai_bridge",
+      "date": "1826-01-31",
+      "category": "technology",
+      "headline": "The Menai Bridge Opened",
+      "body": "Mr. Telford's chain suspension bridge over the Menai Strait has opened, 100 feet above the water, so that ships may pass under. The Irish mail crosses to Anglesey dry-shod."
+    },
+    {
+      "id": "canning_dies",
+      "date": "1827-08-09",
+      "category": "politics",
+      "headline": "Death of Mr. Canning",
+      "body": "George Canning has died, a hundred days after becoming Prime Minister, in the very room at Chiswick where Mr. Fox died."
+    },
+    {
+      "id": "clare_election",
+      "date": "1828-07-07",
+      "category": "politics",
+      "headline": "O'Connell Elected for Clare",
+      "body": "Daniel O'Connell, a Catholic, has been elected for County Clare and cannot take his seat. Forty-shilling freeholders marched to the poll behind their priests.",
+      "whig": {
+        "headline": "Ireland Will Be Heard",
+        "body": "The law cannot keep out the man Ireland chooses."
+      },
+      "tory": {
+        "headline": "A Catholic Agitator Elected",
+        "body": "The Protestant constitution is in danger."
+      },
+      "excludes": [
+        "act:catholic_emancipation"
+      ]
+    },
+    {
+      "id": "red_barn",
+      "date": "1828-08-12",
+      "category": "crime",
+      "headline": "The Red Barn Murderer Hanged",
+      "body": "William Corder has been hanged at Bury St Edmunds for the murder of Maria Marten, whose body was found in the Red Barn at Polstead after her stepmother dreamed of it. Pieces of the rope sell for a guinea an inch."
+    },
+    {
+      "id": "burke_hare",
+      "date": "1829-01-29",
+      "category": "crime",
+      "headline": "Burke Hanged at Edinburgh",
+      "body": "William Burke has been hanged before 25,000 people for the murder of sixteen people whose bodies he sold to Dr. Knox's anatomy school. His partner Hare turned King's evidence."
+    },
+    {
+      "id": "wellington_duel",
+      "date": "1829-03-22",
+      "category": "politics",
+      "headline": "The Duke Fights a Duel",
+      "body": "The Prime Minister, the Duke of Wellington, met Lord Winchilsea in Battersea Fields over his conduct of the Catholic question. Both fired wide.",
+      "excludes": [
+        "act:catholic_emancipation"
+      ]
+    },
+    {
+      "id": "boat_race",
+      "date": "1829-06-11",
+      "category": "sport",
+      "headline": "Oxford Beat Cambridge at Henley",
+      "body": "In the first boat race between the universities, Oxford beat Cambridge by several lengths on the river at Henley before 20,000 people."
+    },
+    {
+      "id": "met_police",
+      "date": "1829-09-30",
+      "category": "society",
+      "headline": "The New Police",
+      "body": "Sir Robert Peel's Metropolitan Police, 1,000 men in blue coats and top hats, have begun to patrol London. The crowd calls them 'Peelers' and 'raw lobsters'.",
+      "whig": {
+        "headline": "A Standing Army in Blue",
+        "body": "Peel's police may be used against the people."
+      },
+      "tory": {
+        "headline": "Order Comes to the Streets",
+        "body": "A great reform by Mr. Peel."
+      }
+    },
+    {
+      "id": "rainhill",
+      "date": "1829-10-09",
+      "category": "technology",
+      "headline": "The Rocket Wins at Rainhill",
+      "body": "Messrs. Stephenson's locomotive Rocket has won the trials at Rainhill, near Liverpool, and £500, running at up to 29 miles an hour. The Novelty broke down."
+    },
+    {
+      "id": "bpu_founded",
+      "date": "1830-01-26",
+      "category": "politics",
+      "headline": "A Political Union at Birmingham",
+      "body": "Mr. Thomas Attwood, banker, has founded the Birmingham Political Union of the lower and middle classes, to press for reform of the Commons. Thousands have enrolled.",
+      "excludes": [
+        "act:reform_act_1832"
+      ]
+    },
+    {
+      "id": "george_iv_dies",
+      "date": "1830-06-28",
+      "category": "royal",
+      "headline": "Death of King George IV",
+      "body": "King George IV has died at Windsor. The Times writes that there never was an individual less regretted by his fellow creatures. His brother the Duke of Clarence becomes William IV."
+    },
+    {
+      "id": "july_revolution",
+      "date": "1830-08-02",
+      "category": "war",
+      "headline": "Revolution in Paris Again",
+      "body": "After three days of fighting at the barricades, Charles X has fled. Louis-Philippe, Duke of Orleans, becomes King of the French.",
+      "whig": {
+        "headline": "Paris Shows the Way",
+        "body": "A king who tore up the charter has been sent packing in three days."
+      },
+      "tory": {
+        "headline": "Barricades in Paris",
+        "body": "Another revolution in France. Will it spread?"
+      }
+    },
+    {
+      "id": "yorkshire_slavery",
+      "date": "1830-10-16",
+      "category": "society",
+      "headline": "'Yorkshire Slavery'",
+      "body": "Mr. Richard Oastler writes in the Leeds Mercury that children in the worsted mills of Bradford work thirteen hours a day under the strap, worse off than slaves in the West Indies.",
+      "excludes": [
+        "act:factory_act_1833"
+      ]
+    },
+    {
+      "id": "swing_riots",
+      "date": "1830-11",
+      "category": "unrest",
+      "headline": "Captain Swing",
+      "body": "Ricks are burning and threshing machines are broken across the southern counties. Farmers receive threatening letters signed 'Swing'. Labourers ask for half a crown a day.",
+      "whig": {
+        "headline": "The Labourer's Despair",
+        "body": "Starved on the parish at nine shillings a week, the labourers have turned on the machines."
+      },
+      "tory": {
+        "headline": "Incendiarism in the South",
+        "body": "Special commissions must restore the rule of law in the countryside."
+      }
+    },
+    {
+      "id": "swing_sentences",
+      "date": "1831-01",
+      "category": "unrest",
+      "headline": "Special Commissions Sentence the Swing Rioters",
+      "body": "Nineteen men are to be hanged and 481 transported to Australia for the rural risings. Whole villages in Hampshire and Wiltshire have lost their young men."
+    },
+    {
+      "id": "bristol_riots",
+      "date": "1831-10-31",
+      "category": "unrest",
+      "headline": "Bristol Burned",
+      "body": "After the Lords threw out the Reform Bill, a mob held Bristol for three days, burning the Mansion House, the Bishop's palace and the gaols. The dragoons charged in Queen Square; scores are dead.",
+      "whig": {
+        "headline": "The Lords Have Done This",
+        "body": "Refuse reform to a nation and it will take it."
+      },
+      "tory": {
+        "headline": "Anarchy in Bristol",
+        "body": "This is where the agitation of reform leads."
+      },
+      "excludes": [
+        "act:reform_act_1832"
+      ]
+    },
+    {
+      "id": "faraday_induction",
+      "date": "1831-11-24",
+      "category": "science",
+      "headline": "Mr. Faraday Makes Electricity from Magnetism",
+      "body": "Mr. Michael Faraday has told the Royal Society that moving a magnet within a coil of wire makes a current flow. Asked what use it is, he is said to have replied, 'Of what use is a newborn baby?'"
+    },
+    {
+      "id": "cholera_1832",
+      "date": "1832-02",
+      "category": "health",
+      "headline": "Cholera in London",
+      "body": "The Asiatic cholera, which reached Sunderland in October, has come to London. It kills within a day, and the doctors do not agree how it spreads. Some 32,000 died in Britain before it passed."
+    },
+    {
+      "id": "days_of_may",
+      "date": "1832-05-15",
+      "category": "politics",
+      "headline": "The Days of May",
+      "body": "Lord Grey has resigned, the Duke of Wellington cannot form a ministry, and Francis Place's placards say 'To stop the Duke, go for gold!' A run on the Bank has begun.",
+      "whig": {
+        "headline": "Go for Gold!",
+        "body": "The nation will not be cheated of reform."
+      },
+      "tory": {
+        "headline": "The Constitution in Peril",
+        "body": "Mob threats are being used to coerce the King and the Lords."
+      },
+      "excludes": [
+        "act:reform_act_1832"
+      ]
+    },
+    {
+      "id": "slavery_abolished",
+      "date": "1833-08-29",
+      "category": "empire",
+      "headline": "Slavery Abolished in the Colonies",
+      "body": "The Royal Assent has been given to the abolition of slavery in the British colonies from August next. Planters are to receive £20 million in compensation; the slaves are to serve as apprentices for some years.",
+      "whig": {
+        "headline": "800,000 Freed",
+        "body": "A great work begun by Mr. Wilberforce, who died last month, three days after hearing it would pass."
+      },
+      "tory": {
+        "headline": "A Costly Benevolence",
+        "body": "£20 million of public money, and the West India estates may still be ruined."
+      }
+    },
+    {
+      "id": "tolpuddle",
+      "date": "1834-03-20",
+      "category": "unrest",
+      "headline": "Dorset Labourers Transported",
+      "body": "Six farm labourers of Tolpuddle, Dorset, are sentenced to seven years' transportation for swearing an oath when founding a lodge of a friendly society of labourers.",
+      "whig": {
+        "headline": "Transported for an Oath",
+        "body": "Labourers who asked only for a fair wage are sent to Botany Bay."
+      },
+      "tory": {
+        "headline": "Secret Oaths Punished",
+        "body": "Unlawful oaths bind men to violence. The law is clear."
+      }
+    },
+    {
+      "id": "westminster_fire",
+      "date": "1834-10-17",
+      "category": "disaster",
+      "headline": "The Houses of Parliament Burned",
+      "body": "The Palace of Westminster has burned down after old Exchequer tally sticks were burned in a stove. Westminster Hall was saved. Crowds cheered as the roof of the Commons fell."
+    },
+    {
+      "id": "tamworth_manifesto",
+      "date": "1834-12-19",
+      "category": "politics",
+      "headline": "Sir Robert Peel's Address to Tamworth",
+      "body": "Sir Robert Peel, the new Prime Minister, accepts the Reform Act as final and promises to reform abuses. Tories are to be Conservatives.",
+      "whig": {
+        "headline": "Peel Steals Our Clothes",
+        "body": "The Conservatives will keep what we won and call it their own."
+      },
+      "tory": {
+        "headline": "A Conservative Creed",
+        "body": "Sir Robert Peel shows the way: reform what is abused, preserve what is sound."
+      }
+    },
+    {
+      "id": "unstamped_war",
+      "date": "1836-02",
+      "category": "politics",
+      "headline": "War on the Unstamped Press",
+      "body": "Over 700 vendors of unstamped papers have been sent to prison. Mr. Hetherington's Poor Man's Guardian, 'published contrary to law', sells 15,000 a week at a penny.",
+      "whig": {
+        "headline": "Taxes on Knowledge",
+        "body": "The stamp keeps the poor ignorant and the government safe."
+      },
+      "tory": {
+        "headline": "The Law Must Be Obeyed",
+        "body": "Seditious penny papers poison the working man."
+      },
+      "requires": [
+        "lever:high_stamp"
+      ]
+    },
+    {
+      "id": "tolpuddle_pardon",
+      "date": "1836-03-15",
+      "category": "unrest",
+      "headline": "The Dorchester Labourers Pardoned",
+      "body": "After petitions signed by 800,000 and a great procession in London, the six Tolpuddle men are pardoned and are to be brought home."
+    },
+    {
+      "id": "pickwick",
+      "date": "1837-01",
+      "category": "arts",
+      "headline": "Mr. Pickwick Sells 40,000 a Month",
+      "body": "The Posthumous Papers of the Pickwick Club, in shilling monthly parts by 'Boz', have made Mr. Charles Dickens famous. Sam Weller hats and Pickwick cigars are in the shops."
+    },
+    {
+      "id": "poor_law_riots",
+      "date": "1837-01",
+      "category": "unrest",
+      "headline": "Riots Against the New Poor Law",
+      "body": "At Huddersfield and Bradford crowds have broken up the meetings of the new boards of guardians. The North will not have the workhouse 'bastilles'.",
+      "whig": {
+        "headline": "Order Must Be Kept",
+        "body": "The new law is sound, though the North needs time to accept it."
+      },
+      "tory": {
+        "headline": "Down with the Bastilles",
+        "body": "Mr. Oastler is right: the new law starves the poor to save the ratepayer."
+      },
+      "requires": [
+        "act:poor_law_amendment"
+      ]
+    },
+    {
+      "id": "victoria_accession",
+      "date": "1837-06-21",
+      "category": "royal",
+      "headline": "Queen Victoria",
+      "body": "King William IV died this morning at Windsor. The Princess Victoria, aged eighteen, is Queen. Hanover passes to her uncle the Duke of Cumberland."
+    },
+    {
+      "id": "great_western_crossing",
+      "date": "1838-04-24",
+      "category": "technology",
+      "headline": "Steam Across the Atlantic",
+      "body": "Mr. Brunel's Great Western has reached New York from Bristol in fifteen days, with coal to spare. The Sirius arrived the day before, her coal all but gone."
+    },
+    {
+      "id": "peoples_charter",
+      "date": "1838-05-09",
+      "category": "politics",
+      "headline": "The People's Charter",
+      "body": "The London Working Men's Association has published a Charter of six points: votes for all men, the ballot, annual parliaments, equal districts, pay for members and no property qualification.",
+      "whig": {
+        "headline": "The Six Points",
+        "body": "Some sound, some wild. The franchise must be extended with care."
+      },
+      "tory": {
+        "headline": "Democracy on Paper",
+        "body": "Universal suffrage means the rule of the poor over property."
+      },
+      "excludes": [
+        "act:reform_act_1867"
+      ]
+    },
+    {
+      "id": "victoria_coronation",
+      "date": "1838-06-29",
+      "category": "royal",
+      "headline": "The Queen Crowned",
+      "body": "Queen Victoria was crowned in Westminster Abbey. Some 400,000 came to London to see it. Lord Rolle, aged eighty-seven, fell down the steps as he did homage."
+    },
+    {
+      "id": "grace_darling",
+      "date": "1838-09-10",
+      "category": "society",
+      "headline": "Grace Darling's Rescue",
+      "body": "Grace Darling, the lighthouse keeper's daughter, and her father rowed a coble through a storm to the Forfarshire, wrecked on the Farne Islands, and saved nine people."
+    },
+    {
+      "id": "acll_founded",
+      "date": "1838-09-25",
+      "category": "politics",
+      "headline": "An Anti-Corn Law Association at Manchester",
+      "body": "Manchester merchants have formed an association to work for the total repeal of the Corn Laws. Mr. Richard Cobden is among them. Next year it becomes the League.",
+      "whig": {
+        "headline": "Cheap Bread",
+        "body": "The manufacturers take up the cause of the people's loaf."
+      },
+      "tory": {
+        "headline": "The Cotton Lords Against the Land",
+        "body": "Millowners want cheap bread so they can pay lower wages."
+      },
+      "requires": [
+        "lever:corn_protection"
+      ],
+      "excludes": [
+        "act:corn_law_repeal"
+      ]
+    },
+    {
+      "id": "manchester_incorporated",
+      "date": "1838-10-25",
+      "category": "politics",
+      "headline": "Manchester Incorporated",
+      "body": "Manchester has its charter of incorporation and will elect a mayor and council, after Mr. Cobden's appeal, 'Incorporate Your Borough'. The manorial court of the Mosleys is at an end.",
+      "requires": [
+        "act:municipal_corporations"
+      ]
+    },
+    {
+      "id": "photography",
+      "date": "1839-01-31",
+      "category": "science",
+      "headline": "Pictures Drawn by Light",
+      "body": "Mr. Fox Talbot has shown the Royal Society 'photogenic drawings' made by the sun on paper, weeks after Monsieur Daguerre showed his pictures in Paris."
+    },
+    {
+      "id": "grand_national",
+      "date": "1839-02-27",
+      "category": "sport",
+      "headline": "The Great Liverpool Steeplechase",
+      "body": "Lottery has won the Grand Liverpool Steeplechase at Aintree. Captain Becher fell at the brook, which now bears his name."
+    },
+    {
+      "id": "bedchamber_crisis",
+      "date": "1839-05-11",
+      "category": "royal",
+      "headline": "The Bedchamber Crisis",
+      "body": "The Queen has refused to dismiss her Whig ladies of the bedchamber, so Sir Robert Peel will not take office. Lord Melbourne returns.",
+      "whig": {
+        "headline": "The Queen Stands by Her Friends",
+        "body": "Peel would have the Queen's own household."
+      },
+      "tory": {
+        "headline": "Whig Ladies Rule the Palace",
+        "body": "The Queen's ladies keep a beaten ministry in office."
+      }
+    },
+    {
+      "id": "chartist_petition_1839",
+      "date": "1839-07-13",
+      "category": "politics",
+      "headline": "Chartist Petition Rejected",
+      "body": "The Commons has rejected by 235 to 46 the National Petition for the Charter, signed by 1,280,000. Some Chartists talk of a general strike, the 'sacred month'.",
+      "excludes": [
+        "act:reform_act_1867"
+      ]
+    },
+    {
+      "id": "bull_ring_riots",
+      "date": "1839-07-16",
+      "category": "unrest",
+      "headline": "Riots in the Bull Ring",
+      "body": "After the Metropolitan police broke up a Chartist meeting in Birmingham, rioters set fire to shops in the Bull Ring. The town council is accused of sending for London police."
+    },
+    {
+      "id": "eglinton_tournament",
+      "date": "1839-08-29",
+      "category": "society",
+      "headline": "The Eglinton Tournament Rained Off",
+      "body": "Lord Eglinton's medieval tournament drew 100,000 people to Ayrshire to see knights in armour. A storm turned it into a mud bath."
+    },
+    {
+      "id": "newport_rising",
+      "date": "1839-11-05",
+      "category": "unrest",
+      "headline": "Rising at Newport",
+      "body": "Some 5,000 colliers and ironworkers marched on Newport, Monmouthshire, under John Frost. Soldiers in the Westgate Hotel fired; twenty-two are dead. Frost is taken.",
+      "whig": {
+        "headline": "Despair in the Valleys",
+        "body": "Driven to arms by distress, not by Frost alone."
+      },
+      "tory": {
+        "headline": "Chartist Insurrection Crushed",
+        "body": "The soldiers of the 45th saved Newport from the rebels."
+      },
+      "excludes": [
+        "act:reform_act_1867"
+      ]
+    },
+    {
+      "id": "penny_post",
+      "date": "1840-01-11",
+      "category": "technology",
+      "headline": "The Penny Post",
+      "body": "A letter of half an ounce now goes anywhere in the kingdom for a penny, paid by the sender. Mr. Rowland Hill's plan is a triumph; the post office is mobbed."
+    },
+    {
+      "id": "queen_marries",
+      "date": "1840-02-11",
+      "category": "royal",
+      "headline": "The Queen Marries Prince Albert",
+      "body": "Queen Victoria has married Prince Albert of Saxe-Coburg and Gotha in the Chapel Royal. Parliament cut his allowance from £50,000 to £30,000."
+    },
+    {
+      "id": "penny_black",
+      "date": "1840-05-06",
+      "category": "technology",
+      "headline": "Stamps for Letters",
+      "body": "Adhesive stamps of the Queen's head, a penny black and twopenny blue, are on sale. Lick and stick."
+    },
+    {
+      "id": "opium_war",
+      "date": "1840-06",
+      "category": "empire",
+      "headline": "War with China",
+      "body": "A fleet has sailed to force the Chinese to pay for the opium seized at Canton by Commissioner Lin. Mr. Gladstone calls it a war to protect an infamous traffic.",
+      "whig": {
+        "headline": "A War for Opium",
+        "body": "Mr. Gladstone is right: the flag is used to protect smugglers."
+      },
+      "tory": {
+        "headline": "British Honour at Canton",
+        "body": "Our merchants have been imprisoned and robbed. China must learn respect."
+      }
+    },
+    {
+      "id": "oxford_shoots_queen",
+      "date": "1840-06-11",
+      "category": "crime",
+      "headline": "Shots Fired at the Queen",
+      "body": "Edward Oxford, a barman of eighteen, fired two pistols at the Queen's carriage on Constitution Hill. She was unhurt and drove on. He is found insane."
+    },
+    {
+      "id": "kabul_retreat",
+      "date": "1842-03-08",
+      "category": "empire",
+      "headline": "Disaster in Afghanistan",
+      "body": "The army that left Kabul in January, 4,500 soldiers and 12,000 camp followers, has been destroyed in the passes. Only Dr. Brydon reached Jalalabad."
+    },
+    {
+      "id": "peel_income_tax",
+      "date": "1842-03-12",
+      "category": "economy",
+      "headline": "Peel Brings Back the Income Tax",
+      "body": "Sir Robert Peel will levy seven pence in the pound on incomes over £150 for three years, and with it cut the duties on 750 articles.",
+      "whig": {
+        "headline": "Free Trade by the Back Door",
+        "body": "The tariff cuts are welcome. Will the tax ever go?"
+      },
+      "tory": {
+        "headline": "A Bold Budget",
+        "body": "The deficit is mended and trade freed."
+      }
+    },
+    {
+      "id": "chartist_petition_1842",
+      "date": "1842-05-04",
+      "category": "politics",
+      "headline": "Second Chartist Petition Rejected",
+      "body": "A petition of 3,300,000 names, six miles long, was carried to the Commons on the shoulders of thirty men. The House rejected it by 287 to 49.",
+      "whig": {
+        "headline": "A Petition Refused",
+        "body": "Millions of names cannot be ignored for ever."
+      },
+      "tory": {
+        "headline": "The Commons Refuses Universal Suffrage",
+        "body": "Mr. Macaulay rightly says it would be fatal to property."
+      },
+      "excludes": [
+        "act:reform_act_1867"
+      ]
+    },
+    {
+      "id": "chadwick_report",
+      "date": "1842-07",
+      "category": "health",
+      "headline": "Mr. Chadwick's Sanitary Report",
+      "body": "The report on the sanitary condition of the labouring population shows that a labourer in Manchester lives on average seventeen years, a gentleman in Rutland fifty-two. Drains, water and sewers are urged."
+    },
+    {
+      "id": "plug_riots",
+      "date": "1842-08-15",
+      "category": "unrest",
+      "headline": "The Plug Riots",
+      "body": "Strikers have drawn the boiler plugs at mills from Stalybridge to Preston to stop work until the Charter is law. Half a million are out. Soldiers fired at Preston.",
+      "whig": {
+        "headline": "A Strike Against Wage Cuts",
+        "body": "The masters cut wages and blame the Charter."
+      },
+      "tory": {
+        "headline": "Insurrection in the North",
+        "body": "Mills are stopped by force. Every authority must act."
+      },
+      "excludes": [
+        "act:reform_act_1867"
+      ]
+    },
+    {
+      "id": "thames_tunnel",
+      "date": "1843-03-26",
+      "category": "technology",
+      "headline": "The Thames Tunnel Opened",
+      "body": "After eighteen years, floods and deaths, Mr. Marc Brunel's tunnel under the Thames from Rotherhithe to Wapping is open to foot passengers at a penny. 50,000 came the first day."
+    },
+    {
+      "id": "disruption",
+      "date": "1843-05-19",
+      "category": "religion",
+      "headline": "Disruption of the Church of Scotland",
+      "body": "Over 450 ministers walked out of the General Assembly in Edinburgh rather than accept patrons' rights, giving up their livings and manses to found the Free Church."
+    },
+    {
+      "id": "rebecca_riots",
+      "date": "1843-06",
+      "category": "unrest",
+      "headline": "Rebecca and Her Daughters",
+      "body": "Men in women's clothes, led by 'Rebecca', are smashing turnpike gates across west Wales. Carmarthen workhouse was attacked in June."
+    },
+    {
+      "id": "great_britain_launch",
+      "date": "1843-07-20",
+      "category": "technology",
+      "headline": "The Great Britain Launched",
+      "body": "Prince Albert launched Mr. Brunel's iron screw steamer Great Britain at Bristol, the largest ship afloat at 322 feet."
+    },
+    {
+      "id": "tom_thumb",
+      "date": "1844-03-24",
+      "category": "society",
+      "headline": "General Tom Thumb at the Palace",
+      "body": "Mr. Barnum's dwarf, 25 inches tall, has been received by the Queen. He did his impersonation of Napoleon. The town flocks to the Egyptian Hall."
+    },
+    {
+      "id": "rochdale_pioneers",
+      "date": "1844-12-22",
+      "category": "economy",
+      "headline": "Co-operative Shop in Rochdale",
+      "body": "Twenty-eight weavers and others, the Rochdale Equitable Pioneers, have opened a shop in Toad Lane selling flour, butter and sugar, sharing the profits with members by their purchases."
+    },
+    {
+      "id": "tawell_telegraph",
+      "date": "1845-01-03",
+      "category": "crime",
+      "headline": "Murderer Caught by the Electric Telegraph",
+      "body": "A man in Quaker dress seen leaving the house of a murdered woman at Salt Hill was put on a train at Slough, and the telegraph sent his description to Paddington. John Tawell was followed and arrested.",
+      "source": "Great Western Railway telegraph, Slough to Paddington, 1 Jan 1845"
+    },
+    {
+      "id": "franklin_sails",
+      "date": "1845-05-20",
+      "category": "exploration",
+      "headline": "Franklin Sails for the North-West Passage",
+      "body": "Sir John Franklin left Greenhithe with the Erebus and Terror and 129 men, with provisions for three years, to find the passage north of America."
+    },
+    {
+      "id": "joule_heat",
+      "date": "1845-06",
+      "category": "science",
+      "headline": "The Mechanical Value of Heat",
+      "body": "Mr. James Joule of Salford, a brewer, has shown the British Association that a fixed quantity of work makes a fixed quantity of heat, with paddles in water."
+    },
+    {
+      "id": "andover_scandal",
+      "date": "1845-08",
+      "category": "scandal",
+      "headline": "Paupers Fight over Bones at Andover",
+      "body": "An inquiry hears that starving inmates of the Andover workhouse, set to crush bones for manure, fought over the marrow and gristle. The master is dismissed.",
+      "whig": {
+        "headline": "The Commissioners Must Answer",
+        "body": "The system is sound but its officers are not."
+      },
+      "tory": {
+        "headline": "The Fruits of the New Poor Law",
+        "body": "This is what Somerset House has made of English charity."
+      },
+      "requires": [
+        "act:poor_law_amendment"
+      ]
+    },
+    {
+      "id": "potato_blight",
+      "date": "1845-10",
+      "category": "disaster",
+      "headline": "Potato Disease in Ireland",
+      "body": "A blight is destroying the potato in Ireland, on which some three million people live. The crop rots in the ground.",
+      "whig": {
+        "headline": "Open the Ports",
+        "body": "With famine in Ireland the Corn Laws cannot stand."
+      },
+      "tory": {
+        "headline": "A Visitation in Ireland",
+        "body": "Relief must be found, without upsetting the farmer."
+      }
+    },
+    {
+      "id": "railway_mania",
+      "date": "1845-10",
+      "category": "economy",
+      "headline": "The Railway Mania",
+      "body": "In one year Parliament has authorised 3,000 miles of railway. Clergymen and widows hold scrip; new schemes are announced every day. The Bank has raised its rate.",
+      "whig": {
+        "headline": "A Lottery in Iron",
+        "body": "Most of these lines will never be built."
+      },
+      "tory": {
+        "headline": "The Iron Age",
+        "body": "Mr. Hudson's genius will link every town in England."
+      }
+    },
+    {
+      "id": "elijah_birmingham",
+      "date": "1846-08-27",
+      "category": "arts",
+      "headline": "Mendelssohn's Elijah at Birmingham",
+      "body": "Herr Mendelssohn conducted his new oratorio Elijah at the Birmingham Music Festival. Eight numbers were encored."
+    },
+    {
+      "id": "liston_ether",
+      "date": "1846-12-22",
+      "category": "health",
+      "headline": "An Operation Without Pain",
+      "body": "Mr. Robert Liston has cut off a man's leg at University College Hospital while the patient slept from breathing ether. 'This Yankee dodge beats mesmerism hollow,' he said."
+    },
+    {
+      "id": "jenny_lind",
+      "date": "1847-05-05",
+      "category": "arts",
+      "headline": "Jenny Lind at Her Majesty's",
+      "body": "The Swedish Nightingale has made her London debut in Robert le Diable. The Queen threw her bouquet. 'Lindomania' has seized the town."
+    },
+    {
+      "id": "jane_eyre",
+      "date": "1847-10",
+      "category": "arts",
+      "headline": "Jane Eyre",
+      "body": "An autobiography edited by 'Currer Bell' is the novel of the season. Who is Currer Bell? Some say a woman."
+    },
+    {
+      "id": "chloroform",
+      "date": "1847-11",
+      "category": "health",
+      "headline": "Chloroform",
+      "body": "Dr. James Simpson of Edinburgh says chloroform puts the patient under more quickly and pleasantly than ether. He tried it on himself at his dinner table."
+    },
+    {
+      "id": "revolutions_1848",
+      "date": "1848-02-28",
+      "category": "war",
+      "headline": "Revolution in Paris: Louis-Philippe Flees",
+      "body": "King Louis-Philippe has fled to England as 'Mr. Smith'. A republic is proclaimed in Paris. Vienna, Berlin and Milan are in revolt."
+    },
+    {
+      "id": "kennington_common",
+      "date": "1848-04-11",
+      "category": "politics",
+      "headline": "The Chartist Meeting at Kennington",
+      "body": "The Chartists' great meeting at Kennington Common passed off quietly. 150,000 special constables were sworn in, among them Prince Louis Napoleon. The petition, said to have five million names, has many false ones, such as 'Victoria Rex'.",
+      "whig": {
+        "headline": "The Charter Laughed Out",
+        "body": "The petition was made ridiculous, but the grievances remain."
+      },
+      "tory": {
+        "headline": "London Stands Firm",
+        "body": "The loyal constables have shown the world England will have no revolution."
+      },
+      "excludes": [
+        "act:reform_act_1867"
+      ]
+    },
+    {
+      "id": "hudson_exposed",
+      "date": "1849-04",
+      "category": "scandal",
+      "headline": "The Fall of the Railway King",
+      "body": "Committees of shareholders have found that Mr. George Hudson, MP and Railway King, paid dividends out of capital and sold his own shares to his companies. He has resigned his chairs.",
+      "whig": {
+        "headline": "Hudson Unmasked",
+        "body": "The Railway King's empire was built on cooked books."
+      },
+      "tory": {
+        "headline": "A Sad Fall",
+        "body": "Mr. Hudson did great things; the shareholders were glad enough when the dividends came."
+      }
+    },
+    {
+      "id": "cholera_1849",
+      "date": "1849-09",
+      "category": "health",
+      "headline": "Cholera Returns",
+      "body": "Cholera has killed over 50,000 in England and Wales this year, nearly 14,000 in London. The Board of Health urges the cleansing of drains and cesspools."
+    },
+    {
+      "id": "high_level_bridge",
+      "date": "1849-09-29",
+      "category": "technology",
+      "headline": "The Queen Crosses the Tyne",
+      "body": "The Queen has crossed Robert Stephenson's High Level Bridge at Newcastle, which carries the railway above the road over the Tyne."
+    },
+    {
+      "id": "mannings_hanged",
+      "date": "1849-11-14",
+      "category": "crime",
+      "headline": "The Mannings Hanged",
+      "body": "Frederick and Maria Manning, who murdered her lover and buried him under the kitchen floor, were hanged at Horsemonger Lane before 30,000. Mr. Dickens writes to the Times against public hangings."
+    },
+    {
+      "id": "don_pacifico",
+      "date": "1850-06-26",
+      "category": "politics",
+      "headline": "Civis Romanus Sum",
+      "body": "Lord Palmerston has defended for five hours the blockade of Greece over the debts owed to Don Pacifico, a Gibraltar Jew. As a Roman could say civis Romanus sum, a British subject anywhere shall be protected.",
+      "whig": {
+        "headline": "Palmerston Triumphant",
+        "body": "The Commons cheers the minister who stands up for every Briton."
+      },
+      "tory": {
+        "headline": "Gunboats over a Moneylender",
+        "body": "The Lords condemned it; the Foreign Secretary bullies the weak."
+      }
+    },
+    {
+      "id": "papal_aggression",
+      "date": "1850-10-15",
+      "category": "religion",
+      "headline": "'Papal Aggression'",
+      "body": "The Pope has restored a Catholic hierarchy in England, with Cardinal Wiseman as Archbishop of Westminster. Guy Fawkes night is expected to be lively.",
+      "whig": {
+        "headline": "No Popery Again",
+        "body": "Lord John Russell inflames a bigotry that does the country no credit."
+      },
+      "tory": {
+        "headline": "An Insult to the Crown",
+        "body": "The Pope parcels out England into dioceses. Parliament must answer."
+      }
+    },
+    {
+      "id": "great_exhibition",
+      "date": "1851-05-02",
+      "category": "technology",
+      "headline": "The Great Exhibition Opened",
+      "body": "The Queen opened the Great Exhibition of the Works of Industry of All Nations in Mr. Paxton's Crystal Palace in Hyde Park. 100,000 exhibits; Manchester's cotton machines draw the crowds.",
+      "whig": {
+        "headline": "The Triumph of Peace and Free Trade",
+        "body": "The nations come to compete in the arts of peace."
+      },
+      "tory": {
+        "headline": "Britain, Workshop of the World",
+        "body": "Her Majesty and Prince Albert have shown the world what England can make."
+      }
+    },
+    {
+      "id": "gold_australia",
+      "date": "1851-09",
+      "category": "economy",
+      "headline": "Gold in Australia",
+      "body": "Gold has been found in New South Wales and Victoria. Ships' crews desert at Melbourne; emigrants fill every vessel bound for the diggings."
+    },
+    {
+      "id": "exhibition_closes",
+      "date": "1851-10-16",
+      "category": "technology",
+      "headline": "Six Million Visitors",
+      "body": "The Great Exhibition has closed after six million visits, many on shilling days by excursion train. It shows a profit of £186,000, to be spent on museums at South Kensington."
+    },
+    {
+      "id": "turner_dies",
+      "date": "1851-12-20",
+      "category": "arts",
+      "headline": "Death of J. M. W. Turner",
+      "body": "The painter Turner has died at Chelsea, where he lived under the name of Booth. He leaves his pictures to the nation."
+    },
+    {
+      "id": "birkenhead_sinks",
+      "date": "1852-04-07",
+      "category": "disaster",
+      "headline": "The Birkenhead Lost",
+      "body": "The troopship Birkenhead struck a rock off the Cape. The soldiers stood in ranks on deck while the women and children got away in the boats. 445 men drowned."
+    },
+    {
+      "id": "uncle_toms_cabin",
+      "date": "1852-09",
+      "category": "arts",
+      "headline": "Uncle Tom's Cabin",
+      "body": "Mrs. Stowe's novel of American slavery has sold 150,000 copies in England in months; there are twenty rival editions and Uncle Tom songs everywhere."
+    },
+    {
+      "id": "wellington_dies",
+      "date": "1852-09-15",
+      "category": "politics",
+      "headline": "Death of the Duke of Wellington",
+      "body": "The Duke of Wellington has died at Walmer Castle, aged eighty-three. He is to have a state funeral at St Paul's beside Nelson."
+    },
+    {
+      "id": "crimea_war_declared",
+      "date": "1854-03-29",
+      "category": "war",
+      "headline": "War with Russia",
+      "body": "Britain and France have declared war on Russia to defend Turkey. The Guards marched to Waterloo station cheered by crowds.",
+      "whig": {
+        "headline": "A War for Turkey",
+        "body": "Mr. Cobden and Mr. Bright alone speak against it."
+      },
+      "tory": {
+        "headline": "For Europe and Freedom",
+        "body": "The Tsar must be stopped."
+      }
+    },
+    {
+      "id": "crystal_palace_sydenham",
+      "date": "1854-06-11",
+      "category": "arts",
+      "headline": "The Crystal Palace Reopened at Sydenham",
+      "body": "The Crystal Palace, rebuilt larger on Sydenham Hill, was opened by the Queen, with life-size models of extinct monsters in the park."
+    },
+    {
+      "id": "broad_street_pump",
+      "date": "1854-09",
+      "category": "health",
+      "headline": "Cholera in Golden Square",
+      "body": "Over 600 have died around Broad Street, Soho, in ten days. Dr. John Snow says the pump is to blame and has had its handle taken off."
+    },
+    {
+      "id": "alma",
+      "date": "1854-10-02",
+      "category": "war",
+      "headline": "Victory on the Alma",
+      "body": "The Allies have driven the Russians from the heights of the Alma. The road to Sebastopol is open. Fall of the town is expected daily."
+    },
+    {
+      "id": "newcastle_fire",
+      "date": "1854-10-07",
+      "category": "disaster",
+      "headline": "Great Fire of Newcastle and Gateshead",
+      "body": "A fire in a Gateshead worsted mill set off a warehouse of sulphur and nitre. The explosion was heard at Hartlepool and threw burning timbers across the Tyne. 53 are dead and the old quayside is gone."
+    },
+    {
+      "id": "nightingale_scutari",
+      "date": "1854-10-23",
+      "category": "war",
+      "headline": "Miss Nightingale Goes to Scutari",
+      "body": "Miss Florence Nightingale has left with thirty-eight nurses for the army hospital at Scutari, after the Times reported the wounded lying without bandages."
+    },
+    {
+      "id": "light_brigade",
+      "date": "1854-11-14",
+      "category": "war",
+      "headline": "The Charge of the Light Brigade",
+      "body": "The Times correspondent reports that the Light Cavalry Brigade charged down a valley at Balaclava into the fire of Russian guns on three sides, by some mistaken order. Of 673 men, 247 were killed or wounded.",
+      "whig": {
+        "headline": "Someone Has Blundered",
+        "body": "Lord Raglan, Lord Lucan, Lord Cardigan: an aristocratic army will not admit fault."
+      },
+      "tory": {
+        "headline": "Their Glory Shall Not Fade",
+        "body": "No cavalry ever charged more bravely."
+      },
+      "source": "W. H. Russell, The Times, 14 Nov 1854"
+    },
+    {
+      "id": "inkerman",
+      "date": "1854-11-23",
+      "category": "war",
+      "headline": "Inkerman",
+      "body": "In fog on the ridge of Inkerman, the Russians attacked in force. The British held after a soldiers' battle of bayonets and rifles. The army is now camped through the winter before Sebastopol."
+    },
+    {
+      "id": "charge_poem",
+      "date": "1854-12-09",
+      "category": "arts",
+      "headline": "Tennyson's Charge of the Light Brigade",
+      "body": "The Poet Laureate's verses, 'Half a league, half a league,' are printed in the Examiner and recited everywhere. Copies are sent to the troops."
+    },
+    {
+      "id": "aberdeen_falls",
+      "date": "1855-01-31",
+      "category": "politics",
+      "headline": "The Ministry Falls Over the War",
+      "body": "Mr. Roebuck's motion for an inquiry into the army before Sebastopol carried by 305 to 148. Lord Aberdeen has resigned. Lord Palmerston will form a ministry."
+    },
+    {
+      "id": "sebastopol_falls",
+      "date": "1855-09-11",
+      "category": "war",
+      "headline": "Sebastopol Taken",
+      "body": "After the French stormed the Malakoff, the Russians have abandoned the south side of Sebastopol. The British attack on the Redan failed."
+    },
+    {
+      "id": "peace_of_paris",
+      "date": "1856-03-31",
+      "category": "war",
+      "headline": "Peace Signed at Paris",
+      "body": "The Crimean War is over. The Black Sea is neutral. Of the 98,000 British troops sent east, 21,000 died, 16,000 of them of disease."
+    },
+    {
+      "id": "palmer_poisoner",
+      "date": "1856-06-15",
+      "category": "crime",
+      "headline": "Palmer the Poisoner",
+      "body": "William Palmer, surgeon and racing man of Rugeley, is hanged at Stafford for poisoning his friend John Cook with strychnine. He is thought to have poisoned his wife, his brother and others for insurance."
+    },
+    {
+      "id": "bessemer",
+      "date": "1856-08-14",
+      "category": "technology",
+      "headline": "Iron Made Without Fuel",
+      "body": "Mr. Henry Bessemer has told the British Association that blowing air through molten iron burns away its carbon, making malleable iron or steel without fuel. Ironmasters rush to buy licences."
+    },
+    {
+      "id": "free_trade_hall",
+      "date": "1856-10-08",
+      "category": "politics",
+      "headline": "The New Free Trade Hall",
+      "body": "Manchester's Free Trade Hall, on the site of Peterloo, has opened in the Italian style."
+    },
+    {
+      "id": "art_treasures",
+      "date": "1857-05-06",
+      "category": "arts",
+      "headline": "Art Treasures at Manchester",
+      "body": "Prince Albert opened the Art Treasures Exhibition at Old Trafford, 16,000 works from the great houses of England. Mr. Hallé has formed an orchestra for it."
+    },
+    {
+      "id": "indian_mutiny",
+      "date": "1857-06-27",
+      "category": "empire",
+      "headline": "Mutiny in India",
+      "body": "The sepoys at Meerut have shot their officers and seized Delhi, and proclaimed the old King of Delhi their emperor. Europeans are reported murdered.",
+      "whig": {
+        "headline": "Revolt in Bengal",
+        "body": "Greased cartridges, annexations and arrogance. Reform of the Company's rule cannot wait."
+      },
+      "tory": {
+        "headline": "Treachery in India",
+        "body": "The mutineers must be punished with the utmost severity."
+      }
+    },
+    {
+      "id": "madeleine_smith",
+      "date": "1857-07-10",
+      "category": "crime",
+      "headline": "Not Proven",
+      "body": "A Glasgow jury has found Miss Madeleine Smith's poisoning of her French lover, Emile L'Angelier, not proven. His love letters were read in court."
+    },
+    {
+      "id": "cawnpore",
+      "date": "1857-08-27",
+      "category": "empire",
+      "headline": "Massacre at Cawnpore",
+      "body": "News has come that the garrison of Cawnpore surrendered to the Nana Sahib on a promise of safe passage and was shot down at the river. The women and children were killed and thrown into a well."
+    },
+    {
+      "id": "delhi_retaken",
+      "date": "1857-10-27",
+      "category": "empire",
+      "headline": "Delhi Retaken",
+      "body": "After a siege of three months, Delhi has been stormed. The King of Delhi is a prisoner. Lucknow still holds out."
+    },
+    {
+      "id": "lucknow_relieved",
+      "date": "1857-12",
+      "category": "empire",
+      "headline": "Lucknow Relieved",
+      "body": "Sir Colin Campbell's column has fought into Lucknow and brought away the women, children and wounded after a siege of nearly five months."
+    },
+    {
+      "id": "great_eastern_launch",
+      "date": "1858-02-01",
+      "category": "technology",
+      "headline": "The Great Eastern Afloat",
+      "body": "After three months stuck on the slip at Millwall, Mr. Brunel's Great Eastern, six times larger than any ship afloat, has been floated. Mr. Brunel's health is broken."
+    },
+    {
+      "id": "great_stink",
+      "date": "1858-06",
+      "category": "health",
+      "headline": "The Great Stink",
+      "body": "In the heat the Thames stinks so that the Commons hangs its windows with curtains soaked in chloride of lime. The Metropolitan Board of Works is to have £3 million for Mr. Bazalgette's sewers."
+    },
+    {
+      "id": "atlantic_cable_1858",
+      "date": "1858-08-17",
+      "category": "technology",
+      "headline": "The Atlantic Telegraph",
+      "body": "The Queen and the President have exchanged messages by the cable under the Atlantic. Her ninety-nine words took sixteen hours. Fireworks in New York set City Hall on fire. Within weeks the cable was dead."
+    },
+    {
+      "id": "brunel_dies",
+      "date": "1859-09-16",
+      "category": "technology",
+      "headline": "Death of Mr. Brunel",
+      "body": "Isambard Kingdom Brunel has died, aged fifty-three, days after the Great Eastern's maiden voyage. An explosion on board killed five stokers."
+    },
+    {
+      "id": "royal_charter_wreck",
+      "date": "1859-10-27",
+      "category": "disaster",
+      "headline": "The Royal Charter Lost",
+      "body": "The Royal Charter, home from Melbourne with gold, has been wrecked on Anglesey in a hurricane. Over 450 drowned. The gale has led Admiral FitzRoy to propose storm warnings."
+    },
+    {
+      "id": "origin_of_species",
+      "date": "1859-11-25",
+      "category": "science",
+      "headline": "Mr. Darwin's Origin of Species",
+      "body": "Mr. Charles Darwin's book on the origin of species by natural selection sold out its 1,250 copies on the day of publication. He holds that species change by small variations over long ages.",
+      "whig": {
+        "headline": "A Great Book",
+        "body": "Whatever the clergy say, the argument must be met with facts."
+      },
+      "tory": {
+        "headline": "A Dangerous Theory",
+        "body": "Is man to be an improved ape?"
+      }
+    },
+    {
+      "id": "cobden_treaty",
+      "date": "1860-01-24",
+      "category": "economy",
+      "headline": "Commercial Treaty with France",
+      "body": "Mr. Cobden has agreed a treaty with the Emperor: France will lower duties on British iron, coal and cloth; Britain will lower hers on French wine and silk.",
+      "whig": {
+        "headline": "Free Trade Spreads",
+        "body": "Mr. Cobden has done more for peace than all the ironclads."
+      },
+      "tory": {
+        "headline": "Cheap Claret for a Treaty",
+        "body": "We give much and get little."
+      }
+    },
+    {
+      "id": "sayers_heenan",
+      "date": "1860-04-18",
+      "category": "sport",
+      "headline": "The Great Fight at Farnborough",
+      "body": "Tom Sayers, champion of England, and John Heenan, the 'Benicia Boy', fought 42 rounds until the crowd broke the ring. It was called a draw. Members of Parliament are said to have attended."
+    },
+    {
+      "id": "oxford_debate",
+      "date": "1860-07-02",
+      "category": "science",
+      "headline": "Bishop and the Apes",
+      "body": "At the British Association in Oxford, the Bishop of Oxford asked Professor Huxley whether he descended from an ape on his grandfather's or grandmother's side. Huxley replied he would rather an ape than a man who uses great gifts to obscure the truth."
+    },
+    {
+      "id": "first_open",
+      "date": "1860-10-18",
+      "category": "sport",
+      "headline": "A Golf Championship at Prestwick",
+      "body": "Willie Park of Musselburgh has won the first open championship of golf at Prestwick, ahead of seven others, and with it a red leather belt."
+    },
+    {
+      "id": "blondin",
+      "date": "1861-06",
+      "category": "society",
+      "headline": "Blondin at the Crystal Palace",
+      "body": "Monsieur Blondin, who crossed Niagara on a rope, has walked a rope 170 feet above the floor of the Crystal Palace, turning somersaults on stilts."
+    },
+    {
+      "id": "trent_affair",
+      "date": "1861-11-28",
+      "category": "war",
+      "headline": "The Trent Outrage",
+      "body": "An American warship stopped the British mail steamer Trent and took off two Confederate envoys. Troops are ordered to Canada. War with the United States is spoken of."
+    },
+    {
+      "id": "albert_dies",
+      "date": "1861-12-16",
+      "category": "royal",
+      "headline": "Death of the Prince Consort",
+      "body": "Prince Albert has died at Windsor of typhoid, aged forty-two. The Queen is in deep mourning."
+    },
+    {
+      "id": "hartley_colliery",
+      "date": "1862-01-23",
+      "category": "disaster",
+      "headline": "Hartley Colliery: 204 Dead",
+      "body": "The beam of the pumping engine fell down the single shaft of Hartley Colliery, Northumberland, trapping the men. After a week, rescuers found 204 dead. Every pit is to have two shafts."
+    },
+    {
+      "id": "cotton_famine",
+      "date": "1862-11",
+      "category": "economy",
+      "headline": "Distress in Lancashire",
+      "body": "With American cotton cut off by the blockade, half the mill hands of Lancashire are idle or on short time. The relief committees feed 500,000. A Mansion House fund is raised.",
+      "whig": {
+        "headline": "Lancashire's Patience",
+        "body": "The cotton workers suffer, yet stand by the North against slavery."
+      },
+      "tory": {
+        "headline": "The Cotton Famine",
+        "body": "Charity must sustain Lancashire until the war ends."
+      }
+    },
+    {
+      "id": "metropolitan_railway",
+      "date": "1863-01-10",
+      "category": "technology",
+      "headline": "Railway Under London",
+      "body": "The Metropolitan Railway between Paddington and Farringdon Street is open. 30,000 passengers rode in the smoke in its first day."
+    },
+    {
+      "id": "lincoln_letter",
+      "date": "1863-02-02",
+      "category": "politics",
+      "headline": "Lincoln Thanks the Working Men of Manchester",
+      "body": "President Lincoln has written to the working men of Manchester, who met at the Free Trade Hall in support of the Union, praising their 'sublime Christian heroism' amid the cotton famine."
+    },
+    {
+      "id": "speke_nile",
+      "date": "1863-06",
+      "category": "exploration",
+      "headline": "The Nile Settled",
+      "body": "Captain Speke telegraphs from Alexandria: 'The Nile is settled.' He traced it from the great lake he named after the Queen."
+    },
+    {
+      "id": "fa_founded",
+      "date": "1863-10-27",
+      "category": "sport",
+      "headline": "A Football Association",
+      "body": "Representatives of London clubs have met at the Freemasons' Tavern to form a Football Association and agree laws of the game. Blackheath objects to the ban on hacking."
+    },
+    {
+      "id": "sheffield_flood",
+      "date": "1864-03-12",
+      "category": "disaster",
+      "headline": "Sheffield Flood",
+      "body": "The new Dale Dyke dam burst at midnight, sending 700 million gallons down the Loxley valley into Sheffield. 240 people are drowned."
+    },
+    {
+      "id": "garibaldi_london",
+      "date": "1864-04-12",
+      "category": "politics",
+      "headline": "Garibaldi in London",
+      "body": "General Garibaldi has entered London; half a million people lined the streets. His carriage took five hours from Nine Elms to Stafford House. Ladies stole the hair from his horse."
+    },
+    {
+      "id": "muller_railway_murder",
+      "date": "1864-07-11",
+      "category": "crime",
+      "headline": "Murder on the North London Railway",
+      "body": "Mr. Thomas Briggs, a banker, was beaten and thrown from a first-class carriage. A German tailor, Franz Müller, has fled to America by sail. Detectives follow on a faster steamer."
+    },
+    {
+      "id": "staplehurst",
+      "date": "1865-06-10",
+      "category": "disaster",
+      "headline": "Railway Accident at Staplehurst",
+      "body": "The Folkestone tidal train left a bridge where rails had been taken up for repair. Ten are dead. Mr. Charles Dickens, a passenger, helped the injured."
+    },
+    {
+      "id": "palmerston_dies",
+      "date": "1865-10-19",
+      "category": "politics",
+      "headline": "Death of Lord Palmerston",
+      "body": "Lord Palmerston has died in office, two days short of his eighty-first birthday. Earl Russell becomes Prime Minister."
+    },
+    {
+      "id": "alice_wonderland",
+      "date": "1865-11",
+      "category": "arts",
+      "headline": "Alice's Adventures in Wonderland",
+      "body": "An Oxford don writing as 'Lewis Carroll' has published a tale of a girl who falls down a rabbit-hole, with pictures by Mr. Tenniel of Punch."
+    },
+    {
+      "id": "hyde_park_railings",
+      "date": "1866-07-24",
+      "category": "politics",
+      "headline": "Hyde Park Railings Down",
+      "body": "The government closed Hyde Park against the Reform League. The crowd pulled down the railings and held the meeting anyway.",
+      "whig": {
+        "headline": "The People in the Park",
+        "body": "Refuse reform and the railings come down."
+      },
+      "tory": {
+        "headline": "Mob Law in Hyde Park",
+        "body": "The League has shown what it would do with power."
+      },
+      "excludes": [
+        "act:reform_act_1867"
+      ]
+    },
+    {
+      "id": "atlantic_cable_1866",
+      "date": "1866-07-28",
+      "category": "technology",
+      "headline": "The Atlantic Cable Laid",
+      "body": "The Great Eastern has landed the Atlantic cable at Heart's Content, Newfoundland. Messages are now passing in both directions."
+    },
+    {
+      "id": "tea_race",
+      "date": "1866-09-12",
+      "category": "economy",
+      "headline": "The Great Tea Race",
+      "body": "The clippers Ariel and Taeping, racing from Foochow with the new season's tea, docked in London within hours of each other after ninety-nine days at sea."
+    },
+    {
+      "id": "oaks_explosion",
+      "date": "1866-12-13",
+      "category": "disaster",
+      "headline": "The Oaks Colliery Explosion",
+      "body": "Two explosions at the Oaks Colliery, near Barnsley, have killed 361 men and boys and some of the rescuers. It is the worst disaster in English mining."
+    },
+    {
+      "id": "lister_antiseptic",
+      "date": "1867-03",
+      "category": "health",
+      "headline": "Carbolic in Surgery",
+      "body": "Mr. Joseph Lister of Glasgow reports that dressing wounds with carbolic acid prevents putrefaction. His compound fractures no longer go to amputation."
+    },
+    {
+      "id": "mill_amendment",
+      "date": "1867-05-21",
+      "category": "politics",
+      "headline": "Votes for Women Debated",
+      "body": "Mr. John Stuart Mill moved to replace 'man' with 'person' in the Reform Bill, to give votes to women. It was lost by 196 to 73."
+    },
+    {
+      "id": "sheffield_outrages",
+      "date": "1867-06",
+      "category": "unrest",
+      "headline": "The Sheffield Outrages",
+      "body": "The royal commission has heard that the saw-grinders' union paid men to blow up and shoot non-members. William Broadhead admits hiring the attacks."
+    },
+    {
+      "id": "manchester_martyrs",
+      "date": "1867-11-24",
+      "category": "crime",
+      "headline": "Three Fenians Hanged at Salford",
+      "body": "Allen, Larkin and O'Brien have been hanged for the murder of Sergeant Brett, killed when Fenians freed two prisoners from a police van in Manchester.",
+      "whig": {
+        "headline": "A Hard Justice",
+        "body": "They did not mean to kill. Ireland calls them martyrs."
+      },
+      "tory": {
+        "headline": "The Law Upheld in Manchester",
+        "body": "A police sergeant was murdered doing his duty."
+      }
+    },
+    {
+      "id": "clerkenwell_explosion",
+      "date": "1867-12-14",
+      "category": "crime",
+      "headline": "Explosion at Clerkenwell",
+      "body": "A barrel of gunpowder laid against the wall of Clerkenwell prison to free a Fenian prisoner has killed twelve people in the houses opposite."
+    },
+    {
+      "id": "magdala",
+      "date": "1868-04-27",
+      "category": "empire",
+      "headline": "Magdala Taken",
+      "body": "Sir Robert Napier's army has stormed Magdala in Abyssinia. King Theodore shot himself, and the captive missionaries are free."
+    },
+    {
+      "id": "last_public_hanging",
+      "date": "1868-05-27",
+      "category": "crime",
+      "headline": "The Last Public Hanging",
+      "body": "Michael Barrett, the Clerkenwell bomber, was hanged before Newgate. Hereafter executions will take place inside the prison."
+    },
+    {
+      "id": "abergele",
+      "date": "1868-08-21",
+      "category": "disaster",
+      "headline": "The Abergele Disaster",
+      "body": "Runaway wagons of paraffin struck the Irish Mail at Abergele. The front carriages burst into flame; 33 died, among them Lord and Lady Farnham."
+    },
+    {
+      "id": "suez_canal",
+      "date": "1869-11-18",
+      "category": "empire",
+      "headline": "The Suez Canal Opened",
+      "body": "The Empress Eugénie has led a fleet through Monsieur de Lesseps's canal from Port Said to Suez. The road to India is cut by 4,000 miles."
+    },
+    {
+      "id": "butler_ladies_manifesto",
+      "date": "1870-01-01",
+      "category": "society",
+      "headline": "Ladies Against the Contagious Diseases Acts",
+      "body": "Mrs. Josephine Butler, Miss Martineau and 120 other ladies protest in the Daily News against the Acts that allow police to have any woman examined as a prostitute."
+    },
+    {
+      "id": "dickens_dies",
+      "date": "1870-06-10",
+      "category": "arts",
+      "headline": "Death of Charles Dickens",
+      "body": "Charles Dickens has died at Gad's Hill, aged fifty-eight, with Edwin Drood unfinished. He is to be buried in Westminster Abbey."
+    },
+    {
+      "id": "franco_prussian",
+      "date": "1870-07-20",
+      "category": "war",
+      "headline": "France at War with Prussia",
+      "body": "France has declared war on Prussia. Britain will stay neutral; Mr. Gladstone asks both to respect Belgium."
+    },
+    {
+      "id": "sedan",
+      "date": "1870-09-05",
+      "category": "war",
+      "headline": "The Emperor a Prisoner",
+      "body": "Napoleon III has surrendered with his army at Sedan. A republic is proclaimed in Paris, which the Germans will now besiege."
+    },
+    {
+      "id": "albert_hall",
+      "date": "1871-03-30",
+      "category": "arts",
+      "headline": "The Royal Albert Hall Opened",
+      "body": "The Queen has opened the Royal Albert Hall of Arts and Sciences. The echo was such that, it was said, the only place to hear a new work was twice."
+    },
+    {
+      "id": "paris_commune",
+      "date": "1871-05-30",
+      "category": "war",
+      "headline": "The Commune Crushed",
+      "body": "The Versailles army has retaken Paris street by street. The Communards burned the Tuileries; thousands are shot."
+    },
+    {
+      "id": "bank_holidays",
+      "date": "1871-08-08",
+      "category": "society",
+      "headline": "The First Bank Holiday",
+      "body": "Sir John Lubbock's Act gave Londoners their first August bank holiday. The trains and steamers to the coast were packed."
+    },
+    {
+      "id": "prince_typhoid",
+      "date": "1871-12-15",
+      "category": "royal",
+      "headline": "The Prince of Wales Recovers",
+      "body": "The Prince of Wales, near death with typhoid, is out of danger, on the tenth anniversary of his father's death. Republican talk is stilled."
+    },
+    {
+      "id": "tichborne_civil",
+      "date": "1872-03-07",
+      "category": "scandal",
+      "headline": "The Tichborne Claimant Nonsuited",
+      "body": "After 102 days, the claimant to the Tichborne baronetcy has abandoned his case and is arrested for perjury. He is said to be Arthur Orton, a butcher of Wapping.",
+      "whig": {
+        "headline": "The Fat Man Exposed",
+        "body": "Was ever an impostor more brazen?"
+      },
+      "tory": {
+        "headline": "Claimant Arrested",
+        "body": "The jury had heard enough."
+      }
+    },
+    {
+      "id": "fa_cup_final",
+      "date": "1872-03-17",
+      "category": "sport",
+      "headline": "The Wanderers Win the Cup",
+      "body": "The Wanderers have beaten the Royal Engineers by a goal to nil at Kennington Oval to win the first Football Association Challenge Cup."
+    },
+    {
+      "id": "livingstone_found",
+      "date": "1872-07-02",
+      "category": "exploration",
+      "headline": "Livingstone Found",
+      "body": "Mr. Henry Stanley of the New York Herald has found Dr. Livingstone at Ujiji on Lake Tanganyika: 'Dr. Livingstone, I presume?'"
+    },
+    {
+      "id": "international_football",
+      "date": "1872-12-01",
+      "category": "sport",
+      "headline": "Scotland and England Draw",
+      "body": "The first football match between Scotland and England, at Partick, ended without a goal, before 4,000."
+    },
+    {
+      "id": "chamberlain_mayor",
+      "date": "1873-11",
+      "category": "politics",
+      "headline": "Mr. Chamberlain Mayor of Birmingham",
+      "body": "Mr. Joseph Chamberlain, screw manufacturer, is Mayor of Birmingham. He promises to buy the gas and water companies for the town and clear the slums.",
+      "whig": {
+        "headline": "Gas and Water Radicalism",
+        "body": "The town will be 'parked, paved, assized, marketed, gas-and-watered and improved'."
+      },
+      "tory": {
+        "headline": "Municipal Socialism",
+        "body": "The rates will pay for Mr. Chamberlain's ambitions."
+      }
+    },
+    {
+      "id": "tichborne_verdict",
+      "date": "1874-03-01",
+      "category": "scandal",
+      "headline": "Claimant Gets Fourteen Years",
+      "body": "After the longest trial in English history, the Tichborne Claimant is convicted of perjury. Crowds in the street still cheer him."
+    },
+    {
+      "id": "livingstone_funeral",
+      "date": "1874-04-19",
+      "category": "exploration",
+      "headline": "Livingstone Buried in the Abbey",
+      "body": "Dr. Livingstone's body, carried by his servants Susi and Chuma 1,000 miles to the coast, was buried in Westminster Abbey."
+    },
+    {
+      "id": "webb_channel",
+      "date": "1875-08-26",
+      "category": "sport",
+      "headline": "Captain Webb Swims the Channel",
+      "body": "Captain Matthew Webb swam from Dover to Calais in 21 hours 45 minutes, greased with porpoise oil and stung by a jellyfish."
+    },
+    {
+      "id": "suez_shares",
+      "date": "1875-11-26",
+      "category": "empire",
+      "headline": "Britain Buys the Suez Canal",
+      "body": "Mr. Disraeli has bought the Khedive's 176,602 shares in the Suez Canal for £4 million, borrowed from Rothschild.",
+      "whig": {
+        "headline": "Disraeli's Gamble",
+        "body": "Was Parliament asked?"
+      },
+      "tory": {
+        "headline": "A Master Stroke",
+        "body": "The key to India is ours."
+      }
+    },
+    {
+      "id": "bulgarian_horrors",
+      "date": "1876-09-06",
+      "category": "politics",
+      "headline": "The Bulgarian Horrors",
+      "body": "Mr. Gladstone's pamphlet on Turkish massacres in Bulgaria has sold 200,000 copies. The Turks should go, 'bag and baggage'.",
+      "whig": {
+        "headline": "Gladstone Speaks for Humanity",
+        "body": "The government shields the butchers."
+      },
+      "tory": {
+        "headline": "Disraeli Stands for British Interests",
+        "body": "Gladstone would hand Constantinople to the Tsar."
+      }
+    },
+    {
+      "id": "empress_of_india",
+      "date": "1877-01-02",
+      "category": "empire",
+      "headline": "Victoria Empress of India",
+      "body": "At Delhi, the Viceroy proclaimed the Queen Empress of India before 68,000.",
+      "whig": {
+        "headline": "A Foreign Title",
+        "body": "An Englishman's Queen needs no empress title."
+      },
+      "tory": {
+        "headline": "The Imperial Crown",
+        "body": "A fitting title for the ruler of India."
+      }
+    },
+    {
+      "id": "knowlton_trial",
+      "date": "1877-06-22",
+      "category": "scandal",
+      "headline": "Mrs. Besant and Mr. Bradlaugh Convicted",
+      "body": "A jury convicted Mrs. Annie Besant and Mr. Charles Bradlaugh of publishing an obscene book, a pamphlet on birth control. Sales jumped to 125,000."
+    },
+    {
+      "id": "wimbledon",
+      "date": "1877-07-20",
+      "category": "sport",
+      "headline": "Lawn Tennis Championship",
+      "body": "Mr. Spencer Gore has won the All England Croquet Club's first lawn tennis championship at Wimbledon, before 200 spectators paying a shilling."
+    },
+    {
+      "id": "manchester_town_hall",
+      "date": "1877-09-14",
+      "category": "arts",
+      "headline": "Manchester Town Hall Opened",
+      "body": "Mr. Waterhouse's great Gothic town hall in Albert Square has been opened by the Mayor. Its clock tower is 286 feet."
+    },
+    {
+      "id": "telephone_queen",
+      "date": "1878-01-15",
+      "category": "technology",
+      "headline": "The Queen Hears the Telephone",
+      "body": "Professor Bell showed the telephone to the Queen at Osborne. Songs were sung down a wire from Cowes."
+    },
+    {
+      "id": "congress_berlin",
+      "date": "1878-07-17",
+      "category": "politics",
+      "headline": "Peace with Honour",
+      "body": "Lord Beaconsfield has returned from the Congress of Berlin bringing 'peace with honour'. Cyprus is British.",
+      "whig": {
+        "headline": "Peace with Cyprus",
+        "body": "He made a deal behind the Congress's back."
+      },
+      "tory": {
+        "headline": "Peace with Honour",
+        "body": "The Prime Minister has checked Russia."
+      }
+    },
+    {
+      "id": "salvation_army",
+      "date": "1878-08",
+      "category": "religion",
+      "headline": "The Salvation Army",
+      "body": "Mr. William Booth's Christian Mission has renamed itself the Salvation Army, with a General and uniforms. Its brass bands march into the public houses."
+    },
+    {
+      "id": "princess_alice",
+      "date": "1878-09-04",
+      "category": "disaster",
+      "headline": "The Princess Alice Sunk",
+      "body": "The pleasure steamer Princess Alice, returning from Sheerness, was cut in two by a collier at Gallions Reach. Over 600 drowned in water fouled by the sewer outfall."
+    },
+    {
+      "id": "whistler_ruskin",
+      "date": "1878-11-27",
+      "category": "arts",
+      "headline": "Whistler Wins a Farthing",
+      "body": "Mr. Whistler sued Mr. Ruskin for writing that he flung a pot of paint in the public's face. He won a farthing's damages and pays his own costs."
+    },
+    {
+      "id": "swan_lamp",
+      "date": "1879-02",
+      "category": "technology",
+      "headline": "Light from a Carbon Thread",
+      "body": "Mr. Joseph Swan has lit a lamp at the Newcastle Literary and Philosophical Society by passing a current through a carbon thread in a glass bulb."
+    },
+    {
+      "id": "isandlwana",
+      "date": "1879-02-12",
+      "category": "empire",
+      "headline": "Disaster in Zululand",
+      "body": "Zulus have destroyed a British column at Isandlwana: some 1,300 dead. A garrison of 140 held the mission at Rorke's Drift all night."
+    },
+    {
+      "id": "prince_imperial",
+      "date": "1879-06-20",
+      "category": "empire",
+      "headline": "The Prince Imperial Killed",
+      "body": "Louis Napoleon, the Prince Imperial, has been killed by Zulus while scouting. His escort rode away."
+    },
+    {
+      "id": "midlothian",
+      "date": "1879-11-25",
+      "category": "politics",
+      "headline": "Mr. Gladstone in Midlothian",
+      "body": "Mr. Gladstone has spoken to great crowds in Scotland, attacking 'Beaconsfieldism' and the wars in Afghanistan and Zululand.",
+      "whig": {
+        "headline": "The People's William",
+        "body": "Gladstone speaks to the nation's conscience."
+      },
+      "tory": {
+        "headline": "A Demagogue's Tour",
+        "body": "Mr. Gladstone harangues crowds like an American candidate."
+      }
+    },
+    {
+      "id": "tay_bridge",
+      "date": "1879-12-29",
+      "category": "disaster",
+      "headline": "The Tay Bridge Down",
+      "body": "In a gale, the central spans of the Tay Bridge fell with a train. About 75 died. The bridge was opened only last year."
+    },
+    {
+      "id": "bradlaugh_oath",
+      "date": "1880-06-24",
+      "category": "politics",
+      "headline": "Bradlaugh Refused the Oath",
+      "body": "Mr. Charles Bradlaugh, atheist, elected for Northampton, may neither affirm nor swear. He was taken into the custody of the Serjeant-at-Arms in the Clock Tower."
+    },
+    {
+      "id": "first_test",
+      "date": "1880-09-07",
+      "category": "sport",
+      "headline": "England Beat Australia at the Oval",
+      "body": "In the first cricket test in England, England beat Australia by five wickets. Dr. W. G. Grace made 152."
+    },
+    {
+      "id": "majuba",
+      "date": "1881-03-01",
+      "category": "empire",
+      "headline": "Defeat at Majuba Hill",
+      "body": "The Boers stormed Majuba Hill and killed General Colley. Mr. Gladstone will make peace and restore the Transvaal's independence."
+    },
+    {
+      "id": "disraeli_dies",
+      "date": "1881-04-20",
+      "category": "politics",
+      "headline": "Death of Lord Beaconsfield",
+      "body": "Lord Beaconsfield has died. Asked if the Queen should visit him on his deathbed, he is said to have replied, 'She would only ask me to take a message to Albert.'"
+    },
+    {
+      "id": "savoy_electric",
+      "date": "1881-12-29",
+      "category": "technology",
+      "headline": "A Theatre Lit by Electricity",
+      "body": "The Savoy, Mr. D'Oyly Carte's new theatre, is lit by Mr. Swan's incandescent lamps. Mr. Carte broke a lamp on stage to show it was safe."
+    },
+    {
+      "id": "jumbo_sold",
+      "date": "1882-02",
+      "category": "society",
+      "headline": "Jumbo Sold to Barnum",
+      "body": "The Zoological Society has sold Jumbo, the six-ton elephant, to Mr. Barnum for £2,000. Children write to the Queen; Jumbo lies down in the street and will not leave."
+    },
+    {
+      "id": "darwin_dies",
+      "date": "1882-04-27",
+      "category": "science",
+      "headline": "Death of Mr. Darwin",
+      "body": "Charles Darwin has died at Down House. He will be buried in Westminster Abbey, near Newton."
+    },
+    {
+      "id": "phoenix_park",
+      "date": "1882-05-08",
+      "category": "crime",
+      "headline": "Murders in Phoenix Park",
+      "body": "Lord Frederick Cavendish, Chief Secretary for Ireland, and Mr. Burke, his under-secretary, were stabbed to death with surgical knives in Phoenix Park by the 'Invincibles'."
+    },
+    {
+      "id": "alexandria",
+      "date": "1882-07-12",
+      "category": "empire",
+      "headline": "Alexandria Bombarded",
+      "body": "The fleet has bombarded the forts of Alexandria. Mr. Bright has resigned from the Cabinet."
+    },
+    {
+      "id": "ashes",
+      "date": "1882-09-02",
+      "category": "sport",
+      "headline": "The Death of English Cricket",
+      "body": "Australia beat England at the Oval by seven runs. The Sporting Times prints an obituary of English cricket: 'The body will be cremated, and the ashes taken to Australia.'"
+    },
+    {
+      "id": "tel_el_kebir",
+      "date": "1882-09-14",
+      "category": "empire",
+      "headline": "Tel-el-Kebir",
+      "body": "Sir Garnet Wolseley has routed Arabi Pasha's army in a dawn attack. Britain occupies Egypt."
+    },
+    {
+      "id": "victoria_hall",
+      "date": "1883-06-17",
+      "category": "disaster",
+      "headline": "Children Crushed at Sunderland",
+      "body": "At a children's entertainment in the Victoria Hall, Sunderland, 183 children were crushed on the gallery stairs when they rushed down for toys. A door bolted half open stopped them."
+    },
+    {
+      "id": "gordon_khartoum",
+      "date": "1885-02-06",
+      "category": "empire",
+      "headline": "Khartoum Fallen: Gordon Dead",
+      "body": "The relief column has reached Khartoum two days too late. General Gordon has been killed. The Mahdi holds the Sudan.",
+      "whig": {
+        "headline": "A Sad Delay",
+        "body": "A Christian hero is lost in a place we should never have been."
+      },
+      "tory": {
+        "headline": "The Government Killed Gordon",
+        "body": "G.O.M. is now M.O.G.: Murderer of Gordon."
+      }
+    },
+    {
+      "id": "mikado",
+      "date": "1885-03-15",
+      "category": "arts",
+      "headline": "The Mikado",
+      "body": "Messrs. Gilbert and Sullivan's new Japanese opera is the hit of the Savoy. 'Three little maids' is sung everywhere."
+    },
+    {
+      "id": "maiden_tribute",
+      "date": "1885-07-07",
+      "category": "scandal",
+      "headline": "The Maiden Tribute of Modern Babylon",
+      "body": "The Pall Mall Gazette says its editor, Mr. Stead, bought a girl of thirteen for £5 to expose the trade in children. Crowds besiege the office. The age of consent is to rise to sixteen."
+    },
+    {
+      "id": "home_rule_defeated",
+      "date": "1886-06-09",
+      "category": "politics",
+      "headline": "Home Rule Defeated",
+      "body": "The Commons has rejected Mr. Gladstone's bill to give Ireland its own Parliament by 343 to 313. Ninety-three Liberals voted against.",
+      "whig": {
+        "headline": "The Great Betrayal",
+        "body": "Mr. Chamberlain and Lord Hartington have broken the party."
+      },
+      "tory": {
+        "headline": "The Union Saved",
+        "body": "Ulster will not be ruled from Dublin."
+      }
+    },
+    {
+      "id": "golden_jubilee",
+      "date": "1887-06-22",
+      "category": "royal",
+      "headline": "The Queen's Golden Jubilee",
+      "body": "The Queen drove to Westminster Abbey with the princes of Europe and India. The night was lit by bonfires on every hill."
+    },
+    {
+      "id": "bloody_sunday_1887",
+      "date": "1887-11-14",
+      "category": "unrest",
+      "headline": "Bloody Sunday in Trafalgar Square",
+      "body": "Police and Life Guards stopped a march of Socialists and Irish to the square. Hundreds were hurt. Mr. Cunninghame Graham MP and Mr. John Burns are arrested."
+    },
+    {
+      "id": "football_league",
+      "date": "1888-04-18",
+      "category": "sport",
+      "headline": "A Football League",
+      "body": "Twelve professional clubs, from Lancashire and the Midlands, have met at the Royal Hotel, Manchester, to form a Football League with fixtures for the season."
+    },
+    {
+      "id": "matchgirls",
+      "date": "1888-07-06",
+      "category": "unrest",
+      "headline": "The Matchgirls Strike",
+      "body": "1,400 girls at Bryant and May's in Bow have struck after Mrs. Besant exposed fines, low pay and 'phossy jaw'."
+    },
+    {
+      "id": "ripper_nichols",
+      "date": "1888-09-01",
+      "category": "crime",
+      "headline": "Horrible Murder in Whitechapel",
+      "body": "Mary Ann Nichols was found with her throat cut in Buck's Row, Whitechapel. It is the third such murder of an unfortunate woman this year."
+    },
+    {
+      "id": "ripper_double",
+      "date": "1888-10-01",
+      "category": "crime",
+      "headline": "Two More Murders in the East End",
+      "body": "Two women, Elizabeth Stride and Catherine Eddowes, were murdered within an hour on Sunday morning. A letter signed 'Jack the Ripper' has been sent to the press.",
+      "whig": {
+        "headline": "Where Are the Police?",
+        "body": "Sir Charles Warren polices Trafalgar Square, not Whitechapel."
+      },
+      "tory": {
+        "headline": "The East End in Terror",
+        "body": "The slums breed such horrors."
+      }
+    },
+    {
+      "id": "ripper_kelly",
+      "date": "1888-11-10",
+      "category": "crime",
+      "headline": "The Miller's Court Horror",
+      "body": "Mary Jane Kelly was murdered in her room in Miller's Court, Spitalfields. Sir Charles Warren has resigned."
+    },
+    {
+      "id": "pigott_forgeries",
+      "date": "1889-03-02",
+      "category": "scandal",
+      "headline": "Pigott Flees",
+      "body": "The letters printed by The Times implicating Mr. Parnell in the Phoenix Park murders were forged by Richard Pigott, who has fled to Madrid and shot himself.",
+      "whig": {
+        "headline": "The Times Shamed",
+        "body": "The great paper believed a forger to blacken Parnell."
+      },
+      "tory": {
+        "headline": "Mr. Parnell Cleared",
+        "body": "The Times made a grave error."
+      }
+    },
+    {
+      "id": "armagh_disaster",
+      "date": "1889-06-13",
+      "category": "disaster",
+      "headline": "Children Killed at Armagh",
+      "body": "A Sunday school excursion train ran back down a hill near Armagh into the train behind. Eighty died, many of them children. Brakes must now be continuous and automatic."
+    },
+    {
+      "id": "dock_strike",
+      "date": "1889-09-15",
+      "category": "unrest",
+      "headline": "The Dockers Win Their Tanner",
+      "body": "After five weeks the London dockers have won sixpence an hour. Cardinal Manning mediated; Australian unions sent £30,000.",
+      "whig": {
+        "headline": "Victory for the Docker",
+        "body": "A just wage, won by order and patience."
+      },
+      "tory": {
+        "headline": "Strike Ends",
+        "body": "The new unionism is a power in the land."
+      }
+    },
+    {
+      "id": "forth_bridge",
+      "date": "1890-03-05",
+      "category": "technology",
+      "headline": "The Forth Bridge Opened",
+      "body": "The Prince of Wales drove in the last rivet, gilt, of the Forth Bridge. Its cantilevers are a mile and a half of steel."
+    },
+    {
+      "id": "parnell_divorce",
+      "date": "1890-11-18",
+      "category": "scandal",
+      "headline": "Parnell Named in the O'Shea Divorce",
+      "body": "Captain O'Shea has been granted a divorce, with Mr. Parnell named. The Nonconformists say Mr. Gladstone cannot keep him as Irish leader."
+    },
+    {
+      "id": "tranby_croft",
+      "date": "1891-06-10",
+      "category": "royal",
+      "headline": "Baccarat Scandal",
+      "body": "The Prince of Wales testified in a libel case after Sir William Gordon-Cumming was accused of cheating at baccarat."
+    },
+    {
+      "id": "sherlock_holmes",
+      "date": "1891-07",
+      "category": "arts",
+      "headline": "Sherlock Holmes in the Strand",
+      "body": "Dr. Conan Doyle's detective, Sherlock Holmes, has his own series of stories in the Strand Magazine."
+    },
+    {
+      "id": "manchester_ship_canal",
+      "date": "1894-05-22",
+      "category": "technology",
+      "headline": "The Queen Opens the Ship Canal",
+      "body": "Manchester is a port. Ocean ships reach the city by the 36-mile Ship Canal, built at a cost of £15 million.",
+      "whig": {
+        "headline": "Manchester Defies Liverpool",
+        "body": "The city has paid for its own way to the sea."
+      },
+      "tory": {
+        "headline": "A Port at Manchester",
+        "body": "The Queen knighted the Lord Mayor."
+      }
+    },
+    {
+      "id": "tower_bridge",
+      "date": "1894-07-01",
+      "category": "technology",
+      "headline": "Tower Bridge Opened",
+      "body": "The Prince of Wales has opened Tower Bridge. Its bascules can be raised in a minute to let ships through."
+    },
+    {
+      "id": "wilde_convicted",
+      "date": "1895-05-26",
+      "category": "scandal",
+      "headline": "Oscar Wilde Convicted",
+      "body": "Mr. Oscar Wilde is sentenced to two years' hard labour for gross indecency. His plays are taken off and his name removed from the bills."
+    },
+    {
+      "id": "northern_union",
+      "date": "1895-08-30",
+      "category": "sport",
+      "headline": "Rugby Clubs Break Away",
+      "body": "Twenty-one clubs of Lancashire and Yorkshire, meeting at the George Hotel, Huddersfield, have left the Rugby Union to pay players for lost time at work."
+    },
+    {
+      "id": "xrays",
+      "date": "1896-01",
+      "category": "science",
+      "headline": "A New Kind of Light",
+      "body": "Professor Röntgen has found rays that pass through flesh, so that a photograph shows the bones of the hand."
+    },
+    {
+      "id": "jameson_raid",
+      "date": "1896-01-03",
+      "category": "empire",
+      "headline": "The Jameson Raid",
+      "body": "Dr. Jameson and 500 men have surrendered to the Boers. The Kaiser congratulates President Kruger.",
+      "whig": {
+        "headline": "Rhodes's Filibuster",
+        "body": "Mr. Chamberlain must say what he knew."
+      },
+      "tory": {
+        "headline": "German Insolence",
+        "body": "The Kaiser's telegram is an insult."
+      }
+    },
+    {
+      "id": "emancipation_run",
+      "date": "1896-11-15",
+      "category": "technology",
+      "headline": "The Motor Car Freed",
+      "body": "The red flag is no longer needed before a motor car, which may go at fourteen miles an hour. Thirty cars ran from London to Brighton."
+    },
+    {
+      "id": "diamond_jubilee",
+      "date": "1897-06-23",
+      "category": "royal",
+      "headline": "The Diamond Jubilee",
+      "body": "Troops from every part of the Empire marched in procession to St Paul's. The Queen has reigned sixty years."
+    },
+    {
+      "id": "turbinia",
+      "date": "1897-06-27",
+      "category": "technology",
+      "headline": "The Turbinia at Spithead",
+      "body": "At the Jubilee review, Mr. Parsons's turbine launch Turbinia raced through the lines at 34 knots. No ship could catch her."
+    },
+    {
+      "id": "gladstone_dies",
+      "date": "1898-05-20",
+      "category": "politics",
+      "headline": "Death of Mr. Gladstone",
+      "body": "Mr. Gladstone has died at Hawarden, aged eighty-eight. He was four times Prime Minister. He will lie in state in Westminster Hall."
+    },
+    {
+      "id": "fashoda",
+      "date": "1898-09",
+      "category": "empire",
+      "headline": "Crisis at Fashoda",
+      "body": "A French force under Major Marchand is at Fashoda on the Upper Nile. Kitchener has met him. War with France is spoken of."
+    },
+    {
+      "id": "omdurman",
+      "date": "1898-09-05",
+      "category": "empire",
+      "headline": "Victory at Omdurman",
+      "body": "Sir Herbert Kitchener has destroyed the Khalifa's army at Omdurman. 11,000 Dervishes died; 48 British."
+    },
+    {
+      "id": "boer_war",
+      "date": "1899-10-12",
+      "category": "war",
+      "headline": "War in South Africa",
+      "body": "The Transvaal and the Orange Free State have declared war. Natal is invaded. Ladysmith, Kimberley and Mafeking are under siege.",
+      "whig": {
+        "headline": "A War for the Goldfields",
+        "body": "Mr. Chamberlain's war."
+      },
+      "tory": {
+        "headline": "Kruger Chooses War",
+        "body": "The Empire stands as one."
+      }
+    },
+    {
+      "id": "black_week",
+      "date": "1899-12-16",
+      "category": "war",
+      "headline": "Black Week",
+      "body": "Defeats at Stormberg, Magersfontein and Colenso in a single week. Lord Roberts and Lord Kitchener are sent. Volunteers crowd the recruiting offices."
+    },
+    {
+      "id": "ladysmith",
+      "date": "1900-03-01",
+      "category": "war",
+      "headline": "Ladysmith Relieved",
+      "body": "General Buller's army has relieved Ladysmith after 118 days."
+    },
+    {
+      "id": "mafeking",
+      "date": "1900-05-19",
+      "category": "war",
+      "headline": "Mafeking Relieved",
+      "body": "After 217 days, Colonel Baden-Powell's Mafeking is relieved. London went wild into the night; a new word, 'mafficking', is coined."
+    },
+    {
+      "id": "victoria_dies",
+      "date": "1901-01-23",
+      "category": "royal",
+      "headline": "Death of the Queen",
+      "body": "Queen Victoria has died at Osborne, aged eighty-one, after reigning sixty-three years. Edward VII is King."
+    },
+    {
+      "id": "taff_vale",
+      "date": "1901-07-23",
+      "category": "unrest",
+      "headline": "The Taff Vale Judgment",
+      "body": "The Lords have ruled that the railway servants' union must pay the Taff Vale company for losses in a strike. Unions everywhere are in danger; they turn to the Labour Representation Committee.",
+      "whig": {
+        "headline": "The Unions Undone",
+        "body": "Parliament must restore what the judges took."
+      },
+      "tory": {
+        "headline": "The Law Applies to All",
+        "body": "Unions are not above the law."
+      }
+    },
+    {
+      "id": "marconi_atlantic",
+      "date": "1901-12-16",
+      "category": "technology",
+      "headline": "Wireless Across the Atlantic",
+      "body": "Signor Marconi says he received the letter S in Newfoundland from Poldhu in Cornwall, by wireless."
+    },
+    {
+      "id": "vereeniging",
+      "date": "1902-06-02",
+      "category": "war",
+      "headline": "Peace in South Africa",
+      "body": "The Boers have signed peace at Vereeniging. 22,000 British soldiers died, most of disease, and over 26,000 Boer women and children in camps."
+    },
+    {
+      "id": "coronation_postponed",
+      "date": "1902-06-25",
+      "category": "royal",
+      "headline": "Coronation Postponed",
+      "body": "The King has appendicitis and is operated on. The coronation is put off; the feasts for the poor go ahead."
+    },
+    {
+      "id": "tariff_reform",
+      "date": "1903-05-16",
+      "category": "economy",
+      "headline": "Mr. Chamberlain Breaks with Free Trade",
+      "body": "At Birmingham, Mr. Joseph Chamberlain called for imperial preference and tariffs on foreign goods.",
+      "whig": {
+        "headline": "Dear Food",
+        "body": "Tariffs mean the big loaf against the little loaf."
+      },
+      "tory": {
+        "headline": "The Empire Must Hold Together",
+        "body": "Germany and America tax our goods; we must reply."
+      }
+    },
+    {
+      "id": "wspu_founded",
+      "date": "1903-10-11",
+      "category": "politics",
+      "headline": "A Women's Union in Manchester",
+      "body": "Mrs. Emmeline Pankhurst and others have formed a Women's Social and Political Union in Manchester: 'Deeds, not words.'"
+    },
+    {
+      "id": "entente_cordiale",
+      "date": "1904-04-09",
+      "category": "politics",
+      "headline": "Agreement with France",
+      "body": "Britain and France have settled their quarrels over Egypt and Morocco."
+    },
+    {
+      "id": "dogger_bank",
+      "date": "1904-10-24",
+      "category": "war",
+      "headline": "Russians Fire on Hull Trawlers",
+      "body": "The Russian fleet, bound for the Far East, fired on Hull trawlers in the North Sea, taking them for Japanese torpedo boats. Two fishermen were killed."
+    },
+    {
+      "id": "free_trade_hall_suffragettes",
+      "date": "1905-10-14",
+      "category": "politics",
+      "headline": "Suffragettes Arrested at the Free Trade Hall",
+      "body": "Miss Christabel Pankhurst and Miss Annie Kenney were thrown out of a Liberal meeting in Manchester for asking Sir Edward Grey if he would give women votes. They chose prison over a fine."
+    },
+    {
+      "id": "liberal_landslide",
+      "date": "1906-02",
+      "category": "politics",
+      "headline": "The Liberal Landslide",
+      "body": "The Liberals have 400 seats and the Unionists 157. Mr. Balfour has lost his own seat in Manchester. 29 Labour members are elected.",
+      "whig": {
+        "headline": "Free Trade Triumphant",
+        "body": "The country has rejected Tariff Reform."
+      },
+      "tory": {
+        "headline": "Disaster",
+        "body": "The Unionist party is cut to pieces."
+      }
+    },
+    {
+      "id": "dreadnought",
+      "date": "1906-02-11",
+      "category": "war",
+      "headline": "HMS Dreadnought Launched",
+      "body": "The King has launched the Dreadnought, the fastest and most heavily gunned battleship in the world. Every other battleship is out of date."
+    },
+    {
+      "id": "edalji",
+      "date": "1907-01",
+      "category": "crime",
+      "headline": "Mr. Edalji's Case",
+      "body": "Sir Arthur Conan Doyle has taken up the case of George Edalji, a Parsee solicitor jailed for maiming horses near Wolverhampton. He holds him innocent."
+    },
+    {
+      "id": "scouts",
+      "date": "1908-01",
+      "category": "society",
+      "headline": "Scouting for Boys",
+      "body": "General Baden-Powell's handbook, in fortnightly parts, has set boys all over the country forming scout patrols."
+    },
+    {
+      "id": "london_olympics",
+      "date": "1908-07-25",
+      "category": "sport",
+      "headline": "The Olympic Games in London",
+      "body": "The Olympic Games are held at the White City. The Italian runner Dorando Pietri collapsed in the marathon and was helped across the line."
+    },
+    {
+      "id": "old_age_pensions",
+      "date": "1909-01-02",
+      "category": "society",
+      "headline": "Pensions Paid",
+      "body": "Old-age pensions are paid at post offices, five shillings a week to those over seventy."
+    },
+    {
+      "id": "bleriot",
+      "date": "1909-07-26",
+      "category": "technology",
+      "headline": "Blériot Flies the Channel",
+      "body": "Monsieur Blériot has flown from Calais to Dover in 37 minutes. Britain is no longer an island."
+    },
+    {
+      "id": "lords_budget_lloyd_george",
+      "date": "1909-10-10",
+      "category": "politics",
+      "headline": "Mr. Lloyd George at Newcastle",
+      "body": "The Chancellor asks whether 500 men chosen at random from the unemployed should overrule the judgment of millions. 'A fully equipped duke costs as much to keep up as two Dreadnoughts.'",
+      "requires": [
+        "lever:lords_veto"
+      ]
+    },
+    {
+      "id": "peoples_budget",
+      "date": "1909-12-01",
+      "category": "politics",
+      "headline": "The Lords Reject the Budget",
+      "body": "The Lords have thrown out Mr. Lloyd George's 'People's Budget', with its land taxes and supertax, by 350 to 75.",
+      "whig": {
+        "headline": "The Peers Against the People",
+        "body": "Five hundred men chosen by accident."
+      },
+      "tory": {
+        "headline": "The Lords Defend Property",
+        "body": "The budget is socialism."
+      },
+      "requires": [
+        "lever:lords_veto"
+      ]
+    },
+    {
+      "id": "edward_dies",
+      "date": "1910-05-07",
+      "category": "royal",
+      "headline": "Death of King Edward",
+      "body": "King Edward VII has died at Buckingham Palace. George V is King."
+    },
+    {
+      "id": "crippen",
+      "date": "1910-08-01",
+      "category": "crime",
+      "headline": "Crippen Caught by Wireless",
+      "body": "Captain Kendall of the Montrose sent a wireless that Dr. Crippen, wanted for the murder of his wife, was aboard in disguise. Inspector Dew arrested him in Quebec."
+    },
+    {
+      "id": "tonypandy",
+      "date": "1910-11-09",
+      "category": "unrest",
+      "headline": "Riots at Tonypandy",
+      "body": "Striking Rhondda colliers have fought police and smashed shops. Mr. Churchill has sent troops."
+    },
+    {
+      "id": "black_friday_1910",
+      "date": "1910-11-19",
+      "category": "politics",
+      "headline": "Suffragettes and Police in Parliament Square",
+      "body": "For six hours police beat back 300 women marching to Parliament. Many were assaulted."
+    },
+    {
+      "id": "sidney_street",
+      "date": "1911-01-04",
+      "category": "crime",
+      "headline": "Siege of Sidney Street",
+      "body": "Anarchists who killed three policemen were besieged in a house in Stepney. Mr. Churchill came to watch; the house burned."
+    },
+    {
+      "id": "rutherford_nucleus",
+      "date": "1911-03",
+      "category": "science",
+      "headline": "The Atom Has a Core",
+      "body": "Professor Rutherford of Manchester says the atom's mass is in a tiny nucleus with electrons around it."
+    },
+    {
+      "id": "rail_strike_1911",
+      "date": "1911-08-19",
+      "category": "unrest",
+      "headline": "National Rail Strike",
+      "body": "The railwaymen are on strike, the first national rail strike. Troops shot two men at Llanelli."
+    },
+    {
+      "id": "titanic",
+      "date": "1912-04-16",
+      "category": "disaster",
+      "headline": "The Titanic Sunk",
+      "body": "The White Star liner Titanic struck an iceberg on her maiden voyage. Over 1,500 died. There were boats for half."
+    },
+    {
+      "id": "ulster_covenant",
+      "date": "1912-09-29",
+      "category": "politics",
+      "headline": "Ulster's Covenant",
+      "body": "Over 470,000 men and women of Ulster have signed a covenant to resist Home Rule.",
+      "whig": {
+        "headline": "Sedition in Ulster",
+        "body": "Sir Edward Carson threatens civil war."
+      },
+      "tory": {
+        "headline": "Ulster Will Fight",
+        "body": "Ulster will not be sold."
+      }
+    },
+    {
+      "id": "scott_dead",
+      "date": "1913-02-11",
+      "category": "exploration",
+      "headline": "Captain Scott Dead",
+      "body": "Captain Scott and four comrades reached the South Pole after Amundsen and died on the march back. Their bodies were found in their tent."
+    },
+    {
+      "id": "davison_derby",
+      "date": "1913-06-05",
+      "category": "politics",
+      "headline": "Suffragette Under the King's Horse",
+      "body": "Miss Emily Wilding Davison ran onto the course at the Derby and was struck by the King's horse. She died four days later."
+    },
+    {
+      "id": "senghenydd",
+      "date": "1913-10-15",
+      "category": "disaster",
+      "headline": "Senghenydd",
+      "body": "An explosion at the Universal Colliery, Senghenydd, has killed 439 men."
+    },
+    {
+      "id": "curragh",
+      "date": "1914-03-21",
+      "category": "politics",
+      "headline": "The Curragh Incident",
+      "body": "Officers at the Curragh would resign rather than coerce Ulster."
+    },
+    {
+      "id": "sarajevo",
+      "date": "1914-06-29",
+      "category": "war",
+      "headline": "Archduke Murdered at Sarajevo",
+      "body": "The heir to the Austrian throne and his wife have been shot dead in Sarajevo by a Bosnian student."
+    },
+    {
+      "id": "war_declared_1914",
+      "date": "1914-08-05",
+      "category": "war",
+      "headline": "Britain at War with Germany",
+      "body": "Germany has refused to respect Belgian neutrality. Britain has declared war. Crowds cheered outside Buckingham Palace."
+    },
+    {
+      "id": "advert_duty_reaction",
+      "on": "act:advertisement_duty_repeal",
+      "category": "economy",
+      "headline": "Advertisement Duty Repealed",
+      "body": "Every advertisement printed no longer pays a duty to the Exchequer. Papers expect their advertising columns to swell."
+    },
+    {
+      "id": "bank_restriction",
+      "on": "panic:1797",
+      "category": "economy",
+      "headline": "The Bank Stops Paying Gold",
+      "body": "By order in council the Bank of England has ceased to pay its notes in cash. Merchants have met at the Mansion House and pledged to take its paper.",
+      "whig": {
+        "headline": "Mr. Pitt's Paper Money",
+        "body": "The Bank has broken. We are now to be paid in promises."
+      },
+      "tory": {
+        "headline": "Merchants Rally to the Bank",
+        "body": "The City stands by the Bank of England. Public credit is safe."
+      }
+    },
+    {
+      "id": "baring_crisis",
+      "on": "panic:1890",
+      "category": "economy",
+      "headline": "Barings Saved",
+      "body": "Barings has lost heavily on Argentine loans. The Bank of England has raised £17 million from the banks to save it."
+    },
+    {
+      "id": "board_schools",
+      "on": "act:education_act",
+      "category": "society",
+      "headline": "Schools for Every Child",
+      "body": "Under the Elementary Education Act, school boards are to be elected wherever there are too few places, to build schools from the rates.",
+      "whig": {
+        "headline": "Schools for All",
+        "body": "Now we must make them free and compulsory."
+      },
+      "tory": {
+        "headline": "The Church's Schools Threatened",
+        "body": "Board schools on the rates will compete with the voluntary schools."
+      }
+    },
+    {
+      "id": "city_of_glasgow_bank",
+      "on": "panic:1878",
+      "category": "economy",
+      "headline": "City of Glasgow Bank Stops",
+      "body": "The City of Glasgow Bank has failed with debts of £6 million. Its shareholders have unlimited liability; most will be ruined. Directors are arrested for fraud."
+    },
+    {
+      "id": "corn_law_repeal_reaction",
+      "on": "act:corn_law_repeal",
+      "category": "politics",
+      "headline": "Free Trade Carried",
+      "body": "The Corn Laws are repealed. The League will dissolve; Mr. Cobden is the hero of Manchester. Two-thirds of the Conservatives voted against their own leader.",
+      "whig": {
+        "headline": "Cheap Bread for Ever",
+        "body": "The greatest victory of the middle classes since Reform."
+      },
+      "tory": {
+        "headline": "Peel Betrays the Land",
+        "body": "The Prime Minister has broken the party that made him. Lord George Bentinck and Mr. Disraeli speak for the betrayed."
+      }
+    },
+    {
+      "id": "corn_law_riots",
+      "on": "act:corn_law_1815",
+      "category": "unrest",
+      "headline": "Corn Bill Riots in London",
+      "body": "Mobs attacked the houses of members who voted for the Corn Bill, and troops guarded Parliament while it passed.",
+      "whig": {
+        "headline": "A Bread Tax for the Landlords",
+        "body": "The poor are to pay more for bread so that rents keep up."
+      },
+      "tory": {
+        "headline": "Riot Will Not Rule",
+        "body": "The farmer must be protected or the country will depend on foreign corn."
+      }
+    },
+    {
+      "id": "corrupt_practices_reaction",
+      "on": "act:corrupt_practices_act",
+      "category": "politics",
+      "headline": "An End to Treating",
+      "body": "Candidates may spend only fixed sums at elections. Bribery, treating and hired carriages are crimes; an election may be voided for them."
+    },
+    {
+      "id": "emancipation_reaction",
+      "on": "act:catholic_emancipation",
+      "category": "religion",
+      "headline": "Catholics May Sit in Parliament",
+      "body": "The Catholic Relief Bill has the Royal Assent. Catholics may now sit in Parliament and hold most offices of state. The forty-shilling freeholders of Ireland lose their votes in exchange.",
+      "whig": {
+        "headline": "Justice to Ireland at Last",
+        "body": "A wrong of a century and a half undone."
+      },
+      "tory": {
+        "headline": "The Protestant Constitution Surrendered",
+        "body": "Ministers have given way to agitation."
+      }
+    },
+    {
+      "id": "factory_inspectors",
+      "on": "act:factory_act_1833",
+      "category": "society",
+      "headline": "Inspectors for the Mills",
+      "body": "Under the new Factory Act, four inspectors will visit the textile mills. No child under nine may be employed, and children under thirteen may work no more than nine hours a day.",
+      "whig": {
+        "headline": "A Beginning",
+        "body": "Four inspectors for four thousand mills."
+      },
+      "tory": {
+        "headline": "Interference in Trade",
+        "body": "Masters complain that the Act will drive capital abroad."
+      }
+    },
+    {
+      "id": "first_ballot",
+      "on": "act:ballot_act",
+      "category": "politics",
+      "headline": "First Election by Ballot",
+      "body": "Pontefract held the first parliamentary election by secret ballot. Voters marked papers in private booths; the box was sealed with liquorice stamps."
+    },
+    {
+      "id": "grand_junction_canal",
+      "on": "line:grand_junction_canal",
+      "category": "technology",
+      "headline": "The Grand Junction Canal Open",
+      "body": "Boats can now pass by a straighter canal from the Midlands to the Thames at Brentford, cutting the journey by sixty miles."
+    },
+    {
+      "id": "grand_junction_railway",
+      "on": "line:grand_junction_railway",
+      "category": "technology",
+      "headline": "The Grand Junction Railway Opened",
+      "body": "Birmingham is joined by rail to Liverpool and Manchester. The first train ran from Birmingham to Warrington."
+    },
+    {
+      "id": "huskisson_killed",
+      "on": "line:liverpool_manchester_railway",
+      "category": "technology",
+      "headline": "Opening of the Railway: Mr. Huskisson Killed",
+      "body": "The railway between Liverpool and Manchester was opened by the Duke of Wellington. Mr. Huskisson, Member for Liverpool, was struck by the Rocket on the line and died in the evening."
+    },
+    {
+      "id": "l_and_b_railway",
+      "on": "line:london_birmingham_railway",
+      "category": "technology",
+      "headline": "London and Birmingham Railway Opened",
+      "body": "Trains now run all the way from Euston Square to Birmingham, 112 miles, in five and a half hours. The great arch at Euston is complete."
+    },
+    {
+      "id": "limited_liability_reaction",
+      "on": "act:limited_liability",
+      "category": "economy",
+      "headline": "Limited Liability",
+      "body": "Shareholders in a registered company will lose no more than their shares if it fails. The word 'Limited' must follow its name.",
+      "whig": {
+        "headline": "Capital Set Free",
+        "body": "Small savers may now join in great enterprises."
+      },
+      "tory": {
+        "headline": "A Charter for Swindlers",
+        "body": "Directors may gamble and walk away."
+      }
+    },
+    {
+      "id": "overend_gurney",
+      "on": "panic:1866",
+      "category": "economy",
+      "headline": "Black Friday",
+      "body": "Overend, Gurney & Co., the greatest discount house in the world, has failed with debts of £11 million. Lombard Street was so crowded that the police were called. Bank rate is 10%.",
+      "whig": {
+        "headline": "A Limited Company Fails",
+        "body": "The partners floated it on the public last year."
+      },
+      "tory": {
+        "headline": "Panic in the City",
+        "body": "The Bank must lend freely."
+      }
+    },
+    {
+      "id": "oxford_canal",
+      "on": "line:oxford_canal",
+      "category": "technology",
+      "headline": "The Oxford Canal Reaches the Thames",
+      "body": "Coal from the Midlands may now go by boat to Oxford and on down the Thames to London."
+    },
+    {
+      "id": "panic_1825",
+      "on": "panic:1825",
+      "category": "economy",
+      "headline": "Lombard Street Besieged",
+      "body": "Banks are failing across the country; Pole, Thornton & Co. has stopped payment. The Bank of England is said to have come within hours of running out of gold. Old one-pound notes found in a chest are paid out.",
+      "whig": {
+        "headline": "The Mania Ends",
+        "body": "A year of South American mining bubbles has ended in ruin, as it was bound to."
+      },
+      "tory": {
+        "headline": "The Bank Holds",
+        "body": "Public credit is saved by the firmness of the Bank and the Mint working night and day."
+      }
+    },
+    {
+      "id": "panic_1847",
+      "on": "panic:1847",
+      "category": "economy",
+      "headline": "The Bank Act Suspended",
+      "body": "After the failure of corn merchants and banks, the government has allowed the Bank of England to issue notes beyond the limit of Peel's Act. The panic eases at once.",
+      "requires": [
+        "act:bank_charter_act"
+      ]
+    },
+    {
+      "id": "panic_1857",
+      "on": "panic:1857",
+      "category": "economy",
+      "headline": "The Bank Act Suspended Again",
+      "body": "After the collapse of American railway credit, the Western Bank of Scotland and the Borough Bank of Liverpool have failed. The government has again allowed the Bank of England to break the limit on its notes.",
+      "requires": [
+        "act:bank_charter_act"
+      ]
+    },
+    {
+      "id": "paper_duty_reaction",
+      "on": "act:paper_duty_repeal",
+      "category": "economy",
+      "headline": "The Last Tax on Knowledge Goes",
+      "body": "The duty on paper is repealed after a battle with the Lords, who threw out last year's bill. Cheap books and penny papers will be cheaper still.",
+      "whig": {
+        "headline": "Mr. Gladstone Beats the Lords",
+        "body": "The last of the taxes on knowledge is gone."
+      },
+      "tory": {
+        "headline": "The Lords Overridden",
+        "body": "The Chancellor put the repeal in his budget so the Lords could not touch it."
+      }
+    },
+    {
+      "id": "parliament_act_reaction",
+      "on": "act:parliament_act_1911",
+      "category": "politics",
+      "headline": "The Lords Give Way",
+      "body": "The Lords may now only delay bills, not veto them.",
+      "whig": {
+        "headline": "The Will of the People",
+        "body": "The Lords are curbed."
+      },
+      "tory": {
+        "headline": "The Constitution Overthrown",
+        "body": "A single chamber now rules England."
+      }
+    },
+    {
+      "id": "penny_papers",
+      "on": "act:stamp_duty_repeal",
+      "category": "society",
+      "headline": "Penny Papers",
+      "body": "The stamp duty is gone and new dailies are founded at a penny. Every large town will soon have its own morning paper.",
+      "whig": {
+        "headline": "Knowledge Untaxed",
+        "body": "The working man may read the news at his breakfast."
+      },
+      "tory": {
+        "headline": "A Cheap Press",
+        "body": "We shall see whether the penny press educates or inflames."
+      }
+    },
+    {
+      "id": "reform_illuminations",
+      "on": "act:reform_act_1832",
+      "category": "politics",
+      "headline": "Illuminations for Reform",
+      "body": "The Reform Bill has the Royal Assent. Manchester, Birmingham, Leeds and Sheffield are to send members to Parliament for the first time. Towns are lit up and dinners held.",
+      "whig": {
+        "headline": "The Bill, the Whole Bill",
+        "body": "The great towns have a voice at last."
+      },
+      "tory": {
+        "headline": "The Constitution Changed",
+        "body": "The Bill has passed. We shall see whether the country is governed better."
+      }
+    },
+    {
+      "id": "reformed_councils",
+      "on": "act:municipal_corporations",
+      "category": "politics",
+      "headline": "Reformed Town Councils",
+      "body": "Under the Municipal Corporations Act, ratepayers in 178 boroughs elect their councils. The old closed corporations, with their feasts and charities, are swept away.",
+      "whig": {
+        "headline": "The Towns Govern Themselves",
+        "body": "Dissenters and manufacturers will now sit in the councils."
+      },
+      "tory": {
+        "headline": "Old Corporations Abolished",
+        "body": "Ancient charters are cancelled at a stroke."
+      }
+    },
+    {
+      "id": "second_reform_reaction",
+      "on": "act:reform_act_1867",
+      "category": "politics",
+      "headline": "A Leap in the Dark",
+      "body": "The Second Reform Bill has passed, giving the vote to householders in the boroughs. The electorate nearly doubles. Lord Derby calls it a leap in the dark.",
+      "whig": {
+        "headline": "The Working Man Enfranchised",
+        "body": "Mr. Gladstone's cause, carried by Mr. Disraeli."
+      },
+      "tory": {
+        "headline": "Dishing the Whigs",
+        "body": "Mr. Disraeli has trusted the people, and outflanked the Liberals."
+      }
+    },
+    {
+      "id": "stamp_cut_reaction",
+      "on": "act:stamp_duty_reduction",
+      "category": "society",
+      "headline": "The Newspaper Stamp Cut to a Penny",
+      "body": "The stamp on newspapers falls from fourpence to a penny. The unstamped papers lose their advantage, and stamped sales jump.",
+      "whig": {
+        "headline": "A Half Measure",
+        "body": "A penny on knowledge is still a tax on knowledge."
+      },
+      "tory": {
+        "headline": "Relief for the Respectable Press",
+        "body": "The honest paper can now meet the unstamped trash."
+      }
+    },
+    {
+      "id": "ten_hours",
+      "on": "act:ten_hours_act",
+      "category": "society",
+      "headline": "Ten Hours for the Mills",
+      "body": "The Ten Hours Bill has passed. Women and young persons in textile mills may not work more than ten hours a day. Lord Ashley and Mr. Fielden are cheered in the North.",
+      "whig": {
+        "headline": "The Mills Must Adjust",
+        "body": "A humane law, though the masters fear the foreign competitor."
+      },
+      "tory": {
+        "headline": "Lord Ashley's Triumph",
+        "body": "The factory child has found its friends among the Tories."
+      }
+    },
+    {
+      "id": "third_reform",
+      "on": "act:reform_act_1884",
+      "category": "politics",
+      "headline": "The County Franchise",
+      "body": "Two million more men are to vote, as labourers in the counties gain the household vote.",
+      "whig": {
+        "headline": "The Labourer Gets the Vote",
+        "body": "Hodge enters the constitution."
+      },
+      "tory": {
+        "headline": "Democracy Advances",
+        "body": "Lord Salisbury has secured fair new seats as the price."
+      }
+    },
+    {
+      "id": "unions_legal",
+      "on": "act:trade_union_act",
+      "category": "unrest",
+      "headline": "Trade Unions Made Lawful",
+      "body": "Trade unions are now lawful bodies and may protect their funds in the courts. Picketing remains a crime."
+    },
+    {
+      "id": "woodhead_tunnel",
+      "on": "line:woodhead_railway",
+      "category": "technology",
+      "headline": "The Woodhead Tunnel Opened",
+      "body": "The three-mile tunnel under the Pennines between Sheffield and Manchester is open. At least 26 navvies were killed building it and many more maimed."
+    },
+    {
+      "id": "workhouse_bastilles",
+      "on": "act:poor_law_amendment",
+      "category": "society",
+      "headline": "The New Poor Law",
+      "body": "The Poor Law Amendment Act has passed. Relief outside the workhouse is to end for the able-bodied; parishes are to be grouped into unions under a central board at Somerset House.",
+      "whig": {
+        "headline": "An End to Pauperism",
+        "body": "The old allowance system bred idleness; the new law will restore independence."
+      },
+      "tory": {
+        "headline": "The Bastille Act",
+        "body": "The poor are to be punished for being poor, by three commissioners in London."
+      }
+    }
+  ]
+}

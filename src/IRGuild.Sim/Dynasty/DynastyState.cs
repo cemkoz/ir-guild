@@ -115,8 +115,27 @@ public sealed class FamilyState
 public readonly record struct Proposal(int Person, int Candidate, long Portion);
 
 /// <summary>All dynasty state. Lives in WorldState.Dynasty, cloned and hashed with it.</summary>
+/// <summary>A manager hired from outside the family for his know-how (ADR-036). Building = the works he runs, −1 while unplaced.</summary>
+public sealed class ExpertHire
+{
+    public long Id { get; init; }
+    public int Firm { get; init; }
+    /// <summary>The town he was hired in (his pool).</summary>
+    public int City { get; init; }
+    public int Industry { get; init; }
+    /// <summary>Tier of the works he was poached from (his know-how and salary follow from it).</summary>
+    public int Tier { get; init; }
+    public Fixed KnowHow { get; init; }
+    public long SalaryPerMonth { get; init; }
+    public int HiredYear { get; init; }
+    public long Building { get; internal set; } = -1;
+    internal ExpertHire Clone() => (ExpertHire)MemberwiseClone();
+}
+
 public sealed class DynastyState
 {
+    /// <summary>Hired expert managers of every firm (ADR-036), in hiring order.</summary>
+    public List<ExpertHire> Experts { get; private set; } = new();
     public List<FamilyState> Families { get; private set; } = new();
     public List<Person> People { get; private set; } = new();
     public List<Proposal> Proposals { get; private set; } = new();
@@ -167,6 +186,7 @@ public sealed class DynastyState
         Families = Families.Select(f => f.Clone()).ToList(),
         People = People.Select(p => p.Clone()).ToList(),
         Proposals = new List<Proposal>(Proposals),
+        Experts = Experts.Select(e => e.Clone()).ToList(),
         TitleBacklog = (Fixed[])TitleBacklog.Clone(),
         Demography = Demography?.Clone()!, Market = Market?.Clone()!, Spawn = Spawn?.Clone()!,
     };
@@ -218,6 +238,8 @@ public sealed class DynastyState
         w(Proposals.Count);
         foreach (var x in Proposals) { w(x.Person); w(x.Candidate); w(x.Portion); }
         foreach (var t in TitleBacklog) w(t.Raw);
+        w(Experts.Count);
+        foreach (var e in Experts) { w(e.Id); w(e.Firm); w(e.City); w(e.Industry); w(e.Tier); w(e.KnowHow.Raw); w(e.SalaryPerMonth); w(e.HiredYear); w(e.Building); }
         u(Demography.State); u(Market.State); u(Spawn.State);
     }
 }

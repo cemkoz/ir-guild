@@ -89,101 +89,269 @@
         },
         {
           "year": 1801,
-          "population": 876178
+          "population": 865180
         },
         {
           "year": 1811,
-          "population": 1129192
+          "population": 1121803
         },
         {
           "year": 1821,
-          "population": 1358268
+          "population": 1414760
         },
         {
           "year": 1831,
-          "population": 1572733
+          "population": 1627124
         },
         {
           "year": 1841,
-          "population": 2265158
+          "population": 2318127
         },
         {
           "year": 1851,
-          "population": 2493111
+          "population": 2547147
         },
         {
           "year": 1861,
-          "population": 3100942
+          "population": 3148865
         },
         {
           "year": 1871,
-          "population": 3562751
+          "population": 3585708
         },
         {
           "year": 1881,
-          "population": 4273839
+          "population": 4214574
         },
         {
           "year": 1891,
-          "population": 4642199
+          "population": 4703411
         },
         {
           "year": 1901,
-          "population": 4948850
+          "population": 4981073
         },
         {
           "year": 1911,
-          "population": 4960661
+          "population": 5011548
         }
       ],
       "growthPlots": [
         {
-          "plot": "town-13",
+          "plot": "town-16",
           "kind": "town",
-          "population": 803500,
-          "censusYear": 1785
+          "population": 787400,
+          "censusYear": 1801
         },
         {
-          "plot": "wharf-7",
+          "plot": "wharf-12",
           "kind": "wharf",
-          "population": 860900,
-          "censusYear": 1800
+          "population": 826600,
+          "censusYear": 1801
         },
         {
-          "plot": "town-14",
+          "plot": "town-17",
           "kind": "town",
-          "population": 1091000,
-          "censusYear": 1815
+          "population": 867800,
+          "censusYear": 1811
         },
         {
-          "plot": "riverside-7",
+          "plot": "riverside-9",
           "kind": "riverside",
-          "population": 1447100,
-          "censusYear": 1830
+          "population": 911100,
+          "censusYear": 1811
         },
         {
-          "plot": "wharf-8",
+          "plot": "wharf-13",
           "kind": "wharf",
-          "population": 2104800,
-          "censusYear": 1845
+          "population": 956500,
+          "censusYear": 1811
         },
         {
-          "plot": "town-15",
+          "plot": "town-18",
           "kind": "town",
-          "population": 2760400,
-          "censusYear": 1860
+          "population": 1004200,
+          "censusYear": 1811
         },
         {
-          "plot": "field-5",
+          "plot": "field-9",
           "kind": "field",
-          "population": 3478000,
-          "censusYear": 1875
+          "population": 1054200,
+          "censusYear": 1821
         },
         {
-          "plot": "wharf-9",
+          "plot": "wharf-14",
           "kind": "wharf",
-          "population": 4186400,
-          "censusYear": 1890
+          "population": 1106800,
+          "censusYear": 1821
+        },
+        {
+          "plot": "town-19",
+          "kind": "town",
+          "population": 1162000,
+          "censusYear": 1821
+        },
+        {
+          "plot": "wharf-15",
+          "kind": "wharf",
+          "population": 1219900,
+          "censusYear": 1821
+        },
+        {
+          "plot": "town-20",
+          "kind": "town",
+          "population": 1280700,
+          "censusYear": 1831
+        },
+        {
+          "plot": "riverside-10",
+          "kind": "riverside",
+          "population": 1344500,
+          "censusYear": 1831
+        },
+        {
+          "plot": "wharf-16",
+          "kind": "wharf",
+          "population": 1411500,
+          "censusYear": 1831
+        },
+        {
+          "plot": "town-21",
+          "kind": "town",
+          "population": 1481900,
+          "censusYear": 1841
+        },
+        {
+          "plot": "field-10",
+          "kind": "field",
+          "population": 1555800,
+          "censusYear": 1841
+        },
+        {
+          "plot": "wharf-17",
+          "kind": "wharf",
+          "population": 1633300,
+          "censusYear": 1841
+        },
+        {
+          "plot": "town-22",
+          "kind": "town",
+          "population": 1714700,
+          "censusYear": 1841
+        },
+        {
+          "plot": "wharf-18",
+          "kind": "wharf",
+          "population": 1800200,
+          "censusYear": 1841
+        },
+        {
+          "plot": "town-23",
+          "kind": "town",
+          "population": 1889900,
+          "censusYear": 1841
+        },
+        {
+          "plot": "riverside-11",
+          "kind": "riverside",
+          "population": 1984100,
+          "censusYear": 1851
+        },
+        {
+          "plot": "wharf-19",
+          "kind": "wharf",
+          "population": 2083000,
+          "censusYear": 1851
+        },
+        {
+          "plot": "town-24",
+          "kind": "town",
+          "population": 2186800,
+          "censusYear": 1851
+        },
+        {
+          "plot": "field-11",
+          "kind": "field",
+          "population": 2295900,
+          "censusYear": 1851
+        },
+        {
+          "plot": "wharf-20",
+          "kind": "wharf",
+          "population": 2410300,
+          "censusYear": 1861
+        },
+        {
+          "plot": "town-25",
+          "kind": "town",
+          "population": 2530400,
+          "censusYear": 1861
+        },
+        {
+          "plot": "wharf-21",
+          "kind": "wharf",
+          "population": 2656600,
+          "censusYear": 1861
+        },
+        {
+          "plot": "town-26",
+          "kind": "town",
+          "population": 2789000,
+          "censusYear": 1861
+        },
+        {
+          "plot": "riverside-12",
+          "kind": "riverside",
+          "population": 2928000,
+          "censusYear": 1871
+        },
+        {
+          "plot": "wharf-22",
+          "kind": "wharf",
+          "population": 3073900,
+          "censusYear": 1871
+        },
+        {
+          "plot": "town-27",
+          "kind": "town",
+          "population": 3227200,
+          "censusYear": 1871
+        },
+        {
+          "plot": "field-12",
+          "kind": "field",
+          "population": 3388000,
+          "censusYear": 1881
+        },
+        {
+          "plot": "wharf-23",
+          "kind": "wharf",
+          "population": 3556900,
+          "censusYear": 1881
+        },
+        {
+          "plot": "town-28",
+          "kind": "town",
+          "population": 3734200,
+          "censusYear": 1881
+        },
+        {
+          "plot": "wharf-24",
+          "kind": "wharf",
+          "population": 3920300,
+          "censusYear": 1891
+        },
+        {
+          "plot": "town-29",
+          "kind": "town",
+          "population": 4115700,
+          "censusYear": 1891
+        },
+        {
+          "plot": "riverside-13",
+          "kind": "riverside",
+          "population": 4320900,
+          "censusYear": 1901
         }
       ],
       "stages": [
@@ -273,101 +441,257 @@
         },
         {
           "year": 1801,
-          "population": 94455
+          "population": 98407
         },
         {
           "year": 1811,
-          "population": 109742
+          "population": 108766
         },
         {
           "year": 1821,
-          "population": 168371
+          "population": 159651
         },
         {
           "year": 1831,
-          "population": 252172
+          "population": 233317
         },
         {
           "year": 1841,
-          "population": 292375
+          "population": 278354
         },
         {
           "year": 1851,
-          "population": 468703
+          "population": 444864
         },
         {
           "year": 1861,
-          "population": 473851
+          "population": 478978
         },
         {
           "year": 1871,
-          "population": 599001
+          "population": 561816
         },
         {
           "year": 1881,
-          "population": 699638
+          "population": 681218
         },
         {
           "year": 1891,
-          "population": 754999
+          "population": 740082
         },
         {
           "year": 1901,
-          "population": 866579
+          "population": 853401
         },
         {
           "year": 1911,
-          "population": 891294
+          "population": 912653
         }
       ],
       "growthPlots": [
         {
-          "plot": "riverside-10",
+          "plot": "riverside-12",
           "kind": "riverside",
-          "population": 46500,
-          "censusYear": 1785
+          "population": 33100,
+          "censusYear": 1801
         },
         {
-          "plot": "town-6",
+          "plot": "town-9",
           "kind": "town",
-          "population": 90700,
-          "censusYear": 1800
+          "population": 36500,
+          "censusYear": 1801
         },
         {
           "plot": "wharf-5",
           "kind": "wharf",
-          "population": 132400,
-          "censusYear": 1815
+          "population": 40300,
+          "censusYear": 1801
         },
         {
-          "plot": "riverside-11",
+          "plot": "riverside-13",
           "kind": "riverside",
-          "population": 228800,
-          "censusYear": 1830
+          "population": 44500,
+          "censusYear": 1801
         },
         {
-          "plot": "town-7",
+          "plot": "town-10",
           "kind": "town",
-          "population": 340800,
-          "censusYear": 1845
+          "population": 49100,
+          "censusYear": 1801
         },
         {
-          "plot": "field-4",
+          "plot": "field-6",
           "kind": "field",
-          "population": 497300,
-          "censusYear": 1860
+          "population": 54200,
+          "censusYear": 1801
         },
         {
-          "plot": "town-8",
+          "plot": "town-11",
           "kind": "town",
-          "population": 619600,
-          "censusYear": 1875
+          "population": 59800,
+          "censusYear": 1801
         },
         {
           "plot": "wharf-6",
           "kind": "wharf",
-          "population": 765000,
-          "censusYear": 1890
+          "population": 66000,
+          "censusYear": 1801
+        },
+        {
+          "plot": "riverside-14",
+          "kind": "riverside",
+          "population": 72900,
+          "censusYear": 1801
+        },
+        {
+          "plot": "town-12",
+          "kind": "town",
+          "population": 80400,
+          "censusYear": 1801
+        },
+        {
+          "plot": "wharf-7",
+          "kind": "wharf",
+          "population": 88700,
+          "censusYear": 1801
+        },
+        {
+          "plot": "riverside-15",
+          "kind": "riverside",
+          "population": 97900,
+          "censusYear": 1811
+        },
+        {
+          "plot": "town-13",
+          "kind": "town",
+          "population": 108100,
+          "censusYear": 1811
+        },
+        {
+          "plot": "field-7",
+          "kind": "field",
+          "population": 119300,
+          "censusYear": 1821
+        },
+        {
+          "plot": "town-14",
+          "kind": "town",
+          "population": 131600,
+          "censusYear": 1821
+        },
+        {
+          "plot": "wharf-8",
+          "kind": "wharf",
+          "population": 145300,
+          "censusYear": 1821
+        },
+        {
+          "plot": "riverside-16",
+          "kind": "riverside",
+          "population": 160300,
+          "censusYear": 1821
+        },
+        {
+          "plot": "town-15",
+          "kind": "town",
+          "population": 176900,
+          "censusYear": 1831
+        },
+        {
+          "plot": "wharf-9",
+          "kind": "wharf",
+          "population": 195300,
+          "censusYear": 1831
+        },
+        {
+          "plot": "riverside-17",
+          "kind": "riverside",
+          "population": 215500,
+          "censusYear": 1831
+        },
+        {
+          "plot": "town-16",
+          "kind": "town",
+          "population": 237800,
+          "censusYear": 1841
+        },
+        {
+          "plot": "field-8",
+          "kind": "field",
+          "population": 262500,
+          "censusYear": 1841
+        },
+        {
+          "plot": "town-17",
+          "kind": "town",
+          "population": 289700,
+          "censusYear": 1841
+        },
+        {
+          "plot": "wharf-10",
+          "kind": "wharf",
+          "population": 319700,
+          "censusYear": 1851
+        },
+        {
+          "plot": "riverside-18",
+          "kind": "riverside",
+          "population": 352800,
+          "censusYear": 1851
+        },
+        {
+          "plot": "town-18",
+          "kind": "town",
+          "population": 389400,
+          "censusYear": 1851
+        },
+        {
+          "plot": "wharf-11",
+          "kind": "wharf",
+          "population": 429700,
+          "censusYear": 1861
+        },
+        {
+          "plot": "riverside-19",
+          "kind": "riverside",
+          "population": 474300,
+          "censusYear": 1861
+        },
+        {
+          "plot": "town-19",
+          "kind": "town",
+          "population": 523400,
+          "censusYear": 1871
+        },
+        {
+          "plot": "field-9",
+          "kind": "field",
+          "population": 577600,
+          "censusYear": 1881
+        },
+        {
+          "plot": "town-20",
+          "kind": "town",
+          "population": 637500,
+          "censusYear": 1881
+        },
+        {
+          "plot": "wharf-12",
+          "kind": "wharf",
+          "population": 703600,
+          "censusYear": 1891
+        },
+        {
+          "plot": "riverside-20",
+          "kind": "riverside",
+          "population": 776400,
+          "censusYear": 1901
+        },
+        {
+          "plot": "town-21",
+          "kind": "town",
+          "population": 856900,
+          "censusYear": 1901
         }
       ],
       "stages": [
@@ -457,101 +781,209 @@
         },
         {
           "year": 1801,
-          "population": 67010
+          "population": 70571
         },
         {
           "year": 1811,
-          "population": 75879
+          "population": 82340
         },
         {
           "year": 1821,
-          "population": 93915
+          "population": 96969
         },
         {
           "year": 1831,
-          "population": 127283
+          "population": 131891
         },
         {
           "year": 1841,
-          "population": 170932
+          "population": 178741
         },
         {
           "year": 1851,
-          "population": 215785
+          "population": 224128
         },
         {
           "year": 1861,
-          "population": 291164
+          "population": 291411
         },
         {
           "year": 1871,
-          "population": 314426
+          "population": 323715
         },
         {
           "year": 1881,
-          "population": 381079
+          "population": 402636
         },
         {
           "year": 1891,
-          "population": 386676
+          "population": 400488
         },
         {
           "year": 1901,
-          "population": 433293
+          "population": 449977
         },
         {
           "year": 1911,
-          "population": 383560
+          "population": 416595
         }
       ],
       "growthPlots": [
         {
-          "plot": "town-8",
+          "plot": "town-12",
           "kind": "town",
-          "population": 50300,
-          "censusYear": 1785
+          "population": 38700,
+          "censusYear": 1778
         },
         {
-          "plot": "wharf-4",
+          "plot": "wharf-6",
           "kind": "wharf",
-          "population": 71900,
-          "censusYear": 1800
+          "population": 42800,
+          "censusYear": 1801
         },
         {
-          "plot": "town-9",
+          "plot": "town-13",
           "kind": "town",
-          "population": 93600,
-          "censusYear": 1815
+          "population": 47300,
+          "censusYear": 1801
         },
         {
-          "plot": "field-2",
+          "plot": "field-4",
           "kind": "field",
-          "population": 138200,
-          "censusYear": 1830
+          "population": 52300,
+          "censusYear": 1801
         },
         {
-          "plot": "town-10",
+          "plot": "town-14",
           "kind": "town",
-          "population": 209800,
-          "censusYear": 1845
+          "population": 57800,
+          "censusYear": 1801
         },
         {
-          "plot": "wharf-5",
+          "plot": "wharf-7",
           "kind": "wharf",
-          "population": 305700,
-          "censusYear": 1860
+          "population": 63900,
+          "censusYear": 1801
         },
         {
-          "plot": "town-11",
+          "plot": "town-15",
           "kind": "town",
-          "population": 394300,
-          "censusYear": 1875
+          "population": 70700,
+          "censusYear": 1801
         },
         {
-          "plot": "field-3",
+          "plot": "field-5",
           "kind": "field",
-          "population": 474600,
-          "censusYear": 1890
+          "population": 78100,
+          "censusYear": 1811
+        },
+        {
+          "plot": "town-16",
+          "kind": "town",
+          "population": 86400,
+          "censusYear": 1821
+        },
+        {
+          "plot": "wharf-8",
+          "kind": "wharf",
+          "population": 95500,
+          "censusYear": 1821
+        },
+        {
+          "plot": "town-17",
+          "kind": "town",
+          "population": 105600,
+          "censusYear": 1821
+        },
+        {
+          "plot": "field-6",
+          "kind": "field",
+          "population": 116700,
+          "censusYear": 1831
+        },
+        {
+          "plot": "town-18",
+          "kind": "town",
+          "population": 129000,
+          "censusYear": 1831
+        },
+        {
+          "plot": "wharf-9",
+          "kind": "wharf",
+          "population": 142600,
+          "censusYear": 1841
+        },
+        {
+          "plot": "town-19",
+          "kind": "town",
+          "population": 157700,
+          "censusYear": 1841
+        },
+        {
+          "plot": "field-7",
+          "kind": "field",
+          "population": 174300,
+          "censusYear": 1841
+        },
+        {
+          "plot": "town-20",
+          "kind": "town",
+          "population": 192800,
+          "censusYear": 1851
+        },
+        {
+          "plot": "wharf-10",
+          "kind": "wharf",
+          "population": 213100,
+          "censusYear": 1851
+        },
+        {
+          "plot": "town-21",
+          "kind": "town",
+          "population": 235600,
+          "censusYear": 1851
+        },
+        {
+          "plot": "field-8",
+          "kind": "field",
+          "population": 260500,
+          "censusYear": 1861
+        },
+        {
+          "plot": "town-22",
+          "kind": "town",
+          "population": 288000,
+          "censusYear": 1861
+        },
+        {
+          "plot": "wharf-11",
+          "kind": "wharf",
+          "population": 318400,
+          "censusYear": 1871
+        },
+        {
+          "plot": "town-23",
+          "kind": "town",
+          "population": 352000,
+          "censusYear": 1871
+        },
+        {
+          "plot": "field-9",
+          "kind": "field",
+          "population": 389100,
+          "censusYear": 1881
+        },
+        {
+          "plot": "town-24",
+          "kind": "town",
+          "population": 430200,
+          "censusYear": 1881
+        },
+        {
+          "plot": "wharf-12",
+          "kind": "wharf",
+          "population": 475600,
+          "censusYear": 1891
         }
       ],
       "stages": [
@@ -641,101 +1073,221 @@
         },
         {
           "year": 1801,
-          "population": 80386
+          "population": 81532
         },
         {
           "year": 1811,
-          "population": 103977
+          "population": 103134
         },
         {
           "year": 1821,
-          "population": 132078
+          "population": 132375
         },
         {
           "year": 1831,
-          "population": 204488
+          "population": 201426
         },
         {
           "year": 1841,
-          "population": 310218
+          "population": 312371
         },
         {
           "year": 1851,
-          "population": 430242
+          "population": 433030
         },
         {
           "year": 1861,
-          "population": 488128
+          "population": 498407
         },
         {
           "year": 1871,
-          "population": 562845
+          "population": 562989
         },
         {
           "year": 1881,
-          "population": 683458
+          "population": 693099
         },
         {
           "year": 1891,
-          "population": 576994
+          "population": 582548
         },
         {
           "year": 1901,
-          "population": 763963
+          "population": 772539
         },
         {
           "year": 1911,
-          "population": 751614
+          "population": 731419
         }
       ],
       "growthPlots": [
         {
-          "plot": "wharf-7",
+          "plot": "wharf-11",
           "kind": "wharf",
-          "population": 48400,
-          "censusYear": 1785
-        },
-        {
-          "plot": "town-7",
-          "kind": "town",
-          "population": 77200,
-          "censusYear": 1800
-        },
-        {
-          "plot": "wharf-8",
-          "kind": "wharf",
-          "population": 111800,
-          "censusYear": 1815
-        },
-        {
-          "plot": "town-8",
-          "kind": "town",
-          "population": 182500,
-          "censusYear": 1830
-        },
-        {
-          "plot": "field-4",
-          "kind": "field",
-          "population": 326300,
-          "censusYear": 1845
-        },
-        {
-          "plot": "wharf-9",
-          "kind": "wharf",
-          "population": 469800,
-          "censusYear": 1860
+          "population": 37800,
+          "censusYear": 1790
         },
         {
           "plot": "town-9",
           "kind": "town",
-          "population": 579600,
-          "censusYear": 1875
+          "population": 42100,
+          "censusYear": 1790
+        },
+        {
+          "plot": "wharf-12",
+          "kind": "wharf",
+          "population": 46800,
+          "censusYear": 1790
+        },
+        {
+          "plot": "town-10",
+          "kind": "town",
+          "population": 52100,
+          "censusYear": 1790
+        },
+        {
+          "plot": "field-5",
+          "kind": "field",
+          "population": 57900,
+          "censusYear": 1801
+        },
+        {
+          "plot": "wharf-13",
+          "kind": "wharf",
+          "population": 64400,
+          "censusYear": 1801
+        },
+        {
+          "plot": "town-11",
+          "kind": "town",
+          "population": 71700,
+          "censusYear": 1801
         },
         {
           "plot": "riverside-3",
           "kind": "riverside",
-          "population": 643300,
-          "censusYear": 1890
+          "population": 79700,
+          "censusYear": 1801
+        },
+        {
+          "plot": "wharf-14",
+          "kind": "wharf",
+          "population": 88700,
+          "censusYear": 1811
+        },
+        {
+          "plot": "town-12",
+          "kind": "town",
+          "population": 98600,
+          "censusYear": 1811
+        },
+        {
+          "plot": "wharf-15",
+          "kind": "wharf",
+          "population": 109700,
+          "censusYear": 1821
+        },
+        {
+          "plot": "town-13",
+          "kind": "town",
+          "population": 122100,
+          "censusYear": 1821
+        },
+        {
+          "plot": "field-6",
+          "kind": "field",
+          "population": 135800,
+          "censusYear": 1831
+        },
+        {
+          "plot": "wharf-16",
+          "kind": "wharf",
+          "population": 151000,
+          "censusYear": 1831
+        },
+        {
+          "plot": "town-14",
+          "kind": "town",
+          "population": 168000,
+          "censusYear": 1831
+        },
+        {
+          "plot": "riverside-4",
+          "kind": "riverside",
+          "population": 186900,
+          "censusYear": 1831
+        },
+        {
+          "plot": "wharf-17",
+          "kind": "wharf",
+          "population": 207900,
+          "censusYear": 1841
+        },
+        {
+          "plot": "town-15",
+          "kind": "town",
+          "population": 231300,
+          "censusYear": 1841
+        },
+        {
+          "plot": "wharf-18",
+          "kind": "wharf",
+          "population": 257300,
+          "censusYear": 1841
+        },
+        {
+          "plot": "town-16",
+          "kind": "town",
+          "population": 286200,
+          "censusYear": 1841
+        },
+        {
+          "plot": "field-7",
+          "kind": "field",
+          "population": 318400,
+          "censusYear": 1851
+        },
+        {
+          "plot": "wharf-19",
+          "kind": "wharf",
+          "population": 354100,
+          "censusYear": 1851
+        },
+        {
+          "plot": "town-17",
+          "kind": "town",
+          "population": 393900,
+          "censusYear": 1851
+        },
+        {
+          "plot": "riverside-5",
+          "kind": "riverside",
+          "population": 438200,
+          "censusYear": 1861
+        },
+        {
+          "plot": "wharf-20",
+          "kind": "wharf",
+          "population": 487500,
+          "censusYear": 1871
+        },
+        {
+          "plot": "town-18",
+          "kind": "town",
+          "population": 542300,
+          "censusYear": 1871
+        },
+        {
+          "plot": "wharf-21",
+          "kind": "wharf",
+          "population": 603200,
+          "censusYear": 1881
+        },
+        {
+          "plot": "town-19",
+          "kind": "town",
+          "population": 671000,
+          "censusYear": 1901
         }
       ],
       "stages": [
@@ -825,101 +1377,209 @@
         },
         {
           "year": 1801,
-          "population": 41540
+          "population": 44830
         },
         {
           "year": 1811,
-          "population": 44493
+          "population": 51375
         },
         {
           "year": 1821,
-          "population": 56175
+          "population": 55323
         },
         {
           "year": 1831,
-          "population": 77364
+          "population": 76731
         },
         {
           "year": 1841,
-          "population": 80201
+          "population": 76273
         },
         {
           "year": 1851,
-          "population": 109294
+          "population": 113080
         },
         {
           "year": 1861,
-          "population": 179934
+          "population": 178848
         },
         {
           "year": 1871,
-          "population": 228199
+          "population": 227672
         },
         {
           "year": 1881,
-          "population": 267958
+          "population": 258296
         },
         {
           "year": 1891,
-          "population": 285568
+          "population": 281952
         },
         {
           "year": 1901,
-          "population": 384331
+          "population": 377755
         },
         {
           "year": 1911,
-          "population": 389824
+          "population": 387528
         }
       ],
       "growthPlots": [
         {
-          "plot": "riverside-7",
-          "kind": "riverside",
-          "population": 34900,
-          "censusYear": 1785
-        },
-        {
-          "plot": "town-7",
-          "kind": "town",
-          "population": 45000,
-          "censusYear": 1800
-        },
-        {
-          "plot": "town-8",
-          "kind": "town",
-          "population": 57800,
-          "censusYear": 1815
-        },
-        {
-          "plot": "riverside-8",
-          "kind": "riverside",
-          "population": 88600,
-          "censusYear": 1830
-        },
-        {
-          "plot": "field-4",
-          "kind": "field",
-          "population": 120200,
-          "censusYear": 1845
-        },
-        {
           "plot": "riverside-9",
           "kind": "riverside",
-          "population": 185700,
-          "censusYear": 1860
+          "population": 30000,
+          "censusYear": 1801
         },
         {
           "plot": "town-9",
           "kind": "town",
-          "population": 266700,
-          "censusYear": 1875
+          "population": 33300,
+          "censusYear": 1801
         },
         {
           "plot": "town-10",
           "kind": "town",
-          "population": 334600,
-          "censusYear": 1890
+          "population": 37000,
+          "censusYear": 1801
+        },
+        {
+          "plot": "riverside-10",
+          "kind": "riverside",
+          "population": 41000,
+          "censusYear": 1801
+        },
+        {
+          "plot": "field-6",
+          "kind": "field",
+          "population": 45500,
+          "censusYear": 1801
+        },
+        {
+          "plot": "riverside-11",
+          "kind": "riverside",
+          "population": 50600,
+          "censusYear": 1811
+        },
+        {
+          "plot": "town-11",
+          "kind": "town",
+          "population": 56100,
+          "censusYear": 1821
+        },
+        {
+          "plot": "town-12",
+          "kind": "town",
+          "population": 62300,
+          "censusYear": 1821
+        },
+        {
+          "plot": "riverside-12",
+          "kind": "riverside",
+          "population": 69200,
+          "censusYear": 1831
+        },
+        {
+          "plot": "town-13",
+          "kind": "town",
+          "population": 76800,
+          "censusYear": 1831
+        },
+        {
+          "plot": "town-14",
+          "kind": "town",
+          "population": 85300,
+          "censusYear": 1831
+        },
+        {
+          "plot": "riverside-13",
+          "kind": "riverside",
+          "population": 94700,
+          "censusYear": 1841
+        },
+        {
+          "plot": "field-7",
+          "kind": "field",
+          "population": 105100,
+          "censusYear": 1841
+        },
+        {
+          "plot": "riverside-14",
+          "kind": "riverside",
+          "population": 116700,
+          "censusYear": 1851
+        },
+        {
+          "plot": "town-15",
+          "kind": "town",
+          "population": 129600,
+          "censusYear": 1851
+        },
+        {
+          "plot": "town-16",
+          "kind": "town",
+          "population": 143900,
+          "censusYear": 1861
+        },
+        {
+          "plot": "riverside-15",
+          "kind": "riverside",
+          "population": 159800,
+          "censusYear": 1861
+        },
+        {
+          "plot": "town-17",
+          "kind": "town",
+          "population": 177400,
+          "censusYear": 1861
+        },
+        {
+          "plot": "town-18",
+          "kind": "town",
+          "population": 196900,
+          "censusYear": 1871
+        },
+        {
+          "plot": "riverside-16",
+          "kind": "riverside",
+          "population": 218600,
+          "censusYear": 1871
+        },
+        {
+          "plot": "field-8",
+          "kind": "field",
+          "population": 242700,
+          "censusYear": 1871
+        },
+        {
+          "plot": "riverside-17",
+          "kind": "riverside",
+          "population": 269500,
+          "censusYear": 1881
+        },
+        {
+          "plot": "town-19",
+          "kind": "town",
+          "population": 299200,
+          "censusYear": 1891
+        },
+        {
+          "plot": "town-20",
+          "kind": "town",
+          "population": 332200,
+          "censusYear": 1891
+        },
+        {
+          "plot": "riverside-18",
+          "kind": "riverside",
+          "population": 368800,
+          "censusYear": 1901
+        },
+        {
+          "plot": "town-21",
+          "kind": "town",
+          "population": 409500,
+          "censusYear": 1911
         }
       ],
       "stages": [
@@ -1009,101 +1669,209 @@
         },
         {
           "year": 1801,
-          "population": 35501
+          "population": 36109
         },
         {
           "year": 1811,
-          "population": 34468
+          "population": 34401
         },
         {
           "year": 1821,
-          "population": 51794
+          "population": 52436
         },
         {
           "year": 1831,
-          "population": 63620
+          "population": 64947
         },
         {
           "year": 1841,
-          "population": 82153
+          "population": 83894
         },
         {
           "year": 1851,
-          "population": 102382
+          "population": 100321
         },
         {
           "year": 1861,
-          "population": 132743
+          "population": 127313
         },
         {
           "year": 1871,
-          "population": 139927
+          "population": 148835
         },
         {
           "year": 1881,
-          "population": 160564
+          "population": 159692
         },
         {
           "year": 1891,
-          "population": 223863
+          "population": 218220
         },
         {
           "year": 1901,
-          "population": 234302
+          "population": 236965
         },
         {
           "year": 1911,
-          "population": 242954
+          "population": 244959
         }
       ],
       "growthPlots": [
         {
-          "plot": "wharf-5",
+          "plot": "wharf-8",
           "kind": "wharf",
-          "population": 32100,
-          "censusYear": 1785
-        },
-        {
-          "plot": "town-5",
-          "kind": "town",
-          "population": 35500,
-          "censusYear": 1800
-        },
-        {
-          "plot": "town-6",
-          "kind": "town",
-          "population": 38900,
-          "censusYear": 1815
-        },
-        {
-          "plot": "wharf-6",
-          "kind": "wharf",
-          "population": 56500,
-          "censusYear": 1830
-        },
-        {
-          "plot": "riverside-3",
-          "kind": "riverside",
-          "population": 83000,
-          "censusYear": 1845
-        },
-        {
-          "plot": "field-3",
-          "kind": "field",
-          "population": 115300,
-          "censusYear": 1860
+          "population": 31500,
+          "censusYear": 1801
         },
         {
           "plot": "town-7",
           "kind": "town",
-          "population": 147700,
-          "censusYear": 1875
+          "population": 34200,
+          "censusYear": 1801
+        },
+        {
+          "plot": "town-8",
+          "kind": "town",
+          "population": 37100,
+          "censusYear": 1821
+        },
+        {
+          "plot": "wharf-9",
+          "kind": "wharf",
+          "population": 40300,
+          "censusYear": 1821
+        },
+        {
+          "plot": "riverside-3",
+          "kind": "riverside",
+          "population": 43700,
+          "censusYear": 1821
         },
         {
           "plot": "field-4",
           "kind": "field",
-          "population": 202800,
-          "censusYear": 1890
+          "population": 47500,
+          "censusYear": 1831
+        },
+        {
+          "plot": "town-9",
+          "kind": "town",
+          "population": 51500,
+          "censusYear": 1831
+        },
+        {
+          "plot": "field-5",
+          "kind": "field",
+          "population": 56000,
+          "censusYear": 1831
+        },
+        {
+          "plot": "wharf-10",
+          "kind": "wharf",
+          "population": 60800,
+          "censusYear": 1841
+        },
+        {
+          "plot": "town-10",
+          "kind": "town",
+          "population": 66000,
+          "censusYear": 1841
+        },
+        {
+          "plot": "town-11",
+          "kind": "town",
+          "population": 71600,
+          "censusYear": 1841
+        },
+        {
+          "plot": "wharf-11",
+          "kind": "wharf",
+          "population": 77700,
+          "censusYear": 1851
+        },
+        {
+          "plot": "riverside-4",
+          "kind": "riverside",
+          "population": 84400,
+          "censusYear": 1851
+        },
+        {
+          "plot": "field-6",
+          "kind": "field",
+          "population": 91600,
+          "censusYear": 1851
+        },
+        {
+          "plot": "town-12",
+          "kind": "town",
+          "population": 99500,
+          "censusYear": 1861
+        },
+        {
+          "plot": "field-7",
+          "kind": "field",
+          "population": 108000,
+          "censusYear": 1861
+        },
+        {
+          "plot": "wharf-12",
+          "kind": "wharf",
+          "population": 117200,
+          "censusYear": 1861
+        },
+        {
+          "plot": "town-13",
+          "kind": "town",
+          "population": 127300,
+          "censusYear": 1871
+        },
+        {
+          "plot": "town-14",
+          "kind": "town",
+          "population": 138200,
+          "censusYear": 1871
+        },
+        {
+          "plot": "wharf-13",
+          "kind": "wharf",
+          "population": 150000,
+          "censusYear": 1881
+        },
+        {
+          "plot": "riverside-5",
+          "kind": "riverside",
+          "population": 162800,
+          "censusYear": 1891
+        },
+        {
+          "plot": "field-8",
+          "kind": "field",
+          "population": 176800,
+          "censusYear": 1891
+        },
+        {
+          "plot": "town-15",
+          "kind": "town",
+          "population": 191900,
+          "censusYear": 1891
+        },
+        {
+          "plot": "field-9",
+          "kind": "field",
+          "population": 208400,
+          "censusYear": 1901
+        },
+        {
+          "plot": "wharf-14",
+          "kind": "wharf",
+          "population": 226200,
+          "censusYear": 1901
+        },
+        {
+          "plot": "town-16",
+          "kind": "town",
+          "population": 245600,
+          "censusYear": 1901
         }
       ],
       "stages": [

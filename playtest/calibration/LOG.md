@@ -138,3 +138,47 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
   Goods-catalogue wave 1 (soap/glass works) deletes these.
 - Effects (8 seeds): AI houses alive 56 → 57/64, top share 32% → 31%; scorecard J to 1815 588 → 516; league alkali ROA 34/21/27 →
   31/37/20; bots ±2pp. towns.json refitted (gap 5.6%).
+
+## 2026-12-14 — smoother demand (Cem: "demand wiggles around a lot from day to day")
+- Source: background workshops ran full or not at all around break-even, so their input buying jumped 30–60% week to week
+  (Sheffield pig iron, Manchester yarn); carriers also run an on/off shipping cycle of ~10 weeks on thin routes (Liverpool→
+  Manchester raw cotton, Newcastle→London coal).
+- `economy.backgroundSmoothBand: 0.1`: below break-even a workshop's output tapers linearly, u = 1 + margin/(0.1 × unit cost),
+  0 at a 10% loss (putting-out hands laid off by degrees). One-sided: full output while it pays. A ±10% symmetric band was
+  tried and rejected (J 814 → 1307: it cut output below full while still profitable). **placeholder-phase0** width.
+- Snapshot demand (`AbsorptionPerWeek`) now shows the 4-week average only (was max of this week and the average).
+- Weekly |Δ|/mean of shown demand: yarn 0.07 → 0.01, pig iron 0.25 → 0.03; Liverpool cotton 0.27 and Newcastle coal 0.22 unchanged
+  (carrier cycle). Halving/quartering carrier gain (traderShareOfStockPerMonth 0.25/0.125) cuts those to 0.22/0.12, but J 809 → 1524
+  (slower arbitrage, economy-wide 1800 profit rate 37% → >50%): rejected.
+- Effects (8 seeds): J 814 → 809 (iron frontier z² 100 → 1; economy-wide 33.8% → 36.7%; no frontier spinning works by 1795 in the
+  hands-off run, so that moment goes unmatched); AI houses alive 58 → 54/64 (pemberton). towns.json refitted (worst gap 10.3%).
+  Tests: town-growth 10-year gap asserted > 750 (measured 1,064); telegraph stale-news test now sets up a London→Newcastle cloth flow.
+
+## 2026-12-14 — damped carriers + Indian cotton (Cem: Newcastle coal demand "7k to 80k"; "sure" to a Bombay route)
+- Source: Newcastle coal offtake is ~97% carriers loading for London. Carriers integrated the gap into their standing flow, so flow
+  and stock formed a double integrator: 0 ↔ ~18k a week every ~15 weeks (seed 1, 1775).
+- `economy.carrierFlowMemory: 0.1`: flow = f̄ + traderShareOfStockPerMonth × q*, f̄ += 0.1 (f − f̄) a week (damping ratio
+  ≈ ½√(0.5/0.1) ≈ 1.1). Same gain, so arbitrage speed is unchanged; the Newcastle→London flow now sits at ~5.8k ±2%.
+  λ 0.2/0.3 tried: J 801/656 (cotton gap 484/315), profit rate worse at 0.3.
+- Side effect: the 1790 Liverpool→Manchester raw cotton gap rises 0.2% → ~11% (history 0.7%): the steady gap is now the carriers'
+  honest cost stack (5% margin + 2×(spread/2 + 3% fee) + carriage); the old cycle's overshoot hid it. marketFeeShare 0.015 halves
+  it (z² 266) but lifts the profit rate (z² 93); minArbitrageMargin 0.02/0.01: J 606/1042. Not landed; option for Cem.
+- Indian cotton: Liverpool–Bombay ocean link (eras as London–Bombay; 5 t/month before the 1813 Charter Act); goods.json supply
+  trend `indian_export_cotton` 6%/yr 1815–1870; Bombay supplyElasticity 0.6 → 1.0. Blockade era (1861) Liverpool–US South capacity
+  800 → 40 t/month (game scale: the sim cotton trade is ~1/35 of history). Shares of Liverpool imports (2 seeds): India 10% 1820,
+  15% 1835, 15% 1850, 13% 1858, ~100% 1863, 12% 1868 (history raw_cotton_imports_by_origin: 15%, 11%, 18%, 13%, 65%, 37%).
+  UK imports fall 76% 1858→1863 (history −62% 1860→1862). Post-war US recovery is too fast (no labour disruption).
+- Combined (8 seeds): J 449 → 914, of which the cotton gap moment 2 → 534; excluding it 448 → 380 (economy-wide profit z² 152 → 75);
+  AI houses alive 57 → 60/64. towns.json refitted. TechnologyTests retrofit test now grants textile know-how (ADR-036 gate).
+
+## 2026-12-14 — depth-scaled carrier margin (Cem: "I think that's fine" to shrinking carrier margins in deep markets)
+- After damping (PR 232) the Liverpool→Manchester raw cotton gap sat at the carriers' full cost stack, ~11% (history 0.7%).
+- `economy.carrierDeepMarketShare: 0.1`: carriers' required margin and market fee are 10% of the full rate in the deepest markets,
+  rising linearly with the market's spread to the full rate at bidAskSpreadMax; the spread itself is paid in full. Deep staple
+  trades ran on brokers' commissions of ~½–1%; thin markets still need a merchant's full margin. **placeholder-phase0** share.
+- Scorecard (8 seeds): J 816 → 385 (0.2: 379). Cotton gap 10.7% → 1.1% (z² 534 → 1); grey cloth London/Manchester 14.8% → 6.0%
+  (z² 93 → 0.5); pig iron 0.55 → 0.48. Costs: economy-wide 1800 profit rate 16% → 26% (z² 21 → 180), all from alkali (8 works at 48%
+  hands-off: cheaper carriage widens soda's market; goods wave 1 rewrites soda demand); coal London/Newcastle 0.60 → 0.50
+  (history 1.34, z² 112 → 137). AI houses alive 61 → 60/64, top share 40% → 44%. towns.json refitted.
+- LogisticsTests: the paced-selling test bounds a week's fill by the fill rule (θ × max(last week, 4-week average)), not by the
+  shown 4-week average (PR 220).

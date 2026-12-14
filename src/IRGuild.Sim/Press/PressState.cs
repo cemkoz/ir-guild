@@ -11,12 +11,15 @@ public enum WireKind
     WorksOpened = 0, Bankrupt = 1, PriceRise = 2, PriceFall = 3,
     ActPassed = 4, BillPassed = 5, Elected = 6,
     Birth = 7, Wedding = 8, Death = 9, Baronetcy = 10, Peerage = 11,
+    /// <summary>A historical headline (ADR-037): Amount = story index, Subject = story id.</summary>
+    History = 12,
 }
 
 /// <summary>A paid piece. The int values are hashed: append only.</summary>
 public enum PieceKind { Advert = 0, Attack = 1, Campaign = 2, Notice = 3, Editorial = 4 }
 
-public enum Section { Business = 0, Politics = 1, Family = 2, Advertisements = 3, Correspondence = 4 }
+/// <summary>News: home and foreign news that is not business, politics or family (historical headlines, ADR-037).</summary>
+public enum Section { Business = 0, Politics = 1, Family = 2, Advertisements = 3, Correspondence = 4, News = 5 }
 
 /// <summary>A fact posted by a system. Subject is pre-rendered text (a name, an Act's title); Amount depends on the kind.</summary>
 public sealed record WireItem(long Seq, long Tick, WireKind Kind, int Firm, int City, int Good, long Amount, string Subject);
@@ -105,6 +108,8 @@ public sealed class PressState
     public long[] LastPrice = Array.Empty<long>();
     /// <summary>Attacks printed on each house (lifetime count; for probes and the AI-attack calibration).</summary>
     public int[] AttacksOn = Array.Empty<int>();
+    /// <summary>Per historical headline: true once it fell due (printed, or dropped because the world went another way).</summary>
+    public bool[] StoryDone = Array.Empty<bool>();
     public Rng Rng = null!;
 
     public static PressState Disabled() => new();
@@ -122,6 +127,7 @@ public sealed class PressState
             Heat = new Fixed[firms], SeatBonus = new Fixed[firms], AttacksOn = new int[firms],
             Adverts = Enumerable.Range(0, firms).Select(_ => new Fixed[pd.PaperCount * goods]).ToArray(),
             LastPrice = new long[cities * goods],
+            StoryDone = new bool[pd.Headlines?.Count ?? 0],
             Rng = Rng.ForSubsystem(seed, "press"),
         };
         return ps;
@@ -141,6 +147,7 @@ public sealed class PressState
         c.Adverts = Adverts.Select(a => (Fixed[])a.Clone()).ToArray();
         c.LastPrice = (long[])LastPrice.Clone();
         c.AttacksOn = (int[])AttacksOn.Clone();
+        c.StoryDone = (bool[])StoryDone.Clone();
         c.Rng = Rng.Clone();
         return c;
     }
@@ -186,6 +193,7 @@ public sealed class PressState
         foreach (var a in Adverts) foreach (var x in a) w(x.Raw);
         foreach (var x in LastPrice) w(x);
         foreach (var x in AttacksOn) w(x);
+        w(StoryDone.Length); foreach (var b in StoryDone) w(b ? 1 : 0);
         u(Rng.State); u(Rng.Increment);
     }
 }

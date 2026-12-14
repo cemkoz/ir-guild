@@ -26,14 +26,15 @@ public class TownGrowthTests
     {
         var sim = NewSim();
         var mcr = Town(sim, "manchester");
-        Assert.DoesNotContain(mcr.Plots, p => p.Id == "riverside-10");
-        Assert.Contains(mcr.Growth!.UpcomingPlots, p => p.Id == "riverside-10");
-        Assert.Equal(8, mcr.Growth.UpcomingPlots.Count);
+        Assert.DoesNotContain(mcr.Plots, p => p.Id == "riverside-12");
+        Assert.Contains(mcr.Growth!.UpcomingPlots, p => p.Id == "riverside-12");
+        Assert.Equal(34, mcr.Growth.UpcomingPlots.Count); // town plots v2: 34 growth plots
+        Assert.Contains(mcr.Plots, p => p.Id == "riverside-11"); // v2 base plots are open from the start
         Assert.True(mcr.Growth.UpcomingPlots.Zip(mcr.Growth.UpcomingPlots.Skip(1)).All(x => x.First.Population <= x.Second.Population));
 
         sim.State.Firms[0].Cash += 9_600_000;
-        sim.Execute(new BuildCommand(sim.Tick, P, "manchester", "spinning_mill", "riverside-10"));
-        Assert.DoesNotContain(sim.Snapshot().Buildings, b => b.Plot == "riverside-10");
+        sim.Execute(new BuildCommand(sim.Tick, P, "manchester", "spinning_mill", "riverside-12"));
+        Assert.DoesNotContain(sim.Snapshot().Buildings, b => b.Plot == "riverside-12");
         Assert.Contains(sim.State.Events, e => e.Message.Contains("opens when Manchester reaches"));
     }
 
@@ -84,9 +85,10 @@ public class TownGrowthTests
         Assert.True(g1.WorksPeople - g0.WorksPeople is > 4_000 and < 5_100, $"{g1.WorksPeople - g0.WorksPeople}");
         Assert.True(g1.Target > g0.Target);
         Months(control, 119); Months(built, 119);
-        // Ten years on, about half the first-month works effect remains in the gap: the sheds displace some background weaving,
-        // and carriers that pay the market wedge (ADR-031) leave Manchester's yarn and cloth markets a little thinner.
-        Assert.True(Town(built, "manchester").Population > Town(control, "manchester").Population + 2_000, $"{Town(built, "manchester").Population} vs {Town(control, "manchester").Population}");
+        // Ten years on, part of the first-month works effect remains in the gap: the sheds displace background weaving (which
+        // tapers rather than stopping, economy.backgroundSmoothBand), and carriers that pay the market wedge (ADR-031) leave
+        // Manchester's yarn and cloth markets a little thinner.
+        Assert.True(Town(built, "manchester").Population > Town(control, "manchester").Population + 750, $"{Town(built, "manchester").Population} vs {Town(control, "manchester").Population}");
     }
 
     [Fact]

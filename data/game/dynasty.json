@@ -11,10 +11,9 @@
     },
     {
       "id": "mining",
-      "name": "Mining",
+      "name": "Coal mining",
       "buildingTypes": [
-        "coal_pit",
-        "iron_mine"
+        "coal_pit"
       ],
       "complements": [
         "iron"
@@ -22,13 +21,17 @@
     },
     {
       "id": "iron",
-      "name": "Ironmaking",
+      "name": "Iron and steel",
       "buildingTypes": [
-        "blast_furnace"
+        "iron_mine",
+        "blast_furnace",
+        "iron_forge",
+        "steelworks"
       ],
       "complements": [
         "mining",
-        "metalwares"
+        "metalwares",
+        "engineering"
       ]
     },
     {
@@ -38,7 +41,9 @@
         "hardware_workshop",
         "cutlery_workshop"
       ],
-      "complements": []
+      "complements": [
+        "engineering"
+      ]
     },
     {
       "id": "textiles",
@@ -48,8 +53,39 @@
         "weaving_shed"
       ],
       "complements": [
-        "trade"
+        "trade",
+        "chemicals"
       ]
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering and motors",
+      "buildingTypes": [
+        "engineering_works",
+        "magneto_works",
+        "motor_works"
+      ],
+      "complements": [
+        "utilities"
+      ]
+    },
+    {
+      "id": "chemicals",
+      "name": "Chemicals",
+      "buildingTypes": [
+        "alkali_works",
+        "dye_works"
+      ],
+      "complements": []
+    },
+    {
+      "id": "utilities",
+      "name": "Power and telephones",
+      "buildingTypes": [
+        "power_station",
+        "telephone_exchange"
+      ],
+      "complements": []
     },
     {
       "id": "trade",
@@ -176,7 +212,36 @@
     "sonInLawFamilyDiscount": 0.6,
     "hiredManagerKnowHow": 0.6,
     "productivityFloor": 0.85,
-    "ownerGapAgencyLoss": 0.5
+    "ownerGapAgencyLoss": 0.5,
+    "tierCalibration": "placeholder-phase0 (design v0 approved by Cem 2026-12-14, ADR-036): thresholds, ceilings, spillover and expert pay are design values for bots to tune",
+    "tierThresholds": [
+      0,
+      0.3,
+      0.6
+    ],
+    "tierCeilings": [
+      0.45,
+      0.75,
+      1.0
+    ],
+    "learnPerExtraWorks": 0.05,
+    "learnByDoingMax": 0.4,
+    "spilloverShare": 0.5,
+    "spilloverCap": 0.3,
+    "headTopTierWorks": 2
+  },
+  "experts": {
+    "calibration": "placeholder-phase0 (ADR-036): a manager poached from a works of tier t carries know-how knowHowByTier[t-1]; each running works of that tier in a town supports perWorks hireable managers (a house's own works only after ownWorksTrainYears); salary = base x (1 + quadratic x k^2) a month",
+    "knowHowByTier": [
+      0.25,
+      0.45,
+      0.65
+    ],
+    "perWorks": 1,
+    "ownWorksTrainYears": 10,
+    "salaryBasePerMonthFarthings": 2880,
+    "salaryQuadratic": 6,
+    "teachPerYear": 0.1
   },
   "managers": {
     "calibration": "placeholder-phase0: lambda range 0.4-0.8 from marriage-market-mechanic.md \u00a76 (Cem 2026-12-12)",
@@ -1392,44 +1457,6 @@
           "age": 40,
           "knowHow": {
             "metalwares": 0.7
-          }
-        },
-        {
-          "role": "spouse",
-          "sex": "f",
-          "age": 35
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 15
-        },
-        {
-          "role": "child",
-          "sex": "f",
-          "age": 13
-        },
-        {
-          "role": "child",
-          "sex": "m",
-          "age": 8
-        }
-      ]
-    },
-    {
-      "id": "ai_tavener",
-      "surname": "Tavener",
-      "class": "merchant",
-      "denomination": "anglican",
-      "status": 4,
-      "members": [
-        {
-          "role": "head",
-          "sex": "m",
-          "age": 40,
-          "knowHow": {
-            "trade": 0.7,
-            "textiles": 0.3
           }
         },
         {

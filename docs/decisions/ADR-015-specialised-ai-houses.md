@@ -84,3 +84,11 @@ Probe (`houses 8 30`, Normal, hands-off): idle houses per seed 1775 1.0 → 0.1;
 0.71 → 0.54 (mean); house bankruptcies 15 → 12 over 40 lineup-seeds. The early lead (~0.75 in 1775) remains: the first spinning
 mills earn what Arkwright's did. Economy-side causes (sector return spread; arbitrage killed by the spread) are flagged to playtest.
 `AiSystem.Trace` is a diagnostics hook (never set in play) that prints each candidate a review considers.
+
+## Amendment (2026-12-14): trading houses are not rivals
+Cem: the trading house should be a neutral market entity, not one of the player's rivals. Tavener & Lowe (Liverpool) and Pemberton, Lacey & Co. (London overseas merchants) are removed from
+`scenario.json` and from `dynasty.json`'s AI families. Cem: "rivals should only be industrialists like you". That leaves 6 houses, and the default 4 are now Halden, Corvell,
+Marrick and Ashworth. Neutral trade between towns is the background carriers' job (ADR-021, `carriersPayWedge`). They
+cross one link at a time, so gaps two links apart are left to firms. The concentration moment (top house's share of
+AI wealth) now ranks producing houses only. The `trader` flag and its code stay, so a later neutral or scenario trader can
+use them.

@@ -365,9 +365,10 @@ public class DynastyTests(ITestOutputHelper output)
         DynastySystem.Pay(sim.State, PlayerFamily(sim), -4_800); // rent received
         Assert.Equal(4_800, f.FamilyThisMonth);
         Assert.Equal(profit, f.OperatingProfitThisMonth);
-        sim.StepMonth(); // January also brings the year's land rent in
+        sim.StepMonth(); // land rent now arrives monthly on its own line (ADR-034 addendum), not inside Family
         Assert.Equal(f.LastMonth.Family, sim.Snapshot().Firms.First(x => x.IsPlayer).Family);
-        Assert.True(f.LastMonth.Family < 4_800, "rent received lowers net family drawings");
+        Assert.True(f.LastMonth.Rent > 0, "the month's land rent is on the Rent line");
+        Assert.Equal(f.LastMonth.Rent, sim.Snapshot().Firms.First(x => x.IsPlayer).Rent);
     }
 
     [Fact]

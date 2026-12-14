@@ -35,7 +35,11 @@ public class LogisticsTests
         long cash0 = Player(sim).Cash;
         sim.RunTicks(GameClock.DaysPerWeek);
         long left = Offered(sim, "manchester", "cotton_cloth");
-        Assert.InRange(held - left, 1, cap);
+        // The shown figure is the 4-week average; the fill takes θ × max(last week's offtake, that average) (ADR-027).
+        int ix = sim.State.Ix(sim.Data.CityIndex("manchester"), sim.Data.GoodIndex("cotton_cloth"));
+        long fillCap = sim.Data.Economy.AbsorptionShare.MulRound(Logistics.AbsorptionBase(sim.State, ix, sim.State.OfftakeLastWeek[ix]));
+        Assert.True(fillCap >= cap);
+        Assert.InRange(held - left, 1, fillCap);
         Assert.True(Player(sim).Cash > cash0, "fills pay the bid");
         // Withdrawing puts the rest back in the warehouse.
         sim.Enqueue(new WithdrawOfferCommand(sim.Tick, P, "manchester", "cotton_cloth", left));
@@ -146,8 +150,7 @@ public class LogisticsTests
         sim.Enqueue(new BuyCommand(0, P, "manchester", "cotton_yarn", 500)); // the merchant has no works there: a warehouse
         sim.StepMonth();
         Assert.True(Held(sim, "manchester", "cotton_yarn") > 0);
-        long carriage = Player(sim).Carriage;
-        Assert.True(carriage >= e.WarehouseUpkeepPerMonthFarthings);
+        Assert.True(Player(sim).Storage >= e.WarehouseUpkeepPerMonthFarthings);
         var wh = Player(sim).Warehouses!.Single(w => w.City == "manchester");
         Assert.Equal(e.WarehouseBaseTonnes, wh.CapacityTonnes);
         sim.Enqueue(new ExpandWarehouseCommand(sim.Tick, P, "manchester"));

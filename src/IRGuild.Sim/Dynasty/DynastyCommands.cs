@@ -174,3 +174,51 @@ public sealed record SetMarriageHoldCommand(long Tick, string Firm, long Person,
         st.People[(int)Person].Held = Hold;
     }
 }
+
+/// <summary>
+/// Hire a manager away from a works in a town for his know-how (ADR-036). Tier 0 = the best on offer there. He waits unplaced
+/// (paid) until a works is built that needs him, or until placed on one with <see cref="PlaceExpertCommand"/>.
+/// </summary>
+public sealed record HireExpertCommand(long Tick, string Firm, string City, string Industry, int Tier = 0) : DynastyCommand(Tick, Firm)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        if (!Resolve(data, s, out var f, out _)) return;
+        if (!TryIndex(() => data.CityIndex(City), out int c)) { Reject(s, f, "unknown town."); return; }
+        if (!TryIndex(() => data.Dynasty!.IndustryIndex(Industry), out int n)) { Reject(s, f, "unknown trade."); return; }
+        var e = Experience.Hire(data, s, f!.Index, c, n, Tier, out var err);
+        if (e is null) { Reject(s, f, err!); return; }
+        s.Log(f.Index, $"Hired a manager from a tier-{e.Tier} {data.Dynasty!.Industries[n].Name.ToLowerInvariant()} works in {data.Cities[c].Name}: know-how {e.KnowHow.MulRound(100) / 100m:0.00}, {Money.Format(e.SalaryPerMonth)} a month.");
+    }
+}
+
+/// <summary>Let a hired expert manager go (ADR-036). The works he ran falls back to the family or an ordinary manager.</summary>
+public sealed record ReleaseExpertCommand(long Tick, string Firm, long Expert) : DynastyCommand(Tick, Firm)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        if (!Resolve(data, s, out var f, out _)) return;
+        var e = s.Dynasty.Experts.FirstOrDefault(x => x.Id == Expert);
+        if (e is null || e.Firm != f!.Index) { Reject(s, f, "no such manager."); return; }
+        Experience.Release(s, e);
+        s.Log(f.Index, "A hired manager has left your employ.");
+    }
+}
+
+/// <summary>Put a hired expert in charge of one of the house's works in his trade (ADR-036); BuildingId −1 takes him off.
+/// An expert already there is taken off.</summary>
+public sealed record PlaceExpertCommand(long Tick, string Firm, long Expert, long BuildingId) : DynastyCommand(Tick, Firm)
+{
+    internal override void Apply(GameData data, WorldState s)
+    {
+        if (!Resolve(data, s, out var f, out _)) return;
+        var e = s.Dynasty.Experts.FirstOrDefault(x => x.Id == Expert);
+        if (e is null || e.Firm != f!.Index) { Reject(s, f, "no such manager."); return; }
+        if (BuildingId < 0) { e.Building = -1; return; }
+        var b = s.Buildings.FirstOrDefault(x => x.Id == BuildingId);
+        if (b is null || b.Firm != f.Index) { Reject(s, f, "no such works."); return; }
+        if (data.Dynasty!.IndustryOfBuildingType[b.Type] != e.Industry) { Reject(s, f, "he does not know that trade."); return; }
+        if (Experience.ExpertAt(s, b) is { } other && other != e) other.Building = -1;
+        e.Building = b.Id;
+    }
+}

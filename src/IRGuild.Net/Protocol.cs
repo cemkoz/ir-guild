@@ -69,7 +69,7 @@ public sealed record LobbySeat(int Seat, string Name, string FirmId, string? Sta
 
 public static class Wire
 {
-    public const int ProtocolVersion = 10; // 2: hashes keyed by step sequence; 3: bundled multi-line frames; 4: free-text speeches; 5: AI-house count; 6: AI difficulty; 7: defaults written (fixes dropped false/0), chunked resume; 8: resync (guest "resync" request, resume while playing); 9: per-seat family starts (ADR-032, guest "family"); 10: lobby (nicknames, houses, colours, ready, match options; guest "seat")
+    public const int ProtocolVersion = 11; // 2: hashes keyed by step sequence; 3: bundled multi-line frames; 4: free-text speeches; 5: AI-house count; 6: AI difficulty; 7: defaults written (fixes dropped false/0), chunked resume; 8: resync (guest "resync" request, resume while playing); 9: per-seat family starts (ADR-032, guest "family"); 10: lobby (nicknames, houses, colours, ready, match options; guest "seat"); 11: experience tiers (ADR-036: hire_expert, place_expert, release_expert, build gate)
     public const int DefaultPort = 7777;
 
     /// <summary>House colours a seat can pick in the lobby (ids; the client maps them to paint). Unique per seat.</summary>

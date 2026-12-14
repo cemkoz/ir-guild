@@ -119,6 +119,10 @@ public class TechnologyTests
         var sim = new Simulation(Data, 7, "merchant");
         sim.RunTicks(Simulation.TicksPerYear * 22); // 1792: hand mules and steam mule mills exist
         sim.State.Firms[0].Cash += 9_600_000;        // an idle house has spent down to its reserve on living (ADR-013); fund the test
+        // A spinning mill needs textile know-how (ADR-036); by 1792 an idle merchant family's may have lapsed.
+        var fam = sim.State.Dynasty.Families[0];
+        sim.State.Dynasty.People[fam.Head].KnowHow[Data.Dynasty!.IndustryIndex("textiles")] = Fixed.FromDecimal(0.7m);
+        IRGuild.Sim.Dynasty.DynastySystem.Recompute(Data, sim.State);
         long t = sim.Tick;
         sim.Enqueue(new BuildCommand(t, P, "manchester", "spinning_mill", Method: "water_frame"));
         sim.Enqueue(new BuildCommand(t, P, "manchester", "weaving_shed", Method: "handloom_flying_shuttle"));
