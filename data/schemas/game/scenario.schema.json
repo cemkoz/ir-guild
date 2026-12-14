@@ -275,6 +275,48 @@
     },
     "defaultAiDifficulty": {
       "type": "string"
+    },
+    "aiStrategy": {
+      "type": "object",
+      "description": "Open sector choice for AI houses (ADR-035). Absent: ADR-015 cage.",
+      "required": [
+        "outsideFocusHaircut",
+        "awayTownHaircut",
+        "retrenchOnlyLosers",
+        "workingCapitalReserve",
+        "dropLosingSellRoutes",
+        "calibration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outsideFocusHaircut": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Expected returns in trades outside the house's focus are judged at (1 - this); waived after two idle years."
+        },
+        "awayTownHaircut": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Expected returns in home towns outside the house's list are judged at (1 - this)."
+        },
+        "calibration": {
+          "type": "string"
+        },
+        "retrenchOnlyLosers": {
+          "type": "boolean",
+          "description": "A house short of cash sells only works losing money on their own smoothed accounts."
+        },
+        "workingCapitalReserve": {
+          "type": "boolean",
+          "description": "Cash reserve covers 3 months of the works' whole outlay; a new works must cover its own 3 months too."
+        },
+        "dropLosingSellRoutes": {
+          "type": "boolean",
+          "description": "Drop routes selling own output elsewhere once the far bid less carriage no longer beats home."
+        }
+      }
     }
   },
   "required": [

@@ -166,6 +166,13 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   Kept in `WorldState` (hashed), so saves (command-log replay) restore it exactly.
 - `BuildingSnapshot.RecentAccounts`: the same months as `WorksMonth { Sales, Inputs, Wages, Running, InputUnitsUsed, InputUnitsBought,
   Commission, Spread }` (Sales − Inputs − Wages − Running = that month's profit; units bought by its own auto-buy, the rest own supply).
+## ADR-034 (works-to-firm bridge, warehousing line, 2026-12-14, additive)
+- `FirmSnapshot.Storage`: warehousing last month (upkeep away from works + storage over capacity). No longer inside `Carriage`.
+- `FirmSnapshot.WorksBridge { WorksProfit, UnsoldAndTrading, Carriage, Storage, Finance, Other }`:
+  `LastMonthProfit = WorksProfit − UnsoldAndTrading − Carriage − Storage − Finance − Other` exactly.
+- `FirmSnapshot.NetWorth` = Cash + Stock + Plant + Shares + Land − Debts; parts in `FirmSnapshot.NetWorthParts { Stock, Plant, Shares, Land, Debts }`.
+- `FirmSnapshot.Rent`: land rent received last month, now monthly and no longer inside `Family`.
+- A player works' restart charge (`set_staffing` from 0) now counts in its `ProfitLastMonth` (it was only in `RecentAccounts`).
 ## ADR-019 (chemicals, electricity, rubber, motor, 2026-12-13)
 - Data: `goods.fromYear` (closed before it: no trade, production, demand or price change; markets open at target that January) and
   `goods.tradable` (false: no path, no carriers, `create_route` refused). Abroad ports may omit consumer-good markets.
@@ -280,3 +287,10 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
   `StartSpec.Towns(data)`, `StartSpec.Expertises(data)`, `StartSpec.PresetDefaults(data, preset)` for menus. Bad ids throw ArgumentException.
 - `Simulation(..., externalStarts)`: one start per external firm. `StartOptionId` is the canonical wire string.
 - Net protocol 9: `LobbySeat.Start`; guest → host `family {start}` (lobby only); `LockstepHost/Guest.ChooseStart(start)`.
+- Net protocol 10 (lobby, ADR-009 amendment): `LobbySeat.Ready/House/Colour`, guest `seat {Mine}`, `lobby` carries match options;
+  `LockstepHost.EditMySeat`, `SetMatchOptions`, `AllReady`, `StartMatch(seed)`; `LockstepGuest.EditSeat`, `SetReady`, `Mine`. Spec: docs/specs/mp-lobby-ui.md.
+
+## Goods catalogue step 1 (2026-12-14, additive)
+- Sectors (2026-12-14, docs/specs/sectors-and-colours.md): `GameData.Sectors` (`Sector`: id, name, colour `#RRGGBB`, pigment; display order),
+  `Good.Sector`, `BuildingType.Sector` (default: its recipe's main output's), `GoodSnapshot.Sector`. One colour per sector across goods and works.
+- Class-income demand (ADR-034): `data/game/classes.json`; no snapshot change. AI houses (ADR-035): `scenario.json → aiStrategy`; no contract change.

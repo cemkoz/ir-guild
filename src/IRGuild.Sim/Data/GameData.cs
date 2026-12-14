@@ -48,6 +48,22 @@ public sealed class GameData
     public IRGuild.Sim.Press.PressData? Press { get; internal set; }
     /// <summary>Entry booms and busts (data/game/booms.json, ADR-021). Null = background capacity follows trends only.</summary>
     public Systems.BoomsData? Booms { get; internal set; }
+    /// <summary>Class-income household demand (ADR-034); null without classes.json (every good keeps its single rate).</summary>
+    public Systems.ClassesData? Classes { get; internal set; }
+    /// <summary>Sectors in display order (sectors.json); empty without the file.</summary>
+    public IReadOnlyList<Sector> Sectors { get; internal set; } = Array.Empty<Sector>();
+    public int SectorIndex(string id) => IndexOf(Sectors, s => s.Id, id, "sector");
+
+    internal void WithSectors(SectorsFile? f)
+    {
+        if (f is null) return;
+        RequireUnique(f.Sectors.Select(x => x.Id), "sector");
+        Sectors = f.Sectors.Select((x, i) => new Sector(i, x.Id, x.Name, x.Colour, x.Pigment ?? "")).ToList();
+        foreach (var g in Goods)
+            if (!Sectors.Any(x => x.Id == g.Sector)) throw new GameDataException($"Good '{g.Id}': unknown sector '{g.Sector}'.");
+        foreach (var b in BuildingTypes)
+            if (!Sectors.Any(x => x.Id == b.Sector)) throw new GameDataException($"Building type '{b.Id}': unknown sector '{b.Sector}'.");
+    }
     /// <summary>Cheapest path between every pair of cities (by carriage cost per tonne). [from, to].</summary>
 
     public int BuildingTypeIndex(string id) => IndexOf(BuildingTypes, b => b.Id, id, "building type");
@@ -94,6 +110,10 @@ public sealed class GameData
         if (File.Exists(lenders)) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(File.ReadAllText(lenders), gd);
         string wages = Path.Combine(dir, "wages.json");
         if (File.Exists(wages)) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(File.ReadAllText(wages), gd);
+        string sectors = Path.Combine(dir, "sectors.json");
+        if (File.Exists(sectors)) gd.WithSectors(Read<SectorsFile>("sectors.json"));
+        string classes = Path.Combine(dir, "classes.json");
+        if (File.Exists(classes)) gd.Classes = IRGuild.Sim.Systems.ClassesData.Parse(File.ReadAllText(classes), gd);
         string booms = Path.Combine(dir, "booms.json");
         if (File.Exists(booms)) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(File.ReadAllText(booms), gd);
         string lines = Path.Combine(dir, "lines.json");
@@ -130,6 +150,10 @@ public sealed class GameData
             if (lenders != null) gd.Credit = IRGuild.Sim.Systems.CreditData.Parse(new StreamReader(lenders).ReadToEnd(), gd);
         using (var wages = asm.GetManifestResourceStream("IRGuild.Data.wages.json"))
             if (wages != null) gd.Wages = IRGuild.Sim.Systems.WagesData.Parse(new StreamReader(wages).ReadToEnd(), gd);
+        using (var sectors = asm.GetManifestResourceStream("IRGuild.Data.sectors.json"))
+            if (sectors != null) gd.WithSectors(JsonSerializer.Deserialize<SectorsFile>(sectors, new JsonSerializerOptions { ReadCommentHandling = JsonCommentHandling.Skip }));
+        using (var classes = asm.GetManifestResourceStream("IRGuild.Data.classes.json"))
+            if (classes != null) gd.Classes = IRGuild.Sim.Systems.ClassesData.Parse(new StreamReader(classes).ReadToEnd(), gd);
         using (var booms = asm.GetManifestResourceStream("IRGuild.Data.booms.json"))
             if (booms != null) gd.Booms = IRGuild.Sim.Systems.BoomsData.Parse(new StreamReader(booms).ReadToEnd(), gd);
         using (var lines = asm.GetManifestResourceStream("IRGuild.Data.lines.json"))
@@ -173,7 +197,7 @@ public sealed class GameData
             {
                 Bulk = g.FreightClass is null ? g.Category is "raw_material" or "food" : g.FreightClass == "bulk", Category = g.Category ?? "",
                 OverhangLossPerMonth = Fixed.FromDecimal(g.OverhangLossPerMonth ?? DefaultOverhangLoss(g.Category)),
-                FromYear = g.FromYear, Tradable = g.Tradable,
+                FromYear = g.FromYear, Tradable = g.Tradable, Sector = g.Sector ?? "",
             };
         }).ToList();
 
@@ -360,7 +384,8 @@ public sealed class GameData
                 if (!PlotKindNames.Contains(k)) throw new GameDataException($"Building '{b.Id}': unknown plot kind '{k}'.");
             return new BuildingType(i, b.Id, b.Name, R(b.Recipe), b.BuildCostFarthings, b.WagesPerMonthFarthings,
                 b.BatchesPerMonth, b.RequiresResource is null ? -1 : G(b.RequiresResource),
-                (b.PlotKinds ?? Array.Empty<string>()).OrderBy(k => k, StringComparer.Ordinal).ToArray());
+                (b.PlotKinds ?? Array.Empty<string>()).OrderBy(k => k, StringComparer.Ordinal).ToArray())
+            { Sector = b.Sector ?? goods[recipes[R(b.Recipe)].Outputs[0].Good].Sector };
         }).ToList();
         int B(string id)
         {
@@ -417,6 +442,10 @@ public sealed class GameData
                 Fixed.FromDecimal(scenarioFile.AiMinAnnualReturn), Fixed.FromDecimal(scenarioFile.DemolishRefundShare))
             {
                 AiPlotReserveShare = Fixed.FromDecimal(scenarioFile.AiPlotReserveShare),
+                AiStrategy = scenarioFile.AiStrategy is { } st
+                    ? new AiStrategy(Fixed.FromDecimal(st.OutsideFocusHaircut), Fixed.FromDecimal(st.AwayTownHaircut))
+                    { RetrenchOnlyLosers = st.RetrenchOnlyLosers, WorkingCapitalReserve = st.WorkingCapitalReserve, DropLosingSellRoutes = st.DropLosingSellRoutes }
+                    : null,
                 DefaultAiHouses = scenarioFile.DefaultAiHouses ?? scenarioFile.AiFirms.Count,
                 AiDifficulties = scenarioFile.AiDifficulties is { Count: > 0 } ds
                     ? ds.Select(d => new AiDifficulty(d.Id, d.Name, d.Description ?? "", d.ReviewEveryMonths, d.TradeReviewEveryMonths,
@@ -468,8 +497,10 @@ public sealed record Good(int Index, string Id, string Name, string Unit, Fixed 
     public int FromYear { get; init; }
     /// <summary>False for goods that cannot be carried between towns (electricity): no carriers, no routes (ADR-019).</summary>
     public bool Tradable { get; init; } = true;
-    /// <summary>food, raw_material, intermediate or consumer (goods.json); clients group by it.</summary>
+    /// <summary>food, raw_material, intermediate or consumer (goods.json): the stage, drawn as the icon's frame shape.</summary>
     public string Category { get; init; } = "";
+    /// <summary>Sector id (sectors.json): list grouping and colour. Empty only in data without sectors.</summary>
+    public string Sector { get; init; } = "";
     /// <summary>
     /// Share of a market's stock above its target that is lost each month (spoilage, storage, goods carried off to
     /// markets the model does not represent). Bounds overhangs at roughly surplus ÷ rate. ADR-016.
@@ -477,6 +508,8 @@ public sealed record Good(int Index, string Id, string Name, string Unit, Fixed 
     public Fixed OverhangLossPerMonth { get; init; }
 }
 public readonly record struct GoodQty(int Good, long Quantity);
+/// <summary>A sector: list group and colour (hex "#RRGGBB") shared by its goods and works types.</summary>
+public sealed record Sector(int Index, string Id, string Name, string Colour, string Pigment);
 /// <summary>
 /// A secular trend: from StartYear to EndYear (inclusive) the good's base supply (hinterland output, background
 /// industry) or household demand grows each year at Mean + Sd·z, z ~ N(0,1) drawn from the trend's own stream.
@@ -509,6 +542,8 @@ public sealed record City(int Index, string Id, string Name, long Population1770
 public sealed record BuildingType(int Index, string Id, string Name, int Recipe, long BuildCostFarthings,
     long WagesPerMonthFarthings, long BatchesPerMonth, int RequiresResource, string[] PlotKinds)
 {
+    /// <summary>Sector id (sectors.json): its own, or its recipe's main output's.</summary>
+    public string Sector { get; init; } = "";
     /// <summary>True if this building may stand on a plot of the given kind. No kinds listed means any plot.</summary>
     public bool FitsPlot(string kind) => PlotKinds.Length == 0 || Array.IndexOf(PlotKinds, kind) >= 0;
 }
@@ -578,6 +613,8 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
     public Fixed AiPlotReserveShare { get; init; } = Fixed.Zero;
     /// <summary>Rival houses in a new game unless the setup says otherwise (the first N of <see cref="AiFirms"/>).</summary>
     public int DefaultAiHouses { get; init; }
+    /// <summary>Open sector choice (ADR-035); null = the ADR-015 rule (own trades and towns only, other trades after two idle years).</summary>
+    public AiStrategy? AiStrategy { get; init; }
     /// <summary>Rival skill levels, easiest first (ADR-015).</summary>
     public AiDifficulty[] AiDifficulties { get; init; } = { AiDifficulty.Standard(3) };
     public string DefaultAiDifficulty { get; init; } = "normal";
@@ -587,6 +624,19 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
         return -1;
     }
     public static readonly Scenario Empty = new(Array.Empty<StartOption>(), Array.Empty<AiFirmSpec>(), 6, 3, Fixed.Zero, Fixed.Zero);
+}
+/// <summary>
+/// ADR-035: a house may build any trade in any home town. Expected returns outside its own trades are judged at (1 − OutsideFocusHaircut)
+/// (waived after two idle years), and in towns outside its list at (1 − AwayTownHaircut), against the same hurdle and in the same ranking.
+/// </summary>
+public sealed record AiStrategy(Fixed OutsideFocusHaircut, Fixed AwayTownHaircut)
+{
+    /// <summary>A house short of cash sells only works losing money on their own smoothed accounts.</summary>
+    public bool RetrenchOnlyLosers { get; init; }
+    /// <summary>Reserve = 3 months of the works' whole outlay (inputs, wages, running); a new works must also cover its own 3 months.</summary>
+    public bool WorkingCapitalReserve { get; init; }
+    /// <summary>Routes selling own output elsewhere are dropped once the far bid less carriage no longer beats home.</summary>
+    public bool DropLosingSellRoutes { get; init; }
 }
 public sealed record Link(int Index, int CityA, int CityB, LinkEra[] Eras)
 {

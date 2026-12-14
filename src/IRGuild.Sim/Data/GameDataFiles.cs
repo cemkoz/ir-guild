@@ -21,7 +21,8 @@ public sealed record GoodFile(
     [property: JsonPropertyName("freightClass")] string? FreightClass = null,
     [property: JsonPropertyName("overhangLossPerMonth")] decimal? OverhangLossPerMonth = null,
     [property: JsonPropertyName("fromYear")] int FromYear = 0,
-    [property: JsonPropertyName("tradable")] bool Tradable = true);
+    [property: JsonPropertyName("tradable")] bool Tradable = true,
+    [property: JsonPropertyName("sector")] string? Sector = null);
 
 /// <summary>A secular trend in a good's base supply or household demand (ADR-004). Its yearly rate is random around the mean.</summary>
 public sealed record TrendFile(
@@ -168,7 +169,8 @@ public sealed record BuildingTypeFile(
     [property: JsonPropertyName("batchesPerMonth")] long BatchesPerMonth,
     [property: JsonPropertyName("calibration")] string Calibration,
     [property: JsonPropertyName("requiresResource")] string? RequiresResource = null,
-    [property: JsonPropertyName("plotKinds")] IReadOnlyList<string>? PlotKinds = null);
+    [property: JsonPropertyName("plotKinds")] IReadOnlyList<string>? PlotKinds = null,
+    [property: JsonPropertyName("sector")] string? Sector = null);
 
 public sealed record StartBuildingFile(
     [property: JsonPropertyName("city")] string City,
@@ -210,7 +212,17 @@ public sealed record ScenarioFile(
     [property: JsonPropertyName("aiPlotReserveShare")] decimal AiPlotReserveShare = 0m,
     [property: JsonPropertyName("defaultAiHouses")] int? DefaultAiHouses = null,
     [property: JsonPropertyName("aiDifficulties")] IReadOnlyList<AiDifficultyFile>? AiDifficulties = null,
-    [property: JsonPropertyName("defaultAiDifficulty")] string? DefaultAiDifficulty = null);
+    [property: JsonPropertyName("defaultAiDifficulty")] string? DefaultAiDifficulty = null,
+    [property: JsonPropertyName("aiStrategy")] AiStrategyFile? AiStrategy = null);
+
+/// <summary>How AI houses choose trades and towns (ADR-035): haircuts on expected returns, 0..1.</summary>
+public sealed record AiStrategyFile(
+    [property: JsonPropertyName("outsideFocusHaircut")] decimal OutsideFocusHaircut,
+    [property: JsonPropertyName("awayTownHaircut")] decimal AwayTownHaircut,
+    [property: JsonPropertyName("retrenchOnlyLosers")] bool RetrenchOnlyLosers,
+    [property: JsonPropertyName("workingCapitalReserve")] bool WorkingCapitalReserve,
+    [property: JsonPropertyName("dropLosingSellRoutes")] bool DropLosingSellRoutes,
+    [property: JsonPropertyName("calibration")] string Calibration);
 
 public sealed record AiDifficultyFile(
     [property: JsonPropertyName("id")] string Id,
@@ -227,3 +239,15 @@ public sealed record AiDifficultyFile(
     [property: JsonPropertyName("leverageScale")] decimal LeverageScale = 1m,
     [property: JsonPropertyName("panicCaution")] decimal PanicCaution = 0m,
     [property: JsonPropertyName("matchMaturity")] bool MatchMaturity = false);
+
+/// <summary>data/game/sectors.json: list groups and colours for goods and works types (Cem 2026-12-14).</summary>
+public sealed record SectorsFile(
+    [property: JsonPropertyName("calibration")] string Calibration,
+    [property: JsonPropertyName("sectors")] IReadOnlyList<SectorFile> Sectors,
+    [property: JsonPropertyName("notes")] string? Notes = null);
+
+public sealed record SectorFile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("colour")] string Colour,
+    [property: JsonPropertyName("pigment")] string? Pigment = null);

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Social classes and class-income household demand (ADR-034)",
+  "type": "object",
+  "required": ["calibration", "classes", "shares", "demand"],
+  "additionalProperties": false,
+  "$defs": {
+    "indexPoint": {
+      "type": "object", "required": ["year", "value"], "additionalProperties": false,
+      "properties": { "year": { "type": "integer" }, "value": { "type": "number", "exclusiveMinimum": 0 }, "source": { "type": "string" } }
+    }
+  },
+  "properties": {
+    "calibration": { "type": "string" },
+    "notes": { "type": "string" },
+    "classes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "name", "income"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "name": { "type": "string" },
+          "income": { "enum": ["wages", "index"], "description": "wages: the town's wage level (ADR-017) relative to 1770; index: incomeIndex." },
+          "incomeIndex": { "type": "array", "items": { "$ref": "#/$defs/indexPoint" }, "description": "Real income per head, 1770 = 1, piecewise linear." },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "shares": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["city", "points"], "additionalProperties": false,
+        "properties": {
+          "city": { "type": "string", "description": "A city id or \"default\"." },
+          "points": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "required": ["year", "values"], "additionalProperties": false,
+              "properties": {
+                "year": { "type": "integer" },
+                "values": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "description": "One share per class, in class order; sum 1." }
+              }
+            }
+          },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "demand": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["good", "calibration", "classes"], "additionalProperties": false,
+        "properties": {
+          "good": { "type": "string" },
+          "calibration": { "type": "string" },
+          "notes": { "type": "string" },
+          "classes": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "required": ["class", "per1000PerMonth", "incomeElasticity"], "additionalProperties": false,
+              "properties": {
+                "class": { "type": "string" },
+                "per1000PerMonth": { "type": "number", "minimum": 0, "description": "Units a month per 1,000 people of this class at the 1770 income and base price." },
+                "incomeElasticity": { "type": "number", "description": "Engel elasticity η: demand × (income / 1770 income)^η." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

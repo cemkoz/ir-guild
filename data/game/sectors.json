@@ -1,0 +1,17 @@
+{
+  "calibration": "design (no historical values)",
+  "notes": "Sectors group goods and works types for every client list and give them one colour (Cem 2026-12-14). A works type's sector is its main output's unless buildings.json sets one. Colour = sector wash; the existing goods 'category' (food, raw_material, intermediate, consumer, capital) stays the frame shape. Palette: engraved-ledger pigments (docs/art/ui-style-guide.md), spec docs/specs/sectors-and-colours.md.",
+  "sectors": [
+    { "id": "farm_food", "name": "Farm & food", "colour": "#6F7F3F", "pigment": "sap green" },
+    { "id": "drink_groceries", "name": "Drink, groceries & tobacco", "colour": "#7A2E4A", "pigment": "claret" },
+    { "id": "textiles", "name": "Textiles & clothing", "colour": "#3F4E7C", "pigment": "indigo" },
+    { "id": "fuel", "name": "Coal & oil", "colour": "#4A4440", "pigment": "soot" },
+    { "id": "iron_steel", "name": "Iron & steel", "colour": "#5E6A72", "pigment": "gunmetal" },
+    { "id": "metalwares", "name": "Hardware & cutlery", "colour": "#C3913A", "pigment": "ochre" },
+    { "id": "chemicals", "name": "Chemicals & rubber", "colour": "#7A5C8E", "pigment": "mauve" },
+    { "id": "building", "name": "Brick, glass, pottery & timber", "colour": "#A86A4A", "pigment": "terracotta" },
+    { "id": "paper_leather", "name": "Paper & leather", "colour": "#7A5434", "pigment": "umber" },
+    { "id": "engineering", "name": "Engineering & motors", "colour": "#2F4F6F", "pigment": "Prussian blue" },
+    { "id": "utilities", "name": "Power & telephones", "colour": "#D9A936", "pigment": "gamboge" }
+  ]
+}

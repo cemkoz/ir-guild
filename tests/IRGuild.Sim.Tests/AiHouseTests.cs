@@ -68,10 +68,10 @@ public class AiHouseTests
     }
 
     [Fact]
-    public void Specialised_houses_build_only_in_their_trades_and_deal_only_in_its_goods()
+    public void Without_a_strategy_specialised_houses_build_only_in_their_trades_and_deal_only_in_its_goods()
     {
-        // Out of their trade only after two idle years (no works built in the 24 months before), and traders likewise.
-        var data = TestData.Load();
+        // ADR-015 cage (data without aiStrategy): out of their trade only after two idle years, and traders likewise.
+        var data = CagedData();
         var sim = new Simulation(data, 42, "merchant", aiHouses: 8);
         int built = 0;
         long idle = 24L * Simulation.TicksPerMonth;
@@ -194,12 +194,53 @@ public class AiHouseTests
     }
 
     [Fact]
-    public void Houses_build_only_in_their_home_towns()
+    public void Without_a_strategy_houses_build_only_in_their_home_towns()
     {
-        var data = TestData.Load();
+        var data = CagedData();
         var sim = new Simulation(data, 7, "merchant", aiHouses: 8, aiDifficulty: "hard");
         for (int m = 0; m < 30 * 12; m++) sim.StepMonth();
         foreach (var a in data.Scenario.AiFirms.Where(a => a.Towns is not null))
             Assert.All(sim.Snapshot().Buildings.Where(b => b.Firm == a.Id), b => Assert.True(a.BuildsIn(data.CityIndex(b.City)), $"{a.Id} built in {b.City}"));
+    }
+
+    private static GameData? _caged;
+    /// <summary>The game data with the ADR-035 strategy removed: the ADR-015 rules.</summary>
+    private static GameData CagedData()
+    {
+        if (_caged != null) return _caged;
+        string dir = Path.Combine(Path.GetTempPath(), "irg-caged-" + Environment.ProcessId);
+        Directory.CreateDirectory(dir);
+        foreach (var f in Directory.GetFiles(TestData.GameDataDir, "*.json")) File.Copy(f, Path.Combine(dir, Path.GetFileName(f)), true);
+        var root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(dir, "scenario.json")))!.AsObject();
+        root.Remove("aiStrategy");
+        File.WriteAllText(Path.Combine(dir, "scenario.json"), root.ToJsonString());
+        return _caged = GameData.LoadFromDirectory(dir);
+    }
+
+    [Fact]
+    public void With_the_strategy_houses_keep_mostly_to_their_trades_and_towns()
+    {
+        // ADR-035: with the shipped strategy, houses keep to their
+        // own trades and home towns (the haircuts are data; at 1.0 they shut other trades until a house idles).
+        var data = TestData.Load();
+        Assert.NotNull(data.Scenario.AiStrategy);
+        int inFocus = 0, total = 0, home = 0;
+        foreach (ulong seed in new ulong[] { 3, 42 })
+        {
+            var sim = new Simulation(data, seed, "merchant", aiHouses: 8);
+            for (int m = 0; m < 40 * 12; m++) sim.StepMonth();
+            foreach (var b in sim.Snapshot().Buildings.Where(b => Focus.ContainsKey(b.Firm)))
+            {
+                total++;
+                if (Focus[b.Firm].Contains(b.Type)) inFocus++;
+                var spec = data.Scenario.AiFirms.First(a => a.Id == b.Firm);
+                if (spec.BuildsIn(data.CityIndex(b.City))) home++;
+            }
+        }
+        Assert.True(total > 0);
+        // Towns are shut at awayTownHaircut 1.0; trades open only to a house idle for two years (PR 196), so some works are outside.
+        Assert.Equal(1m, (decimal)data.Scenario.AiStrategy!.AwayTownHaircut.MulRound(1000) / 1000);
+        Assert.Equal(total, home);
+        Assert.True(inFocus > 0, "no works in the houses' own trades");
     }
 }

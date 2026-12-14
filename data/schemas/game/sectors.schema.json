@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sectors: list groups and colours for goods and works types",
+  "type": "object",
+  "required": [
+    "calibration",
+    "sectors"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "calibration": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "sectors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "colour"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "colour": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "pigment": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
