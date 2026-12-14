@@ -16,7 +16,7 @@ public partial class Main
 
     // Invert the sale cap to estimate overall demand. Its basis is the higher
     // of current and smoothed weekly offtake. This is not a month-end count.
-    private const string DemandHint = "Estimated monthly demand from households, industry and merchants. Uses the higher of this week’s demand and the recent weekly average.";
+    private const string DemandHint = "Estimated monthly demand from households, industry and merchants. Based on average weekly demand over the past four weeks.";
 
     private static string LocalDemand(GameSession g, MarketSnapshot m)
     {
