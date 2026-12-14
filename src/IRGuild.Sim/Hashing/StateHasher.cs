@@ -53,7 +53,7 @@ public static class StateHasher
             W(f.SalesThisMonth); W(f.PurchasesThisMonth); W(f.WagesThisMonth); W(f.ProductionCostsThisMonth);
             W(f.CarriageThisMonth); W(f.InvestmentThisMonth); W(f.MarketFeesThisMonth); W(f.LastMonth.MarketFees);
             W(f.LastMonth.Sales); W(f.LastMonth.Purchases); W(f.LastMonth.Wages); W(f.LastMonth.ProductionCosts);
-            W(f.LastMonth.Carriage); W(f.LastMonth.Investment); W(f.CreditLimit); W(f.InterestThisMonth); W(f.LastMonth.Interest); W(f.InsuranceThisMonth); W(f.LastMonth.Insurance); W(f.FamilyThisMonth); W(f.LastMonth.Family); W(f.StorageThisMonth); W(f.LastMonth.Storage);
+            W(f.LastMonth.Carriage); W(f.LastMonth.Investment); W(f.CreditLimit); W(f.InterestThisMonth); W(f.LastMonth.Interest); W(f.InsuranceThisMonth); W(f.LastMonth.Insurance); W(f.FamilyThisMonth); W(f.LastMonth.Family); W(f.StorageThisMonth); W(f.LastMonth.Storage); W(f.RentThisMonth); W(f.LastMonth.Rent);
             foreach (var x in f.Inventory) W(x);
             foreach (var a in f.Agencies) W(a ? 1 : 0);
             foreach (var x in f.OnOffer) W(x);

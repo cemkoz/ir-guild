@@ -170,6 +170,8 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
 - `FirmSnapshot.Storage`: warehousing last month (upkeep away from works + storage over capacity). No longer inside `Carriage`.
 - `FirmSnapshot.WorksBridge { WorksProfit, UnsoldAndTrading, Carriage, Storage, Finance, Other }`:
   `LastMonthProfit = WorksProfit − UnsoldAndTrading − Carriage − Storage − Finance − Other` exactly.
+- `FirmSnapshot.NetWorth` = Cash + Stock + Plant + Shares + Land − Debts; parts in `FirmSnapshot.NetWorthParts { Stock, Plant, Shares, Land, Debts }`.
+- `FirmSnapshot.Rent`: land rent received last month, now monthly and no longer inside `Family`.
 - A player works' restart charge (`set_staffing` from 0) now counts in its `ProfitLastMonth` (it was only in `RecentAccounts`).
 ## ADR-019 (chemicals, electricity, rubber, motor, 2026-12-13)
 - Data: `goods.fromYear` (closed before it: no trade, production, demand or price change; markets open at target that January) and

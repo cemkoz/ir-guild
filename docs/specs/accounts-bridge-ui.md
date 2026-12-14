@@ -32,3 +32,10 @@ make on offer, add soft-ink text "N t unsold on offer". `MarketSnapshot.Absorpti
 
 Check: `--start merchant --demo` with a Newcastle coal pit + ironstone mine; screenshot the firm card after 1 and 6 months. The
 bridge lines must sum to the operating profit shown.
+
+**5. Must: land rent and net worth (addendum).**
+- Ledger and firm card: a "Land rent" line after Family, income-coloured, from `FirmSnapshot.Rent` (monthly now). Update the Family
+  tooltip: drop "less land rent".
+- The Family chart plots the raw `Family` value (positive = paid out) while the table shows it as a cost with its sign flipped, so
+  rent showed +£60 in the table and −£60 on the chart. Plot it with the table's sign.
+- Net worth tooltip and hover: break it down with `NetWorthParts` (cash, stock, works, shares, land, less debts).

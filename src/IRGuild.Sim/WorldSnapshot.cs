@@ -121,13 +121,21 @@ public sealed record WorldSnapshot(
             long plant = 0;
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index))
                 for (int l = 1; l <= b.Level; l++) plant += Tech.Technology.Of(data, b).BuildCostPerLevel * l / 2;
+            // ADR-034 addendum: land (ADR-013) and canal/railway shares (ADR-022) are the house's; bills, mortgages and partners'
+            // capital are owed (an overdraft is already negative cash), as in CreditSystem.NetWorth.
+            long shares = IRGuild.Sim.Lines.LineSystem.Holdings(s, f.Index);
+            long land = CreditSystem.LandValue(s, f.Index);
+            long debts = 0;
+            foreach (var l in s.Credit.Loans)
+                if (l.Firm == f.Index && l.Kind is LoanKind.Bill or LoanKind.Mortgage or LoanKind.Partner) debts += l.Principal;
             return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, f.IsAi, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
-                f.LastMonthProfit, f.Cash + stockValue + plant,
+                f.LastMonthProfit, f.Cash + stockValue + plant + shares + land - debts,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
                 (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family,
                 Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList(),
-                offers, warehouses, orders) { GoodsInPlay = SnapshotGoods.InPlay(data, s, f), Storage = f.LastMonth.Storage, WorksBridge = Bridge(s, f) };
+                offers, warehouses, orders) { GoodsInPlay = SnapshotGoods.InPlay(data, s, f), Storage = f.LastMonth.Storage, Rent = f.LastMonth.Rent, WorksBridge = Bridge(s, f),
+                  NetWorthParts = new NetWorthParts(stockValue, plant, shares, land, debts) };
         }).ToList();
         var goods = Enumerable.Range(0, s.GoodCount).Select(g => SnapshotGoods.Good(data, s, g, marketStatus[g])).ToList();
 
@@ -354,9 +362,20 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
     public IReadOnlyList<string> GoodsInPlay { get; init; } = Array.Empty<string>();
     /// <summary>Warehousing last month (ADR-034): upkeep of warehouses away from works and storage over capacity. Was inside Carriage.</summary>
     public long Storage { get; init; }
+    /// <summary>Land rent received last month (monthly, ADR-034 addendum). Below operating profit; no longer inside <see cref="Family"/>.</summary>
+    public long Rent { get; init; }
     /// <summary>Last month's bridge from the sum of the works' profits to the firm's operating profit (ADR-034).</summary>
     public WorksBridge? WorksBridge { get; init; }
+    /// <summary>What <see cref="NetWorth"/> is made of: NetWorth = Cash + Stock + Plant + Shares + Land − Debts.</summary>
+    public NetWorthParts? NetWorthParts { get; init; }
 }
+
+/// <summary>
+/// Net worth by part (ADR-034 addendum). Stock: warehouse goods at what selling them here would raise, goods on offer at the bid.
+/// Plant: works at half their build cost per level. Shares: canal and railway subscriptions at par. Land: the family's land at
+/// cost. Debts: bills, mortgages and partners' capital (an overdraft is negative cash). The country house is not counted.
+/// </summary>
+public sealed record NetWorthParts(long Stock, long Plant, long Shares, long Land, long Debts);
 
 /// <summary>
 /// From the works' profits to the firm's operating profit, last month (ADR-034). Exact:

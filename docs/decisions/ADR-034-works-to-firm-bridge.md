@@ -41,3 +41,15 @@ PR 209 (`economy.worksProfitOnSales`) writes off the unsold share of a locally s
 Sales. The bridge needs no change: `WorksProfit` is now net of the write-off, and `UnsoldAndTrading` shrinks to selling away from the
 quoted price, stock sold from earlier months, and trading. In the Newcastle case month 1 reads works −£4.63, gap −£2.29, operating
 profit −£2.41 (was works +£42.30, gap £52.82).
+
+## Addendum (2026-12-14): net worth and land rent
+- `FirmSnapshot.NetWorth` left out land, canal/railway shares and debts (the client tooltip already said "less debt"). It is now
+  Cash + Stock + Plant + Shares + Land − Debts (bills, mortgages, partners' capital; an overdraft is negative cash), matching
+  `CreditSystem.NetWorth`. `FirmSnapshot.NetWorthParts` gives the parts. The country house is not counted (sunk, illiquid).
+  Snapshot only: no sim behaviour changes, but bot reports, house probes and dynasty benchmarks that read NetWorth will shift
+  (land-buying AI houses up, borrowers down).
+- Land rent was paid once a year in January inside Family, so the Family line jumped. It is now paid monthly (a twelfth of the
+  year's rent) on its own line: `Firm.RentThisMonth` / `Ledger.Rent` / `FirmSnapshot.Rent` (hashed), below operating profit.
+  Cash timing changes slightly (rent arrives earlier on average); the yield is unchanged at 3% × trait.
+- Open for Cem: land never pays for itself in the family accounts, because drawings are (base + 2% × wealth) × (1 + σ) and land
+  counts in wealth and raises σ. A marginal £ of land earns 3% rent and adds 2–4% to drawings.

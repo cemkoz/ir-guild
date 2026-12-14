@@ -195,6 +195,29 @@ public static class DynastySystem
         ReplaceExtinct(data, s, year);
     }
 
+    /// <summary>
+    /// Land rent, monthly (ADR-034 addendum): a twelfth of the year's rent at the family's land value, into the firm's cash on its own
+    /// ledger line (not Family), or into a background family's wealth. Was paid once a year in January inside Family.
+    /// </summary>
+    private static void Rents(GameData data, WorldState s)
+    {
+        var dd = data.Dynasty!;
+        var st = s.Dynasty;
+        foreach (var fam in st.Families)
+        {
+            if (fam.Extinct) continue;
+            long year = (DynastyData.F(dd.File.Status.LandRentAnnual) * Traits.Head(dd, st, fam, t => t.LandRent)).MulRound(fam.LandValue);
+            fam.LastLandRent = year;
+            long month = year / GameClock.MonthsPerYear;
+            if (month <= 0) continue;
+            if (fam.Firm < 0) { fam.Wealth += month; continue; }
+            var f = s.Firms[fam.Firm];
+            if (f.Bankrupt) continue;
+            f.Cash += month;
+            f.RentThisMonth += month;
+        }
+    }
+
     private static void RentsAndJointures(GameData data, WorldState s, int year)
     {
         var dd = data.Dynasty!;
@@ -202,9 +225,6 @@ public static class DynastySystem
         foreach (var fam in st.Families)
         {
             if (fam.Extinct) continue;
-            long rent = (DynastyData.F(dd.File.Status.LandRentAnnual) * Traits.Head(dd, st, fam, t => t.LandRent)).MulRound(fam.LandValue);
-            fam.LastLandRent = rent;
-            Pay(s, fam, -rent);
             if (fam.Firm < 0) fam.Wealth += DynastyData.F(dd.File.Status.BackgroundWealthGrowth).MulRound(Math2.MaxLong(0, fam.Wealth));
         }
         foreach (var p in st.People)
@@ -703,6 +723,7 @@ public static class DynastySystem
         var st = s.Dynasty;
         if (dd is null || !st.Enabled) return;
         var sd = dd.File.Status;
+        Rents(data, s);
         if (sd.DrawingsBaseFarthings <= 0 && sd.DrawingsWealthRate == 0) return;
         foreach (var fam in st.Families)
         {
