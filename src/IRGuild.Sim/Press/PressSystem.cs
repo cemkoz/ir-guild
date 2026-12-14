@@ -452,7 +452,7 @@ public static class PressSystem
     internal static Fixed BrandPremium(GameData data, WorldState s, int firm, int city, int good)
     {
         var ps = s.Press;
-        if (!ps.Enabled || firm < 0 || firm >= ps.Adverts.Length || data.Goods[good].HouseholdDemandPer1000PerMonth.Raw <= 0) return Fixed.Zero;
+        if (!ps.Enabled || firm < 0 || firm >= ps.Adverts.Length || !Systems.ClassDemand.HasHouseholdDemand(data, good)) return Fixed.Zero;
         var pd = data.Press!;
         Fixed x = Fixed.Zero;
         var a = ps.Adverts[firm];
@@ -607,7 +607,7 @@ public static class PressSystem
             var m = Tech.Technology.Of(data, b);
             foreach (var o in data.Recipes[m.Recipe].Outputs)
             {
-                if (data.Goods[o.Good].HouseholdDemandPer1000PerMonth.Raw <= 0) continue;
+                if (!Systems.ClassDemand.HasHouseholdDemand(data, o.Good)) continue;
                 int j = BestPaper(data, s, b.City);
                 if (j < 0 || pd.ReachOf(j, b.City, s.CityCount).Raw == 0) continue;
                 if (s.Press.Adverts[f.Index][j * s.GoodCount + o.Good] >= PressData.F(pd.File.BrandScale)) continue;

@@ -282,3 +282,8 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
 - Net protocol 9: `LobbySeat.Start`; guest → host `family {start}` (lobby only); `LockstepHost/Guest.ChooseStart(start)`.
 - Net protocol 10 (lobby, ADR-009 amendment): `LobbySeat.Ready/House/Colour`, guest `seat {Mine}`, `lobby` carries match options;
   `LockstepHost.EditMySeat`, `SetMatchOptions`, `AllReady`, `StartMatch(seed)`; `LockstepGuest.EditSeat`, `SetReady`, `Mine`. Spec: docs/specs/mp-lobby-ui.md.
+
+## Goods catalogue step 1 (2026-12-14, additive)
+- Sectors (2026-12-14, docs/specs/sectors-and-colours.md): `GameData.Sectors` (`Sector`: id, name, colour `#RRGGBB`, pigment; display order),
+  `Good.Sector`, `BuildingType.Sector` (default: its recipe's main output's), `GoodSnapshot.Sector`. One colour per sector across goods and works.
+- Class-income demand (ADR-034): `data/game/classes.json`; no snapshot change. AI houses (ADR-035): `scenario.json → aiStrategy`; no contract change.

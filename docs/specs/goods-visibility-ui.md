@@ -22,10 +22,7 @@ town Industry card, newspaper price tables)
 5. A good the player deals in but which is `Dormant` here (e.g. stock held where no market trades it) shows with a muted "no trade
    here" tag rather than a price.
 
-**Grouping** (needed once the catalogue passes ~25 goods): group rows by `GoodSnapshot.Category` with collapsible headers, in this
-order: food & drink, textiles, raw materials, metals, chemicals, building materials, consumer goods, engineering, colonial goods. The
-current categories are food, raw_material, intermediate, consumer, capital; the goods-catalogue wave 1 data will add the sector
-categories, so key the header labels by category id with a fallback of the raw id.
+**Grouping**: by sector, per `docs/specs/sectors-and-colours.md` (11 sectors, one colour each, shared by goods and works types).
 
 **Acceptance**
 - 1770 merchant start, London market board: 10 goods shown (today 20 rows incl. closed and not-yet ones). 1900: 17.

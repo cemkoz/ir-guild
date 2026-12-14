@@ -50,6 +50,11 @@
           ]
         },
         "uniqueItems": true
+      },
+      "sector": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$",
+        "description": "Sector id from sectors.json; default = the sector of its recipe's first output."
       }
     },
     "required": [
