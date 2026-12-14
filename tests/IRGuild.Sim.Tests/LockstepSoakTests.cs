@@ -26,7 +26,9 @@ public class LockstepSoakTests
     internal void Soak(int years, string? relayUrl, int seed)
     {
         // Short runs end before the first Act comes up (1780s), so stage one: the 1832 Reform debate opens within months.
+        // Long runs: seed the seats with capital so fuzz bots (which earn little) stay solvent into the Great Debates of 1815+.
         if (years < 15) LockstepPeer.TestSetup = LockstepDebateTests.StageReformDebate;
+        else LockstepPeer.TestSetup = sim => { foreach (var f in sim.State.Firms) if (!f.IsAi) f.Cash += 300_000L * 960; };
         try { SoakRun(years, relayUrl, seed); }
         finally { LockstepPeer.TestSetup = null; }
     }
