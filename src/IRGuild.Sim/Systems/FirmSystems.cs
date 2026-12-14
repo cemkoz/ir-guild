@@ -19,6 +19,9 @@ internal static class FirmSystems
     public static void Buildings(GameData data, WorldState s, int week)
     {
         Dynasty.Experience.PaySalaries(data, s, week); // ADR-036 hired expert managers
+        int maxInputs = 0;
+        foreach (var rc in data.Recipes) maxInputs = Math2.MaxInt(maxInputs, rc.Inputs.Length);
+        Span<long> boughtNow = stackalloc long[maxInputs];
         foreach (var b in s.Buildings)
         {
             var f = s.Firms[b.Firm];
@@ -65,14 +68,25 @@ internal static class FirmSystems
             long inVal = 0, units = 0; // input value per batch at the prices the margin used
             foreach (var i in r.Inputs) { inVal += i.Quantity * Markets.UnitValue(data, s, b.City, i.Good); units += i.Quantity; }
 
+            // Units of each input this works bought at market this week (the rest it uses is own supply).
+            boughtNow.Clear();
             if (b.AutoBuyInputs && runs)
-                foreach (var i in r.Inputs)
+                for (int k = 0; k < r.Inputs.Length; k++)
                 {
+                    var i = r.Inputs[k];
                     long need = cap * i.Quantity - f.Inventory[s.Ix(b.City, i.Good)];
                     if (need <= 0) continue;
+                    // Own supply first: the firm's own goods waiting on offer in this town come back off offer before
+                    // the works buys the same good through a broker (it would pay the ask while its own stock sells at the bid).
+                    if (f.OnOffer[s.Ix(b.City, i.Good)] > 0)
+                    {
+                        need -= Trade.Logistics.Withdraw(s, f, b.City, i.Good, need);
+                        if (need <= 0) continue;
+                    }
                     long mid = Markets.UnitValue(data, s, b.City, i.Good);
                     var (got, paid) = Markets.Buy(data, s, f, b.City, i.Good, Markets.BuyableWithin(data, s, b.City, i.Good, need, Markets.AutoBuyCeiling));
                     if (got <= 0) continue;
+                    boughtNow[k] = got;
                     // What buying through the market cost over its middle price: the broker's commission, and the rest is the spread.
                     long fee = Markets.FeeIn(data, s, b.City, i.Good, paid, purchase: true);
                     b.Book(Building.Acct.InputUnitsBought, got);
@@ -94,7 +108,16 @@ internal static class FirmSystems
 
             if (batches > 0)
             {
-                foreach (var i in r.Inputs) f.Inventory[s.Ix(b.City, i.Good)] -= batches * i.Quantity;
+                for (int k = 0; k < r.Inputs.Length; k++)
+                {
+                    var i = r.Inputs[k];
+                    int ix = s.Ix(b.City, i.Good);
+                    f.Inventory[ix] -= batches * i.Quantity;
+                    // Own supply used counts as disposed of for honest books: a works whose output the firm's own works use
+                    // next door has not left it unsold (it is transferred at the quoted price, as the user books it).
+                    long own = Math2.MaxLong(0, batches * i.Quantity - boughtNow[k]);
+                    if (own > 0 && f.SoldUnitsThisMonth.Length > 0) f.SoldUnitsThisMonth[ix] = Math2.SatAdd(f.SoldUnitsThisMonth[ix], own);
+                }
                 // Share of output not delivered: agency loss (ADR-005, with appointees), then know-how (Dynasty.Productivity).
                 Fixed loss = Fixed.One - (Fixed.One - Dynasty.DynastyManagement.BuildingLoss(data, s, b, managed))
                     * Dynasty.Productivity.KnowHowFactor(data, s, b, managed);
@@ -189,7 +212,9 @@ internal static class FirmSystems
             {
                 if (!sells[ix] || f.Inventory[ix] <= 0) continue;
                 int city = ix / s.GoodCount, good = ix % s.GoodCount;
-                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, f.Inventory[ix], Markets.AutoSellFloor));
+                long surplus = f.Inventory[ix] - Trade.Logistics.OwnWorksReserve(data, s, f.Index, city, good);
+                if (surplus <= 0) continue;
+                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, surplus, Markets.AutoSellFloor));
             }
         }
     }

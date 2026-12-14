@@ -53,6 +53,13 @@ public static class Logistics
         return use;
     }
 
+    /// <summary>
+    /// What a works' "sell output here" holds back for the firm's own works in the same town before it offers the rest:
+    /// a month of their use at full capacity (the works' yard, which is free storage, ADR-027). Own supply comes before the market.
+    /// </summary>
+    public static long OwnWorksReserve(GameData data, WorldState s, int firm, int city, int good) =>
+        GameClock.WeeksPerMonth * WeeklyUse(data, s, firm, city, good);
+
     /// <summary>Units a Keep order holds back now.</summary>
     public static long KeepAmount(GameData data, WorldState s, WarehouseOrder o) =>
         o.Weeks > 0 ? o.Weeks * WeeklyUse(data, s, o.Firm, o.City, o.Good) : o.Amount;
@@ -137,6 +144,10 @@ public static class Logistics
                     {
                         int ix = s.Ix(b.City, op.Good);
                         if (free[ix] <= 0 || !data.Cities[b.City].HasMarket[op.Good]) continue;
+                        // The firm's own works here are supplied first; only the surplus over their month's use goes on offer.
+                        long reserve = Math2.MinLong(free[ix], OwnWorksReserve(data, s, f.Index, b.City, op.Good));
+                        free[ix] -= reserve;
+                        if (free[ix] <= 0) continue;
                         long floor = Markets.AutoSellFloor.MulRound(s.PriceFarthings[ix]);
                         free[ix] -= Offer(data, s, f, b.City, op.Good, free[ix], floor);
                     }
