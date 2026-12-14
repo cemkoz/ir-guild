@@ -152,6 +152,7 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("carriersPayWedge")] bool CarriersPayWedge = false,
     [property: JsonPropertyName("carrierYieldMultiplier")] decimal CarrierYieldMultiplier = 0m,
     [property: JsonPropertyName("worksProfitOnSales")] bool WorksProfitOnSales = false,
+    [property: JsonPropertyName("backgroundSmoothBand")] decimal BackgroundSmoothBand = 0m,
     [property: JsonPropertyName("creditCollateralShare")] decimal CreditCollateralShare = 0m,
     [property: JsonPropertyName("creditInterestAnnual")] decimal CreditInterestAnnual = 0m,
     [property: JsonPropertyName("transportModes")] IReadOnlyDictionary<string, TransportModeFile>? TransportModes = null,

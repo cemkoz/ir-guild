@@ -232,6 +232,18 @@ internal static class EconomySystems
         }
     }
 
+    /// <summary>Background utilisation (economy.backgroundSmoothBand b): full output while the margin is positive; below break-even
+    /// putting-out work tapers (fewer hands, shorter weeks) as u = 1 + margin/(b·c), c = unit cost, reaching 0 at margin −b·c.
+    /// b = 0 is the old on/off rule, which made workshops' input buying jump week to week around break-even.</summary>
+    internal static long SmoothedBatches(long batches, long margin, long unitCost, Fixed band)
+    {
+        long width = band > Fixed.Zero ? band.MulRound(unitCost) : 0;
+        if (width <= 0) return margin > 0 ? batches : 0;
+        if (margin <= -width) return 0;
+        if (margin >= 0) return batches;
+        return (long)((Int128)batches * (margin + width) / width);
+    }
+
     /// <summary>One week of a background workshop running recipe <paramref name="recipe"/> in town c, up to its monthly batches,
     /// when it pays at local prices and while inputs last.</summary>
     private static void RunBackground(GameData data, WorldState s, int c, int recipe, long batchesPerMonth, int week, Fixed costMultiplier, int incumbentSlot = -1)
@@ -261,7 +273,8 @@ internal static class EconomySystems
         long batches = GameClock.Slice(batchesPerMonth, week, GameClock.WeeksPerMonth);
         if (!incumbent || e.IncumbentMode == 0)
         {
-            if (margin <= 0) return;
+            batches = SmoothedBatches(batches, margin, conv + inputCost, e.BackgroundSmoothBand);
+            if (batches <= 0) return;
         }
         else if (margin <= 0)
         {

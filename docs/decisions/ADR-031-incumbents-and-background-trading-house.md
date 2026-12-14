@@ -53,3 +53,7 @@ problem has a fix. The candidate fix is incumbents with a sunk-labour share belo
 Cem chose "Honest books + add alkali buyers". `economy.worksProfitOnSales`: a works selling locally books profit only on the
 share of its month's output that its firm sold in that town (the rest is written off from Sales). The build estimate sells only
 what the town absorbs in a month. Interim soda demand in cities.json `industrialDemandPerMonth` (calibration log, 2026-12-14).
+
+## Addendum (2026-12-14): background workshops taper
+`economy.backgroundSmoothBand` (0.1): below break-even a background workshop's output falls linearly to 0 at a loss of 10% of
+unit cost, instead of stopping outright. Default 0 keeps the old on/off rule and the old state hash. Calibration log, 2026-12-14.

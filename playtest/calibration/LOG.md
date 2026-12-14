@@ -138,3 +138,18 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
   Goods-catalogue wave 1 (soap/glass works) deletes these.
 - Effects (8 seeds): AI houses alive 56 → 57/64, top share 32% → 31%; scorecard J to 1815 588 → 516; league alkali ROA 34/21/27 →
   31/37/20; bots ±2pp. towns.json refitted (gap 5.6%).
+
+## 2026-12-14 — smoother demand (Cem: "demand wiggles around a lot from day to day")
+- Source: background workshops ran full or not at all around break-even, so their input buying jumped 30–60% week to week
+  (Sheffield pig iron, Manchester yarn); carriers also run an on/off shipping cycle of ~10 weeks on thin routes (Liverpool→
+  Manchester raw cotton, Newcastle→London coal).
+- `economy.backgroundSmoothBand: 0.1`: below break-even a workshop's output tapers linearly, u = 1 + margin/(0.1 × unit cost),
+  0 at a 10% loss (putting-out hands laid off by degrees). One-sided: full output while it pays. A ±10% symmetric band was
+  tried and rejected (J 814 → 1307: it cut output below full while still profitable). **placeholder-phase0** width.
+- Snapshot demand (`AbsorptionPerWeek`) now shows the 4-week average only (was max of this week and the average).
+- Weekly |Δ|/mean of shown demand: yarn 0.07 → 0.01, pig iron 0.25 → 0.03; Liverpool cotton 0.27 and Newcastle coal 0.22 unchanged
+  (carrier cycle). Halving/quartering carrier gain (traderShareOfStockPerMonth 0.25/0.125) cuts those to 0.22/0.12, but J 809 → 1524
+  (slower arbitrage, economy-wide 1800 profit rate 37% → >50%): rejected.
+- Effects (8 seeds): J 814 → 809 (iron frontier z² 100 → 1; economy-wide 33.8% → 36.7%; no frontier spinning works by 1795 in the
+  hands-off run, so that moment goes unmatched); AI houses alive 58 → 54/64 (pemberton). towns.json refitted (worst gap 10.3%).
+  Tests: town-growth 10-year gap asserted > 750 (measured 1,064); telegraph stale-news test now sets up a London→Newcastle cloth flow.
