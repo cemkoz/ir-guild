@@ -165,7 +165,6 @@ internal static class FirmSystems
     private static void WriteDownUnsold(GameData data, WorldState s)
     {
         // Every recipe in data/game has one output, so a works' delivered units this month are its output units less its losses.
-        static long Delivered(Building x) => Math2.MaxLong(0, x.AcctThisMonth[(int)Building.Acct.OutputMade] - x.AcctThisMonth[(int)Building.Acct.OutputLost]);
         var masks = new bool[s.Firms.Count][];
         bool Sells(Building x) => Trade.Logistics.SellsLocally(data, s, x, masks[x.Firm] ??= Trade.Logistics.SellMask(s, x.Firm));
 
@@ -183,10 +182,10 @@ internal static class FirmSystems
                 foreach (var x in s.Buildings)
                     if (x.Firm == b.Firm && x.City == b.City && Sells(x) && x.BatchesThisMonth > 0)
                         foreach (var xo in data.Recipes[Tech.Technology.Of(data, x).Recipe].Outputs)
-                            if (xo.Good == o.Good) total = Math2.SatAdd(total, Delivered(x));
+                            if (xo.Good == o.Good) total = Math2.SatAdd(total, x.BatchesThisMonth * xo.Quantity);
                 long sold = f.SoldUnitsThisMonth[ix];
                 if (total <= 0 || sold >= total) continue;
-                long mine = Delivered(b);
+                long mine = b.BatchesThisMonth * o.Quantity;
                 long unsold = (long)((Int128)mine * (total - sold) / total);
                 cut = Math2.SatAdd(cut, unsold * Markets.UnitValue(data, s, b.City, o.Good));
             }
