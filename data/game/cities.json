@@ -123,10 +123,10 @@
     "mapX": 842,
     "mapY": 891,
     "plots": {
-      "town": 12,
-      "riverside": 6,
-      "wharf": 6,
-      "field": 4,
+      "town": 15,
+      "riverside": 8,
+      "wharf": 11,
+      "field": 8,
       "pithead": 2
     }
   },
@@ -281,10 +281,10 @@
     "mapX": 315,
     "mapY": 238,
     "plots": {
-      "riverside": 9,
+      "riverside": 11,
       "wharf": 4,
-      "town": 5,
-      "field": 3,
+      "town": 8,
+      "field": 5,
       "pithead": 2
     }
   },
@@ -445,10 +445,10 @@
     "mapX": 400,
     "mapY": 568,
     "plots": {
-      "town": 7,
-      "wharf": 3,
+      "town": 11,
+      "wharf": 5,
       "riverside": 1,
-      "field": 1,
+      "field": 3,
       "pithead": 2
     }
   },
@@ -573,10 +573,10 @@
     "mapX": 130,
     "mapY": 261,
     "plots": {
-      "town": 6,
+      "town": 8,
       "riverside": 2,
-      "wharf": 6,
-      "field": 3,
+      "wharf": 10,
+      "field": 4,
       "pithead": 2
     }
   },
@@ -703,9 +703,9 @@
     "mapX": 507,
     "mapY": 271,
     "plots": {
-      "town": 6,
-      "riverside": 6,
-      "field": 3,
+      "town": 8,
+      "riverside": 8,
+      "field": 5,
       "pithead": 3
     }
   },
@@ -850,10 +850,10 @@
     "mapY": 0,
     "plots": {
       "pithead": 6,
-      "wharf": 4,
-      "town": 4,
+      "wharf": 7,
+      "town": 6,
       "riverside": 2,
-      "field": 2
+      "field": 3
     }
   },
   {
