@@ -3,7 +3,7 @@ using IRGuild.Sim.Data;
 
 namespace IRGuild.Sim.Press;
 
-// Historical headlines (ADR-036): stories from Britain 1770–1914 that the papers print as flavour, either on their historical date or
+// Historical headlines (ADR-037): stories from Britain 1770–1914 that the papers print as flavour, either on their historical date or
 // when the matching thing happens in this game. Raw shape of data/game/headlines.json (schema: data/schemas/game/headlines.schema.json).
 
 public sealed class HeadlinesFile

@@ -184,7 +184,7 @@ public sealed class CandidateGenerator
         for (int c = 0; c < d.Cities.Count; c++)
             foreach (var bt in d.BuildingTypes)
             {
-                if (!CanBuildAt(d, c, bt) || x.FreePlots(c, bt) == 0) continue;
+                if (!CanBuildAt(d, c, bt) || !x.MayBuild(bt) || x.FreePlots(c, bt) == 0) continue;
                 Plan? best = null;
                 foreach (var m in NewMethods(x, bt)) // method choice (ADR-012): keep the best return per site and type
                 {
@@ -296,7 +296,7 @@ public sealed class CandidateGenerator
                 int g = link.Good;
                 for (int c1 = 0; c1 < d.Cities.Count; c1++)
                 {
-                    if (!CanBuildAt(d, c1, up) || x.FreePlots(c1, up) == 0) continue;
+                    if (!CanBuildAt(d, c1, up) || !x.MayBuild(up) || !x.MayBuild(down) || x.FreePlots(c1, up) == 0) continue;
                     var upIn = InputCost(x, c1, ru, mu.Batches);
                     if (upIn is null) continue;
                     for (int c2 = 0; c2 < d.Cities.Count; c2++)

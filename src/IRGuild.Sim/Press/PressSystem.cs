@@ -26,7 +26,7 @@ public static class PressSystem
                 if (Due(s, hd.Stories[i])) s.Press.StoryDone[i] = true;
     }
 
-    // ---------------------------------------------------------------- historical headlines (ADR-036)
+    // ---------------------------------------------------------------- historical headlines (ADR-037)
 
     /// <summary>Whether the story has fallen due: its date has come, or its game event has happened.</summary>
     private static bool Due(WorldState s, Story st) => st.Trigger is { } t ? Holds(s, t) : s.Tick >= st.Tick;

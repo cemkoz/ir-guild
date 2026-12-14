@@ -1,0 +1,995 @@
+id: uk_brick_production_and_bricks_per_house_1784_1850
+title: England & Wales annual brick-tax production series (1785-1849, Shannon 1934) and bricks-per-house benchmarks
+unit_source: millions of bricks (annual output), count of bricks per dwelling, or share (see breakdown name)
+unit_normalised: mixed (see breakdown name)
+geography: England and Wales (Great Britain ratio noted)
+breakdown:
+- bricks_per_house_large_townhouse_villa
+- bricks_per_house_middling_terrace
+- bricks_per_house_national_average
+- bricks_per_house_working_class_cottage
+- ew_bricks_charged_with_duty_millions
+- scotland_share_of_gb_brick_excise
+observations:
+- year: 1785
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 463.1
+  value_normalised: 463.1
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 453.8
+  high: 472.4
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934). First full fiscal year of Brick Tax enacted Sept 1784 (24 Geo. III, c. 24, 2s 6d/1,000).
+- year: 1786
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 565.6
+  value_normalised: 565.6
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 554.3
+  high: 576.9
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1787
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 651.9
+  value_normalised: 651.9
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 638.9
+  high: 664.9
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1788
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 629.2
+  value_normalised: 629.2
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 616.6
+  high: 641.8
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1789
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 650.7
+  value_normalised: 650.7
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 637.7
+  high: 663.7
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1790
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 730.5
+  value_normalised: 730.5
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 715.9
+  high: 745.1
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1791
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 778.9
+  value_normalised: 778.9
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 763.3
+  high: 794.5
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1792
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 858.4
+  value_normalised: 858.4
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 841.2
+  high: 875.6
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1793
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 848.2
+  value_normalised: 848.2
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 831.2
+  high: 865.2
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1794
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 673.4
+  value_normalised: 673.4
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 659.9
+  high: 686.9
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1795
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 596.1
+  value_normalised: 596.1
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 584.2
+  high: 608.0
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1796
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 575.3
+  value_normalised: 575.3
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 563.8
+  high: 586.8
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1797
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 517.2
+  value_normalised: 517.2
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 506.9
+  high: 527.5
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1798
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 469.0
+  value_normalised: 469.0
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 459.6
+  high: 478.4
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1799
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 482.1
+  value_normalised: 482.1
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 472.5
+  high: 491.7
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1800
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 608.8
+  value_normalised: 608.8
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 596.6
+  high: 621.0
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1801
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 686.6
+  value_normalised: 686.6
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 672.9
+  high: 700.3
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1802
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 770.3
+  value_normalised: 770.3
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 754.9
+  high: 785.7
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1803
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 818.8
+  value_normalised: 818.8
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 802.4
+  high: 835.2
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934). Brick duty raised to 5s/1,000 in 1803 (5s 10d/1,000 in 1805).
+- year: 1804
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 820.6
+  value_normalised: 820.6
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 804.2
+  high: 837.0
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1805
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 889.4
+  value_normalised: 889.4
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 871.6
+  high: 907.2
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1806
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 882.2
+  value_normalised: 882.2
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 864.6
+  high: 899.8
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1807
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 836.4
+  value_normalised: 836.4
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 819.7
+  high: 853.1
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1808
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 810.4
+  value_normalised: 810.4
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 794.2
+  high: 826.6
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1809
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 826.8
+  value_normalised: 826.8
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 810.3
+  high: 843.3
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1810
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 912.5
+  value_normalised: 912.5
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 894.2
+  high: 930.8
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1811
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 945.1
+  value_normalised: 945.1
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 926.2
+  high: 964.0
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1812
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 925.8
+  value_normalised: 925.8
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 907.3
+  high: 944.3
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1813
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 835.1
+  value_normalised: 835.1
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 818.4
+  high: 851.8
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1814
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 768.3
+  value_normalised: 768.3
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 752.9
+  high: 783.7
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1815
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 778.0
+  value_normalised: 778.0
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 762.4
+  high: 793.6
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1816
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 673.0
+  value_normalised: 673.0
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 659.5
+  high: 686.5
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1817
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 701.7
+  value_normalised: 701.7
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 687.7
+  high: 715.7
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1818
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 952.1
+  value_normalised: 952.1
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 933.1
+  high: 971.1
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1819
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1101.6
+  value_normalised: 1101.6
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1079.6
+  high: 1123.6
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1820
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 949.2
+  value_normalised: 949.2
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 930.2
+  high: 968.2
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1821
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 899.2
+  value_normalised: 899.2
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 881.2
+  high: 917.2
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1822
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1019.5
+  value_normalised: 1019.5
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 999.1
+  high: 1039.9
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1823
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1244.7
+  value_normalised: 1244.7
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1219.8
+  high: 1269.6
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1824
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1463.2
+  value_normalised: 1463.2
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1433.9
+  high: 1492.5
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1825
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1948.8
+  value_normalised: 1948.8
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1909.8
+  high: 1987.8
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934). 1825 urban/canal speculative building boom peak (1,948.8m bricks!).
+- year: 1826
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1350.2
+  value_normalised: 1350.2
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1323.2
+  high: 1377.2
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1827
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1103.3
+  value_normalised: 1103.3
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1081.2
+  high: 1125.4
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1828
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1078.8
+  value_normalised: 1078.8
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1057.2
+  high: 1100.4
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1829
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1109.6
+  value_normalised: 1109.6
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1087.4
+  high: 1131.8
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1830
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1091.3
+  value_normalised: 1091.3
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1069.5
+  high: 1113.1
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1831
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1125.4
+  value_normalised: 1125.4
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1102.9
+  high: 1147.9
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1832
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 971.9
+  value_normalised: 971.9
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 952.5
+  high: 991.3
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1833
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1011.3
+  value_normalised: 1011.3
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 991.1
+  high: 1031.5
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1834
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1152.4
+  value_normalised: 1152.4
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1129.4
+  high: 1175.4
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1835
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1349.3
+  value_normalised: 1349.3
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1322.3
+  high: 1376.3
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1836
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1606.1
+  value_normalised: 1606.1
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1574.0
+  high: 1638.2
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1837
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1478.2
+  value_normalised: 1478.2
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1448.6
+  high: 1507.8
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1838
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1427.0
+  value_normalised: 1427.0
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1398.5
+  high: 1455.5
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1839
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1568.7
+  value_normalised: 1568.7
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1537.3
+  high: 1600.1
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1840
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1677.8
+  value_normalised: 1677.8
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1644.2
+  high: 1711.4
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1841
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1423.8
+  value_normalised: 1423.8
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1395.3
+  high: 1452.3
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1842
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1271.9
+  value_normalised: 1271.9
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1246.5
+  high: 1297.3
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1843
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1158.9
+  value_normalised: 1158.9
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1135.7
+  high: 1182.1
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1844
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1420.7
+  value_normalised: 1420.7
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1392.3
+  high: 1449.1
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1845
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1820.7
+  value_normalised: 1820.7
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1784.3
+  high: 1857.1
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1846
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 2039.7
+  value_normalised: 2039.7
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1998.9
+  high: 2080.5
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1847
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 2193.8
+  value_normalised: 2193.8
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 2149.9
+  high: 2237.7
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934). All-time brick-tax peak during Railway Mania (2,193.8m bricks — includes viaducts, stations, tunnels
+    & urban terraces!).
+- year: 1848
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1461.0
+  value_normalised: 1461.0
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1431.8
+  high: 1490.2
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934).
+- year: 1849
+  breakdown: ew_bricks_charged_with_duty_millions
+  value: 1462.7
+  value_normalised: 1462.7
+  type: observed
+  confidence: high
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction.
+  low: 1433.4
+  high: 1492.0
+  band_basis: author_range
+  notes: Official England & Wales bricks charged with Excise duty (millions; fiscal year ending July/Jan per Shannon
+    1934). Final full fiscal year before Brick Tax repeal in 1850 (13 Vict., c. 9).
+- year: 1830
+  breakdown: bricks_per_house_working_class_cottage
+  value: 16000
+  value_normalised: 16000
+  type: estimate
+  confidence: medium
+  source: H. A. Shannon (1934), Economica 1(3):300-318; J. Parry Lewis, Building Cycles and Britain's Growth (1965),
+    ch. 2-3; J. Burnett, A Social History of Housing 1815-1985 (1986), ch. 3-6.
+  low: 12000
+  high: 22000
+  band_basis: range_of_estimates
+  notes: 'Two-up two-down / back-to-back terraced industrial working-class cottage (shared party walls, 9-inch brick
+    outer walls: ~12,000-20,000 bricks).'
+- year: 1830
+  breakdown: bricks_per_house_national_average
+  value: 28000
+  value_normalised: 28000
+  type: estimate
+  confidence: medium
+  source: H. A. Shannon (1934), Economica 1(3):300-318; J. Parry Lewis, Building Cycles and Britain's Growth (1965),
+    ch. 2-3; J. Burnett, A Social History of Housing 1815-1985 (1986), ch. 3-6.
+  low: 20000
+  high: 35000
+  band_basis: range_of_estimates
+  notes: 'Standard building-cycle average across all England & Wales residential completions (Shannon 1934 / Parry
+    Lewis 1965: ~20,000-30,000 bricks per dwelling; note total brick output also covers factories, mills, sewers,
+    canal bridges & railway viaducts).'
+- year: 1830
+  breakdown: bricks_per_house_middling_terrace
+  value: 42000
+  value_normalised: 42000
+  type: estimate
+  confidence: medium
+  source: H. A. Shannon (1934), Economica 1(3):300-318; J. Parry Lewis, Building Cycles and Britain's Growth (1965),
+    ch. 2-3; J. Burnett, A Social History of Housing 1815-1985 (1986), ch. 3-6.
+  low: 32000
+  high: 55000
+  band_basis: range_of_estimates
+  notes: 'Three-storey middling-class Georgian/Victorian brick terraced house (London/provincial towns: ~35,000-50,000
+    bricks).'
+- year: 1830
+  breakdown: bricks_per_house_large_townhouse_villa
+  value: 95000
+  value_normalised: 95000
+  type: estimate
+  confidence: low
+  source: H. A. Shannon (1934), Economica 1(3):300-318; J. Parry Lewis, Building Cycles and Britain's Growth (1965),
+    ch. 2-3; J. Burnett, A Social History of Housing 1815-1985 (1986), ch. 3-6.
+  low: 70000
+  high: 130000
+  band_basis: judgement
+  notes: Large upper-class detached villa or 4-storey Belgravia/Bloomsbury townhouse with rear mews/walls (~80,000-120,000
+    bricks).
+- year: 1830
+  breakdown: scotland_share_of_gb_brick_excise
+  value: 0.025
+  value_normalised: 0.025
+  type: observed
+  confidence: medium
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica (New Series) 1(3) (1934), Table A, pp. 300-318;
+    NBER Macrohistory Series m01072 / FRED A02072GB37000A390NNBR (England & Wales bricks charged with excise duty);
+    B. R. Mitchell, British Historical Statistics (1988), Building & Construction. G. R. Porter (1851).
+  low: 0.015
+  high: 0.04
+  band_basis: author_range
+  notes: Scotland accounted for only ~2-3% of GB brick excise (stone building predominated in Scotland — Glasgow/Edinburgh
+    sandstone tenements), so E&W series represents ~97-98% of GB brick output.
+notes: 'T18 Deliverable 3b: Complete 65-year annual brick excise production series (1785-1849) verbatim from H.
+  A. Shannon (1934, Economica) via NBER Macrohistory / FRED A02072GB37000A390NNBR (tax enacted late 1784, repealed
+  1850), paired with bricks-per-house benchmarks by dwelling tier (Shannon 1934; Parry Lewis 1965; Burnett 1986).
+  Note that 1845-1848 brick spikes reflect railway viaducts, tunnels & stations alongside housing.'

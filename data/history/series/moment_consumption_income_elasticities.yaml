@@ -1,0 +1,192 @@
+id: moment_consumption_income_elasticities
+title: 'Calibration moments: Engel / income elasticities of demand for wave-1 consumer goods (1770-1914)'
+unit_source: 'elasticity (dimensionless: % change in quantity / % change in income)'
+unit_normalised: elasticity
+geography: Great Britain / United Kingdom
+breakdown:
+- beer_income_elasticity_rural_poor
+- beer_income_elasticity_urban_all_classes
+- sugar_income_elasticity
+- tea_income_elasticity
+- tobacco_income_elasticity
+- meat_income_elasticity
+- soap_income_elasticity
+- woollen_cloth_income_elasticity
+- earthenware_income_elasticity
+- glass_income_elasticity
+- paper_income_elasticity
+- bread_and_grain_income_elasticity
+observations:
+- year: 1800
+  breakdown: beer_income_elasticity_rural_poor
+  value: 3.03
+  value_normalised: 3.03
+  type: estimate
+  confidence: medium
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', Economic History Review 48(2)
+    (1995), Tables 2-3, pp. 215-237.
+  low: 1.8
+  high: 3.5
+  band_basis: author_range
+  notes: 'Clark, Huberman & Lindert (1995) baseline Davies/Eden 1787-1796 rural labourer budget elasticity (=3.03):
+    very high luxury elasticity at subsistence margins where many poor families bought zero commercial beer.'
+- year: 1860
+  breakdown: beer_income_elasticity_urban_all_classes
+  value: 0.95
+  value_normalised: 0.95
+  type: estimate
+  confidence: low
+  source: S. Horrell, 'Home Demand and British Industrialization', Journal of Economic History 56(3) (1996), Tables
+    4-6, pp. 561-604. A. R. Prest, Consumers' Expenditure in the United Kingdom, 1900-1919 (1954), ch. 2-12; N.
+    F. R. Crafts (1985), British Economic Growth during the Industrial Revolution.
+  low: 0.65
+  high: 1.35
+  band_basis: range_of_estimates
+  notes: 'Aggregate urban/national income elasticity across 19th century: strongly pro-cyclical in mid-Victorian
+    boom (1860-76) then moderating toward ~0.6-0.8 in Edwardian budgets (Prest 1954; Wilson 1940).'
+- year: 1800
+  breakdown: sugar_income_elasticity
+  value: 0.87
+  value_normalised: 0.87
+  type: estimate
+  confidence: medium
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', Economic History Review 48(2)
+    (1995), Tables 2-3, pp. 215-237. J. Mokyr, 'Is There Still Life in the Pessimist Case? Consumption during the
+    Industrial Revolution, 1790-1850', JEH 48(1) (1988), pp. 69-92.
+  low: 0.65
+  high: 1.15
+  band_basis: author_range
+  notes: Clark, Huberman & Lindert (1995) rural budget elasticity = 0.866 (~0.87); Mokyr (1988) notes high own-price
+    elasticity (~-0.7 to -1.0) alongside ~0.8-1.0 income elasticity during 1790-1850, declining toward ~0.4-0.5
+    by 1900 as sugar became a staple.
+- year: 1800
+  breakdown: tea_income_elasticity
+  value: 0.78
+  value_normalised: 0.78
+  type: estimate
+  confidence: low
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', Economic History Review 48(2)
+    (1995), Tables 2-3, pp. 215-237. J. Mokyr, 'Is There Still Life in the Pessimist Case? Consumption during the
+    Industrial Revolution, 1790-1850', JEH 48(1) (1988), pp. 69-92. S. Horrell, 'Home Demand and British Industrialization',
+    Journal of Economic History 56(3) (1996), Tables 4-6, pp. 561-604.
+  low: 0.55
+  high: 1.05
+  band_basis: range_of_estimates
+  notes: Income elasticity ~0.7-0.9 in late 18th/early 19th c. (lower than meat/beer because tea substituted for
+    milk & small beer in poor budgets; fell to ~0.4-0.5 by 1900 as universal working-class staple).
+- year: 1850
+  breakdown: tobacco_income_elasticity
+  value: 0.85
+  value_normalised: 0.85
+  type: estimate
+  confidence: low
+  source: S. Horrell, 'Home Demand and British Industrialization', Journal of Economic History 56(3) (1996), Tables
+    4-6, pp. 561-604. A. R. Prest, Consumers' Expenditure in the United Kingdom, 1900-1919 (1954), ch. 2-12; N.
+    F. R. Crafts (1985), British Economic Growth during the Industrial Revolution.
+  low: 0.55
+  high: 1.15
+  band_basis: range_of_estimates
+  notes: Income elasticity ~0.8-1.0 in Victorian working/middling budgets; habitual adult-male consumption became
+    less elastic (~0.5-0.7) by 1900-1914 (Prest 1954).
+- year: 1800
+  breakdown: meat_income_elasticity
+  value: 0.87
+  value_normalised: 0.87
+  type: estimate
+  confidence: medium
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', Economic History Review 48(2)
+    (1995), Tables 2-3, pp. 215-237. S. Horrell, 'Home Demand and British Industrialization', Journal of Economic
+    History 56(3) (1996), Tables 4-6, pp. 561-604.
+  low: 0.7
+  high: 1.15
+  band_basis: author_range
+  notes: Clark, Huberman & Lindert (1995) Davies/Eden rural budget elasticity = 0.87 (Horrell 1996 finds ~0.8-1.1
+    across urban/industrial working budgets; strongest food-upgrade margin alongside dairy).
+- year: 1850
+  breakdown: soap_income_elasticity
+  value: 0.75
+  value_normalised: 0.75
+  type: estimate
+  confidence: low
+  source: S. Horrell, 'Home Demand and British Industrialization', Journal of Economic History 56(3) (1996), Tables
+    4-6, pp. 561-604. A. R. Prest, Consumers' Expenditure in the United Kingdom, 1900-1919 (1954), ch. 2-12; N.
+    F. R. Crafts (1985), British Economic Growth during the Industrial Revolution.
+  low: 0.5
+  high: 1.05
+  band_basis: judgement
+  notes: Necessity-to-comfort hygiene good in household budgets (Horrell 1996 soap/candles/fuel group ~0.6-0.9;
+    strong own-price response to 1833/1853 excise cuts and Leblanc alkali cheapening).
+- year: 1850
+  breakdown: woollen_cloth_income_elasticity
+  value: 1.25
+  value_normalised: 1.25
+  type: estimate
+  confidence: low
+  source: S. Horrell, 'Home Demand and British Industrialization', Journal of Economic History 56(3) (1996), Tables
+    4-6, pp. 561-604. A. R. Prest, Consumers' Expenditure in the United Kingdom, 1900-1919 (1954), ch. 2-12; N.
+    F. R. Crafts (1985), British Economic Growth during the Industrial Revolution.
+  low: 0.95
+  high: 1.55
+  band_basis: range_of_estimates
+  notes: Clothing/woollens Engel elasticity > 1.0 in Horrell (1996) & Crafts (1985) (~1.1-1.4); middling & upper
+    households spent a far higher share on tailored woollen suits/coats/carpets than labourers.
+- year: 1850
+  breakdown: earthenware_income_elasticity
+  value: 1.35
+  value_normalised: 1.35
+  type: estimate
+  confidence: low
+  source: S. Horrell, 'Home Demand and British Industrialization', Journal of Economic History 56(3) (1996), Tables
+    4-6, pp. 561-604. A. R. Prest, Consumers' Expenditure in the United Kingdom, 1900-1919 (1954), ch. 2-12; N.
+    F. R. Crafts (1985), British Economic Growth during the Industrial Revolution.
+  low: 1.0
+  high: 1.75
+  band_basis: judgement
+  notes: Household durables & crockery/tableware (part of Horrell 1996 household-goods luxury bundle > 1.2; Weatherill
+    1988 shows strong middling-class ownership gradient for fine earthenware/china).
+- year: 1850
+  breakdown: glass_income_elasticity
+  value: 1.45
+  value_normalised: 1.45
+  type: estimate
+  confidence: low
+  source: S. Horrell, 'Home Demand and British Industrialization', Journal of Economic History 56(3) (1996), Tables
+    4-6, pp. 561-604. A. R. Prest, Consumers' Expenditure in the United Kingdom, 1900-1919 (1954), ch. 2-12; N.
+    F. R. Crafts (1985), British Economic Growth during the Industrial Revolution.
+  low: 1.1
+  high: 1.85
+  band_basis: judgement
+  notes: High income elasticity combining housing-quality demand (windows, plate glass, mirrors) and middling/upper-class
+    flint tableware; strongly depressed before 1845 excise repeal.
+- year: 1850
+  breakdown: paper_income_elasticity
+  value: 1.5
+  value_normalised: 1.5
+  type: estimate
+  confidence: low
+  source: A. R. Prest, Consumers' Expenditure in the United Kingdom, 1900-1919 (1954), ch. 2-12; N. F. R. Crafts
+    (1985), British Economic Growth during the Industrial Revolution. D. C. Coleman (1958), British Paper Industry.
+  low: 1.15
+  high: 1.9
+  band_basis: judgement
+  notes: Strong literacy & commercial/middling-class elasticity (books, newspapers, correspondence, stationery;
+    surged further as literacy rose from ~55% in 1800 to ~97% by 1900 and paper duty ended 1861).
+- year: 1800
+  breakdown: bread_and_grain_income_elasticity
+  value: 0.3
+  value_normalised: 0.3
+  type: estimate
+  confidence: medium
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', Economic History Review 48(2)
+    (1995), Tables 2-3, pp. 215-237. S. Horrell, 'Home Demand and British Industrialization', Journal of Economic
+    History 56(3) (1996), Tables 4-6, pp. 561-604.
+  low: 0.15
+  high: 0.45
+  band_basis: author_range
+  notes: 'Classic Engel staple anchor (Clark-Huberman-Lindert 1995 & Horrell 1996): low income elasticity (~0.2-0.4)
+    explaining why grain budget share fell steeply with rising income while meat, sugar, clothing & manufactures
+    rose.'
+notes: 'T18 Deliverable 2b: Income (Engel) elasticity calibration moments for Stone-Geary / LES demand modelling
+  across all 10 wave-1 consumer goods plus bread/grain as the low-elasticity staple anchor. Grounded in Clark, Huberman
+  & Lindert (1995 EcHR), Horrell (1996 JEH), Mokyr (1988 JEH), Crafts (1985), and Prest (1954). Note that elasticities
+  evolve over the century as luxuries (tea, sugar, soap, beer) become mass staples.'

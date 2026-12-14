@@ -18,6 +18,7 @@ internal static class FirmSystems
     /// </summary>
     public static void Buildings(GameData data, WorldState s, int week)
     {
+        Dynasty.Experience.PaySalaries(data, s, week); // ADR-036 hired expert managers
         foreach (var b in s.Buildings)
         {
             var f = s.Firms[b.Firm];

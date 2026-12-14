@@ -1,6 +1,6 @@
 {
   "calibration": "literature-recall-2026-12: dates and figures are from standard reference histories, recalled, not yet checked line by line against data/history; Research or Gemini to audit",
-  "notes": "Historical headlines (ADR-036). A story has a date (the day the news reached the British papers; foreign news carries its real lag) or an 'on' game event (act:<id> passed, line:<id> opened, panic:<shock year> begins). 'requires' must all hold and 'excludes' must all fail when it falls due, or the story is dropped for good. Whig and Tory slants override the plain text in the paper of that lean. No paper is in print before the Times (1785), so the 1770-84 stories wait for an earlier masthead. Acts and panics already print from the wire; stories here only add colour around them.",
+  "notes": "Historical headlines (ADR-037). A story has a date (the day the news reached the British papers; foreign news carries its real lag) or an 'on' game event (act:<id> passed, line:<id> opened, panic:<shock year> begins). 'requires' must all hold and 'excludes' must all fail when it falls due, or the story is dropped for good. Whig and Tory slants override the plain text in the paper of that lean. No paper is in print before the Times (1785), so the 1770-84 stories wait for an earlier masthead. Acts and panics already print from the wire; stories here only add colour around them.",
   "stories": [
     {
       "id": "boston_tea_party",

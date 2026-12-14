@@ -151,9 +151,10 @@ if (args[0] == "houses")
     string? diff = args.Length > 5 && args[5] != "default" ? args[5] : null;
     var lg = "leverager:utility,greedy:utility,cautious:utility,industrialist:utility,integrator:utility,balanced:utility".Split(',');
     // "balanced" and "cautious": one player-like bot in the player's seat against the houses (the difficulty yardstick).
-    HouseProbe.Run(GameData.LoadFromDirectory(FindDataDir()), hs, hy,
-        new[] { ("handsoff", Array.Empty<string>()), ("balanced", new[] { "balanced:utility" }), ("cautious", new[] { "cautious:utility" }), ("novice", new[] { "balanced:random" }), ("league", lg) },
-        n, od, Environment.ProcessorCount, Console.Out, diff);
+    // Optional 7th argument: comma list of lineups to run (default all).
+    var lineups = new[] { ("handsoff", Array.Empty<string>()), ("balanced", new[] { "balanced:utility" }), ("cautious", new[] { "cautious:utility" }), ("novice", new[] { "balanced:random" }), ("league", lg) };
+    if (args.Length > 6) lineups = lineups.Where(l => args[6].Split(',').Contains(l.Item1)).ToArray();
+    HouseProbe.Run(GameData.LoadFromDirectory(FindDataDir()), hs, hy, lineups, n, od, Environment.ProcessorCount, Console.Out, diff);
     Console.WriteLine($"houses → {od}");
     return 0;
 }

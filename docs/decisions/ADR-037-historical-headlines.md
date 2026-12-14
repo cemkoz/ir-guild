@@ -1,4 +1,4 @@
-# ADR-036: Historical headlines in the newspapers
+# ADR-037: Historical headlines in the newspapers
 
 **Status:** proposed (2026-12-14), awaiting Cem's OK. **Owner:** Engine / Research (headlines thread). Builds on ADR-030 (newspapers).
 

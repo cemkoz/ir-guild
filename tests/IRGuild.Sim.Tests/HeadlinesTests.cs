@@ -4,7 +4,7 @@ using IRGuild.Sim.Press;
 
 namespace IRGuild.Sim.Tests;
 
-/// <summary>Historical headlines (ADR-036): the data, the date and event triggers, the conditions, the party slants.</summary>
+/// <summary>Historical headlines (ADR-037): the data, the date and event triggers, the conditions, the party slants.</summary>
 public class HeadlinesTests
 {
     /// <summary>Fresh data with both papers in print from 1770 and the given stories in place of headlines.json.</summary>

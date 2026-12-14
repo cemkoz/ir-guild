@@ -8,7 +8,7 @@ GUI team's call. Cem approves screen mocks before implementation.
   `Circulation` (copies per issue), `CoverPence`, `StampPence`, `Value` (farthings, sale price), `Causes[]` (owner's editorial causes:
   act id, side).
 - `Issues[]` — the last 12 per paper: `Paper`, `Tick`, `Number`, `Sections[]` (`Business`, `Politics`, `Family`, `Advertisements`,
-  `Correspondence`, `News` (ADR-036: historical headlines, item kind `history_<category>`)). Each section holds `Items[]`: `Kind`, `Headline`, `Body`, `Author` (firm id or null for news), `Paid` (bool),
+  `Correspondence`, `News` (ADR-037: historical headlines, item kind `history_<category>`)). Each section holds `Items[]`: `Kind`, `Headline`, `Body`, `Author` (firm id or null for news), `Paid` (bool),
   `Target` (firm id, for attacks), `Act` (for campaigns).
 - `Quotes` (player only):
   - `Cost[paper][intensity]` in farthings, advert duty included;

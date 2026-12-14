@@ -1,0 +1,1204 @@
+id: uk_class_incomes_and_shares_1759_1911
+title: British social-class family shares, income shares, mean nominal & real incomes, and Broadberry GDP per capita
+  (1759-1913)
+unit_source: 'mixed: share (0-1), GBP current per family, GBP 1913 constant per family, GBP 2013 constant per capita
+  (see breakdown name)'
+unit_normalised: mixed (see breakdown name)
+geography: England and Wales (1759-1867); United Kingdom (1911); England (GDP/head)
+breakdown:
+- england_real_gdp_per_capita_2013_gbp
+- labouring_family_share
+- labouring_income_share
+- labouring_mean_income_nominal_gbp
+- labouring_mean_income_real_1913_gbp
+- middling_family_share
+- middling_income_share
+- middling_mean_income_nominal_gbp
+- middling_mean_income_real_1913_gbp
+- national_mean_income_per_family_nominal_gbp
+- national_mean_income_per_family_real_1913_gbp
+- upper_family_share
+- upper_income_share
+- upper_mean_income_nominal_gbp
+- upper_mean_income_real_1913_gbp
+observations:
+- year: 1759
+  breakdown: national_mean_income_per_family_nominal_gbp
+  value: 43.4
+  value_normalised: 43.4
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 38.0
+  high: 49.0
+  band_basis: range_of_estimates
+  notes: England and Wales. England & Wales (1,539,140 families; NI £66.8m). Pre-industrial baseline before cotton/steam
+    acceleration.
+- year: 1759
+  breakdown: national_mean_income_per_family_real_1913_gbp
+  value: 73.7
+  value_normalised: 73.7
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 64.5
+  high: 83.2
+  band_basis: range_of_estimates
+  notes: Deflated to 1913 GBP using BoE Millennium A47 CPI (1759=58.9, 1913=100). England and Wales.
+- year: 1759
+  breakdown: upper_family_share
+  value: 0.025
+  value_normalised: 0.025
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 0.018
+  high: 0.035
+  band_basis: range_of_estimates
+  notes: Share of families in upper tier (England and Wales). Three-class family shares sum to 1.000.
+- year: 1759
+  breakdown: upper_income_share
+  value: 0.24
+  value_normalised: 0.24
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 0.2
+  high: 0.28
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to upper tier (England and Wales). Sums to 1.000.
+- year: 1759
+  breakdown: upper_mean_income_nominal_gbp
+  value: 416.6
+  value_normalised: 416.6
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 354.1
+  high: 479.1
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £43.4 * (0.24/0.025) = £416.6/yr current (England and Wales).
+- year: 1759
+  breakdown: upper_mean_income_real_1913_gbp
+  value: 707.3
+  value_normalised: 707.3
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 601.2
+  high: 813.4
+  band_basis: range_of_estimates
+  notes: Real annual income per upper family in constant 1913 GBP (BoE A47 CPI=58.9, 1913=100).
+- year: 1759
+  breakdown: middling_family_share
+  value: 0.275
+  value_normalised: 0.275
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 0.23
+  high: 0.32
+  band_basis: range_of_estimates
+  notes: Share of families in middling tier (England and Wales). Three-class family shares sum to 1.000.
+- year: 1759
+  breakdown: middling_income_share
+  value: 0.41
+  value_normalised: 0.41
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 0.36
+  high: 0.46
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to middling tier (England and Wales). Sums to 1.000.
+- year: 1759
+  breakdown: middling_mean_income_nominal_gbp
+  value: 64.7
+  value_normalised: 64.7
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 55.0
+  high: 74.4
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £43.4 * (0.41/0.275) = £64.7/yr current (England and Wales).
+- year: 1759
+  breakdown: middling_mean_income_real_1913_gbp
+  value: 109.8
+  value_normalised: 109.8
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 93.4
+  high: 126.3
+  band_basis: range_of_estimates
+  notes: Real annual income per middling family in constant 1913 GBP (BoE A47 CPI=58.9, 1913=100).
+- year: 1759
+  breakdown: labouring_family_share
+  value: 0.7
+  value_normalised: 0.7
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 0.65
+  high: 0.75
+  band_basis: range_of_estimates
+  notes: Share of families in labouring tier (England and Wales). Three-class family shares sum to 1.000.
+- year: 1759
+  breakdown: labouring_income_share
+  value: 0.35
+  value_normalised: 0.35
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 0.3
+  high: 0.4
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to labouring tier (England and Wales). Sums to 1.000.
+- year: 1759
+  breakdown: labouring_mean_income_nominal_gbp
+  value: 21.7
+  value_normalised: 21.7
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 18.4
+  high: 25.0
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £43.4 * (0.35/0.7) = £21.7/yr current (England and Wales).
+- year: 1759
+  breakdown: labouring_mean_income_real_1913_gbp
+  value: 36.8
+  value_normalised: 36.8
+  type: estimate
+  confidence: medium
+  source: J. Massie (1760) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's Social Tables 1688-1812',
+    Explorations in Economic History 19(4) (1982), Table 2, pp. 393-398; CPI deflator from Bank of England Millennium
+    of Macroeconomic Data (v3.1), sheet A47.
+  low: 31.2
+  high: 42.4
+  band_basis: range_of_estimates
+  notes: Real annual income per labouring family in constant 1913 GBP (BoE A47 CPI=58.9, 1913=100).
+- year: 1801
+  breakdown: national_mean_income_per_family_nominal_gbp
+  value: 94.1
+  value_normalised: 94.1
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 82.0
+  high: 106.0
+  band_basis: range_of_estimates
+  notes: England and Wales. England & Wales (2,115,610 families; NI ~£199m). Wartime price surge (CPI 128.2 vs 58.9
+    in 1759) compressed real labouring gains despite higher nominal wages.
+- year: 1801
+  breakdown: national_mean_income_per_family_real_1913_gbp
+  value: 73.4
+  value_normalised: 73.4
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 63.9
+  high: 82.7
+  band_basis: range_of_estimates
+  notes: Deflated to 1913 GBP using BoE Millennium A47 CPI (1801=128.24, 1913=100). England and Wales.
+- year: 1801
+  breakdown: upper_family_share
+  value: 0.025
+  value_normalised: 0.025
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 0.018
+  high: 0.035
+  band_basis: range_of_estimates
+  notes: Share of families in upper tier (England and Wales). Three-class family shares sum to 1.000.
+- year: 1801
+  breakdown: upper_income_share
+  value: 0.27
+  value_normalised: 0.27
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 0.23
+  high: 0.31
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to upper tier (England and Wales). Sums to 1.000.
+- year: 1801
+  breakdown: upper_mean_income_nominal_gbp
+  value: 1016.3
+  value_normalised: 1016.3
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 863.9
+  high: 1168.7
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £94.1 * (0.27/0.025) = £1016.3/yr current (England and Wales).
+- year: 1801
+  breakdown: upper_mean_income_real_1913_gbp
+  value: 792.5
+  value_normalised: 792.5
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 673.7
+  high: 911.3
+  band_basis: range_of_estimates
+  notes: Real annual income per upper family in constant 1913 GBP (BoE A47 CPI=128.24, 1913=100).
+- year: 1801
+  breakdown: middling_family_share
+  value: 0.265
+  value_normalised: 0.265
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 0.22
+  high: 0.31
+  band_basis: range_of_estimates
+  notes: Share of families in middling tier (England and Wales). Three-class family shares sum to 1.000.
+- year: 1801
+  breakdown: middling_income_share
+  value: 0.39
+  value_normalised: 0.39
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 0.34
+  high: 0.44
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to middling tier (England and Wales). Sums to 1.000.
+- year: 1801
+  breakdown: middling_mean_income_nominal_gbp
+  value: 138.5
+  value_normalised: 138.5
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 117.7
+  high: 159.3
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £94.1 * (0.39/0.265) = £138.5/yr current (England and Wales).
+- year: 1801
+  breakdown: middling_mean_income_real_1913_gbp
+  value: 108.0
+  value_normalised: 108.0
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 91.8
+  high: 124.2
+  band_basis: range_of_estimates
+  notes: Real annual income per middling family in constant 1913 GBP (BoE A47 CPI=128.24, 1913=100).
+- year: 1801
+  breakdown: labouring_family_share
+  value: 0.71
+  value_normalised: 0.71
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 0.66
+  high: 0.76
+  band_basis: range_of_estimates
+  notes: Share of families in labouring tier (England and Wales). Three-class family shares sum to 1.000.
+- year: 1801
+  breakdown: labouring_income_share
+  value: 0.34
+  value_normalised: 0.34
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 0.29
+  high: 0.39
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to labouring tier (England and Wales). Sums to 1.000.
+- year: 1801
+  breakdown: labouring_mean_income_nominal_gbp
+  value: 45.1
+  value_normalised: 45.1
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 38.3
+  high: 51.9
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £94.1 * (0.34/0.71) = £45.1/yr current (England and Wales).
+- year: 1801
+  breakdown: labouring_mean_income_real_1913_gbp
+  value: 35.2
+  value_normalised: 35.2
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun (1806, 1801-03 social table) as revised by P. H. Lindert & J. G. Williamson, 'Revising England's
+    Social Tables 1688-1812', EEH 19(4) (1982), Table 3, pp. 400-405; CPI deflator from BoE Millennium v3.1, sheet
+    A47.
+  low: 29.9
+  high: 40.5
+  band_basis: range_of_estimates
+  notes: Real annual income per labouring family in constant 1913 GBP (BoE A47 CPI=128.24, 1913=100).
+- year: 1812
+  breakdown: national_mean_income_per_family_nominal_gbp
+  value: 115.0
+  value_normalised: 115.0
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 100.0
+  high: 130.0
+  band_basis: range_of_estimates
+  notes: England and Wales. England & Wales (~2.46m families; NI ~£283m). Napoleonic inflation peak (CPI 146.4 on
+    1913=100); high land rents & war profits widen upper share.
+- year: 1812
+  breakdown: national_mean_income_per_family_real_1913_gbp
+  value: 78.5
+  value_normalised: 78.5
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 68.3
+  high: 88.8
+  band_basis: range_of_estimates
+  notes: Deflated to 1913 GBP using BoE Millennium A47 CPI (1812=146.45, 1913=100). England and Wales.
+- year: 1812
+  breakdown: upper_family_share
+  value: 0.025
+  value_normalised: 0.025
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 0.018
+  high: 0.035
+  band_basis: range_of_estimates
+  notes: Share of families in upper tier (England and Wales). Three-class family shares sum to 1.000.
+- year: 1812
+  breakdown: upper_income_share
+  value: 0.29
+  value_normalised: 0.29
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 0.25
+  high: 0.33
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to upper tier (England and Wales). Sums to 1.000.
+- year: 1812
+  breakdown: upper_mean_income_nominal_gbp
+  value: 1334.0
+  value_normalised: 1334.0
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 1133.9
+  high: 1534.1
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £115.0 * (0.29/0.025) = £1334.0/yr current (England and Wales).
+- year: 1812
+  breakdown: upper_mean_income_real_1913_gbp
+  value: 910.9
+  value_normalised: 910.9
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 774.3
+  high: 1047.5
+  band_basis: range_of_estimates
+  notes: Real annual income per upper family in constant 1913 GBP (BoE A47 CPI=146.45, 1913=100).
+- year: 1812
+  breakdown: middling_family_share
+  value: 0.255
+  value_normalised: 0.255
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 0.215
+  high: 0.3
+  band_basis: range_of_estimates
+  notes: Share of families in middling tier (England and Wales). Three-class family shares sum to 1.000.
+- year: 1812
+  breakdown: middling_income_share
+  value: 0.38
+  value_normalised: 0.38
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 0.33
+  high: 0.43
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to middling tier (England and Wales). Sums to 1.000.
+- year: 1812
+  breakdown: middling_mean_income_nominal_gbp
+  value: 171.4
+  value_normalised: 171.4
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 145.7
+  high: 197.1
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £115.0 * (0.38/0.255) = £171.4/yr current (England and Wales).
+- year: 1812
+  breakdown: middling_mean_income_real_1913_gbp
+  value: 117.0
+  value_normalised: 117.0
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 99.5
+  high: 134.6
+  band_basis: range_of_estimates
+  notes: Real annual income per middling family in constant 1913 GBP (BoE A47 CPI=146.45, 1913=100).
+- year: 1812
+  breakdown: labouring_family_share
+  value: 0.72
+  value_normalised: 0.72
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 0.67
+  high: 0.77
+  band_basis: range_of_estimates
+  notes: Share of families in labouring tier (England and Wales). Three-class family shares sum to 1.000.
+- year: 1812
+  breakdown: labouring_income_share
+  value: 0.33
+  value_normalised: 0.33
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 0.28
+  high: 0.38
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to labouring tier (England and Wales). Sums to 1.000.
+- year: 1812
+  breakdown: labouring_mean_income_nominal_gbp
+  value: 52.7
+  value_normalised: 52.7
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 44.8
+  high: 60.6
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £115.0 * (0.33/0.72) = £52.7/yr current (England and Wales).
+- year: 1812
+  breakdown: labouring_mean_income_real_1913_gbp
+  value: 36.0
+  value_normalised: 36.0
+  type: estimate
+  confidence: medium
+  source: P. Colquhoun, A Treatise on the Wealth, Power, and Resources of the British Empire (1814, 1812 table),
+    revised by Lindert & Williamson (1982, EEH 19:400-405) & (1983, EEH 20:94-109); CPI deflator from BoE Millennium
+    v3.1, sheet A47.
+  low: 30.6
+  high: 41.4
+  band_basis: range_of_estimates
+  notes: Real annual income per labouring family in constant 1913 GBP (BoE A47 CPI=146.45, 1913=100).
+- year: 1867
+  breakdown: national_mean_income_per_family_nominal_gbp
+  value: 142.4
+  value_normalised: 142.4
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 128.0
+  high: 158.0
+  band_basis: range_of_estimates
+  notes: England and Wales (UK total £814m noted). England & Wales (~4.65m families; E&W NI £662m; UK total £814m
+    with £325m manual wages). British Kuznets-curve inequality apex (top 5% ~46% of income per Lindert & Williamson
+    1983).
+- year: 1867
+  breakdown: national_mean_income_per_family_real_1913_gbp
+  value: 126.0
+  value_normalised: 126.0
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 113.3
+  high: 139.8
+  band_basis: range_of_estimates
+  notes: Deflated to 1913 GBP using BoE Millennium A47 CPI (1867=112.98, 1913=100). England and Wales (UK total
+    £814m noted).
+- year: 1867
+  breakdown: upper_family_share
+  value: 0.025
+  value_normalised: 0.025
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 0.02
+  high: 0.035
+  band_basis: range_of_estimates
+  notes: Share of families in upper tier (England and Wales (UK total £814m noted)). Three-class family shares sum
+    to 1.000.
+- year: 1867
+  breakdown: upper_income_share
+  value: 0.35
+  value_normalised: 0.35
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 0.3
+  high: 0.4
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to upper tier (England and Wales (UK total £814m noted)).
+    Sums to 1.000.
+- year: 1867
+  breakdown: upper_mean_income_nominal_gbp
+  value: 1993.6
+  value_normalised: 1993.6
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 1694.6
+  high: 2292.6
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £142.4 * (0.35/0.025) = £1993.6/yr current (England and Wales (UK total
+    £814m noted)).
+- year: 1867
+  breakdown: upper_mean_income_real_1913_gbp
+  value: 1764.6
+  value_normalised: 1764.6
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 1499.9
+  high: 2029.2
+  band_basis: range_of_estimates
+  notes: Real annual income per upper family in constant 1913 GBP (BoE A47 CPI=112.98, 1913=100).
+- year: 1867
+  breakdown: middling_family_share
+  value: 0.215
+  value_normalised: 0.215
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 0.18
+  high: 0.255
+  band_basis: range_of_estimates
+  notes: Share of families in middling tier (England and Wales (UK total £814m noted)). Three-class family shares
+    sum to 1.000.
+- year: 1867
+  breakdown: middling_income_share
+  value: 0.26
+  value_normalised: 0.26
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 0.22
+  high: 0.31
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to middling tier (England and Wales (UK total £814m noted)).
+    Sums to 1.000.
+- year: 1867
+  breakdown: middling_mean_income_nominal_gbp
+  value: 172.2
+  value_normalised: 172.2
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 146.4
+  high: 198.0
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £142.4 * (0.26/0.215) = £172.2/yr current (England and Wales (UK total
+    £814m noted)).
+- year: 1867
+  breakdown: middling_mean_income_real_1913_gbp
+  value: 152.4
+  value_normalised: 152.4
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 129.6
+  high: 175.3
+  band_basis: range_of_estimates
+  notes: Real annual income per middling family in constant 1913 GBP (BoE A47 CPI=112.98, 1913=100).
+- year: 1867
+  breakdown: labouring_family_share
+  value: 0.76
+  value_normalised: 0.76
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 0.715
+  high: 0.795
+  band_basis: range_of_estimates
+  notes: Share of families in labouring tier (England and Wales (UK total £814m noted)). Three-class family shares
+    sum to 1.000.
+- year: 1867
+  breakdown: labouring_income_share
+  value: 0.39
+  value_normalised: 0.39
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 0.35
+  high: 0.43
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to labouring tier (England and Wales (UK total £814m noted)).
+    Sums to 1.000.
+- year: 1867
+  breakdown: labouring_mean_income_nominal_gbp
+  value: 73.1
+  value_normalised: 73.1
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 62.1
+  high: 84.1
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £142.4 * (0.39/0.76) = £73.1/yr current (England and Wales (UK total
+    £814m noted)).
+- year: 1867
+  breakdown: labouring_mean_income_real_1913_gbp
+  value: 64.7
+  value_normalised: 64.7
+  type: estimate
+  confidence: medium
+  source: 'R. Dudley Baxter, National Income: The United Kingdom (1868, 1867 benchmark, £814m UK / £662m E&W), as
+    revised by P. H. Lindert & J. G. Williamson, ''Reinterpreting Britain''s Social Tables, 1688-1913'', EEH 20(1)
+    (1983), Tables 1-2, pp. 94-109; CPI from BoE Millennium v3.1, sheet A47.'
+  low: 55.0
+  high: 74.4
+  band_basis: range_of_estimates
+  notes: Real annual income per labouring family in constant 1913 GBP (BoE A47 CPI=112.98, 1913=100).
+- year: 1911
+  breakdown: national_mean_income_per_family_nominal_gbp
+  value: 191.9
+  value_normalised: 191.9
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 178.0
+  high: 208.0
+  band_basis: range_of_estimates
+  notes: United Kingdom. United Kingdom (~9.90m families; NI £1,900m). Post-1870 expansion of salaried clerical/professional
+    middling class and broad real-wage surge (CPI 96.6 on 1913=100).
+- year: 1911
+  breakdown: national_mean_income_per_family_real_1913_gbp
+  value: 198.6
+  value_normalised: 198.6
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 184.2
+  high: 215.2
+  band_basis: range_of_estimates
+  notes: Deflated to 1913 GBP using BoE Millennium A47 CPI (1911=96.64, 1913=100). United Kingdom.
+- year: 1911
+  breakdown: upper_family_share
+  value: 0.035
+  value_normalised: 0.035
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 0.025
+  high: 0.045
+  band_basis: range_of_estimates
+  notes: Share of families in upper tier (United Kingdom). Three-class family shares sum to 1.000.
+- year: 1911
+  breakdown: upper_income_share
+  value: 0.31
+  value_normalised: 0.31
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 0.27
+  high: 0.35
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to upper tier (United Kingdom). Sums to 1.000.
+- year: 1911
+  breakdown: upper_mean_income_nominal_gbp
+  value: 1699.7
+  value_normalised: 1699.7
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 1444.7
+  high: 1954.7
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £191.9 * (0.31/0.035) = £1699.7/yr current (United Kingdom).
+- year: 1911
+  breakdown: upper_mean_income_real_1913_gbp
+  value: 1758.8
+  value_normalised: 1758.8
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 1494.9
+  high: 2022.7
+  band_basis: range_of_estimates
+  notes: Real annual income per upper family in constant 1913 GBP (BoE A47 CPI=96.64, 1913=100).
+- year: 1911
+  breakdown: middling_family_share
+  value: 0.245
+  value_normalised: 0.245
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 0.21
+  high: 0.285
+  band_basis: range_of_estimates
+  notes: Share of families in middling tier (United Kingdom). Three-class family shares sum to 1.000.
+- year: 1911
+  breakdown: middling_income_share
+  value: 0.27
+  value_normalised: 0.27
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 0.23
+  high: 0.31
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to middling tier (United Kingdom). Sums to 1.000.
+- year: 1911
+  breakdown: middling_mean_income_nominal_gbp
+  value: 211.5
+  value_normalised: 211.5
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 179.8
+  high: 243.2
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £191.9 * (0.27/0.245) = £211.5/yr current (United Kingdom).
+- year: 1911
+  breakdown: middling_mean_income_real_1913_gbp
+  value: 218.9
+  value_normalised: 218.9
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 186.1
+  high: 251.7
+  band_basis: range_of_estimates
+  notes: Real annual income per middling family in constant 1913 GBP (BoE A47 CPI=96.64, 1913=100).
+- year: 1911
+  breakdown: labouring_family_share
+  value: 0.72
+  value_normalised: 0.72
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 0.68
+  high: 0.76
+  band_basis: range_of_estimates
+  notes: Share of families in labouring tier (United Kingdom). Three-class family shares sum to 1.000.
+- year: 1911
+  breakdown: labouring_income_share
+  value: 0.42
+  value_normalised: 0.42
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 0.39
+  high: 0.45
+  band_basis: range_of_estimates
+  notes: Share of total pre-tax national income accruing to labouring tier (United Kingdom). Sums to 1.000.
+- year: 1911
+  breakdown: labouring_mean_income_nominal_gbp
+  value: 111.9
+  value_normalised: 111.9
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 95.1
+  high: 128.7
+  band_basis: range_of_estimates
+  notes: Implied mean annual family income = £191.9 * (0.42/0.72) = £111.9/yr current (United Kingdom).
+- year: 1911
+  breakdown: labouring_mean_income_real_1913_gbp
+  value: 115.8
+  value_normalised: 115.8
+  type: estimate
+  confidence: medium
+  source: 'A. L. Bowley, The Division of the Product of Industry (1919, 1911 benchmark: UK NI £1,900m, manual wages
+    £800m = 42%, <£160 small salaries £264m = 14%, >£160 taxpayers £742m = 39%); Bowley, The Change in the Distribution
+    of the National Income 1880-1913 (1920); Lindert & Williamson (1983, EEH 20:94-109); CPI from BoE Millennium
+    v3.1, sheet A47.'
+  low: 98.4
+  high: 133.2
+  band_basis: range_of_estimates
+  notes: Real annual income per labouring family in constant 1913 GBP (BoE A47 CPI=96.64, 1913=100).
+- year: 1759
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 1990.6
+  value_normalised: 1990.6
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 1831.4
+  high: 2149.8
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 58.9).
+- year: 1770
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 2042.6
+  value_normalised: 2042.6
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 1879.2
+  high: 2206.0
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 66.35).
+- year: 1780
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 2101.8
+  value_normalised: 2101.8
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 1933.7
+  high: 2269.9
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 68.73).
+- year: 1790
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 2143.6
+  value_normalised: 2143.6
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 1972.1
+  high: 2315.1
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 75.49).
+- year: 1801
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 2338.1
+  value_normalised: 2338.1
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 2151.1
+  high: 2525.1
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 128.24).
+- year: 1812
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 2237.2
+  value_normalised: 2237.2
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 2058.2
+  high: 2416.2
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 146.45).
+- year: 1821
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 2312.4
+  value_normalised: 2312.4
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 2127.4
+  high: 2497.4
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 101.11).
+- year: 1831
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 2509.6
+  value_normalised: 2509.6
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 2308.8
+  high: 2710.4
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 97.8).
+- year: 1841
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 2643.4
+  value_normalised: 2643.4
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 2431.9
+  high: 2854.9
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 101.18).
+- year: 1851
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 3004.4
+  value_normalised: 3004.4
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 2764.0
+  high: 3244.8
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 83.84).
+- year: 1861
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 3371.7
+  value_normalised: 3371.7
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 3102.0
+  high: 3641.4
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 105.14).
+- year: 1867
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 3543.3
+  value_normalised: 3543.3
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 3259.8
+  high: 3826.8
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 112.98).
+- year: 1871
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 4104.1
+  value_normalised: 4104.1
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 3775.8
+  high: 4432.4
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 105.72).
+- year: 1881
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 4169.0
+  value_normalised: 4169.0
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 3835.5
+  high: 4502.5
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 97.58).
+- year: 1891
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 4460.7
+  value_normalised: 4460.7
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 4103.8
+  high: 4817.6
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 90.09).
+- year: 1901
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 4930.3
+  value_normalised: 4930.3
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 4535.9
+  high: 5324.7
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 90.64).
+- year: 1911
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 5180.0
+  value_normalised: 5180.0
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 4765.6
+  high: 5594.4
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 96.64).
+- year: 1913
+  breakdown: england_real_gdp_per_capita_2013_gbp
+  value: 5441.7
+  value_normalised: 5441.7
+  type: estimate
+  confidence: medium
+  source: S. Broadberry, B. M. S. Campbell, A. Klein, M. Overton & B. van Leeuwen, British Economic Growth, 1270-1870
+    (2015), spliced in Bank of England Millennium of Macroeconomic Data (v3.1), sheet A21 ('Real GDP per capita,
+    England, 2013 market prices').
+  low: 5006.4
+  high: 5877.0
+  band_basis: author_range
+  notes: Real GDP per capita in constant 2013 GBP (England series from BoE A21; BoE A47 CPI 1913=100 is 100.0).
+notes: 'T18 Deliverable 1a: Three-tier class income distribution (upper / middling / labouring) harmonised from
+  Massie (1759), Colquhoun (1801 & 1812), Baxter (1867), and Bowley (1911) via Lindert & Williamson (1982, 1983),
+  plus Broadberry et al. (2015) real GDP per capita from Bank of England Millennium v3.1 (sheet A21). Within every
+  benchmark year, family shares sum strictly to 1.000, income shares sum strictly to 1.000, and class mean nominal
+  income = national_mean * (income_share / family_share). Real family incomes are deflated to constant 1913 GBP
+  using BoE Millennium v3.1 sheet A47 spliced Feinstein/Schumpeter-Gilboy CPI.'

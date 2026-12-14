@@ -39,16 +39,22 @@ public class TelegraphTests
         {
             var sim = new Simulation(d, 2, "merchant");
             int nc = d.CityIndex("newcastle"), cloth = d.GoodIndex("cotton_cloth");
-            if (glut) sim.State.Stock[sim.State.Ix(nc, cloth)] *= 20;
-            for (int w = 0; w < weeks; w++) sim.RunTicks(GameClock.DaysPerWeek);
+            // Newcastle starts short of cloth, so London ships it north; after four weeks a glut lands there (×80).
+            sim.State.Stock[sim.State.Ix(nc, cloth)] /= 4;
+            for (int w = 0; w < weeks; w++)
+            {
+                if (glut && w == 4) sim.State.Stock[sim.State.Ix(nc, cloth)] *= 80;
+                sim.RunTicks(GameClock.DaysPerWeek);
+            }
             return sim;
         }
         int link = Link(d, "newcastle", "london");
         long Flow(Simulation sim) => sim.State.CarrierFlow[(link * 2 + (d.Links[link].CityA == d.CityIndex("london") ? 0 : 1)) * sim.State.GoodCount + d.GoodIndex("cotton_cloth")];
         // Two weeks of stale news: the same flow as without the glut; in the third week the news is in and they stop.
-        Assert.Equal(Flow(Run(false, 1)), Flow(Run(true, 1)));
-        Assert.Equal(Flow(Run(false, 2)), Flow(Run(true, 2)));
-        Assert.True(Flow(Run(true, 3)) < Flow(Run(false, 3)));
+        Assert.True(Flow(Run(false, 5)) > 0);
+        Assert.Equal(Flow(Run(false, 5)), Flow(Run(true, 5)));
+        Assert.Equal(Flow(Run(false, 6)), Flow(Run(true, 6)));
+        Assert.True(Flow(Run(true, 7)) < Flow(Run(false, 7)));
     }
 
     [Fact]

@@ -1,0 +1,1719 @@
+id: uk_city_class_structure_proxies_1801_1911
+title: City-level social-class family share proxies and relative income ratios for 9 British cities (1831-1911)
+unit_source: share (0-1) or ratio to GB mean (=1.00)
+unit_normalised: share (0-1) or ratio to GB mean (=1.00)
+geography: 'Nine British cities/districts: London, Manchester, Birmingham, Sheffield, Newcastle, Leeds, Potteries,
+  Glasgow, Bristol'
+breakdown:
+- birmingham_labouring_family_share
+- birmingham_mean_family_income_ratio_to_gb
+- birmingham_middling_family_share
+- birmingham_upper_family_share
+- bristol_labouring_family_share
+- bristol_mean_family_income_ratio_to_gb
+- bristol_middling_family_share
+- bristol_upper_family_share
+- glasgow_labouring_family_share
+- glasgow_mean_family_income_ratio_to_gb
+- glasgow_middling_family_share
+- glasgow_upper_family_share
+- leeds_labouring_family_share
+- leeds_mean_family_income_ratio_to_gb
+- leeds_middling_family_share
+- leeds_upper_family_share
+- london_labouring_family_share
+- london_mean_family_income_ratio_to_gb
+- london_middling_family_share
+- london_upper_family_share
+- manchester_labouring_family_share
+- manchester_mean_family_income_ratio_to_gb
+- manchester_middling_family_share
+- manchester_upper_family_share
+- newcastle_labouring_family_share
+- newcastle_mean_family_income_ratio_to_gb
+- newcastle_middling_family_share
+- newcastle_upper_family_share
+- potteries_labouring_family_share
+- potteries_mean_family_income_ratio_to_gb
+- potteries_middling_family_share
+- potteries_upper_family_share
+- sheffield_labouring_family_share
+- sheffield_mean_family_income_ratio_to_gb
+- sheffield_middling_family_share
+- sheffield_upper_family_share
+observations:
+- year: 1831
+  breakdown: london_upper_family_share
+  value: 0.055
+  value_normalised: 0.055
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.045
+  high: 0.065
+  band_basis: judgement
+  notes: London (Metropolis) occupational-census proxy (upper class share; sums to 1.000). 1831 Census occupational
+    proxy + Schedule D/inhabited house duty concentration; highest share of gentry, merchants, finance, law, & servants.
+- year: 1831
+  breakdown: london_middling_family_share
+  value: 0.305
+  value_normalised: 0.305
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.265
+  high: 0.345
+  band_basis: judgement
+  notes: London (Metropolis) occupational-census proxy (middling class share; sums to 1.000). 1831 Census occupational
+    proxy + Schedule D/inhabited house duty concentration; highest share of gentry, merchants, finance, law, & servants.
+- year: 1831
+  breakdown: london_labouring_family_share
+  value: 0.64
+  value_normalised: 0.64
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.595
+  high: 0.685
+  band_basis: judgement
+  notes: London (Metropolis) occupational-census proxy (labouring class share; sums to 1.000). 1831 Census occupational
+    proxy + Schedule D/inhabited house duty concentration; highest share of gentry, merchants, finance, law, & servants.
+- year: 1831
+  breakdown: london_mean_family_income_ratio_to_gb
+  value: 1.42
+  value_normalised: 1.42
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 1.32
+  high: 1.52
+  band_basis: judgement
+  notes: London (Metropolis) estimated mean family income relative to Great Britain = 1.00 (derived from class mix
+    + regional wage differentials). 1831 Census occupational proxy + Schedule D/inhabited house duty concentration;
+    highest share of gentry, merchants, finance, law, & servants.
+- year: 1851
+  breakdown: london_upper_family_share
+  value: 0.055
+  value_normalised: 0.055
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.045
+  high: 0.065
+  band_basis: judgement
+  notes: London (Metropolis) occupational-census proxy (upper class share; sums to 1.000). 1851 Census + Baxter
+    (1867) / Rubinstein (1981) Schedule D concentration (~35-40% of UK middle/upper tax assessments in Metropolis).
+- year: 1851
+  breakdown: london_middling_family_share
+  value: 0.315
+  value_normalised: 0.315
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.275
+  high: 0.355
+  band_basis: judgement
+  notes: London (Metropolis) occupational-census proxy (middling class share; sums to 1.000). 1851 Census + Baxter
+    (1867) / Rubinstein (1981) Schedule D concentration (~35-40% of UK middle/upper tax assessments in Metropolis).
+- year: 1851
+  breakdown: london_labouring_family_share
+  value: 0.63
+  value_normalised: 0.63
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.585
+  high: 0.675
+  band_basis: judgement
+  notes: London (Metropolis) occupational-census proxy (labouring class share; sums to 1.000). 1851 Census + Baxter
+    (1867) / Rubinstein (1981) Schedule D concentration (~35-40% of UK middle/upper tax assessments in Metropolis).
+- year: 1851
+  breakdown: london_mean_family_income_ratio_to_gb
+  value: 1.4
+  value_normalised: 1.4
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 1.3
+  high: 1.5
+  band_basis: judgement
+  notes: London (Metropolis) estimated mean family income relative to Great Britain = 1.00 (derived from class mix
+    + regional wage differentials). 1851 Census + Baxter (1867) / Rubinstein (1981) Schedule D concentration (~35-40%
+    of UK middle/upper tax assessments in Metropolis).
+- year: 1911
+  breakdown: london_upper_family_share
+  value: 0.06
+  value_normalised: 0.06
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.05
+  high: 0.07
+  band_basis: judgement
+  notes: 'London (Metropolis) occupational-census proxy (upper class share; sums to 1.000). 1911 Census Social Classes
+    I-V + Booth (1889-1903, Life and Labour: ~30.7% poverty, ~51.5% regular working, ~17.8% upper/middle; outer
+    suburbs lift middling share).'
+- year: 1911
+  breakdown: london_middling_family_share
+  value: 0.33
+  value_normalised: 0.33
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.29
+  high: 0.37
+  band_basis: judgement
+  notes: 'London (Metropolis) occupational-census proxy (middling class share; sums to 1.000). 1911 Census Social
+    Classes I-V + Booth (1889-1903, Life and Labour: ~30.7% poverty, ~51.5% regular working, ~17.8% upper/middle;
+    outer suburbs lift middling share).'
+- year: 1911
+  breakdown: london_labouring_family_share
+  value: 0.61
+  value_normalised: 0.61
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.565
+  high: 0.655
+  band_basis: judgement
+  notes: 'London (Metropolis) occupational-census proxy (labouring class share; sums to 1.000). 1911 Census Social
+    Classes I-V + Booth (1889-1903, Life and Labour: ~30.7% poverty, ~51.5% regular working, ~17.8% upper/middle;
+    outer suburbs lift middling share).'
+- year: 1911
+  breakdown: london_mean_family_income_ratio_to_gb
+  value: 1.38
+  value_normalised: 1.38
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 1.28
+  high: 1.48
+  band_basis: judgement
+  notes: 'London (Metropolis) estimated mean family income relative to Great Britain = 1.00 (derived from class
+    mix + regional wage differentials). 1911 Census Social Classes I-V + Booth (1889-1903, Life and Labour: ~30.7%
+    poverty, ~51.5% regular working, ~17.8% upper/middle; outer suburbs lift middling share).'
+- year: 1831
+  breakdown: manchester_upper_family_share
+  value: 0.02
+  value_normalised: 0.02
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.01
+  high: 0.03
+  band_basis: judgement
+  notes: Manchester & Salford occupational-census proxy (upper class share; sums to 1.000). 1831 Census occupational
+    proxy; rapid cotton-mill proletariat offset by wealthy warehousemen & merchants.
+- year: 1831
+  breakdown: manchester_middling_family_share
+  value: 0.19
+  value_normalised: 0.19
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.15
+  high: 0.23
+  band_basis: judgement
+  notes: Manchester & Salford occupational-census proxy (middling class share; sums to 1.000). 1831 Census occupational
+    proxy; rapid cotton-mill proletariat offset by wealthy warehousemen & merchants.
+- year: 1831
+  breakdown: manchester_labouring_family_share
+  value: 0.79
+  value_normalised: 0.79
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.745
+  high: 0.835
+  band_basis: judgement
+  notes: Manchester & Salford occupational-census proxy (labouring class share; sums to 1.000). 1831 Census occupational
+    proxy; rapid cotton-mill proletariat offset by wealthy warehousemen & merchants.
+- year: 1831
+  breakdown: manchester_mean_family_income_ratio_to_gb
+  value: 1.05
+  value_normalised: 1.05
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.95
+  high: 1.15
+  band_basis: judgement
+  notes: Manchester & Salford estimated mean family income relative to Great Britain = 1.00 (derived from class
+    mix + regional wage differentials). 1831 Census occupational proxy; rapid cotton-mill proletariat offset by
+    wealthy warehousemen & merchants.
+- year: 1851
+  breakdown: manchester_upper_family_share
+  value: 0.022
+  value_normalised: 0.022
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.012
+  high: 0.032
+  band_basis: judgement
+  notes: Manchester & Salford occupational-census proxy (upper class share; sums to 1.000). 1851 Census occupational
+    proxy + Rubinstein Schedule D commercial center; growing warehouse/clerk/engineering middling tier.
+- year: 1851
+  breakdown: manchester_middling_family_share
+  value: 0.208
+  value_normalised: 0.208
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.168
+  high: 0.248
+  band_basis: judgement
+  notes: Manchester & Salford occupational-census proxy (middling class share; sums to 1.000). 1851 Census occupational
+    proxy + Rubinstein Schedule D commercial center; growing warehouse/clerk/engineering middling tier.
+- year: 1851
+  breakdown: manchester_labouring_family_share
+  value: 0.77
+  value_normalised: 0.77
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.725
+  high: 0.815
+  band_basis: judgement
+  notes: Manchester & Salford occupational-census proxy (labouring class share; sums to 1.000). 1851 Census occupational
+    proxy + Rubinstein Schedule D commercial center; growing warehouse/clerk/engineering middling tier.
+- year: 1851
+  breakdown: manchester_mean_family_income_ratio_to_gb
+  value: 1.08
+  value_normalised: 1.08
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.98
+  high: 1.18
+  band_basis: judgement
+  notes: Manchester & Salford estimated mean family income relative to Great Britain = 1.00 (derived from class
+    mix + regional wage differentials). 1851 Census occupational proxy + Rubinstein Schedule D commercial center;
+    growing warehouse/clerk/engineering middling tier.
+- year: 1911
+  breakdown: manchester_upper_family_share
+  value: 0.025
+  value_normalised: 0.025
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.015
+  high: 0.035
+  band_basis: judgement
+  notes: Manchester & Salford occupational-census proxy (upper class share; sums to 1.000). 1911 Census Social Classes
+    I-V proxy; commercial/banking hub for Lancashire raises clerical/middling tier above pure mill towns.
+- year: 1911
+  breakdown: manchester_middling_family_share
+  value: 0.235
+  value_normalised: 0.235
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.195
+  high: 0.275
+  band_basis: judgement
+  notes: Manchester & Salford occupational-census proxy (middling class share; sums to 1.000). 1911 Census Social
+    Classes I-V proxy; commercial/banking hub for Lancashire raises clerical/middling tier above pure mill towns.
+- year: 1911
+  breakdown: manchester_labouring_family_share
+  value: 0.74
+  value_normalised: 0.74
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.695
+  high: 0.785
+  band_basis: judgement
+  notes: Manchester & Salford occupational-census proxy (labouring class share; sums to 1.000). 1911 Census Social
+    Classes I-V proxy; commercial/banking hub for Lancashire raises clerical/middling tier above pure mill towns.
+- year: 1911
+  breakdown: manchester_mean_family_income_ratio_to_gb
+  value: 1.06
+  value_normalised: 1.06
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.96
+  high: 1.16
+  band_basis: judgement
+  notes: Manchester & Salford estimated mean family income relative to Great Britain = 1.00 (derived from class
+    mix + regional wage differentials). 1911 Census Social Classes I-V proxy; commercial/banking hub for Lancashire
+    raises clerical/middling tier above pure mill towns.
+- year: 1831
+  breakdown: birmingham_upper_family_share
+  value: 0.018
+  value_normalised: 0.018
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.008
+  high: 0.028
+  band_basis: judgement
+  notes: Birmingham occupational-census proxy (upper class share; sums to 1.000). 1831 Census occupational proxy;
+    small-workshop 'city of a thousand trades' yields wider master-artisan/middling stratum than factory cotton
+    towns.
+- year: 1831
+  breakdown: birmingham_middling_family_share
+  value: 0.242
+  value_normalised: 0.242
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.202
+  high: 0.282
+  band_basis: judgement
+  notes: Birmingham occupational-census proxy (middling class share; sums to 1.000). 1831 Census occupational proxy;
+    small-workshop 'city of a thousand trades' yields wider master-artisan/middling stratum than factory cotton
+    towns.
+- year: 1831
+  breakdown: birmingham_labouring_family_share
+  value: 0.74
+  value_normalised: 0.74
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.695
+  high: 0.785
+  band_basis: judgement
+  notes: Birmingham occupational-census proxy (labouring class share; sums to 1.000). 1831 Census occupational proxy;
+    small-workshop 'city of a thousand trades' yields wider master-artisan/middling stratum than factory cotton
+    towns.
+- year: 1831
+  breakdown: birmingham_mean_family_income_ratio_to_gb
+  value: 1.02
+  value_normalised: 1.02
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.92
+  high: 1.12
+  band_basis: judgement
+  notes: Birmingham estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1831 Census occupational proxy; small-workshop 'city of a thousand trades' yields wider
+    master-artisan/middling stratum than factory cotton towns.
+- year: 1851
+  breakdown: birmingham_upper_family_share
+  value: 0.02
+  value_normalised: 0.02
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.01
+  high: 0.03
+  band_basis: judgement
+  notes: Birmingham occupational-census proxy (upper class share; sums to 1.000). 1851 Census occupational proxy;
+    high share of small metalware/gun/brass masters and independent skilled tradesmen.
+- year: 1851
+  breakdown: birmingham_middling_family_share
+  value: 0.245
+  value_normalised: 0.245
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.205
+  high: 0.285
+  band_basis: judgement
+  notes: Birmingham occupational-census proxy (middling class share; sums to 1.000). 1851 Census occupational proxy;
+    high share of small metalware/gun/brass masters and independent skilled tradesmen.
+- year: 1851
+  breakdown: birmingham_labouring_family_share
+  value: 0.735
+  value_normalised: 0.735
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.69
+  high: 0.78
+  band_basis: judgement
+  notes: Birmingham occupational-census proxy (labouring class share; sums to 1.000). 1851 Census occupational proxy;
+    high share of small metalware/gun/brass masters and independent skilled tradesmen.
+- year: 1851
+  breakdown: birmingham_mean_family_income_ratio_to_gb
+  value: 1.04
+  value_normalised: 1.04
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.94
+  high: 1.14
+  band_basis: judgement
+  notes: Birmingham estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1851 Census occupational proxy; high share of small metalware/gun/brass masters and independent
+    skilled tradesmen.
+- year: 1911
+  breakdown: birmingham_upper_family_share
+  value: 0.025
+  value_normalised: 0.025
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.015
+  high: 0.035
+  band_basis: judgement
+  notes: Birmingham occupational-census proxy (upper class share; sums to 1.000). 1911 Census Social Classes I-V
+    proxy; diversified light engineering, cycles, electricals, and commercial services.
+- year: 1911
+  breakdown: birmingham_middling_family_share
+  value: 0.245
+  value_normalised: 0.245
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.205
+  high: 0.285
+  band_basis: judgement
+  notes: Birmingham occupational-census proxy (middling class share; sums to 1.000). 1911 Census Social Classes
+    I-V proxy; diversified light engineering, cycles, electricals, and commercial services.
+- year: 1911
+  breakdown: birmingham_labouring_family_share
+  value: 0.73
+  value_normalised: 0.73
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.685
+  high: 0.775
+  band_basis: judgement
+  notes: Birmingham occupational-census proxy (labouring class share; sums to 1.000). 1911 Census Social Classes
+    I-V proxy; diversified light engineering, cycles, electricals, and commercial services.
+- year: 1911
+  breakdown: birmingham_mean_family_income_ratio_to_gb
+  value: 1.04
+  value_normalised: 1.04
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.94
+  high: 1.14
+  band_basis: judgement
+  notes: Birmingham estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1911 Census Social Classes I-V proxy; diversified light engineering, cycles, electricals,
+    and commercial services.
+- year: 1831
+  breakdown: sheffield_upper_family_share
+  value: 0.015
+  value_normalised: 0.015
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.005
+  high: 0.025
+  band_basis: judgement
+  notes: Sheffield occupational-census proxy (upper class share; sums to 1.000). 1831 Census occupational proxy;
+    heavy concentration of 'little mesters' and cutlery/file artisans with thin upper rentier stratum.
+- year: 1831
+  breakdown: sheffield_middling_family_share
+  value: 0.175
+  value_normalised: 0.175
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.135
+  high: 0.215
+  band_basis: judgement
+  notes: Sheffield occupational-census proxy (middling class share; sums to 1.000). 1831 Census occupational proxy;
+    heavy concentration of 'little mesters' and cutlery/file artisans with thin upper rentier stratum.
+- year: 1831
+  breakdown: sheffield_labouring_family_share
+  value: 0.81
+  value_normalised: 0.81
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.765
+  high: 0.855
+  band_basis: judgement
+  notes: Sheffield occupational-census proxy (labouring class share; sums to 1.000). 1831 Census occupational proxy;
+    heavy concentration of 'little mesters' and cutlery/file artisans with thin upper rentier stratum.
+- year: 1831
+  breakdown: sheffield_mean_family_income_ratio_to_gb
+  value: 0.98
+  value_normalised: 0.98
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.88
+  high: 1.08
+  band_basis: judgement
+  notes: Sheffield estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1831 Census occupational proxy; heavy concentration of 'little mesters' and cutlery/file
+    artisans with thin upper rentier stratum.
+- year: 1851
+  breakdown: sheffield_upper_family_share
+  value: 0.016
+  value_normalised: 0.016
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.006
+  high: 0.026
+  band_basis: judgement
+  notes: Sheffield occupational-census proxy (upper class share; sums to 1.000). 1851 Census occupational proxy;
+    high skilled cutlery/crucible-steel wages but small gentry/commercial-clerk share.
+- year: 1851
+  breakdown: sheffield_middling_family_share
+  value: 0.174
+  value_normalised: 0.174
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.134
+  high: 0.214
+  band_basis: judgement
+  notes: Sheffield occupational-census proxy (middling class share; sums to 1.000). 1851 Census occupational proxy;
+    high skilled cutlery/crucible-steel wages but small gentry/commercial-clerk share.
+- year: 1851
+  breakdown: sheffield_labouring_family_share
+  value: 0.81
+  value_normalised: 0.81
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.765
+  high: 0.855
+  band_basis: judgement
+  notes: Sheffield occupational-census proxy (labouring class share; sums to 1.000). 1851 Census occupational proxy;
+    high skilled cutlery/crucible-steel wages but small gentry/commercial-clerk share.
+- year: 1851
+  breakdown: sheffield_mean_family_income_ratio_to_gb
+  value: 1.0
+  value_normalised: 1.0
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.9
+  high: 1.1
+  band_basis: judgement
+  notes: Sheffield estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1851 Census occupational proxy; high skilled cutlery/crucible-steel wages but small gentry/commercial-clerk
+    share.
+- year: 1911
+  breakdown: sheffield_upper_family_share
+  value: 0.018
+  value_normalised: 0.018
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.008
+  high: 0.028
+  band_basis: judgement
+  notes: Sheffield occupational-census proxy (upper class share; sums to 1.000). 1911 Census Social Classes I-V
+    proxy; heavy armaments/steel workforce (Vickers, Brown, Cammell) dominates occupational structure.
+- year: 1911
+  breakdown: sheffield_middling_family_share
+  value: 0.182
+  value_normalised: 0.182
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.142
+  high: 0.222
+  band_basis: judgement
+  notes: Sheffield occupational-census proxy (middling class share; sums to 1.000). 1911 Census Social Classes I-V
+    proxy; heavy armaments/steel workforce (Vickers, Brown, Cammell) dominates occupational structure.
+- year: 1911
+  breakdown: sheffield_labouring_family_share
+  value: 0.8
+  value_normalised: 0.8
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.755
+  high: 0.845
+  band_basis: judgement
+  notes: Sheffield occupational-census proxy (labouring class share; sums to 1.000). 1911 Census Social Classes
+    I-V proxy; heavy armaments/steel workforce (Vickers, Brown, Cammell) dominates occupational structure.
+- year: 1911
+  breakdown: sheffield_mean_family_income_ratio_to_gb
+  value: 1.02
+  value_normalised: 1.02
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.92
+  high: 1.12
+  band_basis: judgement
+  notes: Sheffield estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1911 Census Social Classes I-V proxy; heavy armaments/steel workforce (Vickers, Brown,
+    Cammell) dominates occupational structure.
+- year: 1831
+  breakdown: newcastle_upper_family_share
+  value: 0.018
+  value_normalised: 0.018
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.008
+  high: 0.028
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) occupational-census proxy (upper class share; sums to 1.000). 1831 Census
+    occupational proxy; coal-shipping merchants/hostmen apex over dense maritime, keelmen, and colliery workforce.
+- year: 1831
+  breakdown: newcastle_middling_family_share
+  value: 0.172
+  value_normalised: 0.172
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.132
+  high: 0.212
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) occupational-census proxy (middling class share; sums to 1.000). 1831 Census
+    occupational proxy; coal-shipping merchants/hostmen apex over dense maritime, keelmen, and colliery workforce.
+- year: 1831
+  breakdown: newcastle_labouring_family_share
+  value: 0.81
+  value_normalised: 0.81
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.765
+  high: 0.855
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) occupational-census proxy (labouring class share; sums to 1.000). 1831 Census
+    occupational proxy; coal-shipping merchants/hostmen apex over dense maritime, keelmen, and colliery workforce.
+- year: 1831
+  breakdown: newcastle_mean_family_income_ratio_to_gb
+  value: 0.96
+  value_normalised: 0.96
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.86
+  high: 1.06
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) estimated mean family income relative to Great Britain = 1.00 (derived from
+    class mix + regional wage differentials). 1831 Census occupational proxy; coal-shipping merchants/hostmen apex
+    over dense maritime, keelmen, and colliery workforce.
+- year: 1851
+  breakdown: newcastle_upper_family_share
+  value: 0.018
+  value_normalised: 0.018
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.008
+  high: 0.028
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) occupational-census proxy (upper class share; sums to 1.000). 1851 Census
+    occupational proxy; chemical, engineering (Stephenson, Armstrong), shipbuilding, and coal-export expansion.
+- year: 1851
+  breakdown: newcastle_middling_family_share
+  value: 0.177
+  value_normalised: 0.177
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.137
+  high: 0.217
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) occupational-census proxy (middling class share; sums to 1.000). 1851 Census
+    occupational proxy; chemical, engineering (Stephenson, Armstrong), shipbuilding, and coal-export expansion.
+- year: 1851
+  breakdown: newcastle_labouring_family_share
+  value: 0.805
+  value_normalised: 0.805
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.76
+  high: 0.85
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) occupational-census proxy (labouring class share; sums to 1.000). 1851 Census
+    occupational proxy; chemical, engineering (Stephenson, Armstrong), shipbuilding, and coal-export expansion.
+- year: 1851
+  breakdown: newcastle_mean_family_income_ratio_to_gb
+  value: 0.99
+  value_normalised: 0.99
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.89
+  high: 1.09
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) estimated mean family income relative to Great Britain = 1.00 (derived from
+    class mix + regional wage differentials). 1851 Census occupational proxy; chemical, engineering (Stephenson,
+    Armstrong), shipbuilding, and coal-export expansion.
+- year: 1911
+  breakdown: newcastle_upper_family_share
+  value: 0.02
+  value_normalised: 0.02
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.01
+  high: 0.03
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) occupational-census proxy (upper class share; sums to 1.000). 1911 Census
+    Social Classes I-V proxy; high-wage skilled shipbuilding/engineering artisans alongside dense Tyneside manual
+    labour.
+- year: 1911
+  breakdown: newcastle_middling_family_share
+  value: 0.19
+  value_normalised: 0.19
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.15
+  high: 0.23
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) occupational-census proxy (middling class share; sums to 1.000). 1911 Census
+    Social Classes I-V proxy; high-wage skilled shipbuilding/engineering artisans alongside dense Tyneside manual
+    labour.
+- year: 1911
+  breakdown: newcastle_labouring_family_share
+  value: 0.79
+  value_normalised: 0.79
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.745
+  high: 0.835
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) occupational-census proxy (labouring class share; sums to 1.000). 1911 Census
+    Social Classes I-V proxy; high-wage skilled shipbuilding/engineering artisans alongside dense Tyneside manual
+    labour.
+- year: 1911
+  breakdown: newcastle_mean_family_income_ratio_to_gb
+  value: 1.02
+  value_normalised: 1.02
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.92
+  high: 1.12
+  band_basis: judgement
+  notes: Newcastle upon Tyne (Tyneside) estimated mean family income relative to Great Britain = 1.00 (derived from
+    class mix + regional wage differentials). 1911 Census Social Classes I-V proxy; high-wage skilled shipbuilding/engineering
+    artisans alongside dense Tyneside manual labour.
+- year: 1831
+  breakdown: leeds_upper_family_share
+  value: 0.02
+  value_normalised: 0.02
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.01
+  high: 0.03
+  band_basis: judgement
+  notes: Leeds occupational-census proxy (upper class share; sums to 1.000). 1831 Census occupational proxy; West
+    Riding woollen clothiers/merchants alongside linen/flax & engineering workforce.
+- year: 1831
+  breakdown: leeds_middling_family_share
+  value: 0.2
+  value_normalised: 0.2
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.16
+  high: 0.24
+  band_basis: judgement
+  notes: Leeds occupational-census proxy (middling class share; sums to 1.000). 1831 Census occupational proxy;
+    West Riding woollen clothiers/merchants alongside linen/flax & engineering workforce.
+- year: 1831
+  breakdown: leeds_labouring_family_share
+  value: 0.78
+  value_normalised: 0.78
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.735
+  high: 0.825
+  band_basis: judgement
+  notes: Leeds occupational-census proxy (labouring class share; sums to 1.000). 1831 Census occupational proxy;
+    West Riding woollen clothiers/merchants alongside linen/flax & engineering workforce.
+- year: 1831
+  breakdown: leeds_mean_family_income_ratio_to_gb
+  value: 0.98
+  value_normalised: 0.98
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.88
+  high: 1.08
+  band_basis: judgement
+  notes: Leeds estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1831 Census occupational proxy; West Riding woollen clothiers/merchants alongside linen/flax
+    & engineering workforce.
+- year: 1851
+  breakdown: leeds_upper_family_share
+  value: 0.02
+  value_normalised: 0.02
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.01
+  high: 0.03
+  band_basis: judgement
+  notes: Leeds occupational-census proxy (upper class share; sums to 1.000). 1851 Census occupational proxy; diversified
+    woollen, ready-made clothing, leather, and locomotive engineering center.
+- year: 1851
+  breakdown: leeds_middling_family_share
+  value: 0.205
+  value_normalised: 0.205
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.165
+  high: 0.245
+  band_basis: judgement
+  notes: Leeds occupational-census proxy (middling class share; sums to 1.000). 1851 Census occupational proxy;
+    diversified woollen, ready-made clothing, leather, and locomotive engineering center.
+- year: 1851
+  breakdown: leeds_labouring_family_share
+  value: 0.775
+  value_normalised: 0.775
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.73
+  high: 0.82
+  band_basis: judgement
+  notes: Leeds occupational-census proxy (labouring class share; sums to 1.000). 1851 Census occupational proxy;
+    diversified woollen, ready-made clothing, leather, and locomotive engineering center.
+- year: 1851
+  breakdown: leeds_mean_family_income_ratio_to_gb
+  value: 1.0
+  value_normalised: 1.0
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.9
+  high: 1.1
+  band_basis: judgement
+  notes: Leeds estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1851 Census occupational proxy; diversified woollen, ready-made clothing, leather, and
+    locomotive engineering center.
+- year: 1911
+  breakdown: leeds_upper_family_share
+  value: 0.022
+  value_normalised: 0.022
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.012
+  high: 0.032
+  band_basis: judgement
+  notes: Leeds occupational-census proxy (upper class share; sums to 1.000). 1911 Census Social Classes I-V proxy;
+    regional West Riding commercial/administrative center lifts middling/salaried share.
+- year: 1911
+  breakdown: leeds_middling_family_share
+  value: 0.228
+  value_normalised: 0.228
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.188
+  high: 0.268
+  band_basis: judgement
+  notes: Leeds occupational-census proxy (middling class share; sums to 1.000). 1911 Census Social Classes I-V proxy;
+    regional West Riding commercial/administrative center lifts middling/salaried share.
+- year: 1911
+  breakdown: leeds_labouring_family_share
+  value: 0.75
+  value_normalised: 0.75
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.705
+  high: 0.795
+  band_basis: judgement
+  notes: Leeds occupational-census proxy (labouring class share; sums to 1.000). 1911 Census Social Classes I-V
+    proxy; regional West Riding commercial/administrative center lifts middling/salaried share.
+- year: 1911
+  breakdown: leeds_mean_family_income_ratio_to_gb
+  value: 1.01
+  value_normalised: 1.01
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.91
+  high: 1.11
+  band_basis: judgement
+  notes: Leeds estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1911 Census Social Classes I-V proxy; regional West Riding commercial/administrative center
+    lifts middling/salaried share.
+- year: 1831
+  breakdown: potteries_upper_family_share
+  value: 0.012
+  value_normalised: 0.012
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.005
+  high: 0.022
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) occupational-census proxy (upper class share; sums to 1.000). 1831 Census
+    occupational proxy (Stoke/Burslem/Hanley/Longton); highly concentrated industrial workforce in pottery & North
+    Staffs coal/iron.
+- year: 1831
+  breakdown: potteries_middling_family_share
+  value: 0.128
+  value_normalised: 0.128
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.088
+  high: 0.168
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) occupational-census proxy (middling class share; sums to 1.000). 1831 Census
+    occupational proxy (Stoke/Burslem/Hanley/Longton); highly concentrated industrial workforce in pottery & North
+    Staffs coal/iron.
+- year: 1831
+  breakdown: potteries_labouring_family_share
+  value: 0.86
+  value_normalised: 0.86
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.815
+  high: 0.905
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) occupational-census proxy (labouring class share; sums to 1.000). 1831 Census
+    occupational proxy (Stoke/Burslem/Hanley/Longton); highly concentrated industrial workforce in pottery & North
+    Staffs coal/iron.
+- year: 1831
+  breakdown: potteries_mean_family_income_ratio_to_gb
+  value: 0.84
+  value_normalised: 0.84
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.74
+  high: 0.94
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) estimated mean family income relative to Great Britain = 1.00 (derived from
+    class mix + regional wage differentials). 1831 Census occupational proxy (Stoke/Burslem/Hanley/Longton); highly
+    concentrated industrial workforce in pottery & North Staffs coal/iron.
+- year: 1851
+  breakdown: potteries_upper_family_share
+  value: 0.012
+  value_normalised: 0.012
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.005
+  high: 0.022
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) occupational-census proxy (upper class share; sums to 1.000). 1851 Census
+    occupational proxy; few resident gentry or commercial clerks, heavy female & child pottery labour share.
+- year: 1851
+  breakdown: potteries_middling_family_share
+  value: 0.133
+  value_normalised: 0.133
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.093
+  high: 0.173
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) occupational-census proxy (middling class share; sums to 1.000). 1851 Census
+    occupational proxy; few resident gentry or commercial clerks, heavy female & child pottery labour share.
+- year: 1851
+  breakdown: potteries_labouring_family_share
+  value: 0.855
+  value_normalised: 0.855
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.81
+  high: 0.9
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) occupational-census proxy (labouring class share; sums to 1.000). 1851 Census
+    occupational proxy; few resident gentry or commercial clerks, heavy female & child pottery labour share.
+- year: 1851
+  breakdown: potteries_mean_family_income_ratio_to_gb
+  value: 0.86
+  value_normalised: 0.86
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.76
+  high: 0.96
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) estimated mean family income relative to Great Britain = 1.00 (derived from
+    class mix + regional wage differentials). 1851 Census occupational proxy; few resident gentry or commercial
+    clerks, heavy female & child pottery labour share.
+- year: 1911
+  breakdown: potteries_upper_family_share
+  value: 0.015
+  value_normalised: 0.015
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.005
+  high: 0.025
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) occupational-census proxy (upper class share; sums to 1.000). 1911 Census
+    Social Classes I-V proxy (County Borough of Stoke-on-Trent formed 1910); highest manual-working share among
+    the 9 benchmark towns.
+- year: 1911
+  breakdown: potteries_middling_family_share
+  value: 0.145
+  value_normalised: 0.145
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.105
+  high: 0.185
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) occupational-census proxy (middling class share; sums to 1.000). 1911 Census
+    Social Classes I-V proxy (County Borough of Stoke-on-Trent formed 1910); highest manual-working share among
+    the 9 benchmark towns.
+- year: 1911
+  breakdown: potteries_labouring_family_share
+  value: 0.84
+  value_normalised: 0.84
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.795
+  high: 0.885
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) occupational-census proxy (labouring class share; sums to 1.000). 1911 Census
+    Social Classes I-V proxy (County Borough of Stoke-on-Trent formed 1910); highest manual-working share among
+    the 9 benchmark towns.
+- year: 1911
+  breakdown: potteries_mean_family_income_ratio_to_gb
+  value: 0.88
+  value_normalised: 0.88
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.78
+  high: 0.98
+  band_basis: judgement
+  notes: The Potteries (Stoke-on-Trent) estimated mean family income relative to Great Britain = 1.00 (derived from
+    class mix + regional wage differentials). 1911 Census Social Classes I-V proxy (County Borough of Stoke-on-Trent
+    formed 1910); highest manual-working share among the 9 benchmark towns.
+- year: 1831
+  breakdown: glasgow_upper_family_share
+  value: 0.02
+  value_normalised: 0.02
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.01
+  high: 0.03
+  band_basis: judgement
+  notes: Glasgow occupational-census proxy (upper class share; sums to 1.000). 1831 Census occupational proxy; wealthy
+    tobacco/West India/cotton merchant elite alongside dense Scottish/Irish textile & port labour.
+- year: 1831
+  breakdown: glasgow_middling_family_share
+  value: 0.18
+  value_normalised: 0.18
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.14
+  high: 0.22
+  band_basis: judgement
+  notes: Glasgow occupational-census proxy (middling class share; sums to 1.000). 1831 Census occupational proxy;
+    wealthy tobacco/West India/cotton merchant elite alongside dense Scottish/Irish textile & port labour.
+- year: 1831
+  breakdown: glasgow_labouring_family_share
+  value: 0.8
+  value_normalised: 0.8
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.755
+  high: 0.845
+  band_basis: judgement
+  notes: Glasgow occupational-census proxy (labouring class share; sums to 1.000). 1831 Census occupational proxy;
+    wealthy tobacco/West India/cotton merchant elite alongside dense Scottish/Irish textile & port labour.
+- year: 1831
+  breakdown: glasgow_mean_family_income_ratio_to_gb
+  value: 0.95
+  value_normalised: 0.95
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.85
+  high: 1.05
+  band_basis: judgement
+  notes: Glasgow estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1831 Census occupational proxy; wealthy tobacco/West India/cotton merchant elite alongside
+    dense Scottish/Irish textile & port labour.
+- year: 1851
+  breakdown: glasgow_upper_family_share
+  value: 0.022
+  value_normalised: 0.022
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.012
+  high: 0.032
+  band_basis: judgement
+  notes: Glasgow occupational-census proxy (upper class share; sums to 1.000). 1851 Census occupational proxy; Clyde
+    marine engineering, iron, chemicals (Tennant), and commercial port expansion.
+- year: 1851
+  breakdown: glasgow_middling_family_share
+  value: 0.188
+  value_normalised: 0.188
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.148
+  high: 0.228
+  band_basis: judgement
+  notes: Glasgow occupational-census proxy (middling class share; sums to 1.000). 1851 Census occupational proxy;
+    Clyde marine engineering, iron, chemicals (Tennant), and commercial port expansion.
+- year: 1851
+  breakdown: glasgow_labouring_family_share
+  value: 0.79
+  value_normalised: 0.79
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.745
+  high: 0.835
+  band_basis: judgement
+  notes: Glasgow occupational-census proxy (labouring class share; sums to 1.000). 1851 Census occupational proxy;
+    Clyde marine engineering, iron, chemicals (Tennant), and commercial port expansion.
+- year: 1851
+  breakdown: glasgow_mean_family_income_ratio_to_gb
+  value: 0.98
+  value_normalised: 0.98
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.88
+  high: 1.08
+  band_basis: judgement
+  notes: Glasgow estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1851 Census occupational proxy; Clyde marine engineering, iron, chemicals (Tennant), and
+    commercial port expansion.
+- year: 1911
+  breakdown: glasgow_upper_family_share
+  value: 0.024
+  value_normalised: 0.024
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.014
+  high: 0.034
+  band_basis: judgement
+  notes: Glasgow occupational-census proxy (upper class share; sums to 1.000). 1911 Scotland Census occupational
+    proxy; Second City of the Empire combining heavy shipbuilding/engineering labour with strong merchant/shipping
+    bourgeoisie.
+- year: 1911
+  breakdown: glasgow_middling_family_share
+  value: 0.196
+  value_normalised: 0.196
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.156
+  high: 0.236
+  band_basis: judgement
+  notes: Glasgow occupational-census proxy (middling class share; sums to 1.000). 1911 Scotland Census occupational
+    proxy; Second City of the Empire combining heavy shipbuilding/engineering labour with strong merchant/shipping
+    bourgeoisie.
+- year: 1911
+  breakdown: glasgow_labouring_family_share
+  value: 0.78
+  value_normalised: 0.78
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.735
+  high: 0.825
+  band_basis: judgement
+  notes: Glasgow occupational-census proxy (labouring class share; sums to 1.000). 1911 Scotland Census occupational
+    proxy; Second City of the Empire combining heavy shipbuilding/engineering labour with strong merchant/shipping
+    bourgeoisie.
+- year: 1911
+  breakdown: glasgow_mean_family_income_ratio_to_gb
+  value: 1.0
+  value_normalised: 1.0
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.9
+  high: 1.1
+  band_basis: judgement
+  notes: Glasgow estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1911 Scotland Census occupational proxy; Second City of the Empire combining heavy shipbuilding/engineering
+    labour with strong merchant/shipping bourgeoisie.
+- year: 1831
+  breakdown: bristol_upper_family_share
+  value: 0.035
+  value_normalised: 0.035
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.025
+  high: 0.045
+  band_basis: judgement
+  notes: Bristol occupational-census proxy (upper class share; sums to 1.000). 1831 Census occupational proxy; old
+    Atlantic/West India merchant & Clifton rentier/gentry enclave gives higher upper/middling share than northern
+    industrial towns.
+- year: 1831
+  breakdown: bristol_middling_family_share
+  value: 0.265
+  value_normalised: 0.265
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.225
+  high: 0.305
+  band_basis: judgement
+  notes: Bristol occupational-census proxy (middling class share; sums to 1.000). 1831 Census occupational proxy;
+    old Atlantic/West India merchant & Clifton rentier/gentry enclave gives higher upper/middling share than northern
+    industrial towns.
+- year: 1831
+  breakdown: bristol_labouring_family_share
+  value: 0.7
+  value_normalised: 0.7
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.655
+  high: 0.745
+  band_basis: judgement
+  notes: Bristol occupational-census proxy (labouring class share; sums to 1.000). 1831 Census occupational proxy;
+    old Atlantic/West India merchant & Clifton rentier/gentry enclave gives higher upper/middling share than northern
+    industrial towns.
+- year: 1831
+  breakdown: bristol_mean_family_income_ratio_to_gb
+  value: 1.08
+  value_normalised: 1.08
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.98
+  high: 1.18
+  band_basis: judgement
+  notes: Bristol estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1831 Census occupational proxy; old Atlantic/West India merchant & Clifton rentier/gentry
+    enclave gives higher upper/middling share than northern industrial towns.
+- year: 1851
+  breakdown: bristol_upper_family_share
+  value: 0.035
+  value_normalised: 0.035
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.025
+  high: 0.045
+  band_basis: judgement
+  notes: Bristol occupational-census proxy (upper class share; sums to 1.000). 1851 Census occupational proxy; commercial
+    port, sugar/tobacco/chocolate processing, and affluent Clifton residential quarter.
+- year: 1851
+  breakdown: bristol_middling_family_share
+  value: 0.27
+  value_normalised: 0.27
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.23
+  high: 0.31
+  band_basis: judgement
+  notes: Bristol occupational-census proxy (middling class share; sums to 1.000). 1851 Census occupational proxy;
+    commercial port, sugar/tobacco/chocolate processing, and affluent Clifton residential quarter.
+- year: 1851
+  breakdown: bristol_labouring_family_share
+  value: 0.695
+  value_normalised: 0.695
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.65
+  high: 0.74
+  band_basis: judgement
+  notes: Bristol occupational-census proxy (labouring class share; sums to 1.000). 1851 Census occupational proxy;
+    commercial port, sugar/tobacco/chocolate processing, and affluent Clifton residential quarter.
+- year: 1851
+  breakdown: bristol_mean_family_income_ratio_to_gb
+  value: 1.06
+  value_normalised: 1.06
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.96
+  high: 1.16
+  band_basis: judgement
+  notes: Bristol estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1851 Census occupational proxy; commercial port, sugar/tobacco/chocolate processing, and
+    affluent Clifton residential quarter.
+- year: 1911
+  breakdown: bristol_upper_family_share
+  value: 0.038
+  value_normalised: 0.038
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.028
+  high: 0.048
+  band_basis: judgement
+  notes: Bristol occupational-census proxy (upper class share; sums to 1.000). 1911 Census Social Classes I-V proxy;
+    diversified consumer-goods (Wills, Fry), commercial services, and high suburban professional/rentier share.
+- year: 1911
+  breakdown: bristol_middling_family_share
+  value: 0.282
+  value_normalised: 0.282
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.242
+  high: 0.322
+  band_basis: judgement
+  notes: Bristol occupational-census proxy (middling class share; sums to 1.000). 1911 Census Social Classes I-V
+    proxy; diversified consumer-goods (Wills, Fry), commercial services, and high suburban professional/rentier
+    share.
+- year: 1911
+  breakdown: bristol_labouring_family_share
+  value: 0.68
+  value_normalised: 0.68
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.635
+  high: 0.725
+  band_basis: judgement
+  notes: Bristol occupational-census proxy (labouring class share; sums to 1.000). 1911 Census Social Classes I-V
+    proxy; diversified consumer-goods (Wills, Fry), commercial services, and high suburban professional/rentier
+    share.
+- year: 1911
+  breakdown: bristol_mean_family_income_ratio_to_gb
+  value: 1.07
+  value_normalised: 1.07
+  type: estimate
+  confidence: low
+  source: Occupational-census & tax-assessment proxy compiled from 1831, 1851, and 1911 Censuses of Great Britain
+    (Registrar-General 1911 Social Classes I-V); R. D. Baxter (1868); C. Booth, Life and Labour of the People in
+    London (1889-1903); A. L. Bowley & A. R. Burnett-Hurst, Livelihood and Poverty (1915); W. D. Rubinstein, Men
+    of Property (1981), ch. 4 (Schedule D regional distribution).
+  low: 0.97
+  high: 1.17
+  band_basis: judgement
+  notes: Bristol estimated mean family income relative to Great Britain = 1.00 (derived from class mix + regional
+    wage differentials). 1911 Census Social Classes I-V proxy; diversified consumer-goods (Wills, Fry), commercial
+    services, and high suburban professional/rentier share.
+notes: 'T18 Deliverable 1b: Regional/city class-structure proxies for the 9 requested cities. Because no direct
+  city-level national-income social tables exist before 1911, every estimate is explicitly flagged as an occupational-census
+  & Schedule D tax-assessment proxy (1831/1851/1911 Censuses, Booth 1889, Bowley 1915, Rubinstein 1981) with confidence:
+  low and wide judgement bands. Within each city-year, upper + middling + labouring family shares sum strictly to
+  1.000.'

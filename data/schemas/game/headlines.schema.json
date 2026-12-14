@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Historical headlines the newspapers print as colour (ADR-036)",
+  "title": "Historical headlines the newspapers print as colour (ADR-037)",
   "type": "object",
   "additionalProperties": false,
   "required": ["calibration", "stories"],

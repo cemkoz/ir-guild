@@ -11,14 +11,14 @@ public enum WireKind
     WorksOpened = 0, Bankrupt = 1, PriceRise = 2, PriceFall = 3,
     ActPassed = 4, BillPassed = 5, Elected = 6,
     Birth = 7, Wedding = 8, Death = 9, Baronetcy = 10, Peerage = 11,
-    /// <summary>A historical headline (ADR-036): Amount = story index, Subject = story id.</summary>
+    /// <summary>A historical headline (ADR-037): Amount = story index, Subject = story id.</summary>
     History = 12,
 }
 
 /// <summary>A paid piece. The int values are hashed: append only.</summary>
 public enum PieceKind { Advert = 0, Attack = 1, Campaign = 2, Notice = 3, Editorial = 4 }
 
-/// <summary>News: home and foreign news that is not business, politics or family (historical headlines, ADR-036).</summary>
+/// <summary>News: home and foreign news that is not business, politics or family (historical headlines, ADR-037).</summary>
 public enum Section { Business = 0, Politics = 1, Family = 2, Advertisements = 3, Correspondence = 4, News = 5 }
 
 /// <summary>A fact posted by a system. Subject is pre-rendered text (a name, an Act's title); Amount depends on the kind.</summary>

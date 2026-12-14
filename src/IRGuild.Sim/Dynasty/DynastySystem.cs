@@ -181,6 +181,7 @@ public static class DynastySystem
         foreach (var fam in st.Families) if (!fam.Extinct) Succession(data, s, fam, year);
         Recompute(data, s);
         KnowHowAndSchooling(data, s, year);
+        Experience.Teach(data, s); // ADR-036: heads learn from hired expert managers
         Recompute(data, s);
         Marriage.Clear(data, s, year);
         Departures(data, s, year);
@@ -497,6 +498,11 @@ public static class DynastySystem
         // ADR-028: a university college in the family's home town speeds its learning.
         var civicLearn = new Fixed[st.Families.Count];
         for (int i = 0; i < civicLearn.Length; i++) civicLearn[i] = Systems.InstitutionSystem.LearnFactor(data, s, st.Families[i].Firm);
+        // ADR-036: works per industry per family (more works, faster learning) for the learning-by-doing rate.
+        var worksIn = new int[st.Families.Count, dd.IndustryCount];
+        if (dd.Tiers)
+            foreach (var b in s.Buildings)
+                if (st.OfFirm(b.Firm) is { } of && dd.IndustryOfBuildingType[b.Type] is int bn && bn >= 0) worksIn[of.Index, bn]++;
         foreach (var p in st.People)
         {
             if (!p.Alive) continue;
@@ -517,7 +523,13 @@ public static class DynastySystem
             for (int n = 0; n < dd.IndustryCount; n++)
             {
                 Fixed k = p.KnowHow[n];
-                if (practise[n]) k += learn * Traits.LearnFactor(dd, p, n) * civicLearn[fam.Index] * (Fixed.One - k);
+                if (practise[n])
+                {
+                    // ADR-036: running works of tier t teaches only up to that tier's ceiling; already past it, nothing is lost.
+                    Fixed ceiling = Experience.PracticeCeiling(data, s, fam, n, p.Manages);
+                    Fixed rate = dd.Tiers ? Experience.LearnRate(dd, worksIn[fam.Index, n]) : learn;
+                    if (k < ceiling) k += rate * Traits.LearnFactor(dd, p, n) * civicLearn[fam.Index] * (ceiling - k);
+                }
                 else if (age >= adult) k -= decay * k;
                 if (taught[p.Id] is { } g) k += g[n];
                 p.KnowHow[n] = Fixed.Clamp(k, Fixed.Zero, Fixed.One);

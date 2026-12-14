@@ -31,6 +31,9 @@ public sealed record WorldSnapshot(
     /// that are not Active unless the house deals in them (FirmSnapshot.GoodsInPlay). docs/specs/goods-visibility-ui.md.</summary>
     public IReadOnlyList<GoodSnapshot> Goods { get; init; } = Array.Empty<GoodSnapshot>();
 
+    /// <summary>Know-how, build gates and hired managers of each non-AI house (ADR-036); null when tiers are off.</summary>
+    public IReadOnlyList<Dynasty.ExperienceSnapshot>? Experience { get; init; }
+
     /// <summary>Newspapers (ADR-030); null without newspapers.json.</summary>
     public IRGuild.Sim.Press.PressSnapshot? Press { get; init; }
 
@@ -68,7 +71,7 @@ public sealed record WorldSnapshot(
             var markets = new List<MarketSnapshot>(s.GoodCount);
             for (int g = 0; g < s.GoodCount; g++)
                 markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g], s.Produced[s.Ix(c, g)],
-                    s.OnOfferTotal(s.Ix(c, g)), data.Economy.AbsorptionShare.MulRound(Trade.Logistics.AbsorptionBase(s, s.Ix(c, g), s.Offtake[s.Ix(c, g)])))
+                    s.OnOfferTotal(s.Ix(c, g)), data.Economy.AbsorptionShare.MulRound(s.OfftakeAvg[s.Ix(c, g)])) // shown smoothed: the 4-week average, not this week's lumps
                 { Status = marketStatus[g][c] });
             var cd = data.Cities[c];
             int nPlots = FirmActions.PlotCount(data, s, c);
@@ -186,7 +189,7 @@ public sealed record WorldSnapshot(
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
             TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s), SectorBoomSnapshot.All(data, s),
-            IRGuild.Sim.Lines.LineSnapshot.All(data, s)) { Press = IRGuild.Sim.Press.PressSnapshot.From(data, s), Goods = goods };
+            IRGuild.Sim.Lines.LineSnapshot.All(data, s)) { Press = IRGuild.Sim.Press.PressSnapshot.From(data, s), Goods = goods, Experience = Dynasty.ExperienceSnapshot.All(data, s) };
     }
 }
 
