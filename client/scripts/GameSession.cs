@@ -14,7 +14,11 @@ public sealed class GameSession
     public const int EndYear = 1914;
     // A guest swaps in the host's replayed world when resync completes.
     private readonly Simulation? _singlePlayer;
-    public Simulation Sim => Net?.Sim ?? _singlePlayer ?? throw new InvalidOperationException("Match not started.");
+    public Simulation Sim
+    {
+        get => Net?.Sim ?? _singlePlayer ?? throw new InvalidOperationException("Match not started.");
+        private init => _singlePlayer = value;
+    }
     public GameData Data => Sim.Data;
     public WorldSnapshot Snap { get; private set; }
     public string StartOption { get; }
@@ -37,7 +41,7 @@ public sealed class GameSession
     {
         StartOption = startOption;
         Seed = seed;
-        _singlePlayer = new Simulation(GameData.LoadEmbedded(), seed, startOption, interactiveDebates: true, aiHouses: aiHouses, aiDifficulty: aiDifficulty); // Great Debates pause the game (ADR-011)
+        Sim = new Simulation(GameData.LoadEmbedded(), seed, startOption, interactiveDebates: true, aiHouses: aiHouses, aiDifficulty: aiDifficulty); // Great Debates pause the game (ADR-011)
         Me = Simulation.PlayerFirmId;
         Snap = Sim.Snapshot();
         Record();
