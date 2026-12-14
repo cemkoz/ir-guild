@@ -38,4 +38,7 @@ bridge lines must sum to the operating profit shown.
   tooltip: drop "less land rent".
 - The Family chart plots the raw `Family` value (positive = paid out) while the table shows it as a cost with its sign flipped, so
   rent showed +£60 in the table and −£60 on the chart. Plot it with the table's sign.
+- Cem chose to keep land as a status asset and explain it (2026-12-14). On the Family tab's land block show: "Rent £X a year ·
+  drawings on land about £Y a year" from `FamilySnapshot` LastLandRent and `FirmSnapshot.LandDrawingsPerYear`, with tooltip "Your
+  household spends more as the house grows richer and grander; land counts in both. It pays 3% against the 0% cash earns."
 - Net worth tooltip and hover: break it down with `NetWorthParts` (cash, stock, works, shares, land, less debts).

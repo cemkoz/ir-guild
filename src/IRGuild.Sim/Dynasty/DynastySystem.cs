@@ -745,6 +745,17 @@ public static class DynastySystem
         }
     }
 
+    /// <summary>
+    /// The part of a year's drawings that the family's land brings on (Cem, 2026-12-14: land stays a status asset, explained on
+    /// screen): the wealth-rate share of drawings on the land's value at today's standing. Leaves out land's lift to standing.
+    /// </summary>
+    public static long LandDrawingsPerYear(GameData data, WorldState s, FamilyState fam)
+    {
+        var sd = data.Dynasty!.File.Status;
+        long raw = DynastyData.F(sd.DrawingsWealthRate).MulRound(fam.LandValue);
+        return ((Fixed.One + DynastyData.F(sd.DrawingsStatusSlope) * fam.Sigma) * Traits.DrawingsFactor(data.Dynasty, s.Dynasty, fam)).MulRound(raw);
+    }
+
     public static long DrawingsPerYear(GameData data, WorldState s, FamilyState fam)
     {
         var sd = data.Dynasty!.File.Status;

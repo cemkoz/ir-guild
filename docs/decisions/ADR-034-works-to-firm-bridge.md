@@ -51,5 +51,5 @@ profit −£2.41 (was works +£42.30, gap £52.82).
 - Land rent was paid once a year in January inside Family, so the Family line jumped. It is now paid monthly (a twelfth of the
   year's rent) on its own line: `Firm.RentThisMonth` / `Ledger.Rent` / `FirmSnapshot.Rent` (hashed), below operating profit.
   Cash timing changes slightly (rent arrives earlier on average); the yield is unchanged at 3% × trait.
-- Open for Cem: land never pays for itself in the family accounts, because drawings are (base + 2% × wealth) × (1 + σ) and land
+- Cem decided (2026-12-14): keep it, explain it on screen (`FirmSnapshot.LandDrawingsPerYear`). Land never pays for itself in the family accounts, because drawings are (base + 2% × wealth) × (1 + σ) and land
   counts in wealth and raises σ. A marginal £ of land earns 3% rent and adds 2–4% to drawings.

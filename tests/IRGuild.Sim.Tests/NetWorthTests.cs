@@ -56,5 +56,8 @@ public class LandRentTests
             Assert.Equal(expected, sim.Snapshot().Player!.Rent);
         }
         Assert.True(System.Math.Abs(12 * expected - 1_200 * 960 * 3 / 100) < 12, $"{12 * expected}"); // 3% a year
+        // Drawings on land: 2% × (1 + σ) × traits of its value, shown beside the rent.
+        long ld = sim.Snapshot().Player!.LandDrawingsPerYear;
+        Assert.InRange(ld, 1_200 * 960 / 100, 1_200 * 960 * 8 / 100);
     }
 }

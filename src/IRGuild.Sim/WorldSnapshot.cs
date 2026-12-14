@@ -134,7 +134,9 @@ public sealed record WorldSnapshot(
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
                 (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family,
                 Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList(),
-                offers, warehouses, orders) { GoodsInPlay = SnapshotGoods.InPlay(data, s, f), Storage = f.LastMonth.Storage, Rent = f.LastMonth.Rent, WorksBridge = Bridge(s, f),
+                offers, warehouses, orders) { GoodsInPlay = SnapshotGoods.InPlay(data, s, f), Storage = f.LastMonth.Storage, Rent = f.LastMonth.Rent,
+                  LandDrawingsPerYear = data.Dynasty is not null && s.Dynasty.Enabled && s.Dynasty.OfFirm(f.Index) is { } lf ? Dynasty.DynastySystem.LandDrawingsPerYear(data, s, lf) : 0,
+                  WorksBridge = Bridge(s, f),
                   NetWorthParts = new NetWorthParts(stockValue, plant, shares, land, debts) };
         }).ToList();
         var goods = Enumerable.Range(0, s.GoodCount).Select(g => SnapshotGoods.Good(data, s, g, marketStatus[g])).ToList();
@@ -364,6 +366,9 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
     public long Storage { get; init; }
     /// <summary>Land rent received last month (monthly, ADR-034 addendum). Below operating profit; no longer inside <see cref="Family"/>.</summary>
     public long Rent { get; init; }
+    /// <summary>Yearly household drawings that the family's land brings on (wealth-rate share at today's standing), to set against
+    /// the land's rent (<c>FamilySnapshot</c> LastLandRent) on screen.</summary>
+    public long LandDrawingsPerYear { get; init; }
     /// <summary>Last month's bridge from the sum of the works' profits to the firm's operating profit (ADR-034).</summary>
     public WorksBridge? WorksBridge { get; init; }
     /// <summary>What <see cref="NetWorth"/> is made of: NetWorth = Cash + Stock + Plant + Shares + Land − Debts.</summary>
