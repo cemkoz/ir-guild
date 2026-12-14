@@ -10,9 +10,9 @@ public class ExperienceTests
 {
     private const string P = Simulation.PlayerFirmId;
 
-    private static Simulation NewSim(string start = "merchant", ulong seed = 42)
+    private static Simulation NewSim(string start = "merchant", ulong seed = 42, int? aiHouses = null)
     {
-        var sim = new Simulation(TestData.Load(), seed, start);
+        var sim = new Simulation(TestData.Load(), seed, start, aiHouses: aiHouses);
         sim.State.Firms[0].Cash = 960L * 200_000; // money is never the constraint here
         return sim;
     }
@@ -131,7 +131,7 @@ public class ExperienceTests
     [Fact]
     public void Practice_IsCappedByTheTierYouRun()
     {
-        var sim = NewSim();
+        var sim = NewSim(aiHouses: 0); // no rival families: know-how can also arrive by marriage, and this test is about practice alone
         Assert.True(Build(sim, "iron_mine", "birmingham"), LastLog(sim));
         Assert.True(Build(sim, "iron_mine", "newcastle"), LastLog(sim));
         sim.RunTicks(Simulation.TicksPerYear * 12);

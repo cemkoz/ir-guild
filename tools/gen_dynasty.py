@@ -154,7 +154,7 @@ doc={
     "members":[mem("head","m",44,"Edward",{"agriculture":0.7,"mining":0.3}),mem("spouse","f",38,"Caroline"),
       mem("child","m",19,"Charles",{"agriculture":0.3}),mem("child","f",18,"Harriet"),mem("child","m",12,"Henry")]}],
  "aiFamilies":[ai("ai_halden","Halden",{"textiles":0.7,"trade":0.3}),ai("ai_corvell","Corvell",{"iron":0.7,"mining":0.5},den="quaker"),
-   ai("ai_marrick","Marrick",{"metalwares":0.7}),ai("ai_tavener","Tavener",{"trade":0.7,"textiles":0.3},cls="merchant")],
+   ai("ai_marrick","Marrick",{"metalwares":0.7})],
  "defaultAiFamily":{k:v for k,v in ai("default","",{"trade":0.5}).items() if k!="surname"},
  "backgroundFamilies":[
    bg("peer",4,"anglican",70,110,40000,40000,{"agriculture":0.5},"peer"),
