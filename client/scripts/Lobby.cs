@@ -291,7 +291,7 @@ public partial class Main
             var mine = _pending ?? _peer.Seats.First(s => s.Seat == _peer.MySeat);
             var draft = Resolve(mine.Start).Spec;
             var col = _main.HouseSheet("Multiplayer · " + mine.FirmId, "Your family");
-            col.AddChild(FamilyPicker(_data, draft, spec => draft = spec));
+            col.AddChild(_main.FamilyPicker(_data, draft, spec => draft = spec));
             void Apply(string? choice)
             {
                 Edit(s => s with { Start = choice });

@@ -9,6 +9,8 @@ namespace IRGuild.Client;
 
 public partial class Main
 {
+    private bool CompactHouse => GetWindow().ContentScaleSize.Y is > 0 and < 920;
+
     // The same engraved sheet holds a single-player family or the houses in a room.
     private VBoxContainer HouseSheet(string heading, string title, Control? field = null, bool wide = false)
     {
@@ -21,17 +23,20 @@ public partial class Main
         backdrop.SetAnchorsPreset(LayoutPreset.FullRect);
         root.AddChild(backdrop);
         root.AddChild(new ColorRect { Color = new Color("11202b42"), AnchorRight = 1, AnchorBottom = 1 });
-        var centre = new CenterContainer();
-        centre.SetAnchorsPreset(LayoutPreset.FullRect);
-        root.AddChild(centre);
+        // Window size and zoom can change after the sheet opens. Keep the bottom actions reachable.
+        var centre = new CenterContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
+        var viewport = Ui.Scroll(centre);
+        viewport.SetAnchorsPreset(LayoutPreset.FullRect);
+        viewport.FollowFocus = true;
+        root.AddChild(viewport);
         var sheet = new PanelContainer { CustomMinimumSize = new Vector2(wide ? 1490 : 1100, 0) };
         sheet.AddThemeStyleboxOverride("panel", Nine("panel_sheet.png", 12, 0));
         centre.AddChild(sheet);
-        var col = Ui.Column(14);
-        sheet.AddChild(Ui.Pad(col, 30));
+        var col = Ui.Column(CompactHouse ? 6 : 14);
+        sheet.AddChild(Ui.Pad(col, CompactHouse ? 14 : 30));
         var top = Ui.Column(0);
         top.AddChild(Kit.Label(heading.ToUpperInvariant(), Kit.Caps, 16, Palette.InkSoft));
-        top.AddChild(Kit.Label(title, Kit.Display, 52, Palette.Ink));
+        top.AddChild(Kit.Label(title, Kit.Display, CompactHouse ? 39 : 52, Palette.Ink));
         var row = Ui.Row(top);
         if (field != null)
         {
@@ -83,12 +88,13 @@ public partial class Main
     };
 
     // Keep drafts local. In a lobby the enclosing sheet submits once, when a player confirms.
-    private static Control FamilyPicker(GameData data, StartSpec initial, Action<StartSpec> changed)
+    private Control FamilyPicker(GameData data, StartSpec initial, Action<StartSpec> changed)
     {
-        var body = Ui.Column(13);
+        bool compact = CompactHouse;
+        var body = Ui.Column(compact ? 7 : 13);
         // Reserve room for the sale note and wrapped know-how so a move never shifts the controls.
-        var preview = new PanelContainer { CustomMinimumSize = new Vector2(0, 310) };
-        preview.AddThemeStyleboxOverride("panel", UiTheme.Box(Palette.PaperLight, Palette.PaperEdge, 1, 0, 20, 15));
+        var preview = new PanelContainer { CustomMinimumSize = new Vector2(0, compact ? 236 : 310) };
+        preview.AddThemeStyleboxOverride("panel", UiTheme.Box(Palette.PaperLight, Palette.PaperEdge, 1, 0, 20, compact ? 6 : 15));
 
         void ShowPreset(StartSpec start)
         {
@@ -121,7 +127,7 @@ public partial class Main
                 text.AddChild(Kit.Label(desc, Kit.Serif, 18, Palette.InkSoft, true));
                 var art = new TextureRect { Texture = Png($"res://assets/menu/png/2x/start_{opt.Id}.png"),
                     ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
-                    TextureFilter = TextureFilterEnum.Linear, CustomMinimumSize = new Vector2(182, 108), MouseFilter = MouseFilterEnum.Ignore };
+                    TextureFilter = TextureFilterEnum.Linear, CustomMinimumSize = new Vector2(182, compact ? 88 : 108), MouseFilter = MouseFilterEnum.Ignore };
                 card.AddChild(Ui.Row(art, text));
                 cards.AddChild(card);
             }
@@ -146,12 +152,14 @@ public partial class Main
                 options.AddChild(FamilyChoice("Head’s trade", trades.Select(t => t.Name).ToArray(),
                     Array.FindIndex(trades, t => t.Id == (start.Expertise ?? defaults.Expertise)), i => Update(start with { Expertise = trades[i].Id })));
             body.AddChild(options);
-            body.AddChild(Kit.Label("Changing trade transfers the family’s skill without increasing it.", Kit.Serif, 18, Palette.InkSoft));
+            const string hint = "Changing trade transfers the family’s skill without increasing it.";
+            if (compact) options.TooltipText = hint;
+            else body.AddChild(Kit.Label(hint, Kit.Serif, 18, Palette.InkSoft));
             Update(start);
         }
 
         ShowPreset(initial);
-        var col = Ui.Column(15);
+        var col = Ui.Column(compact ? 7 : 15);
         col.AddChild(body);
         col.AddChild(preview);
         return col;

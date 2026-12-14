@@ -79,14 +79,20 @@ public partial class Main
             root.AddChild(tr);
             root.AddChild(new ColorRect { Color = new Color("11202b42"), AnchorRight = 1, AnchorBottom = 1 });
         }
-        var sheet = new PanelContainer { AnchorLeft = 0.05f, AnchorRight = 0.95f, AnchorTop = 0.044f, AnchorBottom = 0.956f };
+        var sheet = new PanelContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
+        var viewport = Ui.Scroll(sheet);
+        viewport.AnchorLeft = 0.05f;
+        viewport.AnchorRight = 0.95f;
+        viewport.AnchorTop = 0.044f;
+        viewport.AnchorBottom = 0.956f;
+        viewport.FollowFocus = true;
         sheet.AddThemeStyleboxOverride("panel", Nine("panel_sheet.png", 12, 0));
-        root.AddChild(sheet);
+        root.AddChild(viewport);
         var pad = new MarginContainer();
-        pad.AddThemeConstantOverride("margin_left", Kit.Px(60));
-        pad.AddThemeConstantOverride("margin_right", Kit.Px(60));
-        pad.AddThemeConstantOverride("margin_top", Kit.Px(36));
-        pad.AddThemeConstantOverride("margin_bottom", Kit.Px(34));
+        pad.AddThemeConstantOverride("margin_left", Kit.Px(CompactHouse ? 22 : 60));
+        pad.AddThemeConstantOverride("margin_right", Kit.Px(CompactHouse ? 22 : 60));
+        pad.AddThemeConstantOverride("margin_top", Kit.Px(CompactHouse ? 16 : 36));
+        pad.AddThemeConstantOverride("margin_bottom", Kit.Px(CompactHouse ? 16 : 34));
         sheet.AddChild(pad);
         var col = new VBoxContainer();
         col.AddThemeConstantOverride("separation", 0);
@@ -107,10 +113,10 @@ public partial class Main
         }
         else if (crumb != null) head.AddChild(Kit.Label(crumb.ToUpperInvariant(), Kit.Caps, 14, Palette.InkSoft));
         col.AddChild(head);
-        var t = Kit.Label(title, Kit.Display, 52, Palette.Ink);
+        var t = Kit.Label(title, Kit.Display, CompactHouse ? 39 : 52, Palette.Ink);
         col.AddChild(t);
         if (subtitle.Length > 0) col.AddChild(Kit.Label(subtitle, Kit.Italic, 18, Palette.InkSoft, true));
-        col.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(26)) });
+        col.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(CompactHouse ? 10 : 26)) });
         AddChild(root);
         _overlay = root;
         return col;
@@ -277,17 +283,17 @@ public partial class Main
                 var frame = new PanelContainer();
                 var fs = new StyleBoxFlat { BgColor = Palette.Ink, ContentMarginLeft = 3, ContentMarginRight = 3, ContentMarginTop = 3, ContentMarginBottom = 3 };
                 frame.AddThemeStyleboxOverride("panel", fs);
-                frame.AddChild(new TextureRect { Texture = t, CustomMinimumSize = new Vector2(0, Kit.Px(290)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                frame.AddChild(new TextureRect { Texture = t, CustomMinimumSize = new Vector2(0, Kit.Px(CompactHouse ? 122 : 290)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                     StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered, MouseFilter = MouseFilterEnum.Ignore, ClipContents = true });
                 c.AddChild(frame);
             }
             var head = new HBoxContainer();
             head.AddThemeConstantOverride("separation", Kit.Px(12));
             head.AddChild(Radio(on));
-            head.AddChild(Kit.Label(title, Kit.Bold, 32, Palette.Ink));
-            if (recommended) { head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }); head.AddChild(MockTag("Recommended", Palette.Prussian)); }
+            head.AddChild(Kit.Label(title, Kit.Bold, CompactHouse ? 26 : 32, Palette.Ink));
+            if (recommended && !CompactHouse) { head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }); head.AddChild(MockTag("Recommended", Palette.Prussian)); }
             c.AddChild(head);
-            var body = Kit.Label(text, Kit.Serif, 22, Palette.Ink, true);
+            var body = Kit.Label(text, Kit.Serif, CompactHouse ? 19 : 22, Palette.Ink, true);
             c.AddChild(Ui.Pad(body, 0));
             card.AddChild(c);
             cards.AddChild(card);
@@ -296,7 +302,7 @@ public partial class Main
         Card("guided", "prospectus_knowing", "Guided first year", $"Letters from a senior clerk, one task at a time: open {town}, build a works, ship goods, read the books. Dismiss them whenever you like.", false);
         Card("straight", "prospectus_time", "Straight in", "Start paused on 1 January 1770 with no hints. The Compendium is always a click away.", false);
         col.AddChild(cards);
-        col.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(26)) });
+        col.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(CompactHouse ? 10 : 26)) });
         col.AddChild(AiHousesPicker(ShowNewGameBegin)); // rival houses and skill (ADR-015), kept from the earlier page
 
         var remember = new CheckBox { Text = "Remember my choice", ButtonPressed = _rememberBegin, FocusMode = FocusModeEnum.None, Flat = true };
