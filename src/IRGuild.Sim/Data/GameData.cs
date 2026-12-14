@@ -571,6 +571,9 @@ public sealed record BuildingType(int Index, string Id, string Name, int Recipe,
     public int Tier { get; init; } = 1;
     /// <summary>True if this building may stand on a plot of the given kind. No kinds listed means any plot.</summary>
     public bool FitsPlot(string kind) => PlotKinds.Length == 0 || Array.IndexOf(PlotKinds, kind) >= 0;
+    /// <summary>Plot kinds a new works of this type with method m may stand on: the method's own list, else the type's (ADR-041).</summary>
+    public string[] PlotKindsFor(Tech.Method? m) => m is { PlotKinds.Length: > 0 } ? m.PlotKinds : PlotKinds;
+    public bool FitsPlot(string kind, Tech.Method? m) { var k = PlotKindsFor(m); return k.Length == 0 || Array.IndexOf(k, kind) >= 0; }
 }
 /// <summary>Cheapest path between two towns for one freight class, at uncongested rates (ADR-007).</summary>
 public sealed record PathInfo(bool Reachable, long CostFarthingsPerTonne, int LagDays, int[] Cities, int[] Links)

@@ -43,6 +43,7 @@
                 "otherCostFactor": { "type": "number", "minimum": 0 },
                 "scale": { "type": "number", "exclusiveMinimum": 0 },
                 "relativeWage": { "type": "number", "exclusiveMinimum": 0 },
+                "plotKinds": { "type": "array", "description": "Plot kinds a NEW works with this method may stand on; missing = the building type's (ADR-041).", "items": { "enum": ["field", "pithead", "riverside", "town", "wharf"] }, "uniqueItems": true },
                 "backgroundOutput": { "type": "number", "exclusiveMinimum": 0 },
                 "recipe": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
                 "retrofitShare": { "type": "number", "minimum": 0, "maximum": 2 },

@@ -21,9 +21,12 @@
   `QuotePacedSale`, `QuoteDelivered`), `SiteEligibility`, `RetrofitEstimates`, family `Succession` / `HeirId`, person `Learning` /
   `LeavesInJanuary`. Expert salary now in the works' profit (non-AI only). Death notices only claim lost know-how when it was.
 - AI-only 16 seeds × 40y: identical to main except the hash. Client: RulesVersion 5.
-- Held for Cem (balance): write-down counts lost output twice (fix: AI NW −8% ± 7%); a woman head never practises (fix: −7% ± 3%);
-  both together −15% ± 6% (16 seeds × 40y). Steam mule mill on riverside only. Order price limits compare with the mid.
-- Open: idle cutlery order needs the save to replay.
+- Cem chose both balance fixes (PR 243, merged): write-down counts delivered output only; a woman head practises. AI NW −15% ± 6%.
+- ADR-041 (Cem "go ahead with both"): plot kinds per method; steam spinning mills also take town/wharf plots. Order limits stay on
+  the mid; client labels them "market price ≤ / ≥" (spec). Client: RulesVersion 6. AI-only 16 × 40y unchanged.
+- 3D handover: the sim side of this thread is done; the client (2D or 3D) needs only `docs/specs/playtest-fields.md`. Every field
+  is read-only, so a new client can adopt it piecemeal.
+- Open: idle cutlery order needs the save to replay. Throstle frames (steam, 1805) still riverside-only: a later call.
 
 ## Own-supply thread, 2026-12-14 (ADR-027 fix)
 - Bug: a works on "sell output here" offered all its output each week before the firm's other works in town could use it, so a
