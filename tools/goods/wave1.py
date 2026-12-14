@@ -106,7 +106,7 @@ RECIPES = [
              "and hop duties are inside the conversion",
          notes="Malting and brewing in one works. Batch of 50 barrels."),
     dict(id="weave_woollens", name="Woollen manufacture", inputs=[("raw_wool", 1)], outputs=[("woollen_cloth", 56)],
-         conv=13000, cal=f"{T18P}: 78M lb clip, ~35M yards (11.5M pounds / 6.5s) -> ~2 lb wool a yard; labour share placeholder",
+         conv=10900, cal=f"{T18P}: 78M lb clip, ~35M yards (11.5M pounds / 6.5s) -> ~2 lb wool a yard; labour share placeholder",
          notes="Scribbling, spinning, weaving and fulling. Batch: 1 cwt of wool to 56 yards."),
     dict(id="boil_salt", name="Salt boiling", inputs=[("coal", 2)], outputs=[("salt", 4)], conv=1100,
          cal="placeholder-recall: open-pan boiling took ~0.5 t coal per ton of salt; brine pumping in the conversion",
@@ -137,7 +137,7 @@ BUILDINGS = [
     dict(id="barley_farm", name="Barley farm", recipe="grow_barley", cost=1200, wages=8, batches=6, res="barley", plots=["field"]),
     dict(id="hop_garden", name="Hop garden", recipe="grow_hops", cost=800, wages=10, batches=6, res="hops", plots=["field"]),
     dict(id="brewery", name="Brewery", recipe="brew_beer", cost=3000, wages=15, batches=4, plots=["town", "wharf", "riverside"]),
-    dict(id="woollen_mill", name="Woollen mill", recipe="weave_woollens", cost=1500, wages=25, batches=40, plots=["riverside", "town"]),
+    dict(id="woollen_mill", name="Woollen mill", recipe="weave_woollens", cost=1500, wages=25, batches=16, plots=["riverside", "town"]),
     dict(id="salt_works", name="Salt works", recipe="boil_salt", cost=800, wages=6, batches=30, res="salt", plots=["wharf", "riverside", "field"]),
     dict(id="vitriol_works", name="Vitriol works", recipe="make_vitriol", cost=2000, wages=8, batches=4, plots=["wharf", "riverside", "field"]),
     dict(id="soap_works", name="Soap works", recipe="boil_soap", cost=2000, wages=10, batches=1, plots=["town", "wharf", "riverside"]),
@@ -164,14 +164,14 @@ NEW_CITIES = [
 # Background industry: share of Britain's 1770 household demand for the output made in each town (the batch counts
 # follow from the demand; see --report). Beer is brewed where it is drunk.
 MAKERS = {
-    "woollen_cloth": {"leeds": 0.8, "manchester": 0.05, "london": 0.08},
-    "soap": {"london": 0.65, "liverpool": 0.2, "newcastle": 0.1},
-    "glass": {"newcastle": 0.4, "london": 0.3, "birmingham": 0.15, "liverpool": 0.1},
-    "earthenware": {"potteries": 1.1},
-    "printed_cloth": {"london": 0.45, "manchester": 0.5},
+    "woollen_cloth": {"leeds": 0.85, "manchester": 0.05, "london": 0.12},
+    "soap": {"london": 0.7, "liverpool": 0.22, "newcastle": 0.1},
+    "glass": {"newcastle": 0.4, "london": 0.35, "birmingham": 0.15, "liverpool": 0.12},
+    "earthenware": {"potteries": 1.25},
+    "printed_cloth": {"london": 0.5, "manchester": 0.55},
     "salt": {"liverpool": 0.75, "newcastle": 0.3},
 }
-BREW_COVER = 0.97
+BREW_COVER = 1.02
 ACID = {"london": 0.5, "manchester": 0.4, "birmingham": 0.2}     # share of the printworks' acid
 # Hinterland endowments: ("own", f) = f x the town's own need (households + its background works' inputs);
 # ("all", f) = f x Britain's need.
@@ -216,6 +216,18 @@ def dump(name, obj):
 
 def main():
     goods, recipes, buildings, cities, tech, classes = (load(n) for n in ("goods", "recipes", "buildings", "cities", "technologies", "classes"))
+    shares0 = {x["city"]: x["points"][0]["values"] for x in classes["shares"]}
+    crate = {}
+    for g in GOODS:
+        if g["perHead"] is None: continue
+        m = [1.0, 3.0 ** (g["eta"] / 2), 15.0 ** (g["eta"] / 2)]
+        a1 = per1000(g["perHead"]) / sum(x * y for x, y in zip(shares0["default"], m))
+        crate[g["id"]] = [a1 * y for y in m]
+    def town_rate(good, town):
+        """Household demand a month per 1,000 people in this town in 1770 (class mix of the town, ADR-034)."""
+        if good in crate:
+            return sum(x * y for x, y in zip(shares0.get(town, shares0["default"]), crate[good]))
+        return gmap[good]["householdDemandPer1000PerMonth"]
     gid = {g["id"] for g in GOODS}; rid = {r["id"] for r in RECIPES}; bid = {b["id"] for b in BUILDINGS}
     cid = {c["id"] for c in NEW_CITIES}
 
@@ -232,6 +244,13 @@ def main():
     soda["trends"] = [t for t in soda.get("trends", []) if t["kind"] != "demand"]
 
 
+    # Printed calico is part of calico use: households' grey cotton cloth falls by what printworks take, so the grey
+    # cloth market keeps its 1770 balance.
+    cc = next(g for g in goods if g["id"] == "cotton_cloth")
+    pc = next(g for g in GOODS if g["id"] == "printed_cloth")
+    if "wave1" not in cc.get("notes", ""):
+        cc["householdDemandPer1000PerMonth"] = round(cc["householdDemandPer1000PerMonth"] - per1000(pc["perHead"]), 3)
+        cc["notes"] = cc.get("notes", "") + " wave1: households' grey cloth less 0.5 yard a head that is bought printed."
     recipes = [r for r in recipes if r["id"] not in rid]
     for r in RECIPES:
         recipes.append({"id": r["id"], "name": r["name"], "inputs": [{"good": g, "quantity": q} for g, q in r["inputs"]],
@@ -280,8 +299,7 @@ def main():
         # targets for new towns' old goods and every new good: two months of household demand (min 10)
         for m in c["markets"]:
             if own in cid or m["good"] in gid:
-                rate = gmap[m["good"]]["householdDemandPer1000PerMonth"]
-                v = max(10, round(2 * rate * pop[own] / 1000))
+                v = max(10, round(2 * gmap[m["good"]]["householdDemandPer1000PerMonth"] * pop[own] / 1000))
                 if c.get("abroad") or own in OVERSEAS_MARKETS: v = max(v, 50)
                 m["initialStock"] = m["targetStock"] = v
             if m["good"] == "soda": m.pop("industrialDemandPerMonth", None)
@@ -297,8 +315,7 @@ def main():
     R = {r["id"]: r for r in recipes}
     by_output = {r["outputs"][0][0]: r for r in RECIPES}
     def hh(good, town=None):
-        rate = gmap[good]["householdDemandPer1000PerMonth"]
-        return sum(rate * c["population1770"] / 1000 for c in cities if c["id"] in HOME and (town is None or c["id"] == town))
+        return sum(town_rate(good, c["id"]) * c["population1770"] / 1000 for c in cities if c["id"] in HOME and (town is None or c["id"] == town))
     ind = {t: {} for t in HOME}
     for good, towns in MAKERS.items():
         r = by_output[good]; per = r["outputs"][0][1]
@@ -311,9 +328,17 @@ def main():
         ind[t]["make_vitriol"] = max(1, round(share * prints))
     city = {c["id"]: c for c in cities}
     # kelp alkali sized to what the soap and glass works use (was 100 t a month for a placeholder household demand)
-    for t, n in (("liverpool", 8), ("newcastle", 6)):
+    for t, n in (("liverpool", 9), ("newcastle", 7)):
         for i in city[t]["industries"]:
             if i["recipe"] == "make_soda_kelp": i["batchesPerMonth"] = n
+    # Local utilities (not tradable) in the new towns, scaled from Manchester's by population (gate run 2: Leeds and the
+    # Potteries had electricity and telephone markets with no supply, so prices sat at the ceiling).
+    man = city["manchester"]
+    for t in cid:
+        for i in man["industries"]:
+            r = R[i["recipe"]]
+            if any(not gmap[o["good"]].get("tradable", True) for o in r["outputs"]):
+                ind[t][i["recipe"]] = max(1, round(i["batchesPerMonth"] * city[t]["population1770"] / man["population1770"]))
     for t in HOME:
         for r, n in ind[t].items():
             city[t]["industries"].append({"recipe": r, "batchesPerMonth": n})
@@ -354,7 +379,7 @@ def main():
         if own not in HOME: continue
         flow = {}
         for m in c["markets"]:
-            flow[m["good"]] = gmap[m["good"]]["householdDemandPer1000PerMonth"] * c["population1770"] / 1000
+            flow[m["good"]] = town_rate(m["good"], own) * c["population1770"] / 1000
         for e in c["endowments"]: flow[e["good"]] = flow.get(e["good"], 0) + e["baseOutputPerMonth"]
         for i in c["industries"]:
             r = R[i["recipe"]]
@@ -395,7 +420,7 @@ def main():
         for r in lst: calib(r)
     for n, o in (("goods", goods), ("recipes", recipes), ("buildings", buildings), ("cities", cities), ("technologies", tech), ("classes", classes)):
         dump(n, o)
-    if "--report" in sys.argv: report(goods, recipes, buildings, cities)
+    if "--report" in sys.argv: report(goods, recipes, buildings, cities, town_rate)
 
 # Links for the new towns: (from, to, eras, telegraphYear). Opening years are the standard canal and railway
 # chronology (placeholder-phase0, literature recall); capacities copy comparable links in links.json.
@@ -412,7 +437,7 @@ NEW_LINKS = [
                             (1816, "canal", 127, 7, 8000, "Leeds and Liverpool canal, finished 1816"),
                             (1841, "rail", 85, 1, 20000, "Via Manchester"),
                             (1880, "rail", 80, 1, 60000, RAIL_NOTE)], 1850),
-    ("leeds", "london", [(1770, "road", 195, 5, 300, "Fly waggons; Hull and the coast for bulk"),
+    ("leeds", "london", [(1770, "coastal_sea", 380, 18, 15000, "Aire and Calder Navigation to Hull, then coastal shipping to London"),
                          (1840, "rail", 205, 1, 20000, "North Midland and London and Birmingham"),
                          (1870, "rail", 186, 1, 60000, "Great Northern main line (1852) and Midland. " + RAIL_NOTE)], 1848),
     ("leeds", "newcastle", [(1770, "road", 95, 4, 300, "Great North Road"),
@@ -431,6 +456,7 @@ NEW_LINKS = [
                                 (1848, "rail", 55, 1, 20000, "North Staffordshire and Grand Junction"),
                                 (1880, "rail", 55, 1, 60000, RAIL_NOTE)], 1850),
     ("potteries", "london", [(1770, "road", 150, 5, 300, "Fly waggons"),
+                             (1790, "canal", 190, 9, 6000, "Trent and Mersey, Coventry and Oxford canals to the Thames (1790)"),
                              (1848, "rail", 150, 1, 20000, "North Staffordshire and London and North Western"),
                              (1880, "rail", 150, 1, 60000, RAIL_NOTE)], 1850),
 ]
@@ -475,7 +501,7 @@ def towns_and_links(cities):
         wages["towns"].append(w)
     dump("wages", wages)
 
-def report(goods, recipes, buildings, cities):
+def report(goods, recipes, buildings, cities, town_rate):
     P = {g["id"]: g["basePriceFarthings"] for g in goods}; R = {r["id"]: r for r in recipes}
     print("works at base prices:")
     for b in buildings:
@@ -493,7 +519,7 @@ def report(goods, recipes, buildings, cities):
             r = R[i["recipe"]]
             for o in r["outputs"]: sup[o["good"]] += o["quantity"] * i["batchesPerMonth"]
             for o in r["inputs"]: use[o["good"]] += o["quantity"] * i["batchesPerMonth"]
-        for m in c["markets"]: dem[m["good"]] += rate[m["good"]] * c["population1770"] / 1000
+        for m in c["markets"]: dem[m["good"]] += town_rate(m["good"], c["id"]) * c["population1770"] / 1000
     print("Britain 1770, a month: supply vs household + industrial use")
     for g in [x["id"] for x in GOODS] + ["soda", "dyestuff", "coal", "cotton_cloth"]:
         print(f"  {g:15} supply {sup[g]:9.0f}  households {dem[g]:9.0f}  works {use[g]:8.0f}  ratio {sup[g]/max(1,dem[g]+use[g]):.2f}")
