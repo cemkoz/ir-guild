@@ -207,7 +207,11 @@ public partial class Main
         suggest.CustomMinimumSize = new Vector2(0, 36);
         suggest.SizeFlagsVertical = SizeFlags.ShrinkEnd;
         var col = HouseSheet("New game · 1 of 2", "Your house", Ui.Row(FamilyField("House name", name), suggest));
-        col.AddChild(FamilyPicker(data, StartSpec.Parse(_startChoice), spec => _startChoice = spec.ToString()));
+        var initial = StartSpec.Parse(_startChoice);
+        // --menu house --trade iron previews the selected trade once, without resetting later edits.
+        if (_args.Remove("trade", out var trade) && StartSpec.Expertises(data).Any(t => t.Id == trade))
+            initial = initial with { Expertise = trade };
+        col.AddChild(FamilyPicker(data, initial, spec => _startChoice = spec.ToString()));
 
         var crest = Ui.Row(CrestArt.View(_crest, 74),
             CrestPicker("Shield", CrestArt.Shields, _crest.Shield, v => _crest = _crest with { Shield = v }, v => _crest with { Shield = v }),

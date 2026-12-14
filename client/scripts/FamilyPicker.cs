@@ -171,17 +171,14 @@ public partial class Main
         var figures = Ui.Column(6);
         figures.Alignment = BoxContainer.AlignmentMode.Center;
         figures.AddChild(Kit.Label("OPENING POSITION · 1770", Kit.Caps, 16, Palette.Ink));
-        void Line(string name, string value)
-        {
-            figures.AddChild(Ui.Rule());
-            var label = Kit.Label(name, Kit.Serif, 20, Palette.Ink);
-            label.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-            figures.AddChild(Ui.Row(label, Kit.Label(value, Kit.Sans, 20, Palette.Ink)));
-        }
-        Line("Cash", Ui.Money(family.Cash));
-        Line("Works", family.Buildings.Length == 0 ? "None" : string.Join(" & ", family.Buildings.Select(b => data.BuildingTypes[b.Type].Name)));
+        figures.AddChild(Ui.Rule());
         var head = family.Family?.Members.FirstOrDefault(m => m.Role == "head");
-        if (head != null) Line("Head", $"{head.Name} · {head.Age}");
+        string works = family.Buildings.Length == 0 ? "None" : string.Join(" & ", family.Buildings.Select(b => data.BuildingTypes[b.Type].Name));
+        var facts = Ui.Row(Kit.Label("Cash", Kit.Serif, 18, Palette.Ink), Kit.Label(Ui.Money(family.Cash), Kit.Sans, 19, Palette.Ink),
+            Ui.Spacer(6), Kit.Label("Works", Kit.Serif, 18, Palette.Ink), Kit.Label(works, Kit.Serif, 18, Palette.Ink, true));
+        if (head != null) facts.AddChild(Kit.Label($"{head.Name} · {head.Age}", Kit.Sans, 18, Palette.Ink));
+        figures.AddChild(facts);
+        figures.AddChild(Ui.Rule());
 
         // Resolve already counted any sale in the opening balance. Match each retained work once.
         var kept = family.Buildings.ToList();
@@ -198,19 +195,71 @@ public partial class Main
             string note = $"{reason} Selling the {building.Name.ToLowerInvariant()} adds {Ui.Money(building.BuildCostFarthings)} to your starting cash.";
             var sale = Kit.Label(note, Kit.Serif, 19, Palette.InkSoft, true);
             sale.AddThemeStyleboxOverride("normal", UiTheme.Box(Palette.Paper, Palette.PaperEdge, 0, 0, 10, 6));
-            figures.AddChild(sale);
+            place.AddChild(sale);
         }
 
         if (head?.KnowHow.Count > 0)
         {
+            var tradeId = family.Spec.Expertise ?? StartSpec.PresetDefaults(data, family.Spec.Preset).Expertise;
             var best = StartSpec.Expertises(data).Where(t => head.KnowHow.ContainsKey(t.Id))
-                .OrderByDescending(t => head.KnowHow[t.Id]).Take(2)
-                .Select(t => FormattableString.Invariant($"{t.Name} {head.KnowHow[t.Id]:0.0#}"));
-            figures.AddChild(Kit.Label("HEAD’S KNOW-HOW", Kit.Caps, 15, Palette.InkSoft));
-            figures.AddChild(Kit.Label(string.Join(" · ", best), Kit.Serif, 20, Palette.Prussian, true));
+                .OrderByDescending(t => head.KnowHow[t.Id]).ThenByDescending(t => t.Id == tradeId).Take(2);
+            foreach (var trade in best)
+            {
+                bool selected = trade.Id == tradeId;
+                var name = Kit.Label(trade.Name, selected ? Kit.Bold : Kit.Serif, selected ? 21 : 18,
+                    selected ? Palette.Prussian : Palette.InkSoft);
+                name.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                figures.AddChild(Ui.Row(name, Kit.Label(FormattableString.Invariant($"{head.KnowHow[trade.Id]:0.00}"),
+                    Kit.Sans, selected ? 20 : 18, selected ? Palette.Prussian : Palette.InkSoft)));
+            }
+            if (tradeId != null) AddOpeningWorks(figures, data, family, tradeId);
         }
         var row = Ui.Row(place, new VSeparator(), figures);
         row.AddThemeConstantOverride("separation", 20);
         return row;
+    }
+
+    // Use the same opening permissions as the plot card. This throwaway world never advances,
+    // sends a lobby command or reads the current campaign. A skill opens a type, not every site.
+    private static void AddOpeningWorks(VBoxContainer figures, GameData data, ResolvedStart family, string tradeId)
+    {
+        var snap = new Simulation(data, 1, family.Spec.ToString(), aiHouses: 0).Snapshot();
+        var ability = snap.Experience?.FirstOrDefault(e => e.Firm == Simulation.PlayerFirmId);
+        if (ability == null) return;
+
+        bool InUse(IRGuild.Sim.Data.BuildingType type)
+        {
+            var outputs = data.Recipes[type.Recipe].Outputs;
+            if (outputs.All(q => snap.Goods[q.Good].Status == GoodStatus.NotYet)) return false;
+            var methods = (snap.Technologies ?? Array.Empty<TechnologySnapshot>()).Where(m => m.BuildingType == type.Id).ToArray();
+            return methods.Length > 0 ? methods.Any(m => m.Available && !m.BackgroundOnly && !m.Obsolete)
+                : outputs.All(q => data.Goods[q.Good].FromYear <= snap.Year);
+        }
+
+        var opened = ability.Build.Where(g => g.Industry == tradeId && g.Ok && g.NeedPermille > 0)
+            .OrderBy(g => g.Tier).Select(g => data.BuildingTypes[data.BuildingTypeIndex(g.BuildingType)]).Where(InUse).ToArray();
+        figures.AddChild(Ui.Rule());
+        figures.AddChild(Kit.Label("OPENED BY THIS TRADE", Kit.Caps, 15, Palette.InkSoft));
+        if (opened.Length == 0)
+        {
+            figures.AddChild(Kit.Label("No extra works in this trade at the start.", Kit.Serif, 18, Palette.InkSoft));
+            return;
+        }
+
+        var list = new HFlowContainer();
+        list.AddThemeConstantOverride("h_separation", 14);
+        foreach (var type in opened)
+        {
+            var icon = new TextureRect { Texture = Kit.BuildingArt(type.Id), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, CustomMinimumSize = new Vector2(30, 28) };
+            list.AddChild(Ui.Row(icon, Kit.Label(type.Name, Kit.Serif, 18, Palette.Ink)));
+        }
+        figures.AddChild(list);
+        var industry = ability.Industries.FirstOrDefault(i => i.Id == tradeId);
+        int spare = industry == null ? 0 : industry.TopTierSlots - industry.TopTierUsed;
+        string note = opened.Any(t => t.Tier == 3) && spare > 0
+            ? $"Family capacity · {spare} great works · Plot and cost still apply."
+            : "Workshops need no prior experience.";
+        figures.AddChild(Kit.Label(note, Kit.Serif, 17, Palette.InkSoft));
     }
 }
