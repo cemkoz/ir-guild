@@ -118,6 +118,47 @@ internal static class FirmSystems
         }
     }
 
+    /// <summary>
+    /// Honest books (economy.worksProfitOnSales): a works selling locally counts as profit only the share of the month's output
+    /// that its firm sold in that town; the unsold rest comes off its sales and profit (it waits on offer, worth something only
+    /// if it ever sells). Shares are per firm, town and good, over all its local-selling works there.
+    /// </summary>
+    private static void WriteDownUnsold(GameData data, WorldState s)
+    {
+        var made = new long[s.Stock.Length];
+        foreach (var b in s.Buildings)
+        {
+            if (!b.AutoSellOutputs || b.BatchesThisMonth <= 0 || s.Firms[b.Firm].Bankrupt) continue;
+            foreach (var o in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
+                made[s.Ix(b.City, o.Good)] = Math2.SatAdd(made[s.Ix(b.City, o.Good)], b.BatchesThisMonth * o.Quantity);
+        }
+        foreach (var b in s.Buildings)
+        {
+            var f = s.Firms[b.Firm];
+            if (!b.AutoSellOutputs || b.BatchesThisMonth <= 0 || f.Bankrupt || f.SoldUnitsThisMonth.Length == 0) continue;
+            long cut = 0;
+            foreach (var o in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
+            {
+                int ix = s.Ix(b.City, o.Good);
+                // The firm's own sales in this town against all its local-selling works' output of the good there.
+                long total = 0;
+                foreach (var x in s.Buildings)
+                    if (x.Firm == b.Firm && x.City == b.City && x.AutoSellOutputs && x.BatchesThisMonth > 0)
+                        foreach (var xo in data.Recipes[Tech.Technology.Of(data, x).Recipe].Outputs)
+                            if (xo.Good == o.Good) total = Math2.SatAdd(total, x.BatchesThisMonth * xo.Quantity);
+                long sold = f.SoldUnitsThisMonth[ix];
+                if (total <= 0 || sold >= total) continue;
+                long mine = b.BatchesThisMonth * o.Quantity;
+                long unsold = (long)((Int128)mine * (total - sold) / total);
+                cut = Math2.SatAdd(cut, unsold * Markets.UnitValue(data, s, b.City, o.Good));
+            }
+            if (cut <= 0) continue;
+            b.ProfitThisMonth -= cut;
+            b.Book(Building.Acct.Sales, -cut);
+        }
+        foreach (var f in s.Firms) if (f.SoldUnitsThisMonth.Length > 0) Array.Clear(f.SoldUnitsThisMonth);
+    }
+
     private static Fixed UnitOutputValue(GameData data, WorldState s, int city, Recipe r)
     {
         long v = 0;
@@ -176,6 +217,7 @@ internal static class FirmSystems
     /// <summary>Close the month: record profit and bankrupt firms that stay in debt too long.</summary>
     public static void Accounts(GameData data, WorldState s)
     {
+        if (data.Economy.WorksProfitOnSales) WriteDownUnsold(data, s);
         foreach (var b in s.Buildings)
         {
             b.BatchesLastMonth = b.BatchesThisMonth;

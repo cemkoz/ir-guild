@@ -59,6 +59,7 @@ public static class StateHasher
             foreach (var x in f.OnOffer) W(x);
             foreach (var x in f.OfferFloor) W(x);
             foreach (var x in f.WarehouseTonnes) W(x);
+            foreach (var x in f.SoldUnitsThisMonth) W(x);
         }
         W(s.Buildings.Count);
         foreach (var b in s.Buildings)

@@ -99,6 +99,7 @@
     "incumbentTechLocked": { "type": "boolean" },
     "incumbentCrowdOut": { "type": "number", "minimum": 0, "maximum": 2 },
     "incumbentOnTop": { "type": "boolean" },
+    "worksProfitOnSales": { "type": "boolean", "description": "A works selling locally books as profit only the share of its output that sold that month; the build estimate counts only what the town absorbs." },
     "carriersPayWedge": { "type": "boolean", "description": "ADR-031 draft: background carriers need the market wedge (half spread + fee) at both ends on top of minArbitrageMargin." },
     "carrierYieldMultiplier": { "type": "number", "minimum": 0, "maximum": 5, "description": "ADR-031 draft: on a lane a player is shipping, carriers trade only gaps above this multiple of their cost (0 = off)." },
     "stockCarryShareOfBankRate": { "type": "number", "minimum": 0, "maximum": 3, "description": "ADR-025: working-capital charge on stock and goods in transit, as a share of the bank rate." },

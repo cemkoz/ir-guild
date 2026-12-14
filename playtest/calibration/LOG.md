@@ -125,3 +125,16 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
 - towns.json refitted (towns-calibrate, worst gap 6.3%). Tests: the bill test now filters to the player's bills (the AI trader
   discounts bills now that it survives); the Manchester town-growth gap after 10 years is asserted at > 2,000 (was 3,000; measured 2,317).
 - Incumbent variants (ADR-031) stay off; see playtest/reports/2026-12-14-incumbents-and-trading-house.md.
+
+## 2026-12-14 — honest works books + interim soda buyers (Cem chose "Honest books + add alkali buyers")
+- Cem: alkali works show as the most profitable but never sell. Cause: a works' profit valued its whole output at the posted price;
+  Sheffield takes ~3 t of soda a month against ~17 t from one works; market depth (×8) is ~4 years of demand, so prices barely move.
+- `economy.worksProfitOnSales: true`: a works selling locally writes off the unsold share of its month's output (firm's units sold
+  in that town ÷ its local works' output of the good). `Simulation.EstimateBuilding` sells only a month of the town's offtake less
+  what others have on offer. Logistics.RollOfftake now rounds the 4-week average away from zero (it stuck at 0 below 4 units a week).
+- `cities.json` `industrialDemandPerMonth` for soda (soap, glass, bleach trades; grows with the town): London 8, Manchester 5,
+  Liverpool 4, Newcastle 4, Birmingham 2 t/month. **placeholder-interim**: sized so ~1–2 works' output finds buyers in 1770
+  (UK soap ~25–30 kt/yr and crown/bottle glass of the 1770s need a few kt of alkali; game scale as goods.json soda note).
+  Goods-catalogue wave 1 (soap/glass works) deletes these.
+- Effects (8 seeds): AI houses alive 56 → 57/64, top share 32% → 31%; scorecard J to 1815 588 → 516; league alkali ROA 34/21/27 →
+  31/37/20; bots ±2pp. towns.json refitted (gap 5.6%).

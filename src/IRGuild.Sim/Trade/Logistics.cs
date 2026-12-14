@@ -26,7 +26,12 @@ public static class Logistics
     internal static void RollOfftake(WorldState s)
     {
         Array.Copy(s.Offtake, s.OfftakeLastWeek, s.Offtake.Length);
-        for (int i = 0; i < s.Offtake.Length; i++) s.OfftakeAvg[i] += (s.Offtake[i] - s.OfftakeAvg[i]) / 4;
+        // Round away from zero so a thin market's average reaches its weekly offtake (a plain /4 stuck it at 0 below 4 units a week).
+        for (int i = 0; i < s.Offtake.Length; i++)
+        {
+            long d = s.Offtake[i] - s.OfftakeAvg[i];
+            s.OfftakeAvg[i] += d >= 0 ? (d + 3) / 4 : (d - 3) / 4;
+        }
         Array.Clear(s.Offtake);
     }
 
@@ -340,6 +345,7 @@ public static class Logistics
         if (qty <= 0) return;
         long revenue = Press.PressSystem.WithPremium(data, s, f, city, good, qty * Markets.UnitBid(data, s, city, good)); // ADR-030 brand premium
         f.OnOffer[ix] -= qty;
+        if (f.SoldUnitsThisMonth.Length > 0) f.SoldUnitsThisMonth[ix] = Math2.SatAdd(f.SoldUnitsThisMonth[ix], qty);
         s.Stock[ix] = Math2.SatAdd(s.Stock[ix], qty);
         f.Cash += revenue;
         f.SalesThisMonth += revenue;

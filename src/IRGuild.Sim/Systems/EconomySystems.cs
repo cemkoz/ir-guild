@@ -314,11 +314,16 @@ internal static class EconomySystems
             for (int g = 0; g < s.GoodCount; g++)
             {
                 var good = data.Goods[g];
-                if (good.HouseholdDemandPer1000PerMonth == Fixed.Zero || !data.Cities[c].HasMarket[g] || !s.Introduced(data, g)) continue;
+                var city = data.Cities[c];
+                long trades = city.IndustrialDemand.Length > g ? city.IndustrialDemand[g] : 0;
+                if ((good.HouseholdDemandPer1000PerMonth == Fixed.Zero && trades == 0) || !city.HasMarket[g] || !s.Introduced(data, g)) continue;
                 int ix = s.Ix(c, g);
                 Fixed relPrice = Fixed.Ratio(good.BasePriceFarthings, s.PriceFarthings[ix]);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, good.DemandElasticity), ResponseFloor, ResponseCeiling);
-                long demand = GameClock.Slice((response * s.DemandTrend[ix]).MulRound(good.HouseholdDemandPer1000PerMonth.MulRound(s.Population[c]) / 1000), week, GameClock.WeeksPerMonth);
+                long base1 = good.HouseholdDemandPer1000PerMonth.MulRound(s.Population[c]) / 1000;
+                // Background trades (soap, glass, bleaching) grow with the town (ADR-026 growth factor) like its market depth.
+                if (trades > 0) base1 += s.GrowthFactor(data, c, g).MulRound(trades);
+                long demand = GameClock.Slice((response * s.DemandTrend[ix]).MulRound(base1), week, GameClock.WeeksPerMonth);
                 long consumed = Math2.MinLong(demand, s.Stock[ix]);
                 s.Stock[ix] -= consumed;
                 s.Offtake[ix] = Math2.SatAdd(s.Offtake[ix], demand); // demand wanted, met or not: what paced selling can feed (ADR-027)

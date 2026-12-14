@@ -53,7 +53,8 @@
       {
         "good": "soda",
         "initialStock": 180,
-        "targetStock": 180
+        "targetStock": 180,
+        "industrialDemandPerMonth": 8
       },
       {
         "good": "electricity",
@@ -193,7 +194,8 @@
       {
         "good": "soda",
         "initialStock": 40,
-        "targetStock": 40
+        "targetStock": 40,
+        "industrialDemandPerMonth": 5
       },
       {
         "good": "electricity",
@@ -345,7 +347,8 @@
       {
         "good": "soda",
         "initialStock": 40,
-        "targetStock": 40
+        "targetStock": 40,
+        "industrialDemandPerMonth": 2
       },
       {
         "good": "electricity",
@@ -503,7 +506,8 @@
       {
         "good": "soda",
         "initialStock": 40,
-        "targetStock": 40
+        "targetStock": 40,
+        "industrialDemandPerMonth": 4
       },
       {
         "good": "electricity",
@@ -764,7 +768,8 @@
       {
         "good": "soda",
         "initialStock": 40,
-        "targetStock": 40
+        "targetStock": 40,
+        "industrialDemandPerMonth": 4
       },
       {
         "good": "electricity",

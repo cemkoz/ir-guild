@@ -50,6 +50,8 @@ public sealed class Firm
     public long[] OfferFloor { get; init; } = Array.Empty<long>();
     /// <summary>Warehouse capacity in tonnes per city (ADR-027).</summary>
     public long[] WarehouseTonnes { get; init; } = Array.Empty<long>();
+    /// <summary>Units sold this month per [city * goodCount + good] (economy.worksProfitOnSales only; empty otherwise).</summary>
+    public long[] SoldUnitsThisMonth { get; init; } = Array.Empty<long>();
 
     internal Firm Clone() => new()
     {
@@ -60,6 +62,7 @@ public sealed class Firm
         CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth, InsuranceThisMonth = InsuranceThisMonth, FamilyThisMonth = FamilyThisMonth,
         LastMonth = LastMonth, Agencies = (bool[])Agencies.Clone(),
         OnOffer = (long[])OnOffer.Clone(), OfferFloor = (long[])OfferFloor.Clone(), WarehouseTonnes = (long[])WarehouseTonnes.Clone(),
+        SoldUnitsThisMonth = (long[])SoldUnitsThisMonth.Clone(),
     };
 
     internal void CloseMonth()
