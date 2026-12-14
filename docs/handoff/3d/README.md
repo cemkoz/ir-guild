@@ -220,7 +220,7 @@ contextual card, Outliner, map lenses; a 3D rework is the moment to show it to C
   rail link, and cross-fades. A 3D town should keep "year picks style, sim picks features" (Cem's rule, 2026-12-13).
 
 ### 5.3 New towns coming (goods wave 1, not yet merged)
-Wave 1 (`tools/goods/wave1.py` on branch `claude/goods-wave1-1797224914`, waiting on Cem's go-ahead to switch on after a gate re-run)
+Wave 1 (`tools/goods/wave1.py` on branch `claude/goods-wave1-1797224914`, approved by Cem; being regenerated and gated now)
 adds **Leeds** (`leeds`: riverside 8, town 5, field 4, wharf 2, pithead 2) and **The Potteries** (`potteries`: field 6, pithead 3,
 town 4, wharf 2, riverside 1), plus 14 works types (sheep walk, grazing farm, barley farm, hop garden, brewery, woollen mill, salt
 works, vitriol works, soap works, glassworks, pottery, calico printworks, …) with their own `plotKinds`. Neither town has a plan
@@ -265,12 +265,13 @@ Beyond the unbuilt specs in section 4:
 
 | Item | State | Client effect |
 |---|---|---|
-| Goods wave 1 | Branch `claude/goods-wave1-1797224914`; Cem to approve switching on | 2 towns, ~14 works types, new goods and sectors; data-driven lists need no code, but town art and models do |
+| Goods wave 1 | Branch `claude/goods-wave1-1797224914`; approved, gate running (2026-12-14) | 2 towns, ~14 works types, new goods and sectors; data-driven lists need no code, but town art and models do |
 | Construction bills (ADR-038) | Merged, off by default | None; costs include bills when on |
 | Deposits under pithead plots | Sim PR 116 open | `PlotSnapshot.Deposit`; badge patch parked in `docs/handoff/gui/parked/` |
 | Overseas agents' commission | Sim PR 184 open | A cost line |
 | AI burden bills | Sim PR 204 open | Parliament items |
 | The Times from 1770 | Sim PR 229 open | Press list |
+| Steam mills on town/wharf plots (ADR-041); buy caps labelled market price | Sim PR 246 open | Plot eligibility via `SiteEligibility`; `RulesVersion` 6 |
 
 Rule changes bump `RulesVersion`; watch `CONTRACT.md` for the line "client `SaveGame.RulesVersion` N".
 
