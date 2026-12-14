@@ -41,6 +41,10 @@ public sealed class WorldState
     public long[] IntroPopulation { get; }
     public long[] PriceFarthings { get; }
     /// <summary>Annual supply shock multiplier per [city * goodCount + good].</summary>
+    /// <summary>Incumbent capacity left, per town × industry slot (ADR-031 draft, exit mode only; empty otherwise).</summary>
+    public Fixed[] IncumbentCapacity { get; }
+    /// <summary>Cumulative operating losses of incumbents (farthings; ADR-031 draft probe).</summary>
+    public long IncumbentLossFarthings { get; set; }
     public Fixed[] SupplyShock { get; }
     /// <summary>This year's drawn supply shock, phased into <see cref="SupplyShock"/> over August–October as the harvest becomes known.</summary>
     public Fixed[] SupplyShockNext { get; }
@@ -131,6 +135,13 @@ public sealed class WorldState
         if (Events.Count > MaxEvents) Events.RemoveRange(0, Events.Count - MaxEvents);
     }
 
+    internal static int IncumbentStride(GameData data)
+    {
+        int n = 1;
+        foreach (var c in data.Cities) if (c.Industries.Length > n) n = c.Industries.Length;
+        return n;
+    }
+
     public WorldState(GameData data, ulong seed)
     {
         Seed = seed;
@@ -145,6 +156,8 @@ public sealed class WorldState
         Offtake = new long[CityCount * GoodCount];
         OfftakeLastWeek = new long[CityCount * GoodCount];
         OfftakeAvg = new long[CityCount * GoodCount];
+        IncumbentCapacity = data.Economy.IncumbentMode == 3
+            ? Enumerable.Repeat(Fixed.One, CityCount * IncumbentStride(data)).ToArray() : Array.Empty<Fixed>();
         SupplyShock = new Fixed[CityCount * GoodCount];
         SupplyShockNext = new Fixed[CityCount * GoodCount];
         SupplyTrend = Enumerable.Repeat(Fixed.One, CityCount * GoodCount).ToArray();
@@ -181,6 +194,8 @@ public sealed class WorldState
         Produced = (long[])o.Produced.Clone();
         IntroPopulation = (long[])o.IntroPopulation.Clone();
         PriceFarthings = (long[])o.PriceFarthings.Clone();
+        IncumbentCapacity = (Numerics.Fixed[])o.IncumbentCapacity.Clone();
+        IncumbentLossFarthings = o.IncumbentLossFarthings;
         SupplyShock = (Numerics.Fixed[])o.SupplyShock.Clone();
         SupplyShockNext = (Numerics.Fixed[])o.SupplyShockNext.Clone();
         SupplyTrend = (Fixed[])o.SupplyTrend.Clone();

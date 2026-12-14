@@ -328,6 +328,15 @@ public sealed class GameData
             BidAskSpreadMax = Fixed.FromDecimal(economy.BidAskSpreadMax),
             RestartCostMonthsOfWages = Fixed.FromDecimal(economy.RestartCostMonthsOfWages),
             StockCarryShareOfBankRate = Fixed.FromDecimal(economy.StockCarryShareOfBankRate),
+            IncumbentMode = economy.IncumbentMode,
+            IncumbentShare = Fixed.FromDecimal(economy.IncumbentShare),
+            IncumbentSmoothBand = Fixed.FromDecimal(economy.IncumbentSmoothBand),
+            IncumbentExitPerMonth = Fixed.FromDecimal(economy.IncumbentExitPerMonth),
+            IncumbentTechLocked = economy.IncumbentTechLocked,
+            IncumbentCrowdOut = Fixed.FromDecimal(economy.IncumbentCrowdOut),
+            IncumbentOnTop = economy.IncumbentOnTop,
+            CarriersPayWedge = economy.CarriersPayWedge,
+            CarrierYieldMultiplier = Fixed.FromDecimal(economy.CarrierYieldMultiplier),
             CreditCollateralShare = Fixed.FromDecimal(economy.CreditCollateralShare),
             CreditInterestAnnual = Fixed.FromDecimal(economy.CreditInterestAnnual),
         };
@@ -630,6 +639,27 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     public Fixed RestartCostMonthsOfWages { get; init; }
     /// <summary>ADR-025: monthly charge on stock held and goods on the road, as a share of the bank rate (working capital).</summary>
     public Fixed StockCarryShareOfBankRate { get; init; }
+    /// <summary>Incumbent-industry experiment (ADR-031 draft). 0 = background workshops run only when they pay (as before);
+    /// 1 = incumbents always run at capacity; 2 = utilisation falls smoothly to 0 as the margin falls to −band × unit cost;
+    /// 3 = as 4, and capacity exits at incumbentExitPerMonth while they lose money (no re-entry);
+    /// 4 = always staffed (running cost sunk) but run only while outputs cover materials.</summary>
+    public int IncumbentMode { get; init; }
+    /// <summary>Share of each town's background capacity run by incumbents (see IncumbentOnTop).</summary>
+    public Fixed IncumbentShare { get; init; } = Fixed.One;
+    public Fixed IncumbentSmoothBand { get; init; }
+    public Fixed IncumbentExitPerMonth { get; init; }
+    /// <summary>Incumbents keep the base method's cost and output (no technique diffusion).</summary>
+    public bool IncumbentTechLocked { get; init; }
+    /// <summary>Share of firms' output of the good in the town that displaces incumbent capacity (the historical path minus modern output).</summary>
+    public Fixed IncumbentCrowdOut { get; init; }
+    /// <summary>false: incumbents take incumbentShare of the background's capacity; true: the background keeps all of it and
+    /// incumbents add incumbentShare on top.</summary>
+    public bool IncumbentOnTop { get; init; }
+    /// <summary>Background trading house (ADR-031 draft): carriers need the market wedge at both ends on top of their margin.</summary>
+    public bool CarriersPayWedge { get; init; }
+    /// <summary>On a lane (link, direction, good) where a non-AI firm has goods on the road, carriers trade only a gap above this
+    /// multiple of their own cost (carriage + margin + loss + wedges); 0 = they never step back.</summary>
+    public Fixed CarrierYieldMultiplier { get; init; }
     /// <summary>Share of plant (half build cost per level) and stock (local value) that bankers lend against (ADR-006).</summary>
     public Fixed CreditCollateralShare { get; init; } = Fixed.Zero;
     /// <summary>Annual interest on overdrafts. Usury Laws capped it at 5% until 1833 (bills) and 1854 (all loans).</summary>

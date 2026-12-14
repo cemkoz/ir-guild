@@ -93,7 +93,8 @@ internal static class Markets
     // ADR-025: the spread widens in thin markets, s = s₀ · (Q_ref / S*)^κ capped at s_max, where Q_ref is the good's deepest
     // British market and S* this market's (grown) reference stock. Deep markets trade near s₀; a thin town's spread makes
     // in-house supply (no wedge) pay, and it narrows as the town deepens. κ = 0 is the old uniform spread.
-    private static Fixed Wedge(GameData d, WorldState s, int c, int g) => Spread(d, s, c, g) * Fixed.Half + d.Economy.MarketFeeShare;
+    /// <summary>Share of the mid price a buyer pays over it, or a seller gets under it: half the spread plus the market fee.</summary>
+    public static Fixed Wedge(GameData d, WorldState s, int c, int g) => Spread(d, s, c, g) * Fixed.Half + d.Economy.MarketFeeShare;
 
     /// <summary>Full bid-ask spread in this market now (share of price).</summary>
     public static Fixed Spread(GameData d, WorldState s, int c, int g)
