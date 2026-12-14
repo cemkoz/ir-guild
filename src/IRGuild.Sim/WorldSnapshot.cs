@@ -413,11 +413,11 @@ public sealed record WarehouseSnapshot(string City, long CapacityTonnes, long To
 /// <summary>
 /// A standing order (ADR-027). Kind: keep / offer / buy / sell. Amount: units (keep: fixed amount; offer, sell: keep back this many;
 /// buy: top up to). Weeks &gt; 0 on keep and sell = weeks of the local works' use. Holding = what a keep or sell order holds back now.
-/// Priority is shared with routes; sell orders ("sell surplus here", ADR-038) always run after every other order and route.
+/// Priority is shared with routes; sell orders ("sell surplus here", ADR-039) always run after every other order and route.
 /// </summary>
 public sealed record OrderSnapshot(long Id, string City, string Good, string Kind, long Amount, int Weeks, long PriceLimit, long Priority,
     bool Enabled, long LastWeek, long Holding);
-/// <summary>AutoSellOutputs (ADR-038): derived, an enabled Sell order offers one of the works' outputs in its town.</summary>
+/// <summary>AutoSellOutputs (ADR-039): derived, an enabled Sell order offers one of the works' outputs in its town.</summary>
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
     string Plot, bool Managed = false, string Method = "", long ProfitToDate = 0, IReadOnlyList<long>? RecentProfits = null,

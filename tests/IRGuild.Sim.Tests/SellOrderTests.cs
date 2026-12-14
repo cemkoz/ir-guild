@@ -5,7 +5,7 @@ using Xunit;
 
 namespace IRGuild.Sim.Tests;
 
-/// <summary>ADR-038: selling a works' output is a standing "sell surplus here" order on the warehouse, not a switch on the works.</summary>
+/// <summary>ADR-039: selling a works' output is a standing "sell surplus here" order on the warehouse, not a switch on the works.</summary>
 public class SellOrderTests
 {
     private const string P = Simulation.PlayerFirmId;

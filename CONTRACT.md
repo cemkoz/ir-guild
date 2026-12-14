@@ -313,7 +313,7 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
   Spec: docs/specs/experience-tiers.md.
 - State: `DynastyState.Experts` (hashed). Net protocol 11.
 
-## ADR-038 (sell orders replace the works' auto-sell switch, 2026-12-14)
+## ADR-039 (sell orders replace the works' auto-sell switch, 2026-12-14)
 - `set_order` kind gains `sell`: hold back `max(amount, weeks × local works' use)`, offer the rest at `priceLimit` (0 = 70% of today's
   price). Sell orders run after every other order and route. `OrderSnapshot.Kind = "sell"`, `Holding` = the hold-back now.
 - Every new works gets a sell order per output (weeks 4, amount 0, priceLimit 0) unless its firm already sells that good there.

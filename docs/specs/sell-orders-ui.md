@@ -1,4 +1,4 @@
-# Sell orders replace the works' "Sell output here" switch (ADR-038): client spec
+# Sell orders replace the works' "Sell output here" switch (ADR-039): client spec
 
 The sim side is in. Cem asked to remove the auto-sell switch from the works and to make selling a standing order. Every new works now
 gets a **"Sell surplus here"** order on its warehouse. The order holds back a month of your own works' use in that town and offers the
@@ -31,7 +31,7 @@ wording until it lands.
 5. **Info works** (`Info/InfoWorks.cs` l.227). Same wording as the works panel.
 6. **Glossary**: add a "sell order" entry: "A standing order that sells what your warehouse holds beyond what your own works in the town
    need. Every new works gets one; edit it in the warehouse."
-7. **Saves**: bump `SaveGame.RulesVersion` to **4** (PR 238 + ADR-038). Older saves replay sensibly, but their hash check will not match.
+7. **Saves**: bump `SaveGame.RulesVersion` to **4** (PR 238 + ADR-039). Older saves replay sensibly, but their hash check will not match.
 
 ## Acceptance
 - No "Sell output here" checkbox remains anywhere.

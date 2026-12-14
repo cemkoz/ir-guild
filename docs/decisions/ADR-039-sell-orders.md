@@ -1,4 +1,4 @@
-# ADR-038: Selling is a standing order ("sell surplus here"), not a switch on the works
+# ADR-039: Selling is a standing order ("sell surplus here"), not a switch on the works
 
 Status: accepted (2026-12-14). Cem: "get rid of the auto sell button on the factories and move it to the standing orders".
 Amends ADR-027 (standing orders, paced selling). Supersedes Cem's 2026-12-13 rule that works have "Sell output here" on by default;

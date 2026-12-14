@@ -9,7 +9,7 @@ namespace IRGuild.Sim.Trade;
 
 /// <summary>
 /// Create (OrderId = 0) or edit a Keep / Offer / BuyUpTo / Sell order on a firm's warehouse. Kind: "keep", "offer", "buy" or "sell".
-/// Sell (ADR-038): hold back max(Amount, Weeks × the local works' use), offer the rest at floor PriceLimit (0 = the auto-sell
+/// Sell (ADR-039): hold back max(Amount, Weeks × the local works' use), offer the rest at floor PriceLimit (0 = the auto-sell
 /// floor of today's price); it runs after every other order and route.
 /// Keep: Amount units, or Weeks × the local works' weekly use when Weeks &gt; 0. Offer: the free surplus over Amount, floor
 /// PriceLimit (farthings a unit, 0 = any). BuyUpTo: up to Amount on hand, no dearer than PriceLimit (0 = no cap).

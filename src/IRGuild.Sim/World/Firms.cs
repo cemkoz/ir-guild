@@ -209,7 +209,7 @@ public enum OrderKind { Keep = 0, Offer = 1, BuyUpTo = 2, Sell = 3 }
 /// <summary>
 /// A standing order on a firm's warehouse (ADR-027). Keep: hold Amount (or Weeks × the firm's local works' weekly use when Weeks &gt; 0).
 /// Offer: put the free surplus over Amount on offer here, floor PriceLimit. BuyUpTo: buy to Amount on hand, no dearer than PriceLimit.
-/// Sell (ADR-038, "sell surplus here"): runs after every other order and route; holds back max(Amount, Weeks × the firm's local
+/// Sell (ADR-039, "sell surplus here"): runs after every other order and route; holds back max(Amount, Weeks × the firm's local
 /// works' weekly use) for its own works and offers the rest, floor PriceLimit or, at 0, the auto-sell floor of today's price.
 /// Every new works gets one for each of its outputs; a works whose output a Sell order offers "sells locally" (AI run rule, honest books).
 /// </summary>

@@ -175,7 +175,7 @@ public static class Logistics
                 }
             }
 
-            // Last: Sell orders (ADR-038, "sell surplus here") offer what is still free over their hold-back for the firm's own works
+            // Last: Sell orders (ADR-039, "sell surplus here") offer what is still free over their hold-back for the firm's own works
             // here. Unpaced, they sell in FirmSystems.WeeklySales after households instead.
             if (paced)
             {

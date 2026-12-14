@@ -9,7 +9,7 @@ internal static class FirmSystems
 {
     /// <summary>
     /// Each building pays wages and then:
-    /// - if it sells its output locally (a Sell order offers it, ADR-038), it only runs when a batch pays at local prices;
+    /// - if it sells its output locally (a Sell order offers it, ADR-039), it only runs when a batch pays at local prices;
     ///   if its output is shipped elsewhere, it runs whenever it has inputs and cash;
     /// - with AutoBuyInputs it buys a month's inputs locally (never pushing the price up more than 40%);
     /// - selling is the warehouse's Sell orders' (Trade.Logistics), which hold back the firm's own works' use first;
@@ -201,7 +201,7 @@ internal static class FirmSystems
     /// </summary>
     public static void WeeklySales(GameData data, WorldState s)
     {
-        // Unpaced rules: each Sell order (ADR-038) sells the free surplus over its hold-back at once, within its floor.
+        // Unpaced rules: each Sell order (ADR-039) sells the free surplus over its hold-back at once, within its floor.
         foreach (var o in s.Orders)
         {
             if (o.Kind != OrderKind.Sell) continue;
