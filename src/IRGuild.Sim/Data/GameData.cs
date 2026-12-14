@@ -370,6 +370,7 @@ public sealed class GameData
             WorksProfitOnSales = economy.WorksProfitOnSales,
             BackgroundSmoothBand = Fixed.FromDecimal(economy.BackgroundSmoothBand),
             CarrierFlowMemory = Fixed.FromDecimal(economy.CarrierFlowMemory),
+            CarrierDeepMarketShare = Fixed.FromDecimal(economy.CarrierDeepMarketShare),
             CarrierYieldMultiplier = Fixed.FromDecimal(economy.CarrierYieldMultiplier),
             CreditCollateralShare = Fixed.FromDecimal(economy.CreditCollateralShare),
             CreditInterestAnnual = Fixed.FromDecimal(economy.CreditInterestAnnual),
@@ -733,6 +734,9 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     /// <summary>Carriers' damped controller (0 = off): the standing flow is a slow average of past flows (this weight a week)
     /// plus traderShareOfStockPerMonth × the gap-closing quantity, instead of integrating the gap (which oscillates).</summary>
     public Fixed CarrierFlowMemory { get; init; }
+    /// <summary>Carriers' margin and market fee in the deepest markets, as a share of the full rate (0 = off, full everywhere);
+    /// rises linearly with the market's spread to the full rate at bidAskSpreadMax.</summary>
+    public Fixed CarrierDeepMarketShare { get; init; }
     /// <summary>On a lane (link, direction, good) where a non-AI firm has goods on the road, carriers trade only a gap above this
     /// multiple of their own cost (carriage + margin + loss + wedges); 0 = they never step back.</summary>
     public Fixed CarrierYieldMultiplier { get; init; }
