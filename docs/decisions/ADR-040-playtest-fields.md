@@ -27,9 +27,11 @@ who leaves in January and who is learning, and where a steam mule mill may stand
    would decide them, learners and their best teacher, and last January's practice / teaching / decay per member of non-AI families.
 6. Death notices name the trades whose know-how died with the person, and say nothing of know-how when none was lost.
 
+## Addendum (Cem, 2026-12-14: "Merge both fixes")
+- The honest-books write-down counts delivered output only (lost output was written off twice), and a woman heading the firm
+  practises its trade like any head. AI-only 16 seeds × 40y: AI net worth −15% ± 6% (write-down −8% ± 7%, woman head −7% ± 3%).
+
 ## Not decided here (to Cem)
-- Write-down counting lost output twice (fix written, AI wealth −8% ± 7% in a 16-seed A/B) and a woman heading the firm not
-  practising (fix written, −7% ± 3%): rule changes with balance effects, held for Cem.
 - Whether the steam mule mill (power_assisted_mule, 1790) still needs a riverside plot; `SiteEligibility` reports the rule either way.
 - Whether order price limits should compare with the all-in price rather than the mid.
 
