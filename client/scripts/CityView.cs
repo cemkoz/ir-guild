@@ -666,7 +666,7 @@ public partial class CityView : Control
             }
             else
             {
-                DrawColoredPolygon(pts, new Color(HouseColours.For(_game!, b.Firm) ?? (mine ? UiTheme.Gold : UiTheme.Rival), hover ? 0.5f : 0.28f));
+                DrawColoredPolygon(pts, new Color(mine ? UiTheme.Gold : UiTheme.Rival, hover ? 0.5f : 0.28f));
                 DrawPolyline(closed, mine ? UiTheme.Gold : new Color(UiTheme.Ink, 0.5f), hover ? 3f : 1.5f, true);
                 var (anchor, scale) = _anchor[plot.Id];
                 var bb = b;
