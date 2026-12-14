@@ -1,0 +1,1506 @@
+id: uk_per_capita_consumption_1770_1913
+title: 'UK per-head consumption of ten wave-1 consumer goods: tea, sugar, tobacco, beer, soap, paper, glass, meat,
+  woollen cloth, and earthenware (1770-1913)'
+unit_source: natural commodity units per head per year (lb, imperial gallons, sq yards, or 1907 shillings — see
+  breakdown name)
+unit_normalised: mixed per-head annual units (see breakdown name)
+geography: Great Britain (1770-1799; Soap 1801-1849); United Kingdom (1801-1913)
+breakdown:
+- beer_imperial_gallons_per_head
+- earthenware_1907_shillings_per_head
+- glass_lb_per_head
+- meat_lb_per_head
+- paper_lb_per_head
+- soap_lb_per_head
+- sugar_lb_per_head
+- tea_lb_per_head
+- tobacco_lb_per_head
+- woollen_cloth_sq_yards_per_head
+observations:
+- year: 1770
+  breakdown: tea_lb_per_head
+  value: 1.05
+  value_normalised: 1.05
+  type: estimate
+  confidence: low
+  source: B. R. Mitchell, British Historical Statistics (1988), Customs & Excise / Consumption tables; J. Mokyr,
+    'Is There Still Life in the Pessimist Case?', JEH 48(1) (1988), pp. 69-92.
+  low: 0.85
+  high: 1.75
+  band_basis: range_of_estimates
+  notes: GB legal duty-paid retention ~1.05 lb/head; widespread smuggling before 1784 Commutation Act put true consumption
+    ~1.5-1.75 lb/head (Mui & Mui 1968; Mokyr 1988).
+- year: 1785
+  breakdown: tea_lb_per_head
+  value: 1.65
+  value_normalised: 1.65
+  type: observed
+  confidence: medium
+  source: B. R. Mitchell, British Historical Statistics (1988), Customs & Excise / Consumption tables; J. Mokyr,
+    'Is There Still Life in the Pessimist Case?', JEH 48(1) (1988), pp. 69-92.
+  low: 1.5
+  high: 1.8
+  band_basis: author_range
+  notes: Post-Commutation Act (1784 cut tea duty from 119% to 12.5%) legal GB consumption jumped as smuggled tea
+    entered customs returns.
+- year: 1801
+  breakdown: tea_lb_per_head
+  value: 1.48
+  value_normalised: 1.48
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 551-553.
+  low: 1.44
+  high: 1.52
+  band_basis: author_range
+  notes: UK official retention (~23.7m lbs / 16.3m UK pop; GB alone ~1.85 lb/head).
+- year: 1811
+  breakdown: tea_lb_per_head
+  value: 1.21
+  value_normalised: 1.21
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 551-553.
+  low: 1.18
+  high: 1.24
+  band_basis: author_range
+  notes: UK official retention; Napoleonic War duties (~96% ad valorem) depressed consumption.
+- year: 1821
+  breakdown: tea_lb_per_head
+  value: 1.24
+  value_normalised: 1.24
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 551-553.
+  low: 1.21
+  high: 1.27
+  band_basis: author_range
+  notes: UK official retention (Porter 1851 p. 551).
+- year: 1831
+  breakdown: tea_lb_per_head
+  value: 1.25
+  value_normalised: 1.25
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 551-553.
+  low: 1.22
+  high: 1.28
+  band_basis: author_range
+  notes: UK official retention (30.0m lbs / 24.0m UK pop).
+- year: 1841
+  breakdown: tea_lb_per_head
+  value: 1.37
+  value_normalised: 1.37
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 551-553.
+  low: 1.34
+  high: 1.4
+  band_basis: author_range
+  notes: UK official retention (36.6m lbs / 26.7m UK pop).
+- year: 1849
+  breakdown: tea_lb_per_head
+  value: 1.81
+  value_normalised: 1.81
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 551-553.
+  low: 1.78
+  high: 1.84
+  band_basis: author_range
+  notes: UK official retention (50,021,576 lbs in Porter p. 553 / 27.6m pop).
+- year: 1862
+  breakdown: tea_lb_per_head
+  value: 2.7
+  value_normalised: 2.7
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 17 (1855-1869), Table 36, p. 51.
+  low: 2.68
+  high: 2.72
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 17 p. 51.
+- year: 1865
+  breakdown: tea_lb_per_head
+  value: 3.29
+  value_normalised: 3.29
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 17 (1855-1869), Table 36, p. 51.
+  low: 3.27
+  high: 3.31
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 17 p. 51 (after 1863/1865 duty cuts to 6d/lb).
+- year: 1869
+  breakdown: tea_lb_per_head
+  value: 3.63
+  value_normalised: 3.63
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 17 (1855-1869), Table 36, p. 51.
+  low: 3.61
+  high: 3.65
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 17 p. 51.
+- year: 1875
+  breakdown: tea_lb_per_head
+  value: 4.44
+  value_normalised: 4.44
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 4.41
+  high: 4.47
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 37 p. 73 (4.44-4.48 lb/head).
+- year: 1880
+  breakdown: tea_lb_per_head
+  value: 4.57
+  value_normalised: 4.57
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 4.54
+  high: 4.6
+  band_basis: author_range
+  notes: BoT Statistical Abstract UK (Indian Assam/Darjeeling tea expanding).
+- year: 1885
+  breakdown: tea_lb_per_head
+  value: 5.02
+  value_normalised: 5.02
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 4.99
+  high: 5.05
+  band_basis: author_range
+  notes: BoT Statistical Abstract UK; exceeds 5 lb/head.
+- year: 1889
+  breakdown: tea_lb_per_head
+  value: 4.91
+  value_normalised: 4.91
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 4.89
+  high: 4.93
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 37 p. 73.
+- year: 1894
+  breakdown: tea_lb_per_head
+  value: 5.51
+  value_normalised: 5.51
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 49 (1887-1901), Table 50, p. 80.
+  low: 5.49
+  high: 5.53
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 49 p. 80.
+- year: 1897
+  breakdown: tea_lb_per_head
+  value: 5.73
+  value_normalised: 5.73
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 49 (1887-1901), Table 50, p. 80.
+  low: 5.71
+  high: 5.75
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 49 p. 80.
+- year: 1900
+  breakdown: tea_lb_per_head
+  value: 6.07
+  value_normalised: 6.07
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 6.05
+  high: 6.09
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 62 Table 41 p. 166.
+- year: 1907
+  breakdown: tea_lb_per_head
+  value: 6.26
+  value_normalised: 6.26
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 6.24
+  high: 6.28
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 62 Table 41 p. 167.
+- year: 1910
+  breakdown: tea_lb_per_head
+  value: 6.39
+  value_normalised: 6.39
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 6.37
+  high: 6.41
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 62 Table 41 p. 167.
+- year: 1911
+  breakdown: tea_lb_per_head
+  value: 6.47
+  value_normalised: 6.47
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 6.45
+  high: 6.49
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 62 Table 41 p. 167.
+- year: 1913
+  breakdown: tea_lb_per_head
+  value: 6.68
+  value_normalised: 6.68
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 6.66
+  high: 6.7
+  band_basis: author_range
+  notes: Verbatim BoT Statistical Abstract No. 62 Table 41 p. 167.
+- year: 1770
+  breakdown: sugar_lb_per_head
+  value: 12.0
+  value_normalised: 12.0
+  type: estimate
+  confidence: medium
+  source: N. Deerr, The History of Sugar (1949-50), vol. 2, p. 532; S. Mintz (1985); Mokyr (1988), JEH 48:69-92.
+  low: 10.5
+  high: 13.5
+  band_basis: range_of_estimates
+  notes: GB per-head raw sugar retention (~12 lb/head; ~90k tons across ~8.4m GB pop).
+- year: 1801
+  breakdown: sugar_lb_per_head
+  value: 19.0
+  value_normalised: 19.0
+  type: estimate
+  confidence: medium
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 542-545.
+  low: 17.5
+  high: 22.0
+  band_basis: range_of_estimates
+  notes: UK average ~19 lb/head (GB ~22 lb/head; Ireland ~4-5 lb/head; Porter p. 542).
+- year: 1830
+  breakdown: sugar_lb_per_head
+  value: 19.94
+  value_normalised: 19.94
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 542-545.
+  low: 19.8
+  high: 20.1
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 543 (4,147,350 cwt sugar + molasses equiv. retained UK).
+- year: 1835
+  breakdown: sugar_lb_per_head
+  value: 19.21
+  value_normalised: 19.21
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 542-545.
+  low: 19.0
+  high: 19.4
+  band_basis: author_range
+  notes: Porter (1851) p. 543 (4,116,153 cwt retained UK).
+- year: 1840
+  breakdown: sugar_lb_per_head
+  value: 15.28
+  value_normalised: 15.28
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 542-545.
+  low: 15.1
+  high: 15.5
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 543-545 (West India short crop & 56s/cwt price spike; Porter notes top 20% kept
+    40 lb/head while bottom 80% fell to 9.1 lb/head!).
+- year: 1845
+  breakdown: sugar_lb_per_head
+  value: 20.33
+  value_normalised: 20.33
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 542-545.
+  low: 20.1
+  high: 20.6
+  band_basis: author_range
+  notes: Porter (1851) p. 543 (4,856,604 cwt after Peel's 1845 sugar duty cut).
+- year: 1849
+  breakdown: sugar_lb_per_head
+  value: 24.12
+  value_normalised: 24.12
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, pp. 542-545.
+  low: 23.9
+  high: 24.3
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 543-545 (5,982,593 cwt after 1846 Sugar Duties Act equalisation).
+- year: 1862
+  breakdown: sugar_lb_per_head
+  value: 35.6
+  value_normalised: 35.6
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 17 (1855-1869), Table 36, p. 51.
+  low: 35.0
+  high: 36.2
+  band_basis: author_range
+  notes: BoT Statistical Abstract No. 17 p. 51 (34.91 raw + refined).
+- year: 1867
+  breakdown: sugar_lb_per_head
+  value: 43.19
+  value_normalised: 43.19
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 17 (1855-1869), Table 36, p. 51.
+  low: 42.5
+  high: 43.8
+  band_basis: author_range
+  notes: BoT Statistical Abstract No. 17 p. 51 (40.58 raw + refined).
+- year: 1875
+  breakdown: sugar_lb_per_head
+  value: 62.67
+  value_normalised: 62.67
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 62.0
+  high: 63.3
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 37 p. 73 (53.82 raw + 8.85 refined; 1874 complete repeal of sugar duty!).
+- year: 1885
+  breakdown: sugar_lb_per_head
+  value: 74.28
+  value_normalised: 74.28
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 73.5
+  high: 75.0
+  band_basis: author_range
+  notes: BoT SA UK (European continental beet-sugar bounties drove retail prices down >50%).
+- year: 1889
+  breakdown: sugar_lb_per_head
+  value: 75.88
+  value_normalised: 75.88
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 75.0
+  high: 76.7
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 37 p. 73 (49.79 raw + 26.09 refined).
+- year: 1895
+  breakdown: sugar_lb_per_head
+  value: 85.2
+  value_normalised: 85.2
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 49 (1887-1901), Table 50, p. 80.
+  low: 84.0
+  high: 86.4
+  band_basis: author_range
+  notes: BoT SA No. 49 p. 80 (47.30 raw + 37.90 refined).
+- year: 1900
+  breakdown: sugar_lb_per_head
+  value: 87.16
+  value_normalised: 87.16
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 49 (1887-1901), Table 50, p. 80.
+  low: 86.0
+  high: 88.3
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 49 p. 80 (35.26 raw + 51.90 refined; pre-1902 unadjusted basis).
+- year: 1907
+  breakdown: sugar_lb_per_head
+  value: 78.84
+  value_normalised: 78.84
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 78.5
+  high: 79.2
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 62 Table 41 p. 167 (in refined-sugar equivalent; 1901 Boer War duty reimposed).
+- year: 1910
+  breakdown: sugar_lb_per_head
+  value: 78.0
+  value_normalised: 78.0
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 77.7
+  high: 78.3
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 62 Table 41 p. 167 (refined equivalent).
+- year: 1911
+  breakdown: sugar_lb_per_head
+  value: 80.17
+  value_normalised: 80.17
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 79.8
+  high: 80.5
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 62 Table 41 p. 167 (refined equivalent).
+- year: 1913
+  breakdown: sugar_lb_per_head
+  value: 83.1
+  value_normalised: 83.1
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 82.8
+  high: 83.4
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 62 Table 41 p. 167 (refined equivalent; raw+refined unadjusted ~94 lb/head).
+- year: 1770
+  breakdown: tobacco_lb_per_head
+  value: 1.15
+  value_normalised: 1.15
+  type: estimate
+  confidence: low
+  source: R. C. Nash, 'The English and Scottish Tobacco Trades in the Seventeenth and Eighteenth Centuries', EcHR
+    35(3) (1982), pp. 354-372; Mitchell (1988).
+  low: 0.95
+  high: 1.4
+  band_basis: range_of_estimates
+  notes: GB per-head tobacco retention (~9-10m lbs legal + smuggling prior to American War disruption).
+- year: 1801
+  breakdown: tobacco_lb_per_head
+  value: 1.04
+  value_normalised: 1.04
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 564-566.
+  low: 1.0
+  high: 1.08
+  band_basis: author_range
+  notes: UK official duty-paid retention (~16.9m lbs / 16.3m UK pop; smuggling significant).
+- year: 1811
+  breakdown: tobacco_lb_per_head
+  value: 1.15
+  value_normalised: 1.15
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 564-566.
+  low: 1.11
+  high: 1.19
+  band_basis: author_range
+  notes: UK official duty-paid retention (~21.3m lbs / 18.5m UK pop).
+- year: 1821
+  breakdown: tobacco_lb_per_head
+  value: 0.74
+  value_normalised: 0.74
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 564-566.
+  low: 0.71
+  high: 0.77
+  band_basis: author_range
+  notes: UK official retention depressed by 4s/lb post-war duty & heavy smuggling (Porter p. 565-566).
+- year: 1831
+  breakdown: tobacco_lb_per_head
+  value: 0.81
+  value_normalised: 0.81
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 564-566.
+  low: 0.78
+  high: 0.84
+  band_basis: author_range
+  notes: UK official retention (19.5m lbs / 24.0m UK pop; duty 3s/lb).
+- year: 1841
+  breakdown: tobacco_lb_per_head
+  value: 0.84
+  value_normalised: 0.84
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 564-566.
+  low: 0.81
+  high: 0.87
+  band_basis: author_range
+  notes: UK official retention (22.3m lbs / 26.7m UK pop).
+- year: 1849
+  breakdown: tobacco_lb_per_head
+  value: 1.0
+  value_normalised: 1.0
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 564-566.
+  low: 0.97
+  high: 1.03
+  band_basis: author_range
+  notes: UK official retention (27,553,158 lbs in Porter p. 566 / 27.6m pop).
+- year: 1862
+  breakdown: tobacco_lb_per_head
+  value: 1.21
+  value_normalised: 1.21
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 17 (1855-1869), Table 36, p. 51.
+  low: 1.19
+  high: 1.23
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 17 p. 51.
+- year: 1865
+  breakdown: tobacco_lb_per_head
+  value: 1.31
+  value_normalised: 1.31
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 17 (1855-1869), Table 36, p. 51.
+  low: 1.29
+  high: 1.33
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 17 p. 51.
+- year: 1869
+  breakdown: tobacco_lb_per_head
+  value: 1.35
+  value_normalised: 1.35
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 17 (1855-1869), Table 36, p. 51.
+  low: 1.33
+  high: 1.37
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 17 p. 51.
+- year: 1875
+  breakdown: tobacco_lb_per_head
+  value: 1.46
+  value_normalised: 1.46
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 1.44
+  high: 1.48
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 37 p. 73.
+- year: 1885
+  breakdown: tobacco_lb_per_head
+  value: 1.45
+  value_normalised: 1.45
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 1.43
+  high: 1.47
+  band_basis: author_range
+  notes: BoT SA No. 37 p. 73.
+- year: 1889
+  breakdown: tobacco_lb_per_head
+  value: 1.48
+  value_normalised: 1.48
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 1.46
+  high: 1.5
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 37 p. 73.
+- year: 1895
+  breakdown: tobacco_lb_per_head
+  value: 1.66
+  value_normalised: 1.66
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 49 (1887-1901), Table 50, p. 80.
+  low: 1.64
+  high: 1.68
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 49 p. 80 (Bonsack machine-made cigarette boom underway — Wills Woodbines 1888).
+- year: 1900
+  breakdown: tobacco_lb_per_head
+  value: 1.95
+  value_normalised: 1.95
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 49 (1887-1901), Table 50, p. 80.
+  low: 1.93
+  high: 1.97
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 49 p. 80.
+- year: 1907
+  breakdown: tobacco_lb_per_head
+  value: 2.05
+  value_normalised: 2.05
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 2.03
+  high: 2.07
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 62 Table 41 p. 167 (2.00 unmanufactured + 0.05 manufactured).
+- year: 1911
+  breakdown: tobacco_lb_per_head
+  value: 2.05
+  value_normalised: 2.05
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 2.03
+  high: 2.07
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 62 Table 41 p. 167 (2.01 + 0.04).
+- year: 1913
+  breakdown: tobacco_lb_per_head
+  value: 2.1
+  value_normalised: 2.1
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 2.08
+  high: 2.12
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 62 Table 41 p. 167 (2.06 + 0.04).
+- year: 1770
+  breakdown: beer_imperial_gallons_per_head
+  value: 29.0
+  value_normalised: 29.0
+  type: estimate
+  confidence: medium
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, p. 554; P. Mathias, The Brewing
+    Industry in England, 1700-1830 (1959).
+  low: 24.0
+  high: 35.0
+  band_basis: range_of_estimates
+  notes: 'England & Wales ~32-34 gal/head incl. home-brewed small beer; GB ~29 gal/head (Mathias 1959, ch. 1 & Appendix
+    Table 1: ~6m barrels charged commercial + ~4-5m private/small beer).'
+- year: 1801
+  breakdown: beer_imperial_gallons_per_head
+  value: 22.5
+  value_normalised: 22.5
+  type: estimate
+  confidence: medium
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, p. 554; P. Mathias, The Brewing
+    Industry in England, 1700-1830 (1959).
+  low: 19.0
+  high: 26.0
+  band_basis: range_of_estimates
+  notes: GB ~24-26 gal/head (E&W malt 1.92 bu/head in Porter p. 554); UK incl. low-beer Ireland ~18-22 gal/head.
+- year: 1831
+  breakdown: beer_imperial_gallons_per_head
+  value: 22.0
+  value_normalised: 22.0
+  type: estimate
+  confidence: medium
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, p. 554; P. Mathias, The Brewing
+    Industry in England, 1700-1830 (1959).
+  low: 19.5
+  high: 24.5
+  band_basis: range_of_estimates
+  notes: UK ~22 gal/head (E&W malt 2.37 bu/head after 1830 Beerhouse Act repealed beer duty and liberalised retail
+    beerhouses).
+- year: 1841
+  breakdown: beer_imperial_gallons_per_head
+  value: 20.0
+  value_normalised: 20.0
+  type: estimate
+  confidence: medium
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. IV, p. 554; P. Mathias, The Brewing
+    Industry in England, 1700-1830 (1959).
+  low: 18.0
+  high: 22.0
+  band_basis: range_of_estimates
+  notes: UK ~20 gal/head (E&W malt 1.94 bu/head; Porter p. 554 notes tea/coffee & spirits substitution).
+- year: 1860
+  breakdown: beer_imperial_gallons_per_head
+  value: 23.8
+  value_normalised: 23.8
+  type: estimate
+  confidence: medium
+  source: G. B. Wilson, Alcohol and the Nation (1940), Table 1, p. 331; Mitchell (1988), Food & Drink.
+  low: 22.5
+  high: 25.0
+  band_basis: author_range
+  notes: UK standard-barrel equivalent (~23.8 imperial gal/head; Victorian real-wage beer expansion).
+- year: 1870
+  breakdown: beer_imperial_gallons_per_head
+  value: 30.2
+  value_normalised: 30.2
+  type: estimate
+  confidence: medium
+  source: G. B. Wilson (1940), Table 1, p. 331; Mitchell (1988).
+  low: 29.0
+  high: 31.5
+  band_basis: author_range
+  notes: UK standard-barrel equivalent.
+- year: 1875
+  breakdown: beer_imperial_gallons_per_head
+  value: 34.0
+  value_normalised: 34.0
+  type: observed
+  confidence: medium
+  source: G. B. Wilson (1940), Table 1, p. 331; Mitchell (1988); BoT SA UK (malt 1.92 bu/head).
+  low: 33.0
+  high: 35.0
+  band_basis: author_range
+  notes: All-time Victorian peak (~34.0-34.4 imperial gal/head UK in 1874-1876 boom).
+- year: 1885
+  breakdown: beer_imperial_gallons_per_head
+  value: 27.1
+  value_normalised: 27.1
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 26.8
+  high: 27.4
+  band_basis: author_range
+  notes: UK standard gravity 1055° beer duty (replaced malt tax in Gladstone's 1880 Free Mash Tun Act).
+- year: 1889
+  breakdown: beer_imperial_gallons_per_head
+  value: 28.39
+  value_normalised: 28.39
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 37 (1875-1889), Table 30, p. 73.
+  low: 28.2
+  high: 28.6
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 37 p. 73.
+- year: 1895
+  breakdown: beer_imperial_gallons_per_head
+  value: 29.65
+  value_normalised: 29.65
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 49 (1887-1901), Table 50, p. 80.
+  low: 29.4
+  high: 29.9
+  band_basis: author_range
+  notes: BoT SA No. 49 p. 80.
+- year: 1900
+  breakdown: beer_imperial_gallons_per_head
+  value: 31.56
+  value_normalised: 31.56
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 31.4
+  high: 31.7
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 62 Table 41 p. 166 (36,076,841 standard barrels).
+- year: 1903
+  breakdown: beer_imperial_gallons_per_head
+  value: 29.78
+  value_normalised: 29.78
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 29.6
+  high: 29.9
+  band_basis: author_range
+  notes: Verbatim BoT SA No. 62 Table 41 p. 166.
+- year: 1907
+  breakdown: beer_imperial_gallons_per_head
+  value: 27.82
+  value_normalised: 27.82
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 27.6
+  high: 28.0
+  band_basis: author_range
+  notes: BoT SA No. 62 Table 40-41 (33,786,474 barrels / 43.7m UK pop).
+- year: 1910
+  breakdown: beer_imperial_gallons_per_head
+  value: 26.31
+  value_normalised: 26.31
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 26.1
+  high: 26.5
+  band_basis: author_range
+  notes: BoT SA No. 62 Table 40-41 (32,830,073 barrels; after 1909/10 People's Budget licence duties).
+- year: 1911
+  breakdown: beer_imperial_gallons_per_head
+  value: 27.24
+  value_normalised: 27.24
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 27.1
+  high: 27.4
+  band_basis: author_range
+  notes: BoT SA No. 62 Table 40-41 (34,246,675 barrels / 45.26m UK pop).
+- year: 1913
+  breakdown: beer_imperial_gallons_per_head
+  value: 27.5
+  value_normalised: 27.5
+  type: observed
+  confidence: high
+  source: Board of Trade, Statistical Abstract for the United Kingdom, No. 62 (1900-1914), Table 41, pp. 166-167.
+  low: 27.3
+  high: 27.7
+  band_basis: author_range
+  notes: BoT SA No. 62 Table 40-41 (34,915,687 barrels / 45.70m UK pop).
+- year: 1770
+  breakdown: soap_lb_per_head
+  value: 3.8
+  value_normalised: 3.8
+  type: estimate
+  confidence: medium
+  source: B. R. Mitchell (1988), Excise returns; A. E. Musson, Enterprise in Soap and Chemicals (1965), ch. 1.
+  low: 3.3
+  high: 4.3
+  band_basis: range_of_estimates
+  notes: GB Excise-charged soap (~32m lbs across 8.4m GB pop; excludes some illicit/home-made soft soap).
+- year: 1801
+  breakdown: soap_lb_per_head
+  value: 4.84
+  value_normalised: 4.84
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, p. 570 (Excise returns for Great
+    Britain).
+  low: 4.7
+  high: 5.0
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 570 (52,947,037 lbs GB; duty 2.25d hard / 1.75d soft).
+- year: 1811
+  breakdown: soap_lb_per_head
+  value: 5.83
+  value_normalised: 5.83
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, p. 570 (Excise returns for Great
+    Britain).
+  low: 5.7
+  high: 6.0
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 570 (73,527,760 lbs GB).
+- year: 1821
+  breakdown: soap_lb_per_head
+  value: 6.43
+  value_normalised: 6.43
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, p. 570 (Excise returns for Great
+    Britain).
+  low: 6.3
+  high: 6.6
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 570 (92,941,326 lbs GB; duty 3d hard).
+- year: 1831
+  breakdown: soap_lb_per_head
+  value: 6.23
+  value_normalised: 6.23
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, p. 570 (Excise returns for Great
+    Britain).
+  low: 6.1
+  high: 6.4
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 570 (103,121,577 lbs GB).
+- year: 1841
+  breakdown: soap_lb_per_head
+  value: 9.2
+  value_normalised: 9.2
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, p. 570 (Excise returns for Great
+    Britain).
+  low: 9.0
+  high: 9.4
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 570 (170,280,641 lbs GB; surge after 1833 duty halving to 1.5d/lb + Leblanc soda!).
+- year: 1845
+  breakdown: soap_lb_per_head
+  value: 9.65
+  value_normalised: 9.65
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, p. 570 (Excise returns for Great
+    Britain).
+  low: 9.45
+  high: 9.85
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 570 (190,187,163 lbs GB).
+- year: 1849
+  breakdown: soap_lb_per_head
+  value: 9.71
+  value_normalised: 9.71
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, p. 570 (Excise returns for Great
+    Britain).
+  low: 9.5
+  high: 9.9
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 570 (197,632,280 lbs GB; soap excise repealed 1853).
+- year: 1861
+  breakdown: soap_lb_per_head
+  value: 10.5
+  value_normalised: 10.5
+  type: estimate
+  confidence: low
+  source: C. Wilson, The History of Unilever (1954), vol. 1, pp. 10-25; Musson (1965).
+  low: 9.0
+  high: 12.0
+  band_basis: range_of_estimates
+  notes: UK post-repeal estimate (includes industrial textile scouring + household laundry soap).
+- year: 1881
+  breakdown: soap_lb_per_head
+  value: 13.0
+  value_normalised: 13.0
+  type: estimate
+  confidence: low
+  source: C. Wilson, The History of Unilever (1954), vol. 1, pp. 25-45.
+  low: 11.5
+  high: 14.5
+  band_basis: range_of_estimates
+  notes: UK estimate on eve of Sunlight branded wrapped soap launch (1884).
+- year: 1907
+  breakdown: soap_lb_per_head
+  value: 16.8
+  value_normalised: 16.8
+  type: observed
+  confidence: medium
+  source: Board of Trade, Final Report on the First Census of Production of the United Kingdom (1907) [Cd. 6320],
+    Soap & Candle Trades.
+  low: 15.5
+  high: 18.0
+  band_basis: author_range
+  notes: 1907 Census of Production UK soap output ~370k tons (~829m lbs) less ~62k tons net exports = ~690m lbs
+    / 43.7m UK pop ≈ 15.8-17.5 lb/head.
+- year: 1913
+  breakdown: soap_lb_per_head
+  value: 18.0
+  value_normalised: 18.0
+  type: estimate
+  confidence: medium
+  source: C. Wilson (1954), vol. 1; 1907 Census of Production extrapolated.
+  low: 16.5
+  high: 19.5
+  band_basis: range_of_estimates
+  notes: UK total soap consumption per head (household + laundry + textile).
+- year: 1770
+  breakdown: paper_lb_per_head
+  value: 1.2
+  value_normalised: 1.2
+  type: estimate
+  confidence: low
+  source: D. C. Coleman, The British Paper Industry, 1495-1860 (1958), ch. 5, pp. 120-140.
+  low: 0.95
+  high: 1.5
+  band_basis: range_of_estimates
+  notes: GB excise paper (~10m lbs / 8.4m GB pop; rag-based vat mills prior to Fourdrinier machine).
+- year: 1803
+  breakdown: paper_lb_per_head
+  value: 1.92
+  value_normalised: 1.92
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 567-568 (Excise returns for
+    UK).
+  low: 1.88
+  high: 1.96
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 567-568 (31,699,537 lbs UK; duty 3d/lb first class).
+- year: 1811
+  breakdown: paper_lb_per_head
+  value: 2.06
+  value_normalised: 2.06
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 567-568 (Excise returns for
+    UK).
+  low: 2.02
+  high: 2.1
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 567-568 (38,225,167 lbs UK).
+- year: 1821
+  breakdown: paper_lb_per_head
+  value: 2.27
+  value_normalised: 2.27
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 567-568 (Excise returns for
+    UK).
+  low: 2.23
+  high: 2.31
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 567-568 (48,204,927 lbs UK; Fourdrinier adoption spreading).
+- year: 1831
+  breakdown: paper_lb_per_head
+  value: 2.54
+  value_normalised: 2.54
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 567-568 (Excise returns for
+    UK).
+  low: 2.5
+  high: 2.58
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 567-568 (62,738,000 lbs UK).
+- year: 1838
+  breakdown: paper_lb_per_head
+  value: 3.47
+  value_normalised: 3.47
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 567-568 (Excise returns for
+    UK).
+  low: 3.42
+  high: 3.52
+  band_basis: author_range
+  notes: Verbatim Porter (1851) p. 567 (after 1836 halving of paper duty to 1.5d/lb).
+- year: 1841
+  breakdown: paper_lb_per_head
+  value: 3.63
+  value_normalised: 3.63
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section V, ch. V, pp. 567-568 (Excise returns for
+    UK).
+  low: 3.58
+  high: 3.68
+  band_basis: author_range
+  notes: Porter (1851) p. 567 (97,103,548 lbs / 26.71m UK pop = 3.63 lb/head).
+- year: 1851
+  breakdown: paper_lb_per_head
+  value: 5.5
+  value_normalised: 5.5
+  type: observed
+  confidence: medium
+  source: D. C. Coleman (1958), Appendix; Mitchell (1988), Paper Excise (~151m lbs UK).
+  low: 5.2
+  high: 5.8
+  band_basis: author_range
+  notes: UK excise paper charged (~151m lbs / 27.4m UK pop).
+- year: 1861
+  breakdown: paper_lb_per_head
+  value: 7.6
+  value_normalised: 7.6
+  type: observed
+  confidence: medium
+  source: D. C. Coleman (1958); A. D. Spicer, The Paper Trade (1907) (final excise year ~220m lbs; duty repealed
+    1861).
+  low: 7.1
+  high: 8.1
+  band_basis: author_range
+  notes: Paper duty repealed 1861 ('Taxes on Knowledge'); esparto grass introduced 1861.
+- year: 1880
+  breakdown: paper_lb_per_head
+  value: 16.0
+  value_normalised: 16.0
+  type: estimate
+  confidence: low
+  source: A. D. Spicer, The Paper Trade (1907), Appendix; Mitchell (1988).
+  low: 13.5
+  high: 19.0
+  band_basis: range_of_estimates
+  notes: UK paper & board consumption surging with esparto & mechanical wood pulp.
+- year: 1907
+  breakdown: paper_lb_per_head
+  value: 42.0
+  value_normalised: 42.0
+  type: observed
+  confidence: medium
+  source: First Census of Production of the United Kingdom (1907) [Cd. 6320], Paper Trade (~850k tons UK output
+    + net imports ~350k tons).
+  low: 38.0
+  high: 46.0
+  band_basis: author_range
+  notes: UK paper, newsprint & cardboard (~820k-850k tons domestic + net imports ~350k tons -> ~42 lb/head).
+- year: 1913
+  breakdown: paper_lb_per_head
+  value: 48.0
+  value_normalised: 48.0
+  type: estimate
+  confidence: medium
+  source: Mitchell (1988); Spicer (1907) / 1907 & 1924 Census of Production interpolation.
+  low: 43.0
+  high: 53.0
+  band_basis: range_of_estimates
+  notes: Mass penny press, packaging, and office stationery boom.
+- year: 1770
+  breakdown: glass_lb_per_head
+  value: 3.3
+  value_normalised: 3.3
+  type: estimate
+  confidence: low
+  source: 'T. C. Barker, The Glassmakers: Pilkington 1826-1976 (1977), ch. 1-2; Ashworth (2003).'
+  low: 2.6
+  high: 4.0
+  band_basis: range_of_estimates
+  notes: GB glass excise (~250k cwt / 8.4m GB pop; flint, crown/broad window, and common bottle glass).
+- year: 1789
+  breakdown: glass_lb_per_head
+  value: 3.95
+  value_normalised: 3.95
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section II, ch. V, pp. 250-251 (Excise returns).
+  low: 3.8
+  high: 4.1
+  band_basis: author_range
+  notes: 'Verbatim Porter (1851) p. 251: GB total 340,252 cwt (48,245 flint + 24,194 broad + 81,403 crown + 185,296
+    bottle + 1,114 imported) / ~9.65m GB pop = 3.95 lb/head.'
+- year: 1801
+  breakdown: glass_lb_per_head
+  value: 2.23
+  value_normalised: 2.23
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section II, ch. V, pp. 250-251 (Excise returns).
+  low: 2.15
+  high: 2.32
+  band_basis: author_range
+  notes: 'Verbatim Porter (1851) p. 250: 325,529 cwt retained UK / 16.34m UK pop = 2.23 lb/head (or 3.33 lb/head
+    on GB pop).'
+- year: 1833
+  breakdown: glass_lb_per_head
+  value: 1.63
+  value_normalised: 1.63
+  type: observed
+  confidence: high
+  source: G. R. Porter, The Progress of the Nation (1851 ed.), Section II, ch. V, pp. 250-251 (Excise returns).
+  low: 1.56
+  high: 1.7
+  band_basis: author_range
+  notes: 'Verbatim Porter (1851) p. 250: 363,468 cwt retained UK / 24.9m UK pop = 1.63 lb/head (stagnated under
+    punitive wartime/post-war glass excise).'
+- year: 1851
+  breakdown: glass_lb_per_head
+  value: 3.5
+  value_normalised: 3.5
+  type: estimate
+  confidence: low
+  source: T. C. Barker, The Glassmakers (1977), ch. 4-5.
+  low: 2.8
+  high: 4.3
+  band_basis: range_of_estimates
+  notes: Rapid rebound after Peel repealed glass excise in 1845 and window tax in 1851 (Crystal Palace era).
+- year: 1880
+  breakdown: glass_lb_per_head
+  value: 9.0
+  value_normalised: 9.0
+  type: estimate
+  confidence: low
+  source: T. C. Barker (1977), ch. 7-9.
+  low: 7.2
+  high: 11.0
+  band_basis: range_of_estimates
+  notes: Sheet window glass, plate glass, and machine/semi-automatic beer/milk/medicine bottles expanding.
+- year: 1907
+  breakdown: glass_lb_per_head
+  value: 15.5
+  value_normalised: 15.5
+  type: estimate
+  confidence: medium
+  source: First Census of Production (1907) [Cd. 6320], Glass Trade (£4.8m UK output + £3.0m imports - £1.4m exports);
+    Barker (1977).
+  low: 13.0
+  high: 18.0
+  band_basis: range_of_estimates
+  notes: UK apparent glass consumption (~300k tons across 43.7m pop ≈ 15.5 lb/head; window, plate, bottle, and tableware).
+- year: 1913
+  breakdown: glass_lb_per_head
+  value: 17.5
+  value_normalised: 17.5
+  type: estimate
+  confidence: low
+  source: Barker (1977); 1907 Census of Production extrapolated.
+  low: 14.5
+  high: 20.5
+  band_basis: range_of_estimates
+  notes: UK apparent glass consumption per head.
+- year: 1770
+  breakdown: meat_lb_per_head
+  value: 70.0
+  value_normalised: 70.0
+  type: estimate
+  confidence: low
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', EcHR 48(2) (1995), Table 4;
+    R. Perren, The Meat Trade in Britain, 1840-1914 (1978), ch. 1 & 9; D. J. Oddy, 'Food, Drink and Nutrition',
+    in Cambridge Social History of Britain (1990), vol. 2, pp. 251-278; BoT SA No. 62 Table 41.
+  low: 55.0
+  high: 85.0
+  band_basis: range_of_estimates
+  notes: GB average (beef, mutton, pork/bacon combined; London ~110+ lb/head, rural labourers ~25-40 lb/head).
+- year: 1801
+  breakdown: meat_lb_per_head
+  value: 68.0
+  value_normalised: 68.0
+  type: estimate
+  confidence: low
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', EcHR 48(2) (1995), Table 4;
+    R. Perren, The Meat Trade in Britain, 1840-1914 (1978), ch. 1 & 9; D. J. Oddy, 'Food, Drink and Nutrition',
+    in Cambridge Social History of Britain (1990), vol. 2, pp. 251-278; BoT SA No. 62 Table 41.
+  low: 55.0
+  high: 82.0
+  band_basis: range_of_estimates
+  notes: GB average; wartime grain inflation & population growth held meat/head roughly flat (Clark-Huberman-Lindert
+    1995).
+- year: 1831
+  breakdown: meat_lb_per_head
+  value: 72.0
+  value_normalised: 72.0
+  type: estimate
+  confidence: low
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', EcHR 48(2) (1995), Table 4;
+    R. Perren, The Meat Trade in Britain, 1840-1914 (1978), ch. 1 & 9; D. J. Oddy, 'Food, Drink and Nutrition',
+    in Cambridge Social History of Britain (1990), vol. 2, pp. 251-278; BoT SA No. 62 Table 41.
+  low: 60.0
+  high: 85.0
+  band_basis: range_of_estimates
+  notes: GB average (Perren 1978; Clark et al. 1995).
+- year: 1850
+  breakdown: meat_lb_per_head
+  value: 78.0
+  value_normalised: 78.0
+  type: estimate
+  confidence: low
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', EcHR 48(2) (1995), Table 4;
+    R. Perren, The Meat Trade in Britain, 1840-1914 (1978), ch. 1 & 9; D. J. Oddy, 'Food, Drink and Nutrition',
+    in Cambridge Social History of Britain (1990), vol. 2, pp. 251-278; BoT SA No. 62 Table 41.
+  low: 66.0
+  high: 90.0
+  band_basis: range_of_estimates
+  notes: UK average (~85 lb GB; Perren 1978, ch. 1).
+- year: 1870
+  breakdown: meat_lb_per_head
+  value: 95.0
+  value_normalised: 95.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', EcHR 48(2) (1995), Table 4;
+    R. Perren, The Meat Trade in Britain, 1840-1914 (1978), ch. 1 & 9; D. J. Oddy, 'Food, Drink and Nutrition',
+    in Cambridge Social History of Britain (1990), vol. 2, pp. 251-278; BoT SA No. 62 Table 41.
+  low: 85.0
+  high: 105.0
+  band_basis: range_of_estimates
+  notes: UK average rising with live cattle imports & higher Victorian wages (Perren 1978).
+- year: 1890
+  breakdown: meat_lb_per_head
+  value: 115.0
+  value_normalised: 115.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', EcHR 48(2) (1995), Table 4;
+    R. Perren, The Meat Trade in Britain, 1840-1914 (1978), ch. 1 & 9; D. J. Oddy, 'Food, Drink and Nutrition',
+    in Cambridge Social History of Britain (1990), vol. 2, pp. 251-278; BoT SA No. 62 Table 41.
+  low: 105.0
+  high: 125.0
+  band_basis: range_of_estimates
+  notes: UK average surging with refrigerated American beef, NZ/Australian frozen mutton, and Danish/US bacon.
+- year: 1900
+  breakdown: meat_lb_per_head
+  value: 128.0
+  value_normalised: 128.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', EcHR 48(2) (1995), Table 4;
+    R. Perren, The Meat Trade in Britain, 1840-1914 (1978), ch. 1 & 9; D. J. Oddy, 'Food, Drink and Nutrition',
+    in Cambridge Social History of Britain (1990), vol. 2, pp. 251-278; BoT SA No. 62 Table 41.
+  low: 118.0
+  high: 138.0
+  band_basis: range_of_estimates
+  notes: UK average (imported meat alone reached ~50 lb/head in BoT SA No. 49 Table 50).
+- year: 1913
+  breakdown: meat_lb_per_head
+  value: 130.0
+  value_normalised: 130.0
+  type: estimate
+  confidence: medium
+  source: G. Clark, M. Huberman & P. H. Lindert, 'A British Food Puzzle, 1770-1850', EcHR 48(2) (1995), Table 4;
+    R. Perren, The Meat Trade in Britain, 1840-1914 (1978), ch. 1 & 9; D. J. Oddy, 'Food, Drink and Nutrition',
+    in Cambridge Social History of Britain (1990), vol. 2, pp. 251-278; BoT SA No. 62 Table 41.
+  low: 120.0
+  high: 140.0
+  band_basis: range_of_estimates
+  notes: UK average (BoT SA No. 62 Table 41 shows ~51 lb/head imported beef, mutton, pork, bacon & rabbits + ~79
+    lb domestic).
+- year: 1770
+  breakdown: woollen_cloth_sq_yards_per_head
+  value: 4.5
+  value_normalised: 4.5
+  type: estimate
+  confidence: low
+  source: P. Deane, 'The Output of the British Woollen Industry in the Eighteenth Century', JEH 17(2) (1957), pp.
+    207-223; D. T. Jenkins & K. G. Ponting, The British Wool Textile Industry, 1770-1914 (1982), ch. 2 & 10; First
+    Census of Production (1907) [Cd. 6320], Woollen & Worsted Trades.
+  low: 3.5
+  high: 5.8
+  band_basis: range_of_estimates
+  notes: GB domestic retention of woollens & worsteds (broadcloth, kerseys, bays, stuffs; dominant outer & winter
+    clothing before cotton).
+- year: 1801
+  breakdown: woollen_cloth_sq_yards_per_head
+  value: 4.8
+  value_normalised: 4.8
+  type: estimate
+  confidence: low
+  source: P. Deane, 'The Output of the British Woollen Industry in the Eighteenth Century', JEH 17(2) (1957), pp.
+    207-223; D. T. Jenkins & K. G. Ponting, The British Wool Textile Industry, 1770-1914 (1982), ch. 2 & 10; First
+    Census of Production (1907) [Cd. 6320], Woollen & Worsted Trades.
+  low: 3.8
+  high: 6.0
+  band_basis: range_of_estimates
+  notes: GB domestic retention (~55-60% of ~£17m gross woollen output retained at home; Deane 1957; Jenkins & Ponting
+    1982).
+- year: 1831
+  breakdown: woollen_cloth_sq_yards_per_head
+  value: 5.2
+  value_normalised: 5.2
+  type: estimate
+  confidence: low
+  source: P. Deane, 'The Output of the British Woollen Industry in the Eighteenth Century', JEH 17(2) (1957), pp.
+    207-223; D. T. Jenkins & K. G. Ponting, The British Wool Textile Industry, 1770-1914 (1982), ch. 2 & 10; First
+    Census of Production (1907) [Cd. 6320], Woollen & Worsted Trades.
+  low: 4.2
+  high: 6.4
+  band_basis: range_of_estimates
+  notes: UK domestic retention; cotton took shirting/calico market while wool/worsted held outerwear, coats, flannels,
+    carpets.
+- year: 1851
+  breakdown: woollen_cloth_sq_yards_per_head
+  value: 6.0
+  value_normalised: 6.0
+  type: estimate
+  confidence: low
+  source: P. Deane, 'The Output of the British Woollen Industry in the Eighteenth Century', JEH 17(2) (1957), pp.
+    207-223; D. T. Jenkins & K. G. Ponting, The British Wool Textile Industry, 1770-1914 (1982), ch. 2 & 10; First
+    Census of Production (1907) [Cd. 6320], Woollen & Worsted Trades.
+  low: 4.8
+  high: 7.2
+  band_basis: range_of_estimates
+  notes: UK domestic retention (Australian fine wool & Bradford worsted powerlooms lowered real cloth prices).
+- year: 1880
+  breakdown: woollen_cloth_sq_yards_per_head
+  value: 7.2
+  value_normalised: 7.2
+  type: estimate
+  confidence: low
+  source: P. Deane, 'The Output of the British Woollen Industry in the Eighteenth Century', JEH 17(2) (1957), pp.
+    207-223; D. T. Jenkins & K. G. Ponting, The British Wool Textile Industry, 1770-1914 (1982), ch. 2 & 10; First
+    Census of Production (1907) [Cd. 6320], Woollen & Worsted Trades.
+  low: 6.0
+  high: 8.6
+  band_basis: range_of_estimates
+  notes: UK domestic retention (ready-made tailoring in Leeds/London expanded working-class woollen suit consumption).
+- year: 1907
+  breakdown: woollen_cloth_sq_yards_per_head
+  value: 8.5
+  value_normalised: 8.5
+  type: estimate
+  confidence: medium
+  source: P. Deane, 'The Output of the British Woollen Industry in the Eighteenth Century', JEH 17(2) (1957), pp.
+    207-223; D. T. Jenkins & K. G. Ponting, The British Wool Textile Industry, 1770-1914 (1982), ch. 2 & 10; First
+    Census of Production (1907) [Cd. 6320], Woollen & Worsted Trades.
+  low: 7.2
+  high: 9.8
+  band_basis: range_of_estimates
+  notes: 1907 Census of Production UK woollen & worsted tissues (~480m sq yd output + ~80m imports - ~185m exports
+    ≈ 375m sq yd / 43.7m pop = 8.6 sq yd/head).
+- year: 1913
+  breakdown: woollen_cloth_sq_yards_per_head
+  value: 8.8
+  value_normalised: 8.8
+  type: estimate
+  confidence: medium
+  source: P. Deane, 'The Output of the British Woollen Industry in the Eighteenth Century', JEH 17(2) (1957), pp.
+    207-223; D. T. Jenkins & K. G. Ponting, The British Wool Textile Industry, 1770-1914 (1982), ch. 2 & 10; First
+    Census of Production (1907) [Cd. 6320], Woollen & Worsted Trades.
+  low: 7.5
+  high: 10.2
+  band_basis: range_of_estimates
+  notes: UK domestic retention per head (Jenkins & Ponting 1982).
+- year: 1770
+  breakdown: earthenware_1907_shillings_per_head
+  value: 1.2
+  value_normalised: 1.2
+  type: estimate
+  confidence: low
+  source: L. Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971); L. Weatherill, Consumer Behaviour
+    and Material Culture in Britain 1660-1760 (1988); N. McKendrick, 'Josiah Wedgwood and the Commercialization
+    of the Potteries' (1982); First Census of Production (1907) [Cd. 6320], China & Earthenware Trade.
+  low: 0.8
+  high: 1.8
+  band_basis: judgement
+  notes: GB domestic pottery expenditure in constant 1907 shillings/head (~3-4 pieces/head/yr; creamware/Wedgwood
+    replacing pewter & wooden trenchers; no excise returns exist).
+- year: 1801
+  breakdown: earthenware_1907_shillings_per_head
+  value: 1.8
+  value_normalised: 1.8
+  type: estimate
+  confidence: low
+  source: L. Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971); L. Weatherill, Consumer Behaviour
+    and Material Culture in Britain 1660-1760 (1988); N. McKendrick, 'Josiah Wedgwood and the Commercialization
+    of the Potteries' (1982); First Census of Production (1907) [Cd. 6320], China & Earthenware Trade.
+  low: 1.2
+  high: 2.5
+  band_basis: judgement
+  notes: GB domestic retention (~5-7 pieces/head/yr; transfer-printed blue-and-white earthenware & teaware spreading
+    to working-class cottages).
+- year: 1851
+  breakdown: earthenware_1907_shillings_per_head
+  value: 2.4
+  value_normalised: 2.4
+  type: estimate
+  confidence: low
+  source: L. Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971); L. Weatherill, Consumer Behaviour
+    and Material Culture in Britain 1660-1760 (1988); N. McKendrick, 'Josiah Wedgwood and the Commercialization
+    of the Potteries' (1982); First Census of Production (1907) [Cd. 6320], China & Earthenware Trade.
+  low: 1.7
+  high: 3.2
+  band_basis: judgement
+  notes: UK domestic retention (~9-12 pieces/head/yr; domestic sanitary ware, stoneware, & cheap Staffordshire crockery).
+- year: 1880
+  breakdown: earthenware_1907_shillings_per_head
+  value: 3.1
+  value_normalised: 3.1
+  type: estimate
+  confidence: low
+  source: L. Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971); L. Weatherill, Consumer Behaviour
+    and Material Culture in Britain 1660-1760 (1988); N. McKendrick, 'Josiah Wedgwood and the Commercialization
+    of the Potteries' (1982); First Census of Production (1907) [Cd. 6320], China & Earthenware Trade.
+  low: 2.3
+  high: 4.0
+  band_basis: judgement
+  notes: UK domestic retention (~13-16 pieces/head/yr; mass urban household dinner/tea sets & sanitary earthenware).
+- year: 1907
+  breakdown: earthenware_1907_shillings_per_head
+  value: 3.8
+  value_normalised: 3.8
+  type: observed
+  confidence: medium
+  source: L. Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971); L. Weatherill, Consumer Behaviour
+    and Material Culture in Britain 1660-1760 (1988); N. McKendrick, 'Josiah Wedgwood and the Commercialization
+    of the Potteries' (1982); First Census of Production (1907) [Cd. 6320], China & Earthenware Trade.
+  low: 3.4
+  high: 4.2
+  band_basis: author_range
+  notes: 1907 Census of Production UK China & Earthenware output £7.53m + imports £1.00m - exports £2.65m = £5.88m
+    wholesale (~£8.3m retail / 43.7m UK pop ≈ 3.80 s/head/yr retail, or 2.69 s/head ex-factory).
+- year: 1913
+  breakdown: earthenware_1907_shillings_per_head
+  value: 4.0
+  value_normalised: 4.0
+  type: estimate
+  confidence: medium
+  source: L. Weatherill, The Pottery Trade and North Staffordshire, 1660-1760 (1971); L. Weatherill, Consumer Behaviour
+    and Material Culture in Britain 1660-1760 (1988); N. McKendrick, 'Josiah Wedgwood and the Commercialization
+    of the Potteries' (1982); First Census of Production (1907) [Cd. 6320], China & Earthenware Trade.
+  low: 3.5
+  high: 4.5
+  band_basis: range_of_estimates
+  notes: UK domestic earthenware & china retention in constant 1907 shillings/head.
+notes: 'T18 Deliverable 2a: Per-head consumption benchmarks across all 10 requested consumer goods. Excise/customs-backed
+  series (tea, sugar, tobacco, beer, soap 1801-1849, paper 1803-1861, glass 1789-1833) are transcribed directly
+  from G. R. Porter (1851) Progress of the Nation and official Board of Trade Statistical Abstracts for the United
+  Kingdom (Nos. 17, 37, 49, 62). Non-excised or post-repeal series (meat, woollen cloth, earthenware, post-1853
+  soap, post-1845 glass) synthesize scholarly reconstructions and the 1907 First Census of Production with explicit
+  uncertainty bands.'
