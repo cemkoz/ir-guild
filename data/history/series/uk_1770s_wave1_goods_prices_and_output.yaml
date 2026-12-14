@@ -1,0 +1,568 @@
+id: uk_1770s_wave1_goods_prices_and_output
+title: 1770s British wholesale prices and annual output/import benchmarks for all 18 wave-1 catalogue goods (c.
+  1775)
+unit_source: natural commodity units (see breakdown name; GBP/ton conversions given in notes)
+unit_normalised: mixed natural units (see breakdown name)
+geography: Great Britain (England & Wales where noted for excise)
+breakdown:
+- wool_english_fleece_price_d_per_lb
+- wool_gb_clip_output_million_lb
+- woollen_cloth_price_s_per_yard
+- woollen_cloth_gb_output_million_gbp
+- barley_price_s_per_quarter
+- barley_gb_output_million_bushels
+- malt_price_s_per_quarter
+- malt_gb_excise_output_million_bushels
+- hops_kent_price_s_per_cwt
+- hops_gb_excise_output_million_lb
+- beer_london_porter_price_s_per_barrel
+- beer_ew_output_million_barrels
+- salt_cheshire_ex_works_price_s_per_ton
+- salt_gb_output_thousand_tons
+- sulphuric_acid_price_gbp_per_ton
+- sulphuric_acid_gb_output_tons
+- soap_hard_price_d_per_lb
+- soap_gb_excise_output_million_lb
+- tallow_price_s_per_cwt
+- tallow_gb_supply_thousand_tons
+- leather_tanned_price_d_per_lb
+- leather_gb_excise_output_million_lb
+- glass_crown_window_price_s_per_cwt
+- glass_gb_excise_output_thousand_cwt
+- earthenware_creamware_price_s_per_dozen_plates
+- earthenware_gb_output_thousand_gbp
+- bricks_london_stock_price_s_per_thousand
+- bricks_ew_output_million_bricks
+- baltic_timber_memel_fir_price_gbp_per_load
+- baltic_timber_gb_imports_thousand_loads
+- raw_sugar_muscovado_price_s_per_cwt
+- refined_sugar_loaf_price_s_per_cwt
+- raw_sugar_gb_retained_imports_thousand_cwt
+- tea_bohea_congou_price_d_per_lb
+- tea_gb_retained_imports_million_lb
+- tobacco_virginia_in_bond_price_d_per_lb
+- tobacco_gb_retained_imports_million_lb
+- linen_rags_price_gbp_per_ton
+- paper_printing_price_d_per_lb
+- paper_gb_excise_output_million_lb
+observations:
+- year: 1775
+  breakdown: wool_english_fleece_price_d_per_lb
+  value: 7.5
+  value_normalised: 7.5
+  type: estimate
+  confidence: medium
+  source: B. R. Mitchell, British Historical Statistics (1988), Prices; G. Clark, 'The Price History of English
+    Agriculture, 1209-1914', REH 22 (2004), Table 4; P. Deane (1957).
+  low: 6.0
+  high: 9.5
+  band_basis: range_of_estimates
+  notes: Domestic English long/short fleece wool (~7-8d/lb = £65-£75/ton; Lincoln/Kent long wool ~6-7d, Southdown
+    short wool ~9-11d; cf. imported Spanish Leonesa superfine ~36-42d/lb in Tooke Vol. II p. 420).
+- year: 1775
+  breakdown: wool_gb_clip_output_million_lb
+  value: 78.0
+  value_normalised: 78.0
+  type: estimate
+  confidence: medium
+  source: P. Deane, 'The Output of the British Woollen Industry in the Eighteenth Century', JEH 17(2) (1957), pp.
+    207-223; D. T. Jenkins & K. G. Ponting (1982), ch. 2.
+  low: 65.0
+  high: 90.0
+  band_basis: range_of_estimates
+  notes: Great Britain domestic raw wool clip (~75-85m lbs/yr = ~35k long tons; supplemented by ~2-3m lbs imported
+    Spanish & Irish wool).
+- year: 1775
+  breakdown: woollen_cloth_price_s_per_yard
+  value: 6.5
+  value_normalised: 6.5
+  type: estimate
+  confidence: low
+  source: P. Deane (1957), JEH 17:207-223; W. Beveridge, Prices and Wages in England (1939); J. James, History of
+    the Worsted Manufacture (1857).
+  low: 4.0
+  high: 12.0
+  band_basis: range_of_estimates
+  notes: Weighted average wholesale woollen/worsted cloth (~6.5s/yd; coarse Yorkshire kerseys/narrow cloths 2.5-4s/yd,
+    West Country medium broadcloths 8-14s/yd, superfine Spanish broadcloth 16-20s/yd).
+- year: 1775
+  breakdown: woollen_cloth_gb_output_million_gbp
+  value: 11.5
+  value_normalised: 11.5
+  type: estimate
+  confidence: medium
+  source: P. Deane (1957), JEH 17:207-223 (1772 estimate £10.2m-£12.8m gross output); N. F. R. Crafts (1985), Table
+    2.3.
+  low: 10.0
+  high: 13.5
+  band_basis: range_of_estimates
+  notes: Great Britain gross woollen & worsted industry output (~£11.5m/yr, ~40-45% exported; ~38-45m sq yds home
+    retention + ~25-30m sq yds exports).
+- year: 1775
+  breakdown: barley_price_s_per_quarter
+  value: 26.5
+  value_normalised: 26.5
+  type: observed
+  confidence: high
+  source: London Gazette official statutory averages in B. R. Mitchell (1988), Agriculture Prices Table 14, p. 756;
+    G. Clark (2004), Table 4.
+  low: 23.0
+  high: 30.0
+  band_basis: author_range
+  notes: England & Wales 1771-1779 mean Gazette barley price (~26.5s per Winchester quarter of 8 bushels ≈ 400 lb
+    -> ~£7.4/long ton; range 21s-30s across 1770s).
+- year: 1775
+  breakdown: barley_gb_output_million_bushels
+  value: 38.0
+  value_normalised: 38.0
+  type: estimate
+  confidence: low
+  source: S. Broadberry et al., British Economic Growth 1270-1870 (2015), ch. 3; B. A. Holderness, Agrarian History
+    of England and Wales vol. VI (1989).
+  low: 32.0
+  high: 45.0
+  band_basis: range_of_estimates
+  notes: Great Britain annual barley harvest (~38m bushels ≈ 4.75m quarters ≈ 850k tons; ~65% malted for brewing
+    & distilling, remainder animal feed & northern barley bread).
+- year: 1775
+  breakdown: malt_price_s_per_quarter
+  value: 36.0
+  value_normalised: 36.0
+  type: estimate
+  confidence: medium
+  source: W. Beveridge, Prices and Wages in England (1939), Greenwich & Chelsea Hospital contract tables; P. Mathias
+    (1959), Appendix.
+  low: 32.0
+  high: 41.0
+  band_basis: author_range
+  notes: England wholesale malt price duty-paid (~36s/quarter = 4.5s/bushel; includes ~6d-9.25d/bushel malt excise
+    duty + malting margin over 26.5s barley).
+- year: 1775
+  breakdown: malt_gb_excise_output_million_bushels
+  value: 26.5
+  value_normalised: 26.5
+  type: observed
+  confidence: high
+  source: B. R. Mitchell, British Historical Statistics (1988), Excise Malt charged; P. Mathias, Brewing Industry
+    in England (1959), Appendix Table 1; W. J. Ashworth (2003).
+  low: 24.0
+  high: 29.5
+  band_basis: author_range
+  notes: England & Wales + Scotland excise-charged malt (1770-1779 decadal mean ~25.0m bu E&W + ~1.5m bu Scotland
+    = ~26.5m bushels/yr ≈ 3.3m quarters).
+- year: 1775
+  breakdown: hops_kent_price_s_per_cwt
+  value: 95.0
+  value_normalised: 95.0
+  type: estimate
+  confidence: medium
+  source: W. Beveridge (1939), Greenwich Hospital hops series; T. Tooke, History of Prices Vol. II (1838), p. 404
+    (1782-85 Kent Yearlings 75s-130s/cwt); P. Mathias (1959).
+  low: 65.0
+  high: 140.0
+  band_basis: author_range
+  notes: Kent hops wholesale (~95s/cwt ≈ 10.2d/lb ≈ £95/ton; extremely harvest-volatile — 60s in glut years, 150s+
+    in blight years; cross-ref T2 uk_wool_hops_bread_prices_1770_1800.yaml).
+- year: 1775
+  breakdown: hops_gb_excise_output_million_lb
+  value: 21.0
+  value_normalised: 21.0
+  type: observed
+  confidence: medium
+  source: P. Mathias, The Brewing Industry in England (1959), Appendix; B. R. Mitchell (1988), Hops Excise returns
+    (1d/lb duty).
+  low: 14.0
+  high: 28.0
+  band_basis: author_range
+  notes: England excise-charged hops (1770-1779 mean ~21m lbs/yr ≈ 9,400 long tons; huge annual yield swings from
+    ~10m to ~35m lbs).
+- year: 1775
+  breakdown: beer_london_porter_price_s_per_barrel
+  value: 30.0
+  value_normalised: 30.0
+  type: observed
+  confidence: high
+  source: P. Mathias, The Brewing Industry in England, 1700-1830 (1959), ch. 4 & Table 14; W. Beveridge (1939).
+  low: 28.0
+  high: 33.0
+  band_basis: author_range
+  notes: London wholesale strong porter price to publicans (~30s per 36-gallon barrel = 10d/gallon = 2.5d/quart;
+    retail 3.5d/quart; includes ~8s/barrel beer excise duty; small beer ~8-12s/barrel).
+- year: 1775
+  breakdown: beer_ew_output_million_barrels
+  value: 6.2
+  value_normalised: 6.2
+  type: observed
+  confidence: medium
+  source: P. Mathias, The Brewing Industry in England, 1700-1830 (1959), Appendix Table 1; W. J. Ashworth, Customs
+    and Excise (2003), ch. 10.
+  low: 5.8
+  high: 6.8
+  band_basis: author_range
+  notes: England & Wales excise-charged commercial beer (1770-1779 mean ~4.0m barrels strong beer + ~2.2m barrels
+    table/small beer = ~6.2m barrels; plus ~3.5-4.5m barrels untaxed home/private brewing!).
+- year: 1775
+  breakdown: salt_cheshire_ex_works_price_s_per_ton
+  value: 14.0
+  value_normalised: 14.0
+  type: estimate
+  confidence: medium
+  source: W. J. Ashworth, Customs and Excise (2003), ch. 11; T. C. Barker, 'Lancashire Coal, Cheshire Salt and the
+    Rise of Liverpool', Trans. Hist. Soc. Lancs & Cheshire 103 (1951); Beveridge (1939).
+  low: 10.0
+  high: 20.0
+  band_basis: range_of_estimates
+  notes: 'Cheshire white salt wholesale EX-DUTY at works/Liverpool (~12-16s/ton = ~4d/bushel of 56 lb). CRITICAL
+    TAX WEDGE: Home Salt Excise in 1770s was 3s 4d/bushel (= £6 13s 4d/ton, rising to £30/ton by 1805!), making
+    duty-paid domestic salt ~£7.4/ton (~3s 8d/bushel)!'
+- year: 1775
+  breakdown: salt_gb_output_thousand_tons
+  value: 95.0
+  value_normalised: 95.0
+  type: estimate
+  confidence: medium
+  source: A. & N. Clow, The Chemical Revolution (1952), ch. 3; W. J. Ashworth (2003), ch. 11; Barker (1951).
+  low: 75.0
+  high: 120.0
+  band_basis: range_of_estimates
+  notes: Great Britain white & rock salt production (~95,000 long tons/yr; Cheshire ~65-75k tons + Droitwich/Tyneside/Scottish
+    salt pans; ~40-50% exported duty-free via Liverpool).
+- year: 1775
+  breakdown: sulphuric_acid_price_gbp_per_ton
+  value: 32.0
+  value_normalised: 32.0
+  type: estimate
+  confidence: low
+  source: A. & N. Clow, The Chemical Revolution (1952), ch. 7, pp. 130-150; L. F. Haber, The Chemical Industry during
+    the Nineteenth Century (1958), ch. 1; K. Warren (1980).
+  low: 24.0
+  high: 45.0
+  band_basis: range_of_estimates
+  notes: Roebuck lead-chamber process (Prestonpans 1749, Birmingham 1746) cut price from ~£130-£200/ton (glass-bell
+    method) to ~£28-£36/ton (~3d-4d/lb) by 1770s, falling further to ~£15/ton by 1820s and ~£3-£4/ton by 1860s.
+- year: 1775
+  breakdown: sulphuric_acid_gb_output_tons
+  value: 1500.0
+  value_normalised: 1500.0
+  type: estimate
+  confidence: low
+  source: A. & N. Clow (1952), ch. 7; L. F. Haber (1958), ch. 1; K. Warren, Chemical Foundations (1980), ch. 1.
+  low: 800.0
+  high: 2500.0
+  band_basis: judgement
+  notes: Early lead-chamber GB annual output (~1,000-2,000 tons/yr across Prestonpans, Birmingham, Wandsworth, &
+    Bridgnorth; used for linen bleaching souring, metal pickling & dyeing — tiny before 1823 Leblanc boom).
+- year: 1775
+  breakdown: soap_hard_price_d_per_lb
+  value: 6.5
+  value_normalised: 6.5
+  type: observed
+  confidence: medium
+  source: W. Beveridge, Prices and Wages in England (1939), Greenwich/Chelsea Hospital & Westminster series; G.
+    Clark (2004); A. E. Musson (1965).
+  low: 5.8
+  high: 7.5
+  band_basis: author_range
+  notes: Wholesale mottled/yellow hard tallow soap duty-paid (~6.5d/lb = 60.7s/cwt = £60.7/ton; includes 1.5d/lb
+    soap excise duty -> ~5.0d/lb ex-duty).
+- year: 1775
+  breakdown: soap_gb_excise_output_million_lb
+  value: 33.0
+  value_normalised: 33.0
+  type: observed
+  confidence: medium
+  source: B. R. Mitchell, British Historical Statistics (1988), Soap Excise; A. E. Musson, Enterprise in Soap and
+    Chemicals (1965), ch. 1; Ashworth (2003).
+  low: 30.0
+  high: 36.0
+  band_basis: author_range
+  notes: Great Britain excise-charged soap (1770-1779 mean ~33m lbs ≈ 14,700 long tons; rose to 52.9m lbs by 1801
+    in Porter p. 570).
+- year: 1775
+  breakdown: tallow_price_s_per_cwt
+  value: 36.0
+  value_normalised: 36.0
+  type: observed
+  confidence: medium
+  source: 'T. Tooke, History of Prices Vol. II (1838), p. 416 (Russian Y.C. tallow 1782-84: 33s-40s/cwt, duty-free);
+    W. Beveridge (1939); G. Clark (2004).'
+  low: 32.0
+  high: 42.0
+  band_basis: author_range
+  notes: Wholesale tallow (~36s/cwt = 3.86d/lb = £36/long ton; key raw input for both soap boiling & tallow candle-making;
+    supplemented by rising Russian imports).
+- year: 1775
+  breakdown: tallow_gb_supply_thousand_tons
+  value: 38.0
+  value_normalised: 38.0
+  type: estimate
+  confidence: low
+  source: Derived from Porter (1851) p. 570-571 candle & soap tallow inputs + Tooke Vol. II tallow imports (~3-6k
+    tons in 1770s, rising to 20k+ tons by 1800).
+  low: 30.0
+  high: 48.0
+  band_basis: judgement
+  notes: GB domestic slaughterhouse tallow (~33-35k tons) + Russian/Irish imports (~3-5k tons) = ~38k tons/yr feeding
+    ~50m lbs tallow candles + ~33m lbs soap.
+- year: 1775
+  breakdown: leather_tanned_price_d_per_lb
+  value: 12.5
+  value_normalised: 12.5
+  type: estimate
+  confidence: medium
+  source: L. A. Clarkson, 'The Leather Crafts in Tudor and Stuart England' & 'The English Bark Trade' (1974); G.
+    Clark (2004); W. Beveridge (1939).
+  low: 10.0
+  high: 15.5
+  band_basis: range_of_estimates
+  notes: Tanned ox/butt sole leather wholesale duty-paid (~12-13d/lb ≈ £117/ton; includes 1.5d/lb leather excise
+    duty; raw salted ox hides ~3.5-4.5d/lb).
+- year: 1775
+  breakdown: leather_gb_excise_output_million_lb
+  value: 34.0
+  value_normalised: 34.0
+  type: observed
+  confidence: medium
+  source: B. R. Mitchell (1988), Hides & Skins Excise returns; L. A. Clarkson, 'The Manufacture of Leather', Agrarian
+    History Vol. VI (1989); Broadberry et al. (2015).
+  low: 30.0
+  high: 39.0
+  band_basis: author_range
+  notes: Great Britain excise-charged tanned hides & skins (~34m lbs/yr ≈ 15,200 tons; leather was Britain's 2nd
+    or 3rd largest manufacturing industry by value in 1770 at ~£6-8m gross!).
+- year: 1775
+  breakdown: glass_crown_window_price_s_per_cwt
+  value: 68.0
+  value_normalised: 68.0
+  type: estimate
+  confidence: low
+  source: 'T. C. Barker, The Glassmakers: Pilkington 1826-1976 (1977), ch. 1-2; G. R. Porter (1851), p. 251; W.
+    Beveridge (1939).'
+  low: 50.0
+  high: 90.0
+  band_basis: range_of_estimates
+  notes: Crown window glass wholesale duty-paid (~68s/cwt = £68/ton; common green bottle glass much cheaper ~16-22s/cwt
+    = ~2s/dozen bottles; fine lead flint tableware ~120-160s/cwt).
+- year: 1775
+  breakdown: glass_gb_excise_output_thousand_cwt
+  value: 265.0
+  value_normalised: 265.0
+  type: estimate
+  confidence: medium
+  source: T. C. Barker (1977), ch. 1; G. R. Porter (1851), p. 251 (1789 GB verified at 340k cwt); W. J. Ashworth
+    (2003).
+  low: 230.0
+  high: 305.0
+  band_basis: range_of_estimates
+  notes: Great Britain excise-charged glass (~265k cwt ≈ 13,250 long tons/yr; ~55% common bottle glass, ~24% crown
+    window, ~14% flint, ~7% broad).
+- year: 1775
+  breakdown: earthenware_creamware_price_s_per_dozen_plates
+  value: 2.5
+  value_normalised: 2.5
+  type: estimate
+  confidence: low
+  source: L. Weatherill, The Pottery Trade and North Staffordshire (1971); N. McKendrick (1982), Wedgwood Etruria
+    price lists.
+  low: 1.5
+  high: 4.0
+  band_basis: range_of_estimates
+  notes: Staffordshire Queen's ware / plain creamware 10-inch table plates (~2s 6d per dozen wholesale, ~2.5d/plate;
+    coarse red/brown earthenware 0.5-1d/piece; Wedgwood fine jasper/ornamental far higher).
+- year: 1775
+  breakdown: earthenware_gb_output_thousand_gbp
+  value: 400.0
+  value_normalised: 400.0
+  type: estimate
+  confidence: low
+  source: L. Weatherill (1971), ch. 6; J. Thomas, The Rise of the Staffordshire Potteries (1971); N. F. R. Crafts
+    (1985).
+  low: 300.0
+  high: 550.0
+  band_basis: range_of_estimates
+  notes: Great Britain pottery & earthenware gross annual output (~£350k-£450k wholesale in 1770s; Staffordshire
+    ~60-70% of national value, rising fast via Trent & Mersey Canal opened 1777).
+- year: 1775
+  breakdown: bricks_london_stock_price_s_per_thousand
+  value: 21.0
+  value_normalised: 21.0
+  type: observed
+  confidence: medium
+  source: W. Beveridge (1939), Greenwich Hospital & Office of Works building accounts; G. Clark (2004), Table 4;
+    H. A. Shannon (1934).
+  low: 17.0
+  high: 26.0
+  band_basis: author_range
+  notes: London grey stock / common building bricks (~21s per 1,000 ex-kiln/delivered pre-1784 brick tax; provincial
+    Midlands/Lancashire bricks ~14-18s/1,000; 1784 Brick Tax added 2s 6d/1,000, later 5s 10d/1,000).
+- year: 1775
+  breakdown: bricks_ew_output_million_bricks
+  value: 380.0
+  value_normalised: 380.0
+  type: estimate
+  confidence: low
+  source: H. A. Shannon, 'Bricks - A Trade Index, 1785-1849', Economica 1(3) (1934), pp. 300-318 (1785 first full
+    excise year = 463.1m); J. Parry Lewis (1965).
+  low: 300.0
+  high: 460.0
+  band_basis: range_of_estimates
+  notes: Pre-excise England & Wales benchmark (~350-420m bricks/yr in 1770s, anchored below 1785 first full excise
+    return of 463.1m; full 1785-1849 annual series in uk_brick_production_and_bricks_per_house_1784_1850.yaml).
+- year: 1775
+  breakdown: baltic_timber_memel_fir_price_gbp_per_load
+  value: 2.25
+  value_normalised: 2.25
+  type: observed
+  confidence: medium
+  source: T. Tooke, History of Prices Vol. II (1838), p. 417 (Memel fir 1784-85 peace £1 15s-£2 10s/load, duty 4s
+    1d/load); W. Beveridge (1939), Naval Stores.
+  low: 1.85
+  high: 2.75
+  band_basis: author_range
+  notes: Baltic Memel/Riga fir square timber in London (~£2 5s per load of 50 cubic feet ≈ 0.85-1.0 ton; spiked
+    to £3 10s in 1782 war and £16/load during 1809 Napoleonic Continental Blockade!).
+- year: 1775
+  breakdown: baltic_timber_gb_imports_thousand_loads
+  value: 120.0
+  value_normalised: 120.0
+  type: estimate
+  confidence: medium
+  source: R. Davis, 'English Foreign Trade, 1700-1774', EcHR 15(2) (1962) & BoE Millennium A38 (1772-74 Baltic timber
+    imports £330k official value); Mitchell (1988).
+  low: 95.0
+  high: 150.0
+  band_basis: range_of_estimates
+  notes: GB imports of Baltic fir timber & deals (~100k-140k loads/yr in 1770s for urban joists, floors, roof trusses
+    & shipbuilding; rose to >500k loads by 1820s).
+- year: 1775
+  breakdown: raw_sugar_muscovado_price_s_per_cwt
+  value: 35.0
+  value_normalised: 35.0
+  type: observed
+  confidence: medium
+  source: W. Beveridge (1939); T. Tooke (1838), Vol. II; N. Deerr (1949), History of Sugar vol. 2, p. 531.
+  low: 30.0
+  high: 42.0
+  band_basis: author_range
+  notes: West India raw muscovado sugar London wholesale duty-paid (~35s/cwt = 3.75d/lb = £35/ton; ~28s/cwt in bond
+    + ~6s 4d/cwt duty in 1775, rising sharply during American War).
+- year: 1775
+  breakdown: refined_sugar_loaf_price_s_per_cwt
+  value: 78.0
+  value_normalised: 78.0
+  type: estimate
+  confidence: medium
+  source: W. Beveridge (1939), Westminster/Greenwich refined loaf sugar; N. Deerr (1949).
+  low: 68.0
+  high: 90.0
+  band_basis: author_range
+  notes: Single/double refined white loaf sugar wholesale London (~78s/cwt = 8.4d/lb = £78/ton; ~2.2x raw muscovado
+    due to ~2 cwt raw per ~1 cwt fine white loaf + molasses/treacle byproduct).
+- year: 1775
+  breakdown: raw_sugar_gb_retained_imports_thousand_cwt
+  value: 1600.0
+  value_normalised: 1600.0
+  type: observed
+  confidence: high
+  source: R. Davis (1962) / BoE Millennium A38 (1772-74 English sugar imports £2,364k official value); B. R. Mitchell
+    (1988), Trade & Consumption; Deerr (1949).
+  low: 1450.0
+  high: 1750.0
+  band_basis: author_range
+  notes: GB raw sugar retained for home consumption (~1.5-1.7m cwt = ~80,000 long tons/yr; total imports ~1.9m cwt
+    less ~300k cwt re-exports).
+- year: 1775
+  breakdown: tea_bohea_congou_price_d_per_lb
+  value: 54.0
+  value_normalised: 54.0
+  type: observed
+  confidence: medium
+  source: T. Tooke, History of Prices Vol. II (1838), p. 416 (1782 Congou 52-66d/lb in bond); H.-C. & L. H. Mui,
+    Management of Monopoly (1984); Beveridge (1939).
+  low: 36.0
+  high: 72.0
+  band_basis: author_range
+  notes: 'East India Company warehouse in-bond auction price: common Bohea ~30-36d/lb, Congou ~52-60d/lb (central
+    blended ~54d/lb = 4s 6d/lb in bond; BEFORE 1784 Commutation Act, ~119% customs+excise duty doubled legal retail
+    price to 8-10s/lb!).'
+- year: 1775
+  breakdown: tea_gb_retained_imports_million_lb
+  value: 6.5
+  value_normalised: 6.5
+  type: observed
+  confidence: medium
+  source: B. R. Mitchell (1988), Tea retained; BoE Millennium A38 (1772-74 £848k official value); H.-C. & L. H.
+    Mui (1968), EcHR 21:44-73.
+  low: 5.5
+  high: 13.0
+  band_basis: range_of_estimates
+  notes: GB LEGAL duty-paid tea retention averaged ~5.5-7.0m lbs/yr in 1770s; upper band (13m lbs) reflects Mui
+    & Mui (1968) estimate including massive pre-1784 smuggling (~5-7m lbs/yr illicit).
+- year: 1775
+  breakdown: tobacco_virginia_in_bond_price_d_per_lb
+  value: 3.5
+  value_normalised: 3.5
+  type: observed
+  confidence: medium
+  source: T. Tooke, History of Prices Vol. II (1838), p. 418 (peacetime 1784-88 Virginia in bond 2.5-5.5d/lb); R.
+    C. Nash (1982), EcHR 35:354-372.
+  low: 2.5
+  high: 5.0
+  band_basis: author_range
+  notes: Virginia/Maryland leaf in bond London/Glasgow (~3.5d/lb = £32.7/ton pre-war; spiked to 11-20d/lb in 1782
+    American War! Duty added ~8-15d/lb making duty-paid retail ~16-24d/lb).
+- year: 1775
+  breakdown: tobacco_gb_retained_imports_million_lb
+  value: 9.5
+  value_normalised: 9.5
+  type: estimate
+  confidence: medium
+  source: R. C. Nash (1982), EcHR 35:354-372; B. R. Mitchell (1988); BoE Millennium A38 (1772-74 total English imports
+    £519k, >80% re-exported to Europe!).
+  low: 8.0
+  high: 12.0
+  band_basis: range_of_estimates
+  notes: GB home consumption retention (~9.5m lbs/yr pre-1776; note total GB tobacco imports were ~95-100m lbs/yr
+    via Glasgow & London, of which ~85-90% was re-exported to France & Holland!).
+- year: 1775
+  breakdown: linen_rags_price_gbp_per_ton
+  value: 18.0
+  value_normalised: 18.0
+  type: estimate
+  confidence: low
+  source: D. C. Coleman, The British Paper Industry, 1495-1860 (1958), ch. 5 & 9, pp. 105-115; A. D. Spicer (1907).
+  low: 12.0
+  high: 26.0
+  band_basis: range_of_estimates
+  notes: White & mixed linen/hemp rags for paper mills (~£16-£20/long ton; fine white writing rags ~£24-£28/ton,
+    coarse brown/rope rags ~£8-£12/ton; chronic bottleneck before 1860s esparto/wood pulp).
+- year: 1775
+  breakdown: paper_printing_price_d_per_lb
+  value: 11.0
+  value_normalised: 11.0
+  type: estimate
+  confidence: low
+  source: D. C. Coleman (1958), ch. 5-7; G. R. Porter (1851), p. 569 (printing paper 36s/ream in 1801 ≈ ~18d/lb
+    wartime, lower in 1770s).
+  low: 8.5
+  high: 14.5
+  band_basis: range_of_estimates
+  notes: Hand-made vat printing/writing paper wholesale duty-paid (~10-12d/lb ≈ ~20-24s per 24-lb ream ≈ £103/ton;
+    coarse wrapping paper ~4-6d/lb).
+- year: 1775
+  breakdown: paper_gb_excise_output_million_lb
+  value: 10.5
+  value_normalised: 10.5
+  type: estimate
+  confidence: medium
+  source: D. C. Coleman, The British Paper Industry, 1495-1860 (1958), ch. 5, pp. 120-138; B. R. Mitchell (1988).
+  low: 8.5
+  high: 13.0
+  band_basis: range_of_estimates
+  notes: Great Britain excise-charged paper (~10.5m lbs ≈ 4,700 long tons/yr across ~350 vat mills; grew to 31.7m
+    lbs UK by 1803 in Porter p. 567).
+notes: 'T18 Deliverable 3a: Baseline 1770s (anchor year 1775, peacetime pre-American-War / decadal average) wholesale
+  prices and GB output/import volumes for all 18 wave-1 goods: wool & woollens, barley & malt, hops, beer, salt,
+  sulphuric acid, soap, tallow, hides & leather, glass, earthenware, bricks, Baltic timber, raw & refined sugar,
+  tea, tobacco, and rags & paper. Duty-paid vs in-bond/ex-works distinctions are documented explicitly in every
+  observation''s notes (crucial for salt, tea, tobacco, sugar, beer, and soap).'
