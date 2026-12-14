@@ -182,7 +182,8 @@ public sealed class LockstepHost : LockstepPeer
     /// Resume a saved match: rebuild the world by replaying its journal. Seats keep their saved names and firms and stand idle
     /// until their players join; a joiner takes back the seat with their name (or any idle one), as in a hot-join.
     /// </summary>
-    public void ResumeMatch(ulong seed, string start, IReadOnlyList<LobbySeat> seats, bool debates, int? aiHouses, IEnumerable<JournalOp> journal)
+    /// <param name="aiDifficulty">The saved match's rival skill. Must be the one it started with, or the replay builds a different world.</param>
+    public void ResumeMatch(ulong seed, string start, IReadOnlyList<LobbySeat> seats, bool debates, int? aiHouses, IEnumerable<JournalOp> journal, string? aiDifficulty = null)
     {
         if (Started) return;
         if (seats.Count == 0 || seats.All(s => s.Seat != 0)) throw new ArgumentException("A saved match needs the host's seat (0).");
@@ -190,9 +191,10 @@ public sealed class LockstepHost : LockstepPeer
         StartOption = start;
         InteractiveDebates = debates;
         AiHouses = aiHouses;
+        AiDifficulty = aiDifficulty;
         Seats = seats.OrderBy(s => s.Seat).ToArray();
         MySeat = 0;
-        var sim = CreateSimulation(Data, seed, start, Seats, debates, aiHouses);
+        var sim = CreateSimulation(Data, seed, start, Seats, debates, aiHouses, aiDifficulty);
         foreach (var op in journal)
         {
             if (op.Cmd != null) sim.Execute(op.Cmd);
@@ -309,7 +311,11 @@ public sealed class LockstepHost : LockstepPeer
                     // Hot-join: take back your own seat (same name), or an idle one, and replay the match so far.
                     seat = FreeSeatFor(m.Name)!;
                     conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat, Classify = CanClassifySpeech });
-                    conn.Send(new NetMessage { T = "resume", Seed = Seed, Start = StartOption, Seats = Seats.ToArray(), Ops = _journal.ToArray(), Speed = Speed, Debates = InteractiveDebates, AiHouses = AiHouses, AiDifficulty = AiDifficulty });
+                    // The journal goes in chunks: a long match's is far bigger than one relay frame.
+                    var chunks = _journal.Chunk(ResumeChunkOps).ToList();
+                    conn.Send(new NetMessage { T = "resume", Seed = Seed, Start = StartOption, Seats = Seats.ToArray(), Ops = chunks.FirstOrDefault() ?? Array.Empty<JournalOp>(),
+                        More = chunks.Count > 1, Speed = Speed, Debates = InteractiveDebates, AiHouses = AiHouses, AiDifficulty = AiDifficulty });
+                    for (int k = 1; k < chunks.Count; k++) conn.Send(new NetMessage { T = "ops", Ops = chunks[k], More = k < chunks.Count - 1 });
                     conn.Flush();
                     RaiseNotice($"{m.Name} joined the running game as {seat.Name}'s house.");
                     Broadcast(new NetMessage { T = "notice", Text = $"{m.Name} joined the running game as {seat.Name}'s house." });
@@ -356,6 +362,9 @@ public sealed class LockstepHost : LockstepPeer
         var idle = Seats.Where(s => s.Seat != 0 && _guests.All(g => g.seat.Seat != s.Seat || g.conn.Closed)).ToList();
         return idle.FirstOrDefault(s => string.Equals(s.Name, name?.Trim(), StringComparison.OrdinalIgnoreCase)) ?? idle.FirstOrDefault();
     }
+
+    /// <summary>Journal entries per resume chunk (~100 bytes each, well under a relay frame).</summary>
+    public const int ResumeChunkOps = 500;
 
     /// <summary>Seats with a player connected right now (the host's always).</summary>
     public int ConnectedSeats => 1 + _guests.Count(g => g.seat.Seat > 0 && !g.conn.Closed);
@@ -500,6 +509,23 @@ public sealed class LockstepGuest : LockstepPeer
 
     public void Chat(string text) => _conn.Send(new NetMessage { T = "chat", Text = text });
 
+    private Simulation? _replay; // a hot-join's world while its journal chunks arrive
+
+    /// <summary>Apply one chunk of the host's journal; the world goes live (Started) after the last chunk.</summary>
+    private void Replay(NetMessage m)
+    {
+        foreach (var op in m.Ops ?? Array.Empty<JournalOp>())
+        {
+            if (op.Cmd != null) { _replay!.Execute(op.Cmd); continue; }
+            for (int i = 0; i < op.Steps; i++) { _replay!.Step(); _seq++; }
+        }
+        if (m.More) return;
+        Sim = _replay;
+        _replay = null;
+        SendHash();
+        RaiseStarted();
+    }
+
     public override void Speak(string text)
     {
         text = text.Trim();
@@ -527,14 +553,11 @@ public sealed class LockstepGuest : LockstepPeer
                     InteractiveDebates = m.Debates;
                     AiHouses = m.AiHouses;
                     AiDifficulty = m.AiDifficulty;
-                    Sim = CreateSimulation(Data, m.Seed, m.Start!, Seats, m.Debates, m.AiHouses, m.AiDifficulty);
-                    foreach (var op in m.Ops ?? Array.Empty<JournalOp>())
-                    {
-                        if (op.Cmd != null) { Sim.Execute(op.Cmd); continue; }
-                        for (int i = 0; i < op.Steps; i++) { Sim.Step(); _seq++; }
-                    }
-                    SendHash();
-                    RaiseStarted();
+                    _replay = CreateSimulation(Data, m.Seed, m.Start!, Seats, m.Debates, m.AiHouses, m.AiDifficulty);
+                    Replay(m);
+                    break;
+                case "ops":
+                    if (_replay != null) Replay(m);
                     break;
                 case "start":
                     Seats = m.Seats ?? Seats;

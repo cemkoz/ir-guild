@@ -50,7 +50,7 @@ public partial class Main
         try
         {
             var host = new LockstepHost(GameData.LoadEmbedded(), f.Seats![0].Name, Wire.DefaultPort, online ? RelayUrl() : null);
-            host.ResumeMatch(f.Seed, f.Start, f.Seats, f.Debates, f.AiHouses, f.Journal!);
+            host.ResumeMatch(f.Seed, f.Start, f.Seats, f.Debates, f.AiHouses, f.Journal!, f.AiDifficulty);
             _pendingStart = f.Start;
             _lobby?.Dispose();
             _lobby = host;
