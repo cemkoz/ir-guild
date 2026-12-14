@@ -90,15 +90,15 @@ public partial class Main
         }
         if (lines.Count == 0) lines.Add("No native output or local trades beyond the households.");
         foreach (var l in lines) col.AddChild(Ui.Label(l, 14, UiTheme.Ink, true));
-        var wants = d.Goods.Where(x => x.HouseholdDemandPer1000PerMonth > IRGuild.Sim.Numerics.Fixed.Zero && cd.HasMarket[x.Index] && Exists(x.Index))
+        var wants = d.Goods.Where(x => x.HouseholdDemandPer1000PerMonth > IRGuild.Sim.Numerics.Fixed.Zero && g.Market(c.Id, x.Id).Status == GoodStatus.Active)
             .Select(x => (x, q: x.HouseholdDemandPer1000PerMonth.MulRound(c.Population) / 1000)).OrderByDescending(x => x.q * x.x.BasePriceFarthings).Take(6).ToList();
         if (wants.Count > 0)
             col.AddChild(Ui.Label("Households buy, at normal prices: " + string.Join(", ", wants.Select(w => $"{Ui.Qty(w.q)} {w.x.Unit} {w.x.Name.ToLowerInvariant()}")) + ".", 14, UiTheme.InkSoft, true));
-        var res = d.Goods.Where(x => x.Index < cd.HasResource.Length && cd.HasResource[x.Index]).Select(x => x.Name.ToLowerInvariant()).ToList();
+        var res = d.Goods.Where(x => x.Index < cd.HasResource.Length && cd.HasResource[x.Index] && Exists(x.Index)).Select(x => x.Name.ToLowerInvariant()).ToList();
         if (res.Count > 0) col.AddChild(Ui.Label("Resources for works here: " + string.Join(", ", res) + ".", 14, UiTheme.InkSoft, true));
 
         InfoSection(col, "Market", "cheapest and dearest against normal");
-        var ms = c.Markets.Where(m => m.HasMarket).Select(m => (m, rel: m.PriceFarthings / (double)Math.Max(1, g.Good(m.Good).BasePriceFarthings))).OrderBy(x => x.rel).ToList();
+        var ms = c.Markets.Where(m => m.Status == GoodStatus.Active).Select(m => (m, rel: m.PriceFarthings / (double)Math.Max(1, g.Good(m.Good).BasePriceFarthings))).OrderBy(x => x.rel).ToList();
         string Rel((MarketSnapshot m, double rel) x) => $"{g.Good(x.m.Good).Name} ×{x.rel.ToString("0.00", CultureInfo.InvariantCulture)}";
         if (ms.Count > 0)
         {
@@ -222,10 +222,19 @@ public partial class Main
         var grid = new GridContainer { Columns = 4 };
         grid.AddThemeConstantOverride("h_separation", 22);
         foreach (var h in new[] { "Good", "Here", "×", "At home" }) grid.AddChild(Ui.Label(h, 12, UiTheme.InkSoft));
-        foreach (var m in c.Markets.Where(m => m.HasMarket).OrderBy(m => m.PriceFarthings / (double)Math.Max(1, g.Good(m.Good).BasePriceFarthings)))
+        var overseas = new GoodsList(g, GoodsView.Overseas, c.Id);
+        foreach (var gd in overseas.Items.OrderBy(gd => g.Market(c.Id, gd.Id).PriceFarthings / (double)Math.Max(1, gd.BasePriceFarthings)))
         {
-            var gd = g.Good(m.Good);
-            var homes = g.Snap.Cities.Where(x => !x.Abroad && g.Market(x.Id, m.Good).HasMarket).ToList();
+            var m = g.Market(c.Id, gd.Id);
+            if (m.Status == GoodStatus.Dormant)
+            {
+                grid.AddChild(Ui.Label(gd.Name, 14));
+                grid.AddChild(Ui.Label("No trade here", 14, UiTheme.InkSoft));
+                grid.AddChild(Ui.Label(""));
+                grid.AddChild(Ui.Label(""));
+                continue;
+            }
+            var homes = g.Snap.Cities.Where(x => !x.Abroad && g.Market(x.Id, m.Good).Status == GoodStatus.Active).ToList();
             var cheapest = homes.OrderBy(x => g.Market(x.Id, m.Good).PriceFarthings).FirstOrDefault();
             var dearest = homes.OrderByDescending(x => g.Market(x.Id, m.Good).PriceFarthings).FirstOrDefault();
             bool cheapHere = cheapest == null || m.PriceFarthings < g.Market(cheapest.Id, m.Good).PriceFarthings;
@@ -236,6 +245,7 @@ public partial class Main
             grid.AddChild(Ui.Label(other == null ? "no home market" : (cheapHere ? "dearest " : "cheapest ") + $"{Ui.Money(g.Market(other.Id, m.Good).PriceFarthings)}, {other.Name}", 13, UiTheme.InkSoft));
         }
         col.AddChild(grid);
+        overseas.AddToggle(col, ShowInfo);
         col.AddChild(Ui.Label("Before freight, losses and insurance: check a route's net before you commit.", 13, UiTheme.InkSoft, true));
 
         InfoSection(col, "Your trade here");

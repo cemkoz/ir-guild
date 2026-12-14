@@ -55,7 +55,7 @@ public partial class Main
         var mine = new HashSet<string>(g.Player.Inventory.Where(i => i.Quantity > 0).Select(i => i.Good));
         foreach (var b in g.Snap.Buildings.Where(b => b.Firm == g.Me && b.City == _city))
             foreach (var o in RecipeOf(b).Outputs.Concat(RecipeOf(b).Inputs)) mine.Add(g.Data.Goods[o.Good].Id);
-        var goods = g.Data.Goods.Where(gd => g.Known(gd) && g.Market(_city, gd.Id).HasMarket)
+        var goods = new GoodsList(g, GoodsView.Town, _city).Items
             .OrderBy(gd => gd.Id == _pinnedGood ? 0 : mine.Contains(gd.Id) ? 1 : 2).ThenBy(gd => gd.Name, StringComparer.Ordinal).Take(6);
         foreach (var gd in goods)
         {
@@ -64,12 +64,13 @@ public partial class Main
             var nm = Ui.Label(gd.Name, 15, UiTheme.Ink);
             nm.SizeFlagsHorizontal = SizeFlags.ExpandFill;
             line.AddChild(nm);
-            var price = Ui.Label(Ui.Money(m.PriceFarthings * Ui.Lot(gd)), 15, UiTheme.Ink);
+            var price = m.Status == GoodStatus.Active ? Ui.Label(Ui.Money(m.PriceFarthings * Ui.Lot(gd)), 15, UiTheme.Ink)
+                : Ui.Label("No trade here", 12, UiTheme.InkSoft);
             price.HorizontalAlignment = HorizontalAlignment.Right;
             price.CustomMinimumSize = new Vector2(80, 0);
             line.AddChild(price);
             string chg = "";
-            if (g.PriceHistory.TryGetValue(_city + "/" + gd.Id, out var h) && h.Count >= 2 && h[^2] > 0)
+            if (m.Status == GoodStatus.Active && g.PriceHistory.TryGetValue(_city + "/" + gd.Id, out var h) && h.Count >= 2 && h[^2] > 0)
                 chg = ((double)h[^1] / h[^2] - 1).ToString("+0.0%;-0.0%;0.0%", CultureInfo.InvariantCulture);
             var c = Ui.Label(chg, 13, UiTheme.InkSoft);
             c.HorizontalAlignment = HorizontalAlignment.Right;
@@ -119,7 +120,7 @@ public partial class Main
         // 3. The pinned good, by town, two years.
         var pin = Ui.Column(2);
         pin.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        if (_pinnedGood is null || !g.Data.Goods.Any(x => x.Id == _pinnedGood))
+        if (_pinnedGood is null || !g.Snap.Goods.Any(x => x.Id == _pinnedGood && x.Status != GoodStatus.NotYet))
         {
             pin.AddChild(Ui.Caps("PINNED GOOD", 11, UiTheme.InkSoft));
             pin.AddChild(Ui.Italic("Pin a good in the Price-Current to follow it here.", 14, UiTheme.InkSoft, true));

@@ -20,25 +20,26 @@ public partial class Main
         var g = _game!;
         var widths = new float[] { 110, 90, 90 };
         list.AddChild(LedgerColumnHeads("GOOD", widths, "MEAN PRICE", "ON THE YEAR", "TRENDS"));
-        foreach (var cat in g.Data.Goods.GroupBy(x => x.Category))
+        var catalogue = new GoodsList(g, GoodsView.Intelligence);
+        foreach (var cat in catalogue.Items.GroupBy(x => x.Category))
         {
             list.AddChild(Ui.Label(CategoryName(cat.Key).ToUpperInvariant(), 12, UiTheme.InkSoft));
             foreach (var gd in cat)
             {
                 var hist = NationalPrice(gd.Id);
-                if (hist.Count == 0) continue;
-                long now = hist[^1];
+                long now = hist.Count == 0 ? 0 : hist[^1];
                 long? yearAgo = hist.Count > 12 ? hist[^13] : null;
                 var (sup, dem) = TrendDirection(gd.Id);
                 list.AddChild(InfoRow(gd.Id, GoodIcon(gd.Id), gd.Name, "per " + gd.Unit, new (string, Color?)[]
                 {
-                    (Ui.Money(now), null),
+                    (hist.Count == 0 ? "No trade" : Ui.Money(now), hist.Count == 0 ? UiTheme.InkSoft : null),
                     (yearAgo is long y && y > 0 ? ChangeText(now, y) : "–", null),
                     (TrendGlyph(sup, dem), null),
                 }, widths, link: "good:" + gd.Id));
             }
         }
-        if (_infoRow == null || !g.Data.Goods.Any(x => x.Id == _infoRow))
+        catalogue.AddToggle(list, ShowInfo);
+        if (_infoRow == null || !g.Snap.Goods.Any(x => x.Id == _infoRow && x.Status != GoodStatus.NotYet))
         {
             _infoRow = null;
             var col = Ui.Column(12);
@@ -64,7 +65,7 @@ public partial class Main
     private List<long> NationalPrice(string good)
     {
         var g = _game!;
-        var series = g.Snap.Cities.Where(c => g.Market(c.Id, good).HasMarket && g.PriceHistory.ContainsKey(c.Id + "/" + good))
+        var series = g.Snap.Cities.Where(c => g.Market(c.Id, good).Status == GoodStatus.Active && g.PriceHistory.ContainsKey(c.Id + "/" + good))
             .Select(c => g.PriceHistory[c.Id + "/" + good]).ToList();
         if (series.Count == 0) return new List<long>();
         int n = series.Min(s => s.Count);
@@ -119,12 +120,16 @@ public partial class Main
         head.AddChild(Kit.Label(gd.Name, Kit.Display, 46, Palette.Ink));
         head.AddChild(new TextureRect { Texture = Kit.GoodIcon(goodId), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, CustomMinimumSize = new Vector2(58, 58) * Kit.U, SizeFlagsVertical = SizeFlags.ShrinkCenter });
-        var priceL = Kit.Label(Ui.Money(now * Ui.Lot(gd)), Kit.Sans, 34, Palette.Ink);
+        var priceL = hist.Count == 0 ? Kit.Label("No trade", Kit.Sans, 24, Palette.InkSoft)
+            : Kit.Label(Ui.Money(now * Ui.Lot(gd)), Kit.Sans, 34, Palette.Ink);
         priceL.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         head.AddChild(priceL);
-        var perL = Kit.Label("per " + Ui.PerUnit(gd), Kit.Italic, 18, Palette.InkSoft);
-        perL.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        head.AddChild(perL);
+        if (hist.Count > 0)
+        {
+            var perL = Kit.Label("per " + Ui.PerUnit(gd), Kit.Italic, 18, Palette.InkSoft);
+            perL.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+            head.AddChild(perL);
+        }
         if (hist.Count > 12 && hist[^13] > 0)
         {
             var chl = Kit.Label(ChangeText(now, hist[^13]) + " on the year", Kit.Sans, 18, Palette.Ink);
@@ -190,7 +195,7 @@ public partial class Main
         col.AddChild(split);
 
         leftCol.AddChild(new FieldHead("Price, ten years", $"monthly · per {Ui.PerUnit(gd)} · band shows the cheapest to dearest tenth of towns"));
-        var towns = g.Snap.Cities.Where(c => g.Market(c.Id, goodId).HasMarket && g.PriceHistory.ContainsKey(c.Id + "/" + goodId)).ToList();
+        var towns = g.Snap.Cities.Where(c => g.Market(c.Id, goodId).Status == GoodStatus.Active && g.PriceHistory.ContainsKey(c.Id + "/" + goodId)).ToList();
         var trends = g.Snap.Trends.Where(t => t.Good == goodId && t.Announced && g.Snap.Year <= t.EndYear).OrderBy(t => t.StartYear).ToList();
         long lot = Ui.Lot(gd);
         int nowMonth = g.Snap.Year * 12 + g.Snap.Month;    // months since year 0, Month is 0-based
@@ -290,7 +295,7 @@ public partial class Main
         col.AddChild(new FieldHead("Where it trades", "price now · × normal · stock held"));
         var grid = new GridContainer { Columns = 8 };
         grid.AddThemeConstantOverride("h_separation", 22);
-        foreach (var c in g.Snap.Cities.Where(c => g.Market(c.Id, goodId).HasMarket).OrderBy(c => g.Market(c.Id, goodId).PriceFarthings))
+        foreach (var c in g.Snap.Cities.Where(c => g.Market(c.Id, goodId).Status == GoodStatus.Active).OrderBy(c => g.Market(c.Id, goodId).PriceFarthings))
         {
             var m = g.Market(c.Id, goodId);
             grid.AddChild(Ui.Label(c.Name + (c.Abroad ? $" ({c.Region})" : ""), 14));
@@ -309,7 +314,7 @@ public partial class Main
         var g = _game!;
         var gd = g.Data.Goods[good];
         var hist = NationalPrice(gd.Id);
-        string price = Ui.UnitPrice(hist.Count > 0 ? hist[^1] : gd.BasePriceFarthings, gd);
+        string price = hist.Count > 0 ? Ui.UnitPrice(hist[^1], gd) : "No trade";
         var works = g.Snap.Buildings.Where(b => b.Firm == g.Me && WorksRecipe(b).Outputs.Any(o => o.Good == good)).ToList();
         string note = "You buy on the market; no own supply";
         if (works.Count > 0)

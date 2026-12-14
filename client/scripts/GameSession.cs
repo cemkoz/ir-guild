@@ -60,6 +60,7 @@ public sealed class GameSession
     public bool IsGuest => Net is { IsHost: false };
     /// <summary>Joins, leaves, chat and sync warnings, oldest first.</summary>
     public readonly List<string> NetLog = new();
+    internal readonly HashSet<GoodsView> ExpandedGoods = new();
 
     /// <summary>Apply whatever the network delivered since last frame. True when the world changed.</summary>
     public bool PumpNet()
