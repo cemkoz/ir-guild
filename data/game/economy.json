@@ -14,6 +14,7 @@
   "stockCarryShareOfBankRate": 1.0,
   "carriersPayWedge": true,
   "carrierYieldMultiplier": 1.2,
+  "worksProfitOnSales": true,
   "marketDepthMultiplier": 8,
   "priceAdjustmentPerMonth": 0.35,
   "marketFeeShare": 0.03,

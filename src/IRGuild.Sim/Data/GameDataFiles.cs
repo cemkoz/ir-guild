@@ -40,7 +40,8 @@ public sealed record TrendFile(
 public sealed record MarketFile(
     [property: JsonPropertyName("good")] string Good,
     [property: JsonPropertyName("initialStock")] long InitialStock,
-    [property: JsonPropertyName("targetStock")] long TargetStock);
+    [property: JsonPropertyName("targetStock")] long TargetStock,
+    [property: JsonPropertyName("industrialDemandPerMonth")] long IndustrialDemandPerMonth = 0);
 
 public sealed record EndowmentFile(
     [property: JsonPropertyName("good")] string Good,
@@ -150,6 +151,7 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("incumbentOnTop")] bool IncumbentOnTop = false,
     [property: JsonPropertyName("carriersPayWedge")] bool CarriersPayWedge = false,
     [property: JsonPropertyName("carrierYieldMultiplier")] decimal CarrierYieldMultiplier = 0m,
+    [property: JsonPropertyName("worksProfitOnSales")] bool WorksProfitOnSales = false,
     [property: JsonPropertyName("creditCollateralShare")] decimal CreditCollateralShare = 0m,
     [property: JsonPropertyName("creditInterestAnnual")] decimal CreditInterestAnnual = 0m,
     [property: JsonPropertyName("transportModes")] IReadOnlyDictionary<string, TransportModeFile>? TransportModes = null,

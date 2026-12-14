@@ -216,6 +216,7 @@ public sealed class GameData
             var initial = new long[goods.Count];
             var target = new long[goods.Count];
             var hasMarket = new bool[goods.Count];
+            var industrial = new long[goods.Count];
             // Only listed goods are traded in this city. Unlisted goods have no market: no price
             // formation, no trade, no household demand.
             RequireUnique(c.Markets.Select(m => m.Good), $"market in city '{c.Id}'");
@@ -228,6 +229,8 @@ public sealed class GameData
                 initial[g] = m.InitialStock * d;
                 target[g] = m.TargetStock * d;
                 hasMarket[g] = true;
+                if (m.IndustrialDemandPerMonth < 0) throw new GameDataException($"City '{c.Id}' market '{m.Good}': negative industrial demand.");
+                industrial[g] = m.IndustrialDemandPerMonth;
             }
             var endow = c.Endowments.OrderBy(e => e.Good, StringComparer.Ordinal).Select(e => new Endowment(
                 G(e.Good), e.BaseOutputPerMonth, Fixed.FromDecimal(e.SupplyElasticity), Fixed.FromDecimal(e.AnnualShockSd))).ToArray();
@@ -253,7 +256,7 @@ public sealed class GameData
             }
             return new City(i, c.Id, c.Name, c.Population1770, Fixed.FromDecimal(c.AnnualPopulationGrowth),
                 initial, target, hasMarket, endow, inds, resources, c.MapX, c.MapY, plotIds.ToArray(), plotKinds.ToArray())
-            { Abroad = c.Abroad, Region = c.Region };
+            { Abroad = c.Abroad, Region = c.Region, IndustrialDemand = industrial };
         }).ToList();
         int C(string id)
         {
@@ -336,6 +339,7 @@ public sealed class GameData
             IncumbentCrowdOut = Fixed.FromDecimal(economy.IncumbentCrowdOut),
             IncumbentOnTop = economy.IncumbentOnTop,
             CarriersPayWedge = economy.CarriersPayWedge,
+            WorksProfitOnSales = economy.WorksProfitOnSales,
             CarrierYieldMultiplier = Fixed.FromDecimal(economy.CarrierYieldMultiplier),
             CreditCollateralShare = Fixed.FromDecimal(economy.CreditCollateralShare),
             CreditInterestAnnual = Fixed.FromDecimal(economy.CreditInterestAnnual),
@@ -497,6 +501,9 @@ public sealed record City(int Index, string Id, string Name, long Population1770
     /// <summary>An overseas port (ADR-008): trade only, no plots; prices set by a deep local market.</summary>
     public bool Abroad { get; init; }
     public string? Region { get; init; }
+    /// <summary>Background trades' monthly use of each good at the reference price, before town growth (e.g. soap and glass works
+    /// buying soda): demand like households', price-elastic with the good's elasticity. 0 for most goods.</summary>
+    public long[] IndustrialDemand { get; init; } = Array.Empty<long>();
 }
 public sealed record BuildingType(int Index, string Id, string Name, int Recipe, long BuildCostFarthings,
     long WagesPerMonthFarthings, long BatchesPerMonth, int RequiresResource, string[] PlotKinds)
@@ -657,6 +664,9 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     public bool IncumbentOnTop { get; init; }
     /// <summary>Background trading house (ADR-031 draft): carriers need the market wedge at both ends on top of their margin.</summary>
     public bool CarriersPayWedge { get; init; }
+    /// <summary>Honest works books: a works selling locally counts as profit only the share of its month's output that the
+    /// firm actually sold in that town; the build estimate sells only what the town absorbs in a month.</summary>
+    public bool WorksProfitOnSales { get; init; }
     /// <summary>On a lane (link, direction, good) where a non-AI firm has goods on the road, carriers trade only a gap above this
     /// multiple of their own cost (carriage + margin + loss + wedges); 0 = they never step back.</summary>
     public Fixed CarrierYieldMultiplier { get; init; }

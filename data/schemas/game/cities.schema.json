@@ -38,6 +38,11 @@
             "targetStock": {
               "type": "integer",
               "minimum": 1
+            },
+            "industrialDemandPerMonth": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Background trades' monthly use at the reference price, before town growth (interim soda sinks; see calibration log)."
             }
           },
           "required": [

@@ -199,6 +199,7 @@ internal static class Markets
         long revenue = SaleRevenue(data, s, city, good, qty);
         s.Stock[ix] = Math2.SatAdd(s.Stock[ix], qty);
         f.Inventory[ix] -= qty;
+        if (f.SoldUnitsThisMonth.Length > 0) f.SoldUnitsThisMonth[ix] = Math2.SatAdd(f.SoldUnitsThisMonth[ix], qty);
         f.Cash += revenue;
         f.SalesThisMonth += revenue;
         f.MarketFeesThisMonth += FeeIn(data, s, city, good, revenue, purchase: false);

@@ -91,6 +91,7 @@ public abstract class LockstepPeer : IDisposable
     public static string? CanonicalStart(GameData data, string? start) =>
         string.IsNullOrWhiteSpace(start) ? null : StartSpec.Parse(start).Canonical(data).ToString();
 
+<<<<<<< HEAD
     /// <summary>A nickname as the lobby keeps it: trimmed, control characters dropped, at most 24 chars; null if nothing is left.</summary>
     public static string? CleanName(string? name)
     {
@@ -99,6 +100,8 @@ public abstract class LockstepPeer : IDisposable
         return s.Any(char.IsLetterOrDigit) ? s : null;
     }
 
+=======
+>>>>>>> origin/main
     /// <summary>A firm id from a player name: printable, unique among seats, not a reserved or AI firm id.</summary>
     public static string FirmIdFor(GameData data, string name, IEnumerable<string> taken)
     {
@@ -303,11 +306,20 @@ public sealed class LockstepHost : LockstepPeer
     public void ChooseStart(string? start)
     {
         if (Started) return;
+<<<<<<< HEAD
         var err = EditMySeat(Seats.First(s => s.Seat == 0) with { Start = start });
         if (err != null) throw new ArgumentException(err);
     }
 
     public void Chat(string text) { var me = Seats.First(s => s.Seat == 0).Name; Broadcast(new NetMessage { T = "chat", Name = me, Text = text }); RaiseNotice($"{me}: {text}"); }
+=======
+        var canon = CanonicalStart(Data, start);
+        Seats = Seats.Select(s => s.Seat == 0 ? s with { Start = canon } : s).ToArray();
+        BroadcastLobby();
+    }
+
+    public void Chat(string text) { Broadcast(new NetMessage { T = "chat", Name = MyName, Text = text }); RaiseNotice($"{MyName}: {text}"); }
+>>>>>>> origin/main
 
     /// <summary>Advance the shared world one tick: tell everyone, then step locally.</summary>
     public void StepOnce()
@@ -437,11 +449,25 @@ public sealed class LockstepHost : LockstepPeer
                 if (seat.Seat < 0 || string.IsNullOrWhiteSpace(m.Text)) break;
                 HearSpeech(seat.FirmId, seat.Name, m.Text);
                 break;
+<<<<<<< HEAD
             case "family": // lobby: the guest picks their own family (ADR-032); same checks as "seat"
                 if (seat.Seat < 0 || Started) break;
                 var ferr = EditSeat(seat.Seat, seat with { Start = string.IsNullOrWhiteSpace(m.Start) ? null : m.Start, Ready = false });
                 if (ferr != null) conn.Send(new NetMessage { T = "notice", Text = ferr });
                 seat = Seats.First(s => s.Seat == seat.Seat);
+=======
+            case "family": // lobby: the guest picks their own family (ADR-032)
+                if (seat.Seat < 0 || Started) break;
+                try
+                {
+                    var canon = CanonicalStart(Data, m.Start);
+                    int n = seat.Seat;
+                    seat = seat with { Start = canon };
+                    Seats = Seats.Select(s => s.Seat == n ? s with { Start = canon } : s).ToArray();
+                    BroadcastLobby();
+                }
+                catch (ArgumentException e) { conn.Send(new NetMessage { T = "notice", Text = e.Message }); }
+>>>>>>> origin/main
                 break;
             case "chat":
                 if (seat.Seat < 0 || string.IsNullOrWhiteSpace(m.Text)) break;
@@ -650,6 +676,7 @@ public sealed class LockstepGuest : LockstepPeer
     /// The host checks it; a bad start comes back as a notice and the seat keeps its old choice.</summary>
     public void ChooseStart(string? start) => _conn.Send(new NetMessage { T = "family", Start = start });
 
+<<<<<<< HEAD
     /// <summary>This guest's seat as the host last broadcast it (null before the welcome).</summary>
     public LobbySeat? Mine => Seats.FirstOrDefault(s => s.Seat == MySeat);
 
@@ -679,6 +706,8 @@ public sealed class LockstepGuest : LockstepPeer
         _conn.Flush();
     }
 
+=======
+>>>>>>> origin/main
     private Simulation? _replay; // a hot-join's world while its journal chunks arrive
     private bool _resyncing, _askedResync;
     /// <summary>True while this guest is rebuilding its world after drifting (the journal chunks are arriving).</summary>
