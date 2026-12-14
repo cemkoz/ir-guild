@@ -153,3 +153,20 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
 - Effects (8 seeds): J 814 → 809 (iron frontier z² 100 → 1; economy-wide 33.8% → 36.7%; no frontier spinning works by 1795 in the
   hands-off run, so that moment goes unmatched); AI houses alive 58 → 54/64 (pemberton). towns.json refitted (worst gap 10.3%).
   Tests: town-growth 10-year gap asserted > 750 (measured 1,064); telegraph stale-news test now sets up a London→Newcastle cloth flow.
+
+## 2026-12-14 — damped carriers + Indian cotton (Cem: Newcastle coal demand "7k to 80k"; "sure" to a Bombay route)
+- Source: Newcastle coal offtake is ~97% carriers loading for London. Carriers integrated the gap into their standing flow, so flow
+  and stock formed a double integrator: 0 ↔ ~18k a week every ~15 weeks (seed 1, 1775).
+- `economy.carrierFlowMemory: 0.1`: flow = f̄ + traderShareOfStockPerMonth × q*, f̄ += 0.1 (f − f̄) a week (damping ratio
+  ≈ ½√(0.5/0.1) ≈ 1.1). Same gain, so arbitrage speed is unchanged; the Newcastle→London flow now sits at ~5.8k ±2%.
+  λ 0.2/0.3 tried: J 801/656 (cotton gap 484/315), profit rate worse at 0.3.
+- Side effect: the 1790 Liverpool→Manchester raw cotton gap rises 0.2% → ~11% (history 0.7%): the steady gap is now the carriers'
+  honest cost stack (5% margin + 2×(spread/2 + 3% fee) + carriage); the old cycle's overshoot hid it. marketFeeShare 0.015 halves
+  it (z² 266) but lifts the profit rate (z² 93); minArbitrageMargin 0.02/0.01: J 606/1042. Not landed; option for Cem.
+- Indian cotton: Liverpool–Bombay ocean link (eras as London–Bombay; 5 t/month before the 1813 Charter Act); goods.json supply
+  trend `indian_export_cotton` 6%/yr 1815–1870; Bombay supplyElasticity 0.6 → 1.0. Blockade era (1861) Liverpool–US South capacity
+  800 → 40 t/month (game scale: the sim cotton trade is ~1/35 of history). Shares of Liverpool imports (2 seeds): India 10% 1820,
+  15% 1835, 15% 1850, 13% 1858, ~100% 1863, 12% 1868 (history raw_cotton_imports_by_origin: 15%, 11%, 18%, 13%, 65%, 37%).
+  UK imports fall 76% 1858→1863 (history −62% 1860→1862). Post-war US recovery is too fast (no labour disruption).
+- Combined (8 seeds): J 449 → 914, of which the cotton gap moment 2 → 534; excluding it 448 → 380 (economy-wide profit z² 152 → 75);
+  AI houses alive 57 → 60/64. towns.json refitted. TechnologyTests retrofit test now grants textile know-how (ADR-036 gate).

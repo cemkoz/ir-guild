@@ -429,9 +429,15 @@ internal static class EconomySystems
                     long harmonic = (long)((Int128)sFrom * sTo / (sFrom + sTo));
                     Fixed perWeek = data.Economy.TraderShareOfStockPerMonth;
                     long qStar = (Fixed.Ratio(excessPermille, 1000) / data.Economy.PriceFlexibility).MulRound(harmonic);
-                    long desired = Math2.MaxLong(0, s.CarrierFlow[flowIx] + perWeek.MulRound(qStar));
+                    // Damped (economy.carrierFlowMemory λ > 0): a standing flow learnt slowly (f̄ += λ(f − f̄)) plus a proportional
+                    // response to the gap. Integrating the gap directly makes flow and stock a double integrator, which cycles
+                    // between shipping hard and stopping (e.g. Newcastle coal to London, ~15 weeks).
+                    Fixed memory = data.Economy.CarrierFlowMemory;
+                    long baseFlow = memory > Fixed.Zero ? s.CarrierFlowAvg[flowIx] : s.CarrierFlow[flowIx];
+                    long desired = Math2.MaxLong(0, baseFlow + perWeek.MulRound(qStar));
                     long qty = Math2.MaxLong(0, Math2.MinLong(Math2.MinLong(desired, fits), s.Stock[ixFrom] / 2));
                     s.CarrierFlow[flowIx] = qty;
+                    if (memory > Fixed.Zero) s.CarrierFlowAvg[flowIx] += memory.MulRound(qty - s.CarrierFlowAvg[flowIx]);
                     if (qty <= 0) continue;
                     incoming[ixTo] += qty;
                     s.Stock[ixFrom] -= qty;

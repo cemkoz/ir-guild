@@ -38,6 +38,7 @@ public static class StateHasher
         foreach (var x in s.LinkEra) W(x);
         foreach (var x in s.LinkTonnesThisWeek) W(x);
         foreach (var x in s.CarrierFlow) W(x);
+        foreach (var x in s.CarrierFlowAvg) W(x);
         foreach (var x in s.StockHistory) W(x);
         W(s.NewsWeek);
         W(s.InTransit.Count);

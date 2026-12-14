@@ -115,6 +115,8 @@ public sealed class WorldState
     public long[] LinkTonnesThisWeek { get; }
     /// <summary>Background carriers' standing weekly flow per [(link·2 + direction)·goods + good] (ADR-007).</summary>
     public long[] CarrierFlow { get; }
+    /// <summary>Slow average of CarrierFlow (economy.carrierFlowMemory); empty when off.</summary>
+    public long[] CarrierFlowAvg { get; }
     /// <summary>Weekly stock by market, a ring of <see cref="NewsWeeks"/> weeks (ADR-023): what news from a far market can tell a carrier.</summary>
     public long[] StockHistory { get; }
     /// <summary>Weeks of carrier trading so far (indexes <see cref="StockHistory"/>).</summary>
@@ -178,6 +180,7 @@ public sealed class WorldState
         LinkEra = new int[data.Links.Count];
         LinkTonnesThisWeek = new long[data.Links.Count];
         CarrierFlow = new long[data.Links.Count * 2 * GoodCount];
+        CarrierFlowAvg = data.Economy.CarrierFlowMemory > Numerics.Fixed.Zero ? new long[CarrierFlow.Length] : Array.Empty<long>();
         StockHistory = new long[NewsWeeks * CityCount * GoodCount];
         ShockRng = Rng.ForSubsystem(seed, "supply-shocks");
         AiRng = Rng.ForSubsystem(seed, "ai-firms");
@@ -229,6 +232,7 @@ public sealed class WorldState
         LinkEra = (int[])o.LinkEra.Clone();
         LinkTonnesThisWeek = (long[])o.LinkTonnesThisWeek.Clone();
         CarrierFlow = (long[])o.CarrierFlow.Clone();
+        CarrierFlowAvg = (long[])o.CarrierFlowAvg.Clone();
         StockHistory = (long[])o.StockHistory.Clone();
         NewsWeek = o.NewsWeek;
         Politics = o.Politics.Clone();
