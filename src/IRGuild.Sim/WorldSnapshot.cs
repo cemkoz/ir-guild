@@ -37,6 +37,24 @@ public sealed record WorldSnapshot(
     /// <summary>Newspapers (ADR-030); null without newspapers.json.</summary>
     public IRGuild.Sim.Press.PressSnapshot? Press { get; init; }
 
+    /// <summary>ADR-034: the works' profits, line by line, to the firm's operating profit for the last closed month.</summary>
+    private static WorksBridge Bridge(WorldState s, Firm f)
+    {
+        long profit = 0, net = 0;
+        foreach (var b in s.Buildings)
+        {
+            if (b.Firm != f.Index || b.MonthsClosed == 0) continue;
+            profit += b.ProfitLastMonth;
+            var a = b.RecentAccounts()[^1];
+            net += a[(int)Building.Acct.Sales] - a[(int)Building.Acct.Inputs];
+        }
+        var lm = f.LastMonth;
+        long unsold = net - (lm.Sales - lm.Purchases);
+        long finance = lm.Interest + lm.Insurance;
+        long other = profit - unsold - lm.Carriage - lm.Storage - finance - f.LastMonthProfit;
+        return new WorksBridge(profit, unsold, lm.Carriage, lm.Storage, finance, other);
+    }
+
     internal static WorldSnapshot From(GameData data, WorldState s)
     {
         var cities = new List<CitySnapshot>(s.CityCount);
@@ -106,13 +124,23 @@ public sealed record WorldSnapshot(
             long plant = 0;
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index))
                 for (int l = 1; l <= b.Level; l++) plant += Tech.Technology.Of(data, b).BuildCostPerLevel * l / 2;
+            // ADR-034 addendum: land (ADR-013) and canal/railway shares (ADR-022) are the house's; bills, mortgages and partners'
+            // capital are owed (an overdraft is already negative cash), as in CreditSystem.NetWorth.
+            long shares = IRGuild.Sim.Lines.LineSystem.Holdings(s, f.Index);
+            long land = CreditSystem.LandValue(s, f.Index);
+            long debts = 0;
+            foreach (var l in s.Credit.Loans)
+                if (l.Firm == f.Index && l.Kind is LoanKind.Bill or LoanKind.Mortgage or LoanKind.Partner) debts += l.Principal;
             return new FirmSnapshot(f.Id, f.Name, f.IsPlayer, f.IsAi, data.Cities[f.HomeCity].Id, f.Cash, f.Bankrupt, f.MonthsInDebt,
-                f.LastMonthProfit, f.Cash + stockValue + plant,
+                f.LastMonthProfit, f.Cash + stockValue + plant + shares + land - debts,
                 f.LastMonth.Sales, f.LastMonth.Purchases, f.LastMonth.Wages, f.LastMonth.ProductionCosts, f.LastMonth.Carriage,
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
                 (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family,
                 Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList(),
-                offers, warehouses, orders) { GoodsInPlay = SnapshotGoods.InPlay(data, s, f) };
+                offers, warehouses, orders) { GoodsInPlay = SnapshotGoods.InPlay(data, s, f), Storage = f.LastMonth.Storage, Rent = f.LastMonth.Rent,
+                  LandDrawingsPerYear = data.Dynasty is not null && s.Dynasty.Enabled && s.Dynasty.OfFirm(f.Index) is { } lf ? Dynasty.DynastySystem.LandDrawingsPerYear(data, s, lf) : 0,
+                  WorksBridge = Bridge(s, f),
+                  NetWorthParts = new NetWorthParts(stockValue, plant, shares, land, debts) };
         }).ToList();
         var goods = Enumerable.Range(0, s.GoodCount).Select(g => SnapshotGoods.Good(data, s, g, marketStatus[g])).ToList();
 
@@ -337,7 +365,40 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
     /// <summary>Goods the house deals in (held, on offer, made or used by its works, carried on its routes, in its orders), ordinal order.
     /// Clients always show these, whatever their status.</summary>
     public IReadOnlyList<string> GoodsInPlay { get; init; } = Array.Empty<string>();
+    /// <summary>Warehousing last month (ADR-034): upkeep of warehouses away from works and storage over capacity. Was inside Carriage.</summary>
+    public long Storage { get; init; }
+    /// <summary>Land rent received last month (monthly, ADR-034 addendum). Below operating profit; no longer inside <see cref="Family"/>.</summary>
+    public long Rent { get; init; }
+    /// <summary>Yearly household drawings that the family's land brings on (wealth-rate share at today's standing), to set against
+    /// the land's rent (<c>FamilySnapshot</c> LastLandRent) on screen.</summary>
+    public long LandDrawingsPerYear { get; init; }
+    /// <summary>Last month's bridge from the sum of the works' profits to the firm's operating profit (ADR-034).</summary>
+    public WorksBridge? WorksBridge { get; init; }
+    /// <summary>What <see cref="NetWorth"/> is made of: NetWorth = Cash + Stock + Plant + Shares + Land − Debts.</summary>
+    public NetWorthParts? NetWorthParts { get; init; }
 }
+
+/// <summary>
+/// Net worth by part (ADR-034 addendum). Stock: warehouse goods at what selling them here would raise, goods on offer at the bid.
+/// Plant: works at half their build cost per level. Shares: canal and railway subscriptions at par. Land: the family's land at
+/// cost. Debts: bills, mortgages and partners' capital (an overdraft is negative cash). The country house is not counted.
+/// </summary>
+public sealed record NetWorthParts(long Stock, long Plant, long Shares, long Land, long Debts);
+
+/// <summary>
+/// From the works' profits to the firm's operating profit, last month (ADR-034). Exact:
+/// <c>LastMonthProfit = WorksProfit − UnsoldAndTrading − Carriage − Storage − Finance − Other</c>.
+/// </summary>
+/// <param name="WorksProfit">Sum of the firm's works' <c>ProfitLastMonth</c>: output valued at the town's quoted (middle) price as it is made,
+/// less the unsold share written off at month end when <c>economy.worksProfitOnSales</c> is on (honest books, PR 209).</param>
+/// <param name="UnsoldAndTrading">The works' output less inputs at quoted prices, less what the firm actually took at market (sales less
+/// purchases). Positive: output still in the warehouse or on offer, or sold under the quoted price; negative: stock from earlier months sold,
+/// or trading gains.</param>
+/// <param name="Carriage">Freight on routes and agency upkeep.</param>
+/// <param name="Storage">Warehousing (as <see cref="FirmSnapshot.Storage"/>).</param>
+/// <param name="Finance">Interest and the stock carry charge, plus insurance (premiums less claims).</param>
+/// <param name="Other">Costs no works carries: route agents' salaries, levies, riot damage.</param>
+public sealed record WorksBridge(long WorksProfit, long UnsoldAndTrading, long Carriage, long Storage, long Finance, long Other);
 /// <summary>Goods a firm has on offer at a town's market (ADR-027), and the lowest price a unit it takes (0 = any).</summary>
 public sealed record OfferSnapshot(string City, string Good, long Quantity, long FloorFarthings);
 /// <summary>A firm's warehouse in a town (ADR-027): capacity and tonnes held (free stock + goods on offer). Over capacity pays storage.</summary>
