@@ -145,6 +145,9 @@ BUILDINGS = [
     dict(id="pottery", name="Pottery", recipe="fire_earthenware", cost=1000, wages=15, batches=4, plots=["field", "riverside", "town"]),
     dict(id="print_works", name="Calico printworks", recipe="print_calico", cost=2500, wages=20, batches=1, plots=["riverside"]),
 ]
+BG_WAGE_FACTOR = 1.1     # wages.json backgroundLabourShare 0.5 x town wage levels ~1.0-1.33 in 1770
+BG_BREAKEVEN = 0.97      # background makers break even at 97% of base price
+FIRM_ROI = 0.20          # a works' return at base price
 BUILD_CAL = ("placeholder-judgement: sized so a works earns 15-25% on its build cost at base prices (wave-1 balance "
              "gate 8-30%); levels of comparable trades in buildings.json")
 
@@ -257,6 +260,24 @@ def main():
                         "outputs": [{"good": g, "quantity": q} for g, q in r["outputs"]], "conversionCostFarthings": r["conv"],
                         "calibration": r["cal"], "notes": r["notes"]})
 
+    # Price is set by the background makers' cost (EconomySystems.RunBackground: conversion x economy.backgroundCostMultiplier
+    # x the wage factor, and they make only while the margin is positive). So each recipe's conversion is set so the
+    # background breaks even a little below base price, and each works' build cost so a firm earns ~20% there
+    # (gate runs 1-4: with conversion fixed for firms, background never ran at base, prices sat at 1.3-1.8x and works earned 60-500%).
+    eco = load("economy"); bgm = eco["backgroundCostMultiplier"] * BG_WAGE_FACTOR
+    P = {g["id"]: g["basePriceFarthings"] for g in goods}
+    ENDOWMENT_PRICED = {"shear_wool", "fatten_cattle", "grow_barley", "grow_hops"}   # price set by hinterland supply, not makers
+    for r in recipes:
+        if r["id"] not in rid or r["id"] in ENDOWMENT_PRICED: continue
+        va = sum(o["quantity"] * P[o["good"]] for o in r["outputs"]) - sum(o["quantity"] * P[o["good"]] for o in r["inputs"])
+        r["conversionCostFarthings"] = int(round(BG_BREAKEVEN * va / bgm))
+    Rr = {r["id"]: r for r in recipes}
+    for b in BUILDINGS:
+        r = Rr[b["recipe"]]
+        if r["id"] in ENDOWMENT_PRICED: continue
+        va = sum(o["quantity"] * P[o["good"]] for o in r["outputs"]) - sum(o["quantity"] * P[o["good"]] for o in r["inputs"])
+        profit = b["batches"] * (va - r["conversionCostFarthings"]) - b["wages"] * 960
+        b["cost"] = max(300, int(round(profit * 12 / FIRM_ROI / 960, -1)))
     buildings = [b for b in buildings if b["id"] not in bid]
     for b in BUILDINGS:
         rec = {"id": b["id"], "name": b["name"], "recipe": b["recipe"], "buildCostFarthings": b["cost"] * 960,
