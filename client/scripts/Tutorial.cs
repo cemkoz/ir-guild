@@ -25,11 +25,17 @@ public partial class Main
     {
         var g = _game!;
         string home = g.Data.Cities[g.Data.CityIndex(g.Player.HomeCity)].Name;
-        bool gentry = _startChoice == "gentry";
-        string works = gentry
+        var start = IRGuild.Sim.StartSpec.Parse(g.StartOption);
+        bool gentry = start.Preset == "gentry";
+        bool moved = start.Town != null;
+        string works = moved
+            ? $"Look at the estimated profit in each folio. Check that {home} can supply the materials your new works needs."
+            : gentry
             ? "Your estate farm and coal pit already run. With little cash in hand, a small works that uses your own coal, or a second pit, is the cautious step; the Treasury shows what credit you have."
             : "Cotton is the trade of this town. A spinning mill turns raw cotton into yarn; a weaving shed turns yarn into cloth. Look at the estimated profit in each folio before you commit.";
-        string route = gentry
+        string route = moved
+            ? $"Compare prices in the Price-Current. Send goods from {home} to a dearer market, allowing for carriage."
+            : gentry
             ? "Coal is heavy and cheap; it pays only where water carriage is cheap. Try a route from " + home + " to a dearer town."
             : "Raw cotton lands at Liverpool. A route from Liverpool to " + home + " keeps your mill supplied each month; another can carry your yarn to where it is dear.";
         return new[]
