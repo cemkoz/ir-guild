@@ -21,7 +21,7 @@ public class LockstepDebateTests
     }
 
     /// <summary>Same staging as PoliticsTests.SimInDebate, applied to every peer's world.</summary>
-    private static void StageReformDebate(Simulation sim)
+    internal static void StageReformDebate(Simulation sim)
     {
         foreach (var f in sim.State.Firms) if (!f.IsAi) f.Cash += 20_000 * Money.FarthingsPerPound;
         var a = sim.State.Politics.Acts.Single(x => x.Id == Act);
