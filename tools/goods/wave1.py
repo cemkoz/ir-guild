@@ -181,7 +181,7 @@ ENDOW = {
     "barley": {t: ("own", 1.05) for t in HOME},
     "hops": {"london": ("all", 0.85), "birmingham": ("all", 0.25)},
     "raw_wool": {"leeds": ("all", 0.75), "newcastle": ("all", 0.1), "birmingham": ("all", 0.1), "hamburg": ("all", 0.12)},
-    "tallow": {"london": ("all", 0.4), "liverpool": ("all", 0.1), "newcastle": ("all", 0.1), "hamburg": ("all", 0.5)},
+    "tallow": {"london": ("all", 0.6), "liverpool": ("all", 0.15), "newcastle": ("all", 0.1), "birmingham": ("all", 0.1), "hamburg": ("all", 0.3)},
     "salt": {"liverpool": ("own", 0), "newcastle": ("own", 0)},
 }
 SHOCK = {"meat": (0.4, 0.08), "barley": (0.3, 0.12), "hops": (0.3, 0.15), "raw_wool": (0.4, 0.08), "tallow": (0.5, 0.1), "salt": (0.5, 0.05)}
@@ -315,7 +315,9 @@ def main():
     R = {r["id"]: r for r in recipes}
     by_output = {r["outputs"][0][0]: r for r in RECIPES}
     def hh(good, town=None):
-        return sum(town_rate(good, c["id"]) * c["population1770"] / 1000 for c in cities if c["id"] in HOME and (town is None or c["id"] == town))
+        # Britain's makers also supply the overseas markets that buy the good (exports: about a third of woollens).
+        return sum(town_rate(good, c["id"]) * c["population1770"] / 1000 for c in cities
+                   if (c["id"] in HOME or good in OVERSEAS_MARKETS.get(c["id"], ())) and (town is None or c["id"] == town))
     ind = {t: {} for t in HOME}
     for good, towns in MAKERS.items():
         r = by_output[good]; per = r["outputs"][0][1]
@@ -328,7 +330,7 @@ def main():
         ind[t]["make_vitriol"] = max(1, round(share * prints))
     city = {c["id"]: c for c in cities}
     # kelp alkali sized to what the soap and glass works use (was 100 t a month for a placeholder household demand)
-    for t, n in (("liverpool", 9), ("newcastle", 7)):
+    for t, n in (("liverpool", 10), ("newcastle", 8)):
         for i in city[t]["industries"]:
             if i["recipe"] == "make_soda_kelp": i["batchesPerMonth"] = n
     # Local utilities (not tradable) in the new towns, scaled from Manchester's by population (gate run 2: Leeds and the
@@ -409,7 +411,9 @@ def main():
             if o in gid: makers.setdefault(o, set()).add(c["id"])
     for g in goods:
         if g["id"] not in gid or g["id"] not in makers: continue
-        rate = eta[follows.get(g["id"], g["id"])] * INC
+        # + 0.3%/yr: technique and scale (no methods yet for these trades) so real prices drift down as they did
+        # (gate run 3: without it soap, glass and woollens ended 1.4-1.8x base and works earned 100-200%).
+        rate = eta[follows.get(g["id"], g["id"])] * INC + (0.003 if g["id"] not in ("raw_wool", "barley", "hops", "tallow", "meat", "salt") else 0.0015)
         if rate <= 0: continue
         g["trends"] = [{"id": g["id"] + "_per_head", "name": "Rising incomes", "kind": "supply", "startYear": 1771,
                         "endYear": 1913, "meanAnnualGrowth": round(rate, 4), "annualSd": 0.01, "announcedYear": 1770,
@@ -513,7 +517,10 @@ def report(goods, recipes, buildings, cities, town_rate):
     sup = {g: 0 for g in P}; dem = {g: 0 for g in P}; use = {g: 0 for g in P}
     rate = {g["id"]: g["householdDemandPer1000PerMonth"] for g in goods}
     for c in cities:
-        if c["id"] not in HOME: continue
+        if c["id"] not in HOME:
+            for m in c["markets"]:
+                if m["good"] in {x["id"] for x in GOODS}: dem[m["good"]] += town_rate(m["good"], c["id"]) * c["population1770"] / 1000
+            continue
         for e in c["endowments"]: sup[e["good"]] += e["baseOutputPerMonth"]
         for i in c["industries"]:
             r = R[i["recipe"]]
