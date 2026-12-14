@@ -1,5 +1,6 @@
 using System.Linq;
 using Godot;
+using IRGuild.Sim;
 
 namespace IRGuild.Client;
 
@@ -24,7 +25,7 @@ public static class TownsPage
                 int works = game.Snap.Buildings.Count(b => b.City == c.Id && b.Firm == game.Me);
                 int free = c.Plots.Count(p => p.Building == null);
                 var figs = c.Abroad
-                    ? new[] { new Folio.Figure("Region", c.Region ?? "Abroad"), new Folio.Figure("Goods traded", c.Markets.Count(m => m.HasMarket).ToString()) }
+                    ? new[] { new Folio.Figure("Region", c.Region ?? "Abroad"), new Folio.Figure("Goods traded", c.Markets.Count(m => m.Status == GoodStatus.Active).ToString()) }
                     : new[]
                     {
                         new Folio.Figure("Population", Ui.Qty(c.Population)),
@@ -53,9 +54,9 @@ public static class TownsPage
         if (c.Plots.Count == 0) left.AddChild(Ui.Label("No plots to build on", 14, UiTheme.InkSoft));
         cols.AddChild(left);
 
-        var rel = c.Markets.Where(m => m.HasMarket).Select(m =>
+        var rel = c.Markets.Where(m => m.Status == GoodStatus.Active).Select(m =>
         {
-            var all = game.Snap.Cities.Where(x => !x.Abroad).SelectMany(x => x.Markets.Where(y => y.Good == m.Good && y.HasMarket)).ToList();
+            var all = game.Snap.Cities.Where(x => !x.Abroad).SelectMany(x => x.Markets.Where(y => y.Good == m.Good && y.Status == GoodStatus.Active)).ToList();
             long mean = all.Count == 0 ? m.PriceFarthings : all.Sum(y => y.PriceFarthings) / all.Count;
             return (m.Good, ratio: mean == 0 ? 1.0 : (double)m.PriceFarthings / mean);
         }).OrderBy(x => x.ratio).ToList();

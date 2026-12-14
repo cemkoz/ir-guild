@@ -109,7 +109,8 @@ public partial class WarehouseScreen : VBoxContainer
         var items = Items();
         var goods = p.Inventory.Where(i => i.City == _city && i.Quantity > 0).Select(i => i.Good)
             .Concat((p.OnOffer ?? Array.Empty<OfferSnapshot>()).Where(o => o.City == _city).Select(o => o.Good))
-            .Concat(flows.Keys).Concat(items.Select(i => i.GoodId)).Distinct().ToList();
+            .Concat(flows.Keys).Concat(items.Select(i => i.GoodId)).Distinct()
+            .Where(id => g.Player.GoodsInPlay.Contains(id) || g.Market(_city, id).Status == GoodStatus.Active).ToList();
         // Your works' goods first, then by name.
         goods = goods.OrderBy(id => flows.ContainsKey(id) ? 0 : 1).ThenBy(id => g.Good(id).Name, StringComparer.Ordinal).ToList();
 
@@ -129,7 +130,7 @@ public partial class WarehouseScreen : VBoxContainer
             var incoming = shipments.Where(s => s.To == _city && s.Good == id).GroupBy(s => s.From)
                 .Select(x => $"← {Ui.Qty(x.Sum(s => s.Quantity))} from {Town(x.Key)}, {Ui.Days((int)Math.Max(1, x.Min(s => s.ArrivalTick) - g.Tick))}");
             string afloat = string.Join("; ", outgoing.Concat(incoming));
-            string tags = string.Join(" · ", new[] { makeWk > 0 ? $"MAKE {Ui.Qty(makeWk)} / WK" : null, useWk > 0 ? $"USE {Ui.Qty(useWk)} / WK" : null }.Where(s => s != null));
+            string tags = string.Join(" · ", new[] { g.Market(_city, id).Status != GoodStatus.Active ? "NO TRADE HERE" : null, makeWk > 0 ? $"MAKE {Ui.Qty(makeWk)} / WK" : null, useWk > 0 ? $"USE {Ui.Qty(useWk)} / WK" : null }.Where(s => s != null));
             string cover = useWk > 0 ? (onHand / (double)useWk).ToString("0.0", CultureInfo.InvariantCulture) + " wk" : "—";
             _body.AddChild(GoodRow(gd, onHand, tags, reserved, offered, afloat, cover));
         }

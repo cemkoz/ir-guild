@@ -20,10 +20,16 @@ public static class GoodsPage
             Ui.Clear(holder);
             holder.AddChild(CompendiumBook.SectionHead("Every good traded in Britain", "click a row for the town-by-town table"));
             var rows = Ui.Column(6);
-            foreach (var g in game.Data.Goods)
+            var catalogue = new GoodsList(game, GoodsView.Compendium);
+            foreach (var g in catalogue.Items)
             {
-                var prices = game.Snap.Cities.Where(c => !c.Abroad).SelectMany(c => c.Markets.Where(m => m.Good == g.Id && m.HasMarket).Select(m => m.PriceFarthings)).ToList();
-                if (prices.Count == 0) prices.Add(g.BasePriceFarthings);
+                var prices = game.Snap.Cities.Where(c => !c.Abroad).SelectMany(c => c.Markets.Where(m => m.Good == g.Id && m.Status == GoodStatus.Active).Select(m => m.PriceFarthings)).ToList();
+                if (prices.Count == 0)
+                {
+                    Folio.AddRow(rows, List, g.Id, CompendiumBook.GoodIcon(g.Id), g.Name, "No trade here",
+                        System.Array.Empty<Folio.Figure>(), Folio.Verdict.Neutral, null, () => GoodFolio(game, g, book), Fill);
+                    continue;
+                }
                 long mean = prices.Sum() / prices.Count, lo = prices.Min(), hi = prices.Max();
                 long mine = game.Player.Inventory.Where(i => i.Good == g.Id).Sum(i => i.Quantity);
                 long spreadPct = lo > 0 ? (hi - lo) * 100 / lo : 0;
@@ -36,6 +42,7 @@ public static class GoodsPage
                 Folio.AddRow(rows, List, g.Id, CompendiumBook.GoodIcon(g.Id), g.Name, g.Bulk ? "Bulk: carried at the cheaper freight rate" : "",
                     figs, Folio.Verdict.Neutral, null, () => GoodFolio(game, g, book), Fill);
             }
+            catalogue.AddToggle(rows, Fill);
             holder.AddChild(Ui.Scroll(rows));
             holder.GetChild<Control>(holder.GetChildCount() - 1).SizeFlagsVertical = Control.SizeFlags.ExpandFill;
         }
@@ -55,7 +62,7 @@ public static class GoodsPage
         grid.AddChild(Ui.Label("TOWN", 11, UiTheme.InkSoft));
         grid.AddChild(Ui.Label("PRICE", 11, UiTheme.InkSoft));
         grid.AddChild(Ui.Label("STOCK", 11, UiTheme.InkSoft));
-        foreach (var (c, m) in game.Snap.Cities.SelectMany(c => c.Markets.Where(m => m.Good == g.Id && m.HasMarket).Select(m => (c, m))).OrderBy(x => x.m.PriceFarthings))
+        foreach (var (c, m) in game.Snap.Cities.SelectMany(c => c.Markets.Where(m => m.Good == g.Id && m.Status == GoodStatus.Active).Select(m => (c, m))).OrderBy(x => x.m.PriceFarthings))
         {
             grid.AddChild(Ui.Label(c.Name + (c.Abroad ? " (abroad)" : ""), 14));
             grid.AddChild(Ui.Label(Ui.Money(m.PriceFarthings), 14));

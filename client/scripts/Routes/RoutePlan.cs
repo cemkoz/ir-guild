@@ -23,7 +23,7 @@ public sealed record GoodLine(Good Good, Leg Leg, bool MarketFrom, bool MarketTo
     public long Delivered => BuyLot + CarriageLot;
     /// <summary>What a lot fetches at the far end less its delivered cost, before your load's own effect on prices.</summary>
     public long Margin => SellLot - Delivered;
-    public bool Tradeable => Leg.Reachable && MarketFrom && MarketTo;
+    public bool Tradeable => Leg.Reachable && MarketFrom && MarketTo && BuyLot > 0 && SellLot > 0;
     public bool Pays => Tradeable && BestNet > 0;
 }
 
@@ -127,25 +127,24 @@ public static class RoutePlan
     }
 
     /// <summary>Every good you could carry between two towns: your own works' goods first, then most profitable first.</summary>
-    public static List<GoodLine> Lines(GameSession g, string from, string to, bool insure)
+    public static List<GoodLine> Lines(GameSession g, string from, string to, bool insure, IEnumerable<Good> goods)
     {
         var res = new List<GoodLine>();
         if (from == to) return res;
         var made = OwnFlows(g, from);
         var used = OwnFlows(g, to);
-        foreach (var gd in g.Data.Goods)
+        foreach (var gd in goods)
         {
-            if (!gd.Tradable || !g.Known(gd)) continue;
             var leg = Leg(g, from, to, gd);
             var mf = g.Market(from, gd.Id);
             var mt = g.Market(to, gd.Id);
             long holding = g.Holding(from, gd.Id);
             long max = MaxUnits(gd, leg, mf.HasMarket ? mf.Stock : 0, holding, true);
-            bool both = leg.Reachable && mf.HasMarket && mt.HasMarket;
+            bool both = leg.Reachable && mf.Status == GoodStatus.Active && mt.Status == GoodStatus.Active;
             var (q, net) = both ? Best(g, from, to, gd, leg, max, insure) : (0, 0);
             long lot = Math.Max(1, Ui.Lot(gd));
-            long buy = mf.HasMarket ? (mf.Stock >= lot ? g.Sim.QuoteBuy(from, gd.Id, lot) : mf.PriceFarthings * lot) : 0;
-            long sell = mt.HasMarket ? g.Sim.QuoteSell(to, gd.Id, lot) : 0;
+            long buy = mf.Status == GoodStatus.Active ? (mf.Stock >= lot ? g.Sim.QuoteBuy(from, gd.Id, lot) : mf.PriceFarthings * lot) : 0;
+            long sell = mt.Status == GoodStatus.Active ? g.Sim.QuoteSell(to, gd.Id, lot) : 0;
             long small = both ? Run(g, from, to, gd, leg, lot * 10, true, true, insure)?.Net ?? 0 : 0;
             res.Add(new GoodLine(gd, leg, mf.HasMarket, mt.HasMarket, buy, sell, leg.CarriagePerUnit * lot, mf.Stock, holding, max, q, net, small,
                 made.TryGetValue(gd.Id, out var m) ? m.Made : 0, used.TryGetValue(gd.Id, out var u) ? u.Used : 0));

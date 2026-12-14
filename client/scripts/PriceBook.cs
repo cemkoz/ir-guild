@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Godot;
+using IRGuild.Sim;
 
 namespace IRGuild.Client;
 
@@ -12,6 +13,8 @@ namespace IRGuild.Client;
 /// </summary>
 public partial class Main
 {
+    private Control? _priceBookOverlay;
+    private int _priceBookMonth;
     private string _bookGood = "wheat";
     private string _bookFilter = "all";
 
@@ -22,7 +25,8 @@ public partial class Main
         if (_game is null) return;
         _tutSawPriceBook = true;
         if (good != null) _bookGood = good;
-        if (!_game.Data.Goods.Any(x => x.Id == _bookGood)) _bookGood = _game.Data.Goods[0].Id;
+        var catalogue = new GoodsList(_game, GoodsView.PriceBook);
+        if (!catalogue.Items.Any(x => x.Id == _bookGood)) _bookGood = catalogue.Items.FirstOrDefault()?.Id ?? "";
         CloseOverlay();
         _inMenu = false;
         var g = _game;
@@ -76,10 +80,11 @@ public partial class Main
             l.CustomMinimumSize = new Vector2(80, 0);
             grid.AddChild(l);
         }
-        foreach (var gd in g.Data.Goods.Where(x => g.Known(x) && (_bookFilter == "all" || x.Category == _bookFilter)))
+        var choices = new GoodsList(g, GoodsView.PriceBook, include: x => _bookFilter == "all" || x.Category == _bookFilter);
+        foreach (var gd in choices.Items)
         {
             var quotes = towns.Select(t => g.Market(t.Id, gd.Id)).ToList();
-            var live = quotes.Where(q => q.HasMarket).Select(q => (double)q.PriceFarthings).ToList();
+            var live = quotes.Where(q => q.Status == GoodStatus.Active).Select(q => (double)q.PriceFarthings).ToList();
             double mean = live.Count == 0 ? 1 : live.Average();
             string gid = gd.Id;
             var name = Ui.Row(GoodIconRect(gid, 28));
@@ -94,7 +99,12 @@ public partial class Main
             for (int i = 0; i < towns.Count; i++)
             {
                 var q = quotes[i];
-                if (!q.HasMarket) { grid.AddChild(Cell(Ui.Label("–", 15, UiTheme.InkSoft), new Color("f3ead5"), null, 80, right: true)); continue; }
+                if (q.Status != GoodStatus.Active)
+                {
+                    string note = q.Status == GoodStatus.Dormant && (choices.Expanded || g.Player.GoodsInPlay.Contains(gid)) ? "No trade here" : "–";
+                    grid.AddChild(Cell(Ui.Label(note, 12, UiTheme.InkSoft, true), new Color("f3ead5"), null, 80, right: true));
+                    continue;
+                }
                 double rel = q.PriceFarthings / mean;
                 var (bg, ink) = rel <= 0.85 ? (CheapDeep, new Color("fbf6e8")) : rel <= 0.95 ? (CheapLight, UiTheme.Ink)
                     : rel < 1.05 ? (new Color("f3ead5"), UiTheme.Ink) : rel < 1.15 ? (DearLight, UiTheme.Ink) : (DearDeep, new Color("fbf6e8"));
@@ -106,6 +116,7 @@ public partial class Main
             }
         }
         left.body.AddChild(Ui.Scroll(grid));
+        choices.AddToggle(left.body, () => ShowPriceBook());
         var key = Ui.Row();
         foreach (var (col, lbl) in new[] { (CheapDeep, "CHEAP"), (CheapLight, ""), (new Color("f3ead5"), "MEAN"), (DearLight, ""), (DearDeep, "DEAR") })
         {
@@ -119,19 +130,27 @@ public partial class Main
         // ── Right page: the selected good.
         var right = Page();
         spread.AddChild(right.page);
+        AddChild(dim);
+        _overlay = _priceBookOverlay = dim;
+        _priceBookMonth = g.MyMonths.Count;
+        if (_bookGood == "")
+        {
+            right.body.AddChild(Ui.Label("No goods in trade.", 15, UiTheme.InkSoft));
+            return;
+        }
         var sel = g.Good(_bookGood);
         right.body.AddChild(Ui.Label("SELECTED", 12, UiTheme.InkSoft));
         var st = Ui.Row(GoodIconRect(sel.Id, 40), Ui.Label(sel.Name, 32, UiTheme.Ink), Ui.Label("per " + Ui.PerUnit(sel), 17, UiTheme.InkSoft));
         right.body.AddChild(st);
         var here = g.Market(_city, sel.Id);
-        var homeLive = towns.Select(t => g.Market(t.Id, sel.Id)).Where(m => m.HasMarket).Select(m => (double)m.PriceFarthings).ToList();
+        var homeLive = towns.Select(t => g.Market(t.Id, sel.Id)).Where(m => m.Status == GoodStatus.Active).Select(m => (double)m.PriceFarthings).ToList();
         double nmean = homeLive.Count == 0 ? 0 : homeLive.Average();
         var figs = Ui.Row();
         figs.AddThemeConstantOverride("separation", 36);
         long lot = Ui.Lot(sel);
-        figs.AddChild(Fig(g.City(_city).Name.ToUpperInvariant(), here.HasMarket ? Ui.Money(here.PriceFarthings * lot) : "–", UiTheme.Ink));
+        figs.AddChild(Fig(g.City(_city).Name.ToUpperInvariant(), here.Status == GoodStatus.Active ? Ui.Money(here.PriceFarthings * lot) : here.Status == GoodStatus.Dormant ? "No trade here" : "–", here.Status == GoodStatus.Active ? UiTheme.Ink : UiTheme.InkSoft));
         figs.AddChild(Fig("NATIONAL MEAN", nmean > 0 ? Ui.Money((long)Math.Round(nmean * lot)) : "–", UiTheme.Ink));
-        if (here.HasMarket && nmean > 0)
+        if (here.Status == GoodStatus.Active && nmean > 0)
         {
             double d = (here.PriceFarthings / nmean - 1) * 100;
             figs.AddChild(Fig("VS MEAN", d.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "%", d > 0 ? UiTheme.Bad : UiTheme.Good));
@@ -151,8 +170,6 @@ public partial class Main
             Ui.Button("In the Compendium", () => Compendium.Open(this, "goods:" + sel.Id), "The good's history and uses"));
         right.body.AddChild(acts);
 
-        AddChild(dim);
-        _overlay = dim;
 
         static (PanelContainer page, VBoxContainer body) Page()
         {
@@ -188,7 +205,7 @@ public partial class Main
     {
         long lot = Ui.Lot(sel);
         var chart = new Widgets.BandChart { Format = v => Ui.Money((long)Math.Round(v * lot)), Legend = legend, ShowToday = true, TodaySuffix = "" };
-        var ids = townIds.Where(id => g.Market(id, sel.Id).HasMarket && g.PriceHistory.ContainsKey(id + "/" + sel.Id)).ToList();
+        var ids = townIds.Where(id => g.Market(id, sel.Id).Status == GoodStatus.Active && g.PriceHistory.ContainsKey(id + "/" + sel.Id)).ToList();
         if (ids.Count == 0) return chart;
         ids = ids.OrderBy(id => id == _city ? 0 : 1).ToList();
         int total = ids.Min(id => g.PriceHistory[id + "/" + sel.Id].Count);
