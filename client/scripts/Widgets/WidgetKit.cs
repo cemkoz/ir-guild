@@ -82,7 +82,8 @@ public static class Kit
         ci.DrawString(f, at, s.TrimEnd() + "…", HorizontalAlignment.Left, -1, size, c);
     }
 
-    public enum Dash { Solid, Dashed, Dotted, DashDot }
+    public enum Dash { Solid, Dashed, Dotted, DashDot, Long, Double, LongShort, DoubleDot }
+    public static Dash Pattern(int index) => (Dash)(index % 8);
 
     /// <summary>A polyline with a dash pattern (the engraved-ledger chart line styles).</summary>
     public static void Line(CanvasItem ci, IReadOnlyList<Vector2> pts, Color c, float width, Dash dash)
@@ -93,6 +94,10 @@ public static class Kit
         {
             Dash.Dashed => new[] { 7f, 5f },
             Dash.Dotted => new[] { 1.5f, 4f },
+            Dash.Long => new[] { 16f, 5f },
+            Dash.Double => new[] { 4f, 2f, 4f, 6f },
+            Dash.LongShort => new[] { 12f, 4f, 4f, 4f },
+            Dash.DoubleDot => new[] { 7f, 3f, 1.5f, 3f, 1.5f, 3f },
             _ => new[] { 8f, 4f, 1.5f, 4f },
         };
         int pi = 0;
@@ -173,11 +178,13 @@ public static class Kit
         return Textures[path] = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
     }
 
-    public static Texture2D? GoodIcon(string good) => Tex($"res://assets/goods/{good}.svg");
+    public static Texture2D? GoodIcon(string good) => SectorGuide.Active.GoodIcon(good);
     public static Texture2D? Icon(string name) => Tex($"res://assets/ui/png/icons/48/{name}.png");
     /// <summary>Building types whose art file has another name (shared with CityView's town plan).</summary>
     public static readonly Dictionary<string, string> BuildingFile = new()
     {
+        ["alkali_works"] = "chemical_works", ["dye_works"] = "chemical_works", ["power_station"] = "gasworks",
+        ["motor_works"] = "railway_works", ["magneto_works"] = "foundry", ["telephone_exchange"] = "telegraph_office",
         ["coal_pit"] = "colliery", ["import_house"] = "warehouse", ["cutlery_workshop"] = "cutlers_workshop",
         ["iron_forge"] = "puddling_forge", ["steelworks"] = "bessemer_works", ["engineering_works"] = "railway_works",
     };

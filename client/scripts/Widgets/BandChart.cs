@@ -49,7 +49,15 @@ public partial class BandChart : MockControl
     protected override void Paint()
     {
         bool legend = Legend ?? Series.Count > 1;
-        var well = new Rect2(Vector2.Zero, new Vector2(Size.X, Size.Y - (legend ? LegendH : 0)));
+        float legendX = 0, legendHeight = legend ? LegendH : 0;
+        if (legend)
+            foreach (var series in Series)
+            {
+                float width = 44 + Kit.Width(Kit.Serif, series.Name, 18);
+                if (legendX > 0 && legendX + width > Size.X) { legendHeight += 24; legendX = 0; }
+                legendX += width + 28;
+            }
+        var well = new Rect2(Vector2.Zero, new Vector2(Size.X, Size.Y - legendHeight));
         Kit.Well(this, well);
         int n = Count;
         if (n < 2) return;
@@ -130,7 +138,7 @@ public partial class BandChart : MockControl
             if (last >= 0)
             {
                 var p = new Vector2(X(last), Y(s.Values[last]!.Value));
-                Kit.Circle(this, p, 6, Palette.Ink, 1.5f, Series.Count > 1 ? s.Color : Palette.Prussian);
+                Kit.Circle(this, p, 6, Palette.Ink, 1.5f, s.Color);
                 string t = Format(s.Values[last]!.Value) + TodaySuffix;
                 float ty = p.Y - 34 < plot.Position.Y + 18 ? p.Y + 30 : p.Y - 16;
                 float tw = Kit.Width(Kit.Sans, t, 17);
@@ -144,6 +152,7 @@ public partial class BandChart : MockControl
             float x = 0, y = well.End.Y + 28;
             foreach (var s in Series)
             {
+                if (x > 0 && x + 44 + Kit.Width(Kit.Serif, s.Name, 18) > Size.X) { x = 0; y += 24; }
                 Kit.Line(this, new Vector2(x, y - 6), new Vector2(x + 34, y - 6), s.Color, s.Width, s.Dash);
                 x = Kit.Text(this, Kit.Serif, 18, new Vector2(x + 44, y), s.Name, Palette.Ink) + 28;
             }

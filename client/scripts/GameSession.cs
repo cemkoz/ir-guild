@@ -68,6 +68,8 @@ public sealed class GameSession
     public bool Resyncing => Net is LockstepGuest { Resyncing: true, Disconnected: false };
     /// <summary>Joins, leaves, chat and sync warnings, oldest first.</summary>
     public readonly List<string> NetLog = new();
+    private SectorGuide? _sectors;
+    internal SectorGuide Sectors => _sectors ??= new(Data);
     internal readonly HashSet<GoodsView> ExpandedGoods = new();
 
     /// <summary>Apply whatever the network delivered since last frame. True when the world changed.</summary>

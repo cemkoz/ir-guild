@@ -111,14 +111,14 @@ public partial class WarehouseScreen : VBoxContainer
             .Concat((p.OnOffer ?? Array.Empty<OfferSnapshot>()).Where(o => o.City == _city).Select(o => o.Good))
             .Concat(flows.Keys).Concat(items.Select(i => i.GoodId)).Distinct()
             .Where(id => g.Player.GoodsInPlay.Contains(id) || g.Market(_city, id).Status == GoodStatus.Active).ToList();
-        // Your works' goods first, then by name.
+        // Within a production stage put the house’s own goods first.
         goods = goods.OrderBy(id => flows.ContainsKey(id) ? 0 : 1).ThenBy(id => g.Good(id).Name, StringComparer.Ordinal).ToList();
 
         _body.AddChild(TableHead());
         if (goods.Count == 0)
             _body.AddChild(Kit.Label("Nothing here yet. Goods arrive from your works, from your routes, or from a buy order.", Kit.Italic, 18, Palette.InkSoft, true));
         var shipments = g.Snap.Shipments.Where(s => s.Firm == g.Me).ToList();
-        foreach (var id in goods)
+        foreach (var (rows, id) in g.Sectors.Goods(_body, "warehouse", goods, g.Good))
         {
             var gd = g.Good(id);
             long onHand = g.Holding(_city, id);
@@ -132,7 +132,7 @@ public partial class WarehouseScreen : VBoxContainer
             string afloat = string.Join("; ", outgoing.Concat(incoming));
             string tags = string.Join(" · ", new[] { g.Market(_city, id).Status != GoodStatus.Active ? "NO TRADE HERE" : null, makeWk > 0 ? $"MAKE {Ui.Qty(makeWk)} / WK" : null, useWk > 0 ? $"USE {Ui.Qty(useWk)} / WK" : null }.Where(s => s != null));
             string cover = useWk > 0 ? (onHand / (double)useWk).ToString("0.0", CultureInfo.InvariantCulture) + " wk" : "—";
-            _body.AddChild(GoodRow(gd, onHand, tags, reserved, offered, afloat, cover));
+            rows.AddChild(GoodRow(gd, onHand, tags, reserved, offered, afloat, cover));
         }
 
         // ── Standing orders.

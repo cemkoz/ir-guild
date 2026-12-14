@@ -39,7 +39,7 @@ public partial class Main
             return;
         }
         var list = Ui.Column(Kit.Px(8));
-        foreach (var b in mine) list.AddChild(WorksPanelRow(b));
+        foreach (var (rows, b) in g.Sectors.Buildings(list, "firm-works", mine, b => g.Sectors.Works(b.Type))) rows.AddChild(WorksPanelRow(b));
         parent.AddChild(list);
         var totalRow = Ui.Row(Ui.Label("Works, at quoted prices", 14, UiTheme.InkSoft, true),
             Ui.Label(Signed(total), 15, Ui.ProfitColor(total)));
@@ -96,7 +96,7 @@ public partial class Main
         // ── The lean row.
         var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", Kit.Px(12));
-        var art = new TextureRect { Texture = Kit.BuildingArt(b.Type) ?? CityView.Icon(b.Type), CustomMinimumSize = new Vector2(Kit.Px(58), Kit.Px(48)),
+        var art = new TextureRect { Texture = CityView.Icon(b.Type), CustomMinimumSize = new Vector2(Kit.Px(58), Kit.Px(48)),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
         row.AddChild(art);
 

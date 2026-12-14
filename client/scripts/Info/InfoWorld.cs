@@ -219,32 +219,41 @@ public partial class Main
         col.AddChild(Ui.Label("Insure a route to be paid for cargoes lost at sea; the premium is charged on each sailing.", 13, UiTheme.InkSoft, true));
 
         InfoSection(col, "Prices here against home", "× normal · the home market to trade against");
-        var grid = new GridContainer { Columns = 4 };
-        grid.AddThemeConstantOverride("h_separation", 22);
-        foreach (var h in new[] { "Good", "Here", "×", "At home" }) grid.AddChild(Ui.Label(h, 12, UiTheme.InkSoft));
+        var headings = new GridContainer { Columns = 4 };
+        headings.AddThemeConstantOverride("h_separation", 22);
+        foreach (var h in new[] { "Good", "Here", "×", "At home" }) headings.AddChild(Ui.Label(h, 12, UiTheme.InkSoft));
+        col.AddChild(headings);
+        var grids = new List<GridContainer> { headings };
         var overseas = new GoodsList(g, GoodsView.Overseas, c.Id);
-        foreach (var gd in overseas.Items.OrderBy(gd => g.Market(c.Id, gd.Id).PriceFarthings / (double)Math.Max(1, gd.BasePriceFarthings)))
+        foreach (var group in g.Sectors.Groups(overseas.Items, x => x.Sector))
         {
-            var m = g.Market(c.Id, gd.Id);
-            if (m.Status == GoodStatus.Dormant)
+            var grid = new GridContainer { Columns = 4 };
+            grid.AddThemeConstantOverride("h_separation", 22);
+            g.Sectors.Section(col, "overseas", group.Key, group.Count()).AddChild(grid);
+            grids.Add(grid);
+            foreach (var gd in group.OrderBy(SectorGuide.Stage))
             {
+                var m = g.Market(c.Id, gd.Id);
+                if (m.Status == GoodStatus.Dormant)
+                {
+                    grid.AddChild(Ui.Label(gd.Name, 14));
+                    grid.AddChild(Ui.Label("No trade here", 14, UiTheme.InkSoft));
+                    grid.AddChild(Ui.Label(""));
+                    grid.AddChild(Ui.Label(""));
+                    continue;
+                }
+                var homes = g.Snap.Cities.Where(x => !x.Abroad && g.Market(x.Id, m.Good).Status == GoodStatus.Active).ToList();
+                var cheapest = homes.OrderBy(x => g.Market(x.Id, m.Good).PriceFarthings).FirstOrDefault();
+                var dearest = homes.OrderByDescending(x => g.Market(x.Id, m.Good).PriceFarthings).FirstOrDefault();
+                bool cheapHere = cheapest == null || m.PriceFarthings < g.Market(cheapest.Id, m.Good).PriceFarthings;
+                var other = cheapHere ? dearest : cheapest;
                 grid.AddChild(Ui.Label(gd.Name, 14));
-                grid.AddChild(Ui.Label("No trade here", 14, UiTheme.InkSoft));
-                grid.AddChild(Ui.Label(""));
-                grid.AddChild(Ui.Label(""));
-                continue;
+                grid.AddChild(Ui.Label($"{Ui.Money(m.PriceFarthings)} /{gd.Unit}", 14));
+                grid.AddChild(Ui.RelPrice(m.PriceFarthings, gd.BasePriceFarthings));
+                grid.AddChild(Ui.Label(other == null ? "no home market" : (cheapHere ? "dearest " : "cheapest ") + $"{Ui.Money(g.Market(other.Id, m.Good).PriceFarthings)}, {other.Name}", 13, UiTheme.InkSoft));
             }
-            var homes = g.Snap.Cities.Where(x => !x.Abroad && g.Market(x.Id, m.Good).Status == GoodStatus.Active).ToList();
-            var cheapest = homes.OrderBy(x => g.Market(x.Id, m.Good).PriceFarthings).FirstOrDefault();
-            var dearest = homes.OrderByDescending(x => g.Market(x.Id, m.Good).PriceFarthings).FirstOrDefault();
-            bool cheapHere = cheapest == null || m.PriceFarthings < g.Market(cheapest.Id, m.Good).PriceFarthings;
-            var other = cheapHere ? dearest : cheapest;
-            grid.AddChild(Ui.Label(gd.Name, 14));
-            grid.AddChild(Ui.Label($"{Ui.Money(m.PriceFarthings)} /{gd.Unit}", 14));
-            grid.AddChild(Ui.RelPrice(m.PriceFarthings, gd.BasePriceFarthings));
-            grid.AddChild(Ui.Label(other == null ? "no home market" : (cheapHere ? "dearest " : "cheapest ") + $"{Ui.Money(g.Market(other.Id, m.Good).PriceFarthings)}, {other.Name}", 13, UiTheme.InkSoft));
         }
-        col.AddChild(grid);
+        SectorGuide.Align(grids);
         overseas.AddToggle(col, ShowInfo);
         col.AddChild(Ui.Label("Before freight, losses and insurance: check a route's net before you commit.", 13, UiTheme.InkSoft, true));
 

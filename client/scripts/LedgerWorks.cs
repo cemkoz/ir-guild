@@ -51,7 +51,7 @@ public partial class Main
 
         var sel = mine.FirstOrDefault(b => "b" + b.Id.ToString(CultureInfo.InvariantCulture) == _ledgerRow) ?? mine[0];
         _ledgerRow = "b" + sel.Id.ToString(CultureInfo.InvariantCulture);
-        foreach (var b in mine) list.AddChild(WorksRow(b, b == sel));
+        foreach (var (rows, b) in g.Sectors.Buildings(list, "ledger-works", mine, b => g.Sectors.Works(b.Type))) rows.AddChild(WorksRow(b, b == sel));
         return WorksSide(mine, sel);
     }
 

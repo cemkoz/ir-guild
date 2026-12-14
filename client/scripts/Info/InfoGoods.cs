@@ -21,22 +21,18 @@ public partial class Main
         var widths = new float[] { 110, 90, 90 };
         list.AddChild(LedgerColumnHeads("GOOD", widths, "MEAN PRICE", "ON THE YEAR", "TRENDS"));
         var catalogue = new GoodsList(g, GoodsView.Intelligence);
-        foreach (var cat in catalogue.Items.GroupBy(x => x.Category))
+        foreach (var (rows, gd) in g.Sectors.Goods(list, "info-goods", catalogue.Items, x => x))
         {
-            list.AddChild(Ui.Label(CategoryName(cat.Key).ToUpperInvariant(), 12, UiTheme.InkSoft));
-            foreach (var gd in cat)
+            var hist = NationalPrice(gd.Id);
+            long now = hist.Count == 0 ? 0 : hist[^1];
+            long? yearAgo = hist.Count > 12 ? hist[^13] : null;
+            var (sup, dem) = TrendDirection(gd.Id);
+            rows.AddChild(InfoRow(gd.Id, GoodIcon(gd.Id), gd.Name, "per " + gd.Unit, new (string, Color?)[]
             {
-                var hist = NationalPrice(gd.Id);
-                long now = hist.Count == 0 ? 0 : hist[^1];
-                long? yearAgo = hist.Count > 12 ? hist[^13] : null;
-                var (sup, dem) = TrendDirection(gd.Id);
-                list.AddChild(InfoRow(gd.Id, GoodIcon(gd.Id), gd.Name, "per " + gd.Unit, new (string, Color?)[]
-                {
-                    (hist.Count == 0 ? "No trade" : Ui.Money(now), hist.Count == 0 ? UiTheme.InkSoft : null),
-                    (yearAgo is long y && y > 0 ? ChangeText(now, y) : "–", null),
-                    (TrendGlyph(sup, dem), null),
-                }, widths, link: "good:" + gd.Id));
-            }
+                (hist.Count == 0 ? "No trade" : Ui.Money(now), hist.Count == 0 ? UiTheme.InkSoft : null),
+                (yearAgo is long y && y > 0 ? ChangeText(now, y) : "–", null),
+                (TrendGlyph(sup, dem), null),
+            }, widths, link: "good:" + gd.Id));
         }
         catalogue.AddToggle(list, ShowInfo);
         if (_infoRow == null || !g.Snap.Goods.Any(x => x.Id == _infoRow && x.Status != GoodStatus.NotYet))
@@ -48,12 +44,6 @@ public partial class Main
         }
         return GoodFolio(_infoRow);
     }
-
-    private static string CategoryName(string c) => c switch
-    {
-        "food" => "Food", "raw_material" => "Raw materials", "intermediate" => "Intermediate goods", "consumer" => "Consumer goods",
-        "" => "Other", _ => char.ToUpperInvariant(c[0]) + c[1..].Replace('_', ' '),
-    };
 
     private static string ChangeText(long now, long then)
     {
@@ -216,7 +206,7 @@ public partial class Main
             chart.XLabels = Enumerable.Range(0, n).Select(i => (firstMonth + i) % 12 == 0 ? ((firstMonth + i) / 12).ToString(CultureInfo.InvariantCulture) : null).ToList();
             chart.BandLow = lo;
             chart.BandHigh = hi;
-            chart.Series.Add(new ChartSeries(gd.Name, mean, Palette.Prussian));
+            chart.Series.Add(new ChartSeries(gd.Name, mean, g.Sectors.Ink(gd.Sector)));
             foreach (var e in trends.Where(t => t.Active).Select(t => (idx: t.StartYear * 12 - firstMonth, t.Name)).Where(e => e.idx > 0 && e.idx < n).GroupBy(e => e.idx))
                 chart.Events.Add(new ChartEvent(e.Key, e.Count() == 1 ? e.First().Name : $"{e.Count()} trends begin"));
         }

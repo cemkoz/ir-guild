@@ -345,19 +345,31 @@ public partial class ParliamentPanel : VBoxContainer
                 var target = new OptionButton();
                 var rivals = g.Snap.Firms.Where(f => f.Id != g.Me && !f.Bankrupt).ToList();
                 var eligible = new GoodsList(g, GoodsView.Bills);
-                if (_template <= 1) foreach (var gd in eligible.Items) target.AddItem(gd.Name);
-                else if (_template == 2) foreach (var b in g.Data.BuildingTypes) target.AddItem(b.Name);
-                else foreach (var r in rivals) target.AddItem(r.Name);
                 int sel = _template <= 1 ? Math.Max(0, eligible.Items.FindIndex(x => x.Index == _good)) : _template == 2 ? _building : _rival;
-                if (target.ItemCount > 0) target.Selected = Math.Min(sel, target.ItemCount - 1);
-                target.ItemSelected += i => { if (_template <= 1) _good = eligible.Items[(int)i].Index; else if (_template == 2) _building = (int)i; else _rival = (int)i; refresh(); };
+                if (_template <= 1)
+                    g.Sectors.PickList(target, eligible.Items.Select((x, i) => (i, x.Name, x.Sector, SectorGuide.Stage(x))), sel);
+                else if (_template == 2)
+                    g.Sectors.PickList(target, g.Data.BuildingTypes.Select((x, i) => (i, x.Name, x.Sector, g.Sectors.Stage(x))), sel);
+                else
+                {
+                    foreach (var r in rivals) target.AddItem(r.Name);
+                    if (target.ItemCount > 0) target.Selected = Math.Min(sel, target.ItemCount - 1);
+                }
+                target.ItemSelected += i =>
+                {
+                    int index = target.GetItemId((int)i);
+                    if (_template <= 1) _good = eligible.Items[index].Index;
+                    else if (_template == 2) _building = index;
+                    else _rival = index;
+                    refresh();
+                };
                 var rate = new OptionButton();
                 foreach (var r in Rates) rate.AddItem($"{r / 10.0:0.#}%");
                 rate.Selected = _rate;
                 rate.ItemSelected += i => _rate = (int)i;
                 c.AddChild(Ui.Row(Ui.Label(_template <= 1 ? "Good" : _template == 2 ? "Works" : "Rival", 13, UiTheme.InkSoft), target, Ui.Label("Rate", 13, UiTheme.InkSoft), rate));
                 if (_template <= 1) eligible.AddToggle(c, refresh);
-                int tsel = Math.Max(0, target.Selected);
+                int tsel = Math.Max(0, target.GetSelectedId());
                 string clerk = _template switch
                 {
                     0 => $"Bounty on {(eligible.Items.Count > tsel ? eligible.Items[tsel].Name : "")} Bill",
@@ -376,7 +388,7 @@ public partial class ParliamentPanel : VBoxContainer
                 c.AddChild(Ui.Label(BillRuleText(p), 13, UiTheme.InkSoft, true));
                 c.AddChild(Ui.Button(next > 0 ? $"Next bill in {next}" : $"Introduce it ({Ui.Money(fee)})", () =>
                 {
-                    int t = Math.Max(0, target.Selected);
+                    int t = Math.Max(0, target.GetSelectedId());
                     string tpl = Templates[_template];
                     string? title = BillTitle.Clean(_billTitle);
                     g.Do(_template switch

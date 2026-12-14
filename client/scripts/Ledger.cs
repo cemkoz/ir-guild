@@ -310,13 +310,13 @@ public partial class Main
         list.AddChild(LedgerColumnHeads("STOCK", widths, "QUANTITY", "WORTH HERE"));
         if (inv.Count == 0) { list.AddChild(Ui.Label("Your warehouses are empty.", 14, UiTheme.InkSoft, true)); return EmptyFolio("Nothing in store", "Goods your works make, and goods your routes carry, wait here until sold or shipped."); }
         long total = 0;
-        foreach (var s in inv)
+        foreach (var (rows, s) in g.Sectors.Goods(list, "ledger-stock", inv, s => g.Good(s.Good)))
         {
             var good = g.Good(s.Good);
             var m = g.Market(s.City, s.Good);
             long worth = m.Status == GoodStatus.Active ? m.PriceFarthings * s.Quantity : 0;
             total += worth;
-            list.AddChild(LedgerRow("s" + s.City + "/" + s.Good, GoodIcon(s.Good), good.Name, g.City(s.City).Name,
+            rows.AddChild(LedgerRow("s" + s.City + "/" + s.Good, GoodIcon(s.Good), good.Name, g.City(s.City).Name,
                 new (string, Color?)[] { ($"{Ui.Qty(s.Quantity)} {good.Unit}", null), (m.Status == GoodStatus.Active ? Ui.Money(worth) : "no trade here", m.Status == GoodStatus.Active ? null : UiTheme.InkSoft) }, widths));
         }
         var tot = Ui.Row(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }, Ui.Label("At local prices, in all: " + Ui.Money(total), 15, UiTheme.Ink));
