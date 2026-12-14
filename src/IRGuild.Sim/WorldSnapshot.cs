@@ -119,8 +119,13 @@ public sealed record WorldSnapshot(
                     warehouses.Add(new WarehouseSnapshot(data.Cities[c].Id, f.WarehouseTonnes.Length > c ? f.WarehouseTonnes[c] : 0, held));
             }
             var orders = s.Orders.Where(o => o.Firm == f.Index).Select(o => new OrderSnapshot(o.Id, data.Cities[o.City].Id, data.Goods[o.Good].Id,
-                o.Kind switch { OrderKind.Keep => "keep", OrderKind.Offer => "offer", _ => "buy" }, o.Amount, o.Weeks, o.PriceLimit, o.Priority,
-                o.Enabled, o.LastWeek, o.Kind == OrderKind.Keep ? Trade.Logistics.KeepAmount(data, s, o) : o.Amount)).ToList();
+                o.Kind switch { OrderKind.Keep => "keep", OrderKind.Offer => "offer", OrderKind.Sell => "sell", _ => "buy" }, o.Amount, o.Weeks, o.PriceLimit, o.Priority,
+                o.Enabled, o.LastWeek, o.Kind switch
+                {
+                    OrderKind.Keep => Trade.Logistics.KeepAmount(data, s, o),
+                    OrderKind.Sell => Trade.Logistics.SellHoldBack(data, s, o),
+                    _ => o.Amount,
+                })).ToList();
             long plant = 0;
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index))
                 for (int l = 1; l <= b.Level; l++) plant += Tech.Technology.Of(data, b).BuildCostPerLevel * l / 2;
@@ -144,10 +149,12 @@ public sealed record WorldSnapshot(
         }).ToList();
         var goods = Enumerable.Range(0, s.GoodCount).Select(g => SnapshotGoods.Good(data, s, g, marketStatus[g])).ToList();
 
+        var sellMasks = new bool[s.Firms.Count][];
         var buildings = s.Buildings.Select(b =>
         {
             var bt = data.BuildingTypes[b.Type];
-            return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs, b.AutoSellOutputs,
+            return new BuildingSnapshot(b.Id, FirmId(b.Firm), data.Cities[b.City].Id, bt.Id, b.Level, b.AutoBuyInputs,
+                Trade.Logistics.SellsLocally(data, s, b, sellMasks[b.Firm] ??= Trade.Logistics.SellMask(s, b.Firm)),
                 b.BatchesLastMonth, Tech.Technology.Of(data, b).BatchesPerLevel * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
                 FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b),
                 Tech.Technology.Of(data, b).Id, b.ProfitToDate, b.RecentProfits(),
@@ -404,11 +411,13 @@ public sealed record OfferSnapshot(string City, string Good, long Quantity, long
 /// <summary>A firm's warehouse in a town (ADR-027): capacity and tonnes held (free stock + goods on offer). Over capacity pays storage.</summary>
 public sealed record WarehouseSnapshot(string City, long CapacityTonnes, long TonnesHeld);
 /// <summary>
-/// A standing order (ADR-027). Kind: keep / offer / buy. Amount: units (keep: fixed amount; offer: keep back this many; buy: top up
-/// to). Weeks &gt; 0 on keep = weeks of the local works' use. Holding = what a keep order holds back now. Priority is shared with routes.
+/// A standing order (ADR-027). Kind: keep / offer / buy / sell. Amount: units (keep: fixed amount; offer, sell: keep back this many;
+/// buy: top up to). Weeks &gt; 0 on keep and sell = weeks of the local works' use. Holding = what a keep or sell order holds back now.
+/// Priority is shared with routes; sell orders ("sell surplus here", ADR-039) always run after every other order and route.
 /// </summary>
 public sealed record OrderSnapshot(long Id, string City, string Good, string Kind, long Amount, int Weeks, long PriceLimit, long Priority,
     bool Enabled, long LastWeek, long Holding);
+/// <summary>AutoSellOutputs (ADR-039): derived, an enabled Sell order offers one of the works' outputs in its town.</summary>
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
     string Plot, bool Managed = false, string Method = "", long ProfitToDate = 0, IReadOnlyList<long>? RecentProfits = null,

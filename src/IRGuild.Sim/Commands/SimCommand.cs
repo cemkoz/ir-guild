@@ -170,7 +170,11 @@ public sealed record SetBuildingAutomationCommand(long Tick, string Firm, long B
         var b = s.Buildings.FirstOrDefault(x => x.Id == BuildingId);
         if (f is null || b is null || b.Firm != f.Index) { Reject(s, f, "no such building."); return; }
         b.AutoBuyInputs = AutoBuyInputs;
-        b.AutoSellOutputs = AutoSellOutputs;
+        // ADR-039: selling is a standing order now. The flag stays for old command logs and bots: on gives the works' outputs
+        // their Sell orders (default hold-back and floor), off removes them. Unchanged, it leaves the player's orders alone.
+        bool sells = Trade.Logistics.SellsLocally(data, s, b, Trade.Logistics.SellMask(s, f.Index));
+        if (AutoSellOutputs && !sells) Trade.Logistics.EnsureSellOrders(data, s, b);
+        else if (!AutoSellOutputs && sells) Trade.Logistics.RemoveSellOrders(data, s, b);
     }
 }
 

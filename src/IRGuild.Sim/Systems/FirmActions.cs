@@ -163,6 +163,7 @@ internal static class FirmActions
         if (!free) cost = ConstructionBills.Charge(data, s, f, city, cost);
         var b = new Building { Id = s.NextEntityId++, Firm = f.Index, City = city, Type = type, BuiltTick = s.Tick, Plot = plot, Method = m.Index };
         s.Buildings.Add(b);
+        Trade.Logistics.EnsureSellOrders(data, s, b); // ADR-039: a new works sells its surplus here unless told otherwise
         if (gate.UseExpert is { } expert)
         {
             expert.Building = b.Id;

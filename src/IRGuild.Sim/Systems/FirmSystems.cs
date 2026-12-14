@@ -9,16 +9,20 @@ internal static class FirmSystems
 {
     /// <summary>
     /// Each building pays wages and then:
-    /// - if it sells its output locally (AutoSellOutputs), it only runs when a batch pays at local prices;
+    /// - if it sells its output locally (a Sell order offers it, ADR-039), it only runs when a batch pays at local prices;
     ///   if its output is shipped elsewhere, it runs whenever it has inputs and cash;
     /// - with AutoBuyInputs it buys a month's inputs locally (never pushing the price up more than 40%);
-    /// - with AutoSellOutputs it sells output locally (never pushing the price down more than 30%);
-    ///   anything unsold stays in the firm's warehouse.
+    /// - selling is the warehouse's Sell orders' (Trade.Logistics), which hold back the firm's own works' use first;
+    ///   auto-buy takes the firm's own goods back off offer before it buys through a broker.
     /// ProfitLastMonth is value added at local prices: (outputs − inputs) × local price − running costs − wages.
     /// </summary>
     public static void Buildings(GameData data, WorldState s, int week)
     {
         Dynasty.Experience.PaySalaries(data, s, week); // ADR-036 hired expert managers
+        int maxInputs = 0;
+        foreach (var rc in data.Recipes) maxInputs = Math2.MaxInt(maxInputs, rc.Inputs.Length);
+        Span<long> boughtNow = stackalloc long[maxInputs];
+        var sellMasks = new bool[s.Firms.Count][];
         foreach (var b in s.Buildings)
         {
             var f = s.Firms[b.Firm];
@@ -30,6 +34,7 @@ internal static class FirmSystems
             long salary = Dynasty.DynastyManagement.PaysSalary(data, s, b, managed) ? GameClock.Slice(data.Economy.ManagerSalaryPerMonthFarthings, week, GameClock.WeeksPerMonth) : 0;
             // ADR-029: a player's works runs at the staffing the player sets; the AI decides for itself below.
             bool handStaffed = !f.IsAi;
+            bool sellsHere = Trade.Logistics.SellsLocally(data, s, b, sellMasks[b.Firm] ??= Trade.Logistics.SellMask(s, b.Firm));
             int staff = handStaffed ? b.StaffPercent : 100;
             long payroll = WageSystem.Monthly(data, s, b.City, method.WagesPerLevel) * b.Level * staff / 100;
             if (b.PayPremiumPercent > 0) payroll += payroll * b.PayPremiumPercent / 100; // ADR-026 set_pay
@@ -46,10 +51,10 @@ internal static class FirmSystems
             // re-manning a pit is not free), so works don't chatter on and off around break-even.
             long band = data.Economy.RunHysteresis == Fixed.Zero ? 0 : (data.Economy.RunHysteresis * UnitOutputValue(data, s, b.City, r)).Floor();
             bool runs = handStaffed ? staff > 0
-                : !b.AutoSellOutputs || (b.Status == BuildingStatus.Unprofitable ? margin > band : margin > -band);
+                : !sellsHere || (b.Status == BuildingStatus.Unprofitable ? margin > band : margin > -band);
             // A works selling here stops while more than two months of its output still waits on offer unsold (ADR-027 pacing):
             // the local price says a batch pays, but the market is not taking what it already has.
-            if (!handStaffed && runs && b.AutoSellOutputs && Trade.Logistics.Paced(data) && r.Outputs.Length > 0)
+            if (!handStaffed && runs && sellsHere && Trade.Logistics.Paced(data) && r.Outputs.Length > 0)
             {
                 var o = r.Outputs[0];
                 if (f.OnOffer[s.Ix(b.City, o.Good)] > 2 * o.Quantity * method.BatchesPerLevel * b.Level) runs = false;
@@ -65,14 +70,25 @@ internal static class FirmSystems
             long inVal = 0, units = 0; // input value per batch at the prices the margin used
             foreach (var i in r.Inputs) { inVal += i.Quantity * Markets.UnitValue(data, s, b.City, i.Good); units += i.Quantity; }
 
+            // Units of each input this works bought at market this week (the rest it uses is own supply).
+            boughtNow.Clear();
             if (b.AutoBuyInputs && runs)
-                foreach (var i in r.Inputs)
+                for (int k = 0; k < r.Inputs.Length; k++)
                 {
+                    var i = r.Inputs[k];
                     long need = cap * i.Quantity - f.Inventory[s.Ix(b.City, i.Good)];
                     if (need <= 0) continue;
+                    // Own supply first: the firm's own goods waiting on offer in this town come back off offer before
+                    // the works buys the same good through a broker (it would pay the ask while its own stock sells at the bid).
+                    if (f.OnOffer[s.Ix(b.City, i.Good)] > 0)
+                    {
+                        need -= Trade.Logistics.Withdraw(s, f, b.City, i.Good, need);
+                        if (need <= 0) continue;
+                    }
                     long mid = Markets.UnitValue(data, s, b.City, i.Good);
                     var (got, paid) = Markets.Buy(data, s, f, b.City, i.Good, Markets.BuyableWithin(data, s, b.City, i.Good, need, Markets.AutoBuyCeiling));
                     if (got <= 0) continue;
+                    boughtNow[k] = got;
                     // What buying through the market cost over its middle price: the broker's commission, and the rest is the spread.
                     long fee = Markets.FeeIn(data, s, b.City, i.Good, paid, purchase: true);
                     b.Book(Building.Acct.InputUnitsBought, got);
@@ -94,7 +110,16 @@ internal static class FirmSystems
 
             if (batches > 0)
             {
-                foreach (var i in r.Inputs) f.Inventory[s.Ix(b.City, i.Good)] -= batches * i.Quantity;
+                for (int k = 0; k < r.Inputs.Length; k++)
+                {
+                    var i = r.Inputs[k];
+                    int ix = s.Ix(b.City, i.Good);
+                    f.Inventory[ix] -= batches * i.Quantity;
+                    // Own supply used counts as disposed of for honest books: a works whose output the firm's own works use
+                    // next door has not left it unsold (it is transferred at the quoted price, as the user books it).
+                    long own = Math2.MaxLong(0, batches * i.Quantity - boughtNow[k]);
+                    if (own > 0 && f.SoldUnitsThisMonth.Length > 0) f.SoldUnitsThisMonth[ix] = Math2.SatAdd(f.SoldUnitsThisMonth[ix], own);
+                }
                 // Share of output not delivered: agency loss (ADR-005, with appointees), then know-how (Dynasty.Productivity).
                 Fixed loss = Fixed.One - (Fixed.One - Dynasty.DynastyManagement.BuildingLoss(data, s, b, managed))
                     * Dynasty.Productivity.KnowHowFactor(data, s, b, managed);
@@ -127,16 +152,18 @@ internal static class FirmSystems
     private static void WriteDownUnsold(GameData data, WorldState s)
     {
         var made = new long[s.Stock.Length];
+        var masks = new bool[s.Firms.Count][];
+        bool Sells(Building x) => Trade.Logistics.SellsLocally(data, s, x, masks[x.Firm] ??= Trade.Logistics.SellMask(s, x.Firm));
         foreach (var b in s.Buildings)
         {
-            if (!b.AutoSellOutputs || b.BatchesThisMonth <= 0 || s.Firms[b.Firm].Bankrupt) continue;
+            if (!Sells(b) || b.BatchesThisMonth <= 0 || s.Firms[b.Firm].Bankrupt) continue;
             foreach (var o in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
                 made[s.Ix(b.City, o.Good)] = Math2.SatAdd(made[s.Ix(b.City, o.Good)], b.BatchesThisMonth * o.Quantity);
         }
         foreach (var b in s.Buildings)
         {
             var f = s.Firms[b.Firm];
-            if (!b.AutoSellOutputs || b.BatchesThisMonth <= 0 || f.Bankrupt || f.SoldUnitsThisMonth.Length == 0) continue;
+            if (!Sells(b) || b.BatchesThisMonth <= 0 || f.Bankrupt || f.SoldUnitsThisMonth.Length == 0) continue;
             long cut = 0;
             foreach (var o in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
             {
@@ -144,7 +171,7 @@ internal static class FirmSystems
                 // The firm's own sales in this town against all its local-selling works' output of the good there.
                 long total = 0;
                 foreach (var x in s.Buildings)
-                    if (x.Firm == b.Firm && x.City == b.City && x.AutoSellOutputs && x.BatchesThisMonth > 0)
+                    if (x.Firm == b.Firm && x.City == b.City && Sells(x) && x.BatchesThisMonth > 0)
                         foreach (var xo in data.Recipes[Tech.Technology.Of(data, x).Recipe].Outputs)
                             if (xo.Good == o.Good) total = Math2.SatAdd(total, x.BatchesThisMonth * xo.Quantity);
                 long sold = f.SoldUnitsThisMonth[ix];
@@ -168,29 +195,26 @@ internal static class FirmSystems
     }
 
     /// <summary>
-    /// Weekly, after production and shipping: works set to sell locally sell the week's output in one sale
-    /// (never pushing the price down more than AutoSellFloor). One sale per firm, town and good, in canonical order.
+    /// Weekly, after production and shipping, under unpaced rules (economy.absorptionShare = 0): Sell orders sell the free surplus
+    /// over their hold-back in one sale (never pushing the price down more than AutoSellFloor), in order of creation.
     /// Weekly rather than daily so markets and treasuries move once a week, with production (Cem, 2026-12-13; ADR-004).
     /// </summary>
     public static void WeeklySales(GameData data, WorldState s)
     {
-        foreach (var f in s.Firms)
+        // Unpaced rules: each Sell order (ADR-039) sells the free surplus over its hold-back at once, within its floor.
+        foreach (var o in s.Orders)
         {
-            if (f.Bankrupt) continue;
-            bool[]? sells = null;
-            foreach (var b in s.Buildings)
-            {
-                if (b.Firm != f.Index || !b.AutoSellOutputs) continue;
-                sells ??= new bool[f.Inventory.Length];
-                foreach (var o in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs) sells[s.Ix(b.City, o.Good)] = true;
-            }
-            if (sells is null) continue;
-            for (int ix = 0; ix < sells.Length; ix++)
-            {
-                if (!sells[ix] || f.Inventory[ix] <= 0) continue;
-                int city = ix / s.GoodCount, good = ix % s.GoodCount;
-                Markets.Sell(data, s, f, city, good, Markets.SellableWithin(data, s, city, good, f.Inventory[ix], Markets.AutoSellFloor));
-            }
+            if (o.Kind != OrderKind.Sell) continue;
+            o.LastWeek = 0;
+            if (!o.Enabled) continue;
+            var f = s.Firms[o.Firm];
+            int ix = s.Ix(o.City, o.Good);
+            if (f.Bankrupt || f.Inventory[ix] <= 0) continue;
+            long surplus = f.Inventory[ix] - Trade.Logistics.SellHoldBack(data, s, o);
+            if (surplus <= 0) continue;
+            long q = o.PriceLimit > 0 ? Markets.SellableAbove(data, s, o.City, o.Good, surplus, o.PriceLimit)
+                : Markets.SellableWithin(data, s, o.City, o.Good, surplus, Markets.AutoSellFloor);
+            o.LastWeek = Markets.Sell(data, s, f, o.City, o.Good, q).qty;
         }
     }
 
