@@ -48,3 +48,8 @@ Lane detection is by route endpoints (from, to, good). A multi-hop player route 
 ## Decision
 Land `carriersPayWedge: true` with `carrierYieldMultiplier: 1.2`. Keep the incumbent keys in the code, off, until the integration
 problem has a fix. The candidate fix is incumbents with a sunk-labour share below 1, so they are partly price-elastic.
+
+## Addendum (2026-12-14): honest works books
+Cem chose "Honest books + add alkali buyers". `economy.worksProfitOnSales`: a works selling locally books profit only on the
+share of its month's output that its firm sold in that town (the rest is written off from Sales). The build estimate sells only
+what the town absorbs in a month. Interim soda demand in cities.json `industrialDemandPerMonth` (calibration log, 2026-12-14).
