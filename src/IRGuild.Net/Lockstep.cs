@@ -91,11 +91,19 @@ public abstract class LockstepPeer : IDisposable
     public static string? CanonicalStart(GameData data, string? start) =>
         string.IsNullOrWhiteSpace(start) ? null : StartSpec.Parse(start).Canonical(data).ToString();
 
+    /// <summary>A nickname as the lobby keeps it: trimmed, control characters dropped, at most 24 chars; null if nothing is left.</summary>
+    public static string? CleanName(string? name)
+    {
+        var s = new string((name ?? "").Where(ch => !char.IsControl(ch)).ToArray()).Trim();
+        if (s.Length > Wire.MaxNameChars) s = s[..Wire.MaxNameChars].Trim();
+        return s.Any(char.IsLetterOrDigit) ? s : null;
+    }
+
     /// <summary>A firm id from a player name: printable, unique among seats, not a reserved or AI firm id.</summary>
     public static string FirmIdFor(GameData data, string name, IEnumerable<string> taken)
     {
-        var clean = new string((name ?? "").Trim().Where(ch => char.IsLetterOrDigit(ch) || ch == ' ' || ch == '-' || ch == '_').ToArray());
-        if (clean.Length > 24) clean = clean[..24];
+        var clean = new string((name ?? "").Trim().Where(ch => char.IsLetterOrDigit(ch) || ch is ' ' or '-' or '_' or '&' or '\'').ToArray()).Trim();
+        if (clean.Length > Wire.MaxHouseChars) clean = clean[..Wire.MaxHouseChars].Trim();
         if (clean.Length == 0) clean = "Player";
         var used = new HashSet<string>(taken, StringComparer.OrdinalIgnoreCase) { Simulation.PlayerFirmId };
         foreach (var ai in data.Scenario.AiFirms) { used.Add(ai.Id); used.Add(ai.Name); }
@@ -136,8 +144,10 @@ public sealed class LockstepHost : LockstepPeer
     /// <param name="relayUrl">Hosted relay (ADR-010); null = direct only.</param>
     public LockstepHost(GameData data, string name, int? port = Wire.DefaultPort, string? relayUrl = null) : base(data, name)
     {
-        Seats = new[] { new LobbySeat(0, name, FirmIdFor(data, name, Array.Empty<string>())) };
+        string nick = CleanName(name) ?? "Host";
+        Seats = new[] { new LobbySeat(0, nick, FirmIdFor(data, nick, Array.Empty<string>())) { Colour = Wire.HouseColours[0], Ready = true } };
         MySeat = 0;
+        StartOption = data.Scenario.StartOptions.FirstOrDefault()?.Id;
         if (!string.IsNullOrWhiteSpace(relayUrl)) { _relay = new RelayHostLink(relayUrl, c => _incoming.Enqueue(c)); }
         if (port is null) return;
         try
@@ -160,6 +170,70 @@ public sealed class LockstepHost : LockstepPeer
         }) { IsBackground = true, Name = "irguild-net-accept" };
         t.Start();
     }
+
+    // ---- Lobby (protocol 9) -------------------------------------------------------------------------------------------
+
+    /// <summary>Every guest has said they are ready (true with no guests). The client greys out Start until then.</summary>
+    public bool AllReady => Seats.All(s => s.Seat == 0 || s.Ready);
+
+    /// <summary>Set the match options everyone sees in the lobby (the default start, debates, rival houses and skill).
+    /// Changing them clears every guest's ready flag. Returns why not, or null.</summary>
+    public string? SetMatchOptions(string? start = null, bool? debates = null, int? aiHouses = null, string? aiDifficulty = null, bool defaultAiHouses = false)
+    {
+        if (Started) return "The game has started.";
+        var scen = Data.Scenario;
+        if (start != null && scen.StartOptions.All(o => o.Id != start)) return $"Unknown start '{start}'.";
+        if (aiHouses is { } n && (n < 0 || n > scen.AiFirms.Length)) return $"Rival houses must be 0 to {scen.AiFirms.Length}.";
+        if (aiDifficulty != null && scen.AiDifficultyIndex(aiDifficulty) < 0) return $"Unknown rival skill '{aiDifficulty}'.";
+        if (start != null) StartOption = start;
+        if (debates is { } d) InteractiveDebates = d;
+        if (aiHouses != null || defaultAiHouses) AiHouses = aiHouses;
+        if (aiDifficulty != null) AiDifficulty = aiDifficulty;
+        Seats = Seats.Select(s => s.Seat == 0 ? s : s with { Ready = false }).ToArray();
+        BroadcastLobby();
+        return null;
+    }
+
+    /// <summary>Change the host's own seat (nickname, house, colour, start). Returns why not, or null.</summary>
+    public string? EditMySeat(LobbySeat wanted) => Started ? "The game has started." : EditSeat(0, wanted with { Ready = true });
+
+    /// <summary>Apply a seat's wanted settings: nickname 1–24 chars and unique, house name up to 32 and unique, a free colour,
+    /// a known start. Any change other than the ready flag clears ready. The firm id follows the house (or nickname).</summary>
+    private string? EditSeat(int seatNo, LobbySeat wanted)
+    {
+        var cur = Seats.First(s => s.Seat == seatNo);
+        var others = Seats.Where(s => s.Seat != seatNo).ToList();
+        string? name = CleanName(wanted.Name);
+        if (name is null) return "A nickname needs at least one letter or digit.";
+        if (others.Any(s => string.Equals(s.Name, name, StringComparison.OrdinalIgnoreCase))) return $"Someone here is already called {name}.";
+        string? house = string.IsNullOrWhiteSpace(wanted.House) ? null : wanted.House.Trim();
+        if (house is { Length: > Wire.MaxHouseChars }) house = house[..Wire.MaxHouseChars].Trim();
+        if (house != null && others.Any(s => string.Equals(s.House, house, StringComparison.OrdinalIgnoreCase))) return $"Another player's house is already called {house}.";
+        string? colour = wanted.Colour ?? cur.Colour;
+        if (colour != null && !Wire.HouseColours.Contains(colour)) return $"Unknown colour '{colour}'.";
+        if (colour != null && others.Any(s => s.Colour == colour)) return "Another player has that colour.";
+        string? start;
+        try { start = CanonicalStart(Data, wanted.Start); }
+        catch (ArgumentException e) { return e.Message; }
+        var next = cur with { Name = name, House = house, Colour = colour, Start = start };
+        bool edited = next != cur;
+        next = next with { Ready = seatNo == 0 || (!edited && wanted.Ready) };
+        if (next.Name != cur.Name || next.House != cur.House)
+            next = next with { FirmId = FirmIdFor(Data, house ?? name, others.Select(s => s.FirmId)) };
+        Seats = others.Append(next).OrderBy(s => s.Seat).ToArray();
+        BroadcastLobby();
+        return null;
+    }
+
+    private string UniqueName(string name)
+    {
+        string n = name;
+        for (int i = 2; Seats.Any(s => string.Equals(s.Name, n, StringComparison.OrdinalIgnoreCase)); i++) n = $"{name} {i}";
+        return n;
+    }
+
+    /// <summary>Start the match with the options set in the lobby.</summary>
+    public void StartMatch(ulong seed) => StartMatch(seed, StartOption ?? Data.Scenario.StartOptions[0].Id, InteractiveDebates, AiHouses, AiDifficulty);
 
     /// <summary>Close the lobby and start the match for everyone seated.</summary>
     /// <param name="debates">Pause for Great Debates (players pledge, speak, rebut). Off until the client has the debate screens.</param>
@@ -229,12 +303,11 @@ public sealed class LockstepHost : LockstepPeer
     public void ChooseStart(string? start)
     {
         if (Started) return;
-        var canon = CanonicalStart(Data, start);
-        Seats = Seats.Select(s => s.Seat == 0 ? s with { Start = canon } : s).ToArray();
-        BroadcastLobby();
+        var err = EditMySeat(Seats.First(s => s.Seat == 0) with { Start = start });
+        if (err != null) throw new ArgumentException(err);
     }
 
-    public void Chat(string text) { Broadcast(new NetMessage { T = "chat", Name = MyName, Text = text }); RaiseNotice($"{MyName}: {text}"); }
+    public void Chat(string text) { var me = Seats.First(s => s.Seat == 0).Name; Broadcast(new NetMessage { T = "chat", Name = me, Text = text }); RaiseNotice($"{me}: {text}"); }
 
     /// <summary>Advance the shared world one tick: tell everyone, then step locally.</summary>
     public void StepOnce()
@@ -331,12 +404,20 @@ public sealed class LockstepHost : LockstepPeer
                     break;
                 }
                 int next = Enumerable.Range(1, MaxSeats).First(n => Seats.All(s => s.Seat != n));
-                seat = new LobbySeat(next, string.IsNullOrWhiteSpace(m.Name) ? $"Player {next + 1}" : m.Name!.Trim(),
-                    FirmIdFor(Data, m.Name ?? "", Seats.Select(s => s.FirmId)));
+                string nick = UniqueName(CleanName(m.Name) ?? $"Player {next + 1}");
+                seat = new LobbySeat(next, nick, FirmIdFor(Data, nick, Seats.Select(s => s.FirmId)))
+                    { Colour = Wire.HouseColours.First(c => Seats.All(s => s.Colour != c)) };
                 Seats = Seats.Append(seat).OrderBy(s => s.Seat).ToArray();
                 conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat, Classify = CanClassifySpeech });
                 BroadcastLobby();
+                conn.Send(LobbyMessage()); // the joiner is not in the broadcast list until this message is handled
                 RaiseNotice($"{seat.Name} joined from {conn.Remote}.");
+                break;
+            case "seat":
+                if (seat.Seat < 0 || Started || m.Mine is null) break;
+                var err = EditSeat(seat.Seat, m.Mine);
+                if (err != null) conn.Send(new NetMessage { T = "notice", Text = err });
+                seat = Seats.First(s => s.Seat == seat.Seat);
                 break;
             case "cmd":
                 if (seat.Seat < 0 || m.Cmd is null || Sim is null) break;
@@ -356,17 +437,11 @@ public sealed class LockstepHost : LockstepPeer
                 if (seat.Seat < 0 || string.IsNullOrWhiteSpace(m.Text)) break;
                 HearSpeech(seat.FirmId, seat.Name, m.Text);
                 break;
-            case "family": // lobby: the guest picks their own family (ADR-032)
+            case "family": // lobby: the guest picks their own family (ADR-032); same checks as "seat"
                 if (seat.Seat < 0 || Started) break;
-                try
-                {
-                    var canon = CanonicalStart(Data, m.Start);
-                    int n = seat.Seat;
-                    seat = seat with { Start = canon };
-                    Seats = Seats.Select(s => s.Seat == n ? s with { Start = canon } : s).ToArray();
-                    BroadcastLobby();
-                }
-                catch (ArgumentException e) { conn.Send(new NetMessage { T = "notice", Text = e.Message }); }
+                var ferr = EditSeat(seat.Seat, seat with { Start = string.IsNullOrWhiteSpace(m.Start) ? null : m.Start, Ready = false });
+                if (ferr != null) conn.Send(new NetMessage { T = "notice", Text = ferr });
+                seat = Seats.First(s => s.Seat == seat.Seat);
                 break;
             case "chat":
                 if (seat.Seat < 0 || string.IsNullOrWhiteSpace(m.Text)) break;
@@ -501,9 +576,12 @@ public sealed class LockstepHost : LockstepPeer
         Broadcast(new NetMessage { T = "exec", Cmd = stamped });
     }
 
+    private NetMessage LobbyMessage() =>
+        new() { T = "lobby", Seats = Seats.ToArray(), Start = StartOption, Debates = InteractiveDebates, AiHouses = AiHouses, AiDifficulty = AiDifficulty };
+
     private void BroadcastLobby()
     {
-        Broadcast(new NetMessage { T = "lobby", Seats = Seats.ToArray() });
+        Broadcast(LobbyMessage());
         RaiseLobby();
     }
 
@@ -572,6 +650,35 @@ public sealed class LockstepGuest : LockstepPeer
     /// The host checks it; a bad start comes back as a notice and the seat keeps its old choice.</summary>
     public void ChooseStart(string? start) => _conn.Send(new NetMessage { T = "family", Start = start });
 
+    /// <summary>This guest's seat as the host last broadcast it (null before the welcome).</summary>
+    public LobbySeat? Mine => Seats.FirstOrDefault(s => s.Seat == MySeat);
+
+    /// <summary>Ask the host to change this seat (lobby only). Null arguments keep the current value; pass "" for house or
+    /// start to clear it. The host answers with a new lobby, or a notice saying why not. Editing clears ready.</summary>
+    public void EditSeat(string? name = null, string? house = null, string? colour = null, string? start = null)
+    {
+        var cur = Mine;
+        if (cur is null || Started) return;
+        _conn.Send(new NetMessage { T = "seat", Mine = cur with
+        {
+            Name = name ?? cur.Name,
+            House = house is null ? cur.House : house.Length == 0 ? null : house,
+            Colour = colour ?? cur.Colour,
+            Start = start is null ? cur.Start : start.Length == 0 ? null : start,
+            Ready = false,
+        } });
+        _conn.Flush();
+    }
+
+    /// <summary>Say ready (or not) in the lobby.</summary>
+    public void SetReady(bool ready)
+    {
+        var cur = Mine;
+        if (cur is null || Started) return;
+        _conn.Send(new NetMessage { T = "seat", Mine = cur with { Ready = ready } });
+        _conn.Flush();
+    }
+
     private Simulation? _replay; // a hot-join's world while its journal chunks arrive
     private bool _resyncing, _askedResync;
     /// <summary>True while this guest is rebuilding its world after drifting (the journal chunks are arriving).</summary>
@@ -621,7 +728,11 @@ public sealed class LockstepGuest : LockstepPeer
                 case "welcome": MySeat = m.Seat; CanClassifySpeech = m.Classify; break;
                 case "said": RaiseSpeech(m.Name ?? "", m.Text ?? ""); break;
                 case "reject": RejectReason = m.Text; Disconnected = true; RaiseNotice("Refused: " + m.Text); break;
-                case "lobby": Seats = m.Seats ?? Array.Empty<LobbySeat>(); RaiseLobby(); break;
+                case "lobby":
+                    Seats = m.Seats ?? Array.Empty<LobbySeat>();
+                    StartOption = m.Start; InteractiveDebates = m.Debates; AiHouses = m.AiHouses; AiDifficulty = m.AiDifficulty;
+                    RaiseLobby();
+                    break;
                 case "resume":
                     Seats = m.Seats ?? Seats;
                     Seed = m.Seed;
