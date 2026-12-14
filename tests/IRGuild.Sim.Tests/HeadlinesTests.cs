@@ -14,7 +14,7 @@ public class HeadlinesTests
     {
         var gd = GameData.LoadFromDirectory(TestData.GameDataDir);
         string press = File.ReadAllText(Path.Combine(TestData.GameDataDir, "newspapers.json"))
-            .Replace("\"founded\": 1785", "\"founded\": 1770").Replace("\"founded\": 1821", "\"founded\": 1770");
+            .Replace("\"founded\": 1821", "\"founded\": 1770");
         gd.Press = PressData.Parse(press, gd);
         gd.Press.ResolveTraits(gd.Dynasty);
         gd.Press.Headlines = HeadlinesData.Parse(headlinesJson, gd);

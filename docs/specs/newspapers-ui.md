@@ -1,6 +1,6 @@
 # Newspapers (ADR-030): client spec for the GUI team
 
-The sim side is built by the newspapers thread. Two papers: The Manchester Guardian (Whig, 1821) and The Times (Tory, 1785). This file lists what the client needs to show and send. Layout and style are the
+The sim side is built by the newspapers thread. Two papers: The Manchester Guardian (Whig, 1821) and The Times (Tory; in game from 1770, ahistorically). This file lists what the client needs to show and send. Layout and style are the
 GUI team's call. Cem approves screen mocks before implementation.
 
 ## Data (`WorldSnapshot.Press`, additive)
