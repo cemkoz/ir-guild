@@ -66,3 +66,11 @@ Values are `placeholder-phase1` except the usury dates and Bank Rate path.
   retained profit and suppliers. Credit widens as banks multiply; after 1826 joint-stock banks are larger.
 - Without `lenders.json` the ADR-006 line is used (tests with minimal data).
 - Snapshot: `WorldSnapshot.Credit` (conditions, banks, loans, the player's offers). See CONTRACT.md.
+
+## Addendum (2026-12-14): works draw on an overdraft automatically
+Cem: "let them borrow for staffing + running the factory if it's within the credit limit". With `lenders.json`
+`overdraft.autoForWorks: true`, a non-AI firm with no overdraft takes the largest line its banks offer, paying the usual fee, when
+its works can't pay running costs from cash and credit, or when wages take its cash below zero at month end. This matches what AI
+houses do each January. The line is reviewed yearly as before, and a firm beyond its line still faces the bankruptcy countdown.
+Effect (8 seeds × 30 years): AI houses unchanged (58/64 alive). In bot leagues, bankruptcies go from 2/40 to 4/40, all of them
+the leverager persona, because loss-making works now run on credit until the line is used up.

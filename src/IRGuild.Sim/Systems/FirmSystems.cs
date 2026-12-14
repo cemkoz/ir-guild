@@ -81,6 +81,8 @@ internal static class FirmSystems
 
             long batches = runs ? cap : 0;
             foreach (var i in r.Inputs) batches = Math2.MinLong(batches, f.Inventory[s.Ix(b.City, i.Good)] / i.Quantity);
+            // A player's works short of cash for running costs draws on an overdraft if its banks offer one (lenders.json autoForWorks).
+            if (!f.IsAi && convPerBatch > 0 && batches > 0 && f.Spendable < batches * convPerBatch) CreditSystem.AutoOverdraft(data, s, f);
             if (convPerBatch > 0) batches = Math2.MinLong(batches, Math2.MaxLong(0, f.Spendable) / convPerBatch);
 
             b.Status = batches > 0 ? BuildingStatus.Working
@@ -200,6 +202,7 @@ internal static class FirmSystems
             Trade.Agencies.Upkeep(data, f);
             f.CloseMonth();
             f.CreditLimit = Credit.Limit(data, s, f);
+            if (!f.IsAi && f.Cash < 0) { CreditSystem.AutoOverdraft(data, s, f); f.CreditLimit = Credit.Limit(data, s, f); } // wages run past cash
             f.MonthsInDebt = f.Cash < -f.CreditLimit ? f.MonthsInDebt + 1 : 0;
             if (f.MonthsInDebt == 1 && f.IsPlayer)
                 s.Log(f.Index, $"Your firm is beyond its credit line. Get back within it in {data.Scenario.BankruptcyMonths} months or face bankruptcy.");
