@@ -57,3 +57,8 @@ what the town absorbs in a month. Interim soda demand in cities.json `industrial
 ## Addendum (2026-12-14): background workshops taper
 `economy.backgroundSmoothBand` (0.1): below break-even a background workshop's output falls linearly to 0 at a loss of 10% of
 unit cost, instead of stopping outright. Default 0 keeps the old on/off rule and the old state hash. Calibration log, 2026-12-14.
+
+## Addendum (2026-12-14): damped carriers
+`economy.carrierFlowMemory` (0.1): carriers set a lane's weekly flow to a slow average of past flows plus
+traderShareOfStockPerMonth × the gap-closing quantity, instead of adding that term to last week's flow. The old rule cycled on
+thin lanes (Newcastle coal to London 0 ↔ 18k a week). WorldState.CarrierFlowAvg (hashed; empty when 0). Calibration log, 2026-12-14.

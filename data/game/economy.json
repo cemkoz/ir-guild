@@ -82,5 +82,6 @@
   "warehouseUpkeepPerMonthFarthings": 1920,
   "storagePerTonneMonthFarthings": 12,
   "warehouseExpandTonnes": 100,
-  "warehouseExpandFarthings": 144000
+  "warehouseExpandFarthings": 144000,
+  "carrierFlowMemory": 0.1
 }

@@ -1280,7 +1280,7 @@
       {
         "good": "raw_cotton",
         "baseOutputPerMonth": 20000,
-        "supplyElasticity": 0.6,
+        "supplyElasticity": 1.0,
         "annualShockSd": 0.2
       }
     ],

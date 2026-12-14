@@ -393,6 +393,21 @@
         "cities": [
           "us_south"
         ]
+      },
+      {
+        "id": "indian_export_cotton",
+        "name": "Indian cotton for Lancashire",
+        "kind": "supply",
+        "startYear": 1815,
+        "endYear": 1870,
+        "meanAnnualGrowth": 0.06,
+        "annualSd": 0.03,
+        "announcedYear": 1814,
+        "calibration": "fit 2026-12-14 to raw_cotton_imports_by_origin (India ~10-15% of UK imports 1820-1860)",
+        "notes": "After the Charter Act of 1813 opens India to private traders, Surat and Dhollera cotton is grown and shipped for Lancashire.",
+        "cities": [
+          "bombay"
+        ]
       }
     ],
     "freightClass": "bulk"
