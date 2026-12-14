@@ -63,7 +63,7 @@ inside Other); `NotInWorksProfit` (AI restarts). Example: `"Other":5760,"WagesOu
 - **Resale** (`demolish_building`): the refund goes to cash with no ledger line (capital), not in either profit.
 - **Collateral**: credit limits are secured on plant and stock (ADR-006/014); no cost line until interest, which is in Finance.
 - **Unsold write-down after losses**: the write-down counts the works' *made* units, so output already lost is written off a second
-  time. Fix written; it changes AI balance, so it is with Cem (see below). Until then `WriteDown` can exceed delivered output × price.
+  time. Fixed (Cem chose to merge it): the write-down now counts delivered units only.
 
 ## P1 — Standing orders
 
@@ -155,8 +155,8 @@ none, so look for a Keep order or a Send order above it taking the stock first �
   adult of the family; otherwise just the death. The client needs no change for this.
 
 ### A woman heading the firm
-Checked: under current rules she does **not** practise (only a male head did), so her know-how decays while she runs the works. Fix
-written; it changes AI balance, so it is with Cem. The `Learning.Practises` field shows the rule as it stands.
+Fixed: she practises the family's trades like any head (before, only a male head did, so her know-how decayed). `Learning.Practises`
+shows it.
 
 ## P2 — Steam and sites
 

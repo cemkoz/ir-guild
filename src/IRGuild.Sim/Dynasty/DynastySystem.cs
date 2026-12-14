@@ -566,7 +566,7 @@ public static class DynastySystem
                     else if (dd.IndustryOfBuildingType[b.Type] is int n && n >= 0) practise[n] = true;
                 }
                 // The head attends to the family's works whoever she or he is (a widow heading the firm practises too).
-                else if (p.Male && fam.Head == p.Id) foreach (var n in headInd[fam.Index]) practise[n] = true;
+                else if (fam.Head == p.Id) foreach (var n in headInd[fam.Index]) practise[n] = true;
                 else if (p.Male && p.Family == p.BirthFamily && headInd[fam.Index].Count > 0) practise[headInd[fam.Index][0]] = true;
             }
             bool track = fam.Firm >= 0 && !s.Firms[fam.Firm].IsAi;

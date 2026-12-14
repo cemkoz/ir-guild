@@ -187,6 +187,41 @@ public class PlaytestFieldsTests
     // ───────── P2 family ─────────
 
     [Fact]
+    public void AWomanHeadingTheFirm_PractisesItsTrade()
+    {
+        var sim = Merchant();
+        sim.State.Firms[0].Cash += 2_400_000;
+        sim.Execute(new BuildCommand(0, P, "manchester", "spinning_mill")); // a works for the head to attend to
+        var st = sim.State.Dynasty;
+        var fam = st.Families[0];
+        var head = st.People[fam.Head];
+        var wife = st.People[head.Spouse];
+        fam.Head = wife.Id; // the widow takes the firm (her husband still alive keeps the test simple: only the head practises)
+        foreach (var p in st.Members(0)) if (p.Male) p.LeftYear = 1770;
+        sim.RunTicks(Simulation.TicksPerYear + 1);
+        Assert.Equal(wife.Id, fam.Head);
+        Assert.Equal(1771, wife.LearnYear);
+        Assert.Contains(wife.PracticedLastYear, x => x > Fixed.Zero);
+        var snapWife = sim.Snapshot().Families!.Single(f => f.Firm == P).Members.Single(m => m.Id == wife.Id);
+        Assert.NotEmpty(snapWife.Learning!.Practises);
+        Assert.Contains(snapWife.Learning.LastPractisedPermille, x => x > 0);
+    }
+
+    [Fact]
+    public void WriteDown_CountsDeliveredOutputOnly_NotWhatWasLost()
+    {
+        var sim = Merchant();
+        sim.State.Firms[0].Cash += 4_800_000;
+        sim.Execute(new BuildCommand(0, P, "sheffield", "alkali_works"));
+        for (int m = 0; m < 3; m++) sim.StepMonth();
+        var snap = sim.Snapshot();
+        var a = snap.Buildings.Single(x => x.Firm == P && x.Type == "alkali_works").RecentAccounts![^1];
+        long price = snap.Cities.Single(c => c.Id == "sheffield").Markets.Single(m => m.Good == "soda").PriceFarthings;
+        Assert.True(a.OutputLost > 0 && a.WriteDown > 0);
+        Assert.True(a.WriteDown <= (a.OutputMade - a.OutputLost) * price, $"write-down {a.WriteDown} > delivered {(a.OutputMade - a.OutputLost)} × {price}");
+    }
+
+    [Fact]
     public void Death_ToldAsLosingKnowHow_OnlyWhenItWasLost()
     {
         var sim = Merchant();
