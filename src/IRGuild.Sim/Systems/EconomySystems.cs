@@ -151,8 +151,10 @@ internal static class EconomySystems
     {
         for (int c = 0; c < s.CityCount; c++)
         {
-            foreach (var ind in data.Cities[c].Industries)
+            var industries = data.Cities[c].Industries;
+            for (int slot = 0; slot < industries.Length; slot++)
             {
+                var ind = industries[slot];
                 var r = data.Recipes[ind.Recipe];
                 if (!s.Introduced(data, r.Outputs[0].Good)) continue;
                 Fixed growth = s.GrowthFactor(data, c, r.Outputs[0].Good);
@@ -161,9 +163,55 @@ internal static class EconomySystems
                 // Secular supply trends of the main output scale background industry too (workforce and capital; technique is in outFactor).
                 // Busts (ADR-021) scale the town's background capacity in its main output down.
                 Fixed trend = s.SupplyTrend[s.Ix(c, r.Outputs[0].Good)] * BoomSystem.Factor(s, s.Ix(c, r.Outputs[0].Good));
-                RunBackground(data, s, c, ind.Recipe, (growth * trend * outFactor).MulRound(ind.BatchesPerMonth), week, data.Economy.BackgroundCostMultiplier);
+                var e = data.Economy;
+                if (e.IncumbentMode == 0)
+                {
+                    RunBackground(data, s, c, ind.Recipe, (growth * trend * outFactor).MulRound(ind.BatchesPerMonth), week, e.BackgroundCostMultiplier);
+                    continue;
+                }
+                // ADR-031 draft: incumbents run σ of the town's capacity (or σ on top), the rest stays a switching background.
+                Fixed bgShare = e.IncumbentOnTop ? Fixed.One : Fixed.One - e.IncumbentShare;
+                if (bgShare > Fixed.Zero)
+                    RunBackground(data, s, c, ind.Recipe, (growth * trend * outFactor * bgShare).MulRound(ind.BatchesPerMonth), week, e.BackgroundCostMultiplier);
+                if (e.IncumbentShare <= Fixed.Zero) continue;
+                Fixed incOut = e.IncumbentTechLocked ? LockedOutputFactor(data, type, c) : outFactor;
+                if (e.IncumbentMode == 3) incOut *= s.IncumbentCapacity[c * WorldState.IncumbentStride(data) + slot];
+                long incBatches = (growth * trend * incOut * e.IncumbentShare).MulRound(ind.BatchesPerMonth);
+                if (e.IncumbentCrowdOut > Fixed.Zero && r.Outputs.Length > 0)
+                    incBatches = Math2.MaxLong(0, incBatches - e.IncumbentCrowdOut.MulRound(FirmCapacity(data, s, c, r.Outputs[0].Good)) / Math2.MaxLong(1, r.Outputs[0].Quantity));
+                RunBackground(data, s, c, ind.Recipe, incBatches, week, e.BackgroundCostMultiplier, slot);
             }
         }
+    }
+
+    /// <summary>Base method's background output relative to the 1770 mix (1 abroad or without methods).</summary>
+    private static Fixed LockedOutputFactor(GameData data, int type, int city)
+    {
+        var tech = data.Technology;
+        if (type < 0 || data.Cities[city].Abroad || tech.MethodsOf[type].Length <= 1) return Fixed.One;
+        return tech.Methods[tech.BaseOf[type]].BackgroundOutput / tech.InitialOutputIndex[type];
+    }
+
+    private static Fixed LockedCostFactor(GameData data, int type, int city)
+    {
+        var tech = data.Technology;
+        if (type < 0 || data.Cities[city].Abroad || tech.MethodsOf[type].Length <= 1) return Fixed.One;
+        return tech.Methods[tech.BaseOf[type]].NonInputCostPerBatch / tech.InitialCostIndex[type];
+    }
+
+    /// <summary>Firms' monthly capacity (units of good g) in town c: works whose method's main output is g.</summary>
+    private static long FirmCapacity(GameData data, WorldState s, int c, int g)
+    {
+        long sum = 0;
+        foreach (var b in s.Buildings)
+        {
+            if (b.City != c || s.Firms[b.Firm].Bankrupt) continue;
+            var m = Tech.Technology.Of(data, b);
+            var outs = data.Recipes[m.Recipe].Outputs;
+            if (outs.Length == 0 || outs[0].Good != g) continue;
+            sum = Math2.SatAdd(sum, m.BatchesPerLevel * b.Level * outs[0].Quantity);
+        }
+        return sum;
     }
 
     /// <summary>Entrants drawn in by booms (ADR-021): extra output of a town × good, run like a background workshop (same recipe,
@@ -186,29 +234,65 @@ internal static class EconomySystems
 
     /// <summary>One week of a background workshop running recipe <paramref name="recipe"/> in town c, up to its monthly batches,
     /// when it pays at local prices and while inputs last.</summary>
-    private static void RunBackground(GameData data, WorldState s, int c, int recipe, long batchesPerMonth, int week, Fixed costMultiplier)
+    private static void RunBackground(GameData data, WorldState s, int c, int recipe, long batchesPerMonth, int week, Fixed costMultiplier, int incumbentSlot = -1)
     {
         var r = data.Recipes[recipe];
+        var e = data.Economy;
+        bool incumbent = incumbentSlot >= 0;
+        bool locked = incumbent && e.IncumbentTechLocked;
         // Technique (ADR-012): the national mix of methods sets running cost and input use (1 abroad).
         int type = data.Technology.TypeOfRecipe[recipe];
-        Fixed costFactor = type >= 0 ? Tech.Technology.CostFactor(data, s, type, c) : Fixed.One;
+        Fixed costFactor = type < 0 ? Fixed.One : locked ? LockedCostFactor(data, type, c) : Tech.Technology.CostFactor(data, s, type, c);
         // Input goods: the union over the type's methods (ADR-018); a recipe with no works type uses its own.
         int[] inGoods = type >= 0 ? data.Technology.InputGoods[type] : r.Inputs.Select(q => q.Good).ToArray();
         var perBatch = new Fixed[inGoods.Length];
         for (int k = 0; k < inGoods.Length; k++)
-            perBatch[k] = type >= 0 ? Tech.Technology.InputPerBatch(data, s, type, c, k) : Fixed.FromInt(r.Inputs[k].Quantity);
+            perBatch[k] = type < 0 ? Fixed.FromInt(r.Inputs[k].Quantity)
+                : locked && !data.Cities[c].Abroad ? Fixed.FromInt(data.Technology.MethodInputs[data.Technology.BaseOf[type]][k])
+                : Tech.Technology.InputPerBatch(data, s, type, c, k);
         // Background producers (putting-out system) are less efficient than a firm's manufactory; boom entrants are new capital
         // and run nearer a firm's cost (booms.json entrantCostMultiplier).
-        long margin = -(costMultiplier * costFactor * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
+        long conv = (costMultiplier * costFactor * WageSystem.BackgroundCostFactor(data, s, c)).MulRound(r.ConversionCostFarthings);
+        long margin = -conv;
         foreach (var o in r.Outputs) margin += o.Quantity * s.PriceFarthings[s.Ix(c, o.Good)];
-        for (int k = 0; k < inGoods.Length; k++) margin -= perBatch[k].MulRound(s.PriceFarthings[s.Ix(c, inGoods[k])]);
-        if (margin <= 0) return;
-
+        long inputCost = 0;
+        for (int k = 0; k < inGoods.Length; k++) inputCost += perBatch[k].MulRound(s.PriceFarthings[s.Ix(c, inGoods[k])]);
+        margin -= inputCost;
         long batches = GameClock.Slice(batchesPerMonth, week, GameClock.WeeksPerMonth);
+        if (!incumbent || e.IncumbentMode == 0)
+        {
+            if (margin <= 0) return;
+        }
+        else if (margin <= 0)
+        {
+            switch (e.IncumbentMode)
+            {
+                case 2: // utilisation falls linearly to 0 at margin = −band × unit cost
+                    long full = e.IncumbentSmoothBand.MulRound(conv + inputCost);
+                    if (full <= 0 || -margin >= full) return;
+                    batches = (long)((Int128)batches * (full + margin) / full);
+                    break;
+                case 3: // as 4, while capacity leaves (no re-entry)
+                case 4: // staffed whatever happens (wages are sunk), but materials are bought only while outputs cover them
+                    if (e.IncumbentMode == 3)
+                    {
+                        int ix = c * WorldState.IncumbentStride(data) + incumbentSlot;
+                        s.IncumbentCapacity[ix] = Fixed.Max(Fixed.Zero, s.IncumbentCapacity[ix] * (Fixed.One - e.IncumbentExitPerMonth / Fixed.FromInt(GameClock.WeeksPerMonth)));
+                    }
+                    if (margin + conv <= 0)
+                    {
+                        s.IncumbentLossFarthings = Math2.SatAdd(s.IncumbentLossFarthings, conv * batches);
+                        return;
+                    }
+                    break;
+            }
+        }
+
         for (int k = 0; k < inGoods.Length; k++)
             if (perBatch[k] > Fixed.Zero)
                 batches = Math2.MinLong(batches, (long)(((Int128)s.Stock[s.Ix(c, inGoods[k])] << 32) / perBatch[k].Raw));
         if (batches <= 0) return;
+        if (incumbent && margin < 0) s.IncumbentLossFarthings = Math2.SatAdd(s.IncumbentLossFarthings, -margin * batches);
         for (int k = 0; k < inGoods.Length; k++)
         {
             long used = perBatch[k].MulRound(batches);
@@ -253,6 +337,15 @@ internal static class EconomySystems
         // Goods already on the way to each market (all carriers), so traders don't pile into the same gap.
         var incoming = new long[s.Stock.Length];
         foreach (var sh in s.InTransit) if (sh.Firm < 0) incoming[s.Ix(sh.ToCity, sh.Good)] = Math2.SatAdd(incoming[s.Ix(sh.ToCity, sh.Good)], sh.Quantity);
+        // ADR-031 draft: lanes a player (any non-AI firm) has goods on, from → to of good g, keyed (from·C + to)·G + g.
+        bool[]? playerLane = null;
+        if (data.Economy.CarrierYieldMultiplier > Fixed.Zero)
+        {
+            playerLane = new bool[s.CityCount * s.CityCount * s.GoodCount];
+            foreach (var sh in s.InTransit)
+                if (sh.Firm >= 0 && !s.Firms[sh.Firm].IsAi && sh.FromCity >= 0)
+                    playerLane[(sh.FromCity * s.CityCount + sh.ToCity) * s.GoodCount + sh.Good] = true;
+        }
         // News (ADR-023): this week's stocks go into the ring; a carrier sees a far market as it was when the last ship
         // or packet left it, until the telegraph or a cable joins the two ends.
         int cells = s.Stock.Length;
@@ -277,7 +370,18 @@ internal static class EconomySystems
                     long carriage = data.Goods[g].WeightTonnes.MulRound(Transport.CostNow(data, s, link.Index, data.Goods[g].Bulk));
                     long net = pTo - pFrom - carriage;
                     // Carriers price in the risk of losing the cargo on the passage (ADR-008).
-                    long minNet = (data.Economy.MinArbitrageMargin + Transport.Era(data, s, link.Index).LossRate).MulRound(pFrom);
+                    // A background trading house (ADR-031 draft) buys and sells through the same markets as anyone: it pays the wedge
+                    // at both ends, so a firm on the same lane at the same costs earns the carriers' margin rather than less than nothing.
+                    Fixed wedges = data.Economy.CarriersPayWedge ? Markets.Wedge(data, s, from, g) + Markets.Wedge(data, s, to, g) : Fixed.Zero;
+                    long minNet = (data.Economy.MinArbitrageMargin + Transport.Era(data, s, link.Index).LossRate + wedges).MulRound(pFrom);
+                    // It leaves a lane a player is working, and comes back only when the gap exceeds k × its cost, so a player
+                    // can't hold a gap open for ever as a free monopoly.
+                    if (playerLane is not null && playerLane[(from * s.CityCount + to) * s.GoodCount + g])
+                    {
+                        Fixed k = data.Economy.CarrierYieldMultiplier;
+                        long cost = carriage + minNet;
+                        minNet = k.MulRound(cost) - carriage;
+                    }
                     // Signed: a gap below the carriers' margin winds the standing flow down.
                     candidates.Add(((net - minNet) * 1000 / Math2.MaxLong(1, pTo), g));
                 }

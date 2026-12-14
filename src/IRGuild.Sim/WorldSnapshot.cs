@@ -27,10 +27,14 @@ public sealed record WorldSnapshot(
 {
     public FirmSnapshot? Player => Firms.FirstOrDefault(f => f.IsPlayer);
 
+    /// <summary>The goods catalogue with each good's national status (Active / Dormant / NotYet), in data order. Clients hide goods
+    /// that are not Active unless the house deals in them (FirmSnapshot.GoodsInPlay). docs/specs/goods-visibility-ui.md.</summary>
+    public IReadOnlyList<GoodSnapshot> Goods { get; init; } = Array.Empty<GoodSnapshot>();
+
     /// <summary>Newspapers (ADR-030); null without newspapers.json.</summary>
     public IRGuild.Sim.Press.PressSnapshot? Press { get; init; }
 
-    /// <summary>ADR-031: the works' profits, line by line, to the firm's operating profit for the last closed month.</summary>
+    /// <summary>ADR-034: the works' profits, line by line, to the firm's operating profit for the last closed month.</summary>
     private static WorksBridge Bridge(WorldState s, Firm f)
     {
         long profit = 0, net = 0;
@@ -51,12 +55,21 @@ public sealed record WorldSnapshot(
     internal static WorldSnapshot From(GameData data, WorldState s)
     {
         var cities = new List<CitySnapshot>(s.CityCount);
+        var madeIn = new bool[s.GoodCount][];
+        for (int g = 0; g < s.GoodCount; g++) madeIn[g] = SnapshotGoods.MadeIn(data, s, g);
+        var marketStatus = new GoodStatus[s.GoodCount][];
+        for (int g = 0; g < s.GoodCount; g++)
+        {
+            marketStatus[g] = new GoodStatus[s.CityCount];
+            for (int c = 0; c < s.CityCount; c++) marketStatus[g][c] = SnapshotGoods.Market(data, s, c, g, madeIn[g]);
+        }
         for (int c = 0; c < s.CityCount; c++)
         {
             var markets = new List<MarketSnapshot>(s.GoodCount);
             for (int g = 0; g < s.GoodCount; g++)
                 markets.Add(new MarketSnapshot(data.Goods[g].Id, s.Stock[s.Ix(c, g)], s.PriceFarthings[s.Ix(c, g)], data.Cities[c].HasMarket[g], s.Produced[s.Ix(c, g)],
-                    s.OnOfferTotal(s.Ix(c, g)), data.Economy.AbsorptionShare.MulRound(Trade.Logistics.AbsorptionBase(s, s.Ix(c, g), s.Offtake[s.Ix(c, g)]))));
+                    s.OnOfferTotal(s.Ix(c, g)), data.Economy.AbsorptionShare.MulRound(Trade.Logistics.AbsorptionBase(s, s.Ix(c, g), s.Offtake[s.Ix(c, g)])))
+                { Status = marketStatus[g][c] });
             var cd = data.Cities[c];
             int nPlots = FirmActions.PlotCount(data, s, c);
             var plots = new List<PlotSnapshot>(nPlots);
@@ -114,8 +127,9 @@ public sealed record WorldSnapshot(
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
                 (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family,
                 Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList(),
-                offers, warehouses, orders) { Storage = f.LastMonth.Storage, WorksBridge = Bridge(s, f) };
+                offers, warehouses, orders) { GoodsInPlay = SnapshotGoods.InPlay(data, s, f), Storage = f.LastMonth.Storage, WorksBridge = Bridge(s, f) };
         }).ToList();
+        var goods = Enumerable.Range(0, s.GoodCount).Select(g => SnapshotGoods.Good(data, s, g, marketStatus[g])).ToList();
 
         var buildings = s.Buildings.Select(b =>
         {
@@ -162,7 +176,7 @@ public sealed record WorldSnapshot(
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
             TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s), SectorBoomSnapshot.All(data, s),
-            IRGuild.Sim.Lines.LineSnapshot.All(data, s)) { Press = IRGuild.Sim.Press.PressSnapshot.From(data, s) };
+            IRGuild.Sim.Lines.LineSnapshot.All(data, s)) { Press = IRGuild.Sim.Press.PressSnapshot.From(data, s), Goods = goods };
     }
 }
 
@@ -323,7 +337,11 @@ public sealed record PlotSnapshot(string Id, string Kind, long? Building, string
 /// <param name="OnOfferTotal">Units all firms have on offer here (ADR-027); the price reads Stock + κ × this.</param>
 /// <param name="AbsorptionPerWeek">Units of goods on offer the market takes at the next weekly fill: θ × this week's offtake so far (every background draw happens at the week start, so this is the whole week but for later purchases).</param>
 public sealed record MarketSnapshot(string Good, long Stock, long PriceFarthings, bool HasMarket = true, long Produced = 0,
-    long OnOfferTotal = 0, long AbsorptionPerWeek = 0);
+    long OnOfferTotal = 0, long AbsorptionPerWeek = 0)
+{
+    /// <summary>Closed (no market here), NotYet (before the good's year), Dormant (nothing to buy, nobody makes it here) or Active.</summary>
+    public GoodStatus Status { get; init; } = GoodStatus.Active;
+}
 public sealed record InventorySnapshot(string City, string Good, long Quantity);
 public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool IsAi, string HomeCity, long Cash, bool Bankrupt, int MonthsInDebt,
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
@@ -331,14 +349,17 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
     long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0, IReadOnlyList<string>? Agencies = null,
     IReadOnlyList<OfferSnapshot>? OnOffer = null, IReadOnlyList<WarehouseSnapshot>? Warehouses = null, IReadOnlyList<OrderSnapshot>? Orders = null)
 {
-    /// <summary>Warehousing last month (ADR-031): upkeep of warehouses away from works and storage over capacity. Was inside Carriage.</summary>
+    /// <summary>Goods the house deals in (held, on offer, made or used by its works, carried on its routes, in its orders), ordinal order.
+    /// Clients always show these, whatever their status.</summary>
+    public IReadOnlyList<string> GoodsInPlay { get; init; } = Array.Empty<string>();
+    /// <summary>Warehousing last month (ADR-034): upkeep of warehouses away from works and storage over capacity. Was inside Carriage.</summary>
     public long Storage { get; init; }
-    /// <summary>Last month's bridge from the sum of the works' profits to the firm's operating profit (ADR-031).</summary>
+    /// <summary>Last month's bridge from the sum of the works' profits to the firm's operating profit (ADR-034).</summary>
     public WorksBridge? WorksBridge { get; init; }
 }
 
 /// <summary>
-/// From the works' profits to the firm's operating profit, last month (ADR-031). Exact:
+/// From the works' profits to the firm's operating profit, last month (ADR-034). Exact:
 /// <c>LastMonthProfit = WorksProfit − UnsoldAndTrading − Carriage − Storage − Finance − Other</c>.
 /// </summary>
 /// <param name="WorksProfit">Sum of the firm's works' <c>ProfitLastMonth</c>: output valued at the town's quoted (middle) price as it is made.</param>

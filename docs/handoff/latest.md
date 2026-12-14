@@ -10,7 +10,7 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
-## Accounts thread, 2026-12-14 (ADR-031)
+## Accounts thread, 2026-12-14 (ADR-034)
 - Works profit (quoted prices, as made) vs firm accounts (cash, as sold) now reconcile via `FirmSnapshot.WorksBridge`.
 - Storage over capacity and warehouse upkeep moved out of Carriage into `Storage`. A player works' restart charge now counts in its `ProfitLastMonth` (AI restart left alone: balance call for Cem).
 - Open: client spec `docs/specs/accounts-bridge-ui.md` (Storage line is urgent: the card's costs don't add up until it lands).

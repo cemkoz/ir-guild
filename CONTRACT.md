@@ -166,7 +166,7 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   Kept in `WorldState` (hashed), so saves (command-log replay) restore it exactly.
 - `BuildingSnapshot.RecentAccounts`: the same months as `WorksMonth { Sales, Inputs, Wages, Running, InputUnitsUsed, InputUnitsBought,
   Commission, Spread }` (Sales − Inputs − Wages − Running = that month's profit; units bought by its own auto-buy, the rest own supply).
-## ADR-031 (works-to-firm bridge, warehousing line, 2026-12-14, additive)
+## ADR-034 (works-to-firm bridge, warehousing line, 2026-12-14, additive)
 - `FirmSnapshot.Storage`: warehousing last month (upkeep away from works + storage over capacity). No longer inside `Carriage`.
 - `FirmSnapshot.WorksBridge { WorksProfit, UnsoldAndTrading, Carriage, Storage, Finance, Other }`:
   `LastMonthProfit = WorksProfit − UnsoldAndTrading − Carriage − Storage − Finance − Other` exactly.
@@ -276,3 +276,6 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
   `advertisement_duty_repeal`, `stamp_duty_repeal`, `paper_duty_repeal`); all α re-fitted. Seat chance gains the press campaign bonus.
 - Selling (fills and instant sales) adds the house's brand premium from its adverts.
 - Saves: rules changed; older command logs do not replay to the same state.
+- Goods visibility (2026-12-14, docs/specs/goods-visibility-ui.md): `MarketSnapshot.Status` (`GoodStatus`: Closed / NotYet / Dormant / Active),
+  `WorldSnapshot.Goods[]` (`GoodSnapshot`: id, name, category, unit, fromYear, tradable, national status), `FirmSnapshot.GoodsInPlay`.
+  Derived at snapshot time; no state, no commands, hashes unchanged.

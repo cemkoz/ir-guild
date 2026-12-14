@@ -411,7 +411,7 @@ public static class Logistics
 
     /// <summary>
     /// Upkeep where the firm keeps a warehouse (holds goods in a town with none of its works), plus storage on tonnes held beyond
-    /// the works' yards and over capacity; booked as warehousing (ADR-031), apart from carriage.
+    /// the works' yards and over capacity; booked as warehousing (ADR-034), apart from carriage.
     /// </summary>
     internal static void MonthEnd(GameData data, WorldState s)
     {

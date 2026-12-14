@@ -1,4 +1,4 @@
-# ADR-031: Works profit reconciles with the firm's accounts; warehousing is its own line
+# ADR-034: Works profit reconciles with the firm's accounts; warehousing is its own line
 
 Status: accepted (2026-12-14).
 

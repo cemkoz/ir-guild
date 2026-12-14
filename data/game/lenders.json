@@ -85,7 +85,8 @@
     "feeFarthings": 4800,
     "minRelationshipMonths": 12,
     "minSigma": 0.3,
-    "collateralShare": 0.4
+    "collateralShare": 0.4,
+    "autoForWorks": true
   },
   "mortgage": {
     "calibration": "placeholder-phase1: two-thirds of land value was the customary limit (L); fee stands for the attorney and conveyancing",

@@ -116,3 +116,12 @@ Scorecard J: 1,179,142 → 6,899 (52 moments).
   cutlery 64/38/29 → 15/29/26; blast furnace 28/24/42 → 36/23/18; steel 36/34/146 → 39/53/48 (crucible steel still high).
   Pooled league 30/19/24 → 28/15/21. Integrated works now earn more than spot works (45/29/32 vs 30/19/24).
 - towns.json refitted (towns-calibrate, gap 8.1%).
+
+## 2026-12-14 — background trading house (ADR-031; Cem chose k = 1.2)
+- `carriersPayWedge: true`: carriers need the wedge (half spread + fee) at both ends on top of their margin, like firms.
+- `carrierYieldMultiplier: 1.2`: on a lane a non-AI firm is shipping, carriers trade only gaps above 1.2 × their cost.
+- Effects (8 seeds): scorecard J to 1815 843 → 588 (Liverpool–Manchester cotton gap z² 422 → 3); AI houses alive 52 → 58/64,
+  leading house's share 45% → 35%; arbitrageur bot −1.9% → 8.3% CAGR (3/8 seeds ~17%). k ≥ 1.3 gives ~25% (lane monopoly).
+- towns.json refitted (towns-calibrate, worst gap 6.3%). Tests: the bill test now filters to the player's bills (the AI trader
+  discounts bills now that it survives); the Manchester town-growth gap after 10 years is asserted at > 2,000 (was 3,000; measured 2,317).
+- Incumbent variants (ADR-031) stay off; see playtest/reports/2026-12-14-incumbents-and-trading-house.md.

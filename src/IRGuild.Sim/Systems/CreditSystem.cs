@@ -345,6 +345,30 @@ public static class CreditSystem
         f.InterestThisMonth += cost;
     }
 
+    /// <summary>
+    /// A player's firm short of cash for its works (wages, running costs) takes the largest overdraft its banks offer, as an AI
+    /// house does each January, if lenders.json overdraft.autoForWorks is set and it has no overdraft yet. The usual fee applies.
+    /// </summary>
+    internal static void AutoOverdraft(GameData data, WorldState s, Firm f)
+    {
+        var cd = data.Credit;
+        if (cd is null || !s.Credit.Enabled || !cd.File.Overdraft.AutoForWorks || f.IsAi || f.Bankrupt) return;
+        foreach (var l in s.Credit.Loans) if (l.Firm == f.Index && l.Kind == LoanKind.Overdraft) return;
+        Bank? best = null;
+        long bestLimit = 0;
+        foreach (var b in s.Credit.Banks)
+        {
+            if (b.Failed || b.Relationship[f.Index] < 0) continue;
+            var (limit, _) = OverdraftOffer(data, s, f, b);
+            if (limit > bestLimit) { best = b; bestLimit = limit; }
+        }
+        long fee = OverdraftFee(cd, bestLimit);
+        if (best is null || bestLimit <= fee) return;
+        ArrangeOverdraft(data, s, f, best, bestLimit);
+        if (f.IsPlayer)
+            s.Log(f.Index, $"Short of cash for your works, you draw on {best.Name}: an overdraft of {Money.Format(bestLimit)} (fee {Money.Format(fee)}), reviewed yearly.");
+    }
+
     internal static Loan ArrangeOverdraft(GameData data, WorldState s, Firm f, Bank b, long limit)
     {
         var cd = data.Credit!;

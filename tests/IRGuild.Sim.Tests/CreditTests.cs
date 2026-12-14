@@ -50,6 +50,23 @@ public class CreditTests
     }
 
     [Fact]
+    public void Works_ShortOfCash_DrawOnAnOverdraft()
+    {
+        var sim = Gentry();
+        sim.State.Firms[0].Cash += 9_600_000;
+        sim.Execute(new BuildCommand(0, P, "birmingham", "hardware_workshop"));
+        Assert.Contains(sim.Snapshot().Buildings, b => b.Firm == P);
+        sim.State.Firms[0].Cash = -480_000; // £500 overdrawn with no line: running costs can't be paid from cash
+        Assert.Empty(sim.Snapshot().Credit!.Loans.Where(l => l.Firm == P));
+        sim.StepMonth();
+        var s1 = sim.Snapshot();
+        Assert.True(s1.Credit!.Loans.Any(l => l.Kind == "overdraft" && l.Firm == P && l.FeesPaid > 0),
+            $"cash {s1.Player!.Cash}; offer {s1.Credit.OffersFor(P)!.Banks.Max(o => o.OverdraftLimit)} {string.Join(";", s1.Credit.OffersFor(P)!.Banks.Select(o => o.OverdraftWhyNot))}");
+        Assert.True(s1.Player!.CreditLimit > 0);
+        Assert.DoesNotContain(s1.Buildings, b => b.Firm == P && b.Status == "NoCash");
+    }
+
+    [Fact]
     public void Build_CanUseAnArrangedOverdraft()
     {
         var sim = Gentry();
@@ -119,14 +136,14 @@ public class CreditTests
         long face = offer.BillFace;
         long cash0 = sim.Snapshot().Player!.Cash;
         sim.Execute(new DiscountBillCommand(sim.Tick, P, bank.Id, face, 2, Renew: false));
-        var loan = sim.Snapshot().Credit!.Loans.Single(l => l.Kind == "bill");
+        var loan = sim.Snapshot().Credit!.Loans.Single(l => l.Kind == "bill" && l.Firm == P);
         long proceeds = face - loan.InterestPaid - loan.FeesPaid;
         Assert.Equal(cash0 + proceeds, sim.Snapshot().Player!.Cash);
         Assert.True(loan.InterestPaid > 0 && loan.FeesPaid > 0);
         // Discount ≈ 5% × 2/12 × face.
         Assert.InRange(loan.InterestPaid, face * 50 * 2 / 12 / 1000 - 1, face * 50 * 2 / 12 / 1000 + 1);
         sim.StepMonth(); sim.StepMonth(); sim.StepMonth();
-        Assert.DoesNotContain(sim.Snapshot().Credit!.Loans, l => l.Kind == "bill");
+        Assert.DoesNotContain(sim.Snapshot().Credit!.Loans, l => l.Kind == "bill" && l.Firm == P);
     }
 
     [Fact]

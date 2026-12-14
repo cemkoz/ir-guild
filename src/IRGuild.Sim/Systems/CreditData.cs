@@ -82,6 +82,8 @@ public sealed class OverdraftDef
     public int MinRelationshipMonths { get; init; } = 12;
     public decimal MinSigma { get; init; } = 0.3m;
     public decimal CollateralShare { get; init; } = 0.4m;
+    /// <summary>A player's works that runs short of cash for wages or running costs takes the best overdraft its banks offer.</summary>
+    public bool AutoForWorks { get; init; }
 }
 
 public sealed class MortgageDef

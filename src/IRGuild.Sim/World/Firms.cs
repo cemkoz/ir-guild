@@ -27,7 +27,7 @@ public sealed class Firm
     public long CarriageThisMonth { get; internal set; }
     public long InvestmentThisMonth { get; internal set; }
     /// <summary>Warehousing this month: upkeep of warehouses away from the firm's works, and storage on tonnes held over capacity
-    /// (ADR-027). Booked apart from carriage so a firm with no routes sees why it pays (ADR-031).</summary>
+    /// (ADR-027). Booked apart from carriage so a firm with no routes sees why it pays (ADR-034).</summary>
     public long StorageThisMonth { get; internal set; }
     /// <summary>Market fees paid this month (already inside purchases and sales; shown so integration's saving is visible).</summary>
     public long MarketFeesThisMonth { get; internal set; }
