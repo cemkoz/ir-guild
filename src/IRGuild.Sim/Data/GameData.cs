@@ -364,6 +364,7 @@ public sealed class GameData
             IncumbentOnTop = economy.IncumbentOnTop,
             CarriersPayWedge = economy.CarriersPayWedge,
             WorksProfitOnSales = economy.WorksProfitOnSales,
+            BackgroundSmoothBand = Fixed.FromDecimal(economy.BackgroundSmoothBand),
             CarrierYieldMultiplier = Fixed.FromDecimal(economy.CarrierYieldMultiplier),
             CreditCollateralShare = Fixed.FromDecimal(economy.CreditCollateralShare),
             CreditInterestAnnual = Fixed.FromDecimal(economy.CreditInterestAnnual),
@@ -717,6 +718,8 @@ public sealed record Economy(int StartYear, Fixed PriceFlexibility, Fixed PriceF
     /// <summary>Honest works books: a works selling locally counts as profit only the share of its month's output that the
     /// firm actually sold in that town; the build estimate sells only what the town absorbs in a month.</summary>
     public bool WorksProfitOnSales { get; init; }
+    /// <summary>Background workshops run full while a batch pays and taper to 0 at margin −b·c (c = unit cost); 0 = on/off at break-even.</summary>
+    public Fixed BackgroundSmoothBand { get; init; }
     /// <summary>On a lane (link, direction, good) where a non-AI firm has goods on the road, carriers trade only a gap above this
     /// multiple of their own cost (carriage + margin + loss + wedges); 0 = they never step back.</summary>
     public Fixed CarrierYieldMultiplier { get; init; }
