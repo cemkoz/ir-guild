@@ -385,7 +385,7 @@ public sealed class Simulation
             m += Data.Cities[c].HasMarket[o.Good] ? Markets.SaleRevenue(Data, State, c, o.Good, qty)
                 : qty * Data.Goods[o.Good].BasePriceFarthings;
         }
-        bool allowed = FirmActions.CanBuildNow(Data, State, c, bt) && me.BuildingType == t && Tech.Technology.Buildable(Data, State, me);
+        bool allowed = FirmActions.CanBuildNow(Data, State, c, bt, -1, me) && me.BuildingType == t && Tech.Technology.Buildable(Data, State, me);
         return (allowed, m);
     }
 

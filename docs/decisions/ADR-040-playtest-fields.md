@@ -31,9 +31,9 @@ who leaves in January and who is learning, and where a steam mule mill may stand
 - The honest-books write-down counts delivered output only (lost output was written off twice), and a woman heading the firm
   practises its trade like any head. AI-only 16 seeds × 40y: AI net worth −15% ± 6% (write-down −8% ± 7%, woman head −7% ± 3%).
 
-## Not decided here (to Cem)
-- Whether the steam mule mill (power_assisted_mule, 1790) still needs a riverside plot; `SiteEligibility` reports the rule either way.
-- Whether order price limits should compare with the all-in price rather than the mid.
+## Later decisions (Cem, 2026-12-14: "go ahead with both")
+- Steam spinning mills may use town and wharf plots as well as riverside: plot kinds per method, ADR-041.
+- Order price limits keep comparing with the mid; the client labels them "market price ≤ / ≥" (spec `playtest-fields.md`).
 
 ## Effect
 - 16 seeds × 40 years AI-only: every firm's net worth and works identical to main; only the state hash differs (new hashed fields).

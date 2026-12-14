@@ -34,7 +34,7 @@ public static class Sites
                 if (!FirmActions.PlotTaken(s, city, p) && (r < 0 || r == firm)) free++;
             }
             if (total == 0) continue;
-            kinds.Add(new PlotKindSite(kind, bt.FitsPlot(kind), open, free, upcoming));
+            kinds.Add(new PlotKindSite(kind, bt.FitsPlot(kind, m), open, free, upcoming));
         }
         var blockers = new List<string>();
         string? reason = null;
@@ -42,13 +42,13 @@ public static class Sites
         if (f.Bankrupt) Block("firm-bankrupt", "The firm is bankrupt.");
         if (!FirmActions.CanBuildAt(data, city, bt))
             Block("no-resource", $"{bt.Name} needs local {data.Goods[bt.RequiresResource].Name.ToLowerInvariant()} deposits, which {c.Name} lacks.");
-        int plot = FirmActions.FreePlot(data, s, city, bt, firm);
+        int plot = FirmActions.FreePlot(data, s, city, bt, firm, m);
         if (plot < 0)
         {
             bool anyKind = kinds.Any(k => k.Fits);
             Block(anyKind ? "no-free-plot" : "no-suitable-plot",
-                anyKind ? $"Every {string.Join(" or ", bt.PlotKinds)} plot open in {c.Name} is taken."
-                        : $"{c.Name} has no {string.Join(" or ", bt.PlotKinds)} plots.");
+                anyKind ? $"Every {FirmActions.PlotPhrase(bt, m)} open in {c.Name} is taken."
+                        : $"{c.Name} has no {FirmActions.PlotPhrase(bt, m)}s.");
         }
         if (m.BuildingType != type) Block("wrong-method", $"{m.Name} is not a method for {bt.Name}.");
         if (m.BackgroundOnly) Block("background-only", $"{m.Name} is not worked in a manufactory.");
@@ -58,7 +58,7 @@ public static class Sites
         if (f.Spendable < bill) Block("no-cash", "Not enough cash or credit.");
         var gate = Dynasty.Experience.Check(data, s, firm, type);
         if (!gate.Ok) Block("know-how", gate.Reason ?? "The house lacks the know-how.");
-        return new SiteEligibility(c.Id, bt.Id, m.Id, bt.PlotKinds.Length == 0 ? GameData.PlotKindNames : bt.PlotKinds, kinds,
+        return new SiteEligibility(c.Id, bt.Id, m.Id, bt.PlotKindsFor(m) is { Length: > 0 } need ? need : GameData.PlotKindNames, kinds,
             plot >= 0 ? FirmActions.PlotId(data, s, city, plot) : null, bill, blockers.Count == 0, blockers, reason);
     }
 

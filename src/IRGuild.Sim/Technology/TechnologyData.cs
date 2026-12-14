@@ -49,6 +49,8 @@ public sealed class MethodFile
     public decimal Scale { get; init; } = 1m;
     /// <summary>Wage of this method's workers relative to the type's (e.g. cottage spinners vs mill hands).</summary>
     public decimal RelativeWage { get; init; } = 1m;
+    /// <summary>Plot kinds a new works with this method may stand on; null = the building type's (ADR-041).</summary>
+    public List<string>? PlotKinds { get; init; }
     /// <summary>Background output per unit of capacity relative to base; null = labour productivity (fixed workforce).</summary>
     public decimal? BackgroundOutput { get; init; }
     public string? Recipe { get; init; }
@@ -70,6 +72,8 @@ public sealed record Method(int Index, string Id, string Name, int BuildingType,
     public string? HistoryId { get; init; }
     public string Calibration { get; init; } = "";
     public string? Notes { get; init; }
+    /// <summary>Plot kinds a new works with this method may stand on, sorted; empty = the building type's (ADR-041).</summary>
+    public string[] PlotKinds { get; init; } = System.Array.Empty<string>();
     /// <summary>Non-input cost per batch (wages + running cost + capital charge), for diffusion and background costs.</summary>
     public Fixed NonInputCostPerBatch { get; init; }
     /// <summary>Whole labour bill of one size level a month at 1770 wages: the works' wages plus the labour share θ of its running cost
@@ -125,6 +129,14 @@ public sealed class TechnologyData
     public static TechnologyData Resolve(TechnologyFile file, GameData data, bool enabled = true)
     {
         static Fixed F(decimal d) => Fixed.FromDecimal(d);
+        static string[] PlotKindsOf(MethodFile mf)
+        {
+            if (mf.PlotKinds is null) return System.Array.Empty<string>();
+            foreach (var k in mf.PlotKinds)
+                if (System.Array.IndexOf(GameData.PlotKindNames, k) < 0) throw new GameDataException($"Method '{mf.Id}': unknown plot kind '{k}'.");
+            if (mf.PlotKinds.Count == 0) throw new GameDataException($"Method '{mf.Id}': plotKinds, when given, lists at least one kind.");
+            return mf.PlotKinds.Distinct().OrderBy(k => k, System.StringComparer.Ordinal).ToArray();
+        }
         var byType = new TypeTechFile?[data.BuildingTypes.Count];
         foreach (var tf in file.Types)
         {
@@ -230,6 +242,7 @@ public sealed class TechnologyData
                     mf.PatentUntilYear ?? 0, mf.LicenceFarthingsPerBatch)
                 {
                     HistoryId = mf.HistoryId, Calibration = mf.Calibration, Notes = mf.Notes, NonInputCostPerBatch = u,
+                    PlotKinds = PlotKindsOf(mf),
                     LabourPerLevel = wages + (theta * lab).MulRound(baseRecipe.ConversionCostFarthings) * x.batches,
                 };
                 if (mf.Base) baseIx = methods.Count;

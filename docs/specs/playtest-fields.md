@@ -13,6 +13,8 @@ raw-cotton Send orders of 4,320 lb a month (two beyond the family's span), after
   default **sell** standing order (see `sell-orders-ui.md`). Part of the December 1790 gap (−£697 works vs +£226 firm) was the
   write-off of yarn the firm's own shed used.
 - **Saves:** this change adds hashed state. Bump `SaveGame.RulesVersion` to **5**. Old saves replay, but their hash check fails.
+- **Since then (all merged):** PR 243 (write-down counts delivered output only; a woman heading the firm practises) and ADR-041
+  (plot kinds per method: steam spinning mills on town/wharf plots). Both change rules: bump `SaveGame.RulesVersion` to **6**.
 
 ## P1 — Works accounts
 
@@ -110,7 +112,10 @@ none, so look for a Keep order or a Send order above it taking the stock first �
   **Bid** = what a unit sold earns (mid − the same wedge). The wedge is `WedgePermille` of the mid (46‰ for Liverpool cotton below).
 - **Every price limit compares with the mid** the trade moves the market to: a buy cap of £x buys until the *mid* would pass £x, so the
   last units cost up to `AllInAtCap` = cap × (1 + wedge) each, all-in. A sell floor stops offers while the *bid* is under it (paced fills),
-  or stops an unpaced sale when the *mid* would fall under it. Label caps "market price ≤ …", not "pay at most …".
+  or stops an unpaced sale when the *mid* would fall under it.
+- **Decided (Cem, 2026-12-14): limits stay on the mid; the label changes.** Label a buy cap **"Buy while market price ≤ £x"**
+  and show beside it "last units cost up to £y all-in" with y = `AllInAtCap` from `QuoteBuyOrder`. Label a floor
+  **"Sell while market price ≥ £x"**. Never "pay at most" / "receive at least": both imply all-in, which the sim does not use.
 
 ### Read-only quotes (no state change; call any time)
 - `sim.QuoteBuyOrder(city, good, qty, capFarthings = 0)` → `BuyQuote(Mid, Ask, Bid, Stock, UnitsWithinCap, Cost, AvgAllIn, MidAfter,
@@ -166,13 +171,17 @@ house; Upcoming = growth plots not yet open); `FirstFreePlot`; `Bill` (farthings
 (codes in Build's order: `firm-bankrupt`, `no-resource`, `no-suitable-plot`, `no-free-plot`, `wrong-method`, `background-only`,
 `not-yet-available`, `obsolete`, `no-cash`, `know-how`); `Reason` (first blocker in words).
 ```json
-{"BuildingType":"spinning_mill","Method":"power_assisted_mule","PlotKindsNeeded":["riverside"],
- "Kinds":[{"Kind":"riverside","Fits":true,"Open":11,"Free":8,"Upcoming":9},{"Kind":"town","Fits":false,"Open":8,"Free":8,"Upcoming":13}],
+{"BuildingType":"spinning_mill","Method":"power_assisted_mule","PlotKindsNeeded":["riverside","town","wharf"],
+ "Kinds":[{"Kind":"riverside","Fits":true,"Open":11,"Free":8,"Upcoming":9},{"Kind":"town","Fits":true,"Open":8,"Free":8,"Upcoming":13}],
  "FirstFreePlot":"riverside-4","Bill":2592000,"CanBuild":false,"Blockers":["not-yet-available","no-cash"],
  "Reason":"Steam mule mill is not available until 1790."}
 ```
-**The steam mule mill still needs a riverside plot** (plot kinds belong to the works type, `spinning_mill`). Whether steam mills
-should also take town/wharf plots is with Cem; if it changes, these fields show it with no client change.
+**Plot kinds now depend on the method (ADR-041, Cem 2026-12-14).** A steam spinning mill (`power_assisted_mule`, and new mills with
+`self_acting_mule` or `ring_spinning_frame`) may stand on riverside, town or wharf plots; a water-frame or hand-mule mill still needs
+riverside. Always read `PlotKindsNeeded` and `Kinds[].Fits` for the method you are offering, never the building type's list: pass the
+method the build screen will use (null = the default new method, which is what `BuildCommand` without a method builds). A works that
+already stands keeps its plot when re-equipped. Build refusals name the method: "A spinning mill with water frames can't go on a town
+plot; it needs a riverside plot."
 
 ### `sim.RetrofitEstimates(buildingId)` → `RetrofitEstimate[]`
 Every method of the works' type except its current one, cheapest national unit cost first: `Method, Name, Kind, FromYear, CanFit, Code`
