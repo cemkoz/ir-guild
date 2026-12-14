@@ -1258,6 +1258,7 @@ public partial class Main : Control
     private static string StatusText(BuildingSnapshot b)
     {
         var g = _statusGame;
+        if (b.StaffPercent == 0) return "Stood down";
         if (b.Status != "NoInputs" || g is null || b.Firm != g.Me) return StatusText(b.Status);
         var d = g.Data;
         var r = d.Recipes[d.BuildingTypes[d.BuildingTypeIndex(b.Type)].Recipe];
@@ -1274,6 +1275,7 @@ public partial class Main : Control
 
     private static string StatusText(string s) => s switch
     {
+        "Unstaffed" => "Stood down",
         "Working" => "Working",
         "NoInputs" => "Idle: no inputs in the warehouse",
         "Unprofitable" => "Idle: doesn't pay at local prices",
