@@ -4,12 +4,12 @@ using IRGuild.Sim;
 using IRGuild.Sim.Data;
 
 // Headless runner for the IR Guild simulation.
-//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--tech-metrics FILE.csv] [--lines FILE.csv] [--start merchant|gentry|none] [--quiet]
+//   irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--tech-metrics FILE.csv] [--lines FILE.csv] [--start PRESET[/TOWN[/EXPERTISE]]|none] [--quiet]
 // Prints the final state hash on the last line as `hash=<sha256>` (CI compares these across OSes).
 
 static int Usage()
 {
-    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--tech-metrics FILE.csv] [--lines FILE.csv] [--start merchant|gentry|none] [--quiet]");
+    Console.Error.WriteLine("usage: irguild-sim run [--seed N] [--years N] [--data DIR] [--metrics FILE.csv] [--monthly-metrics FILE.csv] [--wages FILE.csv] [--credit FILE.csv] [--tech-metrics FILE.csv] [--lines FILE.csv] [--start PRESET[/TOWN[/EXPERTISE]]|none] [--quiet]");
     return 2;
 }
 

@@ -77,14 +77,19 @@ public abstract class LockstepPeer : IDisposable
     public static Simulation CreateSimulation(GameData data, ulong seed, string start, IReadOnlyList<LobbySeat> seats, bool debates = false,
         int? aiHouses = null, string? aiDifficulty = null)
     {
-        var sim = new Simulation(data, seed, start, withPlayer: false, externalFirms: seats.OrderBy(s => s.Seat).Select(s => s.FirmId).ToList(),
-            interactiveDebates: debates, aiHouses: aiHouses, aiDifficulty: aiDifficulty);
+        var ordered = seats.OrderBy(s => s.Seat).ToList();
+        var sim = new Simulation(data, seed, start, withPlayer: false, externalFirms: ordered.Select(s => s.FirmId).ToList(),
+            interactiveDebates: debates, aiHouses: aiHouses, aiDifficulty: aiDifficulty, externalStarts: ordered.Select(s => s.Start).ToList());
         TestSetup?.Invoke(sim);
         return sim;
     }
 
     /// <summary>Tests only: applied identically to every peer's new world on this thread (e.g. to stage a debate).</summary>
     [ThreadStatic] internal static Action<Simulation>? TestSetup;
+
+    /// <summary>Checks a family start and returns its canonical form; null for "use the match's start". Throws ArgumentException.</summary>
+    public static string? CanonicalStart(GameData data, string? start) =>
+        string.IsNullOrWhiteSpace(start) ? null : StartSpec.Parse(start).Canonical(data).ToString();
 
     /// <summary>A firm id from a player name: printable, unique among seats, not a reserved or AI firm id.</summary>
     public static string FirmIdFor(GameData data, string name, IEnumerable<string> taken)
@@ -220,6 +225,15 @@ public sealed class LockstepHost : LockstepPeer
         Broadcast(new NetMessage { T = "speed", Speed = speed });
     }
 
+    /// <summary>Lobby only: the host's own family (ADR-032). Null = the match's start. Throws ArgumentException on a bad start.</summary>
+    public void ChooseStart(string? start)
+    {
+        if (Started) return;
+        var canon = CanonicalStart(Data, start);
+        Seats = Seats.Select(s => s.Seat == 0 ? s with { Start = canon } : s).ToArray();
+        BroadcastLobby();
+    }
+
     public void Chat(string text) { Broadcast(new NetMessage { T = "chat", Name = MyName, Text = text }); RaiseNotice($"{MyName}: {text}"); }
 
     /// <summary>Advance the shared world one tick: tell everyone, then step locally.</summary>
@@ -341,6 +355,18 @@ public sealed class LockstepHost : LockstepPeer
             case "speech":
                 if (seat.Seat < 0 || string.IsNullOrWhiteSpace(m.Text)) break;
                 HearSpeech(seat.FirmId, seat.Name, m.Text);
+                break;
+            case "family": // lobby: the guest picks their own family (ADR-032)
+                if (seat.Seat < 0 || Started) break;
+                try
+                {
+                    var canon = CanonicalStart(Data, m.Start);
+                    int n = seat.Seat;
+                    seat = seat with { Start = canon };
+                    Seats = Seats.Select(s => s.Seat == n ? s with { Start = canon } : s).ToArray();
+                    BroadcastLobby();
+                }
+                catch (ArgumentException e) { conn.Send(new NetMessage { T = "notice", Text = e.Message }); }
                 break;
             case "chat":
                 if (seat.Seat < 0 || string.IsNullOrWhiteSpace(m.Text)) break;
@@ -541,6 +567,10 @@ public sealed class LockstepGuest : LockstepPeer
     public override void Submit(SimCommand cmd) => _conn.Send(new NetMessage { T = "cmd", Cmd = cmd });
 
     public void Chat(string text) => _conn.Send(new NetMessage { T = "chat", Text = text });
+
+    /// <summary>Lobby only: this player's own family (ADR-032), e.g. "gentry/newcastle/mining". Null = the match's start.
+    /// The host checks it; a bad start comes back as a notice and the seat keeps its old choice.</summary>
+    public void ChooseStart(string? start) => _conn.Send(new NetMessage { T = "family", Start = start });
 
     private Simulation? _replay; // a hot-join's world while its journal chunks arrive
     private bool _resyncing, _askedResync;
