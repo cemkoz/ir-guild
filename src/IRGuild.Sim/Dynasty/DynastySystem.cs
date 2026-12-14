@@ -14,7 +14,8 @@ namespace IRGuild.Sim.Dynasty;
 /// </summary>
 public static class DynastySystem
 {
-    internal static void Init(GameData data, WorldState s, string? startOption)
+    /// <param name="humanFamilies">Family spec of each non-AI firm, in firm order (from <see cref="ResolvedStart.Family"/>).</param>
+    internal static void Init(GameData data, WorldState s, IReadOnlyList<FamilySpec?> humanFamilies)
     {
         var dd = data.Dynasty;
         if (dd is null) return;
@@ -23,11 +24,12 @@ public static class DynastySystem
         s.Dynasty = st;
         int year = data.Economy.StartYear;
         var usedSurnames = new HashSet<int>();
+        int human = 0;
         foreach (var f in s.Firms)
         {
             FamilySpec spec = f.IsAi
                 ? file.AiFamilies.FirstOrDefault(a => a.Id == f.Id) ?? file.DefaultAiFamily ?? new FamilySpec()
-                : file.StartOptions.FirstOrDefault(o => o.Id == startOption) ?? file.StartOptions.FirstOrDefault() ?? new FamilySpec();
+                : (human < humanFamilies.Count ? humanFamilies[human++] : null) ?? file.StartOptions.FirstOrDefault() ?? new FamilySpec();
             int surname = spec.Surname is null ? PickSurname(dd, st.Spawn, usedSurnames) : SurnameIndex(dd, spec.Surname, usedSurnames);
             var fam = NewFamily(dd, st, f.Id, surname, f.Index, DynastyData.ParseClass(spec.Class), DynastyData.ParseDenomination(spec.Denomination),
                 DynastyData.F(spec.Status), year);
