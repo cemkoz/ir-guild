@@ -26,14 +26,15 @@ public class TownGrowthTests
     {
         var sim = NewSim();
         var mcr = Town(sim, "manchester");
-        Assert.DoesNotContain(mcr.Plots, p => p.Id == "riverside-10");
-        Assert.Contains(mcr.Growth!.UpcomingPlots, p => p.Id == "riverside-10");
-        Assert.Equal(8, mcr.Growth.UpcomingPlots.Count);
+        Assert.DoesNotContain(mcr.Plots, p => p.Id == "riverside-12");
+        Assert.Contains(mcr.Growth!.UpcomingPlots, p => p.Id == "riverside-12");
+        Assert.Equal(34, mcr.Growth.UpcomingPlots.Count); // town plots v2: 34 growth plots
+        Assert.Contains(mcr.Plots, p => p.Id == "riverside-11"); // v2 base plots are open from the start
         Assert.True(mcr.Growth.UpcomingPlots.Zip(mcr.Growth.UpcomingPlots.Skip(1)).All(x => x.First.Population <= x.Second.Population));
 
         sim.State.Firms[0].Cash += 9_600_000;
-        sim.Execute(new BuildCommand(sim.Tick, P, "manchester", "spinning_mill", "riverside-10"));
-        Assert.DoesNotContain(sim.Snapshot().Buildings, b => b.Plot == "riverside-10");
+        sim.Execute(new BuildCommand(sim.Tick, P, "manchester", "spinning_mill", "riverside-12"));
+        Assert.DoesNotContain(sim.Snapshot().Buildings, b => b.Plot == "riverside-12");
         Assert.Contains(sim.State.Events, e => e.Message.Contains("opens when Manchester reaches"));
     }
 

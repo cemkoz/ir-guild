@@ -13,8 +13,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 CITIES = json.load(open(ROOT / "data/game/cities.json"))
 OUT = ROOT / "data/game/towns.json"
 
-# Growth plots: kinds in opening order, by the town's character (game design). No pitheads: new pits come with deposits
-# (mineral deposits thread), not with town growth. One opens at the census population of each year.
+# Growth plots: kinds in opening order, by the town's character (game design), repeated. No pitheads: new pits come with
+# deposits (mineral deposits thread), not with town growth. Town plots v2 (docs/specs/town-plots-v2.md): GROWTH_COUNT plots
+# per town, opening at log-spaced populations between the 1770 population and the town's census peak, so a town that grows
+# 10x opens its whole ring and one that stalls stays small.
 GROWTH = {
     "london":     ["town", "wharf", "town", "riverside", "wharf", "town", "field", "wharf"],
     "manchester": ["riverside", "town", "wharf", "riverside", "town", "field", "town", "wharf"],
@@ -23,7 +25,7 @@ GROWTH = {
     "sheffield":  ["riverside", "town", "town", "riverside", "field", "riverside", "town", "town"],
     "newcastle":  ["wharf", "town", "town", "wharf", "riverside", "field", "town", "field"],
 }
-PLOT_YEARS = [1785, 1800, 1815, 1830, 1845, 1860, 1875, 1890]
+GROWTH_COUNT = {"london": 36, "manchester": 34, "birmingham": 26, "liverpool": 28, "sheffield": 26, "newcastle": 26}
 EDITIONS = [1815, 1835, 1848, 1871, 1895]
 CENSUS = [1801, 1811, 1821, 1831, 1841, 1851, 1861, 1871, 1881, 1891, 1901, 1911]
 
@@ -48,7 +50,8 @@ def interp(obs, year):
 
 def main():
     keep = "--keep-base" in sys.argv
-    old = {t["city"]: t for t in json.load(open(OUT))["towns"]} if keep and OUT.exists() else {}
+    prev = json.load(open(OUT)) if OUT.exists() else {}
+    old = {t["city"]: t for t in prev.get("towns", [])} if keep else {}
     towns = []
     for c in CITIES:
         if c["id"] not in GROWTH: continue
@@ -57,9 +60,16 @@ def main():
         obs = dict(sorted(obs.items()))
         counts = dict(c["plots"])
         plots = []
-        for kind, year in zip(GROWTH[c["id"]], PLOT_YEARS):
+        p0, peak = c["population1770"], max(obs.values())
+        n = GROWTH_COUNT[c["id"]]
+        for i in range(n):
+            kind = GROWTH[c["id"]][i % len(GROWTH[c["id"]])]
             counts[kind] = counts.get(kind, 0) + 1
-            plots.append({"plot": f"{kind}-{counts[kind]}", "kind": kind, "population": int(round(interp(obs, year), -2)), "censusYear": year})
+            pop = p0 * (peak / p0) ** ((i + 1) / (n + 1))
+            year = next((y for y in sorted(obs) if obs[y] >= pop), None)
+            rec = {"plot": f"{kind}-{counts[kind]}", "kind": kind, "population": int(round(pop, -2))}
+            if year: rec["censusYear"] = year
+            plots.append(rec)
         towns.append({
             "city": c["id"],
             "source": f"city_population_{c['id']}",
@@ -90,6 +100,8 @@ def main():
         "maxDeclineAnnual": 0.04,
         "towns": towns,
     }
+    if keep:  # keep every tuned parameter of the current file; only the towns' generated parts change
+        doc = {**{k: v for k, v in prev.items() if k != "towns"}, "towns": towns}
     OUT.write_text(json.dumps(doc, indent=2) + "\n")
     print(f"wrote {OUT} ({len(towns)} towns)")
     for t in towns:

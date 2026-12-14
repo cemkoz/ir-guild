@@ -50,14 +50,14 @@ public class AgencyTests
     }
 
     [Fact]
-    public void AiTradingHouses_OpenAgenciesWhereTheyTrade()
+    public void AiHouses_TradeOnlyWhereTheyMay()
     {
-        // Overseas ventures are rare and seed-dependent (the first is around 1805-1830), so watch two seeds for 60 years.
+        // Rivals are producers only since the trading houses left (ADR-015 amendment); their sell routes must still keep to
+        // towns where they may trade. Two seeds, 60 years.
         var d = TestData.Load();
-        bool seen = false;
         foreach (ulong seed in new ulong[] { 1, 2 })
         {
-            var sim = new Simulation(d, seed, "merchant");
+            var sim = new Simulation(d, seed, "merchant", aiHouses: 6); // every house
             var s = sim.State;
             for (int y = 0; y < 60; y++)
             {
@@ -65,10 +65,8 @@ public class AgencyTests
                 foreach (var r in s.Routes.Where(r => s.Firms[r.Firm].IsAi))
                     foreach (int c in new[] { r.From, r.To })
                         Assert.True(Agencies.MayTrade(d, s.Firms[r.Firm], c), $"{s.Firms[r.Firm].Id} trades at {d.Cities[c].Id} without an agent");
-                seen |= s.Firms.Any(f => f.IsAi && f.Agencies.Any(a => a));
             }
         }
-        Assert.True(seen, "no AI house ever opened an agency");
     }
 
     [Fact]
