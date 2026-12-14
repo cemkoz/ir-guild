@@ -10,6 +10,17 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## Playtest-fields thread, 2026-12-14 (ADR-040)
+- From the 1770–1800 Shuttleworth playtest (ChatGPT): read-only fields and quotes, spec `docs/specs/playtest-fields.md`.
+  `FirmSnapshot.Flows` (pooled goods flows per slot), works memos (restart, expert, write-down, lost output), bridge memos,
+  Send-order `LastTry` / `InTransit` / `LastArrival` (shipments carry `RouteId`), order `Blocker`, quotes (`QuoteBuyOrder`,
+  `QuotePacedSale`, `QuoteDelivered`), `SiteEligibility`, `RetrofitEstimates`, family `Succession` / `HeirId`, person `Learning` /
+  `LeavesInJanuary`. Expert salary now in the works' profit (non-AI only). Death notices only claim lost know-how when it was.
+- AI-only 16 seeds × 40y: identical to main except the hash. Client: RulesVersion 5.
+- Held for Cem (balance): write-down counts lost output twice (fix: AI NW −8% ± 7%); a woman head never practises (fix: −7% ± 3%);
+  both together −15% ± 6% (16 seeds × 40y). Steam mule mill on riverside only. Order price limits compare with the mid.
+- Open: idle cutlery order needs the save to replay.
+
 ## Own-supply thread, 2026-12-14 (ADR-027 fix)
 - Bug: a works on "sell output here" offered all its output each week before the firm's other works in town could use it, so a
   downstream works built before its supplier bought every input at market (100% bought). And honest books wrote off as unsold

@@ -80,6 +80,17 @@ public static class Management
         return rank >= span;
     }
 
+    /// <summary>Whether a Send order created now would rank beyond the family's span (as <see cref="IsManaged(GameData, WorldState, TradeRoute)"/> ranks it).</summary>
+    public static bool NewRouteManaged(GameData data, WorldState s, int firm)
+    {
+        int span = data.Economy.FamilySpanOfControl;
+        if (span <= 0) return false;
+        int rank = 0;
+        foreach (var o in s.Buildings) if (o.Firm == firm && !Appointed(s, o)) rank++;
+        foreach (var o in s.Routes) if (o.Firm == firm) rank++;
+        return rank >= span;
+    }
+
     public static bool IsManaged(GameData data, WorldState s, TradeRoute r)
     {
         int span = data.Economy.FamilySpanOfControl;

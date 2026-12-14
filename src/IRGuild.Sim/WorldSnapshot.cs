@@ -40,19 +40,96 @@ public sealed record WorldSnapshot(
     /// <summary>ADR-034: the works' profits, line by line, to the firm's operating profit for the last closed month.</summary>
     private static WorksBridge Bridge(WorldState s, Firm f)
     {
-        long profit = 0, net = 0;
+        long profit = 0, net = 0, writeDown = 0, lost = 0, restart = 0, expert = 0, worksWages = 0, notInProfit = 0;
         foreach (var b in s.Buildings)
         {
             if (b.Firm != f.Index || b.MonthsClosed == 0) continue;
             profit += b.ProfitLastMonth;
             var a = b.RecentAccounts()[^1];
             net += a[(int)Building.Acct.Sales] - a[(int)Building.Acct.Inputs];
+            writeDown += a[(int)Building.Acct.WriteDown];
+            lost += a[(int)Building.Acct.LostValue];
+            restart += a[(int)Building.Acct.Restart];
+            expert += a[(int)Building.Acct.Expert];
+            worksWages += a[(int)Building.Acct.Wages];
+            notInProfit += a[(int)Building.Acct.Sales] - a[(int)Building.Acct.Inputs] - a[(int)Building.Acct.Wages] - a[(int)Building.Acct.Running] - b.ProfitLastMonth;
         }
         var lm = f.LastMonth;
         long unsold = net - (lm.Sales - lm.Purchases);
         long finance = lm.Interest + lm.Insurance;
         long other = profit - unsold - lm.Carriage - lm.Storage - finance - f.LastMonthProfit;
-        return new WorksBridge(profit, unsold, lm.Carriage, lm.Storage, finance, other);
+        return new WorksBridge(profit, unsold, lm.Carriage, lm.Storage, finance, other)
+        {
+            WriteDowns = writeDown, LostOutput = lost, Restarts = restart, ExpertSalaries = expert,
+            WagesOutsideWorks = lm.Wages - worksWages, NotInWorksProfit = notInProfit,
+        };
+    }
+
+    private static List<WorksMonth> WorksMonths(Building b)
+    {
+        var acc = b.RecentAccounts();
+        var prof = b.RecentProfits();
+        var list = new List<WorksMonth>(acc.Length);
+        for (int i = 0; i < acc.Length; i++)
+        {
+            var a = acc[i];
+            list.Add(new WorksMonth(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7])
+            {
+                Restart = a[(int)Building.Acct.Restart], Expert = a[(int)Building.Acct.Expert], WriteDown = a[(int)Building.Acct.WriteDown],
+                LostValue = a[(int)Building.Acct.LostValue], OutputMade = a[(int)Building.Acct.OutputMade], OutputLost = a[(int)Building.Acct.OutputLost],
+                NotInProfit = a[0] - a[1] - a[2] - a[3] - prof[i],
+            });
+        }
+        return list;
+    }
+
+    /// <summary>ADR-040: last month's goods flows per warehouse slot (non-AI firms; slots with any movement or holding).</summary>
+    private static IReadOnlyList<GoodFlowSnapshot>? Flows(GameData data, WorldState s, Firm f)
+    {
+        if (f.FlowLastMonth.Length == 0) return null;
+        int n = f.Inventory.Length;
+        long L(Firm.Flow k, int ix) => f.FlowLastMonth[(int)k * n + ix];
+        var list = new List<GoodFlowSnapshot>();
+        for (int ix = 0; ix < n; ix++)
+        {
+            long closing = f.FlowThisMonth[ix]; // this month's opening = last month's closing
+            bool any = closing != 0;
+            for (int k = 0; k < Firm.FlowKinds && !any; k++) any = f.FlowLastMonth[k * n + ix] != 0;
+            if (!any) continue;
+            long opening = L(Firm.Flow.Opening, ix), made = L(Firm.Flow.Made, ix), bought = L(Firm.Flow.Bought, ix), arrived = L(Firm.Flow.Arrived, ix);
+            long used = L(Firm.Flow.Used, ix), sold = L(Firm.Flow.Sold, ix), sent = L(Firm.Flow.Dispatched, ix);
+            long unexplained = closing - (opening + made + bought + arrived - used - sold - sent);
+            list.Add(new GoodFlowSnapshot(data.Cities[ix / s.GoodCount].Id, data.Goods[ix % s.GoodCount].Id, opening, made, L(Firm.Flow.Lost, ix),
+                bought, arrived, used, L(Firm.Flow.UsedOwn, ix), sold, sent, L(Firm.Flow.AgentLoss, ix), closing, unexplained,
+                L(Firm.Flow.Revenue, ix), L(Firm.Flow.Cost, ix)));
+        }
+        return list;
+    }
+
+    /// <summary>"NoCarrierSpace" → "no-carrier-space".</summary>
+    internal static string Kebab(string name)
+    {
+        var sb = new System.Text.StringBuilder(name.Length + 4);
+        for (int i = 0; i < name.Length; i++)
+        {
+            char c = name[i];
+            if (char.IsUpper(c) && i > 0) sb.Append('-');
+            sb.Append(char.ToLowerInvariant(c));
+        }
+        return sb.ToString();
+    }
+
+    private static RouteTrySnapshot RouteTry(TradeRoute r)
+    {
+        string status = r.LastTryTick < 0 ? "untried"
+            : r.LastBlocker == RouteBlock.Disabled ? "disabled"
+            : r.LastRequested <= 0 ? "idle"
+            : r.LastSent >= r.LastRequested ? "sent"
+            : r.LastSent > 0 ? "partial" : "failed";
+        long? Lim(long v) => v < 0 ? null : v;
+        return new RouteTrySnapshot(r.LastTryTick, status, Kebab(r.LastBlocker.ToString()), r.LastRequested, r.LastSent, r.LastAgentLoss,
+            r.LastSent - r.LastAgentLoss, r.LastBought, Lim(r.LastLimitStock), Lim(r.LastLimitSpace), Lim(r.LastLimitCash),
+            r.LastDepartTick >= 0 ? r.LastDepartTick : null);
     }
 
     internal static WorldSnapshot From(GameData data, WorldState s)
@@ -125,7 +202,9 @@ public sealed record WorldSnapshot(
                     OrderKind.Keep => Trade.Logistics.KeepAmount(data, s, o),
                     OrderKind.Sell => Trade.Logistics.SellHoldBack(data, s, o),
                     _ => o.Amount,
-                })).ToList();
+                }) { Blocker = Kebab(o.LastBlocker.ToString()), Requested = o.LastRequested, OnOfferNow = f.OnOffer[s.Ix(o.City, o.Good)],
+                     FloorMet = f.OfferFloor[s.Ix(o.City, o.Good)] <= 0 || !data.Cities[o.City].HasMarket[o.Good]
+                                || Markets.UnitBid(data, s, o.City, o.Good) >= f.OfferFloor[s.Ix(o.City, o.Good)] }).ToList();
             long plant = 0;
             foreach (var b in s.Buildings.Where(b => b.Firm == f.Index))
                 for (int l = 1; l <= b.Level; l++) plant += Tech.Technology.Of(data, b).BuildCostPerLevel * l / 2;
@@ -144,7 +223,7 @@ public sealed record WorldSnapshot(
                 Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList(),
                 offers, warehouses, orders) { GoodsInPlay = SnapshotGoods.InPlay(data, s, f), Storage = f.LastMonth.Storage, Rent = f.LastMonth.Rent,
                   LandDrawingsPerYear = data.Dynasty is not null && s.Dynasty.Enabled && s.Dynasty.OfFirm(f.Index) is { } lf ? Dynasty.DynastySystem.LandDrawingsPerYear(data, s, lf) : 0,
-                  WorksBridge = Bridge(s, f),
+                  WorksBridge = Bridge(s, f), Flows = Flows(data, s, f),
                   NetWorthParts = new NetWorthParts(stockValue, plant, shares, land, debts) };
         }).ToList();
         var goods = Enumerable.Range(0, s.GoodCount).Select(g => SnapshotGoods.Good(data, s, g, marketStatus[g])).ToList();
@@ -158,7 +237,7 @@ public sealed record WorldSnapshot(
                 b.BatchesLastMonth, Tech.Technology.Of(data, b).BatchesPerLevel * b.Level, b.ProfitLastMonth, b.ProfitTrend, b.Status.ToString(),
                 FirmActions.UpgradeCost(data, b), b.BuiltTick, FirmActions.PlotId(data, s, b.City, b.Plot), Management.IsManaged(data, s, b),
                 Tech.Technology.Of(data, b).Id, b.ProfitToDate, b.RecentProfits(),
-                b.RecentAccounts().Select(a => new WorksMonth(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7])).ToList())
+                WorksMonths(b))
             { PayPremiumPercent = b.PayPremiumPercent, StaffPercent = b.StaffPercent };
         }).ToList();
 
@@ -170,7 +249,14 @@ public sealed record WorldSnapshot(
                 r.QuantityPerMonth, r.BuyAtOrigin, r.SellAtDestination, r.ShippedLastMonth, carriagePerUnit, p.LagDays,
                 p.Cities.Select(c => data.Cities[c].Id).ToArray(), Management.IsManaged(data, s, r), r.Insured,
                 Transport.PathLossRate(data, s, p).MulRound(1000), Transport.ClosedLink(data, s, p) is int cl && cl >= 0 ? Transport.Era(data, s, cl).Notes ?? "closed to private trade" : null,
-                r.Threshold, r.OfferFloor, r.MaxBuyPrice, r.Priority, r.Enabled, r.SentLastWeek, r.ShippedThisMonth);
+                r.Threshold, r.OfferFloor, r.MaxBuyPrice, r.Priority, r.Enabled, r.SentLastWeek, r.ShippedThisMonth)
+            {
+                LastTry = RouteTry(r),
+                AgentLossPermille = Management.IsManaged(data, s, r) ? Management.LossShare(data, s, r.Firm).MulRound(1000) : 0,
+                InTransit = s.InTransit.Where(sh => sh.RouteId == r.Id).OrderBy(sh => sh.DepartTick)
+                    .Select(sh => new CargoSnapshot(sh.Quantity, sh.DepartTick, sh.ArrivalTick)).ToList(),
+                LastArrival = r.LastArrivalTick >= 0 ? new CargoArrivalSnapshot(r.LastArrivalTick, r.LastArrived, r.LastArrivalLost) : null,
+            };
         }).ToList();
 
         var shipments = s.InTransit.Select(sh => new ShipmentSnapshot(data.Cities[sh.FromCity].Id, data.Cities[sh.ToCity].Id,
@@ -381,6 +467,8 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
     public long LandDrawingsPerYear { get; init; }
     /// <summary>Last month's bridge from the sum of the works' profits to the firm's operating profit (ADR-034).</summary>
     public WorksBridge? WorksBridge { get; init; }
+    /// <summary>Last month's goods flows per warehouse slot (ADR-040): made, lost, bought, arrived, used, sold, dispatched, held. Non-AI firms; null for AI houses.</summary>
+    public IReadOnlyList<GoodFlowSnapshot>? Flows { get; init; }
     /// <summary>What <see cref="NetWorth"/> is made of: NetWorth = Cash + Stock + Plant + Shares + Land − Debts.</summary>
     public NetWorthParts? NetWorthParts { get; init; }
 }
@@ -405,7 +493,22 @@ public sealed record NetWorthParts(long Stock, long Plant, long Shares, long Lan
 /// <param name="Storage">Warehousing (as <see cref="FirmSnapshot.Storage"/>).</param>
 /// <param name="Finance">Interest and the stock carry charge, plus insurance (premiums less claims).</param>
 /// <param name="Other">Costs no works carries: route agents' salaries, levies, riot damage.</param>
-public sealed record WorksBridge(long WorksProfit, long UnsoldAndTrading, long Carriage, long Storage, long Finance, long Other);
+public sealed record WorksBridge(long WorksProfit, long UnsoldAndTrading, long Carriage, long Storage, long Finance, long Other)
+{
+    // Memos (ADR-040), farthings, last month. Each is already inside a line above; none is added again.
+    /// <summary>Unsold output written off the works' sales at month end (honest books): already in WorksProfit.</summary>
+    public long WriteDowns { get; init; }
+    /// <summary>Value of output agents or thin know-how lost: already in WorksProfit.</summary>
+    public long LostOutput { get; init; }
+    /// <summary>Works restart costs (in the works' Wages). The AI's are not in WorksProfit; see NotInWorksProfit.</summary>
+    public long Restarts { get; init; }
+    /// <summary>Hired expert managers' salaries charged to works (in WorksProfit).</summary>
+    public long ExpertSalaries { get; init; }
+    /// <summary>Firm wages no works carries: route agents beyond the family's span, unplaced experts. Inside Other.</summary>
+    public long WagesOutsideWorks { get; init; }
+    /// <summary>Costs in the works' accounts their ProfitLastMonth leaves out (AI restarts). Inside Other with the opposite sign.</summary>
+    public long NotInWorksProfit { get; init; }
+}
 /// <summary>Goods a firm has on offer at a town's market (ADR-027), and the lowest price a unit it takes (0 = any).</summary>
 public sealed record OfferSnapshot(string City, string Good, long Quantity, long FloorFarthings);
 /// <summary>A firm's warehouse in a town (ADR-027): capacity and tonnes held (free stock + goods on offer). Over capacity pays storage.</summary>
@@ -416,7 +519,18 @@ public sealed record WarehouseSnapshot(string City, long CapacityTonnes, long To
 /// Priority is shared with routes; sell orders ("sell surplus here", ADR-039) always run after every other order and route.
 /// </summary>
 public sealed record OrderSnapshot(long Id, string City, string Good, string Kind, long Amount, int Weeks, long PriceLimit, long Priority,
-    bool Enabled, long LastWeek, long Holding);
+    bool Enabled, long LastWeek, long Holding)
+{
+    /// <summary>Why it did nothing last week (ADR-040): none, not-tried, disabled, nothing-free, no-market, not-yet-traded, no-agency,
+    /// price-limit, market-empty, no-cash, already-stocked, all-held-back, firm-bankrupt.</summary>
+    public string Blocker { get; init; } = "none";
+    /// <summary>Units it wanted last week (keep: to hold; offer/sell: to put on offer; buy: to top up), before market and cash limits.</summary>
+    public long Requested { get; init; }
+    /// <summary>Offer and sell orders: units of this good the firm has on offer here now, and whether today's bid meets the order's
+    /// floor (false = waiting below the floor, fills stopped).</summary>
+    public long OnOfferNow { get; init; }
+    public bool FloorMet { get; init; } = true;
+}
 /// <summary>AutoSellOutputs (ADR-039): derived, an enabled Sell order offers one of the works' outputs in its town.</summary>
 public sealed record BuildingSnapshot(long Id, string Firm, string City, string Type, int Level, bool AutoBuyInputs, bool AutoSellOutputs,
     long BatchesLastMonth, long CapacityPerMonth, long ProfitLastMonth, long ProfitTrend, string Status, long UpgradeCost, long BuiltTick,
@@ -436,7 +550,30 @@ public sealed record BuildingSnapshot(long Id, string Firm, string City, string 
 public sealed record WorksMonth(long Sales, long Inputs, long Wages, long Running, long InputUnitsUsed, long InputUnitsBought, long Commission, long Spread)
 {
     public long Profit => Sales - Inputs - Wages - Running;
+    /// <summary>Memo, inside <see cref="Wages"/>: restarting the idle works (ADR-025). An AI house's restart stays out of its
+    /// <c>ProfitLastMonth</c> (Cem, 2026-12-14), so <see cref="NotInProfit"/> shows it.</summary>
+    public long Restart { get; init; }
+    /// <summary>Memo, inside <see cref="Wages"/>: the hired expert manager's salary (ADR-036). In the works' profit.</summary>
+    public long Expert { get; init; }
+    /// <summary>Memo, already off <see cref="Sales"/>: unsold output written off at month end (honest books).</summary>
+    public long WriteDown { get; init; }
+    /// <summary>Memo, already off <see cref="Sales"/>: value of output an agent or thin know-how lost (ADR-005, ADR-013).</summary>
+    public long LostValue { get; init; }
+    /// <summary>Output units the works made, before losses; and units lost. Delivered = OutputMade − OutputLost.</summary>
+    public long OutputMade { get; init; }
+    public long OutputLost { get; init; }
+    /// <summary>Profit − ProfitLastMonth for the month: costs in this account the works' profit figure leaves out (AI restarts). 0 for the player.</summary>
+    public long NotInProfit { get; init; }
 }
+
+/// <summary>
+/// One warehouse slot's goods last month (ADR-040), units unless named. Closing = Opening + Made + Bought + Arrived − Used − Sold − Dispatched
+/// + Unexplained (Unexplained is 0 in normal play; non-zero only in a firm's first month). Lost, UsedOwn and AgentLoss are memos: Lost never
+/// reached the warehouse; UsedOwn is the part of Used not bought that week; AgentLoss is the part of Dispatched an agent lost on the way.
+/// Revenue and Cost are farthings for Sold and Bought. Pooled: this is the firm's slot, not any one works' share.
+/// </summary>
+public sealed record GoodFlowSnapshot(string City, string Good, long Opening, long Made, long Lost, long Bought, long Arrived, long Used,
+    long UsedOwn, long Sold, long Dispatched, long AgentLoss, long Closing, long Unexplained, long Revenue, long Cost);
 
 /// <summary>
 /// A production method (ADR-012). Share = its share of background capacity in Britain, OutputShare = of background output,
@@ -462,7 +599,31 @@ public sealed record TechnologySnapshot(string Id, string Name, string BuildingT
 public sealed record RouteSnapshot(long Id, string Firm, string From, string To, string Good, long QuantityPerMonth, bool BuyAtOrigin,
     bool SellAtDestination, long ShippedLastMonth, long CarriagePerUnitFarthings, int LagDays, string[] Path, bool Managed = false, bool Insured = false,
     long LossPermille = 0, string? ClosedBecause = null, long Threshold = -1, long OfferFloor = 0, long MaxBuyPrice = 0, long Priority = 0,
-    bool Enabled = true, long SentLastWeek = 0, long ShippedThisMonth = 0);
+    bool Enabled = true, long SentLastWeek = 0, long ShippedThisMonth = 0)
+{
+    /// <summary>The last weekly try (ADR-040); see <see cref="RouteTrySnapshot"/>.</summary>
+    public RouteTrySnapshot? LastTry { get; init; }
+    /// <summary>Share of each departure an agent beyond the family's span loses, per mille (0 when the family runs the order).</summary>
+    public long AgentLossPermille { get; init; }
+    /// <summary>This order's cargoes on the road or at sea now, oldest first.</summary>
+    public IReadOnlyList<CargoSnapshot> InTransit { get; init; } = Array.Empty<CargoSnapshot>();
+    /// <summary>The last cargo of this order to come in: tick, units landed, lost at sea. Null until one has.</summary>
+    public CargoArrivalSnapshot? LastArrival { get; init; }
+}
+
+/// <summary>
+/// A Send order's last weekly try (ADR-040). Status: "untried" (no weekly pass yet), "disabled", "idle" (tried, asked for nothing:
+/// stock at or under the threshold, or no share of the monthly amount this week), "sent" (sent all it asked), "partial" (sent some),
+/// "failed" (asked, sent nothing). Blocker: none, not-tried, disabled, nothing-to-send, no-stock, unreachable, closed-to-private-trade,
+/// no-carrier-space, no-cash, buy-cap-or-no-supply, firm-bankrupt — for partial, the first limit that cut it. Limits are units;
+/// null = did not bind or not reached. Sent is units that left the warehouse; AgentLoss of those never travelled; Delivered = Sent − AgentLoss
+/// is the cargo (it can still be lost at sea).
+/// </summary>
+public sealed record RouteTrySnapshot(long Tick, string Status, string Blocker, long Requested, long Sent, long AgentLoss, long Delivered,
+    long BoughtAtOrigin, long? FreeStock, long? CarrierSpace, long? CashAllows, long? LastDepartTick);
+/// <summary>A cargo on its way: units, departure and arrival ticks (the sim does not reveal a loss at sea before arrival).</summary>
+public sealed record CargoSnapshot(long Quantity, long DepartTick, long ArrivalTick);
+public sealed record CargoArrivalSnapshot(long Tick, long Quantity, bool LostAtSea);
 public sealed record ShipmentSnapshot(string From, string To, string Good, long Quantity, string? Firm, long DepartTick, long ArrivalTick);
 public sealed record EventSnapshot(long Tick, string? Firm, string Message);
 

@@ -323,3 +323,16 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
   down as unsold.
 - Saves: rules changed (client `SaveGame.RulesVersion` 4).
 
+
+## ADR-040 (playtest fields: flows, order tries, quotes, family outlook, sites, 2026-12-14, additive)
+- `FirmSnapshot.Flows` (non-AI firms): last month's goods per warehouse slot (opening, made, lost, bought, arrived, used, used-own,
+  sold, dispatched, agent loss, closing, revenue, cost). `WorksMonth` gains memos Restart, Expert, WriteDown, LostValue, OutputMade,
+  OutputLost, NotInProfit; `WorksBridge` gains WriteDowns, LostOutput, Restarts, ExpertSalaries, WagesOutsideWorks, NotInWorksProfit.
+- `RouteSnapshot.LastTry` (status untried / disabled / idle / sent / partial / failed, blocker, requested, sent, agent loss, limits),
+  `AgentLossPermille`, `InTransit`, `LastArrival`. `OrderSnapshot.Blocker`, `Requested`, `OnOfferNow`, `FloorMet`.
+- Read-only queries on `Simulation`: `QuoteBuyOrder`, `QuotePacedSale`, `QuoteDelivered`, `SiteEligibility`, `RetrofitEstimates`.
+  Order price limits compare with the mid price (not the all-in ask/bid).
+- `FamilySnapshot.HeirId`, `Succession`, `NextJanuary`; `PersonSnapshot.Learning`, `LeavesInJanuary`, `LeavesYear`.
+- A hired expert's salary now counts in his works' `ProfitLastMonth` (non-AI houses only). Death notices say know-how went with the
+  dead only when it did.
+- New hashed state (flows, route/order tries, people's learning): client `SaveGame.RulesVersion` 5. Spec: docs/specs/playtest-fields.md.

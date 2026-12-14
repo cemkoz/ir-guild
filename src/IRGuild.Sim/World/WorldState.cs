@@ -18,6 +18,8 @@ public readonly record struct Shipment(long ArrivalTick, int ToCity, int Good, l
     public long InsuredValue { get; init; }
     /// <summary>Floor for goods put on offer on arrival (ADR-027); 0 = any price.</summary>
     public long OfferFloor { get; init; }
+    /// <summary>The Send order (TradeRoute id) that dispatched it; −1 for carriers' cargoes (ADR-040).</summary>
+    public long RouteId { get; init; } = -1;
 }
 
 /// <summary>

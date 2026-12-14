@@ -66,6 +66,7 @@ internal static class FirmSystems
                 f.Cash -= restart;
                 f.WagesThisMonth += restart;
                 b.Book(Building.Acct.Wages, restart);
+                b.Book(Building.Acct.Restart, restart); // memo: AI restarts stay out of ProfitThisMonth (Cem, 2026-12-14)
             }
             long inVal = 0, units = 0; // input value per batch at the prices the margin used
             foreach (var i in r.Inputs) { inVal += i.Quantity * Markets.UnitValue(data, s, b.City, i.Good); units += i.Quantity; }
@@ -119,17 +120,29 @@ internal static class FirmSystems
                     // next door has not left it unsold (it is transferred at the quoted price, as the user books it).
                     long own = Math2.MaxLong(0, batches * i.Quantity - boughtNow[k]);
                     if (own > 0 && f.SoldUnitsThisMonth.Length > 0) f.SoldUnitsThisMonth[ix] = Math2.SatAdd(f.SoldUnitsThisMonth[ix], own);
+                    f.AddFlow(Firm.Flow.Used, ix, batches * i.Quantity);
+                    f.AddFlow(Firm.Flow.UsedOwn, ix, own);
                 }
                 // Share of output not delivered: agency loss (ADR-005, with appointees), then know-how (Dynasty.Productivity).
                 Fixed loss = Fixed.One - (Fixed.One - Dynasty.DynastyManagement.BuildingLoss(data, s, b, managed))
                     * Dynasty.Productivity.KnowHowFactor(data, s, b, managed);
                 foreach (var o in r.Outputs)
                 {
-                    long made = batches * o.Quantity;
-                    f.Inventory[s.Ix(b.City, o.Good)] += made - loss.MulRound(made);
-                    s.Produced[s.Ix(b.City, o.Good)] = Math2.SatAdd(s.Produced[s.Ix(b.City, o.Good)], made - loss.MulRound(made));
+                    long made = batches * o.Quantity, lost = loss.MulRound(made);
+                    int oix = s.Ix(b.City, o.Good);
+                    f.Inventory[oix] += made - lost;
+                    s.Produced[oix] = Math2.SatAdd(s.Produced[oix], made - lost);
+                    f.AddFlow(Firm.Flow.Made, oix, made - lost);
+                    f.AddFlow(Firm.Flow.Lost, oix, lost);
+                    b.Book(Building.Acct.OutputMade, made);
+                    b.Book(Building.Acct.OutputLost, lost);
                 }
-                if (loss > Fixed.Zero) margin -= (loss * UnitOutputValue(data, s, b.City, r)).Floor();
+                if (loss > Fixed.Zero)
+                {
+                    long lostPerBatch = (loss * UnitOutputValue(data, s, b.City, r)).Floor();
+                    margin -= lostPerBatch;
+                    b.Book(Building.Acct.LostValue, batches * lostPerBatch);
+                }
                 long conv = batches * convPerBatch;
                 f.Cash -= conv;
                 f.ProductionCostsThisMonth += conv;
@@ -151,15 +164,10 @@ internal static class FirmSystems
     /// </summary>
     private static void WriteDownUnsold(GameData data, WorldState s)
     {
-        var made = new long[s.Stock.Length];
+        // Every recipe in data/game has one output, so a works' delivered units this month are its output units less its losses.
         var masks = new bool[s.Firms.Count][];
         bool Sells(Building x) => Trade.Logistics.SellsLocally(data, s, x, masks[x.Firm] ??= Trade.Logistics.SellMask(s, x.Firm));
-        foreach (var b in s.Buildings)
-        {
-            if (!Sells(b) || b.BatchesThisMonth <= 0 || s.Firms[b.Firm].Bankrupt) continue;
-            foreach (var o in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
-                made[s.Ix(b.City, o.Good)] = Math2.SatAdd(made[s.Ix(b.City, o.Good)], b.BatchesThisMonth * o.Quantity);
-        }
+
         foreach (var b in s.Buildings)
         {
             var f = s.Firms[b.Firm];
@@ -169,6 +177,7 @@ internal static class FirmSystems
             {
                 int ix = s.Ix(b.City, o.Good);
                 // The firm's own sales in this town against all its local-selling works' output of the good there.
+                // Delivered units (made less what agents and thin know-how lost): lost output is already off the works' sales.
                 long total = 0;
                 foreach (var x in s.Buildings)
                     if (x.Firm == b.Firm && x.City == b.City && Sells(x) && x.BatchesThisMonth > 0)
@@ -183,6 +192,7 @@ internal static class FirmSystems
             if (cut <= 0) continue;
             b.ProfitThisMonth -= cut;
             b.Book(Building.Acct.Sales, -cut);
+            b.Book(Building.Acct.WriteDown, cut);
         }
         foreach (var f in s.Firms) if (f.SoldUnitsThisMonth.Length > 0) Array.Clear(f.SoldUnitsThisMonth);
     }
@@ -268,6 +278,7 @@ internal static class FirmSystems
             CreditSystem.FirmMonthEnd(data, s, f);
             Trade.Agencies.Upkeep(data, f);
             f.CloseMonth();
+            f.CloseFlows();
             f.CreditLimit = Credit.Limit(data, s, f);
             if (!f.IsAi && f.Cash < 0) { CreditSystem.AutoOverdraft(data, s, f); f.CreditLimit = Credit.Limit(data, s, f); } // wages run past cash
             f.MonthsInDebt = f.Cash < -f.CreditLimit ? f.MonthsInDebt + 1 : 0;
