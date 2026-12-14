@@ -419,12 +419,12 @@ public partial class Main
         var data = GameData.LoadEmbedded();
         var col = MenuSheet(0, "Main menu › Multiplayer", "Multiplayer",
             $"Play the same economy with up to four houses. Everyone needs the same build of the game (this is build {Wire.Build}).");
-        var name = new LineEdit { Text = _houseName.Length > 0 ? _houseName : System.Environment.UserName is { Length: > 0 } u ? u : "Player", CustomMinimumSize = new Vector2(Kit.Px(300), Kit.Px(50)) };
+        var name = new LineEdit { MaxLength = Wire.MaxNameChars, Text = _houseName.Length > 0 ? _houseName : System.Environment.UserName is { Length: > 0 } u ? u : "Player", CustomMinimumSize = new Vector2(Kit.Px(300), Kit.Px(50)) };
         name.AddThemeFontOverride("font", Kit.Serif);
         name.AddThemeFontSizeOverride("font_size", Kit.Px(24));
         var nr = new HBoxContainer();
         nr.AddThemeConstantOverride("separation", Kit.Px(14));
-        var nl = Kit.Label("YOUR HOUSE NAME", Kit.Caps, 14, Palette.InkSoft);
+        var nl = Kit.Label("NICKNAME", Kit.Caps, 14, Palette.InkSoft);
         nl.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         nr.AddChild(nl);
         nr.AddChild(name);
@@ -460,7 +460,7 @@ public partial class Main
         hostCtl.AddThemeConstantOverride("separation", Kit.Px(12));
         var everyone = new HBoxContainer();
         everyone.AddThemeConstantOverride("separation", Kit.Px(12));
-        var el = Kit.Label("Every house begins as", Kit.Serif, 20, Palette.Ink);
+        var el = Kit.Label("Default family", Kit.Serif, 20, Palette.Ink);
         el.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         everyone.AddChild(el);
         everyone.AddChild(start);
@@ -479,7 +479,7 @@ public partial class Main
         hb.AddChild(MockButton("Host online", () => HostLobby(name.Text, data.Scenario.StartOptions[start.Selected].Id, Wire.DefaultPort, true), primary: true,
             tooltip: online ? "Get a room code; friends anywhere type it to join. Nothing to set up." : "This build has no online relay", disabled: !online));
         hostCtl.AddChild(hb);
-        cards.AddChild(Card("Host a game", "Choose how every house begins, then invite friends with a room code or your address. The game is lockstep and deterministic: every computer runs the same simulation from the same orders.", hostCtl));
+        cards.AddChild(Card("Host a game", "Choose the default family and invite friends with a room code or your address. Everyone can customise their own house in the lobby.", hostCtl));
 
         var joinCtl = new VBoxContainer();
         joinCtl.AddThemeConstantOverride("separation", Kit.Px(12));

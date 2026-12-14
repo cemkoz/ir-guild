@@ -36,7 +36,8 @@ public partial class Main
         try
         {
             var host = new LockstepHost(GameData.LoadEmbedded(), name, port, online ? RelayUrl() : null);
-            _pendingStart = start;
+            var error = host.SetMatchOptions(start, debates: true, aiHouses: _aiHouses < 0 ? null : AiHousesChoice, aiDifficulty: AiDifficultyChoice);
+            if (error != null) { host.Dispose(); _lobbyError = error; ShowMultiplayer(); return; }
             AttachLobby(host);
         }
         catch (SocketException e) { _lobbyError = $"Could not open port {port}: {e.Message}"; ShowMultiplayer(); }
@@ -51,7 +52,6 @@ public partial class Main
         {
             var host = new LockstepHost(GameData.LoadEmbedded(), f.Seats![0].Name, Wire.DefaultPort, online ? RelayUrl() : null);
             host.ResumeMatch(f.Seed, f.Start, f.Seats, f.Debates, f.AiHouses, f.Journal!, f.AiDifficulty);
-            _pendingStart = f.Start;
             _lobby?.Dispose();
             _lobby = host;
             _lobbyError = "";
@@ -132,53 +132,24 @@ public partial class Main
         { _lobbyError = $"Could not join {address}: {e.GetBaseException().Message}"; ShowMultiplayer(); }
     }
 
-    private string _pendingStart = "merchant";
+    private LobbyView? _room;
 
     private void AttachLobby(LockstepPeer peer)
     {
         _lobby?.Dispose();
         _lobby = peer;
         _lobbyError = "";
-        peer.LobbyChanged += ShowLobby;
-        ShowLobby();
+        _room = new LobbyView(this, peer);
+        _room.Show();
     }
 
-    private void ShowLobby()
+    private void LeaveLobby()
     {
-        if (_lobby is null || _lobby.Started) return;
-        var l = _lobby;
-        var col = Ui.Column(10);
-        col.AddChild(Ui.Label(l.IsHost ? "Your lobby" : "Waiting for the host", 28));
-        if (l is LockstepHost { RoomCode: { } code })
-        {
-            GD.Print("Room code: " + code);
-            col.AddChild(Ui.Label("Room code", 15));
-            col.AddChild(Ui.Label(code, 40, UiTheme.Gold));
-            col.AddChild(Ui.Row(Ui.Button("Copy code", () => DisplayServer.ClipboardSet(code))));
-            col.AddChild(Ui.Label("Friends click Multiplayer, type this code and Join. Nothing else to set up.", 14, UiTheme.InkSoft, true));
-        }
-        else if (l is LockstepHost h)
-        {
-            var ips = LocalAddresses();
-            col.AddChild(Ui.Label($"Friends join this address (port {h.Port}):", 15));
-            foreach (var ip in ips) col.AddChild(Ui.Label("    " + ip + (ip.StartsWith("100.") ? "   (Tailscale: use this over the internet)" : "   (same network)"), 16, UiTheme.Gold));
-            col.AddChild(Ui.Label("A second copy on this PC can join 127.0.0.1. Windows may ask to let IR Guild through the firewall: allow it.", 13, UiTheme.InkSoft, true));
-        }
-        col.AddChild(Ui.Rule());
-        col.AddChild(Ui.Label("Players", 18));
-        foreach (var s in l.Seats)
-            col.AddChild(Ui.Label($"{s.Seat + 1}. {s.Name}" + (s.Seat == 0 ? " (host)" : "") + (s.Seat == l.MySeat ? "  ← you" : ""), 16));
-        if (l.Seats.Count == 0) col.AddChild(Ui.Label("Connecting…", 15, UiTheme.InkSoft));
-        // The host chooses the rival AI houses; guests learn the number when the match starts (ADR-015).
-        if (l.IsHost) { col.AddChild(Ui.Rule()); col.AddChild(AiHousesPicker(ShowLobby)); }
-        else col.AddChild(Ui.Label("The host chooses how many rival AI houses join, and how skilled they are.", 13, UiTheme.InkSoft, true));
-        var row = Ui.Row();
-        if (l is LockstepHost host)
-            row.AddChild(Ui.Button($"Start the game ({l.Seats.Count} player{(l.Seats.Count == 1 ? "" : "s")})",
-                () => host.StartMatch((ulong)(Time.GetUnixTimeFromSystem() * 1000) % 1_000_000, _pendingStart, debates: true, aiHouses: AiHousesChoice, aiDifficulty: AiDifficultyChoice)));
-        row.AddChild(Ui.Button("Leave", () => { _lobby?.Dispose(); _lobby = null; CloseOverlay(); ShowMultiplayer(); }));
-        col.AddChild(row);
-        ShowOverlay(col, 640);
+        _room?.Detach();
+        _room = null;
+        _lobby?.Dispose();
+        _lobby = null;
+        ShowMultiplayer();
     }
 
     /// <summary>Pump the lobby while no game runs. True while a lobby is open (the caller skips its game loop).</summary>
@@ -189,17 +160,18 @@ public partial class Main
         if (_lobby is LockstepGuest g && g.Disconnected)
         {
             _lobbyError = g.RejectReason ?? "Lost the connection to the host.";
-            _lobby.Dispose();
-            _lobby = null;
-            ShowMultiplayer();
+            LeaveLobby();
             return true;
         }
         if (_lobby is LockstepHost h && !h.Started && _args.TryGetValue("autostart", out var n)
             && int.TryParse(n, out var need) && h.Seats.Count >= need)
-            h.StartMatch(42, _pendingStart, debates: true, aiHouses: AiHousesChoice, aiDifficulty: AiDifficultyChoice);
+            h.StartMatch(42); // explicit command-line test hook
         if (_lobby.Started)
         {
             var peer = _lobby;
+            _room?.Detach();
+            _room = null;
+            _inMenu = false;
             _lobby = null;
             StartGame(new GameSession(peer));
             // Test hooks: --demo places a weaving shed for this seat; --speed N sets the host's speed.
@@ -218,8 +190,7 @@ public partial class Main
     private void QuickNet()
     {
         string name = _args.TryGetValue("name", out var n) ? n : (_args.ContainsKey("host") ? "Host" : "Guest");
-        if (_args.TryGetValue("start", out var s)) _pendingStart = s;
-        if (_args.ContainsKey("host")) HostLobby(name, _pendingStart, Wire.DefaultPort, _args.ContainsKey("online"));
+        if (_args.ContainsKey("host")) HostLobby(name, _args.TryGetValue("start", out var s) ? s : "merchant", Wire.DefaultPort, _args.ContainsKey("online"));
         else JoinLobby(name, _args["join"]);
     }
 

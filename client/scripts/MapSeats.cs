@@ -89,7 +89,7 @@ public partial class MapView
             bool big = mine || f.Firm != null;
             var p = SeatPos(f);
             float sc = (big ? 0.62f : 0.48f) * (f.Id == _hoverSeat ? 1.12f : 1f);
-            EstateHouse.DrawSeat(this, p, sc, FamilyColour(f.Surname), f.House, mine);
+            EstateHouse.DrawSeat(this, p, sc, HouseColours.For(_game, f.Firm) ?? FamilyColour(f.Surname), f.House, mine);
             int ns = Ui.Scale(big ? 14 : 12), ss = Ui.Scale(11);
             string name = f.Seat!.Name + (f.House == "building" ? " · building" : "");
             var nsz = font.GetStringSize(name, HorizontalAlignment.Left, -1, ns);
