@@ -54,7 +54,7 @@ public sealed record LobbySeat(int Seat, string Name, string FirmId);
 
 public static class Wire
 {
-    public const int ProtocolVersion = 7; // 2: hashes keyed by step sequence; 3: bundled multi-line frames; 4: free-text speeches; 5: AI-house count; 6: AI difficulty; 7: defaults written (fixes dropped false/0), chunked resume
+    public const int ProtocolVersion = 8; // 2: hashes keyed by step sequence; 3: bundled multi-line frames; 4: free-text speeches; 5: AI-house count; 6: AI difficulty; 7: defaults written (fixes dropped false/0), chunked resume; 8: resync (guest "resync" request, resume while playing)
     public const int DefaultPort = 7777;
 
     /// <summary>This copy's build label (the release number, from build.txt beside the game; "dev" locally).</summary>

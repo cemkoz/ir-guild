@@ -85,7 +85,7 @@ public class LockstepTests
     }
 
     [Fact]
-    public void Host_flags_a_guest_whose_world_diverges()
+    public void Host_notices_a_guest_whose_world_diverges_and_resyncs_it()
     {
         var (host, guests) = Match(1);
         using var _h = host;
@@ -94,8 +94,10 @@ public class LockstepTests
         var city = g.Sim!.Data.Cities[0].Id;
         g.Sim.Execute(new AdjustStockCommand(g.Sim.Tick, city, g.Sim.Data.Goods[0].Id, 12345));
         for (int i = 0; i < Simulation.TicksPerMonth; i++) host.StepOnce();
-        Until(() => host.Desync != null && g.Desync != null, () => { g.Poll(); host.Poll(); });
-        Assert.Contains("Bot0", host.Desync);
+        Until(() => g.Resyncs == 1, () => { g.Poll(); host.Poll(); });
+        Assert.Equal(1, host.ResyncCount(1));
+        Assert.Null(host.Desync);
+        Assert.Equal(host.Sim!.StateHash(), g.Sim!.StateHash());
         g.Dispose();
     }
 

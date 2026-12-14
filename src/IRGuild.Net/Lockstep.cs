@@ -311,12 +311,7 @@ public sealed class LockstepHost : LockstepPeer
                     // Hot-join: take back your own seat (same name), or an idle one, and replay the match so far.
                     seat = FreeSeatFor(m.Name)!;
                     conn.Send(new NetMessage { T = "welcome", Seat = seat.Seat, Classify = CanClassifySpeech });
-                    // The journal goes in chunks: a long match's is far bigger than one relay frame.
-                    var chunks = _journal.Chunk(ResumeChunkOps).ToList();
-                    conn.Send(new NetMessage { T = "resume", Seed = Seed, Start = StartOption, Seats = Seats.ToArray(), Ops = chunks.FirstOrDefault() ?? Array.Empty<JournalOp>(),
-                        More = chunks.Count > 1, Speed = Speed, Debates = InteractiveDebates, AiHouses = AiHouses, AiDifficulty = AiDifficulty });
-                    for (int k = 1; k < chunks.Count; k++) conn.Send(new NetMessage { T = "ops", Ops = chunks[k], More = k < chunks.Count - 1 });
-                    conn.Flush();
+                    SendResume(conn);
                     RaiseNotice($"{m.Name} joined the running game as {seat.Name}'s house.");
                     Broadcast(new NetMessage { T = "notice", Text = $"{m.Name} joined the running game as {seat.Name}'s house." });
                     break;
@@ -337,11 +332,11 @@ public sealed class LockstepHost : LockstepPeer
             case "hash":
                 if (seat.Seat < 0 || m.Hash is null) break;
                 if (_hashes.TryGetValue(m.Seq, out var mine) && mine != m.Hash && Desync is null)
-                {
-                    Desync = $"{seat.Name}'s game disagrees with the host's at day {m.Tick}. The match is out of sync.";
-                    Broadcast(new NetMessage { T = "desync", Tick = m.Tick, Text = Desync });
-                    RaiseNotice(Desync);
-                }
+                    Resync(conn, seat, $"at day {m.Tick}");
+                break;
+            case "resync": // the guest noticed it is off the host's stream (e.g. a lost step) and asks to be rebuilt
+                if (seat.Seat < 0 || Sim is null || Desync != null) break;
+                Resync(conn, seat, "(lost its place in the stream)");
                 break;
             case "speech":
                 if (seat.Seat < 0 || string.IsNullOrWhiteSpace(m.Text)) break;
@@ -361,6 +356,44 @@ public sealed class LockstepHost : LockstepPeer
     {
         var idle = Seats.Where(s => s.Seat != 0 && _guests.All(g => g.seat.Seat != s.Seat || g.conn.Closed)).ToList();
         return idle.FirstOrDefault(s => string.Equals(s.Name, name?.Trim(), StringComparison.OrdinalIgnoreCase)) ?? idle.FirstOrDefault();
+    }
+
+    /// <summary>Times one seat may be rebuilt in a match before the host gives up and flags the whole match: a game that keeps
+    /// drifting after a clean rebuild points to a real determinism bug, which a resync cannot cure.</summary>
+    public const int MaxResyncsPerSeat = 3;
+    private readonly Dictionary<int, int> _resyncs = new();
+
+    /// <summary>How many times each seat has been resynced (tests, diagnostics).</summary>
+    public int ResyncCount(int seat) => _resyncs.GetValueOrDefault(seat);
+
+    /// <summary>
+    /// A guest's world drifted from the host's. The host is authoritative: send that guest the match from the start again
+    /// (seed, start options, journal) and it rebuilds its world by replay, exactly as a hot-join does. Nobody else pauses.
+    /// </summary>
+    private void Resync(Connection conn, LobbySeat seat, string where)
+    {
+        int n = _resyncs[seat.Seat] = _resyncs.GetValueOrDefault(seat.Seat) + 1;
+        if (n > MaxResyncsPerSeat)
+        {
+            Desync = $"{seat.Name}'s game keeps disagreeing with the host's {where}, even after {MaxResyncsPerSeat} resyncs. The match is out of sync.";
+            Broadcast(new NetMessage { T = "desync", Text = Desync });
+            RaiseNotice(Desync);
+            return;
+        }
+        string text = $"{seat.Name}'s game drifted out of step {where}; it is being rebuilt from the host's record.";
+        RaiseNotice(text);
+        Broadcast(new NetMessage { T = "notice", Text = text });
+        SendResume(conn);
+    }
+
+    /// <summary>The match so far, for a hot-join or a resync. The journal goes in chunks: a long match's is far bigger than one relay frame.</summary>
+    private void SendResume(Connection conn)
+    {
+        var chunks = _journal.Chunk(ResumeChunkOps).ToList();
+        conn.Send(new NetMessage { T = "resume", Seed = Seed, Start = StartOption, Seats = Seats.ToArray(), Ops = chunks.FirstOrDefault() ?? Array.Empty<JournalOp>(),
+            More = chunks.Count > 1, Speed = Speed, Debates = InteractiveDebates, AiHouses = AiHouses, AiDifficulty = AiDifficulty });
+        for (int k = 1; k < chunks.Count; k++) conn.Send(new NetMessage { T = "ops", Ops = chunks[k], More = k < chunks.Count - 1 });
+        conn.Flush();
     }
 
     /// <summary>Journal entries per resume chunk (~100 bytes each, well under a relay frame).</summary>
@@ -510,6 +543,11 @@ public sealed class LockstepGuest : LockstepPeer
     public void Chat(string text) => _conn.Send(new NetMessage { T = "chat", Text = text });
 
     private Simulation? _replay; // a hot-join's world while its journal chunks arrive
+    private bool _resyncing, _askedResync;
+    /// <summary>True while this guest is rebuilding its world after drifting (the journal chunks are arriving).</summary>
+    public bool Resyncing => _resyncing;
+    /// <summary>Times this guest's world has been rebuilt from the host's record after drifting.</summary>
+    public int Resyncs { get; private set; }
 
     /// <summary>Apply one chunk of the host's journal; the world goes live (Started) after the last chunk.</summary>
     private void Replay(NetMessage m)
@@ -523,6 +561,15 @@ public sealed class LockstepGuest : LockstepPeer
         Sim = _replay;
         _replay = null;
         SendHash();
+        if (_resyncing)
+        {
+            _resyncing = false;
+            Desync = null;
+            _askedResync = false;
+            Resyncs++;
+            RaiseNotice("Back in step with the host.");
+            return;
+        }
         RaiseStarted();
     }
 
@@ -553,6 +600,8 @@ public sealed class LockstepGuest : LockstepPeer
                     InteractiveDebates = m.Debates;
                     AiHouses = m.AiHouses;
                     AiDifficulty = m.AiDifficulty;
+                    _resyncing = Sim != null; // a resume while playing is a resync: rebuild from the start
+                    _seq = 0;
                     _replay = CreateSimulation(Data, m.Seed, m.Start!, Seats, m.Debates, m.AiHouses, m.AiDifficulty);
                     Replay(m);
                     break;
@@ -575,7 +624,7 @@ public sealed class LockstepGuest : LockstepPeer
                     break;
                 case "step":
                     if (Sim is null) break;
-                    if (m.Tick != Sim.Tick) { FlagDesync($"Lost step: host at day {m.Tick}, this game at day {Sim.Tick}."); break; }
+                    if (m.Tick != Sim.Tick) { FlagDesync($"Lost step: host at day {m.Tick}, this game at day {Sim.Tick}. Asking the host to resync.", askResync: true); break; }
                     long before = Sim.Tick;
                     Sim.Step();
                     steps++;
@@ -605,11 +654,12 @@ public sealed class LockstepGuest : LockstepPeer
     private readonly System.Diagnostics.Stopwatch _hb = System.Diagnostics.Stopwatch.StartNew();
     private void SendHash() => _conn.Send(new NetMessage { T = "hash", Tick = Sim!.Tick, Seq = _seq, Hash = Sim.StateHash() });
 
-    private void FlagDesync(string why)
+    private void FlagDesync(string why, bool askResync = false)
     {
         if (Desync != null) return;
         Desync = why;
         RaiseNotice(why);
+        if (askResync && !_askedResync) { _askedResync = true; _conn.Send(new NetMessage { T = "resync" }); }
     }
 
     public override void Dispose() => _conn.Dispose();

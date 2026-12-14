@@ -62,3 +62,12 @@ the journal at the end. `RelayTests` runs the same through `wrangler dev`. `Wire
 - `ResumeMatch` ignored the saved AI difficulty, rebuilding a different world. It now takes `aiDifficulty`.
 - A hot-join's `resume` carried the whole journal in one line; past ~256 KB (a long game) the relay dropped it and the
   joiner hung. The journal now goes in `resume` + `ops` chunks (`More`), and bundled frames split at 128 KB.
+
+## Amendment: resync (2026-12-14, protocol v8)
+A drifted guest is no longer fatal. When a guest's monthly hash disagrees with the host's, or the guest sees a step for
+the wrong day (it then sends `resync`), the host sends that guest the match from the start (`resume` + `ops` chunks, as
+for a hot-join) and the guest rebuilds its world by replay, then resumes in step. Other players are not paused; the
+host's world is authoritative and unchanged. Cost: the drifted player waits for the replay (0.3 s after 3 years, 1.4 s
+after 40 years on the cloud VM). A seat that drifts again after `MaxResyncsPerSeat` (3) rebuilds points to a real
+determinism bug, so the host then flags the whole match as before. No full-state snapshot is sent: replaying the
+journal is already deterministic and needs no state serialiser. Screen changes: docs/specs/mp-resync-ui.md.
