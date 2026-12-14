@@ -5,6 +5,7 @@ using System.Linq;
 using Godot;
 using IRGuild.Client.Widgets;
 using IRGuild.Net;
+using IRGuild.Sim;
 using IRGuild.Sim.Data;
 
 namespace IRGuild.Client;
@@ -176,15 +177,6 @@ public partial class Main
         return l;
     }
 
-    private static Control Stat(string label, string value)
-    {
-        var c = new VBoxContainer();
-        c.AddThemeConstantOverride("separation", 0);
-        c.AddChild(Kit.Label(label.ToUpperInvariant(), Kit.Caps, 14, Palette.InkSoft));
-        c.AddChild(Kit.Label(value, Kit.Serif, 26, Palette.Ink));
-        return c;
-    }
-
     // ───────────── Title (_mock_menu_title).
 
     private void ShowStartScreen()
@@ -288,92 +280,36 @@ public partial class Main
     {
         var data = GameData.LoadEmbedded();
         if (_houseName.Length == 0) _houseName = CrestArt.Surnames[(int)(Time.GetTicksMsec() % (ulong)CrestArt.Surnames.Length)];
-        var col = MenuSheet(2, null, "Your house", "Choose how your family begins in 1770. You can read more about each start in the Compendium.");
-        var cards = new HBoxContainer();
-        cards.AddThemeConstantOverride("separation", Kit.Px(30));
-        foreach (var opt in data.Scenario.StartOptions)
-        {
-            bool chosen = _startChoice == opt.Id;
-            string id = opt.Id;
-            var card = ChoiceCard(chosen, () => { _startChoice = id; ShowNewGameHouse(); });
-            var c = new VBoxContainer();
-            c.AddThemeConstantOverride("separation", Kit.Px(20));
-            var top = new HBoxContainer();
-            top.AddThemeConstantOverride("separation", Kit.Px(26));
-            if (Tex($"res://assets/menu/png/2x/start_{opt.Id}.png") is { } art)
-            {
-                var frame = new PanelContainer { SizeFlagsVertical = SizeFlags.ShrinkBegin };
-                var fs = new StyleBoxFlat { BgColor = Palette.Ink, ContentMarginLeft = 2, ContentMarginRight = 2, ContentMarginTop = 2, ContentMarginBottom = 2 };
-                frame.AddThemeStyleboxOverride("panel", fs);
-                frame.AddChild(new TextureRect { Texture = art, CustomMinimumSize = new Vector2(Kit.Px(370), Kit.Px(210)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                    StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered, MouseFilter = MouseFilterEnum.Ignore });
-                top.AddChild(frame);
-            }
-            var txt = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-            var nameRow = new HBoxContainer();
-            nameRow.AddChild(Kit.Label(opt.Name, Kit.Bold, 34, Palette.Ink, true));
-            if (chosen) nameRow.AddChild(MockTag("Chosen", Palette.Verdigris));
-            nameRow.AddChild(Radio(chosen));
-            txt.AddChild(nameRow);
-            txt.AddChild(Kit.Label(opt.Description, Kit.Serif, 21, Palette.Ink, true));
-            top.AddChild(txt);
-            c.AddChild(top);
-            var stats = new HBoxContainer();
-            stats.AddThemeConstantOverride("separation", Kit.Px(46));
-            string works = opt.Buildings.Length == 0 ? "None yet"
-                : string.Join(" and ", opt.Buildings.Select(b => data.BuildingTypes[b.Type].Name.ToLowerInvariant()).Select((n, i) => ("aeiou".Contains(n[0]) ? "an " : "a ") + n).Select((n, i) => i == 0 ? char.ToUpperInvariant(n[0]) + n[1..] : n));
-            stats.AddChild(Stat("Cash", Ui.Money(opt.Cash)));
-            stats.AddChild(Stat("Starting works", works));
-            stats.AddChild(Stat("Home town", data.Cities[opt.HomeCity].Name));
-            c.AddChild(stats);
-            c.AddChild(new ColorRect { Color = Palette.PaperEdge, CustomMinimumSize = new Vector2(0, 1) });
-            c.AddChild(Kit.Label(opt.Id == "merchant" ? "Free to build; every pound at risk." : "Safe footing, slow start; land is your capital.", Kit.Italic, 21, Palette.InkSoft, true));
-            card.AddChild(c);
-            cards.AddChild(card);
-        }
-        col.AddChild(cards);
-        col.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(40)) });
-
-        // House name and arms.
-        var low = new HBoxContainer();
-        low.AddThemeConstantOverride("separation", Kit.Px(60));
-        var nameCol = new VBoxContainer();
-        nameCol.AddChild(Kit.Label("HOUSE NAME", Kit.Caps, 14, Palette.InkSoft));
-        var nameEdit = new LineEdit { Text = _houseName, CustomMinimumSize = new Vector2(Kit.Px(370), Kit.Px(54)), MaxLength = 24 };
-        nameEdit.AddThemeFontOverride("font", Kit.Serif);
-        nameEdit.AddThemeFontSizeOverride("font_size", Kit.Px(28));
-        nameEdit.TextChanged += t => _houseName = t.Trim();
-        var suggest = MockButton("Suggest another", () =>
+        var name = new LineEdit { Text = _houseName, MaxLength = 24, CustomMinimumSize = new Vector2(235, 0) };
+        name.TextChanged += t => _houseName = t.Trim();
+        var suggest = Ui.Button("Suggest another", () =>
         {
             int i = Array.IndexOf(CrestArt.Surnames, _houseName);
             _houseName = CrestArt.Surnames[(i + 1 + (int)(Time.GetTicksMsec() % 7)) % CrestArt.Surnames.Length];
-            nameEdit.Text = _houseName;
+            name.Text = _houseName;
         });
-        var nr = new HBoxContainer();
-        nr.AddThemeConstantOverride("separation", Kit.Px(14));
-        nr.AddChild(nameEdit);
-        nr.AddChild(suggest);
-        nameCol.AddChild(nr);
-        low.AddChild(nameCol);
+        suggest.CustomMinimumSize = new Vector2(0, 36);
+        suggest.SizeFlagsVertical = SizeFlags.ShrinkEnd;
+        var col = HouseSheet("New game · 2 of 3", "Your house", Ui.Row(FamilyField("House name", name), suggest));
+        col.AddChild(FamilyPicker(data, StartSpec.Parse(_startChoice), spec => _startChoice = spec.ToString()));
 
-        var crestCol = new VBoxContainer();
-        crestCol.AddChild(Kit.Label("CREST", Kit.Caps, 14, Palette.InkSoft));
-        var cr = new HBoxContainer();
-        cr.AddThemeConstantOverride("separation", Kit.Px(24));
-        cr.AddChild(CrestArt.View(_crest, Kit.Px(110)));
-        cr.AddChild(CrestPicker("Shield", CrestArt.Shields, _crest.Shield, v => _crest = _crest with { Shield = v }, v => _crest with { Shield = v }));
-        cr.AddChild(CrestPicker("Division", CrestArt.Divisions.Take(4).ToArray(), _crest.Division, v => _crest = _crest with { Division = v }, v => _crest with { Division = v }));
-        cr.AddChild(CrestPicker("Charge", CrestArt.Charges.Take(6).ToArray(), _crest.Charge, v => _crest = _crest with { Charge = v }, v => _crest with { Charge = v }));
-        var rnd = MockButton("Random", () => { _crest = CrestArt.Random(new System.Random((int)(Time.GetTicksUsec() & 0x7fffffff))); ShowNewGameHouse(); });
-        rnd.SizeFlagsVertical = SizeFlags.ShrinkEnd;
-        cr.AddChild(rnd);
-        crestCol.AddChild(cr);
-        low.AddChild(crestCol);
-        col.AddChild(low);
-
-        SheetNav(col, MockButton("←  Back", ShowStartScreen, tooltip: "Esc"), PageDots(3, 1),
-            MockButton("Next", () => { if (_houseName.Length == 0) _houseName = CrestArt.Surnames[0]; ShowNewGameBegin(); }, primary: true));
+        var crest = Ui.Row(CrestArt.View(_crest, 74),
+            CrestPicker("Shield", CrestArt.Shields, _crest.Shield, v => _crest = _crest with { Shield = v }, v => _crest with { Shield = v }),
+            CrestPicker("Division", CrestArt.Divisions.Take(4).ToArray(), _crest.Division, v => _crest = _crest with { Division = v }, v => _crest with { Division = v }),
+            CrestPicker("Charge", CrestArt.Charges.Take(6).ToArray(), _crest.Charge, v => _crest = _crest with { Charge = v }, v => _crest with { Charge = v }));
+        crest.AddThemeConstantOverride("separation", 22);
+        var random = Ui.Button("Random", () =>
+        {
+            _crest = CrestArt.Random(new System.Random((int)(Time.GetTicksUsec() & 0x7fffffff)));
+            ShowNewGameHouse();
+        });
+        random.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        crest.AddChild(random);
+        col.AddChild(crest);
+        SheetNav(col, MockButton("←  Back", ShowStartScreen), PageDots(3, 1),
+            MockButton("Continue ›", ShowNewGameBegin, primary: true));
     }
+
 
     /// <summary>A row of small swatches (each drawn as the whole crest with that option) under a caps label.</summary>
     private Control CrestPicker(string label, string[] options, string current, Action<string> set, Func<string, CrestSpec> preview)
@@ -403,10 +339,10 @@ public partial class Main
     private void ShowNewGameBegin()
     {
         var data = GameData.LoadEmbedded();
-        var opt = data.Scenario.StartOptions.FirstOrDefault(o => o.Id == _startChoice) ?? data.Scenario.StartOptions[0];
+        var family = StartSpec.Parse(_startChoice).Resolve(data);
         if (_houseName.Length == 0) _houseName = CrestArt.Surnames[0];
-        string town = data.Cities[opt.HomeCity].Name;
-        var col = MenuSheet(3, null, "Before you begin", $"House of {_houseName} · {opt.Name} · {town}. How would you like to start?");
+        string town = data.Cities[family.HomeCity].Name;
+        var col = MenuSheet(3, null, "Before you begin", $"House of {_houseName} · {FamilySummary(data, family)}");
         var cards = new HBoxContainer();
         cards.AddThemeConstantOverride("separation", Kit.Px(30));
         void Card(string id, string art, string title, string text, bool recommended)

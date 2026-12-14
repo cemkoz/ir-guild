@@ -39,9 +39,9 @@ public sealed class GameSession
     /// <param name="aiHouses">Rival AI houses (ADR-015); null = the scenario default.</param>
     public GameSession(string startOption, ulong seed, int? aiHouses = null, string? aiDifficulty = null)
     {
-        StartOption = startOption;
         Seed = seed;
         Sim = new Simulation(GameData.LoadEmbedded(), seed, startOption, interactiveDebates: true, aiHouses: aiHouses, aiDifficulty: aiDifficulty); // Great Debates pause the game (ADR-011)
+        StartOption = Sim.StartOptionId ?? startOption;
         Me = Simulation.PlayerFirmId;
         Snap = Sim.Snapshot();
         Record();
