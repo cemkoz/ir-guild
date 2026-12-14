@@ -1,6 +1,6 @@
 {
   "calibration": "placeholder-recall: class shares and income indices are literature recall (social tables of Massie 1759, Colquhoun 1801-03, Baxter 1867 and Bowley 1911 as revised by Lindert & Williamson 1982-83; real GDP per head after Broadberry et al. 2015). Research to source them into data/history before wave-1 calibration.",
-  "notes": "ADR-032. Labouring income follows the town's wage level (wages.json); middling and upper follow national real income indices (1770 = 1). Goods listed under demand are bought by class; every other good keeps householdDemandPer1000PerMonth from goods.json.",
+  "notes": "ADR-034. Labouring income follows the town's wage level (wages.json); middling and upper follow national real income indices (1770 = 1). Goods listed under demand are bought by class; every other good keeps householdDemandPer1000PerMonth from goods.json.",
   "classes": [
     {
       "id": "labouring",

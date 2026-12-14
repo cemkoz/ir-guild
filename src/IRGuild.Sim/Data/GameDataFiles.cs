@@ -214,7 +214,7 @@ public sealed record ScenarioFile(
     [property: JsonPropertyName("defaultAiDifficulty")] string? DefaultAiDifficulty = null,
     [property: JsonPropertyName("aiStrategy")] AiStrategyFile? AiStrategy = null);
 
-/// <summary>How AI houses choose trades and towns (ADR-033): haircuts on expected returns, 0..1.</summary>
+/// <summary>How AI houses choose trades and towns (ADR-035): haircuts on expected returns, 0..1.</summary>
 public sealed record AiStrategyFile(
     [property: JsonPropertyName("outsideFocusHaircut")] decimal OutsideFocusHaircut,
     [property: JsonPropertyName("awayTownHaircut")] decimal AwayTownHaircut,

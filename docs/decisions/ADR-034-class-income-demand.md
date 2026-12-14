@@ -1,4 +1,4 @@
-# ADR-032: Class-income household demand
+# ADR-034: Class-income household demand
 
 Status: accepted (2026-12-14). Cem approved the goods-catalogue plan, waves 1–2 with both mechanics ("Waves 1-2 only for now").
 Plan: /mnt/project-files/goods/goods-catalogue-proposal.md (Claude Doc "Broader goods catalogue: proposal").

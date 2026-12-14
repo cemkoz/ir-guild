@@ -5,7 +5,7 @@ using IRGuild.Sim.Systems;
 
 namespace IRGuild.Sim.Tests;
 
-/// <summary>Class-income household demand (ADR-032).</summary>
+/// <summary>Class-income household demand (ADR-034).</summary>
 public class ClassDemandTests
 {
     private static string CopyData(Action<JsonObject>? editClasses = null, bool dropClasses = false)

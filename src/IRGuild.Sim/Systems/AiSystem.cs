@@ -63,7 +63,7 @@ internal static class AiSystem
             // A works' own accounts are kept at local prices before its sales move them; the firm's books are the truth.
             // A house in overdraft whose books show a loss retrenches: it sells its weakest works (least profit per pound
             // invested) at each review until it pays its way again.
-            // ADR-033: only works that are not paying their way on their own smoothed accounts are sold this way. A month's loss
+            // ADR-035: only works that are not paying their way on their own smoothed accounts are sold this way. A month's loss
             // on the books while every works earns is working capital (inputs bought ahead, stock awaiting sale); the overdraft
             // line is there for it, and selling sound plant at the demolition refund destroyed the houses (2026-12-14 probe).
             if (f.Cash < 0 && f.LastMonthProfit < 0)
@@ -101,7 +101,7 @@ internal static class AiSystem
                 {
                     var bt = data.BuildingTypes[t];
                     bool inFocus = InFocus(spec.Focus, t), home = spec.BuildsIn(c);
-                    // ADR-033: with a strategy the house may enter any trade in any home town at a premium over its hurdle;
+                    // ADR-035: with a strategy the house may enter any trade in any home town at a premium over its hurdle;
                     // its own trades get a discount. Without one, ADR-015's cage (own trades and towns; others after idling).
                     // Returns elsewhere are judged at a haircut (multiplicative, so the edge holds whatever the level of returns).
                     Fixed judged = Fixed.One;
@@ -308,7 +308,7 @@ internal static class AiSystem
     }
 
     /// <summary>
-    /// ADR-033: a route that carries the house's own output to sell elsewhere is dropped once the far market, less carriage, pays
+    /// ADR-035: a route that carries the house's own output to sell elsewhere is dropped once the far market, less carriage, pays
     /// no more than selling at home (prices move; carriage does not). The works then sell locally. Without this a house kept
     /// shipping Newcastle coal to London at a loss for years while every works showed a profit (2026-12-14 probe, seed 3).
     /// </summary>
@@ -502,7 +502,7 @@ internal static class AiSystem
     private static long Reserve(GameData data, WorldState s, Firm f, AiDifficulty diff)
     {
         long wages = 3 * s.Buildings.Where(b => b.Firm == f.Index).Sum(b => WageSystem.Monthly(data, s, b.City, data.BuildingTypes[b.Type]) * b.Level);
-        // ADR-033: with a strategy the reserve is three months of the works' whole running outlay (inputs, wages, running costs
+        // ADR-035: with a strategy the reserve is three months of the works' whole running outlay (inputs, wages, running costs
         // from their own last closed month), not wages alone: a mill's cotton bill is most of its working capital.
         if (data.Scenario.AiStrategy is { WorkingCapitalReserve: true })
         {

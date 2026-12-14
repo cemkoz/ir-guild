@@ -317,7 +317,7 @@ internal static class EconomySystems
                 var city = data.Cities[c];
                 long trades = city.IndustrialDemand.Length > g ? city.IndustrialDemand[g] : 0;
                 if (!city.HasMarket[g] || !s.Introduced(data, g)) continue;
-                Fixed per1000 = ClassDemand.Per1000(data, s, c, g); // ADR-032: by class and income where classes.json lists the good
+                Fixed per1000 = ClassDemand.Per1000(data, s, c, g); // ADR-034: by class and income where classes.json lists the good
                 if (per1000 == Fixed.Zero && trades == 0) continue;
                 int ix = s.Ix(c, g);
                 Fixed relPrice = Fixed.Ratio(good.BasePriceFarthings, s.PriceFarthings[ix]);

@@ -6,7 +6,7 @@ and future network code all use it. Changing it requires an ADR (`docs/decisions
 ## Lifecycle
 ```csharp
 var data = GameData.LoadFromDirectory("data/game");  // validates, resolves ids → indices
-var sim  = new Simulation(data, seed: 42, startOption: "merchant");   // or "gentry"; GameData.LoadEmbedded() in the client
+var sim  = new Simulation(data, seed: 42, startOption: "merchant");   // or "gentry", or "gentry/newcastle/mining" (ADR-032); GameData.LoadEmbedded() in the client
 sim.Enqueue(new AdjustStockCommand(Tick: 24, City: "manchester", Good: "raw_cotton", Delta: 500));
 sim.Step();                 // one tick = one month
 sim.RunTicks(12);           // one year
@@ -274,6 +274,14 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
 - Goods visibility (2026-12-14, docs/specs/goods-visibility-ui.md): `MarketSnapshot.Status` (`GoodStatus`: Closed / NotYet / Dormant / Active),
   `WorldSnapshot.Goods[]` (`GoodSnapshot`: id, name, category, unit, fromYear, tradable, national status), `FirmSnapshot.GoodsInPlay`.
   Derived at snapshot time; no state, no commands, hashes unchanged.
+
+## ADR-032 (custom family start, 2026-12-14, additive)
+- Start strings: `preset[/town[/expertise]]` (`StartSpec.Parse`, `.Canonical(data)`, `.Resolve(data)`); bare preset ids unchanged.
+  `StartSpec.Towns(data)`, `StartSpec.Expertises(data)`, `StartSpec.PresetDefaults(data, preset)` for menus. Bad ids throw ArgumentException.
+- `Simulation(..., externalStarts)`: one start per external firm. `StartOptionId` is the canonical wire string.
+- Net protocol 9: `LobbySeat.Start`; guest → host `family {start}` (lobby only); `LockstepHost/Guest.ChooseStart(start)`.
+
+## Goods catalogue step 1 (2026-12-14, additive)
 - Sectors (2026-12-14, docs/specs/sectors-and-colours.md): `GameData.Sectors` (`Sector`: id, name, colour `#RRGGBB`, pigment; display order),
   `Good.Sector`, `BuildingType.Sector` (default: its recipe's main output's), `GoodSnapshot.Sector`. One colour per sector across goods and works.
-- Class-income demand (ADR-032): `data/game/classes.json`; no snapshot change. AI houses (ADR-033): `scenario.json → aiStrategy`; no contract change.
+- Class-income demand (ADR-034): `data/game/classes.json`; no snapshot change. AI houses (ADR-035): `scenario.json → aiStrategy`; no contract change.

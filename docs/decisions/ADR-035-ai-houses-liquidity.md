@@ -1,4 +1,4 @@
-# ADR-033: AI houses: why they go broke, and trade choice by return
+# ADR-035: AI houses: why they go broke, and trade choice by return
 
 Status: accepted (2026-12-14). Cem: "we still haven't fixed the bot houses specialisation making them broke? This will need a refactoring
 anyways as we change the economy completely by adding more goods and industries."

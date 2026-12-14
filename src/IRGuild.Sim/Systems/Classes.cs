@@ -5,7 +5,7 @@ using IRGuild.Sim.World;
 
 namespace IRGuild.Sim.Systems;
 
-// Class-income household demand (ADR-032). Raw shape of data/game/classes.json (schema data/schemas/game/classes.schema.json).
+// Class-income household demand (ADR-034). Raw shape of data/game/classes.json (schema data/schemas/game/classes.schema.json).
 
 public sealed class ClassesFile
 {
@@ -156,7 +156,7 @@ public sealed class ClassesData
     }
 }
 
-/// <summary>Household demand rate per 1,000 people of a town (ADR-032): Σ_k share_k · rate_gk · (y_k / y_k,1770)^η_gk.</summary>
+/// <summary>Household demand rate per 1,000 people of a town (ADR-034): Σ_k share_k · rate_gk · (y_k / y_k,1770)^η_gk.</summary>
 public static class ClassDemand
 {
     public static bool UsesClasses(GameData data, int good) => data.Classes?.ByGood[good] != null;

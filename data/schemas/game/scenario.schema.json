@@ -278,7 +278,7 @@
     },
     "aiStrategy": {
       "type": "object",
-      "description": "Open sector choice for AI houses (ADR-033). Absent: ADR-015 cage.",
+      "description": "Open sector choice for AI houses (ADR-035). Absent: ADR-015 cage.",
       "required": [
         "outsideFocusHaircut",
         "awayTownHaircut",

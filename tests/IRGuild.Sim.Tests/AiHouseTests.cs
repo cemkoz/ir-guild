@@ -204,7 +204,7 @@ public class AiHouseTests
     }
 
     private static GameData? _caged;
-    /// <summary>The game data with the ADR-033 strategy removed: the ADR-015 rules.</summary>
+    /// <summary>The game data with the ADR-035 strategy removed: the ADR-015 rules.</summary>
     private static GameData CagedData()
     {
         if (_caged != null) return _caged;
@@ -220,7 +220,7 @@ public class AiHouseTests
     [Fact]
     public void With_the_strategy_houses_keep_mostly_to_their_trades_and_towns()
     {
-        // ADR-033: with the shipped strategy, houses keep to their
+        // ADR-035: with the shipped strategy, houses keep to their
         // own trades and home towns (the haircuts are data; at 1.0 they shut other trades until a house idles).
         var data = TestData.Load();
         Assert.NotNull(data.Scenario.AiStrategy);

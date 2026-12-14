@@ -48,7 +48,7 @@ public sealed class GameData
     public IRGuild.Sim.Press.PressData? Press { get; internal set; }
     /// <summary>Entry booms and busts (data/game/booms.json, ADR-021). Null = background capacity follows trends only.</summary>
     public Systems.BoomsData? Booms { get; internal set; }
-    /// <summary>Class-income household demand (ADR-032); null without classes.json (every good keeps its single rate).</summary>
+    /// <summary>Class-income household demand (ADR-034); null without classes.json (every good keeps its single rate).</summary>
     public Systems.ClassesData? Classes { get; internal set; }
     /// <summary>Sectors in display order (sectors.json); empty without the file.</summary>
     public IReadOnlyList<Sector> Sectors { get; internal set; } = Array.Empty<Sector>();
@@ -612,7 +612,7 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
     public Fixed AiPlotReserveShare { get; init; } = Fixed.Zero;
     /// <summary>Rival houses in a new game unless the setup says otherwise (the first N of <see cref="AiFirms"/>).</summary>
     public int DefaultAiHouses { get; init; }
-    /// <summary>Open sector choice (ADR-033); null = the ADR-015 rule (own trades and towns only, other trades after two idle years).</summary>
+    /// <summary>Open sector choice (ADR-035); null = the ADR-015 rule (own trades and towns only, other trades after two idle years).</summary>
     public AiStrategy? AiStrategy { get; init; }
     /// <summary>Rival skill levels, easiest first (ADR-015).</summary>
     public AiDifficulty[] AiDifficulties { get; init; } = { AiDifficulty.Standard(3) };
@@ -625,7 +625,7 @@ public sealed record Scenario(StartOption[] StartOptions, AiFirmSpec[] AiFirms, 
     public static readonly Scenario Empty = new(Array.Empty<StartOption>(), Array.Empty<AiFirmSpec>(), 6, 3, Fixed.Zero, Fixed.Zero);
 }
 /// <summary>
-/// ADR-033: a house may build any trade in any home town. Expected returns outside its own trades are judged at (1 − OutsideFocusHaircut)
+/// ADR-035: a house may build any trade in any home town. Expected returns outside its own trades are judged at (1 − OutsideFocusHaircut)
 /// (waived after two idle years), and in towns outside its list at (1 − AwayTownHaircut), against the same hurdle and in the same ranking.
 /// </summary>
 public sealed record AiStrategy(Fixed OutsideFocusHaircut, Fixed AwayTownHaircut)

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Social classes and class-income household demand (ADR-032)",
+  "title": "Social classes and class-income household demand (ADR-034)",
   "type": "object",
   "required": ["calibration", "classes", "shares", "demand"],
   "additionalProperties": false,
