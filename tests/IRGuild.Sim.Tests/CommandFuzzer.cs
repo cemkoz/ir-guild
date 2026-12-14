@@ -38,7 +38,7 @@ internal sealed class CommandFuzzer
     {
         _firm = firm;
         _cash = sim.Snapshot().Firms.FirstOrDefault(f => f.Id == firm)?.Cash ?? 0;
-        _budget = System.Math.Max(0, _cash) / 4;
+        _budget = System.Math.Min(System.Math.Max(0, _cash) / 4, 2000L * 960);
         var ids = new Dictionary<string, List<JsonElement>>(StringComparer.OrdinalIgnoreCase);
         void Add(string key, JsonElement v)
         {
