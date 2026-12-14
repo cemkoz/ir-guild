@@ -97,18 +97,18 @@ public class ExperienceTests
         var sim = NewSim();
         int iron = Ind(sim, "iron");
         int sheffield = sim.Data.CityIndex("sheffield");
-        Assert.Equal(0, Experience.Available(sim.Data, sim.State, sheffield, iron, 3));
+        Assert.Equal(0, Experience.Available(sim.Data, sim.State, sheffield, iron, 3, 0));
         sim.Execute(new HireExpertCommand(sim.Tick, P, "sheffield", "iron", 3));
         Assert.Empty(sim.State.Dynasty.Experts);
 
         // A rival's steelworks in Sheffield makes one steel manager hireable there.
         var rival = sim.State.Firms.First(f => f.IsAi);
         Assert.NotNull(Systems.FirmActions.Build(sim.Data, sim.State, rival, sheffield, sim.Data.BuildingTypeIndex("steelworks"), out _, free: true));
-        Assert.Equal(1, Experience.Available(sim.Data, sim.State, sheffield, iron, 3));
+        Assert.Equal(1, Experience.Available(sim.Data, sim.State, sheffield, iron, 3, 0));
         sim.Execute(new HireExpertCommand(sim.Tick, P, "sheffield", "iron"));
         var e = Assert.Single(sim.State.Dynasty.Experts);
         Assert.Equal(3, e.Tier);
-        Assert.Equal(0, Experience.Available(sim.Data, sim.State, sheffield, iron, 3));
+        Assert.Equal(0, Experience.Available(sim.Data, sim.State, sheffield, iron, 3, 0));
 
         Assert.True(Build(sim, "steelworks"), LastLog(sim));
         var b = sim.State.Buildings.Last();

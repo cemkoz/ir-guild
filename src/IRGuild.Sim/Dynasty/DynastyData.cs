@@ -176,6 +176,8 @@ public sealed class ExpertsDef
     public List<decimal> KnowHowByTier { get; init; } = new();
     /// <summary>Hireable managers per running works of that tier in the town.</summary>
     public int PerWorks { get; init; } = 1;
+    /// <summary>A firm's own works counts towards its town's pool only after this many years (managers of its own take bringing on).</summary>
+    public int OwnWorksTrainYears { get; init; }
     public long SalaryBasePerMonthFarthings { get; init; }
     /// <summary>Salary = base × (1 + quadratic × k²).</summary>
     public decimal SalaryQuadratic { get; init; }

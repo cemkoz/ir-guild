@@ -10,6 +10,14 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## Experience thread, 2026-12-14 (ADR-036)
+- Every works type has a tier (1-3) and an industry; building tier t needs know-how 0 / 0.30 / 0.60 (family, related-trade spillover
+  that opens tier 2 only, or a hired expert). Each tier-3 works needs its own qualified manager (head covers 2). Practice ceilings
+  0.45 / 0.75 / 1.0 force the climb. Experts come from running works in the town (own works after 10 years).
+- Probe: `irguild-sim experience-report`. Rush-steel bot 0 steelworks at 12 years (24.5 with the gate off); AI survival 250/256.
+- Open: steel/iron output 1850 lower (houses reach steel later) - re-check ADR-018 diffusion; partners with know-how; articling;
+  institutions in the gate; client screens `docs/specs/experience-tiers.md` (ChatGPT).
+
 ## Start-family thread, 2026-12-14 (ADR-032)
 - Starts are `preset[/town[/expertise]]` (`StartSpec`). Town moves the firm, seat and free works (works a town can't hold are paid
   out at build cost). Expertise swaps the head's main know-how with the chosen industry in every member. Bare preset = old world.

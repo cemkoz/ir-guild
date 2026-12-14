@@ -140,22 +140,25 @@ public static class Experience
         return (Fixed.One + DynastyData.F(x.SalaryQuadratic) * k * k).MulRound(x.SalaryBasePerMonthFarthings);
     }
 
-    /// <summary>Managers of this tier and industry that can still be hired in the town: PerWorks for each works of that tier
-    /// there (any house's), less those already hired out of it.</summary>
-    public static int Available(GameData data, WorldState s, int city, int n, int tier)
+    /// <summary>Managers of this tier and industry that a firm can still hire in the town: PerWorks for each works of that tier
+    /// there run by another house, or by this firm for at least OwnWorksTrainYears (it takes years to bring on a manager of
+    /// one's own), less those already hired out of the town.</summary>
+    public static int Available(GameData data, WorldState s, int city, int n, int tier, int firm)
     {
         var dd = data.Dynasty!;
+        long train = (long)dd.File.Experts.OwnWorksTrainYears * GameClock.DaysPerYear;
         int works = 0, hired = 0;
         foreach (var b in s.Buildings)
-            if (b.City == city && dd.IndustryOfBuildingType[b.Type] == n && data.BuildingTypes[b.Type].Tier == tier) works++;
+            if (b.City == city && dd.IndustryOfBuildingType[b.Type] == n && data.BuildingTypes[b.Type].Tier == tier
+                && (b.Firm != firm || s.Tick - b.BuiltTick >= train)) works++;
         foreach (var e in s.Dynasty.Experts) if (e.City == city && e.Industry == n && e.Tier == tier) hired++;
         return Math2.MaxInt(0, works * dd.File.Experts.PerWorks - hired);
     }
 
     /// <summary>The best tier with a manager free in the town (0 if none), at or above minTier.</summary>
-    public static int BestAvailableTier(GameData data, WorldState s, int city, int n, int minTier = 1)
+    public static int BestAvailableTier(GameData data, WorldState s, int city, int n, int firm, int minTier = 1)
     {
-        for (int t = 3; t >= Math2.MaxInt(1, minTier); t--) if (Available(data, s, city, n, t) > 0) return t;
+        for (int t = 3; t >= Math2.MaxInt(1, minTier); t--) if (Available(data, s, city, n, t, firm) > 0) return t;
         return 0;
     }
 
@@ -165,8 +168,8 @@ public static class Experience
         var dd = data.Dynasty!;
         if (!ExpertsOn(data, s)) { error = "no managers can be hired in this game."; return null; }
         if (s.Dynasty.OfFirm(firm) is null) { error = "no such family."; return null; }
-        if (tier == 0) tier = BestAvailableTier(data, s, city, n);
-        if (tier is < 1 or > 3 || Available(data, s, city, n, tier) <= 0)
+        if (tier == 0) tier = BestAvailableTier(data, s, city, n, firm);
+        if (tier is < 1 or > 3 || Available(data, s, city, n, tier, firm) <= 0)
         {
             error = $"no one in {data.Cities[city].Name} has run {(tier >= 1 ? $"tier-{tier} " : "")}{dd.Industries[n].Name.ToLowerInvariant()} works to be hired away.";
             return null;
@@ -294,7 +297,7 @@ public sealed record ExperienceSnapshot(string Firm, IReadOnlyList<IndustryKnowH
                     for (int n = 0; n < dd.IndustryCount; n++)
                         for (int tier = 1; tier <= 3; tier++)
                         {
-                            int a = Experience.Available(data, s, c, n, tier);
+                            int a = Experience.Available(data, s, c, n, tier, f.Index);
                             if (a <= 0) continue;
                             Fixed k = Experience.ExpertKnowHow(dd, tier);
                             pool.Add(new ExpertPoolSnapshot(data.Cities[c].Id, dd.Industries[n].Id, tier, a, k.MulRound(1000), Experience.ExpertSalary(dd, k)));

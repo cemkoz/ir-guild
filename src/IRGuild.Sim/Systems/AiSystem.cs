@@ -126,7 +126,7 @@ internal static class AiSystem
                     if (!Dynasty.Experience.Check(data, s, f.Index, t).Ok)
                     {
                         if (!Dynasty.Experience.ExpertsOn(data, s)) continue;
-                        hireTier = Dynasty.Experience.BestAvailableTier(data, s, c, data.Dynasty!.IndustryOfBuildingType[t], bt.Tier);
+                        hireTier = Dynasty.Experience.BestAvailableTier(data, s, c, data.Dynasty!.IndustryOfBuildingType[t], f.Index, bt.Tier);
                         if (hireTier == 0) continue;
                     }
                     long buildCost = method.BuildCostPerLevel;
