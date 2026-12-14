@@ -99,7 +99,7 @@ public sealed record CauseSnapshot(string Act, string Side);
 /// <summary>An issue, newest last. Items in print order.</summary>
 public sealed record IssueSnapshot(int Number, long Tick, IReadOnlyList<PressItemSnapshot> Items);
 
-/// <summary>Section: Business, Politics, Family, Advertisements, Correspondence. Author = paying house (null for news). Paid pieces
+/// <summary>Section: Business, Politics, Family, Advertisements, Correspondence, News (historical headlines, ADR-036). Author = paying house (null for news). Paid pieces
 /// show the player's own text verbatim.</summary>
 public sealed record PressItemSnapshot(string Section, string Kind, string Headline, string Body, string? Author, bool Paid, string? Target, string? Act);
 

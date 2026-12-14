@@ -20,6 +20,43 @@ public static class PressSystem
         s.Press = PressState.Create(data, s.Seed, s.Firms.Count, s.CityCount, s.GoodCount);
         for (int j = 0; j < data.Press.PaperCount; j++) s.Press.Papers[j].Circulation = TargetCirculation(data, s, j);
         Array.Copy(s.PriceFarthings, s.Press.LastPrice, s.PriceFarthings.Length);
+        // Stories already behind us at the start are not news: a later start does not dump decades of headlines in the first issue.
+        if (data.Press.Headlines is { } hd)
+            for (int i = 0; i < hd.Count; i++)
+                if (Due(s, hd.Stories[i])) s.Press.StoryDone[i] = true;
+    }
+
+    // ---------------------------------------------------------------- historical headlines (ADR-036)
+
+    /// <summary>Whether the story has fallen due: its date has come, or its game event has happened.</summary>
+    private static bool Due(WorldState s, Story st) => st.Trigger is { } t ? Holds(s, t) : s.Tick >= st.Tick;
+
+    /// <summary>Act passed, lever on, line open, or (as a trigger) the panic of that shock under way.</summary>
+    private static bool Holds(WorldState s, StoryCond c) => c.Kind switch
+    {
+        CondKind.Act => PoliticsSystem.ActIndex(s.Politics, c.Id) is var a && a >= 0 && s.Politics.Acts[a].Stage == ActStage.Passed,
+        CondKind.Lever => c.Index < s.Politics.LeverOn.Length && s.Politics.LeverOn[c.Index],
+        CondKind.Line => s.Lines.Enabled && c.Index < s.Lines.Stage.Length && s.Lines.Stage[c.Index] == Lines.LineStage.Open,
+        _ => s.Credit.Enabled && s.Credit.InPanic && s.Credit.PanicShock == c.Index,
+    };
+
+    /// <summary>Post every story that has fallen due since the last issue, if the world still matches it. A story whose conditions
+    /// fail when due is dropped for good: the papers never print what this game contradicts, and never print it late.</summary>
+    private static void FireHeadlines(GameData data, WorldState s)
+    {
+        if (data.Press!.Headlines is not { } hd) return;
+        var done = s.Press.StoryDone;
+        for (int i = 0; i < hd.Count; i++)
+        {
+            if (done[i]) continue;
+            var st = hd.Stories[i];
+            if (!Due(s, st)) continue;
+            done[i] = true;
+            bool ok = true;
+            foreach (var c in st.Requires) if (!Holds(s, c)) ok = false;
+            foreach (var c in st.Excludes) if (Holds(s, c)) ok = false;
+            if (ok) Post(s, WireKind.History, -1, -1, -1, i, st.Def.Id);
+        }
     }
 
     // ---------------------------------------------------------------- the wire
@@ -191,16 +228,26 @@ public static class PressSystem
         if (!ps.Enabled) return;
         var pd = data.Press!;
         while (ps.ActHeat.Count < s.Politics.Acts.Count) ps.ActHeat.Add(Fixed.Zero);
+        FireHeadlines(data, s);
         for (int j = 0; j < pd.PaperCount; j++)
         {
             var p = ps.Papers[j];
             if (!Active(data, s, j)) { p.LastSeq = ps.NextSeq - 1; continue; }
             var issue = new PressIssue { Paper = j, Tick = s.Tick, Number = p.NextNumber++ };
-            var perSection = new int[5];
+            var perSection = new int[(int)Section.News + 1];
             foreach (var w in ps.Wire)
             {
                 if (w.Seq <= p.LastSeq) continue;
                 if (!InReach(data, s, j, w)) continue;
+                if (w.Kind == WireKind.History)
+                {
+                    var st = pd.Headlines!.Stories[(int)w.Amount];
+                    if (perSection[(int)st.Section] >= pd.File.MaxPerSection) continue;
+                    perSection[(int)st.Section]++;
+                    var (hh, hb) = RenderStory(st.Def, p.Lean);
+                    issue.Items.Add(new PressItem(st.Section, "history_" + st.Def.Category, hh, hb, -1, false, -1, null));
+                    continue;
+                }
                 var sec = SectionOf(w.Kind);
                 if (perSection[(int)sec] >= pd.File.MaxPerSection) continue;
                 perSection[(int)sec]++;
@@ -229,7 +276,7 @@ public static class PressSystem
 
     private static bool InReach(GameData data, WorldState s, int j, WireItem w)
     {
-        if (w.Kind is WireKind.ActPassed or WireKind.BillPassed or WireKind.Elected or WireKind.Baronetcy or WireKind.Peerage) return true;
+        if (w.Kind is WireKind.ActPassed or WireKind.BillPassed or WireKind.Elected or WireKind.Baronetcy or WireKind.Peerage or WireKind.History) return true;
         int city = w.City >= 0 ? w.City : w.Firm >= 0 && w.Firm < s.Firms.Count ? s.Firms[w.Firm].HomeCity : -1;
         return city >= 0 && data.Press!.ReachOf(j, city, s.CityCount) > Fixed.Zero;
     }
@@ -246,8 +293,15 @@ public static class PressSystem
         WireKind.WorksOpened => "works_opened", WireKind.Bankrupt => "bankrupt", WireKind.PriceRise => "price_rise",
         WireKind.PriceFall => "price_fall", WireKind.ActPassed => "act_passed", WireKind.BillPassed => "bill_passed",
         WireKind.Elected => "elected", WireKind.Birth => "birth", WireKind.Wedding => "wedding", WireKind.Death => "death",
-        WireKind.Baronetcy => "baronetcy", _ => "peerage",
+        WireKind.Baronetcy => "baronetcy", WireKind.History => "history", _ => "peerage",
     };
+
+    /// <summary>The paper's version of a historical story: its party's slant where the data gives one, else the plain text.</summary>
+    internal static (string Headline, string Body) RenderStory(StoryDef d, Fixed lean)
+    {
+        var slant = lean < Fixed.Zero ? d.Whig : d.Tory;
+        return (slant?.Headline ?? d.Headline, slant?.Body ?? d.Body);
+    }
 
     /// <summary>Print a paid piece in an issue and apply its effect (effects depend only on the structured fields).</summary>
     private static void Print(GameData data, WorldState s, int j, PressPiece pc, PressIssue issue)

@@ -141,6 +141,8 @@ public sealed class PressData
     public int[] AttackTraits = Array.Empty<int>();
     public Fixed[] AttackTraitMul = Array.Empty<Fixed>();
     public int Faction = -1;
+    /// <summary>Historical headlines (ADR-036); null without headlines.json.</summary>
+    public HeadlinesData? Headlines { get; internal set; }
     public int PaperCount => File.Papers.Count;
 
     public static readonly JsonSerializerOptions JsonOptions = new()
