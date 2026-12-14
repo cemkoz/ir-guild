@@ -41,7 +41,7 @@ public sealed record PlaceAdvertCommand(long Tick, string Firm, string Paper, st
         int j = PaperOf(data, Paper, out var err); if (j < 0) return err;
         int g = -1; for (int i = 0; i < data.Goods.Count; i++) if (data.Goods[i].Id == Good) g = i;
         if (g < 0) return $"unknown good '{Good}'.";
-        if (data.Goods[g].HouseholdDemandPer1000PerMonth.Raw <= 0) return $"nobody buys {data.Goods[g].Name.ToLowerInvariant()} from a newspaper advertisement.";
+        if (!Systems.ClassDemand.HasHouseholdDemand(data, g)) return $"nobody buys {data.Goods[g].Name.ToLowerInvariant()} from a newspaper advertisement.";
         return PressSystem.Place(data, s, f, new PressPiece { Kind = PieceKind.Advert, Paper = j, Intensity = Intensity, Good = g, Headline = Headline ?? "", Body = Text ?? "" });
     }
 }

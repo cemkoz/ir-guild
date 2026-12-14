@@ -274,3 +274,6 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
 - Goods visibility (2026-12-14, docs/specs/goods-visibility-ui.md): `MarketSnapshot.Status` (`GoodStatus`: Closed / NotYet / Dormant / Active),
   `WorldSnapshot.Goods[]` (`GoodSnapshot`: id, name, category, unit, fromYear, tradable, national status), `FirmSnapshot.GoodsInPlay`.
   Derived at snapshot time; no state, no commands, hashes unchanged.
+- Sectors (2026-12-14, docs/specs/sectors-and-colours.md): `GameData.Sectors` (`Sector`: id, name, colour `#RRGGBB`, pigment; display order),
+  `Good.Sector`, `BuildingType.Sector` (default: its recipe's main output's), `GoodSnapshot.Sector`. One colour per sector across goods and works.
+- Class-income demand (ADR-032): `data/game/classes.json`; no snapshot change. AI houses (ADR-033): `scenario.json → aiStrategy`; no contract change.

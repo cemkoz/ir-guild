@@ -316,11 +316,13 @@ internal static class EconomySystems
                 var good = data.Goods[g];
                 var city = data.Cities[c];
                 long trades = city.IndustrialDemand.Length > g ? city.IndustrialDemand[g] : 0;
-                if ((good.HouseholdDemandPer1000PerMonth == Fixed.Zero && trades == 0) || !city.HasMarket[g] || !s.Introduced(data, g)) continue;
+                if (!city.HasMarket[g] || !s.Introduced(data, g)) continue;
+                Fixed per1000 = ClassDemand.Per1000(data, s, c, g); // ADR-032: by class and income where classes.json lists the good
+                if (per1000 == Fixed.Zero && trades == 0) continue;
                 int ix = s.Ix(c, g);
                 Fixed relPrice = Fixed.Ratio(good.BasePriceFarthings, s.PriceFarthings[ix]);
                 Fixed response = Fixed.Clamp(FixedMath.Pow(relPrice, good.DemandElasticity), ResponseFloor, ResponseCeiling);
-                long base1 = good.HouseholdDemandPer1000PerMonth.MulRound(s.Population[c]) / 1000;
+                long base1 = per1000.MulRound(s.Population[c]) / 1000;
                 // Background trades (soap, glass, bleaching) grow with the town (ADR-026 growth factor) like its market depth.
                 if (trades > 0) base1 += s.GrowthFactor(data, c, g).MulRound(trades);
                 long demand = GameClock.Slice((response * s.DemandTrend[ix]).MulRound(base1), week, GameClock.WeeksPerMonth);

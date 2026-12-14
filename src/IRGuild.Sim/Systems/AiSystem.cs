@@ -41,6 +41,7 @@ internal static class AiSystem
             s.Routes.RemoveAll(r => r.Firm == f.Index && r.BuyAtOrigin && !r.SellAtDestination
                 && f.Inventory[s.Ix(r.To, r.Good)] > 2 * r.QuantityPerMonth);
             ClearSurplusStock(data, s, f);
+            if (data.Scenario.AiStrategy is { DropLosingSellRoutes: true }) DropLosingSellRoutes(data, s, f);
             // A trading house reviews monthly: its commitments are a month's cargo, not a mill.
             if (spec.Trader)
             {
@@ -62,9 +63,13 @@ internal static class AiSystem
             // A works' own accounts are kept at local prices before its sales move them; the firm's books are the truth.
             // A house in overdraft whose books show a loss retrenches: it sells its weakest works (least profit per pound
             // invested) at each review until it pays its way again.
+            // ADR-033: only works that are not paying their way on their own smoothed accounts are sold this way. A month's loss
+            // on the books while every works earns is working capital (inputs bought ahead, stock awaiting sale); the overdraft
+            // line is there for it, and selling sound plant at the demolition refund destroyed the houses (2026-12-14 probe).
             if (f.Cash < 0 && f.LastMonthProfit < 0)
             {
-                var weakest = s.Buildings.Where(b => b.Firm == f.Index && s.Tick - b.BuiltTick >= ClosureAgeDays)
+                var weakest = s.Buildings.Where(b => b.Firm == f.Index && s.Tick - b.BuiltTick >= ClosureAgeDays
+                        && (data.Scenario.AiStrategy is not { RetrenchOnlyLosers: true } || b.ProfitTrend <= 0))
                     .OrderBy(b => b.ProfitTrend * 1000 / Math2.MaxLong(1, FirmActions.UpgradeCost(data, b))).ThenBy(b => b.Id).FirstOrDefault();
                 if (weakest is not null) Close(data, s, f, weakest);
             }
@@ -89,12 +94,24 @@ internal static class AiSystem
             int waitYears = Dynasty.StatusQuery.MinMethodAge(data, s, f.Index);
             // A house that has found nothing worth building in its own trade for two years looks beyond it, in its own towns.
             bool diversify = Idle(s, f);
+            var strategy = data.Scenario.AiStrategy;
             Fixed nextLoss = nextManaged ? MarginalAgencyLoss(eco, Math2.MaxInt(1, load + 1 - eco.FamilySpanOfControl)) : Fixed.Zero;
             for (int c = 0; c < s.CityCount; c++)
                 for (int t = 0; t < data.BuildingTypes.Count; t++)
                 {
                     var bt = data.BuildingTypes[t];
-                    if ((!diversify && !InFocus(spec.Focus, t)) || !spec.BuildsIn(c)) continue;
+                    bool inFocus = InFocus(spec.Focus, t), home = spec.BuildsIn(c);
+                    // ADR-033: with a strategy the house may enter any trade in any home town at a premium over its hurdle;
+                    // its own trades get a discount. Without one, ADR-015's cage (own trades and towns; others after idling).
+                    // Returns elsewhere are judged at a haircut (multiplicative, so the edge holds whatever the level of returns).
+                    Fixed judged = Fixed.One;
+                    if (strategy is null) { if ((!diversify && !inFocus) || !home) continue; }
+                    else
+                    {
+                        if (data.Cities[c].Abroad) continue;
+                        if (!inFocus && !diversify) judged = judged * (Fixed.One - strategy.OutsideFocusHaircut);
+                        if (!home) judged = judged * (Fixed.One - strategy.AwayTownHaircut);
+                    }
                     if (!FirmActions.CanBuildAt(data, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
                     // A new works uses the cheapest method the trade offers now (ADR-012).
                     var method = Technology.BestNew(data, s, t, waitYears, f.Index);
@@ -104,12 +121,14 @@ internal static class AiSystem
                     Trace?.Invoke($"{s.Tick / GameClock.DaysPerMonth} {f.Id} build {data.Cities[c].Id} {bt.Id} cost £{buildCost / 960} free £{free / 960} profit/m £{(o is null ? -1 : o.Value.MonthlyProfit / 960)} ret {(o is null ? 0 : o.Value.MonthlyProfit * 12 * 1000 / buildCost)} hurdle {hurdle}");
                     if (buildCost + buildCost / 4 > free) continue;
                     if (o is null) continue;
+                    if (strategy is { WorkingCapitalReserve: true } && buildCost + buildCost / 4 + 3 * Math2.MaxLong(0, o.Value.Revenue - o.Value.MonthlyProfit) > free) continue;
                     // Output in a trade the family doesn't know comes out short (ADR-013 know-how): an unfamiliar works is
                     // judged at the output the family could actually get from it.
                     o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - (Fixed.One - FamilyKnowHow(data, s, f, t)).MulRound(Math2.MaxLong(0, o.Value.Revenue)) };
                     if (nextManaged)
                         o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - eco.ManagerSalaryPerMonthFarthings - nextLoss.MulRound(Math2.MaxLong(0, o.Value.Revenue)) };
                     long annualPermille = o.Value.MonthlyProfit * 12 * 1000 / buildCost;
+                    annualPermille = judged.MulRound(annualPermille);
                     if (annualPermille < hurdle) continue;
                     long owned = s.Buildings.Count(b => b.Firm == f.Index && b.City == c && b.Type == t);
                     options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), Method = method.Index, Cost = buildCost });
@@ -286,6 +305,22 @@ internal static class AiSystem
         var kh = dd.File.KnowHow;
         Fixed floor = Dynasty.DynastyData.F(kh.ProductivityFloor);
         return floor + (Fixed.One - floor) * Fixed.Min(Fixed.One, fam.KnowHow[n] / Dynasty.DynastyData.F(kh.FrontierThreshold));
+    }
+
+    /// <summary>
+    /// ADR-033: a route that carries the house's own output to sell elsewhere is dropped once the far market, less carriage, pays
+    /// no more than selling at home (prices move; carriage does not). The works then sell locally. Without this a house kept
+    /// shipping Newcastle coal to London at a loss for years while every works showed a profit (2026-12-14 probe, seed 3).
+    /// </summary>
+    private static void DropLosingSellRoutes(GameData data, WorldState s, Firm f)
+    {
+        s.Routes.RemoveAll(r =>
+        {
+            if (r.Firm != f.Index || r.BuyAtOrigin || !r.SellAtDestination || !data.Cities[r.From].HasMarket[r.Good]) return false;
+            var p = Transport.Path(data, s, r.From, r.To, r.Good);
+            long carriage = data.Goods[r.Good].WeightTonnes.MulRound(Transport.PathCostNow(data, s, p, data.Goods[r.Good].Bulk));
+            return Markets.UnitBid(data, s, r.To, r.Good) - carriage <= Markets.UnitBid(data, s, r.From, r.Good);
+        });
     }
 
     private const long IdleTicks = 24L * GameClock.DaysPerMonth;
@@ -467,6 +502,19 @@ internal static class AiSystem
     private static long Reserve(GameData data, WorldState s, Firm f, AiDifficulty diff)
     {
         long wages = 3 * s.Buildings.Where(b => b.Firm == f.Index).Sum(b => WageSystem.Monthly(data, s, b.City, data.BuildingTypes[b.Type]) * b.Level);
+        // ADR-033: with a strategy the reserve is three months of the works' whole running outlay (inputs, wages, running costs
+        // from their own last closed month), not wages alone: a mill's cotton bill is most of its working capital.
+        if (data.Scenario.AiStrategy is { WorkingCapitalReserve: true })
+        {
+            long outlay = 0;
+            foreach (var b in s.Buildings)
+            {
+                if (b.Firm != f.Index) continue;
+                var acc = b.RecentAccounts();
+                outlay += acc.Length == 0 ? WageSystem.Monthly(data, s, b.City, data.BuildingTypes[b.Type]) * b.Level : acc[^1][1] + acc[^1][2] + acc[^1][3];
+            }
+            wages = Math2.MaxLong(wages, 3 * outlay);
+        }
         Fixed caution = diff.PanicCaution * Stress(data, s);
         return wages + (Fixed.FromInt(2) * caution).MulRound(wages);
     }

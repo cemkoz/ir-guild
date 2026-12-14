@@ -12,7 +12,11 @@ namespace IRGuild.Sim;
 public enum GoodStatus { Closed, NotYet, Dormant, Active }
 
 /// <summary>One good in the catalogue, with its national status: Active when any town's market is Active or any firm holds it.</summary>
-public sealed record GoodSnapshot(string Id, string Name, string Category, string Unit, int FromYear, bool Tradable, GoodStatus Status);
+public sealed record GoodSnapshot(string Id, string Name, string Category, string Unit, int FromYear, bool Tradable, GoodStatus Status)
+{
+    /// <summary>Sector id (GameData.Sectors: name, colour); one colour per sector across goods and works types.</summary>
+    public string Sector { get; init; } = "";
+}
 
 internal static class SnapshotGoods
 {
@@ -49,7 +53,7 @@ internal static class SnapshotGoods
         if (!s.Introduced(data, g)) status = GoodStatus.NotYet;
         else if (markets.Any(m => m == GoodStatus.Active) || s.Firms.Any(f => Holds(s, f, g))) status = GoodStatus.Active;
         else status = GoodStatus.Dormant;
-        return new GoodSnapshot(good.Id, good.Name, good.Category, good.Unit, good.FromYear, good.Tradable, status);
+        return new GoodSnapshot(good.Id, good.Name, good.Category, good.Unit, good.FromYear, good.Tradable, status) { Sector = good.Sector };
     }
 
     private static bool Holds(WorldState s, Firm f, int g)

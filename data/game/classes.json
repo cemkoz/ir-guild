@@ -1,0 +1,99 @@
+{
+  "calibration": "placeholder-recall: class shares and income indices are literature recall (social tables of Massie 1759, Colquhoun 1801-03, Baxter 1867 and Bowley 1911 as revised by Lindert & Williamson 1982-83; real GDP per head after Broadberry et al. 2015). Research to source them into data/history before wave-1 calibration.",
+  "notes": "ADR-032. Labouring income follows the town's wage level (wages.json); middling and upper follow national real income indices (1770 = 1). Goods listed under demand are bought by class; every other good keeps householdDemandPer1000PerMonth from goods.json.",
+  "classes": [
+    {
+      "id": "labouring",
+      "name": "Labouring classes",
+      "income": "wages",
+      "source": "Town real wage index, wages.json (ADR-017)"
+    },
+    {
+      "id": "middling",
+      "name": "Middling sort",
+      "income": "index",
+      "incomeIndex": [
+        { "year": 1770, "value": 1.0 },
+        { "year": 1801, "value": 1.15 },
+        { "year": 1831, "value": 1.35 },
+        { "year": 1851, "value": 1.6 },
+        { "year": 1871, "value": 2.0 },
+        { "year": 1891, "value": 2.5 },
+        { "year": 1911, "value": 2.8 }
+      ],
+      "source": "placeholder-recall: real GDP per head (Broadberry, Campbell, Klein, Overton & van Leeuwen 2015) with a modest middle-class premium after 1850"
+    },
+    {
+      "id": "upper",
+      "name": "Upper classes",
+      "income": "index",
+      "incomeIndex": [
+        { "year": 1770, "value": 1.0 },
+        { "year": 1801, "value": 1.2 },
+        { "year": 1851, "value": 1.6 },
+        { "year": 1871, "value": 1.9 },
+        { "year": 1891, "value": 1.8 },
+        { "year": 1911, "value": 2.0 }
+      ],
+      "source": "placeholder-recall: land rents and property income; dip for the agricultural depression after 1875"
+    }
+  ],
+  "shares": [
+    {
+      "city": "default",
+      "points": [
+        { "year": 1770, "values": [0.76, 0.21, 0.03] },
+        { "year": 1801, "values": [0.74, 0.23, 0.03] },
+        { "year": 1851, "values": [0.72, 0.25, 0.03] },
+        { "year": 1911, "values": [0.68, 0.29, 0.03] }
+      ],
+      "source": "placeholder-recall: families by class in the social tables (Lindert & Williamson 1982-83)"
+    },
+    {
+      "city": "london",
+      "points": [
+        { "year": 1770, "values": [0.62, 0.32, 0.06] },
+        { "year": 1851, "values": [0.60, 0.34, 0.06] },
+        { "year": 1911, "values": [0.56, 0.38, 0.06] }
+      ],
+      "source": "placeholder-recall: metropolitan skew to professions, trade and the season"
+    },
+    {
+      "city": "manchester",
+      "points": [
+        { "year": 1770, "values": [0.80, 0.18, 0.02] },
+        { "year": 1851, "values": [0.78, 0.20, 0.02] },
+        { "year": 1911, "values": [0.73, 0.25, 0.02] }
+      ],
+      "source": "placeholder-recall: factory towns skew labouring"
+    },
+    {
+      "city": "birmingham",
+      "points": [
+        { "year": 1770, "values": [0.78, 0.20, 0.02] },
+        { "year": 1851, "values": [0.76, 0.22, 0.02] },
+        { "year": 1911, "values": [0.72, 0.26, 0.02] }
+      ],
+      "source": "placeholder-recall: small masters and workshops"
+    },
+    {
+      "city": "sheffield",
+      "points": [
+        { "year": 1770, "values": [0.80, 0.18, 0.02] },
+        { "year": 1851, "values": [0.78, 0.20, 0.02] },
+        { "year": 1911, "values": [0.74, 0.24, 0.02] }
+      ],
+      "source": "placeholder-recall"
+    },
+    {
+      "city": "newcastle",
+      "points": [
+        { "year": 1770, "values": [0.80, 0.18, 0.02] },
+        { "year": 1851, "values": [0.78, 0.20, 0.02] },
+        { "year": 1911, "values": [0.74, 0.24, 0.02] }
+      ],
+      "source": "placeholder-recall: coal, keels and shipyards"
+    }
+  ],
+  "demand": []
+}

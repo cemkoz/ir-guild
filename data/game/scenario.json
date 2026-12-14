@@ -215,5 +215,13 @@
       "matchMaturity": true
     }
   ],
-  "defaultAiDifficulty": "normal"
+  "defaultAiDifficulty": "normal",
+  "aiStrategy": {
+    "outsideFocusHaircut": 1.0,
+    "awayTownHaircut": 1.0,
+    "retrenchOnlyLosers": false,
+    "workingCapitalReserve": true,
+    "dropLosingSellRoutes": true,
+    "calibration": "ADR-033 probe 2026-12-14 (32 seeds x 80 years x 8 houses, hands-off): reserve + sell-route check 246/256 alive vs 232 caged (after PR 209); any opening of trades or towns (haircuts 0-0.7) 207-238, so both stay shut (1.0) until the wave-1 catalogue gives houses new trades in their own sectors"
+  }
 }
