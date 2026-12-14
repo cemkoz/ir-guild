@@ -238,6 +238,7 @@ public sealed record SetStaffingCommand(long Tick, string Firm, long BuildingId,
             f.Cash -= restart;
             f.WagesThisMonth += restart;
             b.Book(Building.Acct.Wages, restart);
+            b.Book(Building.Acct.Restart, restart);
             b.ProfitThisMonth -= restart;
         }
         b.StaffPercent = StaffPercent;
