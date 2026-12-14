@@ -199,6 +199,9 @@ OVERSEAS_MARKETS = {"hamburg": ["tallow", "raw_wool", "woollen_cloth", "earthenw
                     "us_south": ["woollen_cloth", "earthenware", "printed_cloth"],
                     }
 OVERSEAS_DYES = {}
+# Overseas markets make most of what they use (as with cotton cloth in cities.json); Britain exports the rest.
+# Gate run 5: with no local supply, export prices sat at 1.7-2.8x and one London trading house took 55-67% of AI wealth.
+OVERSEAS_LOCAL = 0.7
 
 def calib(rec):
     """Schema: calibration is placeholder-phase0, tuned or historical:...; judgement and recall detail goes to notes."""
@@ -332,12 +335,18 @@ def main():
         if own in OVERSEAS_DYES:
             c["endowments"].append({"good": "dyestuff", "baseOutputPerMonth": OVERSEAS_DYES[own], "supplyElasticity": 0.5, "annualShockSd": 0.1})
 
+    for c in cities:
+        for g in OVERSEAS_MARKETS.get(c["id"], ()):
+            if g not in crate: continue
+            q = round(OVERSEAS_LOCAL * town_rate(g, c["id"]) * c["population1770"] / 1000)
+            c["endowments"].append({"good": g, "baseOutputPerMonth": q, "supplyElasticity": 0.6, "annualShockSd": 0.1})
     # background works: batches from Britain's household demand for their output
     R = {r["id"]: r for r in recipes}
     by_output = {r["outputs"][0][0]: r for r in RECIPES}
     def hh(good, town=None):
         # Britain's makers also supply the overseas markets that buy the good (exports: about a third of woollens).
-        return sum(town_rate(good, c["id"]) * c["population1770"] / 1000 for c in cities
+        return sum(town_rate(good, c["id"]) * c["population1770"] / 1000 * (1 if c["id"] in HOME else 1 - OVERSEAS_LOCAL)
+                   for c in cities
                    if (c["id"] in HOME or good in OVERSEAS_MARKETS.get(c["id"], ())) and (town is None or c["id"] == town))
     ind = {t: {} for t in HOME}
     for good, towns in MAKERS.items():
