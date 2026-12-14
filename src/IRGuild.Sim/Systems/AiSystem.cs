@@ -74,6 +74,10 @@ internal static class AiSystem
                 if (weakest is not null) Close(data, s, f, weakest);
             }
 
+            // ADR-036: a house keeps no hired manager without a works for him to run.
+            if (s.Dynasty.Experts.Count > 0)
+                s.Dynasty.Experts.RemoveAll(e => e.Firm == f.Index && (e.Building < 0 || !s.Buildings.Any(b => b.Id == e.Building)));
+
             // 2. Expand into the best-returning project it can afford with a 25% cash buffer, keeping back three
             // months' wages for the works it already runs (a house that spends its last pound on plant is one bad
             // quarter from the bankers' door).
@@ -116,6 +120,15 @@ internal static class AiSystem
                     // A new works uses the cheapest method the trade offers now (ADR-012).
                     var method = Technology.BestNew(data, s, t, waitYears, f.Index);
                     if (!Technology.Buildable(data, s, method, f.Index)) continue;
+                    // ADR-036: the house needs the know-how for the works' tier; failing that, it may hire a manager out of
+                    // such a works in this town, whose salary then counts against the works.
+                    int hireTier = 0;
+                    if (!Dynasty.Experience.Check(data, s, f.Index, t).Ok)
+                    {
+                        if (!Dynasty.Experience.ExpertsOn(data, s)) continue;
+                        hireTier = Dynasty.Experience.BestAvailableTier(data, s, c, data.Dynasty!.IndustryOfBuildingType[t], bt.Tier);
+                        if (hireTier == 0) continue;
+                    }
                     long buildCost = method.BuildCostPerLevel;
                     var o = Evaluate(data, s, c, t, method);
                     Trace?.Invoke($"{s.Tick / GameClock.DaysPerMonth} {f.Id} build {data.Cities[c].Id} {bt.Id} cost £{buildCost / 960} free £{free / 960} profit/m £{(o is null ? -1 : o.Value.MonthlyProfit / 960)} ret {(o is null ? 0 : o.Value.MonthlyProfit * 12 * 1000 / buildCost)} hurdle {hurdle}");
@@ -125,13 +138,15 @@ internal static class AiSystem
                     // Output in a trade the family doesn't know comes out short (ADR-013 know-how): an unfamiliar works is
                     // judged at the output the family could actually get from it.
                     o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - (Fixed.One - FamilyKnowHow(data, s, f, t)).MulRound(Math2.MaxLong(0, o.Value.Revenue)) };
+                    if (hireTier > 0)
+                        o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - Dynasty.Experience.ExpertSalary(data.Dynasty!, Dynasty.Experience.ExpertKnowHow(data.Dynasty!, hireTier)) };
                     if (nextManaged)
-                        o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - eco.ManagerSalaryPerMonthFarthings - nextLoss.MulRound(Math2.MaxLong(0, o.Value.Revenue)) };
+                        o = o.Value with { MonthlyProfit = o.Value.MonthlyProfit - (hireTier > 0 ? 0 : eco.ManagerSalaryPerMonthFarthings) - nextLoss.MulRound(Math2.MaxLong(0, o.Value.Revenue)) };
                     long annualPermille = o.Value.MonthlyProfit * 12 * 1000 / buildCost;
                     annualPermille = judged.MulRound(annualPermille);
                     if (annualPermille < hurdle) continue;
                     long owned = s.Buildings.Count(b => b.Firm == f.Index && b.City == c && b.Type == t);
-                    options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), Method = method.Index, Cost = buildCost });
+                    options.Add(o.Value with { ReturnPermille = annualPermille / (1 + owned), Method = method.Index, Cost = buildCost, HireTier = hireTier });
                 }
             // Expanding existing works needs no new plot: the outlet for capital once a town fills up. Only works that
             // are paying their way on their own accounts are expanded.
@@ -194,8 +209,14 @@ internal static class AiSystem
                     built = s.Buildings.First(b => b.Id == choice.UpgradeId);
                     if (!FirmActions.Upgrade(data, s, f, built, out _)) built = null;
                 }
-                else built = FirmActions.Build(data, s, f, choice.City, choice.Type, out _,
-                    plot: FirmActions.AiPlot(data, s, choice.City, data.BuildingTypes[choice.Type]), method: choice.Method);
+                else
+                {
+                    var hired = choice.HireTier > 0
+                        ? Dynasty.Experience.Hire(data, s, f.Index, choice.City, data.Dynasty!.IndustryOfBuildingType[choice.Type], choice.HireTier, out _) : null;
+                    built = FirmActions.Build(data, s, f, choice.City, choice.Type, out _,
+                        plot: FirmActions.AiPlot(data, s, choice.City, data.BuildingTypes[choice.Type]), method: choice.Method);
+                    if (built is null && hired is not null) Dynasty.Experience.Release(s, hired);
+                }
                 if (built is not null)
                 {
                     if (choice.SellCity != choice.City) AddSellRoutes(data, s, f, choice);
@@ -674,7 +695,7 @@ internal static class AiSystem
     }
 
     private readonly record struct Option(int City, int Type, int SellCity, long MonthlyProfit, long ReturnPermille = 0, long UpgradeId = 0,
-        long Revenue = 0, int Method = 0, bool Retrofit = false, int[]? Sources = null, long Cost = 0);
+        long Revenue = 0, int Method = 0, bool Retrofit = false, int[]? Sources = null, long Cost = 0, int HireTier = 0);
 
     /// <summary>
     /// Monthly profit of one level of a works of type t at city c using method m, including the price impact of buying a

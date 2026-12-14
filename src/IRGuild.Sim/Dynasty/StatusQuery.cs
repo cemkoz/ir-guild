@@ -236,6 +236,7 @@ public static class DynastyManagement
     {
         var ap = data.Dynasty is null ? null : Appointee(data, s, b);
         if (ap != null) return ap.Family != s.Dynasty.OfFirm(b.Firm)!.Index;
+        if (data.Dynasty is not null && Experience.ExpertAt(s, b) is not null) return false; // his own salary is paid instead (ADR-036)
         return hiredManaged;
     }
 }
@@ -256,7 +257,9 @@ public static class Productivity
         if (fam is null || n < 0) return Fixed.One;
         var kh = dd.File.KnowHow;
         var ap = DynastyManagement.Appointee(data, s, b);
-        Fixed k = ap != null ? ap.KnowHow[n] : hiredManaged ? DynastyData.F(kh.HiredManagerKnowHow) : fam.KnowHow[n];
+        // ADR-036: an expert hired for the works runs it at his own know-how.
+        Fixed k = ap != null ? ap.KnowHow[n] : Experience.ExpertAt(s, b) is { } e ? e.KnowHow
+            : hiredManaged ? DynastyData.F(kh.HiredManagerKnowHow) : fam.KnowHow[n];
         Fixed floor = DynastyData.F(kh.ProductivityFloor);
         return floor + (Fixed.One - floor) * Fixed.Min(Fixed.One, k / DynastyData.F(kh.FrontierThreshold));
     }

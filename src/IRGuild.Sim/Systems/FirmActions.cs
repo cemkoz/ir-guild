@@ -154,6 +154,9 @@ internal static class FirmActions
         else if (!free && !Tech.Technology.Available(data, s, m, f.Index)) error = $"{m.Name} is not available until {m.FromYear}.";
         else if (!free && Tech.Technology.Obsolete(data, s, m)) error = $"Nobody builds {m.Name} any more; the trade has moved on.";
         else if (!free && f.Spendable < cost) error = $"Not enough cash or credit to build {Article(bt.Name)} {bt.Name}.";
+        // ADR-036: the house needs the know-how for the works' tier (family, related trades or a hired manager).
+        var gate = free ? default : Dynasty.Experience.Check(data, s, f.Index, type);
+        if (error is null && !free && !gate.Ok) error = gate.Reason;
         if (error != null) return null;
 
         if (!free)
@@ -163,6 +166,11 @@ internal static class FirmActions
         }
         var b = new Building { Id = s.NextEntityId++, Firm = f.Index, City = city, Type = type, BuiltTick = s.Tick, Plot = plot, Method = m.Index };
         s.Buildings.Add(b);
+        if (gate.UseExpert is { } expert)
+        {
+            expert.Building = b.Id;
+            s.Log(f.Index, $"A manager hired for his {data.Dynasty!.Industries[expert.Industry].Name.ToLowerInvariant()} know-how runs the new {bt.Name.ToLowerInvariant()} in {c.Name}.");
+        }
         if (!free)
         {
             s.Log(f.Index, $"{f.Name} built {Article(bt.Name)} {bt.Name} in {data.Cities[city].Name}.");

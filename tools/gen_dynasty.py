@@ -8,11 +8,17 @@ names_f="Mary Elizabeth Anne Sarah Jane Margaret Hannah Martha Susannah Catherin
 surnames="""Ashworth Hartley Pemberton Halden Corvell Marrick Tavener Aldwin Bramley Cawthorne Dunsford Ellerby Farrant Garside Hebblethwaite Ingleby Jessop Kenworthy Lacey Midgley Netherwood Oldroyd Pickersgill Quarmby Rawcliffe Sowerby Thackray Underwood Varley Wainhouse Yeadon Ackroyd Bentley Crossley Dalby Earnshaw Fothergill Greenhalgh Haworth Illingworth Kershaw Lister Mellor Nuttall Ormerod Priestley Rushworth Stansfield Tetley Uttley Whitworth Ainsley Brearley Calvert Denby Eastwood Firth Gledhill Holroyd Jagger Kilner Lumb Marsden Normanton Oddie Pollard Ramsden Shackleton Thornber Walshaw Wilberforth Aspinall Barraclough Clegg Dewhirst Entwistle Fawcett Grimshaw Hirst Ibbotson""".split()
 assert len(set(surnames))==len(surnames)
 inds=[
+ # ADR-036: every works type belongs to one industry (its know-how line); industries follow the sectors of sectors.json
+ # (iron mines sit with ironmaking, as in the iron_steel sector). Complements are the chain neighbours: they count in the
+ # marriage surplus and, capped, towards the build gate (spillover opens tier 2, never tier 3).
  {"id":"agriculture","name":"Agriculture and estates","buildingTypes":["farm"],"complements":[]},
- {"id":"mining","name":"Mining","buildingTypes":["coal_pit","iron_mine"],"complements":["iron"]},
- {"id":"iron","name":"Ironmaking","buildingTypes":["blast_furnace"],"complements":["mining","metalwares"]},
- {"id":"metalwares","name":"Hardware and cutlery","buildingTypes":["hardware_workshop","cutlery_workshop"],"complements":[]},
- {"id":"textiles","name":"Spinning and weaving","buildingTypes":["spinning_mill","weaving_shed"],"complements":["trade"]},
+ {"id":"mining","name":"Coal mining","buildingTypes":["coal_pit"],"complements":["iron"]},
+ {"id":"iron","name":"Iron and steel","buildingTypes":["iron_mine","blast_furnace","iron_forge","steelworks"],"complements":["mining","metalwares","engineering"]},
+ {"id":"metalwares","name":"Hardware and cutlery","buildingTypes":["hardware_workshop","cutlery_workshop"],"complements":["engineering"]},
+ {"id":"textiles","name":"Spinning and weaving","buildingTypes":["spinning_mill","weaving_shed"],"complements":["trade","chemicals"]},
+ {"id":"engineering","name":"Engineering and motors","buildingTypes":["engineering_works","magneto_works","motor_works"],"complements":["utilities"]},
+ {"id":"chemicals","name":"Chemicals","buildingTypes":["alkali_works","dye_works"],"complements":[]},
+ {"id":"utilities","name":"Power and telephones","buildingTypes":["power_station","telephone_exchange"],"complements":[]},
  {"id":"trade","name":"Wholesale trade and carrying","buildingTypes":[],"complements":["banking"]},
  {"id":"banking","name":"Banking and finance","buildingTypes":[],"complements":[]},
 ]
@@ -111,7 +117,12 @@ doc={
    "mortalityTrend":[{"year":1770,"value":1.3},{"year":1800,"value":1.2},{"year":1850,"value":0.9},{"year":1880,"value":0.75},{"year":1914,"value":0.65}],"fertilityTrend":[{"year":1870,"value":1.0},{"year":1880,"value":0.8},{"year":1890,"value":0.6},{"year":1900,"value":0.5},{"year":1914,"value":0.45}],"sterileShare":0.16},
  "knowHow":{"calibration":"placeholder-phase0 (P)","frontierThreshold":0.6,"learnByDoingPerYear":0.25,"teachRatePerYear":0.15,"apprenticeTeachMultiplier":2,
    "teachFromAge":12,"teachToAge":24,"decayPerYear":0.05,"attentionIndustries":2,"sonInLawFamilyDiscount":0.6,"hiredManagerKnowHow":0.6,
-   "productivityFloor":0.85,"ownerGapAgencyLoss":0.5},
+   "productivityFloor":0.85,"ownerGapAgencyLoss":0.5,
+   "tierCalibration":"placeholder-phase0 (design v0 approved by Cem 2026-12-14, ADR-036): thresholds, ceilings, spillover and expert pay are design values for bots to tune",
+   "tierThresholds":[0,0.3,0.6],"tierCeilings":[0.45,0.75,1.0],"learnPerExtraWorks":0.05,"learnByDoingMax":0.4,
+   "spilloverShare":0.5,"spilloverCap":0.3,"headTopTierWorks":2},
+ "experts":{"calibration":"placeholder-phase0 (ADR-036): a manager poached from a works of tier t carries know-how knowHowByTier[t-1]; each running works of that tier in a town supports perWorks hireable managers; salary = base x (1 + quadratic x k^2) a month",
+   "knowHowByTier":[0.25,0.45,0.65],"perWorks":1,"salaryBasePerMonthFarthings":2880,"salaryQuadratic":6,"teachPerYear":0.1},
  "managers":{"calibration":"placeholder-phase0: lambda range 0.4-0.8 from marriage-market-mechanic.md §6 (Cem 2026-12-12)",
    "sonInLawLambdaMin":0.4,"sonInLawLambdaMax":0.8,"sonInLawLambdaBase":0.5,"lambdaPerChild":0.05,"lambdaPerSurplus":0.1,
    "widowerLambdaFactor":0.5,"dismissalLambdaPenalty":0.2,"dismissalStatusCost":0.03},

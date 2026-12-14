@@ -31,6 +31,9 @@ public sealed record WorldSnapshot(
     /// that are not Active unless the house deals in them (FirmSnapshot.GoodsInPlay). docs/specs/goods-visibility-ui.md.</summary>
     public IReadOnlyList<GoodSnapshot> Goods { get; init; } = Array.Empty<GoodSnapshot>();
 
+    /// <summary>Know-how, build gates and hired managers of each non-AI house (ADR-036); null when tiers are off.</summary>
+    public IReadOnlyList<Dynasty.ExperienceSnapshot>? Experience { get; init; }
+
     /// <summary>Newspapers (ADR-030); null without newspapers.json.</summary>
     public IRGuild.Sim.Press.PressSnapshot? Press { get; init; }
 
@@ -158,7 +161,7 @@ public sealed record WorldSnapshot(
         return new WorldSnapshot(s.Tick, s.Year(data), s.Month, s.DayOfMonth + 1, cities, s.PriceClampHits, s.UnmetDemandUnits, s.InTransit.Count,
             firms, buildings, routes, shipments, events, trends, links, IRGuild.Sim.Politics.PoliticsSnapshot.From(data, s), Dynasty.DynastySnapshots.From(data, s),
             TechnologySnapshot.All(data, s), CreditSnapshot.From(data, s), WagesSnapshot.From(data, s), SectorBoomSnapshot.All(data, s),
-            IRGuild.Sim.Lines.LineSnapshot.All(data, s)) { Press = IRGuild.Sim.Press.PressSnapshot.From(data, s), Goods = goods };
+            IRGuild.Sim.Lines.LineSnapshot.All(data, s)) { Press = IRGuild.Sim.Press.PressSnapshot.From(data, s), Goods = goods, Experience = Dynasty.ExperienceSnapshot.All(data, s) };
     }
 }
 
