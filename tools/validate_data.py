@@ -5,6 +5,7 @@ History files are matched to a schema by name: series/<id>.yaml -> series, and
 goods|recipes|technologies|events|debates|acts(.yaml|.json) -> that schema. Exit 1 on any error.
 Usage: python3 tools/validate_data.py   (requires: pip install jsonschema pyyaml)
 """
+import os
 import json, pathlib, sys
 import jsonschema, yaml
 
@@ -23,9 +24,9 @@ def check(path, schema):
     for e in sorted(v.iter_errors(doc), key=lambda e: list(e.path)):
         errors += 1
         loc = "/".join(str(p) for p in e.path) or "<root>"
-        print(f"{path.relative_to(ROOT)}: {loc}: {e.message}")
+        print(f"{path}: {loc}: {e.message}")
 
-game = ROOT / "data" / "game"
+game = pathlib.Path(os.environ["IRGUILD_DATA"]) if os.environ.get("IRGUILD_DATA") else ROOT / "data" / "game"
 for name in ["goods", "recipes", "cities", "links", "economy", "buildings", "scenario", "dynasty", "politics", "lenders", "technologies", "wages", "booms", "lines", "towns", "institutions", "newspapers", "classes", "sectors"]:
     if name in ("politics", "technologies", "lines") and not (game / f"{name}.json").exists():
         continue
