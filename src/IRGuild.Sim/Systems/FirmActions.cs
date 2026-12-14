@@ -80,12 +80,13 @@ internal static class FirmActions
         return r < 0 || r == firm;
     }
 
-    /// <summary>First free plot in the city that suits the building type (and is open to the firm), or -1.</summary>
-    public static int FreePlot(GameData data, WorldState s, int city, BuildingType bt, int firm = -1)
+    /// <summary>First free plot in the city that suits the building type with method m (null: the type's own kinds) and is open
+    /// to the firm, or -1.</summary>
+    public static int FreePlot(GameData data, WorldState s, int city, BuildingType bt, int firm = -1, Tech.Method? m = null)
     {
         int n = PlotCount(data, s, city);
         for (int p = 0; p < n; p++)
-            if (bt.FitsPlot(PlotKind(data, s, city, p)) && !PlotTaken(s, city, p) && UsableBy(data, s, city, p, firm)) return p;
+            if (bt.FitsPlot(PlotKind(data, s, city, p), m) && !PlotTaken(s, city, p) && UsableBy(data, s, city, p, firm)) return p;
         return -1;
     }
 
@@ -99,7 +100,7 @@ internal static class FirmActions
     /// The plot an AI firm would take: a free suitable plot whose kind keeps at least the scenario's reserve share of
     /// that kind free afterwards, preferring the kind with the most room. -1 if none.
     /// </summary>
-    public static int AiPlot(GameData data, WorldState s, int city, BuildingType bt, int firm = -1)
+    public static int AiPlot(GameData data, WorldState s, int city, BuildingType bt, int firm = -1, Tech.Method? m = null)
     {
         int n = PlotCount(data, s, city);
         int best = -1;
@@ -107,7 +108,7 @@ internal static class FirmActions
         for (int p = 0; p < n; p++)
         {
             string kind = PlotKind(data, s, city, p);
-            if (!bt.FitsPlot(kind) || PlotTaken(s, city, p) || !UsableBy(data, s, city, p, firm)) continue;
+            if (!bt.FitsPlot(kind, m) || PlotTaken(s, city, p) || !UsableBy(data, s, city, p, firm)) continue;
             long total = 0, free = 0;
             for (int q = 0; q < n; q++)
             {
@@ -126,8 +127,8 @@ internal static class FirmActions
     public static bool CanBuildNow(GameData data, WorldState s, int city, BuildingType bt) =>
         CanBuildAt(data, city, bt) && FreePlot(data, s, city, bt) >= 0;
 
-    public static bool CanBuildNow(GameData data, WorldState s, int city, BuildingType bt, int firm) =>
-        CanBuildAt(data, city, bt) && FreePlot(data, s, city, bt, firm) >= 0;
+    public static bool CanBuildNow(GameData data, WorldState s, int city, BuildingType bt, int firm, Tech.Method? m = null) =>
+        CanBuildAt(data, city, bt) && FreePlot(data, s, city, bt, firm, m) >= 0;
 
     /// <param name="method">Production method (ADR-012); -1 = the cheapest available now.</param>
     public static Building? Build(GameData data, WorldState s, Firm f, int city, int type, out string? error, bool free = false, int plot = -1, int method = -1)
@@ -138,14 +139,14 @@ internal static class FirmActions
         long bill = free ? 0 : ConstructionBills.Quote(data, s, city, cost);
         var c = data.Cities[city];
         error = null;
-        if (plot < 0) plot = FreePlot(data, s, city, bt, f.Index);
+        if (plot < 0) plot = FreePlot(data, s, city, bt, f.Index, m);
         if (f.Bankrupt) error = "The firm is bankrupt.";
         else if (!CanBuildAt(data, city, bt))
             error = $"{char.ToUpperInvariant(Article(bt.Name)[0])}{Article(bt.Name)[1..]} {bt.Name} needs local {data.Goods[bt.RequiresResource].Name.ToLowerInvariant()} deposits, which {data.Cities[city].Name} lacks.";
         else if (plot < 0 || plot >= PlotCount(data, s, city))
-            error = $"There is no free {PlotPhrase(bt)} in {c.Name} for {Article(bt.Name)} {bt.Name}.";
-        else if (!bt.FitsPlot(PlotKind(data, s, city, plot)))
-            error = $"{Cap(Article(bt.Name))} {bt.Name} can't go on a {PlotKind(data, s, city, plot)} plot; it needs a {PlotPhrase(bt)}.";
+            error = $"There is no free {PlotPhrase(bt, m)} in {c.Name} for {Article(bt.Name)} {bt.Name}.";
+        else if (!bt.FitsPlot(PlotKind(data, s, city, plot), m))
+            error = $"{Cap(Article(bt.Name))} {bt.Name} with {m.Name.ToLowerInvariant()} can't go on a {PlotKind(data, s, city, plot)} plot; it needs a {PlotPhrase(bt, m)}.";
         else if (PlotTaken(s, city, plot)) error = $"That plot in {c.Name} is already taken.";
         else if (!TownSystem.PlotOpen(data, s, city, plot))
             error = $"That plot opens when {c.Name} reaches {data.Towns!.PlotOpensAt[city][plot]:N0} people.";
@@ -180,8 +181,8 @@ internal static class FirmActions
 
     private static string Cap(string w) => char.ToUpperInvariant(w[0]) + w[1..];
 
-    private static string PlotPhrase(BuildingType bt) =>
-        bt.PlotKinds.Length == 0 ? "plot" : string.Join(" or ", bt.PlotKinds) + " plot";
+    internal static string PlotPhrase(BuildingType bt, Tech.Method? m = null) =>
+        bt.PlotKindsFor(m) is { Length: > 0 } k ? string.Join(" or ", k) + " plot" : "plot";
 
     internal static string Article(string noun) => "aeiouAEIOU".Contains(noun[0]) ? "an" : "a";
 

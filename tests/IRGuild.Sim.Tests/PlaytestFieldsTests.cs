@@ -157,13 +157,39 @@ public class PlaytestFieldsTests
     {
         var sim = Merchant();
         var e = sim.SiteEligibility(P, "manchester", "spinning_mill", "power_assisted_mule");
-        Assert.Equal(new[] { "riverside" }, e.PlotKindsNeeded);
+        // ADR-041: a steam mule mill needs no water wheel, so it may also go on town and wharf plots.
+        Assert.Equal(new[] { "riverside", "town", "wharf" }, e.PlotKindsNeeded);
         Assert.Contains(e.Kinds, k => k.Kind == "riverside" && k.Fits);
-        Assert.All(e.Kinds.Where(k => k.Kind != "riverside"), k => Assert.False(k.Fits));
+        Assert.Contains(e.Kinds, k => k.Kind == "town" && k.Fits);
+        Assert.All(e.Kinds.Where(k => k.Kind is not ("riverside" or "town" or "wharf")), k => Assert.False(k.Fits));
+        var water = sim.SiteEligibility(P, "manchester", "spinning_mill", "water_frame");
+        Assert.Equal(new[] { "riverside" }, water.PlotKindsNeeded);
         Assert.Contains("not-yet-available", e.Blockers); // 1770: the steam mule mill comes in 1790
         Assert.False(e.CanBuild);
         var ok = sim.SiteEligibility(P, "manchester", "spinning_mill");
         Assert.Equal(ok.Blockers.Count == 0, ok.CanBuild);
+    }
+
+    [Fact]
+    public void SteamMuleMill_BuildsOnATownPlot_WaterFrameDoesNot()
+    {
+        var sim = Merchant();
+        var data = sim.Data;
+        int city = data.CityIndex("manchester"), type = data.BuildingTypeIndex("spinning_mill");
+        int town = -1;
+        for (int p = 0; p < Systems.FirmActions.PlotCount(data, sim.State, city); p++)
+            if (Systems.FirmActions.PlotKind(data, sim.State, city, p) == "town" && !Systems.FirmActions.PlotTaken(sim.State, city, p)
+                && Systems.TownSystem.PlotOpen(data, sim.State, city, p)) { town = p; break; }
+        Assert.True(town >= 0);
+        var f = sim.State.Firms[0];
+        var refused = Systems.FirmActions.Build(data, sim.State, f, city, type, out var err, free: true, plot: town,
+            method: data.Technology.MethodIndex("water_frame"));
+        Assert.Null(refused);
+        Assert.Contains("riverside plot", err);
+        var steam = Systems.FirmActions.Build(data, sim.State, f, city, type, out err, free: true, plot: town,
+            method: data.Technology.MethodIndex("power_assisted_mule"));
+        Assert.Null(err);
+        Assert.Equal(town, steam!.Plot);
     }
 
     [Fact]
