@@ -37,8 +37,8 @@ def T(bt, rate, theta, cal, methods):
 T("spinning_mill", 0.7, 0.6, "diffusionRate fitted to register anchors (tools/tech/diffusion_report.py); labour share placeholder-judgement", [
   M("hand_spinning_wheel", "Hand spinning wheel", 1530, "hand_spinning_wheel", bg=True, p=0.0533, k=0.15, share=0.985, wage=0.5,
     notes="p = 8/150 labour hours per lb (Allen 2009; Catling 1970). 1770 capacity share set so hand spinning makes ~90% of yarn (register, Baines 1835). relativeWage 0.5: cottage spinners (women, children) earned about half a mill hand's rate, placeholder-judgement."),
-  M("spinning_jenny", "Spinning jenny", 1767, "spinning_jenny", bg=True, improves=["hand_spinning_wheel"], p=0.4, k=0.15, share=0.015, wage=0.5,
-    notes="p = 8/20. Cottage machine: background only. relativeWage 0.5 as for the hand wheel."),
+  M("spinning_jenny", "Spinning jenny", 1767, "spinning_jenny", bg=True, improves=["hand_spinning_wheel"], p=0.4, k=0.15, share=0.015, wage=1.5,
+    notes="p = 8/20. Cottage machine: background only. relativeWage 1.5: adult women at ~6-8s a week against the water frame's children at ~4-5s (the base; see the hand mule's note). Jenny spinners out-earned wheel spinners (Allen 2009, ch. 8); placeholder-judgement. At 0.5 the cottage jenny undercut every water-frame mill and no firm could spin at a profit."),
   M("water_frame", "Water frame mill", 1770, "water_frame", base=True, kind="rebuild", improves=["spinning_jenny"],
     cal="derived:history:water_frame (base: the type's own figures)", share=0, patent=1785, licence=0,
     notes="Historically first commercial use 1771 (Cromford); available from the start so the merchant start can own a mill. Arkwright's patents were annulled in 1785."),

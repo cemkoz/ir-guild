@@ -135,6 +135,7 @@ internal static class FirmActions
         var bt = data.BuildingTypes[type];
         var m = method >= 0 ? data.Technology.Methods[method] : Tech.Technology.BestNew(data, s, type, firm: f.Index);
         long cost = m.BuildCostPerLevel;
+        long bill = free ? 0 : ConstructionBills.Quote(data, s, city, cost);
         var c = data.Cities[city];
         error = null;
         if (plot < 0) plot = FreePlot(data, s, city, bt, f.Index);
@@ -153,19 +154,16 @@ internal static class FirmActions
         else if (m.BackgroundOnly) error = $"{m.Name} is not worked in a manufactory.";
         else if (!free && !Tech.Technology.Available(data, s, m, f.Index)) error = $"{m.Name} is not available until {m.FromYear}.";
         else if (!free && Tech.Technology.Obsolete(data, s, m)) error = $"Nobody builds {m.Name} any more; the trade has moved on.";
-        else if (!free && f.Spendable < cost) error = $"Not enough cash or credit to build {Article(bt.Name)} {bt.Name}.";
+        else if (!free && f.Spendable < bill) error = $"Not enough cash or credit to build {Article(bt.Name)} {bt.Name}.";
         // ADR-036: the house needs the know-how for the works' tier (family, related trades or a hired manager).
         var gate = free ? default : Dynasty.Experience.Check(data, s, f.Index, type);
         if (error is null && !free && !gate.Ok) error = gate.Reason;
         if (error != null) return null;
 
-        if (!free)
-        {
-            f.Cash -= cost;
-            f.InvestmentThisMonth += cost;
-        }
+        if (!free) cost = ConstructionBills.Charge(data, s, f, city, cost);
         var b = new Building { Id = s.NextEntityId++, Firm = f.Index, City = city, Type = type, BuiltTick = s.Tick, Plot = plot, Method = m.Index };
         s.Buildings.Add(b);
+        Trade.Logistics.EnsureSellOrders(data, s, b); // ADR-039: a new works sells its surplus here unless told otherwise
         if (gate.UseExpert is { } expert)
         {
             expert.Building = b.Id;
@@ -195,10 +193,9 @@ internal static class FirmActions
         var m = data.Technology.Methods[method];
         long cost = Tech.Technology.RetrofitCost(data, s, b, m);
         error = f.Bankrupt ? "The firm is bankrupt." : Tech.Technology.RetrofitBlocked(data, s, b, m)
-            ?? (f.Spendable < cost ? "Not enough cash or credit to re-equip." : null);
+            ?? (f.Spendable < ConstructionBills.Quote(data, s, b.City, cost) ? "Not enough cash or credit to re-equip." : null);
         if (error != null) return false;
-        f.Cash -= cost;
-        f.InvestmentThisMonth += cost;
+        ConstructionBills.Charge(data, s, f, b.City, cost);
         b.Method = m.Index;
         s.Log(f.Index, $"{f.Name} re-equipped its {data.BuildingTypes[b.Type].Name} in {data.Cities[b.City].Name} with {m.Name}.");
         return true;
@@ -207,10 +204,9 @@ internal static class FirmActions
     public static bool Upgrade(GameData data, WorldState s, Firm f, Building b, out string? error)
     {
         long cost = UpgradeCost(data, b);
-        error = f.Spendable < cost ? "Not enough cash or credit to expand." : null;
+        error = f.Spendable < ConstructionBills.Quote(data, s, b.City, cost) ? "Not enough cash or credit to expand." : null;
         if (error != null) return false;
-        f.Cash -= cost;
-        f.InvestmentThisMonth += cost;
+        ConstructionBills.Charge(data, s, f, b.City, cost);
         b.Level++;
         s.Log(f.Index, $"{f.Name} expanded its {data.BuildingTypes[b.Type].Name} in {data.Cities[b.City].Name} to size {b.Level}.");
         return true;

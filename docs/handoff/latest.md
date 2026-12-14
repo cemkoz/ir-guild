@@ -10,6 +10,29 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## Playtest-fields thread, 2026-12-14 (ADR-040)
+- From the 1770–1800 Shuttleworth playtest (ChatGPT): read-only fields and quotes, spec `docs/specs/playtest-fields.md`.
+  `FirmSnapshot.Flows` (pooled goods flows per slot), works memos (restart, expert, write-down, lost output), bridge memos,
+  Send-order `LastTry` / `InTransit` / `LastArrival` (shipments carry `RouteId`), order `Blocker`, quotes (`QuoteBuyOrder`,
+  `QuotePacedSale`, `QuoteDelivered`), `SiteEligibility`, `RetrofitEstimates`, family `Succession` / `HeirId`, person `Learning` /
+  `LeavesInJanuary`. Expert salary now in the works' profit (non-AI only). Death notices only claim lost know-how when it was.
+- AI-only 16 seeds × 40y: identical to main except the hash. Client: RulesVersion 5.
+- Held for Cem (balance): write-down counts lost output twice (fix: AI NW −8% ± 7%); a woman head never practises (fix: −7% ± 3%);
+  both together −15% ± 6% (16 seeds × 40y). Steam mule mill on riverside only. Order price limits compare with the mid.
+- Open: idle cutlery order needs the save to replay.
+
+## Own-supply thread, 2026-12-14 (ADR-027 fix)
+- Bug: a works on "sell output here" offered all its output each week before the firm's other works in town could use it, so a
+  downstream works built before its supplier bought every input at market (100% bought). And honest books wrote off as unsold
+  the output a firm's own works used next door (a mill feeding its own shed showed -£2,100/yr instead of +£1,100).
+- Fix: auto-sell keeps a month of the firm's same-town works' use back (`Logistics.OwnWorksReserve`); a works' auto-buy takes
+  the firm's own goods back off offer before buying; own supply used counts as disposed of in `SoldUnitsThisMonth`.
+- Effect: mill+shed chain cash +£180-240/yr (~25%); AI 30-year probe, 6 seeds: bankruptcies 3/24 -> 0/24, total net worth +14%.
+- ADR-039 (same PR): the works' auto-sell switch is gone; selling is a `sell` standing order ("sell surplus here", runs after all
+  other orders/routes, holds a month of own works' use, floor 70% of price). Every new works gets one (Cem chose the default).
+  `BuildingSnapshot.AutoSellOutputs` derived; `set_building_automation` shim adds/removes the orders. AI balance unchanged.
+- Open: client spec `docs/specs/sell-orders-ui.md` (ChatGPT): remove the checkbox, warehouse/builder "sell" kind, RulesVersion 4.
+
 ## Experience thread, 2026-12-14 (ADR-036)
 - Every works type has a tier (1-3) and an industry; building tier t needs know-how 0 / 0.30 / 0.60 (family, related-trade spillover
   that opens tier 2 only, or a hired expert). Each tier-3 works needs its own qualified manager (head covers 2). Practice ceilings

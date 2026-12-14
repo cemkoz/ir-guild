@@ -160,7 +160,20 @@ public sealed record EconomyFile(
     [property: JsonPropertyName("creditInterestAnnual")] decimal CreditInterestAnnual = 0m,
     [property: JsonPropertyName("transportModes")] IReadOnlyDictionary<string, TransportModeFile>? TransportModes = null,
     [property: JsonPropertyName("congestionThreshold")] decimal CongestionThreshold = 0.8m,
-    [property: JsonPropertyName("insuranceLoading")] decimal InsuranceLoading = 1.3m);
+    [property: JsonPropertyName("insuranceLoading")] decimal InsuranceLoading = 1.3m,
+    [property: JsonPropertyName("constructionBill")] ConstructionBillFile? ConstructionBill = null);
+
+/// <summary>ADR-038: part of every works' build, expansion and re-equip cost is paid in goods bought from the local market.</summary>
+public sealed record ConstructionBillFile(
+    [property: JsonPropertyName("enabled")] bool Enabled,
+    [property: JsonPropertyName("goods")] IReadOnlyList<ConstructionBillGoodFile> Goods,
+    [property: JsonPropertyName("shortfallPremium")] decimal ShortfallPremium = 0.25m,
+    [property: JsonPropertyName("maxShareOfStock")] decimal MaxShareOfStock = 0.5m,
+    [property: JsonPropertyName("calibration")] string? Calibration = null);
+
+public sealed record ConstructionBillGoodFile(
+    [property: JsonPropertyName("good")] string Good,
+    [property: JsonPropertyName("share")] decimal Share);
 
 public sealed record BuildingTypeFile(
     [property: JsonPropertyName("id")] string Id,

@@ -340,7 +340,12 @@ public static class DynastySystem
         if (fam.Firm >= 0 && p.Age(year) >= 16)
             Press.PressSystem.Post(s, Press.WireKind.Death, fam.Firm, -1, -1, p.Age(year), FullName(dd, s, p), p.Id);
         if (fam.Firm >= 0 && s.Firms[fam.Firm].IsPlayer)
-            s.Log(fam.Firm, $"{FullName(dd, s, p)} has died, aged {p.Age(year)}. What they knew of the trade dies with them unless it was taught.");
+        {
+            // Say the know-how went with them only when it did: they knew a trade better than any living adult of the family.
+            var lost = KnowHowLostWith(data, s, p, year);
+            s.Log(fam.Firm, $"{FullName(dd, s, p)} has died, aged {p.Age(year)}."
+                + (lost.Count > 0 ? $" What they knew of {string.Join(" and ", lost.Select(n => dd.Industries[n].Name.ToLowerInvariant()))} dies with them." : ""));
+        }
         else if (p.Spouse >= 0)
         {
             // A player's daughter or son-in-law: tell the player too.
@@ -351,6 +356,27 @@ public static class DynastySystem
         }
     }
 
+    /// <summary>
+    /// Industries whose family know-how falls (by more than 1%) with this person gone: an adult whose know-how there beat every other
+    /// living adult member's (the family's know-how is the best of its adults'; sons-in-law count for their wives' families, not here).
+    /// </summary>
+    internal static List<int> KnowHowLostWith(GameData data, WorldState s, Person p, int year)
+    {
+        var dd = data.Dynasty!;
+        var lost = new List<int>();
+        int adult = dd.File.Demography.AdultAge;
+        if (p.Age(year) < adult) return lost;
+        Fixed eps = Fixed.FromDecimal(0.01m);
+        for (int n = 0; n < dd.IndustryCount; n++)
+        {
+            Fixed best = Fixed.Zero;
+            foreach (var o in s.Dynasty.People)
+                if (o.Id != p.Id && o.Alive && o.Family == p.Family && o.Age(year) >= adult) best = Fixed.Max(best, o.KnowHow[n]);
+            if (p.KnowHow[n] > best + eps) lost.Add(n);
+        }
+        return lost;
+    }
+
     /// <summary>Head of family: eldest adult son of the late head, then other adult men, the widow, any adult, any member; else a cousin (firm) or extinction.</summary>
     private static void Succession(GameData data, WorldState s, FamilyState fam, int year)
     {
@@ -358,23 +384,8 @@ public static class DynastySystem
         var st = s.Dynasty;
         if (fam.Head >= 0 && st.People[fam.Head].Alive && st.People[fam.Head].Family == fam.Index) return;
         int old = fam.Head;
-        int minAge = dd.File.Demography.HeadMinAge;
-        Person? pick = null;
-        int Rank(Person p)
-        {
-            bool adult = p.Age(year) >= minAge;
-            if (p.Male && adult && old >= 0 && p.Father == old) return 0;
-            if (p.Male && adult) return 1;
-            if (old >= 0 && p.Spouse == old) return 2;
-            if (adult) return 3;
-            return 4;
-        }
-        foreach (var p in st.Members(fam.Index))
-        {
-            if (pick is null) { pick = p; continue; }
-            int a = Rank(p), b = Rank(pick);
-            if (a < b || (a == b && (p.BirthYear < pick.BirthYear || (p.BirthYear == pick.BirthYear && p.Id < pick.Id)))) pick = p;
-        }
+        var line = SuccessionLine(data, s, fam, old, year);
+        Person? pick = line.Count > 0 ? line[0].Person : null;
         bool player = fam.Firm >= 0 && s.Firms[fam.Firm].IsPlayer;
         if (pick is null)
         {
@@ -386,6 +397,43 @@ public static class DynastySystem
         }
         else if (player) s.Log(fam.Firm, $"{FullName(dd, s, pick)} is now head of the family.");
         fam.Head = pick.Id;
+    }
+
+    /// <summary>
+    /// Who would head the family after <paramref name="old"/> (the head now, or the late head), best first, with each one's rank:
+    /// 0 = an adult son of the late head, 1 = another adult man, 2 = the widow, 3 = any other adult, 4 = a minor. Ties go to the elder,
+    /// then the lower id. The old head is left out. An empty line means a cousin inherits (firm) or the family dies out.
+    /// </summary>
+    internal static List<(Person Person, int Rank)> SuccessionLine(GameData data, WorldState s, FamilyState fam, int old, int year)
+    {
+        int minAge = data.Dynasty!.File.Demography.HeadMinAge;
+        int Rank(Person p)
+        {
+            bool adult = p.Age(year) >= minAge;
+            if (p.Male && adult && old >= 0 && p.Father == old) return 0;
+            if (p.Male && adult) return 1;
+            if (old >= 0 && p.Spouse == old) return 2;
+            if (adult) return 3;
+            return 4;
+        }
+        var line = new List<(Person, int)>();
+        foreach (var p in s.Dynasty.Members(fam.Index)) if (p.Id != old) line.Add((p, Rank(p)));
+        line.Sort((a, b) => a.Item2 != b.Item2 ? a.Item2.CompareTo(b.Item2)
+            : a.Item1.BirthYear != b.Item1.BirthYear ? a.Item1.BirthYear.CompareTo(b.Item1.BirthYear) : a.Item1.Id.CompareTo(b.Item1.Id));
+        return line;
+    }
+
+    /// <summary>
+    /// Whether a member would leave at the coming January's departures, as things stand (ADR-040): a man of DepartAge or more that
+    /// year who neither heads the family, is its heir, runs one of its works, nor is a firm family's son-in-law.
+    /// </summary>
+    internal static bool WouldDepart(GameData data, WorldState s, FamilyState fam, Person p, int janYear)
+    {
+        var st = s.Dynasty;
+        if (!p.Alive || !p.Male || p.Age(janYear) < data.Dynasty!.File.Demography.DepartAge || p.Manages >= 0) return false;
+        if (p.Family != fam.Index || fam.Head == p.Id || Heir(st, fam) == p.Id) return false;
+        return !(p.Spouse >= 0 && st.People[p.Spouse].Alive && st.Families[st.People[p.Spouse].BirthFamily].Firm >= 0
+                 && st.People[p.Spouse].BirthFamily != p.Family);
     }
 
     /// <summary>The heir presumptive: the eldest present son of the head (any age), else -1.</summary>
@@ -517,12 +565,21 @@ public static class DynastySystem
                     if (b is null) s.Dynasty.SetManages(p, -1);
                     else if (dd.IndustryOfBuildingType[b.Type] is int n && n >= 0) practise[n] = true;
                 }
-                else if (p.Male && fam.Head == p.Id) foreach (var n in headInd[fam.Index]) practise[n] = true;
+                // The head attends to the family's works whoever she or he is (a widow heading the firm practises too).
+                else if (fam.Head == p.Id) foreach (var n in headInd[fam.Index]) practise[n] = true;
                 else if (p.Male && p.Family == p.BirthFamily && headInd[fam.Index].Count > 0) practise[headInd[fam.Index][0]] = true;
+            }
+            bool track = fam.Firm >= 0 && !s.Firms[fam.Firm].IsAi;
+            if (track)
+            {
+                p.PracticedLastYear = new Fixed[dd.IndustryCount];
+                p.TaughtLastYear = new Fixed[dd.IndustryCount];
+                p.DecayedLastYear = new Fixed[dd.IndustryCount];
+                p.LearnYear = year;
             }
             for (int n = 0; n < dd.IndustryCount; n++)
             {
-                Fixed k = p.KnowHow[n];
+                Fixed k = p.KnowHow[n], k0 = k, kp;
                 if (practise[n])
                 {
                     // ADR-036: running works of tier t teaches only up to that tier's ceiling; already past it, nothing is lost.
@@ -531,8 +588,15 @@ public static class DynastySystem
                     if (k < ceiling) k += rate * Traits.LearnFactor(dd, p, n) * civicLearn[fam.Index] * (ceiling - k);
                 }
                 else if (age >= adult) k -= decay * k;
+                kp = k;
                 if (taught[p.Id] is { } g) k += g[n];
                 p.KnowHow[n] = Fixed.Clamp(k, Fixed.Zero, Fixed.One);
+                if (track)
+                {
+                    // Split the year's change: practice (or decay) first, then teaching, as computed; clamping trims teaching.
+                    if (kp >= k0) p.PracticedLastYear[n] = kp - k0; else p.DecayedLastYear[n] = k0 - kp;
+                    p.TaughtLastYear[n] = Fixed.Max(Fixed.Zero, p.KnowHow[n] - Fixed.Clamp(kp, Fixed.Zero, Fixed.One));
+                }
             }
             // Schooling: fees while at school; the mark of a gentleman is kept for life.
             if (p.Education == EducationKind.School && age >= dd.File.Status.SchoolFromAge && age <= dd.File.Status.SchoolToAge)

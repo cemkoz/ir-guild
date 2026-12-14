@@ -53,6 +53,51 @@ public static class Logistics
         return use;
     }
 
+    /// <summary>Default hold-back of a works' Sell order: a month of the firm's own works' use in the town.</summary>
+    public const int DefaultSellHoldWeeks = GameClock.WeeksPerMonth;
+
+    /// <summary>Units a Sell order holds back for the firm's own works before it offers the rest.</summary>
+    public static long SellHoldBack(GameData data, WorldState s, WarehouseOrder o) =>
+        Math2.MaxLong(o.Amount, o.Weeks > 0 ? o.Weeks * WeeklyUse(data, s, o.Firm, o.City, o.Good) : 0);
+
+    /// <summary>Per warehouse slot (city × good) of one firm: an enabled Sell order offers it (the works there "sell locally").</summary>
+    public static bool[] SellMask(WorldState s, int firm)
+    {
+        var mask = new bool[s.CityCount * s.GoodCount];
+        foreach (var o in s.Orders) if (o.Firm == firm && o.Kind == OrderKind.Sell && o.Enabled) mask[s.Ix(o.City, o.Good)] = true;
+        return mask;
+    }
+
+    /// <summary>A works sells locally when an enabled Sell order offers any of its outputs in its town.</summary>
+    public static bool SellsLocally(GameData data, WorldState s, Building b, bool[] mask)
+    {
+        foreach (var o in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs) if (mask[s.Ix(b.City, o.Good)]) return true;
+        return false;
+    }
+
+    /// <summary>Give a works a default Sell order (hold a month of own use, auto-sell floor) for each output its firm does not yet sell here.</summary>
+    public static void EnsureSellOrders(GameData data, WorldState s, Building b)
+    {
+        foreach (var op in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
+        {
+            if (!data.Cities[b.City].HasMarket[op.Good]) continue;
+            var o = s.Orders.FirstOrDefault(x => x.Firm == b.Firm && x.City == b.City && x.Good == op.Good && x.Kind == OrderKind.Sell);
+            if (o != null) { o.Enabled = true; continue; }
+            s.Orders.Add(new WarehouseOrder
+            {
+                Id = s.NextEntityId++, Firm = b.Firm, City = b.City, Good = op.Good, Kind = OrderKind.Sell,
+                Weeks = DefaultSellHoldWeeks, Priority = SetOrderCommand.NextPriority(s, b.Firm),
+            });
+        }
+    }
+
+    /// <summary>Stop selling a works' outputs in its town (its firm's Sell orders there go).</summary>
+    public static void RemoveSellOrders(GameData data, WorldState s, Building b)
+    {
+        foreach (var op in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
+            s.Orders.RemoveAll(x => x.Firm == b.Firm && x.City == b.City && x.Good == op.Good && x.Kind == OrderKind.Sell);
+    }
+
     /// <summary>Units a Keep order holds back now.</summary>
     public static long KeepAmount(GameData data, WorldState s, WarehouseOrder o) =>
         o.Weeks > 0 ? o.Weeks * WeeklyUse(data, s, o.Firm, o.City, o.Good) : o.Amount;
@@ -65,14 +110,30 @@ public static class Logistics
         {
             if (o.Kind != OrderKind.BuyUpTo) continue;
             o.LastWeek = 0;
+            o.LastRequested = 0;
             var f = s.Firms[o.Firm];
-            if (!o.Enabled || f.Bankrupt || !Agencies.MayTrade(data, f, o.City)) continue;
-            long need = o.Amount - f.Inventory[s.Ix(o.City, o.Good)];
-            if (need <= 0) continue;
+            if (!o.Enabled || f.Bankrupt || !Agencies.MayTrade(data, f, o.City))
+            {
+                o.LastBlocker = !o.Enabled ? OrderBlock.Disabled : f.Bankrupt ? OrderBlock.FirmBankrupt : OrderBlock.NoAgency;
+                continue;
+            }
+            int ix = s.Ix(o.City, o.Good);
+            long need = o.Amount - f.Inventory[ix];
+            if (need <= 0) { o.LastBlocker = OrderBlock.AlreadyStocked; continue; }
+            o.LastRequested = need;
             if (o.PriceLimit > 0) need = Markets.BuyableBelow(data, s, o.City, o.Good, need, o.PriceLimit);
             o.LastWeek = Markets.Buy(data, s, f, o.City, o.Good, need).qty;
+            o.LastBlocker = o.LastWeek > 0 ? OrderBlock.None : MarketBlock(data, s, f, o.City, o.Good)
+                ?? (s.Stock[ix] <= 0 ? OrderBlock.MarketEmpty : need <= 0 ? OrderBlock.PriceLimit : OrderBlock.NoCash);
         }
     }
+
+    /// <summary>Why a firm can't trade a good in a town at all now (no market, not yet traded, no agency abroad); null if it can.</summary>
+    public static OrderBlock? MarketBlock(GameData data, WorldState s, Firm f, int city, int good) =>
+        !data.Cities[city].HasMarket[good] ? OrderBlock.NoMarket
+        : !s.Introduced(data, good) ? OrderBlock.NotYetTraded
+        : !Agencies.MayTrade(data, f, city) ? OrderBlock.NoAgency
+        : null;
 
     // ───────────────────────── 2. Warehouse pass ─────────────────────────
 
@@ -84,9 +145,11 @@ public static class Logistics
             if (f.Bankrupt) continue;
             // This firm's Keep/Offer orders and routes, in priority order (ties by id: creation order).
             var items = new List<(long prio, long id, WarehouseOrder? order, TradeRoute? route)>();
-            foreach (var o in s.Orders) if (o.Firm == f.Index && o.Kind != OrderKind.BuyUpTo) items.Add((o.Priority, o.Id, o, null));
+            foreach (var o in s.Orders) if (o.Firm == f.Index && o.Kind is OrderKind.Keep or OrderKind.Offer) items.Add((o.Priority, o.Id, o, null));
             foreach (var r in s.Routes) if (r.Firm == f.Index) items.Add((r.Priority, r.Id, null, r));
-            if (items.Count == 0 && !paced) continue;
+            var sells = new List<WarehouseOrder>();
+            foreach (var o in s.Orders) if (o.Firm == f.Index && o.Kind == OrderKind.Sell) sells.Add(o);
+            if (items.Count == 0 && sells.Count == 0 && !f.IsAi) continue;
             items.Sort((a, b) => a.prio != b.prio ? a.prio.CompareTo(b.prio) : a.id.CompareTo(b.id));
 
             // Free stock per warehouse slot: what orders above have not kept, sent or offered.
@@ -96,31 +159,39 @@ public static class Logistics
                 if (o != null)
                 {
                     o.LastWeek = 0;
-                    if (!o.Enabled) continue;
+                    o.LastRequested = 0;
+                    if (!o.Enabled) { o.LastBlocker = OrderBlock.Disabled; continue; }
                     int ix = s.Ix(o.City, o.Good);
                     if (o.Kind == OrderKind.Keep)
                     {
-                        long kept = Math2.MinLong(free[ix], KeepAmount(data, s, o));
+                        o.LastRequested = KeepAmount(data, s, o);
+                        long kept = Math2.MinLong(free[ix], o.LastRequested);
                         free[ix] -= kept;
                         o.LastWeek = kept;
+                        o.LastBlocker = kept > 0 ? OrderBlock.None : OrderBlock.NothingFree;
                     }
                     else // Offer
                     {
                         long q = Math2.MaxLong(0, free[ix] - o.Amount);
-                        if (q <= 0) continue;
+                        o.LastRequested = q;
+                        if (q <= 0) { o.LastBlocker = free[ix] > 0 ? OrderBlock.AllHeldBack : OrderBlock.NothingFree; continue; }
                         long offered = Offer(data, s, f, o.City, o.Good, q, o.PriceLimit);
                         free[ix] -= offered;
                         o.LastWeek = offered;
+                        o.LastBlocker = offered > 0 ? OrderBlock.None : MarketBlock(data, s, f, o.City, o.Good) ?? OrderBlock.PriceLimit;
                     }
                 }
                 else if (r != null)
                 {
                     r.SentLastWeek = 0;
-                    if (!r.Enabled) continue;
+                    r.ResetTry(s.Tick);
+                    if (!r.Enabled) { r.LastBlocker = RouteBlock.Disabled; continue; }
                     int ix = s.Ix(r.From, r.Good);
                     long perWeek = GameClock.Slice(r.QuantityPerMonth, week, GameClock.WeeksPerMonth);
                     long want = r.Threshold < 0 ? perWeek : Math2.MaxLong(0, free[ix] - r.Threshold);
                     if (r.Threshold >= 0 && r.QuantityPerMonth > 0) want = Math2.MinLong(want, perWeek);
+                    r.LastRequested = Math2.MaxLong(0, want);
+                    r.LastLimitStock = free[ix];
                     long invBefore = f.Inventory[ix];
                     long sent = Ship(data, s, f, r, want, free[ix], week);
                     free[ix] = Math2.MaxLong(0, free[ix] + f.Inventory[ix] - invBefore); // + bought − shipped
@@ -128,19 +199,28 @@ public static class Logistics
                 }
             }
 
-            // Base layer: works set to "sell output here" offer what is still free of their outputs (ADR-027: simple stays simple).
+            // Last: Sell orders (ADR-039, "sell surplus here") offer what is still free over their hold-back for the firm's own works
+            // here. Unpaced, they sell in FirmSystems.WeeklySales after households instead.
             if (paced)
-                foreach (var b in s.Buildings)
+            {
+                sells.Sort((a, b) => a.Priority != b.Priority ? a.Priority.CompareTo(b.Priority) : a.Id.CompareTo(b.Id));
+                foreach (var o in sells)
                 {
-                    if (b.Firm != f.Index || !b.AutoSellOutputs) continue;
-                    foreach (var op in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
-                    {
-                        int ix = s.Ix(b.City, op.Good);
-                        if (free[ix] <= 0 || !data.Cities[b.City].HasMarket[op.Good]) continue;
-                        long floor = Markets.AutoSellFloor.MulRound(s.PriceFarthings[ix]);
-                        free[ix] -= Offer(data, s, f, b.City, op.Good, free[ix], floor);
-                    }
+                    o.LastWeek = 0;
+                    o.LastRequested = 0;
+                    int ix = s.Ix(o.City, o.Good);
+                    if (!o.Enabled || free[ix] <= 0) { o.LastBlocker = !o.Enabled ? OrderBlock.Disabled : OrderBlock.NothingFree; continue; }
+                    long hold = Math2.MinLong(free[ix], SellHoldBack(data, s, o));
+                    free[ix] -= hold;
+                    if (free[ix] <= 0) { o.LastBlocker = OrderBlock.AllHeldBack; continue; }
+                    o.LastRequested = free[ix];
+                    long floor = o.PriceLimit > 0 ? o.PriceLimit : Markets.AutoSellFloor.MulRound(s.PriceFarthings[ix]);
+                    long offered = Offer(data, s, f, o.City, o.Good, free[ix], floor);
+                    free[ix] -= offered;
+                    o.LastWeek = offered;
+                    o.LastBlocker = offered > 0 ? OrderBlock.None : MarketBlock(data, s, f, o.City, o.Good) ?? OrderBlock.PriceLimit;
                 }
+            }
             if (f.IsAi) ClearDeadStock(data, s, f, free);
         }
     }
@@ -212,31 +292,48 @@ public static class Logistics
     /// </summary>
     private static long Ship(GameData data, WorldState s, Firm f, TradeRoute rt, long want, long free, int week)
     {
-        if (want <= 0) return 0;
+        if (want <= 0) { rt.LastBlocker = RouteBlock.NothingToSend; return 0; }
         var path = Transport.Path(data, s, rt.From, rt.To, rt.Good);
-        if (!path.Reachable) return 0;
-        if (Transport.ClosedLink(data, s, path) >= 0) return 0; // chartered monopoly: private firms may not trade here yet
+        if (!path.Reachable) { rt.LastBlocker = RouteBlock.Unreachable; return 0; }
+        // chartered monopoly: private firms may not trade here yet
+        if (Transport.ClosedLink(data, s, path) >= 0) { rt.LastBlocker = RouteBlock.ClosedToPrivateTrade; return 0; }
         Fixed tonnesPerUnit = data.Goods[rt.Good].WeightTonnes;
+        var cut = RouteBlock.None;
         // The carriers' space is shared with everyone on the way (ADR-007): ship no more than is left this week.
         if (tonnesPerUnit > Fixed.Zero)
-            want = Math2.MinLong(want, (Fixed.FromInt(Transport.PathRemainingTonnes(data, s, path)) / tonnesPerUnit).Floor());
-        if (want <= 0) return 0;
+        {
+            long space = (Fixed.FromInt(Transport.PathRemainingTonnes(data, s, path)) / tonnesPerUnit).Floor();
+            rt.LastLimitSpace = Math2.MaxLong(0, space);
+            if (space < want) { want = space; cut = RouteBlock.NoCarrierSpace; }
+        }
+        if (want <= 0) { rt.LastBlocker = RouteBlock.NoCarrierSpace; return 0; }
         long ratePerTonne = Transport.PathCostNow(data, s, path, data.Goods[rt.Good].Bulk);
         int ixFrom = s.Ix(rt.From, rt.Good);
-        if (rt.BuyAtOrigin && want > free)
+        bool buying = rt.BuyAtOrigin && want > free;
+        if (buying)
         {
             long shortfall = want - free;
             if (rt.MaxBuyPrice > 0) shortfall = Markets.BuyableBelow(data, s, rt.From, rt.Good, shortfall, rt.MaxBuyPrice);
-            free += Markets.Buy(data, s, f, rt.From, rt.Good, shortfall).qty;
+            rt.LastBought = Markets.Buy(data, s, f, rt.From, rt.Good, shortfall).qty;
+            free += rt.LastBought;
         }
         long qty = Math2.MinLong(want, Math2.MinLong(free, f.Inventory[ixFrom]));
+        if (qty < want && cut == RouteBlock.None) cut = buying ? RouteBlock.BuyCapOrNoSupply : RouteBlock.NoStock;
         long CarriageFor(long q) => (tonnesPerUnit * q).MulRound(ratePerTonne);
         long carriage = CarriageFor(qty);
+        bool cashCut = false;
         while (qty > 0 && carriage > Math2.MaxLong(0, f.Spendable))
         {
             qty = qty / 2;
             carriage = CarriageFor(qty);
+            cashCut = true;
         }
+        if (cashCut)
+        {
+            rt.LastLimitCash = qty;
+            if (cut == RouteBlock.None) cut = RouteBlock.NoCash;
+        }
+        rt.LastBlocker = cut;
         if (qty <= 0) return 0;
         f.Inventory[ixFrom] -= qty;
         f.Cash -= carriage;
@@ -250,6 +347,11 @@ public static class Logistics
             f.WagesThisMonth += salary;
             left -= Management.LossShare(data, s, rt.Firm).MulRound(left);
         }
+        rt.LastSent = qty;
+        rt.LastAgentLoss = qty - left;
+        rt.LastDepartTick = s.Tick;
+        f.AddFlow(World.Firm.Flow.Dispatched, ixFrom, qty);
+        f.AddFlow(World.Firm.Flow.AgentLoss, ixFrom, qty - left);
         f.CarriageThisMonth += carriage;
         rt.ShippedThisMonth += left;
         // Marine risk (ADR-008): the cargo may be lost; insured cargoes pay a premium and recover their value.
@@ -264,7 +366,7 @@ public static class Logistics
         }
         bool lost = Transport.DrawLoss(s, loss, rt.Firm, rt.From, rt.To, rt.Good);
         s.InTransit.Add(new Shipment(s.Tick + path.LagDays, rt.To, rt.Good, left, rt.Firm, rt.SellAtDestination)
-            { FromCity = rt.From, DepartTick = s.Tick, Lost = lost, InsuredValue = insured, OfferFloor = rt.OfferFloor });
+            { FromCity = rt.From, DepartTick = s.Tick, Lost = lost, InsuredValue = insured, OfferFloor = rt.OfferFloor, RouteId = rt.Id });
         return qty;
     }
 
@@ -346,6 +448,8 @@ public static class Logistics
         long revenue = Press.PressSystem.WithPremium(data, s, f, city, good, qty * Markets.UnitBid(data, s, city, good)); // ADR-030 brand premium
         f.OnOffer[ix] -= qty;
         if (f.SoldUnitsThisMonth.Length > 0) f.SoldUnitsThisMonth[ix] = Math2.SatAdd(f.SoldUnitsThisMonth[ix], qty);
+        f.AddFlow(Firm.Flow.Sold, ix, qty);
+        f.AddFlow(Firm.Flow.Revenue, ix, revenue);
         s.Stock[ix] = Math2.SatAdd(s.Stock[ix], qty);
         f.Cash += revenue;
         f.SalesThisMonth += revenue;
@@ -369,6 +473,7 @@ public static class Logistics
         {
             f.Cash = cashBefore + net;
             f.SalesThisMonth = salesBefore + net;
+            f.AddFlow(World.Firm.Flow.Revenue, ix, net - revenue);
         }
         return (sold, net);
     }

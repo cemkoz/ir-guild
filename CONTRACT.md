@@ -312,3 +312,27 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
 - Snapshot: `WorldSnapshot.Experience` (non-AI houses; null when tiers are off): `ExperienceSnapshot {Firm, Industries[], Build[], Experts[], Pool[]}`.
   Spec: docs/specs/experience-tiers.md.
 - State: `DynastyState.Experts` (hashed). Net protocol 11.
+
+## ADR-039 (sell orders replace the works' auto-sell switch, 2026-12-14)
+- `set_order` kind gains `sell`: hold back `max(amount, weeks × local works' use)`, offer the rest at `priceLimit` (0 = 70% of today's
+  price). Sell orders run after every other order and route. `OrderSnapshot.Kind = "sell"`, `Holding` = the hold-back now.
+- Every new works gets a sell order per output (weeks 4, amount 0, priceLimit 0) unless its firm already sells that good there.
+- `BuildingSnapshot.AutoSellOutputs` is now derived (an enabled sell order offers one of its outputs here). `set_building_automation`
+  keeps its shape; `autoSellOutputs` adds or removes the works' sell orders.
+- Own supply first (PR 238): a works' auto-buy takes the firm's own goods off offer before buying; own supply used is not written
+  down as unsold.
+- Saves: rules changed (client `SaveGame.RulesVersion` 4).
+
+
+## ADR-040 (playtest fields: flows, order tries, quotes, family outlook, sites, 2026-12-14, additive)
+- `FirmSnapshot.Flows` (non-AI firms): last month's goods per warehouse slot (opening, made, lost, bought, arrived, used, used-own,
+  sold, dispatched, agent loss, closing, revenue, cost). `WorksMonth` gains memos Restart, Expert, WriteDown, LostValue, OutputMade,
+  OutputLost, NotInProfit; `WorksBridge` gains WriteDowns, LostOutput, Restarts, ExpertSalaries, WagesOutsideWorks, NotInWorksProfit.
+- `RouteSnapshot.LastTry` (status untried / disabled / idle / sent / partial / failed, blocker, requested, sent, agent loss, limits),
+  `AgentLossPermille`, `InTransit`, `LastArrival`. `OrderSnapshot.Blocker`, `Requested`, `OnOfferNow`, `FloorMet`.
+- Read-only queries on `Simulation`: `QuoteBuyOrder`, `QuotePacedSale`, `QuoteDelivered`, `SiteEligibility`, `RetrofitEstimates`.
+  Order price limits compare with the mid price (not the all-in ask/bid).
+- `FamilySnapshot.HeirId`, `Succession`, `NextJanuary`; `PersonSnapshot.Learning`, `LeavesInJanuary`, `LeavesYear`.
+- A hired expert's salary now counts in his works' `ProfitLastMonth` (non-AI houses only). Death notices say know-how went with the
+  dead only when it did.
+- New hashed state (flows, route/order tries, people's learning): client `SaveGame.RulesVersion` 5. Spec: docs/specs/playtest-fields.md.

@@ -45,7 +45,7 @@ public static class StateHasher
         foreach (var sh in s.InTransit)
         {
             W(sh.ArrivalTick); W(sh.ToCity); W(sh.Good); W(sh.Quantity);
-            W(sh.Firm); W(sh.SellOnArrival ? 1 : 0); W(sh.FromCity); W(sh.DepartTick); W(sh.Lost ? 1 : 0); W(sh.InsuredValue); W(sh.OfferFloor);
+            W(sh.Firm); W(sh.SellOnArrival ? 1 : 0); W(sh.FromCity); W(sh.DepartTick); W(sh.Lost ? 1 : 0); W(sh.InsuredValue); W(sh.OfferFloor); W(sh.RouteId);
         }
         W(s.Firms.Count);
         foreach (var f in s.Firms)
@@ -61,12 +61,14 @@ public static class StateHasher
             foreach (var x in f.OfferFloor) W(x);
             foreach (var x in f.WarehouseTonnes) W(x);
             foreach (var x in f.SoldUnitsThisMonth) W(x);
+            foreach (var x in f.FlowThisMonth) W(x);
+            foreach (var x in f.FlowLastMonth) W(x);
         }
         W(s.Buildings.Count);
         foreach (var b in s.Buildings)
         {
             W(b.Id); W(b.Firm); W(b.City); W(b.Type); W(b.Plot); W(b.Level); W(b.Method); W(b.BuiltTick);
-            W(b.AutoBuyInputs ? 1 : 0); W(b.AutoSellOutputs ? 1 : 0); W(b.PayPremiumPercent); W(b.StaffPercent);
+            W(b.AutoBuyInputs ? 1 : 0); W(b.PayPremiumPercent); W(b.StaffPercent);
             W(b.BatchesLastMonth); W(b.BatchesThisMonth); W(b.ProfitThisMonth); W(b.ProfitLastMonth); W(b.ProfitTrend); W((long)b.Status);
             W(b.ProfitToDate); W(b.MonthsClosed); foreach (var p in b.ProfitRing) W(p);
             foreach (var p in b.AcctThisMonth) W(p); foreach (var p in b.AcctRing) W(p);
@@ -77,11 +79,15 @@ public static class StateHasher
             W(r.Id); W(r.Firm); W(r.From); W(r.To); W(r.Good); W(r.QuantityPerMonth);
             W(r.BuyAtOrigin ? 1 : 0); W(r.SellAtDestination ? 1 : 0); W(r.ShippedLastMonth); W(r.ShippedThisMonth); W(r.Insured ? 1 : 0);
             W(r.Threshold); W(r.OfferFloor); W(r.MaxBuyPrice); W(r.Priority); W(r.Enabled ? 1 : 0); W(r.SentLastWeek);
+            W(r.LastTryTick); W(r.LastDepartTick); W(r.LastRequested); W(r.LastSent); W(r.LastAgentLoss); W(r.LastBought);
+            W(r.LastLimitStock); W(r.LastLimitSpace); W(r.LastLimitCash); W((long)r.LastBlocker);
+            W(r.LastArrivalTick); W(r.LastArrived); W(r.LastArrivalLost ? 1 : 0);
         }
         W(s.Orders.Count);
         foreach (var o in s.Orders)
         {
             W(o.Id); W(o.Firm); W(o.City); W(o.Good); W((long)o.Kind); W(o.Amount); W(o.Weeks); W(o.PriceLimit); W(o.Priority); W(o.Enabled ? 1 : 0); W(o.LastWeek);
+            W((long)o.LastBlocker); W(o.LastRequested);
         }
         foreach (var x in s.Offtake) W(x);
         foreach (var x in s.OfftakeLastWeek) W(x);

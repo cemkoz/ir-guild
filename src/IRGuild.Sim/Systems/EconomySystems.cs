@@ -102,6 +102,9 @@ internal static class EconomySystems
         foreach (var sh in arrived)
         {
             int ix = s.Ix(sh.ToCity, sh.Good);
+            if (sh.RouteId >= 0)
+                foreach (var r in s.Routes)
+                    if (r.Id == sh.RouteId) { r.LastArrivalTick = s.Tick; r.LastArrived = sh.Lost ? 0 : sh.Quantity; r.LastArrivalLost = sh.Lost; break; }
             if (sh.Lost)
             {
                 if (sh.Firm < 0) continue;
@@ -115,6 +118,7 @@ internal static class EconomySystems
             if (sh.Firm < 0) { s.Stock[ix] = Math2.SatAdd(s.Stock[ix], sh.Quantity); continue; }
             var firm = s.Firms[sh.Firm];
             firm.Inventory[ix] += sh.Quantity;
+            firm.AddFlow(Firm.Flow.Arrived, ix, sh.Quantity);
             if (sh.SellOnArrival && !firm.Bankrupt)
             {
                 // ADR-027: with paced selling the cargo goes on offer there (sold weekly at the market's pace); else it sells at once.

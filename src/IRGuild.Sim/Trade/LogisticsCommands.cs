@@ -8,7 +8,9 @@ namespace IRGuild.Sim.Trade;
 // ADR-027 commands: standing orders on warehouses, one-off offers, Send-order settings on routes, warehouse expansion.
 
 /// <summary>
-/// Create (OrderId = 0) or edit a Keep / Offer / BuyUpTo order on a firm's warehouse. Kind: "keep", "offer" or "buy".
+/// Create (OrderId = 0) or edit a Keep / Offer / BuyUpTo / Sell order on a firm's warehouse. Kind: "keep", "offer", "buy" or "sell".
+/// Sell (ADR-039): hold back max(Amount, Weeks × the local works' use), offer the rest at floor PriceLimit (0 = the auto-sell
+/// floor of today's price); it runs after every other order and route.
 /// Keep: Amount units, or Weeks × the local works' weekly use when Weeks &gt; 0. Offer: the free surplus over Amount, floor
 /// PriceLimit (farthings a unit, 0 = any). BuyUpTo: up to Amount on hand, no dearer than PriceLimit (0 = no cap).
 /// A new order runs after the firm's existing orders and routes.
@@ -27,6 +29,7 @@ public sealed record SetOrderCommand(long Tick, string Firm, string City, string
             case "keep": kind = OrderKind.Keep; break;
             case "offer": kind = OrderKind.Offer; break;
             case "buy": kind = OrderKind.BuyUpTo; break;
+            case "sell": kind = OrderKind.Sell; break;
             default: Reject(s, f, $"unknown order kind '{Kind}'."); return;
         }
         if (Amount < 0 || Weeks < 0 || PriceLimit < 0) { Reject(s, f, "amounts, weeks and prices cannot be negative."); return; }
@@ -45,7 +48,7 @@ public sealed record SetOrderCommand(long Tick, string Firm, string City, string
         }
         o.Kind = kind;
         o.Amount = Amount;
-        o.Weeks = kind == OrderKind.Keep ? Weeks : 0;
+        o.Weeks = kind is OrderKind.Keep or OrderKind.Sell ? Weeks : 0;
         o.PriceLimit = kind == OrderKind.Keep ? 0 : PriceLimit;
         o.Enabled = Enabled;
     }

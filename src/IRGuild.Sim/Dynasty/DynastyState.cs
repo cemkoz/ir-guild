@@ -45,6 +45,14 @@ public sealed class Person
 
     /// <summary>Present in the model: neither dead nor gone.</summary>
     public bool Alive => DeathYear < 0 && LeftYear < 0;
+
+    /// <summary>Last January's know-how change per industry (ADR-040), members of non-AI firm families only (empty otherwise):
+    /// gained by practice, gained by being taught, lost to disuse (a positive amount).</summary>
+    public Fixed[] PracticedLastYear { get; internal set; } = Array.Empty<Fixed>();
+    public Fixed[] TaughtLastYear { get; internal set; } = Array.Empty<Fixed>();
+    public Fixed[] DecayedLastYear { get; internal set; } = Array.Empty<Fixed>();
+    /// <summary>Year of the January those three arrays describe (−1 = none yet).</summary>
+    public int LearnYear { get; internal set; } = -1;
     public int Age(int year) => year - BirthYear;
 
     internal Person Clone() => new()
@@ -53,6 +61,8 @@ public sealed class Person
         Spouse = Spouse, Father = Father, Mother = Mother, KnowHow = (Fixed[])KnowHow.Clone(), Education = Education,
         ApprenticeIndustry = ApprenticeIndustry, Schooled = Schooled, Manages = Manages, Lambda = Lambda, LambdaPenalty = LambdaPenalty,
         MatchSurplus = MatchSurplus, Jointure = Jointure, Held = Held, MarriedYear = MarriedYear, LeftYear = LeftYear, Traits = Traits,
+        PracticedLastYear = (Fixed[])PracticedLastYear.Clone(), TaughtLastYear = (Fixed[])TaughtLastYear.Clone(),
+        DecayedLastYear = (Fixed[])DecayedLastYear.Clone(), LearnYear = LearnYear,
     };
 }
 
@@ -234,6 +244,10 @@ public sealed class DynastyState
             w(p.Father); w(p.Mother); foreach (var k in p.KnowHow) w(k.Raw);
             w((long)p.Education); w(p.ApprenticeIndustry); w(p.Schooled ? 1 : 0); w(p.Manages); w(p.Lambda.Raw); w(p.LambdaPenalty.Raw);
             w(p.MatchSurplus.Raw); w(p.Jointure); w(p.Held ? 1 : 0); w(p.MarriedYear); w(p.LeftYear); u(p.Traits);
+            w(p.LearnYear); w(p.PracticedLastYear.Length);
+            foreach (var k in p.PracticedLastYear) w(k.Raw);
+            foreach (var k in p.TaughtLastYear) w(k.Raw);
+            foreach (var k in p.DecayedLastYear) w(k.Raw);
         }
         w(Proposals.Count);
         foreach (var x in Proposals) { w(x.Person); w(x.Candidate); w(x.Portion); }

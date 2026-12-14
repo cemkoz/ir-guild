@@ -179,6 +179,8 @@ public sealed class Simulation
             OnOffer = new long[State.CityCount * State.GoodCount], OfferFloor = new long[State.CityCount * State.GoodCount],
             WarehouseTonnes = Enumerable.Repeat(Data.Economy.WarehouseBaseTonnes, State.CityCount).ToArray(),
             SoldUnitsThisMonth = Data.Economy.WorksProfitOnSales ? new long[State.CityCount * State.GoodCount] : Array.Empty<long>(),
+            FlowThisMonth = isAi ? Array.Empty<long>() : new long[Firm.FlowKinds * State.CityCount * State.GoodCount],
+            FlowLastMonth = isAi ? Array.Empty<long>() : new long[Firm.FlowKinds * State.CityCount * State.GoodCount],
         };
         f.Cash = cash;
         State.Firms.Add(f);
@@ -322,6 +324,35 @@ public sealed class Simulation
         long q = QuoteSell(city, good, qty);
         return q - Data.Economy.DealerDiscount.MulRound(q);
     }
+
+    /// <summary>ADR-040 read-only quote: buying up to qty here now, and how far a mid-price cap (0 = none) lets a buy order go.</summary>
+    public Trade.BuyQuote QuoteBuyOrder(string city, string good, long qty, long capFarthings = 0) =>
+        Trade.Quotes.Buy(Data, State, Data.CityIndex(city), Data.GoodIndex(good), qty, capFarthings);
+
+    /// <summary>ADR-040 read-only quote: putting qty more units on offer here (paced selling) at a floor (0 = 70% of today's price, −1 = any).</summary>
+    public Trade.PacedSaleQuote QuotePacedSale(string firm, string city, string good, long qty, long floorFarthings = 0) =>
+        Trade.Quotes.PacedSale(Data, State, FirmOf(firm), Data.CityIndex(city), Data.GoodIndex(good), qty, floorFarthings);
+
+    /// <summary>ADR-040 read-only quote: the all-in cost of landing qty units at another town by a Send order now (routeId ≥ 0: that order).</summary>
+    public Trade.DeliveredQuote QuoteDelivered(string firm, string from, string to, string good, long qty, bool buyAtOrigin = false,
+        long maxBuyPrice = 0, bool insured = false, long routeId = -1) =>
+        Trade.Quotes.Delivered(Data, State, FirmOf(firm), Data.CityIndex(from), Data.CityIndex(to), Data.GoodIndex(good), qty, buyAtOrigin,
+            maxBuyPrice, insured, routeId);
+
+    /// <summary>ADR-040: where a works type (and method) could go in a town now, plot kind by plot kind, and what stands in the way.</summary>
+    public Tech.SiteEligibility SiteEligibility(string firm, string city, string buildingType, string? method = null) =>
+        Tech.Sites.Eligibility(Data, State, FirmOf(firm).Index, Data.CityIndex(city), Data.BuildingTypeIndex(buildingType),
+            method is null ? -1 : Data.Technology.MethodIndex(method));
+
+    /// <summary>ADR-040: every method of a works' type, with whether it can be fitted now (and why not), its cost, and the monthly
+    /// gain at the works' own town prices and wages as well as at national prices. Empty for unknown ids.</summary>
+    public IReadOnlyList<Tech.RetrofitEstimate> RetrofitEstimates(long buildingId)
+    {
+        var b = State.Buildings.FirstOrDefault(x => x.Id == buildingId);
+        return b is null ? Array.Empty<Tech.RetrofitEstimate>() : Tech.Sites.RetrofitEstimates(Data, State, b);
+    }
+
+    private Firm FirmOf(string id) => State.Firms.FirstOrDefault(f => f.Id == id) ?? throw new ArgumentException($"No firm '{id}'.");
 
     /// <summary>
     /// Planning helper: monthly profit of one new building of this type in this city, buying a month's inputs
