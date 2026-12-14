@@ -169,6 +169,10 @@ public sealed class GameSession
 
     /// <summary>Whether a works type can be built now (Cem: no electric power stations in 1770). With technology data: some
     /// method for it is available to players. Without: every good it makes is already known.</summary>
+    public IRGuild.Sim.Dynasty.ExperienceSnapshot? Experience => Snap.Experience?.FirstOrDefault(x => x.Firm == Me);
+    public IRGuild.Sim.Dynasty.BuildGateSnapshot? BuildGate(string type) =>
+        Experience?.Build.FirstOrDefault(x => x.BuildingType == type);
+
     public bool WorksAvailable(IRGuild.Sim.Data.BuildingType bt)
     {
         var techs = (Snap.Technologies ?? Array.Empty<TechnologySnapshot>()).Where(t => t.BuildingType == bt.Id).ToList();

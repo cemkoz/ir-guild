@@ -13,9 +13,9 @@ namespace IRGuild.Client;
 public partial class Main
 {
     private sealed record BuildOption(IRGuild.Sim.Data.BuildingType Type, bool Fits, bool ResourceOk, bool NotYet, string? Method,
-        TechnologySnapshot? Tech, long Cost, long Wages, long Estimate, long Low, long High, bool Affordable, string Missing, bool HasQuote, long FreightAdjustment, int Samples, string? NoBuyer)
+        TechnologySnapshot? Tech, long Cost, long Wages, long Estimate, long Low, long High, bool Affordable, string Missing, bool HasQuote, long FreightAdjustment, int Samples, string? NoBuyer, IRGuild.Sim.Dynasty.BuildGateSnapshot? Gate)
     {
-        public bool Buildable => Fits && ResourceOk && !NotYet;
+        public bool Buildable => Fits && ResourceOk && !NotYet && Gate?.Ok != false;
     }
 
     private BuildOption Option(IRGuild.Sim.Data.BuildingType bt, PlotSnapshot plot, string? picked = null)
@@ -47,7 +47,7 @@ public partial class Main
         var chosen = method == null ? null : g.Data.Technology?.Methods.FirstOrDefault(m => m.Id == method);
         var recipe = g.Data.Recipes[chosen?.Recipe ?? bt.Recipe];
         string? noBuyer = recipe.Outputs.Select(q => g.Data.Goods[q.Good]).FirstOrDefault(gd => g.Market(_city, gd.Id).Status != GoodStatus.Active)?.Name;
-        return new BuildOption(bt, fits, resourceOk, notYet, method, tech, cost, wages, est, lo, hi, g.Player.Cash + g.Player.CreditLimit >= cost, missing, quoted && noBuyer == null, extra, samples, noBuyer);
+        return new BuildOption(bt, fits, resourceOk, notYet, method, tech, cost, wages, est, lo, hi, g.Player.Cash + g.Player.CreditLimit >= cost, missing, quoted && noBuyer == null, extra, samples, noBuyer, g.BuildGate(bt.Id));
     }
 
     /// <summary>
@@ -291,9 +291,16 @@ public partial class Main
                 place.Text = $"Build {o.Type.Name}   {Ui.Money(o.Cost)}";
                 place.Disabled = !o.Buildable || !o.Affordable;
                 place.TooltipText = !o.Fits ? "Needs another kind of plot" : !o.ResourceOk ? "The resource it needs isn't found here"
-                    : o.NotYet ? "No method for it is known yet" : !o.Affordable ? "More than your cash plus credit line" : "Build only. Supply plans are separate.";
+                    : o.NotYet ? "No method for it is known yet" : o.Gate is { Ok: false } denied ? denied.Reason ?? "Experience required" : !o.Affordable ? "More than your cash plus credit line" : "Build only. Supply plans are separate.";
                 string id = o.Type.Id, city = _city;
-                placeAction = () => { g.Do(new BuildCommand(g.Tick, g.Me, city, id, plotId, o.Method)); ShowCardTabs(); };
+                placeAction = () =>
+                {
+                    if (g.BuildGate(id)?.Ok == false) { Refill(); return; }
+                    g.Do(new BuildCommand(g.Tick, g.Me, city, id, plotId, o.Method));
+                    if (g.Net != null || g.CitySnap(city).Plots.Any(p => p.Id == plotId && p.Building != null))
+                        ShowCardTabs();
+                    else Refill();
+                };
             }
             if (!back.Visible && list.GetChildCount() == 0)
                 list.AddChild(Ui.Italic("No matching works. Clear the search or choose another type.", 15, Palette.InkSoft, true));
@@ -336,13 +343,21 @@ public partial class Main
         var (vt, vc) = !o.Fits ? ("▨ other plot", Palette.InkFaint)
             : !o.ResourceOk ? ("▨ no " + g.Data.Goods[o.Type.RequiresResource].Name.ToLowerInvariant() + " here", Palette.InkFaint)
             : o.NotYet ? ("◌ not yet available", Palette.InkFaint)
+            : o.Gate is { Ok: false } ? ("Experience required", UiTheme.InkSoft)
             : o.NoBuyer != null ? ($"Warning · No local buyers for {o.NoBuyer.ToLowerInvariant()}", Palette.Umber)
             : o.Missing.Length > 0 ? ("Warning · Supply needed", Palette.Umber)
             : !o.Affordable ? ("Above credit limit", Palette.Umber)
             : !o.HasQuote ? ("Check supply", Palette.Umber)
             : o.Estimate <= 0 ? ("Loss at full output", Palette.Umber)
             : ("At full output", Palette.Prussian);
-        names.AddChild(Ui.Label(vt, 13, vc, true));
+        var verdict = Ui.Label(vt, 13, vc, true);
+        if (o.Gate is { Ok: false, Reason: { } reason } && o.Fits && o.ResourceOk && !o.NotYet)
+        {
+            verdict.TooltipText = reason;
+            verdict.MouseFilter = MouseFilterEnum.Pass;
+            head.TooltipText = reason;
+        }
+        names.AddChild(verdict);
         if (o.Buildable && o.Missing != "")
         {
             var miss = Rich.Label("▲ " + o.Missing, 14, Palette.Umber);
@@ -486,6 +501,7 @@ public partial class Main
         if (!o.Fits) Warn($"Needs a {string.Join(" or ", o.Type.PlotKinds.Select(CityView.KindName))} plot. This is a {CityView.KindName(plot.Kind)} plot.");
         if (!o.ResourceOk) Warn($"No local {d.Goods[o.Type.RequiresResource].Name.ToLowerInvariant()}.");
         if (o.NotYet) Warn("No production method is available yet.");
+        if (o.Gate is { Ok: false, Reason: { } reason }) Warn(reason);
         if (!o.Affordable) Warn($"Construction exceeds available credit by {Ui.Money(-after - g.Player.CreditLimit)}.");
         if (!o.Buildable) return paper;
 
