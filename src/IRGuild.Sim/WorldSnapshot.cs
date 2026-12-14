@@ -30,6 +30,24 @@ public sealed record WorldSnapshot(
     /// <summary>Newspapers (ADR-030); null without newspapers.json.</summary>
     public IRGuild.Sim.Press.PressSnapshot? Press { get; init; }
 
+    /// <summary>ADR-031: the works' profits, line by line, to the firm's operating profit for the last closed month.</summary>
+    private static WorksBridge Bridge(WorldState s, Firm f)
+    {
+        long profit = 0, net = 0;
+        foreach (var b in s.Buildings)
+        {
+            if (b.Firm != f.Index || b.MonthsClosed == 0) continue;
+            profit += b.ProfitLastMonth;
+            var a = b.RecentAccounts()[^1];
+            net += a[(int)Building.Acct.Sales] - a[(int)Building.Acct.Inputs];
+        }
+        var lm = f.LastMonth;
+        long unsold = net - (lm.Sales - lm.Purchases);
+        long finance = lm.Interest + lm.Insurance;
+        long other = profit - unsold - lm.Carriage - lm.Storage - finance - f.LastMonthProfit;
+        return new WorksBridge(profit, unsold, lm.Carriage, lm.Storage, finance, other);
+    }
+
     internal static WorldSnapshot From(GameData data, WorldState s)
     {
         var cities = new List<CitySnapshot>(s.CityCount);
@@ -96,7 +114,7 @@ public sealed record WorldSnapshot(
                 f.LastMonth.Investment, inv, f.LastMonth.MarketFees, Management.Establishments(s, f.Index), data.Economy.FamilySpanOfControl,
                 (int)(Management.LossShare(data, s, f.Index) * 1000).Round(), f.CreditLimit, f.LastMonth.Interest, f.LastMonth.Insurance, f.LastMonth.Family,
                 Enumerable.Range(0, f.Agencies.Length).Where(c => f.Agencies[c]).Select(c => data.Cities[c].Id).ToList(),
-                offers, warehouses, orders);
+                offers, warehouses, orders) { Storage = f.LastMonth.Storage, WorksBridge = Bridge(s, f) };
         }).ToList();
 
         var buildings = s.Buildings.Select(b =>
@@ -311,7 +329,27 @@ public sealed record FirmSnapshot(string Id, string Name, bool IsPlayer, bool Is
     long LastMonthProfit, long NetWorth, long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
     IReadOnlyList<InventorySnapshot> Inventory, long MarketFees = 0, int Establishments = 0, int SpanOfControl = 0, int AgencyLossPermille = 0,
     long CreditLimit = 0, long Interest = 0, long Insurance = 0, long Family = 0, IReadOnlyList<string>? Agencies = null,
-    IReadOnlyList<OfferSnapshot>? OnOffer = null, IReadOnlyList<WarehouseSnapshot>? Warehouses = null, IReadOnlyList<OrderSnapshot>? Orders = null);
+    IReadOnlyList<OfferSnapshot>? OnOffer = null, IReadOnlyList<WarehouseSnapshot>? Warehouses = null, IReadOnlyList<OrderSnapshot>? Orders = null)
+{
+    /// <summary>Warehousing last month (ADR-031): upkeep of warehouses away from works and storage over capacity. Was inside Carriage.</summary>
+    public long Storage { get; init; }
+    /// <summary>Last month's bridge from the sum of the works' profits to the firm's operating profit (ADR-031).</summary>
+    public WorksBridge? WorksBridge { get; init; }
+}
+
+/// <summary>
+/// From the works' profits to the firm's operating profit, last month (ADR-031). Exact:
+/// <c>LastMonthProfit = WorksProfit − UnsoldAndTrading − Carriage − Storage − Finance − Other</c>.
+/// </summary>
+/// <param name="WorksProfit">Sum of the firm's works' <c>ProfitLastMonth</c>: output valued at the town's quoted (middle) price as it is made.</param>
+/// <param name="UnsoldAndTrading">The works' output less inputs at quoted prices, less what the firm actually took at market (sales less
+/// purchases). Positive: output still in the warehouse or on offer, or sold under the quoted price; negative: stock from earlier months sold,
+/// or trading gains.</param>
+/// <param name="Carriage">Freight on routes and agency upkeep.</param>
+/// <param name="Storage">Warehousing (as <see cref="FirmSnapshot.Storage"/>).</param>
+/// <param name="Finance">Interest and the stock carry charge, plus insurance (premiums less claims).</param>
+/// <param name="Other">Costs no works carries: route agents' salaries, levies, riot damage.</param>
+public sealed record WorksBridge(long WorksProfit, long UnsoldAndTrading, long Carriage, long Storage, long Finance, long Other);
 /// <summary>Goods a firm has on offer at a town's market (ADR-027), and the lowest price a unit it takes (0 = any).</summary>
 public sealed record OfferSnapshot(string City, string Good, long Quantity, long FloorFarthings);
 /// <summary>A firm's warehouse in a town (ADR-027): capacity and tonnes held (free stock + goods on offer). Over capacity pays storage.</summary>

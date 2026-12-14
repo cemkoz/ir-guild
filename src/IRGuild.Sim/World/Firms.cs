@@ -26,6 +26,9 @@ public sealed class Firm
     public long ProductionCostsThisMonth { get; internal set; }
     public long CarriageThisMonth { get; internal set; }
     public long InvestmentThisMonth { get; internal set; }
+    /// <summary>Warehousing this month: upkeep of warehouses away from the firm's works, and storage on tonnes held over capacity
+    /// (ADR-027). Booked apart from carriage so a firm with no routes sees why it pays (ADR-031).</summary>
+    public long StorageThisMonth { get; internal set; }
     /// <summary>Market fees paid this month (already inside purchases and sales; shown so integration's saving is visible).</summary>
     public long MarketFeesThisMonth { get; internal set; }
     public long LastMonthProfit { get; internal set; }
@@ -53,7 +56,7 @@ public sealed class Firm
         Index = Index, Id = Id, Name = Name, IsPlayer = IsPlayer, IsAi = IsAi, HomeCity = HomeCity, Inventory = (long[])Inventory.Clone(),
         Cash = Cash, Bankrupt = Bankrupt, MonthsInDebt = MonthsInDebt, SalesThisMonth = SalesThisMonth,
         PurchasesThisMonth = PurchasesThisMonth, WagesThisMonth = WagesThisMonth, ProductionCostsThisMonth = ProductionCostsThisMonth,
-        CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
+        CarriageThisMonth = CarriageThisMonth, InvestmentThisMonth = InvestmentThisMonth, StorageThisMonth = StorageThisMonth, MarketFeesThisMonth = MarketFeesThisMonth, LastMonthProfit = LastMonthProfit,
         CreditLimit = CreditLimit, InterestThisMonth = InterestThisMonth, InsuranceThisMonth = InsuranceThisMonth, FamilyThisMonth = FamilyThisMonth,
         LastMonth = LastMonth, Agencies = (bool[])Agencies.Clone(),
         OnOffer = (long[])OnOffer.Clone(), OfferFloor = (long[])OfferFloor.Clone(), WarehouseTonnes = (long[])WarehouseTonnes.Clone(),
@@ -62,18 +65,18 @@ public sealed class Firm
     internal void CloseMonth()
     {
         LastMonth = new Ledger(SalesThisMonth, PurchasesThisMonth, WagesThisMonth, ProductionCostsThisMonth, CarriageThisMonth, InvestmentThisMonth,
-            MarketFeesThisMonth, InterestThisMonth, InsuranceThisMonth, FamilyThisMonth);
+            MarketFeesThisMonth, InterestThisMonth, InsuranceThisMonth, FamilyThisMonth, StorageThisMonth);
         LastMonthProfit = OperatingProfitThisMonth;
         SalesThisMonth = PurchasesThisMonth = WagesThisMonth = ProductionCostsThisMonth = CarriageThisMonth = InvestmentThisMonth = 0;
-        MarketFeesThisMonth = InterestThisMonth = InsuranceThisMonth = FamilyThisMonth = 0;
+        MarketFeesThisMonth = InterestThisMonth = InsuranceThisMonth = FamilyThisMonth = StorageThisMonth = 0;
     }
 
     internal long OperatingProfitThisMonth =>
-        SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth - InterestThisMonth - InsuranceThisMonth;
+        SalesThisMonth - PurchasesThisMonth - WagesThisMonth - ProductionCostsThisMonth - CarriageThisMonth - StorageThisMonth - InterestThisMonth - InsuranceThisMonth;
 }
 
 public readonly record struct Ledger(long Sales, long Purchases, long Wages, long ProductionCosts, long Carriage, long Investment,
-    long MarketFees = 0, long Interest = 0, long Insurance = 0, long Family = 0);
+    long MarketFees = 0, long Interest = 0, long Insurance = 0, long Family = 0, long Storage = 0);
 
 /// <summary>A building owned by a firm. Capacity, wages and cost scale with Level.</summary>
 public sealed class Building

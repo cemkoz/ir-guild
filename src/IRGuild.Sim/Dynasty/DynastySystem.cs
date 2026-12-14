@@ -714,7 +714,7 @@ public static class DynastySystem
                 // Working capital first: the house keeps a reserve plus two months' running costs, and draws at most a sixth
                 // of what lies above it in any month.
                 var lm = f.LastMonth;
-                long reserve = sd.DrawingsReserveFarthings + 2 * (lm.Wages + lm.Purchases + lm.ProductionCosts + lm.Carriage + lm.Interest);
+                long reserve = sd.DrawingsReserveFarthings + 2 * (lm.Wages + lm.Purchases + lm.ProductionCosts + lm.Carriage + lm.Storage + lm.Interest);
                 month = Math2.MinLong(month, Math2.MaxLong(0, f.Cash - reserve) / 6);
             }
             else month = Math2.MinLong(month, Math2.MaxLong(0, fam.Wealth));

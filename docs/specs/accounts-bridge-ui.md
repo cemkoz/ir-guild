@@ -1,0 +1,33 @@
+# Firm accounts card: works-to-firm bridge, warehousing, capital below the line (ADR-031): client spec
+
+Sim side merged. Owner: client team. Context: Cem saw works lines summing to +£47 and an operating loss of −£6 on the same card,
+"Building −£1,500" listed among costs but left out of the total, and "carriage" with no routes.
+
+**Data (additive)**
+- `FirmSnapshot.Storage` (farthings): warehousing last month. It used to be inside `Carriage`, which is now freight and agency upkeep only.
+- `FirmSnapshot.WorksBridge { WorksProfit, UnsoldAndTrading, Carriage, Storage, Finance, Other }`, exact:
+  `LastMonthProfit = WorksProfit − UnsoldAndTrading − Carriage − Storage − Finance − Other`.
+
+**1. Must: Storage line** (`Main.RefreshFirm`, `Ledger.cs` lines, `InfoHouses`). Add "Warehousing" after Carriage, cost-coloured.
+Tooltip: "Upkeep of warehouses away from your works, and storage on goods held over your capacity. Sell, ship or enlarge to cut it."
+Without this the listed costs no longer add up to operating profit.
+
+**2. Must: capital below the line.** In the accounts table, remove "Building" from the cost lines. After "Operating profit", a rule,
+then "Spent on building" (−£1,500) and "Cash flow after building" = `LastMonthProfit − Investment`. The headline "Costs" figure is
+already `Sales − LastMonthProfit`; keep it.
+
+**3. Must: the bridge.** Under the works list, replace "Last month +£47.31" with "Works, at quoted prices +£47.31", tooltip:
+"Each works' output valued at the town's price when made, less its inputs, wages and running costs." In the accounts dropdown add
+a block "From works to operating profit":
+- Works, at quoted prices  +WorksProfit
+- Output not yet sold, or sold below the quoted price  −UnsoldAndTrading (if negative: "Earlier stock sold, and trading" +|x|)
+- Carriage  −Carriage · Warehousing  −Storage · Finance and insurance  −Finance
+- Other costs no works carries  −Other (hide when 0)
+- Operating profit  (= `LastMonthProfit`)
+
+**4. Should: show what is waiting unsold.** The Warehouses section says "Empty" while 152 t of ironstone sits on offer. List
+`FirmSnapshot.OnOffer` there ("On offer at Newcastle: ironstone 152 t"), and on a works row whose output has more than a month's
+make on offer, add soft-ink text "N t unsold on offer". `MarketSnapshot.AbsorptionPerWeek` gives "the market takes ~X t a week".
+
+Check: `--start merchant --demo` with a Newcastle coal pit + ironstone mine; screenshot the firm card after 1 and 6 months. The
+bridge lines must sum to the operating profit shown.

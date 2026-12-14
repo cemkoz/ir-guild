@@ -166,6 +166,11 @@ not `FirmSnapshot.IsPlayer` (false for every multiplayer seat). Lockstep code li
   Kept in `WorldState` (hashed), so saves (command-log replay) restore it exactly.
 - `BuildingSnapshot.RecentAccounts`: the same months as `WorksMonth { Sales, Inputs, Wages, Running, InputUnitsUsed, InputUnitsBought,
   Commission, Spread }` (Sales − Inputs − Wages − Running = that month's profit; units bought by its own auto-buy, the rest own supply).
+## ADR-031 (works-to-firm bridge, warehousing line, 2026-12-14, additive)
+- `FirmSnapshot.Storage`: warehousing last month (upkeep away from works + storage over capacity). No longer inside `Carriage`.
+- `FirmSnapshot.WorksBridge { WorksProfit, UnsoldAndTrading, Carriage, Storage, Finance, Other }`:
+  `LastMonthProfit = WorksProfit − UnsoldAndTrading − Carriage − Storage − Finance − Other` exactly.
+- A player works' restart charge (`set_staffing` from 0) now counts in its `ProfitLastMonth` (it was only in `RecentAccounts`).
 ## ADR-019 (chemicals, electricity, rubber, motor, 2026-12-13)
 - Data: `goods.fromYear` (closed before it: no trade, production, demand or price change; markets open at target that January) and
   `goods.tradable` (false: no path, no carriers, `create_route` refused). Abroad ports may omit consumer-good markets.
