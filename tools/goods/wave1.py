@@ -201,7 +201,7 @@ OVERSEAS_MARKETS = {"hamburg": ["tallow", "raw_wool", "woollen_cloth", "earthenw
 OVERSEAS_DYES = {}
 # Overseas markets make most of what they use (as with cotton cloth in cities.json); Britain exports the rest.
 # Gate run 5: with no local supply, export prices sat at 1.7-2.8x and one London trading house took 55-67% of AI wealth.
-OVERSEAS_LOCAL = 0.7
+OVERSEAS_LOCAL = 0.85
 
 def calib(rec):
     """Schema: calibration is placeholder-phase0, tuned or historical:...; judgement and recall detail goes to notes."""
@@ -477,6 +477,10 @@ NEW_LINKS = [
     ("leeds", "newcastle", [(1770, "road", 95, 4, 300, "Great North Road"),
                             (1844, "rail", 105, 1, 20000, "York and Newcastle"),
                             (1880, "rail", 95, 1, 60000, RAIL_NOTE)], 1850),
+    ("leeds", "hamburg", [(1770, "ocean", 560, 12, 6000, "Aire and Calder to Hull, then the North Sea: the West Riding's cloth export route")], 1870),
+    ("leeds", "birmingham", [(1770, "road", 115, 4, 300, "Turnpikes via Sheffield and Derby"),
+                             (1840, "rail", 120, 1, 20000, "North Midland and Birmingham and Derby"),
+                             (1880, "rail", 115, 1, 60000, RAIL_NOTE)], 1850),
     ("potteries", "manchester", [(1770, "road", 38, 2, 300, "Turnpike"),
                                  (1777, "canal", 55, 4, 8000, "Trent and Mersey canal, finished 1777"),
                                  (1848, "rail", 40, 1, 20000, "North Staffordshire Railway"),
@@ -505,7 +509,8 @@ def towns_and_links(cities):
     links = [l for l in links if l["from"] not in new and l["to"] not in new]
     for a, b, eras, tel in NEW_LINKS:
         links.append({"from": a, "to": b, "eras": [{"fromYear": y, "mode": m, "miles": mi, "lagDays": lag,
-                      "capacityTonnesPerMonth": cap, "notes": n} for y, m, mi, lag, cap, n in eras],
+                      "capacityTonnesPerMonth": cap, "notes": n, **({"lossRate": 0.01} if m == "ocean" else {})}
+                               for y, m, mi, lag, cap, n in eras],
                       "calibration": "placeholder-phase0",
                       "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway "
                                "chronology (literature recall); miles, lags and capacities copy comparable links.",
