@@ -53,12 +53,50 @@ public static class Logistics
         return use;
     }
 
-    /// <summary>
-    /// What a works' "sell output here" holds back for the firm's own works in the same town before it offers the rest:
-    /// a month of their use at full capacity (the works' yard, which is free storage, ADR-027). Own supply comes before the market.
-    /// </summary>
-    public static long OwnWorksReserve(GameData data, WorldState s, int firm, int city, int good) =>
-        GameClock.WeeksPerMonth * WeeklyUse(data, s, firm, city, good);
+    /// <summary>Default hold-back of a works' Sell order: a month of the firm's own works' use in the town.</summary>
+    public const int DefaultSellHoldWeeks = GameClock.WeeksPerMonth;
+
+    /// <summary>Units a Sell order holds back for the firm's own works before it offers the rest.</summary>
+    public static long SellHoldBack(GameData data, WorldState s, WarehouseOrder o) =>
+        Math2.MaxLong(o.Amount, o.Weeks > 0 ? o.Weeks * WeeklyUse(data, s, o.Firm, o.City, o.Good) : 0);
+
+    /// <summary>Per warehouse slot (city × good) of one firm: an enabled Sell order offers it (the works there "sell locally").</summary>
+    public static bool[] SellMask(WorldState s, int firm)
+    {
+        var mask = new bool[s.CityCount * s.GoodCount];
+        foreach (var o in s.Orders) if (o.Firm == firm && o.Kind == OrderKind.Sell && o.Enabled) mask[s.Ix(o.City, o.Good)] = true;
+        return mask;
+    }
+
+    /// <summary>A works sells locally when an enabled Sell order offers any of its outputs in its town.</summary>
+    public static bool SellsLocally(GameData data, WorldState s, Building b, bool[] mask)
+    {
+        foreach (var o in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs) if (mask[s.Ix(b.City, o.Good)]) return true;
+        return false;
+    }
+
+    /// <summary>Give a works a default Sell order (hold a month of own use, auto-sell floor) for each output its firm does not yet sell here.</summary>
+    public static void EnsureSellOrders(GameData data, WorldState s, Building b)
+    {
+        foreach (var op in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
+        {
+            if (!data.Cities[b.City].HasMarket[op.Good]) continue;
+            var o = s.Orders.FirstOrDefault(x => x.Firm == b.Firm && x.City == b.City && x.Good == op.Good && x.Kind == OrderKind.Sell);
+            if (o != null) { o.Enabled = true; continue; }
+            s.Orders.Add(new WarehouseOrder
+            {
+                Id = s.NextEntityId++, Firm = b.Firm, City = b.City, Good = op.Good, Kind = OrderKind.Sell,
+                Weeks = DefaultSellHoldWeeks, Priority = SetOrderCommand.NextPriority(s, b.Firm),
+            });
+        }
+    }
+
+    /// <summary>Stop selling a works' outputs in its town (its firm's Sell orders there go).</summary>
+    public static void RemoveSellOrders(GameData data, WorldState s, Building b)
+    {
+        foreach (var op in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
+            s.Orders.RemoveAll(x => x.Firm == b.Firm && x.City == b.City && x.Good == op.Good && x.Kind == OrderKind.Sell);
+    }
 
     /// <summary>Units a Keep order holds back now.</summary>
     public static long KeepAmount(GameData data, WorldState s, WarehouseOrder o) =>
@@ -91,9 +129,11 @@ public static class Logistics
             if (f.Bankrupt) continue;
             // This firm's Keep/Offer orders and routes, in priority order (ties by id: creation order).
             var items = new List<(long prio, long id, WarehouseOrder? order, TradeRoute? route)>();
-            foreach (var o in s.Orders) if (o.Firm == f.Index && o.Kind != OrderKind.BuyUpTo) items.Add((o.Priority, o.Id, o, null));
+            foreach (var o in s.Orders) if (o.Firm == f.Index && o.Kind is OrderKind.Keep or OrderKind.Offer) items.Add((o.Priority, o.Id, o, null));
             foreach (var r in s.Routes) if (r.Firm == f.Index) items.Add((r.Priority, r.Id, null, r));
-            if (items.Count == 0 && !paced) continue;
+            var sells = new List<WarehouseOrder>();
+            foreach (var o in s.Orders) if (o.Firm == f.Index && o.Kind == OrderKind.Sell) sells.Add(o);
+            if (items.Count == 0 && sells.Count == 0 && !f.IsAi) continue;
             items.Sort((a, b) => a.prio != b.prio ? a.prio.CompareTo(b.prio) : a.id.CompareTo(b.id));
 
             // Free stock per warehouse slot: what orders above have not kept, sent or offered.
@@ -135,23 +175,25 @@ public static class Logistics
                 }
             }
 
-            // Base layer: works set to "sell output here" offer what is still free of their outputs (ADR-027: simple stays simple).
+            // Last: Sell orders (ADR-038, "sell surplus here") offer what is still free over their hold-back for the firm's own works
+            // here. Unpaced, they sell in FirmSystems.WeeklySales after households instead.
             if (paced)
-                foreach (var b in s.Buildings)
+            {
+                sells.Sort((a, b) => a.Priority != b.Priority ? a.Priority.CompareTo(b.Priority) : a.Id.CompareTo(b.Id));
+                foreach (var o in sells)
                 {
-                    if (b.Firm != f.Index || !b.AutoSellOutputs) continue;
-                    foreach (var op in data.Recipes[Tech.Technology.Of(data, b).Recipe].Outputs)
-                    {
-                        int ix = s.Ix(b.City, op.Good);
-                        if (free[ix] <= 0 || !data.Cities[b.City].HasMarket[op.Good]) continue;
-                        // The firm's own works here are supplied first; only the surplus over their month's use goes on offer.
-                        long reserve = Math2.MinLong(free[ix], OwnWorksReserve(data, s, f.Index, b.City, op.Good));
-                        free[ix] -= reserve;
-                        if (free[ix] <= 0) continue;
-                        long floor = Markets.AutoSellFloor.MulRound(s.PriceFarthings[ix]);
-                        free[ix] -= Offer(data, s, f, b.City, op.Good, free[ix], floor);
-                    }
+                    o.LastWeek = 0;
+                    int ix = s.Ix(o.City, o.Good);
+                    if (!o.Enabled || free[ix] <= 0) continue;
+                    long hold = Math2.MinLong(free[ix], SellHoldBack(data, s, o));
+                    free[ix] -= hold;
+                    if (free[ix] <= 0) continue;
+                    long floor = o.PriceLimit > 0 ? o.PriceLimit : Markets.AutoSellFloor.MulRound(s.PriceFarthings[ix]);
+                    long offered = Offer(data, s, f, o.City, o.Good, free[ix], floor);
+                    free[ix] -= offered;
+                    o.LastWeek = offered;
                 }
+            }
             if (f.IsAi) ClearDeadStock(data, s, f, free);
         }
     }

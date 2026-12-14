@@ -97,7 +97,6 @@ public sealed class Building
     /// <summary>Production method (index into <see cref="Data.GameData.Technology"/> methods), ADR-012.</summary>
     public int Method { get; internal set; }
     public bool AutoBuyInputs { get; internal set; } = true;
-    public bool AutoSellOutputs { get; internal set; } = true;
     /// <summary>Pay over the town rate, in percent (ADR-026 set_pay): raises the wage bill and the works' pull on the town.</summary>
     public int PayPremiumPercent { get; internal set; }
     /// <summary>
@@ -161,7 +160,7 @@ public sealed class Building
     internal Building Clone() => new()
     {
         Id = Id, Firm = Firm, City = City, Type = Type, BuiltTick = BuiltTick, Plot = Plot, Level = Level, Method = Method, AutoBuyInputs = AutoBuyInputs,
-        AutoSellOutputs = AutoSellOutputs, BatchesLastMonth = BatchesLastMonth, BatchesThisMonth = BatchesThisMonth, ProfitThisMonth = ProfitThisMonth, ProfitLastMonth = ProfitLastMonth,
+        BatchesLastMonth = BatchesLastMonth, BatchesThisMonth = BatchesThisMonth, ProfitThisMonth = ProfitThisMonth, ProfitLastMonth = ProfitLastMonth,
         ProfitTrend = ProfitTrend, Status = Status, PayPremiumPercent = PayPremiumPercent, StaffPercent = StaffPercent, ProfitToDate = ProfitToDate, MonthsClosed = MonthsClosed, ProfitRing = (long[])ProfitRing.Clone(),
         AcctThisMonth = (long[])AcctThisMonth.Clone(), AcctRing = (long[])AcctRing.Clone(),
     };
@@ -205,11 +204,14 @@ public sealed class TradeRoute
 }
 
 /// <summary>ADR-027 standing order kinds kept on a warehouse (Send orders are <see cref="TradeRoute"/>s).</summary>
-public enum OrderKind { Keep = 0, Offer = 1, BuyUpTo = 2 }
+public enum OrderKind { Keep = 0, Offer = 1, BuyUpTo = 2, Sell = 3 }
 
 /// <summary>
 /// A standing order on a firm's warehouse (ADR-027). Keep: hold Amount (or Weeks × the firm's local works' weekly use when Weeks &gt; 0).
 /// Offer: put the free surplus over Amount on offer here, floor PriceLimit. BuyUpTo: buy to Amount on hand, no dearer than PriceLimit.
+/// Sell (ADR-038, "sell surplus here"): runs after every other order and route; holds back max(Amount, Weeks × the firm's local
+/// works' weekly use) for its own works and offers the rest, floor PriceLimit or, at 0, the auto-sell floor of today's price.
+/// Every new works gets one for each of its outputs; a works whose output a Sell order offers "sells locally" (AI run rule, honest books).
 /// </summary>
 public sealed class WarehouseOrder
 {

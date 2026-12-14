@@ -279,7 +279,7 @@ internal static class AiSystem
     private static void AddSellRoutes(GameData data, WorldState s, Firm f, Option choice)
     {
         var built = s.Buildings.Where(b => b.Firm == f.Index && b.City == choice.City && b.Type == choice.Type);
-        foreach (var b in built) b.AutoSellOutputs = false;
+        foreach (var b in built) Trade.Logistics.RemoveSellOrders(data, s, b); // shipped away, not sold here
         var recipe = data.Recipes[data.Technology.Methods[choice.Method].Recipe];
         foreach (var o in recipe.Outputs)
         {

@@ -17,7 +17,10 @@
 - Fix: auto-sell keeps a month of the firm's same-town works' use back (`Logistics.OwnWorksReserve`); a works' auto-buy takes
   the firm's own goods back off offer before buying; own supply used counts as disposed of in `SoldUnitsThisMonth`.
 - Effect: mill+shed chain cash +£180-240/yr (~25%); AI 30-year probe, 6 seeds: bankruptcies 3/24 -> 0/24, total net worth +14%.
-- Next: Cem asked to remove the works' auto-sell toggle and make selling a standing order (same thread).
+- ADR-038 (same PR): the works' auto-sell switch is gone; selling is a `sell` standing order ("sell surplus here", runs after all
+  other orders/routes, holds a month of own works' use, floor 70% of price). Every new works gets one (Cem chose the default).
+  `BuildingSnapshot.AutoSellOutputs` derived; `set_building_automation` shim adds/removes the orders. AI balance unchanged.
+- Open: client spec `docs/specs/sell-orders-ui.md` (ChatGPT): remove the checkbox, warehouse/builder "sell" kind, RulesVersion 4.
 
 ## Experience thread, 2026-12-14 (ADR-036)
 - Every works type has a tier (1-3) and an industry; building tier t needs know-how 0 / 0.30 / 0.60 (family, related-trade spillover
