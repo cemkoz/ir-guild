@@ -872,6 +872,62 @@
           }
         }
       }
+    },
+    "aiBills": {
+      "type": "object",
+      "properties": {
+        "proposeMonth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "chancePerYear": {
+          "type": "number"
+        },
+        "hostilityChance": {
+          "type": "number"
+        },
+        "maxChance": {
+          "type": "number"
+        },
+        "hostilityWeight": {
+          "type": "number"
+        },
+        "minCashFarthings": {
+          "type": "integer"
+        },
+        "permille": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "defendShare": {
+          "type": "number"
+        },
+        "promoteShare": {
+          "type": "number"
+        },
+        "maxSpendShareOfCash": {
+          "type": "number"
+        },
+        "calibration": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposeMonth",
+        "chancePerYear",
+        "hostilityChance",
+        "maxChance",
+        "hostilityWeight",
+        "minCashFarthings",
+        "permille",
+        "defendShare",
+        "promoteShare",
+        "maxSpendShareOfCash",
+        "calibration"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

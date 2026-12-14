@@ -300,6 +300,82 @@ public class PoliticsTests
         Assert.Contains(fam.Single(f => f.Firm == "rival").Hostility, h => h.Toward == P);
     }
 
+    // ------------------------------------------------------------ AI houses bring burden bills (human targets too)
+
+    private static AiBills Always(Simulation sim) => sim.Data.Politics.Ai! with { ChancePerYear = Fixed.One, MaxChance = Fixed.One, MinCashFarthings = 0 };
+
+    [Fact]
+    public void AiHouse_BurdensAHumanRival_ItBearsAGrudgeAgainst()
+    {
+        var sim = NewSim();
+        var s = sim.State; var ps = s.Politics;
+        var ai = s.Firms.First(f => f.IsAi);
+        var me = s.Firms[0];
+        me.LastMonth = me.LastMonth with { Sales = 1000 * Money.FarthingsPerPound };
+        ps.Hostility[ai.Index * ps.FirmCount + me.Index] = Fixed.FromInt(3);   // e.g. after the player burdened it
+        AiPolitics.Propose(sim.Data, s, s.Year(sim.Data), Always(sim));
+        var bill = ps.Acts.Single(a => a.Kind == ActKind.Bill && a.Promoter == ai.Index);
+        Assert.Equal(BillTemplate.Burden, bill.Template);
+        Assert.Equal(me.Index, bill.TargetFirm);
+        Assert.Contains(sim.Snapshot().Events, e => e.Message.Contains("bill to burden your house"));
+        Assert.Equal(sim.StateHash(), sim.Clone().StateHash());
+    }
+
+    [Fact]
+    public void AiHouse_AimsAtTheBiggestRivalInItsOwnTrades_HumanOrAi()
+    {
+        var sim = NewSim(others: new[] { "rival" });
+        var s = sim.State; var ps = s.Politics; var ai = sim.Data.Politics.Ai!;
+        int types = sim.Data.BuildingTypes.Count, n = ps.FirmCount;
+        var a = s.Firms.First(f => f.IsAi);
+        var human = s.Firms.Single(f => f.Id == "rival");
+        var otherAi = s.Firms.Last(f => f.IsAi);
+        foreach (var f in s.Firms) f.LastMonth = f.LastMonth with { Sales = 100 * Money.FarthingsPerPound };
+        var levels = new long[n * types];
+        levels[a.Index * types + 0] = 1;
+        levels[human.Index * types + 0] = 3;     // the human house runs more of the same works
+        levels[otherAi.Index * types + 0] = 2;
+        levels[otherAi.Index * types + 1] = 9;   // ... a trade the AI house is not in does not count
+        Assert.Equal(human.Index, AiPolitics.Target(s, ai, levels, types, a.Index));
+        human.LastMonth = human.LastMonth with { Sales = 0 };   // nothing to levy: not worth a bill
+        Assert.Equal(otherAi.Index, AiPolitics.Target(s, ai, levels, types, a.Index));
+    }
+
+    [Fact]
+    public void AiHouses_SpendToBlockBurdensOnThem_AndToPassTheirOwn()
+    {
+        var sim = NewSim();
+        var s = sim.State; var ps = s.Politics;
+        var ai = s.Firms.First(f => f.IsAi);
+        ai.Cash += 10_000 * Money.FarthingsPerPound;
+        ai.LastMonth = ai.LastMonth with { Sales = 2000 * Money.FarthingsPerPound };
+        sim.Execute(new ProposeBillCommand(0, P, "burden", TargetFirm: ai.Id, Permille: 50));
+        var bill = ps.Acts.Single(a => a.Kind == ActKind.Bill);
+        AiPolitics.Lobby(sim.Data, s);
+        Assert.Equal(-1, bill.Stance[ai.Index]);
+        Assert.True(bill.EffortCon[ai.Index] > Fixed.Zero);
+        Assert.True(PoliticsSystem.ContestShare(sim.Data, s, bill, null) < Fixed.Half);
+    }
+
+    [Fact]
+    public void AiHouses_BringBurdenBills_InHandsOffRuns_AndRunsStayDeterministic()
+    {
+        bool any = false;
+        for (ulong seed = 1; seed <= 4 && !any; seed++)
+        {
+            var a = new Simulation(TestData.Load(), seed, "merchant");
+            a.RunTicks(35L * Simulation.TicksPerYear);
+            any = a.State.Politics.Acts.Any(x => x.Template == BillTemplate.Burden && a.State.Firms[x.Promoter].IsAi);
+            if (seed == 1)
+            {
+                var b = new Simulation(TestData.Load(), seed, "merchant");
+                b.RunTicks(35L * Simulation.TicksPerYear);
+                Assert.Equal(a.StateHash(), b.StateHash());
+            }
+        }
+        Assert.True(any, "rival AI houses in the same trade should come to blows in Parliament within 35 years");
+    }
+
     [Fact]
     public void RegisterBill_BringsADormantActForward()
     {

@@ -67,6 +67,23 @@ public class LockstepTests
     }
 
     [Fact]
+    public void A_human_house_can_bring_a_burden_bill_against_another_human_house()
+    {
+        var (host, guests) = Match(1, seed: 11);
+        using var _h = host;
+        host.Submit(new IRGuild.Sim.Politics.ProposeBillCommand(0, "Cem", "burden", TargetFirm: "Bot0", Permille: 20));
+        Until(() => host.Sim!.CommandLog.Count == 1, () => host.Poll());
+        for (int i = 0; i < 2 * Simulation.TicksPerMonth; i++) host.StepOnce();
+        Until(() => guests[0].Sim!.Tick == host.Sim!.Tick, () => { host.Poll(); guests[0].Poll(); });
+        host.Poll();
+        var bill = host.Sim!.State.Politics.Acts.Single(a => a.Kind == IRGuild.Sim.Politics.ActKind.Bill);
+        Assert.Equal("Bot0", host.Sim.State.Firms[bill.TargetFirm].Id);
+        Assert.Equal(host.Sim.StateHash(), guests[0].Sim!.StateHash());
+        Assert.Null(host.Desync);
+        guests[0].Dispose();
+    }
+
+    [Fact]
     public void Lockstep_matches_an_offline_replay_of_the_command_log()
     {
         var (host, guests) = Match(1, seed: 99);

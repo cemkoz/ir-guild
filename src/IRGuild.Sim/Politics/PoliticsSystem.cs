@@ -34,6 +34,7 @@ public static class PoliticsSystem
         var ps = s.Politics;
         UpdateBread(data, s);
         MonthlyFlows(data, s);
+        if (p.Ai is { } ai && s.Month == ai.ProposeMonth) AiPolitics.Propose(data, s, s.Year(data));
         if (s.Month == p.SessionMonth) Session(data, s, s.Year(data));
         for (int f = 0; f < ps.FirmCount; f++)
         {
@@ -150,6 +151,7 @@ public static class PoliticsSystem
             a.Opinion += p.LeagueOpinionPerMember * Fixed.FromInt(n) * Fixed.FromInt(l.Side);
         }
 
+        AiPolitics.Lobby(data, s);
         bool seatsExist = HumanSeats(s).Length > 0;
         for (int i = 0; i < ps.Acts.Count; i++)
         {

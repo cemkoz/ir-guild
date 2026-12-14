@@ -93,3 +93,18 @@ Cem: "let's keep the free-text for now but without a claude API link." A **test 
   The labels travel in `DebateSpeechCommand` exactly as before, so lockstep and scoring are unchanged.
 - The relay classifier (ADR-010 amendment 2) and its `ANTHROPIC_API_KEY` dependency are removed.
 - Known limits: no negation of appeals; figures must be digits; no threat claims; English only.
+
+## Addendum (2026-12-14): AI houses bring burden bills (human houses are targets too)
+- **Why.** Cem: "parliamentary acts like burdening can only be passed on AIs in my game." The sim and screen never limited targets
+  (any non-bankrupt rival, human or AI, was valid; human-vs-human was already tested), but AI houses never brought or opposed a bill,
+  so in single-player only the player ever burdened anyone and AI grudges (`Hostility`) had no effect.
+- **What.** `src/IRGuild.Sim/Politics/AiPolitics.cs`, data `politics.json` → `aiBills` (placeholder design values; schema updated).
+  - In `proposeMonth` (January, six months before the session) each AI house may bring a burden bill (`permille`, 5% of sales) through
+    the ordinary `ProposeBillCommand`, so fees, the 3-year cooldown and the 3-session lapse apply as to players.
+  - Target = the rival (human or AI) with the most works levels in the house's own trades + `hostilityWeight` × its grudge; no sales, no bill.
+    Chance per year = `chancePerYear` + `hostilityChance` × grudge, capped at `maxChance`. One standing burden per (promoter, target) pair.
+  - At the session's start an AI target spends `defendShare` of a year's levy at stake to block; an AI promoter spends `promoteShare`
+    to pass; each capped at `maxSpendShareOfCash` of cash. Uses `LobbyCommand`, so hostility accrues as for players.
+  - The targeted house gets a dispatch at proposal time and has until the session to lobby against.
+- **Determinism.** One stream per year (`politics:ai:YEAR`), exactly one draw per house index; nothing new persists, so no hasher change.
+- **Effect.** Hands-off 100-year runs, seeds 1–4: 13–31 AI burden bills, 2–3 passed. Register Acts are untouched (no stakes), so α needs no re-fit.

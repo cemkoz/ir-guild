@@ -30,7 +30,8 @@ public sealed record PoliticsFile(
     Dictionary<string, string>? StartFactions = null,
     List<PartyFile>? Parties = null,
     decimal PartyCohesion = 0m,
-    SpeechLexiconFile? Speech = null);
+    SpeechLexiconFile? Speech = null,
+    AiBillFile? AiBills = null);
 
 /// <summary>
 /// The clerk's lexicon for free-text speeches (ADR-011 addendum: the clerk). Phrases are lowercase words; a trailing
@@ -83,11 +84,20 @@ public sealed record SeatFile(long ContestCostFarthings, decimal BaseChance, dec
 public sealed record BillFile(long ProposalFeeFarthings, long PatronageFeeFarthings, decimal Alpha, decimal OpinionInflow,
     decimal ProducerStake, decimal ConsumerStake, decimal RegulationStake, decimal BurdenAlpha, string Calibration,
     int MaxSessions = 3, int CooldownYears = 3);
+/// <summary>
+/// AI houses in Parliament (burden bills): when they bring one in, whom they aim at, and what they spend to pass or block one.
+/// Human and AI houses are equally eligible targets.
+/// </summary>
+public sealed record AiBillFile(int ProposeMonth, decimal ChancePerYear, decimal HostilityChance, decimal MaxChance, decimal HostilityWeight,
+    long MinCashFarthings, int Permille, decimal DefendShare, decimal PromoteShare, decimal MaxSpendShareOfCash, string Calibration);
 public sealed record PrivateActFile(Dictionary<string, long> FeeFarthings, decimal Alpha, decimal ScarcityWeight, int MaxSessions, string Calibration);
 public sealed record LeagueFile(long FoundCostFarthings, decimal MemberEffortMultiplier, decimal OpinionPerMember, decimal HostilityDiscount, string Calibration);
 public sealed record DebateFile(decimal MinMultiplier, decimal MaxMultiplier, decimal Gain, decimal FrameDecay, decimal EvidenceBonus,
     decimal FalseClaimPenalty, decimal RefutationBonus, int MaxClaims, decimal AnachronismPenalty, decimal RebuttalWeight,
     decimal ClaimTolerance, decimal SwingStakeBand, string Calibration);
+
+public sealed record AiBills(int ProposeMonth, Fixed ChancePerYear, Fixed HostilityChance, Fixed MaxChance, Fixed HostilityWeight,
+    long MinCashFarthings, int Permille, Fixed DefendShare, Fixed PromoteShare, Fixed MaxSpendShareOfCash);
 
 public sealed record Faction(int Index, string Id, string Name, Fixed Seats, Fixed Organisation)
 {
@@ -160,6 +170,8 @@ public sealed class PoliticsData
     /// (an early register Act falls back into the register) after <see cref="BillMaxSessions"/> sessions without passing.</summary>
     public int BillMaxSessions = 3, BillCooldownYears = 3;
     public Fixed BillAlpha, BillOpinionInflow, ProducerStake, ConsumerStake, RegulationStake, BurdenAlpha;
+    /// <summary>AI houses' burden bills; null = AI houses stay out of Parliament.</summary>
+    public AiBills? Ai { get; init; }
     public long[] PrivateFeeByKind { get; init; } = Array.Empty<long>();
     public Fixed PrivateAlpha, PrivateScarcityWeight;
     public int PrivateMaxSessions;
@@ -305,6 +317,8 @@ public sealed class PoliticsData
             MaxClaims = d.MaxClaims, AnachronismPenalty = F(d.AnachronismPenalty), RebuttalWeight = F(d.RebuttalWeight),
             ClaimTolerance = F(d.ClaimTolerance), SwingStakeBand = F(d.SwingStakeBand),
             GoodFaction = goodFaction, StartFaction = startFaction, Speech = Lexicon(f.Speech),
+            Ai = f.AiBills is { } ai ? new AiBills(ai.ProposeMonth, F(ai.ChancePerYear), F(ai.HostilityChance), F(ai.MaxChance),
+                F(ai.HostilityWeight), ai.MinCashFarthings, ai.Permille, F(ai.DefendShare), F(ai.PromoteShare), F(ai.MaxSpendShareOfCash)) : null,
             ManufacturerFaction = OptFac("manufacturers"), LandedFaction = OptFac("landed"), RadicalFaction = OptFac("radicals"),
         };
     }
