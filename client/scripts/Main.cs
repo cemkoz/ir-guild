@@ -419,7 +419,17 @@ public partial class Main : Control
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
         _house = Ui.Label("", 19, UiTheme.Ink);
         _house.CustomMinimumSize = new Vector2(230, 0);
-        row.AddChild(_house);
+        if (_game?.Net != null)
+        {
+            // Use the space beneath the house so a status change cannot shift the clock or buttons.
+            var identity = Ui.Column(0);
+            identity.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
+            identity.AddChild(_house);
+            _netStatus = Ui.Label("", 12);
+            identity.AddChild(_netStatus);
+            row.AddChild(identity);
+        }
+        else row.AddChild(_house);
         row.AddChild(new VSeparator());
         var treasury = Ui.Column(0);
         treasury.AddChild(Ui.Label("TREASURY", 11, UiTheme.InkSoft));
@@ -465,8 +475,6 @@ public partial class Main : Control
             if (_game.GameOver) ShowGameOver();
         };
         row.AddChild(step);
-        _netStatus = Ui.Label("", 14);
-        row.AddChild(_netStatus);
         row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         row.AddChild(Ui.Button("Ledger", () => ShowLedger(), "Your house's accounts, works, routes and warehouses (L)"));
         row.AddChild(Ui.Button("Parliament", () => OpenParliament(), "The House: Bills, divisions, your seats (P)"));
@@ -785,11 +793,12 @@ public partial class Main : Control
         if (g.Net != null)
         {
             var net = g.Net;
-            _netStatus.Text = net.Desync != null ? "OUT OF SYNC" : net.Disconnected ? "Disconnected"
-                : $"Online · {net.Seats.Count} players" + (net.IsHost ? " · you host" : " · host sets speed");
-            _netStatus.AddThemeColorOverride("font_color", net.Desync != null || net.Disconnected ? UiTheme.Bad : UiTheme.InkSoft);
-            if (net.Desync != null) warn = $"[color=#9b2c2c][b]{net.Desync} Save nothing from this match; start a new one.[/b][/color]\n" + warn;
-            var netLines = g.NetLog.AsEnumerable().Reverse().Take(4).Select(t => $"[color=#2b5c8a]{t}[/color]");
+            bool failed = !g.Resyncing && net.Desync != null;
+            _netStatus.Text = net.Disconnected ? "Disconnected" : g.Resyncing ? "Resyncing with the host…" : failed ? "OUT OF SYNC"
+                : $"{net.Seats.Count} online" + (net.IsHost ? " · you host" : " · host sets speed");
+            _netStatus.AddThemeColorOverride("font_color", failed || net.Disconnected ? UiTheme.Bad : UiTheme.InkSoft);
+            if (failed) warn = $"[color=#9b2c2c][b]{net.Desync} The host's save is still good: load it and everyone rejoins.[/b][/color]\n" + warn;
+            var netLines = g.NetLog.AsEnumerable().Reverse().Where(t => !failed || t != net.Desync).Take(4).Select(t => $"[color=#2b5c8a]{t}[/color]");
             _log.Text = warn + string.Join("\n", netLines.Concat(lines));
             return;
         }
