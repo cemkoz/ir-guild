@@ -12,7 +12,13 @@ namespace IRGuild.Client;
 public sealed class GameSession
 {
     public const int EndYear = 1914;
-    public Simulation Sim { get; }
+    // A guest swaps in the host's replayed world when resync completes.
+    private readonly Simulation? _singlePlayer;
+    public Simulation Sim
+    {
+        get => Net?.Sim ?? _singlePlayer ?? throw new InvalidOperationException("Match not started.");
+        private init => _singlePlayer = value;
+    }
     public GameData Data => Sim.Data;
     public WorldSnapshot Snap { get; private set; }
     public string StartOption { get; }
@@ -47,7 +53,7 @@ public sealed class GameSession
         Net = net;
         StartOption = net.StartOption ?? "";
         Seed = net.Seed;
-        Sim = net.Sim ?? throw new InvalidOperationException("Match not started.");
+        if (!net.Started) throw new InvalidOperationException("Match not started.");
         Me = net.MyFirm ?? throw new InvalidOperationException("No seat.");
         net.Stepped += () => { if (GameClock.IsMonthStart(Sim.Tick)) { Snap = Sim.Snapshot(); Record(); } };
         net.Notice += s => NetLog.Add(s);
@@ -58,6 +64,7 @@ public sealed class GameSession
     /// <summary>Null in single player.</summary>
     public LockstepPeer? Net { get; }
     public bool IsGuest => Net is { IsHost: false };
+    public bool Resyncing => Net is LockstepGuest { Resyncing: true, Disconnected: false };
     /// <summary>Joins, leaves, chat and sync warnings, oldest first.</summary>
     public readonly List<string> NetLog = new();
 
@@ -66,10 +73,13 @@ public sealed class GameSession
     {
         if (Net is null) return false;
         long t = Sim.Tick; int n = Sim.CommandLog.Count, logs = NetLog.Count;
+        bool wasResyncing = Resyncing;
         Net.Poll();
-        if (t == Sim.Tick && n == Sim.CommandLog.Count && logs == NetLog.Count) return false;
+        // A journal chunk can change the status without advancing time, even when paused.
+        bool statusChanged = wasResyncing != Resyncing || logs != NetLog.Count;
+        if (t == Sim.Tick && n == Sim.CommandLog.Count && !statusChanged) return false;
         Snap = Sim.Snapshot();
-        NewWeek = Sim.Tick / GameClock.DaysPerWeek != t / GameClock.DaysPerWeek || n != Sim.CommandLog.Count || t == Sim.Tick;
+        NewWeek = statusChanged || Sim.Tick / GameClock.DaysPerWeek != t / GameClock.DaysPerWeek || n != Sim.CommandLog.Count || t == Sim.Tick;
         Changed?.Invoke();
         return true;
     }
