@@ -26,6 +26,7 @@ public partial class RouteDialog : VBoxContainer
     private bool _pickingTo;          // which end the next map click sets
     private bool _buy = true, _sell = true, _insure;
     private List<GoodLine> _lines = new();
+    private GoodsList? _routeGoods;
     private long _month = -1;
 
     private readonly HBoxContainer _steps = new();
@@ -241,7 +242,13 @@ public partial class RouteDialog : VBoxContainer
     private void Recompute()
     {
         _month = _game.Snap.Tick / GameClock.DaysPerMonth;
-        _lines = _from != null && _to != null && _from != _to ? RoutePlan.Lines(_game, _from, _to, _insure) : new List<GoodLine>();
+        _routeGoods = null;
+        _lines = new List<GoodLine>();
+        if (_from != null && _to != null && _from != _to)
+        {
+            _routeGoods = new GoodsList(_game, GoodsView.Routes, _from, x => x.Tradable, allowStorage: true, destination: _to);
+            _lines = RoutePlan.Lines(_game, _from, _to, _insure, _routeGoods.Items);
+        }
         if (_lines.Count > 0 && Line() == null) _good = _lines[0].Good.Id;
         if (Line() is { } line && _qty.Value <= 0) { _buy = line.MadeFrom <= 0; _qty.Value = DefaultQty(line); }
         Sync();
@@ -296,6 +303,7 @@ public partial class RouteDialog : VBoxContainer
             _rows.AddChild(Kit.Label("Nothing can be carried between these two.", Kit.Italic, 24, Palette.InkSoft, true));
         else
             foreach (var l in _lines) _rows.AddChild(Row(l));
+        _routeGoods?.AddToggle(_rows, Recompute);
         _footnote.Visible = _lines.Count > 0;
         UpdateFooter();
     }
@@ -369,6 +377,8 @@ public partial class RouteDialog : VBoxContainer
         var run = RoutePlan.Run(_game, _from!, _to!, gd, leg, q, _buy && line.MarketFrom, _sell && line.MarketTo, _insure && leg.LossPermille > 0);
         _create.Disabled = !leg.Reachable || q <= 0;
         if (!leg.Reachable) SetProfit("No way through", Palette.InkSoft, "no road, water or sea links these two for this good");
+        else if (_buy && line.MarketFrom && line.BuyLot == 0) SetProfit("No trade here", Palette.InkSoft, "No current quote at the origin");
+        else if (offer && line.SellLot == 0) SetProfit("No trade here", Palette.InkSoft, "No current quote at the destination");
         else if (run is { } r)
         {
             string risk = r.Risk > 0 ? $" · {(_insure ? "insurance" : "losses")} {Ui.Money(r.Risk)}" : "";
@@ -454,7 +464,7 @@ public partial class RouteDialog : VBoxContainer
         nl.TooltipText = "@good:" + gd.Id;
         nl.MouseFilter = MouseFilterEnum.Stop;
         line1.AddChild(nl);
-        string why = !l.Leg.Reachable ? "no way through" : !l.MarketFrom ? "no market there" : !l.MarketTo ? "no market here" : "/" + Ui.PerUnit(gd);
+        string why = !l.Leg.Reachable ? "no way through" : l.BuyLot == 0 ? $"no trade in {Name(_from)}" : l.SellLot == 0 ? $"no trade in {Name(_to)}" : "/" + Ui.PerUnit(gd);
         var ul = Kit.Label(why, Kit.Italic, 17, Faint);
         ul.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         line1.AddChild(ul);
@@ -472,8 +482,8 @@ public partial class RouteDialog : VBoxContainer
 
         string M(long farthings) => Ui.Money(farthings);
         string S(long v) => (v >= 0 ? "+" : "−") + Ui.Money(Math.Abs(v));
-        row.AddChild(Fig(l.MarketFrom ? M(l.BuyLot) : "–", ink, 0));
-        row.AddChild(Fig(l.MarketTo ? M(l.SellLot) : "–", ink, 1));
+        row.AddChild(Fig(l.BuyLot > 0 ? M(l.BuyLot) : "–", ink, 0));
+        row.AddChild(Fig(l.SellLot > 0 ? M(l.SellLot) : "–", ink, 1));
         row.AddChild(Fig(l.Leg.Reachable ? M(l.CarriageLot) : "–", ink, 2));
         row.AddChild(Fig(l.Tradeable ? M(l.Delivered) : "–", ink, 3));
         row.AddChild(Fig(l.Tradeable ? S(l.Margin) : "–", l.Tradeable && l.Margin > 0 ? Palette.ProfitText : Faint, 4));

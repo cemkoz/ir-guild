@@ -271,7 +271,7 @@ public partial class Main
         col.AddChild(figs);
         var from = g.Market(sel.From, sel.Good);
         var to = g.Market(sel.To, sel.Good);
-        if (from.HasMarket && to.HasMarket)
+        if (from.Status == GoodStatus.Active && to.Status == GoodStatus.Active)
         {
             long margin = to.PriceFarthings - from.PriceFarthings - sel.CarriagePerUnitFarthings;
             col.AddChild(Ui.Label($"At today's prices: buy {Ui.UnitPrice(from.PriceFarthings, sg)} in {g.City(sel.From).Name}, sell {Ui.UnitPrice(to.PriceFarthings, sg)} in {g.City(sel.To).Name}, "
@@ -302,10 +302,10 @@ public partial class Main
         {
             var good = g.Good(s.Good);
             var m = g.Market(s.City, s.Good);
-            long worth = m.HasMarket ? m.PriceFarthings * s.Quantity : 0;
+            long worth = m.Status == GoodStatus.Active ? m.PriceFarthings * s.Quantity : 0;
             total += worth;
             list.AddChild(LedgerRow("s" + s.City + "/" + s.Good, GoodIcon(s.Good), good.Name, g.City(s.City).Name,
-                new (string, Color?)[] { ($"{Ui.Qty(s.Quantity)} {good.Unit}", null), (m.HasMarket ? Ui.Money(worth) : "no market", m.HasMarket ? null : UiTheme.InkSoft) }, widths));
+                new (string, Color?)[] { ($"{Ui.Qty(s.Quantity)} {good.Unit}", null), (m.Status == GoodStatus.Active ? Ui.Money(worth) : "no trade here", m.Status == GoodStatus.Active ? null : UiTheme.InkSoft) }, widths));
         }
         var tot = Ui.Row(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }, Ui.Label("At local prices, in all: " + Ui.Money(total), 15, UiTheme.Ink));
         list.AddChild(tot);
@@ -320,16 +320,16 @@ public partial class Main
         var figs = Ui.Row();
         figs.AddThemeConstantOverride("separation", 36);
         figs.AddChild(LedgerFig("QUANTITY", $"{Ui.Qty(sel.Quantity)} {sg.Unit}", UiTheme.Ink));
-        figs.AddChild(LedgerFig("PRICE HERE", here.HasMarket ? Ui.UnitPrice(here.PriceFarthings, sg) : "–", UiTheme.Ink));
+        figs.AddChild(LedgerFig("PRICE HERE", here.Status == GoodStatus.Active ? Ui.UnitPrice(here.PriceFarthings, sg) : "No trade here", here.Status == GoodStatus.Active ? UiTheme.Ink : UiTheme.InkSoft));
         // Best home market for it, before carriage.
-        var best = g.Snap.Cities.Where(c => !g.City(c.Id).Abroad).Select(c => (c, m: g.Market(c.Id, sel.Good))).Where(x => x.m.HasMarket)
+        var best = g.Snap.Cities.Where(c => !g.City(c.Id).Abroad).Select(c => (c, m: g.Market(c.Id, sel.Good))).Where(x => x.m.Status == GoodStatus.Active)
             .OrderByDescending(x => x.m.PriceFarthings).FirstOrDefault();
         if (best.c != null) figs.AddChild(LedgerFig("DEAREST: " + Short(best.c.Name).ToUpperInvariant(), Ui.UnitPrice(best.m.PriceFarthings, sg), UiTheme.Ink));
         col.AddChild(figs);
         string city = sel.City, gid = sel.Good;
         long q = sel.Quantity;
         var acts = Ui.Row();
-        if (here.HasMarket)
+        if (here.Status == GoodStatus.Active)
         {
             long quote = g.Sim.QuoteSellNow(city, gid, q);
             acts.AddChild(Ui.Button("Sell all here for " + Ui.Money(quote), () => g.Do(new SellCommand(g.Tick, g.Me, city, gid, q)), "Sold at once to the dealers, who take a discount; the quote allows for that and for the price falling as you sell"));
