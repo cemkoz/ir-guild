@@ -505,7 +505,7 @@
     "unit": "yard",
     "weightKgPerUnit": 0.1,
     "basePriceFarthings": 48,
-    "householdDemandPer1000PerMonth": 150,
+    "householdDemandPer1000PerMonth": 108.333,
     "demandElasticity": 1.2,
     "calibration": "placeholder-phase0",
     "trends": [
@@ -562,7 +562,8 @@
         ]
       }
     ],
-    "freightClass": "merchandise"
+    "freightClass": "merchandise",
+    "notes": " wave1: households' grey cloth less 0.5 yard a head that is bought printed."
   },
   {
     "id": "bar_iron",
@@ -818,32 +819,12 @@
     "unit": "ton",
     "weightKgPerUnit": 1016,
     "basePriceFarthings": 14400,
-    "householdDemandPer1000PerMonth": 0.12,
+    "householdDemandPer1000PerMonth": 0,
     "demandElasticity": 0.8,
     "freightClass": "bulk",
     "calibration": "placeholder-phase0",
-    "notes": "Alkali for soap, glass and bleaching. Kelp and barilla ash before Leblanc soda. Price and 1770 volume placeholder-phase0 (literature recall: UK Leblanc soda ~140 kt in the early 1850s).",
+    "notes": "Alkali for soap, glass and bleaching. Kelp and barilla ash before Leblanc soda. Price and 1770 volume placeholder-phase0 (literature recall: UK Leblanc soda ~140 kt in the early 1850s). Household demand removed in wave 1: soap and glass works buy it.",
     "trends": [
-      {
-        "id": "soap_glass_bleach",
-        "name": "Soap, glass and bleachworks",
-        "kind": "demand",
-        "startYear": 1780,
-        "endYear": 1913,
-        "meanAnnualGrowth": 0.02,
-        "annualSd": 0.02,
-        "announcedYear": 1779,
-        "cities": [
-          "london",
-          "manchester",
-          "birmingham",
-          "liverpool",
-          "sheffield",
-          "newcastle"
-        ],
-        "calibration": "placeholder-phase0",
-        "notes": "Placeholder."
-      },
       {
         "id": "alkali_districts_1",
         "name": "Widnes, St Helens and Tyneside alkali",
@@ -1266,6 +1247,507 @@
         ],
         "calibration": "residual-ADR-018 of uk_output_benchmarks_1770_1913 pig_iron_output_million_long_tons at 1/6 scale",
         "notes": "Placeholder: matches the demand trend so towns stay supplied."
+      }
+    ]
+  },
+  {
+    "id": "raw_wool",
+    "name": "Raw wool",
+    "category": "raw_material",
+    "sector": "textiles",
+    "unit": "cwt",
+    "weightKgPerUnit": 50.8,
+    "basePriceFarthings": 3360,
+    "householdDemandPer1000PerMonth": 0,
+    "demandElasticity": 0.6,
+    "freightClass": "bulk",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output wool_english_fleece_price_d_per_lb 7.5d x 112 lb",
+    "notes": "English fleece wool. GB clip ~78M lb in 1775 (T18).",
+    "trends": [
+      {
+        "id": "raw_wool_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.0082,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "birmingham",
+          "hamburg",
+          "leeds",
+          "manchester",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "woollen_cloth",
+    "name": "Woollen cloth",
+    "category": "consumer",
+    "sector": "textiles",
+    "unit": "yard",
+    "weightKgPerUnit": 0.6,
+    "basePriceFarthings": 312,
+    "householdDemandPer1000PerMonth": 375.0,
+    "demandElasticity": 1.0,
+    "freightClass": "merchandise",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output woollen_cloth_price_s_per_yard 6.5s; historical:uk_per_capita_consumption_1770_1913 woollen_cloth_sq_yards_per_head 4.5 (1770); historical:moment_consumption_income_elasticities woollen_cloth_income_elasticity 1.25 (eta 1.0 here: per-head use only doubled to 1913 while incomes rose ~3x, placeholder-judgement)",
+    "notes": "Broadcloth, kerseys and worsted stuffs: the West Riding, the West Country and Norwich.",
+    "trends": [
+      {
+        "id": "woollen_cloth_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.0097,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "hamburg",
+          "leeds",
+          "london",
+          "manchester",
+          "new_york",
+          "us_south"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "barley",
+    "name": "Barley",
+    "category": "raw_material",
+    "sector": "farm_food",
+    "unit": "quarter",
+    "weightKgPerUnit": 203,
+    "basePriceFarthings": 1272,
+    "householdDemandPer1000PerMonth": 0,
+    "demandElasticity": 0.4,
+    "freightClass": "bulk",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output barley_price_s_per_quarter 26.5s",
+    "notes": "Malting barley. Bread grain is the separate grain good.",
+    "trends": [
+      {
+        "id": "barley_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.0035,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "birmingham",
+          "leeds",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "potteries",
+          "sheffield"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "hops",
+    "name": "Hops",
+    "category": "raw_material",
+    "sector": "farm_food",
+    "unit": "cwt",
+    "weightKgPerUnit": 50.8,
+    "basePriceFarthings": 4560,
+    "householdDemandPer1000PerMonth": 0,
+    "demandElasticity": 0.4,
+    "freightClass": "merchandise",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output hops_kent_price_s_per_cwt 95s",
+    "notes": "Kent, Sussex and Worcestershire hop gardens. Harvests swing hard from year to year.",
+    "trends": [
+      {
+        "id": "hops_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.0035,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "birmingham",
+          "london"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "beer",
+    "name": "Beer",
+    "category": "consumer",
+    "sector": "drink_groceries",
+    "unit": "barrel",
+    "weightKgPerUnit": 165,
+    "basePriceFarthings": 1440,
+    "householdDemandPer1000PerMonth": 66.667,
+    "demandElasticity": 0.6,
+    "freightClass": "merchandise",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output beer_london_porter_price_s_per_barrel 30s (duty-paid); historical:uk_per_capita_consumption_1770_1913 beer_imperial_gallons_per_head 29 (1770) = 0.8 barrel; historical:moment_consumption_income_elasticities beer_income_elasticity_urban_all_classes 0.95 (eta 0.3 here: per-head beer was flat 1770-1913 as tea and temperance took share, placeholder-judgement)",
+    "notes": "Porter and ale. The price includes the beer and malt duties (no separate excise in the sim).",
+    "trends": [
+      {
+        "id": "beer_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.005,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "birmingham",
+          "leeds",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "potteries",
+          "sheffield"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "meat",
+    "name": "Meat",
+    "category": "food",
+    "sector": "farm_food",
+    "unit": "cwt",
+    "weightKgPerUnit": 50.8,
+    "basePriceFarthings": 1568,
+    "householdDemandPer1000PerMonth": 52.083,
+    "demandElasticity": 0.7,
+    "freightClass": "bulk",
+    "calibration": "placeholder-phase0",
+    "notes": "Beef and mutton. Cattle and sheep walked to market from Wales, Scotland and the shires. Calibration: placeholder-recall: price ~3.5d/lb at Smithfield in the 1770s; historical:uk_per_capita_consumption_1770_1913 meat_lb_per_head 70 (1770); historical:moment_consumption_income_elasticities meat_income_elasticity 0.87 (eta 0.7: 70 -> 130 lb by 1913 on ~2.5x incomes)",
+    "trends": [
+      {
+        "id": "meat_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.0062,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "birmingham",
+          "leeds",
+          "liverpool",
+          "london",
+          "manchester",
+          "newcastle",
+          "potteries",
+          "sheffield"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "tallow",
+    "name": "Tallow",
+    "category": "intermediate",
+    "sector": "farm_food",
+    "unit": "cwt",
+    "weightKgPerUnit": 50.8,
+    "basePriceFarthings": 1728,
+    "householdDemandPer1000PerMonth": 0,
+    "demandElasticity": 0.5,
+    "freightClass": "bulk",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output tallow_price_s_per_cwt 36s",
+    "notes": "Rendered fat for soap and candles. Russia supplied much of it through the Baltic.",
+    "trends": [
+      {
+        "id": "tallow_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.0065,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "birmingham",
+          "hamburg",
+          "liverpool",
+          "london",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "salt",
+    "name": "Salt",
+    "category": "raw_material",
+    "sector": "chemicals",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 672,
+    "householdDemandPer1000PerMonth": 0.558,
+    "demandElasticity": 0.2,
+    "freightClass": "bulk",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output salt_cheshire_ex_works_price_s_per_ton 14s (ex-works; duty-paid ~7.4 pounds); 15 lb a head for the table and curing is placeholder-recall (GB output ~95 kt / 8M people = 26 lb incl. industry)",
+    "notes": "Cheshire rock salt and brine; Tyneside and Scottish pans. Salt duty to 1825 is not modelled.",
+    "trends": [
+      {
+        "id": "salt_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.0028,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "liverpool",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "sulphuric_acid",
+    "name": "Sulphuric acid",
+    "category": "intermediate",
+    "sector": "chemicals",
+    "unit": "ton",
+    "weightKgPerUnit": 1016,
+    "basePriceFarthings": 30720,
+    "householdDemandPer1000PerMonth": 0,
+    "demandElasticity": 0.8,
+    "freightClass": "bulk",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output sulphuric_acid_price_gbp_per_ton 32 (low confidence)",
+    "notes": "Oil of vitriol from lead chambers (Roebuck, Prestonpans 1749). Bleaching, then Leblanc soda.",
+    "trends": [
+      {
+        "id": "sulphuric_acid_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.0117,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "birmingham",
+          "london",
+          "manchester"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      },
+      {
+        "id": "calico_fashion_sulphuric_acid_makers",
+        "name": "Fashion for printed calicoes",
+        "kind": "supply",
+        "startYear": 1770,
+        "endYear": 1850,
+        "meanAnnualGrowth": 0.02,
+        "annualSd": 0.015,
+        "announcedYear": 1770,
+        "calibration": "placeholder-phase0",
+        "notes": "Copy of cotton_cloth's calico_fashion (tools/goods/wave1.py): printed calico is calico.",
+        "cities": [
+          "birmingham",
+          "london",
+          "manchester"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "soap",
+    "name": "Soap",
+    "category": "consumer",
+    "sector": "chemicals",
+    "unit": "cwt",
+    "weightKgPerUnit": 50.8,
+    "basePriceFarthings": 2912,
+    "householdDemandPer1000PerMonth": 2.827,
+    "demandElasticity": 0.7,
+    "freightClass": "merchandise",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output soap_hard_price_d_per_lb 6.5d x 112; historical:uk_per_capita_consumption_1770_1913 soap_lb_per_head 3.8 (1770); historical:moment_consumption_income_elasticities soap_income_elasticity 0.75",
+    "notes": "Hard (soda) soap from tallow. The price includes the soap duty.",
+    "trends": [
+      {
+        "id": "soap_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.008,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "liverpool",
+          "london",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "glass",
+    "name": "Glass",
+    "category": "consumer",
+    "sector": "building",
+    "unit": "cwt",
+    "weightKgPerUnit": 50.8,
+    "basePriceFarthings": 3264,
+    "householdDemandPer1000PerMonth": 2.455,
+    "demandElasticity": 0.9,
+    "freightClass": "merchandise",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output glass_crown_window_price_s_per_cwt 68s; historical:uk_per_capita_consumption_1770_1913 glass_lb_per_head 3.3 (1770); historical:moment_consumption_income_elasticities glass_income_elasticity 1.45 (low confidence)",
+    "notes": "Crown window glass, bottles and flint glass. Window tax and glass excise are inside the price.",
+    "trends": [
+      {
+        "id": "glass_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.0127,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "birmingham",
+          "hamburg",
+          "liverpool",
+          "london",
+          "new_york",
+          "newcastle"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "earthenware",
+    "name": "Earthenware",
+    "category": "consumer",
+    "sector": "building",
+    "unit": "dozen",
+    "weightKgPerUnit": 6,
+    "basePriceFarthings": 120,
+    "householdDemandPer1000PerMonth": 20.833,
+    "demandElasticity": 1.0,
+    "freightClass": "merchandise",
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output earthenware_creamware_price_s_per_dozen_plates 2.5s; 0.25 dozen a head is placeholder-judgement from historical:uk_1770s_wave1_goods_prices_and_output earthenware_gb_output_thousand_gbp 400 (about half exported) and historical:uk_per_capita_consumption_1770_1913 earthenware_1907_shillings_per_head 1.2; historical:moment_consumption_income_elasticities earthenware_income_elasticity 1.35 (low confidence)",
+    "notes": "Creamware and stoneware from the Potteries: plates, cups, jugs.",
+    "trends": [
+      {
+        "id": "earthenware_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.012,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "hamburg",
+          "new_york",
+          "potteries",
+          "us_south"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      }
+    ]
+  },
+  {
+    "id": "printed_cloth",
+    "name": "Printed calico",
+    "category": "consumer",
+    "sector": "textiles",
+    "unit": "yard",
+    "weightKgPerUnit": 0.12,
+    "basePriceFarthings": 110,
+    "householdDemandPer1000PerMonth": 41.667,
+    "demandElasticity": 1.0,
+    "freightClass": "merchandise",
+    "calibration": "placeholder-phase0",
+    "notes": "Calico printed with madder and indigo: Lancashire printworks from the 1760s. Calibration: placeholder-recall: printed calico ~2s 3d a yard in the 1770s; 0.5 yard a head and eta 1.3 placeholder-judgement (printed goods were a third of calico output by 1800)",
+    "trends": [
+      {
+        "id": "printed_cloth_per_head",
+        "name": "Rising incomes",
+        "kind": "supply",
+        "startYear": 1771,
+        "endYear": 1913,
+        "meanAnnualGrowth": 0.0117,
+        "annualSd": 0.01,
+        "announcedYear": 1770,
+        "cities": [
+          "london",
+          "manchester",
+          "new_york",
+          "us_south"
+        ],
+        "calibration": "placeholder-phase0",
+        "notes": "Matches the per-head demand growth of class-income demand (tools/goods/wave1.py)."
+      },
+      {
+        "id": "calico_fashion_printed",
+        "name": "Fashion for printed calicoes",
+        "kind": "demand",
+        "startYear": 1770,
+        "endYear": 1850,
+        "meanAnnualGrowth": 0.02,
+        "annualSd": 0.015,
+        "announcedYear": 1770,
+        "calibration": "placeholder-phase0",
+        "notes": "Copy of cotton_cloth's calico_fashion (tools/goods/wave1.py): printed calico is calico."
+      },
+      {
+        "id": "calico_fashion_printed_cloth_makers",
+        "name": "Fashion for printed calicoes",
+        "kind": "supply",
+        "startYear": 1770,
+        "endYear": 1850,
+        "meanAnnualGrowth": 0.02,
+        "annualSd": 0.015,
+        "announcedYear": 1770,
+        "calibration": "placeholder-phase0",
+        "notes": "Copy of cotton_cloth's calico_fashion (tools/goods/wave1.py): printed calico is calico.",
+        "cities": [
+          "london",
+          "manchester",
+          "new_york",
+          "us_south"
+        ]
       }
     ]
   }

@@ -30,7 +30,7 @@ public class ClassDemandTests
     [Fact]
     public void WithNoGoodListed_TheEconomyIsExactlyAsBefore()
     {
-        var with = new Simulation(TestData.Load(), 11, "merchant");
+        var with = new Simulation(GameData.LoadFromDirectory(CopyData(root => root["demand"] = new JsonArray())), 11, "merchant");
         var without = new Simulation(GameData.LoadFromDirectory(CopyData(dropClasses: true)), 11, "merchant");
         Assert.NotNull(with.Data.Classes);
         Assert.Null(without.Data.Classes);

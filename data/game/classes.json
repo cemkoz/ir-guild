@@ -13,13 +13,34 @@
       "name": "Middling sort",
       "income": "index",
       "incomeIndex": [
-        { "year": 1770, "value": 1.0 },
-        { "year": 1801, "value": 1.15 },
-        { "year": 1831, "value": 1.35 },
-        { "year": 1851, "value": 1.6 },
-        { "year": 1871, "value": 2.0 },
-        { "year": 1891, "value": 2.5 },
-        { "year": 1911, "value": 2.8 }
+        {
+          "year": 1770,
+          "value": 1.0
+        },
+        {
+          "year": 1801,
+          "value": 1.15
+        },
+        {
+          "year": 1831,
+          "value": 1.35
+        },
+        {
+          "year": 1851,
+          "value": 1.6
+        },
+        {
+          "year": 1871,
+          "value": 2.0
+        },
+        {
+          "year": 1891,
+          "value": 2.5
+        },
+        {
+          "year": 1911,
+          "value": 2.8
+        }
       ],
       "source": "placeholder-recall: real GDP per head (Broadberry, Campbell, Klein, Overton & van Leeuwen 2015) with a modest middle-class premium after 1850"
     },
@@ -28,12 +49,30 @@
       "name": "Upper classes",
       "income": "index",
       "incomeIndex": [
-        { "year": 1770, "value": 1.0 },
-        { "year": 1801, "value": 1.2 },
-        { "year": 1851, "value": 1.6 },
-        { "year": 1871, "value": 1.9 },
-        { "year": 1891, "value": 1.8 },
-        { "year": 1911, "value": 2.0 }
+        {
+          "year": 1770,
+          "value": 1.0
+        },
+        {
+          "year": 1801,
+          "value": 1.2
+        },
+        {
+          "year": 1851,
+          "value": 1.6
+        },
+        {
+          "year": 1871,
+          "value": 1.9
+        },
+        {
+          "year": 1891,
+          "value": 1.8
+        },
+        {
+          "year": 1911,
+          "value": 2.0
+        }
       ],
       "source": "placeholder-recall: land rents and property income; dip for the agricultural depression after 1875"
     }
@@ -42,58 +81,360 @@
     {
       "city": "default",
       "points": [
-        { "year": 1770, "values": [0.76, 0.21, 0.03] },
-        { "year": 1801, "values": [0.74, 0.23, 0.03] },
-        { "year": 1851, "values": [0.72, 0.25, 0.03] },
-        { "year": 1911, "values": [0.68, 0.29, 0.03] }
+        {
+          "year": 1770,
+          "values": [
+            0.76,
+            0.21,
+            0.03
+          ]
+        },
+        {
+          "year": 1801,
+          "values": [
+            0.74,
+            0.23,
+            0.03
+          ]
+        },
+        {
+          "year": 1851,
+          "values": [
+            0.72,
+            0.25,
+            0.03
+          ]
+        },
+        {
+          "year": 1911,
+          "values": [
+            0.68,
+            0.29,
+            0.03
+          ]
+        }
       ],
       "source": "placeholder-recall: families by class in the social tables (Lindert & Williamson 1982-83)"
     },
     {
       "city": "london",
       "points": [
-        { "year": 1770, "values": [0.62, 0.32, 0.06] },
-        { "year": 1851, "values": [0.60, 0.34, 0.06] },
-        { "year": 1911, "values": [0.56, 0.38, 0.06] }
+        {
+          "year": 1770,
+          "values": [
+            0.62,
+            0.32,
+            0.06
+          ]
+        },
+        {
+          "year": 1851,
+          "values": [
+            0.6,
+            0.34,
+            0.06
+          ]
+        },
+        {
+          "year": 1911,
+          "values": [
+            0.56,
+            0.38,
+            0.06
+          ]
+        }
       ],
       "source": "placeholder-recall: metropolitan skew to professions, trade and the season"
     },
     {
       "city": "manchester",
       "points": [
-        { "year": 1770, "values": [0.80, 0.18, 0.02] },
-        { "year": 1851, "values": [0.78, 0.20, 0.02] },
-        { "year": 1911, "values": [0.73, 0.25, 0.02] }
+        {
+          "year": 1770,
+          "values": [
+            0.8,
+            0.18,
+            0.02
+          ]
+        },
+        {
+          "year": 1851,
+          "values": [
+            0.78,
+            0.2,
+            0.02
+          ]
+        },
+        {
+          "year": 1911,
+          "values": [
+            0.73,
+            0.25,
+            0.02
+          ]
+        }
       ],
       "source": "placeholder-recall: factory towns skew labouring"
     },
     {
       "city": "birmingham",
       "points": [
-        { "year": 1770, "values": [0.78, 0.20, 0.02] },
-        { "year": 1851, "values": [0.76, 0.22, 0.02] },
-        { "year": 1911, "values": [0.72, 0.26, 0.02] }
+        {
+          "year": 1770,
+          "values": [
+            0.78,
+            0.2,
+            0.02
+          ]
+        },
+        {
+          "year": 1851,
+          "values": [
+            0.76,
+            0.22,
+            0.02
+          ]
+        },
+        {
+          "year": 1911,
+          "values": [
+            0.72,
+            0.26,
+            0.02
+          ]
+        }
       ],
       "source": "placeholder-recall: small masters and workshops"
     },
     {
       "city": "sheffield",
       "points": [
-        { "year": 1770, "values": [0.80, 0.18, 0.02] },
-        { "year": 1851, "values": [0.78, 0.20, 0.02] },
-        { "year": 1911, "values": [0.74, 0.24, 0.02] }
+        {
+          "year": 1770,
+          "values": [
+            0.8,
+            0.18,
+            0.02
+          ]
+        },
+        {
+          "year": 1851,
+          "values": [
+            0.78,
+            0.2,
+            0.02
+          ]
+        },
+        {
+          "year": 1911,
+          "values": [
+            0.74,
+            0.24,
+            0.02
+          ]
+        }
       ],
       "source": "placeholder-recall"
     },
     {
       "city": "newcastle",
       "points": [
-        { "year": 1770, "values": [0.80, 0.18, 0.02] },
-        { "year": 1851, "values": [0.78, 0.20, 0.02] },
-        { "year": 1911, "values": [0.74, 0.24, 0.02] }
+        {
+          "year": 1770,
+          "values": [
+            0.8,
+            0.18,
+            0.02
+          ]
+        },
+        {
+          "year": 1851,
+          "values": [
+            0.78,
+            0.2,
+            0.02
+          ]
+        },
+        {
+          "year": 1911,
+          "values": [
+            0.74,
+            0.24,
+            0.02
+          ]
+        }
       ],
       "source": "placeholder-recall: coal, keels and shipyards"
     }
   ],
-  "demand": []
+  "demand": [
+    {
+      "good": "woollen_cloth",
+      "calibration": "historical:uk_1770s_wave1_goods_prices_and_output woollen_cloth_price_s_per_yard 6.5s; historical:uk_per_capita_consumption_1770_1913 woollen_cloth_sq_yards_per_head 4.5 (1770); historical:moment_consumption_income_elasticities woollen_cloth_income_elasticity 1.25 (eta 1.0 here: per-head use only doubled to 1913 while incomes rose ~3x, placeholder-judgement); class multipliers placeholder-judgement (income a head middling 3x, upper 15x labouring, to the power eta/2)",
+      "classes": [
+        {
+          "class": "labouring",
+          "per1000PerMonth": 302.439,
+          "incomeElasticity": 1.0
+        },
+        {
+          "class": "middling",
+          "per1000PerMonth": 523.839,
+          "incomeElasticity": 1.0
+        },
+        {
+          "class": "upper",
+          "per1000PerMonth": 1171.341,
+          "incomeElasticity": 1.0
+        }
+      ]
+    },
+    {
+      "good": "beer",
+      "calibration": "historical:uk_1770s_wave1_goods_prices_and_output beer_london_porter_price_s_per_barrel 30s (duty-paid); historical:uk_per_capita_consumption_1770_1913 beer_imperial_gallons_per_head 29 (1770) = 0.8 barrel; historical:moment_consumption_income_elasticities beer_income_elasticity_urban_all_classes 0.95 (eta 0.3 here: per-head beer was flat 1770-1913 as tea and temperance took share, placeholder-judgement); class multipliers placeholder-judgement (income a head middling 3x, upper 15x labouring, to the power eta/2)",
+      "classes": [
+        {
+          "class": "labouring",
+          "per1000PerMonth": 63.332,
+          "incomeElasticity": 0.3
+        },
+        {
+          "class": "middling",
+          "per1000PerMonth": 74.678,
+          "incomeElasticity": 0.3
+        },
+        {
+          "class": "upper",
+          "per1000PerMonth": 95.069,
+          "incomeElasticity": 0.3
+        }
+      ]
+    },
+    {
+      "good": "meat",
+      "calibration": "placeholder-recall: price ~3.5d/lb at Smithfield in the 1770s; historical:uk_per_capita_consumption_1770_1913 meat_lb_per_head 70 (1770); historical:moment_consumption_income_elasticities meat_income_elasticity 0.87 (eta 0.7: 70 -> 130 lb by 1913 on ~2.5x incomes); class multipliers placeholder-judgement (income a head middling 3x, upper 15x labouring, to the power eta/2)",
+      "classes": [
+        {
+          "class": "labouring",
+          "per1000PerMonth": 45.453,
+          "incomeElasticity": 0.7
+        },
+        {
+          "class": "middling",
+          "per1000PerMonth": 66.766,
+          "incomeElasticity": 0.7
+        },
+        {
+          "class": "upper",
+          "per1000PerMonth": 117.271,
+          "incomeElasticity": 0.7
+        }
+      ]
+    },
+    {
+      "good": "salt",
+      "calibration": "historical:uk_1770s_wave1_goods_prices_and_output salt_cheshire_ex_works_price_s_per_ton 14s (ex-works; duty-paid ~7.4 pounds); 15 lb a head for the table and curing is placeholder-recall (GB output ~95 kt / 8M people = 26 lb incl. industry); class multipliers placeholder-judgement (income a head middling 3x, upper 15x labouring, to the power eta/2)",
+      "classes": [
+        {
+          "class": "labouring",
+          "per1000PerMonth": 0.54,
+          "incomeElasticity": 0.2
+        },
+        {
+          "class": "middling",
+          "per1000PerMonth": 0.602,
+          "incomeElasticity": 0.2
+        },
+        {
+          "class": "upper",
+          "per1000PerMonth": 0.708,
+          "incomeElasticity": 0.2
+        }
+      ]
+    },
+    {
+      "good": "soap",
+      "calibration": "historical:uk_1770s_wave1_goods_prices_and_output soap_hard_price_d_per_lb 6.5d x 112; historical:uk_per_capita_consumption_1770_1913 soap_lb_per_head 3.8 (1770); historical:moment_consumption_income_elasticities soap_income_elasticity 0.75; class multipliers placeholder-judgement (income a head middling 3x, upper 15x labouring, to the power eta/2)",
+      "classes": [
+        {
+          "class": "labouring",
+          "per1000PerMonth": 2.437,
+          "incomeElasticity": 0.75
+        },
+        {
+          "class": "middling",
+          "per1000PerMonth": 3.68,
+          "incomeElasticity": 0.75
+        },
+        {
+          "class": "upper",
+          "per1000PerMonth": 6.729,
+          "incomeElasticity": 0.75
+        }
+      ]
+    },
+    {
+      "good": "glass",
+      "calibration": "historical:uk_1770s_wave1_goods_prices_and_output glass_crown_window_price_s_per_cwt 68s; historical:uk_per_capita_consumption_1770_1913 glass_lb_per_head 3.3 (1770); historical:moment_consumption_income_elasticities glass_income_elasticity 1.45 (low confidence); class multipliers placeholder-judgement (income a head middling 3x, upper 15x labouring, to the power eta/2)",
+      "classes": [
+        {
+          "class": "labouring",
+          "per1000PerMonth": 1.706,
+          "incomeElasticity": 1.45
+        },
+        {
+          "class": "middling",
+          "per1000PerMonth": 3.782,
+          "incomeElasticity": 1.45
+        },
+        {
+          "class": "upper",
+          "per1000PerMonth": 12.149,
+          "incomeElasticity": 1.45
+        }
+      ]
+    },
+    {
+      "good": "earthenware",
+      "calibration": "historical:uk_1770s_wave1_goods_prices_and_output earthenware_creamware_price_s_per_dozen_plates 2.5s; 0.25 dozen a head is placeholder-judgement from historical:uk_1770s_wave1_goods_prices_and_output earthenware_gb_output_thousand_gbp 400 (about half exported) and historical:uk_per_capita_consumption_1770_1913 earthenware_1907_shillings_per_head 1.2; historical:moment_consumption_income_elasticities earthenware_income_elasticity 1.35 (low confidence); class multipliers placeholder-judgement (income a head middling 3x, upper 15x labouring, to the power eta/2)",
+      "classes": [
+        {
+          "class": "labouring",
+          "per1000PerMonth": 15.015,
+          "incomeElasticity": 1.35
+        },
+        {
+          "class": "middling",
+          "per1000PerMonth": 31.52,
+          "incomeElasticity": 1.35
+        },
+        {
+          "class": "upper",
+          "per1000PerMonth": 93.41,
+          "incomeElasticity": 1.35
+        }
+      ]
+    },
+    {
+      "good": "printed_cloth",
+      "calibration": "placeholder-recall: printed calico ~2s 3d a yard in the 1770s; 0.5 yard a head and eta 1.3 placeholder-judgement (printed goods were a third of calico output by 1800); class multipliers placeholder-judgement (income a head middling 3x, upper 15x labouring, to the power eta/2)",
+      "classes": [
+        {
+          "class": "labouring",
+          "per1000PerMonth": 30.563,
+          "incomeElasticity": 1.3
+        },
+        {
+          "class": "middling",
+          "per1000PerMonth": 62.421,
+          "incomeElasticity": 1.3
+        },
+        {
+          "class": "upper",
+          "per1000PerMonth": 177.688,
+          "incomeElasticity": 1.3
+        }
+      ]
+    }
+  ]
 }

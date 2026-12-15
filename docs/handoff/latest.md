@@ -14,6 +14,19 @@
   route dialog, event log, speed control. Headless screenshot args (see CLAUDE.md).
 - Windows build: GitHub Releases via `release.yml`.
 
+## Goods-catalogue thread, 2026-12-15 (wave 1 on; handover for 3D)
+- Wave 1 is now on in `data/game` (13 goods, 12 works types, Leeds + the Potteries), written by
+  `tools/goods/wave1.py --in-place` and then `irguild-sim towns-calibrate --seeds 8 --passes 4 --write` (worst census gap 7.9%).
+  Soda's interim town IndustrialDemand (PR 209) is gone: soap and glass works buy it.
+- Gate (`tools/goods/gate.sh`, 8 seeds × 131 y) vs main with the cotton fix: price flags 1.8% vs 3.8%, scorecard J 6.6k vs
+  22.5k, AI houses alive 157 vs 156/160, top-house share 0.61 vs 0.60, houses with NW > £5k 111 vs 118/160, league bots
+  37 vs 35/40. Solo trader CAGR 3.4% vs 8.1% (no soda rent).
+- Cotton fix (PR 244): the jenny's relative wage went from 0.5 to 1.5, and raw-cotton supply trends were fit to imports/6.
+- The 3D client needs: `docs/specs/3d-handover-goods-towns.md` (goods, sectors/colours, works models, new towns, plots v2,
+  hide-goods filters, construction bills).
+- Open: wave 2 (Glasgow, Bristol, West Indies port, sugar, tobacco, paper, leather, bricks, timber); leased ground (plots step 3);
+  construction bills are off (ADR-038); 13 `Outputs[0]` assumptions in src; recheck rival thriving with wave 1 on.
+
 ## Playtest-fields thread, 2026-12-14 (ADR-040)
 - From the 1770–1800 Shuttleworth playtest (ChatGPT): read-only fields and quotes, spec `docs/specs/playtest-fields.md`.
   `FirmSnapshot.Flows` (pooled goods flows per slot), works memos (restart, expert, write-down, lost output), bridge memos,

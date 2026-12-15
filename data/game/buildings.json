@@ -239,5 +239,167 @@
       "town"
     ],
     "calibration": "placeholder-phase0"
+  },
+  {
+    "id": "sheep_walk",
+    "name": "Sheep walk",
+    "recipe": "shear_wool",
+    "buildCostFarthings": 864000,
+    "wagesPerMonthFarthings": 7680,
+    "batchesPerMonth": 6,
+    "calibration": "placeholder-phase0",
+    "requiresResource": "raw_wool",
+    "plotKinds": [
+      "field"
+    ]
+  },
+  {
+    "id": "grazing_farm",
+    "name": "Grazing farm",
+    "recipe": "fatten_cattle",
+    "buildCostFarthings": 1152000,
+    "wagesPerMonthFarthings": 7680,
+    "batchesPerMonth": 6,
+    "calibration": "placeholder-phase0",
+    "requiresResource": "meat",
+    "plotKinds": [
+      "field"
+    ]
+  },
+  {
+    "id": "barley_farm",
+    "name": "Barley farm",
+    "recipe": "grow_barley",
+    "buildCostFarthings": 1152000,
+    "wagesPerMonthFarthings": 7680,
+    "batchesPerMonth": 6,
+    "calibration": "placeholder-phase0",
+    "requiresResource": "barley",
+    "plotKinds": [
+      "field"
+    ]
+  },
+  {
+    "id": "hop_garden",
+    "name": "Hop garden",
+    "recipe": "grow_hops",
+    "buildCostFarthings": 768000,
+    "wagesPerMonthFarthings": 9600,
+    "batchesPerMonth": 6,
+    "calibration": "placeholder-phase0",
+    "requiresResource": "hops",
+    "plotKinds": [
+      "field"
+    ]
+  },
+  {
+    "id": "brewery",
+    "name": "Brewery",
+    "recipe": "brew_beer",
+    "buildCostFarthings": 2976000,
+    "wagesPerMonthFarthings": 14400,
+    "batchesPerMonth": 4,
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "town",
+      "wharf",
+      "riverside"
+    ]
+  },
+  {
+    "id": "woollen_mill",
+    "name": "Woollen mill",
+    "recipe": "weave_woollens",
+    "buildCostFarthings": 4636800,
+    "wagesPerMonthFarthings": 24000,
+    "batchesPerMonth": 16,
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "riverside",
+      "town"
+    ]
+  },
+  {
+    "id": "salt_works",
+    "name": "Salt works",
+    "recipe": "boil_salt",
+    "buildCostFarthings": 1056000,
+    "wagesPerMonthFarthings": 5760,
+    "batchesPerMonth": 30,
+    "calibration": "placeholder-phase0",
+    "requiresResource": "salt",
+    "plotKinds": [
+      "wharf",
+      "riverside",
+      "field"
+    ]
+  },
+  {
+    "id": "vitriol_works",
+    "name": "Vitriol works",
+    "recipe": "make_vitriol",
+    "buildCostFarthings": 2793600,
+    "wagesPerMonthFarthings": 7680,
+    "batchesPerMonth": 4,
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "wharf",
+      "riverside",
+      "field"
+    ]
+  },
+  {
+    "id": "soap_works",
+    "name": "Soap works",
+    "recipe": "boil_soap",
+    "buildCostFarthings": 5481600,
+    "wagesPerMonthFarthings": 9600,
+    "batchesPerMonth": 1,
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "town",
+      "wharf",
+      "riverside"
+    ]
+  },
+  {
+    "id": "glassworks",
+    "name": "Glassworks",
+    "recipe": "blow_glass",
+    "buildCostFarthings": 3609600,
+    "wagesPerMonthFarthings": 19200,
+    "batchesPerMonth": 1,
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "wharf",
+      "riverside",
+      "field"
+    ]
+  },
+  {
+    "id": "pottery",
+    "name": "Pottery",
+    "recipe": "fire_earthenware",
+    "buildCostFarthings": 2803200,
+    "wagesPerMonthFarthings": 14400,
+    "batchesPerMonth": 4,
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "field",
+      "riverside",
+      "town"
+    ]
+  },
+  {
+    "id": "print_works",
+    "name": "Calico printworks",
+    "recipe": "print_calico",
+    "buildCostFarthings": 6364800,
+    "wagesPerMonthFarthings": 19200,
+    "batchesPerMonth": 1,
+    "calibration": "placeholder-phase0",
+    "plotKinds": [
+      "riverside"
+    ]
   }
 ]

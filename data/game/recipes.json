@@ -411,9 +411,9 @@
         "quantity": 5
       }
     ],
-    "conversionCostFarthings": 30000,
+    "conversionCostFarthings": 39153,
     "calibration": "placeholder-phase0",
-    "notes": "Batch of 5 t. Kelp and barilla ash are not goods: their cost is in the conversion."
+    "notes": "Batch of 5 t. Kelp and barilla ash are not goods: their cost is in the conversion. Conversion set by tools/goods/wave1.py so background kelp breaks even near base price."
   },
   {
     "id": "make_soda_leblanc",
@@ -594,5 +594,233 @@
     "conversionCostFarthings": 48000,
     "calibration": "placeholder-phase0",
     "notes": "Batch of 200 line-months. Machinery stands for instruments, switchboards and cable renewals (about 2 GBP a line a year); conversion for operators (about one per 50 lines) and wayleaves."
+  },
+  {
+    "id": "shear_wool",
+    "name": "Sheep walk",
+    "inputs": [],
+    "outputs": [
+      {
+        "good": "raw_wool",
+        "quantity": 10
+      }
+    ],
+    "conversionCostFarthings": 29920,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 10 cwt fleece. Calibration: placeholder-judgement: rent and flock costs leave ~15% on the walk's capital"
+  },
+  {
+    "id": "fatten_cattle",
+    "name": "Grazing farm",
+    "inputs": [],
+    "outputs": [
+      {
+        "good": "meat",
+        "quantity": 20
+      }
+    ],
+    "conversionCostFarthings": 26880,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 20 cwt of beef and mutton. Hides and tallow come with wave 2. Calibration: placeholder-judgement"
+  },
+  {
+    "id": "grow_barley",
+    "name": "Barley",
+    "inputs": [],
+    "outputs": [
+      {
+        "good": "barley",
+        "quantity": 20
+      }
+    ],
+    "conversionCostFarthings": 20960,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 20 quarters. Calibration: placeholder-judgement (same rent share as farm_grain)"
+  },
+  {
+    "id": "grow_hops",
+    "name": "Hop garden",
+    "inputs": [],
+    "outputs": [
+      {
+        "good": "hops",
+        "quantity": 4
+      }
+    ],
+    "conversionCostFarthings": 14560,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 4 cwt. Hop gardens were capital- and labour-heavy per acre. Calibration: placeholder-judgement"
+  },
+  {
+    "id": "brew_beer",
+    "name": "Brewing",
+    "inputs": [
+      {
+        "good": "barley",
+        "quantity": 25
+      },
+      {
+        "good": "hops",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "good": "beer",
+        "quantity": 50
+      }
+    ],
+    "conversionCostFarthings": 19642,
+    "calibration": "placeholder-phase0",
+    "notes": "Malting and brewing in one works. Batch of 50 barrels. Calibration: placeholder-recall: ~2 barrels of porter per quarter of malt and ~4 lb hops per barrel; the malt, beer and hop duties are inside the conversion"
+  },
+  {
+    "id": "weave_woollens",
+    "name": "Woollen manufacture",
+    "inputs": [
+      {
+        "good": "raw_wool",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "good": "woollen_cloth",
+        "quantity": 56
+      }
+    ],
+    "conversionCostFarthings": 7778,
+    "calibration": "historical:uk_1770s_wave1_goods_prices_and_output: 78M lb clip, ~35M yards (11.5M pounds / 6.5s) -> ~2 lb wool a yard; labour share placeholder",
+    "notes": "Scribbling, spinning, weaving and fulling. Batch: 1 cwt of wool to 56 yards."
+  },
+  {
+    "id": "boil_salt",
+    "name": "Salt boiling",
+    "inputs": [
+      {
+        "good": "coal",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "good": "salt",
+        "quantity": 4
+      }
+    ],
+    "conversionCostFarthings": 952,
+    "calibration": "placeholder-phase0",
+    "notes": "Brine pans at Northwich and Shields. Batch of 4 tons. Calibration: placeholder-recall: open-pan boiling took ~0.5 t coal per ton of salt; brine pumping in the conversion"
+  },
+  {
+    "id": "make_vitriol",
+    "name": "Lead-chamber acid",
+    "inputs": [
+      {
+        "good": "coal",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "good": "sulphuric_acid",
+        "quantity": 1
+      }
+    ],
+    "conversionCostFarthings": 16666,
+    "calibration": "placeholder-phase0",
+    "notes": "Burning sulphur with nitre over water in lead chambers. Batch of 1 ton. Calibration: placeholder-judgement: Sicilian sulphur and nitre are inside the conversion (~two-thirds of cost)"
+  },
+  {
+    "id": "boil_soap",
+    "name": "Soap boiling",
+    "inputs": [
+      {
+        "good": "tallow",
+        "quantity": 80
+      },
+      {
+        "good": "soda",
+        "quantity": 1
+      },
+      {
+        "good": "coal",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "good": "soap",
+        "quantity": 130
+      }
+    ],
+    "conversionCostFarthings": 123984,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 130 cwt. Calibration: placeholder-recall: ~60 lb fat and ~15 lb soda ash per 100 lb hard soap; soap duty (~1d/lb) in the conversion"
+  },
+  {
+    "id": "blow_glass",
+    "name": "Glass making",
+    "inputs": [
+      {
+        "good": "soda",
+        "quantity": 1
+      },
+      {
+        "good": "coal",
+        "quantity": 10
+      }
+    ],
+    "outputs": [
+      {
+        "good": "glass",
+        "quantity": 60
+      }
+    ],
+    "conversionCostFarthings": 97353,
+    "calibration": "placeholder-phase0",
+    "notes": "Crown and bottle glass. Batch of 60 cwt (3 t). Calibration: placeholder-recall: ~3 t coal per t glass and ~1/3 t alkali (as soda ash) per t; sand, lime and the glass excise are in the conversion"
+  },
+  {
+    "id": "fire_earthenware",
+    "name": "Pottery",
+    "inputs": [
+      {
+        "good": "coal",
+        "quantity": 4
+      }
+    ],
+    "outputs": [
+      {
+        "good": "earthenware",
+        "quantity": 300
+      }
+    ],
+    "conversionCostFarthings": 18783,
+    "calibration": "placeholder-phase0",
+    "notes": "Batch of 300 dozen. Calibration: placeholder-judgement: Cornish china clay, flint and lead glaze in the conversion"
+  },
+  {
+    "id": "print_calico",
+    "name": "Calico printing",
+    "inputs": [
+      {
+        "good": "cotton_cloth",
+        "quantity": 5000
+      },
+      {
+        "good": "sulphuric_acid",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "good": "printed_cloth",
+        "quantity": 5000
+      }
+    ],
+    "conversionCostFarthings": 153921,
+    "calibration": "placeholder-phase0",
+    "notes": "Bleaching, mordanting and block or cylinder printing. Batch of 5,000 yards. Calibration: placeholder-judgement: madder, indigo and logwood (imported natural dyes) are in the conversion until coal-tar dyestuff (1857); acid sours for bleaching"
   }
 ]

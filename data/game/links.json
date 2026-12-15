@@ -865,5 +865,401 @@
       }
     ],
     "telegraphYear": 1874
+  },
+  {
+    "from": "leeds",
+    "to": "manchester",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 43,
+        "lagDays": 2,
+        "capacityTonnesPerMonth": 300,
+        "notes": "Pennine turnpikes"
+      },
+      {
+        "fromYear": 1804,
+        "mode": "canal",
+        "miles": 60,
+        "lagDays": 4,
+        "capacityTonnesPerMonth": 6000,
+        "notes": "Rochdale canal with the Calder and Hebble"
+      },
+      {
+        "fromYear": 1841,
+        "mode": "rail",
+        "miles": 50,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Manchester and Leeds Railway"
+      },
+      {
+        "fromYear": 1880,
+        "mode": "rail",
+        "miles": 43,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Placeholder: more tracks; capacities scale the opening line's like the other links."
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1850
+  },
+  {
+    "from": "leeds",
+    "to": "sheffield",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 33,
+        "lagDays": 2,
+        "capacityTonnesPerMonth": 300,
+        "notes": "Turnpike"
+      },
+      {
+        "fromYear": 1840,
+        "mode": "rail",
+        "miles": 38,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "North Midland Railway via Normanton"
+      },
+      {
+        "fromYear": 1870,
+        "mode": "rail",
+        "miles": 36,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Placeholder: more tracks; capacities scale the opening line's like the other links."
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1850
+  },
+  {
+    "from": "leeds",
+    "to": "liverpool",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 75,
+        "lagDays": 3,
+        "capacityTonnesPerMonth": 300,
+        "notes": "Turnpike over the Pennines"
+      },
+      {
+        "fromYear": 1816,
+        "mode": "canal",
+        "miles": 127,
+        "lagDays": 7,
+        "capacityTonnesPerMonth": 8000,
+        "notes": "Leeds and Liverpool canal, finished 1816"
+      },
+      {
+        "fromYear": 1841,
+        "mode": "rail",
+        "miles": 85,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "Via Manchester"
+      },
+      {
+        "fromYear": 1880,
+        "mode": "rail",
+        "miles": 80,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Placeholder: more tracks; capacities scale the opening line's like the other links."
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1850
+  },
+  {
+    "from": "leeds",
+    "to": "london",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "coastal_sea",
+        "miles": 380,
+        "lagDays": 18,
+        "capacityTonnesPerMonth": 15000,
+        "notes": "Aire and Calder Navigation to Hull, then coastal shipping to London"
+      },
+      {
+        "fromYear": 1840,
+        "mode": "rail",
+        "miles": 205,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "North Midland and London and Birmingham"
+      },
+      {
+        "fromYear": 1870,
+        "mode": "rail",
+        "miles": 186,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Great Northern main line (1852) and Midland. Placeholder: more tracks; capacities scale the opening line's like the other links."
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1848
+  },
+  {
+    "from": "leeds",
+    "to": "newcastle",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 95,
+        "lagDays": 4,
+        "capacityTonnesPerMonth": 300,
+        "notes": "Great North Road"
+      },
+      {
+        "fromYear": 1844,
+        "mode": "rail",
+        "miles": 105,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "York and Newcastle"
+      },
+      {
+        "fromYear": 1880,
+        "mode": "rail",
+        "miles": 95,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Placeholder: more tracks; capacities scale the opening line's like the other links."
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1850
+  },
+  {
+    "from": "leeds",
+    "to": "hamburg",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "ocean",
+        "miles": 560,
+        "lagDays": 12,
+        "capacityTonnesPerMonth": 6000,
+        "notes": "Aire and Calder to Hull, then the North Sea: the West Riding's cloth export route",
+        "lossRate": 0.01
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1870
+  },
+  {
+    "from": "leeds",
+    "to": "birmingham",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 115,
+        "lagDays": 4,
+        "capacityTonnesPerMonth": 300,
+        "notes": "Turnpikes via Sheffield and Derby"
+      },
+      {
+        "fromYear": 1840,
+        "mode": "rail",
+        "miles": 120,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "North Midland and Birmingham and Derby"
+      },
+      {
+        "fromYear": 1880,
+        "mode": "rail",
+        "miles": 115,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Placeholder: more tracks; capacities scale the opening line's like the other links."
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1850
+  },
+  {
+    "from": "potteries",
+    "to": "manchester",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 38,
+        "lagDays": 2,
+        "capacityTonnesPerMonth": 300,
+        "notes": "Turnpike"
+      },
+      {
+        "fromYear": 1777,
+        "mode": "canal",
+        "miles": 55,
+        "lagDays": 4,
+        "capacityTonnesPerMonth": 8000,
+        "notes": "Trent and Mersey canal, finished 1777"
+      },
+      {
+        "fromYear": 1848,
+        "mode": "rail",
+        "miles": 40,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "North Staffordshire Railway"
+      },
+      {
+        "fromYear": 1880,
+        "mode": "rail",
+        "miles": 40,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Placeholder: more tracks; capacities scale the opening line's like the other links."
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1850
+  },
+  {
+    "from": "potteries",
+    "to": "birmingham",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 45,
+        "lagDays": 2,
+        "capacityTonnesPerMonth": 300,
+        "notes": "Turnpike"
+      },
+      {
+        "fromYear": 1777,
+        "mode": "canal",
+        "miles": 60,
+        "lagDays": 4,
+        "capacityTonnesPerMonth": 8000,
+        "notes": "Trent and Mersey with the Staffs and Worcs canal"
+      },
+      {
+        "fromYear": 1848,
+        "mode": "rail",
+        "miles": 50,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "North Staffordshire and Grand Junction"
+      },
+      {
+        "fromYear": 1880,
+        "mode": "rail",
+        "miles": 50,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Placeholder: more tracks; capacities scale the opening line's like the other links."
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1850
+  },
+  {
+    "from": "potteries",
+    "to": "liverpool",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 60,
+        "lagDays": 3,
+        "capacityTonnesPerMonth": 300,
+        "notes": "Turnpike; Wedgwood's crates went by packhorse and the Weaver"
+      },
+      {
+        "fromYear": 1777,
+        "mode": "canal",
+        "miles": 70,
+        "lagDays": 5,
+        "capacityTonnesPerMonth": 8000,
+        "notes": "Trent and Mersey to Runcorn and the Mersey"
+      },
+      {
+        "fromYear": 1848,
+        "mode": "rail",
+        "miles": 55,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "North Staffordshire and Grand Junction"
+      },
+      {
+        "fromYear": 1880,
+        "mode": "rail",
+        "miles": 55,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Placeholder: more tracks; capacities scale the opening line's like the other links."
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1850
+  },
+  {
+    "from": "potteries",
+    "to": "london",
+    "eras": [
+      {
+        "fromYear": 1770,
+        "mode": "road",
+        "miles": 150,
+        "lagDays": 5,
+        "capacityTonnesPerMonth": 300,
+        "notes": "Fly waggons"
+      },
+      {
+        "fromYear": 1790,
+        "mode": "canal",
+        "miles": 190,
+        "lagDays": 9,
+        "capacityTonnesPerMonth": 6000,
+        "notes": "Trent and Mersey, Coventry and Oxford canals to the Thames (1790)"
+      },
+      {
+        "fromYear": 1848,
+        "mode": "rail",
+        "miles": 150,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 20000,
+        "notes": "North Staffordshire and London and North Western"
+      },
+      {
+        "fromYear": 1880,
+        "mode": "rail",
+        "miles": 150,
+        "lagDays": 1,
+        "capacityTonnesPerMonth": 60000,
+        "notes": "Placeholder: more tracks; capacities scale the opening line's like the other links."
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Goods catalogue wave 1 (tools/goods/wave1.py): opening years from the standard canal and railway chronology (literature recall); miles, lags and capacities copy comparable links.",
+    "telegraphYear": 1850
   }
 ]
