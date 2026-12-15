@@ -7,6 +7,7 @@ namespace IRGuild.Client;
 /// <summary>Line chart of several monthly series (e.g. one good's price in each city).</summary>
 public partial class PriceChart : Control
 {
+    public int? ClosedMonth { get; set; }
     public bool FromZero { get; set; } = true;
     public List<(string label, Color color, IReadOnlyList<long> values)> Series { get; } = new();
     public string Title { get; set; } = "";
@@ -23,8 +24,13 @@ public partial class PriceChart : Control
         if (all.Count < 2) { DrawString(font, new Vector2(10, 44), "Not enough history yet: let some months pass.", HorizontalAlignment.Left, -1, Ui.Scale(13), UiTheme.InkSoft); return; }
         long min = all.Min(), max = all.Max();
         // Anchor the axis at zero unless the range is wide: small wiggles shouldn't look like volatility.
-        if (FromZero) min = 0;
+        if (FromZero) { min = System.Math.Min(0, min); max = System.Math.Max(0, max); }
         if (max == min) max = min + 1;
+        if (ClosedMonth is int month && Series.Count == 1)
+        {
+            DrawFlows(Series[0].values.TakeLast(Window).ToArray(), month, min, max);
+            return;
+        }
         var plot = new Rect2(64, 32, Size.X - 190, Size.Y - 52);
         int span = System.Math.Max(2, System.Math.Min(Window, Series.Max(x => x.values.Count)));
         for (int i = 0; i <= 4; i++)
@@ -48,5 +54,37 @@ public partial class PriceChart : Control
             legendY += 18;
         }
         DrawString(font, new Vector2(plot.Position.X, Size.Y - 6), span >= 24 ? $"last {span / 12} years" : $"last {span} months", HorizontalAlignment.Left, -1, Ui.Scale(11), UiTheme.InkSoft);
+    }
+
+    private void DrawFlows(long[] amounts, int endMonth, long low, long high)
+    {
+        var font = GetThemeDefaultFont();
+        int size = Ui.Scale(12);
+        float left = new[] { low, high, 0L }.Max(v => font.GetStringSize(Format(v), HorizontalAlignment.Left, -1, size).X) + 20;
+        float width = Size.X - left - 18, bottom = Size.Y - 34;
+        if (width < 90) return;
+        float Y(long v) => bottom - (float)((v - low) / (double)(high - low)) * (bottom - 41);
+        float zero = Y(0);
+        foreach (long v in new[] { low, 0L, high }.Distinct())
+        {
+            float y = Y(v);
+            if (v != 0 && (System.Math.Abs(y - zero) < 20 || amounts.All(x => x == 0))) continue;
+            DrawLine(new(left, y), new(left + width, y), v == 0 ? UiTheme.InkSoft : UiTheme.Rule);
+            DrawString(font, new(4, y + 5), Format(v), HorizontalAlignment.Right, left - 12, size, UiTheme.InkSoft);
+        }
+        float slot = width / amounts.Length;
+        float w = System.Math.Clamp(slot * .75f, 1, 32);
+        for (int i = 0; i < amounts.Length; i++)
+        {
+            long value = amounts[i];
+            float x = left + (i + .5f) * slot, y = Y(value);
+            if (value != 0)
+                DrawRect(new Rect2(x - w / 2, System.Math.Min(y, zero), w, System.Math.Abs(y - zero)), value < 0 ? UiTheme.Bad : UiTheme.Canal);
+            int month = endMonth - amounts.Length + i + 1;
+            if (i != amounts.Length - 1 && (amounts.Length - 1 - i) * slot < 100) continue;
+            if (i > 0 && i < amounts.Length - 1 && i % System.Math.Ceiling(100 / slot) != 0) continue;
+            DrawString(font, new(System.Math.Clamp(x - 49, 4, Size.X - 102), bottom + 24),
+                $"{Ui.MonthName(month % 12)[..3]} {month / 12}", HorizontalAlignment.Center, 98, size, UiTheme.InkSoft);
+        }
     }
 }

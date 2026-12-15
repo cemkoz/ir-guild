@@ -709,16 +709,15 @@ public partial class Main : Control
         _house.Text = g.HouseTitle.ToUpperInvariant();
         _cash.Text = Ui.Money(p.Cash);
         _cash.AddThemeColorOverride("font_color", p.Cash < 0 ? UiTheme.Bad : UiTheme.Ink);
-        string treasuryTip = $"Cash in hand {Ui.Money(p.Cash)}\nCredit lines {Ui.Money(p.CreditLimit)}\nNet worth {Ui.Money(p.NetWorth)} (cash, stock and works)\nLast month {(p.LastMonthProfit >= 0 ? "+" : "")}{Ui.Money(p.LastMonthProfit)}";
-        _cash.TooltipText = treasuryTip;
-        _treasuryBox.TooltipText = treasuryTip;
+        _spark.MouseFilter = MouseFilterEnum.Pass;
+        _spark.TooltipText = "~worth:" + p.Id;
         if (g.NetWorthHistory.TryGetValue(p.Id, out var nw)) _spark.Values = nw.Skip(Math.Max(0, nw.Count - 24)).ToList();
         _spark.QueueRedraw();
         _stripCash.Text = (p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit);
         _stripCash.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
         _profit.Text = (p.LastMonthProfit >= 0 ? "▲ +" : "▼ ") + Ui.Money(p.LastMonthProfit) + " /mo";
         _profit.AddThemeColorOverride("font_color", Ui.ProfitColor(p.LastMonthProfit));
-        _profit.TooltipText = treasuryTip;
+        _profit.TooltipText = $"Operating profit last month  {Signed(p.LastMonthProfit)}";
         // News popups and, each January, the year in review (which leads to the family council) (Notices.cs).
         CheckNotices(g);
         MaybeAutosave(g);
@@ -1104,28 +1103,59 @@ public partial class Main : Control
         CloseOverlay();
     }
 
+    private const string StorageHint = "Upkeep of warehouses away from your works, and storage on goods held over your capacity. Sell, ship or enlarge to cut it.";
+    private const string QuotedHint = "Each works’ output at the town price when made, less inputs, wages and running costs.";
+
     private void RefreshFirm()
     {
         var g = _game!;
         var p = g.Player;
         Ui.Clear(_firmBody);
-        var acc = new GridContainer { Columns = 4 };
-        acc.AddThemeConstantOverride("h_separation", 24);
-        void Line(string k, long v, bool cost = false)
+        Control Accounts()
         {
-            acc.AddChild(Ui.Label(k, 14, UiTheme.InkSoft));
-            acc.AddChild(Ui.Label((cost && v > 0 ? "−" : "") + Ui.Money(v), 14, cost && v > 0 ? UiTheme.Bad : UiTheme.Ink));
+            var acc = Ui.Column(4);
+            void Line(string label, long amount, bool result = false, string? tip = null)
+            {
+                var value = Ui.Label((result && amount != 0) || amount < 0 ? Signed(amount) : Ui.Money(amount), 14,
+                    result || amount < 0 ? Ui.ProfitColor(amount) : UiTheme.Ink);
+                value.HorizontalAlignment = HorizontalAlignment.Right;
+                var row = Ui.Row(Ui.Label(label, 14, result ? UiTheme.Ink : UiTheme.InkSoft, true), value);
+                if (tip != null) row.TooltipText = tip;
+                acc.AddChild(row);
+            }
+            Line("Sales", p.Sales);
+            Line("Purchases", -p.Purchases);
+            Line("Wages", -p.Wages);
+            Line("Running costs", -p.ProductionCosts);
+            Line("Carriage", -p.Carriage);
+            Line("Warehousing", -p.Storage, tip: StorageHint);
+            Line("Finance costs", -p.Interest);
+            if (p.Insurance != 0) Line("Insurance, net of claims", -p.Insurance, true);
+            Line("Operating profit", p.LastMonthProfit, true,
+                $"Market fees of {Ui.Money(p.MarketFees)} are already included.");
+            acc.AddChild(Ui.Rule());
+            Line("Spent on building", -p.Investment);
+            Line("Cash flow after building", p.LastMonthProfit - p.Investment, true,
+                "Operating profit less investment in buildings, expansions and plots.");
+            Line("Family", -p.Family, true, "Household expenses, gifts and marriage settlements, net of receipts.");
+            Line("Land rent", p.Rent, true);
+            if (p.WorksBridge is { } b)
+            {
+                acc.AddChild(Ui.Rule());
+                acc.AddChild(Ui.Label("From works to operating profit", 16, Palette.Prussian, true));
+                Line("Works, at quoted prices", b.WorksProfit, true, QuotedHint);
+                Line(b.UnsoldAndTrading < 0 ? "Earlier stock sold, and trading" :
+                    "Sales away from the quoted price, and trading", -b.UnsoldAndTrading, true);
+                Line("Carriage", -b.Carriage);
+                Line("Warehousing", -b.Storage, tip: StorageHint);
+                Line("Finance and insurance", -b.Finance);
+                if (b.Other != 0) Line("Other costs no works carries", -b.Other);
+                Line("Operating profit", p.LastMonthProfit, true);
+            }
+            return acc;
         }
-        Line("Sales", p.Sales); Line("Purchases", p.Purchases, true);
-        Line("Wages", p.Wages, true); Line("Running costs", p.ProductionCosts, true);
-        Line("Carriage", p.Carriage, true); Line("Building", p.Investment, true);
-        Line("Finance costs", p.Interest, true);
-        if (p.Insurance != 0) Line(p.Insurance > 0 ? "Insurance (premiums less claims)" : "Insurance (claims less premiums)", p.Insurance, true);
-        Line("Market fees (in the above)", p.MarketFees, true);
-        acc.AddChild(Ui.Label("Operating profit", 14));
-        acc.AddChild(Ui.Label((p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit), 14, Ui.ProfitColor(p.LastMonthProfit)));
         long costs = p.Sales - p.LastMonthProfit;
-        Folio.AddRow(_firmBody, "firm", "accounts", null, "Accounts, last month", "Click for the full ledger: wages, carriage, interest, insurance.",
+        Folio.AddRow(_firmBody, "firm", "accounts", null, "Accounts, last month", "Operating costs and capital spending",
             new List<Folio.Figure>
             {
                 new("Sales", Ui.Money(p.Sales)),
@@ -1133,7 +1163,7 @@ public partial class Main : Control
                 new("Operating profit", (p.LastMonthProfit >= 0 ? "+" : "") + Ui.Money(p.LastMonthProfit), Ui.ProfitColor(p.LastMonthProfit)),
             },
             p.LastMonthProfit > 0 ? Folio.Verdict.Profitable : p.LastMonthProfit == 0 ? Folio.Verdict.Neutral : Folio.Verdict.LossMaking, null,
-            () => acc, RefreshFirm);
+            Accounts, RefreshFirm);
         if (p.CreditLimit > 0 || p.Cash < 0)
         {
             long drawn = Math.Max(0, -p.Cash);
@@ -1192,7 +1222,13 @@ public partial class Main : Control
 
         _firmBody.AddChild(Ui.Rule());
         _firmBody.AddChild(Ui.Heading("Warehouses"));
-        if (p.Inventory.Count == 0) _firmBody.AddChild(Ui.Label("Empty.", 13, UiTheme.InkSoft));
+        var offers = p.OnOffer ?? Array.Empty<OfferSnapshot>();
+        if (p.Inventory.Count == 0 && offers.Count == 0) _firmBody.AddChild(Ui.Label("Empty.", 13, UiTheme.InkSoft));
+        foreach (var offer in offers.OrderBy(o => o.City).ThenBy(o => o.Good))
+        {
+            var good = g.Good(offer.Good);
+            _firmBody.AddChild(Ui.Label($"On offer at {g.City(offer.City).Name} · {good.Name}  {Ui.Qty(offer.Quantity)} {good.Unit}", 14, UiTheme.InkSoft, true));
+        }
         foreach (var inv in p.Inventory.OrderBy(i => i.City))
         {
             var good = g.Good(inv.Good);
