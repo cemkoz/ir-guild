@@ -53,8 +53,7 @@
       {
         "good": "soda",
         "initialStock": 180,
-        "targetStock": 180,
-        "industrialDemandPerMonth": 8
+        "targetStock": 180
       },
       {
         "good": "electricity",
@@ -90,6 +89,71 @@
         "good": "magneto",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "raw_wool",
+        "initialStock": 1722,
+        "targetStock": 1722
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 734564,
+        "targetStock": 734564
+      },
+      {
+        "good": "barley",
+        "initialStock": 108036,
+        "targetStock": 108036
+      },
+      {
+        "good": "hops",
+        "initialStock": 4324,
+        "targetStock": 4324
+      },
+      {
+        "good": "beer",
+        "initialStock": 208701,
+        "targetStock": 208701
+      },
+      {
+        "good": "meat",
+        "initialStock": 165503,
+        "targetStock": 165503
+      },
+      {
+        "good": "tallow",
+        "initialStock": 4512,
+        "targetStock": 4512
+      },
+      {
+        "good": "salt",
+        "initialStock": 855,
+        "targetStock": 855
+      },
+      {
+        "good": "sulphuric_acid",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "soap",
+        "initialStock": 8539,
+        "targetStock": 8539
+      },
+      {
+        "good": "glass",
+        "initialStock": 6415,
+        "targetStock": 6415
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 37501,
+        "targetStock": 37501
+      },
+      {
+        "good": "printed_cloth",
+        "initialStock": 124378,
+        "targetStock": 124378
       }
     ],
     "endowments": [
@@ -98,6 +162,30 @@
         "baseOutputPerMonth": 62250,
         "supplyElasticity": 0.3,
         "annualShockSd": 0.12
+      },
+      {
+        "good": "meat",
+        "baseOutputPerMonth": 40315,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "barley",
+        "baseOutputPerMonth": 27668,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "hops",
+        "baseOutputPerMonth": 1108,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.15
+      },
+      {
+        "good": "tallow",
+        "baseOutputPerMonth": 1056,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.1
       }
     ],
     "industries": [
@@ -116,6 +204,30 @@
       {
         "recipe": "run_telephone_exchange",
         "batchesPerMonth": 6
+      },
+      {
+        "recipe": "weave_woollens",
+        "batchesPerMonth": 861
+      },
+      {
+        "recipe": "boil_soap",
+        "batchesPerMonth": 15
+      },
+      {
+        "recipe": "blow_glass",
+        "batchesPerMonth": 16
+      },
+      {
+        "recipe": "print_calico",
+        "batchesPerMonth": 5
+      },
+      {
+        "recipe": "brew_beer",
+        "batchesPerMonth": 1054
+      },
+      {
+        "recipe": "make_vitriol",
+        "batchesPerMonth": 5
       }
     ],
     "calibration": "placeholder-phase0",
@@ -194,8 +306,7 @@
       {
         "good": "soda",
         "initialStock": 40,
-        "targetStock": 40,
-        "industrialDemandPerMonth": 5
+        "targetStock": 40
       },
       {
         "good": "electricity",
@@ -231,6 +342,71 @@
         "good": "magneto",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "raw_wool",
+        "initialStock": 1436,
+        "targetStock": 1436
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 61788,
+        "targetStock": 61788
+      },
+      {
+        "good": "barley",
+        "initialStock": 4100,
+        "targetStock": 4100
+      },
+      {
+        "good": "hops",
+        "initialStock": 80,
+        "targetStock": 80
+      },
+      {
+        "good": "beer",
+        "initialStock": 7961,
+        "targetStock": 7961
+      },
+      {
+        "good": "meat",
+        "initialStock": 6088,
+        "targetStock": 6088
+      },
+      {
+        "good": "tallow",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "salt",
+        "initialStock": 33,
+        "targetStock": 33
+      },
+      {
+        "good": "sulphuric_acid",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "soap",
+        "initialStock": 165,
+        "targetStock": 165
+      },
+      {
+        "good": "glass",
+        "initialStock": 137,
+        "targetStock": 137
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 1173,
+        "targetStock": 1173
+      },
+      {
+        "good": "printed_cloth",
+        "initialStock": 52354,
+        "targetStock": 52354
       }
     ],
     "endowments": [
@@ -245,6 +421,24 @@
         "baseOutputPerMonth": 1600,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
+      },
+      {
+        "good": "meat",
+        "baseOutputPerMonth": 1522,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "barley",
+        "baseOutputPerMonth": 1050,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "raw_wool",
+        "baseOutputPerMonth": 359,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
       }
     ],
     "industries": [
@@ -275,6 +469,22 @@
       {
         "recipe": "run_telephone_exchange",
         "batchesPerMonth": 1
+      },
+      {
+        "recipe": "weave_woollens",
+        "batchesPerMonth": 359
+      },
+      {
+        "recipe": "print_calico",
+        "batchesPerMonth": 5
+      },
+      {
+        "recipe": "brew_beer",
+        "batchesPerMonth": 40
+      },
+      {
+        "recipe": "make_vitriol",
+        "batchesPerMonth": 4
       }
     ],
     "calibration": "placeholder-phase0",
@@ -347,8 +557,7 @@
       {
         "good": "soda",
         "initialStock": 40,
-        "targetStock": 40,
-        "industrialDemandPerMonth": 2
+        "targetStock": 40
       },
       {
         "good": "electricity",
@@ -384,6 +593,71 @@
         "good": "magneto",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "raw_wool",
+        "initialStock": 1464,
+        "targetStock": 1464
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 25487,
+        "targetStock": 25487
+      },
+      {
+        "good": "barley",
+        "initialStock": 4818,
+        "targetStock": 4818
+      },
+      {
+        "good": "hops",
+        "initialStock": 746,
+        "targetStock": 746
+      },
+      {
+        "good": "beer",
+        "initialStock": 9337,
+        "targetStock": 9337
+      },
+      {
+        "good": "meat",
+        "initialStock": 7341,
+        "targetStock": 7341
+      },
+      {
+        "good": "tallow",
+        "initialStock": 352,
+        "targetStock": 352
+      },
+      {
+        "good": "salt",
+        "initialStock": 39,
+        "targetStock": 39
+      },
+      {
+        "good": "sulphuric_acid",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "soap",
+        "initialStock": 194,
+        "targetStock": 194
+      },
+      {
+        "good": "glass",
+        "initialStock": 1003,
+        "targetStock": 1003
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 1392,
+        "targetStock": 1392
+      },
+      {
+        "good": "printed_cloth",
+        "initialStock": 2791,
+        "targetStock": 2791
       }
     ],
     "endowments": [
@@ -404,6 +678,36 @@
         "baseOutputPerMonth": 1650,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
+      },
+      {
+        "good": "meat",
+        "baseOutputPerMonth": 1880,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "barley",
+        "baseOutputPerMonth": 1234,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "hops",
+        "baseOutputPerMonth": 326,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.15
+      },
+      {
+        "good": "raw_wool",
+        "baseOutputPerMonth": 732,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "tallow",
+        "baseOutputPerMonth": 176,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.1
       }
     ],
     "industries": [
@@ -438,6 +742,18 @@
       {
         "recipe": "run_telephone_exchange",
         "batchesPerMonth": 1
+      },
+      {
+        "recipe": "blow_glass",
+        "batchesPerMonth": 7
+      },
+      {
+        "recipe": "brew_beer",
+        "batchesPerMonth": 47
+      },
+      {
+        "recipe": "make_vitriol",
+        "batchesPerMonth": 2
       }
     ],
     "calibration": "placeholder-phase0",
@@ -506,8 +822,7 @@
       {
         "good": "soda",
         "initialStock": 40,
-        "targetStock": 40,
-        "industrialDemandPerMonth": 4
+        "targetStock": 40
       },
       {
         "good": "electricity",
@@ -538,6 +853,66 @@
         "good": "telephony",
         "initialStock": 405,
         "targetStock": 405
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 25500,
+        "targetStock": 25500
+      },
+      {
+        "good": "barley",
+        "initialStock": 4716,
+        "targetStock": 4716
+      },
+      {
+        "good": "hops",
+        "initialStock": 92,
+        "targetStock": 92
+      },
+      {
+        "good": "beer",
+        "initialStock": 9133,
+        "targetStock": 9133
+      },
+      {
+        "good": "meat",
+        "initialStock": 7084,
+        "targetStock": 7084
+      },
+      {
+        "good": "tallow",
+        "initialStock": 1328,
+        "targetStock": 1328
+      },
+      {
+        "good": "salt",
+        "initialStock": 838,
+        "targetStock": 838
+      },
+      {
+        "good": "sulphuric_acid",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "soap",
+        "initialStock": 1492,
+        "targetStock": 1492
+      },
+      {
+        "good": "glass",
+        "initialStock": 887,
+        "targetStock": 887
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 1417,
+        "targetStock": 1417
+      },
+      {
+        "good": "printed_cloth",
+        "initialStock": 2833,
+        "targetStock": 2833
       }
     ],
     "endowments": [
@@ -552,12 +927,36 @@
         "baseOutputPerMonth": 1700,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
+      },
+      {
+        "good": "meat",
+        "baseOutputPerMonth": 1771,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "barley",
+        "baseOutputPerMonth": 1208,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "tallow",
+        "baseOutputPerMonth": 264,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "salt",
+        "baseOutputPerMonth": 0,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
       }
     ],
     "industries": [
       {
         "recipe": "make_soda_kelp",
-        "batchesPerMonth": 12
+        "batchesPerMonth": 10
       },
       {
         "recipe": "generate_electricity",
@@ -566,6 +965,22 @@
       {
         "recipe": "run_telephone_exchange",
         "batchesPerMonth": 1
+      },
+      {
+        "recipe": "boil_soap",
+        "batchesPerMonth": 5
+      },
+      {
+        "recipe": "blow_glass",
+        "batchesPerMonth": 6
+      },
+      {
+        "recipe": "boil_salt",
+        "batchesPerMonth": 100
+      },
+      {
+        "recipe": "brew_beer",
+        "batchesPerMonth": 46
       }
     ],
     "calibration": "placeholder-phase0",
@@ -665,6 +1080,56 @@
         "good": "telephony",
         "initialStock": 234,
         "targetStock": 234
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 19422,
+        "targetStock": 19422
+      },
+      {
+        "good": "barley",
+        "initialStock": 3690,
+        "targetStock": 3690
+      },
+      {
+        "good": "hops",
+        "initialStock": 72,
+        "targetStock": 72
+      },
+      {
+        "good": "beer",
+        "initialStock": 7164,
+        "targetStock": 7164
+      },
+      {
+        "good": "meat",
+        "initialStock": 5479,
+        "targetStock": 5479
+      },
+      {
+        "good": "salt",
+        "initialStock": 30,
+        "targetStock": 30
+      },
+      {
+        "good": "soap",
+        "initialStock": 148,
+        "targetStock": 148
+      },
+      {
+        "good": "glass",
+        "initialStock": 124,
+        "targetStock": 124
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 1056,
+        "targetStock": 1056
+      },
+      {
+        "good": "printed_cloth",
+        "initialStock": 2119,
+        "targetStock": 2119
       }
     ],
     "endowments": [
@@ -679,6 +1144,18 @@
         "baseOutputPerMonth": 1800,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.05
+      },
+      {
+        "good": "meat",
+        "baseOutputPerMonth": 1370,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "barley",
+        "baseOutputPerMonth": 945,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
       }
     ],
     "industries": [
@@ -697,6 +1174,10 @@
       {
         "recipe": "run_telephone_exchange",
         "batchesPerMonth": 1
+      },
+      {
+        "recipe": "brew_beer",
+        "batchesPerMonth": 36
       }
     ],
     "calibration": "placeholder-phase0",
@@ -768,8 +1249,7 @@
       {
         "good": "soda",
         "initialStock": 40,
-        "targetStock": 40,
-        "industrialDemandPerMonth": 4
+        "targetStock": 40
       },
       {
         "good": "electricity",
@@ -800,6 +1280,71 @@
         "good": "telephony",
         "initialStock": 147,
         "targetStock": 147
+      },
+      {
+        "good": "raw_wool",
+        "initialStock": 878,
+        "targetStock": 878
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 20861,
+        "targetStock": 20861
+      },
+      {
+        "good": "barley",
+        "initialStock": 3998,
+        "targetStock": 3998
+      },
+      {
+        "good": "hops",
+        "initialStock": 78,
+        "targetStock": 78
+      },
+      {
+        "good": "beer",
+        "initialStock": 7729,
+        "targetStock": 7729
+      },
+      {
+        "good": "meat",
+        "initialStock": 6178,
+        "targetStock": 6178
+      },
+      {
+        "good": "tallow",
+        "initialStock": 672,
+        "targetStock": 672
+      },
+      {
+        "good": "salt",
+        "initialStock": 352,
+        "targetStock": 352
+      },
+      {
+        "good": "sulphuric_acid",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "soap",
+        "initialStock": 679,
+        "targetStock": 679
+      },
+      {
+        "good": "glass",
+        "initialStock": 2293,
+        "targetStock": 2293
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 1134,
+        "targetStock": 1134
+      },
+      {
+        "good": "printed_cloth",
+        "initialStock": 2276,
+        "targetStock": 2276
       }
     ],
     "endowments": [
@@ -820,6 +1365,36 @@
         "baseOutputPerMonth": 180,
         "supplyElasticity": 0.5,
         "annualShockSd": 0.1
+      },
+      {
+        "good": "meat",
+        "baseOutputPerMonth": 1618,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "barley",
+        "baseOutputPerMonth": 1024,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "raw_wool",
+        "baseOutputPerMonth": 439,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "tallow",
+        "baseOutputPerMonth": 176,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "salt",
+        "baseOutputPerMonth": 0,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
       }
     ],
     "industries": [
@@ -842,6 +1417,22 @@
       {
         "recipe": "run_telephone_exchange",
         "batchesPerMonth": 1
+      },
+      {
+        "recipe": "boil_soap",
+        "batchesPerMonth": 2
+      },
+      {
+        "recipe": "blow_glass",
+        "batchesPerMonth": 18
+      },
+      {
+        "recipe": "boil_salt",
+        "batchesPerMonth": 40
+      },
+      {
+        "recipe": "brew_beer",
+        "batchesPerMonth": 39
       }
     ],
     "calibration": "placeholder-phase0",
@@ -854,6 +1445,383 @@
       "town": 6,
       "riverside": 2,
       "field": 3
+    }
+  },
+  {
+    "id": "leeds",
+    "name": "Leeds",
+    "population1770": 16000,
+    "annualPopulationGrowth": 0.025,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 5256,
+        "targetStock": 5256
+      },
+      {
+        "good": "coal",
+        "initialStock": 3182,
+        "targetStock": 3182
+      },
+      {
+        "good": "hardware",
+        "initialStock": 96,
+        "targetStock": 96
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 64,
+        "targetStock": 64
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 3467,
+        "targetStock": 3467
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "steel",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "machinery",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "electricity",
+        "initialStock": 106,
+        "targetStock": 106
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "telephony",
+        "initialStock": 416,
+        "targetStock": 416
+      },
+      {
+        "good": "raw_wool",
+        "initialStock": 23172,
+        "targetStock": 23172
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 694976,
+        "targetStock": 694976
+      },
+      {
+        "good": "barley",
+        "initialStock": 2256,
+        "targetStock": 2256
+      },
+      {
+        "good": "hops",
+        "initialStock": 44,
+        "targetStock": 44
+      },
+      {
+        "good": "beer",
+        "initialStock": 4333,
+        "targetStock": 4333
+      },
+      {
+        "good": "meat",
+        "initialStock": 3501,
+        "targetStock": 3501
+      },
+      {
+        "good": "salt",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "soap",
+        "initialStock": 90,
+        "targetStock": 90
+      },
+      {
+        "good": "glass",
+        "initialStock": 79,
+        "targetStock": 79
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 667,
+        "targetStock": 667
+      },
+      {
+        "good": "printed_cloth",
+        "initialStock": 1333,
+        "targetStock": 1333
+      }
+    ],
+    "endowments": [
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 1300,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 680,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "meat",
+        "baseOutputPerMonth": 917,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "barley",
+        "baseOutputPerMonth": 578,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "raw_wool",
+        "baseOutputPerMonth": 5488,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      }
+    ],
+    "industries": [
+      {
+        "recipe": "weave_woollens",
+        "batchesPerMonth": 6098
+      },
+      {
+        "recipe": "brew_beer",
+        "batchesPerMonth": 22
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 10
+      },
+      {
+        "recipe": "run_telephone_exchange",
+        "batchesPerMonth": 1
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Leeds and the West Riding woollen district (cloth halls 1711, 1758, 1775). Population placeholder-recall (history:city_population_leeds: 17k in 1775, 53k in 1801).",
+    "mapX": 487,
+    "mapY": 187,
+    "plots": {
+      "riverside": 8,
+      "town": 5,
+      "field": 4,
+      "wharf": 2,
+      "pithead": 2
+    }
+  },
+  {
+    "id": "potteries",
+    "name": "The Potteries",
+    "population1770": 15000,
+    "annualPopulationGrowth": 0.025,
+    "markets": [
+      {
+        "good": "grain",
+        "initialStock": 4990,
+        "targetStock": 4990
+      },
+      {
+        "good": "coal",
+        "initialStock": 4298,
+        "targetStock": 4298
+      },
+      {
+        "good": "hardware",
+        "initialStock": 90,
+        "targetStock": 90
+      },
+      {
+        "good": "cutlery",
+        "initialStock": 60,
+        "targetStock": 60
+      },
+      {
+        "good": "cotton_cloth",
+        "initialStock": 3250,
+        "targetStock": 3250
+      },
+      {
+        "good": "bar_iron",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "steel",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "machinery",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "electricity",
+        "initialStock": 106,
+        "targetStock": 106
+      },
+      {
+        "good": "raw_rubber",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "motor_car",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "petroleum",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "dyestuff",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "telephony",
+        "initialStock": 415,
+        "targetStock": 415
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 11250,
+        "targetStock": 11250
+      },
+      {
+        "good": "barley",
+        "initialStock": 2050,
+        "targetStock": 2050
+      },
+      {
+        "good": "hops",
+        "initialStock": 40,
+        "targetStock": 40
+      },
+      {
+        "good": "beer",
+        "initialStock": 4000,
+        "targetStock": 4000
+      },
+      {
+        "good": "meat",
+        "initialStock": 3280,
+        "targetStock": 3280
+      },
+      {
+        "good": "salt",
+        "initialStock": 20,
+        "targetStock": 20
+      },
+      {
+        "good": "soap",
+        "initialStock": 85,
+        "targetStock": 85
+      },
+      {
+        "good": "glass",
+        "initialStock": 74,
+        "targetStock": 74
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 58825,
+        "targetStock": 58825
+      },
+      {
+        "good": "printed_cloth",
+        "initialStock": 1250,
+        "targetStock": 1250
+      }
+    ],
+    "endowments": [
+      {
+        "good": "coal",
+        "baseOutputPerMonth": 900,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.05
+      },
+      {
+        "good": "grain",
+        "baseOutputPerMonth": 1250,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      },
+      {
+        "good": "meat",
+        "baseOutputPerMonth": 859,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "barley",
+        "baseOutputPerMonth": 525,
+        "supplyElasticity": 0.3,
+        "annualShockSd": 0.12
+      }
+    ],
+    "industries": [
+      {
+        "recipe": "fire_earthenware",
+        "batchesPerMonth": 97
+      },
+      {
+        "recipe": "brew_beer",
+        "batchesPerMonth": 20
+      },
+      {
+        "recipe": "generate_electricity",
+        "batchesPerMonth": 10
+      },
+      {
+        "recipe": "run_telephone_exchange",
+        "batchesPerMonth": 1
+      }
+    ],
+    "calibration": "placeholder-phase0",
+    "notes": "Burslem, Hanley, Stoke and the other pottery towns of north Staffordshire. Population placeholder-recall (history:city_population_potteries consistent_1911_cb, 15k in 1770).",
+    "mapX": 330,
+    "mapY": 396,
+    "plots": {
+      "field": 6,
+      "pithead": 3,
+      "town": 4,
+      "wharf": 2,
+      "riverside": 1
     }
   },
   {
@@ -906,6 +1874,21 @@
         "good": "machinery",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 45000,
+        "targetStock": 45000
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 2500,
+        "targetStock": 2500
+      },
+      {
+        "good": "printed_cloth",
+        "initialStock": 5000,
+        "targetStock": 5000
       }
     ],
     "endowments": [
@@ -917,7 +1900,7 @@
       },
       {
         "good": "cotton_cloth",
-        "baseOutputPerMonth": 2700,
+        "baseOutputPerMonth": 1950,
         "supplyElasticity": 0.6,
         "annualShockSd": 0.1
       },
@@ -944,6 +1927,24 @@
         "baseOutputPerMonth": 40000,
         "supplyElasticity": 0.8,
         "annualShockSd": 0.15
+      },
+      {
+        "good": "woollen_cloth",
+        "baseOutputPerMonth": 19125,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "earthenware",
+        "baseOutputPerMonth": 1062,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "printed_cloth",
+        "baseOutputPerMonth": 2125,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
       }
     ],
     "industries": [],
@@ -1006,6 +2007,26 @@
         "good": "petroleum",
         "initialStock": 243,
         "targetStock": 243
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 60000,
+        "targetStock": 60000
+      },
+      {
+        "good": "glass",
+        "initialStock": 393,
+        "targetStock": 393
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 3333,
+        "targetStock": 3333
+      },
+      {
+        "good": "printed_cloth",
+        "initialStock": 6667,
+        "targetStock": 6667
       }
     ],
     "endowments": [
@@ -1017,7 +2038,7 @@
       },
       {
         "good": "cotton_cloth",
-        "baseOutputPerMonth": 3600,
+        "baseOutputPerMonth": 2600,
         "supplyElasticity": 0.6,
         "annualShockSd": 0.1
       },
@@ -1044,6 +2065,30 @@
         "baseOutputPerMonth": 400,
         "supplyElasticity": 0.8,
         "annualShockSd": 0.2
+      },
+      {
+        "good": "woollen_cloth",
+        "baseOutputPerMonth": 25500,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "earthenware",
+        "baseOutputPerMonth": 1417,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "glass",
+        "baseOutputPerMonth": 167,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "printed_cloth",
+        "baseOutputPerMonth": 2833,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
       }
     ],
     "industries": [],
@@ -1121,6 +2166,31 @@
         "good": "magneto",
         "initialStock": 40,
         "targetStock": 40
+      },
+      {
+        "good": "raw_wool",
+        "initialStock": 50,
+        "targetStock": 50
+      },
+      {
+        "good": "woollen_cloth",
+        "initialStock": 90000,
+        "targetStock": 90000
+      },
+      {
+        "good": "tallow",
+        "initialStock": 50,
+        "targetStock": 50
+      },
+      {
+        "good": "glass",
+        "initialStock": 589,
+        "targetStock": 589
+      },
+      {
+        "good": "earthenware",
+        "initialStock": 5000,
+        "targetStock": 5000
       }
     ],
     "endowments": [
@@ -1132,7 +2202,7 @@
       },
       {
         "good": "cotton_cloth",
-        "baseOutputPerMonth": 9000,
+        "baseOutputPerMonth": 6500,
         "supplyElasticity": 0.6,
         "annualShockSd": 0.1
       },
@@ -1177,12 +2247,42 @@
         "baseOutputPerMonth": 30,
         "supplyElasticity": 0.6,
         "annualShockSd": 0.1
+      },
+      {
+        "good": "woollen_cloth",
+        "baseOutputPerMonth": 38250,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "earthenware",
+        "baseOutputPerMonth": 2125,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "glass",
+        "baseOutputPerMonth": 250,
+        "supplyElasticity": 0.6,
+        "annualShockSd": 0.1
+      },
+      {
+        "good": "raw_wool",
+        "baseOutputPerMonth": 878,
+        "supplyElasticity": 0.4,
+        "annualShockSd": 0.08
+      },
+      {
+        "good": "tallow",
+        "baseOutputPerMonth": 528,
+        "supplyElasticity": 0.5,
+        "annualShockSd": 0.1
       }
     ],
     "industries": [
       {
         "recipe": "weave_cloth",
-        "batchesPerMonth": 600
+        "batchesPerMonth": 433
       }
     ],
     "calibration": "placeholder-phase0",
@@ -1255,7 +2355,7 @@
       },
       {
         "good": "cotton_cloth",
-        "baseOutputPerMonth": 14000,
+        "baseOutputPerMonth": 10111,
         "supplyElasticity": 0.6,
         "annualShockSd": 0.1
       },
@@ -1360,7 +2460,7 @@
       },
       {
         "good": "cotton_cloth",
-        "baseOutputPerMonth": 12500,
+        "baseOutputPerMonth": 9028,
         "supplyElasticity": 0.6,
         "annualShockSd": 0.1
       },
@@ -1386,11 +2486,11 @@
     "industries": [
       {
         "recipe": "spin_yarn",
-        "batchesPerMonth": 400
+        "batchesPerMonth": 289
       },
       {
         "recipe": "weave_cloth",
-        "batchesPerMonth": 400
+        "batchesPerMonth": 289
       }
     ],
     "calibration": "placeholder-phase0",

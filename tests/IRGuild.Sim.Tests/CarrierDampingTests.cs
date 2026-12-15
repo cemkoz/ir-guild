@@ -46,7 +46,8 @@ public class CarrierDampingTests
         int lv = d.CityIndex("liverpool"), bo = d.CityIndex("bombay"), g = d.GoodIndex("raw_cotton");
         while (s.Tick < (1835L - d.Economy.StartYear) * GameClock.DaysPerYear) sim.RunTicks(GameClock.DaysPerWeek);
         long india = 0;
-        for (int w = 0; w < 48; w++)
+        // Ten years, not one: Bombay ships in some years and not others (the gap to Liverpool is near the carriers' cost).
+        for (int w = 0; w < 480 && india == 0; w++)
         {
             long t0 = s.Tick; sim.RunTicks(GameClock.DaysPerWeek);
             foreach (var sh in s.InTransit) if (sh.Good == g && sh.DepartTick >= t0 && sh.ToCity == lv && sh.FromCity == bo) india += sh.Quantity;

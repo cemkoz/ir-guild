@@ -963,6 +963,210 @@
           "notes": "First British public automatic exchange at Epsom, 1912 (literature recall)."
         }
       ]
+    },
+    {
+      "buildingType": "sheep_walk",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "sheep_walk_1770",
+          "name": "Sheep walk",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "grazing_farm",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "grazing_farm_1770",
+          "name": "Grazing farm",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "barley_farm",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "barley_farm_1770",
+          "name": "Barley farm",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "hop_garden",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "hop_garden_1770",
+          "name": "Hop garden",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "brewery",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "brewery_1770",
+          "name": "Brewery",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "woollen_mill",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "woollen_mill_1770",
+          "name": "Woollen mill",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "salt_works",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "salt_works_1770",
+          "name": "Salt works",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "vitriol_works",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "vitriol_works_1770",
+          "name": "Vitriol works",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "soap_works",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "soap_works_1770",
+          "name": "Soap works",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "glassworks",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "glassworks_1770",
+          "name": "Glassworks",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "pottery",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "pottery_1770",
+          "name": "Pottery",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
+    },
+    {
+      "buildingType": "print_works",
+      "diffusionRate": 0.3,
+      "labourShareOfRunningCost": 0.5,
+      "calibration": "placeholder-judgement: one base method until research adds the trade's methods",
+      "methods": [
+        {
+          "id": "print_works_1770",
+          "name": "Calico printworks",
+          "base": true,
+          "kind": "rebuild",
+          "fromYear": 1700,
+          "initialShare": 1,
+          "calibration": "placeholder-phase0"
+        }
+      ]
     }
   ]
 }

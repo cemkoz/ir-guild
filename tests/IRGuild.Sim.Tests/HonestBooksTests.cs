@@ -28,10 +28,14 @@ public class HonestBooksTests
     }
 
     [Fact]
-    public void SoapGlassAndBleachTowns_BuySoda()
+    public void SoapAndGlassWorks_BuySoda()
     {
         var data = TestData.Load();
-        Assert.True(data.Cities[data.CityIndex("manchester")].IndustrialDemand[data.Goods.ToList().FindIndex(g => g.Id == "soda")] > 0);
+        int soda = data.GoodIndex("soda");
+        // Goods wave 1: soap and glass works buy soda, so the interim town demand (PR 209) is gone.
+        Assert.All(data.Cities, c => Assert.Equal(0L, c.IndustrialDemand[soda]));
+        Assert.Contains(data.Recipes, r => r.Id == "boil_soap" && r.Inputs.Any(i => i.Good == soda));
+        Assert.Contains(data.Recipes, r => r.Id == "blow_glass" && r.Inputs.Any(i => i.Good == soda));
         // Where the trades buy, the build estimate counts the town's whole offtake, so it beats Sheffield's.
         var sim = new Simulation(data, 42, "merchant");
         for (int m = 0; m < 2; m++) sim.StepMonth();

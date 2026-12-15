@@ -33,11 +33,16 @@
       "cash": 4800000,
       "homeCity": "manchester",
       "leverage": 0.25,
-      "funding": ["bill", "mortgage", "kin"],
+      "funding": [
+        "bill",
+        "mortgage",
+        "kin"
+      ],
       "description": "Manchester cotton masters: spinning and weaving.",
       "focus": [
         "spinning_mill",
-        "weaving_shed"
+        "weaving_shed",
+        "print_works"
       ],
       "tradeGoods": "focus",
       "maxRoutes": 2,
@@ -51,7 +56,11 @@
       "cash": 2880000,
       "homeCity": "birmingham",
       "leverage": 0.3,
-      "funding": ["mortgage", "kin", "bill"],
+      "funding": [
+        "mortgage",
+        "kin",
+        "bill"
+      ],
       "description": "Birmingham ironmasters: coal, ore, furnaces, forges, hardware and engines.",
       "focus": [
         "coal_pit",
@@ -73,7 +82,11 @@
       "cash": 2400000,
       "homeCity": "sheffield",
       "leverage": 0.2,
-      "funding": ["kin", "mortgage", "bill"],
+      "funding": [
+        "kin",
+        "mortgage",
+        "bill"
+      ],
       "description": "Sheffield cutlers and steelmakers, with their own coal and iron.",
       "focus": [
         "cutlery_workshop",
@@ -94,12 +107,19 @@
       "cash": 1440000,
       "homeCity": "newcastle",
       "leverage": 0.3,
-      "funding": ["land", "mortgage"],
+      "funding": [
+        "land",
+        "mortgage"
+      ],
       "description": "Tyneside landed gentry: home farms and coal under their own acres. Patient money, a low hurdle.",
       "focus": [
         "farm",
         "coal_pit",
-        "iron_mine"
+        "iron_mine",
+        "glassworks",
+        "salt_works",
+        "grazing_farm",
+        "sheep_walk"
       ],
       "minAnnualReturn": 0.12,
       "towns": [
@@ -112,10 +132,14 @@
       "cash": 1440000,
       "homeCity": "manchester",
       "leverage": 0.3,
-      "funding": ["bill", "mortgage"],
+      "funding": [
+        "bill",
+        "mortgage"
+      ],
       "description": "Fustian weavers who sell their own pieces in the country towns.",
       "focus": [
-        "weaving_shed"
+        "weaving_shed",
+        "print_works"
       ],
       "tradeGoods": "focus",
       "maxRoutes": 2,
@@ -129,7 +153,11 @@
       "cash": 2880000,
       "homeCity": "london",
       "leverage": 0.25,
-      "funding": ["bill", "mortgage", "kin"],
+      "funding": [
+        "bill",
+        "mortgage",
+        "kin"
+      ],
       "description": "London projectors: they put money into whatever pays best this year."
     }
   ],
