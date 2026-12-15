@@ -118,6 +118,7 @@ public partial class Main : Control
                 if (pick != null) { _worksPanelOpen = pick.Id; Refresh(); }
             }
             if (_args.TryGetValue("compendium", out var cp)) Compendium.Open(this, cp);
+            if (_args.ContainsKey("press")) OpenPress();
             if (_args.TryGetValue("pricebook", out var pb)) ShowPriceBook(pb);
             if (_args.TryGetValue("pin", out var pinGood)) _pinnedGood = pinGood;
             if (_args.ContainsKey("dock")) ToggleDock();
@@ -343,8 +344,13 @@ public partial class Main : Control
         _dispatches.OffsetBottom = -StripHeight - CardMargin;
         _dispatches.OffsetTop = -StripHeight - CardMargin - 300;
         var dcol = Ui.Column(6);
-        dcol.AddChild(Ui.Row(Ui.Heading("Dispatches"), new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }, InfoLink("dispatches", null, "All dispatches"), Ui.Button("Close", ToggleLedger)));
+        dcol.AddChild(Ui.Row(Ui.Heading("Dispatches"), new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }, Ui.Button("Newspapers", () => ReadPaper()), InfoLink("dispatches", null, "All"), Ui.Button("Close", ToggleLedger)));
         _log = new RichTextLabel { BbcodeEnabled = true, ScrollFollowing = false, SizeFlagsVertical = SizeFlags.ExpandFill };
+        _log.MetaClicked += key =>
+        {
+            if (key.AsString().Split(':') is [var id, var number] && long.TryParse(number, out var issue)
+                && _game?.Snap.Press?.Papers.Any(p => p.Id == id) == true) ReadPaper(id, issue);
+        };
         dcol.AddChild(_log);
         _dispatches.AddChild(dcol);
         root.AddChild(_dispatches);
@@ -763,10 +769,29 @@ public partial class Main : Control
         _surveyYear = y;
     }
 
+    // Both ordinary news and hostile copy identify the subject in Target. Paid
+    // pieces also identify the author. Keep the masthead clickable in Dispatches.
+    private IEnumerable<(long Tick, string Message, bool Mine, bool Client)> HouseMentions(GameSession g)
+    {
+        if (g.Snap.Press is not { } press) yield break;
+        foreach (var paper in press.Papers)
+            foreach (var issue in paper.Issues)
+                if (issue.Items.Any(item => item.Author == g.Me || item.Target == g.Me))
+                    yield return (issue.Tick, $"[url={paper.Id}:{issue.Number}]{paper.Name} · No. {issue.Number}[/url] mentions your house.", true, true);
+    }
+
+    private void ReadPaper(string? paper = null, long? issue = null)
+    {
+        _dispatches.Visible = false;
+        OpenPress(paper, issue);
+    }
+
     private void RefreshLog()
     {
         var g = _game!;
+        var mentions = HouseMentions(g).ToList();
         var entries = g.Snap.Events.Select(e => (e.Tick, e.Message, Mine: e.Firm == g.Me, Client: false))
+            .Concat(mentions)
             .Concat(_clientDispatches.Select(c => (c.Tick, c.Message, Mine: true, Client: true)))
             .OrderBy(e => e.Tick).ToList();
         var lines = entries.AsEnumerable().Reverse().Take(14).Select(e =>
@@ -777,9 +802,12 @@ public partial class Main : Control
         });
         var last = entries.LastOrDefault();
         _latestEvent = last.Message ?? "No entries yet";
+        if (last.Client && _latestEvent.StartsWith("[url="))
+            _latestEvent = _latestEvent[(_latestEvent.IndexOf(']') + 1)..].Replace("[/url]", "");
         _strip.Text = (g.Player.MonthsInDebt > 0 ? $"OVERDRAWN {g.Player.MonthsInDebt} mo · " : "") + _latestEvent;
         _strip.AddThemeColorOverride("font_color", g.Player.MonthsInDebt > 0 ? UiTheme.Bad : UiTheme.Ink);
         int mine = g.Snap.Events.Count(e => e.Firm == g.Me && e.Tick > _dispatchesSeenTick);
+        mine += mentions.Count(e => e.Tick > _dispatchesSeenTick);
         _dispatchBtn.Text = mine > 0 ? $"Dispatches  {mine}" : "Dispatches";
         string warn = g.Player.MonthsInDebt > 0
             ? $"[color=#9b2c2c][b]Overdrawn for {g.Player.MonthsInDebt} month(s): bankruptcy after {g.Data.Scenario.BankruptcyMonths}.[/b][/color]\n" : "";
