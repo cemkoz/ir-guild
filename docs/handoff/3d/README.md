@@ -1,7 +1,7 @@
 # 3D client handover
 
 Written 2026-12-14 for the team converting the IR Guild client to 3D (ChatGPT/Codex). Checked against `main` at
-`7343eb7` (PR 246) and the open client PRs listed in section 2. Cem is the Creative Director and approves every new
+`8b7bcfb` (PR 247, goods wave 1 on) and the open client PRs listed in section 2. Cem is the Creative Director and approves every new
 screen as a mock before it is built.
 
 **In one paragraph.** The game is a deterministic C# sim (`src/IRGuild.Sim`, .NET 8) driven only through
@@ -140,7 +140,7 @@ Shares and rates per mille. Times in ticks (days). Know-how per mille, shown 0.0
 ### 3.6 Saves, rules version, lockstep
 - **A save is not a state dump.** It is start + seed + AI count/difficulty + tick + state hash + the command log
   (`client/scripts/SaveGame.cs`); loading replays the log and checks the hash. So any sim rule change breaks old saves, and the client
-  carries `SaveGame.RulesVersion`. Current sim rules = **6** (ADR-027 → 2, absorption smoothing PR 183 → 3, ADR-039 → 4, ADR-040 → 5, ADR-041 → 6; ADR-030 also changed rules without a bump).
+  carries `SaveGame.RulesVersion`. Current sim rules = **6** (ADR-027 → 2, absorption smoothing PR 183 → 3, ADR-039 → 4, ADR-040 → 5, ADR-041 → 6; ADR-030 also changed rules without a bump). Goods wave 1 (PR 247) changed `data/game` without a bump: a save from an older build replays on new data and fails its hash check, so bump to **7** when you next touch saves.
   Bump it whenever the sim side says so in `CONTRACT.md`. Anything 3D-only (camera, chosen view, house crest) goes in the save
   file as extra client fields, never into commands.
 - **Multiplayer is lockstep** (ADR-009/010, `src/IRGuild.Net`, protocol 11). The host serialises every seat's commands into one
@@ -220,12 +220,17 @@ contextual card, Outliner, map lenses; a 3D rework is the moment to show it to C
 - Era editions: `CityEditions.cs` shows the newest edition at or before the game year, the `_rail` variant only with a working
   rail link, and cross-fades. A 3D town should keep "year picks style, sim picks features" (Cem's rule, 2026-12-13).
 
-### 5.3 New towns coming (goods wave 1, not yet merged)
-Wave 1 (`tools/goods/wave1.py` on branch `claude/goods-wave1-1797224914`, approved by Cem; being regenerated and gated now)
-adds **Leeds** (`leeds`: riverside 8, town 5, field 4, wharf 2, pithead 2) and **The Potteries** (`potteries`: field 6, pithead 3,
-town 4, wharf 2, riverside 1), plus 14 works types (sheep walk, grazing farm, barley farm, hop garden, brewery, woollen mill, salt
-works, vitriol works, soap works, glassworks, pottery, calico printworks, …) with their own `plotKinds`. Neither town has a plan
-or plots.json yet, and Potteries is `stoke` in `britain_layout.json` (section 6). Glasgow and Bristol follow in wave 2.
+### 5.3 New towns and works from goods wave 1 (merged 2026-12-15, PR 247)
+Full list for the 3D team: [`docs/specs/3d-handover-goods-towns.md`](../../specs/3d-handover-goods-towns.md) (13 goods, 12 works
+types with plot kinds and model suggestions, sector colours). Two new towns:
+
+| Town | Base plots | Growth plots | Sim `mapX, mapY` | Layout id |
+|---|---|---|---|---|
+| Leeds (`leeds`) | 21: riverside 8, town 5, field 4, wharf 2, pithead 2 | 0 | 487, 187 | `leeds` |
+| The Potteries (`potteries`) | 16: field 6, pithead 3, town 4, wharf 2, riverside 1 | 0 | 330, 396 | `stoke` |
+
+Neither has a plan, plots.json or growth plots yet (they grow in population, but no plots open with it). Glasgow, Bristol and
+a West Indies port follow in wave 2 (not started).
 
 ## 6. Britain map coordinates
 
@@ -247,7 +252,7 @@ or plots.json yet, and Potteries is `stoke` in `britain_layout.json` (section 6)
 ## 7. Open client asks
 
 Beyond the unbuilt specs in section 4:
-1. **Plot art for every sim plot** (section 5.1), Leeds and Potteries plans when wave 1 lands.
+1. **Plot art for every sim plot** (section 5.1), plus town layouts for Leeds and the Potteries and models for the 12 wave-1 works types.
 2. **Draw institutions on the town** and free civic sites (institutions-ui §1; PR 222 starts it).
 3. **Own property visible at a glance** (audit fix 3): madder marks on map and plan, a selection ring; own vs rival works look
    near-identical today. Matters more in 3D.
@@ -265,7 +270,7 @@ Beyond the unbuilt specs in section 4:
 
 | Item | State | Client effect |
 |---|---|---|
-| Goods wave 1 | Branch `claude/goods-wave1-1797224914`; approved, gate running (2026-12-14) | 2 towns, ~14 works types, new goods and sectors; data-driven lists need no code, but town art and models do |
+| Goods wave 1 | Merged (PR 247) | 2 towns, 12 works types, 13 goods; lists are data-driven, town layouts and models are not |
 | Construction bills (ADR-038) | Merged, off by default | None; costs include bills when on |
 | Deposits under pithead plots | Sim PR 116 open | `PlotSnapshot.Deposit`; badge patch parked in `docs/handoff/gui/parked/` |
 | Overseas agents' commission | Sim PR 184 open | A cost line |

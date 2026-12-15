@@ -1,6 +1,6 @@
 # Project handover to ChatGPT: everything
 
-Written 2026-12-14 at `main` `7343eb7` (PR 246). From now on ChatGPT/Codex owns the whole project: the sim, the data and balance,
+Written 2026-12-14, updated at `main` `8b7bcfb` (PR 247, goods wave 1 on). From now on ChatGPT/Codex owns the whole project: the sim, the data and balance,
 playtesting, research and the client. Before this, Claude threads owned the sim and ChatGPT owned the client. Read this file first,
 then `CLAUDE.md` (its rules still apply; only the name is out of date), `CONTRACT.md`, and the client handover
 [`docs/handoff/3d/README.md`](../3d/README.md).
@@ -140,28 +140,27 @@ Build the tools once: `dotnet build -c Release && dotnet build playtest/IRGuild.
 Any tool takes another data folder with `IRGUILD_DATA=DIR` (or `--data DIR`): copy `data/game`, edit the copy, compare.
 
 ### 5.1 The balance gate (run before merging anything that moves balance)
-`tools/goods/gate.sh DATA_DIR OUT_DIR 8 131` (arrives on main with goods wave 1; until then it is on branch
-`claude/goods-wave1-1797224914`). It runs: price stability on 3 hands-off seeds × 141 years; sector returns and regional gaps →
+`tools/goods/gate.sh DATA_DIR OUT_DIR 8 131`. It runs: price stability on 3 hands-off seeds × 141 years; sector returns and regional gaps →
 scorecard; AI houses survival and concentration (hands-off and against bots, 80 years); a solo bot batch (30 years); gluts.
-Output `OUT/summary.txt`. **Pass = no worse than `main` run the same way.** Reference figures on main (after PR 244):
+Output `OUT/summary.txt`. **Pass = no worse than `main` run the same way.** Reference figures from PR 247's gate (main with wave 1 on; houses 8 seeds × 80 years):
 
 | Measure | Main | Note |
 |---|---|---|
-| Price-stability flags | 28 / 720 | `playtest/tools/price_stability.py` against `price_paths.json` history |
-| Scorecard J (hands-off) | 22.5k | Σ z² over the T10 moments; lower is better |
-| AI houses alive | 158 / 160 | `houses` lineups × seeds |
-| Top-house share of house net worth | 0.55 | mean over lineup × seed of max/sum |
-| League bots alive | 36 / 40 | |
+| Price-stability flags | 25 / 1386 | `playtest/tools/price_stability.py` against `price_paths.json` history |
+| Scorecard J (hands-off) | 6.6k | Σ z² over the T10 moments; lower is better |
+| AI houses alive | 157 / 160 (111 above £5k net worth) | `houses` lineups × seeds |
+| Top-house share of house net worth | 0.61 | mean over lineup × seed of max/sum |
+| League bots alive | 37 / 40 | |
+| Solo trader median CAGR | 3.4% | |
 
-Wave 1 + cotton fix measured 1.3% flags, J 8.1k, 159/160, 0.57, 38/40. Expect these references to move when wave 1 lands: re-run
-the gate on main and keep the new numbers.
+Runs vary with the machine and the seed set: when in doubt, run the gate on main and your branch side by side.
 
 ### 5.2 Calibration tools and their pass bands
 | Tool | Command | Pass |
 |---|---|---|
 | Scorecard | `$PT gaps 8 131 OUT && $PT sectors 8 131 OUT && python3 playtest/calibration/scorecard.py OUT [--lineup league]` | J no worse than main; log changes in `playtest/calibration/LOG.md` |
 | Price stability | `$CLI run --seed N --years 141 --metrics m.csv` then `python3 playtest/tools/price_stability.py m.csv` | no new flags |
-| Towns | `$CLI towns-calibrate --seeds 8 --passes 4 --write` (~15 min); `towns-report`, `towns-stress --seeds 4`, `towns-civic --seeds N --town ID` | census within ±7% for 1801–1911; **re-run after any economics change** (the census test depends on it) |
+| Towns | `$CLI towns-calibrate --seeds 8 --passes 4 --write` (~15 min); `towns-report`, `towns-stress --seeds 4`, `towns-civic --seeds N --town ID` | census within ±7% for 1801–1911 (wave 1 landed at 7.9% worst); **re-run after any economics change** (the census test depends on it) |
 | Politics | `$CLI politics-calibrate --seeds 300 --bread-runs 16 --passes 3 --write` (~1.5 min); `politics-report --seeds 64` | hands-off median passage within ±2 years of the statute; re-run after any Act, lever or hazard change |
 | Dynasty | `$CLI dynasty-report --seeds 24 --years 144 [--force-trait id --brief]` | all 17 moments in band (`docs/research/dynasty-calibration.md`) |
 | Experience | `$CLI experience-report [--data DIR]` | rush bot builds no steelworks in 12 years; climb bot can |
@@ -227,8 +226,9 @@ are edited by hand; keep `calibration` honest.
 ## 8. Open decisions and parked items
 
 **Waiting on Cem or on a measurement**
-- Goods wave 1: approved; being regenerated and gated (section 9). Then recheck **rival withering**: in 6-house probes only ~2.4/6
-  houses thrive (net worth > £5k); Cem chose to wait for wave 1 before touching rivals.
+- **Rival withering recheck is due now** that wave 1 is on: before it, only ~2.4/6 houses thrived (net worth > £5k) in 6-house
+  probes; Cem chose to wait for wave 1 before touching rivals. PR 247's gate: 111/160 houses above £5k with 4 houses.
+- Leeds and the Potteries have no growth plots yet (`towns.json` `growthPlots` empty); run `build_towns.py --keep-base` for them.
 - Goods wave 2 (Glasgow, Bristol, West Indies port, remaining ~20 goods): approved in principle, not started.
 - The Times printing from 1770 (ahistorical) vs no paper before 1785: PR 229.
 - Home town giving a real edge in custom starts (gentry in Sheffield +1.35 pp CAGR; merchants see no town effect).
@@ -249,7 +249,7 @@ works' auto-sell used to reset player floors (check after ADR-039); bots need an
 ## 9. Work in flight at hand-over
 | Item | Where | State |
 |---|---|---|
-| Goods wave 1 | branch `claude/goods-wave1-1797224914`; "Broaden the goods catalogue" thread | Cem approved; regenerating on main and gating (~1 h). Lands with `gate.sh`, Leeds and the Potteries, ~14 works types. Must delete the interim soda `industrialDemandPerMonth` in `cities.json` when soap/glass consume soda |
+| Goods wave 1 | Merged 2026-12-15 (PR 247) | 13 goods, 12 works types, Leeds and the Potteries; worst census gap 7.9%; 3D needs in `docs/specs/3d-handover-goods-towns.md` |
 | The Times from 1770 | PR 229 | open, Cem's call |
 | AI burden bills | PR 204 | open |
 | Overseas agents' commission 2.5% / 5% | PR 184 | open |
