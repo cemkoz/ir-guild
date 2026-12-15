@@ -336,3 +336,8 @@ Snapshot: `CitySnapshot.Growth.Civic` (CivicSnapshot) holds:
 - A hired expert's salary now counts in his works' `ProfitLastMonth` (non-AI houses only). Death notices say know-how went with the
   dead only when it did.
 - New hashed state (flows, route/order tries, people's learning): client `SaveGame.RulesVersion` 5. Spec: docs/specs/playtest-fields.md.
+
+## ADR-041 (plot kinds per production method, 2026-12-14, data)
+- A method may list its own `plotKinds` (technologies.json), which replace the building type's for a new works with that method.
+  Steam spinning (power_assisted_mule, self_acting_mule, ring_spinning_frame): riverside, town, wharf. `SiteEligibility.PlotKindsNeeded`
+  and `Kinds[].Fits` follow the method asked about. Saves replay under the new rule: client `SaveGame.RulesVersion` 6.

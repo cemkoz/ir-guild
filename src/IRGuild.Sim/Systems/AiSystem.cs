@@ -116,10 +116,11 @@ internal static class AiSystem
                         if (!inFocus && !diversify) judged = judged * (Fixed.One - strategy.OutsideFocusHaircut);
                         if (!home) judged = judged * (Fixed.One - strategy.AwayTownHaircut);
                     }
-                    if (!FirmActions.CanBuildAt(data, c, bt) || FirmActions.AiPlot(data, s, c, bt) < 0) continue;
-                    // A new works uses the cheapest method the trade offers now (ADR-012).
+                    if (!FirmActions.CanBuildAt(data, c, bt)) continue;
+                    // A new works uses the cheapest method the trade offers now (ADR-012); its plot kinds may differ from the type's (ADR-041).
                     var method = Technology.BestNew(data, s, t, waitYears, f.Index);
                     if (!Technology.Buildable(data, s, method, f.Index)) continue;
+                    if (FirmActions.AiPlot(data, s, c, bt, -1, method) < 0) continue;
                     // ADR-036: the house needs the know-how for the works' tier; failing that, it may hire a manager out of
                     // such a works in this town, whose salary then counts against the works.
                     int hireTier = 0;
@@ -214,7 +215,8 @@ internal static class AiSystem
                     var hired = choice.HireTier > 0
                         ? Dynasty.Experience.Hire(data, s, f.Index, choice.City, data.Dynasty!.IndustryOfBuildingType[choice.Type], choice.HireTier, out _) : null;
                     built = FirmActions.Build(data, s, f, choice.City, choice.Type, out _,
-                        plot: FirmActions.AiPlot(data, s, choice.City, data.BuildingTypes[choice.Type]), method: choice.Method);
+                        plot: FirmActions.AiPlot(data, s, choice.City, data.BuildingTypes[choice.Type], -1,
+                            choice.Method >= 0 ? data.Technology.Methods[choice.Method] : null), method: choice.Method);
                     if (built is null && hired is not null) Dynasty.Experience.Release(s, hired);
                 }
                 if (built is not null)

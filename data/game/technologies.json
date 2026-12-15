@@ -91,9 +91,14 @@
           "otherCostFactor": 1.1,
           "scale": 3.0,
           "relativeWage": 2.5,
+          "plotKinds": [
+            "riverside",
+            "town",
+            "wharf"
+          ],
           "recipe": "spin_yarn_fine",
           "calibration": "derived:history:power_assisted_mule; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
-          "notes": "p = 8/2.5. relativeWage 2.5 as for the hand mule (skilled spinner and piecers). Multi-storey steam mill, a new works. Waste 1.12 lb raw per lb yarn (register) -> 11 raw per 10 yarn."
+          "notes": "p = 8/2.5. relativeWage 2.5 as for the hand mule (skilled spinner and piecers). Multi-storey steam mill, a new works. Waste 1.12 lb raw per lb yarn (register) -> 11 raw per 10 yarn. plotKinds (ADR-041): steam freed mills from streams; 1790s Ancoats mills (McConnel & Kennedy, Murray) stood by the Rochdale canal (literature recall: Chapman 1972; placeholder-judgement)."
         },
         {
           "id": "throstle_frame",
@@ -127,6 +132,11 @@
           "otherCostFactor": 1.0,
           "scale": 6.0,
           "relativeWage": 2.0,
+          "plotKinds": [
+            "riverside",
+            "town",
+            "wharf"
+          ],
           "recipe": "spin_yarn_fine",
           "calibration": "derived:history:self_acting_mule; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
           "notes": "p = 8/1.15 (Roberts). relativeWage 2.0: the self-actor's minder needed less skill than the mule spinner, still with piecers (placeholder-judgement)."
@@ -146,6 +156,11 @@
           "otherCostFactor": 0.95,
           "scale": 12.0,
           "relativeWage": 1.5,
+          "plotKinds": [
+            "riverside",
+            "town",
+            "wharf"
+          ],
           "recipe": "spin_yarn_fine",
           "calibration": "derived:history:ring_spinning_frame; capitalPerOutput, otherCostFactor and scale are placeholder-judgement",
           "notes": "p = 8/0.55; relativeWage 1.5 as for throstles (women and girls); waste 1.08 (register). otherCostFactor is unsourced and fitted so ring reaches ~19% of spindles by 1913 (register). The mule-vs-ring debate (Sandberg 1969, Lazonick 1981, Leunig 2001) turns on yarn counts and skilled mule spinners, which the game does not model."
