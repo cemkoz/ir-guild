@@ -158,9 +158,12 @@ public partial class Main
     {
         var g = _game!;
         bool isNew = b.BuiltTick > 0 && GameClock.MonthIndex(b.BuiltTick) == GameClock.MonthIndex(g.Tick);
-        bool partial = b.Status == "Working" && b.CapacityPerMonth > 0 && b.BatchesLastMonth * 10 < b.CapacityPerMonth * 9 && !isNew;
+        bool partial = b.StaffPercent == 100 && b.Status == "Working" && b.CapacityPerMonth > 0 && b.BatchesLastMonth * 10 < b.CapacityPerMonth * 9 && !isNew;
         (string text, Color c) = b.Status switch
         {
+            _ when b.StaffPercent == 0 => ("STOOD DOWN", Palette.InkSoft),
+            "Unstaffed" => ("STOOD DOWN", Palette.InkSoft),
+            "Working" when b.StaffPercent < 100 => ($"{b.StaffPercent}% STAFF", Palette.Prussian),
             "Working" when isNew => ("NEW", Palette.Prussian),
             "Working" when partial => ("PART TIME", Palette.Umber),
             "Working" => ("WORKING", Palette.Verdigris),
@@ -263,7 +266,7 @@ public partial class Main
                 string? tag = !m.HasMarket ? "NONE HERE" : m.Stock < i.Quantity ? "SOLD OUT" : null;
                 if (src.Count == 0) src.Add(m.HasMarket ? "buying is off" : "no source");
                 col.AddChild(Line(good.Id, good.Name, tag, string.Join("; ", src),
-                    $"{Ui.Qty(i.Quantity * b.CapacityPerMonth)} {good.Unit} · {Ui.Qty(held)} in store", held < i.Quantity && b.Status == "NoInputs" ? Palette.LossText : Palette.Ink));
+                    $"{Ui.Qty(i.Quantity * (b.CapacityPerMonth * b.StaffPercent / 100))} {good.Unit} · {Ui.Qty(held)} in store", held < i.Quantity && b.Status == "NoInputs" ? Palette.LossText : Palette.Ink));
             }
         }
 
@@ -287,7 +290,7 @@ public partial class Main
         var tech = TechOf(b.Method);
         long wages = b.RecentAccounts is { Count: > 0 } ra ? ra[^1].Wages : 0;
         string method = tech != null ? $"{tech.Name}, since {tech.FromYear}" + (tech.Obsolete ? " (now obsolete)" : "") : RecipeText(bt, b.Method);
-        col.AddChild(Kit.Label(method + (wages > 0 ? $" · wages {Ui.Money(wages)} a month, paid while idle" : "") + (b.Managed ? " · run by a hired manager" : ""),
+        col.AddChild(Kit.Label(method + (wages > 0 ? $" · wages {Ui.Money(wages)} last month" : "") + (b.Managed ? " · run by a hired manager" : ""),
             Kit.Serif, 17, tech?.Obsolete == true ? Palette.LossText : Palette.Ink, true));
         foreach (var (mth, cost, gain) in g.Sim.RetrofitOptions(b.Id).Take(2))
         {
@@ -300,14 +303,32 @@ public partial class Main
         }
 
         // Pay over the town rate (ADR-026).
-        var pay = new OptionButton { FocusMode = FocusModeEnum.None };
+        var pay = new OptionButton { FocusMode = FocusModeEnum.All, AccessibilityName = "Pay", TooltipText = "Paying above the town rate attracts hands and increases wages." };
         int[] steps = { 0, 10, 20, 30, 40, 50 };
         foreach (var s in steps) pay.AddItem(s == 0 ? "the town rate" : $"+{s}% over the town rate");
         pay.Select(Math.Max(0, Array.FindLastIndex(steps, s => s <= b.PayPremiumPercent)));
         pay.ItemSelected += ix => g.Do(new SetPayCommand(g.Tick, g.Me, id, steps[ix]));
-        var payHint = Kit.Label("draws people to the town; raises wages", Kit.Italic, 14, Palette.InkSoft);
-        payHint.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        col.AddChild(Ui.Row(Kit.Label("Pay", Kit.Serif, 16, Palette.Ink), pay, payHint));
+        var labour = new HFlowContainer();
+        labour.AddThemeConstantOverride("h_separation", Kit.Px(20));
+        labour.AddChild(Ui.Row(Kit.Label("Pay", Kit.Serif, 16, Palette.Ink), pay));
+        if (b.Firm == g.Me)
+        {
+            var staff = new OptionButton
+            {
+                AccessibilityName = "Staff", FocusMode = FocusModeEnum.All,
+                TooltipText = "Staffing scales wages and output. Taking hands back on costs a month’s wages at the new level."
+            };
+            foreach (int level in new[] { 0, 25, 50, 75, 100 }.Append(b.StaffPercent).Distinct().OrderBy(x => x))
+            {
+                staff.AddItem(level switch { 0 => "Stood down", 100 => "Full complement", _ => $"{level}% of hands" }, level);
+                if (level == b.StaffPercent) staff.Select(staff.ItemCount - 1);
+            }
+            staff.ItemSelected += ix => g.Do(new SetStaffingCommand(g.Tick, g.Me, id, staff.GetItemId((int)ix)));
+            labour.AddChild(Ui.Row(Kit.Label("Staff", Kit.Serif, 16, Palette.Ink), staff));
+        }
+        col.AddChild(labour);
+        if (b.StaffPercent == 0)
+            col.AddChild(Ui.Label("Taking hands back on costs a month’s wages at the new level.", 13, UiTheme.InkSoft, true));
 
         // Until standing orders land, the two switches live here.
         var buy = new CheckBox { Text = "Buy inputs here", ButtonPressed = b.AutoBuyInputs, FocusMode = FocusModeEnum.None };
@@ -351,6 +372,7 @@ public partial class Main
             btn.AddThemeColorOverride("font_hover_color", Palette.PaperLight);
             return btn;
         }
+        if (b.StaffPercent == 0 || b.Status == "Unstaffed") return null;
         switch (b.Status)
         {
             case "NoInputs" when missing.Count > 0:
@@ -383,7 +405,7 @@ public partial class Main
                 fixes.Add(Primary("Loans ›", () => ShowLedger("loans")));
                 break;
             default:
-                if (b.Status == "Working" && b.CapacityPerMonth > 0 && b.BatchesLastMonth * 10 < b.CapacityPerMonth * 9
+                if (b.Status == "Working" && b.StaffPercent == 100 && b.CapacityPerMonth > 0 && b.BatchesLastMonth * 10 < b.CapacityPerMonth * 9
                     && !(b.BuiltTick > 0 && GameClock.MonthIndex(b.BuiltTick) == GameClock.MonthIndex(g.Tick)))
                 {
                     head = $"Part time last month: {OutputText(d, b).ToLowerInvariant()}.";
