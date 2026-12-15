@@ -168,6 +168,7 @@ public partial class CityView : Control
         _edition = ""; _fade = 1f;
         _size = new Vector2(1200, 800);
         _poly.Clear(); _anchor.Clear(); _fixtures.Clear(); _props.Clear(); _spare.Clear();
+        _civicSites.Clear(); _hoverCivic = -1;
         string path = $"res://assets/city/{city}/plots.json";
         if (FileAccess.FileExists(path)) LoadPlan(city, path);
         var snap = _game!.CitySnap(city);
@@ -201,6 +202,7 @@ public partial class CityView : Control
     {
         static Vector2 V(Godot.Variant v) { var a = v.AsGodotArray(); return new Vector2((float)a[0].AsDouble(), (float)a[1].AsDouble()); }
         var root = Json.ParseString(FileAccess.GetFileAsString(path)).AsGodotDictionary();
+        if (root.TryGetValue("civicSites", out var sites)) _civicSites.AddRange(sites.AsGodotArray().Select(V));
         _size = new Vector2((float)root["width"].AsDouble(), (float)root["height"].AsDouble());
         SyncEdition(false);   // plan.svg or an era edition (CityEditions.cs)
         foreach (var item in root["plots"].AsGodotArray())
@@ -279,7 +281,7 @@ public partial class CityView : Control
                         var o = dir * ring * (dir.X != 0 ? bb.Size.X + 16 : bb.Size.Y + 16);
                         var r = new Rect2(bb.Position + o, bb.Size);
                         if (r.Position.X < 0 || r.Position.Y < 0 || r.End.X > _size.X || r.End.Y > _size.Y) continue;
-                        if (_poly.Values.Any(q => Bounds(q).Grow(6).Intersects(r))) continue;
+                        if (_poly.Values.Any(q => Bounds(q).Grow(6).Intersects(r)) || _civicSites.Any(p => CivicBounds(p).Intersects(r))) continue;
                         off = o; found = true; break;
                     }
                 poly = basePoly.Select(q => q + off).ToArray();
@@ -421,10 +423,12 @@ public partial class CityView : Control
         if (e is InputEventMouseMotion mm)
         {
             if (_dragging) { _pan += mm.Relative; ClampPan(); QueueRedraw(); return; }
-            var h = PlotAt(mm.Position);
+            int civic = CivicAt(mm.Position);
+            if (civic != _hoverCivic) { _hoverCivic = civic; QueueRedraw(); }
+            var h = civic < 0 ? PlotAt(mm.Position) : null;
             _mouse = mm.Position;
             if (h != _hover || h != null) { _hover = h; QueueRedraw(); }
-            MouseDefaultCursorShape = h != null ? CursorShape.PointingHand : CursorShape.Arrow;
+            MouseDefaultCursorShape = civic >= 0 || h != null ? CursorShape.PointingHand : CursorShape.Arrow;
         }
         else if (e is InputEventMouseButton { ButtonIndex: MouseButton.Right or MouseButton.Middle } drag)
         {
@@ -442,6 +446,8 @@ public partial class CityView : Control
                 return;
             }
             if (mb.ButtonIndex != MouseButton.Left) return;
+            int civic = CivicAt(mb.Position);
+            if (civic >= 0) { CivicClicked?.Invoke(civic); AcceptEvent(); return; }
             var id = PlotAt(mb.Position);
             if (id == null) return;
             PlotClicked?.Invoke(id, Occupant(id));
@@ -554,6 +560,7 @@ public partial class CityView : Control
                 DrawCircle(r.Position + new Vector2(10, r.Size.Y - 10), 6, UiTheme.Bad);
         }
 
+        DrawCivicSites(snap);
         DrawPlotKey(font, snap);
         DrawHoverCard(font, snap);
     }
