@@ -1,5 +1,9 @@
 # Handoff — latest
 
+> **2026-12-14: the whole project is handed to ChatGPT/Codex.** Start at [`docs/handoff/chatgpt/README.md`](chatgpt/README.md).
+> The client is being converted to 3D outside Claude threads. Its handover (contract, spec status, plots, map
+> coordinates, open asks) is [`docs/handoff/3d/README.md`](3d/README.md).
+
 **Date:** 2026-12-12. **Phase:** 1 (playable supply-chain MVP) — PR open/merged from `claude/project-thread-8wjkjx`.
 
 ## State
