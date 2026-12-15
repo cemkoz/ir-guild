@@ -171,6 +171,7 @@ Shares and rates per mille. Times in ticks (days). Know-how per mille, shown 0.0
 | `sell-orders-ui.md` | "Sell surplus here" order kind `sell` in warehouse/order builder; works switch now means "has a sell order" | **not built** |
 | `playtest-fields.md` | Flows table, route/order "last try" and blockers, quotes in builders, heir/succession, site eligibility, retrofit estimates; ADR-041 plot kinds per method; RulesVersion 6 | **not built** (only RulesVersion, in 230) |
 | `town-plots-v2.md` | Plans redrawn for the v2 plot counts, `opens_order`, sector-coloured plots, free/open bar on the map | **not built**; see section 5 |
+| `3d-handover-goods-towns.md` | Goods wave 1 (13 goods, 12 works types needing models, Leeds + Potteries), sector colours in 3D, plots v2 scene positions, construction bills (off) | sim merged with wave 1; **not built** |
 | `incumbents-ui.md` | Incumbent works as scenery | **parked**: ADR-031 incumbents not chosen; no snapshot fields |
 
 Older client handoffs with their own open lists: `docs/handoff/gui/client.md` (architecture, test flags), `graphics.md`
