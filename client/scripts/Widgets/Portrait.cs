@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Globalization;
+using System.Text;
 using Godot;
 
 namespace IRGuild.Client.Widgets;
@@ -63,9 +65,39 @@ public static class PortraitArt
 
     private sealed class Pen
     {
-        public CanvasItem Ci = null!;
+        public CanvasItem? Ci;
+        public StringBuilder? Svg;
         public float Scale = 1;
+        public Vector2 Offset;
         public Vector2[] Clip = Oval;
+
+        private void Path(Vector2[] pts, Color color, float width = 0, bool closed = false)
+        {
+            if (Svg == null)
+            {
+                var p = Scale == 1 ? pts : pts.Select(v => Offset + v / Scale).ToArray();
+                if (width == 0)
+                {
+                    if (Geometry2D.TriangulatePolygon(p).Length > 0) Ci!.DrawColoredPolygon(p, color);
+                }
+                else Ci!.DrawPolyline(closed ? p.Append(p[0]).ToArray() : p, color, width, true);
+                return;
+            }
+            var inv = CultureInfo.InvariantCulture;
+            Svg.Append("<path d='M");
+            foreach (Vector2 v in pts)
+            {
+                var point = Offset + v / Scale;
+                Svg.Append(inv, $"{point.X:0.##},{point.Y:0.##} ");
+            }
+            if (closed || width == 0) Svg.Append('Z');
+            if (width == 0) Svg.Append("' fill='#");
+            else Svg.Append(inv, $"' fill='none' stroke-width='{width:0.##}' stroke='#");
+            Svg.Append(color.ToHtml(false));
+            if (color.A < 1) Svg.Append(inv, $"' opacity='{color.A:0.###}");
+            Svg.Append("'/>");
+        }
+
         public IEnumerable<Vector2[]> Clipped(Vector2[] poly)
         {
             if (poly.Length < 3) yield break;
@@ -73,19 +105,15 @@ public static class PortraitArt
         }
         public void Fill(Vector2[] poly, Color c)
         {
-            foreach (var p in Clipped(poly))
-            {
-                if (Geometry2D.TriangulatePolygon(p).Length == 0) continue;
-                Ci.DrawColoredPolygon(p, c);
-            }
+            foreach (var p in Clipped(poly)) Path(p, c);
         }
         public void Outline(Vector2[] poly, Color c, float w = 1.1f)
         {
-            foreach (var p in Clipped(poly)) Ci.DrawPolyline(p.Append(p[0]).ToArray(), c, w * Scale, true);
+            foreach (var p in Clipped(poly)) Path(p, c, w, true);
         }
         public void Line(Vector2[] pts, Color c, float w = 0.8f)
         {
-            foreach (var seg in Geometry2D.IntersectPolylineWithPolygon(pts, Clip)) if (seg.Length >= 2) Ci.DrawPolyline(seg, c, w * Scale, true);
+            foreach (var seg in Geometry2D.IntersectPolylineWithPolygon(pts, Clip)) if (seg.Length >= 2) Path(seg, c, w);
         }
         /// <summary>Parallel hatching at angle (degrees) inside poly.</summary>
         public void Hatch(Vector2[] poly, float angleDeg, float step, Color c, float w = 0.55f)
@@ -98,24 +126,78 @@ public static class PortraitArt
                 for (float k = lo + step / 2; k < hi; k += step)
                 {
                     var a = n * k + dir * along0; var b = n * k + dir * along1;
-                    foreach (var seg in Geometry2D.IntersectPolylineWithPolygon(new[] { a, b }, p)) if (seg.Length >= 2) Ci.DrawPolyline(seg, c, w * Scale, true);
+                    foreach (var seg in Geometry2D.IntersectPolylineWithPolygon(new[] { a, b }, p)) if (seg.Length >= 2) Path(seg, c, w);
                 }
             }
         }
     }
 
     // ───────── the portrait ─────────
+    // Hairlines as thin as 0.1 screen pixels disappear when drawn straight into a
+    // small row. Engrave once at 2x, then use mipmaps for the table and tree.
+    // Trait arrays are recreated on each snapshot, so the key uses their values.
+    private readonly record struct Face(long Id, bool Male, int Age, int Year, string Class, string Traits, bool Deceased);
+    private static readonly Dictionary<Face, ImageTexture> Faces = new();
+    private static readonly Queue<Face> Oldest = new();
+    private static readonly Dictionary<string, Texture2D> Frames = new();
+
+    private static Texture2D? Frame(int year)
+    {
+        string path = FramePath(year);
+        if (Frames.TryGetValue(path, out var frame) && GodotObject.IsInstanceValid(frame)) return frame;
+        // Exported resources have import remaps. Never open source SVG files directly.
+        string png = path.Replace("/frames/", "/png/2x/frames/").Replace(".svg", ".png");
+        foreach (string file in new[] { png, path })
+        {
+            if (!ResourceLoader.Exists(file) || GD.Load<Texture2D>(file) is not { } tex) continue;
+            using var image = tex.GetImage();
+            if (image != null && !image.IsEmpty() && image.GenerateMipmaps() == Error.Ok)
+                return Frames[path] = ImageTexture.CreateFromImage(image);
+            return Frames[path] = tex;
+        }
+        return null;
+    }
+
     public static void Draw(CanvasItem ci, Rect2 rect, PortraitSpec s, bool frame = true)
     {
-        var rng = new RandomNumberGenerator { Seed = (ulong)(s.Seed * 2654435761L + 97) };
+        float sc = Mathf.Min(rect.Size.X / 160f, rect.Size.Y / 200f);
+        if (sc <= 0) return;
+        var size = new Vector2(160, 200) * sc;
+        var target = new Rect2(rect.GetCenter() - size / 2, size);
+        var key = new Face(s.Seed, s.Male, s.Age, s.Year, s.Class, string.Join("|", s.Traits ?? Array.Empty<string>()), s.Deceased);
+        if (!Faces.TryGetValue(key, out var texture))
+        {
+            var svg = new StringBuilder("<svg xmlns='http://www.w3.org/2000/svg' width='160' height='200' viewBox='0 0 160 200' stroke-linejoin='round' stroke-linecap='round'>");
+            Engrave(new Pen { Svg = svg }, s);
+            using var image = new Image();
+            if (image.LoadSvgFromString(svg.Append("</svg>").ToString(), 2) == Error.Ok && !image.IsEmpty() && image.GetUsedRect().HasArea())
+            {
+                image.GenerateMipmaps();
+                texture = ImageTexture.CreateFromImage(image);
+                if (Oldest.Count >= 40) Faces.Remove(Oldest.Dequeue());
+                Faces.Add(key, texture);
+                Oldest.Enqueue(key);
+            }
+        }
+        if (texture != null) ci.DrawTextureRect(texture, target, false);
+        else
+        {
+            // Keep the procedural drawing available on builds without SVG support.
+            ci.DrawSetTransform(target.Position, 0, Vector2.One * sc);
+            Engrave(new Pen { Ci = ci }, s);
+            ci.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+        }
+        if (frame && Frame(s.Year) is { } border) ci.DrawTextureRect(border, target, false);
+    }
+
+    private static void Engrave(Pen pen, PortraitSpec s)
+    {
+        using var rng = new RandomNumberGenerator { Seed = (ulong)(s.Seed * 2654435761L + 97) };
         float R(float a, float b) => rng.RandfRange(a, b);
         var traits = s.Traits ?? Array.Empty<string>();
         bool T(string id) => traits.Contains(id);
 
-        float sc = Mathf.Min(rect.Size.X / 160f, rect.Size.Y / 200f);
-        var origin = rect.Position + (rect.Size - new Vector2(160, 200) * sc) / 2;
-        ci.DrawSetTransform(origin, 0, new Vector2(sc, sc));
-        var pen = new Pen { Ci = ci, Scale = 1 };
+
 
         // background: paper with fine horizontal ruling, as in a stipple-and-line engraving
         pen.Fill(Oval, PaperL);
@@ -143,8 +225,8 @@ public static class PortraitArt
         if (child)
         {
             float k = 0.8f + age * 0.012f;
-            ci.DrawSetTransform(origin + new Vector2(80 * (1 - k), 200 * (1 - k) - 6) * sc, 0, new Vector2(sc * k, sc * k));
-            pen.Clip = Oval.Select(p => (p - new Vector2(80 * (1 - k), 200 * (1 - k) - 6)) / k).ToArray();
+            pen.Offset = new Vector2(80 * (1 - k), 200 * (1 - k) - 6);
+            pen.Clip = Oval.Select(p => (p - pen.Offset) / k).ToArray();
             pen.Scale = 1 / k;
             noseLen = 4 + noseLen * 0.3f; hook = -1.5f; chinX = 1.5f;
         }
@@ -426,10 +508,7 @@ public static class PortraitArt
             pen.Fill(band, Ink with { A = .8f });
         }
 
-        ci.DrawSetTransform(origin, 0, new Vector2(sc, sc));
-        if (frame && ResourceLoader.Exists(FramePath(s.Year)))
-            ci.DrawTextureRect(GD.Load<Texture2D>(FramePath(s.Year)), new Rect2(0, 0, 160, 200), false);
-        ci.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+
     }
 
     private static Vector2[] Intersect(this Vector2[] a, Vector2[] b) => Geometry2D.IntersectPolygons(a, b).FirstOrDefault() ?? Array.Empty<Vector2>();
@@ -441,7 +520,7 @@ public partial class Portrait : Control
     private PortraitSpec? _spec;
     public PortraitSpec? Spec { get => _spec; set { _spec = value; QueueRedraw(); } }
     public bool Framed { get; set; } = true;
-    public Portrait() { CustomMinimumSize = new Vector2(80, 100); MouseFilter = MouseFilterEnum.Pass; }
+    public Portrait() { TextureFilter = TextureFilterEnum.LinearWithMipmaps; CustomMinimumSize = new Vector2(80, 100); MouseFilter = MouseFilterEnum.Pass; }
     public Portrait(PortraitSpec spec, float width = 80) : this() { _spec = spec; CustomMinimumSize = new Vector2(width, width * 1.25f); }
     public override void _Draw() { if (_spec != null) PortraitArt.Draw(this, new Rect2(Vector2.Zero, Size), _spec, Framed); }
 }

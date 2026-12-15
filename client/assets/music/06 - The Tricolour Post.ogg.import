@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cw8h63exy2w26"
+path="res://.godot/imported/06 - The Tricolour Post.ogg-9ae7ff390c93d1a906ac0cc58fc1eba1.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/06 - The Tricolour Post.ogg"
+dest_files=["res://.godot/imported/06 - The Tricolour Post.ogg-9ae7ff390c93d1a906ac0cc58fc1eba1.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

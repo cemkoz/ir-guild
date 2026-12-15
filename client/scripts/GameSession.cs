@@ -12,7 +12,13 @@ namespace IRGuild.Client;
 public sealed class GameSession
 {
     public const int EndYear = 1914;
-    public Simulation Sim { get; }
+    // A guest swaps in the host's replayed world when resync completes.
+    private readonly Simulation? _singlePlayer;
+    public Simulation Sim
+    {
+        get => Net?.Sim ?? _singlePlayer ?? throw new InvalidOperationException("Match not started.");
+        private init => _singlePlayer = value;
+    }
     public GameData Data => Sim.Data;
     public WorldSnapshot Snap { get; private set; }
     public string StartOption { get; }
@@ -26,6 +32,7 @@ public sealed class GameSession
 
     /// <summary>Monthly price history per "city/good" (and net worth per firm id), oldest first.</summary>
     public readonly Dictionary<string, List<long>> PriceHistory = new();
+    public readonly Dictionary<string, List<long>> CirculationHistory = new();
     public readonly Dictionary<string, List<long>> NetWorthHistory = new();
     /// <summary>Your house's accounts at each month start (the month just closed), oldest first: feeds the Ledger.</summary>
     public readonly List<(int Year, int Month, FirmSnapshot Accounts)> MyMonths = new();
@@ -33,9 +40,9 @@ public sealed class GameSession
     /// <param name="aiHouses">Rival AI houses (ADR-015); null = the scenario default.</param>
     public GameSession(string startOption, ulong seed, int? aiHouses = null, string? aiDifficulty = null)
     {
-        StartOption = startOption;
         Seed = seed;
         Sim = new Simulation(GameData.LoadEmbedded(), seed, startOption, interactiveDebates: true, aiHouses: aiHouses, aiDifficulty: aiDifficulty); // Great Debates pause the game (ADR-011)
+        StartOption = Sim.StartOptionId ?? startOption;
         Me = Simulation.PlayerFirmId;
         Snap = Sim.Snapshot();
         Record();
@@ -47,7 +54,7 @@ public sealed class GameSession
         Net = net;
         StartOption = net.StartOption ?? "";
         Seed = net.Seed;
-        Sim = net.Sim ?? throw new InvalidOperationException("Match not started.");
+        if (!net.Started) throw new InvalidOperationException("Match not started.");
         Me = net.MyFirm ?? throw new InvalidOperationException("No seat.");
         net.Stepped += () => { if (GameClock.IsMonthStart(Sim.Tick)) { Snap = Sim.Snapshot(); Record(); } };
         net.Notice += s => NetLog.Add(s);
@@ -58,18 +65,25 @@ public sealed class GameSession
     /// <summary>Null in single player.</summary>
     public LockstepPeer? Net { get; }
     public bool IsGuest => Net is { IsHost: false };
+    public bool Resyncing => Net is LockstepGuest { Resyncing: true, Disconnected: false };
     /// <summary>Joins, leaves, chat and sync warnings, oldest first.</summary>
     public readonly List<string> NetLog = new();
+    private SectorGuide? _sectors;
+    internal SectorGuide Sectors => _sectors ??= new(Data);
+    internal readonly HashSet<GoodsView> ExpandedGoods = new();
 
     /// <summary>Apply whatever the network delivered since last frame. True when the world changed.</summary>
     public bool PumpNet()
     {
         if (Net is null) return false;
         long t = Sim.Tick; int n = Sim.CommandLog.Count, logs = NetLog.Count;
+        bool wasResyncing = Resyncing;
         Net.Poll();
-        if (t == Sim.Tick && n == Sim.CommandLog.Count && logs == NetLog.Count) return false;
+        // A journal chunk can change the status without advancing time, even when paused.
+        bool statusChanged = wasResyncing != Resyncing || logs != NetLog.Count;
+        if (t == Sim.Tick && n == Sim.CommandLog.Count && !statusChanged) return false;
         Snap = Sim.Snapshot();
-        NewWeek = Sim.Tick / GameClock.DaysPerWeek != t / GameClock.DaysPerWeek || n != Sim.CommandLog.Count || t == Sim.Tick;
+        NewWeek = statusChanged || Sim.Tick / GameClock.DaysPerWeek != t / GameClock.DaysPerWeek || n != Sim.CommandLog.Count || t == Sim.Tick;
         Changed?.Invoke();
         return true;
     }
@@ -168,15 +182,39 @@ public sealed class GameSession
     public long Holding(string city, string good) =>
         Player.Inventory.Where(i => i.City == city && i.Good == good).Sum(i => i.Quantity);
 
+    // The snapshot's Produced counter is cumulative. Keep two month boundaries so
+    // a new campaign or a mid-month multiplayer join never reports a partial month.
+    private readonly Dictionary<(string city, string good), long> _priorProduction = new();
+    private readonly Dictionary<(string city, string good), (long Town, long Own)> _output = new();
+    public (long Town, long Own)? OutputLastMonth(string city, string good)
+        => _output.TryGetValue((city, good), out var result) ? result : null;
+
     private void Record()
     {
+        if (Snap.Press != null)
+            foreach (var p in Snap.Press.Papers.Where(p => p.Active))
+            {
+                if (!CirculationHistory.TryGetValue(p.Id, out var counts)) CirculationHistory[p.Id] = counts = new();
+                counts.Add(p.Circulation);
+            }
+        bool monthStart = GameClock.IsMonthStart(Snap.Tick);
         foreach (var c in Snap.Cities)
+        {
+            var flows = Routes.RoutePlan.OwnFlows(this, c.Id);
             foreach (var m in c.Markets)
             {
+                var pair = (c.Id, m.Good);
+                if (monthStart)
+                {
+                    if (_priorProduction.TryGetValue(pair, out long before))
+                        _output[pair] = (m.Produced - before, flows.GetValueOrDefault(m.Good).Made);
+                    _priorProduction[pair] = m.Produced;
+                }
                 string key = c.Id + "/" + m.Good;
                 if (!PriceHistory.TryGetValue(key, out var list)) PriceHistory[key] = list = new List<long>();
                 list.Add(m.PriceFarthings);
             }
+        }
         foreach (var f in Snap.Firms)
         {
             if (!NetWorthHistory.TryGetValue(f.Id, out var list)) NetWorthHistory[f.Id] = list = new List<long>();

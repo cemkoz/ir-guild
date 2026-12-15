@@ -24,8 +24,8 @@ public partial class Main
         _dock = new PanelContainer { Visible = false, MouseFilter = MouseFilterEnum.Stop };
         _dock.AddThemeStyleboxOverride("panel", UiTheme.Box(UiTheme.Parchment, UiTheme.Rule, 1, 2, 16, 10));
         _dock.SetAnchorsPreset(LayoutPreset.BottomWide);
-        _dock.OffsetLeft = CardMargin;
-        _dock.OffsetRight = -CardWidth - 2 * CardMargin;
+        _dock.OffsetLeft = RailWidth + CardMargin;
+        _dock.OffsetRight = -CardMargin;
         _dock.OffsetBottom = -StripHeight - CardMargin;
         _dock.OffsetTop = -StripHeight - CardMargin - DockHeight;
         return _dock;
@@ -55,7 +55,7 @@ public partial class Main
         var mine = new HashSet<string>(g.Player.Inventory.Where(i => i.Quantity > 0).Select(i => i.Good));
         foreach (var b in g.Snap.Buildings.Where(b => b.Firm == g.Me && b.City == _city))
             foreach (var o in RecipeOf(b).Outputs.Concat(RecipeOf(b).Inputs)) mine.Add(g.Data.Goods[o.Good].Id);
-        var goods = g.Data.Goods.Where(gd => g.Known(gd) && g.Market(_city, gd.Id).HasMarket)
+        var goods = new GoodsList(g, GoodsView.Town, _city).Items.Where(gd => g.Market(_city, gd.Id).Status == GoodStatus.Active)
             .OrderBy(gd => gd.Id == _pinnedGood ? 0 : mine.Contains(gd.Id) ? 1 : 2).ThenBy(gd => gd.Name, StringComparer.Ordinal).Take(6);
         foreach (var gd in goods)
         {
@@ -65,6 +65,8 @@ public partial class Main
             nm.SizeFlagsHorizontal = SizeFlags.ExpandFill;
             line.AddChild(nm);
             var price = Ui.Label(Ui.Money(m.PriceFarthings * Ui.Lot(gd)), 15, UiTheme.Ink);
+            price.TooltipText = Ui.UnitPrice(m.PriceFarthings, gd);
+            price.MouseFilter = Control.MouseFilterEnum.Pass;
             price.HorizontalAlignment = HorizontalAlignment.Right;
             price.CustomMinimumSize = new Vector2(80, 0);
             line.AddChild(price);
@@ -78,7 +80,7 @@ public partial class Main
             line.AddChild(c);
             string gid = gd.Id;
             var cell = new Button { Flat = true, CustomMinimumSize = new Vector2(0, 28), TooltipText = $"Open {gd.Name} in the Price-Current" };
-            cell.Pressed += () => ShowPriceBook(gid);
+            cell.Pressed += () => ShowPriceBook(gid, _city);
             line.MouseFilter = MouseFilterEnum.Ignore;
             foreach (var ch in line.GetChildren()) if (ch is Control cc) cc.MouseFilter = MouseFilterEnum.Ignore;
             line.SetAnchorsPreset(LayoutPreset.FullRect);
@@ -93,7 +95,7 @@ public partial class Main
         ship.CustomMinimumSize = new Vector2(300, 0);
         var afloat = g.Snap.Shipments.Where(s => s.Firm == g.Me).OrderBy(s => s.ArrivalTick).ToList();
         ship.AddChild(Ui.Caps($"ON THE WAY · {afloat.Count} CONSIGNMENT{(afloat.Count == 1 ? "" : "S")}", 11, UiTheme.InkSoft));
-        if (afloat.Count == 0) ship.AddChild(Ui.Italic("Nothing of yours is on the road or at sea.", 14, UiTheme.InkSoft, true));
+        if (afloat.Count == 0) ship.AddChild(Ui.Italic("No shipments in transit.", 14, UiTheme.InkSoft, true));
         foreach (var s in afloat.Take(6))
         {
             var gd = g.Good(s.Good);
@@ -119,7 +121,7 @@ public partial class Main
         // 3. The pinned good, by town, two years.
         var pin = Ui.Column(2);
         pin.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        if (_pinnedGood is null || !g.Data.Goods.Any(x => x.Id == _pinnedGood))
+        if (_pinnedGood is null || !g.Snap.Goods.Any(x => x.Id == _pinnedGood && x.Status is not (GoodStatus.NotYet or GoodStatus.Closed)))
         {
             pin.AddChild(Ui.Caps("PINNED GOOD", 11, UiTheme.InkSoft));
             pin.AddChild(Ui.Italic("Pin a good in the Price-Current to follow it here.", 14, UiTheme.InkSoft, true));
@@ -130,10 +132,10 @@ public partial class Main
             var gd = g.Good(_pinnedGood);
             var head = Ui.Row(Ui.Caps("PINNED · " + gd.Name.ToUpperInvariant() + " · PER " + Ui.PerUnit(gd).ToUpperInvariant() + " · 2 YEARS", 11, UiTheme.InkSoft));
             head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-            var open = Ui.Button("Open", () => ShowPriceBook(gd.Id), "Open in the Price-Current");
+            var open = Ui.Button("Open", () => ShowPriceBook(gd.Id, _pinnedTown), "Open in the Price-Current");
             open.Flat = true;
             head.AddChild(open);
-            var unpin = Ui.Button("Unpin", () => { _pinnedGood = null; RefreshDock(); });
+            var unpin = Ui.Button("Unpin", () => { _pinnedGood = null; _pinnedTown = null; RefreshDock(); });
             unpin.Flat = true;
             head.AddChild(unpin);
             pin.AddChild(head);

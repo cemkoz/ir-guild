@@ -105,6 +105,9 @@ public partial class Main
         {
             return kind switch
             {
+                "worth" when _game?.Snap.Firms.FirstOrDefault(f => f.Id == id) is { } firm => ("Net worth", WorthAmounts(firm)),
+                "treasury" => TreasuryTip(id),
+                "marketgood" => MarketGoodTip(id),
                 "good" or "pricebook" => GoodTip(id),
                 "town" => TownTip(id),
                 "term" => TermTip(id),
@@ -131,6 +134,91 @@ public partial class Main
     }
     private static RichLabel TipFoot(string markup) => TipText(markup, 12, UiTheme.InkSoft);
 
+    private static GridContainer TipAmounts(params (string Label, string Amount)[] rows)
+    {
+        var table = new GridContainer
+        {
+            Columns = 2,
+            CustomMinimumSize = new Vector2(Ui.Scale(234), 0),
+            MouseFilter = MouseFilterEnum.Ignore
+        };
+        table.AddThemeConstantOverride("h_separation", Ui.Scale(18));
+        table.AddThemeConstantOverride("v_separation", 3);
+        foreach (var (name, value) in rows)
+        {
+            table.AddChild(Ui.Label(name, 15, UiTheme.InkSoft));
+            var amount = Ui.Label(value, 15);
+            amount.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            amount.HorizontalAlignment = HorizontalAlignment.Right;
+            table.AddChild(amount);
+        }
+        return table;
+    }
+
+    private static VBoxContainer WorthAmounts(FirmSnapshot firm)
+    {
+        var col = TipColumn();
+        void Row(string name, long amount)
+        {
+            var figure = Ui.Label(Ui.Money(amount), 15);
+            figure.HorizontalAlignment = HorizontalAlignment.Right;
+            figure.CustomMinimumSize = new Vector2(Ui.Scale(118), 0);
+            var label = Ui.Label(name, 15, UiTheme.InkSoft);
+            label.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            col.AddChild(Ui.Row(label, figure));
+        }
+        if (firm.NetWorthParts is { } parts)
+        {
+            Row("Cash", firm.Cash);
+            Row("Stock", parts.Stock);
+            Row("Works", parts.Plant);
+            Row("Shares", parts.Shares);
+            Row("Land", parts.Land);
+            Row("Less debts", -parts.Debts);
+            col.AddChild(Ui.Rule());
+        }
+        Row("Net worth", firm.NetWorth);
+        return col;
+    }
+
+    private (string, Control)? TreasuryTip(string id)
+    {
+        if (_game is not { } g) return null;
+        var p = g.Player;
+        var col = TipColumn();
+        switch (id)
+        {
+            case "networth":
+                col.AddChild(TipAmounts(WealthSources(g).Select(x => (x.Name, Ui.Money(x.Value))).ToArray()));
+                col.AddChild(Ui.Rule());
+                col.AddChild(TipAmounts(("Net worth", Ui.Money(p.NetWorth))));
+                break;
+            case "month":
+                var rows = new List<(string, string)>();
+                foreach (var line in AccountLines.TakeWhile(line => line.Id != "profit"))
+                {
+                    long amount = line.Value(p);
+                    if (line.Cost && amount == 0) continue;
+                    rows.Add((line.Name, Ui.Money(line.Cost ? -amount : amount)));
+                }
+                if (rows.Count == 1) rows.Add(("Costs", Ui.Money(0)));
+                col.AddChild(TipAmounts(rows.ToArray()));
+                col.AddChild(Ui.Rule());
+                col.AddChild(TipAmounts(("Operating profit", (p.LastMonthProfit > 0 ? "+" : "") + Ui.Money(p.LastMonthProfit))));
+                break;
+            case "credit":
+                col.AddChild(TipAmounts(
+                    ("Credit limit", Ui.Money(p.CreditLimit)),
+                    ("Drawn", Ui.Money(Math.Max(0, -p.Cash))),
+                    ("Over limit", Ui.Money(Math.Max(0, -p.Cash - p.CreditLimit)))));
+                col.AddChild(TipFoot("Open Loans to review the next monthly check."));
+                break;
+            default:
+                return null;
+        }
+        return ("", col);
+    }
+
     // ---- Goods: price here, the last two years, supply and demand, where it's cheap and dear, chain ----
 
     private (string, Control)? GoodTip(string id)
@@ -140,11 +228,12 @@ public partial class Main
         var gd = g.Data.Goods.FirstOrDefault(x => x.Id == id);
         if (gd == null) return null;
         var col = TipColumn();
-        string town = g.Market(_city, id).HasMarket ? _city : g.Snap.Cities.FirstOrDefault(c => !c.Abroad && g.Market(c.Id, id).HasMarket)?.Id ?? _city;
+        string town = g.Market(_city, id).Status is GoodStatus.Active or GoodStatus.Dormant ? _city : g.Snap.Cities.FirstOrDefault(c => !c.Abroad && g.Market(c.Id, id).Status == GoodStatus.Active)?.Id ?? _city;
         var m = g.Market(town, id);
         if (!g.Known(gd))
             col.AddChild(TipText($"Not yet made in Britain (from {gd.FromYear})."));
-        else if (m.HasMarket)
+        else if (m.Status == GoodStatus.Dormant) col.AddChild(TipText($"No trade here in [town:{town}].", 15, UiTheme.InkSoft));
+        else if (m.Status == GoodStatus.Active)
         {
             double rel = m.PriceFarthings / (double)Math.Max(1, gd.BasePriceFarthings);
             col.AddChild(TipText($"[b]{Ui.UnitPrice(m.PriceFarthings, gd)}[/b] in [town:{town}], ×{rel.ToString("0.00", CultureInfo.InvariantCulture)} of normal", 16));
@@ -162,13 +251,13 @@ public partial class Main
             if (t.Kind == "supply") sup += t.MeanPermille; else dem += t.MeanPermille;
         string Dir(long p) => p > 2 ? "growing" : p < -2 ? "falling" : "steady";
         string pressure = dem - sup > 2 ? "dearer" : dem - sup < -2 ? "cheaper" : "steady";
-        if (m.HasMarket) col.AddChild(TipText($"On the market here: {Ui.Qty(m.Stock)} {gd.Unit}"));
+        if (m.Status == GoodStatus.Active) col.AddChild(TipText($"On the market here: {Ui.Qty(m.Stock)} {gd.Unit}"));
         if (sup != 0 || dem != 0)
             col.AddChild(TipText($"Supply {Dir(sup)} ({TipPct(sup)}/decade), demand {Dir(dem)} ({TipPct(dem)}/decade): tending [b]{pressure}[/b]"));
         else col.AddChild(TipText("No [term:secular trend] announced for it."));
 
         // Cheapest and dearest town.
-        var towns = g.Snap.Cities.Where(c => !c.Abroad && g.Market(c.Id, id).HasMarket).Select(c => (c.Id, p: g.Market(c.Id, id).PriceFarthings)).OrderBy(x => x.p).ToList();
+        var towns = g.Snap.Cities.Where(c => !c.Abroad && g.Market(c.Id, id).Status == GoodStatus.Active).Select(c => (c.Id, p: g.Market(c.Id, id).PriceFarthings)).OrderBy(x => x.p).ToList();
         if (towns.Count > 1)
             col.AddChild(TipText($"Cheapest in [town:{towns[0].Id}] {Ui.Money(towns[0].p * Ui.Lot(gd))}, dearest in [town:{towns[^1].Id}] {Ui.Money(towns[^1].p * Ui.Lot(gd))}"));
 
@@ -200,14 +289,14 @@ public partial class Main
         var c = g.Snap.Cities.FirstOrDefault(x => x.Id == id);
         if (c == null) return null;
         col.AddChild(TipText($"Population [b]{Ui.Qty(c.Population)}[/b]" + (c.Region is { Length: > 0 } r ? $" · {r}" : "") + (c.Abroad ? " · overseas" : "")));
-        int markets = c.Markets.Count(x => x.HasMarket && g.Known(x.Good));
+        int markets = c.Markets.Count(x => x.Status == GoodStatus.Active);
         int vacant = c.Plots.Count(p => p.Building == null);
         col.AddChild(TipText($"{markets} goods traded · {vacant} of {c.Plots.Count} plots vacant"));
         int mineHere = g.Snap.Buildings.Count(b => b.City == id && b.Firm == g.Me);
         int rivals = g.Snap.Buildings.Count(b => b.City == id && b.Firm != g.Me);
         col.AddChild(TipText($"Your works here: {mineHere} · rivals': {rivals}"));
         // What is cheap here: the goods furthest below their normal price.
-        var cheap = c.Markets.Where(x => x.HasMarket && g.Known(x.Good)).OrderBy(x => x.PriceFarthings / (double)Math.Max(1, g.Good(x.Good).BasePriceFarthings)).Take(3).Select(x => $"[good:{x.Good}]").ToList();
+        var cheap = c.Markets.Where(x => x.Status == GoodStatus.Active).OrderBy(x => x.PriceFarthings / (double)Math.Max(1, g.Good(x.Good).BasePriceFarthings)).Take(3).Select(x => $"[good:{x.Good}]").ToList();
         if (cheap.Count > 0) col.AddChild(TipText("Cheapest here against normal: " + string.Join(", ", cheap)));
         col.AddChild(TipFoot("Click for the town in the Compendium"));
         return (c.Name, col);
@@ -264,7 +353,7 @@ public partial class Main
         var col = TipColumn();
         var bt = g.Data.BuildingTypes.FirstOrDefault(b => b.Id == t.BuildingType);
         col.AddChild(TipText($"A method for the [arts:{t.BuildingType}], since {t.FromYear}" + (t.Obsolete ? " (obsolete)" : "")));
-        col.AddChild(TipText($"Build [b]{Ui.Money(t.BuildCostPerLevel)}[/b] · wages {Ui.Money(t.WagesPerLevel)} a month"));
+        col.AddChild(TipAmounts(("Build cost", Ui.Money(t.BuildCostPerLevel)), ("Monthly wages", Ui.Money(t.WagesPerLevel))));
         if (t.SharePermille > 0) col.AddChild(TipText($"{t.SharePermille / 10.0:0.#}% of British capacity uses it"));
         if (t.PatentUntilYear > g.Snap.Year) col.AddChild(TipText($"Under patent until {t.PatentUntilYear}: a licence is paid on every run"));
         col.AddChild(TipFoot("Click for the Compendium"));

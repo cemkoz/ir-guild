@@ -1523,5 +1523,55 @@
   "town": 12,
   "wharf": 6
  },
- "notes": "Cropped district of the City, c.1780. Thames along the south edge (south bank beyond the frame; London Bridge leaves the plan at the bottom). Cathedral (plan, west end left) and the fortress precinct are drawn in plan.svg only, as decorative landmarks (no plot). 'pithead' plots here (edge_4, edge_5) are brick-fields / clay pits at the north-east edge, not coal pits."
+ "notes": "Cropped district of the City, c.1780. Thames along the south edge (south bank beyond the frame; London Bridge leaves the plan at the bottom). Cathedral (plan, west end left) and the fortress precinct are drawn in plan.svg only, as decorative landmarks (no plot). 'pithead' plots here (edge_4, edge_5) are brick-fields / clay pits at the north-east edge, not coal pits.",
+ "civicSites": [
+  [
+   1174,
+   926
+  ],
+  [
+   534,
+   1026
+  ],
+  [
+   1814,
+   866
+  ],
+  [
+   734,
+   586
+  ],
+  [
+   1454,
+   486
+  ],
+  [
+   854,
+   986
+  ],
+  [
+   1094,
+   526
+  ],
+  [
+   174,
+   1046
+  ],
+  [
+   2214,
+   846
+  ],
+  [
+   1894,
+   326
+  ],
+  [
+   774,
+   146
+  ],
+  [
+   454,
+   726
+  ]
+ ]
 }

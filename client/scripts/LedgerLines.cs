@@ -39,7 +39,7 @@ public partial class Main
     {
         var g = _game!;
         var lines = g.Snap.Lines;
-        if (lines is null || lines.Count == 0) return EmptyFolio("No projects", "This game has no canal or railway projects.");
+        if (lines is null || lines.Count == 0) return EmptyFolio("No projects", "No canals or railways proposed.");
         var widths = new float[] { 150, 110, 100 };
         long stakes = lines.Sum(l => MyStake(g, l)), divs = lines.Sum(l => MyDividend(g, l));
         list.AddChild(Ui.Italic($"Your stakes {Ui.Money(stakes)} · dividends last month {Ui.Money(divs)}", 15, UiTheme.InkSoft));
@@ -62,9 +62,9 @@ public partial class Main
                 list.AddChild(LedgerRow("line" + l.Id, null, l.Name, $"{(l.Kind == "canal" ? "Canal" : "Railway")} · {RouteText(g, l)} · {when}",
                     new (string, Color?)[]
                     {
-                        (StageName(l.Stage), l.Stage == "bill" ? UiTheme.Bad : null),
-                        (mine > 0 ? Ui.Money(mine) : "–", mine > 0 ? null : UiTheme.InkSoft),
-                        (div > 0 ? "+" + Ui.Money(div) : "–", div > 0 ? UiTheme.Good : UiTheme.InkSoft),
+                        (StageName(l.Stage), l.Stage == "bill" ? Palette.Umber : null),
+                        (Ui.Money(mine), mine > 0 ? null : UiTheme.InkSoft),
+                        (mine > 0 && l.Stage == "open" ? (div > 0 ? "+" : "") + Ui.Money(div) : "–", div > 0 ? UiTheme.Good : UiTheme.InkSoft),
                     }, widths));
             }
         }
@@ -94,8 +94,8 @@ public partial class Main
             $"{RouteText(g, l)}. {StageName(l.Stage)}.");   // Notes carry calibration sources, not player text
         col.AddChild(Figs(("CAPITAL", Ui.Money(l.Stage == "open" ? l.CapitalNowFarthings : l.CapitalFarthings), UiTheme.Ink),
             ("SUBSCRIBED", Ui.Money(l.SubscribedFarthings), UiTheme.Ink),
-            ("YOUR STAKE", mine > 0 ? Ui.Money(mine) : "–", UiTheme.Ink),
-            ("BUILD", $"{l.BuildMonths / 12} yr", UiTheme.Ink)));
+            ("YOUR STAKE", Ui.Money(mine), UiTheme.Ink),
+            ("BUILD", l.BuildMonths % 12 == 0 ? $"{l.BuildMonths / 12} yr" : $"{l.BuildMonths} mo", UiTheme.Ink)));
 
         switch (l.Stage)
         {
@@ -109,6 +109,7 @@ public partial class Main
                     var b = Ui.Button($"Promote the {(l.Kind == "canal" ? "canal" : "railway")} ({Ui.Money(l.ActFeeFarthings)})",
                         () => g.Do(new PromoteLineCommand(g.Tick, g.Me, l.Id)));
                     b.Disabled = g.Player.Cash < l.ActFeeFarthings;
+                    if (b.Disabled) b.TooltipText = $"Requires {Ui.Money(l.ActFeeFarthings)} in cash. You hold {Ui.Money(g.Player.Cash)}.";
                     col.AddChild(b);
                 }
                 break;
@@ -133,7 +134,7 @@ public partial class Main
             default:
                 long div = MyDividend(g, l);
                 col.AddChild(Figs(("NET REVENUE / MO", Ui.Money(l.RevenueLastMonthFarthings), UiTheme.Ink),
-                    ("YOUR DIVIDEND / MO", div > 0 ? "+" + Ui.Money(div) : "–", div > 0 ? UiTheme.Good : UiTheme.InkSoft),
+                    ("YOUR DIVIDEND / MO", mine > 0 ? (div > 0 ? "+" : "") + Ui.Money(div) : "–", div > 0 ? UiTheme.Good : UiTheme.InkSoft),
                     ("YIELD / YR", l.CapitalNowFarthings > 0 ? (l.RevenueLastMonthFarthings * 12m * 100 / l.CapitalNowFarthings).ToString("0.0", CultureInfo.InvariantCulture) + "%" : "–", UiTheme.Ink)));
                 col.AddChild(Ui.Label($"Open since {l.OpenedYear}. Tolls are shared among the subscribers in proportion to their capital; outside investors hold the rest. "
                     + "Subscriptions close once a line is open.", 14, UiTheme.InkSoft, true));
@@ -143,7 +144,12 @@ public partial class Main
         {
             col.AddChild(Ui.Heading("Subscribers"));
             foreach (var s in l.Subscriptions.OrderByDescending(s => s.Farthings))
-                col.AddChild(Ui.Label($"{FirmName(g, s.Firm)}: {Ui.Money(s.Farthings)}", 14, s.Firm == g.Me ? UiTheme.Ink : UiTheme.InkSoft));
+                {
+                var ink = s.Firm == g.Me ? UiTheme.Ink : UiTheme.InkSoft;
+                var amount = Ui.Label(Ui.Money(s.Farthings), 14, ink);
+                amount.HorizontalAlignment = HorizontalAlignment.Right;
+                col.AddChild(Ui.Row(Ui.Label(FirmName(g, s.Firm), 14, ink, true), amount));
+            }
         }
         return Ui.Scroll(col);
     }
@@ -161,6 +167,7 @@ public partial class Main
             long f = Math.Min(pounds * 960, left);
             var b = Ui.Button($"Subscribe {Ui.Money(f)}", () => g.Do(new SubscribeLineCommand(g.Tick, g.Me, l.Id, f)));
             b.Disabled = g.Player.Cash < f;
+            if (b.Disabled) b.TooltipText = $"Requires {Ui.Money(f)} in cash. You hold {Ui.Money(g.Player.Cash)}.";
             row.AddChild(b);
             if (f == left) break;
         }

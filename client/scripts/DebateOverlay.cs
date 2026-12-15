@@ -10,7 +10,7 @@ namespace IRGuild.Client;
 
 /// <summary>
 /// The Great Debate sheet (Acts note §3b, ADR-011). The game is paused while it is open. Phases: sealed pledge, one speech
-/// (arguments picked from menus; the sim only ever sees labels), one rebuttal, then the division with its decomposition.
+/// (the clerk interprets the draft and choices), one rebuttal, then the division with its decomposition.
 /// </summary>
 public partial class DebateOverlay : Control
 {
@@ -25,7 +25,7 @@ public partial class DebateOverlay : Control
     private readonly HashSet<string> _addr = new(), _frames = new(), _claims = new(), _contests = new();
     private readonly Dictionary<string, Claim> _claimById = new();
 
-    // Free-text speeches (online rooms whose relay can classify): draft survives rebuilds; speeches heard this debate.
+    // The local draft survives roster updates. Spoken text from other players stays in this debate.
     private string _draft = "";
     private bool _speaking, _typing, _rebuilding;
     private IRGuild.Net.LockstepPeer? _heardFrom;
@@ -55,8 +55,8 @@ public partial class DebateOverlay : Control
             string key = d.Act + "/" + d.Phase + "/" + string.Join(",", d.Seats.Select(s => $"{s.Pledged}{s.Spoke}{s.Rebutted}{s.Abstained}"));
             if (key != _key)
             {
-                if (!_key.StartsWith(d.Act + "/")) { _heard.Clear(); _draft = ""; }
-                if (!_key.StartsWith(d.Act + "/" + d.Phase + "/")) { _addr.Clear(); _frames.Clear(); _claims.Clear(); _contests.Clear(); _speaking = false; }
+                if (!_key.StartsWith(d.Act + "/")) { _heard.Clear(); _draft = ""; _speechTab = 0; }
+                if (!_key.StartsWith(d.Act + "/" + d.Phase + "/")) { _addr.Clear(); _frames.Clear(); _claims.Clear(); _contests.Clear(); _speaking = _typing = false; }
                 _key = key;
                 Rebuild();
             }
@@ -95,12 +95,19 @@ public partial class DebateOverlay : Control
         var center = new CenterContainer();
         center.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(center);
-        var panel = new PanelContainer { CustomMinimumSize = new Vector2(820, 0) };
-        panel.AddThemeStyleboxOverride("panel", UiTheme.Box(Palette.PaperLight, Palette.Prussian, 2, 2, 28, 22));
+        var composing = _g!.Snap.Politics?.Debate?.Phase == "Speech";
+        // Keep the same sheet through pledge, speech, rebuttal and division.
+        var panel = new PanelContainer { CustomMinimumSize = new Vector2(1210, 0) };
+        panel.AddThemeStyleboxOverride("panel", UiTheme.Box(composing ? Palette.Paper : Palette.PaperLight, Palette.Prussian, 2, 2, 20, 16));
         center.AddChild(panel);
-        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(780, 640), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        var scroll = new ScrollContainer
+        {
+            CustomMinimumSize = new Vector2(0, 655),
+            HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever,
+            VerticalScrollMode = ScrollContainer.ScrollMode.Reserve
+        };
         panel.AddChild(scroll);
-        var col = Ui.Column(10);
+        var col = Ui.Column(composing ? 8 : 10);
         scroll.AddChild(col);
         var g = _g!;
         var pol = g.Snap.Politics!;
@@ -113,14 +120,18 @@ public partial class DebateOverlay : Control
     private void BuildDebate(VBoxContainer col, GameSession g, PoliticsSnapshot pol, DebateSnapshot d)
     {
         var act = pol.Acts.First(a => a.Id == d.Act);
-        col.AddChild(Ui.Label("A GREAT DEBATE · THE GAME IS PAUSED", 12, Palette.Prussian));
-        col.AddChild(Ui.Label(act.Name, 24));
-        col.AddChild(Ui.Label(EffectsLine(g, act), 14, UiTheme.InkSoft, true));
-        col.AddChild(Stepper(d.Phase));
-        col.AddChild(Ui.Label($"Chance the Ayes carry it now: {ParliamentPanel.Pct(d.DivisionPermilleNow)}", 16, Palette.Prussian));
-        col.AddChild(Ui.Rule());
-
         var me = d.Seats.FirstOrDefault(s => s.Firm == g.Me);
+        if (d.Phase == "Speech" && me != null)
+            SpeechHeader(col, g, d, act, me);
+        else
+        {
+            col.AddChild(Ui.Label("A GREAT DEBATE · THE GAME IS PAUSED", 12, Palette.Prussian));
+            col.AddChild(Ui.Label(act.Name, 24, UiTheme.Ink, true));
+            col.AddChild(Ui.Label(EffectsLine(g, act), 14, UiTheme.InkSoft, true));
+            col.AddChild(Stepper(d.Phase));
+            col.AddChild(Ui.Label($"Chance of passing   {ParliamentPanel.Pct(d.DivisionPermilleNow)}", 16, Palette.Prussian));
+            col.AddChild(Ui.Rule());
+        }
         if (me is null) { col.AddChild(Ui.Label("Your family has no voice in this debate.", 14, UiTheme.InkSoft)); }
         else switch (d.Phase)
         {
@@ -129,6 +140,7 @@ public partial class DebateOverlay : Control
             default: Rebuttal(col, g, pol, d, me); break;
         }
 
+        if (g.Net is null && d.Phase == "Speech" && me != null) return;
         col.AddChild(Ui.Rule());
         col.AddChild(Ui.Label("MEMBERS", 12, UiTheme.InkSoft));
         foreach (var s in d.Seats)
@@ -141,12 +153,10 @@ public partial class DebateOverlay : Control
             };
             string side = s.Side > 0 ? "Aye" : s.Side < 0 ? "No" : "";
             string money = d.Phase != "Pledge" && s.PledgeFarthings > 0 ? $" · {Ui.Money(s.PledgeFarthings)}" : "";
-            col.AddChild(Ui.Label($"{ParliamentPanel.FirmName(g, s.Firm)} — {state} {side}{money}", 14));
+            col.AddChild(Ui.Label($"{ParliamentPanel.FirmName(g, s.Firm)} — {state} {side}{money}", 14, UiTheme.Ink, true));
         }
-        if (g.Net is null)
-            col.AddChild(Ui.Label("Single player: the House waits for you.", 12, UiTheme.InkSoft));
-        else
-            col.AddChild(Ui.Label("Pledges stay sealed until every member has pledged. A phase closes after two minutes if someone is away.", 12, UiTheme.InkSoft, true));
+        if (g.Net != null)
+            col.AddChild(Ui.Label("A phase closes after two minutes if a member is away.", 12, UiTheme.InkSoft, true));
     }
 
     private static Control Stepper(string phase)
@@ -166,7 +176,7 @@ public partial class DebateOverlay : Control
     {
         col.AddChild(Folio.Section(1, "Whip and pledge"));
         if (me.Pledged) { col.AddChild(Ui.Label("Your pledge is sealed. Waiting for the other members.", 15)); return; }
-        col.AddChild(Ui.Label("Commit money and your seats to one side. Pledges are revealed together, so nobody can outbid you at the last moment.", 14, UiTheme.InkSoft, true));
+        col.AddChild(Ui.Label("Commit money and seats to one side. All pledges are revealed together.", 14, UiTheme.InkSoft, true));
         var side = new OptionButton();
         side.AddItem("Aye: for the bill"); side.AddItem("No: against it");
         side.Selected = _side > 0 ? 0 : 1;
@@ -178,84 +188,6 @@ public partial class DebateOverlay : Control
         col.AddChild(Ui.Row(side, amt,
             Ui.Button("Seal pledge", () => g.Do(new DebatePledgeCommand(g.Tick, g.Me, d.Act, _side > 0 ? "aye" : "no", Amounts[_amountIx] * Money.FarthingsPerPound))),
             Ui.Button("Stay out of it", () => g.Do(new DebateAbstainCommand(g.Tick, g.Me, d.Act)))));
-    }
-
-    private void Speech(VBoxContainer col, GameSession g, PoliticsSnapshot pol, DebateSnapshot d, ActSnapshot act, DebateSeatSnapshot me)
-    {
-        col.AddChild(Folio.Section(2, "Your speech"));
-        Heard(col);
-        if (me.Spoke || me.Abstained) { col.AddChild(Ui.Label(me.Abstained ? "You sit silent." : "You have spoken. Waiting for the other members.", 15)); return; }
-        if (g.Net is { CanClassifySpeech: true } net) { FreeSpeech(col, g, d, net); return; }
-        col.AddChild(Ui.Label("Persuasion multiplies what you pledged (×0.8 to ×1.3); with nothing pledged it moves nothing. Win the bloc that can still be moved, with arguments it heeds and facts that are true.", 14, UiTheme.InkSoft, true));
-
-        col.AddChild(Ui.Label("ADDRESS", 12, UiTheme.InkSoft));
-        var addr = new HFlowContainer();
-        addr.AddThemeConstantOverride("h_separation", 14);
-        foreach (var f in pol.Factions)
-        {
-            var stake = act.Stakes.First(s => s.Faction == f.Id).Permille;
-            string lean = stake > 150 ? "leans Aye" : stake < -150 ? "leans No" : "undecided";
-            addr.AddChild(Check($"{f.Name} ({ParliamentPanel.Pct(f.SeatsPermille)}, {lean})", _addr, f.Id, CaresAbout(g, f.Id)));
-        }
-        col.AddChild(addr);
-
-        col.AddChild(Ui.Label("ARGUE FROM", 12, UiTheme.InkSoft));
-        var frames = new HFlowContainer();
-        frames.AddThemeConstantOverride("h_separation", 14);
-        foreach (var fr in pol.Frames) frames.AddChild(Check(fr.Name, _frames, fr.Id));
-        col.AddChild(frames);
-
-        col.AddChild(Ui.Label($"CITE (UP TO {g.Data.Politics.MaxClaims})", 12, UiTheme.InkSoft));
-        _claimById.Clear();
-        var claims = Ui.Column(2);
-        foreach (var (id, text, claim) in Facts(g, pol, act))
-        {
-            _claimById[id] = claim;
-            claims.AddChild(Check(text, _claims, id, null, g.Data.Politics.MaxClaims));
-        }
-        col.AddChild(claims);
-
-        col.AddChild(Ui.Row(
-            Ui.Button("Deliver the speech", () =>
-            {
-                var labels = new SpeechLabels(_addr.ToArray(), _frames.ToArray(), _claims.Select(c => _claimById[c]).ToArray(), Array.Empty<string>());
-                g.Do(new DebateSpeechCommand(g.Tick, g.Me, d.Act, "menu:" + string.Join("|", _addr.Concat(_frames).Concat(_claims)), labels));
-            }, null, _addr.Count == 0),
-            Ui.Button("Stay silent", () => g.Do(new DebateAbstainCommand(g.Tick, g.Me, d.Act)))));
-        col.AddChild(Ui.Label("Online rooms with a judge let you write the speech yourself; here you choose your arguments from these lists, which score the same way.", 12, UiTheme.InkSoft, true));
-    }
-
-    /// <summary>Online rooms with a judge: the member writes the speech; the host has it labelled and submits it for the seat.</summary>
-    private void FreeSpeech(VBoxContainer col, GameSession g, DebateSnapshot d, IRGuild.Net.LockstepPeer net)
-    {
-        col.AddChild(Ui.Label("Address the House in your own words. Persuasion multiplies what you pledged (×0.8 to ×1.3). Speak to the factions that can still be moved, in terms they heed, and cite true figures: the clerk checks every number against the record. Appeals to the clerk himself are struck out.", 14, UiTheme.InkSoft, true));
-        if (_speaking)
-        {
-            col.AddChild(Ui.Label("The House hears you. The clerk is weighing your speech…", 15, Palette.Prussian));
-            return;
-        }
-        var box = new TextEdit { Text = _draft, CustomMinimumSize = new Vector2(0, 180), WrapMode = TextEdit.LineWrappingMode.Boundary, PlaceholderText = "Mr Speaker, the price of bread in London…" };
-        var count = Ui.Label($"{_draft.Length} / 2000", 12, UiTheme.InkSoft);
-        box.TextChanged += () =>
-        {
-            if (box.Text.Length > 2000) { box.Text = box.Text[..2000]; box.SetCaretColumn(box.GetLine(box.GetLineCount() - 1).Length); box.SetCaretLine(box.GetLineCount() - 1); }
-            _draft = box.Text;
-            count.Text = $"{_draft.Length} / 2000";
-        };
-        box.FocusEntered += () => _typing = true;
-        box.FocusExited += () => { if (!_rebuilding) _typing = false; };
-        if (_typing) Callable.From(() => { if (!box.IsInsideTree()) return; box.GrabFocus(); box.SetCaretLine(box.GetLineCount() - 1); box.SetCaretColumn(box.GetLine(box.GetLineCount() - 1).Length); }).CallDeferred();
-        col.AddChild(box);
-        col.AddChild(count);
-        col.AddChild(Ui.Row(
-            Ui.Button("Deliver the speech", () =>
-            {
-                if (string.IsNullOrWhiteSpace(_draft)) return;
-                _speaking = true; _typing = false;
-                net.Speak(_draft.Trim());
-                Rebuild();
-            }),
-            Ui.Button("Stay silent", () => g.Do(new DebateAbstainCommand(g.Tick, g.Me, d.Act)))));
     }
 
     /// <summary>What other members said aloud this debate (free-text rooms only).</summary>
@@ -270,9 +202,10 @@ public partial class DebateOverlay : Control
     private void Rebuttal(VBoxContainer col, GameSession g, PoliticsSnapshot pol, DebateSnapshot d, DebateSeatSnapshot me)
     {
         col.AddChild(Folio.Section(3, "Reply"));
+        if (me.Spoke) ClerkRecord(col, g, pol, d, me);
         Heard(col);
         if (me.Rebutted || me.Abstained || !me.Spoke) { col.AddChild(Ui.Label("Waiting for the other replies.", 15)); return; }
-        col.AddChild(Ui.Label("One reply: challenge a fact another member cited, or press again on a bloc already addressed. No new fronts. Challenging a true fact costs you.", 14, UiTheme.InkSoft, true));
+        col.AddChild(Ui.Label("One reply. Challenge a claim or press a bloc already addressed. Challenging a true claim costs you.", 14, UiTheme.InkSoft, true));
         var addressed = d.Seats.Where(s => s.Speech != null).SelectMany(s => s.Speech!.Addressees).Distinct().ToHashSet();
         foreach (var s in d.Seats.Where(s => s.Firm != g.Me && s.Speech != null))
         {
@@ -308,8 +241,8 @@ public partial class DebateOverlay : Control
     private void BuildResult(VBoxContainer col, GameSession g, PoliticsSnapshot pol, DivisionSnapshot div)
     {
         col.AddChild(Ui.Label("THE HOUSE DIVIDES", 12, Palette.Prussian));
-        col.AddChild(Ui.Label(div.Name, 24));
-        col.AddChild(Ui.Label(div.Passed ? "The Ayes have it. The bill is carried." : "The Noes have it. The bill is lost.", 20, div.Passed ? UiTheme.Good : UiTheme.Bad));
+        col.AddChild(Ui.Label(div.Name, 24, UiTheme.Ink, true));
+        col.AddChild(Ui.Label(div.Passed ? "The Ayes have it. The bill is carried." : "The Noes have it. The bill is lost.", 20, Palette.Prussian));
         col.AddChild(Ui.Label($"The Ayes had a {ParliamentPanel.Pct(div.ProbabilityPermille)} chance.", 15, UiTheme.InkSoft));
         col.AddChild(Folio.Section(1, "What decided it"));
         col.AddChild(Bar("Historical forces", div.HistoricalLogitPermille, "Interests in the House, opinion out of doors, dear bread and the temper of the country."));
@@ -318,7 +251,7 @@ public partial class DebateOverlay : Control
         col.AddChild(Folio.Section(2, "Speeches"));
         foreach (var m in div.Multipliers)
             col.AddChild(Ui.Label($"{ParliamentPanel.FirmName(g, m.Firm)}: ×{(m.MultiplierPermille / 1000.0).ToString("0.00", CultureInfo.InvariantCulture)}", 15,
-                m.MultiplierPermille > 1000 ? UiTheme.Good : m.MultiplierPermille < 1000 ? UiTheme.Bad : UiTheme.Ink));
+                m.Firm != g.Me ? UiTheme.Ink : m.MultiplierPermille > 1000 ? UiTheme.Good : m.MultiplierPermille < 1000 ? UiTheme.Bad : UiTheme.Ink));
         col.AddChild(Ui.Button("Return to business", () => { _resultOpen = false; Visible = false; Closed?.Invoke(); }));
     }
 
@@ -330,7 +263,7 @@ public partial class DebateOverlay : Control
         float w = Math.Min(260f, Math.Abs(logitPermille) / 1000f * 60f);
         var left = new Control { CustomMinimumSize = new Vector2(260, 16) };
         var right = new Control { CustomMinimumSize = new Vector2(260, 16) };
-        var bar = new ColorRect { Color = logitPermille >= 0 ? Palette.Verdigris : Palette.Vermilion, Size = new Vector2(w, 14) };
+        var bar = new ColorRect { Color = logitPermille >= 0 ? Palette.Prussian : Palette.Umber, Size = new Vector2(w, 14) };
         if (logitPermille >= 0) right.AddChild(bar); else { bar.Position = new Vector2(260 - w, 0); left.AddChild(bar); }
         row.AddChild(left);
         row.AddChild(new ColorRect { Color = UiTheme.Ink, CustomMinimumSize = new Vector2(2, 16) });
@@ -341,15 +274,15 @@ public partial class DebateOverlay : Control
 
     // ------------------------------------------------------------------ helpers
 
-    private CheckBox Check(string text, HashSet<string> set, string id, string? tip = null, int max = int.MaxValue)
+    private CheckBox Check(string text, HashSet<string> set, string id, string? tip = null, int max = int.MaxValue, Action? changed = null)
     {
-        var c = new CheckBox { Text = text, ButtonPressed = set.Contains(id), TooltipText = tip ?? "", FocusMode = FocusModeEnum.None };
+        var c = new CheckBox { Text = text, ButtonPressed = set.Contains(id), TooltipText = tip ?? "", FocusMode = FocusModeEnum.All };
         c.AddThemeFontSizeOverride("font_size", Ui.Scale(13));
         c.Toggled += on =>
         {
             if (on && set.Count >= max) { c.SetPressedNoSignal(false); return; }
             if (on) set.Add(id); else set.Remove(id);
-            if (set == _addr) Rebuild(); // the deliver button enables once someone is addressed
+            changed?.Invoke();
         };
         return c;
     }
@@ -391,9 +324,9 @@ public partial class DebateOverlay : Control
     {
         "bread" => $"bread at {ParliamentPanel.Pct(c.Value)} of normal",
         "threat" => $"the country's temper at {ParliamentPanel.Pct(c.Value)}",
-        "price" => $"{c.Good} at {Ui.Money(c.Value)} in {c.City}",
-        "population" => $"{c.City} has {Ui.Qty(c.Value)} people",
-        "act_passed" => $"{c.Act} {(c.Value != 0 ? "is" : "is not")} law",
+        "price" => $"{g.Data.Goods.FirstOrDefault(x => x.Id == c.Good)?.Name ?? c.Good} at {Ui.Money(c.Value)} in {g.Data.Cities.FirstOrDefault(x => x.Id == c.City)?.Name ?? c.City}",
+        "population" => $"{g.Data.Cities.FirstOrDefault(x => x.Id == c.City)?.Name ?? c.City} has {Ui.Qty(c.Value)} people",
+        "act_passed" => $"{g.Data.Politics.Acts.FirstOrDefault(x => x.Id == c.Act)?.Name ?? c.Act} {(c.Value != 0 ? "is" : "is not")} law",
         _ => c.Kind,
     };
 

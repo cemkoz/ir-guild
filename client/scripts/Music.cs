@@ -21,6 +21,7 @@ public partial class MusicPlayer : Node
     private readonly float[] _fade = { 0f, 0f };
     private readonly Tween?[] _tween = new Tween?[2];
     private int _active;          // index into _p of the player now carrying the cue
+    private int _year, _pending = -1;
     private double _heard, _due;  // seconds of the current cue heard, and when to move on
     private readonly Random _rng = new();
     public IReadOnlyList<string> Tracks { get; private set; } = Array.Empty<string>();
@@ -53,6 +54,10 @@ public partial class MusicPlayer : Node
             Shuffle = (bool)cfg.GetValue("music", "shuffle", false);
             Current = Array.IndexOf(Tracks.ToArray(), (string)cfg.GetValue("music", "track", ""));
         }
+        // The title has its own first cue, even after a campaign saved a
+        // different song. Shuffle applies once that cue has finished.
+        int opener = Tracks.ToList().FindIndex(path => Title(path) == Opening(0));
+        if (opener >= 0) Current = opener;
         ApplyVolume();
         if (On && Tracks.Count > 0) Play(Current >= 0 ? Current : Shuffle ? _rng.Next(Tracks.Count) : 0);
     }
@@ -62,7 +67,65 @@ public partial class MusicPlayer : Node
         var a = _p[_active];
         if (!On || !a.Playing || a.StreamPaused || _due <= 0) return;
         _heard += delta;
-        if (_heard >= _due) Next();
+        if (_heard >= _due) AdvanceScore();
+    }
+
+    public override void _ExitTree()
+    {
+        foreach (var tween in _tween) tween?.Kill();
+        foreach (var player in _p) { player.Stop(); player.Stream = null; }
+    }
+
+    // The calendar is local presentation only. The three visual era changes are
+    // 1815, 1848 and 1880. Between them we also mark historical turning points.
+    // Compare periods instead of testing exact dates so loading a save works.
+    private static string Opening(int year) => year switch
+    {
+        0 => "Forty Yards of Cloth (Night Shift)",
+        < 1789 => "The Drapers Garden",
+        < 1815 => "The Tricolour Post",
+        < 1829 => "Barges on the Irwell",
+        < 1838 => "Rainhill in Steam",
+        < 1848 => "Six Points at Dawn",
+        < 1870 => "Forty Yards of Cloth",
+        < 1880 => "A Thousand Dynamos",
+        _ => "Forty Yards of Cloth (Night Shift)"
+    };
+
+    public void SetYear(int year)
+    {
+        if (year == _year) return;
+        var before = Opening(_year);
+        _year = year;
+        var cue = Opening(year);
+        if (before == cue) return;
+        _pending = -1;
+        for (int i = 0; i < Tracks.Count; i++)
+        {
+            if (Title(Tracks[i]) != cue || i == Current) continue;
+            if (On && !Paused) Play(i);
+            else _pending = i;
+            break;
+        }
+    }
+
+    // Manual previous, next and direct selection always expose the whole album.
+    private bool InPeriod(string path) => _year == 0 || Title(path) switch
+    {
+        "The Drapers Garden" => _year < 1815,
+        "The Tricolour Post" => _year is >= 1789 and < 1815,
+        "Rainhill in Steam" => _year >= 1829,
+        "Six Points at Dawn" => _year is >= 1838 and < 1848,
+        "A Thousand Dynamos" => _year >= 1870,
+        _ => true
+    };
+
+    private void AdvanceScore()
+    {
+        var choices = Enumerable.Range(1, Tracks.Count).Select(n => (Current + n) % Tracks.Count)
+            .Where(i => i != Current && InPeriod(Tracks[i])).ToArray();
+        if (choices.Length == 0) { _heard = 0; return; }
+        Play(choices[Shuffle ? _rng.Next(choices.Length) : 0]);
     }
 
     private static List<string> Scan()
@@ -84,6 +147,7 @@ public partial class MusicPlayer : Node
     public void Play(int i)
     {
         if (Tracks.Count == 0) return;
+        _pending = -1;
         Current = ((i % Tracks.Count) + Tracks.Count) % Tracks.Count;
         if (GD.Load<AudioStream>(Tracks[Current]) is not { } s) return;
         if (s is AudioStreamOggVorbis ogg) ogg.Loop = true;
@@ -137,6 +201,12 @@ public partial class MusicPlayer : Node
     public void TogglePause()
     {
         if (!On) { SetOn(true); return; }
+        if (_pending >= 0)
+        {
+            foreach (var p in _p) p.Stop();
+            Play(_pending);
+            return;
+        }
         var a = _p[_active];
         if (!a.Playing && !a.StreamPaused) { Play(Math.Max(0, Current)); return; }
         bool pause = !a.StreamPaused;
@@ -148,7 +218,7 @@ public partial class MusicPlayer : Node
     {
         On = on;
         if (!on) foreach (var p in _p) p.Stop();
-        else if (Tracks.Count > 0) Play(Math.Max(0, Current));
+        else if (Tracks.Count > 0) Play(_pending >= 0 ? _pending : Math.Max(0, Current));
         Save();
         Changed?.Invoke();
     }

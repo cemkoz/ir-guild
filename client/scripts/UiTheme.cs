@@ -57,18 +57,52 @@ public static class UiTheme
         t.SetStylebox("tab_selected", "TabContainer", Box(Parchment, Rule, 1, 2, 10, 4));
         t.SetStylebox("tab_unselected", "TabContainer", Box(ParchmentDark, Rule, 1, 2, 10, 4));
         t.SetStylebox("tab_hovered", "TabContainer", Box(new Color("efe3c4"), Rule, 1, 2, 10, 4));
-        t.SetStylebox("normal", "Button", Box(new Color("dccb9f"), Rule, 1, 3, 12, 4));
-        t.SetStylebox("hover", "Button", Box(new Color("e9dbb5"), Rule, 1, 3, 12, 4));
-        t.SetStylebox("pressed", "Button", Box(new Color("c7b282"), Ink, 1, 3, 12, 4));
-        t.SetStylebox("disabled", "Button", Box(new Color("e8dfc8"), new Color(Rule, 0.5f), 1, 3, 12, 4));
-        t.SetStylebox("focus", "Button", new StyleBoxEmpty());
-        t.SetStylebox("normal", "OptionButton", Box(new Color("dccb9f"), Rule, 1, 3, 8, 3));
-        t.SetStylebox("hover", "OptionButton", Box(new Color("e9dbb5"), Rule, 1, 3, 8, 3));
-        t.SetStylebox("pressed", "OptionButton", Box(new Color("c7b282"), Ink, 1, 3, 8, 3));
+        // Letterpress controls keep identical content margins in every state.
+        foreach (string type in new[] { "Button", "OptionButton" })
+        {
+            int x = type == "Button" ? 10 : 8;
+            var selected = Box(new Color("c8d5d8"), new Color("284a5c"), 1, 1, x, 4);
+            selected.BorderWidthBottom = 3;
+            t.SetStylebox("normal", type, Box(new Color("f6edda"), new Color("967f57"), 1, 1, x, 4));
+            t.SetStylebox("hover", type, Box(new Color("fff8e8"), new Color("6f5230"), 1, 1, x, 4));
+            t.SetStylebox("pressed", type, selected);
+            t.SetStylebox("hover_pressed", type, selected);
+            t.SetStylebox("disabled", type, Box(new Color("ebe4d4"), new Color("cabb9d"), 1, 1, x, 4));
+            var focus = Box(Colors.Transparent, new Color("396485"), 2, 1, x, 4);
+            focus.DrawCenter = false;
+            focus.SetExpandMarginAll(2);
+            t.SetStylebox("focus", type, focus);
+            t.SetColor("font_color", type, new Color("203c4a"));
+            t.SetColor("font_hover_pressed_color", type, new Color("162f3e"));
+            t.SetColor("font_disabled_color", type, new Color("786e60"));
+        }
         t.SetStylebox("normal", "LineEdit", Box(new Color("fbf6e8"), Rule, 1, 2, 6, 2));
         t.SetStylebox("panel", "PopupMenu", Box(Parchment, Rule, 1, 2, 4, 4));
         t.SetStylebox("normal", "RichTextLabel", new StyleBoxEmpty());
         t.SetColor("font_color", "LineEdit", Ink);
+        if (Whistle.On)
+        {
+            foreach (string type in new[] { "Button", "OptionButton" })
+            {
+                int x = type == "Button" ? 10 : 8;
+                t.SetStylebox("normal", type, Box(Palette.PaperLight, Whistle.Brass, 1, 0, x, 4));
+                t.SetStylebox("hover", type, Box(new Color("fff6dc"), Whistle.Black, 1, 0, x, 4));
+                var pressed = Box(Whistle.Black, Whistle.Black, 1, 0, x, 4);
+                t.SetStylebox("pressed", type, pressed);
+                t.SetStylebox("hover_pressed", type, pressed);
+                t.SetColor("font_pressed_color", type, Whistle.Cream);
+                t.SetColor("font_hover_pressed_color", type, Whistle.Cream);
+                t.SetColor("icon_pressed_color", type, Whistle.Gold);
+            }
+            foreach (string state in new[] { "pressed", "hover_pressed" })
+            {
+                t.SetStylebox(state, "CheckBox", Box(new Color("e0d6b9"), Whistle.Brass, 1, 0, 9, 4));
+                t.SetColor("font_" + state + "_color", "CheckBox", Ink);
+                t.SetColor("icon_" + state + "_color", "CheckBox", Ink);
+            }
+            t.SetStylebox("separator", "HSeparator", new StyleBoxLine { Color = Whistle.Brass, Thickness = 1 });
+            t.SetStylebox("separator", "VSeparator", new StyleBoxLine { Color = Whistle.Brass, Thickness = 1, Vertical = true });
+        }
         return t;
     }
 
@@ -80,7 +114,7 @@ public static class UiTheme
             ContentMarginLeft = padX, ContentMarginRight = padX, ContentMarginTop = padY, ContentMarginBottom = padY,
         };
         sb.SetBorderWidthAll(borderWidth);
-        sb.SetCornerRadiusAll(radius);
+        sb.SetCornerRadiusAll(Whistle.On ? 0 : radius);
         return sb;
     }
 }

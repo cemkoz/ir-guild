@@ -47,6 +47,16 @@ public partial class CityView
     private void DrawVacantPlot(Vector2[] pts, PlotSnapshot plot, bool hover, float s)
     {
         var look = LookOf(plot.Kind);
+        if (!hover && _previewType != null && _previewPlot != null)
+        {
+            if (!FitsPreview(plot.Kind))
+            {
+                DrawColoredPolygon(pts, new Color(Palette.PaperLight, .22f));
+                DrawPolyline(pts.Append(pts[0]).ToArray(), new Color(look.Edge, .73f), 1.6f, true);
+                return;
+            }
+            look = look with { Wash = new Color(look.Wash, Mathf.Min(1, look.Wash.A * 1.5f)) };
+        }
         DrawColoredPolygon(pts, hover ? look.Wash.Lerp(UiTheme.Parchment, 0.35f) with { A = 0.85f } : look.Wash);
         // ground texture, clipped to the plot
         TextureLines(pts, look.TexAngle, look.TexGap * Mathf.Clamp(s * 1.6f, 0.8f, 2f), look.Texture, plot.Kind == "riverside");
@@ -163,6 +173,22 @@ public partial class CityView
         float w = kinds.Max(k => font.GetStringSize(LookOf(k).Name, HorizontalAlignment.Left, -1, fs).X) + r * 2 + 40;
         float h = kinds.Count * row + hs + 22;
         var box = new Rect2(new Vector2(Area.X - w - 16, 16), new Vector2(w, h));
+        if (box.Position.X < _townPlate.GetRect().End.X + 10)
+        {
+            // At laptop widths keep the plan clear with a single line under the town name.
+            const float cell = 60;
+            var line = new Rect2(16, _townPlate.GetRect().End.Y + 6, cell * kinds.Count, 36);
+            DrawRect(line, Palette.PaperLight);
+            DrawRect(line, Palette.Ink, false, 1);
+            for (int i = 0; i < kinds.Count; i++)
+            {
+                var centre = line.Position + new Vector2(18 + i * cell, 18);
+                DrawKindBadge(centre, 12, kinds[i], false);
+                int count = snap.Plots.Count(p => p.Kind == kinds[i] && p.Building == null);
+                DrawString(font, centre + new Vector2(16, 6), count.ToString(), HorizontalAlignment.Left, -1, fs, Palette.Ink);
+            }
+            return;
+        }
         DrawRect(box.Grow(3), Palette.Ink);
         DrawRect(box, new Color(Palette.PaperLight, 0.96f));
         DrawRect(box.Grow(-4), Palette.PaperEdge, false, 1);

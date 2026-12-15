@@ -31,7 +31,7 @@ public partial class WarehouseScreen : VBoxContainer
         _game = game; _city = city; _back = back; _openOrder = openOrder;
         SizeFlagsVertical = SizeFlags.ExpandFill;
         AddThemeConstantOverride("separation", Kit.Px(10));
-        var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever, VerticalScrollMode = ScrollContainer.ScrollMode.Reserve };
         _body.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         _body.AddThemeConstantOverride("separation", Kit.Px(10));
         scroll.AddChild(_body);
@@ -55,11 +55,11 @@ public partial class WarehouseScreen : VBoxContainer
     private List<Item> Items()
     {
         var g = _game;
-        var items = (g.Player.Orders ?? Array.Empty<OrderSnapshot>()).Where(o => o.City == _city).Select(o => new Item(o.Priority, o.Id, o, null))
-            .Concat(g.Snap.Routes.Where(r => r.Firm == g.Me && r.From == _city).Select(r => new Item(r.Priority, r.Id, null, r)))
+        var items = (g.Player.Orders ?? Array.Empty<OrderSnapshot>()).Select(o => new Item(o.Priority, o.Id, o, null))
+            .Concat(g.Snap.Routes.Where(r => r.Firm == g.Me).Select(r => new Item(r.Priority, r.Id, null, r)))
             .ToList();
-        // Buy-up-to orders run before the works (not in the weekly sequence): list them last, as the mock does.
-        return items.OrderBy(i => i.Order?.Kind == "buy" ? 1 : 0).ThenBy(i => i.Priority).ThenBy(i => i.Id).ToList();
+        // MoveOrderCommand counts the entire firm, including orders in other towns.
+        return items.OrderBy(i => i.Priority).ThenBy(i => i.Id).ToList();
     }
 
     private void Build()
@@ -72,7 +72,7 @@ public partial class WarehouseScreen : VBoxContainer
         var head = new HBoxContainer();
         head.AddThemeConstantOverride("separation", Kit.Px(20));
         head.AddChild(Kit.Label($"{Town(_city)} warehouse", Kit.Display, 44, Palette.Ink));
-        var sub = Kit.Label("Your goods here wait for your orders. Your works' own output still sells here unless an order keeps it.", Kit.Italic, 19, Palette.InkSoft, true);
+        var sub = new Control();
         sub.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         sub.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         head.AddChild(sub);
@@ -81,18 +81,18 @@ public partial class WarehouseScreen : VBoxContainer
         bool works = g.Snap.Buildings.Any(b => b.Firm == g.Me && b.City == _city);
         var space = new VBoxContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter };
         space.AddThemeConstantOverride("separation", Kit.Px(3));
-        var spaceCap = Kit.Label("SPACE", Kit.Caps, 13, Palette.InkSoft);
+        var spaceCap = Kit.Label(works ? "HELD INCLUDING WORKS YARD" : held > cap ? $"{Ui.Qty(held - cap)} T OVER CAPACITY" : $"{Ui.Qty(cap - held)} T FREE", Kit.Caps, 16, Palette.InkSoft);
         spaceCap.HorizontalAlignment = HorizontalAlignment.Right;
         space.AddChild(spaceCap);
-        space.AddChild(new SpaceBar(held, cap) { CustomMinimumSize = new Vector2(Kit.Px(270), Kit.Px(14)), TooltipText = "Tons held here (free stock and goods on offer) against the warehouse's capacity. Over capacity you pay storage on each ton." });
+        space.AddChild(new SpaceBar(held, cap, works) { CustomMinimumSize = new Vector2(Kit.Px(270), Kit.Px(14)), TooltipText = "Tons held including goods on offer. Each works has a free yard for a month of inputs and outputs before any excess incurs storage." });
         var e = g.Data.Economy;
-        string upkeep = works ? "your works' yard is free" : $"upkeep {Ui.Money(e.WarehouseUpkeepPerMonthFarthings)} a month";
-        if (held > cap) upkeep += $" · storage {Ui.Money((held - cap) * e.StoragePerTonneMonthFarthings)} over";
-        var spaceNote = Kit.Label($"{Ui.Qty(held)} of {Ui.Qty(cap)} ton · {upkeep}", Kit.Italic, 16, held > cap ? Palette.LossText : Palette.InkSoft);
+        string upkeep = works ? "free yard" : $"{Ui.Money(e.WarehouseUpkeepPerMonthFarthings)}/mo when stocked";
+        if (held > cap) upkeep += works ? $" · excess {Ui.Money(e.StoragePerTonneMonthFarthings)}/t per month" : $" · storage {Ui.Money((held - cap) * e.StoragePerTonneMonthFarthings)}/mo";
+        var spaceNote = Kit.Label($"{Ui.Qty(held)} of {Ui.Qty(cap)} t · {upkeep}", Kit.Italic, 18, held > cap && !works ? Palette.LossText : Palette.InkSoft);
         spaceNote.HorizontalAlignment = HorizontalAlignment.Right;
         space.AddChild(spaceNote);
         head.AddChild(space);
-        var enlarge = RouteDialog.PlanButton($"+{e.WarehouseExpandTonnes} t", () => g.Do(new ExpandWarehouseCommand(g.Tick, g.Me, _city)),
+        var enlarge = RouteDialog.PlanButton($"+{e.WarehouseExpandTonnes} t · {Ui.Money(e.WarehouseExpandFarthings)}", () => g.Do(new ExpandWarehouseCommand(g.Tick, g.Me, _city)),
             tip: $"Enlarge this warehouse by {e.WarehouseExpandTonnes} tons for {Ui.Money(e.WarehouseExpandFarthings)}");
         enlarge.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         head.AddChild(enlarge);
@@ -106,53 +106,64 @@ public partial class WarehouseScreen : VBoxContainer
 
         // ── Goods table.
         var flows = RoutePlan.OwnFlows(g, _city);
-        var items = Items();
+        var all = Items();
+        var sequence = all.Where(x => x.Order?.Kind != "buy").ToList();
+        var items = all.Where(x => (x.Order?.City ?? x.Route?.From) == _city).ToList();
+        var shipments = g.Snap.Shipments.Where(s => s.Firm == g.Me && (s.From == _city || s.To == _city)).ToList();
         var goods = p.Inventory.Where(i => i.City == _city && i.Quantity > 0).Select(i => i.Good)
             .Concat((p.OnOffer ?? Array.Empty<OfferSnapshot>()).Where(o => o.City == _city).Select(o => o.Good))
-            .Concat(flows.Keys).Concat(items.Select(i => i.GoodId)).Distinct().ToList();
+            .Concat(flows.Keys).Concat(shipments.Select(s => s.Good)).Concat(items.Select(i => i.GoodId)).Distinct()
+            .Where(id => g.Player.GoodsInPlay.Contains(id) || g.Market(_city, id).Status == GoodStatus.Active).ToList();
         // Your works' goods first, then by name.
         goods = goods.OrderBy(id => flows.ContainsKey(id) ? 0 : 1).ThenBy(id => g.Good(id).Name, StringComparer.Ordinal).ToList();
 
         _body.AddChild(TableHead());
         if (goods.Count == 0)
-            _body.AddChild(Kit.Label("Nothing here yet. Goods arrive from your works, from your routes, or from a buy order.", Kit.Italic, 18, Palette.InkSoft, true));
-        var shipments = g.Snap.Shipments.Where(s => s.Firm == g.Me).ToList();
-        foreach (var id in goods)
+            _body.AddChild(Kit.Label("No goods in this warehouse.", Kit.Italic, 18, Palette.InkSoft, true));
+        foreach (var (rows, id) in g.Sectors.Goods(_body, "warehouse", goods, g.Good))
         {
             var gd = g.Good(id);
             long onHand = g.Holding(_city, id);
             long offered = (p.OnOffer ?? Array.Empty<OfferSnapshot>()).Where(o => o.City == _city && o.Good == id).Sum(o => o.Quantity);
             flows.TryGetValue(id, out var f);
-            long makeWk = f.Made / 4, useWk = f.Used / 4;
             long reserved = Math.Min(onHand, items.Where(i => i.Order is { Kind: "keep", Enabled: true } && i.GoodId == id).Sum(i => i.Order!.Holding));
             var outgoing = shipments.Where(s => s.From == _city && s.Good == id).GroupBy(s => s.To).Select(x => $"→ {Ui.Qty(x.Sum(s => s.Quantity))} to {Town(x.Key)}");
             var incoming = shipments.Where(s => s.To == _city && s.Good == id).GroupBy(s => s.From)
                 .Select(x => $"← {Ui.Qty(x.Sum(s => s.Quantity))} from {Town(x.Key)}, {Ui.Days((int)Math.Max(1, x.Min(s => s.ArrivalTick) - g.Tick))}");
-            string afloat = string.Join("; ", outgoing.Concat(incoming));
-            string tags = string.Join(" · ", new[] { makeWk > 0 ? $"MAKE {Ui.Qty(makeWk)} / WK" : null, useWk > 0 ? $"USE {Ui.Qty(useWk)} / WK" : null }.Where(s => s != null));
-            string cover = useWk > 0 ? (onHand / (double)useWk).ToString("0.0", CultureInfo.InvariantCulture) + " wk" : "—";
-            _body.AddChild(GoodRow(gd, onHand, tags, reserved, offered, afloat, cover));
+            string afloat = string.Join(" · ", incoming.Concat(outgoing));
+            string tags = string.Join(" · ", new[] { g.Market(_city, id).Status != GoodStatus.Active ? "NO TRADE HERE" : null, f.Made > 0 ? $"MADE {Ui.Qty(f.Made)}" : null, f.Used > 0 ? $"USED {Ui.Qty(f.Used)}" : null }.Where(s => s != null));
+            string cover = f.Used > 0 ? (onHand * (double)GameClock.WeeksPerMonth / f.Used).ToString("0.0", CultureInfo.InvariantCulture) + " wk" : "—";
+            rows.AddChild(GoodRow(gd, onHand, tags, reserved, offered, afloat, cover));
         }
 
         // ── Standing orders.
-        var rule = new HBoxContainer();
-        rule.AddThemeConstantOverride("separation", Kit.Px(12));
-        rule.AddChild(Kit.Label("STANDING ORDERS", Kit.Caps, 14, Palette.Ink));
-        rule.AddChild(Kit.Label("RUN EVERY WEEK, TOP TO BOTTOM · EACH SEES ONLY WHAT THE ONES ABOVE LEFT · ▲▼ TO REORDER · CLICK ONE TO CHANGE IT", Kit.Caps, 13, Palette.InkSoft));
-        _body.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(8)) });
-        _body.AddChild(rule);
+        _body.AddChild(Ui.Rule());
+        var add = RouteDialog.PlanButton("+ New order", () => _openOrder(_city, null, null), primary: true);
+        _body.AddChild(Ui.Row(Ui.Label("Standing orders", 21, Palette.Ink, true), add));
         if (items.Count == 0)
-            _body.AddChild(Kit.Label("No orders yet: your works buy their inputs and sell their output here by themselves. Orders are for keeping, sending and selling on your own terms.",
-                Kit.Italic, 18, Palette.InkSoft, true));
-        for (int i = 0; i < items.Count; i++) _body.AddChild(OrderRow(i + 1, items[i]));
+            _body.AddChild(Ui.Italic("No standing orders.", 15, Palette.InkSoft, true));
+        var buys = items.Where(x => x.Order?.Kind == "buy").ToList();
+        if (buys.Count > 0)
+        {
+            _body.AddChild(Ui.Caps("Week start · buy before the works run"));
+            foreach (var buy in buys) _body.AddChild(OrderRow(0, buy, 0, 0));
+        }
+        var weekly = items.Where(x => x.Order?.Kind != "buy").ToList();
+        if (weekly.Count > 0)
+        {
+            _body.AddChild(Ui.Label("After production · in priority order · automatic sales last", 14, Palette.InkSoft, true));
+            for (int i = 0; i < weekly.Count; i++)
+            {
+                int at = sequence.IndexOf(weekly[i]);
+                int up = i == 0 ? 0 : sequence.IndexOf(weekly[i - 1]) - at;
+                int down = i + 1 == weekly.Count ? 0 : sequence.IndexOf(weekly[i + 1]) - at;
+                _body.AddChild(OrderRow(i + 1, weekly[i], up, down));
+            }
+        }
 
-        // ── New order and last week in short.
         var foot = new HBoxContainer();
         foot.AddThemeConstantOverride("separation", Kit.Px(22));
-        var add = RouteDialog.PlanButton("+ New order", () => _openOrder(_city, null, null), primary: true);
-        foot.AddChild(add);
         var parts = new List<string>();
-        foreach (var (id, fl) in flows.Where(x => x.Value.Made > 0)) parts.Add($"made {Ui.Qty(fl.Made / 4)} {g.Good(id).Unit} {g.Good(id).Name.ToLowerInvariant()}");
         foreach (var it in items)
         {
             var gd = g.Good(it.GoodId);
@@ -173,24 +184,24 @@ public partial class WarehouseScreen : VBoxContainer
     }
 
     // Columns after the good: On hand | Your works | Reserved | On offer | Afloat | Weeks of cover (mock px).
-    private static readonly float[] Cols = { 130, 270, 150, 140, 410, 210 };
+    private static readonly float[] Cols = { 130, 220, 128, 116, 246, 114 };
 
     private static Control TableHead()
     {
         var row = new HBoxContainer();
         row.AddThemeConstantOverride("separation", 0);
-        var good = Kit.Label("GOOD", Kit.Caps, 13, Palette.InkSoft);
+        var good = Kit.Label("GOOD", Kit.Caps, 15, Palette.InkSoft);
         good.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         row.AddChild(good);
         (string t, string? tip)[] heads =
         {
-            ("ON HAND", "In your warehouse here, free or kept"), ("YOUR WORKS", "What your works here make and use a week at last month's pace"),
+            ("ON HAND", "In your warehouse here, free or kept"), ("LAST MONTH", "Made and used by your works here last month"),
             ("RESERVED", "Held back by Keep orders for your works"), ("ON OFFER", "Goods put up for sale here: they stay yours and sell week by week, as fast as the town takes them"), ("AFLOAT", "Your cargoes on the way from or to here"),
-            ("WEEKS OF COVER", "How long what you hold lasts your works here"),
+            ("COVER", "On-hand stock at last month’s pace of use. Dashes mean no recorded use."),
         };
         for (int i = 0; i < heads.Length; i++)
         {
-            var l = Kit.Label(heads[i].t, Kit.Caps, 13, heads[i].tip != null && i >= 2 ? Palette.Prussian : Palette.InkSoft);
+            var l = Kit.Label(heads[i].t, Kit.Caps, 15, heads[i].tip != null && i >= 2 ? Palette.Prussian : Palette.InkSoft);
             l.CustomMinimumSize = new Vector2(Kit.Px(Cols[i]), 0);
             l.HorizontalAlignment = HorizontalAlignment.Right;
             l.TooltipText = heads[i].tip ?? "";
@@ -218,7 +229,7 @@ public partial class WarehouseScreen : VBoxContainer
             name.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(Kit.Px(34), Kit.Px(34)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, SizeFlagsVertical = SizeFlags.ShrinkCenter });
         var nl = Rich.Label($"[b][good:{gd.Id}|{Rich.Escape(gd.Name)}][/b] [i][color=#{Palette.InkFaint.ToHtml(false)}]/{gd.Unit}[/color][/i]", 23, Palette.Ink);
         nl.FitContent = true;
-        nl.AutowrapMode = TextServer.AutowrapMode.Off;
+        nl.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         nl.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         nl.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         name.AddChild(nl);
@@ -230,7 +241,10 @@ public partial class WarehouseScreen : VBoxContainer
             l.CustomMinimumSize = new Vector2(Kit.Px(w), 0);
             l.HorizontalAlignment = HorizontalAlignment.Right;
             l.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+            l.ClipText = true;
             l.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+            l.MouseFilter = MouseFilterEnum.Pass;
+            l.TooltipText = s;
             row.AddChild(l);
             return l;
         }
@@ -238,22 +252,22 @@ public partial class WarehouseScreen : VBoxContainer
         var tagBox = new HBoxContainer { CustomMinimumSize = new Vector2(Kit.Px(Cols[1]), 0), Alignment = BoxContainer.AlignmentMode.End };
         if (tags != "")
         {
-            var tag = Kit.Label(tags, Kit.Caps, 13, new Color("8A6A22"));
+            var tag = Kit.Label(tags.Replace(" · ", "\n"), Kit.Caps, 15, Palette.Umber);
             var tsb = new StyleBoxFlat { BgColor = new Color("F6EBCB"), BorderColor = Palette.Gilt, ContentMarginLeft = 8, ContentMarginRight = 8, ContentMarginTop = 1, ContentMarginBottom = 1, BorderWidthLeft = 3 };
             tag.AddThemeStyleboxOverride("normal", tsb);
             tag.SizeFlagsVertical = SizeFlags.ShrinkCenter;
             tagBox.AddChild(tag);
         }
         row.AddChild(tagBox);
-        Num(reserved > 0 ? Ui.Qty(reserved) : "—", Cols[2], Kit.Serif, 22);
-        Num(offered > 0 ? Ui.Qty(offered) : "—", Cols[3], Kit.Serif, 22);
+        Num(Ui.Qty(reserved), Cols[2], Kit.Serif, 22);
+        Num(Ui.Qty(offered), Cols[3], Kit.Serif, 22);
         Num(afloat == "" ? "—" : afloat, Cols[4], Kit.Italic, 18, Palette.InkSoft).TooltipText = afloat;
         Num(cover, Cols[5], Kit.Serif, 22);
         return card;
     }
 
     /// <summary>One order as a sentence, its last week, an on/off switch, ▲▼ to move it and × to delete it. Click to change it.</summary>
-    private Control OrderRow(int n, Item it)
+    private Control OrderRow(int n, Item it, int up, int down)
     {
         var g = _game;
         var card = new PanelContainer { MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.PointingHand };
@@ -269,18 +283,25 @@ public partial class WarehouseScreen : VBoxContainer
         arrows.AddThemeConstantOverride("separation", 0);
         Button Arrow(string t, int d, string tip)
         {
-            var b = new Button { Text = t, Flat = true, FocusMode = FocusModeEnum.None, TooltipText = tip, CustomMinimumSize = new Vector2(Kit.Px(26), Kit.Px(20)) };
+            var b = new Button { Text = t, Flat = true, FocusMode = FocusModeEnum.All, TooltipText = tip, CustomMinimumSize = new Vector2(Kit.Px(26), Kit.Px(20)) };
             b.AddThemeFontSizeOverride("font_size", Kit.Px(13));
             b.AddThemeColorOverride("font_color", Palette.InkSoft);
             b.Pressed += () => g.Do(new MoveOrderCommand(g.Tick, g.Me, it.Id, d));
             arrows.AddChild(b);
             return b;
         }
-        bool weekly = it.Order?.Kind != "buy";
-        Arrow("▲", -1, "Run earlier").Disabled = !weekly;
-        Arrow("▼", +1, "Run later").Disabled = !weekly;
-        row.AddChild(arrows);
-        row.AddChild(new NumberDisc(n));
+        if (n > 0)
+        {
+            Arrow("▲", up, "Run earlier in this warehouse").Disabled = up == 0;
+            Arrow("▼", down, "Run later in this warehouse").Disabled = down == 0;
+            row.AddChild(arrows);
+            row.AddChild(new NumberDisc(n));
+        }
+        else
+        {
+            row.AddChild(arrows);
+            row.AddChild(Ui.Caps("Buy"));
+        }
 
         var text = Rich.Label(Sentence(it), 23, it.Enabled ? Palette.Ink : Palette.InkFaint);
         text.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -290,7 +311,7 @@ public partial class WarehouseScreen : VBoxContainer
 
         var last = new VBoxContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter };
         last.AddThemeConstantOverride("separation", 0);
-        var lc = Kit.Label("LAST WEEK", Kit.Caps, 12, Palette.InkSoft);
+        var lc = Kit.Label("LAST WEEK", Kit.Caps, 15, Palette.InkSoft);
         lc.HorizontalAlignment = HorizontalAlignment.Right;
         last.AddChild(lc);
         var gd = g.Good(it.GoodId);
@@ -306,7 +327,7 @@ public partial class WarehouseScreen : VBoxContainer
         last.AddChild(lv);
         row.AddChild(last);
 
-        var sw = new CheckButton { ButtonPressed = it.Enabled, FocusMode = FocusModeEnum.None, TooltipText = it.Enabled ? "On: runs every week" : "Off: kept, but does nothing", SizeFlagsVertical = SizeFlags.ShrinkCenter };
+        var sw = new CheckButton { ButtonPressed = it.Enabled, FocusMode = FocusModeEnum.All, TooltipText = it.Enabled ? "On: runs every week" : "Off: kept, but does nothing", SizeFlagsVertical = SizeFlags.ShrinkCenter };
         sw.Toggled += on =>
         {
             if (it.Order is { } o)
@@ -315,7 +336,7 @@ public partial class WarehouseScreen : VBoxContainer
                 g.Do(new SetRouteOrderCommand(g.Tick, g.Me, r.Id, r.QuantityPerMonth, r.Threshold, r.OfferFloor, r.MaxBuyPrice, on));
         };
         row.AddChild(sw);
-        var del = new Button { Text = "×", Flat = true, FocusMode = FocusModeEnum.None, TooltipText = "Delete this order", SizeFlagsVertical = SizeFlags.ShrinkCenter };
+        var del = new Button { Text = "×", Flat = true, FocusMode = FocusModeEnum.All, TooltipText = "Delete this order", SizeFlagsVertical = SizeFlags.ShrinkCenter };
         del.AddThemeFontSizeOverride("font_size", Kit.Px(24));
         del.AddThemeColorOverride("font_color", Palette.InkSoft);
         del.Pressed += () =>
@@ -361,14 +382,15 @@ public partial class WarehouseScreen : VBoxContainer
     private sealed partial class SpaceBar : Control
     {
         private readonly long _held, _cap;
+        private readonly bool _hasYard;
         public SpaceBar() : this(0, 1) { }
-        public SpaceBar(long held, long cap) { _held = held; _cap = Math.Max(1, cap); MouseFilter = MouseFilterEnum.Stop; }
+        public SpaceBar(long held, long cap, bool hasYard = false) { _hasYard = hasYard; _held = held; _cap = Math.Max(1, cap); MouseFilter = MouseFilterEnum.Stop; }
         public override void _Draw()
         {
             var r = new Rect2(Vector2.Zero, Size);
             DrawRect(r, Palette.PaperLight);
             float share = Math.Min(1f, _held / (float)_cap);
-            DrawRect(new Rect2(0, 0, Size.X * share, Size.Y), _held > _cap ? Palette.LossText : new Color("7A5634"));
+            DrawRect(new Rect2(0, 0, Size.X * share, Size.Y), _held > _cap && !_hasYard ? Palette.LossText : new Color("7A5634"));
             DrawRect(r, Palette.InkSoft, false, 1);
         }
     }

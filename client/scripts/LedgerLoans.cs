@@ -36,7 +36,7 @@ public partial class Main
     {
         var g = _game!;
         var c = g.Snap.Credit;
-        if (c is null) return EmptyFolio("No banks", "This game has no lenders.");
+        if (c is null) return EmptyFolio("No banks", "No lenders available.");
         var offers = c.OffersFor(g.Me);
         var mine = c.Loans.Where(l => l.Firm == g.Me).ToList();
         var fc = c.Firms.First(f => f.Firm == g.Me);
@@ -45,12 +45,12 @@ public partial class Main
         var cond = c.Conditions;
         list.AddChild(LedgerRow("mkt", null, cond.Panic ? "Money market: PANIC" : "Money market",
             cond.Panic ? cond.PanicLabel ?? "" : cond.UsuryCapPermille is { } cap ? $"Usury laws: no more than {Pct(cap)}" : "Usury laws repealed",
-            new (string, Color?)[] { ($"Bank Rate {Pct(cond.BankRatePermille)}", cond.Panic ? UiTheme.Bad : null), (cond.Panic ? $"{cond.AvailabilityPermille / 10}% lent" : "", UiTheme.Bad) }, widths));
+            new (string, Color?)[] { ($"Bank Rate {Pct(cond.BankRatePermille)}", cond.Panic ? Palette.Umber : null), (cond.Panic ? $"{cond.AvailabilityPermille / 10}% lent" : "", Palette.Umber) }, widths));
         list.AddChild(LedgerRow("tc", null, "Trade credit", "Your suppliers' book credit, about two months of purchases",
             new (string, Color?)[] { (Ui.Money(fc.TradeCreditLimit), null), (fc.TradeCreditUsed > 0 ? "−" + Ui.Money(fc.TradeCreditUsed) : "unused", fc.TradeCreditUsed > 0 ? UiTheme.Bad : UiTheme.InkSoft) }, widths));
 
         list.AddChild(LedgerColumnHeads("YOUR CONTRACTS", widths, "AMOUNT", "DUE"));
-        if (mine.Count == 0) list.AddChild(Ui.Label("None. Every contract costs a fee to arrange: choose a bank, a mortgage or a partner below.", 13, UiTheme.InkSoft, true));
+        if (mine.Count == 0) list.AddChild(Ui.Label("No outstanding contracts.", 13, UiTheme.InkSoft, true));
         foreach (var l in mine)
             list.AddChild(LedgerRow("loan" + l.Id.ToString(CultureInfo.InvariantCulture), null, KindName(l.Kind), l.Lender + (l.Kind == "partner" ? $" · {Pct(l.ProfitSharePermille)} of profit" : $" · {Pct(l.RatePermille)}"),
                 new (string, Color?)[] { (Ui.Money(l.Principal), null), (l.DueTick >= 0 && l.Kind != "overdraft" ? TickDate(l.DueTick) : l.Kind == "overdraft" ? "yearly" : "–", l.Notice ? UiTheme.Bad : null) }, widths));
@@ -117,7 +117,7 @@ public partial class Main
         col.AddChild(Figs(("BANK RATE", Pct(k.BankRatePermille), UiTheme.Ink), ("OVERDRAFT", Pct(k.OverdraftRatePermille), UiTheme.Ink),
             ("BILLS", Pct(k.BillRatePermille), UiTheme.Ink), ("MORTGAGE", Pct(k.MortgageRatePermille), UiTheme.Ink)));
         if (k.ShadowRatePermille > k.OverdraftRatePermille)
-            col.AddChild(Ui.Label($"Without the cap, money would cost {Pct(k.ShadowRatePermille)}.", 14, UiTheme.Bad, true));
+            col.AddChild(Ui.Label($"Without the cap, money would cost {Pct(k.ShadowRatePermille)}.", 14, Palette.Umber, true));
         int alive = c.Banks.Count(b => !b.Failed), failed = c.Banks.Count(b => b.Failed);
         col.AddChild(Ui.Label($"{alive} banks open across the country{(failed > 0 ? $", {failed} have failed since 1770" : "")}. "
             + (k.LastPanicYear > 0 ? $"Last panic: {k.LastPanicYear}, when {k.LastPanicBankFailures} of {k.LastPanicBanksAtStart} banks stopped payment." : "No panic yet."), 14, UiTheme.InkSoft, true));
@@ -130,9 +130,20 @@ public partial class Main
         var col = FolioHead("LOANS", "Trade credit",
             "Suppliers let you pay for goods some weeks after delivery. It needs no contract and grows with what you buy, but it is dear: you forgo the discount for prompt payment. "
             + "You draw on it when your cash runs below zero beyond your overdrafts. In a panic suppliers shorten their terms.");
+        var me = _game!.Player;
+        long gap = -me.Cash - me.CreditLimit;
+        int limit = _game.Data.Scenario.BankruptcyMonths;
+        col.AddChild(Figs(("TREASURY", Ui.Money(me.Cash), UiTheme.Ink), ("TOTAL CREDIT", Ui.Money(me.CreditLimit), UiTheme.Ink),
+            (gap > 0 ? "EXCESS" : "HEADROOM", Ui.Money(Math.Abs(gap)), gap > 0 ? UiTheme.Bad : Palette.Prussian)));
+        col.AddChild(Ui.Label(gap > 0
+            ? $"Beyond the limit for {me.MonthsInDebt} of {limit} monthly checks. Raise {Ui.Money(gap)} by the next check to reset the count. At {limit} the house goes bankrupt."
+            : $"Within the limit. The counter resets at the next monthly check. Bankruptcy follows {limit} consecutive checks beyond credit.",
+            14, gap > 0 ? UiTheme.Bad : UiTheme.InkSoft, true));
         col.AddChild(Figs(("LIMIT", Ui.Money(fc.TradeCreditLimit), UiTheme.Ink), ("USED", Ui.Money(fc.TradeCreditUsed), fc.TradeCreditUsed > 0 ? UiTheme.Bad : UiTheme.Ink),
             ("COST", Pct(_game!.Snap.Credit!.Conditions.TradeCreditCostPermille) + " a year", UiTheme.Ink)));
-        col.AddChild(Ui.Label($"Debt to assets: {fc.DebtToAssetsPermille / 10}%. Owed: {Ui.Money(fc.Overdrawn)} overdrawn, {Ui.Money(fc.Bills)} in bills, {Ui.Money(fc.Mortgages)} on mortgage.", 14, UiTheme.InkSoft, true));
+        col.AddChild(Figs(("DEBT / ASSETS", Pct(fc.DebtToAssetsPermille), UiTheme.Ink),
+            ("OVERDRAWN", Ui.Money(fc.Overdrawn), UiTheme.Ink), ("BILLS", Ui.Money(fc.Bills), UiTheme.Ink),
+            ("MORTGAGES", Ui.Money(fc.Mortgages), UiTheme.Ink)));
         return col;
     }
 

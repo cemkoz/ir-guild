@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://lvb42qcafu06"
+path="res://.godot/imported/09 - A Thousand Dynamos.ogg-f6059410a23e10c667d6e78cf91351cd.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/09 - A Thousand Dynamos.ogg"
+dest_files=["res://.godot/imported/09 - A Thousand Dynamos.ogg-f6059410a23e10c667d6e78cf91351cd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -16,22 +16,14 @@ namespace IRGuild.Client;
 /// </summary>
 public partial class Main
 {
-    private string? _civicService = "health";   // the open service gauge
-    private long _civicOpen;                     // the open institution row
-
-    private static readonly (string Id, string Name, int From)[] CivicStyles =
-        { ("palladian", "Palladian", 1770), ("greek_revival", "Greek Revival", 1800), ("gothic_revival", "Gothic Revival", 1835), ("italianate", "Italianate", 1845) };
-    private static readonly (string Id, string Name, int From)[] CivicMaterials =
-        { ("brick", "Brick", 1770), ("stone", "Stone", 1770), ("terracotta", "Terracotta", 1860) };
-    private static readonly (string Id, string Name)[] CivicOrnaments =
-        { ("plain", "Plain"), ("columned", "Columned"), ("towered", "Towered"), ("domed", "Domed") };
+    private string? _civicService = "learning";   // the open service gauge
 
     private static Color ServiceColour(string id) => id switch
     {
-        "health" => Palette.Madder, "streets" => Palette.Umber, "culture" => Palette.Ochre, _ => Palette.Prussian,
+        "health" => Palette.Umber, "streets" => Palette.InkSoft, "culture" => Palette.Ochre, _ => Palette.Prussian,
     };
 
-    private static string CivPct(long permille) => $"{(permille + 5) / 10}%";
+    private static string CivPct(long permille) => $"{permille / 10m:0.#}%";
 
     /// <summary>Services, institutions and Found tiles at the top of the Growth tab.</summary>
     private void CivicSection(CitySnapshot c, CivicSnapshot civ)
@@ -71,35 +63,17 @@ public partial class Main
         var ih = new HBoxContainer();
         ih.AddChild(Kit.Label("INSTITUTIONS", Kit.Caps, 14, Palette.InkSoft));
         ih.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-        ih.AddChild(Kit.Label($"SITES {civ.SitesUsed} OF {civ.Sites}", Kit.Caps, 14, civ.SitesUsed >= civ.Sites ? Palette.LossText : Palette.InkSoft));
+        ih.AddChild(Kit.Label($"SITES {civ.SitesUsed} OF {civ.Sites}", Kit.Caps, 14, Palette.InkSoft));
         _cityBody.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(6)) });
         _cityBody.AddChild(ih);
         if (civ.Institutions.Count == 0)
-            _cityBody.AddChild(Kit.Label("None yet: the town has only background provision (dispensaries, charities, the vestry).", Kit.Italic, 17, Palette.InkSoft, true));
+            _cityBody.AddChild(Kit.Label("No institutions yet.", Kit.Serif, 17, Palette.InkSoft, true));
         foreach (var i in civ.Institutions) InstitutionRow(c, i);
 
-        // Found tiles.
-        _cityBody.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(6)) });
-        _cityBody.AddChild(Kit.Label("FOUND", Kit.Caps, 14, Palette.InkSoft));
-        var grid = new GridContainer { Columns = 3 };
-        grid.AddThemeConstantOverride("h_separation", Kit.Px(8));
-        grid.AddThemeConstantOverride("v_separation", Kit.Px(8));
-        bool noSite = civ.SitesUsed >= civ.Sites;
-        foreach (var o in civ.Found.OrderBy(o => o.Locked != null).ThenBy(o => o.Capital))
-        {
-            string? why = o.Locked ?? (noSite ? "No free civic site in this town." : null);
-            var b = new Button { Text = $"{o.Name}\n{Ui.Money(o.Capital)}", Disabled = why != null, SizeFlagsHorizontal = SizeFlags.ExpandFill,
-                AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(Kit.Px(60), Kit.Px(58)) };
-            b.AddThemeFontOverride("font", Kit.Bold);
-            b.AddThemeFontSizeOverride("font_size", Kit.Px(16));
-            b.TooltipText = why ?? $"Serves {Ui.Qty(o.Capacity)} people · upkeep {Ui.Money(o.UpkeepPerYear)} a year";
-            var opt = o;
-            string city = c.Id;
-            b.Pressed += () => ShowFoundSheet(city, opt);
-            grid.AddChild(b);
-        }
-        _cityBody.AddChild(grid);
-        _cityBody.AddChild(new Control { CustomMinimumSize = new Vector2(0, Kit.Px(10)) });
+        if (civ.SitesUsed < civ.Sites && civ.Found.OrderBy(o => o.Locked != null).ThenBy(o => o.Capital).FirstOrDefault() is { } first)
+            _cityBody.AddChild(Ui.Button("Found an institution ›", () => ShowFoundSheet(c.Id, first)));
+        else _cityBody.AddChild(Ui.Label(civ.SitesUsed >= civ.Sites ? "Every civic site is occupied." : "No institutions available to found.", 14, Palette.InkSoft, true));
+        _cityBody.AddChild(Ui.Spacer(h: 8));
     }
 
     private static Control Gauge(float frac, Color colour, float h)
@@ -126,17 +100,27 @@ public partial class Main
             Line(i.Name + (i.Patron == g.Me ? "  ⚑" : ""), $"{Ui.Qty(i.Capacity)} × quality {CivPct(i.QualityPermille)}", i.Served);
         if (s.FundServed > 0) Line("The improvement fund", "paving, water, lighting", s.FundServed);
         long background = Math.Max(0, covered - civ.Institutions.Where(i => i.Service == s.Id).Sum(i => i.Served) - s.FundServed);
-        if (background * 100 > c.Population) Line("Background provision", s.Id == "health" ? "dispensaries, charities" : "the vestry, subscriptions", background);
+        if (background > 0) Line("Local provision", s.Id == "health" ? "dispensaries, charities" : "the vestry, subscriptions", background);
         var tot = new HBoxContainer();
-        tot.AddChild(Kit.Label($"served of {Ui.Qty(c.Population)} people", Kit.Italic, 17, Palette.InkSoft));
+        tot.AddChild(Kit.Label($"Residents served out of {Ui.Qty(c.Population)}", Kit.Serif, 17, Palette.InkSoft));
         tot.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         tot.AddChild(Kit.Label($"{Ui.Qty(covered)} · {CivPct(s.CoveragePermille)}", Kit.Bold, 17, Palette.Ink));
         col.AddChild(tot);
 
         col.AddChild(Kit.Label("WHAT IT DOES", Kit.Caps, 14, Palette.InkSoft));
+        if (s.Id == "learning")
+        {
+            void Effect(string sentence) => col.AddChild(Kit.Label(sentence, Kit.Serif, 18, Palette.Ink, true));
+            if (civ.WageFactorPermille != 1000)
+                Effect($"The mechanics’ institute cuts local wage bills by {CivPct(1000 - civ.WageFactorPermille)}.");
+            if (civ.RetrofitFactorPermille != 1000)
+                Effect($"The university college cuts re-equipment costs by {CivPct(1000 - civ.RetrofitFactorPermille)}.");
+            if (civ.LearnFactorPermille != 1000)
+                Effect($"Local families learn their trade {civ.LearnFactorPermille / 1000m:0.###} times as fast with the university college.");
+        }
         col.AddChild(Kit.Label(s.Id == "health"
-            ? "Works here keep this share of the people they draw:"
-            : "It draws people to the town: the pull on everyone who might come:", Kit.Serif, 17, Palette.Ink, true));
+            ? "Share of people drawn by the works who stay here"
+            : "Attraction to residents", Kit.Serif, 17, Palette.Ink, true));
         float lo = s.EffectMinPermille, hi = Math.Max(s.EffectMaxPermille, s.EffectMinPermille + 1);
         float at = (s.EffectPermille - lo) / (hi - lo);
         var scale = new Control { CustomMinimumSize = new Vector2(0, Kit.Px(44)) };
@@ -151,7 +135,7 @@ public partial class Main
             string now = Times(s.EffectPermille);
             float tw = f.GetStringSize(now, HorizontalAlignment.Left, -1, fs).X;
             scale.DrawString(f, new Vector2(Mathf.Clamp(x - tw / 2, 0, w - tw), y - Kit.Px(8)), now, HorizontalAlignment.Left, -1, fs, Palette.Ink);
-            var fi = Kit.Italic; int fs2 = Kit.Px(12);
+            var fi = Kit.Italic; int fs2 = Kit.Px(15);
             scale.DrawString(fi, new Vector2(0, y + Kit.Px(22)), Times(s.EffectMinPermille) + " none", HorizontalAlignment.Left, -1, fs2, Palette.InkSoft);
             string r = Times(s.EffectMaxPermille) + " all";
             scale.DrawString(fi, new Vector2(w - fi.GetStringSize(r, HorizontalAlignment.Left, -1, fs2).X, y + Kit.Px(22)), r, HorizontalAlignment.Left, -1, fs2, Palette.InkSoft);
@@ -171,7 +155,7 @@ public partial class Main
             tip.AddThemeStyleboxOverride("panel", tsb);
             var row = new HBoxContainer();
             row.AddThemeConstantOverride("separation", Kit.Px(10));
-            var txt = Kit.Label($"{CivArticle(next.Name)[..1].ToUpperInvariant()}{CivArticle(next.Name)[1..]} {next.Name.ToLowerInvariant()} would serve {Ui.Qty(more)} more: {s.Name} {CivPct(newCov)}, {(s.Id == "health" ? "works keep" : "pull")} {Times(newEff)}.",
+            var txt = Kit.Label($"{("aeiouAEIOU".Contains(next.Name[0]) ? "An" : "A")} {next.Name.ToLowerInvariant()} would serve {Ui.Qty(more)} more: {s.Name} {CivPct(newCov)}, {(s.Id == "health" ? "works keep" : "pull")} {Times(newEff)}.",
                 Kit.Serif, 17, Palette.Ink, true);
             txt.SizeFlagsHorizontal = SizeFlags.ExpandFill;
             row.AddChild(txt);
@@ -198,242 +182,65 @@ public partial class Main
         }
     }
 
+    private static string CivicPatron(GameSession game, InstitutionSnapshot i) =>
+        i.Patron == null ? "Public subscription" : i.Patron == game.Me ? "Your house"
+            : game.Snap.Firms.FirstOrDefault(f => f.Id == i.Patron)?.Name ?? i.Patron;
+
     private void InstitutionRow(CitySnapshot c, InstitutionSnapshot i)
     {
         var g = _game!;
-        bool mine = i.Patron == g.Me;
-        bool open = _civicOpen == i.Id;
-        var row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", Kit.Px(10));
-        var art = new CivicElevation { Look = new CivicLook(i.Style, i.Material, i.Ornament), CustomMinimumSize = new Vector2(Kit.Px(64), Kit.Px(48)), MouseFilter = MouseFilterEnum.Ignore };
-        row.AddChild(art);
-        var nm = new LinkButton { Text = i.Name, Underline = LinkButton.UnderlineMode.Never, SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter };
-        nm.AddThemeFontOverride("font", Kit.Bold);
-        nm.AddThemeFontSizeOverride("font_size", Kit.Px(18));
-        nm.AddThemeColorOverride("font_color", Palette.Ink);
-        long id = i.Id;
-        nm.Pressed += () => { _civicOpen = open ? 0 : id; Refresh(); };
-        row.AddChild(nm);
-        if (mine) row.AddChild(Kit.Label("⚑", Kit.Bold, 18, Palette.Madder));
-        var q = new Control { CustomMinimumSize = new Vector2(Kit.Px(80), Kit.Px(14)), SizeFlagsVertical = SizeFlags.ShrinkCenter };
+        var row = Ui.Row();
+        row.AddChild(new CivicElevation { Look = new CivicLook(i.Style, i.Material, i.Ornament),
+            CustomMinimumSize = new Vector2(58, 48), MouseFilter = MouseFilterEnum.Ignore });
+        var text = Ui.Column(1);
+        text.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        text.AddChild(Kit.Label(i.Name, Kit.Bold, 19, Palette.Ink, true));
+        text.AddChild(Kit.Label($"{CivicPatron(g, i)} · {i.Founded}", Kit.Sans, 15, Palette.InkSoft, true));
+        row.AddChild(text);
+        if (i.Patron != null && HouseColours.Arms(g, i.Patron) is { } arms)
+            row.AddChild(new TextureRect { Texture = arms, CustomMinimumSize = new Vector2(28, 32),
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+        else if (i.Patron == g.Me) row.AddChild(Kit.Label("⚑", Kit.Bold, 20, Palette.Madder));
         int filled = (int)Math.Round(i.QualityPermille / 200.0);
-        q.Draw += () =>
+        var pips = new Control { CustomMinimumSize = new Vector2(76, 16), SizeFlagsVertical = SizeFlags.ShrinkCenter };
+        pips.Draw += () =>
         {
-            float s = Kit.Px(12), gap = Kit.Px(4);
             for (int k = 0; k < 5; k++)
             {
-                var r = new Rect2(k * (s + gap), 1, s, s);
-                if (k < filled) q.DrawRect(r, Palette.SapGreen); else q.DrawRect(r, Palette.Ink, false, 1);
+                float x = 7 + k * 15;
+                var diamond = new[] { new Vector2(x, 2), new Vector2(x + 6, 8), new Vector2(x, 14), new Vector2(x - 6, 8) };
+                if (k < filled) pips.DrawColoredPolygon(diamond, Palette.Ochre);
+                else pips.DrawPolyline(diamond.Append(diamond[0]).ToArray(), Palette.InkSoft, 1);
             }
         };
-        q.TooltipText = $"~Quality {CivPct(i.QualityPermille)}" + (i.Funded ? "" : ": upkeep not met last month, so it is falling");
-        row.AddChild(q);
-        row.AddChild(Kit.Label(open ? "▾" : "›", Kit.Bold, 18, Palette.InkSoft));
-        _cityBody.AddChild(row);
-        if (!open) return;
+        row.AddChild(pips);
+        row.AddChild(Kit.Label("›", Kit.Bold, 21, Palette.InkSoft));
 
-        var d = new VBoxContainer();
-        d.AddThemeConstantOverride("separation", Kit.Px(4));
-        string who = i.Patron is null ? "public subscription" : mine ? "your house" : g.Snap.Firms.FirstOrDefault(f => f.Id == i.Patron)?.Name ?? i.Patron;
-        d.AddChild(Kit.Label($"{i.TypeName}, founded {i.Founded} by {who}. Serves {Ui.Qty(i.Served)} of its {Ui.Qty(i.Capacity)} places.", Kit.Italic, 17, Palette.InkSoft, true));
-        if (i.Patron != null)
-            d.AddChild(Folio.Numbers(
-                ("Endowment", Ui.Money(i.Endowment), "Upkeep is paid from the endowment first"),
-                ("Upkeep", Ui.Money(i.UpkeepPerYear) + " a year", i.PatronPays ? "The patron pays what the endowment does not" : "Only the endowment pays: if it runs dry, quality falls"),
-                ("Last month", i.Funded ? "paid" : "unpaid", i.Funded ? "Upkeep met" : "Quality is falling")));
-        if (mine)
-        {
-            var acts = new HFlowContainer();
-            acts.AddThemeConstantOverride("h_separation", Kit.Px(8));
-            long spend = g.Player.Cash + g.Player.CreditLimit;
-            foreach (long pounds in new long[] { 1_000, 5_000, 20_000 })
-            {
-                long f = pounds * 960;
-                acts.AddChild(Ui.Button("Endow " + Ui.Money(f), () => g.Do(new EndowInstitutionCommand(g.Tick, g.Me, id, f)), null, spend < f));
-            }
-            var pays = new CheckBox { Text = "Pay its upkeep each January", ButtonPressed = i.PatronPays };
-            pays.Toggled += on => g.Do(new SetPatronageCommand(g.Tick, g.Me, id, on));
-            acts.AddChild(pays);
-            d.AddChild(acts);
-
-            var ren = new HBoxContainer();
-            ren.AddThemeConstantOverride("separation", Kit.Px(8));
-            var le = new LineEdit { Text = i.Name, MaxLength = 40, SizeFlagsHorizontal = SizeFlags.ExpandFill };
-            ren.AddChild(le);
-            ren.AddChild(Ui.Button("Rename", () => { if (le.Text.Trim().Length > 0) g.Do(new RenameInstitutionCommand(g.Tick, g.Me, id, le.Text.Trim())); }));
-            d.AddChild(ren);
-
-            if (g.Snap.Year >= i.RestyleFrom)
-            {
-                var rs = new HFlowContainer();
-                rs.AddThemeConstantOverride("h_separation", Kit.Px(8));
-                rs.AddChild(Kit.Label("Reface in:", Kit.Serif, 17, Palette.Ink));
-                foreach (var st in CivicStyles.Where(x => x.From <= g.Snap.Year && x.Id != i.Style))
-                {
-                    string sid = st.Id;
-                    rs.AddChild(Ui.Button(st.Name, () => g.Do(new RestyleInstitutionCommand(g.Tick, g.Me, id, sid, null)), "Refacing costs 10% of its capital, once a decade"));
-                }
-                d.AddChild(rs);
-            }
-            else d.AddChild(Kit.Label($"It can be refaced in another style from {i.RestyleFrom}.", Kit.Italic, 16, Palette.InkSoft));
-        }
-        _cityBody.AddChild(d);
+        var action = new Button { Flat = true, TooltipText = $"{i.Name} · Quality {CivPct(i.QualityPermille)}" +
+            (i.Funded ? "" : " · Unpaid last month, quality falling"), MouseDefaultCursorShape = CursorShape.PointingHand };
+        row.MouseFilter = MouseFilterEnum.Ignore;
+        foreach (Control child in row.GetChildren()) child.MouseFilter = MouseFilterEnum.Ignore;
+        foreach (Control child in text.GetChildren()) child.MouseFilter = MouseFilterEnum.Ignore;
+        row.SetAnchorsPreset(LayoutPreset.FullRect);
+        action.AddChild(row);
+        void Resize() => action.CustomMinimumSize = new Vector2(0, row.GetCombinedMinimumSize().Y);
+        row.MinimumSizeChanged += Resize;
+        Resize();
+        action.Pressed += () => ShowInstitution(c.Id, i.Id);
+        _cityBody.AddChild(action);
     }
 
-    /// <summary>The Found… sheet: name, style, material, ornament, live elevation, cost.</summary>
-    private void ShowFoundSheet(string cityId, InstitutionOptionSnapshot opt)
+    private void OnCivicClicked(int index)
     {
-        var g = _game;
-        if (g is null) return;
-        CloseOverlay();
-        int year = g.Snap.Year;
-        string surname = g.Snap.Families?.FirstOrDefault(f => f.Firm == g.Me)?.Surname ?? "";
-        string defName = (surname.Length > 0 ? $"The {surname} {opt.Name}" : $"The {g.City(cityId).Name} {opt.Name}");
-        if (defName.Length > 40) defName = defName[..40];
-        string style = CivicStyles.Last(s => s.From <= year).Id, material = "brick", ornament = "plain";
-
-        var dim = new ColorRect { Color = new Color(0.42f, 0.29f, 0.18f, 0.75f), MouseFilter = MouseFilterEnum.Stop };
-        dim.SetAnchorsPreset(LayoutPreset.FullRect);
-        dim.OffsetTop = TopBarHeight;
-        var frame = new PanelContainer();
-        var sb = new StyleBoxFlat { BgColor = Palette.Paper, BorderColor = Palette.Ink };
-        sb.SetBorderWidthAll(3);
-        sb.SetContentMarginAll(Kit.Px(24));
-        frame.AddThemeStyleboxOverride("panel", sb);
-        frame.SetAnchorsPreset(LayoutPreset.FullRect);
-        frame.OffsetLeft = 90; frame.OffsetRight = -90; frame.OffsetTop = 30; frame.OffsetBottom = -30;
-        dim.AddChild(frame);
-        var outer = new VBoxContainer();
-        outer.AddThemeConstantOverride("separation", Kit.Px(12));
-        frame.AddChild(outer);
-
-        var head = new HBoxContainer();
-        head.AddThemeConstantOverride("separation", Kit.Px(10));
-        head.AddChild(Kit.Label("Found " + CivArticle(opt.Name) + " " + opt.Name.ToLowerInvariant(), Kit.Bold, 30, Palette.Ink));
-        head.AddChild(Kit.Label($"· {g.City(cityId).Name} · on a free civic site", Kit.Italic, 18, Palette.InkSoft));
-        head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-        head.AddChild(Ui.Button("×", CloseOverlay, "Esc"));
-        outer.AddChild(head);
-
-        var cols = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
-        cols.AddThemeConstantOverride("separation", Kit.Px(28));
-        outer.AddChild(cols);
-        var left = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        left.AddThemeConstantOverride("separation", Kit.Px(8));
-        var right = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        right.AddThemeConstantOverride("separation", Kit.Px(6));
-        cols.AddChild(left);
-        cols.AddChild(right);
-
-        left.AddChild(Kit.Label("ITS NAME · ON THE FRONT OF THE BUILDING", Kit.Caps, 14, Palette.InkSoft));
-        var nameRow = new HBoxContainer();
-        var le = new LineEdit { Text = defName, MaxLength = 40, SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        le.AddThemeFontOverride("font", Kit.Serif);
-        le.AddThemeFontSizeOverride("font_size", Kit.Px(22));
-        nameRow.AddChild(le);
-        var count = Kit.Label("", Kit.Italic, 16, Palette.InkSoft);
-        nameRow.AddChild(count);
-        left.AddChild(nameRow);
-
-        var preview = new CivicElevation { CustomMinimumSize = new Vector2(0, Kit.Px(470)), SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        var pbg = new PanelContainer();
-        var psb = new StyleBoxFlat { BgColor = new Color("DDE3DC"), BorderColor = Palette.PaperDeep };
-        psb.SetBorderWidthAll(1);
-        pbg.AddThemeStyleboxOverride("panel", psb);
-        pbg.AddChild(preview);
-        right.AddChild(Kit.Label("AS IT WILL STAND", Kit.Caps, 14, Palette.InkSoft));
-        right.AddChild(pbg);
-        var costs = new VBoxContainer();
-        right.AddChild(costs);
-        var foot = new HBoxContainer();
-        foot.AddThemeConstantOverride("separation", Kit.Px(10));
-        foot.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-        foot.AddChild(Ui.Button("Cancel", CloseOverlay));
-        var go = Ui.Button("Found it", () => { }, null);
-        foot.AddChild(go);
-        right.AddChild(foot);
-
-        var tiles = new List<(Button B, string Kind, string Id)>();
-        void Group(string title, IEnumerable<(string Id, string Name, string Sub, bool Locked)> items, string kind)
-        {
-            left.AddChild(Kit.Label(title, Kit.Caps, 14, Palette.InkSoft));
-            var row = new HBoxContainer();
-            row.AddThemeConstantOverride("separation", Kit.Px(8));
-            foreach (var it in items)
-            {
-                var b = new Button { ToggleMode = true, Disabled = it.Locked, CustomMinimumSize = new Vector2(Kit.Px(190), Kit.Px(180)) };
-                var v = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-                v.SetAnchorsPreset(LayoutPreset.FullRect);
-                v.OffsetLeft = 6; v.OffsetRight = -6; v.OffsetTop = 6; v.OffsetBottom = -6;
-                var look = kind switch
-                {
-                    "style" => new CivicLook(it.Id, "stone", "plain"),
-                    "material" => new CivicLook("palladian", it.Id, "plain"),
-                    _ => new CivicLook(style, material, it.Id),
-                };
-                var el = new CivicElevation { Look = look, CustomMinimumSize = new Vector2(0, Kit.Px(80)), SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore, Modulate = it.Locked ? new Color(1, 1, 1, 0.45f) : Colors.White };
-                v.AddChild(el);
-                var n = Kit.Label(it.Name, Kit.Bold, 17, Palette.Ink); n.HorizontalAlignment = HorizontalAlignment.Center; v.AddChild(n);
-                var s2 = Kit.Label(it.Sub, Kit.Italic, 14, it.Locked ? Palette.Ochre : Palette.InkSoft); s2.HorizontalAlignment = HorizontalAlignment.Center; v.AddChild(s2);
-                b.AddChild(v);
-                string id = it.Id;
-                b.Pressed += () =>
-                {
-                    if (kind == "style") style = id; else if (kind == "material") material = id; else ornament = id;
-                    Update();
-                };
-                row.AddChild(b);
-                tiles.Add((b, kind, id));
-            }
-            left.AddChild(row);
-        }
-        Group("STYLE", CivicStyles.Select(s => (s.Id, s.Name, s.From <= year ? "no extra cost" : $"from about {s.From}", s.From > year)), "style");
-        Group("MATERIAL", CivicMaterials.Select(m => (m.Id, m.Name, m.From <= year ? "no extra cost" : $"from {m.From}", m.From > year)), "material");
-        Group("ORNAMENT · EACH STEP ADDS 15% TO THE COST AND TO THE PRESTIGE",
-            CivicOrnaments.Select((o, k) => (o.Id, o.Name, k == 0 ? "+£0" : $"+{Ui.Money(opt.Capital * 15 * k / 100)} · +{15 * k}%", false)), "ornament");
-
-        void Update()
-        {
-            int step = CivicArt.OrnamentStep(ornament);
-            long total = opt.Capital + opt.Capital * 15 * step / 100;
-            foreach (var t in tiles)
-            {
-                t.B.SetPressedNoSignal(t.Kind == "style" ? t.Id == style : t.Kind == "material" ? t.Id == material : t.Id == ornament);
-                if (t.Kind == "ornament" && t.B.GetChild(0).GetChild(0) is CivicElevation ce) ce.Look = new CivicLook(style, material, t.Id);
-            }
-            preview.Look = new CivicLook(style, material, ornament);
-            preview.Frieze = le.Text.Trim().ToUpperInvariant();
-            count.Text = $"  {le.Text.Length} of 40";
-            foreach (var ch in costs.GetChildren()) ch.QueueFree();
-            void Cost(string k, string v, Color? col = null)
-            {
-                var r = new HBoxContainer();
-                r.AddChild(Kit.Label(k, Kit.Italic, 20, Palette.InkSoft));
-                r.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-                r.AddChild(Kit.Label(v, Kit.Serif, 20, col ?? Palette.Ink));
-                costs.AddChild(r);
-            }
-            Cost("To found", step == 0 ? Ui.Money(total) : $"{Ui.Money(opt.Capital)} + {ornament} {Ui.Money(total - opt.Capital)} = {Ui.Money(total)}");
-            Cost("Upkeep", $"{Ui.Money(opt.UpkeepPerYear)} a year · endow it or pay each January");
-            Cost("Serves", $"{Ui.Qty(opt.Capacity)} people");
-            Cost("Standing", "a gift to the town, and more prestige while it bears your name", Palette.ProfitText);
-            costs.AddChild(Kit.Label("Rename it whenever you like. Refacing in another style costs 10% and once a decade.", Kit.Italic, 16, Palette.InkSoft, true));
-            long spend = g.Player.Cash + g.Player.CreditLimit;
-            go.Text = "Found it · " + Ui.Money(total);
-            go.Disabled = spend < total || le.Text.Trim().Length == 0;
-            go.TooltipText = spend < total ? "~Not enough cash or credit" : "";
-        }
-        le.TextChanged += _ => Update();
-        go.Pressed += () =>
-        {
-            g.Do(new FoundInstitutionCommand(g.Tick, g.Me, cityId, opt.Type, le.Text.Trim(), style, material, ornament));
-            CloseOverlay();
-        };
-        Update();
-
-        AddChild(dim);
-        _overlay = dim;
+        if (_game == null || _overlay != null) return;
+        var cityId = _cityView.City;
+        var civic = _game.CitySnap(cityId).Growth?.Civic;
+        if (civic == null || index < 0 || index >= civic.Sites) return;
+        _townTab = "growth";
+        SelectCity(cityId);
+        var institution = civic.Institutions.Where(i => i.Patron != null).OrderBy(i => i.Id).ElementAtOrDefault(index);
+        if (institution != null) ShowInstitution(cityId, institution.Id);
+        else if (civic.Found.OrderBy(o => o.Locked != null).ThenBy(o => o.Capital).FirstOrDefault() is { } option)
+            ShowFoundSheet(cityId, option);
     }
-
-    private static string CivArticle(string w) => "aeiouAEIOU".IndexOf(w[0]) >= 0 ? "an" : "a";
 }

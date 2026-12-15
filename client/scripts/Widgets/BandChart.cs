@@ -31,6 +31,7 @@ public partial class BandChart : MockControl
     public string TodaySuffix { get; set; } = " today";
     /// <summary>Draws the series names under the plot; on by default when there are two or more series.</summary>
     public bool? Legend { get; set; }
+    public double MinimumSpan { get; set; }
 
     private const float Left = 66, Right = 24, Top = 18, AxisGap = 34, LegendH = 40;
 
@@ -49,7 +50,15 @@ public partial class BandChart : MockControl
     protected override void Paint()
     {
         bool legend = Legend ?? Series.Count > 1;
-        var well = new Rect2(Vector2.Zero, new Vector2(Size.X, Size.Y - (legend ? LegendH : 0)));
+        float legendX = 0, legendHeight = legend ? LegendH : 0;
+        if (legend)
+            foreach (var series in Series)
+            {
+                float width = 44 + Kit.Width(Kit.Serif, series.Name, 18);
+                if (legendX > 0 && legendX + width > Size.X) { legendHeight += 24; legendX = 0; }
+                legendX += width + 28;
+            }
+        var well = new Rect2(Vector2.Zero, new Vector2(Size.X, Size.Y - legendHeight));
         Kit.Well(this, well);
         int n = Count;
         if (n < 2) return;
@@ -58,7 +67,9 @@ public partial class BandChart : MockControl
         if (BandLow != null) vals.AddRange(BandLow);
         if (BandHigh != null) vals.AddRange(BandHigh);
         if (vals.Count == 0) return;
-        var (lo, hi, step) = NiceRange(vals.Min(), vals.Max());
+        double min = vals.Min(), max = vals.Max();
+        double pad = Math.Max(0, MinimumSpan - (max - min)) / 2;
+        var (lo, hi, step) = NiceRange(min - pad, max + pad);
 
         var plot = new Rect2(Left, Top, well.Size.X - Left - Right, well.Size.Y - Top - AxisGap);
         float X(double i) => plot.Position.X + (float)(i / (n - 1)) * plot.Size.X;
@@ -88,13 +99,19 @@ public partial class BandChart : MockControl
         // P10–P90 band.
         if (BandLow != null && BandHigh != null && BandLow.Count == BandHigh.Count && BandLow.Count > 1)
         {
-            var poly = new List<Vector2>();
-            for (int i = 0; i < BandHigh.Count; i++) poly.Add(new Vector2(X(i), Y(BandHigh[i])));
-            for (int i = BandLow.Count - 1; i >= 0; i--) poly.Add(new Vector2(X(i), Y(BandLow[i])));
-            var tris = Geometry2D.TriangulatePolygon(poly.ToArray());
-            if (tris.Length > 0) DrawColoredPolygon(poly.ToArray(), new Color(Palette.Sea, 0.85f));
-            else for (int i = 1; i < BandHigh.Count; i++) // self-intersecting band: draw as quads
-                DrawColoredPolygon(new[] { new Vector2(X(i - 1), Y(BandHigh[i - 1])), new Vector2(X(i), Y(BandHigh[i])), new Vector2(X(i), Y(BandLow[i])), new Vector2(X(i - 1), Y(BandLow[i - 1])) }, new Color(Palette.Sea, 0.85f));
+            // Forecast bands start at one price and may stay closed for years.
+            // Skip zero-area intervals and use triangles at the open/close points.
+            for (int i = 1; i < BandHigh.Count; i++)
+            {
+                var a = new Vector2(X(i - 1), Y(BandHigh[i - 1]));
+                var b = new Vector2(X(i), Y(BandHigh[i]));
+                var c = new Vector2(X(i), Y(BandLow[i]));
+                var d = new Vector2(X(i - 1), Y(BandLow[i - 1]));
+                if (a.IsEqualApprox(d) && b.IsEqualApprox(c)) continue;
+                var strip = a.IsEqualApprox(d) ? new[] { a, b, c } :
+                    b.IsEqualApprox(c) ? new[] { a, b, d } : new[] { a, b, c, d };
+                DrawColoredPolygon(strip, new Color(Palette.Sea, .85f));
+            }
         }
 
         // Events: dotted rule and italic note, right-aligned to the rule when near the right edge.
@@ -130,7 +147,7 @@ public partial class BandChart : MockControl
             if (last >= 0)
             {
                 var p = new Vector2(X(last), Y(s.Values[last]!.Value));
-                Kit.Circle(this, p, 6, Palette.Ink, 1.5f, Series.Count > 1 ? s.Color : Palette.Prussian);
+                Kit.Circle(this, p, 6, Palette.Ink, 1.5f, s.Color);
                 string t = Format(s.Values[last]!.Value) + TodaySuffix;
                 float ty = p.Y - 34 < plot.Position.Y + 18 ? p.Y + 30 : p.Y - 16;
                 float tw = Kit.Width(Kit.Sans, t, 17);
@@ -144,6 +161,7 @@ public partial class BandChart : MockControl
             float x = 0, y = well.End.Y + 28;
             foreach (var s in Series)
             {
+                if (x > 0 && x + 44 + Kit.Width(Kit.Serif, s.Name, 18) > Size.X) { x = 0; y += 24; }
                 Kit.Line(this, new Vector2(x, y - 6), new Vector2(x + 34, y - 6), s.Color, s.Width, s.Dash);
                 x = Kit.Text(this, Kit.Serif, 18, new Vector2(x + 44, y), s.Name, Palette.Ink) + 28;
             }

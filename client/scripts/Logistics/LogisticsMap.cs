@@ -40,10 +40,7 @@ public partial class LogisticsMap : VBoxContainer
         var head = new HBoxContainer();
         head.AddThemeConstantOverride("separation", Kit.Px(20));
         head.AddChild(Kit.Label("Logistics", Kit.Display, 44, Palette.Ink));
-        var sub = Kit.Label("Every standing order as a flow, a month at a time · click an arrow to open its order", Kit.Italic, 20, Palette.InkSoft, true);
-        sub.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        sub.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        head.AddChild(sub);
+        head.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         var seg = new HBoxContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter };
         seg.AddThemeConstantOverride("separation", 0);
         _thisBtn = RouteDialog.Segment("This month", () => SetMonth(false), "So far this month");
@@ -74,7 +71,7 @@ public partial class LogisticsMap : VBoxContainer
         _map.Draw += () => _flows.QueueRedraw();
         frame.AddChild(_map);
         body.AddChild(frame);
-        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(Kit.Px(560), 0), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(Kit.Px(560), 0), HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever, VerticalScrollMode = ScrollContainer.ScrollMode.Reserve };
         _side.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         _side.AddThemeConstantOverride("separation", Kit.Px(12));
         scroll.AddChild(_side);
@@ -115,13 +112,14 @@ public partial class LogisticsMap : VBoxContainer
             var gd = g.Good(r.Good);
             long q = Moved(r);
             var offer = Offers.FirstOrDefault(o => o.City == r.To && o.Good == r.Good);
-            bool blocked = r.SellAtDestination && offer != null && Held(offer);
+            bool blocked = !_lastMonth && r.SellAtDestination && offer != null && Held(offer);
             string name = gd.Name.ToLowerInvariant();
-            string label = !r.Enabled ? $"{name} · paused"
+            string label = !_lastMonth && !r.Enabled ? $"{name} · paused"
+                 : !_lastMonth && r.ClosedBecause != null ? $"{name} · {r.ClosedBecause}"
                 : blocked ? $"{name} · floor {Ui.UnitPrice(offer!.FloorFarthings, gd)} not met"
                 : q == 0 ? $"{name} · " + (_lastMonth ? "nothing sent" : "nothing yet")
                 : $"{name} {Ui.Qty(q)} {gd.Unit}" + (r.SellAtDestination ? " · on offer" : " · to store");
-            flows.Add(new Flow(r, q, label, blocked, !r.Enabled));
+            flows.Add(new Flow(r, q, label, blocked || (!_lastMonth && r.ClosedBecause != null), !_lastMonth && !r.Enabled));
         }
         var nodes = flows.SelectMany(f => new[] { f.Route.From, f.Route.To })
             .Concat(g.Player.Warehouses?.Where(w => w.TonnesHeld > 0).Select(w => w.City) ?? Enumerable.Empty<string>())
@@ -137,7 +135,7 @@ public partial class LogisticsMap : VBoxContainer
         Ui.Clear(_side);
         var g = _game;
         var e = g.Data.Economy;
-        _side.AddChild(Heading("NEEDS YOU"));
+        _side.AddChild(Heading("CURRENT ALERTS"));
         int cards = 0;
         foreach (var o in Offers.Where(Held).OrderByDescending(o => o.Quantity * o.FloorFarthings).Take(4))
         {
@@ -171,7 +169,7 @@ public partial class LogisticsMap : VBoxContainer
             cards++;
         }
         if (cards == 0)
-            _side.AddChild(Kit.Label(flows.Count == 0 ? "No standing orders yet. Open a warehouse from the Ledger to add one." : "Nothing. Your orders are running.",
+            _side.AddChild(Kit.Label(flows.Count == 0 ? "No routes yet." : "No alerts.",
                 Kit.Italic, 20, Palette.InkSoft, true));
 
         // ── The month in figures.
@@ -180,10 +178,10 @@ public partial class LogisticsMap : VBoxContainer
         string moved = ByUnit(flows.Select(f => (f.Route.Good, f.Qty)));
         long carriage = _lastMonth ? p.Carriage : flows.Sum(f => f.Qty * f.Route.CarriagePerUnitFarthings);
         Fig("MOVED", moved == "" ? "nothing" : moved, null);
-        Fig("CARRIAGE", Ui.Money(carriage), _lastMonth ? "all your carriage, routes and works" : "on your routes, at today's rates");
+        Fig(_lastMonth ? "CARRIAGE" : "EST. COST", Ui.Money(carriage), _lastMonth ? "all your carriage, routes and works" : "on your routes, at today's rates");
         if (_lastMonth) Fig("SOLD", Ui.Money(p.Sales), "all your sales, works included", Palette.ProfitText);
         string onOffer = ByUnit(Offers.Select(o => (o.Good, o.Quantity)));
-        Fig("ON OFFER", onOffer == "" ? "nothing" : onOffer, "now");
+        Fig("OFFERED NOW", onOffer == "" ? "nothing" : onOffer, "now");
     }
 
     /// <summary>"9,600 lb · 2,000 yd": quantities summed by unit.</summary>
@@ -201,7 +199,8 @@ public partial class LogisticsMap : VBoxContainer
         row.AddChild(cap);
         var v = Kit.Label(value, Kit.Serif, 24, c ?? Palette.Ink, true);
         v.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        if (note != null) v.TooltipText = note;
+        v.HorizontalAlignment = HorizontalAlignment.Right;
+        if (note != null) { v.MouseFilter = MouseFilterEnum.Pass; v.TooltipText = note; }
         row.AddChild(v);
         _side.AddChild(row);
     }

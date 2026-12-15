@@ -38,7 +38,7 @@ public partial class Main
         var wh = Ui.Caps("Works", 10);
         wh.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         head.AddChild(wh);
-        foreach (var (t, w) in new[] { ("Profit last month", WProfit), ("Utilisation", WUtil), ("Stock days", WStock), ("Verdict", WVerdict) })
+        foreach (var (t, w) in new[] { ("Last profit", WProfit), ("Last use", WUtil), ("Days", WStock), ("Verdict", WVerdict) })
         {
             var l = Ui.Caps(t, 10);
             l.CustomMinimumSize = new Vector2(w, 0);
@@ -51,7 +51,7 @@ public partial class Main
 
         var sel = mine.FirstOrDefault(b => "b" + b.Id.ToString(CultureInfo.InvariantCulture) == _ledgerRow) ?? mine[0];
         _ledgerRow = "b" + sel.Id.ToString(CultureInfo.InvariantCulture);
-        foreach (var b in mine) list.AddChild(WorksRow(b, b == sel));
+        foreach (var (rows, b) in g.Sectors.Buildings(list, "ledger-works", mine, b => g.Sectors.Works(b.Type))) rows.AddChild(WorksRow(b, b == sel));
         return WorksSide(mine, sel);
     }
 
@@ -74,6 +74,8 @@ public partial class Main
         row.AddThemeConstantOverride("separation", 12);
         row.MouseFilter = MouseFilterEnum.Stop;
         row.MouseDefaultCursorShape = CursorShape.PointingHand;
+        row.FocusMode = FocusModeEnum.All;
+        row.AccessibilityName = $"{BuildingName(b.Type)}, {g.City(b.City).Name}, {WorksState(b)}, profit {Signed(b.ProfitLastMonth)}";
         row.AddChild(new TextureRect { Texture = CityView.Icon(b.Type), CustomMinimumSize = new Vector2(44, 38), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, SizeFlagsVertical = SizeFlags.ShrinkCenter });
         var names = Ui.Column(0);
@@ -82,10 +84,14 @@ public partial class Main
         wn.TooltipText = "~arts:" + b.Type; wn.MouseFilter = MouseFilterEnum.Pass;   // hover card (RichText/)
         var tn = Ui.Label("· " + g.City(b.City).Name, 17, Rich.Ink(Rich.Kind.Town));
         tn.TooltipText = "~town:" + b.City; tn.MouseFilter = MouseFilterEnum.Pass;
-        var nm = Ui.Row(wn, tn);
+        var nm = new HFlowContainer { MouseFilter = MouseFilterEnum.Pass };
+        nm.AddChild(wn);
+        nm.AddChild(tn);
         names.AddChild(nm);
         // Plain, linked goods (was an italic subline).
-        names.AddChild(Rich.Label(Rich.Auto(InOut(b)) + (b.Status == "Working" ? "" : " · " + StatusText(b)), 15, b.Status == "Working" ? UiTheme.InkSoft : UiTheme.Bad));
+        string state = b.StaffPercent == 0 ? "" : " · " + WorksState(b);
+        if (b.StaffPercent is > 0 and < 100) state += $" · {b.StaffPercent}% staffed";
+        names.AddChild(Rich.Label(Rich.Auto(InOut(b)) + state, 14, UiTheme.InkSoft));
         row.AddChild(names);
 
         var p = Ui.Label(Signed(b.ProfitLastMonth), 17, Ui.ProfitColor(b.ProfitLastMonth));
@@ -107,7 +113,7 @@ public partial class Main
         sd.MouseFilter = MouseFilterEnum.Pass;
         row.AddChild(sd);
 
-        var v = new VerdictPill(WorksVerdict(b));
+        Control v = b.StaffPercent == 0 ? Ui.Label("Stood down", 12, UiTheme.InkSoft, true) : new VerdictPill(WorksVerdict(b));
         var vbox = Ui.Pad(v, 0);
         vbox.CustomMinimumSize = new Vector2(WVerdict, 0);
         vbox.SizeFlagsVertical = SizeFlags.ShrinkCenter;
@@ -117,9 +123,17 @@ public partial class Main
         chev.CustomMinimumSize = new Vector2(WChevron, 0);
         chev.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         row.AddChild(chev);
+        row.FocusEntered += row.QueueRedraw;
+        row.FocusExited += row.QueueRedraw;
+        row.Draw += () =>
+        {
+            if (row.HasFocus()) row.DrawRect(new Rect2(Vector2.Zero, row.Size), Palette.Prussian, false, 2);
+        };
         row.GuiInput += e =>
         {
-            if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) return;
+            if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }
+                && !(e.IsActionPressed("ui_accept") && !e.IsEcho())) return;
+            row.AcceptEvent();
             _worksOpen = open ? null : id;
             _ledgerRow = id;
             ShowLedger();
@@ -147,15 +161,14 @@ public partial class Main
         return d.Recipes[m?.Recipe ?? bt.Recipe];
     }
 
-    private long BatchesPerMonthAtFull(BuildingSnapshot b) => Math.Max(1, b.CapacityPerMonth);
-
-    /// <summary>Days of working the warehouse here could feed: the scarcest input (or, with none, days of output held unsold).</summary>
+    /// <summary>Days of working the warehouse here could feed: the scarcest input (or, with none, days of unoffered output in store).</summary>
     private (int days, string tip) StockDays(BuildingSnapshot b)
     {
         var g = _game!;
         var d = g.Data;
         var r = RecipeOf(b);
-        long cap = BatchesPerMonthAtFull(b);
+        long cap = StaffedCapacity(b, b.StaffPercent);
+        if (cap == 0) return (-1, "No batches at current staffing");
         long Held(int good) => g.Holding(b.City, d.Goods[good].Id);
         if (r.Inputs.Length > 0)
         {
@@ -163,16 +176,17 @@ public partial class Main
             string which = "";
             foreach (var i in r.Inputs)
             {
-                long perDay = Math.Max(1, i.Quantity * cap / GameClock.DaysPerMonth);
-                int dd = (int)Math.Min(999, Held(i.Good) / perDay);
+                long perMonth = Math.Max(1, i.Quantity * cap);
+                int dd = (int)Math.Min(999, Held(i.Good) * GameClock.DaysPerMonth / perMonth);
                 if (dd < best) { best = dd; which = d.Goods[i.Good].Name.ToLowerInvariant(); }
             }
-            return (best, $"Days of full working the {which} in your {g.City(b.City).Name} warehouse would feed");
+            return (best, $"Days of {which} in the {g.City(b.City).Name} warehouse at {b.StaffPercent}% staffing."
+                + (b.AutoBuyInputs ? " Automatic purchases can cover gaps before production." : ""));
         }
         if (r.Outputs.Length == 0) return (-1, "");
         var o = r.Outputs[0];
-        long made = Math.Max(1, o.Quantity * cap / GameClock.DaysPerMonth);
-        return ((int)Math.Min(999, Held(o.Good) / made), $"Days of output ({d.Goods[o.Good].Name.ToLowerInvariant()}) held unsold in your {g.City(b.City).Name} warehouse");
+        long made = Math.Max(1, o.Quantity * cap);
+        return ((int)Math.Min(999, Held(o.Good) * GameClock.DaysPerMonth / made), $"Days of output ({d.Goods[o.Good].Name.ToLowerInvariant()}) in your shared {g.City(b.City).Name} warehouse, excluding goods on offer");
     }
 
     private static Verdict WorksVerdict(BuildingSnapshot b)
@@ -230,7 +244,7 @@ public partial class Main
                     grid.AddChild(c);
                 }
             }
-            Line("Sales", m => m.Sales, false);
+            Line("Output value", m => m.Sales, false);
             if (months.Any(m => m.Inputs != 0)) Line("Inputs", m => m.Inputs, true);
             Line("Wages", m => m.Wages, true);
             if (months.Any(m => m.Running != 0)) Line("Running and upkeep", m => m.Running, true);
@@ -252,6 +266,7 @@ public partial class Main
             shade.AddThemeStyleboxOverride("panel", UiTheme.Box(new Color(Palette.PaperDeep, 0.7f), new Color(Palette.PaperDeep, 0.7f), 0, 0, 6, 4));
             shade.AddChild(tot);
             acc.AddChild(shade);
+            acc.AddChild(Ui.Italic("Output value includes unsold goods. Cash arrives when buyers take them.", 13, UiTheme.InkSoft, true));
         }
         row.AddChild(acc);
 
@@ -260,18 +275,17 @@ public partial class Main
         facts.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         facts.AddChild(SectionHead("This works", null));
         var r = RecipeOf(b);
-        if (r.Outputs.Length > 0)
-        {
-            var o = r.Outputs[0];
-            facts.AddChild(Fact("Output", $"{Ui.Qty(b.CapacityPerMonth * o.Quantity)} {d.Goods[o.Good].Unit} {d.Goods[o.Good].Name.ToLowerInvariant()} / month"));
-        }
+        facts.AddChild(Fact("Hands", b.StaffPercent == 0 ? "Stood down" : $"{b.StaffPercent}% staffed"));
+        facts.AddChild(Fact("Pay", b.PayPremiumPercent == 0 ? "Town rate" : $"+{b.PayPremiumPercent}% over town"));
+        foreach (var o in r.Outputs)
+            facts.AddChild(Fact("Capacity", $"{Ui.Qty(StaffedCapacity(b, b.StaffPercent) * o.Quantity)} {d.Goods[o.Good].Unit} {d.Goods[o.Good].Name.ToLowerInvariant()} / month"));
         if (b.Method != "" && TechOf(b.Method) is { } t) facts.AddChild(Fact("Method", $"{t.Name}, {b.Level}"));
-        facts.AddChild(Fact("Sold to", b.AutoSellOutputs ? $"{g.City(b.City).Name} market" : $"your {g.City(b.City).Name} warehouse"));
+        facts.AddChild(Fact("Auto-offer", b.AutoSellOutputs ? "On" : "Off"));
         if (b.ProfitToDate != 0) facts.AddChild(Fact("Profit to date", Signed(b.ProfitToDate)));
         var lastM = b.RecentAccounts is { Count: > 0 } ra ? ra[^1] : null;
         string? note = lastM is null || lastM.Sales <= 0 ? null
-            : lastM.Wages * 4 > lastM.Sales ? $"Wages take {(int)(100 * lastM.Wages / lastM.Sales)}% of sales; running fuller would spread them."
-            : lastM.Inputs * 10 > lastM.Sales * 7 ? $"Inputs take {(int)(100 * lastM.Inputs / lastM.Sales)}% of sales: cheaper supply is the lever."
+            : lastM.Wages * 4 > lastM.Sales ? $"Wages take {(int)(100 * lastM.Wages / lastM.Sales)}% of last month’s output value."
+            : lastM.Inputs * 10 > lastM.Sales * 7 ? $"Inputs take {(int)(100 * lastM.Inputs / lastM.Sales)}% of last month’s output value."
             : null;
         if (note != null) facts.AddChild(Ui.Italic(note, 13, UiTheme.InkSoft, true));
         var link = CompendiumLinkAction("Open full page ↗", () => { CloseLedger(); OpenWorks(b.Id); });
@@ -294,7 +308,7 @@ public partial class Main
     {
         var c = Ui.Column(0);
         var r = Ui.Row(Ui.Caps(label, 10));
-        var v = Ui.Label(value, 15, UiTheme.Ink);
+        var v = Ui.Label(value, 15, UiTheme.Ink, true);
         v.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         v.HorizontalAlignment = HorizontalAlignment.Right;
         r.AddChild(v);
@@ -366,18 +380,20 @@ public partial class Main
             foreach (var i in r.Inputs)
             {
                 var gd = d.Goods[i.Good];
-                long perWeek = i.Quantity * sel.CapacityPerMonth / GameClock.WeeksPerMonth;
+                long perMonth = i.Quantity * StaffedCapacity(sel, sel.StaffPercent);
                 var top = Ui.Row(GoodIconRect(gd.Id, 24), Ui.Label(gd.Name, 16, UiTheme.Ink));
-                var wk = Ui.Italic($"{Ui.Qty(perWeek)} {gd.Unit} / week", 13);
+                var wk = Ui.Italic($"{Ui.Qty(perMonth)} {gd.Unit} / month", 13);
                 wk.SizeFlagsHorizontal = SizeFlags.ExpandFill;
                 wk.HorizontalAlignment = HorizontalAlignment.Right;
                 top.AddChild(wk);
                 sc.AddChild(top);
             }
-            sc.AddChild(new SourcingBar((float)own, $"{(int)Math.Round(own * 100)}% · {Ui.Qty(used - bought)}", $"{(int)Math.Round((1 - own) * 100)}% · {Ui.Qty(bought)}"));
-            sc.AddChild(Ui.Italic(used == 0 ? "It used no inputs last month."
-                : sel.AutoBuyInputs ? $"Own supply is what your {g.City(sel.City).Name} warehouse already held (from your routes and works); the rest its own buying took from the market."
-                : "Its own buying is off: everything it used came from your warehouse.", 13, UiTheme.InkSoft, true));
+            if (used > 0)
+            {
+                sc.AddChild(new SourcingBar((float)own, $"{(int)Math.Round(own * 100)}% · {Ui.Qty(used - bought)}", $"{(int)Math.Round((1 - own) * 100)}% · {Ui.Qty(bought)}"));
+                sc.AddChild(Ui.Italic($"Last month’s inputs came from your {g.City(sel.City).Name} warehouse and local purchases.", 13, UiTheme.InkSoft, true));
+            }
+            else sc.AddChild(Ui.Italic("No inputs used last month.", 13, UiTheme.InkSoft, true));
 
             // Own-supply saving: what the own-supplied units would have cost through a broker, at this works' own purchase terms.
             long ownUnits = 0, commission = 0, spread = 0;
@@ -387,16 +403,20 @@ public partial class Main
                 ownUnits += o2;
                 if (m.InputUnitsBought > 0) { commission += m.Commission * o2 / m.InputUnitsBought; spread += m.Spread * o2 / m.InputUnitsBought; }
             }
-            sc.AddChild(new HSeparator());
-            var saving = Ui.Row(Ui.Label("own-supply saving", 15, UiTheme.Ink), Ui.Italic($"last {months.Count} month{(months.Count == 1 ? "" : "s")}", 13));
-            var sv = Ui.Label(Ui.Money(commission + spread), 22, UiTheme.Good);
-            sv.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-            sv.HorizontalAlignment = HorizontalAlignment.Right;
-            saving.AddChild(sv);
-            sc.AddChild(saving);
-            sc.AddChild(new CostBreakdownCard("Own-supply saving", $"last {months.Count} months {Ui.Money(commission + spread)}",
-                "What you did not pay by using goods already in your warehouse instead of buying them through a broker. Carriage on your own routes is in the Routes ledger.",
-                new[] { ("Broker's commission", Ui.Money(commission)), ("Buy / sell spread", Ui.Money(spread)) }, "Total", Ui.Money(commission + spread)));
+            if (months.Count > 0)
+            {
+                sc.AddChild(new HSeparator());
+                var saving = Ui.Row(Ui.Label("own-supply saving", 15, UiTheme.Ink), Ui.Italic($"last {months.Count} month{(months.Count == 1 ? "" : "s")}", 13));
+                var sv = Ui.Label(Ui.Money(commission + spread), 22, UiTheme.Good);
+                sv.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                sv.HorizontalAlignment = HorizontalAlignment.Right;
+                saving.AddChild(sv);
+                sc.AddChild(saving);
+                sc.AddChild(new CostBreakdownCard("Own-supply saving", $"last {months.Count} months {Ui.Money(commission + spread)}",
+                    "What you did not pay by using goods already in your warehouse instead of buying them through a broker. Carriage on your own routes is in the Routes ledger.",
+                    new[] { ("Broker's commission", Ui.Money(commission)), ("Buy / sell spread", Ui.Money(spread)) }, "Total", Ui.Money(commission + spread)));
+            }
+            else sc.AddChild(Ui.Label("The first sourcing comparison appears after a month closes.", 14, UiTheme.InkSoft, true));
         }
         src.AddChild(sc);
         col.AddChild(src);
@@ -404,8 +424,9 @@ public partial class Main
         // Orders for the selected works.
         col.AddChild(BuildingCard(sel));
         var bt = d.BuildingTypes.FirstOrDefault(x => x.Id == sel.Type);
-        var acts = Ui.Row(Ui.Button("Show on the town plan", () => { CloseLedger(); SelectCity(sel.City); EnterCity(sel.City); }, "Opens the town and its plots"));
-        if (bt != null) acts.AddChild(CompendiumLink("arts:" + bt.Id, "In the Compendium"));
+        var acts = Ui.Row(Ui.Button("Show on the town plan", () => { CloseLedger(); EnterCity(sel.City); InspectWorks(sel.Id); }, "Opens the town and its plots"));
+        acts.AddChild(Ui.Button("Manage", () => { CloseLedger(); InspectWorks(sel.Id); }));
+        if (bt != null) acts.AddChild(CompendiumLink("arts:" + bt.Id, "Method"));
         col.AddChild(acts);
         return col;
     }

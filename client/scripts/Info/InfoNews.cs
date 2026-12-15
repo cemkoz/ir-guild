@@ -66,7 +66,7 @@ public partial class Main
             InfoTitle(col, "DISPATCH · " + InfoDate(e.Tick).ToUpperInvariant(), e.Message, e.Firm == g.Me ? "Concerning your house." : "Concerning " + FirmName(e.Firm) + ".");
             if (e.Firm != null && e.Firm != g.Me) col.AddChild(InfoLink("houses", e.Firm, "Dossier on " + FirmName(e.Firm)));
         }
-        else InfoTitle(col, "DISPATCHES", "News of the trade", "Click a dispatch to read it in full.");
+        else InfoTitle(col, "DISPATCHES", "News of the trade");
         InfoSection(col, "Tally", "in the dispatches held");
         col.AddChild(InfoNumbers(
             ("Yours", g.Snap.Events.Count(e => e.Firm == g.Me).ToString(CultureInfo.InvariantCulture), null),
@@ -112,11 +112,11 @@ public partial class Main
         var g = _game!;
         var c = g.Snap.Credit!.Conditions;
         var col = Ui.Column(12);
-        InfoTitle(col, "THE NATION", "The money market", c.Panic ? $"{c.PanicLabel ?? "A panic"}: {c.PanicMonthsLeft} months to run, severity {Permille(c.PanicSeverityPermille)}." : "No panic.");
+        InfoTitle(col, "THE NATION", "The money market", c.Panic ? $"{c.PanicLabel ?? "A panic"}: {c.PanicMonthsLeft} months to run, severity {Permille(c.PanicSeverityPermille)}." : null);
         col.AddChild(InfoFigures(
             ("Bank Rate", Permille(c.BankRatePermille), null),
             ("Usury cap", c.UsuryCapPermille is long u ? Permille(u) : "repealed", null),
-            ("Credit on offer", Permille(c.AvailabilityPermille), c.AvailabilityPermille < 900 ? UiTheme.Bad : null)));
+            ("Credit on offer", Permille(c.AvailabilityPermille), c.AvailabilityPermille < 900 ? Palette.Umber : null)));
         col.AddChild(InfoNumbers(
             ("What credit would cost", Permille(c.ShadowRatePermille), "Bank Rate plus the panic premium, before the usury cap"),
             ("Bills discounted at", Permille(c.BillRatePermille) + (c.BillsExempt ? " (exempt from the cap)" : ""), null),
@@ -129,7 +129,7 @@ public partial class Main
         InfoSection(col, "Banks", $"{banks.Count(b => !b.Failed)} open, {banks.Count(b => b.Failed)} failed");
         foreach (var town in banks.GroupBy(b => b.City).OrderBy(x => x.Key))
             col.AddChild(Ui.Label($"{g.City(town.Key).Name}: " + string.Join(", ", town.Select(b => b.Name + (b.Failed ? $" (failed {b.FailedYear})" : ""))), 14, UiTheme.Ink, true));
-        col.AddChild(Ui.Label("Your own accounts, loans and offers are in the Ledger, under Loans.", 13, UiTheme.InkSoft, true));
+        col.AddChild(Ui.Button("Your loans ›", () => ShowLedger("loans")));
         return col;
     }
 
@@ -140,7 +140,7 @@ public partial class Main
         var col = Ui.Column(12);
         InfoTitle(col, "THE NATION", "The temper of the country", p.Revolution ? "The old order has fallen to revolution." : null);
         col.AddChild(InfoFigures(
-            ("Threat of disorder", Permille(p.ThreatPermille), p.ThreatPermille >= 500 ? UiTheme.Bad : null),
+            ("Threat of disorder", Permille(p.ThreatPermille), p.ThreatPermille >= 500 ? Palette.Umber : null),
             ("Bread index", "×" + (p.BreadIndexPermille / 1000.0).ToString("0.00", CultureInfo.InvariantCulture), null)));
         InfoSection(col, "Grievance", "by group");
         foreach (var gr in p.Grievance.OrderByDescending(x => x.GrievancePermille))
@@ -182,7 +182,7 @@ public partial class Main
     {
         var g = _game!;
         var col = Ui.Column(10);
-        InfoTitle(col, "THE NATION", "The trade at large", "Every secular trend reported so far, by good. Click through for the good's folio.");
+        InfoTitle(col, "THE NATION", "The trade at large", "Reported trends by good");
         foreach (var grp in g.Snap.Trends.Where(t => t.Announced).GroupBy(t => t.Good).OrderBy(x => g.Good(x.Key).Name))
         {
             var gd = g.Good(grp.Key);

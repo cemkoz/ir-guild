@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bd68hsilb8arj"
+path="res://.godot/imported/05 - The Drapers Garden.ogg-d64955c4c2795595fb774d1853479266.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/05 - The Drapers Garden.ogg"
+dest_files=["res://.godot/imported/05 - The Drapers Garden.ogg-d64955c4c2795595fb774d1853479266.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

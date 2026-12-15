@@ -69,17 +69,20 @@ public partial class ParliamentPanel : VBoxContainer
 
         // ---- Bills before Parliament
         var open = pol.Acts.Where(a => a.Stage == "Proposed").OrderByDescending(a => a.ProbabilityNowPermille).ToList();
-        body.AddChild(SectionHead("Bills before Parliament", $"The House sits until the end of {Ui.MonthName(pol.SessionMonth)}. Spend for or against a bill this session; blocking is cheaper than passing."));
-        body.AddChild(AmountPicker(refresh));
-        foreach (var a in open) ActRow(body, g, pol, a, refresh);
-        if (open.Count == 0) body.AddChild(Ui.Label("No bills are before the House.", 14, UiTheme.InkSoft));
+        body.AddChild(SectionHead("Bills before Parliament", $"Session ends in {Ui.MonthName(pol.SessionMonth)}. Blocking a bill costs less than passing it."));
+        if (open.Count == 0) body.AddChild(Ui.Label("No bills before the House.", 14, UiTheme.InkSoft));
+        else
+        {
+            body.AddChild(AmountPicker(refresh));
+            foreach (var a in open) ActRow(body, g, pol, a, refresh);
+        }
 
         // ---- Your influence
         body.AddChild(SectionHead("Your influence", "Seats whip your family's votes onto every bill you take a side on."));
         InfluenceRow(body, g, pol, refresh);
 
         // ---- Private Acts
-        body.AddChild(SectionHead("Private Acts", "More land needs an Act: enclosure, improvement and dock Acts. Each one that passes adds one plot to a town, which only your family may build on."));
+        body.AddChild(SectionHead("Private Acts", "A successful petition grants your house one exclusive plot."));
         PrivateRow(body, g, pol, refresh);
 
         // ---- Introduce a bill
@@ -93,7 +96,7 @@ public partial class ParliamentPanel : VBoxContainer
         {
             body.AddChild(SectionHead("The statute book", ""));
             foreach (var a in passed.AsEnumerable().Reverse().Take(12))
-                body.AddChild(Ui.Label($"{a.PassedYear}   {a.Name}", 14, UiTheme.InkSoft));
+                body.AddChild(Ui.Label($"{a.PassedYear}   {a.Name}", 14, UiTheme.InkSoft, true));
         }
     }
 
@@ -179,7 +182,7 @@ public partial class ParliamentPanel : VBoxContainer
     internal static void ActRow(VBoxContainer body, GameSession g, PoliticsSnapshot pol, ActSnapshot a, Action refresh)
     {
         long p = a.ProbabilityNowPermille;
-        var verdict = p >= 500 ? Folio.Verdict.Profitable : p >= 150 ? Folio.Verdict.Marginal : Folio.Verdict.LossMaking;
+        var verdict = p >= 150 && p < 500 ? Folio.Verdict.Marginal : Folio.Verdict.Neutral;
         string vt = p >= 500 ? "LIKELY" : p >= 150 ? "CONTESTED" : "UNLIKELY";
         var def = a.Kind == "Public" ? g.Data.Politics.Acts[g.Data.Politics.ActIndex(a.Id)] : null;
         string desc = a.Kind switch
@@ -205,12 +208,26 @@ public partial class ParliamentPanel : VBoxContainer
     private static string MyStance(GameSession g, ActSnapshot a) =>
         a.For.Contains(g.Me) ? "For" : a.Against.Contains(g.Me) ? "Against" : "—";
 
+    private static HFlowContainer Actions(params Control[] buttons)
+    {
+        var row = new HFlowContainer();
+        row.AddThemeConstantOverride("h_separation", 8);
+        row.AddThemeConstantOverride("v_separation", 6);
+        foreach (var button in buttons) row.AddChild(button);
+        return row;
+    }
+
     private static Control ActFolio(GameSession g, PoliticsSnapshot pol, ActSnapshot a, ActDef? def)
     {
         var c = Ui.Column(10);
         c.AddChild(Folio.Section(1, "What it does"));
-        c.AddChild(Ui.Label(Effects(g, a, def), 14, UiTheme.Ink, true));
-        if (def != null) c.AddChild(Ui.Label($"Historically passed in {def.Year}. First pressed in {def.ProposedFrom}.", 13, UiTheme.InkSoft, true));
+        var effects = Ui.Label(Effects(g, a, def), 14, UiTheme.Ink, true);
+        if (def != null)
+        {
+            effects.MouseFilter = Control.MouseFilterEnum.Pass;
+            effects.TooltipText = $"First pressed in {def.ProposedFrom}. Historically passed in {def.Year}.";
+        }
+        c.AddChild(effects);
 
         c.AddChild(Folio.Section(2, "Who gains, who loses"));
         var stakes = new HFlowContainer();
@@ -219,7 +236,7 @@ public partial class ParliamentPanel : VBoxContainer
         {
             var f = pol.Factions.First(x => x.Id == s.Faction);
             string mark = s.Permille > 150 ? "▲ for" : s.Permille < -150 ? "▼ against" : "· indifferent";
-            stakes.AddChild(Ui.Label($"{f.Name}: {mark}", 13, s.Permille > 150 ? UiTheme.Good : s.Permille < -150 ? UiTheme.Bad : UiTheme.InkSoft));
+            stakes.AddChild(Ui.Label($"{f.Name}: {mark}", 13, s.Permille > 150 ? Palette.Prussian : s.Permille < -150 ? Palette.Umber : UiTheme.InkSoft));
         }
         c.AddChild(stakes);
 
@@ -231,14 +248,14 @@ public partial class ParliamentPanel : VBoxContainer
             ("Before the House since", a.ProposedYear.ToString(CultureInfo.InvariantCulture), null)));
 
         c.AddChild(Folio.Section(4, "Act"));
-        var row = Ui.Row(
+        var row = Actions(
             Ui.Button($"Spend {Ui.Money(Amount)} for", () => Lobby(g, a.Id, "aye")),
             Ui.Button($"Spend {Ui.Money(Amount)} against", () => Lobby(g, a.Id, "no")),
             Ui.Button("Whip my seats for", () => Lobby(g, a.Id, "aye", 0), "Declare for the bill at no cost: your boroughs and seats vote with you."),
-            Ui.Button("…against", () => Lobby(g, a.Id, "no", 0)));
+            Ui.Button("Whip my seats against", () => Lobby(g, a.Id, "no", 0)));
         c.AddChild(row);
         var leagues = pol.Leagues.Where(l => l.Act == a.Id).ToList();
-        var lr = Ui.Row();
+        var lr = Actions();
         foreach (var l in leagues)
         {
             bool member = l.Members.Contains(g.Me);
@@ -257,7 +274,7 @@ public partial class ParliamentPanel : VBoxContainer
         g.Do(new LobbyCommand(g.Tick, g.Me, act, side, amount ?? Amount));
     }
 
-    private static string Effects(GameSession g, ActSnapshot a, ActDef? def)
+    internal static string Effects(GameSession g, ActSnapshot a, ActDef? def)
     {
         var p = g.Data.Politics;
         if (a.Kind == "Private") return $"Creates a new {a.PlotKind} plot in {CityName(g, a.City)}, reserved for {FirmName(g, a.Promoter)}.";
@@ -282,8 +299,8 @@ public partial class ParliamentPanel : VBoxContainer
         if (e.RegulatedBuildings.Length > 0) parts.Add($"Regulates {string.Join(" and ", e.RegulatedBuildings.Select(b => g.Data.BuildingTypes[b].Name.ToLowerInvariant() + "s"))} (+{e.RegulationPermille / 10.0:0.#}% of wages)");
         foreach (var gr in p.Groups.Where(x => e.GrievanceShift[x.Index].Raw != 0))
             parts.Add($"{gr.Name} {(e.GrievanceShift[gr.Index].Raw < 0 ? "are appeased" : "are aggrieved")}");
-        if (parts.Count == 0 && e.Flags.Length > 0) parts.Add("Changes the law of " + string.Join(", ", e.Flags.Select(f => f.Replace('_', ' '))) + " (effects to come)");
-        return string.Join(". ", parts) + ".";
+        if (parts.Count == 0 && e.Flags.Length > 0) parts.Add("Changes the law of " + string.Join(", ", e.Flags.Select(f => f.Replace('_', ' '))));
+        return parts.Count == 0 ? "No direct effects listed." : string.Join(". ", parts) + ".";
     }
 
     // ------------------------------------------------------------------ influence
@@ -342,24 +359,38 @@ public partial class ParliamentPanel : VBoxContainer
                 kind.Selected = _template;
                 kind.ItemSelected += i => { _template = (int)i; refresh(); };
                 c.AddChild(Ui.Row(Ui.Label("Kind", 13, UiTheme.InkSoft), kind));
-                var target = new OptionButton();
+                var target = new OptionButton { FitToLongestItem = false, ClipText = true, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
                 var rivals = g.Snap.Firms.Where(f => f.Id != g.Me && !f.Bankrupt).ToList();
-                if (_template <= 1) foreach (var gd in g.Data.Goods) target.AddItem(gd.Name);
-                else if (_template == 2) foreach (var b in g.Data.BuildingTypes) target.AddItem(b.Name);
-                else foreach (var r in rivals) target.AddItem(r.Name);
-                int sel = _template <= 1 ? _good : _template == 2 ? _building : _rival;
-                if (target.ItemCount > 0) target.Selected = Math.Min(sel, target.ItemCount - 1);
-                target.ItemSelected += i => { if (_template <= 1) _good = (int)i; else if (_template == 2) _building = (int)i; else _rival = (int)i; refresh(); };
+                var eligible = new GoodsList(g, GoodsView.Bills);
+                int sel = _template <= 1 ? Math.Max(0, eligible.Items.FindIndex(x => x.Index == _good)) : _template == 2 ? _building : _rival;
+                if (_template <= 1)
+                    g.Sectors.PickList(target, eligible.Items.Select((x, i) => (i, x.Name, x.Sector, SectorGuide.Stage(x))), sel);
+                else if (_template == 2)
+                    g.Sectors.PickList(target, g.Data.BuildingTypes.Select((x, i) => (i, x.Name, x.Sector, g.Sectors.Stage(x))), sel);
+                else
+                {
+                    foreach (var r in rivals) target.AddItem(r.Name);
+                    if (target.ItemCount > 0) target.Selected = Math.Min(sel, target.ItemCount - 1);
+                }
+                target.ItemSelected += i =>
+                {
+                    int index = target.GetItemId((int)i);
+                    if (_template <= 1) _good = eligible.Items[index].Index;
+                    else if (_template == 2) _building = index;
+                    else _rival = index;
+                    refresh();
+                };
                 var rate = new OptionButton();
                 foreach (var r in Rates) rate.AddItem($"{r / 10.0:0.#}%");
                 rate.Selected = _rate;
                 rate.ItemSelected += i => _rate = (int)i;
                 c.AddChild(Ui.Row(Ui.Label(_template <= 1 ? "Good" : _template == 2 ? "Works" : "Rival", 13, UiTheme.InkSoft), target, Ui.Label("Rate", 13, UiTheme.InkSoft), rate));
-                int tsel = Math.Max(0, target.Selected);
+                if (_template <= 1) eligible.AddToggle(c, refresh);
+                int tsel = Math.Max(0, target.GetSelectedId());
                 string clerk = _template switch
                 {
-                    0 => $"Bounty on {(g.Data.Goods.Count > tsel ? g.Data.Goods[tsel].Name : "")} Bill",
-                    1 => $"Duties on {(g.Data.Goods.Count > tsel ? g.Data.Goods[tsel].Name : "")} Bill",
+                    0 => $"Bounty on {(eligible.Items.Count > tsel ? eligible.Items[tsel].Name : "")} Bill",
+                    1 => $"Duties on {(eligible.Items.Count > tsel ? eligible.Items[tsel].Name : "")} Bill",
                     2 => $"{(g.Data.BuildingTypes.Count > tsel ? g.Data.BuildingTypes[tsel].Name : "")} Regulation Bill",
                     _ => $"{(rivals.Count > tsel ? rivals[tsel].Name : "")} Nuisance and Rating Bill",
                 };
@@ -374,17 +405,17 @@ public partial class ParliamentPanel : VBoxContainer
                 c.AddChild(Ui.Label(BillRuleText(p), 13, UiTheme.InkSoft, true));
                 c.AddChild(Ui.Button(next > 0 ? $"Next bill in {next}" : $"Introduce it ({Ui.Money(fee)})", () =>
                 {
-                    int t = Math.Max(0, target.Selected);
+                    int t = Math.Max(0, target.GetSelectedId());
                     string tpl = Templates[_template];
                     string? title = BillTitle.Clean(_billTitle);
                     g.Do(_template switch
                     {
-                        <= 1 => new ProposeBillCommand(g.Tick, g.Me, tpl, Good: g.Data.Goods[t].Id, Permille: Rates[_rate], Title: title),
+                        <= 1 => new ProposeBillCommand(g.Tick, g.Me, tpl, Good: eligible.Items[t].Id, Permille: Rates[_rate], Title: title),
                         2 => new ProposeBillCommand(g.Tick, g.Me, tpl, BuildingType: g.Data.BuildingTypes[t].Id, Permille: Rates[_rate], Title: title),
                         _ => new ProposeBillCommand(g.Tick, g.Me, tpl, TargetFirm: rivals.Count > t ? rivals[t].Id : "", Permille: Rates[_rate], Title: title),
                     });
                     _billTitle = "";
-                }, null, next > 0));
+                }, null, next > 0 || target.ItemCount == 0));
                 return c;
             }, refresh);
     }
@@ -430,7 +461,7 @@ public partial class ParliamentPanel : VBoxContainer
             new List<Folio.Figure>(), Folio.Verdict.Neutral, null, () =>
             {
                 var c = Ui.Column(8);
-                var city = new OptionButton();
+                var city = new OptionButton { FitToLongestItem = false, ClipText = true, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
                 foreach (var ct in cities) city.AddItem(ct.Name);
                 city.Selected = Math.Min(_city, cities.Count - 1);
                 city.ItemSelected += i => { _city = (int)i; refresh(); };
@@ -446,7 +477,7 @@ public partial class ParliamentPanel : VBoxContainer
                     string k = kinds[Math.Min(_plotKind, kinds.Count - 1)];
                     long fee = p.PrivateFeeByKind[Array.IndexOf(GameData.PlotKindNames, k)];
                     var plots = g.CitySnap(ct0.Id).Plots.Where(x => x.Kind == k).ToList();
-                    c.AddChild(Ui.Label($"What it grants: {Grant(g, k, ct0.Id)}", 14, UiTheme.Ink, true));
+        c.AddChild(Ui.Label(Grant(g, k, ct0.Id), 14, UiTheme.Ink, true));
                     c.AddChild(Ui.Label($"{ct0.Name} has {plots.Count} {k} plots now, {plots.Count(x => x.Building is null && (x.ReservedFor is null || x.ReservedFor == g.Me))} free to you. " +
                         $"Counsel, surveys and fees: {Ui.Money(fee)}, sunk whether it passes or not. Passes more easily where that land is scarce; fails after {p.PrivateMaxSessions} sessions. Rivals can lobby against it.", 13, UiTheme.InkSoft, true));
                     c.AddChild(TitleBox(_privateTitle, $"{ct0.Name} {char.ToUpperInvariant(k[0])}{k[1..]} Act", t => _privateTitle = t));
