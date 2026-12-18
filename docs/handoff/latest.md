@@ -275,5 +275,5 @@
   news reached Britain; 33 are set off by this game's Acts, lines and panics instead (`on`). `requires`/`excludes` drop a story for
   good when the world contradicts it. Code: `src/IRGuild.Sim/Press/Headlines.cs`, `PressSystem.FireHeadlines`. Tests: `HeadlinesTests`.
 - Seed 42 hands-off: 388 printed; Clare election, Wellington's duel and the unstamped war dropped (emancipation 1826, stamp cut 1835).
-- Open: no paper before 1785, so the six 1770–84 stories print nowhere (option: a Morning Chronicle masthead, 1769, Whig). Client
+- The Times now starts 1770 (ahistorical, Cem 2026-12-14), so the 1770–84 stories print. Client
   needs a `News` section and a RulesVersion bump. Research/Gemini to audit dates (calibration `literature-recall-2026-12`).

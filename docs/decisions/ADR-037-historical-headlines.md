@@ -28,8 +28,8 @@ stories that already have a sim counterpart (Acts, panics, lines) must hang off 
   paper in print carries it, nationally, in its lean's version. Section: politics and unrest → `Politics`, economy → `Business`,
   everything else → a new `News` section (Section = 5; named so as not to clash with owners' `Intelligence`). Item kind is `history_<category>`. The per-section cap of 6 applies.
 - **Start:** stories already due when a game starts are marked done at init, so a later start does not dump decades of news.
-- **Before 1785** no paper is in print (the Times starts 1785, ADR-030), so the 1770–84 stories (Boston, Gordon Riots, Yorktown,
-  Lunardi) post to the wire and nobody prints them. An earlier masthead (the Morning Chronicle, 1769, Whig) would carry them.
+- **Before 1785:** Cem (2026-12-14) moved the Times to 1770, ahistorically, so the 1770–84 stories (Boston, Gordon Riots, Yorktown,
+  Lunardi) print in the Times. Before 1821 the Times is the only paper, so they appear only in their Tory version.
 
 ## Determinism
 No RNG. Stories are processed in file order (date order, then event stories). New state: `PressState.StoryDone` (bool per
@@ -42,6 +42,6 @@ show the News section and may icon by category. Saves replay commands against da
 
 ## Calibration
 `literature-recall-2026-12`: dates and figures from standard histories, recalled. A 1770–1914 hands-off run (seed 42) printed 388
-of 393 stories (the 6 pre-1785 ones post to no paper). It dropped three dated stories the world contradicted: the Clare election
+of 393 stories (the 6 pre-1785 ones then posted to no paper; the Times now runs from 1770). It dropped three dated stories the world contradicted: the Clare election
 and the Wellington–Winchilsea duel (Catholic emancipation had passed in 1826) and the war on the unstamped (the stamp was cut in
 1835). Two panic stories never fired because those panics never came. Research or Gemini should audit dates against `data/history`.

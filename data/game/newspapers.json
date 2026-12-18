@@ -231,7 +231,7 @@
       "id": "the_times",
       "name": "The Times",
       "city": "london",
-      "founded": 1785,
+      "founded": 1770,
       "lean": 0.5,
       "reach": {
         "london": 1,
@@ -268,7 +268,7 @@
       ],
       "cover": [
         {
-          "year": 1785,
+          "year": 1770,
           "pence": 1.5
         },
         {
@@ -286,14 +286,14 @@
       ],
       "editionsPerWeek": [
         {
-          "year": 1785,
+          "year": 1770,
           "value": 6
         }
       ],
       "adShare": 1.0,
       "margin": 0.08,
       "floorPounds": 40000,
-      "calibration": "placeholder-phase0; Daily Universal Register 1785, The Times from 1788; 7d with 4d stamp in 1815, 5d 1836, 4d 1855, 3d 1861 (literature recall); sold to Northcliffe 1908 for about £320k. Lean +0.5 stands for the Tory side (the real paper was more independent).",
+      "calibration": "placeholder-phase0; AHISTORICAL START: in game from 1770 (Cem 2026-12-14) so the 1770-84 headlines have a paper; really the Daily Universal Register 1785, The Times from 1788; 7d with 4d stamp in 1815, 5d 1836, 4d 1855, 3d 1861 (literature recall); sold to Northcliffe 1908 for about £320k. Lean +0.5 stands for the Tory side (the real paper was more independent).",
       "source": "literature recall (History of The Times, 1935-52), to verify"
     }
   ],

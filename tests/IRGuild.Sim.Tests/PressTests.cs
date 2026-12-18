@@ -37,8 +37,10 @@ public class PressTests
     {
         var sim = new Simulation(TestData.Load(), 3, "merchant");
         sim.StepMonth();
-        Assert.Empty(Paper(sim, "the_times").Issues);
-        Assert.Equal(0, Paper(sim, "the_times").Circulation);
+        Assert.Empty(Paper(sim, "manchester_guardian").Issues);
+        Assert.Equal(0, Paper(sim, "manchester_guardian").Circulation);
+        Assert.NotEmpty(Paper(sim, "the_times").Issues); // in print from 1770, ahistorically (Cem 2026-12-14)
+        Assert.True(Paper(sim, "the_times").Circulation > 0);
         var s = Sim1822();
         Weeks(s, 6);
         var times = Paper(s, "the_times");
